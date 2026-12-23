@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3d8228073730f73dbc1da1ec22bc82359a0f06b8155312af9b266bac1ee1e7e5
-# 104 capabilities, 1252 providers, 7843 typed functions, 20 refused.
+# Manifest version: d5c492db203cac94542a2b9a41f829bb01a5cd79915a35875f3d0f3381341d05
+# 104 capabilities, 1253 providers, 7846 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -46803,6 +46803,25 @@ class Prv_geico_GeicoAgentSearch_Out_searchedFrom_Out(TypedDict):
     latitude: float
     longitude: float
 
+class Prv_gem_ats_GemBoard_Out(TypedDict):
+    board: str
+    boardUrl: str
+    total: float
+    jobs: list[Prv_gem_ats_GemJob_Out]
+    warnings: list[str]
+
+class Prv_gem_ats_GemJob_Out(TypedDict):
+    id: str
+    title: str
+    locations: list[str]
+    locationType: str | None
+    department: str | None
+    employmentType: str | None
+    firstPublished: str | None
+    updatedAt: str | None
+    requisitionId: str | None
+    url: str
+
 class Prv_genius_GeniusWriteResult_Out(TypedDict):
     action: str
     target: float | None
@@ -51532,6 +51551,7 @@ class Prv_grainger_graingerStockRow_Out(TypedDict):
     quantity: float
     shipping: Prv_grainger_graingerStockRow_Out_shipping_u0_Out | None
     pickup: Prv_grainger_graingerStockRow_Out_pickup_u0_Out | None
+    warnings: list[str]
 
 class Prv_grainger_graingerStockRow_Out_shipping_u0_Out(TypedDict):
     message: str | None
@@ -81499,6 +81519,30 @@ class Prv_paramountplus_watchlistTitle_Out(TypedDict):
     slug: str | None
     contentId: str | None
 
+class Prv_paramountplus_listProfilesResult_Out(TypedDict):
+    profiles: list[Prv_paramountplus_accountProfile_Out]
+
+class Prv_paramountplus_accountProfile_Out(TypedDict):
+    id: str
+    name: str
+    type: str | None
+    isMain: bool
+    isLocked: bool
+    isActive: bool
+    avatar: str | None
+
+class Prv_paramountplus_getAccountResult_Out(TypedDict):
+    email: str
+    status: str | None
+    plan: str | None
+    billingCadence: str | None
+    price: float | None
+    currency: str | None
+    startedAt: str | None
+    renewsAt: str | None
+    canceledAt: str | None
+    expiresAt: str | None
+
 class Prv_paramountplus_getSimilarTitlesArgs_In(TypedDict):
     slug: str
 
@@ -110806,6 +110850,7 @@ class Prv_tripadvisor_GetHotelPricesArgs_In(TypedDict):
 class Prv_tripadvisor_TripadvisorHotelPrices_Out(TypedDict):
     hotelId: str
     offers: list[Prv_tripadvisor_TripadvisorHotelPriceOffer_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_tripadvisor_TripadvisorHotelPriceOffer_Out(TypedDict):
     partner: str
@@ -126070,7 +126115,7 @@ class Cap_job_search(Protocol):
     """Open jobs two ways: for a role in a city off Indeed's own regional results page (US,
     Canada, Netherlands), or EVERY open job at one company, live off its own
     applicant-tracking system — Greenhouse, Lever, Ashby, Workable, SmartRecruiters,
-    Recruitee, Workday, Teamtailor, BambooHR, Rippling, Personio, Breezy HR, a Phenom
+    Recruitee, Workday, Teamtailor, BambooHR, Rippling, Personio, Breezy HR, Gem, a Phenom
     careers site, a Taleo career section or an iCIMS career portal, detected from the
     company's site or name.
     """
@@ -126083,7 +126128,7 @@ class Cap_job_search(Protocol):
     async def atCompany(self, args: Cap_job_search_AtCompanyArgs_In, /) -> Cap_job_search_CompanyJobsResult_Out:
         """Every open job at ONE company, read live off its own applicant-tracking system. Give
         `url` (its site "stripe.com", its careers page, or any
-        Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Recruitee/Workday/Teamtailor/BambooHR/Rippling/Personio/Breezy/iCIMS/Phenom/Taleo
+        Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Recruitee/Workday/Teamtailor/BambooHR/Rippling/Personio/Breezy/Gem/iCIMS/Phenom/Taleo
         link) and/or `company` (its name). It follows the company's careers link to find which
         ATS it uses, and falls back to asking each ATS for a board under the company's name
         (`detectedBy: "name"`), then to a web search for its careers page (`detectedBy:
@@ -147933,6 +147978,20 @@ class Prv_geico(Protocol):
         attributes a quote on `sales.geico.com` to this specific office.
         """
 
+class Prv_gem_ats(Protocol):
+    """Every open job on a company's Gem job board (jobs.gem.com) — title, locations,
+    department, remote/hybrid/in-office, posting date and link — live off Gem's own public
+    Job Board API.
+    """
+
+    async def listJobs(self, company: str, /) -> Prv_gem_ats_GemBoard_Out:
+        """Every open job on one company's Gem job board, live. `company` is the board path
+        ("supio"), any jobs.gem.com board or job URL, or the company name (folded to a
+        hyphenated path). Gem does not say whose board it is, so check a name match. Throws,
+        caller-fixable, when Gem has no board by that name — the company may use a different ATS
+        (`bowmark.job_search.atCompany` finds which).
+        """
+
 class Prv_genius(Protocol):
     """Genius (genius.com) song lyrics: search songs, artists and albums, find a song from a
     line of its lyrics, read a song's details and its full lyrics.
@@ -150543,8 +150602,8 @@ class Prv_grainger(Protocol):
     """Grainger's industrial MRO catalog, product detail, and branch/stock availability —
     search (keyword/category catalog search returning name, item number, brand, price and
     thumbnail), findBranch (nationwide branch directory), getProduct (price, pack size, spec
-    table, availability by item number or URL) and checkStock (shipping-to-zip and
-    pickup-at-nearest-branch fulfillment estimates) are all live.
+    table, availability by item number or URL) and checkStock (when an item can be picked up
+    at the branch nearest a ZIP) are all live.
     """
 
     async def search(self, args: Prv_grainger_GraingerSearchArgs_In, /) -> list[Prv_grainger_graingerSearchRow_Out]:
@@ -150574,13 +150633,13 @@ class Prv_grainger(Protocol):
         """
 
     async def checkStock(self, args: Prv_grainger_GraingerCheckStockArgs_In, /) -> Prv_grainger_graingerStockRow_Out:
-        """Checks real fulfillment availability for one item (`itemNumber` or `url`, same as
-        `getProduct`) at a caller-supplied `zip` (required, 5-digit US) — both
-        shipping-to-that-zip and pickup-at-the-nearest-branch-to-that-zip, in one call. Returns
-        the site's own message text (an arrival/ready-by estimate, never a literal stock count —
-        the site doesn't publish one) plus its opaque status codes for each mode, and the ACTUAL
-        branch that answered the pickup half (nearest-to-point, not necessarily one the caller
-        could have named). Optional `quantity` (default 1) is forwarded to the site.
+        """Finds when one item (`itemNumber` or `url`, same as `getProduct`) can be picked up at
+        the Grainger branch nearest a `zip` (required, 5-digit US): the site's own availability
+        sentence (a ready-by date or a backorder window, never a stock count) and that branch's
+        code, address and page. `quantity` (default 1) is passed to the site and changes the
+        date. `shipping` (the ship-to-`zip` estimate) is always null for now, because the site's
+        bot wall refuses the request that answers it, and `warnings` says so; `fulfillmentCode`
+        and `availKey` are null too.
         """
 
 class Prv_grammarly(Protocol):
@@ -164891,6 +164950,17 @@ class Prv_paramountplus(Protocol):
         caller signed in.
         """
 
+    async def listProfiles(self, opts: ConnectionOption | None = None, /) -> Prv_paramountplus_listProfilesResult_Out:
+        """Lists the profiles on the signed-in caller's own Paramount+ account (who's watching),
+        with each profile's id, name and type, and which one is active. Needs the caller signed
+        in.
+        """
+
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_paramountplus_getAccountResult_Out:
+        """Reads the signed-in caller's own Paramount+ account: email, status, plan, price and
+        renewal dates. Needs the caller signed in.
+        """
+
     async def getSimilarTitles(self, args: Prv_paramountplus_getSimilarTitlesArgs_In, /) -> Prv_paramountplus_getSimilarTitlesResult_Out:
         """Lists the shows Paramount+ shows under You May Also Like on one show's page, in the
         site's order. Takes the show `slug` from searchTitles or getShow.
@@ -168549,16 +168619,21 @@ class Prv_reddit(Protocol):
         exhaust reddit's per-address limit); when reddit refuses a post's record the post is
         read off its own thread page instead (a warning names the few fields that page lacks); a
         result reddit refuses both ways is left out and named in `warnings`; when reddit refuses
-        EVERY one both ways, the call answers brief instead (`detail` says which you got, and
-        the first warning says why). `detail: "brief"` costs one request per 7 results instead —
-        it returns each post as the search page shows it (`RedditPostBrief`: id, title, author,
-        subreddit, permalink, score, comment count, age, nsfw, spoiler, thumbnail and the
-        matched snippet; NO self-text, link, upvote ratio or flair) — so use brief to scan many
-        results or run several searches, then `getPost` the few worth reading. Pass `nextCursor`
-        back as `after`, unchanged, for the next page (it is opaque: reddit pages search 7 posts
-        at a time and the cursor says where in one of its pages this call stopped). Every post's
-        `id` is exactly what `getPost` takes. No match returns an empty `posts` array; a
-        community that does not exist throws.
+        EVERY one both ways, or those reads run past about 30 s, the call answers brief off the
+        rows the search page already gave (`detail` says which you got, and the first warning
+        says why), so a full search answers in well under a minute instead of running into the
+        script limit. `detail: "brief"` costs one request per 7 results instead — it returns
+        each post as the search page shows it (`RedditPostBrief`: id, title, author, subreddit,
+        permalink, score, comment count, age, nsfw, spoiler, thumbnail and the matched snippet;
+        NO self-text, link, upvote ratio or flair) — so use brief to scan many results or run
+        several searches, then `getPost` the few worth reading. Pass `nextCursor` back as
+        `after`, unchanged, for the next page (it is opaque: reddit pages search 7 posts at a
+        time and the cursor says where in one of its pages this call stopped). Every post's `id`
+        is exactly what `getPost` takes. Under `sort: "new"` reddit matches the words anywhere
+        in a post's body, so a site-wide search returns every recent post that mentions them,
+        unrelated uses included; for "what does Reddit say about X", keep the default relevance.
+        No match returns an empty `posts` array; a search page reddit rate limits on every
+        address throws at once, saying so; a community that does not exist throws.
         """
 
     async def getPost(self, post: str | Prv_reddit_getPost_post_u1_In, /) -> Prv_reddit_RedditThread_Out:
@@ -178398,7 +178473,8 @@ class Prv_tripadvisor(Protocol):
 
     async def getHotelPrices(self, args: Prv_tripadvisor_GetHotelPricesArgs_In, /) -> Prv_tripadvisor_TripadvisorHotelPrices_Out:
         """Reads the booking partners' live prices for one hotel for given check-in/check-out
-        dates, each offer's partner name, nightly price, total and booking url.
+        dates, guests and rooms, each offer's partner name, nightly price, total and booking
+        url.
         """
 
     async def getRestaurant(self, args: Prv_tripadvisor_GetRestaurantArgs_In, /) -> Prv_tripadvisor_TripadvisorRestaurantDetail_Out:
@@ -185963,6 +186039,7 @@ class BowmarkProviders(Protocol):
     gasbuddy: Prv_gasbuddy
     gazelle: Prv_gazelle
     geico: Prv_geico
+    gem_ats: Prv_gem_ats
     genius: Prv_genius
     geo_so_ch: Prv_geo_so_ch
     georgia_lottery: Prv_georgia_lottery

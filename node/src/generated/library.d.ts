@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3d8228073730f73dbc1da1ec22bc82359a0f06b8155312af9b266bac1ee1e7e5
-// 104 capabilities, 1252 providers, 7871 typed functions, 20 refused.
+// Manifest version: d5c492db203cac94542a2b9a41f829bb01a5cd79915a35875f3d0f3381341d05
+// 104 capabilities, 1253 providers, 7874 typed functions, 20 refused.
 // 159,764 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,892 sites under bowmark.sites, 471,634 functions, sharing 6,842 interface(s).
 //
@@ -3540,7 +3540,7 @@ interface CompanyJob {
   id: string | null;
   shift: string[]; // shifts the title or department names: "day" | "night" | "evening" | "rotating" | "weekend" | "prn" | "part-time"; [] when none
   requiresAccountToApply: boolean | null; // true for Workday and Taleo apply links; null when the posting does not say, never false
-  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting" | "jibe" | "healthcaresource" | "radancy" | "infor_cloudsuite" | "ukg_recruiting" | "applicantpro" | "paycom" | "dayforce" | "adp_recruiting"
+  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "gem_ats" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting" | "jibe" | "healthcaresource" | "radancy" | "infor_cloudsuite" | "ukg_recruiting" | "applicantpro" | "paycom" | "dayforce" | "adp_recruiting"
 }
 
 interface CompanyJobsResult {
@@ -3569,8 +3569,8 @@ interface CallOptions {
    * Open jobs two ways: for a role in a city off Indeed's own regional results page (US, Canada,
    * Netherlands), or EVERY open job at one company, live off its own applicant-tracking system —
    * Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Workday, Teamtailor,
-   * BambooHR, Rippling, Personio, Breezy HR, a Phenom careers site, a Taleo career section or an
-   * iCIMS career portal, detected from the company's site or name.
+   * BambooHR, Rippling, Personio, Breezy HR, Gem, a Phenom careers site, a Taleo career section
+   * or an iCIMS career portal, detected from the company's site or name.
    */
   interface Unit {
     /**
@@ -3582,7 +3582,7 @@ interface CallOptions {
     /**
      * Every open job at ONE company, read live off its own applicant-tracking system. Give `url`
      * (its site "stripe.com", its careers page, or any
-     * Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Recruitee/Workday/Teamtailor/BambooHR/Rippling/Personio/Breezy/iCIMS/Phenom/Taleo
+     * Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Recruitee/Workday/Teamtailor/BambooHR/Rippling/Personio/Breezy/Gem/iCIMS/Phenom/Taleo
      * link) and/or `company` (its name). It follows the company's careers link to find which ATS
      * it uses, and falls back to asking each ATS for a board under the company's name
      * (`detectedBy: "name"`), then to a web search for its careers page (`detectedBy: "search"`
@@ -70956,6 +70956,45 @@ interface GeicoAgentDetails {
   }
 }
 
+declare namespace BowmarkProvider_gem_ats {
+  // ── Gem ATS — the unit's own declarations, verbatim ──
+interface GemJob {
+  id: string;
+  title: string;
+  locations: string[]; // every place it is filed under, main one first: ["Prague, Czechia"]
+  locationType: string | null; // "in_office" | "hybrid" | "remote"
+  department: string | null;
+  employmentType: string | null; // "full_time" | "part_time" | "contract" | "intern" | "temporary"
+  firstPublished: string | null; // ISO
+  updatedAt: string | null; // ISO
+  requisitionId: string | null;
+  url: string;
+}
+
+interface GemBoard {
+  board: string; // the path in jobs.gem.com/<board>, e.g. "supio"
+  boardUrl: string;
+  total: number;
+  jobs: GemJob[];
+  warnings: string[];
+}
+
+  /**
+   * Every open job on a company's Gem job board (jobs.gem.com) — title, locations, department,
+   * remote/hybrid/in-office, posting date and link — live off Gem's own public Job Board API.
+   */
+  interface Unit {
+    /**
+     * Every open job on one company's Gem job board, live. `company` is the board path ("supio"),
+     * any jobs.gem.com board or job URL, or the company name (folded to a hyphenated path). Gem
+     * does not say whose board it is, so check a name match. Throws, caller-fixable, when Gem has
+     * no board by that name — the company may use a different ATS (`bowmark.job_search.atCompany`
+     * finds which).
+     */
+    listJobs(company: string): Promise<GemBoard>;
+  }
+}
+
 declare namespace BowmarkProvider_genius {
   // ── Genius — the unit's own declarations, verbatim ──
 interface GeniusWriteResult { // What a signed-in Genius write did: the action, the id it acted on, and the id and url of what it created (null when it creates nothing).
@@ -78239,7 +78278,7 @@ interface GraingerCheckStockArgs {
   itemNumber?: string; // One of itemNumber or url is required; url wins if both are passed.
     // Grainger's own catalog item number (4-12 letters/digits), e.g. "26K909".
   url?: string; // Full product URL starting with https://www.grainger.com/product/
-  zip: string; // Required. 5-digit US ZIP to answer shipping and nearest-branch pickup for; there is no default.
+  zip: string; // Required. 5-digit US ZIP to answer nearest-branch pickup for; there is no default.
   quantity?: number; // Units wanted, a positive integer. Default 1.
 }
 
@@ -78285,14 +78324,15 @@ interface graingerStockRow {
   quantity: number;
   shipping: { message: string | null; fulfillmentCode: string | null; availKey: string | null } | null;
   pickup: { message: string | null; fulfillmentCode: string | null; availKey: string | null; branch: { branchCode: string; city: string | null; address: { street: string | null; city: string | null; state: string | null; zip: string | null; country: string | null } | null; url: string | null } | null } | null;
+  warnings: string[];
 }
 
   /**
    * Grainger's industrial MRO catalog, product detail, and branch/stock availability — search
    * (keyword/category catalog search returning name, item number, brand, price and thumbnail),
    * findBranch (nationwide branch directory), getProduct (price, pack size, spec table,
-   * availability by item number or URL) and checkStock (shipping-to-zip and
-   * pickup-at-nearest-branch fulfillment estimates) are all live.
+   * availability by item number or URL) and checkStock (when an item can be picked up at the
+   * branch nearest a ZIP) are all live.
    */
   interface Unit {
     /**
@@ -78325,13 +78365,13 @@ interface graingerStockRow {
     getProduct(args: GraingerGetProductArgs): Promise<graingerProductRow>;
 
     /**
-     * Checks real fulfillment availability for one item (`itemNumber` or `url`, same as
-     * `getProduct`) at a caller-supplied `zip` (required, 5-digit US) — both shipping-to-that-zip
-     * and pickup-at-the-nearest-branch-to-that-zip, in one call. Returns the site's own message
-     * text (an arrival/ready-by estimate, never a literal stock count — the site doesn't publish
-     * one) plus its opaque status codes for each mode, and the ACTUAL branch that answered the
-     * pickup half (nearest-to-point, not necessarily one the caller could have named). Optional
-     * `quantity` (default 1) is forwarded to the site.
+     * Finds when one item (`itemNumber` or `url`, same as `getProduct`) can be picked up at the
+     * Grainger branch nearest a `zip` (required, 5-digit US): the site's own availability sentence
+     * (a ready-by date or a backorder window, never a stock count) and that branch's code, address
+     * and page. `quantity` (default 1) is passed to the site and changes the date. `shipping` (the
+     * ship-to-`zip` estimate) is always null for now, because the site's bot wall refuses the
+     * request that answers it, and `warnings` says so; `fulfillmentCode` and `availKey` are null
+     * too.
      */
     checkStock(args: GraingerCheckStockArgs): Promise<graingerStockRow>;
   }
@@ -123531,6 +123571,33 @@ interface getWatchlistResult {
   titles: watchlistTitle[];
 }
 
+interface accountProfile {
+  id: string;
+  name: string;
+  type: string | null;
+  isMain: boolean;
+  isLocked: boolean;
+  isActive: boolean;
+  avatar: string | null;
+}
+
+interface listProfilesResult {
+  profiles: accountProfile[];
+}
+
+interface getAccountResult {
+  email: string;
+  status: string | null;
+  plan: string | null;
+  billingCadence: string | null;
+  price: number | null;
+  currency: string | null;
+  startedAt: string | null;
+  renewsAt: string | null;
+  canceledAt: string | null;
+  expiresAt: string | null;
+}
+
 interface getEpisodesArgs {
   slug: string;
   season?: number;
@@ -123742,6 +123809,18 @@ interface getLiveScheduleResult {
      * caller signed in.
      */
     getWatchlist(opts?: ConnectionOption): Promise<getWatchlistResult>;
+
+    /**
+     * Lists the profiles on the signed-in caller's own Paramount+ account (who's watching), with
+     * each profile's id, name and type, and which one is active. Needs the caller signed in.
+     */
+    listProfiles(opts?: ConnectionOption): Promise<listProfilesResult>;
+
+    /**
+     * Reads the signed-in caller's own Paramount+ account: email, status, plan, price and renewal
+     * dates. Needs the caller signed in.
+     */
+    getAccount(opts?: ConnectionOption): Promise<getAccountResult>;
 
     /**
      * Lists the shows Paramount+ shows under You May Also Like on one show's page, in the site's
@@ -135116,16 +135195,21 @@ interface RedditPlayback {
      * requests, so several large searches in one script can exhaust reddit's per-address limit);
      * when reddit refuses a post's record the post is read off its own thread page instead (a
      * warning names the few fields that page lacks); a result reddit refuses both ways is left out
-     * and named in `warnings`; when reddit refuses EVERY one both ways, the call answers brief
-     * instead (`detail` says which you got, and the first warning says why). `detail: "brief"`
-     * costs one request per 7 results instead — it returns each post as the search page shows it
-     * (`RedditPostBrief`: id, title, author, subreddit, permalink, score, comment count, age,
-     * nsfw, spoiler, thumbnail and the matched snippet; NO self-text, link, upvote ratio or flair)
-     * — so use brief to scan many results or run several searches, then `getPost` the few worth
-     * reading. Pass `nextCursor` back as `after`, unchanged, for the next page (it is opaque:
-     * reddit pages search 7 posts at a time and the cursor says where in one of its pages this
-     * call stopped). Every post's `id` is exactly what `getPost` takes. No match returns an empty
-     * `posts` array; a community that does not exist throws.
+     * and named in `warnings`; when reddit refuses EVERY one both ways, or those reads run past
+     * about 30 s, the call answers brief off the rows the search page already gave (`detail` says
+     * which you got, and the first warning says why), so a full search answers in well under a
+     * minute instead of running into the script limit. `detail: "brief"` costs one request per 7
+     * results instead — it returns each post as the search page shows it (`RedditPostBrief`: id,
+     * title, author, subreddit, permalink, score, comment count, age, nsfw, spoiler, thumbnail and
+     * the matched snippet; NO self-text, link, upvote ratio or flair) — so use brief to scan many
+     * results or run several searches, then `getPost` the few worth reading. Pass `nextCursor`
+     * back as `after`, unchanged, for the next page (it is opaque: reddit pages search 7 posts at
+     * a time and the cursor says where in one of its pages this call stopped). Every post's `id`
+     * is exactly what `getPost` takes. Under `sort: "new"` reddit matches the words anywhere in a
+     * post's body, so a site-wide search returns every recent post that mentions them, unrelated
+     * uses included; for "what does Reddit say about X", keep the default relevance. No match
+     * returns an empty `posts` array; a search page reddit rate limits on every address throws at
+     * once, saying so; a community that does not exist throws.
      */
     search(query: string | {query: string, subreddit?: string, sort?: "relevance" | "hot" | "top" | "new" | "comments", time?: "hour" | "day" | "week" | "month" | "year" | "all", limit?: number, after?: string, detail?: "full" | "brief"}): Promise<RedditSearchResult>;
 
@@ -166230,8 +166314,8 @@ interface TripadvisorHotelDetail {
 
 interface TripadvisorHotelPriceOffer {
   partner: string; // "Booking.com", "Expedia", etc.
-  nightlyPrice?: number; // per-night price
-  totalPrice?: number; // total for the stay
+  nightlyPrice?: number; // USD per night, mandatory fees included, before taxes
+  totalPrice?: number; // USD for the whole stay with taxes and fees; absent when unstated
   bookingUrl?: string; // partner's booking link
 }
 
@@ -166255,6 +166339,7 @@ interface TripadvisorRestaurantDetail {
 interface TripadvisorHotelPrices {
   hotelId: string;
   offers: TripadvisorHotelPriceOffer[];
+  warnings?: string[]; // set when partners were still pricing, so offers may be missing
 }
 
 interface TripadvisorAttraction {
@@ -166381,7 +166466,7 @@ interface TripadvisorNearbyListing {
 
     /**
      * Reads the booking partners' live prices for one hotel for given check-in/check-out dates,
-     * each offer's partner name, nightly price, total and booking url.
+     * guests and rooms, each offer's partner name, nightly price, total and booking url.
      */
     getHotelPrices(args: GetHotelPricesArgs): Promise<TripadvisorHotelPrices>;
 
@@ -1206193,6 +1206278,7 @@ interface BowmarkProviders {
   gasbuddy: BowmarkProvider_gasbuddy.Unit;
   gazelle: BowmarkProvider_gazelle.Unit;
   geico: BowmarkProvider_geico.Unit;
+  gem_ats: BowmarkProvider_gem_ats.Unit;
   genius: BowmarkProvider_genius.Unit;
   geo_so_ch: BowmarkProvider_geo_so_ch.Unit;
   georgia_lottery: BowmarkProvider_georgia_lottery.Unit;

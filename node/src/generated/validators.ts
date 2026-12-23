@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 3d8228073730f73dbc1da1ec22bc82359a0f06b8155312af9b266bac1ee1e7e5
-// 7843 checked, 20 unchecked.
+// Manifest version: d5c492db203cac94542a2b9a41f829bb01a5cd79915a35875f3d0f3381341d05
+// 7846 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "3d8228073730f73dbc1da1ec22bc82359a0f06b8155312af9b266bac1ee1e7e5",
+  "version": "d5c492db203cac94542a2b9a41f829bb01a5cd79915a35875f3d0f3381341d05",
   "units": {
     "address_validation": {
       "defs": {
@@ -4615,8 +4615,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "5710795ef8285cdb",
-        "atCompany": "26254bafcc157162"
+        "search": "8c45c56b6879f3e6",
+        "atCompany": "fb77dac74fddd558"
       }
     },
     "kenya_fuel_prices": {
@@ -98894,6 +98894,23 @@ export const VALIDATORS: ValidatorTable = {
         "findAgent": "f201cc6a9bc262a1"
       }
     },
+    "providers.gem_ats": {
+      "defs": {},
+      "functions": {
+        "listJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listJobs": "c33dbd0ccf2a2c85"
+      }
+    },
     "providers.genius": {
       "defs": {},
       "functions": {
@@ -110639,10 +110656,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "35eebd7d86d686d7",
-        "findBranch": "060fe85e4e486bfe",
-        "getProduct": "e4b8c14e085ac0b0",
-        "checkStock": "53dcdc26f9ab2c84"
+        "search": "52144d5d650bf462",
+        "findBranch": "37e745fc4b61abcc",
+        "getProduct": "d38e291c95c1f63c",
+        "checkStock": "21efcc7a38b3c151"
       }
     },
     "providers.grammarly": {
@@ -178670,6 +178687,48 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listProfiles": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getSimilarTitles": [
           {
             "name": "args",
@@ -178740,20 +178799,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getLiveSchedule": "6499a37469499287",
-        "getPlans": "c873cc9a75e93336",
-        "browseByGenre": "5f2033ccef62a656",
-        "listCollections": "65308f4015f8a9bf",
-        "getCollection": "742b6121a866c1f4",
-        "getTrending": "999f21565c56d5ad",
-        "getWatchlist": "cde10db84afe76df",
-        "getSimilarTitles": "adfd3e09611907d1",
-        "getShow": "fb1327d6120646bf",
-        "getMovie": "593ddcd1c283753d",
-        "getEpisodes": "a3a8b5a8140899a1",
-        "searchTitles": "4c6ccf8e21ec46c6",
-        "signup": "53da87d0b926cc5a",
-        "confirmSignup": "a711ff562ed0de2b"
+        "getLiveSchedule": "7f1ee61d474232eb",
+        "getPlans": "3b18e9a31d239aa9",
+        "browseByGenre": "711f70e43f070d59",
+        "listCollections": "af077d60cc7b8009",
+        "getCollection": "3bcad4af7295a632",
+        "getTrending": "3a31fd9613ba11c5",
+        "getWatchlist": "a96cfe86253af36c",
+        "listProfiles": "6e5d4a355ce71a24",
+        "getAccount": "df52443e7c974b6e",
+        "getSimilarTitles": "d5bb219210a7530e",
+        "getShow": "bb246f0c73b418c9",
+        "getMovie": "60ddc1e9638f4e8c",
+        "getEpisodes": "94f106213b4266e9",
+        "searchTitles": "74c366cb54b16b0b",
+        "signup": "a929529d57d01f25",
+        "confirmSignup": "2f924bfbd37adbf9"
       }
     },
     "providers.partiful": {
@@ -241452,20 +241513,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "a0320393095b48b6",
-        "searchHotels": "28dbc14661582161",
-        "getHotel": "9b5ecc0d712ae323",
-        "getHotelPrices": "4cdcaba92822acbf",
-        "getRestaurant": "25727f60ea0965e9",
-        "searchRestaurants": "f9cd8ce4dcaeb4aa",
-        "getAttraction": "1b2d2471c1feddbd",
-        "searchAttractions": "918cc3f8cf74cfec",
-        "getReviews": "778581d2bd99a4e7",
-        "getDestination": "65c4dfa2b765bb82",
-        "getReview": "e2135246d02268cc",
-        "getQuestions": "790ce71f6aa98d98",
-        "getPhotos": "5d2ed50a98d296b9",
-        "getNearby": "97cc8feb762eb736"
+        "search": "fc113d810b9d15d5",
+        "searchHotels": "d6729494684c4fbe",
+        "getHotel": "20b56dd2c9801181",
+        "getHotelPrices": "f033795eca264366",
+        "getRestaurant": "0d2a33974d96487a",
+        "searchRestaurants": "2ec4c2dd96978bab",
+        "getAttraction": "8670e848d9895c7f",
+        "searchAttractions": "190ddd6d25f5f64c",
+        "getReviews": "b175838219b914f0",
+        "getDestination": "8965806beea0ed5f",
+        "getReview": "442a7b90bc9f39aa",
+        "getQuestions": "8f2d4eefe16acc84",
+        "getPhotos": "c57b864d61fb11be",
+        "getNearby": "c342b4e5ad080ea1"
       }
     },
     "providers.trojanstorage": {
