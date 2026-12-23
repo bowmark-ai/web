@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 733bc46c7651faa4ef8969349a77dfe85d2f3e59a5d0be89587b0f59dda72cee
-# 104 capabilities, 1249 providers, 7819 typed functions, 20 refused.
+# Manifest version: bfd528f6c6601c31fb4e9086ae0339c595d4c6df5164b14d8c8a5f00eabba489
+# 104 capabilities, 1250 providers, 7824 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -95347,6 +95347,10 @@ class Prv_sf_courts_ca_gov_SfCourtPage_Out_links_item_Out(TypedDict):
     text: str
     url: str
 
+class Prv_sfgate_sfgateAccount_Out(TypedDict):
+    email: str
+    name: NotRequired[str]
+
 class Prv_sfgate_GetArticleArgs_In(TypedDict):
     url: str
 
@@ -95379,6 +95383,20 @@ class Prv_sfgate_sfgateAuthorProfile_Out(TypedDict):
     image: NotRequired[str]
     email: NotRequired[str]
     twitter: NotRequired[str]
+
+class Prv_sfgate_GetHoroscopeArgs_In(TypedDict):
+    sign: NotRequired[str]
+    date: NotRequired[str]
+
+class Prv_sfgate_sfgateHoroscope_Out(TypedDict):
+    date: str
+    url: str
+    signs: list[Prv_sfgate_sfgateHoroscope_Out_signs_item_Out]
+
+class Prv_sfgate_sfgateHoroscope_Out_signs_item_Out(TypedDict):
+    sign: str
+    dates: str
+    text: str
 
 class Prv_sfgate_GetLatestNewsArgs_In(TypedDict):
     feed: NotRequired[Literal["local"] | Literal["ap"]]
@@ -117277,6 +117295,64 @@ class Prv_webshare_WebsharePlanTier_Out(TypedDict):
     listPrice: float | None
     discount: str | None
     mostPopular: bool
+
+class Prv_webtoons_search_args_In(TypedDict):
+    query: str
+    type: NotRequired[Literal["originals"] | Literal["canvas"]]
+    page: NotRequired[float]
+
+class Prv_webtoons_WebtoonsSearchPage_Out(TypedDict):
+    results: list[Prv_webtoons_WebtoonsSeriesRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_webtoons_WebtoonsSeriesRow_Out(TypedDict):
+    title: str
+    titleNo: str
+    url: str
+    type: Literal["originals"] | Literal["canvas"]
+    author: str | None
+    views: str | None
+    thumbnail: str | None
+
+class Prv_webtoons_getSeries_args_In(TypedDict):
+    url: str
+
+class Prv_webtoons_WebtoonsSeries_Out(TypedDict):
+    title: str
+    titleNo: str
+    url: str
+    type: Literal["originals"] | Literal["canvas"]
+    genres: list[str]
+    author: str | None
+    summary: str | None
+    views: str | None
+    subscribers: str | None
+    updateSchedule: str | None
+    ageRating: str | None
+    thumbnail: str | None
+
+class Prv_webtoons_listEpisodes_args_In(TypedDict):
+    url: str
+    page: NotRequired[float]
+
+class Prv_webtoons_WebtoonsEpisodePage_Out(TypedDict):
+    results: list[Prv_webtoons_WebtoonsEpisode_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_webtoons_WebtoonsEpisode_Out(TypedDict):
+    episodeNo: float
+    title: str
+    date: str | None
+    likes: float | None
+    url: str
 
 class Prv_wellfound_WellfoundSearchJobsArgs_In(TypedDict):
     role: NotRequired[str]
@@ -171133,6 +171209,9 @@ class Prv_sfgate(Protocol):
     fronts, latest news.
     """
 
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_sfgate_sfgateAccount_Out:
+        """Reads the signed-in caller's SFGATE (Hearst) account: email and name."""
+
     async def getArticle(self, args: Prv_sfgate_GetArticleArgs_In, /) -> Prv_sfgate_sfgateArticle_Out:
         """Reads one SFGATE story by URL — headline, byline(s), publish and update times, section,
         lead image and the full article text — from the page's NewsArticle ld+json.
@@ -171142,6 +171221,11 @@ class Prv_sfgate(Protocol):
         """Reads a SFGATE writer's profile page by slug or URL: name, job title, bio, photo,
         newsroom email and Twitter. Their story list is client-rendered and not returned; use
         getArticle bylines to find slugs.
+        """
+
+    async def getHoroscope(self, args: Prv_sfgate_GetHoroscopeArgs_In | None = None, /) -> Prv_sfgate_sfgateHoroscope_Out:
+        """Reads SFGATE's daily horoscope column (Christopher Renstrom): all twelve signs, or one
+        with { sign }, for the newest day or a recent { date }.
         """
 
     async def getLatestNews(self, args: Prv_sfgate_GetLatestNewsArgs_In | None = None, /) -> list[Prv_sfgate_sfgateNewsItem_Out]:
@@ -180939,6 +181023,22 @@ class Prv_webshare(Protocol):
         all three lines; pass "residential", "staticResidential" or "datacenter" to read one.
         """
 
+class Prv_webtoons(Protocol):
+    """Search WEBTOON's webcomics, read a series' details and list its episodes."""
+
+    async def search(self, args: Prv_webtoons_search_args_In, /) -> Prv_webtoons_WebtoonsSearchPage_Out:
+        """Searches WEBTOON (webtoons.com) for comic series by title or keyword, in Originals or
+        Canvas.
+        """
+
+    async def getSeries(self, args: Prv_webtoons_getSeries_args_In, /) -> Prv_webtoons_WebtoonsSeries_Out:
+        """Reads one WEBTOON series: genre, author, summary, views, subscribers, update day and age
+        rating.
+        """
+
+    async def listEpisodes(self, args: Prv_webtoons_listEpisodes_args_In, /) -> Prv_webtoons_WebtoonsEpisodePage_Out:
+        """Lists a WEBTOON series' episodes, newest first, with date, likes and reader URL."""
+
 class Prv_wellfound(Protocol):
     """Wellfound (formerly AngelList Talent) — startup job search with salary and equity bands,
     startup profiles and their open roles.
@@ -186108,6 +186208,7 @@ class BowmarkProviders(Protocol):
     weather_channel: Prv_weather_channel
     webpt: Prv_webpt
     webshare: Prv_webshare
+    webtoons: Prv_webtoons
     wellfound: Prv_wellfound
     wellnessliving: Prv_wellnessliving
     wellsfargo: Prv_wellsfargo

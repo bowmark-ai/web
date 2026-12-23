@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 733bc46c7651faa4ef8969349a77dfe85d2f3e59a5d0be89587b0f59dda72cee
-// 104 capabilities, 1249 providers, 7847 typed functions, 20 refused.
+// Manifest version: bfd528f6c6601c31fb4e9086ae0339c595d4c6df5164b14d8c8a5f00eabba489
+// 104 capabilities, 1250 providers, 7852 typed functions, 20 refused.
 // 159,764 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,865 sites under bowmark.sites, 471,687 functions, sharing 6,829 interface(s).
 //
@@ -143951,6 +143951,22 @@ interface sfgateAuthorProfile {
   twitter?: string;
 }
 
+interface sfgateAccount {
+  email: string;
+  name?: string;
+}
+
+interface sfgateHoroscope {
+  date: string;
+  url: string;
+  signs: { sign: string; dates: string; text: string }[];
+}
+
+interface GetHoroscopeArgs {
+  sign?: string; // one zodiac sign; omit for all twelve
+  date?: string; // a recent day; default is the newest column
+}
+
 interface GetArticleArgs {
   url: string;
 }
@@ -143976,6 +143992,9 @@ interface ListSectionArticlesArgs {
    * latest news.
    */
   interface Unit {
+    /** Reads the signed-in caller's SFGATE (Hearst) account: email and name. */
+    getAccount(opts?: ConnectionOption): Promise<sfgateAccount>;
+
     /**
      * Reads one SFGATE story by URL — headline, byline(s), publish and update times, section, lead
      * image and the full article text — from the page's NewsArticle ld+json.
@@ -143988,6 +144007,12 @@ interface ListSectionArticlesArgs {
      * bylines to find slugs.
      */
     getAuthor(args: GetAuthorArgs): Promise<sfgateAuthorProfile>;
+
+    /**
+     * Reads SFGATE's daily horoscope column (Christopher Renstrom): all twelve signs, or one with
+     * { sign }, for the newest day or a recent { date }.
+     */
+    getHoroscope(args?: GetHoroscopeArgs): Promise<sfgateHoroscope>;
 
     /**
      * Lists SFGATE's newest stories (local reporting, or the AP wire) from its Google News
@@ -175458,6 +175483,78 @@ interface WebsharePlanTier {
      * three lines; pass "residential", "staticResidential" or "datacenter" to read one.
      */
     getPlans(productType?: WebshareProductType): Promise<WebsharePlanTier[]>;
+  }
+}
+
+declare namespace BowmarkProvider_webtoons {
+  // ── WEBTOON (webtoons.com) — the unit's own declarations, verbatim ──
+interface WebtoonsSeriesRow {
+  title: string;
+  titleNo: string;
+  url: string; // pass to getSeries() and listEpisodes()
+  type: "originals" | "canvas";
+  author: string | null;
+  views: string | null; // as printed, e.g. 1B
+  thumbnail: string | null;
+}
+
+interface WebtoonsSeries {
+  title: string;
+  titleNo: string;
+  url: string;
+  type: "originals" | "canvas";
+  genres: string[];
+  author: string | null;
+  summary: string | null;
+  views: string | null;
+  subscribers: string | null;
+  updateSchedule: string | null;
+  ageRating: string | null;
+  thumbnail: string | null;
+}
+
+interface WebtoonsEpisode {
+  episodeNo: number;
+  title: string;
+  date: string | null;
+  likes: number | null;
+  url: string;
+}
+
+interface WebtoonsSearchPage {
+  results: WebtoonsSeriesRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface WebtoonsEpisodePage {
+  results: WebtoonsEpisode[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /** Search WEBTOON's webcomics, read a series' details and list its episodes. */
+  interface Unit {
+    /**
+     * Searches WEBTOON (webtoons.com) for comic series by title or keyword, in Originals or
+     * Canvas.
+     */
+    search(args: {query: string, type?: "originals" | "canvas" /* default originals */, page?: number}): Promise<WebtoonsSearchPage>;
+
+    /**
+     * Reads one WEBTOON series: genre, author, summary, views, subscribers, update day and age
+     * rating.
+     */
+    getSeries(args: {url: string}): Promise<WebtoonsSeries>;
+
+    /** Lists a WEBTOON series' episodes, newest first, with date, likes and reader URL. */
+    listEpisodes(args: {url: string, page?: number}): Promise<WebtoonsEpisodePage>;
   }
 }
 
@@ -1201982,6 +1202079,7 @@ interface BowmarkProviders {
   weather_channel: BowmarkProvider_weather_channel.Unit;
   webpt: BowmarkProvider_webpt.Unit;
   webshare: BowmarkProvider_webshare.Unit;
+  webtoons: BowmarkProvider_webtoons.Unit;
   wellfound: BowmarkProvider_wellfound.Unit;
   wellnessliving: BowmarkProvider_wellnessliving.Unit;
   wellsfargo: BowmarkProvider_wellsfargo.Unit;

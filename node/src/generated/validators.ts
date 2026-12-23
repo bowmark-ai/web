@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 733bc46c7651faa4ef8969349a77dfe85d2f3e59a5d0be89587b0f59dda72cee
-// 7819 checked, 20 unchecked.
+// Manifest version: bfd528f6c6601c31fb4e9086ae0339c595d4c6df5164b14d8c8a5f00eabba489
+// 7824 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "733bc46c7651faa4ef8969349a77dfe85d2f3e59a5d0be89587b0f59dda72cee",
+  "version": "bfd528f6c6601c31fb4e9086ae0339c595d4c6df5164b14d8c8a5f00eabba489",
   "units": {
     "address_validation": {
       "defs": {
@@ -209085,6 +209085,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetHoroscopeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "sign",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GetLatestNewsArgs": {
           "k": "object",
           "props": [
@@ -209133,6 +209152,27 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getArticle": [
           {
             "name": "args",
@@ -209151,6 +209191,16 @@ export const VALIDATORS: ValidatorTable = {
               "name": "GetAuthorArgs"
             },
             "optional": false
+          }
+        ],
+        "getHoroscope": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetHoroscopeArgs"
+            },
+            "optional": true
           }
         ],
         "getLatestNews": [
@@ -209188,14 +209238,16 @@ export const VALIDATORS: ValidatorTable = {
         "listPuzzles": []
       },
       "digests": {
-        "getArticle": "9c0fd3c658c42c5f",
-        "getAuthor": "82c84aa7996b55ce",
-        "getLatestNews": "4f65ff74e711508b",
-        "searchArticles": "14ba5991be66b5d8",
-        "listSections": "2c24244dba070fc4",
-        "listSectionArticles": "525f7dd5bd60c09d",
-        "listNewsletters": "5f47804405ebdc27",
-        "listPuzzles": "5de03a4b87b04603"
+        "getAccount": "06cf1b91d70069fe",
+        "getArticle": "b798c3d4652e1429",
+        "getAuthor": "03b04f4f940b76ee",
+        "getHoroscope": "955632d05b41562c",
+        "getLatestNews": "9fa096b1200fd9e1",
+        "searchArticles": "fdb6ad9b91b3c48b",
+        "listSections": "a355f29a488bc2e9",
+        "listSectionArticles": "f7452c23ed675e0d",
+        "listNewsletters": "1c126ae0cba3decd",
+        "listPuzzles": "ea0ecff42e335f4b"
       }
     },
     "providers.shein": {
@@ -254586,6 +254638,101 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "getPlans": "81460fddefa6ad75"
+      }
+    },
+    "providers.webtoons": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "type",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "originals"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "canvas"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getSeries": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listEpisodes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "3a1ec28bfb34751c",
+        "getSeries": "4ba218686e58896c",
+        "listEpisodes": "e9c67ff5e6b8985d"
       }
     },
     "providers.wellfound": {
