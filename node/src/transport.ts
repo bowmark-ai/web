@@ -111,6 +111,18 @@ export interface RunEnvelope<T = unknown> {
   result?: T;
   logs?: string[];
   error?: string | null;
+  /** The failure in structure, on a failed run (and on a `partial` one its script's own error
+   * cut short): whose side has to act (absent when nothing proves one), whether sending the same
+   * script again can help, and the next step. Branch on this, not on `error`'s wording. `kind`
+   * is an open set (`script-threw`, `call-threw`, `refused-before-running`, `sign-in`, ...). */
+  errorVerdict?: {
+    kind: string;
+    side?: "bowmark" | "site" | "caller" | "account";
+    retry?: "now" | "later" | "no";
+    /** The failing call, on `call-threw`. */
+    path?: string;
+    next: string;
+  };
   ms?: number;
   needs?: AuthNeed[];
   incomplete?: { summary: string; [key: string]: unknown };

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 173,117 sites, generated 2026-12-23.
+# Every website Bowmark covers and the functions it has: 173,116 sites, generated 2026-12-23.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2678,7 +2678,6 @@
 = 728f01cb createCart#50771620 getChatData#36bfe66c getNetsuiteTracking#bbe1137d getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c getTrackingData#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#a03a732a listProductBrands#8fdd49a8 read#e45f4a6c resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
 = 729b969e verifyRegistration
 = 72a0ce77 addToCart#0bd5974b createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#c3d71644 removeFromCart#5b3cab09 resolveUrl#2ae161e6 search#3b0aaf88 searchProducts#5ac04471
-= 72a48714 changes_since#10b03da7 compare_jurisdictions#7a7c0f18 country_ai_indicators#ad2a1d29 get_development#0a92e4ce get_jurisdiction#23e3beba get_record#50379e91 get_rule#1f60c595 line_of_thought#d04891ec list_jurisdictions#99a82ecf list_lines_of_thought#99a82ecf list_obligations#f884e585 recent_changes#e357ee7c search_china_ai_registry#8d0a03f1 search_developments#8d0683f7 search_fda_ai_devices#3cc45983 search_rules#17aeba92 upcoming_deadlines#dfbd146b
 = 72abdff8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmfeaturedWidget#b5d51a9a listCategories#36bfe66c listCategoryProducts#f692c99c listDefaultSorting#b66e790d read#5c04a957 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 72ae19e0 addFavorite createPosting deletePosting editPosting getAccountHome getListing getListingImages getListingMap listAreas listCategories listFavorites listSavedSearches renewPosting replyToListing repostPosting saveSearch searchForSale searchHousing searchJobs searchListings searchNearby updateAccountSettings
 = 72ba1d5a getFacilityUnits getMoveInCost listFacilities
@@ -174735,7 +174734,6 @@ whentheadultschange.com	d4328d3f
 where-its-att-merchandise.myshopify.com	a9af6443
 wheres-franklin.myshopify.com	a9af6443
 whereseric.com	05a9bb9e
-wheresthe.ai	72a48714
 wheretexasbecametexas.org	05a9bb9e
 whey-king-supplements.myshopify.com	a9af6443
 whey-protein.ch	bbc58b40

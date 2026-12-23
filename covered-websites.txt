@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 173,117 sites, generated 2026-12-23.
+# Every website Bowmark covers: 173,116 sites, generated 2026-12-23.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -120323,7 +120323,7 @@ mydearnikes.myshopify.com	MYDEARNIKES	10
 mydelta8store.com	Mydelta8store	4
 mydesignation.com	MyDesignation	24
 mydesignrepublic.myshopify.com	DesignRepublic	10
-mydesigns.io	mydesigns.io	49
+mydesigns.io	mydesigns.io	51
 mydiamond.ph	MyDiamond.PH	10
 mydietitian.myshopify.com	myDietitian	10
 mydigimenu.com	mydigimenu.com	10
@@ -120674,7 +120674,7 @@ myquiltingloft.myshopify.com	My Quilting Loft	10
 myrabag.com	Myrabag	22
 myrace.ai	myrace.ai	10
 myradiooutlet.com	My Radio Outlet	22
-myragems.com	Myra Gems	22
+myragems.com	Myra Gems	9
 myraisedfloor.it	My Raised Floor	6
 myran.gr	Myran - Scandinavian Design	6
 myrandomthoughts.myshopify.com	My Random Thoughts	10
@@ -168780,7 +168780,6 @@ whentheadultschange.com	whentheadultschange.com	10
 where-its-att-merchandise.myshopify.com	Where It's ATT Merchandise	10
 wheres-franklin.myshopify.com	Where's Franklin?	10
 whereseric.com	Whereseric	4
-wheresthe.ai	wheresthe.ai	17
 wheretexasbecametexas.org	Wheretexasbecametexas	4
 whey-king-supplements.myshopify.com	Whey King Supplements	10
 whey-protein.ch	Lee-Sport®	22
