@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c9bb305611d6de62bc9f251ed8d49baa19be1ee9b38186fcbb69efe706a5fc40
-// 7930 checked, 20 unchecked.
+// Manifest version: 31b49e7e4002ac53169761755676ff8e938bea46ae425915a8f0f8d59eead5ed
+// 7932 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c9bb305611d6de62bc9f251ed8d49baa19be1ee9b38186fcbb69efe706a5fc40",
+  "version": "31b49e7e4002ac53169761755676ff8e938bea46ae425915a8f0f8d59eead5ed",
   "units": {
     "address_validation": {
       "defs": {
@@ -2769,7 +2769,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "compareDeliveryFees": "1f7dd73a66c54598"
+        "compareDeliveryFees": "b513a012801b3853"
       }
     },
     "developer_api_key_signup": {
@@ -16655,14 +16655,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "5d91b5a5b38d3be5",
-        "getProduct": "c756cd774e863b21",
-        "getStore": "530a62fe3371ae96",
-        "listCart": "dc1e32a35e0b30a9",
-        "addToCart": "5d7716cd93275886",
-        "listOrders": "d5a5e8fb0fc143a7",
-        "listCategories": "24a5988d7bd0a287",
-        "listWishlist": "bb77c84f8453d22c"
+        "search": "2a54f90aed1844af",
+        "getProduct": "6c780ef5dd275b6e",
+        "getStore": "e3fd469e65e33877",
+        "listCart": "1c54e16171c6cdac",
+        "addToCart": "4eaa3710407d739a",
+        "listOrders": "1bd2f245267cb13a",
+        "listCategories": "3330f28871c39403",
+        "listWishlist": "3d031d62aacb12a9"
       }
     },
     "providers.allied": {
@@ -74669,18 +74669,18 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findAddress": "d6e2e82dfc3674ce",
-        "search": "ec24a409f381b6af",
-        "getStore": "579d7dd306416f62",
-        "getStoreReviews": "be5c2047ef79c8f8",
-        "getMenu": "4e8d0f30cd3f9788",
-        "getMenuItem": "301235881e43340a",
-        "browseStores": "47fc4641f2da988f",
-        "listCuisines": "9401e6f6c65bdccc",
-        "searchDishes": "35df276e1f12ad6d",
-        "listOrders": "04fbb0fdbfaa8963",
-        "getRetailStore": "90965c8e42be47a7",
-        "searchStoreProducts": "57bb4f69401fd1c6"
+        "findAddress": "bf2e188eff84ec0f",
+        "search": "993e28f3c948d09a",
+        "getStore": "3df1253a7f0e63a4",
+        "getStoreReviews": "24edfa1525d36186",
+        "getMenu": "6dcd6ada458cbb9b",
+        "getMenuItem": "74276ac81855295b",
+        "browseStores": "c3cc00f7bf5d8ff9",
+        "listCuisines": "dc1454da82c2ffad",
+        "searchDishes": "1f8adb367dca32f1",
+        "listOrders": "2b4cbf343500ca8d",
+        "getRetailStore": "4f43dce6607df734",
+        "searchStoreProducts": "6d121b61b7c0ad37"
       }
     },
     "providers.dpd_co_uk": {
@@ -216247,6 +216247,33 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "listJobs": "c5bad50779da92e8"
+      }
+    },
+    "providers.smartsign": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getTemplate": [
+          {
+            "name": "sku",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "c8c2e1c8ae2fab61",
+        "getTemplate": "ed72361b19220366"
       }
     },
     "providers.smartwool": {

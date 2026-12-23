@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c9bb305611d6de62bc9f251ed8d49baa19be1ee9b38186fcbb69efe706a5fc40
-# 104 capabilities, 1270 providers, 7930 typed functions, 20 refused.
+# Manifest version: 31b49e7e4002ac53169761755676ff8e938bea46ae425915a8f0f8d59eead5ed
+# 104 capabilities, 1271 providers, 7932 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -1474,6 +1474,8 @@ class Cap_delivery_DeliveryFeeQuote_Out(TypedDict):
     app: str
     name: str
     deliveryFee: float | None
+    promoDeliveryFee: float | None
+    deliveryFeeLabel: str | None
     url: str
     rating: float | None
 
@@ -35975,6 +35977,8 @@ class Prv_doordash_DoordashSearchResult_Out(TypedDict):
     name: str
     url: str
     deliveryFee: float | None
+    promoDeliveryFee: float | None
+    deliveryFeeLabel: str | None
     rating: float | None
     etaMinutes: float | None
     storeId: NotRequired[str]
@@ -98887,6 +98891,28 @@ class Prv_smartrecruiters_SmartRecruitersPosting_Out(TypedDict):
     releasedDate: str | None
     url: str
 
+class Prv_smartsign_SmartsignSearchResult_Out(TypedDict):
+    sku: str
+    name: str
+    url: str
+    imageUrl: str
+
+class Prv_smartsign_SmartsignTemplate_Out(TypedDict):
+    sku: str
+    title: str
+    url: str
+    materials: list[Prv_smartsign_SmartsignMaterialPricing_Out]
+
+class Prv_smartsign_SmartsignMaterialPricing_Out(TypedDict):
+    name: str
+    sizeCode: str
+    unitPrice: float
+    pricingTiers: list[Prv_smartsign_SmartsignMaterialPricing_Out_pricingTiers_item_Out]
+
+class Prv_smartsign_SmartsignMaterialPricing_Out_pricingTiers_item_Out(TypedDict):
+    qty: float
+    price: float
+
 class Prv_smartwool_SmartwoolSockFinderResult_Out(TypedDict):
     headline: str
     description: str
@@ -127611,11 +127637,12 @@ class Cap_delivery(Protocol):
         """Runs a free-text search — `bowmark.delivery.compareDeliveryFees("pad thai austin tx")`
         or `{ query: "pad thai", address: "Austin, TX" }` — across the delivery apps this
         library covers (DoorDash today) and returns every matching store tagged with which app
-        quoted it, that app's own advertised delivery fee, rating and listing URL. A pool run
-        needs a place in the query or `address`; an unscoped query is refused rather than
-        answered for Bowmark's exit. This is the fee shown on the app's OWN results card before
-        a cart is built, not a full checkout total (delivery + service fee + tax + tip after a
-        real cart and address) — see the capability blurb for what that needs.
+        quoted it, the standing delivery fee when the app shows one, any first-order offer kept
+        apart in `promoDeliveryFee`, rating and listing URL. A pool run needs a place in the
+        query or `address`; an unscoped query is refused rather than answered for Bowmark's
+        exit. This is the fee shown on the app's OWN results card before a cart is built, not a
+        full checkout total (delivery + service fee + tax + tip after a real cart and address) —
+        see the capability blurb for what that needs.
         """
 
 class Cap_developer_api_key_signup(Protocol):
@@ -144914,18 +144941,19 @@ class Prv_doordash(Protocol):
 
     async def search(self, args: Prv_doordash_DoordashSearchArgs_In, /) -> list[Prv_doordash_DoordashSearchResult_Out]:
         """Runs DoorDash's own store search for a cuisine, dish or store and returns real,
-        currently-listed stores with DoorDash's own advertised delivery fee, rating and ETA.
-        Pass `address` ("San Francisco, CA", a ZIP or a street address) for stores delivering
-        THERE: a query ending in a city/state ("pad thai austin tx") or ZIP ("tacos 78704") is
-        read the same way. An unscoped pool search is refused rather than answered for Bowmark's
-        own exit; the caller's Buddy browser may answer from its own location. The array also
-        carries `coverage` (how many stores came back and why it stopped; DoorDash states no
-        total): an address-scoped search pages DoorDash's own feed, so pass
-        `rows.coverage?.nextCursor` back as `after`, with the same query and address, for the
-        next stores, none repeated; null at the feed's end. A search with no delivery place
-        reads one results page, so a short list there is DoorDash's first screen and has no
-        cursor. `coverage` does not survive `JSON.stringify(rows)`, so read it before returning
-        the rows. Read-only.
+        currently-listed stores with rating, ETA and what the card says about delivery cost.
+        DoorDash shows a signed-out search no standing fee: a "$0 delivery fee" is its
+        first-order offer (`promoDeliveryFee`) and `deliveryFee` stays null. Pass `address`
+        ("San Francisco, CA", a ZIP or a street address) for stores delivering THERE: a query
+        ending in a city/state ("pad thai austin tx") or ZIP ("tacos 78704") is read the same
+        way. An unscoped pool search is refused rather than answered for Bowmark's own exit; the
+        caller's Buddy browser may answer from its own location. The array also carries
+        `coverage` (how many stores came back and why it stopped; DoorDash states no total): an
+        address-scoped search pages DoorDash's own feed, so pass `rows.coverage?.nextCursor`
+        back as `after`, with the same query and address, for the next stores, none repeated;
+        null at the feed's end. A search with no delivery place reads one results page, so a
+        short list there is DoorDash's first screen and has no cursor. `coverage` does not
+        survive `JSON.stringify(rows)`, so read it before returning the rows. Read-only.
         """
 
     async def getStore(self, args: Prv_doordash_getStore_args_In, /) -> Prv_doordash_DoordashStore_Out:
@@ -174968,6 +174996,25 @@ class Prv_smartrecruiters(Protocol):
         company is a customer.
         """
 
+class Prv_smartsign(Protocol):
+    """Finds SmartSign's custom-sign templates and reads each one's price per material with its
+    whole volume-discount ladder, from smartsign.com's own pages.
+    """
+
+    async def search(self, query: str, /) -> list[Prv_smartsign_SmartsignSearchResult_Out]:
+        """Searches SmartSign's own site-search suggestions for a free-text query (e.g. "parking
+        sign") and returns the matching templates: sku, name, product URL, thumbnail, one row
+        per URL. The `sku` is what getTemplate takes. May return [] for a query that matches
+        nothing.
+        """
+
+    async def getTemplate(self, sku: str, /) -> Prv_smartsign_SmartsignTemplate_Out:
+        """Reads one custom-sign template and returns its title plus every material offered:
+        display name, the site's own size+material code, single-unit price, and the whole
+        volume-discount ladder (quantity to price). Throws on a retired or mistyped SKU, because
+        every real template offers at least one material.
+        """
+
 class Prv_smartwool(Protocol):
     """Smartwool's own Sock Finder — runs its six-question quiz (activity, type, sock height,
     cushion, style, size) through the quiz's own routing rules and returns the recommended
@@ -189245,6 +189292,7 @@ class BowmarkProviders(Protocol):
     slice: Prv_slice
     slickdeals: Prv_slickdeals
     smartrecruiters: Prv_smartrecruiters
+    smartsign: Prv_smartsign
     smartwool: Prv_smartwool
     smithery: Prv_smithery
     smry_ai: Prv_smry_ai

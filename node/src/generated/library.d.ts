@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c9bb305611d6de62bc9f251ed8d49baa19be1ee9b38186fcbb69efe706a5fc40
-// 104 capabilities, 1270 providers, 7958 typed functions, 20 refused.
+// Manifest version: 31b49e7e4002ac53169761755676ff8e938bea46ae425915a8f0f8d59eead5ed
+// 104 capabilities, 1271 providers, 7960 typed functions, 20 refused.
 // 159,764 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,905 sites under bowmark.sites, 471,661 functions, sharing 6,854 interface(s).
 //
@@ -1963,7 +1963,9 @@ declare namespace BowmarkCapability_delivery {
 interface DeliveryFeeQuote {
   app: string; // which app quoted this, e.g. "doordash"
   name: string;
-  deliveryFee: number | null; // the app's own advertised delivery fee, before a cart is built
+  deliveryFee: number | null; // the store's standing fee, dollars; null when the app shows none
+  promoDeliveryFee: number | null; // fee under an offer: 0 = a new customer's first order, not the usual fee
+  deliveryFeeLabel: string | null; // the app's own words: "$0 delivery fee", "Lower fees"
   url: string;
   rating: number | null;
 }
@@ -1990,12 +1992,13 @@ interface CallOptions {
     /**
      * Runs a free-text search — `bowmark.delivery.compareDeliveryFees("pad thai austin tx")` or `{
      * query: "pad thai", address: "Austin, TX" }` — across the delivery apps this library covers
-     * (DoorDash today) and returns every matching store tagged with which app quoted it, that
-     * app's own advertised delivery fee, rating and listing URL. A pool run needs a place in the
-     * query or `address`; an unscoped query is refused rather than answered for Bowmark's exit.
-     * This is the fee shown on the app's OWN results card before a cart is built, not a full
-     * checkout total (delivery + service fee + tax + tip after a real cart and address) — see the
-     * capability blurb for what that needs.
+     * (DoorDash today) and returns every matching store tagged with which app quoted it, the
+     * standing delivery fee when the app shows one, any first-order offer kept apart in
+     * `promoDeliveryFee`, rating and listing URL. A pool run needs a place in the query or
+     * `address`; an unscoped query is refused rather than answered for Bowmark's exit. This is the
+     * fee shown on the app's OWN results card before a cart is built, not a full checkout total
+     * (delivery + service fee + tax + tip after a real cart and address) — see the capability
+     * blurb for what that needs.
      */
     compareDeliveryFees(query: string | {query: string, address?: string, limit?: number}, options?: CallOptions): Promise<CompareDeliveryFeesResult>;
   }
@@ -12798,7 +12801,7 @@ interface aliexpressProduct {
 }
 
 interface GetProductArgs {
-  id: string; // The numeric product id from a search row's `id`, or an /item/<id>.html url.
+  id: string; // The numeric product id from a search row's `id`, an /item/<id>.html url, or a share or affiliate link (a.aliexpress.com, s.click.aliexpress.com).
 }
 
 interface aliexpressProductDetail {
@@ -55048,7 +55051,9 @@ interface DoordashSearchArgs {
 interface DoordashSearchResult {
   name: string;
   url: string;
-  deliveryFee: number | null; // DoorDash's own advertised delivery fee, in dollars
+  deliveryFee: number | null; // the store's standing fee, dollars; null when DoorDash shows none
+  promoDeliveryFee: number | null; // fee under an offer: 0 = a new customer's first order, not the usual fee
+  deliveryFeeLabel: string | null; // DoorDash's own words: "$0 delivery fee", "Lower fees"
   rating: number | null;
   etaMinutes: number | null;
   storeId?: string; // only with address or lat/lng:
@@ -55182,17 +55187,19 @@ interface DoordashRetailSearch {
 
     /**
      * Runs DoorDash's own store search for a cuisine, dish or store and returns real,
-     * currently-listed stores with DoorDash's own advertised delivery fee, rating and ETA. Pass
-     * `address` ("San Francisco, CA", a ZIP or a street address) for stores delivering THERE: a
-     * query ending in a city/state ("pad thai austin tx") or ZIP ("tacos 78704") is read the same
-     * way. An unscoped pool search is refused rather than answered for Bowmark's own exit; the
-     * caller's Buddy browser may answer from its own location. The array also carries `coverage`
-     * (how many stores came back and why it stopped; DoorDash states no total): an address-scoped
-     * search pages DoorDash's own feed, so pass `rows.coverage?.nextCursor` back as `after`, with
-     * the same query and address, for the next stores, none repeated; null at the feed's end. A
-     * search with no delivery place reads one results page, so a short list there is DoorDash's
-     * first screen and has no cursor. `coverage` does not survive `JSON.stringify(rows)`, so read
-     * it before returning the rows. Read-only.
+     * currently-listed stores with rating, ETA and what the card says about delivery cost.
+     * DoorDash shows a signed-out search no standing fee: a "$0 delivery fee" is its first-order
+     * offer (`promoDeliveryFee`) and `deliveryFee` stays null. Pass `address` ("San Francisco,
+     * CA", a ZIP or a street address) for stores delivering THERE: a query ending in a city/state
+     * ("pad thai austin tx") or ZIP ("tacos 78704") is read the same way. An unscoped pool search
+     * is refused rather than answered for Bowmark's own exit; the caller's Buddy browser may
+     * answer from its own location. The array also carries `coverage` (how many stores came back
+     * and why it stopped; DoorDash states no total): an address-scoped search pages DoorDash's own
+     * feed, so pass `rows.coverage?.nextCursor` back as `after`, with the same query and address,
+     * for the next stores, none repeated; null at the feed's end. A search with no delivery place
+     * reads one results page, so a short list there is DoorDash's first screen and has no cursor.
+     * `coverage` does not survive `JSON.stringify(rows)`, so read it before returning the rows.
+     * Read-only.
      */
     search(args: DoordashSearchArgs): Promise<DoordashSearchResult[]>;
 
@@ -148678,6 +148685,53 @@ interface SmartRecruitersListOptions {
      * (`totalFound: 0`), so an empty board does not prove the company is a customer.
      */
     listJobs(company: string, options?: SmartRecruitersListOptions): Promise<SmartRecruitersBoard>;
+  }
+}
+
+declare namespace BowmarkProvider_smartsign {
+  // ── SmartSign — the unit's own declarations, verbatim ──
+// SmartSign's OWN shapes — not a capability contract.
+
+interface SmartsignSearchResult {
+  sku: string;
+  name: string;
+  url: string;
+  imageUrl: string;
+}
+
+interface SmartsignMaterialPricing {
+  name: string;
+  sizeCode: string;
+  unitPrice: number;
+  pricingTiers: { qty: number; price: number }[];
+}
+
+interface SmartsignTemplate {
+  sku: string;
+  title: string;
+  url: string;
+  materials: SmartsignMaterialPricing[];
+}
+
+  /**
+   * Finds SmartSign's custom-sign templates and reads each one's price per material with its
+   * whole volume-discount ladder, from smartsign.com's own pages.
+   */
+  interface Unit {
+    /**
+     * Searches SmartSign's own site-search suggestions for a free-text query (e.g. "parking sign")
+     * and returns the matching templates: sku, name, product URL, thumbnail, one row per URL. The
+     * `sku` is what getTemplate takes. May return [] for a query that matches nothing.
+     */
+    search(query: string): Promise<SmartsignSearchResult[]>;
+
+    /**
+     * Reads one custom-sign template and returns its title plus every material offered: display
+     * name, the site's own size+material code, single-unit price, and the whole volume-discount
+     * ladder (quantity to price). Throws on a retired or mistyped SKU, because every real template
+     * offers at least one material.
+     */
+    getTemplate(sku: string): Promise<SmartsignTemplate>;
   }
 }
 
@@ -1206768,6 +1206822,7 @@ interface BowmarkProviders {
   slice: BowmarkProvider_slice.Unit;
   slickdeals: BowmarkProvider_slickdeals.Unit;
   smartrecruiters: BowmarkProvider_smartrecruiters.Unit;
+  smartsign: BowmarkProvider_smartsign.Unit;
   smartwool: BowmarkProvider_smartwool.Unit;
   smithery: BowmarkProvider_smithery.Unit;
   smry_ai: BowmarkProvider_smry_ai.Unit;
