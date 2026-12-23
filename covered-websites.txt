@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 173,101 sites, generated 2026-12-23.
+# Every website Bowmark covers: 173,105 sites, generated 2026-12-23.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -63620,6 +63620,7 @@ catshy-crafts-2.myshopify.com	Catshy Crafts	10
 catskillnativenursery.info	Catskill Native Nursery Catalog	6
 catskillrv.myshopify.com	Catskill RV Resort	10
 catskillsmusic.com	Catskills Music	6
+catslove.com	catslove.com	16
 catsynth.myshopify.com	CATSYNTH: The Store	10
 cattail-cottage-inc.myshopify.com	Cattail Cottage	10
 cattails-blvd.myshopify.com	Cattails Blvd	10
@@ -73476,6 +73477,7 @@ dicostumes.com	Dicostumes	4
 dicota.com	dicota.com	14
 dicroco.com	di CROCO	6
 dict.com.na	Di Computer Technologies CC	6
+dictionary.com	Dictionary.com	6
 dictionaryprint.com	DictionaryPrint.com	10
 did.ie	DID Electrical	22
 didaccion.com	Didaccion	4
@@ -76798,7 +76800,7 @@ ebahie.myshopify.com	ebahie	10
 ebani.com.co	EBANI	22
 ebaniathelabel.myshopify.com	Ebania The Label	10
 ebarza.com	ebarza	22
-ebay.com	eBay	10
+ebay.com	eBay	14
 ebba-brahe-jewelry.myshopify.com	Ebba Brahe Jewelry	10
 ebbandflobookshop.co.uk	Ebb & Flo Bookshop	6
 ebbets.com	ebbets.com	14
@@ -80927,6 +80929,7 @@ extractionzone.com	The Extraction Zone	6
 extractlabs.com	Extract Labs	6
 extraerp.it	Extraerp	4
 extrafoods.com.au	Extra Foods	6
+extranjeriamurcia.com	extranjeriamurcia.com	10
 extrapawdinary.co.za	The Extrapawdinary Pet Co	6
 extraplugins.com	Extra Plugins	6
 extraproxies.com	Extraproxies	4
@@ -81293,6 +81296,7 @@ fabric-ation.co.uk	Fabrication Crafts, Independent Shop and Creative Workspace	6
 fabric-carolina-inc.myshopify.com	Fabric Carolina Inc	10
 fabric-place-basement.myshopify.com	Fabric Place Basement	10
 fabricadetuica.ro	fabricadetuica.ro	1
+fabricadoouro.com.br	fabricadoouro.com.br	8
 fabricahost.com.br	fabricahost.com.br	4
 fabricatedarms.com	Fabricated Arms LLC	6
 fabricdirect.com	Fabricdirect	4
@@ -150171,7 +150175,7 @@ startupbase.io	startupbase.io	6
 startupbuffer.com	startupbuffer.com	4
 startupcandycompany.myshopify.com	Startup Candy Co.	10
 startupfashion.com	StartUp FASHION	6
-startuphub.ai	startuphub.ai	84
+startuphub.ai	startuphub.ai	83
 startupworldcup.io	startupworldcup.io	10
 startvintage.com	StartVintage: your vintage design boutique	6
 starvinarvins.myshopify.com	My Store	10

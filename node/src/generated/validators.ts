@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: d5c492db203cac94542a2b9a41f829bb01a5cd79915a35875f3d0f3381341d05
-// 7846 checked, 20 unchecked.
+// Manifest version: 2affccb2caa48525d23bffbe287e431e56e0430bf236f1239de5672abb1771ea
+// 7856 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "d5c492db203cac94542a2b9a41f829bb01a5cd79915a35875f3d0f3381341d05",
+  "version": "2affccb2caa48525d23bffbe287e431e56e0430bf236f1239de5672abb1771ea",
   "units": {
     "address_validation": {
       "defs": {
@@ -69102,6 +69102,243 @@ export const VALIDATORS: ValidatorTable = {
         "findStores": "38d69466adb4e3c6"
       }
     },
+    "providers.dictionary": {
+      "defs": {
+        "DictionaryArchiveArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "DictionaryCultureArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "term",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "ref",
+                "name": "DictionaryCultureCategory"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "DictionaryCultureCategory": {
+          "k": "union",
+          "of": [
+            {
+              "k": "literal",
+              "v": "acronyms"
+            },
+            {
+              "k": "literal",
+              "v": "emoji"
+            },
+            {
+              "k": "literal",
+              "v": "famous-people"
+            },
+            {
+              "k": "literal",
+              "v": "fashion"
+            },
+            {
+              "k": "literal",
+              "v": "fictional-characters"
+            },
+            {
+              "k": "literal",
+              "v": "gender-sexuality"
+            },
+            {
+              "k": "literal",
+              "v": "historical-current-events"
+            },
+            {
+              "k": "literal",
+              "v": "memes"
+            },
+            {
+              "k": "literal",
+              "v": "politics"
+            },
+            {
+              "k": "literal",
+              "v": "pop-culture"
+            },
+            {
+              "k": "literal",
+              "v": "religion"
+            },
+            {
+              "k": "literal",
+              "v": "slang"
+            },
+            {
+              "k": "literal",
+              "v": "tech-science"
+            },
+            {
+              "k": "literal",
+              "v": "translations"
+            }
+          ]
+        },
+        "DictionaryCultureListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "ref",
+                "name": "DictionaryCultureCategory"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "DictionaryDayArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "DictionarySearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "DictionaryWordArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "word",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchWords": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DictionarySearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getDefinition": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DictionaryWordArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getWordOfTheDay": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DictionaryDayArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listWordsOfTheDay": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DictionaryArchiveArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listCultureEntries": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DictionaryCultureListArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getCultureEntry": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DictionaryCultureArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchWords": "d0f638e502d7462b",
+        "getDefinition": "ba938ee07a3db730",
+        "getWordOfTheDay": "aacb4a6dc5b7a530",
+        "listWordsOfTheDay": "d35bbbcba5a7eb14",
+        "listCultureEntries": "3c04d30e1fe67faf",
+        "getCultureEntry": "62ed152d0bd0b9f1"
+      }
+    },
     "providers.dignitymemorial": {
       "defs": {
         "DignityMemorialSearchArgs": {
@@ -77807,19 +78044,107 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "getCart": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getMyAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getMyMessages": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getProfile": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "search": "14d012feceabc226",
-        "getItem": "78381a9db3769b6a",
-        "searchByCategory": "33e43802d41d1b83",
-        "getSellerListings": "4b58f5ab43f581a4",
-        "getSellerProfile": "f3040e93e1fc0f84",
-        "searchAutocomplete": "eff8b68a5eddeaf8",
-        "getDeals": "dc6b70e9338b3219",
-        "searchSold": "ac083c752656c684",
-        "getWatchlist": "c0a5b91244db0f3f",
-        "getMyListings": "6f8f2dc14b8c55a2"
+        "search": "06abf6a1123df18b",
+        "getItem": "248fd652d9a9f40c",
+        "searchByCategory": "bf3b02951a4f925a",
+        "getSellerListings": "32f3d3e23a0d1c58",
+        "getSellerProfile": "6b3b2d1d6f5750db",
+        "searchAutocomplete": "a0e9b82b6aedcab6",
+        "getDeals": "c4ed9b83671ca220",
+        "searchSold": "51519c6a4542364d",
+        "getWatchlist": "c76a8fd647330ccf",
+        "getMyListings": "9aed469299b56f3f",
+        "getCart": "4744f2cdc58d524e",
+        "getMyAccount": "fb04b18d19730f97",
+        "getMyMessages": "4320d0b0046bf2f1",
+        "getProfile": "e57cbd1aa42b16d6"
       }
     },
     "providers.eclinicalworks": {

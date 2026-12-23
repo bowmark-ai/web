@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d5c492db203cac94542a2b9a41f829bb01a5cd79915a35875f3d0f3381341d05
-# 104 capabilities, 1253 providers, 7846 typed functions, 20 refused.
+# Manifest version: 2affccb2caa48525d23bffbe287e431e56e0430bf236f1239de5672abb1771ea
+# 104 capabilities, 1254 providers, 7856 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -33239,6 +33239,146 @@ class Prv_dice_DiceJobDetails_Out(TypedDict):
     skills: list[str]
     warnings: list[str]
 
+class Prv_dictionary_DictionarySearchArgs_In(TypedDict):
+    query: str
+
+class Prv_dictionary_DictionarySearchPage_Out(TypedDict):
+    results: list[Prv_dictionary_DictionaryWordHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_dictionary_DictionaryWordHit_Out(TypedDict):
+    word: str
+    slug: str
+    definitionUrl: str | None
+    synonymsUrl: str | None
+    cultureUrl: str | None
+
+class Prv_dictionary_DictionaryWordArgs_In(TypedDict):
+    word: str
+
+class Prv_dictionary_DictionaryWord_Out(TypedDict):
+    word: str
+    url: str
+    requested: str
+    redirectedFrom: str | None
+    entries: list[Prv_dictionary_DictionaryEntry_Out]
+    etymology: str | None
+    explanation: str | None
+    notes: list[Prv_dictionary_DictionaryWord_Out_notes_item_Out]
+    wordForms: list[Prv_dictionary_DictionaryWord_Out_wordForms_item_Out]
+    relatedWords: list[str]
+    moreIdioms: list[str]
+    exampleSentences: list[Prv_dictionary_DictionaryWord_Out_exampleSentences_item_Out]
+    warnings: list[str]
+
+class Prv_dictionary_DictionaryEntry_Out(TypedDict):
+    headword: str
+    homograph: float | None
+    dictionary: str
+    phonetic: str | None
+    ipa: str | None
+    audioUrl: str | None
+    meanings: list[Prv_dictionary_DictionaryEntry_Out_meanings_item_Out]
+
+class Prv_dictionary_DictionaryEntry_Out_meanings_item_Out(TypedDict):
+    partOfSpeech: str | None
+    inflections: list[Prv_dictionary_DictionaryEntry_Out_meanings_item_Out_inflections_item_Out]
+    definitions: list[Prv_dictionary_DictionaryDefinition_Out]
+
+class Prv_dictionary_DictionaryEntry_Out_meanings_item_Out_inflections_item_Out(TypedDict):
+    form: str
+    label: str | None
+
+class Prv_dictionary_DictionaryDefinition_Out(TypedDict):
+    text: str
+    examples: list[str]
+    subDefinitions: list[Prv_dictionary_DictionaryDefinition_Out_subDefinitions_item_Out]
+
+class Prv_dictionary_DictionaryDefinition_Out_subDefinitions_item_Out(TypedDict):
+    text: str
+    examples: list[str]
+
+class Prv_dictionary_DictionaryWord_Out_notes_item_Out(TypedDict):
+    heading: str
+    text: str
+
+class Prv_dictionary_DictionaryWord_Out_wordForms_item_Out(TypedDict):
+    word: str
+    label: str | None
+
+class Prv_dictionary_DictionaryWord_Out_exampleSentences_item_Out(TypedDict):
+    text: str
+    source: str | None
+    sourceUrl: str | None
+    date: str | None
+
+class Prv_dictionary_DictionaryDayArgs_In(TypedDict):
+    date: NotRequired[str]
+
+class Prv_dictionary_DictionaryWordOfTheDay_Out(TypedDict):
+    word: str
+    date: str
+    partOfSpeech: str | None
+    phonetic: str | None
+    audioUrl: str | None
+    definition: str
+    explanation: str | None
+    example: str | None
+    url: str
+
+class Prv_dictionary_DictionaryArchiveArgs_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_dictionary_DictionaryArchivePage_Out(TypedDict):
+    results: list[Prv_dictionary_DictionaryWordOfTheDay_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_dictionary_DictionaryCultureListArgs_In(TypedDict):
+    category: NotRequired[Literal["acronyms"] | Literal["emoji"] | Literal["famous-people"] | Literal["fashion"] | Literal["fictional-characters"] | Literal["gender-sexuality"] | Literal["historical-current-events"] | Literal["memes"] | Literal["politics"] | Literal["pop-culture"] | Literal["religion"] | Literal["slang"] | Literal["tech-science"] | Literal["translations"]]
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_dictionary_DictionaryCulturePage_Out(TypedDict):
+    results: list[Prv_dictionary_DictionaryCultureRow_Out]
+    total: float
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_dictionary_DictionaryCultureRow_Out(TypedDict):
+    term: str
+    category: str
+    url: str
+
+class Prv_dictionary_DictionaryCultureArgs_In(TypedDict):
+    term: str
+    category: NotRequired[Literal["acronyms"] | Literal["emoji"] | Literal["famous-people"] | Literal["fashion"] | Literal["fictional-characters"] | Literal["gender-sexuality"] | Literal["historical-current-events"] | Literal["memes"] | Literal["politics"] | Literal["pop-culture"] | Literal["religion"] | Literal["slang"] | Literal["tech-science"] | Literal["translations"]]
+
+class Prv_dictionary_DictionaryCultureEntry_Out(TypedDict):
+    term: str
+    category: str
+    url: str
+    published: str | None
+    pronunciation: str | None
+    meaning: str
+    origin: str | None
+    usage: str | None
+    examples: list[Prv_dictionary_DictionaryCultureEntry_Out_examples_item_Out]
+
+class Prv_dictionary_DictionaryCultureEntry_Out_examples_item_Out(TypedDict):
+    text: str
+    source: str | None
+
 class Prv_dignitymemorial_DignityMemorialSearchArgs_In(TypedDict):
     name: NotRequired[str]
     state: NotRequired[str]
@@ -37063,6 +37203,78 @@ class Prv_ebay_ebayWatchlistItem_Out_price_u0_Out(TypedDict):
 
 class Prv_ebay_getMyListings_args_In(TypedDict):
     limit: NotRequired[float]
+
+class Prv_ebay_ebayCart_Out(TypedDict):
+    items: list[Prv_ebay_ebayCartItem_Out]
+    subtotal: Prv_ebay_ebayCart_Out_subtotal_u0_Out | None
+    checkout: NotRequired[Prv_ebay_ebayCheckoutHandoff_Out]
+
+class Prv_ebay_ebayCartItem_Out(TypedDict):
+    itemId: str
+    title: str
+    price: Prv_ebay_ebayCartItem_Out_price_u0_Out | None
+    quantity: float | None
+    condition: str | None
+    seller: str | None
+    url: str
+    imageUrl: str | None
+
+class Prv_ebay_ebayCartItem_Out_price_u0_Out(TypedDict):
+    value: str
+    currency: str
+
+class Prv_ebay_ebayCart_Out_subtotal_u0_Out(TypedDict):
+    value: str
+    currency: str
+
+class Prv_ebay_ebayCheckoutHandoff_Out(TypedDict):
+    status: Literal["ready_to_checkout"] | Literal["needs_login"] | Literal["unavailable"]
+    url: str
+    urlKind: NotRequired[Literal["carries_items"] | Literal["signed_in_cart"] | Literal["product_page"]]
+    account: Prv_ebay_ebayCheckoutAccount_Out
+    summary: Prv_ebay_ebayCheckoutSummary_Out | None
+    reason: NotRequired[str]
+    detail: NotRequired[str]
+    expiresAt: NotRequired[str]
+    warnings: list[str]
+
+class Prv_ebay_ebayCheckoutAccount_Out(TypedDict):
+    site: str
+    hint: str
+    signedInAs: NotRequired[str]
+    signInUrl: NotRequired[str]
+
+class Prv_ebay_ebayCheckoutSummary_Out(TypedDict):
+    items: list[Prv_ebay_ebayCheckoutItem_Out]
+    total: str | None
+    currency: str
+
+class Prv_ebay_ebayCheckoutItem_Out(TypedDict):
+    title: str
+    variant: str | None
+    quantity: float
+    unitPrice: str | None
+    lineTotal: str | None
+    url: NotRequired[str]
+    id: NotRequired[str]
+
+class Prv_ebay_ebayAccount_Out(TypedDict):
+    email: str
+    username: str
+
+Prv_ebay_ebayMessage_Out = TypedDict(
+    "Prv_ebay_ebayMessage_Out",
+    {
+    "subject": str,
+    "from": str | None,
+    "date": str | None,
+    },
+)
+
+class Prv_ebay_ebayProfile_Out(TypedDict):
+    username: str
+    memberSince: str | None
+    location: str | None
 
 class Prv_eclinicalworks_eclinicalworksListPagesArgs_In(TypedDict):
     section: NotRequired[str]
@@ -141717,6 +141929,40 @@ class Prv_dickssportinggoods(Protocol):
     # It is CALLABLE at runtime; `bowmark.providers.dickssportinggoods.findStores` is a checker error here on purpose.
     # An `(*args: Any) -> Any` stand-in would pass and tell you nothing.
 
+class Prv_dictionary(Protocol):
+    """Dictionary.com: word definitions with pronunciation, etymology and example sentences,
+    word search, the Word of the Day and its archive, and the slang, acronym, emoji and
+    pop-culture dictionaries
+    """
+
+    async def searchWords(self, args: Prv_dictionary_DictionarySearchArgs_In, /) -> Prv_dictionary_DictionarySearchPage_Out:
+        """Search dictionary.com for words starting like the text you give, as its search box does:
+        each word with its definition, synonym and slang/culture page links
+        """
+
+    async def getDefinition(self, args: Prv_dictionary_DictionaryWordArgs_In, /) -> Prv_dictionary_DictionaryWord_Out:
+        """Look up a word or phrase on dictionary.com: definitions by part of speech, pronunciation
+        and audio, etymology, usage notes, word forms, idioms and dated example sentences
+        """
+
+    async def getWordOfTheDay(self, args: Prv_dictionary_DictionaryDayArgs_In | None = None, /) -> Prv_dictionary_DictionaryWordOfTheDay_Out:
+        """Dictionary.com's Word of the Day, today's or any past date's: word, definition,
+        pronunciation, explanation and example
+        """
+
+    async def listWordsOfTheDay(self, args: Prv_dictionary_DictionaryArchiveArgs_In | None = None, /) -> Prv_dictionary_DictionaryArchivePage_Out:
+        """Dictionary.com's Word of the Day archive, newest first, five days per page"""
+
+    async def listCultureEntries(self, args: Prv_dictionary_DictionaryCultureListArgs_In | None = None, /) -> Prv_dictionary_DictionaryCulturePage_Out:
+        """List or filter the terms in one of Dictionary.com's culture dictionaries: slang,
+        acronyms, emoji, memes, pop culture and more
+        """
+
+    async def getCultureEntry(self, args: Prv_dictionary_DictionaryCultureArgs_In, /) -> Prv_dictionary_DictionaryCultureEntry_Out:
+        """Explain a slang term, acronym, emoji or meme from Dictionary.com's culture dictionaries:
+        meaning, origin, who uses it and quoted examples
+        """
+
 class Prv_dignitymemorial(Protocol):
     """Dignity Memorial obituaries — list the latest published obituaries, search them by the
     deceased's name (optionally by state) and read one in full: dates, places, obituary
@@ -143554,6 +143800,30 @@ class Prv_ebay(Protocol):
         supplies their session. Returns listing fields; `seller` is always `null`, since the
         page is the caller's own listings and does not print their username back to them.
         `limit` caps the row count (default 20, ceiling 200).
+        """
+
+    async def getCart(self, opts: ConnectionOption | None = None, /) -> Prv_ebay_ebayCart_Out:
+        """The caller's own eBay shopping cart: each item's id, title, unit price, quantity,
+        condition, seller and URL, the subtotal, and a `checkout` handoff pointing at eBay's
+        cart page. Needs a signed-in eBay account. Bowmark never checks out or pays.
+        """
+
+    async def getMyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_ebay_ebayAccount_Out:
+        """The caller's eBay account email and username. Needs a signed-in eBay account. The
+        signed-in page has not been measured yet, so it throws rather than guess when the page
+        is not the expected shape.
+        """
+
+    async def getMyMessages(self, opts: ConnectionOption | None = None, /) -> list[Prv_ebay_ebayMessage_Out]:
+        """The caller's eBay message inbox: subject, sender and date. Needs a signed-in eBay
+        account. The signed-in page has not been measured yet, so it throws rather than guess
+        when the page is not the expected shape.
+        """
+
+    async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_ebay_ebayProfile_Out:
+        """The caller's own eBay profile: username, join date and location. Needs a signed-in eBay
+        account. The signed-in page has not been measured yet, so it throws rather than guess
+        when the page is not the expected shape.
         """
 
 class Prv_eclinicalworks(Protocol):
@@ -185921,6 +186191,7 @@ class BowmarkProviders(Protocol):
     dhl: Prv_dhl
     dice: Prv_dice
     dickssportinggoods: Prv_dickssportinggoods
+    dictionary: Prv_dictionary
     dignitymemorial: Prv_dignitymemorial
     dillards: Prv_dillards
     direct_book: Prv_direct_book
