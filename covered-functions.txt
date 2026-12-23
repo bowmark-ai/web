@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 173,116 sites, generated 2026-12-23.
+# Every website Bowmark covers and the functions it has: 173,115 sites, generated 2026-12-23.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -56812,7 +56812,6 @@ artscape-shop.myshopify.com	a9af6443
 artschoolrebellion.myshopify.com	a9af6443
 artscouncilwb.ca	bb34c1bd
 artsdata.ca	17f9899b
-artsdot.com	85fe268d
 artsento.pl	05a9bb9e
 artsetters-boutiques-2.myshopify.com	a9af6443
 artsfactory.store	a9af6443
@@ -69909,6 +69908,7 @@ cedarvalefurniture.com	05a9bb9e
 cedcateringequipment.co.uk	05a9bb9e
 ceddu.com.br	05a9bb9e
 cedemonline.myshopify.com	a9af6443
+cedre.fr	da39a3ee
 cedric-grolet.com	97e5c747
 cedricdupontantiques.com	bb34c1bd
 cedrimartini.it	bb34c1bd
@@ -81432,6 +81432,7 @@ drinkechelon.com	bbc58b40
 drinkforwardslash.myshopify.com	a9af6443
 drinkghost.com	61e64875
 drinkh2tab.com	61e64875
+drinkhint.com	da39a3ee
 drinkhrwonline.myshopify.com	a9af6443
 drinking-divas.myshopify.com	a9af6443
 drinking-with-clowns.myshopify.com	a9af6443
@@ -90868,7 +90869,6 @@ fotoncandle.com	bbc58b40
 fotopedal.myshopify.com	a9af6443
 fotopharmacy.com	05a9bb9e
 fototecnica.com	b946417a
-fouadsarkis.com	97e5c747
 foudebassin.com	bbc58b40
 fougeesbeauty.com	bb34c1bd
 foulhookers.myshopify.com	a9af6443
@@ -122377,7 +122377,6 @@ mifidata.myshopify.com	a9af6443
 mifold-global.myshopify.com	a9af6443
 migacu.myshopify.com	a9af6443
 migardener.com	a8234137
-migdal.co.il	d4328d3f
 migelino.myshopify.com	a9af6443
 mightcinema-eg.com	bbc58b40
 mightier-smb.myshopify.com	a9af6443
@@ -148775,7 +148774,6 @@ sectionhub.myshopify.com	a9af6443
 sections-premade.myshopify.com	61e64875
 sections-warehouse.myshopify.com	61e64875
 sectorenduro.com	bb34c1bd
-secuidamamae.com.br	c32228dc
 securadeal.co.za	05a9bb9e
 secure-24x7.com	05a9bb9e
 secure-product-combiner.myshopify.com	61e64875
@@ -172071,6 +172069,7 @@ vintporium.myshopify.com	a9af6443
 vintur.fr	a9af6443
 vinvinvinmtl.myshopify.com	a9af6443
 vinya-co.myshopify.com	a9af6443
+vinyasa-automotive.com	da39a3ee
 vinyl-designs-store.myshopify.com	a9af6443
 vinyl-moon.myshopify.com	a9af6443
 vinyl.com	bbc58b40
