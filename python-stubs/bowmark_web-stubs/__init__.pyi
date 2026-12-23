@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ceaa0b721ab674b2aa89cf310a6e3cd7b9da0c84075e4627871511aa2f99a812
-# 104 capabilities, 1268 providers, 7910 typed functions, 20 refused.
+# Manifest version: c9bb305611d6de62bc9f251ed8d49baa19be1ee9b38186fcbb69efe706a5fc40
+# 104 capabilities, 1270 providers, 7930 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -8473,6 +8473,7 @@ class Prv_amazon_SignedInOrder_Out(TypedDict):
     currency: str | None
     merchant: str | None
     itemCount: float | None
+    items: list[str]
     url: str
 
 class Prv_amazon_br_searchProducts_args_In(TypedDict):
@@ -37278,7 +37279,7 @@ class Prv_ebay_searchByCategory_args_u1_In(TypedDict):
 
 class Prv_ebay_getSellerListings_args_In(TypedDict):
     seller: str
-    query: str
+    query: NotRequired[str]
     limit: NotRequired[float]
     source: NotRequired[Literal["api"] | Literal["site"]]
 
@@ -44636,6 +44637,194 @@ class Prv_flashscore_FlashscoreFindArgs_In(TypedDict):
     limit: NotRequired[float]
     after: NotRequired[str]
 
+class Prv_flightradar24_flightradar24AircraftArgs_In(TypedDict):
+    registration: str
+
+class Prv_flightradar24_flightradar24Aircraft_Out(TypedDict):
+    registration: str
+    model: str | None
+    typeCode: str | None
+    modeS: str | None
+    serialNumber: str | float | None
+    manufactured: str | float | None
+    age: str | float | None
+    withheld: Prv_flightradar24_flightradar24Aircraft_Out_withheld_Out
+    testFlight: bool
+    owner: str | None
+    airline: Prv_flightradar24_flightradar24Aircraft_Out_airline_u0_Out | None
+    family: str | None
+    type: Prv_flightradar24_flightradar24Aircraft_Out_type_u0_Out | None
+    flights: list[Prv_flightradar24_flightradar24AircraftFlight_Out]
+    url: str
+
+class Prv_flightradar24_flightradar24Aircraft_Out_withheld_Out(TypedDict):
+    serialNumber: bool
+    age: bool
+
+class Prv_flightradar24_flightradar24Aircraft_Out_airline_u0_Out(TypedDict):
+    name: str
+    iata: str | None
+    icao: str | None
+
+class Prv_flightradar24_flightradar24Aircraft_Out_type_u0_Out(TypedDict):
+    code: str | None
+    name: str | None
+
+class Prv_flightradar24_flightradar24AircraftFlight_Out(TypedDict):
+    flightNumber: str | None
+    callsign: str | None
+    day: str | None
+    origin: Prv_flightradar24_flightradar24AircraftFlight_Out_origin_u0_Out | None
+    destination: Prv_flightradar24_flightradar24AircraftFlight_Out_destination_u0_Out | None
+    scheduledDeparture: float | None
+    actualDeparture: float | None
+    scheduledArrival: float | None
+    estimatedArrival: float | None
+    status: str | None
+    live: bool
+
+class Prv_flightradar24_flightradar24AircraftFlight_Out_origin_u0_Out(TypedDict):
+    iata: str | None
+    icao: str | None
+    name: str | None
+
+class Prv_flightradar24_flightradar24AircraftFlight_Out_destination_u0_Out(TypedDict):
+    iata: str | None
+    icao: str | None
+    name: str | None
+
+class Prv_flightradar24_flightradar24AirlineFleetArgs_In(TypedDict):
+    icao: NotRequired[str]
+    iata: NotRequired[str]
+
+class Prv_flightradar24_flightradar24AirlineFleet_Out(TypedDict):
+    airline: Prv_flightradar24_flightradar24AirlineFleet_Out_airline_Out
+    total: float
+    averageAge: float | None
+    ageWithheld: bool
+    families: list[Prv_flightradar24_flightradar24AirlineFleet_Out_families_item_Out]
+    aircraft: list[Prv_flightradar24_flightradar24FleetAircraft_Out]
+    warnings: list[str]
+    url: str
+
+class Prv_flightradar24_flightradar24AirlineFleet_Out_airline_Out(TypedDict):
+    name: str
+    iata: str | None
+    icao: str | None
+
+class Prv_flightradar24_flightradar24AirlineFleet_Out_families_item_Out(TypedDict):
+    name: str
+    code: str | None
+    count: float
+
+class Prv_flightradar24_flightradar24FleetAircraft_Out(TypedDict):
+    registration: str
+    type: str | None
+    typeCode: str | None
+    family: str | None
+    serialNumber: str | float | None
+    manufactured: str | float | None
+    age: str | float | None
+    testFlight: bool
+
+class Prv_flightradar24_flightradar24DeparturesArgs_In(TypedDict):
+    airport: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_flightradar24_flightradar24DeparturesBoard_Out(TypedDict):
+    airport: str
+    generatedAt: float
+    total: float | None
+    page: float
+    pageCount: float
+    totalPages: float
+    rows: list[Prv_flightradar24_flightradar24DepartureRow_Out]
+    warnings: list[str]
+
+class Prv_flightradar24_flightradar24DepartureRow_Out(TypedDict):
+    flightNumber: str | None
+    callsign: str | None
+    airline: Prv_flightradar24_flightradar24DepartureRow_Out_airline_u0_Out | None
+    destination: Prv_flightradar24_flightradar24DepartureRow_Out_destination_u0_Out | None
+    statusText: str
+    statusColor: str | None
+    live: bool
+    scheduledDeparture: float | None
+    estimatedDeparture: float | None
+    actualDeparture: float | None
+    terminal: str | None
+    gate: str | None
+    aircraft: Prv_flightradar24_flightradar24DepartureRow_Out_aircraft_u0_Out | None
+
+class Prv_flightradar24_flightradar24DepartureRow_Out_airline_u0_Out(TypedDict):
+    name: str
+    iata: str | None
+    icao: str | None
+
+class Prv_flightradar24_flightradar24DepartureRow_Out_destination_u0_Out(TypedDict):
+    iata: str | None
+    icao: str | None
+    name: str | None
+
+class Prv_flightradar24_flightradar24DepartureRow_Out_aircraft_u0_Out(TypedDict):
+    model: str | None
+    registration: str | None
+
+class Prv_flightradar24_flightradar24AirportStatisticsArgs_In(TypedDict):
+    airport: str
+
+class Prv_flightradar24_flightradar24AirportStatistics_Out(TypedDict):
+    airport: Prv_flightradar24_flightradar24AirportStatistics_Out_airport_Out
+    live: Prv_flightradar24_flightradar24AirportStatistics_Out_live_Out
+    yesterday: Prv_flightradar24_flightradar24DayStatistics_Out | None
+    today: Prv_flightradar24_flightradar24DayStatistics_Out | None
+    tomorrow: Prv_flightradar24_flightradar24DayStatistics_Out | None
+    departuresToday: float | None
+    arrivalsToday: float | None
+    aircraftOnGround: float | None
+    delayBuckets: Prv_flightradar24_flightradar24AirportStatistics_Out_delayBuckets_u0_Out | None
+    topRoutes: list[Prv_flightradar24_flightradar24AirportStatistics_Out_topRoutes_item_Out]
+    weather: Prv_flightradar24_flightradar24AirportStatistics_Out_weather_u0_Out | None
+    url: str
+
+class Prv_flightradar24_flightradar24AirportStatistics_Out_airport_Out(TypedDict):
+    name: str
+    city: str | None
+    country: str | None
+    iata: str | None
+    icao: str | None
+    timezone: str | None
+
+class Prv_flightradar24_flightradar24AirportStatistics_Out_live_Out(TypedDict):
+    delayIndex: float | None
+    averageDelayMinutes: float | None
+    trend: str | None
+
+class Prv_flightradar24_flightradar24DayStatistics_Out(TypedDict):
+    total: float | None
+    delayed: float | None
+    delayedFraction: float | None
+    cancelled: float | None
+    cancelledFraction: float | None
+
+class Prv_flightradar24_flightradar24AirportStatistics_Out_delayBuckets_u0_Out(TypedDict):
+    onTime: float | None
+    minor: float | None
+    major: float | None
+
+class Prv_flightradar24_flightradar24AirportStatistics_Out_topRoutes_item_Out(TypedDict):
+    name: str
+    iata: str | None
+    icao: str | None
+    flights: float | None
+
+class Prv_flightradar24_flightradar24AirportStatistics_Out_weather_u0_Out(TypedDict):
+    condition: str | None
+    temperatureC: float | None
+    windDirection: float | None
+    windSpeedKts: float | None
+
 class Prv_flipkart_FlipkartSearchResult_Out(TypedDict):
     query: str
     results: list[Prv_flipkart_FlipkartProductRow_Out]
@@ -47766,6 +47955,44 @@ Prv_georgia_lottery_GeorgiaLotteryPastOptions_In = TypedDict(
     },
 )
 
+class Prv_gettyimages_GettySearchImagesArgs_In(TypedDict):
+    query: str
+    family: NotRequired[Literal["creative"] | Literal["editorial"]]
+    orientation: NotRequired[str | Sequence[str]]
+    sort: NotRequired[Literal["mostpopular"] | Literal["best"] | Literal["newest"] | Literal["oldest"]]
+    page: NotRequired[float]
+
+class Prv_gettyimages_GettySearchImagesPage_Out(TypedDict):
+    results: list[Prv_gettyimages_GettyImageResult_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    correctedQuery: str | None
+    warnings: list[str]
+
+class Prv_gettyimages_GettyImageResult_Out(TypedDict):
+    id: str
+    title: str | None
+    caption: str | None
+    url: str | None
+    thumbUrl: str | None
+    thumbWidth: float | None
+    thumbHeight: float | None
+    family: str | None
+    licenseType: str | None
+    editorialOnly: bool
+    mediaType: str | None
+    orientation: str | None
+    artist: str | None
+    collection: str | None
+    dateCreated: str | None
+    dateSubmitted: str | None
+    people: list[str]
+    releaseCode: str | None
+    eventName: str | None
+    eventId: str | None
+
 class Prv_github_GithubListWorkflowRunsOptions_In(TypedDict):
     branch: NotRequired[str]
     event: NotRequired[str]
@@ -48529,6 +48756,62 @@ class Prv_glama_GlamaRemoteServer_Out(TypedDict):
     githubStargazersCount: float | None
     healthy: bool | None
     url: str
+
+class Prv_glassdoor_GlassdoorEmployerArg_u1_In(TypedDict):
+    url: NotRequired[str]
+    employerId: NotRequired[str | float]
+    name: NotRequired[str]
+
+class Prv_glassdoor_GlassdoorCompanyBenefits_Out(TypedDict):
+    employerId: str
+    name: str | None
+    location: str | None
+    rating: float | None
+    ratingCount: float | None
+    totalBenefitReviews: float | None
+    categories: list[str]
+    benefits: list[Prv_glassdoor_GlassdoorBenefit_Out]
+    url: str
+
+class Prv_glassdoor_GlassdoorBenefit_Out(TypedDict):
+    benefitId: float
+    name: str
+    category: str
+    rating: float | None
+    ratingCount: float
+    commentCount: float
+    employerVerified: bool
+
+class Prv_glassdoor_GlassdoorCompanyRatings_Out(TypedDict):
+    employerId: str
+    name: str | None
+    ratedReviewsCount: float | None
+    ratings: Prv_glassdoor_GlassdoorRatingBreakdown_Out
+    industryAverages: Prv_glassdoor_GlassdoorRatingBreakdown_Out | None
+    ceo: Prv_glassdoor_GlassdoorCompanyRatings_Out_ceo_u0_Out | None
+    distribution: Mapping[str, Mapping[str, float]]
+    activity: list[Prv_glassdoor_GlassdoorCompanyRatings_Out_activity_item_Out]
+    url: str
+
+class Prv_glassdoor_GlassdoorRatingBreakdown_Out(TypedDict):
+    overall: float | None
+    cultureAndValues: float | None
+    diversityAndInclusion: float | None
+    workLifeBalance: float | None
+    seniorManagement: float | None
+    compensationAndBenefits: float | None
+    careerOpportunities: float | None
+    recommendToFriend: float | None
+    ceoApproval: float | None
+    businessOutlook: float | None
+
+class Prv_glassdoor_GlassdoorCompanyRatings_Out_ceo_u0_Out(TypedDict):
+    name: str | None
+    title: str | None
+
+class Prv_glassdoor_GlassdoorCompanyRatings_Out_activity_item_Out(TypedDict):
+    period: str
+    count: float
 
 class Prv_glassdoor_GlassdoorReviewList_Out(TypedDict):
     employerId: str
@@ -54807,6 +55090,174 @@ class Prv_hkexpress_HkexpressRoute_Out(TypedDict):
     destinationCountry: str | None
     lowestFare: Prv_hkexpress_HkexpressFare_Out | None
     bookingUrl: str
+
+class Prv_hltv_HltvStatsLeaderboardArgs_In(TypedDict):
+    startDate: NotRequired[str]
+    endDate: NotRequired[str]
+    matchType: NotRequired[Literal["Lan"] | Literal["Online"] | Literal["BigEvents"] | Literal["Majors"] | Literal["MvpEvents"]]
+    rankingFilter: NotRequired[Literal["Top5"] | Literal["Top10"] | Literal["Top20"] | Literal["Top30"] | Literal["Top50"]]
+    maps: NotRequired[str | Sequence[str]]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_hltv_HltvTopPlayerStatsResult_Out(TypedDict):
+    url: str
+    ratingVersion: str | None
+    mapsMatched: float | None
+    total: float
+    coverage: Prv_hltv_ListCoverage_Out
+    players: list[Prv_hltv_HltvStatsPlayerRow_Out]
+
+class Prv_hltv_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_hltv_HltvStatsPlayerRow_Out(TypedDict):
+    rank: float
+    playerId: str
+    nick: str
+    country: str | None
+    url: str | None
+    teams: list[Prv_hltv_HltvStatsTeamRef_Out]
+    maps: float | None
+    rounds: float | None
+    rating: float | None
+    figures: list[Prv_hltv_HltvStatsFigure_Out]
+
+class Prv_hltv_HltvStatsTeamRef_Out(TypedDict):
+    id: str
+    name: str
+
+class Prv_hltv_HltvStatsFigure_Out(TypedDict):
+    name: str
+    value: str
+
+class Prv_hltv_HltvTopTeamStatsResult_Out(TypedDict):
+    url: str
+    ratingVersion: str | None
+    mapsMatched: float | None
+    total: float
+    coverage: Prv_hltv_ListCoverage_Out
+    teams: list[Prv_hltv_HltvStatsTeamRow_Out]
+
+class Prv_hltv_HltvStatsTeamRow_Out(TypedDict):
+    rank: float
+    teamId: str
+    team: str
+    country: str | None
+    url: str | None
+    maps: float | None
+    rating: float | None
+    figures: list[Prv_hltv_HltvStatsFigure_Out]
+
+class Prv_hltv_HltvPlayerStatsArgs_u2_In(TypedDict):
+    player: str | float
+    startDate: NotRequired[str]
+    endDate: NotRequired[str]
+    matchType: NotRequired[Literal["Lan"] | Literal["Online"] | Literal["BigEvents"] | Literal["Majors"] | Literal["MvpEvents"]]
+    rankingFilter: NotRequired[Literal["Top5"] | Literal["Top10"] | Literal["Top20"] | Literal["Top30"] | Literal["Top50"]]
+    maps: NotRequired[str | Sequence[str]]
+
+class Prv_hltv_HltvPlayerStatsResult_Out(TypedDict):
+    playerId: str
+    url: str
+    nick: str
+    name: str | None
+    age: float | None
+    country: str | None
+    team: Prv_hltv_HltvStatsTeamRef_Out | None
+    maps: float | None
+    rating: float | None
+    ratingLabel: str | None
+    ctRating: float | None
+    tRating: float | None
+    summary: list[Prv_hltv_HltvPlayerStatsResult_Out_summary_item_Out]
+    sections: list[Prv_hltv_HltvPlayerStatsResult_Out_sections_item_Out]
+    featuredRatings: list[Prv_hltv_HltvPlayerStatsResult_Out_featuredRatings_item_Out]
+
+class Prv_hltv_HltvPlayerStatsResult_Out_summary_item_Out(TypedDict):
+    name: str
+    value: str
+    verdict: str | None
+
+class Prv_hltv_HltvPlayerStatsResult_Out_sections_item_Out(TypedDict):
+    name: str
+    score: float | None
+    stats: list[Prv_hltv_HltvStatsFigure_Out]
+
+class Prv_hltv_HltvPlayerStatsResult_Out_featuredRatings_item_Out(TypedDict):
+    description: str
+    rating: float | None
+    maps: float | None
+
+class Prv_hltv_HltvMapStatsArgs_u2_In(TypedDict):
+    mapStatsId: str | float
+
+class Prv_hltv_HltvMapStatsResult_Out(TypedDict):
+    mapStatsId: str
+    url: str
+    map: str | None
+    date: str | None
+    eventId: str | None
+    event: str | None
+    matchId: str | None
+    matchUrl: str | None
+    ratingVersion: str | None
+    facts: list[Prv_hltv_HltvStatsFigure_Out]
+    teams: list[Prv_hltv_HltvMapStatsResult_Out_teams_item_Out]
+    rounds: list[Prv_hltv_HltvMapStatsResult_Out_rounds_item_Out]
+
+class Prv_hltv_HltvMapStatsResult_Out_teams_item_Out(TypedDict):
+    teamId: str | None
+    team: str
+    score: float | None
+    won: bool
+    players: list[Prv_hltv_HltvMapStatsPlayer_Out]
+
+class Prv_hltv_HltvMapStatsPlayer_Out(TypedDict):
+    playerId: str
+    nick: str
+    country: str | None
+    kills: float | None
+    headshots: float | None
+    assists: float | None
+    flashAssists: float | None
+    deaths: float | None
+    tradedDeaths: float | None
+    kast: float | None
+    adr: float | None
+    openingKills: float | None
+    openingDeaths: float | None
+    multiKillRounds: float | None
+    clutchesWon: float | None
+    roundSwing: str | None
+    rating: float | None
+
+class Prv_hltv_HltvMapStatsResult_Out_rounds_item_Out(TypedDict):
+    round: float
+    winner: str
+    outcome: str
+    score: str | None
+
+class Prv_hltv_HltvMapPoolStatsArgs_In(TypedDict):
+    startDate: NotRequired[str]
+    endDate: NotRequired[str]
+    matchType: NotRequired[Literal["Lan"] | Literal["Online"] | Literal["BigEvents"] | Literal["Majors"] | Literal["MvpEvents"]]
+    rankingFilter: NotRequired[Literal["Top5"] | Literal["Top10"] | Literal["Top20"] | Literal["Top30"] | Literal["Top50"]]
+
+class Prv_hltv_HltvMapPoolStatsResult_Out(TypedDict):
+    url: str
+    maps: list[Prv_hltv_HltvMapPoolStatsResult_Out_maps_item_Out]
+
+class Prv_hltv_HltvMapPoolStatsResult_Out_maps_item_Out(TypedDict):
+    map: str
+    mapsPlayed: float | None
+    ctWinPercent: float | None
+    tWinPercent: float | None
 
 class Prv_hltv_HltvGetMatchArgs_In(TypedDict):
     match: str
@@ -76078,6 +76529,81 @@ class Prv_naic_naicStateLicense_Out(TypedDict):
     licensed: bool
     status: str
     insuranceTypes: list[str]
+
+class Prv_namecheap_getHostingPlans_options_In(TypedDict):
+    type: NotRequired[str]
+
+class Prv_namecheap_namecheapHostingPlan_Out(TypedDict):
+    slug: str
+    name: str
+    type: str
+    description: str | None
+    features: list[str]
+    specs: Prv_namecheap_namecheapHostingSpecs_Out | None
+    currency: str
+    prices: list[Prv_namecheap_namecheapHostingPrice_Out]
+
+class Prv_namecheap_namecheapHostingSpecs_Out(TypedDict):
+    cpu: str | None
+    cpuCores: float | None
+    ramGb: float | None
+    diskGb: float | None
+    diskType: str | None
+    bandwidthGb: float | None
+    datacenter: str | None
+
+class Prv_namecheap_namecheapHostingPrice_Out(TypedDict):
+    months: float
+    price: float
+    renewalPrice: float | None
+    renewalMonths: float | None
+    monthlyPrice: float | None
+    trialDays: float | None
+
+class Prv_namecheap_getSslPlans_options_In(TypedDict):
+    validation: NotRequired[str]
+
+class Prv_namecheap_namecheapSslPlan_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    validation: str
+    validationLabel: str | None
+    wildcard: bool
+    multiDomain: bool
+    domainsIncluded: str | None
+    secures: str | None
+    warranty: str | None
+    assurance: str | None
+    refundPeriod: str | None
+    greatFor: str | None
+    url: str | None
+    currency: str
+    prices: list[Prv_namecheap_namecheapSslPrice_Out]
+
+class Prv_namecheap_namecheapSslPrice_Out(TypedDict):
+    years: float
+    pricePerYear: float
+    total: float
+    regularPricePerYear: float | None
+
+class Prv_namecheap_search_args_u1_In(TypedDict):
+    domain: str
+
+class Prv_namecheap_namecheapDomainResult_Out(TypedDict):
+    domain: str
+    tld: str
+    available: bool
+    premium: bool
+    price: float | None
+    regularPrice: float | None
+    renewalPrice: float | None
+    currency: str
+    promo: str | None
+    reason: str | None
+    registrar: str | None
+    registeredYear: float | None
+    warnings: list[str]
 
 class Prv_nansen_listPages_args_In(TypedDict):
     query: NotRequired[str]
@@ -108583,6 +109109,72 @@ class Prv_thezebra_thezebraAutoQuote_Out(TypedDict):
     deductible: float | None
     coverages: list[str]
 
+class Prv_thezebra_thezebraListCarriersQuery_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_thezebra_thezebraCarrierList_Out(TypedDict):
+    results: list[Prv_thezebra_thezebraCarrierListing_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_thezebra_thezebraCarrierListing_Out(TypedDict):
+    slug: str
+    url: str
+    lastModified: str | None
+
+class Prv_thezebra_thezebraListVehiclesQuery_In(TypedDict):
+    make: NotRequired[str]
+
+class Prv_thezebra_thezebraVehicleList_Out(TypedDict):
+    results: list[Prv_thezebra_thezebraVehicleListing_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_thezebra_thezebraVehicleListing_Out(TypedDict):
+    make: str
+    model: str
+    url: str
+    lastModified: str | None
+
+class Prv_thezebra_thezebraDiscountsQuery_In(TypedDict):
+    carrier: NotRequired[str]
+
+class Prv_thezebra_thezebraDiscounts_Out(TypedDict):
+    url: str
+    asOf: str | None
+    discountGroups: list[Prv_thezebra_thezebraDiscountGroup_Out]
+    byCarrier: list[Prv_thezebra_thezebraCarrierDiscounts_Out]
+    savings: list[Prv_thezebra_thezebraSavingsRow_Out]
+    bundleRates: list[Prv_thezebra_thezebraBundleRate_Out]
+    warnings: list[str]
+
+class Prv_thezebra_thezebraDiscountGroup_Out(TypedDict):
+    title: str
+    discounts: list[str]
+
+class Prv_thezebra_thezebraCarrierDiscounts_Out(TypedDict):
+    carrier: str
+    offered: list[str]
+    notTicked: list[str]
+
+class Prv_thezebra_thezebraSavingsRow_Out(TypedDict):
+    table: str
+    name: str
+    averageMonthlyPremium: float | None
+    savingsPercent: float | None
+
+class Prv_thezebra_thezebraBundleRate_Out(TypedDict):
+    carrier: str
+    withHomeownerBundle: float | None
+    withRenterBundle: float | None
+    noBundle: float | None
+
 class Prv_thibautdesign_ThibautdesignRollCalculationInput_In(TypedDict):
     wallWidth: float
     ceilingHeight: float
@@ -110980,6 +111572,37 @@ class Prv_toast_ToastReservationVenue_Out_slots_item_Out_depositOrHold_u0_Out(Ty
     type: str | None
     amount: float | None
     currency: str | None
+
+class Prv_tock_TockCollection_Out(TypedDict):
+    slug: str
+    name: str
+    title: str
+    description: str
+    url: str
+    total: float | None
+    venues: list[Prv_tock_TockCollectionVenue_Out]
+
+class Prv_tock_TockCollectionVenue_Out(TypedDict):
+    id: float
+    slug: str
+    name: str
+    url: str
+    description: str
+    cuisines: str
+    priceRange: str
+    businessType: str
+    neighborhood: str | None
+    address: str | None
+    city: str
+    state: str
+    country: str
+    zipCode: str | None
+    lat: float | None
+    lng: float | None
+    website: str | None
+    timeZone: str
+    imageUrl: str | None
+    nextReleaseAt: str | None
 
 class Prv_tock_TockBusinessSuggestion_Out(TypedDict):
     slug: str
@@ -116973,6 +117596,44 @@ class Prv_vimeo_VimeoPlayback_Out_hls_u0_Out(TypedDict):
 class Prv_vimeo_VimeoPlayback_Out_embed_Out(TypedDict):
     url: str
     note: str
+
+class Prv_vinted_VintedSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["newest_first"] | Literal["price_low_to_high"] | Literal["price_high_to_low"]]
+    priceMin: NotRequired[float]
+    priceMax: NotRequired[float]
+    condition: NotRequired[str | Sequence[str]]
+    brandIds: NotRequired[Sequence[float]]
+    categoryIds: NotRequired[Sequence[float]]
+
+class Prv_vinted_VintedSearchPage_Out(TypedDict):
+    results: list[Prv_vinted_VintedItem_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_vinted_VintedItem_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    price: float
+    currency: str
+    buyerProtectionFee: float | None
+    totalPrice: float | None
+    brand: str | None
+    size: str | None
+    condition: str | None
+    photoUrl: str | None
+    favouriteCount: float | None
+    promoted: bool
+    seller: Prv_vinted_VintedSeller_Out
+
+class Prv_vinted_VintedSeller_Out(TypedDict):
+    id: str
+    business: bool
 
 class Prv_visible_listDeals_options_In(TypedDict):
     includePrograms: NotRequired[bool]
@@ -130940,10 +131601,10 @@ class Prv_amazon(Protocol):
     async def listOrders(self, args: Prv_amazon_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_amazon_SignedInOrderPage_Out:
         """Amazon.com only — the signed-in customer's own Amazon.com orders, newest first — order
         id, date placed, Amazon's own status words (a cancelled or refunded order keeps them),
-        total, item count and the order's page. Pages with `nextCursor`. Does not read order
-        history from another Amazon storefront such as amazon.com.br or amazon.in. Reads Your
-        Orders through the caller's own browser via Bowmark Buddy; with no sign-in the run
-        pauses for one, never answers [].
+        total, item names and count, and the order's page. Pages with `nextCursor`. Does not
+        read order history from another Amazon storefront such as amazon.com.br or amazon.in.
+        Reads Your Orders through the caller's own browser via Bowmark Buddy, or with their
+        saved Amazon login; with no sign-in the run pauses for one, never answers [].
         """
 
 class Prv_amazon_br(Protocol):
@@ -144979,15 +145640,15 @@ class Prv_ebay(Protocol):
         """
 
     async def getSellerListings(self, args: Prv_ebay_getSellerListings_args_In, /) -> list[Prv_ebay_ebayItem_Out]:
-        """Searches one seller's own eBay listings through the documented Browse API by seller
-        username and `query` — a seller filter cannot stand alone on eBay's Browse API, so
-        `query` is required alongside `seller`. Returns listing title, price, condition, buying
-        option, seller and item URL. No key needed: without one (or with a key eBay refuses) it
-        reads eBay's own www.ebay.com pages in a browser (slower, ~30-45 s; seller null on
-        search rows); your eBay OAuth key uses the Browse API. `limit` caps the row count
-        (default 20, ceiling 200). `source` on each result says which door answered; `source:
-        "api"` forces the Browse API (never falls back), `source: "site"` forces eBay's own page
-        (never spends the key).
+        """Lists one seller's own eBay listings by seller username, searched by `query` when given.
+        Without a `query` it reads eBay's own page even if you sent a key (eBay's Browse API
+        cannot filter by seller alone). Returns listing title, price, condition, buying option,
+        seller and item URL. No key needed: without one (or with a key eBay refuses) it reads
+        eBay's own www.ebay.com pages in a browser (slower, ~30-45 s; seller null on search
+        rows); your eBay OAuth key uses the Browse API. `limit` caps the row count (default 20,
+        ceiling 200). `source` on each result says which door answered; `source: "api"` forces
+        the Browse API (never falls back), `source: "site"` forces eBay's own page (never spends
+        the key).
         """
 
     async def getSellerProfile(self, args: str | Prv_ebay_getSellerProfile_args_u1_In, /) -> Prv_ebay_ebaySellerProfile_Out:
@@ -147909,9 +148570,10 @@ class Prv_flightradar24(Protocol):
     right now, every aircraft airborne inside a map box, an airport's arrivals and
     departures boards and its punctuality, an airport or airline record by code, the
     airframe behind a registration, an airline's fleet, a flight's history and its full
-    flown track. Two functions are callable so far — looking up an airline by its ICAO or
-    IATA code, and an airport's arrivals board; the other ten are declared and not built
-    yet.
+    flown track. Six functions are callable so far: an airline by its ICAO or IATA code, an
+    airline's fleet, the airframe behind a registration, an airport's arrivals and
+    departures boards, and an airport's delay statistics; the other six are declared and not
+    built yet.
     """
 
     # UNTYPED, DELIBERATELY OMITTED — `getAirline` declares no types for its
@@ -147923,6 +148585,55 @@ class Prv_flightradar24(Protocol):
     # argument, so there is no honest signature to emit.
     # It is CALLABLE at runtime; `bowmark.providers.flightradar24.getAirportArrivals` is a checker error here on purpose.
     # An `(*args: Any) -> Any` stand-in would pass and tell you nothing.
+
+    async def getAircraft(self, arg0: Prv_flightradar24_flightradar24AircraftArgs_In, /) -> Prv_flightradar24_flightradar24Aircraft_Out:
+        """Reads the airframe behind a tail registration ("G-XLEA", "N777UA"): model, ICAO type
+        code, Mode S (ICAO 24-bit) address, owner and airline codes, aircraft family, and the
+        flights Flightradar24 lists for it, about the last 7 days plus the next scheduled ones
+        (flight number, origin, destination, scheduled and actual times, status). Serial number
+        (MSN) and age are returned when Flightradar24 shows them; to a visitor without a paid
+        plan it withholds both, and then `withheld` says so and the fields are null. A
+        registration Flightradar24 does not know throws a not-found error naming it.
+        """
+
+    async def getAirlineFleet(self, arg0: Prv_flightradar24_flightradar24AirlineFleetArgs_In, /) -> Prv_flightradar24_flightradar24AirlineFleet_Out:
+        """Lists the aircraft an airline operates, from Flightradar24's fleet page. Pass `icao`
+        with the 3-letter ICAO code ("BAW") or `iata` with the 2-character IATA code ("BA"),
+        exactly one. Returns the airline, Flightradar24's total, the fleet grouped by aircraft
+        type (`families`, with counts) and every airframe in one list (`aircraft`: registration,
+        type, type code, family), in one call with no paging; `warnings` says how many of
+        `total` are missing when the list holds fewer. Each `registration` is accepted as
+        returned by `getAircraft`. Age, build date and serial number are null on every row when
+        `ageWithheld` is true, which is what Flightradar24 serves a visitor without a paid plan.
+        An IATA code shared by several carriers throws and lists their ICAO codes; an unknown
+        code throws a not-found error.
+        """
+
+    async def getAirportDepartures(self, arg0: Prv_flightradar24_flightradar24DeparturesArgs_In, /) -> Prv_flightradar24_flightradar24DeparturesBoard_Out:
+        """Reads an airport's departures board for a code, 3-letter IATA ("LHR") or 4-letter ICAO
+        ("EGLL"). Returns ONE page of up to `limit` rows (a whole number from 1 to 100, default
+        100) anchored at now; `page` (default 1, the page a visitor's first load sees) picks
+        which, `pageCount` (the same number as `totalPages`) says how many pages the board holds
+        at that page size, and `total` how many flights it counts across all of them. Each row
+        carries the flight number, callsign, airline, destination airport, Flightradar24's own
+        status text and colour, live-position flag, scheduled/estimated/actual departure times
+        (unix seconds), terminal and gate AT THIS AIRPORT, and the aircraft model and
+        registration. A code Flightradar24 does not recognize answers an empty board (`rows:
+        []`, `page: 0`), as the site does; a malformed code, a `limit` outside 1 to 100 or a
+        `page` past `totalPages` throws. `warnings` names any rows of the page that could not be
+        read.
+        """
+
+    async def getAirportStatistics(self, arg0: Prv_flightradar24_flightradar24AirportStatisticsArgs_In, /) -> Prv_flightradar24_flightradar24AirportStatistics_Out:
+        """Reports how an airport is running right now, from Flightradar24's airport page, for a
+        3-letter IATA ("LHR") or 4-letter ICAO ("EGLL") code: the live delay index, average
+        delay in minutes and its trend (Flightradar24's own word: "up", "down" or "static");
+        flight, delayed and cancelled counts and fractions for yesterday, today and tomorrow
+        (arrivals and departures together); departures and arrivals today; aircraft on the
+        ground; on-time / minor-delay / major-delay counts; the busiest routes; and current
+        weather. These are Flightradar24's own computed figures, not an aggregate of the boards.
+        An unknown code throws a not-found error.
+        """
 
 class Prv_flipkart(Protocol):
     """Searches Flipkart (India's marketplace) and reads a product page by URL: title, price in
@@ -149705,6 +150416,21 @@ class Prv_georgia_lottery(Protocol):
         limit 1-100, default 10.
         """
 
+class Prv_gettyimages(Protocol):
+    """Getty Images: search stock and editorial photos and illustrations by phrase, family,
+    orientation and sort.
+    """
+
+    async def searchImages(self, args: Prv_gettyimages_GettySearchImagesArgs_In, /) -> Prv_gettyimages_GettySearchImagesPage_Out:
+        """Searches Getty Images photos and illustrations by phrase, 60 a page in the site's order
+        with its own total: id, title, caption, detail-page url, preview url, family, licence
+        type, orientation, artist, collection, dates and named people. Optional family
+        ("creative" or "editorial"), orientation, sort ("mostpopular", "best", "newest",
+        "oldest") and page (1 to 5: a signed-out read gets the first 300 images of a search). A
+        spelling Getty corrected is named in `correctedQuery` and `warnings`. `results` is []
+        when nothing matches.
+        """
+
 class Prv_github(Protocol):
     """GitHub's own REST API, keyless. Built: a public repo's commit log (sha, author, date,
     message), paged and windowed; a public repo's release history (tag, name, dates, release
@@ -150277,12 +151003,34 @@ class Prv_glama(Protocol):
         """
 
 class Prv_glassdoor(Protocol):
-    """Glassdoor's employer review summary — overall rating, review count, best/worst rating
-    scale and the employer's own site, off its public Overview page's structured data. Takes
-    an overview URL, a numeric employer id, or a company name. Read through the CALLER's own
-    browser (the Bowmark Buddy extension), because glassdoor.com refuses every address and
-    browser Bowmark runs on its own.
+    """Glassdoor employer data: find a company (searchCompanies), then read its benefits and
+    rating breakdown (one read of the public page, no browser) and the reviews and pay a
+    signed-out visitor is shown. getEmployerReviews (the Overview page's review summary) is
+    read through the CALLER's own browser (the Bowmark Buddy extension).
     """
+
+    async def getCompanyBenefits(self, company: str | Prv_glassdoor_GlassdoorEmployerArg_u1_In, /) -> Prv_glassdoor_GlassdoorCompanyBenefits_Out:
+        """An employer's benefits in the United States as its employees reported them on Glassdoor:
+        every benefit (health insurance, 401K, parental leave, PTO, perks) with its category,
+        average rating out of 5, how many employees rated it, how many commented and whether the
+        employer verified it, plus the overall benefits rating and the total number of benefit
+        reviews. Takes the employer as a Glassdoor URL (searchCompanies returns it as
+        overviewUrl and reviewsUrl) or as { employerId, name }; an id alone is not enough
+        because Glassdoor's page addresses carry the name. One page read, no browser, about 5-10
+        seconds.
+        """
+
+    async def getCompanyRatings(self, company: str | Prv_glassdoor_GlassdoorEmployerArg_u1_In, /) -> Prv_glassdoor_GlassdoorCompanyRatings_Out:
+        """An employer's Glassdoor rating breakdown over all its reviews: overall rating and the
+        ratings for culture and values, diversity and inclusion, work/life balance, senior
+        management, compensation and benefits and career opportunities, the share who would
+        recommend it to a friend, CEO approval with the CEO's name, the share with a positive
+        business outlook, the same figures averaged over the employer's industry, how many
+        reviews gave each star count per category, and how many reviews arrived in the last 7
+        days, 30 days and 12 months. Ratings over time and by demographic group need a Glassdoor
+        sign-in and are not returned. Takes the employer as a Glassdoor URL (searchCompanies
+        returns it as overviewUrl and reviewsUrl) or as { employerId, name }.
+        """
 
     async def listCompanyReviews(self, company: str, /) -> Prv_glassdoor_GlassdoorReviewList_Out:
         """Lists an employer's employee reviews by company URL (reviewsUrl or overviewUrl from
@@ -153483,6 +154231,38 @@ class Prv_hltv(Protocol):
     scores and player stats, team rankings, teams, players, events, news, forums, and a
     signed-in member's comments, Fantasy and pick'ems.
     """
+
+    async def listTopPlayerStats(self, args: Prv_hltv_HltvStatsLeaderboardArgs_In | None = None, /) -> Prv_hltv_HltvTopPlayerStatsResult_Out:
+        """List HLTV's player statistics leaderboard (/stats/players), best rating first, for all
+        time or a date range, event type, opponent rank or maps: player, country, teams, maps,
+        rounds, rating and the period's other columns (K-D Diff and K/D, or Net Kills, Eco Swing
+        and Round Swing). The door for getPlayerStats.
+        """
+
+    async def listTopTeamStats(self, args: Prv_hltv_HltvStatsLeaderboardArgs_In | None = None, /) -> Prv_hltv_HltvTopTeamStatsResult_Out:
+        """List HLTV's team statistics leaderboard (/stats/teams), best rating first, for all time
+        or a date range, event type, opponent rank or maps: team, country, maps played, K-D
+        difference, K/D and rating.
+        """
+
+    async def getPlayerStats(self, args: str | float | Prv_hltv_HltvPlayerStatsArgs_u2_In, /) -> Prv_hltv_HltvPlayerStatsResult_Out:
+        """Read a player's HLTV statistics page (/stats/players/<id>) for all time or a date range,
+        event type, opponent rank or maps: rating with its CT and T sides, KAST, ADR, KPR and
+        DPR, the seven role scores (Firepower to Utility) with their stats, and ratings against
+        top-5 to top-50 opponents.
+        """
+
+    async def getMapStats(self, args: str | float | Prv_hltv_HltvMapStatsArgs_u2_In, /) -> Prv_hltv_HltvMapStatsResult_Out:
+        """Read one played map's HLTV stats page (/stats/matches/mapstatsid/<id>): map, event,
+        date, both teams' scores, the half breakdown, every player's kills, deaths, assists,
+        ADR, KAST and rating, and who won each round and how.
+        """
+
+    async def getMapPoolStats(self, args: Prv_hltv_HltvMapPoolStatsArgs_In | None = None, /) -> Prv_hltv_HltvMapPoolStatsResult_Out:
+        """Read HLTV's map statistics (/stats/maps) for all time or a date range, event type or
+        opponent rank: how many times each map was played and the share of rounds won on the CT
+        and T sides.
+        """
 
     async def getMatch(self, args: Prv_hltv_HltvGetMatchArgs_In, /) -> Prv_hltv_HltvMatchDetail_Out:
         """Read an HLTV match page by id: teams and score, start time, event, format, the map veto,
@@ -163677,18 +164457,42 @@ class Prv_naic(Protocol):
         """
 
 class Prv_namecheap(Protocol):
-    """Domain registrar: name search/pricing, WHOIS, transfer eligibility, hosting and SSL
-    plans. WHOIS is callable now — registrar, registration/expiry/last-changed dates,
-    nameservers, EPP status and registrant/admin/technical contacts where not
-    privacy-redacted, for ANY domain (not just ones registered through Namecheap), via the
-    public RDAP protocol every registry and registrar runs. The other four functions are
-    still stubs behind namecheap.com's own Cloudflare challenge.
+    """Domain registrar: domain availability with first-year and renewal prices, WHOIS for any
+    domain (via the public RDAP protocol), and Namecheap's hosting plans and SSL
+    certificates with their prices per term. Transfer eligibility is still a stub.
     """
 
     # UNTYPED, DELIBERATELY OMITTED — `getWhois` declares no types for its
     # argument, so there is no honest signature to emit.
     # It is CALLABLE at runtime; `bowmark.providers.namecheap.getWhois` is a checker error here on purpose.
     # An `(*args: Any) -> Any` stand-in would pass and tell you nothing.
+
+    async def getHostingPlans(self, options: Prv_namecheap_getHostingPlans_options_In | None = None, /) -> list[Prv_namecheap_namecheapHostingPlan_Out]:
+        """Lists the hosting plans namecheap.com/hosting prices today: shared (Stellar), reseller,
+        managed WordPress (EasyWP), VPS, a featured dedicated server and Private Email, each
+        with its price, renewal price and per-month figure for every billing term (1, 3, 12 or
+        24 months), plus the plan card's bullet points for shared plans and CPU, RAM, disk and
+        bandwidth for VPS and dedicated. Prices are in the page's currency (USD). Optional `{
+        type }` keeps one kind: "shared", "reseller", "easywp", "email", "vps" or "dedicated".
+        """
+
+    async def getSslPlans(self, options: Prv_namecheap_getSslPlans_options_In | None = None, /) -> list[Prv_namecheap_namecheapSslPlan_Out]:
+        """Lists the SSL certificates namecheap.com/security/ssl-certificates sells: name, brand,
+        validation level ("dv", "ov" or "ev"), whether it is a wildcard or multi-domain
+        certificate, how many domains the base price covers, warranty, and the per-year price
+        and term total for each term from 1 to 5 years, in USD. Optional `{ validation }` keeps
+        one level.
+        """
+
+    async def search(self, args: str | Prv_namecheap_search_args_u1_In, /) -> list[Prv_namecheap_namecheapDomainResult_Out]:
+        """Checks whether a domain name can be registered at Namecheap and what it costs:
+        `available`, the first-year price, the undiscounted price when the first year is on
+        promotion, and the renewal price, in USD; a taken name carries the registry's reason,
+        its registrar and the year it was registered, and a premium name carries the registry's
+        own fee. `domain` is a full name ("example.com", one row) or a bare name ("example", one
+        row each for .com, .net, .org, .io, .co and .ai). A read: nothing is registered or added
+        to a cart.
+        """
 
 class Prv_nansen(Protocol):
     """Nansen (nansen.ai) onchain analytics and trading: list and read its public research and
@@ -178610,6 +179414,36 @@ class Prv_thezebra(Protocol):
         monthly one.
         """
 
+    async def listCarriers(self, query: Prv_thezebra_thezebraListCarriersQuery_In | None = None, /) -> Prv_thezebra_thezebraCarrierList_Out:
+        """Lists the insurance companies The Zebra publishes a review page for (78 on 2026-12-23),
+        read from its own sitemap: each carrier's URL name (`slug`, e.g. "state-farm"), its
+        review-page URL and that page's last-modified date, A to Z in one page. Pass `{ query }`
+        to keep the carriers whose URL name contains it ("farm bureau"); `results` is [] when
+        none does. The site publishes no roster with display names, ratings or states, so none
+        is returned, and head-to-head pages ("geico-vs-progressive") are left out.
+        """
+
+    async def listVehicles(self, query: Prv_thezebra_thezebraListVehiclesQuery_In | None = None, /) -> Prv_thezebra_thezebraVehicleList_Out:
+        """Lists every make and model The Zebra publishes an insurance-rates page for (482 models
+        under 42 makes on 2026-12-23), read from its own sitemap: `make` and `model` as the
+        site's URL names them ("toyota", "rav4-hybrid"), the page URL and its last-modified
+        date, in one page. Pass `{ make }` ("Toyota", "Mercedes-Benz") for one make; `results`
+        is [] with the site's make list in `warnings` when it has none. Trims and model years
+        are not pages.
+        """
+
+    async def getDiscounts(self, query: Prv_thezebra_thezebraDiscountsQuery_In | None = None, /) -> Prv_thezebra_thezebraDiscounts_Out:
+        """Returns The Zebra's car insurance discount tables from its discounts guide: for each of
+        the 10 large carriers it compares (Allstate, AAA, American Family, Farmers, GEICO,
+        Nationwide, Progressive, State Farm, Travelers, USAA), which of 18 discounts the site
+        ticks (`offered`) and which it leaves blank (`notTicked`, which is not the same as not
+        offered); the average monthly premium and percentage saved for payment discounts and
+        anti-theft devices (`savings`); and each carrier's monthly rate with a homeowner bundle,
+        a renter bundle and none (`bundleRates`). Pass `{ carrier }` ("GEICO") for one carrier;
+        `byCarrier` is [] with the covered carriers in `warnings` when the guide has no row for
+        it. Averages for the site's standard driver profile, not a quote.
+        """
+
 class Prv_thibautdesign(Protocol):
     """Thibaut's own wallpaper-calculator — the real 'Estimated Rolls Needed' computed exactly
     as the site computes it from a wall width, ceiling height and the customer's own roll
@@ -179714,6 +180548,15 @@ class Prv_toast(Protocol):
 
 class Prv_tock(Protocol):
     """Tock reservations platform for restaurants, wineries, and bathhouses."""
+
+    async def getCollection(self, collection: str, /) -> Prv_tock_TockCollection_Out:
+        """One of Tock's curated collections of venues (exploretock.com/collections/<slug>:
+        "whats-trending", "wineries", "new", "jba2025-finalists") by slug or URL: its name,
+        description, Tock's own venue count and the venues on the collection's first page, each
+        with the business slug getBusiness takes, cuisine, price range, neighborhood, address
+        and coordinates. A location-aware collection such as "wineries" lists venues near where
+        the request comes from. A slug Tock does not have throws.
+        """
 
     async def findBusiness(self, query: str, /) -> list[Prv_tock_TockBusinessSuggestion_Out]:
         """Search Tock venues by name through the site's own nav search, e.g. "Onsen" — returns the
@@ -182315,6 +183158,22 @@ class Prv_vimeo(Protocol):
         playable from any address; then Vimeo's embed. A DRM-protected video comes back with no
         files, `hls: null`, `drm: true` and a warning: only the embed plays it. A private video
         throws. No sign-in.
+        """
+
+class Prv_vinted(Protocol):
+    """Vinted second-hand marketplace (US site): search listings by words with the site's sort,
+    price, condition, brand and category filters.
+    """
+
+    async def searchItems(self, args: Prv_vinted_VintedSearchArgs_In, /) -> Prv_vinted_VintedSearchPage_Out:
+        """Searches Vinted's US second-hand listings by words, 96 a page in the site's relevance
+        order (or `sort`: "newest_first", "price_low_to_high", "price_high_to_low"), with its
+        own total (which stops at 960, 10 pages). Filters: `priceMin`/`priceMax` in US dollars,
+        `condition` (one or a list of "new with tags", "new without tags", "very good", "good",
+        "satisfactory"), `brandIds` and `categoryIds` (Vinted's numeric ids). Each result has
+        id, title, url, price, buyer-protection fee and total, brand, size, condition, photo,
+        favourite count, whether it is promoted, and the seller's id. `results` is [] when
+        nothing matches.
         """
 
 class Prv_visible(Protocol):
@@ -187865,6 +188724,7 @@ class BowmarkProviders(Protocol):
     genius: Prv_genius
     geo_so_ch: Prv_geo_so_ch
     georgia_lottery: Prv_georgia_lottery
+    gettyimages: Prv_gettyimages
     github: Prv_github
     gitlab: Prv_gitlab
     glama: Prv_glama
@@ -188564,6 +189424,7 @@ class BowmarkProviders(Protocol):
     viewrail: Prv_viewrail
     villagerealtyobx: Prv_villagerealtyobx
     vimeo: Prv_vimeo
+    vinted: Prv_vinted
     visible: Prv_visible
     vistaprint: Prv_vistaprint
     voluspa: Prv_voluspa

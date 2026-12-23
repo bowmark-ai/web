@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ceaa0b721ab674b2aa89cf310a6e3cd7b9da0c84075e4627871511aa2f99a812
-// 104 capabilities, 1268 providers, 7938 typed functions, 20 refused.
+// Manifest version: c9bb305611d6de62bc9f251ed8d49baa19be1ee9b38186fcbb69efe706a5fc40
+// 104 capabilities, 1270 providers, 7958 typed functions, 20 refused.
 // 159,764 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,905 sites under bowmark.sites, 471,661 functions, sharing 6,854 interface(s).
 //
@@ -13275,6 +13275,7 @@ interface SignedInOrder {
   currency: string | null; // "USD"
   merchant: string | null; // always null here — Amazon's card does not name a seller
   itemCount: number | null;
+  items: string[]; // the product titles printed on the order's card; [] when it prints none
   url: string; // the order's details page
 }
 
@@ -13515,10 +13516,10 @@ interface SignedInOrderPage {
     /**
      * Amazon.com only — the signed-in customer's own Amazon.com orders, newest first — order id,
      * date placed, Amazon's own status words (a cancelled or refunded order keeps them), total,
-     * item count and the order's page. Pages with `nextCursor`. Does not read order history from
-     * another Amazon storefront such as amazon.com.br or amazon.in. Reads Your Orders through the
-     * caller's own browser via Bowmark Buddy; with no sign-in the run pauses for one, never
-     * answers [].
+     * item names and count, and the order's page. Pages with `nextCursor`. Does not read order
+     * history from another Amazon storefront such as amazon.com.br or amazon.in. Reads Your Orders
+     * through the caller's own browser via Bowmark Buddy, or with their saved Amazon login; with
+     * no sign-in the run pauses for one, never answers [].
      */
     listOrders(args?: {limit?: number, cursor?: string}, opts?: ConnectionOption): Promise<SignedInOrderPage>;
   }
@@ -57062,16 +57063,16 @@ interface ebayProfile {
     searchByCategory(args: string | {categoryId: string, query?: string, limit?: number, source?: "api" | "site"}): Promise<ebayItem[]>;
 
     /**
-     * Searches one seller's own eBay listings through the documented Browse API by seller username
-     * and `query` — a seller filter cannot stand alone on eBay's Browse API, so `query` is
-     * required alongside `seller`. Returns listing title, price, condition, buying option, seller
-     * and item URL. No key needed: without one (or with a key eBay refuses) it reads eBay's own
+     * Lists one seller's own eBay listings by seller username, searched by `query` when given.
+     * Without a `query` it reads eBay's own page even if you sent a key (eBay's Browse API cannot
+     * filter by seller alone). Returns listing title, price, condition, buying option, seller and
+     * item URL. No key needed: without one (or with a key eBay refuses) it reads eBay's own
      * www.ebay.com pages in a browser (slower, ~30-45 s; seller null on search rows); your eBay
      * OAuth key uses the Browse API. `limit` caps the row count (default 20, ceiling 200).
      * `source` on each result says which door answered; `source: "api"` forces the Browse API
      * (never falls back), `source: "site"` forces eBay's own page (never spends the key).
      */
-    getSellerListings(args: {seller: string, query: string, limit?: number, source?: "api" | "site"}): Promise<ebayItem[]>;
+    getSellerListings(args: {seller: string, query?: string, limit?: number, source?: "api" | "site"}): Promise<ebayItem[]>;
 
     /**
      * Reads one eBay seller's public feedback profile by username — lifetime feedback score,
@@ -67112,15 +67113,15 @@ declare namespace BowmarkProvider_flightradar24 {
   // ── Flightradar24 — the unit's own declarations, verbatim ──
 interface flightradar24Airline {
   name: string; // "British Airways"
-  iata: string | null; // "BA" — null for the 61% of carriers IATA assigns no code
-  icao: string; // "BAW" — always 3 characters, unique across the directory
+  iata: string | null; // "BA" — null for the many carriers IATA assigns no code
+  icao: string; // "BAW" — always present; a few codes are listed under two carriers
 }
 
 interface flightradar24AirlineLookup {
   query: string; // the normalized code that was looked up
   codeType: "icao" | "iata"; // which index answered
-  airlines: flightradar24Airline[]; // 0 or 1 for ICAO; 0..n for IATA, which is
-    // not unique. Empty = no such carrier.
+  airlines: flightradar24Airline[]; // every carrier listed under the code: usually one, several when the
+    // directory shares it (IATA often, ICAO rarely). Empty = no such carrier.
 }
 
 interface flightradar24ArrivalRow {
@@ -67142,31 +67143,205 @@ interface flightradar24ArrivalRow {
 interface flightradar24ArrivalsBoard {
   airport: string; // the normalized code queried, e.g. "LHR"
   generatedAt: number; // unix seconds this page was anchored around
-  page: number;
-  totalPages: number;
+  page: number; // the page served, 1-based; 0 on an unrecognized code
+  totalPages: number; // pages the board holds at this `limit`
   rows: flightradar24ArrivalRow[];
+  warnings: string[]; // rows of this page that could not be read; empty when all were
+}
+
+interface flightradar24DepartureRow {
+  flightNumber: string | null; // "BA219"
+  callsign: string | null; // "BAW219V", the ATC callsign
+  airline: { name: string; iata: string | null; icao: string | null } | null;
+  destination: { iata: string | null; icao: string | null; name: string | null } | null;
+  statusText: string; // FR24's own words: "Estimated dep 12:36", "Departed 11:02", "Scheduled", "Canceled"
+  statusColor: string | null; // "green" | "yellow" | "red" | "gray" (observed)
+  live: boolean; // does FR24 currently have a live position for this flight
+  scheduledDeparture: number | null; // unix seconds
+  estimatedDeparture: number | null;
+  actualDeparture: number | null;
+  terminal: string | null; // AT THE QUERIED AIRPORT
+  gate: string | null; // AT THE QUERIED AIRPORT
+  aircraft: { model: string | null; registration: string | null } | null;
+}
+
+interface flightradar24DeparturesBoard {
+  airport: string; // the normalized code queried, e.g. "LHR"
+  generatedAt: number; // unix seconds this page was anchored around
+  total: number | null; // flights on the whole board, every page, as the site counts them; null when it states none
+  page: number; // the page served, 1-based; 0 on an unrecognized code
+  pageCount: number; // pages the board holds at this `limit`; ask `page` 2 to pageCount for the rest
+  totalPages: number; // the same number as pageCount
+  rows: flightradar24DepartureRow[];
+  warnings: string[]; // rows of this page that could not be read; empty when all were
+}
+
+interface flightradar24AircraftFlight {
+  flightNumber: string | null;
+  callsign: string | null;
+  day: string | null; // the day the leg operates, "2026-12-25"
+  origin: { iata: string | null; icao: string | null; name: string | null } | null;
+  destination: { iata: string | null; icao: string | null; name: string | null } | null;
+  scheduledDeparture: number | null; // unix seconds
+  actualDeparture: number | null;
+  scheduledArrival: number | null;
+  estimatedArrival: number | null;
+  status: string | null; // FR24's own word: "estimated", "landed", "scheduled"
+  live: boolean;
+}
+
+interface flightradar24Aircraft {
+  registration: string; // "G-XLEA"
+  model: string | null; // "Airbus A380-841"
+  typeCode: string | null; // ICAO type code, "A388"
+  modeS: string | null; // ICAO 24-bit address, hex, "40688B"
+  serialNumber: string | number | null; // MSN; null when withheld.serialNumber
+  manufactured: string | number | null; // build date as FR24 gives it; null when withheld.age
+  age: string | number | null; // null when withheld.age
+  withheld: { serialNumber: boolean; age: boolean }; // true = Flightradar24 keeps that field for paid plans
+  testFlight: boolean;
+  owner: string | null; // "British Airways"
+  airline: { name: string; iata: string | null; icao: string | null } | null;
+  family: string | null; // "Airbus A380 family"
+  type: { code: string | null; name: string | null } | null;
+  flights: flightradar24AircraftFlight[]; // about the last 7 days and the next scheduled legs, newest first
+  url: string;
+}
+
+interface flightradar24FleetAircraft {
+  registration: string; // "G-TTNA", pass to getAircraft
+  type: string | null; // "Airbus A320-251N"
+  typeCode: string | null; // "A20N"
+  family: string | null; // the fleet group, "Airbus A320neo"
+  serialNumber: string | number | null;
+  manufactured: string | number | null;
+  age: string | number | null;
+  testFlight: boolean;
+}
+
+interface flightradar24AirlineFleet {
+  airline: { name: string; iata: string | null; icao: string | null };
+  total: number; // Flightradar24's own count of airframes
+  averageAge: number | null;
+  ageWithheld: boolean; // true = age, manufactured, serialNumber and averageAge are null (paid plans only)
+  families: { name: string; code: string | null; count: number }[];
+  aircraft: flightradar24FleetAircraft[]; // every airframe, all families
+  warnings: string[]; // how many of `total` are missing from `aircraft`; empty when none are
+  url: string;
+}
+
+interface flightradar24DayStatistics {
+  total: number | null; // flights that day, arrivals and departures
+  delayed: number | null;
+  delayedFraction: number | null; // 0.14 = 14%
+  cancelled: number | null;
+  cancelledFraction: number | null;
+}
+
+interface flightradar24AirportStatistics {
+  airport: { name: string; city: string | null; country: string | null; iata: string | null; icao: string | null; timezone: string | null };
+  live: { delayIndex: number | null /* Flightradar24's live delay index */; averageDelayMinutes: number | null; trend: string | null /* FR24's own word, unmapped: "up" (rising), "down" (falling) or "static" */ };
+  yesterday: flightradar24DayStatistics | null;
+  today: flightradar24DayStatistics | null;
+  tomorrow: flightradar24DayStatistics | null;
+  departuresToday: number | null;
+  arrivalsToday: number | null;
+  aircraftOnGround: number | null;
+  delayBuckets: { onTime: number | null; minor: number | null; major: number | null } | null; // FR24's own flight counts per delay band
+  topRoutes: { name: string; iata: string | null; icao: string | null; flights: number | null }[];
+  weather: { condition: string | null; temperatureC: number | null; windDirection: number | null; windSpeedKts: number | null } | null;
+  url: string;
+}
+
+interface flightradar24AircraftArgs {
+  registration: string; // tail registration, e.g. "G-XLEA"
+}
+
+interface flightradar24AirlineFleetArgs {
+  icao?: string; // 3-letter ICAO airline code, e.g. "BAW"
+  iata?: string; // 2-character IATA airline code, e.g. "BA"
+}
+
+interface flightradar24DeparturesArgs {
+  airport: string; // 3-letter IATA or 4-letter ICAO code, e.g. "LHR"
+  limit?: number; // rows a page, 1 to 100, default 100
+  page?: number; // which page, from 1, default 1
+}
+
+interface flightradar24AirportStatisticsArgs {
+  airport: string; // 3-letter IATA or 4-letter ICAO code, e.g. "LHR"
 }
 
   /**
    * Live flight tracking: where a given flight number, callsign or tail registration is right
    * now, every aircraft airborne inside a map box, an airport's arrivals and departures boards
    * and its punctuality, an airport or airline record by code, the airframe behind a
-   * registration, an airline's fleet, a flight's history and its full flown track. Two functions
-   * are callable so far — looking up an airline by its ICAO or IATA code, and an airport's
-   * arrivals board; the other ten are declared and not built yet.
+   * registration, an airline's fleet, a flight's history and its full flown track. Six functions
+   * are callable so far: an airline by its ICAO or IATA code, an airline's fleet, the airframe
+   * behind a registration, an airport's arrivals and departures boards, and an airport's delay
+   * statistics; the other six are declared and not built yet.
    */
   interface Unit {
-    // NO TYPED SURFACE — every function this unit declares is refused above.
-    // The unit is real and callable at runtime; nothing here can say so in types.
     // UNTYPED, DELIBERATELY OMITTED — `getAirline({ icao, iata })` declares no types for
     // its argument, so there is no honest signature to emit.
     // It is CALLABLE at runtime; `bowmark.providers.flightradar24.getAirline` is a compile error here on purpose.
     // A `(...args: unknown[])` stand-in would compile and tell you nothing.
 
-    // UNTYPED, DELIBERATELY OMITTED — `getAirportArrivals({ airport, limit })` declares no types for
+    // UNTYPED, DELIBERATELY OMITTED — `getAirportArrivals({ airport, limit, page })` declares no types for
     // its argument, so there is no honest signature to emit.
     // It is CALLABLE at runtime; `bowmark.providers.flightradar24.getAirportArrivals` is a compile error here on purpose.
     // A `(...args: unknown[])` stand-in would compile and tell you nothing.
+
+    /**
+     * Reads the airframe behind a tail registration ("G-XLEA", "N777UA"): model, ICAO type code,
+     * Mode S (ICAO 24-bit) address, owner and airline codes, aircraft family, and the flights
+     * Flightradar24 lists for it, about the last 7 days plus the next scheduled ones (flight
+     * number, origin, destination, scheduled and actual times, status). Serial number (MSN) and
+     * age are returned when Flightradar24 shows them; to a visitor without a paid plan it
+     * withholds both, and then `withheld` says so and the fields are null. A registration
+     * Flightradar24 does not know throws a not-found error naming it.
+     */
+    getAircraft(arg0: flightradar24AircraftArgs): Promise<flightradar24Aircraft>;
+
+    /**
+     * Lists the aircraft an airline operates, from Flightradar24's fleet page. Pass `icao` with
+     * the 3-letter ICAO code ("BAW") or `iata` with the 2-character IATA code ("BA"), exactly one.
+     * Returns the airline, Flightradar24's total, the fleet grouped by aircraft type (`families`,
+     * with counts) and every airframe in one list (`aircraft`: registration, type, type code,
+     * family), in one call with no paging; `warnings` says how many of `total` are missing when
+     * the list holds fewer. Each `registration` is accepted as returned by `getAircraft`. Age,
+     * build date and serial number are null on every row when `ageWithheld` is true, which is what
+     * Flightradar24 serves a visitor without a paid plan. An IATA code shared by several carriers
+     * throws and lists their ICAO codes; an unknown code throws a not-found error.
+     */
+    getAirlineFleet(arg0: flightradar24AirlineFleetArgs): Promise<flightradar24AirlineFleet>;
+
+    /**
+     * Reads an airport's departures board for a code, 3-letter IATA ("LHR") or 4-letter ICAO
+     * ("EGLL"). Returns ONE page of up to `limit` rows (a whole number from 1 to 100, default 100)
+     * anchored at now; `page` (default 1, the page a visitor's first load sees) picks which,
+     * `pageCount` (the same number as `totalPages`) says how many pages the board holds at that
+     * page size, and `total` how many flights it counts across all of them. Each row carries the
+     * flight number, callsign, airline, destination airport, Flightradar24's own status text and
+     * colour, live-position flag, scheduled/estimated/actual departure times (unix seconds),
+     * terminal and gate AT THIS AIRPORT, and the aircraft model and registration. A code
+     * Flightradar24 does not recognize answers an empty board (`rows: []`, `page: 0`), as the site
+     * does; a malformed code, a `limit` outside 1 to 100 or a `page` past `totalPages` throws.
+     * `warnings` names any rows of the page that could not be read.
+     */
+    getAirportDepartures(arg0: flightradar24DeparturesArgs): Promise<flightradar24DeparturesBoard>;
+
+    /**
+     * Reports how an airport is running right now, from Flightradar24's airport page, for a
+     * 3-letter IATA ("LHR") or 4-letter ICAO ("EGLL") code: the live delay index, average delay in
+     * minutes and its trend (Flightradar24's own word: "up", "down" or "static"); flight, delayed
+     * and cancelled counts and fractions for yesterday, today and tomorrow (arrivals and
+     * departures together); departures and arrivals today; aircraft on the ground; on-time /
+     * minor-delay / major-delay counts; the busiest routes; and current weather. These are
+     * Flightradar24's own computed figures, not an aggregate of the boards. An unknown code throws
+     * a not-found error.
+     */
+    getAirportStatistics(arg0: flightradar24AirportStatisticsArgs): Promise<flightradar24AirportStatistics>;
   }
 }
 
@@ -72233,6 +72408,68 @@ interface GeorgiaLotteryPastOptions {
   }
 }
 
+declare namespace BowmarkProvider_gettyimages {
+  // ── Getty Images — the unit's own declarations, verbatim ──
+// Getty Images' OWN shapes — not a capability contract.
+
+interface GettyImageResult {
+  id: string;
+  title: string | null;
+  caption: string | null;
+  url: string | null;
+  thumbUrl: string | null;
+  thumbWidth: number | null;
+  thumbHeight: number | null;
+  family: string | null;
+  licenseType: string | null;
+  editorialOnly: boolean;
+  mediaType: string | null;
+  orientation: string | null;
+  artist: string | null;
+  collection: string | null;
+  dateCreated: string | null;
+  dateSubmitted: string | null;
+  people: string[];
+  releaseCode: string | null;
+  eventName: string | null;
+  eventId: string | null;
+}
+
+interface GettySearchImagesArgs {
+  query: string;
+  family?: "creative" | "editorial";
+  orientation?: string | string[];
+  sort?: "mostpopular" | "best" | "newest" | "oldest";
+  page?: number;
+}
+
+interface GettySearchImagesPage {
+  results: GettyImageResult[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  correctedQuery: string | null;
+  warnings: string[];
+}
+
+  /**
+   * Getty Images: search stock and editorial photos and illustrations by phrase, family,
+   * orientation and sort.
+   */
+  interface Unit {
+    /**
+     * Searches Getty Images photos and illustrations by phrase, 60 a page in the site's order with
+     * its own total: id, title, caption, detail-page url, preview url, family, licence type,
+     * orientation, artist, collection, dates and named people. Optional family ("creative" or
+     * "editorial"), orientation, sort ("mostpopular", "best", "newest", "oldest") and page (1 to
+     * 5: a signed-out read gets the first 300 images of a search). A spelling Getty corrected is
+     * named in `correctedQuery` and `warnings`. `results` is [] when nothing matches.
+     */
+    searchImages(args: GettySearchImagesArgs): Promise<GettySearchImagesPage>;
+  }
+}
+
 declare namespace BowmarkProvider_github {
   // ── GitHub — the unit's own declarations, verbatim ──
 interface GithubWorkflowRun {
@@ -73649,6 +73886,55 @@ interface GlassdoorCompany {
   logoUrl: string | null;
 }
 
+type GlassdoorEmployerArg = string | { url?: string; employerId?: string | number; name?: string }; // a Glassdoor URL of the employer (searchCompanies' overviewUrl or reviewsUrl), { url }, or { employerId: "671932", name: "Stripe" } (a positive whole id, a name of at most 120 characters); an id alone and any other key are refused
+
+interface GlassdoorBenefit {
+  benefitId: number;
+  name: string; // e.g. "Health Insurance"
+  category: string; // e.g. "Insurance, Health & Wellness"
+  rating: number | null; // average out of 5; null when nobody rated it
+  ratingCount: number;
+  commentCount: number;
+  employerVerified: boolean; // the employer confirmed it offers this
+}
+
+interface GlassdoorCompanyBenefits {
+  employerId: string;
+  name: string | null;
+  location: string | null; // "United States"
+  rating: number | null; // overall benefits rating out of 5
+  ratingCount: number | null;
+  totalBenefitReviews: number | null;
+  categories: string[];
+  benefits: GlassdoorBenefit[];
+  url: string;
+}
+
+interface GlassdoorRatingBreakdown {
+  overall: number | null; // out of 5
+  cultureAndValues: number | null;
+  diversityAndInclusion: number | null;
+  workLifeBalance: number | null;
+  seniorManagement: number | null;
+  compensationAndBenefits: number | null;
+  careerOpportunities: number | null;
+  recommendToFriend: number | null; // share from 0 to 1
+  ceoApproval: number | null; // share from 0 to 1
+  businessOutlook: number | null; // share positive, 0 to 1
+}
+
+interface GlassdoorCompanyRatings {
+  employerId: string;
+  name: string | null;
+  ratedReviewsCount: number | null;
+  ratings: GlassdoorRatingBreakdown;
+  industryAverages: GlassdoorRatingBreakdown | null;
+  ceo: { name: string | null; title: string | null } | null;
+  distribution: Record<string, Record<string, number>>; // reviews per star count by category, e.g. { overall: { "1": 144, "5": 536 }, recommendToFriend: { RECOMMEND: 644, WONT_RECOMMEND: 356 } }
+  activity: { period: string; count: number }[]; // new reviews per period: "LAST_7_DAYS", "LAST_30_DAYS", "LAST_12_MONTHS"
+  url: string;
+}
+
 interface GlassdoorReview {
   reviewId: string;
   title: string;
@@ -73672,7 +73958,7 @@ interface GlassdoorSalary {
   jobTitle: string;
   reportCount: number | null;
   payRange: string | null; // as shown, e.g. "$283K - $423K"
-  payPeriod: string | null; // e.g. "yr"
+  payPeriod: string | null; // what payRange is per, as shown: "yr" or "hr"
   blurredOnSite: boolean; // Glassdoor blurs this behind sign-in
   url: string;
 }
@@ -73684,13 +73970,36 @@ interface GlassdoorSalaryList {
 }
 
   /**
-   * Glassdoor's employer review summary — overall rating, review count, best/worst rating scale
-   * and the employer's own site, off its public Overview page's structured data. Takes an
-   * overview URL, a numeric employer id, or a company name. Read through the CALLER's own
-   * browser (the Bowmark Buddy extension), because glassdoor.com refuses every address and
-   * browser Bowmark runs on its own.
+   * Glassdoor employer data: find a company (searchCompanies), then read its benefits and rating
+   * breakdown (one read of the public page, no browser) and the reviews and pay a signed-out
+   * visitor is shown. getEmployerReviews (the Overview page's review summary) is read through
+   * the CALLER's own browser (the Bowmark Buddy extension).
    */
   interface Unit {
+    /**
+     * An employer's benefits in the United States as its employees reported them on Glassdoor:
+     * every benefit (health insurance, 401K, parental leave, PTO, perks) with its category,
+     * average rating out of 5, how many employees rated it, how many commented and whether the
+     * employer verified it, plus the overall benefits rating and the total number of benefit
+     * reviews. Takes the employer as a Glassdoor URL (searchCompanies returns it as overviewUrl
+     * and reviewsUrl) or as { employerId, name }; an id alone is not enough because Glassdoor's
+     * page addresses carry the name. One page read, no browser, about 5-10 seconds.
+     */
+    getCompanyBenefits(company: GlassdoorEmployerArg): Promise<GlassdoorCompanyBenefits>;
+
+    /**
+     * An employer's Glassdoor rating breakdown over all its reviews: overall rating and the
+     * ratings for culture and values, diversity and inclusion, work/life balance, senior
+     * management, compensation and benefits and career opportunities, the share who would
+     * recommend it to a friend, CEO approval with the CEO's name, the share with a positive
+     * business outlook, the same figures averaged over the employer's industry, how many reviews
+     * gave each star count per category, and how many reviews arrived in the last 7 days, 30 days
+     * and 12 months. Ratings over time and by demographic group need a Glassdoor sign-in and are
+     * not returned. Takes the employer as a Glassdoor URL (searchCompanies returns it as
+     * overviewUrl and reviewsUrl) or as { employerId, name }.
+     */
+    getCompanyRatings(company: GlassdoorEmployerArg): Promise<GlassdoorCompanyRatings>;
+
     /**
      * Lists an employer's employee reviews by company URL (reviewsUrl or overviewUrl from
      * searchCompanies): title, rating, date, job title, tags, pros and cons, plus the total review
@@ -83062,6 +83371,137 @@ interface hltvRow {
   id: string;
 }
 
+interface HltvStatsLeaderboardArgs {
+  startDate?: string;
+  endDate?: string;
+  matchType?: "Lan" | "Online" | "BigEvents" | "Majors" | "MvpEvents";
+  rankingFilter?: "Top5" | "Top10" | "Top20" | "Top30" | "Top50";
+  maps?: string | string[];
+  limit?: number;
+  after?: string;
+}
+
+interface HltvStatsFigure {
+  name: string;
+  value: string;
+}
+
+interface HltvStatsTeamRef {
+  id: string;
+  name: string;
+}
+
+interface HltvStatsPlayerRow {
+  rank: number;
+  playerId: string;
+  nick: string;
+  country: string | null;
+  url: string | null;
+  teams: HltvStatsTeamRef[];
+  maps: number | null;
+  rounds: number | null;
+  rating: number | null;
+  figures: HltvStatsFigure[];
+}
+
+interface HltvStatsTeamRow {
+  rank: number;
+  teamId: string;
+  team: string;
+  country: string | null;
+  url: string | null;
+  maps: number | null;
+  rating: number | null;
+  figures: HltvStatsFigure[];
+}
+
+interface HltvTopPlayerStatsResult {
+  url: string;
+  ratingVersion: string | null;
+  mapsMatched: number | null;
+  total: number;
+  coverage: ListCoverage;
+  players: HltvStatsPlayerRow[];
+}
+
+interface HltvTopTeamStatsResult {
+  url: string;
+  ratingVersion: string | null;
+  mapsMatched: number | null;
+  total: number;
+  coverage: ListCoverage;
+  teams: HltvStatsTeamRow[];
+}
+
+type HltvPlayerStatsArgs = string | number | { player: string | number; startDate?: string; endDate?: string; matchType?: "Lan" | "Online" | "BigEvents" | "Majors" | "MvpEvents"; rankingFilter?: "Top5" | "Top10" | "Top20" | "Top30" | "Top50"; maps?: string | string[] };
+
+interface HltvPlayerStatsResult {
+  playerId: string;
+  url: string;
+  nick: string;
+  name: string | null;
+  age: number | null;
+  country: string | null;
+  team: HltvStatsTeamRef | null;
+  maps: number | null;
+  rating: number | null;
+  ratingLabel: string | null;
+  ctRating: number | null;
+  tRating: number | null;
+  summary: { name: string; value: string; verdict: string | null }[];
+  sections: { name: string; score: number | null; stats: HltvStatsFigure[] }[];
+  featuredRatings: { description: string; rating: number | null; maps: number | null }[];
+}
+
+type HltvMapStatsArgs = string | number | { mapStatsId: string | number };
+
+interface HltvMapStatsPlayer {
+  playerId: string;
+  nick: string;
+  country: string | null;
+  kills: number | null;
+  headshots: number | null;
+  assists: number | null;
+  flashAssists: number | null;
+  deaths: number | null;
+  tradedDeaths: number | null;
+  kast: number | null;
+  adr: number | null;
+  openingKills: number | null;
+  openingDeaths: number | null;
+  multiKillRounds: number | null;
+  clutchesWon: number | null;
+  roundSwing: string | null;
+  rating: number | null;
+}
+
+interface HltvMapStatsResult {
+  mapStatsId: string;
+  url: string;
+  map: string | null;
+  date: string | null;
+  eventId: string | null;
+  event: string | null;
+  matchId: string | null;
+  matchUrl: string | null;
+  ratingVersion: string | null;
+  facts: HltvStatsFigure[];
+  teams: { teamId: string | null; team: string; score: number | null; won: boolean; players: HltvMapStatsPlayer[] }[];
+  rounds: { round: number; winner: string; outcome: string; score: string | null }[];
+}
+
+interface HltvMapPoolStatsArgs {
+  startDate?: string;
+  endDate?: string;
+  matchType?: "Lan" | "Online" | "BigEvents" | "Majors" | "MvpEvents";
+  rankingFilter?: "Top5" | "Top10" | "Top20" | "Top30" | "Top50";
+}
+
+interface HltvMapPoolStatsResult {
+  url: string;
+  maps: { map: string; mapsPlayed: number | null; ctWinPercent: number | null; tWinPercent: number | null }[];
+}
+
 type HltvSearchArgs = string | { term: string };
 
 interface HltvSearchTeam {
@@ -83416,6 +83856,15 @@ interface HltvNewsArticle {
   matches: HltvNewsLink[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
 interface HltvListForumThreadsArgs {
   forum?: "counterstrike" | "fantasy" | "betting" | "hardware" | "bugs";
 }
@@ -83483,6 +83932,43 @@ interface HltvTransfer {
    * member's comments, Fantasy and pick'ems.
    */
   interface Unit {
+    /**
+     * List HLTV's player statistics leaderboard (/stats/players), best rating first, for all time
+     * or a date range, event type, opponent rank or maps: player, country, teams, maps, rounds,
+     * rating and the period's other columns (K-D Diff and K/D, or Net Kills, Eco Swing and Round
+     * Swing). The door for getPlayerStats.
+     */
+    listTopPlayerStats(args?: HltvStatsLeaderboardArgs): Promise<HltvTopPlayerStatsResult>;
+
+    /**
+     * List HLTV's team statistics leaderboard (/stats/teams), best rating first, for all time or a
+     * date range, event type, opponent rank or maps: team, country, maps played, K-D difference,
+     * K/D and rating.
+     */
+    listTopTeamStats(args?: HltvStatsLeaderboardArgs): Promise<HltvTopTeamStatsResult>;
+
+    /**
+     * Read a player's HLTV statistics page (/stats/players/<id>) for all time or a date range,
+     * event type, opponent rank or maps: rating with its CT and T sides, KAST, ADR, KPR and DPR,
+     * the seven role scores (Firepower to Utility) with their stats, and ratings against top-5 to
+     * top-50 opponents.
+     */
+    getPlayerStats(args: HltvPlayerStatsArgs): Promise<HltvPlayerStatsResult>;
+
+    /**
+     * Read one played map's HLTV stats page (/stats/matches/mapstatsid/<id>): map, event, date,
+     * both teams' scores, the half breakdown, every player's kills, deaths, assists, ADR, KAST and
+     * rating, and who won each round and how.
+     */
+    getMapStats(args: HltvMapStatsArgs): Promise<HltvMapStatsResult>;
+
+    /**
+     * Read HLTV's map statistics (/stats/maps) for all time or a date range, event type or
+     * opponent rank: how many times each map was played and the share of rounds won on the CT and
+     * T sides.
+     */
+    getMapPoolStats(args?: HltvMapPoolStatsArgs): Promise<HltvMapPoolStatsResult>;
+
     /**
      * Read an HLTV match page by id: teams and score, start time, event, format, the map veto,
      * each map's score with halves and the lineups.
@@ -114900,21 +115386,125 @@ interface namecheapWhoisRecord {
   source: "registry" | "registrar";
 }
 
+interface namecheapHostingPrice {
+  months: number; // Length of the term in months: 1, 3, 12 or 24.
+  price: number; // What the first term costs in total. 0 means the first term is free: a free trial of
+    // trialDays days when that is set, else a free first term of `months` months (EasyWP
+    // Starter's first month).
+  renewalPrice: number | null; // What one later billing period of renewalMonths months costs in total. Null when the
+    // page does not say which period the renewal figure is for.
+  renewalMonths: number | null; // Length in months of the billing period renewalPrice pays for. Equals months, except on
+    // a free-trial term, which renews into the plan's paid term (Private Email's 30-day trial
+    // renews at the yearly price, so 12).
+  monthlyPrice: number | null; // The first term's price per month: the per-month figure the page advertises for the term
+    // where it has one (it can sit a few cents above price / months: Stellar yearly is
+    // "$2.28/mo" advertised, $26.88 charged), else price / months to the cent. Null on a free
+    // term and when the page's figure fits neither reading.
+  trialDays: number | null; // Days of free trial on this term, or null when the page states none.
+}
+
+interface namecheapHostingSpecs {
+  cpu: string | null;
+  cpuCores: number | null;
+  ramGb: number | null;
+  diskGb: number | null;
+  diskType: string | null;
+  bandwidthGb: number | null;
+  datacenter: string | null;
+}
+
+interface namecheapHostingPlan {
+  slug: string; // Namecheap's own plan id, e.g. "stellar-plus".
+  name: string;
+  type: string; // "shared", "reseller", "easywp" (managed WordPress), "email", "vps" or "dedicated".
+  description: string | null; // The plan card's one-line pitch, when the page shows a card for this plan.
+  features: string[]; // The plan card's bullet points, e.g. "20 GB SSD storage". [] when the page shows no card.
+  specs: namecheapHostingSpecs | null; // Hardware for a VPS or dedicated plan, else null.
+  currency: string;
+  prices: namecheapHostingPrice[];
+}
+
+interface namecheapSslPrice {
+  years: number;
+  pricePerYear: number;
+  total: number; // Total for the whole term.
+  regularPricePerYear: number | null; // The undiscounted per-year price the page strikes through.
+}
+
+interface namecheapSslPlan {
+  id: string; // Namecheap's product id, e.g. "standard-ssl-sslcom".
+  name: string;
+  brand: string | null; // The certificate authority, e.g. "SSL.com".
+  validation: string; // "dv" (domain), "ov" (organization) or "ev" (extended).
+  validationLabel: string | null;
+  wildcard: boolean;
+  multiDomain: boolean;
+  domainsIncluded: string | null; // What the base price covers, e.g. "1" or "3 (domains and/or subdomains)".
+  secures: string | null;
+  warranty: string | null;
+  assurance: string | null;
+  refundPeriod: string | null;
+  greatFor: string | null;
+  url: string | null;
+  currency: string;
+  prices: namecheapSslPrice[];
+}
+
+interface namecheapDomainResult {
+  domain: string; // The name as the registry holds it (punycode for an internationalized name).
+  tld: string;
+  available: boolean; // True when the name can be registered right now.
+  premium: boolean; // True for a name the registry prices individually; its prices are the registry's fee.
+  price: number | null; // First-year price, null when the name cannot be registered.
+  regularPrice: number | null; // The undiscounted first-year price, when the first year is on promotion.
+  renewalPrice: number | null; // Price of each later year.
+  currency: string;
+  promo: string | null; // The site's promotion label, e.g. "24% off 1st year".
+  reason: string | null; // Why the name is not available, in the registry's words, e.g. "Domain exists".
+  registrar: string | null;
+  registeredYear: number | null;
+  warnings: string[]; // What this row lacks, in words; [] for a whole row. Today: an available premium name
+    // whose fee the registry did not give, so price is null.
+}
+
   /**
-   * Domain registrar: name search/pricing, WHOIS, transfer eligibility, hosting and SSL plans.
-   * WHOIS is callable now — registrar, registration/expiry/last-changed dates, nameservers, EPP
-   * status and registrant/admin/technical contacts where not privacy-redacted, for ANY domain
-   * (not just ones registered through Namecheap), via the public RDAP protocol every registry
-   * and registrar runs. The other four functions are still stubs behind namecheap.com's own
-   * Cloudflare challenge.
+   * Domain registrar: domain availability with first-year and renewal prices, WHOIS for any
+   * domain (via the public RDAP protocol), and Namecheap's hosting plans and SSL certificates
+   * with their prices per term. Transfer eligibility is still a stub.
    */
   interface Unit {
-    // NO TYPED SURFACE — every function this unit declares is refused above.
-    // The unit is real and callable at runtime; nothing here can say so in types.
     // UNTYPED, DELIBERATELY OMITTED — `getWhois({ domain })` declares no types for
     // its argument, so there is no honest signature to emit.
     // It is CALLABLE at runtime; `bowmark.providers.namecheap.getWhois` is a compile error here on purpose.
     // A `(...args: unknown[])` stand-in would compile and tell you nothing.
+
+    /**
+     * Lists the hosting plans namecheap.com/hosting prices today: shared (Stellar), reseller,
+     * managed WordPress (EasyWP), VPS, a featured dedicated server and Private Email, each with
+     * its price, renewal price and per-month figure for every billing term (1, 3, 12 or 24
+     * months), plus the plan card's bullet points for shared plans and CPU, RAM, disk and
+     * bandwidth for VPS and dedicated. Prices are in the page's currency (USD). Optional `{ type
+     * }` keeps one kind: "shared", "reseller", "easywp", "email", "vps" or "dedicated".
+     */
+    getHostingPlans(options?: {type?: string}): Promise<namecheapHostingPlan[]>;
+
+    /**
+     * Lists the SSL certificates namecheap.com/security/ssl-certificates sells: name, brand,
+     * validation level ("dv", "ov" or "ev"), whether it is a wildcard or multi-domain certificate,
+     * how many domains the base price covers, warranty, and the per-year price and term total for
+     * each term from 1 to 5 years, in USD. Optional `{ validation }` keeps one level.
+     */
+    getSslPlans(options?: {validation?: string}): Promise<namecheapSslPlan[]>;
+
+    /**
+     * Checks whether a domain name can be registered at Namecheap and what it costs: `available`,
+     * the first-year price, the undiscounted price when the first year is on promotion, and the
+     * renewal price, in USD; a taken name carries the registry's reason, its registrar and the
+     * year it was registered, and a premium name carries the registry's own fee. `domain` is a
+     * full name ("example.com", one row) or a bare name ("example", one row each for .com, .net,
+     * .org, .io, .co and .ai). A read: nothing is registered or added to a cart.
+     */
+    search(args: string | {domain: string}): Promise<namecheapDomainResult[]>;
   }
 }
 
@@ -162578,6 +163168,84 @@ interface thezebraAutoQuotes {
   url: string;
 }
 
+interface thezebraListCarriersQuery {
+  query?: string; // keeps carriers whose URL name contains it, e.g. "farm bureau"
+}
+
+interface thezebraCarrierListing {
+  slug: string; // the carrier as the review URL names it: "state-farm"
+  url: string;
+  lastModified: string | null; // the sitemap's own date for the page, e.g. "2026-12-17"
+}
+
+interface thezebraCarrierList {
+  results: thezebraCarrierListing[]; // A to Z by slug, all in one page
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface thezebraListVehiclesQuery {
+  make?: string; // one make only, e.g. "Toyota", "Mercedes-Benz"
+}
+
+interface thezebraVehicleListing {
+  make: string; // as the URL names it: "toyota", "mercedes-benz"
+  model: string; // as the URL names it: "rav4-hybrid", "f-150"
+  url: string;
+  lastModified: string | null;
+}
+
+interface thezebraVehicleList {
+  results: thezebraVehicleListing[]; // by make, then model; one page
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface thezebraDiscountsQuery {
+  carrier?: string; // one carrier only, e.g. "GEICO"
+}
+
+interface thezebraCarrierDiscounts {
+  carrier: string;
+  offered: string[]; // discounts the site ticks for this carrier
+  notTicked: string[]; // listed and left blank by the site; not proof the carrier lacks it
+}
+
+interface thezebraSavingsRow {
+  table: string; // the table's own title
+  name: string; // as printed: "Autopay", "Audible Alarm", "No discounts"
+  averageMonthlyPremium: number | null; // USD per month
+  savingsPercent: number | null; // the site's own figure, -2 for "-2%"; null where blank
+}
+
+interface thezebraBundleRate {
+  carrier: string;
+  withHomeownerBundle: number | null; // USD per month
+  withRenterBundle: number | null; // USD per month
+  noBundle: number | null; // USD per month
+}
+
+interface thezebraDiscountGroup {
+  title: string;
+  discounts: string[];
+}
+
+interface thezebraDiscounts {
+  url: string;
+  asOf: string | null; // ISO-8601, the guide's own last-updated date
+  discountGroups: thezebraDiscountGroup[];
+  byCarrier: thezebraCarrierDiscounts[];
+  savings: thezebraSavingsRow[];
+  bundleRates: thezebraBundleRate[];
+  warnings: string[];
+}
+
   /**
    * US insurance comparison marketplace — side-by-side auto, home and renters rates from 100+
    * carriers, plus published rate research by state, city, vehicle, carrier and driver history.
@@ -162803,6 +163471,38 @@ interface thezebraAutoQuotes {
      * divided out of the monthly one.
      */
     getAutoQuotes(query: thezebraAutoQuotesQuery): Promise<thezebraAutoQuotes>;
+
+    /**
+     * Lists the insurance companies The Zebra publishes a review page for (78 on 2026-12-23), read
+     * from its own sitemap: each carrier's URL name (`slug`, e.g. "state-farm"), its review-page
+     * URL and that page's last-modified date, A to Z in one page. Pass `{ query }` to keep the
+     * carriers whose URL name contains it ("farm bureau"); `results` is [] when none does. The
+     * site publishes no roster with display names, ratings or states, so none is returned, and
+     * head-to-head pages ("geico-vs-progressive") are left out.
+     */
+    listCarriers(query?: thezebraListCarriersQuery): Promise<thezebraCarrierList>;
+
+    /**
+     * Lists every make and model The Zebra publishes an insurance-rates page for (482 models under
+     * 42 makes on 2026-12-23), read from its own sitemap: `make` and `model` as the site's URL
+     * names them ("toyota", "rav4-hybrid"), the page URL and its last-modified date, in one page.
+     * Pass `{ make }` ("Toyota", "Mercedes-Benz") for one make; `results` is [] with the site's
+     * make list in `warnings` when it has none. Trims and model years are not pages.
+     */
+    listVehicles(query?: thezebraListVehiclesQuery): Promise<thezebraVehicleList>;
+
+    /**
+     * Returns The Zebra's car insurance discount tables from its discounts guide: for each of the
+     * 10 large carriers it compares (Allstate, AAA, American Family, Farmers, GEICO, Nationwide,
+     * Progressive, State Farm, Travelers, USAA), which of 18 discounts the site ticks (`offered`)
+     * and which it leaves blank (`notTicked`, which is not the same as not offered); the average
+     * monthly premium and percentage saved for payment discounts and anti-theft devices
+     * (`savings`); and each carrier's monthly rate with a homeowner bundle, a renter bundle and
+     * none (`bundleRates`). Pass `{ carrier }` ("GEICO") for one carrier; `byCarrier` is [] with
+     * the covered carriers in `warnings` when the guide has no row for it. Averages for the site's
+     * standard driver profile, not a quote.
+     */
+    getDiscounts(query?: thezebraDiscountsQuery): Promise<thezebraDiscounts>;
   }
 }
 
@@ -166335,6 +167035,39 @@ interface TockCityVenue {
   businessType: string; // e.g. "Restaurant"
 }
 
+interface TockCollectionVenue {
+  id: number;
+  slug: string; // the venue's business slug, what getBusiness takes
+  name: string;
+  url: string;
+  description: string;
+  cuisines: string;
+  priceRange: string; // e.g. "$$$$"; "" when the venue sets none
+  businessType: string; // "Restaurant" | "Winery" | "Bar" | …
+  neighborhood: string | null;
+  address: string | null;
+  city: string;
+  state: string;
+  country: string;
+  zipCode: string | null;
+  lat: number | null;
+  lng: number | null;
+  website: string | null;
+  timeZone: string;
+  imageUrl: string | null;
+  nextReleaseAt: string | null; // when the venue next releases reservations, in its own time zone, e.g. "2027-01-01T08:00:00"; null when it announces none
+}
+
+interface TockCollection {
+  slug: string; // e.g. "whats-trending"
+  name: string;
+  title: string; // the heading over the grid, e.g. "New on Tock"
+  description: string;
+  url: string;
+  total: number | null; // Tock's own count of venues in the collection; venues holds its first page
+  venues: TockCollectionVenue[];
+}
+
 interface TockAccolade {
   accolade: string; // Tock's award code, e.g. "MichelinGuide"
   year: string;
@@ -166361,6 +167094,16 @@ interface TockCity {
 
   /** Tock reservations platform for restaurants, wineries, and bathhouses. */
   interface Unit {
+    /**
+     * One of Tock's curated collections of venues (exploretock.com/collections/<slug>:
+     * "whats-trending", "wineries", "new", "jba2025-finalists") by slug or URL: its name,
+     * description, Tock's own venue count and the venues on the collection's first page, each with
+     * the business slug getBusiness takes, cuisine, price range, neighborhood, address and
+     * coordinates. A location-aware collection such as "wineries" lists venues near where the
+     * request comes from. A slug Tock does not have throws.
+     */
+    getCollection(collection: string): Promise<TockCollection>;
+
     /**
      * Search Tock venues by name through the site's own nav search, e.g. "Onsen" — returns the
      * slug `getBusiness` takes.
@@ -174577,6 +175320,68 @@ interface VimeoPlayback {
      * `drm: true` and a warning: only the embed plays it. A private video throws. No sign-in.
      */
     getPlayback(args: {video: string}): Promise<VimeoPlayback>;
+  }
+}
+
+declare namespace BowmarkProvider_vinted {
+  // ── Vinted — the unit's own declarations, verbatim ──
+interface VintedSearchArgs {
+  query: string; // the words to search for, e.g. "nike dunk"
+  page?: number; // 1-based results page, default 1 (96 rows a page, 10 pages at most)
+  sort?: "relevance" | "newest_first" | "price_low_to_high" | "price_high_to_low"; // the site's own orders, default relevance
+  priceMin?: number; // lowest asking price, US dollars
+  priceMax?: number; // highest asking price, US dollars
+  condition?: string | string[]; // one or a list of "new with tags", "new without tags", "very good", "good", "satisfactory"
+  brandIds?: number[]; // Vinted's numeric brand ids, e.g. [53] for Nike
+  categoryIds?: number[]; // the number in a vinted.com/catalog/<id>-<name> URL, e.g. [4720]
+}
+
+interface VintedSeller {
+  id: string; // the seller's member id
+  business: boolean; // a registered business seller
+}
+
+interface VintedItem {
+  id: string; // the listing id in its URL
+  title: string;
+  url: string;
+  price: number; // the seller's asking price
+  currency: string; // ISO code of every amount on the row, "USD"
+  buyerProtectionFee: number | null; // Vinted's fee added at checkout
+  totalPrice: number | null; // price plus the fee, before shipping
+  brand: string | null;
+  size: string | null;
+  condition: string | null; // Vinted's label, e.g. "Very good"
+  photoUrl: string | null;
+  favouriteCount: number | null;
+  promoted: boolean; // the seller paid to bump it into the results
+  seller: VintedSeller;
+}
+
+interface VintedSearchPage {
+  results: VintedItem[];
+  total: number | null; // Vinted's own count of matching listings, which stops at 960
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // says when this page is partial (returned < total) and how to ask for the next
+}
+
+  /**
+   * Vinted second-hand marketplace (US site): search listings by words with the site's sort,
+   * price, condition, brand and category filters.
+   */
+  interface Unit {
+    /**
+     * Searches Vinted's US second-hand listings by words, 96 a page in the site's relevance order
+     * (or `sort`: "newest_first", "price_low_to_high", "price_high_to_low"), with its own total
+     * (which stops at 960, 10 pages). Filters: `priceMin`/`priceMax` in US dollars, `condition`
+     * (one or a list of "new with tags", "new without tags", "very good", "good", "satisfactory"),
+     * `brandIds` and `categoryIds` (Vinted's numeric ids). Each result has id, title, url, price,
+     * buyer-protection fee and total, brand, size, condition, photo, favourite count, whether it
+     * is promoted, and the seller's id. `results` is [] when nothing matches.
+     */
+    searchItems(args: VintedSearchArgs): Promise<VintedSearchPage>;
   }
 }
 
@@ -1205442,6 +1206247,7 @@ interface BowmarkProviders {
   genius: BowmarkProvider_genius.Unit;
   geo_so_ch: BowmarkProvider_geo_so_ch.Unit;
   georgia_lottery: BowmarkProvider_georgia_lottery.Unit;
+  gettyimages: BowmarkProvider_gettyimages.Unit;
   github: BowmarkProvider_github.Unit;
   gitlab: BowmarkProvider_gitlab.Unit;
   glama: BowmarkProvider_glama.Unit;
@@ -1206141,6 +1206947,7 @@ interface BowmarkProviders {
   viewrail: BowmarkProvider_viewrail.Unit;
   villagerealtyobx: BowmarkProvider_villagerealtyobx.Unit;
   vimeo: BowmarkProvider_vimeo.Unit;
+  vinted: BowmarkProvider_vinted.Unit;
   visible: BowmarkProvider_visible.Unit;
   vistaprint: BowmarkProvider_vistaprint.Unit;
   voluspa: BowmarkProvider_voluspa.Unit;
