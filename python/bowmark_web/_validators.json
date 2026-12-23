@@ -1,5 +1,5 @@
 {
-  "version": "be8a92e6d798b7aad5b77b961cd6c38228231f7ec911e83ad9e9675d97fc3928",
+  "version": "ceaa0b721ab674b2aa89cf310a6e3cd7b9da0c84075e4627871511aa2f99a812",
   "units": {
     "address_validation": {
       "defs": {
@@ -26623,7 +26623,7 @@
         ]
       },
       "digests": {
-        "searchListings": "34f2bc58daf4014b"
+        "searchListings": "d02bc9edab9dc622"
       }
     },
     "providers.avalonmalibu_com": {
@@ -39728,6 +39728,18 @@
     },
     "providers.britannica": {
       "defs": {
+        "BritannicaArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "BritannicaSearchArgs": {
           "k": "object",
           "props": [
@@ -39751,10 +39763,21 @@
             },
             "optional": false
           }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BritannicaArticleArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchArticles": "ce62b9de1454daa2"
+        "searchArticles": "2ab7106b6309854d",
+        "getArticle": "e64062de305bd9ef"
       }
     },
     "providers.brius": {
@@ -40508,6 +40531,44 @@
             }
           ]
         },
+        "BuzzfeedReactArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "postId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "reaction",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "BuzzfeedSaveArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "postId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "saved",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
         "BuzzfeedSearchArgs": {
           "k": "object",
           "props": [
@@ -40586,6 +40647,66 @@
         }
       },
       "functions": {
+        "getMyProfile": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "savePost": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BuzzfeedSaveArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "reactToPost": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BuzzfeedReactArgs"
+            },
+            "optional": false
+          }
+        ],
         "listTagPosts": [
           {
             "name": "args",
@@ -40699,23 +40820,26 @@
         ]
       },
       "digests": {
-        "listTagPosts": "dbda40f5fdbfa9e6",
-        "getAuthor": "ffbc87d40fd2d748",
-        "listGames": "77f93445d386f4ff",
-        "listNewsletters": "fa5eeb0955400891",
-        "listVideos": "f548c760aa1d92cf",
-        "listShoppingGuides": "eef8f79c9376227d",
-        "listQuizzes": "b9e104706061b461",
-        "listSectionPosts": "b76ae39663fe2528",
-        "listSections": "d1cafecac605316f",
-        "listTrending": "24c9f043e0b60653",
-        "getPost": "a4020a567ae29127",
-        "listComments": "b156d3c286b03e8b",
-        "getQuiz": "2480cf7b2746f6ee",
-        "searchPosts": "19052280d41e914f",
-        "suggestSearch": "dda9fae332ab57c4",
-        "signup": "b041d3edbc64c1fa",
-        "confirmSignup": "dd0c55cdef27c6a8"
+        "getMyProfile": "6b6c023ee6ae0443",
+        "savePost": "b0b74eaced75bd9e",
+        "reactToPost": "9a36ede1752c6a45",
+        "listTagPosts": "a133460d15b748dc",
+        "getAuthor": "fac70cb26ed63af5",
+        "listGames": "6ce9fe9d49e0d113",
+        "listNewsletters": "6be09a876aa31844",
+        "listVideos": "8d9ccf430fbccc99",
+        "listShoppingGuides": "96cb4cb348ee7647",
+        "listQuizzes": "837bd3a6ee194b36",
+        "listSectionPosts": "c7f3a0a6fa9724ab",
+        "listSections": "779cf151a0c4cad4",
+        "listTrending": "5792971243b4b823",
+        "getPost": "edb09dccb9845778",
+        "listComments": "75f286255c160042",
+        "getQuiz": "29551b8911c24a37",
+        "searchPosts": "77f85dab9503053f",
+        "suggestSearch": "dd8b0fb9ecbebe37",
+        "signup": "409f0d2bc72fe6af",
+        "confirmSignup": "05a58ef90a5bd249"
       }
     },
     "providers.bykoket": {
@@ -64633,6 +64757,46 @@
         "confirmSignup": "06c19fd91db4214a"
       }
     },
+    "providers.damai": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "keyword",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "71861ad1eebe5a46"
+      }
+    },
     "providers.dangotecement": {
       "defs": {
         "FindDistributorsFilters": {
@@ -83990,11 +84154,18 @@
               "k": "string"
             },
             "optional": false
+          },
+          {
+            "name": "postcode",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
           }
         ]
       },
       "digests": {
-        "trackParcel": "2508fad7f9413ac4"
+        "trackParcel": "0e0426079794593a"
       }
     },
     "providers.executivehomecare": {
@@ -91578,6 +91749,248 @@
       },
       "digests": {
         "search": "a9671a6be80bc8c7"
+      }
+    },
+    "providers.finn_no": {
+      "defs": {
+        "FinnGetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "details",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "FinnSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "market",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "for_sale"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "for_rent"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "leisure_homes"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "plots"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "leisure_plots"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "location",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "minPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "minSize",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxSize",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "minBedrooms",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "propertyType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "status",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "available"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "sold"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "coming_soon"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "publishedToday",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "lat",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "lon",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "radiusMeters",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_low"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_high"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "largest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchListings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FinnSearchArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getListing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FinnGetArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchListings": "1d84a989264f98aa",
+        "getListing": "b20cb6aca76ea317"
       }
     },
     "providers.firstamericahomes": {
@@ -102949,6 +103362,24 @@
     "providers.glassdoor": {
       "defs": {},
       "functions": {
+        "listCompanyReviews": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listCompanySalaries": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "getEmployerReviews": [
           {
             "name": "query",
@@ -103008,11 +103439,33 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "getEmployerReviews": "dd0b878951afab80",
-        "searchCompanies": "faaddba0c5372629"
+        "listCompanyReviews": "6ecbd02348840e80",
+        "listCompanySalaries": "c2bc9052fdc9cc9a",
+        "getEmployerReviews": "a689d8d9c4e7c6e9",
+        "searchCompanies": "cf5fb9e1157f60f5",
+        "signup": "5dbc8e0db6f4a186",
+        "confirmSignup": "9651e8fb8c30fd1b"
       }
     },
     "providers.glassesusa": {
@@ -106051,6 +106504,15 @@
         }
       },
       "functions": {
+        "getProfile": [
+          {
+            "name": "profile",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "searchProfiles": [
           {
             "name": "args",
@@ -106149,20 +106611,41 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchProfiles": "282cb97ee12f0f49",
-        "searchCommunities": "727d20b92277406b",
-        "searchFundraisers": "851b9a94685b0c0d",
-        "searchCharities": "6ad5810099139920",
-        "getCharity": "183bb38644c7fa10",
-        "getFundraiser": "8e1fa23c32b1dd7e",
-        "listFundraiserDonations": "0f806d586ef4001d",
-        "listCategories": "0218f8059059f2bb",
-        "listFundraiserComments": "77b57ba719079433",
-        "listTrendingCities": "645cb9f983d55692",
-        "listFundraiserUpdates": "1e58afb3100dc9e1"
+        "getProfile": "03d847ae6c520a3b",
+        "searchProfiles": "ed90566a26d98226",
+        "searchCommunities": "3ad0cdda9058a78b",
+        "searchFundraisers": "d3ab26438967f910",
+        "searchCharities": "4f533ffbe4a32294",
+        "getCharity": "8406c449387c1753",
+        "getFundraiser": "45aeeb877e05320c",
+        "listFundraiserDonations": "7d39bd7380e7301a",
+        "listCategories": "7d07d5533e051994",
+        "listFundraiserComments": "755374784f5375b4",
+        "listTrendingCities": "1f6470a57f93e056",
+        "listFundraiserUpdates": "7cdd239b92d91a62",
+        "signup": "cabe7b5932218d26",
+        "confirmSignup": "9d064fafb15a7353"
       }
     },
     "providers.goldin": {
@@ -116786,6 +117269,81 @@
       },
       "digests": {
         "search": "29792c86fa9a2a36"
+      }
+    },
+    "providers.hp": {
+      "defs": {},
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "sku",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "b982c54f5b133e9e",
+        "getProduct": "550ab7e241f2e5b4"
       }
     },
     "providers.hub_docker_com": {
@@ -138300,16 +138858,150 @@
             },
             "optional": true
           }
+        ],
+        "addToCart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "productId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "skuId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "quantity",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "removeFromCart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "cartItemId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getRewards": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listWishlist": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "search": "09962d0903b4ccaf",
-        "getProduct": "57be833b06d9dad1",
-        "listCategories": "ed73008ab46ffb93",
-        "listDeals": "3eb12d5f058f3779",
-        "findStores": "7f034c2ec0517782",
-        "getProductReviews": "37f42f7c80a3df32",
-        "getCart": "fc085f3a5f5b7825"
+        "search": "5715df860afa3727",
+        "getProduct": "99a5f0996aa226c1",
+        "listCategories": "bcad9157f343deef",
+        "listDeals": "149d738f8b4c360c",
+        "findStores": "5dcd803b96c1a40b",
+        "getProductReviews": "30eee1e8e1a8a60f",
+        "getCart": "aafb6abdd961cd6f",
+        "addToCart": "edcef4c91222b96e",
+        "removeFromCart": "e7b5ec7fa8e45e8c",
+        "getRewards": "6468404105e7f11d",
+        "listWishlist": "7b46a95fe492df89"
       }
     },
     "providers.kompan": {
@@ -158888,6 +159580,130 @@
         "getDocs": "67fc01fa148d65fa"
       }
     },
+    "providers.minted": {
+      "defs": {
+        "MintedCardSelections": {
+          "k": "object",
+          "props": [
+            {
+              "name": "color",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "paper",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "format",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "printMethod",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "quantity",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "customFoil",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "greeting",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "MintedSearchOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "priceCard": [
+          {
+            "name": "groupSlug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "sku",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "styleSlug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "selections",
+            "schema": {
+              "k": "ref",
+              "name": "MintedCardSelections"
+            },
+            "optional": false
+          }
+        ],
+        "searchCards": [
+          {
+            "name": "category",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "MintedSearchOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "priceCard": "451f1184fec9afb6",
+        "searchCards": "6c29e2398501ad36"
+      }
+    },
     "providers.mintmobile": {
       "defs": {
         "MintMobilePlansOptions": {
@@ -162037,6 +162853,44 @@
       },
       "digests": {
         "search": "67591fc557498f1d"
+      }
+    },
+    "providers.mobygames": {
+      "defs": {
+        "MobygamesSearchOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchByTitle": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "MobygamesSearchOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchByTitle": "4da3a86b8574c143"
       }
     },
     "providers.modernize_com": {
@@ -179209,6 +180063,58 @@
         "getQuote": "7fed959bfd1b084b"
       }
     },
+    "providers.palmettostatearmory": {
+      "defs": {},
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "4b3524e40c4e1765",
+        "getProduct": "a60ae0897d80b28b"
+      }
+    },
     "providers.paramountplus": {
       "defs": {
         "browseByGenreArgs": {
@@ -195502,6 +196408,18 @@
               "optional": true
             }
           ]
+        },
+        "MenuArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -195523,11 +196441,22 @@
             },
             "optional": false
           }
+        ],
+        "menu": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MenuArgs"
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "locations": "cfe8f6e39e1ccbe4",
-        "location": "b1471f28ddccd93b"
+        "locations": "7448c85ca77c8997",
+        "location": "502f43dfcb9fb712",
+        "menu": "a49d7356470b674d"
       }
     },
     "providers.rakuten": {
@@ -217355,9 +218284,38 @@
               "optional": false
             }
           ]
+        },
+        "SourceForgeSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SourceForgeSearchArgs"
+            },
+            "optional": false
+          }
+        ],
         "getProject": [
           {
             "name": "args",
@@ -217390,9 +218348,10 @@
         ]
       },
       "digests": {
-        "getProject": "b8051f54b32d9678",
-        "getLatestRelease": "ebf7546c932f1a8c",
-        "listFiles": "d8b402176d16899c"
+        "search": "0ea72b5db21864d3",
+        "getProject": "7bda579683c0ab97",
+        "getLatestRelease": "6e0a2fc7486b88e5",
+        "listFiles": "31400f9038350a06"
       }
     },
     "providers.southwest": {
@@ -229808,6 +230767,145 @@
         "searchServices": "e9118d33dfa6db09"
       }
     },
+    "providers.tastingtable_com": {
+      "defs": {
+        "TastingTableCategoryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TastingTableListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TastingTablePageArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TastingTableSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TastingTableSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TastingTableListArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listCategories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TastingTableCategoryArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getRecipe": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TastingTablePageArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TastingTablePageArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchArticles": "b0e7b69be718dac5",
+        "listArticles": "aa7909396fa498d4",
+        "listCategories": "be54fc96858a9445",
+        "getRecipe": "0dc0fc8b51622c58",
+        "getArticle": "ca10613722319c02"
+      }
+    },
     "providers.tatango": {
       "defs": {},
       "functions": {
@@ -240679,6 +241777,271 @@
       "digests": {
         "listPackages": "192ff1be51631e76",
         "getPackageDetails": "1040453b755122d9"
+      }
+    },
+    "providers.torrid": {
+      "defs": {
+        "torridBrowseArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "size",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "best_sellers"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_low"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_high"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "torridCategoryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "torridGetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "torridSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "size",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "best_sellers"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_low"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_high"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "torridStoreArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "radiusMiles",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sku",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "torridSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "torridGetArgs"
+            },
+            "optional": false
+          }
+        ],
+        "browseCategory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "torridBrowseArgs"
+            },
+            "optional": false
+          }
+        ],
+        "findCategories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "torridCategoryArgs"
+            },
+            "optional": false
+          }
+        ],
+        "findStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "torridStoreArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "cc6ddecb08fb1938",
+        "getProduct": "d77b40256f3068ff",
+        "browseCategory": "b56857c4c08fb73a",
+        "findCategories": "cb9f4f78263fa241",
+        "findStores": "1042fe53b3587a14"
       }
     },
     "providers.totalplastics": {
@@ -270037,6 +271400,39 @@
         "search": "ff7a9e79956d0ad8",
         "getProduct": "18da12913bb59c08",
         "addToCart": "80a7d02e6ee6f5c6"
+      }
+    },
+    "providers.youku": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "keyword",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "004b2a1a2394a960"
       }
     },
     "providers.yourarborhome": {

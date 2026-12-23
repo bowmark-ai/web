@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: be8a92e6d798b7aad5b77b961cd6c38228231f7ec911e83ad9e9675d97fc3928
-# 104 capabilities, 1259 providers, 7872 typed functions, 20 refused.
+# Manifest version: ceaa0b721ab674b2aa89cf310a6e3cd7b9da0c84075e4627871511aa2f99a812
+# 104 capabilities, 1268 providers, 7910 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -19000,6 +19000,32 @@ class Prv_britannica_BritannicaHit_Out(TypedDict):
     topResult: bool
     imageUrl: str | None
 
+class Prv_britannica_BritannicaArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_britannica_BritannicaArticle_Out(TypedDict):
+    title: str
+    url: str
+    section: str | None
+    descriptor: str | None
+    description: str | None
+    lead: str
+    quickFacts: list[Prv_britannica_BritannicaArticle_Out_quickFacts_item_Out]
+    imageUrl: str | None
+    authors: list[Prv_britannica_BritannicaArticle_Out_authors_item_Out]
+    breadcrumbs: list[str]
+    datePublished: str | None
+    dateModified: str | None
+    wordCount: float | None
+
+class Prv_britannica_BritannicaArticle_Out_quickFacts_item_Out(TypedDict):
+    label: str
+    value: str
+
+class Prv_britannica_BritannicaArticle_Out_authors_item_Out(TypedDict):
+    name: str
+    url: str | None
+
 class Prv_brius_BriusProviderSearch_Out(TypedDict):
     query: str
     providers: list[Prv_brius_BriusProviderListing_Out]
@@ -19376,6 +19402,25 @@ class Prv_businessinsider_com_BusinessInsiderPostedComment_Out(TypedDict):
     status: NotRequired[str]
     createdAt: NotRequired[str]
     parentId: NotRequired[str]
+
+class Prv_buzzfeed_BuzzfeedMyProfile_Out(TypedDict):
+    email: str
+
+class Prv_buzzfeed_BuzzfeedSaveArgs_In(TypedDict):
+    postId: str
+    saved: NotRequired[bool]
+
+class Prv_buzzfeed_BuzzfeedSaveResult_Out(TypedDict):
+    postId: str
+    saved: bool
+
+class Prv_buzzfeed_BuzzfeedReactArgs_In(TypedDict):
+    postId: str
+    reaction: str
+
+class Prv_buzzfeed_BuzzfeedReactResult_Out(TypedDict):
+    postId: str
+    reaction: str
 
 class Prv_buzzfeed_BuzzfeedTagArgs_In(TypedDict):
     tag: str
@@ -31194,6 +31239,34 @@ class Prv_dailymotion_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_damai_search_args_In(TypedDict):
+    keyword: str
+    city: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_damai_DamaiSearchPage_Out(TypedDict):
+    results: list[Prv_damai_DamaiShow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_damai_DamaiShow_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    city: str | None
+    venue: str | None
+    show_time: str | None
+    price_range: str | None
+    price_low: float | None
+    price_high: float | None
+    category: str | None
+    performers: list[str]
+    status: str | None
+    image: str | None
+
 class Prv_dangotecement_FindDistributorsFilters_In(TypedDict):
     query: NotRequired[str]
     type: NotRequired[Literal["distributor"] | Literal["retailer"]]
@@ -40269,6 +40342,7 @@ class Prv_evri_EvriParcel_Out(TypedDict):
     type: str | None
     sender: str | None
     events: list[Prv_evri_EvriEvent_Out]
+    otherParcels: list[Prv_evri_EvriShipment_Out]
 
 class Prv_evri_EvriEvent_Out(TypedDict):
     stageCode: str
@@ -40276,6 +40350,13 @@ class Prv_evri_EvriEvent_Out(TypedDict):
     code: str | None
     description: str | None
     dateTime: str | None
+
+class Prv_evri_EvriShipment_Out(TypedDict):
+    status: str | None
+    statusCode: str | None
+    type: str | None
+    sender: str | None
+    events: list[Prv_evri_EvriEvent_Out]
 
 class Prv_executivehomecare_ExecutivehomecareFindLocalOfficeArgs_In(TypedDict):
     zip: str
@@ -43572,6 +43653,158 @@ class Prv_findmcp_app_FindMcpServer_Out(TypedDict):
     name: str
     description: str
     category: str | None
+    url: str
+
+class Prv_finn_no_FinnSearchArgs_In(TypedDict):
+    market: NotRequired[Literal["for_sale"] | Literal["for_rent"] | Literal["leisure_homes"] | Literal["plots"] | Literal["leisure_plots"]]
+    location: NotRequired[str]
+    query: NotRequired[str]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    minSize: NotRequired[float]
+    maxSize: NotRequired[float]
+    minBedrooms: NotRequired[float]
+    propertyType: NotRequired[str | Sequence[str]]
+    status: NotRequired[Literal["available"] | Literal["sold"] | Literal["coming_soon"]]
+    publishedToday: NotRequired[bool]
+    lat: NotRequired[float]
+    lon: NotRequired[float]
+    radiusMeters: NotRequired[float]
+    sort: NotRequired[Literal["newest"] | Literal["price_low"] | Literal["price_high"] | Literal["largest"] | Literal["relevance"]]
+    page: NotRequired[float]
+
+class Prv_finn_no_FinnSearchPage_Out(TypedDict):
+    results: list[Prv_finn_no_FinnListingRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    market: str
+    location: Prv_finn_no_FinnSearchPage_Out_location_u0_Out | None
+    homesCount: float
+    searchUrl: str
+
+class Prv_finn_no_FinnListingRow_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    status: Literal["available"] | Literal["coming_soon"] | Literal["sold"] | Literal["let"] | Literal["removed"]
+    address: str | None
+    areaName: str | None
+    propertyType: str | None
+    ownershipType: str | None
+    askingPrice: float | None
+    askingPriceMax: float | None
+    totalPrice: float | None
+    totalPriceMax: float | None
+    sharedCostMonthly: float | None
+    monthlyRent: float | None
+    sizeM2: float | None
+    sizeMaxM2: float | None
+    plotSizeM2: float | None
+    bedrooms: float | None
+    bedroomsMax: float | None
+    furnished: str | None
+    isNewBuildProject: bool
+    privateSeller: bool
+    agency: str | None
+    viewings: list[str]
+    lat: float | None
+    lon: float | None
+    image: str | None
+    publishedAt: str | None
+    publishedAgo: str | None
+
+class Prv_finn_no_FinnSearchPage_Out_location_u0_Out(TypedDict):
+    id: str
+    name: str
+
+class Prv_finn_no_FinnGetArgs_In(TypedDict):
+    id: NotRequired[str]
+    url: NotRequired[str]
+    details: NotRequired[bool]
+
+class Prv_finn_no_FinnListing_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    status: Literal["available"] | Literal["coming_soon"] | Literal["sold"] | Literal["let"] | Literal["removed"]
+    statusSince: str | None
+    category: str | None
+    address: str | None
+    postalCode: str | None
+    postalPlace: str | None
+    areaName: str | None
+    region: list[str]
+    lat: float | None
+    lon: float | None
+    propertyType: str | None
+    ownershipType: str | None
+    askingPrice: float | None
+    totalPrice: float | None
+    purchaseCosts: float | None
+    sharedDebt: float | None
+    sharedCostMonthly: float | None
+    municipalFeesYearly: float | None
+    taxValue: float | None
+    monthlyRent: float | None
+    deposit: float | None
+    rentIncludes: str | None
+    rentalFrom: str | None
+    rentalTo: str | None
+    usableAreaM2: float | None
+    internalAreaM2: float | None
+    externalAreaM2: float | None
+    balconyAreaM2: float | None
+    primaryAreaM2: float | None
+    plotSizeM2: float | None
+    plotOwned: bool | None
+    rooms: float | None
+    bedrooms: float | None
+    floor: float | None
+    constructionYear: float | None
+    energyLabel: str | None
+    furnished: str | None
+    petsAllowed: bool | None
+    facilities: list[str]
+    viewings: list[Prv_finn_no_FinnListing_Out_viewings_item_Out]
+    agency: str | None
+    description: str | None
+    detailHeadings: list[str]
+    details: list[Prv_finn_no_FinnListing_Out_details_item_Out]
+    units: list[Prv_finn_no_FinnUnit_Out]
+    images: list[str]
+    links: list[Prv_finn_no_FinnListing_Out_links_item_Out]
+    lastEdited: str | None
+
+Prv_finn_no_FinnListing_Out_viewings_item_Out = TypedDict(
+    "Prv_finn_no_FinnListing_Out_viewings_item_Out",
+    {
+    "date": str | None,
+    "from": str | None,
+    "to": str | None,
+    "note": str | None,
+    },
+)
+
+class Prv_finn_no_FinnListing_Out_details_item_Out(TypedDict):
+    heading: str
+    text: str
+
+class Prv_finn_no_FinnUnit_Out(TypedDict):
+    id: str
+    url: str
+    name: str | None
+    sold: bool
+    askingPrice: float | None
+    totalPrice: float | None
+    sizeM2: float | None
+    bedrooms: float | None
+    floor: float | None
+
+class Prv_finn_no_FinnListing_Out_links_item_Out(TypedDict):
+    title: str
     url: str
 
 class Prv_firstamericahomes_FirstamericahomesSearchFilters_In(TypedDict):
@@ -48297,6 +48530,36 @@ class Prv_glama_GlamaRemoteServer_Out(TypedDict):
     healthy: bool | None
     url: str
 
+class Prv_glassdoor_GlassdoorReviewList_Out(TypedDict):
+    employerId: str
+    totalReviews: float | None
+    reviews: list[Prv_glassdoor_GlassdoorReview_Out]
+
+class Prv_glassdoor_GlassdoorReview_Out(TypedDict):
+    reviewId: str
+    title: str
+    rating: float | None
+    date: str | None
+    jobTitle: str | None
+    tags: list[str]
+    pros: str | None
+    cons: str | None
+    blurredOnSite: bool
+    url: str
+
+class Prv_glassdoor_GlassdoorSalaryList_Out(TypedDict):
+    employerId: str
+    totalJobTitles: float | None
+    salaries: list[Prv_glassdoor_GlassdoorSalary_Out]
+
+class Prv_glassdoor_GlassdoorSalary_Out(TypedDict):
+    jobTitle: str
+    reportCount: float | None
+    payRange: str | None
+    payPeriod: str | None
+    blurredOnSite: bool
+    url: str
+
 class Prv_glassdoor_getEmployerReviews_query_u2_In(TypedDict):
     url: NotRequired[str]
     employerId: NotRequired[str | float]
@@ -48322,6 +48585,46 @@ class Prv_glassdoor_GlassdoorCompany_Out(TypedDict):
     overviewUrl: str
     reviewsUrl: str
     logoUrl: str | None
+
+class Prv_glassdoor_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_glassdoor_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_glassdoor_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_glassdoor_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_glassdoor_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_glassdoor_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_glassdoor_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_glassdoor_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_glassesusa_GlassesusaSearchResult_Out(TypedDict):
     url: str
@@ -49540,6 +49843,33 @@ class Prv_gobrightwing_JobDetails_Out(TypedDict):
     applyUrl: str
     requirements: NotRequired[list[str]]
 
+class Prv_gofundme_GofundmeProfile_Out(TypedDict):
+    id: str
+    slug: str
+    url: str
+    name: str
+    bio: str | None
+    ownerType: str | None
+    imageUrl: str | None
+    followerCount: float | None
+    followingCount: float | None
+    fundraisers: list[Prv_gofundme_GofundmeProfileFundraiser_Out]
+
+class Prv_gofundme_GofundmeProfileFundraiser_Out(TypedDict):
+    title: str | None
+    slug: str | None
+    url: str | None
+    goal: Prv_gofundme_GofundmeProfileFundraiser_Out_goal_u0_Out | None
+    raised: Prv_gofundme_GofundmeProfileFundraiser_Out_raised_u0_Out | None
+
+class Prv_gofundme_GofundmeProfileFundraiser_Out_goal_u0_Out(TypedDict):
+    amount: float
+    currency: str | None
+
+class Prv_gofundme_GofundmeProfileFundraiser_Out_raised_u0_Out(TypedDict):
+    amount: float
+    currency: str | None
+
 class Prv_gofundme_GofundmePeopleSearchArgs_In(TypedDict):
     query: str
     page: NotRequired[float]
@@ -49791,6 +50121,46 @@ class Prv_gofundme_GofundmeFundraiserUpdate_Out(TypedDict):
     authorType: str | None
     photoUrls: list[str]
     youtubeVideoId: str | None
+
+class Prv_gofundme_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_gofundme_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_gofundme_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_gofundme_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_gofundme_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_gofundme_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_gofundme_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_gofundme_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_goldin_GoldinSearchResultsArgs_In(TypedDict):
     query: str
@@ -55167,6 +55537,57 @@ class Prv_hottopic_HottopicOffer_Out(TypedDict):
     currency: str | None
     availability: str | None
     url: str
+
+class Prv_hp_searchProducts_args_u1_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_hp_HpProductPage_Out(TypedDict):
+    results: list[Prv_hp_HpProduct_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_hp_HpProduct_Out(TypedDict):
+    sku: str
+    name: str
+    url: str
+    price: float | None
+    listPrice: float | None
+    inStock: bool | None
+    category: str | None
+    rating: float | None
+    reviewCount: float | None
+    configurable: bool
+    image: str | None
+    highlights: list[str]
+
+class Prv_hp_getProduct_args_u1_In(TypedDict):
+    sku: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_hp_HpProductDetail_Out(TypedDict):
+    sku: str
+    name: str
+    url: str
+    price: float | None
+    listPrice: float | None
+    inStock: bool | None
+    category: str | None
+    rating: float | None
+    reviewCount: float | None
+    configurable: bool
+    image: str | None
+    highlights: list[str]
+    quantityAvailable: float | None
+    specs: list[Prv_hp_HpProductDetail_Out_specs_item_Out]
+    warnings: list[str]
+
+class Prv_hp_HpProductDetail_Out_specs_item_Out(TypedDict):
+    name: str
+    value: str
 
 class Prv_hub_docker_com_hub_docker_comRepoPage_Out(TypedDict):
     results: list[Prv_hub_docker_com_hub_docker_comRepo_Out]
@@ -64182,14 +64603,49 @@ class Prv_kohls_ListCoverage_Out(TypedDict):
     nextCursor: str | None
 
 class Prv_kohls_KohlsCart_Out(TypedDict):
+    cartId: str
     lines: list[Prv_kohls_KohlsCart_Out_lines_item_Out]
     subtotal: float | None
 
 class Prv_kohls_KohlsCart_Out_lines_item_Out(TypedDict):
+    cartItemId: str | None
     webId: str | None
-    title: str
+    skuId: str | None
+    title: str | None
     quantity: float
     price: float | None
+
+class Prv_kohls_addToCart_args_In(TypedDict):
+    productId: str
+    skuId: str
+    quantity: NotRequired[float]
+
+class Prv_kohls_removeFromCart_args_In(TypedDict):
+    cartItemId: str
+
+class Prv_kohls_KohlsRewards_Out(TypedDict):
+    kohlsCash: list[Prv_kohls_KohlsRewards_Out_kohlsCash_item_Out]
+    offers: list[Prv_kohls_KohlsRewards_Out_offers_item_Out]
+
+class Prv_kohls_KohlsRewards_Out_kohlsCash_item_Out(TypedDict):
+    itemKey: str | None
+    originalBalance: float | None
+    amount: float | None
+    state: str | None
+
+class Prv_kohls_KohlsRewards_Out_offers_item_Out(TypedDict):
+    offerId: str | None
+    promoCode: str | None
+
+class Prv_kohls_KohlsWishlist_Out(TypedDict):
+    items: list[Prv_kohls_KohlsWishlist_Out_items_item_Out]
+    total: float | None
+
+class Prv_kohls_KohlsWishlist_Out_items_item_Out(TypedDict):
+    listItemId: str | None
+    webId: str | None
+    skuId: str | None
+    title: str | None
 
 class Prv_kompan_KompanSearchResult_Out(TypedDict):
     productNo: str
@@ -72741,6 +73197,89 @@ class Prv_minimax_MinimaxDocPage_Out(TypedDict):
     description: str | None
     content: str
 
+class Prv_minted_MintedCardSelections_In(TypedDict):
+    color: NotRequired[str]
+    paper: NotRequired[str]
+    format: NotRequired[str]
+    printMethod: NotRequired[str]
+    quantity: NotRequired[float]
+    customFoil: NotRequired[bool]
+    greeting: NotRequired[str]
+
+class Prv_minted_MintedCardPrice_Out(TypedDict):
+    sku: str
+    groupSlug: str
+    styleSlug: str
+    selected: Prv_minted_MintedCardPrice_Out_selected_Out
+    basePrice: float
+    optionUpcharges: Mapping[str, float]
+    totalPrice: float
+    promo: Prv_minted_MintedCardPrice_Out_promo_u0_Out | None
+    quantityTable: list[Prv_minted_MintedCardPrice_Out_quantityTable_item_Out]
+    optionRanges: Mapping[str, Prv_minted_MintedCardPrice_Out_optionRanges_value_Out]
+    choices: Prv_minted_MintedCardPrice_Out_choices_Out
+    personalizeUrl: str
+
+class Prv_minted_MintedCardPrice_Out_selected_Out(TypedDict):
+    color: str
+    paper: str
+    format: str
+    printMethod: str
+    quantity: float
+    customFoil: bool
+    greeting: str
+    formFactor: str
+    shape: str
+
+class Prv_minted_MintedCardPrice_Out_promo_u0_Out(TypedDict):
+    code: str
+    discountedTotal: float
+    note: str
+
+class Prv_minted_MintedCardPrice_Out_quantityTable_item_Out(TypedDict):
+    quantity: float
+    price: float
+
+class Prv_minted_MintedCardPrice_Out_optionRanges_value_Out(TypedDict):
+    low: float
+    high: float
+
+class Prv_minted_MintedCardPrice_Out_choices_Out(TypedDict):
+    color: list[Prv_minted_MintedCardPrice_Out_choices_Out_color_item_Out]
+    paper: list[str]
+    format: list[str]
+    printMethod: list[str]
+    greeting: list[str]
+
+class Prv_minted_MintedCardPrice_Out_choices_Out_color_item_Out(TypedDict):
+    id: str
+    name: str
+
+class Prv_minted_MintedSearchOptions_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_minted_MintedCardPage_Out(TypedDict):
+    results: list[Prv_minted_MintedCardDesign_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_minted_MintedCardDesign_Out(TypedDict):
+    sku: str
+    title: str
+    styleSlug: str
+    artistName: str
+    groupSlug: str
+    dimension: str
+    colorways: list[Prv_minted_MintedCardDesign_Out_colorways_item_Out]
+    url: str
+
+class Prv_minted_MintedCardDesign_Out_colorways_item_Out(TypedDict):
+    id: str
+    name: str
+
 class Prv_mintmobile_MintMobilePlansOptions_In(TypedDict):
     months: NotRequired[Literal[3] | Literal[6] | Literal[12] | None]
 
@@ -73992,6 +74531,31 @@ class Prv_mobile_de_MobileDeListing_Out(TypedDict):
     seller: str | None
     sponsored: bool
     url: str
+
+class Prv_mobygames_MobygamesSearchOptions_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_mobygames_MobygamesSearchPage_Out(TypedDict):
+    results: list[Prv_mobygames_MobygamesGameResult_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_mobygames_MobygamesGameResult_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    releaseDate: str | None
+    year: float | None
+    alsoKnownAs: str | None
+    imageUrl: str | None
+    platforms: list[Prv_mobygames_MobygamesPlatformRelease_Out]
+
+class Prv_mobygames_MobygamesPlatformRelease_Out(TypedDict):
+    name: str
+    year: float | None
 
 class Prv_modernize_com_ModernizeProjectType_Out(TypedDict):
     value: str
@@ -81874,6 +82438,48 @@ class Prv_pallet2ship_Pallet2ShipQuote_Out(TypedDict):
     transit: str | None
     estimatedDelivery: str | None
 
+class Prv_palmettostatearmory_searchProducts_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_palmettostatearmory_SearchPage_Out(TypedDict):
+    results: list[Prv_palmettostatearmory_Listing_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_palmettostatearmory_Listing_Out(TypedDict):
+    name: str
+    url: str
+    sku: str | None
+    price: float | None
+    originalPrice: float | None
+    currency: Literal["USD"]
+    inStock: bool | None
+    availability: Literal["in_stock"] | Literal["out_of_stock"] | Literal["unknown"]
+    ratingPercent: float | None
+    reviewCount: float | None
+    imageUrl: str | None
+
+class Prv_palmettostatearmory_getProduct_args_In(TypedDict):
+    url: str
+
+class Prv_palmettostatearmory_Product_Out(TypedDict):
+    name: str
+    url: str
+    sku: str | None
+    brand: str | None
+    mpn: str | None
+    upc: str | None
+    price: float | None
+    originalPrice: float | None
+    currency: Literal["USD"]
+    inStock: bool
+    specs: Mapping[str, str]
+    imageUrl: str | None
+
 class Prv_paramountplus_getLiveScheduleArgs_In(TypedDict):
     pass
 
@@ -89222,6 +89828,17 @@ class Prv_raisingcanes_LocationHours_Out(TypedDict):
     days: list[str]
     opens: str
     closes: str
+
+class Prv_raisingcanes_MenuArgs_In(TypedDict):
+    category: NotRequired[str]
+
+class Prv_raisingcanes_MenuItem_Out(TypedDict):
+    name: str
+    category: str
+    description: str | None
+    calories: str | None
+    imageUrl: str | None
+    orderUrl: str | None
 
 class Prv_rakuten_RakutenStoreDetail_Out(TypedDict):
     slug: str
@@ -99095,6 +99712,28 @@ class Prv_soundcloud_ScPlaylist_Out(TypedDict):
     createdAt: str | None
     tracks: list[Prv_soundcloud_ScTrack_Out]
 
+class Prv_sourceforge_SourceForgeSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_sourceforge_SourceForgeSearchPage_Out(TypedDict):
+    results: list[Prv_sourceforge_SourceForgeSearchResult_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_sourceforge_SourceForgeSearchResult_Out(TypedDict):
+    shortname: str
+    name: str
+    url: str
+    summary: str | None
+    snippet: str | None
+    downloadsThisWeek: float | None
+    lastUpdated: str | None
+    iconUrl: str | None
+
 class Prv_sourceforge_SourceForgeProjectArgs_In(TypedDict):
     project: str
 
@@ -105501,6 +106140,107 @@ class Prv_taskrabbit_taskrabbitSearchResult_Out(TypedDict):
     query: str
     services: list[Prv_taskrabbit_taskrabbitService_Out]
 
+class Prv_tastingtable_com_TastingTableSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_tastingtable_com_TastingTableSearch_Out(TypedDict):
+    results: list[Prv_tastingtable_com_TastingTableHit_Out]
+    coverage: Prv_tastingtable_com_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_tastingtable_com_TastingTableHit_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    modified: str | None
+
+class Prv_tastingtable_com_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_tastingtable_com_TastingTableListArgs_In(TypedDict):
+    category: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_tastingtable_com_TastingTableList_Out(TypedDict):
+    results: list[Prv_tastingtable_com_TastingTableCard_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_tastingtable_com_TastingTableCard_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    summary: str | None
+    published: str | None
+    image: str | None
+
+class Prv_tastingtable_com_TastingTableCategoryArgs_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_tastingtable_com_TastingTableCategories_Out(TypedDict):
+    results: list[Prv_tastingtable_com_TastingTableCategory_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_tastingtable_com_TastingTableCategory_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+
+class Prv_tastingtable_com_TastingTablePageArgs_In(TypedDict):
+    url: NotRequired[str]
+    id: NotRequired[str]
+
+class Prv_tastingtable_com_TastingTableRecipe_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    description: str
+    authors: list[str]
+    published: str | None
+    servings: str | None
+    prepMinutes: float | None
+    cookMinutes: float | None
+    totalMinutes: float | None
+    ingredients: list[str]
+    steps: list[str]
+    cuisine: str | None
+    course: str | None
+    keywords: list[str]
+    rating: Prv_tastingtable_com_TastingTableRecipe_Out_rating_u0_Out | None
+    nutrition: Mapping[str, str] | None
+    image: str | None
+
+class Prv_tastingtable_com_TastingTableRecipe_Out_rating_u0_Out(TypedDict):
+    value: float
+    count: float
+
+class Prv_tastingtable_com_TastingTableArticle_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    summary: str
+    authors: list[str]
+    published: str | None
+    updated: str | None
+    categories: list[str]
+    image: str | None
+    isRecipe: bool
+    text: str
+
 class Prv_tatango_listPages_args_In(TypedDict):
     query: NotRequired[str]
     section: NotRequired[str]
@@ -110511,6 +111251,127 @@ class Prv_topviewtix_topviewtixPackageDetails_Out(TypedDict):
     blockedDates: list[str]
     soldOutDates: list[str]
     availableUntil: str | None
+
+class Prv_torrid_torridSearchArgs_In(TypedDict):
+    query: str
+    size: NotRequired[str]
+    sort: NotRequired[Literal["relevance"] | Literal["newest"] | Literal["best_sellers"] | Literal["price_low"] | Literal["price_high"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_torrid_torridProductList_Out(TypedDict):
+    results: list[Prv_torrid_torridProduct_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_torrid_torridProduct_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    image: str | None
+    color: str | None
+    price: float | None
+    originalPrice: float | None
+    currency: Literal["USD"]
+    promotion: str | None
+    rating: float | None
+    clearance: bool
+    inStock: bool | None
+    sizesInStock: list[str] | None
+
+class Prv_torrid_torridGetArgs_In(TypedDict):
+    id: str
+
+class Prv_torrid_torridProductDetail_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    url: str
+    image: str | None
+    color: str | None
+    price: float | None
+    originalPrice: float | None
+    currency: Literal["USD"]
+    promotions: list[str]
+    finalSale: bool
+    inStock: bool | None
+    rating: float | None
+    reviewCount: float | None
+    colors: list[Prv_torrid_torridColor_Out]
+    sizes: list[Prv_torrid_torridSize_Out]
+    skus: list[str]
+    description: list[str]
+    warnings: list[str]
+
+class Prv_torrid_torridColor_Out(TypedDict):
+    id: str
+    name: str
+    price: float | None
+    selected: bool
+
+class Prv_torrid_torridSize_Out(TypedDict):
+    size: str
+    label: str
+    sku: str | None
+    inStock: bool
+
+class Prv_torrid_torridBrowseArgs_In(TypedDict):
+    category: str
+    size: NotRequired[str]
+    sort: NotRequired[Literal["relevance"] | Literal["newest"] | Literal["best_sellers"] | Literal["price_low"] | Literal["price_high"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_torrid_torridCategoryArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_torrid_torridCategoryList_Out(TypedDict):
+    results: list[Prv_torrid_torridCategory_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_torrid_torridCategory_Out(TypedDict):
+    path: str
+    name: str
+    url: str
+
+class Prv_torrid_torridStoreArgs_In(TypedDict):
+    zip: str
+    radiusMiles: NotRequired[float]
+    sku: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_torrid_torridStoreList_Out(TypedDict):
+    results: list[Prv_torrid_torridStore_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_torrid_torridStore_Out(TypedDict):
+    id: str
+    name: str
+    address: str
+    city: str
+    state: str
+    zip: str
+    phone: str | None
+    hours: list[str]
+    latitude: float | None
+    longitude: float | None
+    miles: float | None
+    stock: float | None
+    pickupAvailable: bool | None
 
 class Prv_totalplastics_TotalplasticsQuoteFormFields_Out(TypedDict):
     title: str
@@ -123595,6 +124456,40 @@ class Prv_yorkwallcoverings_YorkWallcoveringsCheckoutHandoff_Out_summary_u0_Out_
     url: NotRequired[str]
     id: NotRequired[str]
 
+class Prv_youku_search_args_In(TypedDict):
+    keyword: str
+    page: NotRequired[float]
+
+class Prv_youku_YoukuSearchPage_Out(TypedDict):
+    results: list[Prv_youku_YoukuRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_youku_YoukuRow_Out(TypedDict):
+    kind: Literal["show"] | Literal["video"]
+    id: str
+    title: str
+    url: str
+    source: str | None
+    on_youku: bool
+    details: str | None
+    episode_total: float | None
+    director: str | None
+    cast: str | None
+    status: str | None
+    image: str | None
+    episodes: list[Prv_youku_YoukuEpisode_Out]
+    uploader: str | None
+    published: str | None
+    duration: str | None
+
+class Prv_youku_YoukuEpisode_Out(TypedDict):
+    title: str
+    url: str
+
 class Prv_yourarborhome_SearchHomesFilters_In(TypedDict):
     city: NotRequired[str]
     minPrice: NotRequired[float]
@@ -135180,7 +136075,8 @@ class Prv_bricklink(Protocol):
 
 class Prv_britannica(Protocol):
     """Encyclopaedia Britannica — searchArticles(query) returns matching encyclopedia entries
-    (title, url, section, descriptor, snippet) from britannica.com's own search.
+    (title, url, section, descriptor, snippet) from britannica.com's own search;
+    getArticle({ url }) reads one entry's lead text, quick facts, authors and dates.
     """
 
     async def searchArticles(self, args: Prv_britannica_BritannicaSearchArgs_In, /) -> Prv_britannica_BritannicaSearchPage_Out:
@@ -135188,6 +136084,15 @@ class Prv_britannica(Protocol):
         Returns a page envelope whose results start with the top result (topResult: true, with
         an image) then the ranked list, each with title, url, section (biography, science,
         place, story...), a descriptor such as "German-American physicist", and a snippet.
+        """
+
+    async def getArticle(self, args: Prv_britannica_BritannicaArticleArgs_In, /) -> Prv_britannica_BritannicaArticle_Out:
+        """Reads one Britannica entry from a url searchArticles returned (`{ url:
+        "https://www.britannica.com/biography/Albert-Einstein" }`). Returns title, canonical
+        url, section, descriptor, Britannica's own summary (description), the opening paragraphs
+        (lead), the Quick Facts rows when the entry has them, image, authors, breadcrumbs,
+        published/modified dates and the whole entry's word count. Only britannica.com urls are
+        read; a url with no entry throws a clear not-found error.
         """
 
 class Prv_brius(Protocol):
@@ -135392,6 +136297,15 @@ class Prv_buzzfeed(Protocol):
     """BuzzFeed (buzzfeed.com): search posts, read articles, listicles and quizzes, and see
     trending, sections, authors and comments.
     """
+
+    async def getMyProfile(self, opts: ConnectionOption | None = None, /) -> Prv_buzzfeed_BuzzfeedMyProfile_Out:
+        """Returns the signed-in caller's BuzzFeed account email."""
+
+    async def savePost(self, args: Prv_buzzfeed_BuzzfeedSaveArgs_In, opts: ConnectionOption | None = None, /) -> Prv_buzzfeed_BuzzfeedSaveResult_Out:
+        """Bookmarks a BuzzFeed post for the signed-in caller, or removes the bookmark."""
+
+    async def reactToPost(self, args: Prv_buzzfeed_BuzzfeedReactArgs_In, /) -> Prv_buzzfeed_BuzzfeedReactResult_Out:
+        """Adds an emoji reaction to a BuzzFeed post; needs no sign-in."""
 
     async def listTagPosts(self, args: Prv_buzzfeed_BuzzfeedTagArgs_In, /) -> Prv_buzzfeed_BuzzfeedCardList_Out:
         """Lists the posts on one BuzzFeed tag page (for example marvel)."""
@@ -141162,6 +142076,17 @@ class Prv_dailymotion(Protocol):
         `code`, the email's verification `link`, or the person's `phone`.
         """
 
+class Prv_damai(Protocol):
+    """Damai (damai.cn, 大麦), Alibaba Group's ticketing site for concerts, theatre and sport in
+    China: search its shows by keyword and city.
+    """
+
+    async def search(self, args: Prv_damai_search_args_In, /) -> Prv_damai_DamaiSearchPage_Out:
+        """Searches Damai by keyword (Chinese works best), optionally in one city, and returns
+        shows with title, city, venue, dates, ticket price range and link. Up to 30 a page. city
+        is the Chinese city name as Damai writes it (上海, 北京).
+        """
+
 class Prv_dangotecement(Protocol):
     """Dangote Cement (dangotecement.com) — Africa's largest cement maker. findDistributors
     searches its authorised Nigerian distributor & retailer directory (name, address, phone,
@@ -145388,13 +146313,14 @@ class Prv_evreward(Protocol):
         """
 
 class Prv_evri(Protocol):
-    """Track an Evri (formerly Hermes UK) parcel by its tracking number: current stage and the
-    event history.
+    """Track an Evri (formerly Hermes UK) parcel by its tracking number, or a calling-card
+    number with the delivery postcode: current stage and the event history.
     """
 
-    async def trackParcel(self, trackingNumber: str, /) -> Prv_evri_EvriParcel_Out:
-        """Where an Evri parcel is, by its 16-character tracking number: current stage and the
-        dated event history. found is false when Evri has no record.
+    async def trackParcel(self, trackingNumber: str, postcode: str, /) -> Prv_evri_EvriParcel_Out:
+        """Where an Evri parcel is, by its 16-character tracking number (or a calling-card number
+        plus the delivery postcode): current stage and the dated event history. found is false
+        when Evri has no record.
         """
 
 class Prv_executivehomecare(Protocol):
@@ -146621,6 +147547,24 @@ class Prv_findmcp_app(Protocol):
         """Searches FindMCP's public MCP-server directory by keyword. Call search() with no
         argument to browse its current server cards; do not pass an empty string. Each result
         has the displayed name, description, category and detail-page URL.
+        """
+
+class Prv_finn_no(Protocol):
+    """FINN Eiendom (finn.no), Norway's property listings. Search homes for sale or for rent,
+    holiday homes and plots by place, price, size and bedrooms, and read one listing in
+    full. Property only: not FINN's second-hand goods, cars or jobs.
+    """
+
+    async def searchListings(self, args: Prv_finn_no_FinnSearchArgs_In | None = None, /) -> Prv_finn_no_FinnSearchPage_Out:
+        """Search Norwegian property on finn.no: homes for sale (default) or for rent, holiday
+        homes and plots, by place, words, price, size, bedrooms and type. 50 rows a page, prices
+        in NOK.
+        """
+
+    async def getListing(self, args: Prv_finn_no_FinnGetArgs_In, /) -> Prv_finn_no_FinnListing_Out:
+        """Read one finn.no property listing by finnkode or link: status (available, sold, let,
+        removed), prices and fees in NOK, areas, viewings, facilities, description, images and a
+        project's units.
         """
 
 class Prv_firstamericahomes(Protocol):
@@ -149340,6 +150284,18 @@ class Prv_glassdoor(Protocol):
     browser Bowmark runs on its own.
     """
 
+    async def listCompanyReviews(self, company: str, /) -> Prv_glassdoor_GlassdoorReviewList_Out:
+        """Lists an employer's employee reviews by company URL (reviewsUrl or overviewUrl from
+        searchCompanies): title, rating, date, job title, tags, pros and cons, plus the total
+        review count. Signed out, Glassdoor shows only the first 3.
+        """
+
+    async def listCompanySalaries(self, company: str, /) -> Prv_glassdoor_GlassdoorSalaryList_Out:
+        """Lists pay at an employer by job title, by company URL (reviewsUrl or overviewUrl from
+        searchCompanies): pay range, period and number of reports, plus the total number of job
+        titles. Signed out, only the first 10.
+        """
+
     async def getEmployerReviews(self, query: str | float | Prv_glassdoor_getEmployerReviews_query_u2_In, /) -> Prv_glassdoor_GlassdoorEmployerReviews_Out | None:
         """An employer's Glassdoor review summary — overall rating, review count, the scale's
         best/worst rating and the employer's own website — off the public Overview page's
@@ -149358,6 +150314,18 @@ class Prv_glassdoor(Protocol):
         overall rating, and job, review and salary counts (rounded by the site, e.g. 1.7K
         becomes 1700), plus its Overview and Reviews URLs. Returns an empty list when nobody
         matches. Runs in a hosted headful browser, so a call takes about 20-40 seconds.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_glassdoor_signup_return_u0_Out | Prv_glassdoor_signup_return_u1_Out | Prv_glassdoor_signup_return_u2_Out | Prv_glassdoor_signup_return_u3_Out:
+        """Makes a NEW Glassdoor account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_glassdoor_confirmSignup_return_u0_Out | Prv_glassdoor_confirmSignup_return_u1_Out | Prv_glassdoor_confirmSignup_return_u2_Out | Prv_glassdoor_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_glassesusa(Protocol):
@@ -149765,6 +150733,11 @@ class Prv_gofundme(Protocol):
     progress, updates and donors. Stub list only until the build lands.
     """
 
+    async def getProfile(self, profile: str, /) -> Prv_gofundme_GofundmeProfile_Out:
+        """Reads a person's or organiser's public GoFundMe profile by id, slug or url: name, bio,
+        follower counts and the fundraisers featured on it.
+        """
+
     async def searchProfiles(self, args: Prv_gofundme_GofundmePeopleSearchArgs_In, /) -> Prv_gofundme_GofundmeProfileSearchResult_Out:
         """Finds GoFundMe profiles (people and organisers) by name. Returns each one's slug, url,
         bio and follower count.
@@ -149819,6 +150792,18 @@ class Prv_gofundme(Protocol):
     async def listFundraiserUpdates(self, args: Prv_gofundme_GofundmeUpdatesArgs_In, /) -> Prv_gofundme_GofundmeUpdatesResult_Out:
         """Lists the organiser's updates on a public fundraiser: text, date, author, photos and
         video id. The latest 20 only.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_gofundme_signup_return_u0_Out | Prv_gofundme_signup_return_u1_Out | Prv_gofundme_signup_return_u2_Out | Prv_gofundme_signup_return_u3_Out:
+        """Makes a NEW GoFundMe account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_gofundme_confirmSignup_return_u0_Out | Prv_gofundme_confirmSignup_return_u1_Out | Prv_gofundme_confirmSignup_return_u2_Out | Prv_gofundme_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_goldin(Protocol):
@@ -152766,6 +153751,22 @@ class Prv_hottopic(Protocol):
         """Searches hottopic.com's own storefront for a keyword and returns the real, priced
         product results (name, image, per-SKU price/color/size/availability) exactly as the
         site's own search page carries them.
+        """
+
+class Prv_hp(Protocol):
+    """HP's US store (hp.com): search laptops, desktops, printers, ink, toner, monitors and
+    accessories with live prices, stock and ratings, then read one product's specs by SKU or
+    URL.
+    """
+
+    async def searchProducts(self, args: str | Prv_hp_searchProducts_args_u1_In, /) -> Prv_hp_HpProductPage_Out:
+        """Searches HP's US store for laptops, desktops, printers, ink and toner, monitors and
+        accessories: SKU, name, price, list price, stock and rating, 24 per page.
+        """
+
+    async def getProduct(self, args: str | Prv_hp_getProduct_args_u1_In, /) -> Prv_hp_HpProductDetail_Out:
+        """Reads one HP product by SKU or product URL: live price and availability, rating and the
+        spec sheet.
         """
 
 class Prv_hub_docker_com(Protocol):
@@ -156812,6 +157813,24 @@ class Prv_kohls(Protocol):
         """Reads the signed-in shopper's Kohl's cart: lines with quantity and price, and the
         subtotal. Needs the caller signed in to Kohl's.
         """
+
+    async def addToCart(self, args: Prv_kohls_addToCart_args_In, opts: ConnectionOption | None = None, /) -> Prv_kohls_KohlsCart_Out:
+        """Adds one SKU to the signed-in shopper's Kohl's cart for shipping and returns the cart.
+        skuId is the `sku` of a getProduct offer. Never checks out.
+        """
+
+    async def removeFromCart(self, args: Prv_kohls_removeFromCart_args_In, opts: ConnectionOption | None = None, /) -> Prv_kohls_KohlsCart_Out:
+        """Removes one line, named by the cartItemId getCart returns, from the signed-in shopper's
+        Kohl's cart and returns the cart.
+        """
+
+    async def getRewards(self, opts: ConnectionOption | None = None, /) -> Prv_kohls_KohlsRewards_Out:
+        """Reads the signed-in shopper's Kohl's wallet: each Kohl's Cash item with its balance and
+        state, and the saved offers with their promo codes.
+        """
+
+    async def listWishlist(self, opts: ConnectionOption | None = None, /) -> Prv_kohls_KohlsWishlist_Out:
+        """Lists the items in the signed-in shopper's Kohl's saved-for-later list, up to 100."""
 
 class Prv_kompan(Protocol):
     """KOMPAN's own spare-parts / TÜV-certificate / maintenance-manual lookup (KOMPAN Master) —
@@ -161482,6 +162501,30 @@ class Prv_minimax(Protocol):
         nothing matches closely enough.
         """
 
+class Prv_minted(Protocol):
+    """Minted's card catalog and pricing: browse the designs in a category and price one exact
+    personalized configuration (paper, print method, foil, quantity) from Minted's own
+    pricing data.
+    """
+
+    async def priceCard(self, groupSlug: str, sku: str, styleSlug: str, selections: Prv_minted_MintedCardSelections_In, /) -> Prv_minted_MintedCardPrice_Out:
+        """Prices ONE exact card configuration from Minted's own pricing data: the base price for
+        the quantity, each selected option's upcharge, the list total, the promo total when a
+        promo is running, the base price at every quantity tier, the choices this design
+        accepts, and a personalizeUrl to finish on minted.com. groupSlug, sku and styleSlug come
+        from a searchCards row. Anything left out of selections keeps the design's default
+        (quantity 100). Throws when the design does not offer a selected value, listing the ones
+        it does.
+        """
+
+    async def searchCards(self, category: str, options: Prv_minted_MintedSearchOptions_In, /) -> Prv_minted_MintedCardPage_Out:
+        """Browses one of Minted's card categories by its path on minted.com (e.g.
+        "holiday-photo-cards", "birth-announcements") and returns one page of its designs, 60 a
+        page, with Minted's own total: sku, title, artist, dimension, and the color swatches
+        each design offers. Pass a row's groupSlug, sku and styleSlug to priceCard. Pass { page
+        } for later pages. Throws on a path that is not a category.
+        """
+
 class Prv_mintmobile(Protocol):
     """Lists Mint Mobile's current phone plans (3, 6 and 12-month prepaid terms) with product
     ids, SKUs, data amounts and prices.
@@ -161821,6 +162864,21 @@ class Prv_mobile_de(Protocol):
         """Searches mobile.de's used and new car listings by make id, price, first-registration
         year and mileage (or a mobile.de search URL) and returns each listing's title, EUR
         price, year, mileage, power, fuel, seller and URL.
+        """
+
+class Prv_mobygames(Protocol):
+    """Searches MobyGames for video games by title: each match with its box art cover image,
+    first release date and every platform with its year, from mobygames.com's own search
+    page.
+    """
+
+    async def searchByTitle(self, query: str, options: Prv_mobygames_MobygamesSearchOptions_In, /) -> Prv_mobygames_MobygamesSearchPage_Out:
+        """Searches MobyGames for video games by title (e.g. "zelda") and returns one page of
+        matches, twelve a page: id, title, game page URL, first release date and year, alternate
+        titles, box art cover image URL, and every platform with its release year. Returns the
+        site's total and page count; pass { page } for later pages. MobyGames matches loosely,
+        so a misspelt title still returns its nearest games; results is [] only when the site
+        finds nothing at all.
         """
 
 class Prv_modernize_com(Protocol):
@@ -165548,6 +166606,19 @@ class Prv_pallet2ship(Protocol):
         postcode the site does not recognise.
         """
 
+class Prv_palmettostatearmory(Protocol):
+    """Search palmettostatearmory.com (Palmetto State Armory) products by keyword and read each
+    one's price and availability, or open one product for SKU, UPC, specs and stock.
+    """
+
+    async def searchProducts(self, args: Prv_palmettostatearmory_searchProducts_args_In, /) -> Prv_palmettostatearmory_SearchPage_Out:
+        """Search palmettostatearmory.com products by keyword and read each result's price and
+        availability.
+        """
+
+    async def getProduct(self, args: Prv_palmettostatearmory_getProduct_args_In, /) -> Prv_palmettostatearmory_Product_Out:
+        """Read one Palmetto State Armory product page: price, stock, SKU, UPC and specs."""
+
 class Prv_paramountplus(Protocol):
     """Paramount+ streaming: search the US catalogue, read shows, episodes and movies, and
     manage the caller's own watchlist and profiles.
@@ -169140,8 +170211,9 @@ class Prv_railway(Protocol):
         """
 
 class Prv_raisingcanes(Protocol):
-    """Raising Cane's Chicken Fingers restaurants: list stores by state/city and read one
-    store's address, phone, coordinates and opening hours.
+    """Raising Cane's Chicken Fingers: the menu (combos, tailgates, extras, drinks, with
+    calories), the restaurants by state/city, and one restaurant's address, phone,
+    coordinates and opening hours.
     """
 
     async def locations(self, args: Prv_raisingcanes_LocationsArgs_In | None = None, /) -> list[Prv_raisingcanes_LocationSummary_Out]:
@@ -169152,6 +170224,12 @@ class Prv_raisingcanes(Protocol):
     async def location(self, url: str, /) -> Prv_raisingcanes_Location_Out:
         """One Raising Cane's restaurant: address, phone, coordinates, opening hours, Google Maps
         link.
+        """
+
+    async def menu(self, args: Prv_raisingcanes_MenuArgs_In | None = None, /) -> list[Prv_raisingcanes_MenuItem_Out]:
+        """The Raising Cane's menu from raisingcanes.com/menu: every combo, tailgate, extra (sauce,
+        fries, toast) and drink with its description and calories; { category } keeps one group.
+        The site prints no prices.
         """
 
 class Prv_rakuten(Protocol):
@@ -173709,9 +174787,17 @@ class Prv_soundcloud(Protocol):
         """
 
 class Prv_sourceforge(Protocol):
-    """SourceForge open-source projects: description, developers, categories, latest release
-    and downloadable files.
+    """SourceForge open-source projects: keyword search of the software directory, description,
+    developers, categories, latest release and downloadable files.
     """
+
+    async def search(self, args: Prv_sourceforge_SourceForgeSearchArgs_In, /) -> Prv_sourceforge_SourceForgeSearchPage_Out:
+        """Searches SourceForge's open-source software directory by keyword, 25 projects a page in
+        the site's relevance order, with its own total count: shortname (what getProject,
+        getLatestRelease and listFiles take), name, tagline, matched description excerpt,
+        downloads this week and last-update date. `results` is [] when nothing matches. No
+        operating-system filter is applied.
+        """
 
     async def getProject(self, args: Prv_sourceforge_SourceForgeProjectArgs_In, /) -> Prv_sourceforge_SourceForgeProject_Out:
         """One SourceForge project's name, summary, description, homepage, developers, categories
@@ -176372,6 +177458,36 @@ class Prv_taskrabbit(Protocol):
         matched against service names and category descriptions.
         """
 
+class Prv_tastingtable_com(Protocol):
+    """Tasting Table (tastingtable.com) recipes and food articles: search by keyword, list the
+    newest by category, read a recipe's ingredients and steps, or read a full article.
+    """
+
+    async def searchArticles(self, args: Prv_tastingtable_com_TastingTableSearchArgs_In, /) -> Prv_tastingtable_com_TastingTableSearch_Out:
+        """Find Tasting Table recipes and articles whose url names every query word, newest first,
+        from the site's own sitemaps.
+        """
+
+    async def listArticles(self, args: Prv_tastingtable_com_TastingTableListArgs_In | None = None, /) -> Prv_tastingtable_com_TastingTableList_Out:
+        """The newest Tasting Table recipes and articles, site-wide or in one category, with title,
+        url and summary.
+        """
+
+    async def listCategories(self, args: Prv_tastingtable_com_TastingTableCategoryArgs_In | None = None, /) -> Prv_tastingtable_com_TastingTableCategories_Out:
+        """Tasting Table's categories (cuisines, dishes, courses, grocery, restaurants), to pass to
+        listArticles.
+        """
+
+    async def getRecipe(self, args: Prv_tastingtable_com_TastingTablePageArgs_In, /) -> Prv_tastingtable_com_TastingTableRecipe_Out:
+        """Read one Tasting Table recipe by url or id: ingredients, steps, times, servings, rating
+        and nutrition.
+        """
+
+    async def getArticle(self, args: Prv_tastingtable_com_TastingTablePageArgs_In, /) -> Prv_tastingtable_com_TastingTableArticle_Out:
+        """Read one Tasting Table article or recipe page by url or id: headline, authors, dates,
+        categories and full text.
+        """
+
 class Prv_tatango(Protocol):
     """Tatango (tatango.com) SMS/MMS/RCS marketing platform for nonprofits and campaigns: list
     and read its public product, pricing, compliance, integration and comparison pages.
@@ -178756,6 +179872,37 @@ class Prv_topviewtix(Protocol):
         far out the calendar reaches). Takes `slug`, the package's own URL slug off
         topviewtix.com/new-york/<slug> (e.g. "hop-on-hop-off-pass"). Throws if the slug doesn't
         resolve to a real package (a clean 404) rather than returning an empty row.
+        """
+
+class Prv_torrid(Protocol):
+    """Torrid (torrid.com) plus-size clothing, sizes 10 to 30: search products by keyword and
+    read each result's price and availability, browse a category, read one product's sizes,
+    SKUs and stock, find stores and check a size in store.
+    """
+
+    async def searchProducts(self, args: Prv_torrid_torridSearchArgs_In, /) -> Prv_torrid_torridProductList_Out:
+        """Search torrid.com products by keyword and read each result's price and availability
+        (sizes in stock).
+        """
+
+    async def getProduct(self, args: Prv_torrid_torridGetArgs_In, /) -> Prv_torrid_torridProductDetail_Out:
+        """Read one torrid.com product by id or url: current price, colors, every size with its SKU
+        and stock, description.
+        """
+
+    async def browseCategory(self, args: Prv_torrid_torridBrowseArgs_In, /) -> Prv_torrid_torridProductList_Out:
+        """List the products in one torrid.com category with current price, original price and
+        sizes in stock.
+        """
+
+    async def findCategories(self, args: Prv_torrid_torridCategoryArgs_In, /) -> Prv_torrid_torridCategoryList_Out:
+        """Find torrid.com category pages by word (jeans, bras, clearance dresses), for
+        browseCategory.
+        """
+
+    async def findStores(self, args: Prv_torrid_torridStoreArgs_In, /) -> Prv_torrid_torridStoreList_Out:
+        """Find Torrid stores near a US ZIP code with address, phone and hours, and whether each
+        one stocks a given size.
         """
 
 class Prv_totalplastics(Protocol):
@@ -185157,6 +186304,17 @@ class Prv_yorkwallcoverings(Protocol):
         product `search` returned. Writes nothing.
         """
 
+class Prv_youku(Protocol):
+    """Youku (youku.com, 优酷), Alibaba Group's video site: search its shows, films and videos by
+    keyword.
+    """
+
+    async def search(self, args: Prv_youku_search_args_In, /) -> Prv_youku_YoukuSearchPage_Out:
+        """Searches Youku by keyword (Chinese works best) and returns shows, films and short videos
+        with title, link, where each plays and episode count. Up to 100 a page, every show on
+        page 1; page 2 holds further short videos.
+        """
+
 class Prv_yourarborhome(Protocol):
     """Arbor Homes — Indiana/Ohio/Kentucky new-construction homebuilder (Clayton Properties
     Group). searchHomes reads its live quick-move-in inventory (price, beds/baths/sqft,
@@ -186539,6 +187697,7 @@ class BowmarkProviders(Protocol):
     dahlconsulting: Prv_dahlconsulting
     dailymail: Prv_dailymail
     dailymotion: Prv_dailymotion
+    damai: Prv_damai
     dangotecement: Prv_dangotecement
     dansons: Prv_dansons
     dat: Prv_dat
@@ -186663,6 +187822,7 @@ class BowmarkProviders(Protocol):
     findagrave: Prv_findagrave
     finders: Prv_finders
     findmcp_app: Prv_findmcp_app
+    finn_no: Prv_finn_no
     firstamericahomes: Prv_firstamericahomes
     firstdibs: Prv_firstdibs
     fitdegree: Prv_fitdegree
@@ -186778,6 +187938,7 @@ class BowmarkProviders(Protocol):
     homebay: Prv_homebay
     homedepot: Prv_homedepot
     hottopic: Prv_hottopic
+    hp: Prv_hp
     hub_docker_com: Prv_hub_docker_com
     hubspot: Prv_hubspot
     huffpost: Prv_huffpost
@@ -186946,11 +188107,13 @@ class BowmarkProviders(Protocol):
     millisaraylar: Prv_millisaraylar
     mindbodyonline: Prv_mindbodyonline
     minimax: Prv_minimax
+    minted: Prv_minted
     mintmobile: Prv_mintmobile
     miravia: Prv_miravia
     mixbook: Prv_mixbook
     mlb: Prv_mlb
     mobile_de: Prv_mobile_de
+    mobygames: Prv_mobygames
     modernize_com: Prv_modernize_com
     modularclosets: Prv_modularclosets
     momence: Prv_momence
@@ -187048,6 +188211,7 @@ class BowmarkProviders(Protocol):
     pacificlifestylehomes: Prv_pacificlifestylehomes
     packlane: Prv_packlane
     pallet2ship: Prv_pallet2ship
+    palmettostatearmory: Prv_palmettostatearmory
     paramountplus: Prv_paramountplus
     partiful: Prv_partiful
     partsgeek: Prv_partsgeek
@@ -187288,6 +188452,7 @@ class BowmarkProviders(Protocol):
     tapfiliate: Prv_tapfiliate
     target: Prv_target
     taskrabbit: Prv_taskrabbit
+    tastingtable_com: Prv_tastingtable_com
     tatango: Prv_tatango
     tatcha: Prv_tatcha
     tdlr: Prv_tdlr
@@ -187336,6 +188501,7 @@ class BowmarkProviders(Protocol):
     tomshardware: Prv_tomshardware
     topcashback: Prv_topcashback
     topviewtix: Prv_topviewtix
+    torrid: Prv_torrid
     totalplastics: Prv_totalplastics
     toyota: Prv_toyota
     tradingview: Prv_tradingview
@@ -187459,6 +188625,7 @@ class BowmarkProviders(Protocol):
     yelp: Prv_yelp
     yogatreecollective: Prv_yogatreecollective
     yorkwallcoverings: Prv_yorkwallcoverings
+    youku: Prv_youku
     yourarborhome: Prv_yourarborhome
     youtube: Prv_youtube
     zen_planner: Prv_zen_planner
