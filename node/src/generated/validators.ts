@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 2affccb2caa48525d23bffbe287e431e56e0430bf236f1239de5672abb1771ea
-// 7856 checked, 20 unchecked.
+// Manifest version: be8a92e6d798b7aad5b77b961cd6c38228231f7ec911e83ad9e9675d97fc3928
+// 7872 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "2affccb2caa48525d23bffbe287e431e56e0430bf236f1239de5672abb1771ea",
+  "version": "be8a92e6d798b7aad5b77b961cd6c38228231f7ec911e83ad9e9675d97fc3928",
   "units": {
     "address_validation": {
       "defs": {
@@ -4615,8 +4615,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "8c45c56b6879f3e6",
-        "atCompany": "fb77dac74fddd558"
+        "search": "76c095242eef1a3d",
+        "atCompany": "ab5e109dc66a0f13"
       }
     },
     "kenya_fuel_prices": {
@@ -10415,6 +10415,32 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ListTopicStoriesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "topic",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SearchNewsArgs": {
           "k": "object",
           "props": [
@@ -10538,6 +10564,17 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listShows": [],
+        "listTopicStories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListTopicStoriesArgs"
+            },
+            "optional": false
+          }
+        ],
         "getVideoTranscript": [
           {
             "name": "args",
@@ -10591,18 +10628,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listAuthors": "6142ca6c593fc894",
-        "getAuthor": "3371d1fdbc0c40fc",
-        "getLiveStream": "323efcc66518d820",
-        "listLatestVideos": "10f004df2c27c98c",
-        "listSections": "f976365fd96c0999",
-        "listSectionStories": "57c4c5df747cd61f",
-        "getVideoTranscript": "cadc9fd9b4bc68ec",
-        "getVideo": "3ab600679259eeb2",
-        "listTopStories": "1de8994aaf2a20b1",
-        "getArticle": "b6985f7ab9c20434",
-        "searchNews": "b7bc75b32d03f6bf",
-        "listLatestStories": "6e01015433bdd80e"
+        "listAuthors": "e161469eedba72f6",
+        "getAuthor": "5e5dcb06dc708dd2",
+        "getLiveStream": "717cbcea4922a553",
+        "listLatestVideos": "4009570e0b8f9281",
+        "listSections": "6ccc6143ca038b14",
+        "listSectionStories": "06795c06210adf44",
+        "listShows": "6ccc6143ca038b14",
+        "listTopicStories": "9d055a23dbae07b0",
+        "getVideoTranscript": "5baa1595e6a9dd7c",
+        "getVideo": "8c517a2b97adb06b",
+        "listTopStories": "afba211903d8b954",
+        "getArticle": "a6b934caf8420ac0",
+        "searchNews": "237ac7ce68c39ac8",
+        "listLatestStories": "41012064b9903721"
       }
     },
     "providers.abercrombie": {
@@ -16270,6 +16309,98 @@ export const VALIDATORS: ValidatorTable = {
         "contactSupplier": "c99d9769a7166436",
         "signup": "cdb78e13ba2fabf4",
         "confirmSignup": "9e2a50cd6fb73bdb"
+      }
+    },
+    "providers.alibaba_1688": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "keyword",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "min_price",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "max_price",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listShopOffers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "shop",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getOffer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "offer",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "1890fb2efdf6e278",
+        "listShopOffers": "9c5b5042796d4806",
+        "getOffer": "dc36ef59b7c9c395"
       }
     },
     "providers.aliexpress": {
@@ -45294,6 +45425,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
             }
           ]
         },
@@ -45784,32 +45922,32 @@ export const VALIDATORS: ValidatorTable = {
         "listShows": []
       },
       "digests": {
-        "getAccount": "0a1b590ed717959a",
-        "listNewsletterSubscriptions": "549abd18b2463ef4",
-        "updateProfile": "4e484e024d803a07",
-        "unsubscribeFromNewsletter": "4e484e024d803a07",
-        "getLiveUpdates": "de829eff217ec81a",
-        "listVideos": "b55b9015af9e0a38",
-        "getVideo": "7f773b63ca0344d2",
-        "getLiveStream": "1f15183ca7e003c8",
-        "search": "9b48deb6d333334b",
-        "getArticle": "c0c08ba49e63cd70",
-        "listLatestNews": "ba379af8fa3fa6d4",
-        "listSectionArticles": "a6ceb3668a1e4a9a",
-        "listSections": "6a81360bdaa81d3d",
-        "listRssFeeds": "b6ac24bc984d7dfc",
-        "listTagArticles": "319feb9e97e96ec9",
-        "getAuthor": "2f1316e2892ba5b8",
-        "listArticlesByAuthor": "8e9ef3ac37290c0f",
-        "listShowEpisodes": "6c0b65b22468a885",
-        "listPodcasts": "7af5ea4f57698e47",
-        "listPodcastEpisodes": "041eac4ed20d4fd9",
-        "listLocalStations": "f7cb09c811e60a6e",
-        "listLocalNews": "0e16cb4835be6b69",
-        "getLocalWeather": "4c5764eedfa58ad6",
-        "listNewsletters": "945264cd87e09a74",
-        "subscribeToNewsletter": "e9c20aede52931c5",
-        "listShows": "fab118fbf4e37473"
+        "getAccount": "b73eee3709f3043e",
+        "listNewsletterSubscriptions": "e057439217845266",
+        "updateProfile": "588d890be6c69abc",
+        "unsubscribeFromNewsletter": "588d890be6c69abc",
+        "getLiveUpdates": "47320ff16d439913",
+        "listVideos": "7aaae71e0dc526e7",
+        "getVideo": "1374b41c9863cde7",
+        "getLiveStream": "263cdb3cd47712ec",
+        "search": "8ca70c495fde393f",
+        "getArticle": "ed9f466d0baaab72",
+        "listLatestNews": "e3b637732b5a3be5",
+        "listSectionArticles": "59766d01f9ef224c",
+        "listSections": "504ae81322f3ce44",
+        "listRssFeeds": "7c7aea092caa9bed",
+        "listTagArticles": "9f9d59649875b71b",
+        "getAuthor": "a1a2526fd795b8c0",
+        "listArticlesByAuthor": "6bed7de5667a1b18",
+        "listShowEpisodes": "4ab156a34e5e6133",
+        "listPodcasts": "2fccae185554368b",
+        "listPodcastEpisodes": "d70a51a6933b7553",
+        "listLocalStations": "5bee86a7ac1c8760",
+        "listLocalNews": "3a0144e09c0a9e38",
+        "getLocalWeather": "0ada27c79bc9d7da",
+        "listNewsletters": "86ebf4ad2c03b29a",
+        "subscribeToNewsletter": "709e28d231de7ab8",
+        "listShows": "e5d5f360f382eec6"
       }
     },
     "providers.cdc": {
@@ -57827,6 +57965,23 @@ export const VALIDATORS: ValidatorTable = {
         "listApCourses": "038696907898e7ff",
         "getApCourse": "12be03ac630dfbc0",
         "listApExamDates": "7eb26413afdf3dd7"
+      }
+    },
+    "providers.comeet": {
+      "defs": {},
+      "functions": {
+        "listJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listJobs": "c4bacb9cb174b9e1"
       }
     },
     "providers.compass_living": {
@@ -147566,6 +147721,154 @@ export const VALIDATORS: ValidatorTable = {
         "searchListings": "da8f6906a7a9cab7"
       }
     },
+    "providers.loc_gov": {
+      "defs": {},
+      "functions": {
+        "searchItems": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "format",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "all"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "photos"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "maps"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "newspapers"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "manuscripts"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "audio"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "books"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "film-and-videos"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "notated-music"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "web-archives"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "dates",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getItem": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listCollections": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "searchItems": "a3910255b52af746",
+        "getItem": "60de6bc069144c76",
+        "listCollections": "a69e9f49ec3370b8"
+      }
+    },
     "providers.loft_com": {
       "defs": {
         "LoftSearchArgs": {
@@ -153487,6 +153790,176 @@ export const VALIDATORS: ValidatorTable = {
         "confirmSignup": "a3987e9bee5be96e"
       }
     },
+    "providers.marshalls": {
+      "defs": {
+        "marshallsBrowseArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "categoryId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_low"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_high"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "marshallsFindArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "marshallsGetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "marshallsSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_low"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_high"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "marshallsSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "marshallsGetArgs"
+            },
+            "optional": false
+          }
+        ],
+        "findCategories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "marshallsFindArgs"
+            },
+            "optional": false
+          }
+        ],
+        "browseCategory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "marshallsBrowseArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "d31274d74a1591aa",
+        "getProduct": "8e33083aa7d3b7b2",
+        "findCategories": "bb20a980bde61489",
+        "browseCategory": "9973b91ee4cfb8d9"
+      }
+    },
     "providers.maurices": {
       "defs": {
         "MauricesProductArgs": {
@@ -158473,6 +158946,39 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "listPlans": "d604e660d7863955"
+      }
+    },
+    "providers.miravia": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "keyword",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "288b6d8bb803bc69"
       }
     },
     "providers.mixbook": {
@@ -194909,7 +195415,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listJobs": "4de7306d0fd15394"
+        "listJobs": "50ecef4617b11209"
       }
     },
     "providers.railway": {
@@ -204278,6 +204784,18 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.rumble": {
       "defs": {
+        "RumbleChannelArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "channel",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "RumbleChannelVideosArgs": {
           "k": "object",
           "props": [
@@ -204372,6 +204890,17 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "editorPicks": [],
+        "liveStreams": [],
+        "getChannel": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RumbleChannelArgs"
+            },
+            "optional": false
+          }
+        ],
         "video": [
           {
             "name": "args",
@@ -204402,12 +204931,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "11207ea32a7f3ccf",
-        "channelVideos": "2c569b37452c1ab8",
-        "editorPicks": "de56af0c368fcef0",
-        "video": "00045354d37b67d7",
-        "signup": "485e53be3118b154",
-        "confirmSignup": "f7390db8d8c3ec7f"
+        "search": "42173ee5c6df3273",
+        "channelVideos": "eaa475d08998d606",
+        "editorPicks": "7e9a0d04cb61d59a",
+        "liveStreams": "7e9a0d04cb61d59a",
+        "getChannel": "714728f089885227",
+        "video": "6e9440146dc3367e",
+        "signup": "4f6fafeaf9de61d5",
+        "confirmSignup": "85453c251f3905a5"
       }
     },
     "providers.runsignup": {
@@ -229552,7 +230083,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listJobs": "6e7ab54b4f95cb43"
+        "listJobs": "a445799587a55635"
       }
     },
     "providers.teladoc": {

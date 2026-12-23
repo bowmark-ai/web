@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2affccb2caa48525d23bffbe287e431e56e0430bf236f1239de5672abb1771ea
-# 104 capabilities, 1254 providers, 7856 typed functions, 20 refused.
+# Manifest version: be8a92e6d798b7aad5b77b961cd6c38228231f7ec911e83ad9e9675d97fc3928
+# 104 capabilities, 1259 providers, 7872 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4936,6 +4936,11 @@ class Prv_abcnews_SectionStories_Out(TypedDict):
     items: list[Prv_abcnews_StoryRow_Out]
     coverage: Prv_abcnews_ListCoverage_Out
 
+class Prv_abcnews_ListTopicStoriesArgs_In(TypedDict):
+    topic: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
 class Prv_abcnews_GetVideoTranscriptArgs_In(TypedDict):
     id: str
 
@@ -7880,6 +7885,96 @@ class Prv_alibaba_confirmSignup_return_u3_Out(TypedDict):
     connection: str | None
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
+
+class Prv_alibaba_1688_search_args_In(TypedDict):
+    keyword: str
+    page: NotRequired[float]
+    min_price: NotRequired[float]
+    max_price: NotRequired[float]
+
+class Prv_alibaba_1688_A1688OfferPage_Out(TypedDict):
+    results: list[Prv_alibaba_1688_A1688OfferRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_alibaba_1688_A1688OfferRow_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    price_from: float
+    currency: str
+    min_order: float | None
+    unit: str | None
+    seller: str | None
+    ship_from: str | None
+    sold: str | None
+    image: str | None
+    ad: bool
+
+class Prv_alibaba_1688_listShopOffers_args_In(TypedDict):
+    shop: str
+    page: NotRequired[float]
+
+class Prv_alibaba_1688_A1688ShopOfferPage_Out(TypedDict):
+    results: list[Prv_alibaba_1688_A1688OfferRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    shop_member_id: str
+
+class Prv_alibaba_1688_getOffer_args_In(TypedDict):
+    offer: str
+
+class Prv_alibaba_1688_A1688Offer_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    currency: str
+    price_min: float
+    price_max: float
+    before_discount: Prv_alibaba_1688_A1688Offer_Out_before_discount_u0_Out | None
+    price_tiers: list[Prv_alibaba_1688_A1688Offer_Out_price_tiers_item_Out]
+    min_order: float | None
+    unit: str | None
+    stock: float | None
+    sold: str | None
+    skus: list[Prv_alibaba_1688_A1688Offer_Out_skus_item_Out]
+    images: list[str]
+    video: str | None
+    attributes: list[Prv_alibaba_1688_A1688Offer_Out_attributes_item_Out]
+    ship_from: str | None
+    ships_within: str | None
+    rating: float | None
+    review_count: float | None
+    seller: Prv_alibaba_1688_A1688Offer_Out_seller_Out
+
+class Prv_alibaba_1688_A1688Offer_Out_before_discount_u0_Out(TypedDict):
+    min: float
+    max: float
+
+class Prv_alibaba_1688_A1688Offer_Out_price_tiers_item_Out(TypedDict):
+    min_quantity: float
+    price: float
+
+class Prv_alibaba_1688_A1688Offer_Out_skus_item_Out(TypedDict):
+    id: str
+    options: Mapping[str, str]
+    price: float | None
+    stock: float | None
+
+class Prv_alibaba_1688_A1688Offer_Out_attributes_item_Out(TypedDict):
+    name: str
+    value: str
+
+class Prv_alibaba_1688_A1688Offer_Out_seller_Out(TypedDict):
+    name: str | None
+    member_id: str | None
+    url: str | None
 
 class Prv_aliexpress_SearchArgs_In(TypedDict):
     query: str
@@ -22524,11 +22619,13 @@ class Prv_cbsnews_CbsNewsVideo_Out(TypedDict):
 class Prv_cbsnews_CbsNewsSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    offset: NotRequired[float]
 
 class Prv_cbsnews_CbsNewsSearchResult_Out(TypedDict):
     query: str
     total: float
     results: list[Prv_cbsnews_CbsNewsSearchHit_Out]
+    nextOffset: float | None
     warnings: list[str]
 
 class Prv_cbsnews_CbsNewsSearchHit_Out(TypedDict):
@@ -28280,6 +28377,28 @@ class Prv_collegeboard_collegeboardApExamSlot_Out(TypedDict):
     week: str
     session1: list[str]
     session2: list[str]
+
+class Prv_comeet_ComeetBoard_Out(TypedDict):
+    board: str
+    boardUrl: str
+    companyName: str | None
+    total: float
+    jobs: list[Prv_comeet_ComeetJob_Out]
+    warnings: list[str]
+
+class Prv_comeet_ComeetJob_Out(TypedDict):
+    id: str
+    title: str
+    location: str | None
+    city: str | None
+    country: str | None
+    workplaceType: str | None
+    department: str | None
+    employmentType: str | None
+    experienceLevel: str | None
+    updatedAt: str | None
+    url: str
+    companyPageUrl: str | None
 
 class Prv_compass_living_CommunityWithForms_Out(TypedDict):
     name: str
@@ -67980,6 +68099,71 @@ class Prv_loc8me_loc8meListingSearchResult_Out(TypedDict):
     city: str | None
     url: str
 
+class Prv_loc_gov_searchItems_args_In(TypedDict):
+    query: str
+    format: NotRequired[Literal["all"] | Literal["photos"] | Literal["maps"] | Literal["newspapers"] | Literal["manuscripts"] | Literal["audio"] | Literal["books"] | Literal["film-and-videos"] | Literal["notated-music"] | Literal["web-archives"]]
+    dates: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_loc_gov_locPage_Out(TypedDict):
+    results: list[Prv_loc_gov_locRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_loc_gov_locRow_Out(TypedDict):
+    title: str
+    url: str
+    kind: Literal["collection"] | Literal["item"] | Literal["resource"] | Literal["page"]
+    date: str | None
+    formats: list[str]
+    contributors: list[str]
+    subjects: list[str]
+    description: str | None
+    thumbnailUrl: str | None
+    itemCount: float | None
+    accessRestricted: bool
+
+class Prv_loc_gov_getItem_args_In(TypedDict):
+    url: str
+
+class Prv_loc_gov_locItem_Out(TypedDict):
+    title: str
+    url: str
+    date: str | None
+    contributors: list[str]
+    createdPublished: str | None
+    formats: list[str]
+    medium: list[str]
+    languages: list[str]
+    callNumber: str | None
+    description: list[str]
+    notes: list[str]
+    subjects: list[str]
+    rights: list[str]
+    imageUrls: list[str]
+    files: list[Prv_loc_gov_locItem_Out_files_item_Out]
+    citation: Prv_loc_gov_locItem_Out_citation_Out
+
+class Prv_loc_gov_locItem_Out_files_item_Out(TypedDict):
+    url: str | None
+    imageUrl: str | None
+    pdfUrl: str | None
+    fullTextUrl: str | None
+
+class Prv_loc_gov_locItem_Out_citation_Out(TypedDict):
+    apa: str | None
+    chicago: str | None
+    mla: str | None
+
+class Prv_loc_gov_listCollections_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
 class Prv_loft_com_LoftSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -70564,6 +70748,58 @@ class Prv_marriott_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_marshalls_marshallsSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["price_low"] | Literal["price_high"]]
+
+class Prv_marshalls_marshallsProductList_Out(TypedDict):
+    results: list[Prv_marshalls_marshallsProduct_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_marshalls_marshallsProduct_Out(TypedDict):
+    id: str
+    title: str
+    brand: str | None
+    price: float | None
+    currency: Literal["USD"]
+    url: str
+    image: str | None
+    colors: list[str]
+    sizes: list[str]
+    description: list[str]
+
+class Prv_marshalls_marshallsGetArgs_In(TypedDict):
+    id: str
+
+class Prv_marshalls_marshallsFindArgs_In(TypedDict):
+    query: str
+
+class Prv_marshalls_marshallsCategoryList_Out(TypedDict):
+    results: list[Prv_marshalls_marshallsCategory_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_marshalls_marshallsCategory_Out(TypedDict):
+    id: str
+    name: str
+    path: str
+    count: float
+
+class Prv_marshalls_marshallsBrowseArgs_In(TypedDict):
+    categoryId: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["price_low"] | Literal["price_high"]]
+
 class Prv_maurices_MauricesProductArgs_In(TypedDict):
     url: str
 
@@ -72522,6 +72758,34 @@ class Prv_mintmobile_MintMobilePlan_Out(TypedDict):
     onSale: bool
     inStock: bool
     url: str
+
+class Prv_miravia_search_args_In(TypedDict):
+    keyword: str
+    page: NotRequired[float]
+
+class Prv_miravia_MiraviaProductPage_Out(TypedDict):
+    results: list[Prv_miravia_MiraviaProductRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_miravia_MiraviaProductRow_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    price: float
+    price_text: str
+    price_before: float | None
+    currency: str
+    rating: float | None
+    review_count: float | None
+    seller: str | None
+    brand: str | None
+    in_stock: bool | None
+    image: str | None
+    ad: bool
 
 class Prv_mixbook_MixbookThemeResult_Out(TypedDict):
     name: str
@@ -92866,6 +93130,21 @@ class Prv_rumble_RumbleChannelVideosArgs_In(TypedDict):
     channel: str
     tab: NotRequired[Literal["videos"] | Literal["livestreams"] | Literal["shorts"]]
     page: NotRequired[float]
+
+class Prv_rumble_RumbleChannelArgs_In(TypedDict):
+    channel: str
+
+class Prv_rumble_RumbleChannel_Out(TypedDict):
+    name: str
+    url: str
+    description: str | None
+    followers: float | None
+    views: float | None
+    videoCount: float | None
+    joinedDate: str | None
+    verified: bool
+    avatarUrl: str | None
+    socialLinks: list[str]
 
 class Prv_rumble_RumbleVideoArgs_In(TypedDict):
     url: str
@@ -126327,8 +126606,8 @@ class Cap_job_search(Protocol):
     """Open jobs two ways: for a role in a city off Indeed's own regional results page (US,
     Canada, Netherlands), or EVERY open job at one company, live off its own
     applicant-tracking system — Greenhouse, Lever, Ashby, Workable, SmartRecruiters,
-    Recruitee, Workday, Teamtailor, BambooHR, Rippling, Personio, Breezy HR, Gem, a Phenom
-    careers site, a Taleo career section or an iCIMS career portal, detected from the
+    Recruitee, Workday, Teamtailor, BambooHR, Rippling, Personio, Breezy HR, Gem, Comeet, a
+    Phenom careers site, a Taleo career section or an iCIMS career portal, detected from the
     company's site or name.
     """
 
@@ -126340,7 +126619,7 @@ class Cap_job_search(Protocol):
     async def atCompany(self, args: Cap_job_search_AtCompanyArgs_In, /) -> Cap_job_search_CompanyJobsResult_Out:
         """Every open job at ONE company, read live off its own applicant-tracking system. Give
         `url` (its site "stripe.com", its careers page, or any
-        Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Recruitee/Workday/Teamtailor/BambooHR/Rippling/Personio/Breezy/Gem/iCIMS/Phenom/Taleo
+        Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Recruitee/Workday/Teamtailor/BambooHR/Rippling/Personio/Breezy/Gem/Comeet/iCIMS/Phenom/Taleo
         link) and/or `company` (its name). It follows the company's careers link to find which
         ATS it uses, and falls back to asking each ATS for a board under the company's name
         (`detectedBy: "name"`), then to a web search for its careers page (`detectedBy:
@@ -128024,6 +128303,16 @@ class Prv_abcnews(Protocol):
         Business and the rest) in the order the front shows them.
         """
 
+    async def listShows(self, /) -> Prv_abcnews_SectionList_Out:
+        """List ABC News's TV shows (World News Tonight, Nightline, 20/20, This Week, GMA and the
+        rest) from the site's nav, with each show's page URL: the finder for listShowEpisodes.
+        """
+
+    async def listTopicStories(self, args: Prv_abcnews_ListTopicStoriesArgs_In, /) -> Prv_abcnews_SectionStories_Out:
+        """List the stories and videos on an ABC News topic page (/alerts/<topic>, e.g. weather or
+        a person in the news) in the order the page shows them.
+        """
+
     async def getVideoTranscript(self, args: Prv_abcnews_GetVideoTranscriptArgs_In, /) -> Prv_abcnews_VideoTranscript_Out:
         """Read the spoken transcript of an ABC News video from its captions track, as timed cues
         and as plain text.
@@ -129445,6 +129734,24 @@ class Prv_alibaba(Protocol):
     async def confirmSignup(self, args: Any, /) -> Prv_alibaba_confirmSignup_return_u0_Out | Prv_alibaba_confirmSignup_return_u1_Out | Prv_alibaba_confirmSignup_return_u2_Out | Prv_alibaba_confirmSignup_return_u3_Out:
         """Continues the sign-up `signup` started in this session with the emailed or texted
         `code`, the email's verification `link`, or the person's `phone`.
+        """
+
+class Prv_alibaba_1688(Protocol):
+    """1688.com, Alibaba's wholesale site inside China: search products, list a shop's offers
+    and read one offer with its variants, quantity prices and seller.
+    """
+
+    async def search(self, args: Prv_alibaba_1688_search_args_In, /) -> Prv_alibaba_1688_A1688OfferPage_Out:
+        """Searches 1688.com's wholesale products by keyword (Chinese works best), with an optional
+        price range in yuan. 60 a page.
+        """
+
+    async def listShopOffers(self, args: Prv_alibaba_1688_listShopOffers_args_In, /) -> Prv_alibaba_1688_A1688ShopOfferPage_Out:
+        """Lists what one 1688.com shop sells, from the shop's address or member id."""
+
+    async def getOffer(self, args: Prv_alibaba_1688_getOffer_args_In, /) -> Prv_alibaba_1688_A1688Offer_Out:
+        """Reads one 1688.com offer: price per variant or per quantity, minimum order, stock,
+        images, attributes, shipping and seller.
         """
 
 class Prv_aliexpress(Protocol):
@@ -136520,7 +136827,7 @@ class Prv_cbsnews(Protocol):
     async def search(self, args: Prv_cbsnews_CbsNewsSearchArgs_In, /) -> Prv_cbsnews_CbsNewsSearchResult_Out:
         """Searches CBS News stories and videos by keyword, as /search/?q= does: the total matches
         for the query, then up to 15 results with title, url, summary, date, feed and video
-        duration. One page only.
+        duration. Pass nextOffset back as offset for more.
         """
 
     async def getArticle(self, args: Prv_cbsnews_GetArticleArgs_In, /) -> Prv_cbsnews_CbsNewsArticle_Out:
@@ -139418,6 +139725,20 @@ class Prv_collegeboard(Protocol):
     async def listApExamDates(self, /) -> Prv_collegeboard_collegeboardApExamSchedule_Out:
         """The AP exam calendar for the coming May: each day's morning and afternoon exams, plus AP
         Digital Portfolio deadlines.
+        """
+
+class Prv_comeet(Protocol):
+    """Every open job on a company's Comeet job board (comeet.com/jobs, also called Spark Hire
+    Recruit) — title, location, department, remote/hybrid/on-site and link — live off the
+    board itself.
+    """
+
+    async def listJobs(self, company: str, /) -> Prv_comeet_ComeetBoard_Out:
+        """Every open job on one company's Comeet job board, live, with the company's name.
+        `company` is a board or posting link ("https://www.comeet.com/jobs/darrow-ai/D8.000") or
+        the `board` this returns; a company NAME cannot be turned into one, so find the board
+        with `bowmark.job_search.atCompany`. Throws, caller-fixable, when Comeet has no such
+        board.
         """
 
 class Prv_compass_living(Protocol):
@@ -158953,6 +159274,30 @@ class Prv_loc8me(Protocol):
         no title matched, not that Loc8me has no listings.
         """
 
+class Prv_loc_gov(Protocol):
+    """The Library of Congress (loc.gov): search its digitized photos, maps, newspapers,
+    manuscripts, audio, film and books, read an item with its file links, and list its
+    collections.
+    """
+
+    async def searchItems(self, args: Prv_loc_gov_searchItems_args_In, /) -> Prv_loc_gov_locPage_Out:
+        """Search the Library of Congress (loc.gov) digital collections by keywords, optionally one
+        format (photos, maps, newspapers, manuscripts, audio, books, film-and-videos,
+        notated-music, web-archives) and a year range; returns paged rows with title, date, url
+        and thumbnail.
+        """
+
+    async def getItem(self, args: Prv_loc_gov_getItem_args_In, /) -> Prv_loc_gov_locItem_Out:
+        """Read one loc.gov item or newspaper page from a url searchItems returned: title, date,
+        contributors, subjects, notes, rights, citations and the image, PDF and full-text file
+        links.
+        """
+
+    async def listCollections(self, args: Prv_loc_gov_listCollections_args_In | None = None, /) -> Prv_loc_gov_locPage_Out:
+        """List the Library of Congress digital collections, all of them or those matching
+        keywords, with each one's description, item count and url.
+        """
+
 class Prv_loft_com(Protocol):
     """LOFT (loft.com) — search the women's clothing catalog for products with current and
     original price, sale flag and product link.
@@ -159996,6 +160341,24 @@ class Prv_marriott(Protocol):
         """Continues the sign-up `signup` started in this session with the emailed or texted
         `code`, the email's verification `link`, or the person's `phone`.
         """
+
+class Prv_marshalls(Protocol):
+    """Marshalls (marshalls.com) online shop: search products with price and brand, browse a
+    category, read one product's colors, sizes and description. Online catalogue only, not
+    in-store stock.
+    """
+
+    async def searchProducts(self, args: Prv_marshalls_marshallsSearchArgs_In, /) -> Prv_marshalls_marshallsProductList_Out:
+        """Search marshalls.com's online shop by keyword; price, brand, colors, sizes per product."""
+
+    async def getProduct(self, args: Prv_marshalls_marshallsGetArgs_In, /) -> Prv_marshalls_marshallsProduct_Out:
+        """Read one marshalls.com product by id or url: price, brand, colors, sizes, description."""
+
+    async def findCategories(self, args: Prv_marshalls_marshallsFindArgs_In, /) -> Prv_marshalls_marshallsCategoryList_Out:
+        """Find marshalls.com category ids that hold products matching a word."""
+
+    async def browseCategory(self, args: Prv_marshalls_marshallsBrowseArgs_In, /) -> Prv_marshalls_marshallsProductList_Out:
+        """List the products in one marshalls.com category by id (from findCategories)."""
 
 class Prv_maurices(Protocol):
     """maurices.com — women's fashion retailer (jeans, tops, dresses, plus sizes). Search the
@@ -161127,6 +161490,16 @@ class Prv_mintmobile(Protocol):
     async def listPlans(self, options: Prv_mintmobile_MintMobilePlansOptions_In, /) -> list[Prv_mintmobile_MintMobilePlan_Out]:
         """Lists Mint Mobile's current phone plans (3, 6 and 12-month terms) with product id, SKU,
         data amount, upfront and per-month price, and sale state, optionally for one term.
+        """
+
+class Prv_miravia(Protocol):
+    """Miravia (miravia.es), Alibaba Group's online shop for Spain: search its products by
+    keyword, with prices in euros.
+    """
+
+    async def search(self, args: Prv_miravia_search_args_In, /) -> Prv_miravia_MiraviaProductPage_Out:
+        """Searches miravia.es products by keyword (Spanish works best) and returns title, price in
+        euros, seller and link. 40 a page.
         """
 
 class Prv_mixbook(Protocol):
@@ -165002,9 +165375,9 @@ class Prv_otto(Protocol):
     async def getProduct(self, url: str, /) -> Prv_otto_ottoProduct_Out:
         """Reads one OTTO product page — price (current + UVP/discount when on sale), availability,
         delivery-time estimate, images, brand, rating and size/color variant options. `url` is
-        the product's own `/p/<slug>-C<id>/` URL or path, typically from `search`'s or
-        `browseCategory`'s own rows. THROWS when the page does not carry a product (bad slug,
-        retired listing).
+        the product's own `/p/<slug>-<id>/` URL or path, with whatever id the site put on it
+        (`-C1991039245`, `-CS06JH0ZO`, `-S040O0KR`, `-2035356882`), typically a `search` row's
+        `url`. THROWS when the page does not carry a product (bad slug, retired listing).
         """
 
     async def search(self, query: Prv_otto_ottoSearchQuery_In, /) -> list[Prv_otto_ottoSearchResult_Out]:
@@ -165016,9 +165389,8 @@ class Prv_otto(Protocol):
         when the row matched the query's words, and "semantic" when it did not and the site is
         showing similar items instead (OTTO's engine almost never returns a hard empty result);
         "unknown" on a sponsored row, which carries none. Returns one page (up to ~120 rows);
-        `totalCount` on each row is the site's own total match count across every page. `url`
-        feeds `getProduct` directly for OTTO's own catalog rows; a third-party marketplace row's
-        URL does not match `getProduct`'s current `-C<id>/` pattern.
+        `totalCount` on each row is the site's own total match count across every page. Every
+        row's `url` feeds `getProduct` directly, marketplace sellers' included.
         """
 
 class Prv_outdoorresearch(Protocol):
@@ -168746,10 +169118,10 @@ class Prv_radancy(Protocol):
     """
 
     async def listJobs(self, company: str, options: Prv_radancy_RadancyListOptions_In, /) -> Prv_radancy_RadancyBoard_Out:
-        """Open jobs on one TalentBrew careers site, live, 15 a page until `maxJobs` (default 500).
-        `company` is the site URL ("https://careers.akronchildrens.org/search-jobs"); `query` is
-        the site's keyword search. Throws, caller-fixable, when the host does not answer the
-        TalentBrew search page.
+        """Open jobs on one TalentBrew careers site, live, up to `maxJobs` (default 1000, at most
+        2000). `company` is the site URL ("https://careers.akronchildrens.org/search-jobs");
+        `query` is the site's keyword search. Throws, caller-fixable, when the host does not
+        answer the TalentBrew search page.
         """
 
 class Prv_railway(Protocol):
@@ -170565,6 +170937,17 @@ class Prv_rumble(Protocol):
     async def editorPicks(self, /) -> list[Prv_rumble_RumbleListedVideo_Out]:
         """Lists the videos on Rumble's editor-picks page with title, watch URL, channel, duration,
         view count, publish time and thumbnail.
+        """
+
+    async def liveStreams(self, /) -> list[Prv_rumble_RumbleListedVideo_Out]:
+        """Lists the live streams on air at Rumble's /browse/live page, with title, watch URL,
+        channel, view count, thumbnail and no duration (a live stream has none).
+        """
+
+    async def getChannel(self, args: Prv_rumble_RumbleChannelArgs_In, /) -> Prv_rumble_RumbleChannel_Out:
+        """Reads a Rumble channel's profile from its about page: name, canonical URL, description,
+        follower count, total views and video count, join date, verified mark, avatar and social
+        links.
         """
 
     async def video(self, args: Prv_rumble_RumbleVideoArgs_In, /) -> Prv_rumble_RumbleVideo_Out:
@@ -176056,8 +176439,9 @@ class Prv_teamtailor(Protocol):
 
     async def listJobs(self, company: str, /) -> Prv_teamtailor_TeamtailorBoard_Out:
         """Every open job on one company's Teamtailor career site, live. `company` is the
-        Teamtailor subdomain ("polestar"), a {company}.teamtailor.com URL, or the company name.
-        Throws, caller-fixable, when Teamtailor has no such career site — the company may use a
+        Teamtailor subdomain ("polestar"), the career site's URL on teamtailor.com or on the
+        company's own host ("https://careers.blackwall.com"), or the company name. Throws,
+        caller-fixable, when Teamtailor has no such career site — the company may use a
         different ATS (`bowmark.job_search.atCompany` finds which).
         """
 
@@ -183640,8 +184024,13 @@ class Prv_x(Protocol):
         """
 
     async def getPostReplies(self, args: Prv_x_GetPostRepliesArgs_In, /) -> list[Prv_x_XTweet_Out]:
-        """Reads the reply thread under a single X post, scrolling until `limit` is met or replies
-        run out.
+        """Reads the replies under a single X post (default `limit` 10), signed out, in X's own
+        order; replies to those replies are included where X nests them. The array also carries
+        `coverage`: `available` is X's own reply count, and X serves a signed-out reader fewer
+        than that on most posts, so `stopReason` is `source-cap` when the readable ones ran out
+        and `limit` when raising `limit` would read more (there is no cursor). [] means X counts
+        no replies on the post; a post X says is unavailable throws. `coverage` does not survive
+        `JSON.stringify(rows)`, so read it before returning the rows.
         """
 
     async def search(self, args: Prv_x_SearchArgs_In, opts: ConnectionOption | None = None, /) -> list[Prv_x_XTweet_Out]:
@@ -185866,6 +186255,7 @@ class BowmarkProviders(Protocol):
     alaskaair: Prv_alaskaair
     albertsons: Prv_albertsons
     alibaba: Prv_alibaba
+    alibaba_1688: Prv_alibaba_1688
     aliexpress: Prv_aliexpress
     allied: Prv_allied
     alphavantage: Prv_alphavantage
@@ -186111,6 +186501,7 @@ class BowmarkProviders(Protocol):
     coingecko: Prv_coingecko
     coinmarketcap: Prv_coinmarketcap
     collegeboard: Prv_collegeboard
+    comeet: Prv_comeet
     compass_living: Prv_compass_living
     completehomewarranty_com: Prv_completehomewarranty_com
     concur: Prv_concur
@@ -186496,6 +186887,7 @@ class BowmarkProviders(Protocol):
     lobehub_com: Prv_lobehub_com
     lobsters: Prv_lobsters
     loc8me: Prv_loc8me
+    loc_gov: Prv_loc_gov
     loft_com: Prv_loft_com
     lonelyplanet: Prv_lonelyplanet
     louvershop: Prv_louvershop
@@ -186520,6 +186912,7 @@ class BowmarkProviders(Protocol):
     marketwatch: Prv_marketwatch
     marks: Prv_marks
     marriott: Prv_marriott
+    marshalls: Prv_marshalls
     maurices: Prv_maurices
     maxpreps: Prv_maxpreps
     mayoclinic: Prv_mayoclinic
@@ -186554,6 +186947,7 @@ class BowmarkProviders(Protocol):
     mindbodyonline: Prv_mindbodyonline
     minimax: Prv_minimax
     mintmobile: Prv_mintmobile
+    miravia: Prv_miravia
     mixbook: Prv_mixbook
     mlb: Prv_mlb
     mobile_de: Prv_mobile_de
