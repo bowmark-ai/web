@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c47dc5993073cc4e96da4f4907029f167598129d200d38d65c14ab2d4309dafd
-// 104 capabilities, 1271 providers, 7960 typed functions, 20 refused.
+// Manifest version: b6f912dffce3b8a7a222307bb74c90ebe5ed813c5e07224594a15647de230340
+// 104 capabilities, 1273 providers, 7964 typed functions, 20 refused.
 // 159,764 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,897 sites under bowmark.sites, 471,624 functions, sharing 6,854 interface(s).
 //
@@ -2360,7 +2360,7 @@ interface FlightQuery {
   return?: string; // omit for one-way
   cabin?: "economy" | "premium" | "business" | "first";
   stops?: "any" | "nonstop" | "1";
-  passengers?: number; // google_flights applies it; the other sites price one adult (warned)
+  passengers?: number; // google_flights prices the whole party; the other sites price one adult (`pricedPassengers` on each row says which)
     // The next five are carried from parseSearchUrl so its result can be passed straight in.
     // Each is applied or reported in `warnings`, never ignored.
   tripType?: "one way" | "round trip" | "multi-city"; // carried from parseSearchUrl: "one way" with a `return` is refused; "multi-city" searches leg 1 and warns
@@ -2373,6 +2373,8 @@ interface FlightQuery {
 // One normalized flight. Same shape no matter where it came from.
 interface FlightResult {
   price: number | null; // price for this flight (matches this result's times/label)
+  pricedPassengers: number; // how many passengers `price` covers: a google_flights price is for the whole party asked for, the other
+    // sites' is for one adult. Compare rows by price / pricedPassengers (the list is sorted by it)
   currency: string;
   airlines: string[];
   stops: number; // 0 = nonstop
@@ -3543,7 +3545,7 @@ interface CompanyJob {
   id: string | null;
   shift: string[]; // shifts the title or department names: "day" | "night" | "evening" | "rotating" | "weekend" | "prn" | "part-time"; [] when none
   requiresAccountToApply: boolean | null; // true for Workday and Taleo apply links; null when the posting does not say, never false
-  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "gem_ats" | "comeet" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting" | "jibe" | "healthcaresource" | "radancy" | "infor_cloudsuite" | "ukg_recruiting" | "applicantpro" | "paycom" | "dayforce" | "adp_recruiting"
+  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "gem_ats" | "comeet" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting" | "jibe" | "healthcaresource" | "radancy" | "infor_cloudsuite" | "ukg_recruiting" | "applicantpro" | "paycom" | "dayforce" | "adp_recruiting" | "eightfold" | "avature"
 }
 
 interface CompanyJobsResult {
@@ -3572,8 +3574,8 @@ interface CallOptions {
    * Open jobs two ways: for a role in a city off Indeed's own regional results page (US, Canada,
    * Netherlands), or EVERY open job at one company, live off its own applicant-tracking system —
    * Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Workday, Teamtailor,
-   * BambooHR, Rippling, Personio, Breezy HR, Gem, Comeet, a Phenom careers site, a Taleo career
-   * section or an iCIMS career portal, detected from the company's site or name.
+   * BambooHR, Rippling, Personio, Breezy HR, Gem, Comeet, a Phenom, Eightfold, Avature or Taleo
+   * careers site or an iCIMS career portal, detected from the company's site or name.
    */
   interface Unit {
     /**
@@ -3585,7 +3587,7 @@ interface CallOptions {
     /**
      * Every open job at ONE company, read live off its own applicant-tracking system. Give `url`
      * (its site "stripe.com", its careers page, or any
-     * Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Recruitee/Workday/Teamtailor/BambooHR/Rippling/Personio/Breezy/Gem/Comeet/iCIMS/Phenom/Taleo
+     * Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Recruitee/Workday/Teamtailor/BambooHR/Rippling/Personio/Breezy/Gem/Comeet/iCIMS/Phenom/Taleo/Eightfold/Avature
      * link) and/or `company` (its name). It follows the company's careers link to find which ATS
      * it uses, and falls back to asking each ATS for a board under the company's name
      * (`detectedBy: "name"`), then to a web search for its careers page (`detectedBy: "search"`
@@ -5964,29 +5966,33 @@ interface CallOptions {
    * news coverage, with real publication dates and the outlet's name. `web` tries Bing first,
    * then a free keyless second opinion (DuckDuckGo), and falls back to Google (through Serper, a
    * metered key charged to your account) only when nothing free answered or every free engine
-   * answered a different query; `engine` says which answered. `news` is Bing only. When every
-   * engine fails it throws, and never reports an outage as zero results. Two things Bing cannot
-   * do, measured on `web`: it never returns an empty list even when nothing matches — including
-   * for a long-tail query it has nothing confident to say about, e.g. an obscure company name
-   * plus "pricing" — and it ignores search operators like site:. `warnings` now flags the
-   * extreme case of the first — every returned row sharing not one word with the query, or every
-   * row matching only a generic word like "pricing" while the name you searched for is absent
-   * from all of them — but a partially-relevant substitution is not caught. A THIRD limit,
-   * measured 2026-09-11 and the one that hits ordinary research: it answers a MULTI-WORD query
-   * by reducing it to the single most popular word in it and returning that word's results —
-   * "React useEffect dependency array" comes back as React's homepage — and quoting, shortening
-   * or site-scoping the query does not change it. `warnings` now flags five shapes. Four read
-   * the words: no returned row sharing a word with the query, every row matching only a generic
-   * word like "pricing", or fewer than half the query's subject words appearing anywhere in the
-   * results, or a NAME you gave (a place, a person, a brand) that no row carries — "coffee shops
-   * in Lisbon" comes back as coffee shops wherever the exit is (measured 2026-10-27). The fifth
-   * asks the engine the SAME query twice down the same exit — an answer that differs the second
-   * time is a random decoy, because an answerable query is stable across repeats (measured
-   * 2026-09-12). A merely partial substitution is still not caught. For `news`, keep queries to
-   * 2–3 words: the feed answers nothing for an OR-joined or more-than-three-term query, so when
-   * one comes back empty Bowmark asks each OR-alternative separately, cut to its first three
-   * words, and a warning names the words the rows were not filtered by; a zero on a short query
-   * is asked once more on a fresh exit, and one that stays zero carries a retry warning.
+   * answered a different query; `engine` says which answered. `news` is Bing, with DuckDuckGo's
+   * news search asked only to confirm a zero. When every engine fails it throws, and never
+   * reports an outage as zero results. Two things Bing cannot do, measured on `web`: it never
+   * returns an empty list even when nothing matches — including for a long-tail query it has
+   * nothing confident to say about, e.g. an obscure company name plus "pricing" — and it ignores
+   * search operators like site:. `warnings` now flags the extreme case of the first — every
+   * returned row sharing not one word with the query, or every row matching only a generic word
+   * like "pricing" while the name you searched for is absent from all of them — but a
+   * partially-relevant substitution is not caught. A THIRD limit, measured 2026-09-11 and the
+   * one that hits ordinary research: it answers a MULTI-WORD query by reducing it to the single
+   * most popular word in it and returning that word's results — "React useEffect dependency
+   * array" comes back as React's homepage — and quoting, shortening or site-scoping the query
+   * does not change it. `warnings` now flags five shapes. Four read the words: no returned row
+   * sharing a word with the query, every row matching only a generic word like "pricing", or
+   * fewer than half the query's subject words appearing anywhere in the results, or a NAME you
+   * gave (a place, a person, a brand) that no row carries — "coffee shops in Lisbon" comes back
+   * as coffee shops wherever the exit is (measured 2026-10-27). The fifth asks the engine the
+   * SAME query twice down the same exit — an answer that differs the second time is a random
+   * decoy, because an answerable query is stable across repeats (measured 2026-09-12). A merely
+   * partial substitution is still not caught. For `news`, keep queries to 2–3 words: the feed
+   * answers nothing for an OR-joined or more-than-three-term query, so when one comes back empty
+   * Bowmark asks each OR-alternative separately, cut to its first three words, and a warning
+   * names the words the rows were not filtered by; a zero on a short query is asked once more on
+   * a fresh exit, and one that stays zero is checked against DuckDuckGo's news search: its
+   * stories are returned when it has some (`engine` says "duckduckgo"), a zero both agree on is
+   * a plain empty answer with an advisory line, and only a zero it could not confirm carries a
+   * retry warning.
    */
   interface Unit {
     /**
@@ -6042,11 +6048,17 @@ interface CallOptions {
      * empty list, so a zero is a real possible answer — but it is also what a thin or throttled
      * response looks like. Measured 2026-09-08: five identical calls for one query on one route
      * inside ten seconds returned 4, 3, 2, 3 and 0 rows, and two exits disagreed (0 against 3) on
-     * that query in the same minute. Every zero therefore arrives carrying a warning saying so;
-     * retry short queries before reporting that nothing has been written about something. Keep
-     * queries to 2–3 words: the feed answers nothing for an OR-joined or more-than-three-term
-     * query, so Bowmark asks each alternative cut to its first three words instead and names the
-     * words it dropped; separate short calls give you control over which words are kept.
+     * that query in the same minute. So a zero is checked against a second source, DuckDuckGo's
+     * news search, before it is answered: when that has stories carrying every word of your query
+     * in the headline or summary, and none you excluded with `-word`, they are returned (`engine`
+     * says "duckduckgo" and a warning line names it; its stories about something else are left
+     * out), when both return none the answer is an empty list with one advisory line saying two
+     * sources agree (never for a query with OR, quotes or an operator, whose zero there proves
+     * nothing), and only a zero the second source could not confirm arrives carrying a retry
+     * warning. Keep queries to 2–3 words: the feed answers nothing for an OR-joined or
+     * more-than-three-term query, so Bowmark asks each alternative cut to its first three words
+     * instead and names the words it dropped; separate short calls give you control over which
+     * words are kept.
      */
     news(query: string | {query: string, limit?: number}, limit?: number, options?: CallOptions): Promise<SearchNewsResult>;
 
@@ -12705,6 +12717,32 @@ interface A1688ShopOfferPage {
   shop_member_id: string;
 }
 
+interface A1688Shop {
+  name: string;
+  member_id: string;
+  url: string | null;
+  logo: string | null;
+  about: string | null;
+  business_model: string | null; // "生产加工" makes the goods, "经销批发" resells them
+  main_category: string | null;
+  main_products: string[];
+  address: string | null;
+  contact: { name: string | null; phone: string | null /* 1688 shows a mobile number only to signed-in buyers, so it is left out */ };
+  years_on_1688: number | null; // 1 in the first year
+  offer_count: number | null;
+  // the business register entry, as printed
+  registration: { type: string | null; credit_code: string | null /* 统一社会信用代码 */; legal_representative: string | null; capital: string | null; place: string | null; founded: string | null /* "2024-04", or only the year */ };
+  service_score: number | null; // out of 5
+  rating: number | null; // from buyers, out of 5
+  satisfaction_rate: number | null; // percent: 33.86 is 33.86%
+  fulfilment_rate: number | null; // percent: 33.86 is 33.86%
+  returning_buyer_rate: number | null; // percent: 33.86 is 33.86%
+  last_90_days: { orders: number | null; buyers: number | null; repurchase_rate: number | null /* percent: 33.86 is 33.86% */; refund_rate: number | null /* percent: 33.86 is 33.86% */; complaint_rate: number | null /* percent: 33.86 is 33.86% */ };
+  recent_orders: { offer: string /* pass to getOffer() */; title: string; quantity: number; at: string /* China time, as printed: "12月22日 21:43" */ }[];
+  attributes: { name: string; value: string }[]; // what else the shop states: staff, floor area, turnover
+  warnings: string[]; // which part could not be read, and why
+}
+
 interface A1688Offer {
   id: string;
   title: string;
@@ -12726,12 +12764,12 @@ interface A1688Offer {
   ships_within: string | null;
   rating: number | null;
   review_count: number | null;
-  seller: { name: string | null; member_id: string | null; url: string | null /* pass to listShopOffers() */ };
+  seller: { name: string | null; member_id: string | null; url: string | null /* pass to getShop() or listShopOffers() */ };
 }
 
   /**
-   * 1688.com, Alibaba's wholesale site inside China: search products, list a shop's offers and
-   * read one offer with its variants, quantity prices and seller.
+   * 1688.com, Alibaba's wholesale site inside China: search products, list a shop's offers, read
+   * a shop's company profile, and read one offer with its variants, quantity prices and seller.
    */
   interface Unit {
     /**
@@ -12742,6 +12780,12 @@ interface A1688Offer {
 
     /** Lists what one 1688.com shop sells, from the shop's address or member id. */
     listShopOffers(args: {shop: string /* getOffer().seller.url or .member_id */, page?: number}): Promise<A1688ShopOfferPage>;
+
+    /**
+     * Reads one 1688.com shop's company profile: registration, address, contact, years on 1688,
+     * ratings and its last 90 days of trade.
+     */
+    getShop(args: {shop: string /* getOffer().seller.url or .member_id */}): Promise<A1688Shop>;
 
     /**
      * Reads one 1688.com offer: price per variant or per quantity, minimum order, stock, images,
@@ -20271,6 +20315,49 @@ interface AvantstayPricing {
      * not interchangeable on this site.
      */
     getPricing(hotelId: string, hash: string, checkIn: string, checkOut: string, guests: number): Promise<AvantstayPricing>;
+  }
+}
+
+declare namespace BowmarkProvider_avature {
+  // ── Avature career portals — the unit's own declarations, verbatim ──
+interface AvatureJob {
+  id: string;
+  title: string;
+  location: string | null; // several places are joined with "; "
+  department: string | null;
+  employmentType: string | null; // e.g. "Regular Employee"
+  postedOn: string | null; // ISO day, on portals that show it
+  requisitionId: string | null;
+  url: string;
+}
+
+interface AvatureBoard {
+  boardUrl: string;
+  portalName: string | null; // "Jobs at Lenovo", often just "Careers"
+  total: number; // the portal's own match count
+  totalKnown: boolean; // false when the portal printed "999+" or no count: at least that
+  jobs: AvatureJob[];
+  warnings: string[];
+}
+
+interface AvatureListOptions {
+  query?: string; // the portal's keyword search
+  maxJobs?: number; // default 500, at most 2000
+}
+
+  /**
+   * Open jobs on a company's Avature career portal (jobs.ea.com, jobs.lenovo.com,
+   * bloomberg.avature.net) — title, location, department and posting link — live off the
+   * portal's own search page, with its keyword search.
+   */
+  interface Unit {
+    /**
+     * Open jobs on one Avature career portal, live, up to `maxJobs` (default 500, at most 2000).
+     * `company` is the portal's URL ("https://jobs.lenovo.com/en_US/careers"); `query` is the
+     * portal's own keyword search. Throws, caller-fixable, when the address is not an Avature
+     * portal.
+     */
+    listJobs(company: string, options: AvatureListOptions): Promise<AvatureBoard>;
   }
 }
 
@@ -29683,6 +29770,7 @@ declare namespace BowmarkProvider_britannica {
   // ── Encyclopaedia Britannica — the unit's own declarations, verbatim ──
 interface BritannicaSearchArgs {
   query: string; // what to look up
+  page?: number; // 1 by default; pageCount says how many
 }
 
 interface BritannicaHit {
@@ -29725,16 +29813,17 @@ interface BritannicaArticle {
 }
 
   /**
-   * Encyclopaedia Britannica — searchArticles(query) returns matching encyclopedia entries
+   * Encyclopaedia Britannica — searchArticles({ query }) returns matching encyclopedia entries
    * (title, url, section, descriptor, snippet) from britannica.com's own search; getArticle({
    * url }) reads one entry's lead text, quick facts, authors and dates.
    */
   interface Unit {
     /**
-     * Searches britannica.com for encyclopedia entries (`{ query: "albert einstein" }`). Returns a
-     * page envelope whose results start with the top result (topResult: true, with an image) then
-     * the ranked list, each with title, url, section (biography, science, place, story...), a
-     * descriptor such as "German-American physicist", and a snippet.
+     * Searches britannica.com for encyclopedia entries (`{ query: "albert einstein", page?: 2 }`),
+     * about 20 a page and 100 in all. Page 1 starts with the highlighted entry when Britannica
+     * shows one (topResult: true, with an image), then the ranked list, each with title, url,
+     * section (biography, science, place, story...), a descriptor such as "German-American
+     * physicist", and a snippet.
      */
     searchArticles(args: BritannicaSearchArgs): Promise<BritannicaSearchPage>;
 
@@ -32024,7 +32113,8 @@ interface CamelPriceHistory {
      * selling it, which is an answer rather than a gap. These summary figures are ALL the history
      * the library has: there is no month-by-month series anywhere (the chart is an image), so
      * answer 'how has the price moved' from lowest/highest/average/current and do not look for
-     * another source.
+     * another source. Many ASINs at once is fine: send up to 15 in one run, in parallel; they
+     * share one browser, about 20 s for the first and 1-2 s for each after.
      */
     getPriceHistory(asinOrUrl: string): Promise<CamelPriceHistory>;
   }
@@ -39033,6 +39123,7 @@ interface cigna_directoryProvider {
 interface cigna_directoryProviderSearch {
   providers: cigna_directoryProvider[];
   warnings: string[];
+  cursor: string | null;
 }
 
   /**
@@ -39044,7 +39135,7 @@ interface cigna_directoryProviderSearch {
      * In-network practitioners at offices in one ZIP code, optionally filtered by specialty words
      * ("family medicine", "dentist"); limit defaults to 20, max 100
      */
-    findProviders(query: string | {zip: string, specialty?: string, limit?: number}): Promise<cigna_directoryProviderSearch>;
+    findProviders(query: string | {zip: string, specialty?: string, limit?: number, cursor?: string}): Promise<cigna_directoryProviderSearch>;
   }
 }
 
@@ -57742,6 +57833,50 @@ interface EdmundsDiscussionArgs {
 
     /** Full-text search of the Edmunds car forums, e.g. { query: "Honda Accord lease" }. */
     searchForums(args: EdmundsSearchArgs): Promise<EdmundsForumResult[]>;
+  }
+}
+
+declare namespace BowmarkProvider_eightfold {
+  // ── Eightfold career sites — the unit's own declarations, verbatim ──
+interface EightfoldJob {
+  id: string;
+  title: string;
+  locations: string[]; // ["Arlington,VA,United States"]
+  department: string | null;
+  workLocation: string | null; // "onsite" | "hybrid" | "remote"
+  postedAt: string | null; // ISO
+  requisitionId: string | null;
+  url: string;
+}
+
+interface EightfoldBoard {
+  domain: string; // the company's own domain, e.g. "circana.com"
+  boardUrl: string;
+  total: number; // the site's own match count
+  jobs: EightfoldJob[];
+  warnings: string[];
+}
+
+interface EightfoldListOptions {
+  query?: string; // the site's keyword search
+  maxJobs?: number; // default 500, at most 1000
+}
+
+  /**
+   * Open jobs on a company's Eightfold careers site (apply.careers.microsoft.com,
+   * jobs.circana.com, explore.jobs.netflix.net) — title, locations, department,
+   * onsite/hybrid/remote, posting date and link — live off the site's own search, with its
+   * keyword search.
+   */
+  interface Unit {
+    /**
+     * Open jobs on one Eightfold careers site, live, up to `maxJobs` (default 500, at most 1000;
+     * the site serves 10 at a time, so a `query` is much faster than a whole large board), newest
+     * first. `company` is the site's URL ("https://jobs.circana.com/careers"); `query` is its own
+     * keyword search. `domain` in the answer is the company's own domain as the site names it.
+     * Throws, caller-fixable, when the address is not an Eightfold careers site.
+     */
+    listJobs(company: string, options: EightfoldListOptions): Promise<EightfoldBoard>;
   }
 }
 
@@ -89455,7 +89590,7 @@ declare namespace BowmarkProvider_indeed {
 interface IndeedSearchJobsArgs {
   query: string;
   location?: string;
-  country?: string; // Indeed's regional site, e.g. "CA", "NL"; default "US"
+  country?: string; // two-letter country of the Indeed site to search, e.g. "CA", "GB", "DE"; default "US"
   limit?: number; // listings to collect, paging the site's own results; omitted reads one page; capped at 500
   postedWithinDays?: number; // only listings posted in the last N days (Indeed's own filter)
   after?: string; // `coverage.nextCursor` of an earlier answer, unchanged; it carries the search, which wins over the filters beside it
@@ -89519,6 +89654,7 @@ interface IndeedJobDetails {
   jobType: string | null;
   experienceLevel: string | null;
   url: string;
+  warnings?: string[]; // set when a part could not be read, e.g. the pay of a job outside the US
 }
 
 interface GetCompanyDetailsArgs {
@@ -91609,15 +91745,19 @@ interface InstagramPlaybackFile {
      * twelve latest posts (shortcode, type, caption, hashtags, mentions, image, posted time). The
      * logged-out site serves no post count, no per-post like/comment/view counts on the grid (use
      * getPost), no business fields and no similar accounts, so those are null / []. A private
-     * account returns its profile with no posts. Throws if the username does not exist.
+     * account returns its profile with no posts. Throws if Instagram shows a logged-out reader no
+     * such account: a username nobody holds, or an account it shows only to signed-in viewers
+     * (age- or country-restricted, as alcohol brands are); the error says the account exists when
+     * Instagram's own profile page names it, and names both readings otherwise.
      */
     getProfile(username: string): Promise<InstagramProfileDetail>;
 
     /**
      * Reads the most recent posts (the newest six, newest first) on one public Instagram profile —
      * shortcode, permalink, image/video flag, caption, like count, comment count and posting time
-     * (`takenAt`, ISO 8601; there is no `timestamp` key). Throws if the username does not exist or
-     * the account is private.
+     * (`takenAt`, ISO 8601; there is no `timestamp` key). Throws if Instagram shows a logged-out
+     * reader no such account: a username nobody holds, a private account, or one it shows only to
+     * signed-in viewers (age- or country-restricted).
      */
     getPosts(username: string): Promise<InstagramPost[]>;
 
@@ -101374,6 +101514,16 @@ interface TeamRefArgs {
   teamId: string;
 }
 
+interface ChallengePlayerArgs {
+  username: string;
+  clockLimit?: number;
+  clockIncrement?: number;
+  days?: number;
+  rated?: boolean;
+  color?: "white" | "black" | "random";
+  variant?: string;
+}
+
 interface ChallengeAiArgs {
   level?: number;
   clockLimit?: number;
@@ -101615,6 +101765,13 @@ interface ResignGameArgs {
 
     /** Leaves a Lichess team the signed-in caller belongs to. Needs the caller's sign-in. */
     leaveTeam(args: TeamRefArgs, opts?: ConnectionOption): Promise<{ teamId: string; ok: true }>;
+
+    /**
+     * Challenges a Lichess player by username to a game with a clock in seconds (or days for
+     * correspondence), a rated flag, a colour and a variant. Returns the challenge id and URL.
+     * Needs the caller's sign-in.
+     */
+    challengePlayer(args: ChallengePlayerArgs, opts?: ConnectionOption): Promise<{ id: string; url: string; username: string; ok: true }>;
 
     /**
      * Starts a game against the Lichess computer (Stockfish level 1-8, default 1) with a clock in
@@ -136284,8 +136441,8 @@ interface RakutenStore {
   storeId: string;
   name: string;
   slug: string; // Path slug — what getStore takes.
-  cashBack: string; // "8.0%", "Up to 3.0%", "$10.00" or "No Discount".
-  offer: string; // e.g. "8.0% Cash Back".
+  cashBack: string; // "8%", "Up to 3%", "$10" or "No Discount".
+  offer: string; // e.g. "8% Cash Back".
   logoUrl: string | null;
   url: string;
 }
@@ -136312,8 +136469,9 @@ interface RakutenStoreDetail {
 interface RakutenCoupon {
   id: string;
   title: string; // The offer line, e.g. "Shop 15% off fragrances.".
-  action: string; // "Get Code" or "Get Deal" — the card's button.
-  isCode: boolean; // True when the card hides a code behind a click-through.
+  action: string; // "Get Code" or "Shop" — the card's button.
+  isCode: boolean;
+  code: string | null; // What to type at checkout; null for a deal.
   cashBack: string | null; // Cash back stacked on it, e.g. "6% Cash Back".
   wasCashBack: string | null; // The usual rate when boosted, e.g. "2%".
 }
@@ -136323,6 +136481,7 @@ interface RakutenStoreCoupons {
   name: string;
   url: string;
   coupons: RakutenCoupon[];
+  warnings: string[];
 }
 
   /**
@@ -136337,10 +136496,10 @@ interface RakutenStoreCoupons {
     getStore(ref: string): Promise<RakutenStoreDetail>;
 
     /**
-     * Lists the coupon and deal cards Rakuten shows on one store's page (offer line, whether it is
-     * a code, the cash-back rate stacked on it). The code itself is revealed only after a
-     * click-through, so it is not returned. A store with no offers returns an empty list. Takes
-     * the slug or url `search` returns.
+     * Lists the coupon and deal cards Rakuten shows on one store's page (offer line, the code when
+     * there is one, the cash-back rate stacked on it): the first ones its page shows, with a
+     * warning when there are more. A store with no offers returns an empty list. Takes the slug or
+     * url `search` returns.
      */
     listStoreCoupons(ref: string): Promise<RakutenStoreCoupons>;
 
@@ -171441,6 +171600,7 @@ interface uhc_directoryProvider {
 interface uhc_directoryProviderSearch {
   providers: uhc_directoryProvider[];
   warnings: string[];
+  cursor: string | null;
 }
 
 interface uhc_directoryCommercialProvider {
@@ -171485,7 +171645,7 @@ interface uhc_directoryCommercialSearch {
      * UnitedHealthcare Medicare Advantage in-network practitioners at offices in one ZIP code (CMS
      * Plan-Net directory), optionally filtered by specialty words; limit defaults to 20, max 100
      */
-    findProviders(query: string | {zip: string, specialty?: string, limit?: number}): Promise<uhc_directoryProviderSearch>;
+    findProviders(query: string | {zip: string, specialty?: string, limit?: number, cursor?: string}): Promise<uhc_directoryProviderSearch>;
   }
 }
 
@@ -1205313,6 +1205473,7 @@ interface BowmarkProviders {
   autotrader: BowmarkProvider_autotrader.Unit;
   avalonmalibu_com: BowmarkProvider_avalonmalibu_com.Unit;
   avantstay: BowmarkProvider_avantstay.Unit;
+  avature: BowmarkProvider_avature.Unit;
   avenuehealthcare: BowmarkProvider_avenuehealthcare.Unit;
   avis: BowmarkProvider_avis.Unit;
   avocatparis_org: BowmarkProvider_avocatparis_org.Unit;
@@ -1205609,6 +1205770,7 @@ interface BowmarkProviders {
   ecosia: BowmarkProvider_ecosia.Unit;
   edjoin: BowmarkProvider_edjoin.Unit;
   edmunds: BowmarkProvider_edmunds.Unit;
+  eightfold: BowmarkProvider_eightfold.Unit;
   elase: BowmarkProvider_elase.Unit;
   elevenlabs: BowmarkProvider_elevenlabs.Unit;
   embroker: BowmarkProvider_embroker.Unit;

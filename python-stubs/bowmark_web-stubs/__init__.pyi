@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c47dc5993073cc4e96da4f4907029f167598129d200d38d65c14ab2d4309dafd
-# 104 capabilities, 1271 providers, 7932 typed functions, 20 refused.
+# Manifest version: b6f912dffce3b8a7a222307bb74c90ebe5ed813c5e07224594a15647de230340
+# 104 capabilities, 1273 providers, 7936 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -1667,6 +1667,7 @@ class Cap_flights_FlightSearchResult_Out(TypedDict):
 
 class Cap_flights_FlightResult_Out(TypedDict):
     price: float | None
+    pricedPassengers: float
     currency: str
     airlines: list[str]
     stops: float
@@ -1687,6 +1688,7 @@ class Cap_flights_FlightResult_Out(TypedDict):
 
 class Cap_flights_FlightResult_In(TypedDict):
     price: float | None
+    pricedPassengers: float
     currency: str
     airlines: Sequence[str]
     stops: float
@@ -7929,6 +7931,62 @@ class Prv_alibaba_1688_A1688ShopOfferPage_Out(TypedDict):
     warnings: list[str]
     shop_member_id: str
 
+class Prv_alibaba_1688_getShop_args_In(TypedDict):
+    shop: str
+
+class Prv_alibaba_1688_A1688Shop_Out(TypedDict):
+    name: str
+    member_id: str
+    url: str | None
+    logo: str | None
+    about: str | None
+    business_model: str | None
+    main_category: str | None
+    main_products: list[str]
+    address: str | None
+    contact: Prv_alibaba_1688_A1688Shop_Out_contact_Out
+    years_on_1688: float | None
+    offer_count: float | None
+    registration: Prv_alibaba_1688_A1688Shop_Out_registration_Out
+    service_score: float | None
+    rating: float | None
+    satisfaction_rate: float | None
+    fulfilment_rate: float | None
+    returning_buyer_rate: float | None
+    last_90_days: Prv_alibaba_1688_A1688Shop_Out_last_90_days_Out
+    recent_orders: list[Prv_alibaba_1688_A1688Shop_Out_recent_orders_item_Out]
+    attributes: list[Prv_alibaba_1688_A1688Shop_Out_attributes_item_Out]
+    warnings: list[str]
+
+class Prv_alibaba_1688_A1688Shop_Out_contact_Out(TypedDict):
+    name: str | None
+    phone: str | None
+
+class Prv_alibaba_1688_A1688Shop_Out_registration_Out(TypedDict):
+    type: str | None
+    credit_code: str | None
+    legal_representative: str | None
+    capital: str | None
+    place: str | None
+    founded: str | None
+
+class Prv_alibaba_1688_A1688Shop_Out_last_90_days_Out(TypedDict):
+    orders: float | None
+    buyers: float | None
+    repurchase_rate: float | None
+    refund_rate: float | None
+    complaint_rate: float | None
+
+class Prv_alibaba_1688_A1688Shop_Out_recent_orders_item_Out(TypedDict):
+    offer: str
+    title: str
+    quantity: float
+    at: str
+
+class Prv_alibaba_1688_A1688Shop_Out_attributes_item_Out(TypedDict):
+    name: str
+    value: str
+
 class Prv_alibaba_1688_getOffer_args_In(TypedDict):
     offer: str
 
@@ -12797,6 +12855,28 @@ class Prv_avantstay_AvantstayPricing_Out_checkout_u0_Out_summary_u0_Out_items_it
 class Prv_avantstay_AvantstayPricing_Out_checkout_u0_Out_summary_u0_Out_dates_Out(TypedDict):
     start: str
     end: NotRequired[str]
+
+class Prv_avature_AvatureListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+
+class Prv_avature_AvatureBoard_Out(TypedDict):
+    boardUrl: str
+    portalName: str | None
+    total: float
+    totalKnown: bool
+    jobs: list[Prv_avature_AvatureJob_Out]
+    warnings: list[str]
+
+class Prv_avature_AvatureJob_Out(TypedDict):
+    id: str
+    title: str
+    location: str | None
+    department: str | None
+    employmentType: str | None
+    postedOn: str | None
+    requisitionId: str | None
+    url: str
 
 class Prv_avenuehealthcare_SearchArgs_In(TypedDict):
     location: NotRequired[str]
@@ -18985,6 +19065,7 @@ class Prv_bricklink_BricklinkSearchItem_Out(TypedDict):
 
 class Prv_britannica_BritannicaSearchArgs_In(TypedDict):
     query: str
+    page: NotRequired[float]
 
 class Prv_britannica_BritannicaSearchPage_Out(TypedDict):
     results: list[Prv_britannica_BritannicaHit_Out]
@@ -25288,10 +25369,12 @@ class Prv_cigna_directory_findProviders_query_u1_In(TypedDict):
     zip: str
     specialty: NotRequired[str]
     limit: NotRequired[float]
+    cursor: NotRequired[str]
 
 class Prv_cigna_directory_cigna_directoryProviderSearch_Out(TypedDict):
     providers: list[Prv_cigna_directory_cigna_directoryProvider_Out]
     warnings: list[str]
+    cursor: str | None
 
 class Prv_cigna_directory_cigna_directoryProvider_Out(TypedDict):
     name: str | None
@@ -37906,6 +37989,27 @@ class Prv_edmunds_EdmundsForumResult_Out(TypedDict):
     url: str
     dateInserted: str | None
     breadcrumbs: list[Prv_edmunds_EdmundsBreadcrumb_Out]
+
+class Prv_eightfold_EightfoldListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+
+class Prv_eightfold_EightfoldBoard_Out(TypedDict):
+    domain: str
+    boardUrl: str
+    total: float
+    jobs: list[Prv_eightfold_EightfoldJob_Out]
+    warnings: list[str]
+
+class Prv_eightfold_EightfoldJob_Out(TypedDict):
+    id: str
+    title: str
+    locations: list[str]
+    department: str | None
+    workLocation: str | None
+    postedAt: str | None
+    requisitionId: str | None
+    url: str
 
 class Prv_elase_ElaseLocationLink_Out(TypedDict):
     slug: str
@@ -59545,6 +59649,7 @@ class Prv_indeed_IndeedJobDetails_Out(TypedDict):
     jobType: str | None
     experienceLevel: str | None
     url: str
+    warnings: NotRequired[list[str]]
 
 class Prv_indeed_IndeedSearchCompaniesArgs_In(TypedDict):
     query: str
@@ -67582,6 +67687,21 @@ class Prv_lichess_TeamRefArgs_In(TypedDict):
 
 class Prv_lichess_leaveTeam_return_Out(TypedDict):
     teamId: str
+    ok: Literal[True]
+
+class Prv_lichess_ChallengePlayerArgs_In(TypedDict):
+    username: str
+    clockLimit: NotRequired[float]
+    clockIncrement: NotRequired[float]
+    days: NotRequired[float]
+    rated: NotRequired[bool]
+    color: NotRequired[Literal["white"] | Literal["black"] | Literal["random"]]
+    variant: NotRequired[str]
+
+class Prv_lichess_challengePlayer_return_Out(TypedDict):
+    id: str
+    url: str
+    username: str
     ok: Literal[True]
 
 class Prv_lichess_ChallengeAiArgs_In(TypedDict):
@@ -90384,12 +90504,14 @@ class Prv_rakuten_RakutenStoreCoupons_Out(TypedDict):
     name: str
     url: str
     coupons: list[Prv_rakuten_RakutenCoupon_Out]
+    warnings: list[str]
 
 class Prv_rakuten_RakutenCoupon_Out(TypedDict):
     id: str
     title: str
     action: str
     isCode: bool
+    code: str | None
     cashBack: str | None
     wasCashBack: str | None
 
@@ -114723,10 +114845,12 @@ class Prv_uhc_directory_findProviders_query_u1_In(TypedDict):
     zip: str
     specialty: NotRequired[str]
     limit: NotRequired[float]
+    cursor: NotRequired[str]
 
 class Prv_uhc_directory_uhc_directoryProviderSearch_Out(TypedDict):
     providers: list[Prv_uhc_directory_uhc_directoryProvider_Out]
     warnings: list[str]
+    cursor: str | None
 
 class Prv_uhc_directory_uhc_directoryProvider_Out(TypedDict):
     name: str | None
@@ -128194,8 +128318,8 @@ class Cap_job_search(Protocol):
     Canada, Netherlands), or EVERY open job at one company, live off its own
     applicant-tracking system — Greenhouse, Lever, Ashby, Workable, SmartRecruiters,
     Recruitee, Workday, Teamtailor, BambooHR, Rippling, Personio, Breezy HR, Gem, Comeet, a
-    Phenom careers site, a Taleo career section or an iCIMS career portal, detected from the
-    company's site or name.
+    Phenom, Eightfold, Avature or Taleo careers site or an iCIMS career portal, detected
+    from the company's site or name.
     """
 
     async def search(self, args: Cap_job_search_JobSearchArgs_In, /) -> Cap_job_search_job_searchResult_Out:
@@ -128206,7 +128330,7 @@ class Cap_job_search(Protocol):
     async def atCompany(self, args: Cap_job_search_AtCompanyArgs_In, /) -> Cap_job_search_CompanyJobsResult_Out:
         """Every open job at ONE company, read live off its own applicant-tracking system. Give
         `url` (its site "stripe.com", its careers page, or any
-        Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Recruitee/Workday/Teamtailor/BambooHR/Rippling/Personio/Breezy/Gem/Comeet/iCIMS/Phenom/Taleo
+        Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Recruitee/Workday/Teamtailor/BambooHR/Rippling/Personio/Breezy/Gem/Comeet/iCIMS/Phenom/Taleo/Eightfold/Avature
         link) and/or `company` (its name). It follows the company's careers link to find which
         ATS it uses, and falls back to asking each ATS for a board under the company's name
         (`detectedBy: "name"`), then to a web search for its careers page (`detectedBy:
@@ -129012,30 +129136,33 @@ class Cap_search(Protocol):
     first, then a free keyless second opinion (DuckDuckGo), and falls back to Google
     (through Serper, a metered key charged to your account) only when nothing free answered
     or every free engine answered a different query; `engine` says which answered. `news` is
-    Bing only. When every engine fails it throws, and never reports an outage as zero
-    results. Two things Bing cannot do, measured on `web`: it never returns an empty list
-    even when nothing matches — including for a long-tail query it has nothing confident to
-    say about, e.g. an obscure company name plus "pricing" — and it ignores search operators
-    like site:. `warnings` now flags the extreme case of the first — every returned row
-    sharing not one word with the query, or every row matching only a generic word like
-    "pricing" while the name you searched for is absent from all of them — but a
-    partially-relevant substitution is not caught. A THIRD limit, measured 2026-09-11 and
-    the one that hits ordinary research: it answers a MULTI-WORD query by reducing it to the
-    single most popular word in it and returning that word's results — "React useEffect
-    dependency array" comes back as React's homepage — and quoting, shortening or
-    site-scoping the query does not change it. `warnings` now flags five shapes. Four read
-    the words: no returned row sharing a word with the query, every row matching only a
-    generic word like "pricing", or fewer than half the query's subject words appearing
-    anywhere in the results, or a NAME you gave (a place, a person, a brand) that no row
-    carries — "coffee shops in Lisbon" comes back as coffee shops wherever the exit is
-    (measured 2026-10-27). The fifth asks the engine the SAME query twice down the same exit
-    — an answer that differs the second time is a random decoy, because an answerable query
-    is stable across repeats (measured 2026-09-12). A merely partial substitution is still
-    not caught. For `news`, keep queries to 2–3 words: the feed answers nothing for an
-    OR-joined or more-than-three-term query, so when one comes back empty Bowmark asks each
-    OR-alternative separately, cut to its first three words, and a warning names the words
-    the rows were not filtered by; a zero on a short query is asked once more on a fresh
-    exit, and one that stays zero carries a retry warning.
+    Bing, with DuckDuckGo's news search asked only to confirm a zero. When every engine
+    fails it throws, and never reports an outage as zero results. Two things Bing cannot do,
+    measured on `web`: it never returns an empty list even when nothing matches — including
+    for a long-tail query it has nothing confident to say about, e.g. an obscure company
+    name plus "pricing" — and it ignores search operators like site:. `warnings` now flags
+    the extreme case of the first — every returned row sharing not one word with the query,
+    or every row matching only a generic word like "pricing" while the name you searched for
+    is absent from all of them — but a partially-relevant substitution is not caught. A
+    THIRD limit, measured 2026-09-11 and the one that hits ordinary research: it answers a
+    MULTI-WORD query by reducing it to the single most popular word in it and returning that
+    word's results — "React useEffect dependency array" comes back as React's homepage — and
+    quoting, shortening or site-scoping the query does not change it. `warnings` now flags
+    five shapes. Four read the words: no returned row sharing a word with the query, every
+    row matching only a generic word like "pricing", or fewer than half the query's subject
+    words appearing anywhere in the results, or a NAME you gave (a place, a person, a brand)
+    that no row carries — "coffee shops in Lisbon" comes back as coffee shops wherever the
+    exit is (measured 2026-10-27). The fifth asks the engine the SAME query twice down the
+    same exit — an answer that differs the second time is a random decoy, because an
+    answerable query is stable across repeats (measured 2026-09-12). A merely partial
+    substitution is still not caught. For `news`, keep queries to 2–3 words: the feed
+    answers nothing for an OR-joined or more-than-three-term query, so when one comes back
+    empty Bowmark asks each OR-alternative separately, cut to its first three words, and a
+    warning names the words the rows were not filtered by; a zero on a short query is asked
+    once more on a fresh exit, and one that stays zero is checked against DuckDuckGo's news
+    search: its stories are returned when it has some (`engine` says "duckduckgo"), a zero
+    both agree on is a plain empty answer with an advisory line, and only a zero it could
+    not confirm carries a retry warning.
     """
 
     async def web(self, query: str | Cap_search_web_query_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchWebResult_Out:
@@ -129092,12 +129219,17 @@ class Cap_search(Protocol):
         news feed CAN return an empty list, so a zero is a real possible answer — but it is also
         what a thin or throttled response looks like. Measured 2026-09-08: five identical calls
         for one query on one route inside ten seconds returned 4, 3, 2, 3 and 0 rows, and two
-        exits disagreed (0 against 3) on that query in the same minute. Every zero therefore
-        arrives carrying a warning saying so; retry short queries before reporting that nothing
-        has been written about something. Keep queries to 2–3 words: the feed answers nothing
-        for an OR-joined or more-than-three-term query, so Bowmark asks each alternative cut to
-        its first three words instead and names the words it dropped; separate short calls give
-        you control over which words are kept.
+        exits disagreed (0 against 3) on that query in the same minute. So a zero is checked
+        against a second source, DuckDuckGo's news search, before it is answered: when that has
+        stories carrying every word of your query in the headline or summary, and none you
+        excluded with `-word`, they are returned (`engine` says "duckduckgo" and a warning line
+        names it; its stories about something else are left out), when both return none the
+        answer is an empty list with one advisory line saying two sources agree (never for a
+        query with OR, quotes or an operator, whose zero there proves nothing), and only a zero
+        the second source could not confirm arrives carrying a retry warning. Keep queries to
+        2–3 words: the feed answers nothing for an OR-joined or more-than-three-term query, so
+        Bowmark asks each alternative cut to its first three words instead and names the words
+        it dropped; separate short calls give you control over which words are kept.
         """
 
     async def discussions(self, product: str | Cap_search_discussions_product_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchDiscussionsResult_Out:
@@ -131325,8 +131457,9 @@ class Prv_alibaba(Protocol):
         """
 
 class Prv_alibaba_1688(Protocol):
-    """1688.com, Alibaba's wholesale site inside China: search products, list a shop's offers
-    and read one offer with its variants, quantity prices and seller.
+    """1688.com, Alibaba's wholesale site inside China: search products, list a shop's offers,
+    read a shop's company profile, and read one offer with its variants, quantity prices and
+    seller.
     """
 
     async def search(self, args: Prv_alibaba_1688_search_args_In, /) -> Prv_alibaba_1688_A1688OfferPage_Out:
@@ -131336,6 +131469,11 @@ class Prv_alibaba_1688(Protocol):
 
     async def listShopOffers(self, args: Prv_alibaba_1688_listShopOffers_args_In, /) -> Prv_alibaba_1688_A1688ShopOfferPage_Out:
         """Lists what one 1688.com shop sells, from the shop's address or member id."""
+
+    async def getShop(self, args: Prv_alibaba_1688_getShop_args_In, /) -> Prv_alibaba_1688_A1688Shop_Out:
+        """Reads one 1688.com shop's company profile: registration, address, contact, years on
+        1688, ratings and its last 90 days of trade.
+        """
 
     async def getOffer(self, args: Prv_alibaba_1688_getOffer_args_In, /) -> Prv_alibaba_1688_A1688Offer_Out:
         """Reads one 1688.com offer: price per variant or per quantity, minimum order, stock,
@@ -133704,6 +133842,19 @@ class Prv_avantstay(Protocol):
         typed handoff the person opens to book themselves; Bowmark never books). Takes both ids
         searchProperties returns per property (hotelId prices it, hash builds the link) — they
         are not interchangeable on this site.
+        """
+
+class Prv_avature(Protocol):
+    """Open jobs on a company's Avature career portal (jobs.ea.com, jobs.lenovo.com,
+    bloomberg.avature.net) — title, location, department and posting link — live off the
+    portal's own search page, with its keyword search.
+    """
+
+    async def listJobs(self, company: str, options: Prv_avature_AvatureListOptions_In, /) -> Prv_avature_AvatureBoard_Out:
+        """Open jobs on one Avature career portal, live, up to `maxJobs` (default 500, at most
+        2000). `company` is the portal's URL ("https://jobs.lenovo.com/en_US/careers"); `query`
+        is the portal's own keyword search. Throws, caller-fixable, when the address is not an
+        Avature portal.
         """
 
 class Prv_avenuehealthcare(Protocol):
@@ -136767,16 +136918,17 @@ class Prv_bricklink(Protocol):
         """
 
 class Prv_britannica(Protocol):
-    """Encyclopaedia Britannica — searchArticles(query) returns matching encyclopedia entries
-    (title, url, section, descriptor, snippet) from britannica.com's own search;
+    """Encyclopaedia Britannica — searchArticles({ query }) returns matching encyclopedia
+    entries (title, url, section, descriptor, snippet) from britannica.com's own search;
     getArticle({ url }) reads one entry's lead text, quick facts, authors and dates.
     """
 
     async def searchArticles(self, args: Prv_britannica_BritannicaSearchArgs_In, /) -> Prv_britannica_BritannicaSearchPage_Out:
-        """Searches britannica.com for encyclopedia entries (`{ query: "albert einstein" }`).
-        Returns a page envelope whose results start with the top result (topResult: true, with
-        an image) then the ranked list, each with title, url, section (biography, science,
-        place, story...), a descriptor such as "German-American physicist", and a snippet.
+        """Searches britannica.com for encyclopedia entries (`{ query: "albert einstein", page?: 2
+        }`), about 20 a page and 100 in all. Page 1 starts with the highlighted entry when
+        Britannica shows one (topResult: true, with an image), then the ranked list, each with
+        title, url, section (biography, science, place, story...), a descriptor such as
+        "German-American physicist", and a snippet.
         """
 
     async def getArticle(self, args: Prv_britannica_BritannicaArticleArgs_In, /) -> Prv_britannica_BritannicaArticle_Out:
@@ -137488,7 +137640,8 @@ class Prv_camelcamelcamel(Protocol):
         selling it, which is an answer rather than a gap. These summary figures are ALL the
         history the library has: there is no month-by-month series anywhere (the chart is an
         image), so answer 'how has the price moved' from lowest/highest/average/current and do
-        not look for another source.
+        not look for another source. Many ASINs at once is fine: send up to 15 in one run, in
+        parallel; they share one browser, about 20 s for the first and 1-2 s for each after.
         """
 
 class Prv_campjellystone(Protocol):
@@ -145915,6 +146068,22 @@ class Prv_edmunds(Protocol):
 
     async def searchForums(self, args: Prv_edmunds_EdmundsSearchArgs_In, /) -> list[Prv_edmunds_EdmundsForumResult_Out]:
         """Full-text search of the Edmunds car forums, e.g. { query: "Honda Accord lease" }."""
+
+class Prv_eightfold(Protocol):
+    """Open jobs on a company's Eightfold careers site (apply.careers.microsoft.com,
+    jobs.circana.com, explore.jobs.netflix.net) — title, locations, department,
+    onsite/hybrid/remote, posting date and link — live off the site's own search, with its
+    keyword search.
+    """
+
+    async def listJobs(self, company: str, options: Prv_eightfold_EightfoldListOptions_In, /) -> Prv_eightfold_EightfoldBoard_Out:
+        """Open jobs on one Eightfold careers site, live, up to `maxJobs` (default 500, at most
+        1000; the site serves 10 at a time, so a `query` is much faster than a whole large
+        board), newest first. `company` is the site's URL ("https://jobs.circana.com/careers");
+        `query` is its own keyword search. `domain` in the answer is the company's own domain as
+        the site names it. Throws, caller-fixable, when the address is not an Eightfold careers
+        site.
+        """
 
 class Prv_elase(Protocol):
     """Elase Med Spa's real location directory, live per-location service catalog, and real
@@ -156520,15 +156689,19 @@ class Prv_instagram(Protocol):
         its twelve latest posts (shortcode, type, caption, hashtags, mentions, image, posted
         time). The logged-out site serves no post count, no per-post like/comment/view counts on
         the grid (use getPost), no business fields and no similar accounts, so those are null /
-        []. A private account returns its profile with no posts. Throws if the username does not
-        exist.
+        []. A private account returns its profile with no posts. Throws if Instagram shows a
+        logged-out reader no such account: a username nobody holds, or an account it shows only
+        to signed-in viewers (age- or country-restricted, as alcohol brands are); the error says
+        the account exists when Instagram's own profile page names it, and names both readings
+        otherwise.
         """
 
     async def getPosts(self, username: str, /) -> list[Prv_instagram_InstagramPost_Out]:
         """Reads the most recent posts (the newest six, newest first) on one public Instagram
         profile — shortcode, permalink, image/video flag, caption, like count, comment count and
-        posting time (`takenAt`, ISO 8601; there is no `timestamp` key). Throws if the username
-        does not exist or the account is private.
+        posting time (`takenAt`, ISO 8601; there is no `timestamp` key). Throws if Instagram
+        shows a logged-out reader no such account: a username nobody holds, a private account,
+        or one it shows only to signed-in viewers (age- or country-restricted).
         """
 
     async def commentsPage(self, input: Prv_instagram_commentsPage_input_In, /) -> Prv_instagram_FeedCommentsPage_Out:
@@ -159675,6 +159848,12 @@ class Prv_lichess(Protocol):
 
     async def leaveTeam(self, args: Prv_lichess_TeamRefArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_leaveTeam_return_Out:
         """Leaves a Lichess team the signed-in caller belongs to. Needs the caller's sign-in."""
+
+    async def challengePlayer(self, args: Prv_lichess_ChallengePlayerArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_challengePlayer_return_Out:
+        """Challenges a Lichess player by username to a game with a clock in seconds (or days for
+        correspondence), a rated flag, a colour and a variant. Returns the challenge id and URL.
+        Needs the caller's sign-in.
+        """
 
     async def challengeAi(self, args: Prv_lichess_ChallengeAiArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_challengeAi_return_Out:
         """Starts a game against the Lichess computer (Stockfish level 1-8, default 1) with a clock
@@ -171087,10 +171266,10 @@ class Prv_rakuten(Protocol):
         """
 
     async def listStoreCoupons(self, ref: str, /) -> Prv_rakuten_RakutenStoreCoupons_Out:
-        """Lists the coupon and deal cards Rakuten shows on one store's page (offer line, whether
-        it is a code, the cash-back rate stacked on it). The code itself is revealed only after
-        a click-through, so it is not returned. A store with no offers returns an empty list.
-        Takes the slug or url `search` returns.
+        """Lists the coupon and deal cards Rakuten shows on one store's page (offer line, the code
+        when there is one, the cash-back rate stacked on it): the first ones its page shows,
+        with a warning when there are more. A store with no offers returns an empty list. Takes
+        the slug or url `search` returns.
         """
 
     async def search(self, args: Prv_rakuten_RakutenSearchArgs_In, /) -> Prv_rakuten_RakutenSearchResult_Out:
@@ -188395,6 +188574,7 @@ class BowmarkProviders(Protocol):
     autotrader: Prv_autotrader
     avalonmalibu_com: Prv_avalonmalibu_com
     avantstay: Prv_avantstay
+    avature: Prv_avature
     avenuehealthcare: Prv_avenuehealthcare
     avis: Prv_avis
     avocatparis_org: Prv_avocatparis_org
@@ -188691,6 +188871,7 @@ class BowmarkProviders(Protocol):
     ecosia: Prv_ecosia
     edjoin: Prv_edjoin
     edmunds: Prv_edmunds
+    eightfold: Prv_eightfold
     elase: Prv_elase
     elevenlabs: Prv_elevenlabs
     embroker: Prv_embroker

@@ -1,5 +1,5 @@
 {
-  "version": "c47dc5993073cc4e96da4f4907029f167598129d200d38d65c14ab2d4309dafd",
+  "version": "b6f912dffce3b8a7a222307bb74c90ebe5ed813c5e07224594a15647de230340",
   "units": {
     "address_validation": {
       "defs": {
@@ -3372,6 +3372,13 @@
               "optional": false
             },
             {
+              "name": "pricedPassengers",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
               "name": "currency",
               "schema": {
                 "k": "string"
@@ -3635,9 +3642,9 @@
         ]
       },
       "digests": {
-        "search": "bafefdd9c0b7dafa",
-        "getBookingOptions": "42deccbfe70c516e",
-        "getFlightStatus": "8ec8226468069062"
+        "search": "9ffc1512a80f967d",
+        "getBookingOptions": "b3fde4e552e98183",
+        "getFlightStatus": "fba32fd90d0d1b5b"
       }
     },
     "fuel_card_fees": {
@@ -4603,8 +4610,8 @@
         ]
       },
       "digests": {
-        "search": "76c095242eef1a3d",
-        "atCompany": "ab5e109dc66a0f13"
+        "search": "9a731a0fe3519e2f",
+        "atCompany": "5b1140c6cb277c01"
       }
     },
     "kenya_fuel_prices": {
@@ -16366,6 +16373,24 @@
             "optional": false
           }
         ],
+        "getShop": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "shop",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getOffer": [
           {
             "name": "args",
@@ -16386,9 +16411,10 @@
         ]
       },
       "digests": {
-        "search": "1890fb2efdf6e278",
-        "listShopOffers": "9c5b5042796d4806",
-        "getOffer": "dc36ef59b7c9c395"
+        "search": "d770311d74304126",
+        "listShopOffers": "ef801e574ecf4ba3",
+        "getShop": "86bd452ce162fe8a",
+        "getOffer": "1b0b04f7becda89d"
       }
     },
     "providers.aliexpress": {
@@ -26703,6 +26729,51 @@
       "digests": {
         "searchProperties": "0101d95525ff9943",
         "getPricing": "a7e95a9a24553812"
+      }
+    },
+    "providers.avature": {
+      "defs": {
+        "AvatureListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxJobs",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "AvatureListOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listJobs": "a79f7af5d4512b3f"
       }
     },
     "providers.avenuehealthcare": {
@@ -39749,6 +39820,13 @@
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
             }
           ]
         }
@@ -39776,8 +39854,8 @@
         ]
       },
       "digests": {
-        "searchArticles": "2ab7106b6309854d",
-        "getArticle": "e64062de305bd9ef"
+        "searchArticles": "68adf48191410237",
+        "getArticle": "797799746f56132b"
       }
     },
     "providers.brius": {
@@ -51122,6 +51200,13 @@
                         "k": "number"
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "cursor",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -51132,7 +51217,7 @@
         ]
       },
       "digests": {
-        "findProviders": "781e561b3b94cd4a"
+        "findProviders": "9d789eb4f3f70092"
       }
     },
     "providers.cinemark": {
@@ -79172,6 +79257,51 @@
         "listForumTags": "67969a51fecf4f13",
         "searchForumPosts": "43d6b0c9b296f1b1",
         "searchForums": "7eb77d80a6fef636"
+      }
+    },
+    "providers.eightfold": {
+      "defs": {
+        "EightfoldListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxJobs",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "EightfoldListOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listJobs": "29691192cca56c3a"
       }
     },
     "providers.elase": {
@@ -125841,12 +125971,12 @@
         ]
       },
       "digests": {
-        "searchJobs": "aff826ace92ccc57",
-        "getJobDetails": "474853a1c7f14ac0",
-        "searchCompanies": "1b61f25afb751182",
-        "getCompanyDetails": "e4dc8c49cae20bbb",
-        "searchSalaries": "406d14d1368ef4f6",
-        "getSalaryDetails": "840562799cbd8fe1"
+        "searchJobs": "61fd99cf9fb71584",
+        "getJobDetails": "b4506d693c184073",
+        "searchCompanies": "f2ecc5ebff7a8bf4",
+        "getCompanyDetails": "0a7fe4b3c0290025",
+        "searchSalaries": "0852ea7c55bddb7a",
+        "getSalaryDetails": "ac0c481533d881dc"
       }
     },
     "providers.independent": {
@@ -143870,6 +144000,74 @@
             }
           ]
         },
+        "ChallengePlayerArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "username",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "clockLimit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "clockIncrement",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "days",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "rated",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "color",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "white"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "black"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "random"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "variant",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "CloudEvalArgs": {
           "k": "object",
           "props": [
@@ -145298,6 +145496,35 @@
             "optional": true
           }
         ],
+        "challengePlayer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ChallengePlayerArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "challengeAi": [
           {
             "name": "args",
@@ -145615,65 +145842,66 @@
         ]
       },
       "digests": {
-        "getUserPerformance": "1aedcb42dd530b43",
-        "getUserActivity": "e6e6d0c9bd0d990a",
-        "getCloudEval": "d0fbc1ca970179e9",
-        "exploreMastersOpening": "4c45a952fd5d0421",
-        "exploreLichessOpening": "ad6384bb4b0c92f3",
-        "explorePlayerOpenings": "5574a76ca9f03960",
-        "getTablebase": "83e9842632023700",
-        "listTournaments": "a648516be5b72d84",
-        "getTournament": "491ade859511fbaf",
-        "getTournamentResults": "21a3ee8bb6d85ecd",
-        "searchTeams": "0ba60133b5cbbae4",
-        "listTvChannels": "9406827a430cfbd1",
-        "listSimuls": "b1c942ca79c8b1e2",
-        "listLiveStreamers": "da736b0596c52a2a",
-        "listTeamTournaments": "293f14b754cea6c2",
-        "getSwissTournament": "95d7315428493482",
-        "getTeam": "31d42150fba993b9",
-        "getRandomPuzzle": "e939015e24f95523",
-        "getPuzzle": "32e56c5e8b93edc9",
-        "getCurrentGame": "e6450a18b7d61251",
-        "getOnlineStatus": "2d585d51713b1a40",
-        "getUserRatingHistory": "0153f59d3e4066ae",
-        "listUserGames": "8fe7c8126265a372",
-        "searchPlayers": "6904c75e64a63d81",
-        "getUser": "d5522e2fab999995",
-        "getAccount": "28e0b5a8acb4719d",
-        "listUserTeams": "f93d7ae22e5df72e",
-        "listOngoingGames": "365de9462d715106",
-        "listChallenges": "4b0c6d6aae840d5d",
-        "followPlayer": "c4388751078122fd",
-        "unfollowPlayer": "c4388751078122fd",
-        "cancelChallenge": "2f69f315dd5cb997",
-        "respondToChallenge": "88be55a8907baa30",
-        "joinTeam": "7c43c037c2327586",
-        "leaveTeam": "c7231949007470f7",
-        "challengeAi": "48a7833f11820d52",
-        "makeMove": "e6e08b6462674b12",
-        "offerDraw": "3ce81c25be10311c",
-        "resignGame": "0238e2a51321d047",
-        "getPuzzleDashboard": "fb634b88647cb672",
-        "topPlayers": "a48981f5fb7137de",
-        "exportGame": "408b924d9196332d",
-        "getDailyPuzzle": "ee78d19f754f1c19",
-        "listBroadcasts": "ca193d872c7bb30a",
-        "searchBroadcasts": "6857db28bf794b69",
-        "getBroadcast": "61fa900bdb95705f",
-        "exportBroadcastGames": "d3c2f1f08f8e91e3",
-        "searchFidePlayers": "c48f0a18e8b4b2c3",
-        "getFidePlayer": "3b7ce5ce34ae6716",
-        "listBroadcastPlayers": "86d13fc7ff44d245",
-        "listTeamMembers": "be5703a8f9d395d6",
-        "getTvGame": "9c0ac814e1cc6776",
-        "listUserStudies": "6cd9f1fb18814caf",
-        "createOpenChallenge": "f34852c160f5abe7",
-        "exportStudy": "ebd40ecf2c99db9a",
-        "importGame": "76cbee141e598c7c",
-        "getCrosstable": "729191545591078e",
-        "signup": "f7fefe8ae1315978",
-        "confirmSignup": "49530d193d328daf"
+        "getUserPerformance": "f4d816003d00b18f",
+        "getUserActivity": "502cf686a9bf17b0",
+        "getCloudEval": "d937c475193f1bc4",
+        "exploreMastersOpening": "f8cfaaa4151f1ae1",
+        "exploreLichessOpening": "d1d8fa0c7aa87b73",
+        "explorePlayerOpenings": "d7cb3b45c71a5027",
+        "getTablebase": "226bde5085a6915b",
+        "listTournaments": "0a4765ed0b6c1a3f",
+        "getTournament": "c3c5ca3303d9c3fd",
+        "getTournamentResults": "ea948b00450dd084",
+        "searchTeams": "655a45efb9958485",
+        "listTvChannels": "be5b3c25c701ae05",
+        "listSimuls": "b8191845e344e588",
+        "listLiveStreamers": "2e8d86f3946e5b25",
+        "listTeamTournaments": "3ac3625266f74784",
+        "getSwissTournament": "d8d7f80255dd09b0",
+        "getTeam": "22be0585caad6c89",
+        "getRandomPuzzle": "731f6005b13d871a",
+        "getPuzzle": "54bdf36fe0bfd759",
+        "getCurrentGame": "4bfbea278e61c59a",
+        "getOnlineStatus": "a02b6b194f3dac28",
+        "getUserRatingHistory": "2e8eda371e916c74",
+        "listUserGames": "d5c872e28732052d",
+        "searchPlayers": "c068b5a5759fb382",
+        "getUser": "74aecc40e82ee3c6",
+        "getAccount": "8f7458bfdc3330f7",
+        "listUserTeams": "ca1bc29dff082c59",
+        "listOngoingGames": "7882ab7b3d713362",
+        "listChallenges": "05b194665f8a5937",
+        "followPlayer": "7430503987f05a4f",
+        "unfollowPlayer": "7430503987f05a4f",
+        "cancelChallenge": "fb9340f1df3df41b",
+        "respondToChallenge": "31f3482eba5917f2",
+        "joinTeam": "a76b09b8135389d3",
+        "leaveTeam": "0640daf5a6ea42f6",
+        "challengePlayer": "c1219e5950852aeb",
+        "challengeAi": "bc98f064e64dd130",
+        "makeMove": "ef0b1d622390150f",
+        "offerDraw": "5ae79d8825a4dce6",
+        "resignGame": "3bb42aa6dd2df878",
+        "getPuzzleDashboard": "91c5778e00b120f6",
+        "topPlayers": "2191182a09fd6cf6",
+        "exportGame": "0fc47f900a16a58b",
+        "getDailyPuzzle": "d23a30f919de6f13",
+        "listBroadcasts": "77de5ce98a310de3",
+        "searchBroadcasts": "2d6bcc6ee64adb52",
+        "getBroadcast": "7784c1193b62dca3",
+        "exportBroadcastGames": "130390094e9f7396",
+        "searchFidePlayers": "43d7693d1cc4fe53",
+        "getFidePlayer": "c13bf81a42587c40",
+        "listBroadcastPlayers": "d5e5e06a3c0bc1e2",
+        "listTeamMembers": "3757f015c1357cb8",
+        "getTvGame": "4cd61bdfab48fb4f",
+        "listUserStudies": "9c2784667232c26f",
+        "createOpenChallenge": "e081ab1a7a7649d7",
+        "exportStudy": "4292f9b4480d0da6",
+        "importGame": "85946ba1da7b5a59",
+        "getCrosstable": "04bfb124f12c8b47",
+        "signup": "8bcdb18db8b4f2cd",
+        "confirmSignup": "e304aa7425d0cc26"
       }
     },
     "providers.lime": {
@@ -197254,9 +197482,9 @@
         ]
       },
       "digests": {
-        "getStore": "e35d0f44d3bea969",
-        "listStoreCoupons": "aec7c471b98abb26",
-        "search": "67bbb216dd4d760b"
+        "getStore": "764874c6191f3cd2",
+        "listStoreCoupons": "eac474acc076a3be",
+        "search": "8fddb6384bd46696"
       }
     },
     "providers.rawstory_com": {
@@ -249248,6 +249476,13 @@
                         "k": "number"
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "cursor",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -249258,8 +249493,8 @@
         ]
       },
       "digests": {
-        "findCommercialProviders": "ff6e9865ba9474b7",
-        "findProviders": "cacb1fe4d613ae53"
+        "findCommercialProviders": "28e90ac73f0c1e63",
+        "findProviders": "6ff32b25f7c5d9e4"
       }
     },
     "providers.uhc_smallbusiness": {
