@@ -5,9 +5,9 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b6f912dffce3b8a7a222307bb74c90ebe5ed813c5e07224594a15647de230340
-// 104 capabilities, 1273 providers, 7964 typed functions, 20 refused.
-// 159,764 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
+// Manifest version: e330341a0ebf9b8b003e466d79d3ccf9dbf90f363508d25b3bc7da77eb7357e2
+// 104 capabilities, 1281 providers, 8036 typed functions, 20 refused.
+// 159,822 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,897 sites under bowmark.sites, 471,624 functions, sharing 6,854 interface(s).
 //
 // REFUSED — these functions are real and callable, and their declared arguments
@@ -233,7 +233,7 @@ interface Summary {
 }
 
 declare namespace BowmarkCapability_booking_links {
-  // ── Booking links — find a person's Calendly or Cal.com link and read its form — the unit's own declarations, verbatim ──
+  // ── Booking links — find a person's Calendly or Cal.com link; read it or a HubSpot one — the unit's own declarations, verbatim ──
 type BookingPlatform = "calendly" | "cal.com" | "savvycal" | "tidycal" | "zcal" | "hubspot" | "acuity" | "chilipiper" | "google-calendar" | "microsoft-bookings";
 
 // published: READ off a page (foundOn is the citation). archived: read off an old
@@ -310,7 +310,7 @@ interface BookingEvent {
 
 interface BookingPage {
   url: string;
-  platform: "calendly" | "cal.com";
+  platform: "calendly" | "cal.com" | "hubspot";
   ownerName: string | null;
   organization: string | null; // the org/team the platform files the account under (Cal.com)
   avatarUrl: string | null;
@@ -373,10 +373,11 @@ interface CallOptions {
     scanPage(url: string, options?: CallOptions): Promise<PageScan>;
 
     /**
-     * Reads a Calendly or Cal.com booking page without booking: who owns it, the events it offers,
-     * every question its form asks, `qualifyingQuestions` (anything beyond name/email/notes — a
-     * sales funnel asks for your company, a personal chat does not), and whether it can be booked
-     * (Calendly: open, fully booked, or closed with the platform's own reason). Works on a
+     * Reads a Calendly, Cal.com or HubSpot Meetings booking page without booking: who owns it, the
+     * events it offers, every question its form asks, `qualifyingQuestions` (anything beyond
+     * name/email/notes — a sales funnel asks for your company, a personal chat does not), and
+     * whether it can be booked (Calendly: open, fully booked, or closed with the platform's own
+     * reason; HubSpot Meetings: open, or closed for a dead or offline link). Works on a
      * fully-booked calendar. A profile with several events returns `event: null` and the list
      * unless `options.event` names one (slug or part of the name), and still names its owner. To
      * tell a namesake from your person, compare `ownerName`, `organization` and the event names
@@ -5155,11 +5156,11 @@ interface ReadOptions {
     // MEMORY: maxChars bounds the RETURNED size, not the
     // memory spent loading the full page first. A 50MB
     // page with maxChars: 6000 still needs 50MB to load
-    // before truncation. The executor's 1024MB per-run
+    // before truncation. The executor's 1536MB per-run
     // ceiling must cover your entire script, so oversized
     // pages fail fast with a clear error. Batch note:
     // pages() accumulates all content in memory. With
-    // 1024MB per-run ceiling, reduce maxChars when
+    // 1536MB per-run ceiling, reduce maxChars when
     // reading many pages: e.g., 10 pages × 60KB ≈ 700MB.
     // For large single pages, use strategy: "fetch" to get
     // even oversized responses without the full-load overhead.
@@ -12527,6 +12528,30 @@ interface alibabaGetAttachmentArgs {
   index?: number;
 }
 
+interface alibabaSupplierFullProfile {
+  id: string;
+  name: string;
+  url: string;
+  location: string | null;
+  supplierType: string | null;
+  yearsOnPlatform: string | null;
+  verifiedBy: string | null; // the company that inspected it on site, e.g. SGS Group
+  mainProducts: string[];
+  rankings: string[];
+  introduction: string | null;
+  overview: { label: string; value: string }[];
+  performance: { label: string; value: string; industryAverage: string | null }[];
+  capabilities: { section: string; facts: { label: string; value: string }[] }[];
+  mainMarkets: { name: string; percent: number }[];
+  certifications: { name: string; kind: string | null; number: string | null; validity: string | null; issuedBy: string | null; covers: string | null; imageUrl: string | null; verified: boolean /* Alibaba checked it; false = the supplier only uploaded it */; ownership: string | null /* "Supplier-owned", or "Manufacturer-authorized": another company holds it */ }[];
+  photos: { section: string; images: { url: string; caption: string | null }[] }[];
+  customization: { label: string; value: string }[];
+  products: { id: string; title: string; price: string | null; moq: string | null; url: string | null; imageUrl: string | null }[];
+  reportUrl: string | null;
+  missing: string[]; // sections the profile page has that are not in this answer
+  warnings: string[];
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -12568,6 +12593,15 @@ interface ListCoverage {
      * address — from its listSuppliers() profileUrl.
      */
     getSupplier(profileUrl: string): Promise<alibabaSupplierProfileRow>;
+
+    /**
+     * A supplier's whole company profile page, from its listSuppliers() profileUrl: overview,
+     * performance against its industry, capabilities, export markets, certificates with their
+     * numbers and dates, factory photos, customization options and up to 24 products. `missing`
+     * names any section of the page it could not read; the buyers' review texts are never in it.
+     * getSupplier is the short form.
+     */
+    getSupplierProfile(profileUrl: string): Promise<alibabaSupplierFullProfile>;
 
     /**
      * One page of a product's buyer reviews — stars, text, date, masked reviewer and country,
@@ -12717,6 +12751,33 @@ interface A1688ShopOfferPage {
   shop_member_id: string;
 }
 
+interface A1688ShopRow {
+  name: string;
+  member_id: string; // pass to getShop() or listShopOffers()
+  url: string;
+  type: "factory" | "store" | null; // 1688's own label
+  badge: string | null; // "super-factory" (超级工厂) or "strong-seller" (实力商家)
+  province: string | null;
+  city: string | null;
+  years_on_1688: number | null;
+  main_products: string[];
+  sold_90_days: string | null; // as printed, e.g. "3000+"
+  returning_buyer_rate: number | null; // percent
+  response_rate: number | null; // percent
+  service_score: number | null; // out of 5
+  // up to 4 that 1688 shows for the keyword
+  offers: { id: string /* pass to getOffer() */; title: string; url: string; price_from: number | null /* yuan */; image: string | null }[];
+}
+
+interface A1688ShopPage {
+  results: A1688ShopRow[];
+  total: number | null; // 1688 stops counting at 2000
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
 interface A1688Shop {
   name: string;
   member_id: string;
@@ -12768,8 +12829,9 @@ interface A1688Offer {
 }
 
   /**
-   * 1688.com, Alibaba's wholesale site inside China: search products, list a shop's offers, read
-   * a shop's company profile, and read one offer with its variants, quantity prices and seller.
+   * 1688.com, Alibaba's wholesale site inside China: search products, search shops by what they
+   * make, list a shop's offers, read a shop's company profile, and read one offer with its
+   * variants, quantity prices and seller.
    */
   interface Unit {
     /**
@@ -12780,6 +12842,12 @@ interface A1688Offer {
 
     /** Lists what one 1688.com shop sells, from the shop's address or member id. */
     listShopOffers(args: {shop: string /* getOffer().seller.url or .member_id */, page?: number}): Promise<A1688ShopOfferPage>;
+
+    /**
+     * Finds 1688.com factories and shops by what they make or sell, in one province or city if
+     * given: name, place, main products, years, 90-day sales and scores. 20 a page.
+     */
+    searchShops(args: {keyword: string /* what they make or sell; Chinese works best */, province?: string /* in Chinese: "浙江" */, city?: string /* needs its province: "丽水" */, page?: number /* up to 50; two in a row can share a shop */}): Promise<A1688ShopPage>;
 
     /**
      * Reads one 1688.com shop's company profile: registration, address, contact, years on 1688,
@@ -12870,7 +12938,7 @@ interface aliexpressProductDetail {
 }
 
 interface GetStoreArgs {
-  id: string; // A seller id, or the store url a product's own `store.url` field returns.
+  id: string; // A seller id, or a store's address (a product's own `store.url`, or /store/<number>).
 }
 
 interface aliexpressStoreInfo {
@@ -12881,6 +12949,36 @@ interface aliexpressStoreInfo {
   status?: string; // "available", "closed" (on vacation), etc — the site's own word.
   followerCount?: number;
   url: string;
+}
+
+interface ListStoreProductsArgs {
+  store: string; // A store's address (https://www.aliexpress.com/store/<number>, or a product's own `store.url`) or a seller id.
+  query?: string; // Only this store's products matching these words.
+  sort?: "best_match" | "top_sales" | "price_low" | "price_high"; // Default best_match.
+  page?: number; // From 1 to 60, 50 products each. Default 1.
+}
+
+interface aliexpressStoreProduct {
+  id: string; // What getProduct takes.
+  title: string;
+  price: number; // The current price, any discount already off.
+  currency: string;
+  discount_percent?: number;
+  rating?: number;
+  sold?: string; // As AliExpress prints it, e.g. "364 sold".
+  free_shipping?: boolean;
+  image?: string;
+  url: string;
+}
+
+interface aliexpressStorePage {
+  store: aliexpressStoreInfo | null; // The store itself, null when AliExpress would not say (a warning says why).
+  results: aliexpressStoreProduct[];
+  total: number | null; // Products in the store, or AliExpress's estimate for `query`, loose matches included. It stops counting at 160000.
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
 }
 
 interface aliexpressCartItem {
@@ -12960,10 +13058,17 @@ interface aliexpressWishlistItem {
     getProduct(args: GetProductArgs): Promise<aliexpressProductDetail>;
 
     /**
-     * Fetches a seller's store info — name, logo, follower count and open/closed status — by
-     * seller id or a product's own store.url.
+     * Fetches a store's profile — name, logo, follower count and open/closed status — by seller id
+     * or a store's address.
      */
     getStore(args: GetStoreArgs): Promise<aliexpressStoreInfo>;
+
+    /**
+     * Lists what one AliExpress store sells, 50 a page, by the store's address or seller id:
+     * title, price in US dollars, rating, sold count and link. Takes a keyword and a sort. Also
+     * returns the store's name and followers.
+     */
+    listStoreProducts(args: ListStoreProductsArgs): Promise<aliexpressStorePage>;
 
     /**
      * Lists items in the CALLER's own AliExpress shopping cart — product id, title, price,
@@ -17207,33 +17312,45 @@ interface AppleGeniusBarBookingResult {
 }
 
 interface AppleAddToBagRequest {
-  part: string;
-  atbtoken: string;
-  apiKey: string;
-  storefront: string;
-  options?: Record<string, unknown>;
+  part: string; // A part number, or a US product address like https://www.apple.com/shop/product/mw653am/a.
+  quantity?: number; // 1 to 10; 1 when left out.
 }
 
-interface AppleAddToBagResult {
-  addedToBag: boolean;
-  bagQuantity?: number;
-  errorCode?: string;
-  message?: string;
+interface AppleBagItem {
+  title: string;
+  part: string | null; // The part number addToBag and removeFromBag take.
+  quantity: number;
+  unitPrice: number | null;
+  lineTotal: number | null;
+  url: string | null;
 }
 
-interface AppleBagContents {
+// The checkout handoff: where the PERSON finishes. Bowmark never pays, books or orders.
+// Switch on `status`; a status you do not recognise means "show the person `url` and stop".
+interface AppleCheckoutHandoff {
+  status: "ready_to_checkout" | "needs_login" | "unavailable";
+  url: string; // the https page to open on the site
+  urlKind?: "carries_items" | "signed_in_cart" | "product_page"; // ready_to_checkout only: does the link carry the items, or only open the item's page
+  reason?: string; // unavailable only: out_of_stock | not_available_for_dates | not_sold_online | region_not_served | quantity_unavailable | empty_cart
+  detail?: string; // unavailable only: one sentence saying why
+  account: { site: string; hint: string; signedInAs?: string };
+  summary: { items: { title: string; variant: string | null; quantity: number; unitPrice: string | null; lineTotal: string | null; url?: string; id?: string }[]; total: string | null; currency: string } | null;
+  warnings: string[];
+}
+
+interface AppleBagResult {
   hasItems: boolean;
-  raw: unknown;
+  bagQuantity: number; // Units in the bag, not lines.
+  items: AppleBagItem[];
+  total: number | null; // US dollars before tax and delivery.
+  currency: "USD";
+  checkout: AppleCheckoutHandoff; // Where the PERSON finishes: the first item's product page with every item listed (no link can open a guest bag); a refusal when the bag is empty.
+  warnings: string[];
+  raw: unknown; // Apple's own page data for the bag, unparsed.
 }
 
 interface AppleRemoveFromBagRequest {
-  itemUuid: string;
-  csrfToken: string;
-}
-
-interface AppleRemoveFromBagResult {
-  success: boolean;
-  message?: string;
+  part: string;
 }
 
   /** apple.com's own site search and product pages — no API, no login, no browser. */
@@ -17508,30 +17625,27 @@ interface AppleRemoveFromBagResult {
     bookGeniusBarAppointment(request: {locale: string, authToken: string, body: Record<string, unknown>}, opts?: ConnectionOption): Promise<AppleGeniusBarBookingResult>;
 
     /**
-     * Add a product to the shopping bag (cart) by part number — NEEDS THE CALLER'S OWN BAG WIDGET
-     * SESSION. A GET to /<storefront>/shop/bag/add, the Bag widget's own API: `part` is the
-     * product's part number, `atbtoken` is the widget's bearer read off the `as_atb` cookie,
-     * `apiKey` is `config.storeApiKey` and `storefront` is `config.storefront` — all four baked
-     * into the running buy page at load time and read off the caller's own browser session, never
-     * computed or captured here. Returns the site's own `{addedToBag, bagQuantity, errorCode,
-     * message}` envelope verbatim.
+     * Adds a product to a guest shopping bag by part number, no sign-in needed, and returns the
+     * bag with prices and a `checkout` handoff. `part` is a part number ("MW653AM/A"), or a US
+     * product address on apple.com; `quantity` is 1 to 10. The bag lasts for this run and lives in
+     * Bowmark's session, so the person buys from the product link in `checkout.url`. Bowmark never
+     * places the order.
      */
-    addToBag(request: AppleAddToBagRequest): Promise<AppleAddToBagResult>;
+    addToBag(request: AppleAddToBagRequest): Promise<AppleBagResult>;
 
     /**
-     * What's in the shopping bag right now, no sign-in needed — reads /shop/bag's own #init_data
-     * bootstrap (the same envelope getOrderStatus/listOrders already parse). `hasItems` is real
-     * and reliable. This provider cannot populate a bag browserless (addToBag needs the caller's
-     * own widget session, per AppleAddToBagRequest), so every call this provider makes starts a
-     * fresh anonymous bag and `raw`'s item-level shape is UNMEASURED — read it defensively.
+     * Reads this run's guest shopping bag: the items `addToBag` put in, their prices and the
+     * total. Before any `addToBag` it is a new, empty bag. It can never show the bag in a person's
+     * own browser. `raw` is Apple's own bag data.
      */
-    getBag(): Promise<AppleBagContents>;
+    getBag(): Promise<AppleBagResult>;
 
     /**
-     * Remove an item from the shopping bag by its UUID. Takes the item's UUID from getBag's raw
-     * output and the CSRF token from the bag page's meta tag. Returns success confirmation.
+     * Takes a product out of this run's guest bag by the part number `addToBag` or `getBag`
+     * returned, and returns the bag that is left. Every unit of it goes. Apple refuses an
+     * automated removal, so the bag is built again without that product.
      */
-    removeFromBag(request: AppleRemoveFromBagRequest): Promise<AppleRemoveFromBagResult>;
+    removeFromBag(request: AppleRemoveFromBagRequest): Promise<AppleBagResult>;
   }
 }
 
@@ -17619,10 +17733,10 @@ interface ApploiResults {
 
 interface ApploiSearchOptions {
   query?: string; // keyword, e.g. "nurse"
-  state?: string; // full name ("Georgia"); a two-letter code is expanded
+  state?: string; // "Georgia", "georgia" or "GA"
   city?: string;
-  employer?: string; // keep only postings whose employer name contains this
-  maxJobs?: number; // default 100, at most 1000
+  employer?: string; // keep only postings whose employer name contains this, a whole word or part of one ("Harbor" finds Harborview), two letters or more; "and" and "&" match each other. Without a state only whole words can be searched
+  maxJobs?: number; // default 100, at most 1000; a list cut there says so
 }
 
   /**
@@ -17632,9 +17746,11 @@ interface ApploiSearchOptions {
    */
   interface Unit {
     /**
-     * Open jobs across Apploi (most US nursing homes and senior-care operators), live, 50 per page
-     * until `maxJobs`. Filter by `state` (GA or Georgia), `city` and a keyword; `employer` keeps
-     * one operator's facilities. Pay only when the posting states it.
+     * Open jobs across Apploi (most US nursing homes and senior-care operators), live, until
+     * `maxJobs`. Filter by `state` (GA or Georgia), `city` and a keyword; `employer` keeps the
+     * postings whose employer name contains it, a whole word or part of one ("Avir"; "Harbor"
+     * finds Harborview); give a `state` with it, or only whole words can be searched and a line
+     * says so. Pay only when the posting states it.
      */
     searchJobs(options: ApploiSearchOptions): Promise<ApploiResults>;
   }
@@ -21283,6 +21399,38 @@ interface BankofamericaHomeEquityRates {
   indexRate: number | null;
 }
 
+interface BankofamericaSearchArgs {
+  query: string; // Words to look for, e.g. "wire transfer".
+  limit?: number; // Most results to return, 1-50 (default 10).
+  after?: string; // coverage.nextCursor from the answer before, for the next matches.
+}
+
+interface BankofamericaSearchResult {
+  title: string;
+  url: string;
+}
+
+interface BankofamericaSearch {
+  query: string;
+  results: BankofamericaSearchResult[];
+  coverage: ListCoverage;
+  warnings: string[];
+}
+
+interface BankofamericaHelpResult {
+  question: string;
+  answer: string;
+  url: string;
+}
+
+interface BankofamericaHelpSearch {
+  query: string;
+  results: BankofamericaHelpResult[];
+  pagesSearched: number;
+  coverage: ListCoverage;
+  warnings: string[];
+}
+
 interface BankofamericaDepositAccountsArgs {
   state: string; // Two-letter US state code; fees and rates depend on it.
 }
@@ -21468,6 +21616,15 @@ interface BankofamericaActivation {
   status: number | null; // HTTP status of the add request; null when none was sent.
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Bank of America: published mortgage, CD and loan rates, credit card terms with per-category
    * earn rates, branches and ATMs and routing numbers; and, signed in through the caller's own
@@ -21567,6 +21724,18 @@ interface BankofamericaActivation {
      * about, as a tree with booking length and meeting types.
      */
     listAppointmentTopics(): Promise<BankofamericaAppointmentTopics>;
+
+    /**
+     * Finds Bank of America public pages (products, help, contact) whose link on the help, contact
+     * and personal hub pages matches your words; returns title and URL.
+     */
+    search(args: BankofamericaSearchArgs): Promise<BankofamericaSearch>;
+
+    /**
+     * Searches Bank of America's public FAQ pages for your words and returns each matching
+     * question, its answer (first 600 characters) and URL.
+     */
+    searchHelp(args: BankofamericaSearchArgs): Promise<BankofamericaHelpSearch>;
 
     /**
      * Gets Bank of America's routing numbers for a state: paper, electronic (ACH) and wire numbers
@@ -23453,14 +23622,14 @@ interface ListCoverage {
      * Runs a Best Buy product search the way bestbuy.com's own search box does and returns the
      * matching products — name, sale/regular price, online and in-store availability and review
      * stats. With a Best Buy developer key (yours, on the `x-bowmark-vendor-key-bestbuy` header)
-     * it reads the documented Products API and also fills manufacturer, model number and UPC. With
-     * no key it reads bestbuy.com's own search results page, where those three fields are null.
-     * `pageSize` caps the row count (default 10). The array carries `coverage`: `available` is
-     * Best Buy's own match count, and `coverage.nextCursor` passed back as `after` with the same
-     * query reads on (the keyless page shows 18 a page); null at the end. The keyless page fills
-     * only its first few cards itself; the rest are read from Best Buy's own product gateway,
-     * whose rows carry `onlineAvailability: null` (it does not say stock to this caller). A page
-     * whose cards could not all be read says `stopReason: "source-failed"`.
+     * it reads the documented Products API and also fills UPC. With no key it reads bestbuy.com's
+     * own search results page, where `upc` is null. `pageSize` caps the row count (default 10).
+     * The array carries `coverage`: `available` is Best Buy's own match count, and
+     * `coverage.nextCursor` passed back as `after` with the same query reads on (the keyless page
+     * shows 18 a page); null at the end. The keyless page fills only its first few cards itself;
+     * the rest are read from Best Buy's own product gateway, whose rows carry `onlineAvailability:
+     * null` (it does not say stock to this caller). A page whose cards could not all be read says
+     * `stopReason: "source-failed"`.
      */
     search(args: string | {query: string, pageSize?: number, after?: string /* `coverage.nextCursor` of the previous answer, passed back unchanged with the same query */}): Promise<bestbuyProduct[]>;
 
@@ -24155,6 +24324,133 @@ interface ReadingPlanStarted {
   }
 }
 
+declare namespace BowmarkProvider_biblehub {
+  // ── Bible Hub — the unit's own declarations, verbatim ──
+interface BibleHubSearchArgs {
+  query: string;
+  scope?: "bible" | "bibleOrder" | "newTestament" | "oldTestament" | "topics" | "questions" | "greek" | "hebrew" | "atlas" | "library"; // default bible (verses by relevance)
+  page?: number;
+  limit?: number; // 1-100, default 25
+}
+
+interface BibleHubSearchHit {
+  title: string;
+  url: string;
+  snippet: string | null;
+}
+
+interface BibleHubSearchResult {
+  query: string;
+  scope: string;
+  results: BibleHubSearchHit[];
+  total: number | null; // matches the site counts; it serves at most 100
+  totalWithAllWords: number | null; // matches containing every word; total also counts partial matches
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  url: string;
+}
+
+interface BibleHubVerseArgs {
+  reference: string;
+}
+
+interface BibleHubTranslation {
+  code: string;
+  name: string;
+  text: string;
+}
+
+interface BibleHubCrossReference {
+  reference: string;
+  url: string;
+  text: string;
+}
+
+interface BibleHubVerse {
+  reference: string;
+  translations: BibleHubTranslation[];
+  crossReferences: BibleHubCrossReference[];
+  url: string;
+}
+
+interface BibleHubStrongsArgs {
+  number: string | number;
+  language?: "greek" | "hebrew"; // needed only when number has no G/H prefix
+}
+
+interface BibleHubStrongs {
+  number: string;
+  originalWord: string | null;
+  partOfSpeech: string | null;
+  transliteration: string | null;
+  pronunciation: string | null;
+  phoneticSpelling: string | null;
+  gloss: string | null;
+  kjv: string | null;
+  nasb: string | null;
+  wordOrigin: string | null;
+  definition: string | null;
+  exhaustiveConcordance: string | null;
+  url: string;
+}
+
+interface BibleHubTopicArgs {
+  topic: string;
+}
+
+interface BibleHubTopicSection {
+  source: string;
+  text: string;
+  truncated: boolean;
+}
+
+interface BibleHubSubtopic {
+  name: string;
+  url: string;
+}
+
+interface BibleHubTopic {
+  title: string;
+  sections: BibleHubTopicSection[];
+  subtopics: BibleHubSubtopic[];
+  url: string;
+}
+
+  /**
+   * Bible Hub (biblehub.com): keyword search across Bible verses, topics, questions, Greek and
+   * Hebrew words; one verse in dozens of translations with cross references; Strong's lexicon
+   * entries; topical pages.
+   */
+  interface Unit {
+    /**
+     * Searches biblehub.com by keyword (religion, Bible study): matching verses, topics,
+     * questions, Greek or Hebrew words, atlas places or library pages, with title, link and
+     * snippet.
+     */
+    search(args: BibleHubSearchArgs): Promise<BibleHubSearchResult>;
+
+    /**
+     * Reads one Bible verse (e.g. "John 3:16") in every translation biblehub.com prints side by
+     * side, with its cross references.
+     */
+    getVerse(args: BibleHubVerseArgs): Promise<BibleHubVerse>;
+
+    /**
+     * Reads a Strong's concordance entry (e.g. "G26", "H7965"): original word, transliteration,
+     * pronunciation, definition and KJV usage.
+     */
+    getStrongs(args: BibleHubStrongsArgs): Promise<BibleHubStrongs>;
+
+    /**
+     * Reads biblehub.com's Topical Bible page for a topic: encyclopedia and dictionary text, plus
+     * subtopics.
+     */
+    getTopic(args: BibleHubTopicArgs): Promise<BibleHubTopic>;
+  }
+}
+
 declare namespace BowmarkProvider_bigairusa {
   // ── Big Air Trampoline Park — the unit's own declarations, verbatim ──
 interface BigAirLocation {
@@ -24283,12 +24579,48 @@ interface BigrentzCategoryRow {
   permalink: string;
 }
 
+interface BigrentzPricingArgs {
+  slug: string; // an equipment slug from search
+  zip: string; // the jobsite's 5-digit US ZIP
+  startDate: string; // YYYY-MM-DD
+  endDate: string; // YYYY-MM-DD, after startDate
+  quantity?: number;
+}
+
+interface BigrentzRentalPricing {
+  slug: string;
+  name: string;
+  productId: string;
+  url: string;
+  zip: string;
+  location: string; // the place BigRentz priced for
+  startDate: string;
+  endDate: string;
+  quantity: number;
+  currency: "USD";
+  priced: boolean; // false: BigRentz prices it by phone
+  rentalPrice: number | null; // the rental charge, all units, whole period
+  haulingPrice: number | null;
+  processingFee: number | null;
+  estimatedTax: number | null;
+  estimatedTotal: number | null;
+  warnings: string[];
+}
+
   /**
-   * BigRentz's own equipment catalog — search, category browse and per-item detail, real data
-   * from their WooCommerce Store API. Live rental pricing is not yet built (site gates it behind
-   * a location + date picker); see getRentalPricing.
+   * BigRentz's own equipment catalog (search, category browse, per-item detail) and its live
+   * rental cost estimate for a jobsite ZIP and dates.
    */
   interface Unit {
+    /**
+     * BigRentz's own "All-In Cost" estimate for renting one piece of equipment at a US jobsite (`{
+     * slug, zip: "75201", startDate: "YYYY-MM-DD", endDate: "YYYY-MM-DD", quantity?: 1 }`, `slug`
+     * from search): the rental charge, delivery and pick-up (hauling), processing fee, estimated
+     * tax and estimated total in USD. When BigRentz only prices the item by phone there, `priced`
+     * is false and the total is null. Books and reserves nothing.
+     */
+    getRentalPricing(args: BigrentzPricingArgs): Promise<BigrentzRentalPricing>;
+
     /**
      * Searches BigRentz's equipment catalog by free text (e.g. "boom lift", "40 ft boom lift") and
      * returns matching rows. Real catalog data — id, name, slug, permalink, category, stock flag,
@@ -25138,16 +25470,15 @@ interface blueshieldca_directoryProviderSearch {
   /**
    * In-network doctors near a California ZIP code from Blue Shield of California's public Find a
    * Doctor: name, specialty, nearest office, phone, distance, NPI and whether they take new
-   * patients. Read through the CALLER's own browser (the Bowmark Buddy extension), because Blue
-   * Shield's search refuses every client Bowmark runs
+   * patients. Read in a hosted browser, or in the caller's own when the Bowmark Buddy extension
+   * is connected
    */
   interface Unit {
     /**
      * In-network doctors near one California ZIP for one Blue Shield of California plan ("Blue
      * Shield of California PPO Network" unless plan names another), by specialty words (primary
      * care when omitted), nearest first; limit defaults to 10 and is clamped to 1-60. A ZIP
-     * outside California returns no providers and a warning. Needs the caller's own browser
-     * (Bowmark Buddy) and throws naming it when none is connected
+     * outside California returns no providers and a warning. Takes 8-15 s
      */
     findProviders(query: string | {zip: string, specialty?: string, limit?: number, plan?: string}): Promise<blueshieldca_directoryProviderSearch>;
   }
@@ -32113,8 +32444,8 @@ interface CamelPriceHistory {
      * selling it, which is an answer rather than a gap. These summary figures are ALL the history
      * the library has: there is no month-by-month series anywhere (the chart is an image), so
      * answer 'how has the price moved' from lowest/highest/average/current and do not look for
-     * another source. Many ASINs at once is fine: send up to 15 in one run, in parallel; they
-     * share one browser, about 20 s for the first and 1-2 s for each after.
+     * another source. Many ASINs at once is fine: send them in one run, in parallel; they are read
+     * two at a time, about a second each.
      */
     getPriceHistory(asinOrUrl: string): Promise<CamelPriceHistory>;
   }
@@ -32576,7 +32907,7 @@ interface CanvaCreator {
 }
 
 interface CanvaGraphic extends CanvaPhoto {
-  mediaType: string | null; // Canva's media type for the row, e.g. "RASTER".
+  mediaType: string | null; // Canva's media type for the row, e.g. "RASTER". Null when the page does not say.
 }
 
 interface CanvaGraphicDetail {
@@ -32584,10 +32915,10 @@ interface CanvaGraphicDetail {
   title: string | null;
   url: string;
   description: string | null;
-  category: string | null; // Canva's category token, e.g. "ICONS".
+  category: string | null; // Canva's category token, e.g. "ICONS". Null when the page does not say.
   licence: "free" | "pro";
   creator: { id: string; name: string; avatarUrl: string | null } | null;
-  colors: string[]; // Hex colours from the page's colour bar, dominant first.
+  colors: string[]; // Hex colours from the page's colour bar, dominant first. Empty when Canva serves the layout that has no colour bar.
   images: CanvaPhotoImage[];
 }
 
@@ -34220,6 +34551,28 @@ interface CarpetlandProductDetail extends CarpetlandProductSummary {
 
 declare namespace BowmarkProvider_cars {
   // ── Cars.com — the unit's own declarations, verbatim ──
+interface carsRecall {
+  campaignNumber: string; // NHTSA campaign number, e.g. "24V128000".
+  component: string | null;
+  date: string | null; // YYYY-MM-DD.
+  summary: string | null;
+  consequence: string | null;
+  remedy: string | null;
+}
+
+interface carsRecalls {
+  results: carsRecall[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  make: string;
+  model: string;
+  year: number;
+  url: string;
+}
+
 interface carsListing {
   id: string;
   vin: string | null;
@@ -34301,6 +34654,7 @@ interface ListCoverage {
    * A fourth — the cash-offer valuation — is built too: callers pass a VIN, a ZIP, and the
    * caller-supplied identity the 2026-07-31 quote-flow ruling requires, and the function returns
    * the trade-in offer and private-party value perseus published for the assigned local dealer.
+   * getRecalls lists the safety recalls cars.com shows for one make, model and year.
    */
   interface Unit {
     /**
@@ -34323,6 +34677,12 @@ interface ListCoverage {
      * listing's ZIP and first-listed date, the site's own price badge, and the selling dealer.
      */
     getListing(listingId: string): Promise<carsListing>;
+
+    /**
+     * Lists the NHTSA safety recalls Cars.com shows for one make, model and year: campaign number,
+     * component, date, what is wrong, the consequence and the remedy, 40 a page. It takes no VIN.
+     */
+    getRecalls(args: {make: string, model: string, year: number, page?: number}): Promise<carsRecalls>;
 
     /**
      * Reads Cars.com's research overview for one year/make/model: starting price (or, for a model
@@ -35600,6 +35960,46 @@ interface CdiscountSearchResult {
 
 declare namespace BowmarkProvider_census {
   // ── US Census Bureau (census.gov, data.census.gov) — the unit's own declarations, verbatim ──
+interface CensusQuickFactsPlaceHit {
+  id: string; // The id getQuickFacts takes, e.g. "austincitytexas" or "kingcountywashington".
+  name: string;
+  level: string | null; // "state", "county", "place" …
+  geoid: string | null; // FIPS code.
+}
+
+interface CensusQuickFactsPlaceSearch {
+  query: string;
+  places: CensusQuickFactsPlaceHit[];
+}
+
+interface CensusQuickFactsPlace {
+  id: string;
+  geoid: string;
+  name: string;
+}
+
+interface CensusQuickFactsValue {
+  place: string; // The places[].id this cell belongs to.
+  value: number | null; // Null for a flag cell and for code rows.
+  display: string; // As the page prints it: "55.0%", "$96,334", "NA".
+  flag: string | null; // D suppressed, F under 25 firms, FN footnote, NA not available, S below standards, X not applicable, Z rounds to zero, N too few cases, - no estimate.
+  source: string | null;
+}
+
+interface CensusQuickFactsFact {
+  code: string; // e.g. "PST045225".
+  label: string; // Carries the figure's year or period.
+  topic: string;
+  unit: string | null; // "ABS", "PCT", "DOL", "STR" …
+  values: CensusQuickFactsValue[];
+}
+
+interface CensusQuickFacts {
+  url: string;
+  places: CensusQuickFactsPlace[];
+  facts: CensusQuickFactsFact[];
+}
+
 interface CensusTableInstance {
   id: string;
   dataset: string | null;
@@ -35847,6 +36247,19 @@ interface CensusEconomicSeries {
    * US and world population clock, and census.gov's site menu. Keyless.
    */
   interface Unit {
+    /**
+     * Finds the US Census QuickFacts id of a state, county, city or town by name or ZIP code, for
+     * getQuickFacts.
+     */
+    findQuickFactsPlace(args: string | {query: string}): Promise<CensusQuickFactsPlaceSearch>;
+
+    /**
+     * Reads US Census QuickFacts for up to six places side by side: population, age, race,
+     * housing, income, poverty, business and geography figures, each labelled with its year, with
+     * the source where the page names one.
+     */
+    getQuickFacts(args: {places: string[] /* 1-6 QuickFacts ids: "US", two state letters, or an id from findQuickFactsPlace. */}): Promise<CensusQuickFacts>;
+
     /**
      * Lists census.gov newsroom press releases, newest first, with title, date, topic, summary and
      * URL.
@@ -43777,6 +44190,33 @@ interface collegeboardApExamSchedule {
   portfolioDeadlines: string[];
 }
 
+interface collegeboardMajorRef {
+  slug: string; // pass to getMajor
+  name: string;
+  url: string;
+}
+
+interface collegeboardMajorDirectory {
+  areas: { name: string; slug: string; majors: collegeboardMajorRef[] }[];
+}
+
+interface collegeboardMajorSearchResult {
+  totalHits: number;
+  majors: { name: string; slug: string | null /* null when the directory lacks the name */ }[];
+}
+
+interface collegeboardMajor {
+  slug: string; // pass to getMajor
+  name: string;
+  url: string;
+  description: string | null;
+  areasOfStudy: string[];
+  cipCodes: string[];
+  relatedMajors: collegeboardMajorRef[];
+  careers: { slug: string; title: string; medianEarnings: number | null /* USD a year */; projectedJobGrowth: number | null /* percent */; typicalEducation: string | null }[];
+  faq: { question: string; answer: string }[];
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -43791,6 +44231,24 @@ interface ListCoverage {
    * college, major, career and scholarship search.
    */
   interface Unit {
+    /**
+     * List every major in BigFuture's Majors Directory, grouped by area of study, with each
+     * major's slug for getMajor.
+     */
+    listMajors(): Promise<collegeboardMajorDirectory>;
+
+    /**
+     * Type-ahead for BigFuture majors by partial name (e.g. 'biology'): matching major names, each
+     * with the slug getMajor takes where the directory lists it.
+     */
+    searchMajors(args: {term: string}): Promise<collegeboardMajorSearchResult>;
+
+    /**
+     * Read one BigFuture major by slug: description, areas of study, CIP codes, related majors,
+     * related careers with median pay and growth, and FAQs.
+     */
+    getMajor(args: {major: string /* slug from listMajors */}): Promise<collegeboardMajor>;
+
     /**
      * Type-ahead for BigFuture colleges by name or nickname: orgId, name, city, state and the slug
      * getCollege takes.
@@ -43837,6 +44295,21 @@ interface ListCoverage {
      * Digital Portfolio deadlines.
      */
     listApExamDates(): Promise<collegeboardApExamSchedule>;
+
+    /**
+     * Makes a NEW College Board — SAT, AP and BigFuture college, major, career and scholarship
+     * search account with the person's own email and password, in a session. Pauses with
+     * `needs_code` / `needs_phone` whenever the site wants something only the person has; continue
+     * with `confirmSignup` in the same session. Ends `signed_up` with the login saved and the
+     * credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -46218,34 +46691,37 @@ interface SearchNewsArgs {
 }
 
 interface CrunchbaseOrganizationProfile {
-  slug: string;
+  slug: string; // Crunchbase's current slug; a renamed company also answers to its old one
   name: string | null;
   website: string | null;
   shortDescription: string | null;
-  hq: string | null; // as the page states it, e.g. "San Francisco, California, United States"
-  foundedOn: string | null;
-  employeeBand: string | null; // e.g. "11-50"
-  operatingStatus: string | null; // e.g. "Active", "Closed"
-  ipoStatus: string | null;
-  totalFundingText: string | null; // as printed, e.g. "$116M"
-  totalFundingUsd: number | null;
-  lastFundingType: string | null;
-  lastFundingDate: string | null;
-  numFundingRounds: number | null;
+  hq: string | null; // as the page states it, e.g. "San Francisco, California, United States, North America"
+  foundedOn: string | null; // withheld from signed-out visitors
+  employeeBand: string | null; // Crunchbase's own code: "c_00251_00500" is 251-500 employees
+  operatingStatus: string | null; // e.g. "active", "closed"
+  ipoStatus: string | null; // e.g. "private", "public"
+  totalFundingText: string | null; // withheld from signed-out visitors
+  totalFundingUsd: number | null; // withheld from signed-out visitors
+  lastFundingType: string | null; // e.g. "series_f"
+  lastFundingDate: string | null; // withheld from signed-out visitors
+  numFundingRounds: number | null; // null when Crunchbase records no rounds
   categories: string[];
   linkedinUrl: string | null;
   crunchbaseUrl: string;
-  source: "callerBrowser"; // always this — the function has no other door
+  hiddenFields: string[]; // fields above that are null (or an empty list) because Crunchbase holds a value and withholds it from signed-out visitors
+  source: "crunchbase.com";
 }
 
 interface CrunchbaseFundingRoundItem {
-  announcedOn: string | null;
-  roundType: string | null; // "Series C", "Seed", "Pre-Seed", "Debt", "Growth", …
-  moneyRaisedText: string | null; // as printed, e.g. "$30M"
-  moneyRaisedUsd: number | null;
-  leadInvestors: string[];
-  investors: string[];
+  announcedOn: string | null; // withheld from signed-out visitors
+  roundType: string | null; // Crunchbase's own code, e.g. "series_c", "seed", "secondary_market"
+  moneyRaisedText: string | null; // withheld from signed-out visitors
+  moneyRaisedUsd: number | null; // withheld from signed-out visitors
+  leadInvestors: string[]; // empty when Crunchbase names no lead for the round
+  investors: string[]; // leads first; Crunchbase names the others only for the newest rounds, so compare with numInvestors
+  numInvestors: number | null; // how many investors took part; null when Crunchbase does not say
   crunchbaseUrl: string | null;
+  hiddenFields: string[]; // fields above that are null (or an empty list) because Crunchbase holds a value and withholds it from signed-out visitors
 }
 
 interface CrunchbaseOrganizationSearchHit {
@@ -46258,10 +46734,8 @@ interface CrunchbaseOrganizationSearchHit {
   /**
    * Crunchbase — which startups raised money this week (the week's biggest U.S. rounds with
    * amount, round type, lead investors and the company's Crunchbase slug), Crunchbase News
-   * coverage of any company, and a company's own Crunchbase profile, funding rounds and the
-   * company search — the last three read through the caller's own browser (the Bowmark Buddy
-   * extension), since www.crunchbase.com's Cloudflare firewall blocks every address and browser
-   * Bowmark runs on its own.
+   * coverage of any company, a company's own Crunchbase profile and funding rounds with their
+   * investors, and the company search. No Crunchbase account or API key.
    */
   interface Unit {
     /**
@@ -46283,26 +46757,29 @@ interface CrunchbaseOrganizationSearchHit {
     searchNews(args: SearchNewsArgs | string): Promise<CrunchbaseNewsArticle[]>;
 
     /**
-     * Reads one company's Crunchbase profile at `/organization/<slug>` — name, website, short
-     * description, HQ, founded date, employee band, operating/IPO status, total funding and last
-     * funding type/date, number of rounds, categories and LinkedIn URL. Reaches the page through
-     * the CALLER's own browser (the Bowmark Buddy extension) — www.crunchbase.com blocks every
-     * address and browser Bowmark runs on its own — and throws naming the extension when none is
-     * connected. Not every field is always present; a field Crunchbase's own profile leaves blank
-     * comes back null.
+     * Reads one company's Crunchbase profile by its slug (or its crunchbase.com/organization url):
+     * name, website, short description, HQ, employee band, operating and IPO status, last funding
+     * type, number of funding rounds, categories and LinkedIn url. Crunchbase withholds the
+     * founding date, total funding and last funding date from visitors who are not signed in:
+     * those come back null and are named in `hiddenFields`. Any other null is blank on Crunchbase.
+     * An unknown slug throws; searchOrganizations finds the right one.
      */
     getOrganization(slug: string): Promise<CrunchbaseOrganizationProfile>;
 
     /**
-     * Lists one company's funding rounds — announced date, round type, money raised, lead and
-     * other investors — off its Crunchbase financials page. Same caller-browser door as
-     * `getOrganization`.
+     * Lists one company's funding rounds on Crunchbase by its slug, newest first: round type, lead
+     * investors, the other investors Crunchbase names, how many took part, and the round's url.
+     * The list stops at the 10 newest; getOrganization's numFundingRounds is the full count. Dates
+     * and amounts are withheld from visitors who are not signed in and come back null, named in
+     * `hiddenFields` (recentFundingRounds and searchNews carry announced amounts). [] means
+     * Crunchbase records no rounds.
      */
     getFundingRounds(slug: string): Promise<CrunchbaseFundingRoundItem[]>;
 
     /**
-     * Finds companies by name the way Crunchbase's own header search does — name, slug and short
-     * description for each candidate. Same caller-browser door as `getOrganization`.
+     * Finds companies by name the way Crunchbase's own header search does: up to 10 best matches,
+     * each with name, slug, short description and url. The slug is what getOrganization and
+     * getFundingRounds take. [] means nothing matched.
      */
     searchOrganizations(query: string): Promise<CrunchbaseOrganizationSearchHit[]>;
   }
@@ -51580,8 +52057,10 @@ interface dexscreenerPair {
      * Searches DEX Screener for crypto trading pairs by token name, symbol or address (e.g.
      * "PEPE", "SOL/USDC"), across every chain, returning price in USD, liquidity, 24h volume,
      * price change, FDV and market cap per pair. A token name alone is a complete query: it needs
-     * no chain id, because it covers every chain at once. Use getPair or getTokenPairs only when
-     * the caller gives a chain together with a pair or token address.
+     * no chain id, because it covers every chain at once. Results keep the site order and can
+     * include copycat tokens with inflated liquidity, so search the token contract address when
+     * you need exactly that token. Use getPair or getTokenPairs only when the caller gives a chain
+     * together with a pair or token address.
      */
     searchPairs(query: string): Promise<dexscreenerPair[]>;
   }
@@ -56911,37 +57390,60 @@ interface DumpstersQuoteResult {
 
 declare namespace BowmarkProvider_dune {
   // ── Dune — the unit's own declarations, verbatim ──
+interface DuneListOptions {
+  limit?: number; // 1 to 100, default 20
+  after?: string; // coverage.nextCursor of an earlier answer to the same call: reads on after it
+}
+
 interface DuneDashboard {
+  id: number;
   title: string;
   author: string; // The user or team handle, without the @.
+  authorName: string | null;
   slug: string;
   url: string; // The dashboard's public dune.com page.
-  topTeam: boolean;
-  updated: string | null; // Dune's own age text, e.g. "3 months ago".
+  verified: boolean; // Dune marks the dashboard as verified.
+  topTeam: null; // Always null: Dune no longer states it; use `verified`.
+  updated: string | null; // Its age in words, e.g. "3 months ago".
+  updatedAt: string | null; // ISO time of the last change.
+  createdAt: string | null;
   tags: string[];
   stars: number | null;
 }
 
 interface DuneDashboards {
   dashboards: DuneDashboard[];
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
    * Dune — public blockchain analytics dashboards. search() finds public dashboards by keyword;
-   * listTrending() lists what is trending now.
+   * listTrending() lists Dune's trending ranking.
    */
   interface Unit {
     /**
-     * Searches Dune's public dashboards by keyword (its discover page) and returns each
-     * dashboard's title, author, url, tags, stars and age.
+     * Searches Dune's public blockchain dashboards by keyword, best match first: each dashboard's
+     * title, author, url, tags, stars, whether Dune verified it, and when it was made and last
+     * changed. `limit` 1 to 100, default 20; pass `coverage.nextCursor` back as `after` for more.
+     * `dashboards` is [] when nothing matches.
      */
-    search(query: string): Promise<DuneDashboards>;
+    search(query: string, options?: DuneListOptions): Promise<DuneDashboards>;
 
     /**
-     * Lists the dashboards trending on Dune's discover page right now, with title, author, url,
-     * tags, stars and age.
+     * Lists the dashboards on Dune's own trending ranking, top first (about 200), with title,
+     * author, url, tags, stars and dates. `limit` 1 to 100, default 20; pass `coverage.nextCursor`
+     * back as `after` for more.
      */
-    listTrending(): Promise<DuneDashboards>;
+    listTrending(options?: DuneListOptions): Promise<DuneDashboards>;
   }
 }
 
@@ -57556,8 +58058,9 @@ interface ChatDetail {
 }
 
   /**
-   * Ecosia search engine: autocomplete suggestions for a partial query (suggest is built; web,
-   * image, news and video search, AI Chat, weather and the tree-planting reports are queued).
+   * Ecosia search engine: autocomplete suggestions for a partial query, web, image, news and
+   * video search, weather, its tree and climate-spending counters, and the tree-planting
+   * reports.
    */
   interface Unit {
     /**
@@ -57579,38 +58082,38 @@ interface ChatDetail {
     listChats(opts?: ConnectionOption): Promise<ChatList>;
 
     /**
-     * Ecosia web search: ranked results (title, link, site, snippet) for a query, 10 per page. A
-     * real browser load, so expect 20-50 s.
+     * Ecosia web search: ranked results (title, link, site, snippet) for a query, 10 per page.
+     * Ecosia sits behind Cloudflare, so expect 2-15 s.
      */
     search(args: SearchArgs): Promise<SearchResults>;
 
     /**
-     * Ecosia image search: title, full-size URL, thumbnail, source page and size per image. A real
-     * browser load, so expect 20-50 s.
+     * Ecosia image search: title, full-size URL, thumbnail, source page and size per image. Ecosia
+     * sits behind Cloudflare, so expect 2-15 s.
      */
     searchImages(args: MediaSearchArgs): Promise<ImageResults>;
 
     /**
-     * Ecosia news search: headline, outlet, date and snippet per story. A real browser load, so
-     * expect 20-50 s.
+     * Ecosia news search: headline, outlet, date and snippet per story. Ecosia sits behind
+     * Cloudflare, so expect 2-15 s.
      */
     searchNews(args: MediaSearchArgs): Promise<NewsResults>;
 
     /**
-     * Ecosia video search: title, duration, source, date and snippet per video. A real browser
-     * load, so expect 20-50 s.
+     * Ecosia video search: title, duration, source, date and snippet per video. Ecosia sits behind
+     * Cloudflare, so expect 2-15 s.
      */
     searchVideos(args: MediaSearchArgs): Promise<VideoResults>;
 
     /**
      * Lists the search regions Ecosia offers (language-country codes like en-us, de-de) with
-     * display names. A real browser load, so expect 20-50 s.
+     * display names. Ecosia sits behind Cloudflare, so expect 2-15 s.
      */
     listMarkets(): Promise<Markets>;
 
     /**
      * Ecosia's live homepage counters: total trees planted and euros dedicated to climate action.
-     * A real browser load, so expect 15-40 s.
+     * Ecosia sits behind Cloudflare, so expect 2-15 s.
      */
     getImpactCounters(): Promise<ImpactCounters>;
 
@@ -58248,11 +58751,11 @@ interface GameSearchResult {
   id: string;
   title: string;
   namespace: string;
-  productSlug: string | null;
-  currentPrice: number;
-  originalPrice: number;
-  discount: number;
-  releaseDate: string | null;
+  productSlug: string | null; // the row's own store page; null when it has none (price it by id and namespace instead)
+  currentPrice: number | null; // cents; null when the store quotes no price for the row: a build-your-own bundle, or a game with no price announced yet
+  originalPrice: number | null; // cents; null with currentPrice
+  discount: number | null; // percent off, 0-100; null with currentPrice
+  releaseDate: string | null; // null when the store has set no date
   seller: { id: string; name: string };
   tags: { id: string; name: string }[];
   images: { type: string; url: string }[];
@@ -58261,11 +58764,13 @@ interface GameSearchResult {
 interface BrowseGamesResult {
   games: GameSearchResult[];
   total: number;
+  warnings?: string[]; // what Epic failed to answer; absent on a whole answer
 }
 
 interface SearchGamesResult {
   games: GameSearchResult[];
-  total: number;
+  total: number; // everything in the store that matches; games holds the first 25
+  warnings?: string[]; // what Epic failed to answer; absent on a whole answer
 }
 
 interface GameEdition {
@@ -58287,7 +58792,7 @@ interface GameDetail {
   developer: string | null;
   publisher: string | null;
   editions: GameEdition[];
-  systemRequirements: GameSystemRequirement[];
+  systemRequirements: GameSystemRequirement[]; // Empty can mean unread: games Epic added since about 2024 are read from egdata.app, which carries no requirements.
   images: { type: string; url: string }[];
   basePrice: number | null;
   currencyCode: string;
@@ -58299,6 +58804,7 @@ interface GetGameResult {
 
 interface GamePrice {
   offerId: string;
+  title?: string; // what was priced
   currentPrice: number;
   originalPrice: number;
   discountPercentage: number;
@@ -58337,27 +58843,28 @@ interface GameDeal {
 
 interface ListDealsResult {
   deals: GameDeal[];
-  total: number;
+  total: number; // every matching game on sale; deals holds up to 100 of them
+  warnings?: string[]; // what a discount ranking did not cover, and what Epic failed to answer
 }
 
 interface CollectionEntry {
   position: number;
-  previousPosition: number | null; // Rank on the chart's previous update; null when new to the chart.
+  previousPosition: number | null; // Always null: the store publishes no earlier ranking.
   id: string;
   title: string;
   namespace: string;
   productSlug: string | null;
-  currentPrice: number;
-  originalPrice: number;
-  discountPercentage: number;
-  currencyCode: string;
+  currentPrice: number | null; // cents; null when the store has announced no price for the game
+  originalPrice: number | null; // null with currentPrice
+  discountPercentage: number | null; // null with currentPrice
+  currencyCode: string | null; // null with currentPrice
 }
 
 interface ListCollectionResult {
   collection: string;
-  updatedAt: string | null;
+  updatedAt: string | null; // Always null: the store does not say when it last ranked a chart.
   games: CollectionEntry[];
-  total: number; // Rows on the whole chart, not just this page.
+  total: number; // Rows the store publishes for this chart (15; 100 for top-demos), not this page.
 }
 
 interface NewsArticleSummary {
@@ -58399,7 +58906,7 @@ interface StorefrontGame {
   title: string;
   offerId: string;
   namespace: string;
-  productSlug: string | null;
+  productSlug: string | null; // the row's own store page; null when it has none (price it by id and namespace instead)
   currentPrice: number | null; // cents
   originalPrice: number | null; // cents
   currencyCode: string | null;
@@ -58642,19 +59149,22 @@ interface GetAchievementsResult {
     browseGames(args?: {tag?: string, priceCeiling?: number, sortBy?: "new" | "price", limit?: number}): Promise<BrowseGamesResult>;
 
     /**
-     * Games on sale right now in the Epic Games Store's Special Offers — current price, original
-     * price, discount percentage, currency and sale end date. Optionally filtered by tag or a
-     * maximum price in dollars (priceCeiling: 10 means $10.00 — the rows' own prices are in
-     * cents), sorted by discount (default) or price.
+     * Games on sale right now in the Epic Games Store — current price, original price, discount
+     * percentage, currency and sale end date, up to 100. Optionally filtered by tag or a maximum
+     * price in dollars (priceCeiling: 10 means $10.00 — the rows' own prices are in cents). sortBy
+     * price is the cheapest of the whole sale; discount (default) ranks the 100 newest and 40
+     * cheapest games on sale, because the store has no sort by discount; `warnings` says how much
+     * of the sale that left out.
      */
     listDeals(args?: {tag?: string, priceCeiling?: number, sortBy?: "discount" | "price"}): Promise<ListDealsResult>;
 
     /**
-     * One of the Epic Games Store's ranked charts as ranked rows — position, last update's
-     * position, title, offer id, namespace, slug and price. Charts: top-sellers, most-played,
-     * most-popular, top-wishlisted, top-new-releases, top-player-reviewed, top-demos (a display
-     * name like "Top Sellers" works too). Optional ISO country code (default US), limit (default
-     * 25, max 100) and page.
+     * One of the Epic Games Store's ranked charts as ranked rows — position, title, offer id,
+     * namespace, slug and price — as its home page publishes it: the top 15 (100 for top-demos, 10
+     * or fewer for the last three). Charts: top-sellers, most-played, most-popular,
+     * top-wishlisted, top-new-releases, top-player-reviewed, top-demos, top-free-to-play,
+     * top-add-ons, trending (a display name like "Top Sellers" works too). Optional ISO country
+     * code (default US), limit (default 25, max 100) and page.
      */
     listCollection(args: {name: string, country?: string, limit?: number, page?: number}): Promise<ListCollectionResult>;
 
@@ -64914,7 +65424,7 @@ interface FecCommitteeFinancials {
   reports: number; // financial reports summed (latest amendment of each)
   receipts: number; // dollars raised across those reports
   disbursements: number;
-  individualContributions: number;
+  individualContributions: number | null; // null if any selected report lacks an individual donation amount
   cashOnHand: number | null; // at the end of the latest report
   debts: number | null;
   latestReport: { type: string | null; coverageStart: string | null; coverageEnd: string | null; filed: string | null; pdfUrl: string | null } | null;
@@ -66918,6 +67428,7 @@ interface FiverrReviewsResult {
   averageRating: number | null;
   reviews: FiverrReview[];
   hasMore: boolean;
+  warnings: string[]; // says when a later page was refused, so `reviews` stops short of `limit`
 }
 
 interface GetSellerArgs {
@@ -74018,14 +74529,16 @@ interface GlamaSearchResult {
 declare namespace BowmarkProvider_glassdoor {
   // ── Glassdoor — the unit's own declarations, verbatim ──
 interface GlassdoorEmployerReviews {
-  employerId: string; // Glassdoor's own numeric id, from the page's "-EI_IE<id>" URL segment
-  name: string | null; // null when the page's own structured data leaves it blank
-  website: string | null;
+  employerId: string; // Glassdoor's own numeric id
+  name: string | null; // the employer the answer is for
+  website: string | null; // null when Glassdoor has none, or when its employer page was refused
   rating: number; // e.g. 3.8
-  ratingCount: number;
+  ratingCount: number | null; // the reviews its employer page shows by default: English, full- and part-time staff; null when that page was refused
+  reviewCount: number; // every review Glassdoor holds for the employer
   bestRating: number; // the top of Glassdoor's own scale, e.g. 5
   worstRating: number; // the bottom of the scale, e.g. 1
-  url: string; // the page's own canonical Overview URL
+  url: string; // the employer's Overview page
+  warnings: string[]; // what is missing, or other employers the name could mean; empty when neither
 }
 
 interface GlassdoorCompany {
@@ -74123,13 +74636,364 @@ interface GlassdoorSalaryList {
   salaries: GlassdoorSalary[];
 }
 
+interface GlassdoorPayRange {
+  p10: number | null;
+  p50: number | null;
+  p90: number | null;
+}
+
+interface GlassdoorJobCard {
+  listingId: string;
+  title: string;
+  employerName: string | null;
+  employerId: string | null;
+  employerRating: number | null;
+  location: string | null;
+  payPeriod: string | null; // what an amount in pay is per: "ANNUAL", "HOURLY", "MONTHLY"
+  currency: string | null;
+  pay: GlassdoorPayRange | null;
+  salarySource: string | null; // "EMPLOYER_PROVIDED" or "ESTIMATED"
+  ageInDays: number | null;
+  easyApply: boolean;
+  snippet: string | null;
+  url: string;
+}
+
+interface GlassdoorJobSearch {
+  keyword: string;
+  location: string | null; // the place Glassdoor matched the location to
+  total: number | null;
+  returned: number;
+  jobs: GlassdoorJobCard[];
+  warnings: string[]; // says how much of the list this answer carries and what was not read
+  url: string;
+}
+
+interface GlassdoorJobSearchOptions {
+  location?: string; // city, state or country, e.g. "Austin, TX"
+  postedWithinDays?: number; // 1, 3, 7, 14 or 30
+  minRating?: number; // employer rating, 1-4
+  remote?: boolean;
+  easyApply?: boolean;
+  minSalary?: number; // dollars a year
+  maxSalary?: number;
+}
+
+interface GlassdoorCompanyJobs {
+  employerId: string;
+  total: number | null;
+  returned: number;
+  jobs: GlassdoorJobCard[];
+  warnings: string[]; // says how much of the list this answer carries and what was not read
+  url: string;
+}
+
+interface GlassdoorJob {
+  listingId: string;
+  title: string;
+  employerName: string | null;
+  employerId: string | null;
+  employerRating: number | null;
+  location: string | null;
+  jobType: string[];
+  payPeriod: string | null;
+  currency: string | null;
+  pay: GlassdoorPayRange | null;
+  salarySource: string | null;
+  postedDate: string | null;
+  ageInDays: number | null;
+  easyApply: boolean;
+  expired: boolean;
+  skills: string[];
+  education: string[];
+  yearsOfExperience: string[];
+  description: string | null;
+  employer: { website: string | null; headquarters: string | null; size: string | null; type: string | null; industry: string | null; revenue: string | null; yearFounded: number | null } | null;
+  url: string;
+}
+
+interface GlassdoorPayPoint {
+  median: number | null;
+  p25: number | null;
+  p75: number | null;
+}
+
+interface GlassdoorRoleSalary {
+  employerId: string;
+  employerName: string | null;
+  jobTitle: string;
+  currency: string | null;
+  payPeriod: string | null; // what every amount is per: "ANNUAL", "MONTHLY", "HOURLY"
+  salaryCount: number | null;
+  totalPay: GlassdoorPayPoint;
+  basePay: GlassdoorPayPoint | null;
+  additionalPay: { type: string; median: number | null; p25: number | null; p75: number | null }[] | null;
+  recentSalaries: { location: string | null; yearsOfExperience: string | null; reviewDate: string | null; payPeriod: string | null; totalPayMin: number | null; totalPayMax: number | null }[] | null;
+  blurredOnSite: boolean; // Glassdoor blurs some of this behind sign-in
+  url: string;
+}
+
+interface GlassdoorPercentiles {
+  p10: number | null;
+  p25: number | null;
+  median: number | null;
+  p75: number | null;
+  p90: number | null;
+}
+
+interface GlassdoorTitleSalary {
+  jobTitle: string;
+  location: string | null;
+  currency: string | null;
+  payPeriod: string | null;
+  salaryCount: number | null;
+  confidence: string | null;
+  updated: string | null;
+  totalPay: GlassdoorPercentiles;
+  basePay: GlassdoorPercentiles;
+  additionalPay: GlassdoorPercentiles;
+  topCompanies: { employerId: string; employerName: string; rating: number | null; openJobs: number | null; payPeriod: string | null; totalPay: GlassdoorPercentiles }[] | null;
+  topCompaniesTotal: number | null;
+  industries: { sectorId: number; name: string; totalPayMedian: number | null }[] | null;
+  url: string;
+}
+
+interface GlassdoorCompanyOverview {
+  employerId: string;
+  name: string;
+  website: string | null;
+  headquarters: string | null;
+  size: string | null;
+  type: string | null;
+  yearFounded: number | null;
+  revenue: string | null;
+  industry: string | null;
+  sector: string | null;
+  description: string | null;
+  mission: string | null;
+  ceo: { name: string; title: string | null; approval: number | null } | null;
+  rating: number | null;
+  reviewCount: number | null;
+  salaryCount: number | null;
+  recommendToFriend: number | null; // share from 0 to 1
+  businessOutlook: number | null; // share positive, 0 to 1
+  logoUrl: string | null;
+  url: string;
+}
+
+interface GlassdoorPageOptions {
+  page?: number;
+}
+
+interface GlassdoorInterviewPage {
+  results: { interviewId: number; jobTitle: string | null; location: string | null; reviewDate: string | null; interviewDate: string | null; difficulty: string | null; experience: string | null; outcome: string | null; source: string | null; durationDays: number | null; process: string | null; questions: string[]; helpfulCount: number | null }[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // says how much of the list this answer carries and what was not read
+  employerId: string;
+  averageDifficulty: number | null; // 1 (very easy) to 5
+  experience: Record<string, number>;
+  obtainedThrough: Record<string, number>;
+}
+
+interface GlassdoorPhotoPage {
+  results: { photoId: number; caption: string | null; location: string | null; url: string; imageUrl: string }[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // says how much of the list this answer carries and what was not read
+  employerId: string;
+}
+
+interface GlassdoorBowlPost {
+  postId: string;
+  url: string;
+  text: string;
+  date: string | null;
+  authorName: string | null; // the job title or company the author posts as
+  authorType: string | null;
+  likeCount: number | null;
+  commentCount: number | null;
+  shareCount: number | null;
+  bowlName: string | null;
+  bowlSlug: string; // pass to getBowl
+}
+
+interface GlassdoorCompanyConversations {
+  employerId: string;
+  total: number | null;
+  returned: number;
+  posts: GlassdoorBowlPost[];
+  warnings: string[]; // says how much of the list this answer carries and what was not read
+  url: string;
+}
+
+interface GlassdoorBowl {
+  bowlId: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  memberCount: number | null;
+  returned: number;
+  posts: GlassdoorBowlPost[];
+  warnings: string[]; // says how much of the list this answer carries and what was not read
+  url: string;
+}
+
+interface GlassdoorPostThread {
+  post: GlassdoorBowlPost;
+  returned: number;
+  comments: { commentId: string; text: string; date: string | null; authorName: string | null; likeCount: number | null; replyCount: number | null; replies: { commentId: string; text: string; authorName: string | null }[] }[];
+  warnings: string[]; // says how much of the list this answer carries and what was not read
+  url: string;
+}
+
+interface GlassdoorTopCompaniesOptions {
+  industry?: string; // e.g. "Information Technology", "Healthcare"
+  page?: number;
+}
+
+interface GlassdoorTopCompanies {
+  results: { rank: number; employerId: string; name: string; rating: number | null; cultureAndValues: number | null; workLifeBalance: number | null; compensationAndBenefits: number | null; careerOpportunities: number | null; seniorManagement: number | null; diversityAndInclusion: number | null; reviewCount: number | null; salaryCount: number | null; openJobs: number | null; headquarters: string | null; industry: string | null; description: string | null; overviewUrl: string | null; reviewsUrl: string | null }[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // says how much of the list this answer carries and what was not read
+  industry: string | null;
+}
+
+interface GlassdoorAwardOptions {
+  list?: "best-places-to-work" | "best-ceos";
+}
+
+interface GlassdoorAwardList {
+  list: string;
+  title: string;
+  year: string | null;
+  companies: { rank: number; employerId: string; name: string; ceoName: string | null; headquarters: string | null; industry: string | null; openJobs: number | null; overviewUrl: string | null }[];
+  warnings: string[]; // says how much of the list this answer carries and what was not read
+  url: string;
+}
+
   /**
-   * Glassdoor employer data: find a company (searchCompanies), then read its benefits and rating
-   * breakdown (one read of the public page, no browser) and the reviews and pay a signed-out
-   * visitor is shown. getEmployerReviews (the Overview page's review summary) is read through
-   * the CALLER's own browser (the Bowmark Buddy extension).
+   * Glassdoor without a sign-in: search job listings and read one, pay by job title (nationally
+   * and at one employer), employer profiles, ratings, benefits, interviews, photos, community
+   * posts, top-company and award rankings, each from a read of the public page with no browser.
+   * searchCompanies finds an employer (its URLs are what the employer reads take).
+   * getEmployerReviews takes just a company name and answers its rating and review counts. The
+   * first reviews and salary rows run in a hosted browser.
    */
   interface Unit {
+    /**
+     * Searches Glassdoor's job listings by job title or keyword and, optionally, a place
+     * (`searchJobs("registered nurse", { location: "Austin, TX" })`) with Glassdoor's filters:
+     * postedWithinDays (1, 3, 7, 14 or 30), minRating (the employer's rating, 1-4), remote,
+     * easyApply, minSalary and maxSalary. Returns the first page, up to 30 listings, with the
+     * site's total: listingId, title, employer and rating, location, pay (10th/50th/90th, per the
+     * listing's payPeriod, marked employer-provided or estimated), age in days, a snippet and the
+     * listing url for getJob. A place or filter Glassdoor does not apply is an error, never
+     * silently ignored.
+     */
+    searchJobs(query: string, options: GlassdoorJobSearchOptions): Promise<GlassdoorJobSearch>;
+
+    /**
+     * Reads one Glassdoor job listing by its url or listingId from searchJobs: title, employer
+     * (with website, size, industry and headquarters when Glassdoor has them), location, job type,
+     * pay range and period, the date it was posted, skills, experience and education asked for,
+     * the full description as plain text, and whether it is Easy Apply or expired.
+     */
+    getJob(job: string): Promise<GlassdoorJob>;
+
+    /**
+     * Lists one employer's open jobs on glassdoor.com (the first page, up to 40, with the site's
+     * total), in the same shape as searchJobs. Takes the employer as a Glassdoor URL
+     * (searchCompanies returns overviewUrl and reviewsUrl) or { employerId, name }.
+     */
+    listCompanyJobs(company: GlassdoorEmployerArg): Promise<GlassdoorCompanyJobs>;
+
+    /**
+     * Pay for one job title at one employer (`getCompanySalary({ employerId: "671932", name:
+     * "Stripe" }, "Software Engineer")`, or a row url from listCompanySalaries): median and
+     * 25th-75th total pay, base pay, bonus, stock and other additional pay, the number of
+     * salaries, and about ten recent reports with location, experience and pay range. Every amount
+     * is per payPeriod (ANNUAL, MONTHLY or HOURLY). Signed-out visitors see some of these figures
+     * blurred; blurredOnSite says so.
+     */
+    getCompanySalary(company: GlassdoorEmployerArg, jobTitle: string): Promise<GlassdoorRoleSalary>;
+
+    /**
+     * US market pay for a job title across employers (`getJobTitleSalary("Registered Nurse")`):
+     * 10th, 25th, median, 75th and 90th percentiles of total, base and additional pay, the pay
+     * period, how many salaries it rests on and when it was updated, the top-paying employers with
+     * their ratings and ranges, and median pay by industry.
+     */
+    getJobTitleSalary(jobTitle: string): Promise<GlassdoorTitleSalary>;
+
+    /**
+     * An employer's Glassdoor profile: website, headquarters, size, type, year founded, revenue,
+     * industry and sector, description and mission, CEO with approval, overall rating, review and
+     * salary counts, the share who would recommend it and the share with a positive business
+     * outlook. Takes the employer as a Glassdoor URL or { employerId, name }.
+     */
+    getCompanyOverview(company: GlassdoorEmployerArg): Promise<GlassdoorCompanyOverview>;
+
+    /**
+     * An employer's interview reports, 5 a page: job title, location, dates, difficulty,
+     * experience, offer outcome, how the person applied, how long it took, the described process
+     * and the questions asked, with the total, average difficulty (1-5) and counts of
+     * positive/negative experiences and of how interviews were obtained. Takes the employer as a
+     * Glassdoor URL or { employerId, name }, and { page }.
+     */
+    listCompanyInterviews(company: GlassdoorEmployerArg, options: GlassdoorPageOptions): Promise<GlassdoorInterviewPage>;
+
+    /**
+     * An employer's office photos on Glassdoor, 18 a page: caption, location, photo page and image
+     * URL, with the total. Takes the employer as a Glassdoor URL or { employerId, name }, and {
+     * page }.
+     */
+    listCompanyPhotos(company: GlassdoorEmployerArg, options: GlassdoorPageOptions): Promise<GlassdoorPhotoPage>;
+
+    /**
+     * The community posts about an employer: the first 10 with text, date, the author's shown
+     * title or company, the bowl they were posted in, like, comment and share counts and the post
+     * url for getPost, plus the total number of posts. Takes the employer as a Glassdoor URL or {
+     * employerId, name }.
+     */
+    listCompanyConversations(company: GlassdoorEmployerArg): Promise<GlassdoorCompanyConversations>;
+
+    /**
+     * A Glassdoor community bowl by slug or URL (`getBowl("the-worklife-bowl")`): its name,
+     * description and member count, and its first 20 posts with text, author title, like, comment
+     * and share counts and the post url for getPost.
+     */
+    getBowl(bowl: string): Promise<GlassdoorBowl>;
+
+    /**
+     * One Glassdoor community post by its url (from getBowl or listCompanyConversations): the post
+     * and its first 20 comments with text, date, author title, likes, reply count and the
+     * previewed replies.
+     */
+    getPost(post: string): Promise<GlassdoorPostThread>;
+
+    /**
+     * Glassdoor's company explorer, ranked as the site ranks it, 10 a page: `{ industry?:
+     * "Information Technology", page? }`. Each company with its overall and per-category ratings,
+     * review and salary counts, open jobs, headquarters, industry, description and its overview
+     * and reviews URLs.
+     */
+    listTopCompanies(options: GlassdoorTopCompaniesOptions): Promise<GlassdoorTopCompanies>;
+
+    /**
+     * Glassdoor's current award list: Best Places to Work (100 ranked employers) or, with `{ list:
+     * "best-ceos" }`, Best CEOs (50, with the CEO's name). Rank, employer id and name, open jobs,
+     * and for Best Places headquarters and industry.
+     */
+    listBestPlacesToWork(options: GlassdoorAwardOptions): Promise<GlassdoorAwardList>;
+
     /**
      * An employer's benefits in the United States as its employees reported them on Glassdoor:
      * every benefit (health insurance, 401K, parental leave, PTO, perks) with its category,
@@ -74169,15 +75033,18 @@ interface GlassdoorSalaryList {
     listCompanySalaries(company: string): Promise<GlassdoorSalaryList>;
 
     /**
-     * An employer's Glassdoor review summary — overall rating, review count, the scale's
-     * best/worst rating and the employer's own website — off the public Overview page's structured
-     * data. Takes a Glassdoor Overview URL (an allowlisted Glassdoor host only), a numeric
-     * employer id, or a company name (looked up through Glassdoor's own search first, matched by
-     * name — a stray unrelated link elsewhere on the results page never wins). Returns null when a
-     * name search finds nobody, rather than throwing; throws instead when the search page itself
-     * isn't recognizable (a sign-in wall, a challenge). Reaches glassdoor.com through the CALLER's
-     * own browser (the Bowmark Buddy extension), on a tab matching the URL's own host, and throws
-     * naming the extension when none is connected.
+     * An employer's Glassdoor rating and review counts, with the rating scale and the employer's
+     * website, by company name (`getEmployerReviews("HotelTonight")`), numeric employer id or
+     * Glassdoor employer URL (a locale site's too). ratingCount is the reviews Glassdoor's
+     * employer page shows by default (in English, by full- and part-time staff); reviewCount is
+     * all of them. A name must be the employer's own (case, accents, spaces and punctuation
+     * aside), else one whose name contains it as whole words; words in brackets after a name
+     * ("Sunday (sundayapp)") are checked against the website. The answer always names the employer
+     * it is for, and warnings lists others the name could mean: "Delta" is a small company called
+     * DELTA there, so pass the full name. Returns null when no employer has that name. When
+     * Glassdoor refuses its employer page, rating and reviewCount still come from its search page,
+     * ratingCount and website are null and warnings says so. No browser, about 10-25 seconds, 50
+     * at most.
      */
     getEmployerReviews(query: string | number | {url?: string, employerId?: string | number, name?: string}): Promise<GlassdoorEmployerReviews | null>;
 
@@ -76919,22 +77786,23 @@ interface GoodreadsShelfBook {
     /**
      * Reads one book's full record off its page — title, author, format, page count, ISBN, genres,
      * description, and Goodreads' own weighted average rating with rating and review counts. Takes
-     * the numeric id or the full URL searchBooks returns.
+     * a book id, a book URL (goodreads.com/book/isbn/<isbn> included), or a bare ISBN-10, ISBN-13
+     * or ASIN.
      */
     getBook(idOrUrl: string): Promise<GoodreadsBook>;
 
     /**
      * Reads a page of member reviews for one book — reviewer name, review text, and creation
-     * timestamp per row. Takes the numeric id or the full URL searchBooks returns, and an optional
-     * 1-indexed page number (defaults to 1).
+     * timestamp per row. Takes a book id, a book URL (goodreads.com/book/isbn/<isbn> included), or
+     * a bare ISBN-10, ISBN-13 or ASIN, and an optional 1-indexed page number (defaults to 1).
      */
     getBookReviews(idOrUrl: string, pageNumber?: number): Promise<GoodreadsReviewRow[]>;
 
     /**
      * Lists the books Goodreads suggests next to one book — the 'readers also enjoyed' carousel on
-     * its page: title, url, cover image, author, average rating and ratings count per row. Takes
-     * the numeric id or the full URL searchBooks returns. Up to 20 rows, the same list the page
-     * shows.
+     * its page: title, url, cover image, author, average rating and ratings count per row. Takes a
+     * book id, a book URL (goodreads.com/book/isbn/<isbn> included), or a bare ISBN-10, ISBN-13 or
+     * ASIN. Up to 20 rows, the same list the page shows.
      */
     getSimilarBooks(idOrUrl: string): Promise<GoodreadsSimilarBook[]>;
 
@@ -76970,7 +77838,7 @@ interface GoodreadsShelfBook {
 
     /**
      * Lists the editions of a book, 10 a page — publisher, publication date, format, pages, ISBN,
-     * language and rating per edition. Takes a book id or url.
+     * language and rating per edition. Takes a book id, book URL, ISBN or ASIN.
      */
     getBookEditions(idOrUrl: string, page?: number): Promise<GoodreadsBookEdition[]>;
 
@@ -76996,7 +77864,7 @@ interface GoodreadsShelfBook {
 
     /**
      * Lists the quotes readers attached to one book, 30 a page — quote text, author, like count
-     * and tags. Takes a book id or url and an optional 1-indexed page.
+     * and tags. Takes a book id, book URL, ISBN or ASIN and an optional 1-indexed page.
      */
     getBookQuotes(idOrUrl: string, page?: number): Promise<GoodreadsBookQuote[]>;
 
@@ -77019,21 +77887,22 @@ interface GoodreadsShelfBook {
     getMemberShelf(idOrUrl: string, shelf?: string, pageNumber?: number): Promise<GoodreadsShelfBook[]>;
 
     /**
-     * Sets the signed-in caller's own star rating (1-5) on a book. Takes the numeric id or the
-     * full book URL. Needs the caller signed in to Goodreads (an authFunction, a write).
+     * Sets the signed-in caller's own star rating (1-5) on a book. Takes a book id, book URL, ISBN
+     * or ASIN. Needs the caller signed in to Goodreads (an authFunction, a write).
      */
     rateBook(idOrUrl: string, rating: 1 | 2 | 3 | 4 | 5, opts?: ConnectionOption): Promise<{ legacyId: string; rating: number }>;
 
     /**
      * Puts a book on one of the signed-in caller's shelves — 'to-read' (the default),
-     * 'currently-reading', 'read' or a custom shelf's slug. Needs the caller signed in to
-     * Goodreads (an authFunction, a write).
+     * 'currently-reading', 'read' or a custom shelf's slug. Takes a book id, book URL, ISBN or
+     * ASIN. Needs the caller signed in to Goodreads (an authFunction, a write).
      */
     addToShelf(idOrUrl: string, shelf?: string, opts?: ConnectionOption): Promise<{ legacyId: string; shelf: string; shelved: true }>;
 
     /**
-     * Takes a book off one of the signed-in caller's shelves, by the shelf's slug. Needs the
-     * caller signed in to Goodreads (an authFunction, a write).
+     * Takes a book off one of the signed-in caller's shelves, by the shelf's slug. Takes a book
+     * id, book URL, ISBN or ASIN. Needs the caller signed in to Goodreads (an authFunction, a
+     * write).
      */
     removeFromShelf(idOrUrl: string, shelf: string, opts?: ConnectionOption): Promise<{ legacyId: string; shelf: string; shelved: false }>;
 
@@ -77046,8 +77915,8 @@ interface GoodreadsShelfBook {
 
     /**
      * Posts (or replaces) the signed-in caller's own text review of a book, with an optional 1-5
-     * star rating. Takes the numeric id or the full book URL. Public on Goodreads once posted.
-     * Needs the caller signed in to Goodreads (an authFunction, a write).
+     * star rating. Takes a book id, book URL, ISBN or ASIN. Public on Goodreads once posted. Needs
+     * the caller signed in to Goodreads (an authFunction, a write).
      */
     writeReview(idOrUrl: string, text: string, rating?: 1 | 2 | 3 | 4 | 5, opts?: ConnectionOption): Promise<{ legacyId: string; rating?: number; posted: true }>;
 
@@ -80990,6 +81859,82 @@ interface HackerNewsGetThreadArgs {
   }
 }
 
+declare namespace BowmarkProvider_halara {
+  // ── Halara — the unit's own declarations, verbatim ──
+interface halaraSearchArgs {
+  query: string;
+  page?: number;
+}
+
+interface halaraSearchRow {
+  id: string;
+  title: string;
+  url: string;
+  price: number | null;
+  originalPrice: number | null; // the struck-through price, when higher
+  currency: string;
+  category: string | null;
+  colors: string[];
+  rating: number | null;
+  ratingCount: number;
+}
+
+interface halaraSearchResult {
+  results: halaraSearchRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface halaraProductArgs {
+  url: string;
+}
+
+interface halaraVariant {
+  sku: string | null;
+  color: string | null;
+  size: string | null;
+  price: number | null;
+  currency: string | null;
+  available: boolean; // false = sold out in this color and size
+  url: string | null;
+}
+
+interface halaraProduct {
+  id: string;
+  title: string;
+  url: string;
+  inStock: boolean; // true when any color and size is available
+  priceMin: number | null;
+  priceMax: number | null;
+  currency: string | null;
+  rating: number | null;
+  reviewCount: number;
+  variants: halaraVariant[];
+}
+
+  /**
+   * Halara (halara.com) women's and men's activewear and clothing: search products by keyword
+   * with price, then read a product's price and availability (in stock or not) per color and
+   * size.
+   */
+  interface Unit {
+    /**
+     * Search halara.com products by keyword: each result's title, price, colors, rating and url.
+     * Search rows carry no stock flag, so for availability pass a row's url to getProduct.
+     */
+    searchProducts(args: halaraSearchArgs): Promise<halaraSearchResult>;
+
+    /**
+     * Read one Halara product's price and availability (in stock or sold out) for every color and
+     * size.
+     */
+    getProduct(args: halaraProductArgs): Promise<halaraProduct>;
+  }
+}
+
 declare namespace BowmarkProvider_hamptonwaterwine {
   // ── Hampton Water Wine Co. — the unit's own declarations, verbatim ──
 interface HamptonWaterRetailer {
@@ -82236,6 +83181,31 @@ interface HellofreshRecipeSearchPage {
   results: HellofreshRecipeSearchResult[];
 }
 
+interface HellofreshPlanArgs {
+  mealsPerWeek?: number; // 2 to 6; omit for every count
+  servings?: number; // 2, 3, 4 or 6; omit for every size
+  zip?: string; // 5-digit US ZIP; prices can differ by ZIP
+}
+
+interface HellofreshPlanPrice {
+  sku: string; // "US-CBU-3-2-0"
+  mealsPerWeek: number;
+  servings: number;
+  boxPrice: number; // weekly, before shipping
+  pricePerServing: number;
+  discount: number;
+  shippingFee: number;
+  shippingDiscount: number;
+  deliverySurcharge: number; // per delivery, when no window at the ZIP is free
+  weeklyTotal: number; // box less discount, plus shipping and surcharge
+}
+
+interface HellofreshPlanPricing {
+  zip: string | null;
+  currency: string;
+  plans: HellofreshPlanPrice[];
+}
+
   /**
    * Meal-kit subscription — this week's menu, plan pricing, delivery availability by ZIP, and
    * the public recipe archive on hellofresh.com.
@@ -82262,6 +83232,16 @@ interface HellofreshRecipeSearchPage {
      * an empty `options` IS the site's answer for an unserved ZIP, not an error.
      */
     checkDeliveryAvailability(zip: string): Promise<HellofreshDeliveryAvailability>;
+
+    /**
+     * Prices HelloFresh's meal-kit boxes: for each meals-per-week x servings combination, the
+     * weekly box price, price per serving, shipping fee, any discount and the weekly total
+     * (including the delivery surcharge where every window at the ZIP has one), as quoted to a
+     * visitor with no voucher code. Filter with { mealsPerWeek, servings } (omit for every box
+     * sold) and pass { zip } for the price at that US ZIP (a ZIP HelloFresh does not deliver to is
+     * an error), e.g. { mealsPerWeek: 3, servings: 2, zip: "10001" }.
+     */
+    getPlanPricing(args?: HellofreshPlanArgs): Promise<HellofreshPlanPricing>;
 
     /**
      * Reads one recipe page in full — description, difficulty, total time, cuisines, allergens,
@@ -84019,6 +84999,47 @@ interface ListCoverage {
   nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
+interface HltvPostCommentArgs {
+  url?: string;
+  threadId?: string;
+  message: string;
+}
+
+interface HltvPostedComment {
+  posted: boolean;
+  threadId: string;
+  url: string;
+}
+
+interface HltvReplyToCommentArgs {
+  url?: string;
+  threadId?: string;
+  commentId: string;
+  message: string;
+}
+
+interface HltvUpvoteCommentArgs {
+  url?: string;
+  threadId?: string;
+  commentId: string;
+}
+
+interface HltvUpvoteResult {
+  upvoted: boolean;
+  alreadyUpvoted: boolean;
+  commentId: string;
+}
+
+interface HltvUpdateProfileSettingsArgs {
+  timezone?: string;
+  theme?: "day" | "night" | "auto";
+}
+
+interface HltvSettingsResult {
+  accepted: string[];
+  verified: boolean;
+}
+
 interface HltvListForumThreadsArgs {
   forum?: "counterstrike" | "fantasy" | "betting" | "hardware" | "bugs";
 }
@@ -84202,6 +85223,21 @@ interface HltvTransfer {
      * team and HLTV's write-up.
      */
     listTop20Players(args: HltvListTop20PlayersArgs): Promise<HltvTop20Result>;
+
+    /** Post a comment on an HLTV news article, match page or forum thread as the signed-in caller. */
+    postComment(args: HltvPostCommentArgs, opts?: ConnectionOption): Promise<HltvPostedComment>;
+
+    /**
+     * Reply to one comment on an HLTV news article, match page or forum thread as the signed-in
+     * caller.
+     */
+    replyToComment(args: HltvReplyToCommentArgs, opts?: ConnectionOption): Promise<HltvPostedComment>;
+
+    /** Upvote one comment on HLTV as the signed-in caller; never removes an existing upvote. */
+    upvoteComment(args: HltvUpvoteCommentArgs, opts?: ConnectionOption): Promise<HltvUpvoteResult>;
+
+    /** Change the signed-in caller's HLTV timezone or colour theme. */
+    updateProfileSettings(args: HltvUpdateProfileSettingsArgs, opts?: ConnectionOption): Promise<HltvSettingsResult>;
 
     /**
      * Read the signed-in caller's own HLTV profile: nickname, flag, sign-up date, comment and
@@ -86756,9 +87792,63 @@ interface HyattLoyaltyAccount {
   warnings: string[]; // empty unless the tier tracker did not answer (then the tier fields are null)
 }
 
+interface HyattRatePlan {
+  id: string; // the rate code, e.g. "RACK", "MYHI", "LPCL"
+  name: string | null;
+  category: string | null; // "CASH", "POINTS", ...
+  description: string | null;
+  nightlyRate: number | null; // average per room per night, before fees and tax; null on points plans
+  nightlyRateWithFees: number | null; // with the destination fee
+  totalBeforeTax: number | null; // one room, the whole stay
+  totalAfterTax: number | null; // one room, the whole stay, fees and tax in
+  pointsPerNight: number | null; // one room; nights can differ
+  totalPoints: number | null; // one room, the whole stay; not always pointsPerNight times nights
+  payment: string | null; // e.g. "FULL PREPAYMENT"
+  cancellationPolicy: string | null;
+  memberRate: boolean; // true: World of Hyatt members only (free to join)
+}
+
+interface HyattRoomType {
+  code: string;
+  name: string | null; // the bed line, e.g. "1 King Bed"
+  description: string | null;
+  category: string | null; // "STANDARD", "PREMIUM", ...
+  accessible: boolean;
+  image: string | null;
+  currency: string | null;
+  lowestNightlyRate: number | null;
+  lowestPublicNightlyRate: number | null;
+  lowestPoints: number | null; // lowest points per night
+  ratePlans: HyattRatePlan[];
+}
+
+interface HyattSearchArgs {
+  id: string;
+  checkIn: string;
+  checkOut: string;
+  adults?: number; // per room, 1-10, default 2
+  kids?: number; // 0-8, default 0
+  rooms?: number; // 1-9, default 1
+}
+
+interface HyattSearchResult {
+  id: string;
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  adults: number;
+  kids: number;
+  rooms: number;
+  url: string; // Hyatt's booking page for this stay
+  notice: string | null; // Hyatt's own word when nothing is on sale, e.g. "soldOutHotel"
+  roomTypes: HyattRoomType[]; // cheapest first
+  warnings: string[]; // usually empty
+}
+
   /**
    * Hyatt's own site: find Hyatt hotels anywhere by city or name, read a hotel's details and
-   * World of Hyatt award category, and read the published World of Hyatt award charts.
+   * World of Hyatt award category, price its rooms for your dates, and read the published World
+   * of Hyatt award charts.
    */
   interface Unit {
     /**
@@ -86777,6 +87867,16 @@ interface HyattLoyaltyAccount {
      * Hyatt's directory does not carry them.
      */
     getHotelDetails(args: HyattGetHotelDetailsArgs): Promise<HyattHotelDetails>;
+
+    /**
+     * Live room prices at one Hyatt hotel for your dates (`{ id: "chirc", checkIn: "YYYY-MM-DD",
+     * checkOut: "YYYY-MM-DD", adults?: 2, kids?: 0, rooms?: 1 }`), read from Hyatt's own booking
+     * page: every room type on offer, cheapest first, with each rate plan's nightly rate, rate
+     * with destination fees, stay total before and after tax, points price, payment and
+     * cancellation terms. Get the hotel `id` from findHotels. A stay with nothing to sell answers
+     * `roomTypes: []` with the site's own notice.
+     */
+    search(args: HyattSearchArgs): Promise<HyattSearchResult>;
 
     /**
      * World of Hyatt's published award charts, read from the program's own page: points per night
@@ -87533,7 +88633,8 @@ interface __schema0 {
 
     /**
      * Search ID.me Shop deals by keyword: each offer's title, store, cash-back and link, with the
-     * site's results count and the last page
+     * site's results count and the last page. 12 a page; the site reorders between loads, so a
+     * walk over pages can repeat or miss an offer
      */
     searchOffers(args: IdmeOfferSearchArgs): Promise<IdmeOfferSearchPage>;
   }
@@ -91429,7 +92530,7 @@ interface InstagramProfileDetail extends InstagramProfile {
   category: string | null; // always null: not served logged out
   businessAddress: { street: string | null; city: string | null; zipCode: string | null; latitude: number | null; longitude: number | null } | null; // always null
   similarAccounts: { id: string; username: string; fullName: string | null; isVerified: boolean; profilePicUrl: string | null }[]; // always []: needs a session
-  latestPosts: InstagramMediaPost[]; // 12 newest, pinned first; counts null (the grid carries none)
+  latestPosts: InstagramMediaPost[]; // 12 newest, pinned first; counts null (use getPost); collaborators known for about the newest 6
   warnings?: string[];
 }
 
@@ -91452,11 +92553,11 @@ interface InstagramMediaPost {
   thumbnailUrl: string | null;
   displayUrl: string | null;
   videoUrl: string | null; // signed CDN link, expires
-  taggedUsers: string[];
-  collaborators: string[];
+  taggedUsers: string[]; // always [] from getProfile and hashtag/keyword getFeed (not served): use getPost
+  collaborators: string[]; // always [] from hashtag/keyword getFeed; from getProfile, unknown when isPaidPartnership is null: use getPost
   location: { id: string; name: string | null } | null;
   isPaidPartnership: boolean | null;
-  sponsors: string[];
+  sponsors: string[]; // [] with isPaidPartnership null means not served, not none
 }
 
 interface InstagramMediaItem {
@@ -91742,13 +92843,17 @@ interface InstagramPlaybackFile {
     /**
      * Reads one public Instagram profile without a login: full name, biography, bio links,
      * pronouns, verified/private flags, profile picture, follower and following counts, and its
-     * twelve latest posts (shortcode, type, caption, hashtags, mentions, image, posted time). The
-     * logged-out site serves no post count, no per-post like/comment/view counts on the grid (use
-     * getPost), no business fields and no similar accounts, so those are null / []. A private
-     * account returns its profile with no posts. Throws if Instagram shows a logged-out reader no
-     * such account: a username nobody holds, or an account it shows only to signed-in viewers
-     * (age- or country-restricted, as alcohol brands are); the error says the account exists when
-     * Instagram's own profile page names it, and names both readings otherwise.
+     * twelve latest posts (shortcode, type, caption, hashtags, mentions, image, posted time).
+     * Posts never name their tagged users here: taggedUsers is always [], so call getPost per post
+     * for them. Collaborators, sponsors and isPaidPartnership are filled for about the newest six
+     * posts only; a post whose isPaidPartnership is null was not covered, so its [] means unknown,
+     * not none (use getPost). The logged-out site serves no post count, no per-post
+     * like/comment/view counts on the grid (use getPost), no business fields and no similar
+     * accounts, so those are null / []. A private account returns its profile with no posts.
+     * Throws if Instagram shows a logged-out reader no such account: a username nobody holds, or
+     * an account it shows only to signed-in viewers (age- or country-restricted, as alcohol brands
+     * are); the error says the account exists when Instagram's own profile page names it, and
+     * names both readings otherwise.
      */
     getProfile(username: string): Promise<InstagramProfileDetail>;
 
@@ -91803,10 +92908,12 @@ interface InstagramPlaybackFile {
      * the same post shape as getPost. A logged-out hashtag page leads to the keyword's
      * popular-search page, so both read it: the top 24 posts, each with shortcode, owner (id and
      * username), caption, hashtags, image, video and play count, plus related searches (the page
-     * serves no like or comment counts). A keyword whose posts Instagram withholds from logged-out
-     * readers (many real tags, #skincare among them) throws saying so, not that the tag is
-     * missing. A location returns the place (name, category, coordinates, post count) and its top
-     * posts with captions, like and comment counts and timestamps.
+     * serves no like or comment counts, tagged users, collaborators, sponsors or location, so
+     * those are null / [] there even when the post has them; use getPost). A keyword whose posts
+     * Instagram withholds from logged-out readers (many real tags, #skincare among them) throws
+     * saying so, not that the tag is missing. A location returns the place (name, category,
+     * coordinates, post count) and its top posts with captions, like and comment counts and
+     * timestamps.
      */
     getFeed(input: string | {url?: string, hashtag?: string, keyword?: string, locationId?: string}): Promise<InstagramFeed>;
 
@@ -94524,9 +95631,9 @@ interface JibeListOptions {
 }
 
   /**
-   * Open jobs on a company's own iCIMS Universal Careers site (WakeMed, Tanner, UC Irvine,
-   * FirstHealth and others, the pages under /careers-home) — title, location, posted date and
-   * apply link, live off the site's own public JSON route.
+   * Open jobs on a company's own iCIMS Universal Careers site (WakeMed, Tanner, FirstHealth and
+   * others, the pages under /careers-home) — title, location, posted date and apply link, live
+   * off the site's own public JSON route.
    */
   interface Unit {
     /**
@@ -95136,11 +96243,49 @@ interface JustinwineClubTier {
   priceRanges: JustinwineClubPriceRange[];
 }
 
+interface JustinwineTastingExperience {
+  id: number;
+  name: string;
+  description: string;
+  priceDescription: string; // Tock's price label; "$0" where the fee is stated in the description
+  url: string; // the experience's booking page for this date and party
+  // open times; empty when nothing is open
+  times: { time: string /* "HH:MM", venue local time */; priceCents: number | null /* per guest, when the slot has one */ }[];
+}
+
+interface JustinwineTastingRoom {
+  room: string; // "estate" or "downtown"
+  name: string;
+  bookingUrl: string;
+  experiences: JustinwineTastingExperience[]; // open ones first
+}
+
+interface JustinwineTastingArgs {
+  date: string;
+  partySize?: number; // 1-20, default 2
+  room?: "estate" | "downtown"; // default: both
+}
+
+interface JustinwineTastingAvailability {
+  date: string;
+  partySize: number;
+  rooms: JustinwineTastingRoom[];
+}
+
   /**
-   * JUSTIN Vineyards & Winery's Wine Society club — per-shipment price by tier and quantity,
-   * with the exact join handoff URL, off the club page's own embedded data.
+   * JUSTIN Vineyards & Winery: open tasting-room reservation times by date and party size, and
+   * the Wine Society club's per-shipment price by tier and quantity with the join handoff URL.
    */
   interface Unit {
+    /**
+     * Open tasting reservation times at JUSTIN's Paso Robles tasting rooms on a date for a party
+     * size (`{ date: "YYYY-MM-DD", partySize?: 2, room?: "estate" | "downtown" }`, both rooms when
+     * `room` is left out), from JUSTIN's own Tock booking pages: each experience with its open
+     * times (venue local time), price note, description and booking link. Reads only, books
+     * nothing. No times can also mean the date is not released yet.
+     */
+    checkTastingAvailability(args: JustinwineTastingArgs): Promise<JustinwineTastingAvailability>;
+
     /**
      * Lists the JUSTIN Wine Society club tiers, each with its per-shipment price range at 4/6/12
      * bottles and the exact join/checkout URL for that tier+quantity. Pass a category (e.g.
@@ -99662,6 +100807,104 @@ interface SearchProjectsArgs extends ListProjectsArgs {
   }
 }
 
+declare namespace BowmarkProvider_lazada {
+  // ── Lazada — the unit's own declarations, verbatim ──
+interface LazadaVariant {
+  sku_id: string;
+  options: Record<string, string>; // e.g. { "Color Family": "Black" }; empty when there is one variant
+  price: number | null; // what it sells for
+  price_text: string | null; // as printed, e.g. "Rp695.000"
+  voucher_price: number | null; // with the voucher on the page, which the shopper has to collect
+  list_price: number | null; // struck out, when a discount is running
+  in_stock: boolean | null; // null when Lazada does not say
+  image: string | null;
+  url: string;
+}
+
+interface LazadaDelivery {
+  title: string;
+  fee: number | null;
+  fee_text: string | null;
+  estimate: string | null; // e.g. "Guaranteed by 29 Dec-4 Jan"
+}
+
+interface LazadaProduct {
+  id: string;
+  sku_id: string; // the variant price, stock, delivery and images are for: the url's, else Lazada's pick
+  url: string;
+  title: string;
+  price: number | null;
+  price_text: string | null;
+  voucher_price: number | null;
+  list_price: number | null;
+  in_stock: boolean | null;
+  country: string;
+  currency: string;
+  brand: string | null;
+  category: string[]; // broadest first
+  rating: number | null; // out of 5; null when nobody rated it
+  review_count: number | null;
+  seller: { id: string | null; name: string | null; url: string | null; positive_rating: string | null /* e.g. "99%" */ };
+  variants: LazadaVariant[];
+  delivery: LazadaDelivery[]; // to deliver_to; empty for RedMart, whose fee depends on the basket
+  deliver_to: string | null; // the address Lazada assumed
+  attributes: Record<string, string>;
+  highlights: string | null;
+  description: string | null;
+  images: string[];
+  warnings: string[];
+}
+
+interface LazadaSearchRow {
+  id: string;
+  sku_id: string | null;
+  title: string;
+  url: string; // pass it to getProduct
+  price: number;
+  price_text: string; // as printed, e.g. "₫87,529"
+  list_price: number | null; // before the discount, when one is running
+  currency: string;
+  rating: number | null;
+  review_count: number | null;
+  sold: string | null; // as printed, e.g. "8.6K sold"
+  seller: string | null;
+  brand: string | null;
+  location: string | null; // ships from
+  in_stock: boolean | null;
+  image: string | null;
+  ad: boolean; // a paid placement
+}
+
+interface LazadaSearchPage {
+  country: string;
+  results: LazadaSearchRow[];
+  total: number | null; // what the pages hold, about 4,080 at most
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Lazada (Singapore, Malaysia, the Philippines, Thailand, Indonesia, Vietnam): search its
+   * products by keyword, and read one product's prices, variants, stock, seller, rating and
+   * delivery.
+   */
+  interface Unit {
+    /**
+     * Reads one Lazada product by its page's url: price and price before the discount per variant,
+     * stock, seller, rating, delivery fee and dates, description and pictures.
+     */
+    getProduct(args: {url: string, timeoutMs?: number /* at most, default 45000 */}): Promise<LazadaProduct>;
+
+    /**
+     * Searches one country's Lazada by keyword and returns 40 products a page with price, price
+     * before, rating, sold count, seller and link. country is SG, MY, PH, TH, ID or VN.
+     */
+    search(args: {query: string, country: "SG" | "MY" | "PH" | "TH" | "ID" | "VN", page?: number /* 1 to 102 */, timeoutMs?: number /* at most, default 45000 */}): Promise<LazadaSearchPage>;
+  }
+}
+
 declare namespace BowmarkProvider_lcsc {
   // ── LCSC Electronics — the unit's own declarations, verbatim ──
 interface LcscPriceBreak {
@@ -99889,11 +101132,51 @@ interface CaBill {
   textTruncated: boolean;
 }
 
+interface SearchBillsArgs {
+  keyword?: string; // Words in the bill text; put a phrase in double quotes. Required without author.
+  author?: string; // A member's last name as leginfo's author picker spells it, e.g. "Becker", "Aguiar-Curry".
+  session?: number; // Either year of the two-year session, 1999 on. Default: the current session.
+  house?: "Both" | "Assembly" | "Senate";
+  page?: number; // Keyword search: 10 hits a page. An author-only search is all on page 1.
+}
+
+interface CaBillHit {
+  billId: string; // e.g. "202520260SB973".
+  measure: string; // e.g. "SB-973": getBill takes it, with session.
+  session: number; // First year of the session; getBill takes it.
+  url: string;
+  author: string | null;
+  subject: string | null; // Set on an author-only search.
+  status: string | null; // Set on an author-only search.
+  snippet: string | null; // Set on a keyword search.
+}
+
+interface CaBillSearch {
+  results: CaBillHit[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  keyword: string | null;
+  author: string | null;
+  session: string; // e.g. "2025-2026".
+  house: string;
+  url: string;
+}
+
   /**
-   * California bills from leginfo.legislature.ca.gov: look up a bill by number (AB 1, SB 79) for
-   * its authors, status, action history, votes and text.
+   * California bills from leginfo.legislature.ca.gov: search them by keyword or author, or look
+   * one up by number (AB 1, SB 79) for its authors, status, action history, votes and text.
    */
   interface Unit {
+    /**
+     * Searches California bills on leginfo.legislature.ca.gov by keyword or author, for a session
+     * and house: 10 hits a page with a text snippet for a keyword, or every bill of one author
+     * with its subject and status.
+     */
+    searchBills(args: SearchBillsArgs): Promise<CaBillSearch>;
+
     /**
      * Reads one California bill from leginfo.legislature.ca.gov by its number (AB 1, SB 79):
      * authors, topic, status, version list, full action history, recorded votes and the latest
@@ -102056,8 +103339,8 @@ interface LinkedinProfile {
   currentEmployerUrl: string | null;
   positions: LinkedinProfilePosition[]; // every position, newest first
   education: LinkedinProfileSchool[]; // schools only
-  pastOrganizations: LinkedinProfileSchool[]; // past employers and board seats, not schools
-  languages: string[];
+  pastOrganizations: LinkedinProfileSchool[]; // past employers and board seats, not schools; always empty when readAs is "signed-in" (they are in positions, with an endDate)
+  languages: string[]; // always empty when readAs is "signed-in": that record does not carry them
   masked: boolean; // True when LinkedIn hid a title, employer or the headline from this logged-out
     // read. Those come back null or are left out, never as asterisks or blank rows —
     // so a null with masked:true means "hidden", not "the member left it blank".
@@ -102299,7 +103582,7 @@ interface LinkedinNotification {
 }
 
 interface LinkedinSuggestedConnection extends LinkedinMember {
-  reason: string | null;
+  reason: string | null; // what you share: "4 shared connections", "Shared employer: Acme"
 }
 
 interface LinkedinFollowedEntity {
@@ -102922,51 +104205,51 @@ interface LinkedinPeopleSearchCandidate {
 
     /**
      * Lists the caller's LinkedIn notifications, newest first — who did what (a reaction, a
-     * comment, a mention, a job alert), when, and the link each one opens. Reads only the fields
-     * common to every card type LinkedIn renders (a headline/body, a click target and a publish
-     * time); `count` up to 100 per page (default 20). Signed in: acts as the caller's own LinkedIn
-     * account; with no saved sign-in the run pauses and hands back a link where they sign in.
-     * Paced per LinkedIn account across runs to keep the account inside LinkedIn's own limits — 10
-     * requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search result pages
-     * capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that
-     * refills about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over the
-     * pace waits its turn for as long as the run has time (start a run of many LinkedIn calls with
-     * `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn comes
-     * after the run ends. The account owner may opt into faster pacing with { pacing: "fast" } as
-     * an extra last argument; ask them first.
+     * comment, a mention, a job alert), when, and the link each one opens. Follow `nextStart`: a
+     * page can hold fewer than `count` (up to 100, default 20) with more behind it. Signed in:
+     * acts as the caller's own LinkedIn account; with no saved sign-in the run pauses and hands
+     * back a link where they sign in. Paced per LinkedIn account across runs to keep the account
+     * inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
+     * 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24
+     * hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
+     * LinkedIn throttles it; a call over the pace waits its turn for as long as the run has time
+     * (start a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited
+     * saying when to retry only when its turn comes after the run ends. The account owner may opt
+     * into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
      */
-    listNotifications(input?: {start?: number, count?: number}, opts?: ConnectionOption): Promise<{ notifications: LinkedinNotification[]; start: number; nextStart: number | null }>;
+    listNotifications(input?: {start?: number, count?: number}, opts?: ConnectionOption): Promise<{ notifications: LinkedinNotification[]; start: number; nextStart: number | null; warnings?: string[] }>;
 
     /**
      * Lists the people LinkedIn suggests the caller connect with ("People you may know") — name,
-     * headline, profile URL and the reason given, such as a shared employer or school, where
-     * LinkedIn names one. `count` up to 100 per page (default 20). Signed in: acts as the caller's
-     * own LinkedIn account; with no saved sign-in the run pauses and hands back a link where they
-     * sign in. Paced per LinkedIn account across runs to keep the account inside LinkedIn's own
-     * limits — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search
-     * result pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a reserve
-     * of 400 that refills about 17 an hour — and held 30 minutes after LinkedIn throttles it; a
-     * call over the pace waits its turn for as long as the run has time (start a run of many
-     * LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited saying when to retry only
-     * when its turn comes after the run ends. The account owner may opt into faster pacing with {
-     * pacing: "fast" } as an extra last argument; ask them first.
+     * headline, profile URL and what the caller shares with them (connections, an employer or a
+     * school), where LinkedIn says. `count` up to 100 per page (default 20). Signed in: acts as
+     * the caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
+     * link where they sign in. Paced per LinkedIn account across runs to keep the account inside
+     * LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
+     * 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24
+     * hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
+     * LinkedIn throttles it; a call over the pace waits its turn for as long as the run has time
+     * (start a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited
+     * saying when to retry only when its turn comes after the run ends. The account owner may opt
+     * into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
      */
-    listSuggestedConnections(input?: {start?: number, count?: number}, opts?: ConnectionOption): Promise<{ suggestions: LinkedinSuggestedConnection[]; start: number; nextStart: number | null }>;
+    listSuggestedConnections(input?: {start?: number, count?: number}, opts?: ConnectionOption): Promise<{ suggestions: LinkedinSuggestedConnection[]; start: number; nextStart: number | null; warnings?: string[] }>;
 
     /**
-     * Lists the members, companies and newsletters the caller follows, with each one's name, URL
-     * and kind. `count` up to 100 per page (default 20). Signed in: acts as the caller's own
-     * LinkedIn account; with no saved sign-in the run pauses and hands back a link where they sign
-     * in. Paced per LinkedIn account across runs to keep the account inside LinkedIn's own limits
-     * — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search result
-     * pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400
-     * that refills about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over
-     * the pace waits its turn for as long as the run has time (start a run of many LinkedIn calls
-     * with `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn
-     * comes after the run ends. The account owner may opt into faster pacing with { pacing: "fast"
-     * } as an extra last argument; ask them first.
+     * Lists the members and the company pages the caller follows, with each one's name, URL and
+     * kind. `count` (default 20; LinkedIn serves at most 50) is per kind: one page holds up to
+     * that many members and that many pages. Newsletters are not listed. Signed in: acts as the
+     * caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a link
+     * where they sign in. Paced per LinkedIn account across runs to keep the account inside
+     * LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
+     * 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24
+     * hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
+     * LinkedIn throttles it; a call over the pace waits its turn for as long as the run has time
+     * (start a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited
+     * saying when to retry only when its turn comes after the run ends. The account owner may opt
+     * into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
      */
-    listFollowing(input?: {start?: number, count?: number}, opts?: ConnectionOption): Promise<{ following: LinkedinFollowedEntity[]; start: number; nextStart: number | null }>;
+    listFollowing(input?: {start?: number, count?: number}, opts?: ConnectionOption): Promise<{ following: LinkedinFollowedEntity[]; start: number; nextStart: number | null; warnings?: string[] }>;
 
     /**
      * Lists the jobs the caller has saved, newest first — each posting's id (for getJob), title,
@@ -102981,7 +104264,7 @@ interface LinkedinPeopleSearchCandidate {
      * saying when to retry only when its turn comes after the run ends. The account owner may opt
      * into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
      */
-    listSavedJobs(input?: {start?: number}, opts?: ConnectionOption): Promise<{ jobs: LinkedinTrackedJob[]; total: number | null; start: number; nextStart: number | null }>;
+    listSavedJobs(input?: {start?: number}, opts?: ConnectionOption): Promise<{ jobs: LinkedinTrackedJob[]; total: number | null; start: number; nextStart: number | null; warnings?: string[] }>;
 
     /**
      * Lists the jobs the caller has applied to on LinkedIn, newest first — each posting's id (for
@@ -102997,7 +104280,7 @@ interface LinkedinPeopleSearchCandidate {
      * The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
      * argument; ask them first.
      */
-    listAppliedJobs(input?: {start?: number}, opts?: ConnectionOption): Promise<{ jobs: LinkedinTrackedJob[]; total: number | null; start: number; nextStart: number | null }>;
+    listAppliedJobs(input?: {start?: number}, opts?: ConnectionOption): Promise<{ jobs: LinkedinTrackedJob[]; total: number | null; start: number; nextStart: number | null; warnings?: string[] }>;
 
     /**
      * Lists the posts and articles the caller has saved, newest first — each one's author, the
@@ -103012,7 +104295,7 @@ interface LinkedinPeopleSearchCandidate {
      * after the run ends. The account owner may opt into faster pacing with { pacing: "fast" } as
      * an extra last argument; ask them first.
      */
-    listSavedPosts(input?: {start?: number}, opts?: ConnectionOption): Promise<{ posts: LinkedinSavedPost[]; total: number | null; start: number; nextStart: number | null }>;
+    listSavedPosts(input?: {start?: number}, opts?: ConnectionOption): Promise<{ posts: LinkedinSavedPost[]; total: number | null; start: number; nextStart: number | null; warnings?: string[] }>;
 
     /**
      * Searches LinkedIn groups by keyword, 10 per page — each group's id (for getGroup and
@@ -103057,7 +104340,7 @@ interface LinkedinPeopleSearchCandidate {
      * saying when to retry only when its turn comes after the run ends. The account owner may opt
      * into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
      */
-    listMyGroups(input?: {start?: number, count?: number}, opts?: ConnectionOption): Promise<{ groups: LinkedinGroupDetail[]; start: number; nextStart: number | null }>;
+    listMyGroups(input?: {start?: number, count?: number}, opts?: ConnectionOption): Promise<{ groups: LinkedinGroupDetail[]; start: number; nextStart: number | null; warnings?: string[] }>;
 
     /**
      * Searches LinkedIn schools and universities by name, 10 per page — each one's numeric id (for
@@ -103108,32 +104391,35 @@ interface LinkedinPeopleSearchCandidate {
 
     /**
      * Publishes a text post to the caller's own feed, public by default (`visibility:
-     * "connections"` restricts it the way LinkedIn's own composer does). Returns its share urn for
-     * `deletePost`, activity urn and public URL whenever LinkedIn returns them. Signed in: acts as
-     * the caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
-     * link where they sign in. Paced per LinkedIn account across runs to keep the account inside
-     * LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
-     * 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24
-     * hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
-     * LinkedIn throttles it; a call over the pace waits its turn for as long as the run has time
-     * (start a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited
+     * "connections"` restricts it the way LinkedIn's own composer does). Returns its share urn,
+     * activity urn and public URL whenever LinkedIn returns them. Bowmark cannot delete it
+     * afterwards (`deletePost` is not working), so publish only what the person approved. Signed
+     * in: acts as the caller's own LinkedIn account; with no saved sign-in the run pauses and
+     * hands back a link where they sign in. Paced per LinkedIn account across runs to keep the
+     * account inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait
+     * randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100
+     * in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes
+     * after LinkedIn throttles it; a call over the pace waits its turn for as long as the run has
+     * time (start a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited
      * saying when to retry only when its turn comes after the run ends. The account owner may opt
      * into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
      */
     createPost(input: {text: string, visibility?: "public" | "connections"}, opts?: ConnectionOption): Promise<LinkedinPostResult>;
 
     /**
-     * Deletes a post the caller owns, using the share urn or id createPost returned — the clean-up
-     * half of createPost. Signed in: acts as the caller's own LinkedIn account; with no saved
-     * sign-in the run pauses and hands back a link where they sign in. Paced per LinkedIn account
-     * across runs to keep the account inside LinkedIn's own limits — 10 requests a minute after a
-     * burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a
-     * burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills about 17 an hour —
-     * and held 30 minutes after LinkedIn throttles it; a call over the pace waits its turn for as
-     * long as the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
-     * LinkedinRateLimited saying when to retry only when its turn comes after the run ends. The
-     * account owner may opt into faster pacing with { pacing: "fast" } as an extra last argument;
-     * ask them first.
+     * Not working right now: LinkedIn serves nothing at the address this call uses (checked
+     * 2026-12-23), so it fails every time and changes nothing. Tell the person to do it on
+     * linkedin.com. Deletes a post the caller owns, using the share urn or id createPost returned
+     * — the clean-up half of createPost. Signed in: acts as the caller's own LinkedIn account;
+     * with no saved sign-in the run pauses and hands back a link where they sign in. Paced per
+     * LinkedIn account across runs to keep the account inside LinkedIn's own limits — 10 requests
+     * a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at
+     * 60 in any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills
+     * about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over the pace
+     * waits its turn for as long as the run has time (start a run of many LinkedIn calls with
+     * `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn comes
+     * after the run ends. The account owner may opt into faster pacing with { pacing: "fast" } as
+     * an extra last argument; ask them first.
      */
     deletePost(post: string, opts?: ConnectionOption): Promise<{ deleted: true }>;
 
@@ -103324,11 +104610,13 @@ interface LinkedinPeopleSearchCandidate {
     ignoreInvitation(input: {invitation: string, sharedSecret: string}, opts?: ConnectionOption): Promise<{ ignored: true }>;
 
     /**
-     * Removes a member from the caller's connections, by the `publicIdentifier` (the /in/<slug>) a
-     * member record carries. LinkedIn does not tell the other member. Signed in: acts as the
-     * caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a link
-     * where they sign in. Paced per LinkedIn account across runs to keep the account inside
-     * LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
+     * Not working right now: LinkedIn serves nothing at the address this call uses (checked
+     * 2026-12-23), so it fails every time and changes nothing. Tell the person to do it on
+     * linkedin.com. Removes a member from the caller's connections, by the `publicIdentifier` (the
+     * /in/<slug>) a member record carries. LinkedIn does not tell the other member. Signed in:
+     * acts as the caller's own LinkedIn account; with no saved sign-in the run pauses and hands
+     * back a link where they sign in. Paced per LinkedIn account across runs to keep the account
+     * inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
      * 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24
      * hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
      * LinkedIn throttles it; a call over the pace waits its turn for as long as the run has time
@@ -103356,11 +104644,13 @@ interface LinkedinPeopleSearchCandidate {
     sendMessage(input: {conversation?: string, member?: string, text: string}, opts?: ConnectionOption): Promise<{ sent: true }>;
 
     /**
-     * Joins a LinkedIn group as the caller, or asks to join one that needs approval — from a group
-     * URL or the numeric id getGroup/searchGroups/listMyGroups return. Signed in: acts as the
-     * caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a link
-     * where they sign in. Paced per LinkedIn account across runs to keep the account inside
-     * LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
+     * Not working right now: LinkedIn serves nothing at the address this call uses (checked
+     * 2026-12-23), so it fails every time and changes nothing. Tell the person to do it on
+     * linkedin.com. Joins a LinkedIn group as the caller, or asks to join one that needs approval
+     * — from a group URL or the numeric id getGroup/searchGroups/listMyGroups return. Signed in:
+     * acts as the caller's own LinkedIn account; with no saved sign-in the run pauses and hands
+     * back a link where they sign in. Paced per LinkedIn account across runs to keep the account
+     * inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
      * 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24
      * hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
      * LinkedIn throttles it; a call over the pace waits its turn for as long as the run has time
@@ -103371,16 +104661,19 @@ interface LinkedinPeopleSearchCandidate {
     joinGroup(group: string | {group: string}, opts?: ConnectionOption): Promise<{ joined: true }>;
 
     /**
-     * Leaves a LinkedIn group the caller belongs to — the clean-up half of joinGroup. Signed in:
-     * acts as the caller's own LinkedIn account; with no saved sign-in the run pauses and hands
-     * back a link where they sign in. Paced per LinkedIn account across runs to keep the account
-     * inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
-     * 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24
-     * hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
-     * LinkedIn throttles it; a call over the pace waits its turn for as long as the run has time
-     * (start a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited
-     * saying when to retry only when its turn comes after the run ends. The account owner may opt
-     * into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
+     * Not working right now: LinkedIn serves nothing at the address this call uses (checked
+     * 2026-12-23), so it fails every time and changes nothing. Tell the person to do it on
+     * linkedin.com. Leaves a LinkedIn group the caller belongs to — the clean-up half of
+     * joinGroup. Signed in: acts as the caller's own LinkedIn account; with no saved sign-in the
+     * run pauses and hands back a link where they sign in. Paced per LinkedIn account across runs
+     * to keep the account inside LinkedIn's own limits — 10 requests a minute after a burst of 5
+     * (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of
+     * 10) and 100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held
+     * 30 minutes after LinkedIn throttles it; a call over the pace waits its turn for as long as
+     * the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
+     * LinkedinRateLimited saying when to retry only when its turn comes after the run ends. The
+     * account owner may opt into faster pacing with { pacing: "fast" } as an extra last argument;
+     * ask them first.
      */
     leaveGroup(group: string | {group: string}, opts?: ConnectionOption): Promise<{ left: true }>;
 
@@ -103447,8 +104740,9 @@ interface LinkedinPeopleSearchCandidate {
 
     /**
      * Publishes a text post inside a group the caller belongs to. `group` is a group URL or the
-     * numeric id searchGroups/listMyGroups return. Returns the post's id for deletePost where
-     * LinkedIn's answer carries one. Signed in: acts as the caller's own LinkedIn account; with no
+     * numeric id searchGroups/listMyGroups return. Returns the post's id where LinkedIn's answer
+     * carries one. Bowmark cannot delete it afterwards (deletePost is not working), so publish
+     * only what the person approved. Signed in: acts as the caller's own LinkedIn account; with no
      * saved sign-in the run pauses and hands back a link where they sign in. Paced per LinkedIn
      * account across runs to keep the account inside LinkedIn's own limits — 10 requests a minute
      * after a burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any
@@ -103462,17 +104756,19 @@ interface LinkedinPeopleSearchCandidate {
     createGroupPost(input: {group: string, text: string}, opts?: ConnectionOption): Promise<LinkedinPostResult>;
 
     /**
-     * Subscribes the caller to a LinkedIn newsletter, or unsubscribes when `subscribe: false`.
-     * Takes the newsletter URL or its numeric id. Signed in: acts as the caller's own LinkedIn
-     * account; with no saved sign-in the run pauses and hands back a link where they sign in.
-     * Paced per LinkedIn account across runs to keep the account inside LinkedIn's own limits — 10
-     * requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search result pages
-     * capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that
-     * refills about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over the
-     * pace waits its turn for as long as the run has time (start a run of many LinkedIn calls with
-     * `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn comes
-     * after the run ends. The account owner may opt into faster pacing with { pacing: "fast" } as
-     * an extra last argument; ask them first.
+     * Not working right now: LinkedIn serves nothing at the address this call uses (checked
+     * 2026-12-23), so it fails every time and changes nothing. Tell the person to do it on
+     * linkedin.com. Subscribes the caller to a LinkedIn newsletter, or unsubscribes when
+     * `subscribe: false`. Takes the newsletter URL or its numeric id. Signed in: acts as the
+     * caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a link
+     * where they sign in. Paced per LinkedIn account across runs to keep the account inside
+     * LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
+     * 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24
+     * hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
+     * LinkedIn throttles it; a call over the pace waits its turn for as long as the run has time
+     * (start a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited
+     * saying when to retry only when its turn comes after the run ends. The account owner may opt
+     * into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
      */
     subscribeToNewsletter(input: string | {newsletter: string, subscribe?: boolean}, opts?: ConnectionOption): Promise<{ subscribed: boolean }>;
 
@@ -106505,6 +107801,93 @@ interface MapRow {
   }
 }
 
+declare namespace BowmarkProvider_mapquest {
+  // ── MapQuest — the unit's own declarations, verbatim ──
+interface MapquestDirectionsArgs {
+  origin: string | { latitude: number; longitude: number };
+  destination: string | { latitude: number; longitude: number };
+  waypoints?: (string | { latitude: number; longitude: number })[]; // stops in order, at most 10
+  mode?: "car" | "truck" | "walk" | "bicycle" | "transit"; // default "car"
+  avoid?: ("tunnel" | "bridge" | "ferry" | "unpaved" | "highway" | "toll_road" | "seasonal_closure")[];
+  unit?: "mi" | "km"; // default "mi"
+  alternatives?: number; // how many route choices to return, 1 (default) to 3
+}
+
+interface MapquestStop {
+  name: string | null; // what MapQuest matched; null for coordinates
+  address: string | null;
+  latitude: number;
+  longitude: number;
+}
+
+interface MapquestStep {
+  instruction: string;
+  turn: string | null; // "RIGHT", "SLIGHT_LEFT", "RIGHT_OFF_RAMP", …
+  street: string | null;
+  distance: number;
+  durationSeconds: number;
+}
+
+interface MapquestTransit {
+  line: string | null;
+  lineShortName: string | null;
+  headsign: string | null;
+  agency: string | null;
+  boardAt: string | null;
+  departs: string | null;
+  realTime: boolean; // the departure time is from a live feed
+  exitAt: string | null;
+  arrives: string | null;
+  intermediateStops: string[];
+  alerts: { summary: string | null; type: string; effect: string }[];
+}
+
+interface MapquestSection {
+  leg: number; // 1-based; a route with waypoints has one leg per hop
+  mode: string; // "CAR", "WALK", "SUBWAY", "BUS", "FERRY", …
+  distance: number;
+  durationSeconds: number;
+  transit: MapquestTransit | null;
+  steps: MapquestStep[];
+}
+
+interface MapquestRoute {
+  via: string[]; // the main roads or lines, e.g. ["I-95"]
+  distance: number; // in distanceUnit
+  durationSeconds: number;
+  trafficDelaySeconds: number | null; // negative when traffic is lighter than usual
+  traffic: string | null; // "NONE", "LIGHT", "MEDIUM", "HEAVY"
+  departure: string | null;
+  arrival: string | null;
+  sections: MapquestSection[];
+}
+
+interface MapquestDirections {
+  mode: string;
+  distanceUnit: "mi" | "km";
+  origin: MapquestStop; // check this is the place you meant
+  destination: MapquestStop;
+  waypoints: MapquestStop[];
+  routes: MapquestRoute[]; // best first
+}
+
+  /**
+   * MapQuest maps: search places and businesses near a point, read a business's hours, reviews
+   * and details, driving, walking, bike and transit directions, geocoding, and the caller's
+   * saved maps, places and routes.
+   */
+  interface Unit {
+    /**
+     * Get a route between two places (with optional waypoints) by car, truck, walking, bicycle or
+     * transit: distance, time, traffic delay, turn-by-turn steps and transit lines, with roads to
+     * avoid and up to 3 route choices. { origin, destination, mode?, waypoints?, avoid?, unit?,
+     * alternatives? }, e.g. { origin: "New York, NY", destination: "Boston, MA", avoid:
+     * ["toll_road"] }. A place may also be { latitude, longitude }.
+     */
+    getDirections(args: MapquestDirectionsArgs): Promise<MapquestDirections>;
+  }
+}
+
 declare namespace BowmarkProvider_marianatek {
   // ── Mariana Tek — the unit's own declarations, verbatim ──
 interface marianatekRow {
@@ -107975,8 +109358,115 @@ interface MarriottLoyaltyAccount {
   progressToNextTier: { unit: string | null; current: number | null; required: number | null } | null;
 }
 
+interface MarriottHotelDetails {
+  id: string; // marsha code
+  name: string;
+  brand: string | null;
+  url: string;
+  address: { street: string | null; city: string | null; region: string | null; postalCode: string | null; country: string | null };
+  phone: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  checkInTime: string | null; // 24-hour "HH:MM"
+  checkOutTime: string | null;
+  petPolicy: string | null;
+  parking: string | null;
+  amenities: string[];
+  rating: { value: number; reviewCount: number | null } | null;
+  description: string | null;
+  faq: { question: string; answer: string }[];
+}
+
+interface MarriottHotelRate {
+  id: string;
+  name: string;
+  brand: string | null;
+  url: string | null;
+  distanceMeters: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  available: boolean;
+  status: string | null;
+  currency: string | null;
+  nightlyRate: number | null; // lowest rate, per room per night, before taxes; so are the next three
+  nightlyMandatoryFees: number | null;
+  nightlyTaxes: number | null;
+  nightlyTotal: number | null;
+  nightlyPoints: number | null;
+  membersOnly: boolean;
+  rating: number | null;
+  reviewCount: number | null;
+  feeNotes: string[]; // the hotel's resort/destination fee text
+}
+
+interface MarriottRoomRate {
+  roomName: string;
+  roomDetails: string | null;
+  ratePlanCode: string | null;
+  ratePlanName: string;
+  rateCategory: string | null;
+  policy: string | null;
+  prepaid: boolean;
+  nonRefundable: boolean;
+  freeCancellationUntil: string | null;
+  depositRequired: boolean;
+  membersOnly: boolean;
+  roomsAvailable: number | null;
+  currency: string | null;
+  nightlyRate: number | null; // average per room per night, before taxes
+  stayRoomTotal: number | null; // whole stay, all rooms asked, before taxes and fees
+  stayMandatoryFees: number | null; // whole stay, all rooms asked
+  stayTotal: number | null; // whole stay, all rooms asked, with taxes and fees
+  nightlyPoints: number | null;
+}
+
+interface MarriottSearchArgs {
+  destination?: string; // a city or area; give this or `id`
+  id?: string; // a property code from findHotels
+  checkIn: string; // YYYY-MM-DD
+  checkOut: string; // YYYY-MM-DD, 1 to 30 nights later
+  rooms?: number;
+  guests?: number; // adults per room
+  page?: number; // destination searches only
+}
+
+interface MarriottSearchResult {
+  checkIn: string;
+  checkOut: string;
+  rooms: number;
+  guests: number;
+  total: number; // hotels (destination) or rate rows (id)
+  page: number;
+  pageCount: number;
+  destination?: string;
+  resolvedPlace?: string | null; // the place marriott.com searched around for `destination`
+  id?: string;
+  hotels?: MarriottHotelRate[]; // destination searches
+  roomRates?: MarriottRoomRate[]; // id searches
+  warnings: string[];
+}
+
   /** Marriott Bonvoy hotel search, award availability, reservations and property details. */
   interface Unit {
+    /**
+     * Reads one Marriott-family property by its code or page URL (`{ id: "bwiap" }`, findHotels'
+     * `id`), from the hotel's own page: full address, phone, coordinates, brand, guest rating,
+     * check-in and check-out times, pet policy, parking and its price, the amenity list, the
+     * description and the page's FAQ answers.
+     */
+    getHotelDetails(args: {id: string}): Promise<MarriottHotelDetails>;
+
+    /**
+     * Live Marriott room prices for your dates, from the site's own booking pages. `{ destination:
+     * "Baltimore, MD", checkIn: "YYYY-MM-DD", checkOut: "YYYY-MM-DD", rooms?: 1, guests?: 1,
+     * page?: 1 }` lists hotels within 50 miles of the place, nearest first, 40 per page (`total`,
+     * `page`, `pageCount`), each with its lowest nightly rate, taxes and total. `{ id: "bwiap",
+     * checkIn, checkOut }` instead lists every room type and rate plan at one property, cheapest
+     * first: nightly rate per room, stay total (all rooms) with taxes and fees, prepaid or
+     * cancellable terms, member-only rates. `guests` is adults per room.
+     */
+    search(args: MarriottSearchArgs): Promise<MarriottSearchResult>;
+
     /**
      * Lists Marriott-family properties published on the site's own hotel-sitemap directory for one
      * US state or country (`place`, e.g. "Maryland", "France" — never a bare city or landmark,
@@ -109673,6 +111163,75 @@ interface MediumPost {
   }
 }
 
+declare namespace BowmarkProvider_meetings_hubspot_com {
+  // ── HubSpot Meetings — the unit's own declarations, verbatim ──
+interface HubSpotMeetingsEvent {
+  name: string;
+  url: string;
+  durationMinutes: number;
+}
+
+interface HubSpotMeetingsQuestion {
+  label: string;
+  kind: string;
+  required: boolean;
+  choices: string[];
+}
+
+interface HubSpotMeetingsForm {
+  url: string;
+  slug: string;
+  live: boolean; // false: no such link, or it is offline
+  bookable: "open" | "closed" | "unknown";
+  unavailableReason: string | null;
+  ownerName: string | null;
+  organization: string | null;
+  headline: string | null;
+  avatarUrl: string | null;
+  location: string | null;
+  events: HubSpotMeetingsEvent[]; // one per meeting length offered
+  questions: HubSpotMeetingsQuestion[];
+  nextAvailability: string | null; // ISO time, UTC
+  warnings: string[];
+}
+
+interface HubSpotMeetingsCandidate {
+  slug: string;
+  url: string;
+  ownerName: string | null;
+  organization: string | null;
+  nameMatches: boolean;
+}
+
+interface HubSpotMeetingsProfiles {
+  name: string;
+  company: string | null;
+  slugsChecked: string[];
+  candidates: HubSpotMeetingsCandidate[];
+  warnings: string[];
+}
+
+  /**
+   * Reads a HubSpot Meetings booking link: whether it is live, the owner's name, the meetings
+   * offered and the form, without booking.
+   */
+  interface Unit {
+    /**
+     * Reads a HubSpot Meetings booking link (meetings.hubspot.com/…) without booking: whether it
+     * is live, the owner's name and company, the meeting lengths offered, every question its form
+     * asks, and the next open slot. A dead link returns `live: false`.
+     */
+    getBookingForm(link: string): Promise<HubSpotMeetingsForm>;
+
+    /**
+     * Finds a person's HubSpot Meetings link from their full name (optionally their company) by
+     * checking the usual slug shapes on meetings.hubspot.com. A match is a guess: a namesake
+     * passes, so check `organization`.
+     */
+    findProfiles(name: string, company?: string): Promise<HubSpotMeetingsProfiles>;
+  }
+}
+
 declare namespace BowmarkProvider_meetup {
   // ── Meetup — the unit's own declarations, verbatim ──
 interface MeetupEvent {
@@ -109882,6 +111441,100 @@ interface meowdbPage {
      * route tried, or the url names another host.
      */
     getPage(url: string): Promise<meowdbPage>;
+  }
+}
+
+declare namespace BowmarkProvider_mercadolibre {
+  // ── Mercado Libre — the unit's own declarations, verbatim ──
+interface SearchArgs {
+  query: string;
+  country?: string;
+  market?: string;
+  sort?: "relevance" | "price_asc" | "price_desc";
+  page?: number;
+  limit?: number;
+}
+
+interface SearchRow {
+  itemId: string;
+  productId: string | null;
+  title: string;
+  url: string;
+  price: number | null;
+  originalPrice: number | null;
+  currency: string | null;
+  discountPercent: number | null;
+  condition: string | null;
+  seller: string | null;
+  officialStore: boolean;
+  rating: number | null;
+  soldAtLeast: number | null;
+  freeShipping: boolean | null;
+  image: string | null;
+  sponsored: boolean;
+}
+
+interface SearchResult {
+  query: string;
+  market: string;
+  url: string;
+  results: SearchRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface GetProductArgs {
+  url?: string;
+  id?: string;
+  country?: string;
+  market?: string;
+}
+
+interface Product {
+  id: string;
+  itemId: string | null;
+  title: string;
+  url: string;
+  price: number | null;
+  originalPrice: number | null;
+  currency: string | null;
+  condition: string | null;
+  availability: "in_stock" | "out_of_stock" | "unknown";
+  statusMessage: string | null;
+  availableQuantity: string | null;
+  sold: string | null;
+  seller: { id: number | null; name: string | null; officialStore: boolean; reputation: string | null } | null;
+  brand: string | null;
+  rating: number | null;
+  reviewCount: number | null;
+  freeShipping: boolean | null;
+  description: string | null;
+  attributes: { name: string; value: string }[];
+  images: string[];
+  categories: string[];
+}
+
+  /**
+   * Latin America's largest marketplace: product search and full listing detail on its Mexican,
+   * Brazilian and Argentine sites.
+   */
+  interface Unit {
+    /**
+     * Search Mercado Libre (Mercado Livre in Brazil) in one country: search({ query: "audífonos
+     * bluetooth", country: "mx" }). Returns the listings with price, currency, condition, seller,
+     * rating and url. Takes 15 to 45 seconds.
+     */
+    search(args: SearchArgs): Promise<SearchResult>;
+
+    /**
+     * Read one Mercado Libre listing or catalogue product in full: price, stock, condition, seller
+     * and its reputation, specifications, description, photos. Pass a search row's url or an id
+     * such as MLM42426328. Takes 15 to 45 seconds.
+     */
+    getProduct(args: string | GetProductArgs): Promise<Product>;
   }
 }
 
@@ -123711,6 +125364,470 @@ interface OloCheckoutHandoff {
   }
 }
 
+declare namespace BowmarkProvider_on3 {
+  // ── On3 — the unit's own declarations, verbatim ──
+type On3Stats = Record<string, Record<string, string>>;
+
+interface On3Rating {
+  stars: number | null;
+  rating: number | null;
+  nationalRank: number | null;
+  positionRank: number | null;
+  stateRank: number | null;
+  industryStars: number | null;
+  industryRating: number | null;
+  industryNationalRank: number | null;
+  industryPositionRank: number | null;
+  industryStateRank: number | null;
+}
+
+interface On3Team {
+  id: string;
+  name: string;
+  mascot: string | null;
+  abbreviation: string | null;
+  conference: string | null;
+  url: string;
+}
+
+interface On3PlayerRow {
+  id: string;
+  name: string;
+  url: string;
+  sport: string | null;
+  position: string | null;
+  team: string | null;
+  level: string | null;
+  highSchool: string | null;
+  hometown: string | null;
+  height: string | null;
+  weight: number | null;
+  classYear: number | null;
+  status: string | null;
+  nilValuation: number | null;
+  rating: On3Rating | null;
+}
+
+interface On3Side {
+  teamId: string | null;
+  name: string;
+  abbreviation: string | null;
+  score: number | null;
+  rank: number | null;
+  record: string | null;
+}
+
+interface On3Game {
+  id: number;
+  url: string | null;
+  status: string;
+  startTime: string | null;
+  startTimeTbd: boolean;
+  home: On3Side;
+  away: On3Side;
+  winner: string | null;
+  week: string | null;
+  broadcast: string | null;
+  venue: string | null;
+  city: string | null;
+}
+
+interface On3TeamGame {
+  id: number;
+  url: string | null;
+  status: string;
+  startTime: string | null;
+  startTimeTbd: boolean;
+  home: On3Side;
+  away: On3Side;
+  winner: string | null;
+  week: string | null;
+  broadcast: string | null;
+  venue: string | null;
+  city: string | null;
+  opponent: string;
+  result: string | null; // W, L or T; null until played
+}
+
+interface On3Schedule {
+  team: string;
+  teamId: string | null;
+  sport: string;
+  year: number | null;
+  record: string | null; // null until a game is played
+  latestResult: On3TeamGame | null;
+  nextGame: On3TeamGame | null;
+  games: On3TeamGame[];
+}
+
+interface On3Scoreboard {
+  sport: string;
+  year: number | null;
+  week: string | null;
+  weekStart: string | null;
+  weekEnd: string | null;
+  date: string | null;
+  games: On3Game[];
+}
+
+interface On3GameDetail {
+  id: number;
+  url: string | null;
+  status: string;
+  startTime: string | null;
+  startTimeTbd: boolean;
+  home: On3Side;
+  away: On3Side;
+  winner: string | null;
+  week: string | null;
+  broadcast: string | null;
+  venue: string | null;
+  city: string | null;
+  periods: { period: string; home: number | null; away: number | null }[];
+  teams: { name: string; side: string; stats: On3Stats; players: { name: string; playerId: string | null; jersey: string | null; position: string | null; stats: On3Stats }[] }[];
+}
+
+interface On3Player {
+  id: string;
+  name: string;
+  url: string;
+  sport: string | null;
+  position: string | null;
+  jersey: string | null;
+  height: string | null;
+  weight: number | null;
+  age: number | null;
+  class: string | null;
+  classYear: number | null;
+  hometown: string | null;
+  highSchool: string | null;
+  description: string | null;
+  teams: { name: string; teamId: string | null; level: string | null; from: number | null; to: number | null; jersey: string | null }[];
+  status: string | null;
+  statusDate: string | null;
+  committedTo: string | null;
+  recruitRating: On3Rating | null;
+  nilValuation: number | null;
+  nilRank: number | null;
+  seasonStats: { year: number | null; team: string | null; games: number | null; stats: On3Stats }[];
+  careerStats: { games: number | null; stats: On3Stats } | null;
+  gameLog: { gameId: number | null; date: string | null; opponent: string | null; home: boolean; result: string | null; teamScore: number | null; opponentScore: number | null; stats: On3Stats }[];
+  news: { title: string; url: string; published: string | null }[];
+}
+
+interface On3Commit {
+  id: string;
+  name: string;
+  url: string;
+  position: string | null;
+  height: string | null;
+  weight: number | null;
+  class: string | null;
+  classYear: number | null;
+  highSchool: string | null;
+  hometown: string | null;
+  status: string | null;
+  statusDate: string | null;
+  nilValuation: number | null;
+  rating: On3Rating | null;
+}
+
+interface On3Roster {
+  team: string;
+  teamId: string | null;
+  sport: string;
+  year: number | null;
+  headCoach: string | null;
+  total: number | null;
+  players: { id: string; name: string; url: string; position: string | null; height: string | null; weight: number | null; class: string | null; classYear: number | null; highSchool: string | null; hometown: string | null; status: string | null; statusDate: string | null; nilValuation: number | null; rating: On3Rating | null; jersey: string | null }[];
+}
+
+interface On3Transfer {
+  id: string;
+  name: string;
+  url: string;
+  position: string | null;
+  height: string | null;
+  weight: number | null;
+  class: string | null;
+  classYear: number | null;
+  highSchool: string | null;
+  hometown: string | null;
+  status: string | null;
+  statusDate: string | null;
+  nilValuation: number | null;
+  rating: On3Rating | null;
+  entered: string | null;
+  currentTeam: string | null;
+  newTeam: string | null;
+  collegeHistory: string[];
+}
+
+interface On3Polls {
+  sport: string;
+  year: number | null;
+  week: number | null;
+  polls: { poll: string /* Ap, Coaches or Cfp */; asOf: string | null; ranked: { rank: number | null; team: string; teamId: string | null; record: string | null; points: number | null; firstPlaceVotes: number | null; trend: string | null; trendNumber: number | null }[] }[];
+}
+
+interface On3TeamRanking {
+  rank: number | null;
+  team: string;
+  teamId: string | null;
+  score: number | null;
+  averageRating: number | null;
+  commits: number | null;
+  fiveStars: number | null;
+  fourStars: number | null;
+  threeStars: number | null;
+  conferenceRank: number | null;
+  averageNilValuation: number | null;
+}
+
+interface On3RankedPlayer {
+  rank: number | null;
+  id: string;
+  name: string;
+  url: string;
+  position: string | null;
+  height: string | null;
+  weight: number | null;
+  highSchool: string | null;
+  hometown: string | null;
+  classYear: number | null;
+  committedTo: string | null;
+  signed: boolean;
+  nilValuation: number | null;
+  rating: On3Rating | null;
+}
+
+interface On3News {
+  feed: string | null;
+  articles: { title: string; url: string; author: string | null; published: string | null; summary: string | null }[];
+}
+
+interface On3TeamPage {
+  results: On3Team[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface On3PlayerPage {
+  results: On3PlayerRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface On3CommitPage {
+  results: On3Commit[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  classRank: number | null;
+}
+
+interface On3TeamRankingPage {
+  results: On3TeamRanking[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  year: number;
+}
+
+interface On3PlayerRankingPage {
+  results: On3RankedPlayer[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  year: number;
+}
+
+interface On3PortalPage {
+  results: On3Transfer[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  year: number | null;
+}
+
+interface On3FindTeamsArgs {
+  query: string;
+  page?: number; // from 1
+}
+
+interface On3SearchPlayersArgs {
+  query: string; // player name
+  sport?: string; // e.g. "football"; default all sports
+  page?: number; // from 1
+}
+
+interface On3GetPlayerArgs {
+  player: string; // name, searchPlayers id or url
+  sport?: string; // narrows a name several players share
+  year?: number; // season for gameLog; default latest
+}
+
+interface On3TeamArgs {
+  team: string; // school name, findTeams id or url
+  sport?: "football" | "basketball" | "womens basketball" | "softball"; // default football
+  year?: number; // season's first year; default current
+}
+
+interface On3RosterArgs {
+  team: string; // school name, findTeams id or url
+  sport?: "football" | "basketball"; // default football
+  year?: number; // season's first year; default current
+}
+
+interface On3CommitsArgs {
+  team: string; // school name, findTeams id or url
+  sport?: "football" | "basketball" | "womens basketball" | "softball"; // default football
+  year?: number; // class year; default current
+  page?: number; // from 1
+}
+
+interface On3ScoreboardArgs {
+  sport?: "football" | "basketball"; // default football
+  week?: number; // default current
+  year?: number;
+  date?: string; // YYYY-MM-DD, basketball only
+  conference?: string;
+}
+
+interface On3GameArgs {
+  game: number | string; // game id or url
+}
+
+interface On3PollArgs {
+  sport?: "football" | "basketball"; // default football
+  year?: number; // past weeks: football only
+  week?: number;
+}
+
+interface On3RankingArgs {
+  sport?: "football" | "basketball" | "womens basketball" | "softball"; // default football
+  year?: number; // class year; default current
+  page?: number; // from 1
+}
+
+interface On3PlayerRankingArgs {
+  sport?: "football" | "basketball" | "womens basketball" | "softball"; // default football
+  year?: number; // class year; default current
+  position?: string;
+  page?: number; // from 1
+}
+
+interface On3NewsArgs {
+  team?: string; // school name, findTeams id or url
+}
+
+  /**
+   * On3 and Rivals (on3.com): look up a college team or player and read their latest results or
+   * stats. Schedules, scores, box scores, player game logs, rosters, AP and playoff polls,
+   * recruiting rankings, commits, the transfer portal, NIL valuations and news for college
+   * football, basketball and more.
+   */
+  interface Unit {
+    /**
+     * Finds college teams on On3 by school name, nickname or abbreviation (`{ query: "Texas" }`):
+     * the id every team function takes, mascot, conference and page url.
+     */
+    findTeams(args: On3FindTeamsArgs): Promise<On3TeamPage>;
+
+    /**
+     * Looks up a player or recruit on On3 (on3.com / Rivals) by name (`{ query: "Arch Manning",
+     * sport?: "football" }`): id, sport, position, team, high school, class year, NIL valuation,
+     * star rating and national, position and state ranks. 25 a page.
+     */
+    searchPlayers(args: On3SearchPlayersArgs): Promise<On3PlayerPage>;
+
+    /**
+     * Reads one player's On3 page by name, id or url (`{ player: "Arch Manning", year?: 2025 }`):
+     * latest game-by-game stats with scores, season and career stats, teams, bio, commitment,
+     * recruiting ranks, NIL valuation and latest news.
+     */
+    getPlayer(args: On3GetPlayerArgs): Promise<On3Player>;
+
+    /**
+     * A college team's latest results and schedule on On3 (`{ team: "Texas", sport?: "football",
+     * year?: 2026 }`): record, latest result, next game, and every game with score, W/L, ranks,
+     * week, venue and TV. Football, basketball, women's basketball, softball.
+     */
+    getTeamSchedule(args: On3TeamArgs): Promise<On3Schedule>;
+
+    /**
+     * College football scores by week or basketball scores by week or date (`{ sport: "football",
+     * week: 3, year: 2026, conference?: "SEC" }`): each game's teams, score, ranks, records,
+     * status, venue and TV.
+     */
+    getScoreboard(args: On3ScoreboardArgs): Promise<On3Scoreboard>;
+
+    /**
+     * The box score of one college football or basketball game, by id or url (`{ game: 1945426
+     * }`): score by period, team stats and every player's stats.
+     */
+    getGame(args: On3GameArgs): Promise<On3GameDetail>;
+
+    /**
+     * A college team's roster for a season (`{ team: "Texas", sport?: "football", year?: 2026 }`):
+     * each player's position, jersey, size, class, hometown, rating and NIL valuation, plus the
+     * head coach.
+     */
+    getTeamRoster(args: On3RosterArgs): Promise<On3Roster>;
+
+    /**
+     * The AP, Coaches and College Football Playoff top 25 (`{ sport: "football" }`), current, or
+     * for a past football week and year: rank, record, points, first-place votes and trend.
+     */
+    getPollRankings(args: On3PollArgs): Promise<On3Polls>;
+
+    /**
+     * A college team's recruiting class (`{ team: "Texas", sport?: "football", year?: 2027 }`):
+     * every commit's position, size, school, commit date and ratings, and the class's national
+     * rank. 25 a page.
+     */
+    listTeamCommits(args: On3CommitsArgs): Promise<On3CommitPage>;
+
+    /**
+     * On3's industry team recruiting rankings for a class year (`{ sport?: "football", year?: 2027
+     * }`): rank, score, commits and five-, four- and three-star counts. 200 a page.
+     */
+    listTeamRecruitingRankings(args: On3RankingArgs): Promise<On3TeamRankingPage>;
+
+    /**
+     * On3's industry ranking of recruits for a class year (`{ sport?: "football", year?: 2027,
+     * position?: "QB" }`): rank, school, size, commitment, NIL valuation and ratings. 50 a page.
+     */
+    listPlayerRankings(args: On3PlayerRankingArgs): Promise<On3PlayerRankingPage>;
+
+    /**
+     * The transfer portal wire, newest first (`{ sport?: "football", year?: 2027 }`): each
+     * player's status, date entered, old and new team, and rating. 50 a page.
+     */
+    listTransferPortal(args: On3RankingArgs): Promise<On3PortalPage>;
+
+    /**
+     * On3's latest headlines, nationally or for one team's site (`{ team?: "Texas" }`): title,
+     * url, author, time and summary.
+     */
+    getNews(args: On3NewsArgs): Promise<On3News>;
+  }
+}
+
 declare namespace BowmarkProvider_onlyfans {
   // ── OnlyFans — the unit's own declarations, verbatim ──
 interface GetProfileArgs {
@@ -127825,7 +129942,8 @@ interface UpdateAccountProfileArgs {
 
     /**
      * Reads one celebrity topic page by its slug (taylor-swift): name, overview, facts such as
-     * birthday, social links and latest stories.
+     * birthday, social links and latest stories. Some people (tom-hanks) have a plainer page:
+     * name, summary and stories, with overview null and no facts or social links.
      */
     getCelebrity(args: GetCelebrityArgs): Promise<PeopleCelebrity>;
 
@@ -127854,6 +129972,185 @@ interface UpdateAccountProfileArgs {
      * the email's verification `link`, or the person's `phone`.
      */
     confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+  }
+}
+
+declare namespace BowmarkProvider_peopleperhour {
+  // ── PeoplePerHour — the unit's own declarations, verbatim ──
+interface PphProject {
+  id: string;
+  title: string;
+  url: string;
+  description: string | null;
+  budget: number | null;
+  currency: string | null;
+  budgetUsd: number | null;
+  priceType: "fixed" | "hourly";
+  locationType: string | null;
+  category: string | null;
+  subcategory: string | null;
+  postedAt: string | null;
+  expiresAt: string | null;
+  proposals: number | null;
+  clientName: string | null;
+  clientCountry: string | null;
+}
+
+interface PphOffer {
+  id: string;
+  title: string;
+  url: string;
+  price: number | null;
+  currency: string | null;
+  ratingPercent: number | null;
+  sales: number | null;
+  deliveryDays: number | null;
+  summary: string | null;
+  sellerName: string | null;
+  sellerUrl: string | null;
+  sellerCountry: string | null;
+  image: string | null;
+}
+
+interface PphFreelancer {
+  id: string;
+  name: string;
+  url: string;
+  jobTitle: string | null;
+  city: string | null;
+  country: string | null;
+  hourlyRateUsd: number | null;
+  certLevel: string | null;
+  ratingPercent: number | null;
+  reviews: number | null;
+  projectsCompleted: number | null;
+  responseTime: string | null;
+  skills: string[];
+}
+
+interface PphProjectDetail {
+  id: string;
+  url: string;
+  title: string;
+  description: string | null;
+  budget: number | null;
+  currencySymbol: string | null;
+  priceType: "fixed" | "hourly" | null;
+  status: string | null;
+  proposals: number | null;
+  experienceLevel: string | null;
+  remote: boolean;
+  skills: string[];
+  postedAt: string | null;
+  expiresAt: string | null;
+}
+
+interface PphReview {
+  author: string | null;
+  rating: number | null;
+  text: string | null;
+  date: string | null;
+}
+
+interface PphOfferDetail {
+  id: string;
+  url: string;
+  title: string;
+  price: number | null;
+  currency: string | null;
+  rating: number | null;
+  reviewCount: number | null;
+  sales: number | null;
+  deliveryDays: number | null;
+  description: string | null;
+  image: string | null;
+  recentReviews: PphReview[];
+}
+
+interface PphProjectPage {
+  results: PphProject[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface PphOfferPage {
+  results: PphOffer[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface PphFreelancerPage {
+  results: PphFreelancer[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface PphProjectSearch {
+  query?: string;
+  category?: "artificial-intelligence" | "business" | "design" | "digital-marketing" | "marketing-branding-sales" | "music-audio" | "social-media" | "technology-programming" | "video-photography" | "writing-translation";
+  sort?: "relevance" | "popularity" | "latest" | "ending" | "budget";
+  priceType?: "fixed_price" | "hourly";
+  experience?: "entry" | "intermediate" | "expert";
+  page?: number;
+}
+
+interface PphOfferSearch {
+  query?: string;
+  category?: "artificial-intelligence" | "business" | "design" | "digital-marketing" | "marketing-branding-sales" | "music-audio" | "social-media" | "technology-programming" | "video-photography" | "writing-translation";
+  sort?: "featured" | "trending" | "most-sales" | "hourlie-rating" | "price-desc" | "price-asc";
+  priceRange?: "0-19" | "20-50" | "50-100" | "100-*";
+  page?: number;
+}
+
+interface PphFreelancerSearch {
+  query?: string;
+  category?: "artificial-intelligence" | "business" | "design" | "digital-marketing" | "marketing-branding-sales" | "music-audio" | "social-media" | "technology-programming" | "video-photography" | "writing-translation";
+  page?: number;
+}
+
+  /**
+   * PeoplePerHour (peopleperhour.com) freelance marketplace: search open freelance projects,
+   * fixed-price offers and freelancers to hire, then read one project or offer.
+   */
+  interface Unit {
+    /**
+     * Searches PeoplePerHour's open freelance jobs and projects: title, budget, fixed or hourly,
+     * category, proposals and client, 20 per page.
+     */
+    searchProjects(args?: PphProjectSearch): Promise<PphProjectPage>;
+
+    /**
+     * Searches PeoplePerHour's fixed-price offers (freelance services): price, rating, sales,
+     * delivery time and seller. Takes a query or a category, not both.
+     */
+    searchOffers(args?: PphOfferSearch): Promise<PphOfferPage>;
+
+    /**
+     * Searches PeoplePerHour freelancers for hire: name, job title, location, hourly rate, rating,
+     * reviews and skills. Takes a query or a category, not both.
+     */
+    searchFreelancers(args?: PphFreelancerSearch): Promise<PphFreelancerPage>;
+
+    /**
+     * Reads one freelance project by its url: full description, budget, status, proposals and
+     * skills.
+     */
+    getProject(url: string): Promise<PphProjectDetail>;
+
+    /**
+     * Reads one offer by its url: price, description, delivery time, sales, rating and recent
+     * reviews.
+     */
+    getOffer(url: string): Promise<PphOfferDetail>;
   }
 }
 
@@ -128061,25 +130358,45 @@ interface PetcoSearch {
 
 declare namespace BowmarkProvider_pexels {
   // ── Pexels — the unit's own declarations, verbatim ──
+interface PexelsSearchOptions {
+  page?: number; // 1-based results page, default 1, at most 20 (24 photos a page)
+}
+
 interface PexelsPhoto {
   id: string;
+  title: string | null;
   description: string | null;
-  url: string;
-  thumbnailUrl: string;
+  url: string; // The photo at up to 1440 px wide, to show on a page.
+  thumbnailUrl: string; // The photo at up to 750 px wide.
+  fullSizeUrl: string | null; // The original file, width x height.
+  width: number | null;
+  height: number | null;
+  photographer: string | null;
+  photographerUrl: string | null;
   pageUrl: string; // The Pexels photo page, which carries the source attribution and licence.
 }
 
 interface PexelsSearchResult {
   photos: PexelsPhoto[];
+  query: string; // What Pexels searched for; it may translate a query into English.
+  total: number | null; // Pexels' own count of matching photos; it serves the first 480 of them.
+  page: number;
+  pageCount: number | null; // The last page that can be asked for.
+  warnings: string[]; // How to ask for the next page, and when none of the photos mentions the query.
 }
 
-  /** Free stock photos by keyword from Pexels, with image and source-page URLs. */
+  /**
+   * Free stock photos by keyword from Pexels, with image links, size, photographer and source
+   * page.
+   */
   interface Unit {
     /**
-     * Searches Pexels' public photo library by keyword and returns rendered photo image and
-     * source-page URLs.
+     * Searches Pexels' free stock photos by keyword, 24 a page (`page` 1 to 20). Each photo has
+     * its image links (display, thumbnail, full size), title, description, width, height,
+     * photographer and Pexels page. Pexels fills a search it cannot match with unrelated photos;
+     * `warnings` says when none of them mentions the words.
      */
-    search(query: string): Promise<PexelsSearchResult>;
+    search(query: string, options?: PexelsSearchOptions): Promise<PexelsSearchResult>;
   }
 }
 
@@ -136834,7 +139151,7 @@ interface RedditSearchResult {
   posts: RedditPost[] | RedditPostBrief[]; // RedditPostBrief[] under detail "brief"
   nextCursor: string | null; // pass back as "after"; null = no more
   coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null), "limit" = your limit cut the page, "source-cap" = this call's page budget did, "source-failed" = a post reddit refused (named in warnings). Reddit states no total, so `available` is null
-  warnings: string[]; // one line per result reddit refused; the posts are incomplete by these
+  warnings: string[]; // one line per result reddit refused; the posts are incomplete by these. Under sort "relevance" the first page also says that reddit leaves most posts marked adult out of it
 }
 
 interface RedditPostBrief { // a search row as reddit's search page shows it — detail "brief", no per-post read
@@ -136852,7 +139169,7 @@ interface RedditPostBrief { // a search row as reddit's search page shows it —
   snippet: string | null; // the text reddit matched, when it shows one
 }
 
-interface RedditFeedPost { // a post as the community's feed page carries it — detail "brief", sort "new" only, no per-post read
+interface RedditFeedPost { // a post as the community's feed page carries it — detail "brief", no per-post read
   id: string; // fullname "t3_…" — what getPost takes
   title: string;
   author: { id: string | null; name: string; avatarUrl: string | null } | null; // null = deleted account
@@ -136867,18 +139184,19 @@ interface RedditFeedPost { // a post as the community's feed page carries it —
   createdAt: string | null; // ISO 8601
   awardCount: number | null;
   language: string | null;
+  over18: boolean; // marked adult (18+)
   stickied: boolean; // pinned by the moderators
 }
 
 interface RedditSubredditPostsResult {
   subreddit: string;
-  sort: "hot" | "new" | "top" | "rising" | "controversial";
+  sort: "hot" | "new" | "top" | "rising" | "controversial" | "best";
   time: "hour" | "day" | "week" | "month" | "year" | "all" | null; // null on sorts with no window
   detail: "full" | "brief";
   posts: RedditPost[] | RedditFeedPost[]; // RedditFeedPost[] under detail "brief"
   nextCursor: string | null;
   coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null), "limit" = your limit cut the page, "source-cap" = this call's page budget did, "source-failed" = a post reddit refused (named in warnings). Reddit states no total, so `available` is null
-  warnings: string[]; // sort "new" + detail "full" only: one line per post reddit refused; the page is incomplete by these
+  warnings: string[]; // one line per post reddit refused (detail "full"), the page is incomplete by these; one when a brief page has no posts at all
 }
 
 interface RedditSubredditAccess {
@@ -137171,12 +139489,16 @@ interface RedditPlaybackFile {
   qualityLabel: string | null; // "720p" = the SHORT side
 }
 
-interface RedditUserProfile extends RedditUserInfo {
+interface RedditUserProfile extends Omit<RedditUserInfo, "verified" | "isModerator"> {
+  isModerator: boolean | null; // null = not known, see warnings
+  verified: boolean | null; // null = not known, see warnings
   state: "active";
   trophies: { name: string; description: string | null; grantedAt: string | null }[];
+  warnings: string[]; // names every field that could not be read
 }
 
-interface RedditUserComment extends RedditComment {
+interface RedditUserComment extends Omit<RedditComment, "parentId"> {
+  parentId: string | null; // "t1_…" for a reply, "t3_…" for a top-level comment; null = not known, see warnings
   thread: { id: string; title: string; permalink: string | null; author: string | null; url: string | null; numComments: number | null };
 }
 
@@ -137296,22 +139618,25 @@ interface RedditPlayback {
     getPost(post: string | {post: string, sort?: "confidence" | "top" | "new" | "controversial" | "old" | "qa", limit?: number, after?: string, timeoutMs?: number}): Promise<RedditThread>;
 
     /**
-     * One community's own front page under a chosen sort (default hot), with the same per-post
-     * fields `search` returns — score, comment count, upvote ratio, flair, stickied (pinned posts
-     * sit at the top of hot). `time` applies only to top and controversial (default day) and is
-     * refused on the others. `r/all` and `r/popular` are ordinary names here. Pages of up to 100;
-     * pass `nextCursor` back as `after`. The difference from `search`: this needs no topic and
-     * answers "what is this community talking about right now". COST: `detail: "full"` (the
-     * default, every sort) reads each post of sort "new" off its own `/duplicates/` request, so a
-     * 50-post `new` listing is about 50 reddit requests and several in one script can exhaust
-     * reddit's per-address limit (a post reddit refuses is named in `warnings`). `detail: "brief"`
-     * (sort "new" only) builds each post from the community's own feed page with NO per-post
-     * request — it returns `RedditFeedPost`: id, title, author {id, name, avatarUrl}, subreddit,
-     * permalink, url, domain, postType, score, upvoteRatio, numComments, createdAt, awardCount,
-     * language, stickied. It does NOT carry self-text, flair, edit time, your vote or removal, so
-     * use full when you need those.
+     * One community's own front page under a chosen sort (default hot; `best` is the one reddit
+     * opens a community on), with the same per-post fields `search` returns — score, comment
+     * count, upvote ratio, flair, stickied (pinned posts sit at the top of hot). `time` applies
+     * only to top and controversial (default day) and is refused on the others. `r/all` and
+     * `r/popular` have no feed page, so they are refused under `new` and under `detail: "brief"`.
+     * Pages of up to 100; pass `nextCursor` back as `after`. The difference from `search`: this
+     * needs no topic and answers "what is this community talking about right now". COST: `detail:
+     * "full"` (the default, every sort) reads each post of sort "new" off its own `/duplicates/`
+     * request, so a 50-post `new` listing is about 50 reddit requests and several in one script
+     * can exhaust reddit's per-address limit (a post reddit refuses is named in `warnings`). The
+     * other sorts are one listing request, but reddit has refused that request on every address
+     * since 2026-12-18, and then every post is read on its own too (about 25 s for 25 posts,
+     * against about 4 s brief). `detail: "brief"` (any sort) builds each post from the community's
+     * own feed page with NO per-post request — it returns `RedditFeedPost`: id, title, author {id,
+     * name, avatarUrl}, subreddit, permalink, url, domain, postType, score, upvoteRatio,
+     * numComments, createdAt, awardCount, language, stickied. It does NOT carry self-text, flair,
+     * edit time, your vote or removal, so use full when you need those.
      */
-    getSubredditPosts(input: string | {subreddit: string, sort?: "hot" | "new" | "top" | "rising" | "controversial", time?: "hour" | "day" | "week" | "month" | "year" | "all", limit?: number, after?: string, detail?: "full" | "brief"}): Promise<RedditSubredditPostsResult>;
+    getSubredditPosts(input: string | {subreddit: string, sort?: "hot" | "new" | "top" | "rising" | "controversial" | "best", time?: "hour" | "day" | "week" | "month" | "year" | "all", limit?: number, after?: string, detail?: "full" | "brief"}): Promise<RedditSubredditPostsResult>;
 
     /**
      * The facts about ONE community, from "webscraping", "r/webscraping" or its URL: subscriber
@@ -137331,8 +139656,8 @@ interface RedditPlayback {
      * community that matters is often one you would never guess (r/buildapcsales,
      * r/AskHistorians). Each result carries its name (exactly what `getSubredditPosts` and
      * `search({subreddit})` take), title, description, subscriber count, active users, NSFW flag,
-     * type and creation date, ranked as reddit ranks them. Pages of up to 100; pass `nextCursor`
-     * back as `after`. No match returns an empty list.
+     * type and creation date, ranked as reddit ranks them. Communities marked adult are listed
+     * too. Pages of up to 100; pass `nextCursor` back as `after`. No match returns an empty list.
      */
     searchSubreddits(query: string | {query: string, limit?: number, after?: string}): Promise<RedditSubredditSearchResult>;
 
@@ -137340,11 +139665,11 @@ interface RedditPlayback {
      * A redditor's public profile from a username, "u/name" or a profile URL: post, comment and
      * total karma, when the account was made, its avatar and profile blurb, whether it is a Reddit
      * employee, a moderator somewhere, verified, premium or suspended, and the trophies on its
-     * profile. Use it to judge whether an account is a real long-standing member before trusting
-     * what it says. CHECK `state` FIRST: "active" carries the profile; "suspended" means reddit
-     * took the account down; "not_found" means no such account — reddit answers a deleted account
-     * and a never-existing one identically, so the two cannot be told apart. None of the three
-     * throws.
+     * profile. A field that could not be read is null and named in `warnings`, never guessed. Use
+     * it to judge whether an account is a real long-standing member before trusting what it says.
+     * CHECK `state` FIRST: "active" carries the profile; "suspended" means reddit took the account
+     * down; "not_found" means no such account — reddit answers a deleted account and a
+     * never-existing one identically, so the two cannot be told apart. None of the three throws.
      */
     getUser(name: string): Promise<RedditUserProfile | RedditUserAbsent>;
 
@@ -137362,18 +139687,22 @@ interface RedditPlayback {
      * and controversial (default all). `limit` up to 100; pass `nextCursor` back as `after`. The
      * result is a RECENT WINDOW, not a complete history: reddit serves about the last 1,000 items
      * per sort, so absence here does not mean they never posted it. A top/controversial all-time
-     * page can come back empty on a big account; `warnings` says so — try time "year". Throws when
-     * the account does not exist (getUser tells not-found from suspended).
+     * page can come back empty on a big account; `warnings` says so — try time "year". Posts
+     * pinned to the profile come first whatever the sort (`stickied: true`), so the first row is
+     * not always the newest. A member can hide their posts: the list is then empty and `warnings`
+     * says it is hidden. Throws when the account does not exist (getUser tells not-found from
+     * suspended).
      */
     getUserPosts(user: string | {user: string, sort?: "new" | "top" | "hot" | "controversial", time?: "hour" | "day" | "week" | "month" | "year" | "all", limit?: number, after?: string}): Promise<RedditUserPosts>;
 
     /**
      * The comments one redditor has written, newest (default), top, hot or controversial first —
-     * each with body, score, subreddit, a permalink to that exact reply, and `thread`: the title,
-     * permalink, author and comment count of the post it sits in, so a reply means something on
-     * its own. For the conversation around a comment, call getPost on `thread.id`. Same controls
-     * and the same RECENT-WINDOW limit as getUserPosts (about the last 1,000 per sort). Throws
-     * when the account does not exist.
+     * each with body, score, subreddit, a permalink to that exact reply, and `thread`: the post it
+     * sits in (title, permalink, and author and comment count when reddit gives them), so a reply
+     * means something on its own. For the conversation around a comment, call getPost on
+     * `thread.id`. Same controls and the same RECENT-WINDOW limit as getUserPosts (about the last
+     * 1,000 per sort), and hidden comments are said to be hidden the same way. Throws when the
+     * account does not exist.
      */
     getUserComments(user: string | {user: string, sort?: "new" | "top" | "hot" | "controversial", time?: "hour" | "day" | "week" | "month" | "year" | "all", limit?: number, after?: string}): Promise<RedditUserComments>;
 
@@ -141830,8 +144159,8 @@ interface RumbleChannelArgs {
 }
 
   /**
-   * List Rumble's editor-picked videos, and look up a Rumble video by URL: title, channel,
-   * duration, thumbnail and embed player URL.
+   * Search Rumble videos, list a channel's uploads or the live streams on air, and look up a
+   * Rumble video by URL: title, channel, duration, thumbnail and embed player URL.
    */
   interface Unit {
     /**
@@ -141845,12 +144174,6 @@ interface RumbleChannelArgs {
      * URL, duration, views, publish time and thumbnail; paged with page.
      */
     channelVideos(args: RumbleChannelVideosArgs): Promise<RumbleListedVideo[]>;
-
-    /**
-     * Lists the videos on Rumble's editor-picks page with title, watch URL, channel, duration,
-     * view count, publish time and thumbnail.
-     */
-    editorPicks(): Promise<RumbleListedVideo[]>;
 
     /**
      * Lists the live streams on air at Rumble's /browse/live page, with title, watch URL, channel,
@@ -161122,6 +163445,7 @@ interface texasGovSearchPage {
 interface texasGovDirectoryRow {
   kind: "service" | "agency";
   name: string;
+  acronym?: string; // agencies: the short name in the title
   url: string; // the agency's own site, or the service's launch page
   categories: string[];
   description: string;
@@ -161146,11 +163470,53 @@ interface texasGovCategory {
   url: string;
 }
 
+interface texasGovCategoryRef {
+  id: string;
+  name: string;
+}
+
+interface texasGovService {
+  name: string;
+  pageUrl: string; // the Texas.gov page read
+  url: string; // where the service is actually done: an agency site or TxT
+  categories: texasGovCategoryRef[];
+  description: string;
+  agency?: string; // the agency that runs it
+}
+
   /**
    * Texas.gov, the State of Texas portal: search the site, its services and agencies directory,
    * FAQs, topic guides, county property-tax links and the open data portal (public pages only).
    */
   interface Unit {
+    /**
+     * Returns one Texas.gov service: its name, categories, description, the agency that runs it
+     * and the link where the service is actually done (an agency site or TxT). Takes a
+     * www.texas.gov service page URL (searchSite returns them) or its slug. Public page, no
+     * account.
+     */
+    getService(urlOrSlug: string): Promise<texasGovService>;
+
+    /**
+     * Lists Texas state agencies and departments, all of them or those in one category
+     * (`categoryId` from listAgencyCategories), with name, acronym, description, website, phone
+     * and addresses. `perPage` 10-100; `page` is 1-based. Public pages, no account.
+     */
+    listAgencies(args?: {categoryId?: string, page?: number, perPage?: number}): Promise<texasGovDirectoryPage>;
+
+    /**
+     * Lists the categories the Texas.gov agencies directory is organised by, each with its id and
+     * how many agencies it holds. Public page, no account.
+     */
+    listAgencyCategories(): Promise<texasGovCategory[]>;
+
+    /**
+     * Lists the online state services in one services-directory category (`categoryId` from
+     * listServiceCategories), with each service's name, description, owning agency and the link
+     * where it is done. `perPage` 10-100; `page` is 1-based. Public pages, no account.
+     */
+    listServices(args: {categoryId: string, page?: number, perPage?: number}): Promise<texasGovDirectoryPage>;
+
     /**
      * Lists the categories Texas.gov files its state services under (Driver Licenses, IDs &
      * Records; Vehicle Registration; Housing...), each with its id and how many services it holds.
@@ -163206,7 +165572,7 @@ interface thezebraCarrierAccidentRate {
 }
 
 interface thezebraAgeBracketRate {
-  ageBracket: string; // "Teenagers", "20s" … "70s"
+  ageBracket: string; // "Teenagers"; "20s" … "70s" where a page still prints them
   averageSixMonthPremium: number | null;
   cheapestCompanies: string | null; // only where the page names it
 }
@@ -163221,14 +165587,14 @@ interface thezebraDriverProfileRates {
   stateCode: string;
   city: string | null; // null when no city was asked for
   asOf: string | null; // the STATE page's date — not a claim about the city axes
-  cleanRecordSixMonthPremium: number | null; // the "None" baseline; null where omitted
+  cleanRecordSixMonthPremium: number | null; // what a clean record costs: the page's own "None" row, or since late 2026 the full-coverage average it states; null where neither is printed
     // ALWAYS state-level, including on a city call: the city pages publish a
     // thinner table (3-5 rows vs 21-23) which getCityRates returns as its own
     // byIncident. Same field name, two granularities, on purpose.
   byIncident: thezebraIncidentRate[];
   byCarrierAfterAccident: thezebraCarrierAccidentRate[];
-  byAgeBracket: thezebraAgeBracketRate[]; // CITY-ONLY; [] without a city or on a bare template
-  byCreditTier: thezebraCreditTierRate[]; // CITY-ONLY, and stricter — see the summary
+  byAgeBracket: thezebraAgeBracketRate[]; // the city's when one was asked for, else the state's; now one teenage row
+  byCreditTier: thezebraCreditTierRate[]; // [] since late 2026: no page measured carries it any more
   warnings: string[]; // always present; says which axes were unavailable
   urls: string[]; // every page this answer was read from
 }
@@ -163547,27 +165913,22 @@ interface thezebraDiscounts {
     /**
      * Returns how a driver's own circumstances move the premium, which is the question a state or
      * city AVERAGE cannot answer: what each accident, claim or violation costs (21-23 incidents
-     * per state, from "One comp claim" to a DUI, with the dollar increase over a clean record
-     * where the page prints it), what ONE at-fault accident costs PER CARRIER — the same insurer
-     * priced twice under two driver histories, which is the comparison that decides whether to
-     * switch after a claim — and, when a `city` is passed, what each age bracket and credit tier
-     * pays there. Pass `{ state }` as a postal code ("CA") or a name ("California"); add `{ city
-     * }` to unlock the age and credit axes. **The two axes are city-only and that is a measured
-     * fact about the site, not a limitation of this function**: full captures of the California
-     * and Texas state pages carry no age table and no credit table at all, while the city pages on
-     * The Zebra's blended template carry both — so `byAgeBracket` and `byCreditTier` are `[]` on a
-     * state-only call, and `warnings` always says why. **`byCreditTier` is deliberately stricter
-     * than a heading match**: a page whose credit section is published per-CARRIER (Saint Paul
-     * heads seven separate tables `Company | Avg. 6 Mo. Premium`, one of them the credit one)
-     * yields `[]` plus a warning rather than those rows, because "which carrier is cheapest at one
-     * tier" is a different question from "what does my tier cost" and returning one as the other
-     * is plausible-looking and wrong. Roughly 165-200 cities have a page; naming one that does not
-     * THROWS rather than quietly returning the state answer under the city you asked for. All
-     * premiums are USD per 6-month policy; `increaseAfterAtFaultAccident` is the only computed
-     * field and is a subtraction of two figures the same row publishes.
-     * `cleanRecordSixMonthPremium` is the state's "None" baseline and is null where the page omits
-     * that row (Texas prints it, California does not). These are The Zebra's filed-rate averages
-     * for standard profiles, NOT a quote for the caller.
+     * per state, from "One comp claim" to a DUI), the clean-record price to compare them with,
+     * what each carrier charges after ONE at-fault accident, and what teenage drivers pay. Pass `{
+     * state }` as a postal code ("CA") or a name ("California"); add `{ city }` for that city's
+     * own teenage-driver figure. **`cleanRecordSixMonthPremium` is the baseline**: subtract it
+     * from an incident's `averageSixMonthPremium` for what that incident adds, which is how the
+     * site counts it (Texas: $2,272 after a DUI, $1,277 clean, "a DUI raises rates by $995").
+     * `increase` is filled only where the page prints that column itself. **The Zebra cut two
+     * things from these pages in late 2026** and the fields for them are now usually null or `[]`,
+     * with `warnings` saying so: each carrier's clean-record price beside its at-fault one
+     * (`cleanRecordSixMonth`, `increaseAfterAtFaultAccident`; `getStateRates` still has the
+     * current clean price per carrier), and the per-city age-bracket and credit-tier tables, so
+     * `byAgeBracket` holds one "Teenagers" row and `byCreditTier` is `[]`. A page whose credit
+     * section is published per-CARRIER is never returned as a tier breakdown. Roughly 165-200
+     * cities have a page; naming one that does not THROWS rather than quietly returning the state
+     * answer under the city you asked for. All premiums are USD per 6-month policy, and these are
+     * The Zebra's filed-rate averages for standard profiles, NOT a quote for the caller.
      */
     getRatesByDriverProfile(query: thezebraDriverProfileQuery): Promise<thezebraDriverProfileRates>;
 
@@ -165981,7 +168342,7 @@ interface TimeanddateOnThisDayEntry {
     /**
      * Current weather and the 14-day forecast for a place — /weather/<country>/<city> — e.g.
      * `getWeather("Chicago")`: location, temperature, conditions, feels-like, today's high and
-     * low, wind, humidity, pressure, dew point and visibility, plus the 14-day forecast.
+     * low, wind, humidity, pressure, dew point, plus the 14-day forecast.
      */
     getWeather(args: TimeanddateWeatherArgs): Promise<TimeanddateWeather>;
 
@@ -166953,6 +169314,7 @@ interface ToastRestaurantOffers {
   restaurantGuid: string;
   offers: ToastOffer[];
   banners: string[]; // the promo banners the ordering page shows
+  offerCount: number; // offers.length; 0 when no deal is running
 }
 
 interface DeliveryAddressArgs {
@@ -167353,14 +169715,16 @@ interface TockCity {
      * by business slug and the experience's own slug or id from listExperiences, e.g. ("bogle",
      * "home-ranch-tasting-experience").
      */
-    getExperience(businessSlug: string, experienceSlugOrId: string): Promise<TockExperienceDetail>;
+    getExperience(businessSlug: string, experienceSlugOrId: string | number): Promise<TockExperienceDetail>;
 
     /**
-     * Dates a Tock experience has open, as YYYY-MM-DD strings, for one business slug and
-     * experience id from listExperiences plus a party size, e.g. ("onsenurbanbathandrestaurant",
-     * 607201, 2). Empty means nothing is open for that party size.
+     * Dates open on a Tock experience page's calendar, as YYYY-MM-DD strings, for one business
+     * slug and experience id from listExperiences plus a party size, e.g.
+     * ("onsenurbanbathandrestaurant", 607201, 2). The list did not change with party size or
+     * between experiences of one venue when measured, so confirm a time with getAvailableTimes.
+     * Empty means the calendar has no open date.
      */
-    getAvailableDates(businessSlug: string, experienceId: string, partySize: number): Promise<string[]>;
+    getAvailableDates(businessSlug: string, experienceId: string | number, partySize: number): Promise<string[]>;
 
     /**
      * Open times ({ time, partySize, priceCents }) for one Tock experience on one date, for a
@@ -167368,7 +169732,7 @@ interface TockCity {
      * getAvailableDates and a party size, e.g. ("onsenurbanbathandrestaurant", 607201,
      * "2026-12-05", 2). Empty means nothing is open that day for that party size.
      */
-    getAvailableTimes(businessSlug: string, experienceId: string, date: string, partySize: number): Promise<{ time: string /* venue-local 24-hour HH:MM */; partySize: number; priceCents: number /* per guest, in cents; 0 when the slot shows none */ }[]>;
+    getAvailableTimes(businessSlug: string, experienceId: string | number, date: string, partySize: number): Promise<{ time: string /* venue-local 24-hour HH:MM */; partySize: number; priceCents: number | null /* per guest, null when the slot shows no price */ }[]>;
 
     /**
      * Open times across every experience at one Tock venue on one date, each as { experienceId,
@@ -167376,7 +169740,7 @@ interface TockCity {
      * ("onsenurbanbathandrestaurant", "2026-12-12", 2). Empty means nothing is open that day for
      * that party size.
      */
-    searchVenueTimes(businessSlug: string, date: string, partySize: number): Promise<{ experienceId: number /* the id listExperiences returns */; time: string /* venue-local 24-hour HH:MM */; partySize: number; priceCents: number /* per guest, in cents; 0 when the slot shows none */ }[]>;
+    searchVenueTimes(businessSlug: string, date: string, partySize: number): Promise<{ experienceId: number /* the id listExperiences returns */; time: string /* venue-local 24-hour HH:MM */; partySize: number; priceCents: number | null /* per guest, null when the slot shows no price */ }[]>;
 
     /**
      * Ticketed one-off events a Tock venue lists (movie nights, dinners, benefits) with price and
@@ -167404,10 +169768,10 @@ interface TockCity {
     listCities(): Promise<TockCity[]>;
 
     /**
-     * Every Tock venue in one city or metro area — name, cuisine, price range and neighborhood —
-     * browsed through the site's own city page, e.g. "Chicago". Returns the slug `getBusiness`
-     * takes. A city Tock does not recognize throws rather than returning the homepage's own
-     * trending venues.
+     * Tock venues in one city or metro area — name, cuisine, price range and neighborhood — from
+     * the site's own city page, by name, e.g. "Chicago". Returns the slug `getBusiness` takes. It
+     * holds the page's first 60 browse venues and first 60 to-go venues, so a large city is not
+     * complete (Chicago counts 256). A city Tock does not recognize throws.
      */
     searchBusinesses(cityName: string): Promise<TockCityVenue[]>;
   }
@@ -173424,23 +175788,22 @@ interface uscisCaseStatus {
   status: string | null; // USCIS's headline, e.g. "Case Was Approved"
   description: string | null; // USCIS's full sentence, with the date (HTML stripped)
   raw: unknown; // the CaseStatusResponse object as USCIS returned it
-  source: "callerBrowser";
+  source: "callerBrowser" | "hostedBrowser"; // which browser read it
 }
 
   /**
    * U.S. Citizenship and Immigration Services' Case Status Online — the current status of one
    * immigration case by its receipt number (form, headline status and USCIS's own sentence).
-   * Read through the caller's own browser via the Bowmark Buddy extension, because
-   * egov.uscis.gov refuses every address Bowmark runs.
+   * Read through the caller's own browser when Bowmark Buddy is connected, otherwise through a
+   * hosted browser.
    */
   interface Unit {
     /**
      * The current status of one USCIS case by its 13-character receipt number (three letters, ten
      * digits, from the I-797 notice): the form, USCIS's headline status and its full sentence.
      * `found: false` when USCIS does not recognise the number. A malformed number is refused
-     * before any request. Reaches egov.uscis.gov through the CALLER's own browser (the Bowmark
-     * Buddy extension), calling the Case Status page's own Next.js server action, and throws
-     * naming the extension when none is connected.
+     * before any request. Calls the Case Status page's own Next.js server action, through the
+     * caller's browser when Bowmark Buddy is connected and a hosted browser otherwise.
      */
     caseStatus(args: CaseStatusArgs): Promise<uscisCaseStatus>;
   }
@@ -173568,7 +175931,7 @@ interface uspsTracking {
   message: string | null; // the page's banner sentence
   needs: ("sendDate" | "toZip")[]; // what USPS asks for to resolve an "ambiguous" number
   events: uspsTrackingEvent[]; // newest first; empty unless "tracked"
-  source: "callerBrowser"; // always — the function has no other door
+  source: "callerBrowser" | "hostedBrowser"; // which browser read the page
 }
 
 interface uspsStoreCart {
@@ -173764,9 +176127,8 @@ interface uspsAddressZip {
      * USPS Tracking for one tracking number: `tracked` with its steps newest first and whether it
      * was delivered, `not_found` when USPS says tracking is not available (an invalid number among
      * the reasons — an answer, not an error), or `ambiguous` when several items share the number
-     * and USPS wants a send date or destination ZIP. Reaches tools.usps.com through the CALLER's
-     * own browser (the Bowmark Buddy extension) — USPS refuses every address and client Bowmark
-     * runs — and throws naming the extension when none is connected.
+     * and USPS wants a send date or destination ZIP. Takes 4-8 s: the page is read in a hosted
+     * browser, or in the caller's own when the Bowmark Buddy extension is connected.
      */
     trackPackage(args: TrackPackageArgs): Promise<uspsTracking>;
   }
@@ -178931,6 +181293,14 @@ interface wellfoundCompanyDetail {
      * filters over the fields the search itself returns.
      */
     searchCompanies(args: WellfoundSearchCompaniesArgs): Promise<wellfoundCompanyRow[]>;
+
+    /**
+     * Reads one startup's `/company/<slug>` profile — name, one-line pitch, the longer product
+     * description, markets, hiring locations, remote policy, headcount band, funding stage, total
+     * raised, the company's own website and every badge. Takes the `slug` a `searchCompanies` row
+     * carries, e.g. { slug: "stripe" }.
+     */
+    getCompany(args: {slug: string}): Promise<wellfoundCompanyDetail>;
 
     /**
      * Reads one job posting in full the way its own detail page does — takes the `url` a
@@ -188792,7 +191162,7 @@ interface ZillowHome {
   brokerName: string | null; // The listing brokerage as the search card names it. Null where the MLS shows only its logo on the card; getHome's brokerageName reads it off the home's own page.
   url: string | null;
   imageUrl: string | null;
-  units: { beds: number | null; price: string | null }[]; // Rental buildings list their unit types here.
+  units: { beds: number | null; price: string | null }[]; // A rental building's unit types (beds 0 = studio); its own beds and price are then null, and minBeds/minPrice/maxPrice match any one unit type. Empty for a single home. getBuilding has the floor plans.
 }
 
 interface ZillowHomeSearch {
@@ -1205509,6 +1207879,7 @@ interface BowmarkProviders {
   bestmcp_dev: BowmarkProvider_bestmcp_dev.Unit;
   bhphoto: BowmarkProvider_bhphoto.Unit;
   biblegateway: BowmarkProvider_biblegateway.Unit;
+  biblehub: BowmarkProvider_biblehub.Unit;
   bigairusa: BowmarkProvider_bigairusa.Unit;
   bigjoeforklifts: BowmarkProvider_bigjoeforklifts.Unit;
   bigrentz: BowmarkProvider_bigrentz.Unit;
@@ -1205909,6 +1208280,7 @@ interface BowmarkProviders {
   gst_india: BowmarkProvider_gst_india.Unit;
   ha: BowmarkProvider_ha.Unit;
   hackernews: BowmarkProvider_hackernews.Unit;
+  halara: BowmarkProvider_halara.Unit;
   hamptonwaterwine: BowmarkProvider_hamptonwaterwine.Unit;
   handypro: BowmarkProvider_handypro.Unit;
   hansons: BowmarkProvider_hansons.Unit;
@@ -1206026,6 +1208398,7 @@ interface BowmarkProviders {
   lasikplus: BowmarkProvider_lasikplus.Unit;
   latimes: BowmarkProvider_latimes.Unit;
   launchpad: BowmarkProvider_launchpad.Unit;
+  lazada: BowmarkProvider_lazada.Unit;
   lcsc: BowmarkProvider_lcsc.Unit;
   leboncoin: BowmarkProvider_leboncoin.Unit;
   legacy: BowmarkProvider_legacy.Unit;
@@ -1206067,6 +1208440,7 @@ interface BowmarkProviders {
   mangomint: BowmarkProvider_mangomint.Unit;
   manufact_com: BowmarkProvider_manufact_com.Unit;
   maplestory_io: BowmarkProvider_maplestory_io.Unit;
+  mapquest: BowmarkProvider_mapquest.Unit;
   marianatek: BowmarkProvider_marianatek.Unit;
   marketplace_visualstudio: BowmarkProvider_marketplace_visualstudio.Unit;
   marketwatch: BowmarkProvider_marketwatch.Unit;
@@ -1206088,10 +1208462,12 @@ interface BowmarkProviders {
   medicalguardian: BowmarkProvider_medicalguardian.Unit;
   medicare: BowmarkProvider_medicare.Unit;
   medium: BowmarkProvider_medium.Unit;
+  meetings_hubspot_com: BowmarkProvider_meetings_hubspot_com.Unit;
   meetup: BowmarkProvider_meetup.Unit;
   menards: BowmarkProvider_menards.Unit;
   mensjournal: BowmarkProvider_mensjournal.Unit;
   meowdb: BowmarkProvider_meowdb.Unit;
+  mercadolibre: BowmarkProvider_mercadolibre.Unit;
   mercari: BowmarkProvider_mercari.Unit;
   mergify: BowmarkProvider_mergify.Unit;
   merriam_webster: BowmarkProvider_merriam_webster.Unit;
@@ -1206183,6 +1208559,7 @@ interface BowmarkProviders {
   olimpica: BowmarkProvider_olimpica.Unit;
   oliverwinery: BowmarkProvider_oliverwinery.Unit;
   olo: BowmarkProvider_olo.Unit;
+  on3: BowmarkProvider_on3.Unit;
   onlyfans: BowmarkProvider_onlyfans.Unit;
   onthemarket: BowmarkProvider_onthemarket.Unit;
   op_nysed_gov: BowmarkProvider_op_nysed_gov.Unit;
@@ -1206224,6 +1208601,7 @@ interface BowmarkProviders {
   peek: BowmarkProvider_peek.Unit;
   peerspace: BowmarkProvider_peerspace.Unit;
   people: BowmarkProvider_people.Unit;
+  peopleperhour: BowmarkProvider_peopleperhour.Unit;
   perennialsandsutherland: BowmarkProvider_perennialsandsutherland.Unit;
   perfumesclub: BowmarkProvider_perfumesclub.Unit;
   personio: BowmarkProvider_personio.Unit;
@@ -1306286,6 +1308664,7 @@ interface BowmarkProviders {
   dirtking: BowmarkSite_d237014c.Unit;
   dirtsstore: BowmarkSite_d237014c.Unit;
   dirty: BowmarkSite_d237014c.Unit;
+  dirtycoast: BowmarkSite_d237014c.Unit;
   dirtylabs: BowmarkSite_d237014c.Unit;
   dirtymagazines: BowmarkSite_d237014c.Unit;
   disabatinoshop: BowmarkSite_d237014c.Unit;
@@ -1311964,6 +1314343,7 @@ interface BowmarkProviders {
   kcsshop: BowmarkSite_d237014c.Unit;
   keautiful: BowmarkSite_d237014c.Unit;
   keds: BowmarkSite_d237014c.Unit;
+  keego: BowmarkSite_d237014c.Unit;
   keekabuu: BowmarkSite_d237014c.Unit;
   keeksdesignerhandbags: BowmarkSite_d237014c.Unit;
   keelerhardware: BowmarkSite_d237014c.Unit;
@@ -1318568,6 +1320948,7 @@ interface BowmarkProviders {
   quiltingfabricpanels: BowmarkSite_d237014c.Unit;
   quiltmania: BowmarkSite_d237014c.Unit;
   quimipool: BowmarkSite_d237014c.Unit;
+  quincemodas: BowmarkSite_d237014c.Unit;
   quintanarootri: BowmarkSite_d237014c.Unit;
   quirksmith: BowmarkSite_d237014c.Unit;
   quirkyqueststudio: BowmarkSite_d237014c.Unit;
@@ -1352173,13 +1354554,16 @@ interface BowmarkProviders {
   "20begir": BowmarkSite_b9d51c3e.Unit;
   "20shoo": BowmarkSite_b9d51c3e.Unit;
   "20wings": BowmarkSite_b9d51c3e.Unit;
+  "212global": BowmarkSite_b9d51c3e.Unit;
   "220tapsntiles": BowmarkSite_b9d51c3e.Unit;
+  "22games": BowmarkSite_b9d51c3e.Unit;
   "241pantyhose": BowmarkSite_b9d51c3e.Unit;
   "24apteka": BowmarkSite_b9d51c3e.Unit;
   "24billions": BowmarkSite_b9d51c3e.Unit;
   "24hvape": BowmarkSite_b9d51c3e.Unit;
   "24shells": BowmarkSite_b9d51c3e.Unit;
   "24tuned": BowmarkSite_b9d51c3e.Unit;
+  "2azone": BowmarkSite_b9d51c3e.Unit;
   "2cvlegende": BowmarkSite_b9d51c3e.Unit;
   "2dcom": BowmarkSite_b9d51c3e.Unit;
   "2fikavip": BowmarkSite_b9d51c3e.Unit;
@@ -1352292,6 +1354676,7 @@ interface BowmarkProviders {
   abcservertraining: BowmarkSite_b9d51c3e.Unit;
   abcteach: BowmarkSite_b9d51c3e.Unit;
   abcxperts: BowmarkSite_b9d51c3e.Unit;
+  abdeenperfume: BowmarkSite_b9d51c3e.Unit;
   abdoperfume: BowmarkSite_b9d51c3e.Unit;
   abena: BowmarkSite_b9d51c3e.Unit;
   abermusic: BowmarkSite_b9d51c3e.Unit;
@@ -1352547,6 +1354932,7 @@ interface BowmarkProviders {
   airifier: BowmarkSite_b9d51c3e.Unit;
   airoh: BowmarkSite_b9d51c3e.Unit;
   aironto: BowmarkSite_b9d51c3e.Unit;
+  airplum: BowmarkSite_b9d51c3e.Unit;
   airsoftclub: BowmarkSite_b9d51c3e.Unit;
   airxcel: BowmarkSite_b9d51c3e.Unit;
   aises: BowmarkSite_b9d51c3e.Unit;
@@ -1352739,6 +1355125,7 @@ interface BowmarkProviders {
   americanquilter: BowmarkSite_b9d51c3e.Unit;
   americanswhotellthetruth: BowmarkSite_b9d51c3e.Unit;
   americanteledata: BowmarkSite_b9d51c3e.Unit;
+  americanwine: BowmarkSite_b9d51c3e.Unit;
   americanwritersmuseum: BowmarkSite_b9d51c3e.Unit;
   americatt: BowmarkSite_b9d51c3e.Unit;
   amerikanikiagora: BowmarkSite_b9d51c3e.Unit;
@@ -1353299,6 +1355686,7 @@ interface BowmarkProviders {
   aviasim: BowmarkSite_b9d51c3e.Unit;
   aviasm: BowmarkSite_b9d51c3e.Unit;
   aviatnetworks: BowmarkSite_b9d51c3e.Unit;
+  avicambg: BowmarkSite_b9d51c3e.Unit;
   aviditc: BowmarkSite_b9d51c3e.Unit;
   avijeboutique: BowmarkSite_b9d51c3e.Unit;
   avinode: BowmarkSite_b9d51c3e.Unit;
@@ -1353374,6 +1355762,7 @@ interface BowmarkProviders {
   bagebixen: BowmarkSite_b9d51c3e.Unit;
   baggyshop: BowmarkSite_b9d51c3e.Unit;
   bagheiran: BowmarkSite_b9d51c3e.Unit;
+  baginnov: BowmarkSite_b9d51c3e.Unit;
   bagovit: BowmarkSite_b9d51c3e.Unit;
   bagsbunnyonline: BowmarkSite_b9d51c3e.Unit;
   bagster: BowmarkSite_b9d51c3e.Unit;
@@ -1353430,6 +1355819,7 @@ interface BowmarkProviders {
   bangonacan: BowmarkSite_b9d51c3e.Unit;
   bangvapes: BowmarkSite_b9d51c3e.Unit;
   banhkinhdo: BowmarkSite_b9d51c3e.Unit;
+  banikan: BowmarkSite_b9d51c3e.Unit;
   bankdirector: BowmarkSite_b9d51c3e.Unit;
   bankebazi: BowmarkSite_b9d51c3e.Unit;
   bankemokamel: BowmarkSite_b9d51c3e.Unit;
@@ -1353617,6 +1356007,7 @@ interface BowmarkProviders {
   bellenouracare: BowmarkSite_b9d51c3e.Unit;
   bellkys: BowmarkSite_b9d51c3e.Unit;
   bellracing: BowmarkSite_b9d51c3e.Unit;
+  belonz: BowmarkSite_b9d51c3e.Unit;
   beloved: BowmarkSite_b9d51c3e.Unit;
   below: BowmarkSite_b9d51c3e.Unit;
   beltman: BowmarkSite_b9d51c3e.Unit;
@@ -1353683,6 +1356074,7 @@ interface BowmarkProviders {
   bestofasseenontv: BowmarkSite_b9d51c3e.Unit;
   bestpc: BowmarkSite_b9d51c3e.Unit;
   bestphonemart: BowmarkSite_b9d51c3e.Unit;
+  bestratingsmarkt: BowmarkSite_b9d51c3e.Unit;
   bestsave: BowmarkSite_b9d51c3e.Unit;
   bestsocials: BowmarkSite_b9d51c3e.Unit;
   bestsunchargers: BowmarkSite_b9d51c3e.Unit;
@@ -1353913,6 +1356305,7 @@ interface BowmarkProviders {
   bmocspb: BowmarkSite_b9d51c3e.Unit;
   bmwsklep: BowmarkSite_b9d51c3e.Unit;
   boardmember: BowmarkSite_b9d51c3e.Unit;
+  boardparadise: BowmarkSite_b9d51c3e.Unit;
   boardsource: BowmarkSite_b9d51c3e.Unit;
   boardstudy: BowmarkSite_b9d51c3e.Unit;
   boatgear: BowmarkSite_b9d51c3e.Unit;
@@ -1355048,6 +1357441,7 @@ interface BowmarkProviders {
   cssprep: BowmarkSite_b9d51c3e.Unit;
   ctchealth: BowmarkSite_b9d51c3e.Unit;
   ctgtel: BowmarkSite_b9d51c3e.Unit;
+  ctmcagliari: BowmarkSite_b9d51c3e.Unit;
   ctmusicshop: BowmarkSite_b9d51c3e.Unit;
   cubemagazin: BowmarkSite_b9d51c3e.Unit;
   cuckoobrunei: BowmarkSite_b9d51c3e.Unit;
@@ -1355340,6 +1357734,7 @@ interface BowmarkProviders {
   devbox: BowmarkSite_b9d51c3e.Unit;
   devcomputer: BowmarkSite_b9d51c3e.Unit;
   developyourself: BowmarkSite_b9d51c3e.Unit;
+  deventilatorenbaas: BowmarkSite_b9d51c3e.Unit;
   deviatetracking: BowmarkSite_b9d51c3e.Unit;
   devikorganics: BowmarkSite_b9d51c3e.Unit;
   deviledeggco: BowmarkSite_b9d51c3e.Unit;
@@ -1355804,6 +1358199,7 @@ interface BowmarkProviders {
   ecomat: BowmarkSite_b9d51c3e.Unit;
   ecommercestorez: BowmarkSite_b9d51c3e.Unit;
   ecommerceupdate: BowmarkSite_b9d51c3e.Unit;
+  ecommur: BowmarkSite_b9d51c3e.Unit;
   econlib: BowmarkSite_b9d51c3e.Unit;
   economicshelp: BowmarkSite_b9d51c3e.Unit;
   economycandy: BowmarkSite_b9d51c3e.Unit;
@@ -1355835,6 +1358231,7 @@ interface BowmarkProviders {
   editech: BowmarkSite_b9d51c3e.Unit;
   editecingenieros: BowmarkSite_b9d51c3e.Unit;
   editionnautilus: BowmarkSite_b9d51c3e.Unit;
+  editionsdetradavs: BowmarkSite_b9d51c3e.Unit;
   editionsducerf: BowmarkSite_b9d51c3e.Unit;
   editorialchilenademontana: BowmarkSite_b9d51c3e.Unit;
   editurauniversitaria: BowmarkSite_b9d51c3e.Unit;
@@ -1356381,6 +1358778,7 @@ interface BowmarkProviders {
   famarella: BowmarkSite_b9d51c3e.Unit;
   famillesdaigle: BowmarkSite_b9d51c3e.Unit;
   familystreamplayer: BowmarkSite_b9d51c3e.Unit;
+  fanavariberoz: BowmarkSite_b9d51c3e.Unit;
   fandelier: BowmarkSite_b9d51c3e.Unit;
   fandfind: BowmarkSite_b9d51c3e.Unit;
   fandoghbookshop: BowmarkSite_b9d51c3e.Unit;
@@ -1356486,6 +1358884,7 @@ interface BowmarkProviders {
   feniks: BowmarkSite_b9d51c3e.Unit;
   fenimoreartmuseum: BowmarkSite_b9d51c3e.Unit;
   fenixparts: BowmarkSite_b9d51c3e.Unit;
+  fenjoonstore: BowmarkSite_b9d51c3e.Unit;
   fenncollection: BowmarkSite_b9d51c3e.Unit;
   fenomenkitap: BowmarkSite_b9d51c3e.Unit;
   fenstermaxx24: BowmarkSite_b9d51c3e.Unit;
@@ -1356900,6 +1359299,7 @@ interface BowmarkProviders {
   gallerykohan: BowmarkSite_b9d51c3e.Unit;
   galleryordibeheshtt: BowmarkSite_b9d51c3e.Unit;
   galleryrojin: BowmarkSite_b9d51c3e.Unit;
+  galleryrushan: BowmarkSite_b9d51c3e.Unit;
   gallerysaeed: BowmarkSite_b9d51c3e.Unit;
   gallerysani: BowmarkSite_b9d51c3e.Unit;
   gallunshop: BowmarkSite_b9d51c3e.Unit;
@@ -1357404,6 +1359804,7 @@ interface BowmarkProviders {
   guestpix: BowmarkSite_b9d51c3e.Unit;
   guestrar: BowmarkSite_b9d51c3e.Unit;
   guffyshop: BowmarkSite_b9d51c3e.Unit;
+  guidedeschampignons: BowmarkSite_b9d51c3e.Unit;
   guideposts: BowmarkSite_b9d51c3e.Unit;
   guillow: BowmarkSite_b9d51c3e.Unit;
   guitarchalk: BowmarkSite_b9d51c3e.Unit;
@@ -1357863,6 +1360264,7 @@ interface BowmarkProviders {
   hoys: BowmarkSite_b9d51c3e.Unit;
   hplapidary: BowmarkSite_b9d51c3e.Unit;
   hrctech: BowmarkSite_b9d51c3e.Unit;
+  hrdantwerp: BowmarkSite_b9d51c3e.Unit;
   hrea: BowmarkSite_b9d51c3e.Unit;
   hrfashionworld: BowmarkSite_b9d51c3e.Unit;
   hrfuture: BowmarkSite_b9d51c3e.Unit;
@@ -1358727,6 +1361129,7 @@ interface BowmarkProviders {
   katakiscars: BowmarkSite_b9d51c3e.Unit;
   katalina: BowmarkSite_b9d51c3e.Unit;
   katanzo: BowmarkSite_b9d51c3e.Unit;
+  katedaugherty: BowmarkSite_b9d51c3e.Unit;
   kathreinds: BowmarkSite_b9d51c3e.Unit;
   katokatana: BowmarkSite_b9d51c3e.Unit;
   katom: BowmarkSite_b9d51c3e.Unit;
@@ -1358837,6 +1361240,7 @@ interface BowmarkProviders {
   kianbattery: BowmarkSite_b9d51c3e.Unit;
   kianstock: BowmarkSite_b9d51c3e.Unit;
   kiaraacademy: BowmarkSite_b9d51c3e.Unit;
+  kibernet: BowmarkSite_b9d51c3e.Unit;
   kibitees: BowmarkSite_b9d51c3e.Unit;
   kibotek: BowmarkSite_b9d51c3e.Unit;
   kickoffjerseys: BowmarkSite_b9d51c3e.Unit;
@@ -1358873,6 +1361277,7 @@ interface BowmarkProviders {
   kinesiologas: BowmarkSite_b9d51c3e.Unit;
   kinesisergo: BowmarkSite_b9d51c3e.Unit;
   kinfolk: BowmarkSite_b9d51c3e.Unit;
+  kingdom: BowmarkSite_b9d51c3e.Unit;
   kingdomacademy: BowmarkSite_b9d51c3e.Unit;
   kingofpatches: BowmarkSite_b9d51c3e.Unit;
   kingradios: BowmarkSite_b9d51c3e.Unit;
@@ -1358907,6 +1361312,7 @@ interface BowmarkProviders {
   kitm: BowmarkSite_b9d51c3e.Unit;
   kits26: BowmarkSite_b9d51c3e.Unit;
   kivomall: BowmarkSite_b9d51c3e.Unit;
+  kiwoitoafricasafaris: BowmarkSite_b9d51c3e.Unit;
   kjstamps: BowmarkSite_b9d51c3e.Unit;
   kkhardware: BowmarkSite_b9d51c3e.Unit;
   klaikfurniture: BowmarkSite_b9d51c3e.Unit;
@@ -1358956,6 +1361362,7 @@ interface BowmarkProviders {
   kokamito: BowmarkSite_b9d51c3e.Unit;
   kokka: BowmarkSite_b9d51c3e.Unit;
   koko: BowmarkSite_b9d51c3e.Unit;
+  kolahkasket: BowmarkSite_b9d51c3e.Unit;
   kolarivision: BowmarkSite_b9d51c3e.Unit;
   kolayflooring: BowmarkSite_b9d51c3e.Unit;
   kolbekodak4: BowmarkSite_b9d51c3e.Unit;
@@ -1359471,6 +1361878,7 @@ interface BowmarkProviders {
   livingwaters: BowmarkSite_b9d51c3e.Unit;
   livixbd: BowmarkSite_b9d51c3e.Unit;
   livplusthailand: BowmarkSite_b9d51c3e.Unit;
+  livresq: BowmarkSite_b9d51c3e.Unit;
   liyohappy: BowmarkSite_b9d51c3e.Unit;
   liz: BowmarkSite_b9d51c3e.Unit;
   lizalau: BowmarkSite_b9d51c3e.Unit;
@@ -1360056,6 +1362464,7 @@ interface BowmarkProviders {
   medlabdia: BowmarkSite_b9d51c3e.Unit;
   medlearn: BowmarkSite_b9d51c3e.Unit;
   meds4go: BowmarkSite_b9d51c3e.Unit;
+  medschoolinsiders: BowmarkSite_b9d51c3e.Unit;
   medsitis: BowmarkSite_b9d51c3e.Unit;
   medsvilla: BowmarkSite_b9d51c3e.Unit;
   medyk: BowmarkSite_b9d51c3e.Unit;
@@ -1360283,6 +1362692,7 @@ interface BowmarkProviders {
   minminshoop: BowmarkSite_b9d51c3e.Unit;
   minnieintiruchulu: BowmarkSite_b9d51c3e.Unit;
   minox: BowmarkSite_b9d51c3e.Unit;
+  minta: BowmarkSite_b9d51c3e.Unit;
   mintenz: BowmarkSite_b9d51c3e.Unit;
   minumku: BowmarkSite_b9d51c3e.Unit;
   mipet: BowmarkSite_b9d51c3e.Unit;
@@ -1360562,6 +1362972,7 @@ interface BowmarkProviders {
   movilstore: BowmarkSite_b9d51c3e.Unit;
   movimientoshoes: BowmarkSite_b9d51c3e.Unit;
   movon: BowmarkSite_b9d51c3e.Unit;
+  mowersgalore: BowmarkSite_b9d51c3e.Unit;
   mowglistreetfood: BowmarkSite_b9d51c3e.Unit;
   mr66: BowmarkSite_b9d51c3e.Unit;
   mrbills: BowmarkSite_b9d51c3e.Unit;
@@ -1360711,6 +1363122,7 @@ interface BowmarkProviders {
   myholidaycentre: BowmarkSite_b9d51c3e.Unit;
   myhomesgardens: BowmarkSite_b9d51c3e.Unit;
   myhousemap: BowmarkSite_b9d51c3e.Unit;
+  myilda: BowmarkSite_b9d51c3e.Unit;
   myinvitations: BowmarkSite_b9d51c3e.Unit;
   myjavbay: BowmarkSite_b9d51c3e.Unit;
   myjda: BowmarkSite_b9d51c3e.Unit;
@@ -1360817,6 +1363229,7 @@ interface BowmarkProviders {
   naturascelta: BowmarkSite_b9d51c3e.Unit;
   nature: BowmarkSite_b9d51c3e.Unit;
   naturinbd: BowmarkSite_b9d51c3e.Unit;
+  naturundheilen: BowmarkSite_b9d51c3e.Unit;
   naturup: BowmarkSite_b9d51c3e.Unit;
   natw: BowmarkSite_b9d51c3e.Unit;
   naustrocollection: BowmarkSite_b9d51c3e.Unit;
@@ -1361015,6 +1363428,7 @@ interface BowmarkProviders {
   nilufar: BowmarkSite_b9d51c3e.Unit;
   nimrodderringer: BowmarkSite_b9d51c3e.Unit;
   nimy: BowmarkSite_b9d51c3e.Unit;
+  ninaqueer: BowmarkSite_b9d51c3e.Unit;
   ninehearts: BowmarkSite_b9d51c3e.Unit;
   ninetynines: BowmarkSite_b9d51c3e.Unit;
   niniadli: BowmarkSite_b9d51c3e.Unit;
@@ -1361123,6 +1363537,7 @@ interface BowmarkProviders {
   nottam: BowmarkSite_b9d51c3e.Unit;
   nottinghambooks: BowmarkSite_b9d51c3e.Unit;
   nouhaparfum: BowmarkSite_b9d51c3e.Unit;
+  nouraco: BowmarkSite_b9d51c3e.Unit;
   nourishyourglow: BowmarkSite_b9d51c3e.Unit;
   nova155: BowmarkSite_b9d51c3e.Unit;
   novacentrix: BowmarkSite_b9d51c3e.Unit;
@@ -1361468,6 +1363883,7 @@ interface BowmarkProviders {
   ortopedia: BowmarkSite_b9d51c3e.Unit;
   ortopedicus: BowmarkSite_b9d51c3e.Unit;
   ortuvar: BowmarkSite_b9d51c3e.Unit;
+  orvobd: BowmarkSite_b9d51c3e.Unit;
   orzax: BowmarkSite_b9d51c3e.Unit;
   osaka: BowmarkSite_b9d51c3e.Unit;
   oscarsbeauty: BowmarkSite_b9d51c3e.Unit;
@@ -1361562,6 +1363978,7 @@ interface BowmarkProviders {
   pakazwierzaka: BowmarkSite_b9d51c3e.Unit;
   pakgaari: BowmarkSite_b9d51c3e.Unit;
   pakgiftshop: BowmarkSite_b9d51c3e.Unit;
+  pakhshabdi: BowmarkSite_b9d51c3e.Unit;
   pakref: BowmarkSite_b9d51c3e.Unit;
   palaciodigital: BowmarkSite_b9d51c3e.Unit;
   palasprint: BowmarkSite_b9d51c3e.Unit;
@@ -1362430,6 +1364847,7 @@ interface BowmarkProviders {
   pwmall: BowmarkSite_b9d51c3e.Unit;
   pymedia: BowmarkSite_b9d51c3e.Unit;
   pyonline: BowmarkSite_b9d51c3e.Unit;
+  pyrofire: BowmarkSite_b9d51c3e.Unit;
   pyromaniax: BowmarkSite_b9d51c3e.Unit;
   pyrozeus: BowmarkSite_b9d51c3e.Unit;
   q39kc: BowmarkSite_b9d51c3e.Unit;
@@ -1362882,6 +1365300,7 @@ interface BowmarkProviders {
   rleatherjackets: BowmarkSite_b9d51c3e.Unit;
   rlfundgrube: BowmarkSite_b9d51c3e.Unit;
   rmcbaltic: BowmarkSite_b9d51c3e.Unit;
+  rmcindia: BowmarkSite_b9d51c3e.Unit;
   rmpfinishes: BowmarkSite_b9d51c3e.Unit;
   rmss: BowmarkSite_b9d51c3e.Unit;
   rnrmusichouse: BowmarkSite_b9d51c3e.Unit;
@@ -1363018,6 +1365437,7 @@ interface BowmarkProviders {
   rubikonline: BowmarkSite_b9d51c3e.Unit;
   rubyabalorios: BowmarkSite_b9d51c3e.Unit;
   ruchikacreation: BowmarkSite_b9d51c3e.Unit;
+  rudolphresearch: BowmarkSite_b9d51c3e.Unit;
   rugby: BowmarkSite_b9d51c3e.Unit;
   rugdoctor: BowmarkSite_b9d51c3e.Unit;
   ruhania: BowmarkSite_b9d51c3e.Unit;
@@ -1363349,6 +1365769,7 @@ interface BowmarkProviders {
   semiengineering: BowmarkSite_b9d51c3e.Unit;
   semprediferenciado: BowmarkSite_b9d51c3e.Unit;
   semprelove: BowmarkSite_b9d51c3e.Unit;
+  sendlayer: BowmarkSite_b9d51c3e.Unit;
   senghuat: BowmarkSite_b9d51c3e.Unit;
   sengifted: BowmarkSite_b9d51c3e.Unit;
   seniorsewingtech: BowmarkSite_b9d51c3e.Unit;
@@ -1363526,6 +1365947,7 @@ interface BowmarkProviders {
   shophappyland: BowmarkSite_b9d51c3e.Unit;
   shophellomary: BowmarkSite_b9d51c3e.Unit;
   shophomeimprovements: BowmarkSite_b9d51c3e.Unit;
+  shopipersia: BowmarkSite_b9d51c3e.Unit;
   shopius: BowmarkSite_b9d51c3e.Unit;
   shopkiss: BowmarkSite_b9d51c3e.Unit;
   shoplamer: BowmarkSite_b9d51c3e.Unit;
@@ -1363627,6 +1366049,7 @@ interface BowmarkProviders {
   simpleds: BowmarkSite_b9d51c3e.Unit;
   simplertrading: BowmarkSite_b9d51c3e.Unit;
   simplesample: BowmarkSite_b9d51c3e.Unit;
+  simplestuffkids: BowmarkSite_b9d51c3e.Unit;
   simplycharlottemason: BowmarkSite_b9d51c3e.Unit;
   simplyflowers: BowmarkSite_b9d51c3e.Unit;
   simplykids: BowmarkSite_b9d51c3e.Unit;
@@ -1363726,6 +1366149,7 @@ interface BowmarkProviders {
   skynovelvault: BowmarkSite_b9d51c3e.Unit;
   slaiki: BowmarkSite_b9d51c3e.Unit;
   slanchogled: BowmarkSite_b9d51c3e.Unit;
+  slavensracing: BowmarkSite_b9d51c3e.Unit;
   sleepimage: BowmarkSite_b9d51c3e.Unit;
   slickshop: BowmarkSite_b9d51c3e.Unit;
   slidewppt: BowmarkSite_b9d51c3e.Unit;
@@ -1364114,6 +1366538,7 @@ interface BowmarkProviders {
   straighttohellapparel: BowmarkSite_b9d51c3e.Unit;
   stralendgroen: BowmarkSite_b9d51c3e.Unit;
   strandmag: BowmarkSite_b9d51c3e.Unit;
+  stratanetworks: BowmarkSite_b9d51c3e.Unit;
   streametric: BowmarkSite_b9d51c3e.Unit;
   streammit: BowmarkSite_b9d51c3e.Unit;
   stredoceskaknihovna: BowmarkSite_b9d51c3e.Unit;
@@ -1364408,6 +1366833,7 @@ interface BowmarkProviders {
   tarhandishan: BowmarkSite_b9d51c3e.Unit;
   tarhtojihi: BowmarkSite_b9d51c3e.Unit;
   tarotrade: BowmarkSite_b9d51c3e.Unit;
+  tarponmarinesupply: BowmarkSite_b9d51c3e.Unit;
   tarptent: BowmarkSite_b9d51c3e.Unit;
   tarragonacalcados: BowmarkSite_b9d51c3e.Unit;
   tarshi: BowmarkSite_b9d51c3e.Unit;
@@ -1364423,6 +1366849,7 @@ interface BowmarkProviders {
   tatiemaryse: BowmarkSite_b9d51c3e.Unit;
   tatming: BowmarkSite_b9d51c3e.Unit;
   tattoocrafters: BowmarkSite_b9d51c3e.Unit;
+  tattvaspa: BowmarkSite_b9d51c3e.Unit;
   taurususa: BowmarkSite_b9d51c3e.Unit;
   tauten: BowmarkSite_b9d51c3e.Unit;
   tavakolibox: BowmarkSite_b9d51c3e.Unit;
@@ -1365396,6 +1367823,7 @@ interface BowmarkProviders {
   urbangarden: BowmarkSite_b9d51c3e.Unit;
   urbanglide: BowmarkSite_b9d51c3e.Unit;
   urbanmilwaukee: BowmarkSite_b9d51c3e.Unit;
+  urbanomic: BowmarkSite_b9d51c3e.Unit;
   urbansketchers: BowmarkSite_b9d51c3e.Unit;
   urbantextiles: BowmarkSite_b9d51c3e.Unit;
   urbantreefarm: BowmarkSite_b9d51c3e.Unit;
@@ -1365461,6 +1367889,7 @@ interface BowmarkProviders {
   vanapure: BowmarkSite_b9d51c3e.Unit;
   vancore: BowmarkSite_b9d51c3e.Unit;
   vancouverchinesegarden: BowmarkSite_b9d51c3e.Unit;
+  vandenbroeckbegrafenissen: BowmarkSite_b9d51c3e.Unit;
   vanesis: BowmarkSite_b9d51c3e.Unit;
   vanessamuyldermans: BowmarkSite_b9d51c3e.Unit;
   vangiare: BowmarkSite_b9d51c3e.Unit;
@@ -1365482,6 +1367911,7 @@ interface BowmarkProviders {
   vapebazar: BowmarkSite_b9d51c3e.Unit;
   vapebus: BowmarkSite_b9d51c3e.Unit;
   vapeclubth: BowmarkSite_b9d51c3e.Unit;
+  vapedriptip: BowmarkSite_b9d51c3e.Unit;
   vapehosale: BowmarkSite_b9d51c3e.Unit;
   vapeiran23: BowmarkSite_b9d51c3e.Unit;
   vapejuice: BowmarkSite_b9d51c3e.Unit;
@@ -1365516,6 +1367946,7 @@ interface BowmarkProviders {
   vayuyaan: BowmarkSite_b9d51c3e.Unit;
   vazirgem: BowmarkSite_b9d51c3e.Unit;
   vbngtv: BowmarkSite_b9d51c3e.Unit;
+  vbz: BowmarkSite_b9d51c3e.Unit;
   vccn: BowmarkSite_b9d51c3e.Unit;
   vcphockey: BowmarkSite_b9d51c3e.Unit;
   vcphoops: BowmarkSite_b9d51c3e.Unit;
@@ -1365666,6 +1368097,7 @@ interface BowmarkProviders {
   vinha: BowmarkSite_b9d51c3e.Unit;
   vinidabbazia: BowmarkSite_b9d51c3e.Unit;
   vinkoprom: BowmarkSite_b9d51c3e.Unit;
+  vinovia: BowmarkSite_b9d51c3e.Unit;
   vinscreener: BowmarkSite_b9d51c3e.Unit;
   vintagefootballclub: BowmarkSite_b9d51c3e.Unit;
   vintagehermesscarf: BowmarkSite_b9d51c3e.Unit;
@@ -1365715,6 +1368147,7 @@ interface BowmarkProviders {
   vitastir: BowmarkSite_b9d51c3e.Unit;
   vitavonracing: BowmarkSite_b9d51c3e.Unit;
   vitefama: BowmarkSite_b9d51c3e.Unit;
+  vitex: BowmarkSite_b9d51c3e.Unit;
   vitglassbottle: BowmarkSite_b9d51c3e.Unit;
   vithoulkas: BowmarkSite_b9d51c3e.Unit;
   vitorogpromet: BowmarkSite_b9d51c3e.Unit;
@@ -1365919,6 +1368352,7 @@ interface BowmarkProviders {
   weschool: BowmarkSite_b9d51c3e.Unit;
   weshoops: BowmarkSite_b9d51c3e.Unit;
   wespemodels: BowmarkSite_b9d51c3e.Unit;
+  wesselingmaterieel: BowmarkSite_b9d51c3e.Unit;
   westcordhotels: BowmarkSite_b9d51c3e.Unit;
   westdigits: BowmarkSite_b9d51c3e.Unit;
   westerncpe: BowmarkSite_b9d51c3e.Unit;
@@ -1365937,6 +1368371,7 @@ interface BowmarkProviders {
   whatnews: BowmarkSite_b9d51c3e.Unit;
   whatsyourgrief: BowmarkSite_b9d51c3e.Unit;
   whcga: BowmarkSite_b9d51c3e.Unit;
+  wheel: BowmarkSite_b9d51c3e.Unit;
   wheelmonitor: BowmarkSite_b9d51c3e.Unit;
   wheelswarehouse: BowmarkSite_b9d51c3e.Unit;
   whelanslive: BowmarkSite_b9d51c3e.Unit;
@@ -1366251,6 +1368686,7 @@ interface BowmarkProviders {
   yourroses: BowmarkSite_b9d51c3e.Unit;
   yoursmile: BowmarkSite_b9d51c3e.Unit;
   yourtea: BowmarkSite_b9d51c3e.Unit;
+  yourthcstore: BowmarkSite_b9d51c3e.Unit;
   yousefjameh: BowmarkSite_b9d51c3e.Unit;
   youspice: BowmarkSite_b9d51c3e.Unit;
   youtelstore: BowmarkSite_b9d51c3e.Unit;

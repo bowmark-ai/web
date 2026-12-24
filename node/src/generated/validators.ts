@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: b6f912dffce3b8a7a222307bb74c90ebe5ed813c5e07224594a15647de230340
-// 7936 checked, 20 unchecked.
+// Manifest version: e330341a0ebf9b8b003e466d79d3ccf9dbf90f363508d25b3bc7da77eb7357e2
+// 8008 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "b6f912dffce3b8a7a222307bb74c90ebe5ed813c5e07224594a15647de230340",
+  "version": "e330341a0ebf9b8b003e466d79d3ccf9dbf90f363508d25b3bc7da77eb7357e2",
   "units": {
     "address_validation": {
       "defs": {
@@ -430,9 +430,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "find": "9781b716abf0b72d",
-        "scanPage": "05a7713c96d43ee8",
-        "read": "bb3b5c032c7b4481"
+        "find": "f88ba3344560c43b",
+        "scanPage": "52d16605b245bb8d",
+        "read": "6dd3816ddc114dba"
       }
     },
     "brand": {
@@ -6720,10 +6720,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "page": "25b2dd4fc5c015bb",
-        "pages": "c840f9000f6e722d",
-        "contacts": "a8b1156c904898c0",
-        "urls": "86373d77c4f62e7d"
+        "page": "a1de05cd0f051d17",
+        "pages": "29fb27ad8c452f04",
+        "contacts": "df300362b492d349",
+        "urls": "b900ae23f9945c0d"
       }
     },
     "real_estate_listings": {
@@ -15922,6 +15922,15 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getSupplierProfile": [
+          {
+            "name": "profileUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "getProductReviews": [
           {
             "name": "product",
@@ -16293,29 +16302,30 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "e9ca5645ea3eb326",
-        "getProduct": "9cc4f154e36684e7",
-        "listCategories": "c43a6a36ae54decb",
-        "getSuggestions": "a9a92524f9f97569",
-        "listSuppliers": "780e1c3b73e3c60e",
-        "getSupplier": "8012f1a4eb708ded",
-        "getProductReviews": "25a8ec179f77467c",
-        "listSupplierProducts": "193242af81eaa565",
-        "getProfile": "723db1472ab20b45",
-        "listMessages": "723db1472ab20b45",
-        "listOrders": "723db1472ab20b45",
-        "getOrder": "3a01901b0ad05081",
-        "listSavedItems": "723db1472ab20b45",
-        "listRfqs": "723db1472ab20b45",
-        "listInvoices": "723db1472ab20b45",
-        "getCart": "8de1e7fdf0f6a7c8",
-        "listConversations": "3f342f61439881a0",
-        "getThread": "a6a5124f14bad9f6",
-        "getAttachment": "ba5e55e2be1b9908",
-        "replyToThread": "14a4936af58791e1",
-        "contactSupplier": "c99d9769a7166436",
-        "signup": "cdb78e13ba2fabf4",
-        "confirmSignup": "9e2a50cd6fb73bdb"
+        "searchProducts": "38bfb51d3ea8af83",
+        "getProduct": "c9ae5d3acd2c1883",
+        "listCategories": "f907fb5952afbcc5",
+        "getSuggestions": "4e6e5de019f8c986",
+        "listSuppliers": "a832c326a3f6ef34",
+        "getSupplier": "6174fb6cf0136075",
+        "getSupplierProfile": "e47e8d73d5f7c807",
+        "getProductReviews": "8bc1cd7311a05acd",
+        "listSupplierProducts": "fdc96b663af97e79",
+        "getProfile": "56246b96e77d6721",
+        "listMessages": "56246b96e77d6721",
+        "listOrders": "56246b96e77d6721",
+        "getOrder": "d987de0bfb6b56c4",
+        "listSavedItems": "56246b96e77d6721",
+        "listRfqs": "56246b96e77d6721",
+        "listInvoices": "56246b96e77d6721",
+        "getCart": "3b0587305acb896a",
+        "listConversations": "dac0006b56d1665a",
+        "getThread": "70ed67257ea475ba",
+        "getAttachment": "9b82fc3865e41e03",
+        "replyToThread": "1d0d7c7ce89a3e62",
+        "contactSupplier": "6c8c744511c82a25",
+        "signup": "34590fe772e6c33d",
+        "confirmSignup": "9c449f826c17237e"
       }
     },
     "providers.alibaba_1688": {
@@ -16385,6 +16395,45 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "searchShops": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "keyword",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "province",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getShop": [
           {
             "name": "args",
@@ -16423,10 +16472,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "d770311d74304126",
-        "listShopOffers": "ef801e574ecf4ba3",
-        "getShop": "86bd452ce162fe8a",
-        "getOffer": "1b0b04f7becda89d"
+        "search": "dcae60c937105f64",
+        "listShopOffers": "48ee32b0a1dc036d",
+        "searchShops": "405465d96f297cfe",
+        "getShop": "8b80a9906887fdd7",
+        "getOffer": "c3fbb45d0bea992e"
       }
     },
     "providers.aliexpress": {
@@ -16505,6 +16555,57 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ListStoreProductsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "store",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "best_match"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "top_sales"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_low"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_high"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ListWishlistArgs": {
           "k": "object",
           "props": [
@@ -16557,6 +16658,16 @@ export const VALIDATORS: ValidatorTable = {
             "schema": {
               "k": "ref",
               "name": "GetStoreArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listStoreProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListStoreProductsArgs"
             },
             "optional": false
           }
@@ -16681,14 +16792,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "2a54f90aed1844af",
-        "getProduct": "6c780ef5dd275b6e",
-        "getStore": "e3fd469e65e33877",
-        "listCart": "1c54e16171c6cdac",
-        "addToCart": "4eaa3710407d739a",
-        "listOrders": "1bd2f245267cb13a",
-        "listCategories": "3330f28871c39403",
-        "listWishlist": "3d031d62aacb12a9"
+        "search": "6b062fb03cbfe438",
+        "getProduct": "0560ee24a9c612cb",
+        "getStore": "5622837f77879cc2",
+        "listStoreProducts": "3dc7df9a555f0908",
+        "listCart": "8b275bf84f121715",
+        "addToCart": "273c4839f3e61c42",
+        "listOrders": "ecbfe6e3e85f3bac",
+        "listCategories": "5aa9c9eb8df31bcc",
+        "listWishlist": "10c4df786e2cbf75"
       }
     },
     "providers.allied": {
@@ -22453,33 +22565,9 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             },
             {
-              "name": "atbtoken",
+              "name": "quantity",
               "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "apiKey",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "storefront",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "options",
-              "schema": {
-                "k": "record",
-                "value": {
-                  "k": "any"
-                }
+                "k": "number"
               },
               "optional": true
             }
@@ -22489,14 +22577,7 @@ export const VALIDATORS: ValidatorTable = {
           "k": "object",
           "props": [
             {
-              "name": "itemUuid",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "csrfToken",
+              "name": "part",
               "schema": {
                 "k": "string"
               },
@@ -23030,38 +23111,38 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "726d36e4d8cab39d",
-        "suggestSearches": "d9c8c8855453e4b6",
-        "getProduct": "582c1314c7639626",
-        "getProductByPartNumber": "c0fc5351d601375b",
-        "getConfigurationOptions": "869edf570594ea8b",
-        "getPurchaseOptions": "0c722895da9ef44a",
-        "compareModels": "e4ea045e452df531",
-        "listFamilyModels": "fa67300e61c52193",
-        "listRefurbished": "f2fd5f7aa53c9d40",
-        "listAccessories": "e4170f9c64dbe839",
-        "getTradeInEstimate": "4f7f039ca4e41138",
-        "listTradeInValues": "03b88e153591881a",
-        "searchSupport": "d76782fa4de4abea",
-        "getSupportArticle": "d7e1f38f1a4443e0",
-        "resolveLocation": "063d11cb5cc74895",
-        "findStoresNear": "94f167dcaabec09c",
-        "getPickupAvailability": "aa0cb04715fc10b5",
-        "getDeliveryEstimate": "98549fbe162ae309",
-        "listStores": "cff36fdc3f9bcdf6",
-        "getStore": "df62d790e21ae42e",
-        "listTodaySessions": "c94f285f948458cb",
-        "listNewsroomPosts": "fbe8cab0e9ce5260",
-        "getNewsroomPost": "6450fc972a4b28cf",
-        "getSystemStatus": "dcb17b27e417b0ba",
-        "getRepairPricing": "d13b1a4cf38ce0ff",
-        "getOrderStatus": "429879b4e096f035",
-        "listOrders": "ee8c37a07c00c5a9",
-        "checkCoverage": "89b07567183ede58",
-        "bookGeniusBarAppointment": "bdb72af4b2e02bc4",
-        "addToBag": "ac9d7469c086194f",
-        "getBag": "8c511df8f4385880",
-        "removeFromBag": "376c6c68ac1a2ab8"
+        "search": "b74cde8c7977227d",
+        "suggestSearches": "46c16b0d6b213487",
+        "getProduct": "6810871b4d95d70c",
+        "getProductByPartNumber": "345f96643e544d27",
+        "getConfigurationOptions": "beab81dd27ab41fb",
+        "getPurchaseOptions": "688271fa06f49c7d",
+        "compareModels": "4beb077735a4d597",
+        "listFamilyModels": "558aeef4c1e07822",
+        "listRefurbished": "d1a18f3ed189c26f",
+        "listAccessories": "04b1daab80a07857",
+        "getTradeInEstimate": "870e7dd04bbfc344",
+        "listTradeInValues": "6fecfbf4f7f06bf0",
+        "searchSupport": "db71b41b1cf31341",
+        "getSupportArticle": "43ab6e46483db578",
+        "resolveLocation": "43e0461340b46f9c",
+        "findStoresNear": "db8eb1ecdcbed6ef",
+        "getPickupAvailability": "ef36978e7a411722",
+        "getDeliveryEstimate": "c1a94ff785c3ef55",
+        "listStores": "4199edec095a45dc",
+        "getStore": "1f72c1d13a51b15e",
+        "listTodaySessions": "d7c37cdc27c3742d",
+        "listNewsroomPosts": "7ba6204af8827f41",
+        "getNewsroomPost": "6cada2c7884cff29",
+        "getSystemStatus": "9bd65a1faf0c1667",
+        "getRepairPricing": "a3e4bdc4bb84d2d9",
+        "getOrderStatus": "d46e4e239d25d8d2",
+        "listOrders": "87f9b3ca7d666b0e",
+        "checkCoverage": "7e23f3aa0c1a4d7b",
+        "bookGeniusBarAppointment": "2106d9fcf2323767",
+        "addToBag": "d2a0d3f47009d9c4",
+        "getBag": "d766cdd022b7c697",
+        "removeFromBag": "42abcfd83cbb9499"
       }
     },
     "providers.applicantpro": {
@@ -23172,7 +23253,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchJobs": "ba68dbad20e6f466"
+        "searchJobs": "aff59d788e8bd6a3"
       }
     },
     "providers.aquaphoenixsci": {
@@ -28003,6 +28084,32 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "BankofamericaSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "BankofamericaTransactionsArgs": {
           "k": "object",
           "props": [
@@ -28224,6 +28331,26 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listAppointmentTopics": [],
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BankofamericaSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchHelp": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BankofamericaSearchArgs"
+            },
+            "optional": false
+          }
+        ],
         "getRoutingNumber": [
           {
             "name": "args",
@@ -28246,22 +28373,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listAccounts": "791052e5126c624b",
-        "listTransactions": "f83c27ada8f97de5",
-        "getRewardsBalance": "b883b87e4a290287",
-        "listOffers": "4a8f65609d053e59",
-        "activateOffer": "fc7319667718b899",
-        "getCdRates": "53a1071d763d6e7e",
-        "getCreditCard": "125e1b4470ba1b51",
-        "listCreditCards": "d683968ad1f12de2",
-        "listDepositAccounts": "704864d0474647fd",
-        "findLocations": "0bd1b2aa1a0bf654",
-        "getLocation": "83f95fe441a4111e",
-        "getMortgageRates": "227f4c4713315c3a",
-        "getAutoLoanRates": "33569a712c34fdbc",
-        "listAppointmentTopics": "23164c181924aa6e",
-        "getRoutingNumber": "7f77ab9985c9e8cf",
-        "getHomeEquityRates": "de61744359b6d326"
+        "listAccounts": "92cdd3be02b0a0b5",
+        "listTransactions": "b6f6d3b453849629",
+        "getRewardsBalance": "af8a29ced86d0ed1",
+        "listOffers": "e7a07b30aeea2834",
+        "activateOffer": "8d302f78b364b38b",
+        "getCdRates": "861aab1dedc97848",
+        "getCreditCard": "fcdb78debc5a7883",
+        "listCreditCards": "7bba90fa9d364f82",
+        "listDepositAccounts": "42ac0e9302a07b0b",
+        "findLocations": "18a48ac9755cd8be",
+        "getLocation": "42b97b72fe4302dc",
+        "getMortgageRates": "265c035e4fae7920",
+        "getAutoLoanRates": "779302a259503346",
+        "listAppointmentTopics": "c6ce529fbf0cf0cc",
+        "search": "b36372bcbcb08e9f",
+        "searchHelp": "a0eda41365755af0",
+        "getRoutingNumber": "f1f32bc1b466531c",
+        "getHomeEquityRates": "c4cd960752254380"
       }
     },
     "providers.bankrate": {
@@ -31271,6 +31400,194 @@ export const VALIDATORS: ValidatorTable = {
         "confirmSignup": "0363218fa8967f20"
       }
     },
+    "providers.biblehub": {
+      "defs": {
+        "BibleHubSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "scope",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "bible"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "bibleOrder"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newTestament"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "oldTestament"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "topics"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "questions"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "greek"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "hebrew"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "atlas"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "library"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "BibleHubStrongsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "number",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "language",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "greek"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "hebrew"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "BibleHubTopicArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "topic",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "BibleHubVerseArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "reference",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BibleHubSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getVerse": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BibleHubVerseArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getStrongs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BibleHubStrongsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTopic": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BibleHubTopicArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "ea3e831bcb9d12e2",
+        "getVerse": "2a2a162fd987471c",
+        "getStrongs": "4f1a73a0190a068f",
+        "getTopic": "4743915f1bf3aa89"
+      }
+    },
     "providers.bigairusa": {
       "defs": {},
       "functions": {
@@ -31323,8 +31640,59 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "providers.bigrentz": {
-      "defs": {},
+      "defs": {
+        "BigrentzPricingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "startDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "endDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "quantity",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
+        "getRentalPricing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BigrentzPricingArgs"
+            },
+            "optional": false
+          }
+        ],
         "search": [
           {
             "name": "query",
@@ -31363,9 +31731,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "2441544e2aeb04ff",
-        "getEquipment": "b5df60d9e1583bac",
-        "listCategories": "4bfc19b4503ed95f"
+        "getRentalPricing": "c4df86828be14af2",
+        "search": "40a8007be9528fd8",
+        "getEquipment": "a2dbf7266f571b9a",
+        "listCategories": "c6908144fff9b7c9"
       }
     },
     "providers.bing": {
@@ -43107,37 +43476,37 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchTemplates": "c85bf53684f52796",
-        "getTemplate": "a5830ec7997f9bd3",
-        "searchPhotos": "d475356b5a3e00a9",
-        "getPhoto": "3df1747c76216a3a",
-        "listTemplateCategories": "ed48350ae7c44116",
-        "getMyProfile": "9b7dd7ad1dfed7a8",
-        "searchMyDesigns": "c77c9f7a2ee4537c",
-        "getDesign": "3320bb0e2098e714",
-        "listFolders": "9b9e6078217c0020",
-        "getBrandKit": "a43a3e14ad50eb56",
-        "listUploads": "b287a672bb096c40",
-        "getDesignContent": "0b04e7aefbb80303",
-        "listDesignPages": "c1cbed0c36d7bda8",
-        "listFolderItems": "26410bdfca036e47",
-        "getCreator": "b4b718ecc03de0eb",
-        "searchGraphics": "857c3896ee766b2d",
-        "getGraphic": "1986b39bd43b8d6c",
-        "getPricing": "1e7ec96cd6351b1c",
-        "browseTemplates": "ed7ee7106e3abf4f",
-        "getSharedDesign": "5d7b1c6f324b148f",
-        "listColorPalettes": "75f863ee9e453a8d",
-        "getColorPalette": "de007c28ddeb4971",
-        "getColorMeaning": "6f541023d779fc20",
-        "getColorCombinations": "2209cb9c1763864c",
-        "generatePaletteFromImage": "0758b27ea7646533",
-        "listDesignSizes": "50031a302784b7ea",
-        "searchApps": "14a4d9f3a75dd78b",
-        "getApp": "2d317c6bc4910267",
-        "listPrintProducts": "3dcd36d9f02d15cf",
-        "signup": "fd94947fac3a99b1",
-        "confirmSignup": "90753986f0674efe"
+        "searchTemplates": "17864084a6f30854",
+        "getTemplate": "fdafb3c47da19b2a",
+        "searchPhotos": "91c1e0b495683eed",
+        "getPhoto": "4f0ddcd237036a89",
+        "listTemplateCategories": "1343265450721800",
+        "getMyProfile": "f84bd14a3ba6203e",
+        "searchMyDesigns": "ad9e640aa5cc8dbb",
+        "getDesign": "6f30dffe162899fb",
+        "listFolders": "3a7a9d4a412c5dfe",
+        "getBrandKit": "57d21318498241fc",
+        "listUploads": "101c25b682d60d8d",
+        "getDesignContent": "dd50557e46ecb48a",
+        "listDesignPages": "5fed610691df9207",
+        "listFolderItems": "d2564eac4fdaf9fb",
+        "getCreator": "921c745f5eccbe8f",
+        "searchGraphics": "0675ef90b7faa14a",
+        "getGraphic": "74048fea108dcfa4",
+        "getPricing": "3e683ee4ed3a4cd1",
+        "browseTemplates": "4f63af15cb21c9b5",
+        "getSharedDesign": "2e9aeb5b2d1658f6",
+        "listColorPalettes": "9d40c31103eb9820",
+        "getColorPalette": "b2c4f57806f4bca9",
+        "getColorMeaning": "55efb577f19cded9",
+        "getColorCombinations": "edd7f2a717b85afa",
+        "generatePaletteFromImage": "2c0508398dee159e",
+        "listDesignSizes": "36e8314e4538bde3",
+        "searchApps": "83a8abb0ef81327c",
+        "getApp": "ee3513b7890b4e3f",
+        "listPrintProducts": "64bbde161835fc79",
+        "signup": "d3df6d47f280bc10",
+        "confirmSignup": "1f3ea7de1a073f2f"
       }
     },
     "providers.capitalbrands": {
@@ -44670,6 +45039,45 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getRecalls": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "make",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "model",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "year",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getModelResearch": [
           {
             "name": "args",
@@ -44744,10 +45152,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "f9c66780cf65dbe5",
-        "getListing": "4e3f176d293acabe",
-        "getModelResearch": "0db6dac9bb39c5e7",
-        "getVehicleValue": "feefde740fd6b332"
+        "search": "9fa11cb3fa2d6e10",
+        "getListing": "5ed53a3c3abf83a1",
+        "getRecalls": "fa7bab35f0f85ed0",
+        "getModelResearch": "ac15e7f2c392f744",
+        "getVehicleValue": "4904f365c080a8bf"
       }
     },
     "providers.cartebtp": {
@@ -46273,6 +46682,53 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "findQuickFactsPlace": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getQuickFacts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "places",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listPressReleases": [
           {
             "name": "args",
@@ -46813,33 +47269,35 @@ export const VALIDATORS: ValidatorTable = {
         "siteMenu": []
       },
       "digests": {
-        "listPressReleases": "07df195b42ff2a0e",
-        "listPublications": "07df195b42ff2a0e",
-        "lookupNaicsCode": "e994a5dc9369a3d8",
-        "listSurveys": "9f43820b1a047949",
-        "listReleaseCalendar": "dc04eddfd1ebea76",
-        "getArticle": "98b8351b4e1bf3ae",
-        "listStories": "07df195b42ff2a0e",
-        "searchSite": "ecfee45997566440",
-        "searchTables": "2566b0922e893270",
-        "suggest": "7411319f2e276055",
-        "tableData": "6a7313a872497299",
-        "tableMetadata": "1537e86c11aa3496",
-        "tableLinks": "70a8bab6da4e588a",
-        "tableDownload": "2355ffe6111a618d",
-        "profile": "634d9e50ac479067",
-        "profileHighlights": "c2285ba7714a4341",
-        "relatedProfiles": "3b457cdf55971bd7",
-        "locations": "e38b2be906f31fff",
-        "geographyLevels": "484ed7fd254440b7",
-        "vintages": "7d0d7efc0412b4b6",
-        "populationClock": "2199e798a63618d2",
-        "listEconomicIndicators": "badf3b2fdce6d06f",
-        "getEconomicIndicator": "cfe0ba5fabee86ed",
-        "getInternationalPopulation": "542d7b340801b54e",
-        "geocodeAddress": "e697e4fa14803fea",
-        "geographiesAtPoint": "9cd712cf28ee9dcc",
-        "siteMenu": "aa3007fea7bef2a3"
+        "findQuickFactsPlace": "95f5fa3b8b22e0fe",
+        "getQuickFacts": "c5e6b30c555b58ef",
+        "listPressReleases": "866dc54f1b905af2",
+        "listPublications": "866dc54f1b905af2",
+        "lookupNaicsCode": "bb85ed0326fa0c3d",
+        "listSurveys": "b8447f19f1c7b3f8",
+        "listReleaseCalendar": "d0d1964e163fbd20",
+        "getArticle": "26a4ecb1de636af1",
+        "listStories": "866dc54f1b905af2",
+        "searchSite": "2a5cbbdf92076ee2",
+        "searchTables": "2b83b026abf18dd1",
+        "suggest": "e478f25f1ba6c353",
+        "tableData": "b754d0a8da85751a",
+        "tableMetadata": "1d55efca054f6fbb",
+        "tableLinks": "db71ad43f6af32ed",
+        "tableDownload": "cb8118617b319823",
+        "profile": "3bd3f136566fe236",
+        "profileHighlights": "cf2990745ff157cc",
+        "relatedProfiles": "b5ccd436266d1eb6",
+        "locations": "d5942876caa3dcdf",
+        "geographyLevels": "310c726dbd1d4c9f",
+        "vintages": "e58b3ec2622aa0a7",
+        "populationClock": "f510b7a2fe592c6d",
+        "listEconomicIndicators": "e5cbed06c7bcc2ac",
+        "getEconomicIndicator": "b04da535d937ac6a",
+        "getInternationalPopulation": "fd8fbbc63d830fcb",
+        "geocodeAddress": "fec06b0fb6505356",
+        "geographiesAtPoint": "5bef4ae3e3662f9b",
+        "siteMenu": "145902e0d2d19a75"
       }
     },
     "providers.census_api": {
@@ -58044,6 +58502,43 @@ export const VALIDATORS: ValidatorTable = {
     "providers.collegeboard": {
       "defs": {},
       "functions": {
+        "listMajors": [],
+        "searchMajors": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "term",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getMajor": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "major",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "suggestColleges": [
           {
             "name": "args",
@@ -58163,17 +58658,40 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
-        "listApExamDates": []
+        "listApExamDates": [],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ]
       },
       "digests": {
-        "suggestColleges": "a1cd945ac5ea7cbf",
-        "searchColleges": "dbff0a86a866690e",
-        "getCollege": "20476de023795d87",
-        "listSatTestDates": "4e49f6283d90da1c",
-        "listSatScoreReleaseDates": "21f18bef603b21f8",
-        "listApCourses": "038696907898e7ff",
-        "getApCourse": "12be03ac630dfbc0",
-        "listApExamDates": "7eb26413afdf3dd7"
+        "listMajors": "1378693dba949768",
+        "searchMajors": "b4f9ad0f757dc0e4",
+        "getMajor": "17d88135cb303e01",
+        "suggestColleges": "a1d8fd43b9ffd653",
+        "searchColleges": "4a359c207d29b54c",
+        "getCollege": "b9c460c9da02def4",
+        "listSatTestDates": "9c4f39828fb8042f",
+        "listSatScoreReleaseDates": "491c35505259777d",
+        "listApCourses": "8e6b40dc0f2ae19d",
+        "getApCourse": "9e69cf41f0bccb74",
+        "listApExamDates": "bc857bca7d674365",
+        "signup": "2d190c37ddb7fcf5",
+        "confirmSignup": "5df5e504b794ca11"
       }
     },
     "providers.comeet": {
@@ -62033,11 +62551,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "recentFundingRounds": "35dd4ebed37ac072",
-        "searchNews": "44ac7c8164c4a041",
-        "getOrganization": "4cc9c286739ce444",
-        "getFundingRounds": "1198090f86f3f298",
-        "searchOrganizations": "a20a8e84fb31f389"
+        "recentFundingRounds": "f96c1ca37deeb73f",
+        "searchNews": "f56a4499c68c5e53",
+        "getOrganization": "f8ef1a31e37ab895",
+        "getFundingRounds": "fff3e9e9256b5184",
+        "searchOrganizations": "8af470dff7c4e791"
       }
     },
     "providers.crunchyroll": {
@@ -78003,7 +78521,27 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "providers.dune": {
-      "defs": {},
+      "defs": {
+        "DuneListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
         "search": [
           {
@@ -78012,13 +78550,30 @@ export const VALIDATORS: ValidatorTable = {
               "k": "string"
             },
             "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "DuneListOptions"
+            },
+            "optional": true
           }
         ],
-        "listTrending": []
+        "listTrending": [
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "DuneListOptions"
+            },
+            "optional": true
+          }
+        ]
       },
       "digests": {
-        "search": "ccbcafc80128370c",
-        "listTrending": "6cdcda51d3313a7a"
+        "search": "373c21994ff36a67",
+        "listTrending": "488de722355f02fe"
       }
     },
     "providers.ebay": {
@@ -80542,38 +81097,38 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listTags": "87eeff7c445ede07",
-        "getGameRatings": "2c75d85eddbf7f1c",
-        "getAchievements": "dd067c9f4b58b4bc",
-        "listFreeGames": "d33f47fbdac0aa90",
-        "searchGames": "0231a5084f689751",
-        "getGame": "76a5cd71f99616ce",
-        "getPrice": "050a7feb6bc965e5",
-        "listGameOffers": "1cac684ad8aadf8d",
-        "browseGames": "5aee5b8aedecf29b",
-        "listDeals": "e391542b08b47f63",
-        "listCollection": "7c3296ca9bcdd987",
-        "listNews": "04f51e69cb88d528",
-        "getNewsArticle": "cbba49dbb28ef68d",
-        "getStorefront": "4ccefb9f6df23a2f",
-        "getServiceStatus": "bc04b6b02ed57dfa",
-        "listOrders": "f01d17ba9c356f6f",
-        "getAccount": "4928dd3310800c1d",
-        "getLibrary": "b1335a9905c6813f",
-        "getWishlist": "611fd8c2bbb7ca01",
-        "addToWishlist": "5fb1c20edb78c182",
-        "removeFromWishlist": "5fb1c20edb78c182",
-        "getCart": "21566f8f51ad1059",
-        "addToCart": "cd4b51bd4aeb97da",
-        "removeFromCart": "99a9d689c1db82fa",
-        "listFriends": "fa109d74910cc82f",
-        "getRewardsBalance": "cf937a9850ad46b4",
-        "sendFriendRequest": "81f7a20cc5e94a41",
-        "removeFriend": "d1e8d55b151f765e",
-        "updateDisplayName": "218210521a4a1aaa",
-        "redeemCode": "1faac650f7ed6a86",
-        "claimFreeGame": "37016108eb73f4fa",
-        "getAchievementProgress": "67e03446acf43950"
+        "listTags": "70dbaa5dc85424a7",
+        "getGameRatings": "3227163ae7f47129",
+        "getAchievements": "d3ceab5a2bb8e315",
+        "listFreeGames": "4021cb2577c604bc",
+        "searchGames": "bc446c8eda218bf6",
+        "getGame": "aec09f6690af35d8",
+        "getPrice": "6bb14bf33e54135d",
+        "listGameOffers": "b21802dbdaf95062",
+        "browseGames": "075a59f7f1edb1ed",
+        "listDeals": "d404bb7e752a59f0",
+        "listCollection": "161a8f6d1611cfec",
+        "listNews": "56dbadf41d2ac9a7",
+        "getNewsArticle": "db50b213c3a92c7d",
+        "getStorefront": "27814b53eb191fbf",
+        "getServiceStatus": "735ca7ff4bc4af68",
+        "listOrders": "c6eb27eb0be47fd4",
+        "getAccount": "caf06a3ab2f9d888",
+        "getLibrary": "0e1aaa79e32241f9",
+        "getWishlist": "77f54be0bf958ecd",
+        "addToWishlist": "fffb45d39c4ce821",
+        "removeFromWishlist": "fffb45d39c4ce821",
+        "getCart": "267a3932780d9b84",
+        "addToCart": "67d5118f4ddd8793",
+        "removeFromCart": "7686aa07851a38ff",
+        "listFriends": "9eb1337ce8eb0e6d",
+        "getRewardsBalance": "3a31b2ae70471ef7",
+        "sendFriendRequest": "554ea57cb3aa2870",
+        "removeFriend": "1513bf9790c1a754",
+        "updateDisplayName": "31f5f4deca89da2c",
+        "redeemCode": "4d3aed17678a6af9",
+        "claimFreeGame": "a8f863ec69495703",
+        "getAchievementProgress": "ebaa15024ab093e3"
       }
     },
     "providers.epromos": {
@@ -90897,12 +91452,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listCandidates": "f2c5c8c8ae357dd6",
-        "getCandidate": "8f828cf12a8ee889",
-        "listCommittees": "8d060ce27224cdac",
-        "getCommitteeFinancials": "87a89ae23545754b",
-        "listFilings": "49d0d964f6bf1844",
-        "listDisbursements": "39e787f36089f183"
+        "listCandidates": "91321fcd3416285f",
+        "getCandidate": "a3d314db3fe86aa5",
+        "listCommittees": "bd806e6c58fea36b",
+        "getCommitteeFinancials": "6725ffc2b3b32007",
+        "listFilings": "de78c363fb4a0866",
+        "listDisbursements": "8c28f20193ae6cd3"
       }
     },
     "providers.fedex": {
@@ -93138,20 +93693,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "autocompleteSearch": "eae2c1bd9a6d3045",
-        "getCategory": "fa32efe7708109e9",
-        "getGig": "6805914fdc0c4ade",
-        "getGigReviews": "485f16eedec1aee8",
-        "getSellerReviews": "7ce9d45e9ea1d4e9",
-        "listSellerGigs": "5e3f4e180ecf8674",
-        "listSellerPortfolio": "80dbf4ef400a9c4e",
-        "listCategories": "cbf3f92170dd7227",
-        "listSavedLists": "e7a5e76231bb65bc",
-        "getProfile": "3831dd30310695c1",
-        "getSeller": "ed9d71fba5de0dc9",
-        "searchGigs": "ebd2f037a2fb444c",
-        "signup": "1762849b47db96bb",
-        "confirmSignup": "4fc0a6c7ef036203"
+        "autocompleteSearch": "f457b45d962bb013",
+        "getCategory": "bd54929afaa9d2ab",
+        "getGig": "2f259e33fe4ab098",
+        "getGigReviews": "0292153ad0761c36",
+        "getSellerReviews": "2dd6ae041356f8c2",
+        "listSellerGigs": "f480338a6202b141",
+        "listSellerPortfolio": "128ed922084086c7",
+        "listCategories": "3ac351ba4801cec0",
+        "listSavedLists": "88af9e0f929e424d",
+        "getProfile": "fdc01cff7359dce9",
+        "getSeller": "045e29a3645cc23b",
+        "searchGigs": "807618ba1785c52a",
+        "signup": "ea15cf19491e3727",
+        "confirmSignup": "92e137515ee48568"
       }
     },
     "providers.fivestarbathsolutions": {
@@ -103722,6 +104277,28 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.glassdoor": {
       "defs": {
+        "GlassdoorAwardOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "list",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "best-places-to-work"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "best-ceos"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "GlassdoorEmployerArg": {
           "k": "union",
           "of": [
@@ -103763,9 +104340,250 @@ export const VALIDATORS: ValidatorTable = {
               ]
             }
           ]
+        },
+        "GlassdoorJobSearchOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "location",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "postedWithinDays",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "minRating",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "remote",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "easyApply",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "minSalary",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxSalary",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GlassdoorPageOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GlassdoorTopCompaniesOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "industry",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "searchJobs": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "GlassdoorJobSearchOptions"
+            },
+            "optional": false
+          }
+        ],
+        "getJob": [
+          {
+            "name": "job",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listCompanyJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "ref",
+              "name": "GlassdoorEmployerArg"
+            },
+            "optional": false
+          }
+        ],
+        "getCompanySalary": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "ref",
+              "name": "GlassdoorEmployerArg"
+            },
+            "optional": false
+          },
+          {
+            "name": "jobTitle",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getJobTitleSalary": [
+          {
+            "name": "jobTitle",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getCompanyOverview": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "ref",
+              "name": "GlassdoorEmployerArg"
+            },
+            "optional": false
+          }
+        ],
+        "listCompanyInterviews": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "ref",
+              "name": "GlassdoorEmployerArg"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "GlassdoorPageOptions"
+            },
+            "optional": false
+          }
+        ],
+        "listCompanyPhotos": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "ref",
+              "name": "GlassdoorEmployerArg"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "GlassdoorPageOptions"
+            },
+            "optional": false
+          }
+        ],
+        "listCompanyConversations": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "ref",
+              "name": "GlassdoorEmployerArg"
+            },
+            "optional": false
+          }
+        ],
+        "getBowl": [
+          {
+            "name": "bowl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getPost": [
+          {
+            "name": "post",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listTopCompanies": [
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "GlassdoorTopCompaniesOptions"
+            },
+            "optional": false
+          }
+        ],
+        "listBestPlacesToWork": [
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "GlassdoorAwardOptions"
+            },
+            "optional": false
+          }
+        ],
         "getCompanyBenefits": [
           {
             "name": "company",
@@ -103884,14 +104702,27 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getCompanyBenefits": "cd3bd05a8c374c66",
-        "getCompanyRatings": "45736f99d21b7173",
-        "listCompanyReviews": "e8d3c5eb285a309b",
-        "listCompanySalaries": "109e07fe9803fd59",
-        "getEmployerReviews": "f8e4fd0cd1155b0f",
-        "searchCompanies": "e895ce784176a915",
-        "signup": "783ab53aa9645587",
-        "confirmSignup": "da99cf80a39f6f29"
+        "searchJobs": "45c61b759b367cfb",
+        "getJob": "6930b2e7fd86cdd8",
+        "listCompanyJobs": "5aadbdf999adc487",
+        "getCompanySalary": "e1dd1ed1b019fd86",
+        "getJobTitleSalary": "8f01c902fed586d5",
+        "getCompanyOverview": "ca14e683e7ecba3e",
+        "listCompanyInterviews": "90583a63eec9f764",
+        "listCompanyPhotos": "7e6f2ae820da8990",
+        "listCompanyConversations": "b5e6e73b788a99ab",
+        "getBowl": "d2544649b569149e",
+        "getPost": "71c7a135cc3471b6",
+        "listTopCompanies": "c974fc2da037194b",
+        "listBestPlacesToWork": "f9e3d8b314a672e8",
+        "getCompanyBenefits": "4ee54b805a55779c",
+        "getCompanyRatings": "b7332f42d2f8e66f",
+        "listCompanyReviews": "1a16c2d2bf302a0b",
+        "listCompanySalaries": "98f71d4d46313019",
+        "getEmployerReviews": "3fdfbe64c91665a1",
+        "searchCompanies": "2a22263ff00ad7c1",
+        "signup": "85ef092710bee7d1",
+        "confirmSignup": "bea307572f37f5ec"
       }
     },
     "providers.glassesusa": {
@@ -113768,6 +114599,67 @@ export const VALIDATORS: ValidatorTable = {
         "getThread": "14169c83f2512a43"
       }
     },
+    "providers.halara": {
+      "defs": {
+        "halaraProductArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "halaraSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "halaraSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "halaraProductArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "1d3ae58251ece9a7",
+        "getProduct": "dee324fe0f10b95a"
+      }
+    },
     "providers.hamptonwaterwine": {
       "defs": {},
       "functions": {
@@ -114503,7 +115395,34 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "providers.hellofresh": {
-      "defs": {},
+      "defs": {
+        "HellofreshPlanArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "mealsPerWeek",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "servings",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
         "getWeeklyMenu": [
           {
@@ -114521,6 +115440,16 @@ export const VALIDATORS: ValidatorTable = {
               "k": "string"
             },
             "optional": false
+          }
+        ],
+        "getPlanPricing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HellofreshPlanArgs"
+            },
+            "optional": true
           }
         ],
         "getRecipe": [
@@ -114566,10 +115495,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getWeeklyMenu": "906f8268d84e0fbb",
-        "checkDeliveryAvailability": "cf6f732060263c5d",
-        "getRecipe": "5c62302c83e26c23",
-        "searchRecipes": "dc3d3c8d6e9112ba"
+        "getWeeklyMenu": "5fffa76defb12741",
+        "checkDeliveryAvailability": "1ae75d057a9ed597",
+        "getPlanPricing": "26b6ea5710a9e5d1",
+        "getRecipe": "58e9bde227ad517d",
+        "searchRecipes": "1f45a685c43954e5"
       }
     },
     "providers.hellotend": {
@@ -117232,6 +118162,65 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HltvPostCommentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "threadId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "message",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "HltvReplyToCommentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "threadId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "commentId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "message",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HltvSearchArgs": {
           "k": "union",
           "of": [
@@ -117358,6 +118347,65 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": true
+            }
+          ]
+        },
+        "HltvUpdateProfileSettingsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "timezone",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "theme",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "day"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "night"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "auto"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HltvUpvoteCommentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "threadId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "commentId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
             }
           ]
         }
@@ -117543,6 +118591,122 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "postComment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvPostCommentArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "replyToComment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvReplyToCommentArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "upvoteComment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvUpvoteCommentArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "updateProfileSettings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvUpdateProfileSettingsArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getMyProfile": [
           {
             "name": "opts",
@@ -117634,32 +118798,36 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listTopPlayerStats": "e8def6ae7f64fa9b",
-        "listTopTeamStats": "595ea5aea0cdcf40",
-        "getPlayerStats": "b787c2d3dc8c683b",
-        "getMapStats": "dc892d140f43c7db",
-        "getMapPoolStats": "6afc82304585d838",
-        "getMatch": "2eade919695e7414",
-        "getEvent": "f38a9e8c161ca3c8",
-        "getPlayer": "dc517cc23eb8f00d",
-        "getTeam": "8cbc8ad50408d20f",
-        "listEvents": "deb180765c95aec7",
-        "listMatches": "17fc8b9151747434",
-        "getNewsArticle": "5bdad4f29f05ec3e",
-        "listForumThreads": "aec365350d471ec2",
-        "listComments": "f136686d08941892",
-        "listTransfers": "e60c01da21fbba0b",
-        "listNews": "1d4b557f02083a6b",
-        "listResults": "14cba6473d49c8af",
-        "listTop20Players": "6c5ed75574387cef",
-        "getMyProfile": "90afdb2f102b1f50",
-        "getUserProfile": "e591b917aa973fb3",
-        "listMvpAwards": "2f75600b0aefbc37",
-        "getValveRanking": "676c9dbe9f5f8131",
-        "getTeamRanking": "7d3686127ecd5448",
-        "search": "4e952c4a9603e7c8",
-        "signup": "97862fbaf330be34",
-        "confirmSignup": "a909a1891bce504c"
+        "listTopPlayerStats": "209c5df3e1f2d32b",
+        "listTopTeamStats": "703c82d33e6d568b",
+        "getPlayerStats": "0fff0957bc4a143b",
+        "getMapStats": "7f7900d2ae35f1fb",
+        "getMapPoolStats": "2ea04e3ca707547d",
+        "getMatch": "e109f51c1ed5ce82",
+        "getEvent": "b311c368f4775462",
+        "getPlayer": "6b266a701c608789",
+        "getTeam": "210507e8e1575d5e",
+        "listEvents": "da4a1b9b14ec4b5b",
+        "listMatches": "f93ff2b58bf7fe44",
+        "getNewsArticle": "ffaccc4800f59007",
+        "listForumThreads": "926cdd60ce39d3fa",
+        "listComments": "db089a2eadddafe7",
+        "listTransfers": "5ec1fe4ad5c64bb6",
+        "listNews": "fee206aea71de803",
+        "listResults": "2001d30ccca377ee",
+        "listTop20Players": "0ee0ace8dc0e8097",
+        "postComment": "07c9158f95a09e44",
+        "replyToComment": "ac6674ce08eefa41",
+        "upvoteComment": "3cfce637f2dfc2cc",
+        "updateProfileSettings": "51065c47951e724b",
+        "getMyProfile": "99c0c9ee9a65b3aa",
+        "getUserProfile": "0fc0ecbd98f4a6c6",
+        "listMvpAwards": "4b841822e8c212bd",
+        "getValveRanking": "97aa8be12157fc68",
+        "getTeamRanking": "c4e65314ffbf4680",
+        "search": "7cc28dc26f578bbb",
+        "signup": "ba78a1bde7bf46b0",
+        "confirmSignup": "49371fa36bf52757"
       }
     },
     "providers.hobbylobby": {
@@ -121495,6 +122663,53 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             }
           ]
+        },
+        "HyattSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "checkIn",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "checkOut",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "adults",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "kids",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "rooms",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -121514,6 +122729,16 @@ export const VALIDATORS: ValidatorTable = {
             "schema": {
               "k": "ref",
               "name": "HyattGetHotelDetailsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HyattSearchArgs"
             },
             "optional": false
           }
@@ -121560,12 +122785,13 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findHotels": "e6bd544245cf6af6",
-        "getHotelDetails": "e4ebd410e9bd3cb5",
-        "getAwardChart": "cacf0d3b9b3a46bd",
-        "getLoyaltyAccount": "6df4ad89b8942e3b",
-        "signup": "281eafa8b9df73c6",
-        "confirmSignup": "2948214acc516f9c"
+        "findHotels": "d780bba65e5e8317",
+        "getHotelDetails": "cc5c4f3b5e344a95",
+        "search": "9facfcdf919abf54",
+        "getAwardChart": "afc5a6a8882f91d8",
+        "getLoyaltyAccount": "2d477576cc5b5807",
+        "signup": "299d644d1fec1713",
+        "confirmSignup": "8b073abf38b066c0"
       }
     },
     "providers.iberia": {
@@ -129872,34 +131098,34 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getProfile": "0796adb7af1ce7e3",
-        "getPosts": "efc17a9977f9c1cb",
-        "commentsPage": "74a795ec9e8d685d",
-        "getPlayback": "9a9b4511497df6b6",
-        "getPost": "3bb48e1c4063799d",
-        "getFeed": "938627ff1736c952",
-        "searchAccounts": "edca22d534d6a1ba",
-        "getHomeFeed": "d9870c32d3d28a4c",
-        "homeFeedPage": "b50471ac17939b5f",
-        "getSavedPosts": "368c7958d5e6c6ba",
-        "getDirectMessages": "26a88c52b31bf8a3",
-        "getThreadMessages": "ef74c03951f8b153",
-        "getStories": "93c023eee13f0fdf",
-        "getNotifications": "b606a0b99f129865",
-        "sendDirectMessage": "230e46099094078f",
-        "followUser": "d6bb92e9bad316fe",
-        "unfollowUser": "7008096437f20fda",
-        "likePost": "bca3ffb549737653",
-        "markSeen": "e702c76d3ffcb489",
-        "unlikePost": "86d06f9171f6b6c8",
-        "commentOnPost": "090cb26f97399473",
-        "savePost": "757276b368d5d7d4",
-        "unsavePost": "afe0689af3e1f78d",
-        "blockUser": "2ba7ce68e51375fa",
-        "unblockUser": "a15e3677907db36e",
-        "muteUser": "7e2e67816f8435a7",
-        "unmuteUser": "95dc9ba627c71a0f",
-        "updateProfile": "f105f0c25548b3a4"
+        "getProfile": "90d4e7b4abde2d1f",
+        "getPosts": "134ef7b2dd2fd8e0",
+        "commentsPage": "3dde624c9f14f48c",
+        "getPlayback": "16c2a14e447f9ba5",
+        "getPost": "20fc824338565c75",
+        "getFeed": "2338e7ea62b2c33a",
+        "searchAccounts": "aae6a7bd5abfdb24",
+        "getHomeFeed": "03a2614c19d39a45",
+        "homeFeedPage": "e09c5e45c5e9b007",
+        "getSavedPosts": "0e9c3cf426573734",
+        "getDirectMessages": "43d441c55baee680",
+        "getThreadMessages": "7e0dd81420ba1fb2",
+        "getStories": "c15f0bed489c4336",
+        "getNotifications": "1d73dfe0d7064b3a",
+        "sendDirectMessage": "9f01467999c0ef3d",
+        "followUser": "306697c05ada651e",
+        "unfollowUser": "12a011c232a37427",
+        "likePost": "a1e845589c1bcd40",
+        "markSeen": "6b0cf16578e4ca6c",
+        "unlikePost": "69492de2e23a3e72",
+        "commentOnPost": "e42e376c4c0d963e",
+        "savePost": "a3e8bbdc44d8cda2",
+        "unsavePost": "dc7141990e53271e",
+        "blockUser": "6713692bbab7e086",
+        "unblockUser": "ab11071a39c791d5",
+        "muteUser": "41eb838eb9c78a5c",
+        "unmuteUser": "b2cfd0702a4244ce",
+        "updateProfile": "394da3b79a304416"
       }
     },
     "providers.insurify": {
@@ -134390,8 +135616,55 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "providers.justinwine": {
-      "defs": {},
+      "defs": {
+        "JustinwineTastingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "partySize",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "room",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "estate"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "downtown"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
+        "checkTastingAvailability": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JustinwineTastingArgs"
+            },
+            "optional": false
+          }
+        ],
         "listClubTiers": [
           {
             "name": "category",
@@ -134403,7 +135676,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listClubTiers": "30d328eafcf71732"
+        "checkTastingAvailability": "a515a909a70d4901",
+        "listClubTiers": "46a54f4e24891ef9"
       }
     },
     "providers.jw_org": {
@@ -141915,6 +143189,105 @@ export const VALIDATORS: ValidatorTable = {
         "searchProjects": "f43a54d81c067076"
       }
     },
+    "providers.lazada": {
+      "defs": {},
+      "functions": {
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "timeoutMs",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "country",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "SG"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "MY"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "PH"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "TH"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ID"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "VN"
+                      }
+                    ]
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "timeoutMs",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getProduct": "8f7a94d6e40569e3",
+        "search": "e13cbfb547cc82ee"
+      }
+    },
     "providers.lcsc": {
       "defs": {
         "LcscProductArgs": {
@@ -142123,9 +143496,73 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "SearchBillsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "keyword",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "author",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "session",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "house",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "Both"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Assembly"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Senate"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "searchBills": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchBillsArgs"
+            },
+            "optional": false
+          }
+        ],
         "getBill": [
           {
             "name": "args",
@@ -142138,7 +143575,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getBill": "8bd86c34b95b7d5b"
+        "searchBills": "eccdf3e3a1784886",
+        "getBill": "07de7004200e972c"
       }
     },
     "providers.lego": {
@@ -148653,73 +150091,73 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchJobs": "94f161fae1396987",
-        "listCompanyJobs": "392ae6946b768910",
-        "getCompany": "5581ca76937d313b",
-        "listCompanyPosts": "f85018828e47048d",
-        "listMemberPosts": "30c99a1f17eb6f27",
-        "getJob": "35327983e6321969",
-        "getProfile": "44f7bbdaec77f535",
-        "searchPeople": "184c1cba7119905e",
-        "getPost": "dd1c632f48f659a2",
-        "listPostComments": "d3365726f6e1089b",
-        "getArticle": "20b2bf9af18463f1",
-        "getSchool": "57a282a6718dc8f5",
-        "searchServiceProviders": "303a0cbc2d6e37c0",
-        "searchLearningCourses": "606e534ecbc6514a",
-        "getLearningCourse": "d0ecf4ad4512830f",
-        "getMyProfile": "0fdda0d4adec1ae9",
-        "listConnections": "b1fa51eb40013ace",
-        "getProfileDetails": "3f19d73ae98a4f15",
-        "searchMembers": "7078e75a013f9a9f",
-        "searchCompanies": "c34415e06cdfcce9",
-        "listCompanyEmployees": "850425e063309a01",
-        "searchPosts": "1483dd651cec6052",
-        "getHomeFeed": "4c3ed15faaefd346",
-        "listConversations": "e1abc63f95f3dbee",
-        "getConversation": "76091519ac0ea1d5",
-        "listInvitations": "b977a866eb82179d",
-        "listSentInvitations": "b977a866eb82179d",
-        "getProfileViews": "e0a74d4521c301ae",
-        "listNotifications": "aa2789d81c7e1223",
-        "listSuggestedConnections": "62def531b18d3aea",
-        "listFollowing": "7d1b5db807fb3beb",
-        "listSavedJobs": "c715b2f5314c3bb6",
-        "listAppliedJobs": "c715b2f5314c3bb6",
-        "listSavedPosts": "ef5e78552087e682",
-        "searchGroups": "9dd44fd38a6d7763",
-        "getGroup": "79019dc2fac194c4",
-        "listMyGroups": "2ca0301a0a33a1c0",
-        "searchSchools": "0777c2a9c6ecb66b",
-        "searchEvents": "a97ceae54ffa555b",
-        "getEvent": "d566495431fb4500",
-        "createPost": "260b2f225069fc5b",
-        "deletePost": "67025c22a96b45f5",
-        "commentOnPost": "d60e3a023906fb90",
-        "deleteComment": "5691d0ea115ec63e",
-        "reactToPost": "19a360ca96e671d3",
-        "repostPost": "0003554dbc4a20a3",
-        "savePost": "4a17f59a765394cf",
-        "saveJob": "2938feb1f6b9ffa5",
-        "followCompany": "10b3a8b4563c6ac9",
-        "followMember": "10a23f22b9e8e09c",
-        "sendConnectionRequest": "ba572a141e2a4878",
-        "withdrawInvitation": "71c6a800a2aee789",
-        "acceptInvitation": "9291cd2b17aa736a",
-        "ignoreInvitation": "0a1e7ef2196ce556",
-        "removeConnection": "7b6aaf3653c13efc",
-        "sendMessage": "fb0f9cef2a3e3391",
-        "joinGroup": "f05415bfbc3b3464",
-        "leaveGroup": "31d37c55482f167b",
-        "updateProfile": "7b0b1515f65d4227",
-        "setProfilePhoto": "38b2642cdab7414a",
-        "applyToJob": "be08cf4b8c2b03d4",
-        "attendEvent": "de62b2763158858a",
-        "createGroupPost": "31dcaac609810799",
-        "subscribeToNewsletter": "c2f04f74f267093c",
-        "addProfileSkill": "c37036b5203d1a3f",
-        "replyToComment": "67f7fba73b8f9fdd",
-        "login": "52d034ddf2cfa3dd"
+        "searchJobs": "c3a4ba61f22553b5",
+        "listCompanyJobs": "05e91f0cb5cb9eea",
+        "getCompany": "9348a152990f9cc6",
+        "listCompanyPosts": "5ebe65212e62d0e9",
+        "listMemberPosts": "d3e6c3f105ca89bd",
+        "getJob": "77902e6584d9df01",
+        "getProfile": "191ca1a7031dc249",
+        "searchPeople": "82db478adf7d1ce3",
+        "getPost": "2c2d347242565ace",
+        "listPostComments": "10f7f4afb6b01d83",
+        "getArticle": "669e3b0a717cb883",
+        "getSchool": "ae41425df9fe3414",
+        "searchServiceProviders": "a028683d5e806f34",
+        "searchLearningCourses": "4ad85b72e2871ee3",
+        "getLearningCourse": "2bdd35a22c655154",
+        "getMyProfile": "4dd8a761947852ae",
+        "listConnections": "71f5e8cbdb1ed061",
+        "getProfileDetails": "fc8cd653cdc2e075",
+        "searchMembers": "ccf4660f1073ce42",
+        "searchCompanies": "36231af99736266e",
+        "listCompanyEmployees": "411b543c06cd9cdd",
+        "searchPosts": "9e6b9beed57fe922",
+        "getHomeFeed": "80774858368c7fb9",
+        "listConversations": "072b4e9618ceb95e",
+        "getConversation": "460a053eb493baee",
+        "listInvitations": "4c926ed17283e160",
+        "listSentInvitations": "4c926ed17283e160",
+        "getProfileViews": "95c98d2973f4d7aa",
+        "listNotifications": "97ecd91c8ab9530f",
+        "listSuggestedConnections": "25fe468d44a45c05",
+        "listFollowing": "d283dbd2610a8f97",
+        "listSavedJobs": "1585cbdad2d913c4",
+        "listAppliedJobs": "1585cbdad2d913c4",
+        "listSavedPosts": "4bd48ec097e2fca2",
+        "searchGroups": "bf1a4036275d11ab",
+        "getGroup": "e81bd3e87259ed59",
+        "listMyGroups": "53fcb3b969eb0ab7",
+        "searchSchools": "45c7ac03d9bae357",
+        "searchEvents": "d5c81beadc88e715",
+        "getEvent": "3b7f7f6a6d92c2c0",
+        "createPost": "348237f23ca3b78c",
+        "deletePost": "51907b77a88479ce",
+        "commentOnPost": "42b7068f7059598e",
+        "deleteComment": "4cdc8bad226122e3",
+        "reactToPost": "8d8aa7fea9b24475",
+        "repostPost": "f5657b594d751d3d",
+        "savePost": "6956d2399eb5568b",
+        "saveJob": "6a87300dedd09c86",
+        "followCompany": "3664789703c88a86",
+        "followMember": "37c6c468fcf807ec",
+        "sendConnectionRequest": "64eb344ea55cdee6",
+        "withdrawInvitation": "05b9ce157077735a",
+        "acceptInvitation": "3be090dfbe3d0656",
+        "ignoreInvitation": "cb2f7e76b6cf0d48",
+        "removeConnection": "0308385377834f7a",
+        "sendMessage": "f20bcb7ac7d91f15",
+        "joinGroup": "0a728176660a1d52",
+        "leaveGroup": "818800f4299351c1",
+        "updateProfile": "3025b2307bf74cf7",
+        "setProfilePhoto": "c93ea622e080ebe8",
+        "applyToJob": "4a55d229fe9783e1",
+        "attendEvent": "7f20949970be1238",
+        "createGroupPost": "4e1c5a7350622341",
+        "subscribeToNewsletter": "c4a4f159c51cf526",
+        "addProfileSkill": "d913b6f6edc7a600",
+        "replyToComment": "2a075214eed09ae2",
+        "login": "2458b7ae8c9b8213"
       }
     },
     "providers.liquiddeath": {
@@ -152812,6 +154250,219 @@ export const VALIDATORS: ValidatorTable = {
         "searchMaps": "e59cbe88dde01c9d"
       }
     },
+    "providers.mapquest": {
+      "defs": {
+        "MapquestDirectionsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "origin",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "object",
+                    "props": [
+                      {
+                        "name": "latitude",
+                        "schema": {
+                          "k": "number"
+                        },
+                        "optional": false
+                      },
+                      {
+                        "name": "longitude",
+                        "schema": {
+                          "k": "number"
+                        },
+                        "optional": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "destination",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "object",
+                    "props": [
+                      {
+                        "name": "latitude",
+                        "schema": {
+                          "k": "number"
+                        },
+                        "optional": false
+                      },
+                      {
+                        "name": "longitude",
+                        "schema": {
+                          "k": "number"
+                        },
+                        "optional": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "waypoints",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "union",
+                  "of": [
+                    {
+                      "k": "string"
+                    },
+                    {
+                      "k": "object",
+                      "props": [
+                        {
+                          "name": "latitude",
+                          "schema": {
+                            "k": "number"
+                          },
+                          "optional": false
+                        },
+                        {
+                          "name": "longitude",
+                          "schema": {
+                            "k": "number"
+                          },
+                          "optional": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "mode",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "car"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "truck"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "walk"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "bicycle"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "transit"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "avoid",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "union",
+                  "of": [
+                    {
+                      "k": "literal",
+                      "v": "tunnel"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "bridge"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "ferry"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "unpaved"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "highway"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "toll_road"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "seasonal_closure"
+                    }
+                  ]
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "unit",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "mi"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "km"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "alternatives",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getDirections": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MapquestDirectionsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getDirections": "b0309a40bd12e7b5"
+      }
+    },
     "providers.marianatek": {
       "defs": {
         "marianatekBookAppointmentArgs": {
@@ -155313,8 +156964,91 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "providers.marriott": {
-      "defs": {},
+      "defs": {
+        "MarriottSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "destination",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "checkIn",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "checkOut",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "rooms",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "guests",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
+        "getHotelDetails": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MarriottSearchArgs"
+            },
+            "optional": false
+          }
+        ],
         "findHotels": [
           {
             "name": "args",
@@ -155381,10 +157115,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findHotels": "ad228d58caa9082a",
-        "getLoyaltyAccount": "6584d52bed87fd26",
-        "signup": "244907b6459b53e6",
-        "confirmSignup": "a3987e9bee5be96e"
+        "getHotelDetails": "b1220351dac68a16",
+        "search": "2758a453bfc6fc26",
+        "findHotels": "bdd782d190ee99c2",
+        "getLoyaltyAccount": "6f53ae92853cc223",
+        "signup": "f330703848ce2da1",
+        "confirmSignup": "b4d380992fe94ac7"
       }
     },
     "providers.marshalls": {
@@ -157241,6 +158977,40 @@ export const VALIDATORS: ValidatorTable = {
         "publicationPosts": "45b7db22f3e08329"
       }
     },
+    "providers.meetings_hubspot_com": {
+      "defs": {},
+      "functions": {
+        "getBookingForm": [
+          {
+            "name": "link",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "findProfiles": [
+          {
+            "name": "name",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "getBookingForm": "c736c5e53f2d96ae",
+        "findProfiles": "ade6a7f566b515ef"
+      }
+    },
     "providers.meetup": {
       "defs": {
         "GetGroupArgs": {
@@ -157419,6 +159189,138 @@ export const VALIDATORS: ValidatorTable = {
         "listGames": "b9a6fbe7f7670a80",
         "listGamePages": "615b2c150ea93090",
         "getPage": "a2921ac311220683"
+      }
+    },
+    "providers.mercadolibre": {
+      "defs": {
+        "GetProductArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "market",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "market",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_asc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_desc"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "GetProductArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "fa961fade0858ba2",
+        "getProduct": "8200ede11f70beaf"
       }
     },
     "providers.mercari": {
@@ -178751,6 +180653,572 @@ export const VALIDATORS: ValidatorTable = {
         "getOrderStatus": "593bab94ed81fba8"
       }
     },
+    "providers.on3": {
+      "defs": {
+        "On3CommitsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "team",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "sport",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "football"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "basketball"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "womens basketball"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "softball"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "On3FindTeamsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "On3GameArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "game",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": false
+            }
+          ]
+        },
+        "On3GetPlayerArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "player",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "sport",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "On3NewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "team",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "On3PlayerRankingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "sport",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "football"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "basketball"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "womens basketball"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "softball"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "position",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "On3PollArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "sport",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "football"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "basketball"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "week",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "On3RankingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "sport",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "football"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "basketball"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "womens basketball"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "softball"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "On3RosterArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "team",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "sport",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "football"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "basketball"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "On3ScoreboardArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "sport",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "football"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "basketball"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "week",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "conference",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "On3SearchPlayersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "sport",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "On3TeamArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "team",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "sport",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "football"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "basketball"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "womens basketball"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "softball"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "findTeams": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "On3FindTeamsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchPlayers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "On3SearchPlayersArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPlayer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "On3GetPlayerArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTeamSchedule": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "On3TeamArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getScoreboard": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "On3ScoreboardArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getGame": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "On3GameArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTeamRoster": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "On3RosterArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPollRankings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "On3PollArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listTeamCommits": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "On3CommitsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listTeamRecruitingRankings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "On3RankingArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listPlayerRankings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "On3PlayerRankingArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listTransferPortal": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "On3RankingArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "On3NewsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findTeams": "bf5a01f149cff98c",
+        "searchPlayers": "e6ac0856a31d0ae6",
+        "getPlayer": "492e3d3ae0e63bcd",
+        "getTeamSchedule": "ba2018c45f2fead3",
+        "getScoreboard": "0684dbcc11d40699",
+        "getGame": "0c92ff55eccdda3e",
+        "getTeamRoster": "a687cb5410c4fe9b",
+        "getPollRankings": "2cddb18718243cb1",
+        "listTeamCommits": "7a58ba5f94313411",
+        "listTeamRecruitingRankings": "157b0641cbe19367",
+        "listPlayerRankings": "3e77448bd2f630a9",
+        "listTransferPortal": "2f5a7ead2f001f71",
+        "getNews": "ce68c8a659c43a05"
+      }
+    },
     "providers.onlyfans": {
       "defs": {
         "GetProfileArgs": {
@@ -184277,6 +186745,396 @@ export const VALIDATORS: ValidatorTable = {
         "confirmSignup": "56a108f26b405f35"
       }
     },
+    "providers.peopleperhour": {
+      "defs": {
+        "PphFreelancerSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "artificial-intelligence"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "business"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "design"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "digital-marketing"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "marketing-branding-sales"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "music-audio"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "social-media"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "technology-programming"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "video-photography"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "writing-translation"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "PphOfferSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "artificial-intelligence"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "business"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "design"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "digital-marketing"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "marketing-branding-sales"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "music-audio"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "social-media"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "technology-programming"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "video-photography"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "writing-translation"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "featured"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "trending"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "most-sales"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "hourlie-rating"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price-desc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price-asc"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "priceRange",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "0-19"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "20-50"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "50-100"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "100-*"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "PphProjectSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "artificial-intelligence"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "business"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "design"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "digital-marketing"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "marketing-branding-sales"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "music-audio"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "social-media"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "technology-programming"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "video-photography"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "writing-translation"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "popularity"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "latest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "ending"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "budget"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "priceType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "fixed_price"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "hourly"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "experience",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "entry"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "intermediate"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "expert"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProjects": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PphProjectSearch"
+            },
+            "optional": true
+          }
+        ],
+        "searchOffers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PphOfferSearch"
+            },
+            "optional": true
+          }
+        ],
+        "searchFreelancers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PphFreelancerSearch"
+            },
+            "optional": true
+          }
+        ],
+        "getProject": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getOffer": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProjects": "ebfaffa89098b323",
+        "searchOffers": "d6f18659aba8dc39",
+        "searchFreelancers": "c51aa02f6e8d59f7",
+        "getProject": "3a95b1c1fda36e31",
+        "getOffer": "9eed1fe5403e7efd"
+      }
+    },
     "providers.perennialsandsutherland": {
       "defs": {},
       "functions": {
@@ -184474,7 +187332,20 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "providers.pexels": {
-      "defs": {},
+      "defs": {
+        "PexelsSearchOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
         "search": [
           {
@@ -184483,11 +187354,19 @@ export const VALIDATORS: ValidatorTable = {
               "k": "string"
             },
             "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "PexelsSearchOptions"
+            },
+            "optional": true
           }
         ]
       },
       "digests": {
-        "search": "c45cc8ab9e9d1e73"
+        "search": "32dec8067970c2c9"
       }
     },
     "providers.pgatour": {
@@ -198014,6 +200893,10 @@ export const VALIDATORS: ValidatorTable = {
                           {
                             "k": "literal",
                             "v": "controversial"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "best"
                           }
                         ]
                       },
@@ -200123,50 +203006,50 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "6cb52f952c64445c",
-        "getPost": "2a28c827582df5cc",
-        "getSubredditPosts": "995f03fa676fc1a0",
-        "getSubreddit": "38ea886e9db849a8",
-        "searchSubreddits": "27f3baaa99b8992b",
-        "getUser": "65eeaafbbcab0b4a",
-        "searchUsers": "5f813273f98f60ab",
-        "getUserPosts": "6c7fd8c15762b959",
-        "getUserComments": "23ae135713f8df12",
-        "findPostsByUrl": "811921e753474802",
-        "listWikiPages": "d7a6debd39cce5d5",
-        "getWikiPage": "d0f913a09359ae22",
-        "getSubredditRules": "3eb1c82402026ac0",
-        "browseSubreddits": "75cb22bf717471b1",
-        "getCommentReplies": "cb5d6626fcfbde69",
-        "searchComments": "20edd0ccf5f883e0",
-        "getMyAccount": "1ddb60455deff221",
-        "getHomeFeed": "ac1cd45c1d12ea1a",
-        "listMySubscriptions": "bc4597d788dd2e32",
-        "listSaved": "4279e29c02c37a9f",
-        "listInbox": "23cdc6800e78b531",
-        "listPostFlairs": "cad34679164575de",
-        "joinSubreddit": "28044aa6f91870c8",
-        "leaveSubreddit": "28044aa6f91870c8",
-        "savePostOrComment": "82d71798565324d3",
-        "unsavePostOrComment": "82d71798565324d3",
-        "hidePost": "53a5427508b4744a",
-        "vote": "a6fa571413bda759",
-        "followUser": "852495729aaa86c5",
-        "blockUser": "c7f32033529f8848",
-        "createSubreddit": "00e748a232f807dc",
-        "submitPost": "d2ec2b57a54e370e",
-        "postComment": "4557723eeb1dceb3",
-        "replyToComment": "547ffbce43750f6b",
-        "editPostOrComment": "851c73b75947989f",
-        "deletePostOrComment": "2597013fa2858160",
-        "reportPostOrComment": "b4df6b3e12a11217",
-        "sendDirectMessage": "52a7c3360c5ce1ef",
-        "updateProfile": "110816804ea9b36a",
-        "setProfilePicture": "6f7187a5c7922ecc",
-        "getPlayback": "3194d63c1ca6695d",
-        "login": "f6f66a58abccbf4a",
-        "signup": "537567468103ff23",
-        "confirmSignup": "0d76c0365ddc1b66"
+        "search": "dd3b3d021d9ece27",
+        "getPost": "0693cc55602006b4",
+        "getSubredditPosts": "7d2cd2a4f2ab7a83",
+        "getSubreddit": "127db298d1292150",
+        "searchSubreddits": "c9d7071e9bdecb32",
+        "getUser": "ac41f0cf6acf6d23",
+        "searchUsers": "8cf11c70e633ca03",
+        "getUserPosts": "c445780886531654",
+        "getUserComments": "7b52eed7a07df418",
+        "findPostsByUrl": "b4e5afa38b275ba4",
+        "listWikiPages": "98bfc6a8fcd77d9f",
+        "getWikiPage": "83c2bcc89bc367f7",
+        "getSubredditRules": "04aa4873c1cf859a",
+        "browseSubreddits": "49da76cc853c55e5",
+        "getCommentReplies": "30ea5ecb45228ba2",
+        "searchComments": "0a251c37bb8b032e",
+        "getMyAccount": "9bdc3aabe6ad3130",
+        "getHomeFeed": "d52d9ca3a54bd365",
+        "listMySubscriptions": "ffabbddf8dc9f7ca",
+        "listSaved": "fa92e69b809b6ce7",
+        "listInbox": "5b0c5a51958d451f",
+        "listPostFlairs": "1926d61d491c107d",
+        "joinSubreddit": "bc0fdf576c7a3f6d",
+        "leaveSubreddit": "bc0fdf576c7a3f6d",
+        "savePostOrComment": "d8cd972ed9336daa",
+        "unsavePostOrComment": "d8cd972ed9336daa",
+        "hidePost": "49eec4fd8569811f",
+        "vote": "b95ae97825ea7e27",
+        "followUser": "ef7cd1b7a8d8bcfe",
+        "blockUser": "81722cdb534f852c",
+        "createSubreddit": "19c0b6f103ccc90e",
+        "submitPost": "291ef6d1d96d00e1",
+        "postComment": "36f68e483816ebd5",
+        "replyToComment": "989087b06bc94e82",
+        "editPostOrComment": "18ee3f7ae2cbcc13",
+        "deletePostOrComment": "c285a17f230e4ae2",
+        "reportPostOrComment": "a5b79491f2bc6af0",
+        "sendDirectMessage": "f3f7a2758da510ed",
+        "updateProfile": "6f1743b91b9e91b9",
+        "setProfilePicture": "4e5cfa6dcc1c141e",
+        "getPlayback": "0c5409fe6509bd94",
+        "login": "3331188d4fb7f1f6",
+        "signup": "bae413b8291fc7cb",
+        "confirmSignup": "1aec48ec24e2d697"
       }
     },
     "providers.redfin": {
@@ -206788,7 +209671,6 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
-        "editorPicks": [],
         "liveStreams": [],
         "getChannel": [
           {
@@ -206832,7 +209714,6 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "search": "42173ee5c6df3273",
         "channelVideos": "eaa475d08998d606",
-        "editorPicks": "7e9a0d04cb61d59a",
         "liveStreams": "7e9a0d04cb61d59a",
         "getChannel": "714728f089885227",
         "video": "6e9440146dc3367e",
@@ -233123,6 +236004,80 @@ export const VALIDATORS: ValidatorTable = {
     "providers.texas_gov": {
       "defs": {},
       "functions": {
+        "getService": [
+          {
+            "name": "urlOrSlug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listAgencies": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "categoryId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "perPage",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listAgencyCategories": [],
+        "listServices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "categoryId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "perPage",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listServiceCategories": [],
         "searchDirectory": [
           {
@@ -233200,9 +236155,13 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listServiceCategories": "e96f1644d8fcde40",
-        "searchDirectory": "a46116cc6922c2a4",
-        "searchSite": "ca9012960480e390"
+        "getService": "10ce25f85eecd4f0",
+        "listAgencies": "a0df2e1347a087bb",
+        "listAgencyCategories": "a640958a9b61716f",
+        "listServices": "e9a54a1f49ad3ef8",
+        "listServiceCategories": "a640958a9b61716f",
+        "searchDirectory": "3a17bff72ee22307",
+        "searchSite": "20978caa9342369e"
       }
     },
     "providers.texas_lottery": {
@@ -237070,17 +240029,17 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getStateRates": "783ea2338f63d64f",
-        "getStateRequirements": "1a7f7fc82d49cc34",
-        "getCityRates": "532c8e1162539a1e",
-        "getRatesByDriverProfile": "c43aa67b21c6629c",
-        "getVehicleRates": "b066ffa1a73b466a",
-        "getCarrierRates": "828271c0f81c5c8c",
-        "getRentersQuotes": "88ea1201be98f145",
-        "getAutoQuotes": "9cd1f4874c3e6729",
-        "listCarriers": "9aded2030bfea0c5",
-        "listVehicles": "813d4aa5962d30c2",
-        "getDiscounts": "99a5be77c18efe08"
+        "getStateRates": "d982eaee072dcd89",
+        "getStateRequirements": "3a21cd89d90d89f5",
+        "getCityRates": "852fb1d4d19e7660",
+        "getRatesByDriverProfile": "77d540467a62a549",
+        "getVehicleRates": "7da908e006b4ae2e",
+        "getCarrierRates": "af32520ad46b4f09",
+        "getRentersQuotes": "4983c19faa3a4570",
+        "getAutoQuotes": "3fee5521876fece2",
+        "listCarriers": "0543f3502b192832",
+        "listVehicles": "fca4124f55458ecb",
+        "getDiscounts": "4226dc0cdba5ad12"
       }
     },
     "providers.thibautdesign": {
@@ -242355,24 +245314,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "read": "7ebff17dc83c3561",
-        "getRestaurant": "559be1be5b7a4719",
-        "searchRestaurants": "92085d5fabed88d7",
-        "listCities": "4661a0aca82fc309",
-        "listCityRestaurants": "1f14150eed414c66",
-        "getOrderingOptions": "6e044fa2261a0104",
-        "getMenu": "262751a5d77d8d4e",
-        "getMenuItem": "0a12269372394f9b",
-        "searchMenu": "33e3f02a85e368e0",
-        "getPopularItems": "883dd08878de0314",
-        "getRestaurantLocations": "41a0b3fd2ccbf717",
-        "getLoyaltyProgram": "2d0e81bda07731a1",
-        "getReviews": "5aca541badab4fc2",
-        "getRestaurantOffers": "f4a4c2cd394bf770",
-        "checkDeliveryAddress": "31a0a2e1df34a9bb",
-        "getWaitlistEstimate": "6ba6788af9a1ae04",
-        "getReservationAvailability": "cc8cd5f086913c73",
-        "searchReservations": "a233db845502e3bb"
+        "read": "06275cdc14eaa49c",
+        "getRestaurant": "a682671e400c53fe",
+        "searchRestaurants": "02340ca666a52092",
+        "listCities": "634146a0221c30a5",
+        "listCityRestaurants": "b651beb7ef85cd8d",
+        "getOrderingOptions": "1cbc9d753260d6b0",
+        "getMenu": "9a0934bace94be71",
+        "getMenuItem": "15932669f44d4615",
+        "searchMenu": "2a7288139a1fab8c",
+        "getPopularItems": "63d2a65eafe51d42",
+        "getRestaurantLocations": "2d18c32a3526c296",
+        "getLoyaltyProgram": "3a5fd257d69b9b11",
+        "getReviews": "baa3c89e78cb91b0",
+        "getRestaurantOffers": "f78a81bc62c51f61",
+        "checkDeliveryAddress": "507a0c5a2eb5f0b3",
+        "getWaitlistEstimate": "56d4e1f728b2926a",
+        "getReservationAvailability": "a119adfcb47b989d",
+        "searchReservations": "17977a51887bd3a7"
       }
     },
     "providers.tock": {
@@ -242425,7 +245384,15 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "experienceSlugOrId",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                }
+              ]
             },
             "optional": false
           }
@@ -242441,7 +245408,15 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "experienceId",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                }
+              ]
             },
             "optional": false
           },
@@ -242464,7 +245439,15 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "experienceId",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                }
+              ]
             },
             "optional": false
           },
@@ -242556,10 +245539,10 @@ export const VALIDATORS: ValidatorTable = {
         "findBusiness": "bd58519d352d2326",
         "getBusiness": "60e017a1c36d3e50",
         "listExperiences": "6b38d6008742a9b5",
-        "getExperience": "ff297c8e5bbdb48c",
-        "getAvailableDates": "7cb618af2f2572b4",
-        "getAvailableTimes": "721b88b4d33743ba",
-        "searchVenueTimes": "a612182f47f11bb7",
+        "getExperience": "e5b8a1db29901fcd",
+        "getAvailableDates": "7c9c444b938f189c",
+        "getAvailableTimes": "a44bfdbe28b0be43",
+        "searchVenueTimes": "ec4231deb6b5dd21",
         "searchEvents": "03fba2b75852404c",
         "getAccolades": "2e1a01c298c2630d",
         "getBusinessFaqs": "db135899d0f614b3",
@@ -252345,7 +255328,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "caseStatus": "e64f8c0ec4f119b8"
+        "caseStatus": "bde672cc1227a2e3"
       }
     },
     "providers.usda_gov": {
@@ -252771,19 +255754,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findEddmRoutes": "83de9a038ab54949",
-        "findPostOffices": "272c41417387a9a4",
-        "findCitiesByZip": "9ab3fc6253ae2344",
-        "findZipsByCityState": "d101e79eef4fae27",
-        "lookupZipByAddress": "4cb0026dfec36dae",
-        "getPostOfficeDetails": "04cf8b39504fda0b",
-        "getRate": "cc40a64a4f4e2021",
-        "getInternationalRate": "e73f5945803355a8",
-        "getPriceList": "0f447e1764349a6d",
-        "getServiceAlerts": "6eeadf19c5386e37",
-        "searchFaq": "a464a1253339c9ab",
-        "listStoreProducts": "66771523f644f315",
-        "trackPackage": "d0d4fd6bc87aefb7"
+        "findEddmRoutes": "ea15a368b6faef40",
+        "findPostOffices": "2bd09baf62adcd06",
+        "findCitiesByZip": "8801dc6ecb45300d",
+        "findZipsByCityState": "435e24bff37b24d2",
+        "lookupZipByAddress": "abd5c3dbc3e8a8d3",
+        "getPostOfficeDetails": "d5423e231bfc3da1",
+        "getRate": "4afada3152516bbe",
+        "getInternationalRate": "d229689431e8732d",
+        "getPriceList": "33397f96a94ae62d",
+        "getServiceAlerts": "7f499a34c22739fd",
+        "searchFaq": "3689a296639050ec",
+        "listStoreProducts": "9529e539f97239e4",
+        "trackPackage": "4817b8f597240622"
       }
     },
     "providers.va_gov": {
@@ -259279,6 +262262,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getCompany": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getJob": [
           {
             "name": "args",
@@ -259301,6 +262302,7 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "searchJobs": "dc5ecf59e711d78b",
         "searchCompanies": "d982ec0ec6150522",
+        "getCompany": "daacc22796dfe885",
         "getJob": "876757e61fe4ff02"
       }
     },
@@ -276854,24 +279856,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSavedHomes": "65f1beb91fe6e504",
-        "getAccount": "65f1beb91fe6e504",
-        "listSavedSearches": "65f1beb91fe6e504",
-        "listConversations": "65f1beb91fe6e504",
-        "searchLocations": "cad514a8a63e1a2d",
-        "searchHomes": "2b39e4f1e8b64450",
-        "getHome": "f549391d450ecfda",
-        "getZestimate": "52a24bcce75a6e7a",
-        "getMarketOverview": "3aac4dc418cb1b6f",
-        "searchAgents": "22bcb4e81c1fa867",
-        "getAgent": "99ba9bb38c582717",
-        "getBuilding": "fac5a19d0c30d209",
-        "getNewConstructionCommunity": "d2cf77887e68d50c",
-        "getMortgageRates": "b780905935154733",
-        "calculateMortgagePayment": "82e9dfcead3e1a93",
-        "calculateAffordability": "1bbca85e944d8136",
-        "signup": "4dff5df92ffd1089",
-        "confirmSignup": "f3078c88d167790d"
+        "listSavedHomes": "f5710930ea7f901c",
+        "getAccount": "f5710930ea7f901c",
+        "listSavedSearches": "f5710930ea7f901c",
+        "listConversations": "f5710930ea7f901c",
+        "searchLocations": "5357c1791b4efb06",
+        "searchHomes": "7f0fcd49850342cb",
+        "getHome": "7e39cad7b6a1445a",
+        "getZestimate": "78eb0c076b9c5121",
+        "getMarketOverview": "cb79039707ff6d61",
+        "searchAgents": "f4021250509113e6",
+        "getAgent": "d60ada488c271b5d",
+        "getBuilding": "f27c05dc05016791",
+        "getNewConstructionCommunity": "baee5b768a7525b1",
+        "getMortgageRates": "45f7e292dba273bb",
+        "calculateMortgagePayment": "0e1ef17af6852ac4",
+        "calculateAffordability": "3f0c3d9160516001",
+        "signup": "8254dcc212e1732b",
+        "confirmSignup": "8d4e0f8452e80f56"
       }
     },
     "providers.zoom": {
