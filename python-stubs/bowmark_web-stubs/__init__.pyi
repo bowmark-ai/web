@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 31b49e7e4002ac53169761755676ff8e938bea46ae425915a8f0f8d59eead5ed
+# Manifest version: c47dc5993073cc4e96da4f4907029f167598129d200d38d65c14ab2d4309dafd
 # 104 capabilities, 1271 providers, 7932 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -2957,7 +2957,7 @@ class Cap_products_ProductAvailability_Out(TypedDict):
     title: str | None
     price: Cap_products_ProductAvailability_Out_price_u0_Out | None
     availability: str | None
-    source: Literal["ld+json"] | Literal["microdata"] | Literal["vtex-catalog"] | Literal["shopify-product-js"] | Literal["none"] | Literal["provider"]
+    source: Literal["ld+json"] | Literal["microdata"] | Literal["vtex-catalog"] | Literal["shopify-page"] | Literal["shopify-product-js"] | Literal["none"] | Literal["provider"]
     error: str | None
     warnings: list[str]
 
@@ -46868,12 +46868,14 @@ class Prv_g2_listReviews_args_u0_In(TypedDict):
     slug: NotRequired[str]
     stars: NotRequired[float | Sequence[float]]
     limit: NotRequired[float]
+    newest: NotRequired[bool]
     after: NotRequired[str]
     timeoutMs: NotRequired[float]
 
 class Prv_g2_G2ReviewList_Out(TypedDict):
     product: Prv_g2_G2ReviewList_Out_product_Out
     reviews: list[Prv_g2_G2Review_Out]
+    newestProven: NotRequired[float]
     warnings: NotRequired[list[str]]
     coverage: NotRequired[Prv_g2_ListCoverage_Out]
 
@@ -127069,7 +127071,8 @@ class Cap_brand(Protocol):
     backdrops and icons, brand colors, font families, social profiles, industry,
     careers/privacy/terms/contact/blog/pricing links, language, stock ticker, headcount, and
     the address/phone/email its Organization record publishes. Takes a domain, a URL or a
-    work email. One request, no browser.
+    work email. One request for most homepages; one behind a bot wall is opened in a hosted
+    browser.
     """
 
     async def get(self, target: str | Cap_brand_get_target_u1_In | Cap_brand_get_target_u2_In | Cap_brand_get_target_u3_In, /) -> Cap_brand_BrandResult_Out:
@@ -127086,7 +127089,8 @@ class Cap_brand(Protocol):
         (careers, privacy, terms, contact, blog, pricing — the homepage's own anchors on the
         brand's domain, or an applicant-tracking host for careers) and `primaryLanguage` (ISO
         639-1 from `<html lang>`). Every key is always present; unknown is null or []. Throws a
-        clear error for a domain that does not answer or a homepage behind a bot wall.
+        clear error for a domain that does not answer or a homepage whose bot wall would not
+        clear.
         """
 
 class Cap_browser_agent(Protocol):
@@ -128640,27 +128644,28 @@ class Cap_products(Protocol):
         own product-detail function instead of reporting "no data". Any VTEX storefront
         (detected from its `vtex.render-server` generator tag) is also read through the store's
         own public catalog API, `source: "vtex-catalog"`. Any Shopify storefront whose page
-        carries no offer markup is read through the store's own `/products/<handle>.js` (every
-        variant's price and stock; the url's `?variant=` picks one), `source:
-        "shopify-product-js"`. Beyond those, any other page with no schema.org markup comes back
-        `ok: false`, `source: "none"`, with no price or stock. For such a page, read the page
-        itself with `bowmark.read.page(url, { format: "html" })` and take the price from its
-        `<script type="application/ld+json">` blocks. `source` says which one answered. For
-        olimpica.com (a VTEX store), `bowmark.providers.olimpica.search(query)` finds that
-        store's product urls (with price and stock) from a product name. Where a page lists
-        several sellers the price is the lowest, and `warnings` says so. `title` is the page's
-        own text, not a match against what you asked for: a copy listing can carry another
-        model's name and stock, so check that `title` names the product asked for before you
-        report its price or stock. Reports a failure or an unread page IN the result rather than
-        throwing. If the caller named only a STORE HOST (amazon.co.za, walmart.com) and no
-        product, do NOT run this and never guess a product url or ASIN: ask what they want to
-        find, then `bowmark.products.search({ query, site, market })` (market "co.za" for
-        amazon.co.za) and read a result's url from there. Only when the caller named NO store,
-        NO site and NO host at all (not even a bare domain like amazon.co.za), DO NOT ask them
-        for a url first — immediately `run` the worked example below, which is a real, live
-        product page, to demonstrate a genuine price+stock read, THEN ask which product url to
-        check next. Any named store or host, even with no product, is the ask-first case above:
-        never run the worked example or any url the caller did not give.
+        carries no offer markup is read from the product data Shopify writes into that page
+        (`source: "shopify-page"`) or the store's own `/products/<handle>.js` (`source:
+        "shopify-product-js"`); the url's `?variant=` picks a variant. Beyond those, any other
+        page with no schema.org markup comes back `ok: false`, `source: "none"`, with no price
+        or stock. For such a page, read the page itself with `bowmark.read.page(url, { format:
+        "html" })` and take the price from its `<script type="application/ld+json">` blocks.
+        `source` says which one answered. For olimpica.com (a VTEX store),
+        `bowmark.providers.olimpica.search(query)` finds that store's product urls (with price
+        and stock) from a product name. Where a page lists several sellers the price is the
+        lowest, and `warnings` says so. `title` is the page's own text, not a match against what
+        you asked for: a copy listing can carry another model's name and stock, so check that
+        `title` names the product asked for before you report its price or stock. Reports a
+        failure or an unread page IN the result rather than throwing. If the caller named only a
+        STORE HOST (amazon.co.za, walmart.com) and no product, do NOT run this and never guess a
+        product url or ASIN: ask what they want to find, then `bowmark.products.search({ query,
+        site, market })` (market "co.za" for amazon.co.za) and read a result's url from there.
+        Only when the caller named NO store, NO site and NO host at all (not even a bare domain
+        like amazon.co.za), DO NOT ask them for a url first — immediately `run` the worked
+        example below, which is a real, live product page, to demonstrate a genuine price+stock
+        read, THEN ask which product url to check next. Any named store or host, even with no
+        product, is the ask-first case above: never run the worked example or any url the caller
+        did not give.
         """
 
 class Cap_promocodes(Protocol):
@@ -147002,14 +147007,15 @@ class Prv_evreward(Protocol):
         """
 
 class Prv_evri(Protocol):
-    """Track an Evri (formerly Hermes UK) parcel by its tracking number, or a calling-card
-    number with the delivery postcode: current stage and the event history.
+    """Track an Evri (formerly Hermes UK) parcel by its 16-character tracking number: current
+    stage and the event history. A calling-card number also takes the delivery postcode.
     """
 
     async def trackParcel(self, trackingNumber: str, postcode: str, /) -> Prv_evri_EvriParcel_Out:
-        """Where an Evri parcel is, by its 16-character tracking number (or a calling-card number
-        plus the delivery postcode): current stage and the dated event history. found is false
-        when Evri has no record.
+        """Where an Evri parcel is, by its 16-character tracking number, which is all it needs:
+        current stage and the dated event history. found is false when Evri has no record. Only
+        a calling-card number (8 digits, or P and 7 digits) also takes the delivery postcode as
+        the second argument.
         """
 
 class Prv_executivehomecare(Protocol):
@@ -149924,28 +149930,34 @@ class Prv_g2(Protocol):
         """
 
     async def listReviews(self, args: Prv_g2_listReviews_args_u0_In | str, /) -> Prv_g2_G2ReviewList_Out:
-        """Every review of one G2 product that G2's own per-product review feeds reach, newest
-        first — browserless. G2's feed serves the newest 25 for a filter with no pages, so the
-        filters are the pages: a full feed is split by star bucket, then company size, then
-        reviewer role, then region, then the reviewers' own industries (plus a feed for every
-        other industry), and a feed still full after all of them is searched by common review
-        words (measured 2026-12-12: InfoTrack 111 of the 118 G2 shows, UpSlide 70, Cendyn CRM
-        2). One call reads feeds for ~22 s (or `timeoutMs` less 3 s) and returns
-        `coverage.nextCursor` when feeds are left; pass it back as `{ after }` (alone, or with
-        the same product) for the rest, which returns only reviews not returned before. A
-        `limit` cut also carries a cursor. Takes a G2 product URL (product page, reviews page or
-        a single review URL — `{ url }`) or `{ slug }`, an optional `stars` filter (whole stars
-        1-5, one number or an array; G2's own buckets, so 5 also returns 4.5-star reviews and 1
-        returns 0-1), an optional `limit` (1-500, default all), `after` (a
-        `coverage.nextCursor`) and `timeoutMs`. Returns `product` { slug, name, url } — the
-        CURRENT slug, so a renamed product comes back under its new one — and `reviews`, each
-        with id, url, title, rating (0-5, half stars), publishedAt (ISO), reviewer { name, role,
-        companySize, industry } ("Verified User" when anonymous), likes, dislikes,
-        problemsSolved, recommendations and every question/answer pair verbatim. `coverage` says
-        whether the walk is complete (`stopReason: "complete"`); `warnings` names a feed that
-        failed (the cursor reads it again) or one still full after every filter. Reviews are
-        deduped on `id` and sorted by publishedAt, newest first. No aggregate rating here — that
-        is `getProduct`.
+        """Every review of one G2 product that G2's own per-product review feeds reach, or with
+        `limit` its newest that many, newest first — browserless. G2's feed serves 25 reviews
+        for a filter, not in date order and with no pages, so the filters are the pages: a full
+        feed is split by star bucket, then the reviewers' industries, then company size, region
+        and role, and a feed still full after all of them is searched by common review words.
+        With a `limit` the read goes on until no unread feed can hold a newer review than the
+        last one it returns, so `limit: 5` is one request, 20 to 50 are 6 to 35 on a big product
+        (Notion, Slack), and a few hundred usually end before that: `newestProven` says how many
+        of `reviews`, from the first, are proven to be the newest, and a warning says why it is
+        not all of them. `newest: false` skips that proof: any recent `limit` reviews, after one
+        to a few requests. One call reads feeds for 22-40 s, fitted to what its run has left (or
+        for `timeoutMs` less 3 s) and returns `coverage.nextCursor` when feeds are left; pass it
+        back as `{ after }` (alone, or with the same product) for the rest, which returns only
+        reviews not returned before. A `limit` cut also carries a cursor. Takes a G2 product URL
+        (product page, reviews page or a single review URL — `{ url }`) or `{ slug }`, an
+        optional `stars` filter (whole stars 1-5, one number or an array; G2's own buckets, so 5
+        also returns 4.5-star reviews and 1 returns 0-1), an optional `limit` (1-500, default
+        all), `newest`, `after` (a `coverage.nextCursor`) and `timeoutMs` (this call's deadline,
+        4000 or more). Returns `product` { slug, name, url } — the CURRENT slug, so a renamed
+        product comes back under its new one — and `reviews`, each with id, url, title, rating
+        (0-5, half stars), publishedAt (ISO), reviewer { name, role, companySize, industry }
+        ("Verified User" when anonymous), likes, dislikes, problemsSolved, recommendations and
+        every question/answer pair verbatim. `coverage` says whether the walk is complete
+        (`stopReason: "complete"`); `warnings` names a feed that failed (the cursor reads it
+        again), one still full after every filter, or that a full feed was split by company
+        size, region or role, which can leave a few reviews out (`coverage.partial` is then
+        true). Reviews are deduped on `id` and sorted by publishedAt, newest first. No aggregate
+        rating here — that is `getProduct`.
         """
 
     async def getDiscussion(self, args: Prv_g2_getDiscussion_args_u0_In | str, /) -> Prv_g2_G2Discussion_Out:

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 31b49e7e4002ac53169761755676ff8e938bea46ae425915a8f0f8d59eead5ed
+// Manifest version: c47dc5993073cc4e96da4f4907029f167598129d200d38d65c14ab2d4309dafd
 // 7932 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "31b49e7e4002ac53169761755676ff8e938bea46ae425915a8f0f8d59eead5ed",
+  "version": "c47dc5993073cc4e96da4f4907029f167598129d200d38d65c14ab2d4309dafd",
   "units": {
     "address_validation": {
       "defs": {
@@ -6190,8 +6190,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "66ed7d730cd68f51",
-        "getAvailability": "0cd02bc926013b8e"
+        "search": "168120f2e132d607",
+        "getAvailability": "f51679d89386e736"
       }
     },
     "promocodes": {
@@ -98329,6 +98329,13 @@ export const VALIDATORS: ValidatorTable = {
                       "optional": true
                     },
                     {
+                      "name": "newest",
+                      "schema": {
+                        "k": "boolean"
+                      },
+                      "optional": true
+                    },
+                    {
                       "name": "after",
                       "schema": {
                         "k": "string"
@@ -98394,10 +98401,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "18e68a7c11432826",
-        "getProduct": "4e3863d160cc84ee",
-        "listReviews": "8356805eb18503b4",
-        "getDiscussion": "b680805d860d0ab0"
+        "search": "9aa9cdc525c6ed55",
+        "getProduct": "8252460ed0980547",
+        "listReviews": "a81e8a33ceca9b18",
+        "getDiscussion": "fac89e3fbb7bb98a"
       }
     },
     "providers.gallup": {
