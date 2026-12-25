@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: fa278f259ff364357384885eb63dd1af5d07dba198349fa7e77e86826b303dd1
-// 8196 checked, 20 unchecked.
+// Manifest version: dd8d9666703b2260fe532a683004b1d56a53a581ab258341617e126a51467eff
+// 8215 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "fa278f259ff364357384885eb63dd1af5d07dba198349fa7e77e86826b303dd1",
+  "version": "dd8d9666703b2260fe532a683004b1d56a53a581ab258341617e126a51467eff",
   "units": {
     "address_validation": {
       "defs": {
@@ -121505,6 +121505,698 @@ export const VALIDATORS: ValidatorTable = {
         "getProduct": "f4045cd5ad57ef19",
         "getStoreAvailability": "258070d404ab7dca",
         "searchProducts": "9cc9206a4a1c621f"
+      }
+    },
+    "providers.homele": {
+      "defs": {
+        "HomeleAgencyInput": {
+          "k": "object",
+          "props": [
+            {
+              "name": "agency",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": false
+            }
+          ]
+        },
+        "HomeleAgencyPropertiesInput": {
+          "k": "object",
+          "props": [
+            {
+              "name": "agency",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HomeleAgencySearchInput": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HomeleAgentInput": {
+          "k": "object",
+          "props": [
+            {
+              "name": "agent",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "agency",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HomeleAgentPropertiesInput": {
+          "k": "object",
+          "props": [
+            {
+              "name": "agent",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "agency",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HomeleAreasInput": {
+          "k": "object",
+          "props": [
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HomelePlotAreasInput": {
+          "k": "object",
+          "props": [
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HomeleProjectInput": {
+          "k": "object",
+          "props": [
+            {
+              "name": "project",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": false
+            }
+          ]
+        },
+        "HomeleProjectSearchInput": {
+          "k": "object",
+          "props": [
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "propertyType",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "minPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HomelePropertyInput": {
+          "k": "object",
+          "props": [
+            {
+              "name": "property",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": false
+            }
+          ]
+        },
+        "HomeleSearchInput": {
+          "k": "object",
+          "props": [
+            {
+              "name": "purpose",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "for-sale"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "for-rent"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "area",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "propertyType",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "bedrooms",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "bathrooms",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "minPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "currency",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "USD"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "IQD"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "minSizeSqm",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxSizeSqm",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "rentalFrequency",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "daily"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "weekly"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "monthly"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "yearly"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "furnishing",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "furnished"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "unfurnished"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "half_furnished"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "badge",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "popular"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "lowest_price"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "highest_price"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HomeleServiceProviderInput": {
+          "k": "object",
+          "props": [
+            {
+              "name": "provider",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "HomeleServiceProvidersInput": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProperties": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomeleSearchInput"
+            },
+            "optional": true
+          }
+        ],
+        "getProperty": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomelePropertyInput"
+            },
+            "optional": false
+          }
+        ],
+        "listSimilarProperties": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomelePropertyInput"
+            },
+            "optional": false
+          }
+        ],
+        "searchProjects": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomeleProjectSearchInput"
+            },
+            "optional": true
+          }
+        ],
+        "getProject": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomeleProjectInput"
+            },
+            "optional": false
+          }
+        ],
+        "listProjectProperties": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomeleProjectInput"
+            },
+            "optional": false
+          }
+        ],
+        "searchAgencies": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomeleAgencySearchInput"
+            },
+            "optional": true
+          }
+        ],
+        "listTopAgencies": [],
+        "getAgency": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomeleAgencyInput"
+            },
+            "optional": false
+          }
+        ],
+        "listAgencyProperties": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomeleAgencyPropertiesInput"
+            },
+            "optional": false
+          }
+        ],
+        "getAgent": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomeleAgentInput"
+            },
+            "optional": false
+          }
+        ],
+        "listAgentProperties": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomeleAgentPropertiesInput"
+            },
+            "optional": false
+          }
+        ],
+        "listLocations": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listSearchFilters": [],
+        "listAreas": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomeleAreasInput"
+            },
+            "optional": false
+          }
+        ],
+        "listPlotAreas": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomelePlotAreasInput"
+            },
+            "optional": true
+          }
+        ],
+        "listServiceCategories": [],
+        "listServiceProviders": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomeleServiceProvidersInput"
+            },
+            "optional": false
+          }
+        ],
+        "getServiceProvider": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "ref",
+              "name": "HomeleServiceProviderInput"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProperties": "fa72b022e447a884",
+        "getProperty": "0fe15411a073b495",
+        "listSimilarProperties": "a671da960faf718f",
+        "searchProjects": "1b480011118882af",
+        "getProject": "2b691b97cebfa336",
+        "listProjectProperties": "d1ecb0262fe889d5",
+        "searchAgencies": "af2c401d1db954e6",
+        "listTopAgencies": "282e6c73dedd134e",
+        "getAgency": "a281bb668eb77881",
+        "listAgencyProperties": "201bd8ddcfd39384",
+        "getAgent": "8766d9495bd31db9",
+        "listAgentProperties": "d0d8ead39d605714",
+        "listLocations": "046e1cdc822e3345",
+        "listSearchFilters": "dfb78e83fe1a6a1d",
+        "listAreas": "5ff4408e8e0da0be",
+        "listPlotAreas": "3d48a47dee9d13dc",
+        "listServiceCategories": "f2c198cea070c746",
+        "listServiceProviders": "25d0d8471caacfb0",
+        "getServiceProvider": "2159ea60acb61dc2"
       }
     },
     "providers.hottopic": {

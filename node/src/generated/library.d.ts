@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: fa278f259ff364357384885eb63dd1af5d07dba198349fa7e77e86826b303dd1
-// 104 capabilities, 1305 providers, 8224 typed functions, 20 refused.
+// Manifest version: dd8d9666703b2260fe532a683004b1d56a53a581ab258341617e126a51467eff
+// 104 capabilities, 1306 providers, 8243 typed functions, 20 refused.
 // 159,822 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 37,174 sites under bowmark.sites, 499,952 functions, sharing 6,809 interface(s).
 //
@@ -87608,6 +87608,468 @@ interface ListCoverage {
      * serves only the first 744 results of a longer list.
      */
     searchProducts(args: HomeDepotSearchArgs): Promise<HomeDepotSearchResult>;
+  }
+}
+
+declare namespace BowmarkProvider_homele {
+  // ── Homele — the unit's own declarations, verbatim ──
+interface HomeleAgencyRef {
+  id: number | null;
+  name: string;
+  url: string | null; // pass to getAgency
+}
+
+interface HomeleAgentRef {
+  id: number;
+  name: string;
+  url: string | null; // pass to getAgent
+}
+
+interface HomeleListing {
+  id: number;
+  url: string; // pass to getProperty
+  title: string;
+  purpose: string | null; // For Sale or For Rent
+  price: string | null; // as shown, e.g. "$70,000"
+  priceAmount: number | null;
+  priceCurrency: string | null; // USD, IQD, EUR or TRY
+  priceNote: string | null; // e.g. "(Monthly)", "(Negotiable)", "(Down payment)"
+  downPayment: string | null; // as shown
+  rentalFrequency: string | null; // daily, weekly, monthly or yearly
+  bedrooms: number | null; // 0 is a studio
+  bathrooms: number | null;
+  sizeSqm: number | null;
+  address: string | null; // area, city
+  isSold: boolean;
+  isVerified: boolean;
+  badges: string[];
+  image: string | null;
+  agency: HomeleAgencyRef | null;
+  agent: HomeleAgentRef | null;
+}
+
+interface HomeleListingPage {
+  results: HomeleListing[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface HomeleListings {
+  results: HomeleListing[];
+}
+
+interface HomeleSearchInput {
+  purpose?: "for-sale" | "for-rent"; // omit for both
+  city?: string; // name or slug, e.g. "Erbil"
+  area?: string; // neighbourhood or tower; needs city
+  propertyType?: string; // e.g. "apartment", "house", "office"
+  bedrooms?: number; // exact; 0 for a studio
+  bathrooms?: number; // exact
+  minPrice?: number;
+  maxPrice?: number;
+  currency?: "USD" | "IQD"; // of minPrice and maxPrice; default USD
+  minSizeSqm?: number;
+  maxSizeSqm?: number;
+  rentalFrequency?: "daily" | "weekly" | "monthly" | "yearly";
+  furnishing?: "furnished" | "unfurnished" | "half_furnished";
+  badge?: string; // e.g. "Verified", "Off Plan", "Installment"
+  sort?: "newest" | "popular" | "lowest_price" | "highest_price";
+  page?: number; // from 1
+}
+
+interface HomelePaymentPlan {
+  title: string | null;
+  description: string | null;
+  stages: { title: string | null; propertyType: string | null; steps: { amount: string | null /* as shown */; description: string | null }[] }[];
+}
+
+interface HomeleProperty {
+  id: number;
+  reference: string | null; // e.g. "H100-945"
+  url: string;
+  title: string;
+  description: string | null;
+  purpose: string | null;
+  propertyType: string | null;
+  price: string | null; // as shown
+  priceAmount: number | null;
+  priceCurrency: string | null;
+  priceUsd: number | null;
+  priceNote: string | null;
+  downPayment: string | null;
+  monthlyServiceCharges: string | null;
+  bedrooms: number | null; // 0 is a studio
+  bathrooms: number | null;
+  kitchens: number | null;
+  livingRooms: number | null;
+  balconies: number | null;
+  totalRooms: number | null;
+  floorNumber: string | null;
+  sizeSqm: number | null;
+  city: string | null;
+  area: string | null;
+  address: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  situation: string | null;
+  orientation: string | null;
+  streetType: string | null;
+  parking: string | null;
+  plotNumber: string | null;
+  isSold: boolean;
+  isVerified: boolean;
+  features: string[];
+  images: string[];
+  videos: string[];
+  floorPlanImages: string[];
+  paymentPlans: HomelePaymentPlan[];
+  plotMapUrl: string | null;
+  agency: HomeleAgencyRef | null;
+  agent: HomeleAgentRef | null;
+  contactPhone: string | null; // the agent's call button
+  listedOn: string | null; // YYYY-MM-DD
+}
+
+interface HomelePropertyInput {
+  property: string | number; // listing url or id
+}
+
+interface HomeleProjectRow {
+  id: number;
+  url: string; // pass to getProject
+  title: string;
+  priceRange: string | null; // as shown, USD
+  minPriceUsd: number | null;
+  maxPriceUsd: number | null;
+  status: string | null; // e.g. "Ongoing", "Completed"
+  address: string | null;
+  developer: HomeleAgencyRef | null;
+  badges: string[];
+  image: string | null;
+}
+
+interface HomeleProjectPage {
+  results: HomeleProjectRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface HomeleProjectSearchInput {
+  city?: string;
+  propertyType?: string;
+  minPrice?: number; // USD, against the starting price
+  maxPrice?: number; // USD, against the top price
+  page?: number; // from 1
+}
+
+interface HomeleProject {
+  id: number;
+  url: string;
+  title: string;
+  description: string | null;
+  priceRange: string | null;
+  minPriceUsd: number | null;
+  maxPriceUsd: number | null;
+  status: string | null;
+  completionDate: string | null;
+  city: string | null;
+  area: string | null;
+  address: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  landArea: string | null; // as shown
+  propertyTypes: string[];
+  features: string[];
+  images: string[];
+  videos: string[];
+  floorPlans: { title: string | null; bedrooms: number | null; bathrooms: number | null; areaSqm: number | null; buildingAreaSqm: number | null; price: string | null; pricePerSqm: string | null; images: string[] }[];
+  paymentPlans: HomelePaymentPlan[];
+  plotMapUrl: string | null;
+  developer: HomeleAgencyRef | null;
+  agent: HomeleAgentRef | null;
+  contactPhone: string | null;
+  listedOn: string | null;
+}
+
+interface HomeleProjectInput {
+  project: string | number; // project url or id
+}
+
+interface HomeleAgency {
+  id: number;
+  url: string;
+  name: string;
+  about: string | null;
+  city: string | null;
+  address: string | null;
+  phone: string | null;
+  mobile: string | null;
+  mobile2: string | null;
+  whatsapp: string | null;
+  email: string | null;
+  facebook: string | null;
+  instagram: string | null;
+  linkedin: string | null;
+  twitter: string | null;
+  logo: string | null;
+  memberSince: string | null; // YYYY-MM-DD
+  propertiesCount: number | null;
+}
+
+interface HomeleAgencyInput {
+  agency: string | number; // agency url or id
+}
+
+interface HomeleAgencyPropertiesInput {
+  agency: string | number; // agency url or id
+  page?: number; // from 1
+}
+
+interface HomeleAgencyListingPage {
+  results: HomeleListing[];
+  agents: HomeleAgentRef[]; // everyone at the agency
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface HomeleAgencySearchInput {
+  name?: string; // full or partial
+  city?: string; // only agencies with active listings there
+}
+
+interface HomeleAgencyMatch {
+  id: number | null;
+  name: string;
+  activeListings: number | null;
+  url: string; // pass to getAgency or listAgencyProperties
+}
+
+interface HomeleAgencyMatches {
+  results: HomeleAgencyMatch[]; // at most 20, most listings first
+  warnings: string[];
+}
+
+interface HomeleTopAgencies {
+  results: { id: number; name: string; city: string | null; logo: string | null; url: string }[];
+}
+
+interface HomeleAgentInput {
+  agent: string | number; // agent url, or id with agency
+  agency?: string | number; // agency url or id
+}
+
+interface HomeleAgentPropertiesInput {
+  agent: string | number; // agent url, or id with agency
+  agency?: string | number; // agency url or id
+  page?: number; // from 1
+}
+
+interface HomeleAgent {
+  id: number;
+  url: string;
+  name: string;
+  languages: string[];
+  agency: HomeleAgencyRef | null;
+  about: string | null;
+  mobile: string | null;
+  mobile2: string | null;
+  whatsapp: string | null;
+  email: string | null;
+  facebook: string | null;
+  instagram: string | null;
+  linkedin: string | null;
+  twitter: string | null;
+  photo: string | null;
+  propertiesCount: number | null;
+}
+
+interface HomeleLocations {
+  cities: { name: string; slug: string; listings: number }[];
+  propertyTypes: { name: string; slug: string }[];
+  areas: { name: string; slug: string | null; listings: number }[]; // the city's areas; empty without city
+}
+
+interface HomeleSearchFilters {
+  countries: { id: number; name: string; slug: string }[];
+  cities: { id: number; name: string; slug: string; countryId: number }[];
+  propertyTypes: { name: string; slug: string; kind: string /* RES, COM or PLOT */ }[];
+  badges: { id: number; name: string; code: string | null }[];
+}
+
+interface HomeleAreas {
+  results: { id: number; name: string; slug: string | null }[];
+  warnings: string[];
+}
+
+interface HomeleAreasInput {
+  city: string;
+  query?: string; // part of the area's name
+}
+
+interface HomelePlotAreasInput {
+  city?: string;
+  query?: string;
+  page?: number; // from 1
+}
+
+interface HomelePlotAreaPage {
+  results: { id: number; area: string; city: string | null; plotMapUrl: string /* open in a browser to see the parcels */; otherNames: string[] }[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface HomeleServiceCategories {
+  results: { id: number; name: string; url: string /* pass to listServiceProviders */ }[];
+}
+
+interface HomeleServiceProvidersInput {
+  category: string | number; // name ("Cleaning"), url or id
+  page?: number; // from 1
+}
+
+interface HomeleServiceProviderPage {
+  results: { id: number; name: string; url: string /* pass to getServiceProvider */; category: string | null; secondaryCategory: string | null; city: string | null; logo: string | null }[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface HomeleServiceProviderInput {
+  provider: string; // url from listServiceProviders
+}
+
+interface HomeleServiceProvider {
+  id: number;
+  url: string;
+  name: string;
+  about: string | null;
+  category: string | null;
+  secondaryCategory: string | null;
+  city: string | null;
+  address: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  mobile: string | null;
+  mobile2: string | null;
+  whatsapp: string | null;
+  email: string | null;
+  facebook: string | null;
+  instagram: string | null;
+  linkedin: string | null;
+  twitter: string | null;
+  viber: string | null;
+  website: string | null;
+  workingDays: string | null; // e.g. "sun-thu"
+  workingHours: string | null; // e.g. "10:00-21:00"
+  paymentMode: string | null;
+  logo: string | null;
+  images: string[];
+  videos: string[];
+}
+
+  /**
+   * Homele (homele.com), real estate in Iraq and Kurdistan: search homes, offices, shops and
+   * land for sale or rent in Erbil, Baghdad, Sulaymaniyah and other cities, new-build projects,
+   * agencies, agents and home services.
+   */
+  interface Unit {
+    /**
+     * Homes, offices, shops and land for sale or rent, 10 a page, by city, area, property type,
+     * bedrooms, price, size and more; city and type take names as people write them
+     */
+    searchProperties(input?: HomeleSearchInput): Promise<HomeleListingPage>;
+
+    /**
+     * One listing in full by url or id: price, down payment and payment plan, rooms, size,
+     * location, features, photos, agency and agent phone
+     */
+    getProperty(input: HomelePropertyInput): Promise<HomeleProperty>;
+
+    /** The similar listings Homele shows under one listing */
+    listSimilarProperties(input: HomelePropertyInput): Promise<HomeleListings>;
+
+    /**
+     * New-build development projects (towers, compounds, gated communities), 10 a page, by city,
+     * property type and USD price
+     */
+    searchProjects(input?: HomeleProjectSearchInput): Promise<HomeleProjectPage>;
+
+    /**
+     * One development project in full by url or id: price range, status, floor plans, payment
+     * plans, features, photos and the developer's contact
+     */
+    getProject(input: HomeleProjectInput): Promise<HomeleProject>;
+
+    /** The units for sale a development project's page shows (about 5) */
+    listProjectProperties(input: HomeleProjectInput): Promise<HomeleListings>;
+
+    /** Real-estate agencies by full or partial name or by city, with their active listing counts */
+    searchAgencies(input?: HomeleAgencySearchInput): Promise<HomeleAgencyMatches>;
+
+    /** The agencies Homele features on its home page */
+    listTopAgencies(): Promise<HomeleTopAgencies>;
+
+    /**
+     * One agency's profile by url or id: phones, WhatsApp, email, address, social links and
+     * listing count
+     */
+    getAgency(input: HomeleAgencyInput): Promise<HomeleAgency>;
+
+    /** One agency's own listings, 4 a page, and its agents */
+    listAgencyProperties(input: HomeleAgencyPropertiesInput): Promise<HomeleAgencyListingPage>;
+
+    /** One agent's profile by url: languages, phones, WhatsApp, email, agency and listing count */
+    getAgent(input: HomeleAgentInput): Promise<HomeleAgent>;
+
+    /** One agent's own listings, a page at a time */
+    listAgentProperties(input: HomeleAgentPropertiesInput): Promise<HomeleListingPage>;
+
+    /**
+     * Cities with their active listing counts and property types; with city, that city's areas and
+     * their counts
+     */
+    listLocations(input?: {city?: string}): Promise<HomeleLocations>;
+
+    /** Every country, city, property type and badge the property search takes */
+    listSearchFilters(): Promise<HomeleSearchFilters>;
+
+    /**
+     * Areas (neighbourhoods, compounds, towers) of one city, optionally matching part of a name;
+     * the site gives at most 25
+     */
+    listAreas(input: HomeleAreasInput): Promise<HomeleAreas>;
+
+    /**
+     * Areas with an interactive map of individual land parcels, 100 a page, by city or name in
+     * English, Arabic or Kurdish
+     */
+    listPlotAreas(input?: HomelePlotAreasInput): Promise<HomelePlotAreaPage>;
+
+    /**
+     * Home-service categories in Homele's directory (cleaning, moving, maintenance, interior
+     * design)
+     */
+    listServiceCategories(): Promise<HomeleServiceCategories>;
+
+    /** Companies in one home-service category, 16 a page */
+    listServiceProviders(input: HomeleServiceProvidersInput): Promise<HomeleServiceProviderPage>;
+
+    /** One home-service company in full: phones, address, hours, payment and photos */
+    getServiceProvider(input: HomeleServiceProviderInput): Promise<HomeleServiceProvider>;
   }
 }
 
@@ -1206309,6 +1206771,7 @@ interface BowmarkProviders {
   holidaybuilders: BowmarkProvider_holidaybuilders.Unit;
   homebay: BowmarkProvider_homebay.Unit;
   homedepot: BowmarkProvider_homedepot.Unit;
+  homele: BowmarkProvider_homele.Unit;
   hottopic: BowmarkProvider_hottopic.Unit;
   hp: BowmarkProvider_hp.Unit;
   hub_docker_com: BowmarkProvider_hub_docker_com.Unit;

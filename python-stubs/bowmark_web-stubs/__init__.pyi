@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: fa278f259ff364357384885eb63dd1af5d07dba198349fa7e77e86826b303dd1
-# 104 capabilities, 1305 providers, 8196 typed functions, 20 refused.
+# Manifest version: dd8d9666703b2260fe532a683004b1d56a53a581ab258341617e126a51467eff
+# 104 capabilities, 1306 providers, 8215 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -58464,6 +58464,428 @@ class Prv_homedepot_ListCoverage_Out(TypedDict):
     partial: bool | None
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
+
+class Prv_homele_HomeleSearchInput_In(TypedDict):
+    purpose: NotRequired[Literal["for-sale"] | Literal["for-rent"]]
+    city: NotRequired[str]
+    area: NotRequired[str]
+    propertyType: NotRequired[str]
+    bedrooms: NotRequired[float]
+    bathrooms: NotRequired[float]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    currency: NotRequired[Literal["USD"] | Literal["IQD"]]
+    minSizeSqm: NotRequired[float]
+    maxSizeSqm: NotRequired[float]
+    rentalFrequency: NotRequired[Literal["daily"] | Literal["weekly"] | Literal["monthly"] | Literal["yearly"]]
+    furnishing: NotRequired[Literal["furnished"] | Literal["unfurnished"] | Literal["half_furnished"]]
+    badge: NotRequired[str]
+    sort: NotRequired[Literal["newest"] | Literal["popular"] | Literal["lowest_price"] | Literal["highest_price"]]
+    page: NotRequired[float]
+
+class Prv_homele_HomeleListingPage_Out(TypedDict):
+    results: list[Prv_homele_HomeleListing_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_homele_HomeleListing_Out(TypedDict):
+    id: float
+    url: str
+    title: str
+    purpose: str | None
+    price: str | None
+    priceAmount: float | None
+    priceCurrency: str | None
+    priceNote: str | None
+    downPayment: str | None
+    rentalFrequency: str | None
+    bedrooms: float | None
+    bathrooms: float | None
+    sizeSqm: float | None
+    address: str | None
+    isSold: bool
+    isVerified: bool
+    badges: list[str]
+    image: str | None
+    agency: Prv_homele_HomeleAgencyRef_Out | None
+    agent: Prv_homele_HomeleAgentRef_Out | None
+
+class Prv_homele_HomeleAgencyRef_Out(TypedDict):
+    id: float | None
+    name: str
+    url: str | None
+
+class Prv_homele_HomeleAgentRef_Out(TypedDict):
+    id: float
+    name: str
+    url: str | None
+
+class Prv_homele_HomelePropertyInput_In(TypedDict):
+    property: str | float
+
+class Prv_homele_HomeleProperty_Out(TypedDict):
+    id: float
+    reference: str | None
+    url: str
+    title: str
+    description: str | None
+    purpose: str | None
+    propertyType: str | None
+    price: str | None
+    priceAmount: float | None
+    priceCurrency: str | None
+    priceUsd: float | None
+    priceNote: str | None
+    downPayment: str | None
+    monthlyServiceCharges: str | None
+    bedrooms: float | None
+    bathrooms: float | None
+    kitchens: float | None
+    livingRooms: float | None
+    balconies: float | None
+    totalRooms: float | None
+    floorNumber: str | None
+    sizeSqm: float | None
+    city: str | None
+    area: str | None
+    address: str | None
+    latitude: float | None
+    longitude: float | None
+    situation: str | None
+    orientation: str | None
+    streetType: str | None
+    parking: str | None
+    plotNumber: str | None
+    isSold: bool
+    isVerified: bool
+    features: list[str]
+    images: list[str]
+    videos: list[str]
+    floorPlanImages: list[str]
+    paymentPlans: list[Prv_homele_HomelePaymentPlan_Out]
+    plotMapUrl: str | None
+    agency: Prv_homele_HomeleAgencyRef_Out | None
+    agent: Prv_homele_HomeleAgentRef_Out | None
+    contactPhone: str | None
+    listedOn: str | None
+
+class Prv_homele_HomelePaymentPlan_Out(TypedDict):
+    title: str | None
+    description: str | None
+    stages: list[Prv_homele_HomelePaymentPlan_Out_stages_item_Out]
+
+class Prv_homele_HomelePaymentPlan_Out_stages_item_Out(TypedDict):
+    title: str | None
+    propertyType: str | None
+    steps: list[Prv_homele_HomelePaymentPlan_Out_stages_item_Out_steps_item_Out]
+
+class Prv_homele_HomelePaymentPlan_Out_stages_item_Out_steps_item_Out(TypedDict):
+    amount: str | None
+    description: str | None
+
+class Prv_homele_HomeleListings_Out(TypedDict):
+    results: list[Prv_homele_HomeleListing_Out]
+
+class Prv_homele_HomeleProjectSearchInput_In(TypedDict):
+    city: NotRequired[str]
+    propertyType: NotRequired[str]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_homele_HomeleProjectPage_Out(TypedDict):
+    results: list[Prv_homele_HomeleProjectRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_homele_HomeleProjectRow_Out(TypedDict):
+    id: float
+    url: str
+    title: str
+    priceRange: str | None
+    minPriceUsd: float | None
+    maxPriceUsd: float | None
+    status: str | None
+    address: str | None
+    developer: Prv_homele_HomeleAgencyRef_Out | None
+    badges: list[str]
+    image: str | None
+
+class Prv_homele_HomeleProjectInput_In(TypedDict):
+    project: str | float
+
+class Prv_homele_HomeleProject_Out(TypedDict):
+    id: float
+    url: str
+    title: str
+    description: str | None
+    priceRange: str | None
+    minPriceUsd: float | None
+    maxPriceUsd: float | None
+    status: str | None
+    completionDate: str | None
+    city: str | None
+    area: str | None
+    address: str | None
+    latitude: float | None
+    longitude: float | None
+    landArea: str | None
+    propertyTypes: list[str]
+    features: list[str]
+    images: list[str]
+    videos: list[str]
+    floorPlans: list[Prv_homele_HomeleProject_Out_floorPlans_item_Out]
+    paymentPlans: list[Prv_homele_HomelePaymentPlan_Out]
+    plotMapUrl: str | None
+    developer: Prv_homele_HomeleAgencyRef_Out | None
+    agent: Prv_homele_HomeleAgentRef_Out | None
+    contactPhone: str | None
+    listedOn: str | None
+
+class Prv_homele_HomeleProject_Out_floorPlans_item_Out(TypedDict):
+    title: str | None
+    bedrooms: float | None
+    bathrooms: float | None
+    areaSqm: float | None
+    buildingAreaSqm: float | None
+    price: str | None
+    pricePerSqm: str | None
+    images: list[str]
+
+class Prv_homele_HomeleAgencySearchInput_In(TypedDict):
+    name: NotRequired[str]
+    city: NotRequired[str]
+
+class Prv_homele_HomeleAgencyMatches_Out(TypedDict):
+    results: list[Prv_homele_HomeleAgencyMatch_Out]
+    warnings: list[str]
+
+class Prv_homele_HomeleAgencyMatch_Out(TypedDict):
+    id: float | None
+    name: str
+    activeListings: float | None
+    url: str
+
+class Prv_homele_HomeleTopAgencies_Out(TypedDict):
+    results: list[Prv_homele_HomeleTopAgencies_Out_results_item_Out]
+
+class Prv_homele_HomeleTopAgencies_Out_results_item_Out(TypedDict):
+    id: float
+    name: str
+    city: str | None
+    logo: str | None
+    url: str
+
+class Prv_homele_HomeleAgencyInput_In(TypedDict):
+    agency: str | float
+
+class Prv_homele_HomeleAgency_Out(TypedDict):
+    id: float
+    url: str
+    name: str
+    about: str | None
+    city: str | None
+    address: str | None
+    phone: str | None
+    mobile: str | None
+    mobile2: str | None
+    whatsapp: str | None
+    email: str | None
+    facebook: str | None
+    instagram: str | None
+    linkedin: str | None
+    twitter: str | None
+    logo: str | None
+    memberSince: str | None
+    propertiesCount: float | None
+
+class Prv_homele_HomeleAgencyPropertiesInput_In(TypedDict):
+    agency: str | float
+    page: NotRequired[float]
+
+class Prv_homele_HomeleAgencyListingPage_Out(TypedDict):
+    results: list[Prv_homele_HomeleListing_Out]
+    agents: list[Prv_homele_HomeleAgentRef_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_homele_HomeleAgentInput_In(TypedDict):
+    agent: str | float
+    agency: NotRequired[str | float]
+
+class Prv_homele_HomeleAgent_Out(TypedDict):
+    id: float
+    url: str
+    name: str
+    languages: list[str]
+    agency: Prv_homele_HomeleAgencyRef_Out | None
+    about: str | None
+    mobile: str | None
+    mobile2: str | None
+    whatsapp: str | None
+    email: str | None
+    facebook: str | None
+    instagram: str | None
+    linkedin: str | None
+    twitter: str | None
+    photo: str | None
+    propertiesCount: float | None
+
+class Prv_homele_HomeleAgentPropertiesInput_In(TypedDict):
+    agent: str | float
+    agency: NotRequired[str | float]
+    page: NotRequired[float]
+
+class Prv_homele_listLocations_input_In(TypedDict):
+    city: NotRequired[str]
+
+class Prv_homele_HomeleLocations_Out(TypedDict):
+    cities: list[Prv_homele_HomeleLocations_Out_cities_item_Out]
+    propertyTypes: list[Prv_homele_HomeleLocations_Out_propertyTypes_item_Out]
+    areas: list[Prv_homele_HomeleLocations_Out_areas_item_Out]
+
+class Prv_homele_HomeleLocations_Out_cities_item_Out(TypedDict):
+    name: str
+    slug: str
+    listings: float
+
+class Prv_homele_HomeleLocations_Out_propertyTypes_item_Out(TypedDict):
+    name: str
+    slug: str
+
+class Prv_homele_HomeleLocations_Out_areas_item_Out(TypedDict):
+    name: str
+    slug: str | None
+    listings: float
+
+class Prv_homele_HomeleSearchFilters_Out(TypedDict):
+    countries: list[Prv_homele_HomeleSearchFilters_Out_countries_item_Out]
+    cities: list[Prv_homele_HomeleSearchFilters_Out_cities_item_Out]
+    propertyTypes: list[Prv_homele_HomeleSearchFilters_Out_propertyTypes_item_Out]
+    badges: list[Prv_homele_HomeleSearchFilters_Out_badges_item_Out]
+
+class Prv_homele_HomeleSearchFilters_Out_countries_item_Out(TypedDict):
+    id: float
+    name: str
+    slug: str
+
+class Prv_homele_HomeleSearchFilters_Out_cities_item_Out(TypedDict):
+    id: float
+    name: str
+    slug: str
+    countryId: float
+
+class Prv_homele_HomeleSearchFilters_Out_propertyTypes_item_Out(TypedDict):
+    name: str
+    slug: str
+    kind: str
+
+class Prv_homele_HomeleSearchFilters_Out_badges_item_Out(TypedDict):
+    id: float
+    name: str
+    code: str | None
+
+class Prv_homele_HomeleAreasInput_In(TypedDict):
+    city: str
+    query: NotRequired[str]
+
+class Prv_homele_HomeleAreas_Out(TypedDict):
+    results: list[Prv_homele_HomeleAreas_Out_results_item_Out]
+    warnings: list[str]
+
+class Prv_homele_HomeleAreas_Out_results_item_Out(TypedDict):
+    id: float
+    name: str
+    slug: str | None
+
+class Prv_homele_HomelePlotAreasInput_In(TypedDict):
+    city: NotRequired[str]
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_homele_HomelePlotAreaPage_Out(TypedDict):
+    results: list[Prv_homele_HomelePlotAreaPage_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_homele_HomelePlotAreaPage_Out_results_item_Out(TypedDict):
+    id: float
+    area: str
+    city: str | None
+    plotMapUrl: str
+    otherNames: list[str]
+
+class Prv_homele_HomeleServiceCategories_Out(TypedDict):
+    results: list[Prv_homele_HomeleServiceCategories_Out_results_item_Out]
+
+class Prv_homele_HomeleServiceCategories_Out_results_item_Out(TypedDict):
+    id: float
+    name: str
+    url: str
+
+class Prv_homele_HomeleServiceProvidersInput_In(TypedDict):
+    category: str | float
+    page: NotRequired[float]
+
+class Prv_homele_HomeleServiceProviderPage_Out(TypedDict):
+    results: list[Prv_homele_HomeleServiceProviderPage_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_homele_HomeleServiceProviderPage_Out_results_item_Out(TypedDict):
+    id: float
+    name: str
+    url: str
+    category: str | None
+    secondaryCategory: str | None
+    city: str | None
+    logo: str | None
+
+class Prv_homele_HomeleServiceProviderInput_In(TypedDict):
+    provider: str
+
+class Prv_homele_HomeleServiceProvider_Out(TypedDict):
+    id: float
+    url: str
+    name: str
+    about: str | None
+    category: str | None
+    secondaryCategory: str | None
+    city: str | None
+    address: str | None
+    latitude: float | None
+    longitude: float | None
+    mobile: str | None
+    mobile2: str | None
+    whatsapp: str | None
+    email: str | None
+    facebook: str | None
+    instagram: str | None
+    linkedin: str | None
+    twitter: str | None
+    viber: str | None
+    website: str | None
+    workingDays: str | None
+    workingHours: str | None
+    paymentMode: str | None
+    logo: str | None
+    images: list[str]
+    videos: list[str]
 
 class Prv_hottopic_search_arg_In(TypedDict):
     query: str
@@ -161071,6 +161493,89 @@ class Prv_homedepot(Protocol):
         Depot itself serves only the first 744 results of a longer list.
         """
 
+class Prv_homele(Protocol):
+    """Homele (homele.com), real estate in Iraq and Kurdistan: search homes, offices, shops and
+    land for sale or rent in Erbil, Baghdad, Sulaymaniyah and other cities, new-build
+    projects, agencies, agents and home services.
+    """
+
+    async def searchProperties(self, input: Prv_homele_HomeleSearchInput_In | None = None, /) -> Prv_homele_HomeleListingPage_Out:
+        """Homes, offices, shops and land for sale or rent, 10 a page, by city, area, property
+        type, bedrooms, price, size and more; city and type take names as people write them
+        """
+
+    async def getProperty(self, input: Prv_homele_HomelePropertyInput_In, /) -> Prv_homele_HomeleProperty_Out:
+        """One listing in full by url or id: price, down payment and payment plan, rooms, size,
+        location, features, photos, agency and agent phone
+        """
+
+    async def listSimilarProperties(self, input: Prv_homele_HomelePropertyInput_In, /) -> Prv_homele_HomeleListings_Out:
+        """The similar listings Homele shows under one listing"""
+
+    async def searchProjects(self, input: Prv_homele_HomeleProjectSearchInput_In | None = None, /) -> Prv_homele_HomeleProjectPage_Out:
+        """New-build development projects (towers, compounds, gated communities), 10 a page, by
+        city, property type and USD price
+        """
+
+    async def getProject(self, input: Prv_homele_HomeleProjectInput_In, /) -> Prv_homele_HomeleProject_Out:
+        """One development project in full by url or id: price range, status, floor plans, payment
+        plans, features, photos and the developer's contact
+        """
+
+    async def listProjectProperties(self, input: Prv_homele_HomeleProjectInput_In, /) -> Prv_homele_HomeleListings_Out:
+        """The units for sale a development project's page shows (about 5)"""
+
+    async def searchAgencies(self, input: Prv_homele_HomeleAgencySearchInput_In | None = None, /) -> Prv_homele_HomeleAgencyMatches_Out:
+        """Real-estate agencies by full or partial name or by city, with their active listing
+        counts
+        """
+
+    async def listTopAgencies(self, /) -> Prv_homele_HomeleTopAgencies_Out:
+        """The agencies Homele features on its home page"""
+
+    async def getAgency(self, input: Prv_homele_HomeleAgencyInput_In, /) -> Prv_homele_HomeleAgency_Out:
+        """One agency's profile by url or id: phones, WhatsApp, email, address, social links and
+        listing count
+        """
+
+    async def listAgencyProperties(self, input: Prv_homele_HomeleAgencyPropertiesInput_In, /) -> Prv_homele_HomeleAgencyListingPage_Out:
+        """One agency's own listings, 4 a page, and its agents"""
+
+    async def getAgent(self, input: Prv_homele_HomeleAgentInput_In, /) -> Prv_homele_HomeleAgent_Out:
+        """One agent's profile by url: languages, phones, WhatsApp, email, agency and listing count"""
+
+    async def listAgentProperties(self, input: Prv_homele_HomeleAgentPropertiesInput_In, /) -> Prv_homele_HomeleListingPage_Out:
+        """One agent's own listings, a page at a time"""
+
+    async def listLocations(self, input: Prv_homele_listLocations_input_In | None = None, /) -> Prv_homele_HomeleLocations_Out:
+        """Cities with their active listing counts and property types; with city, that city's areas
+        and their counts
+        """
+
+    async def listSearchFilters(self, /) -> Prv_homele_HomeleSearchFilters_Out:
+        """Every country, city, property type and badge the property search takes"""
+
+    async def listAreas(self, input: Prv_homele_HomeleAreasInput_In, /) -> Prv_homele_HomeleAreas_Out:
+        """Areas (neighbourhoods, compounds, towers) of one city, optionally matching part of a
+        name; the site gives at most 25
+        """
+
+    async def listPlotAreas(self, input: Prv_homele_HomelePlotAreasInput_In | None = None, /) -> Prv_homele_HomelePlotAreaPage_Out:
+        """Areas with an interactive map of individual land parcels, 100 a page, by city or name in
+        English, Arabic or Kurdish
+        """
+
+    async def listServiceCategories(self, /) -> Prv_homele_HomeleServiceCategories_Out:
+        """Home-service categories in Homele's directory (cleaning, moving, maintenance, interior
+        design)
+        """
+
+    async def listServiceProviders(self, input: Prv_homele_HomeleServiceProvidersInput_In, /) -> Prv_homele_HomeleServiceProviderPage_Out:
+        """Companies in one home-service category, 16 a page"""
+
+    async def getServiceProvider(self, input: Prv_homele_HomeleServiceProviderInput_In, /) -> Prv_homele_HomeleServiceProvider_Out:
+        """One home-service company in full: phones, address, hours, payment and photos"""
+
 class Prv_hottopic(Protocol):
     """Hot Topic's own storefront search (hottopic.com) — licensed pop-culture and
     entertainment merch (apparel, figures, accessories) across every property the store
@@ -196294,6 +196799,7 @@ class BowmarkProviders(Protocol):
     holidaybuilders: Prv_holidaybuilders
     homebay: Prv_homebay
     homedepot: Prv_homedepot
+    homele: Prv_homele
     hottopic: Prv_hottopic
     hp: Prv_hp
     hub_docker_com: Prv_hub_docker_com
