@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e16117a3d657d55f9ee8a697be5b860dfb25767bb686aded6daf27c9e8853d75
-# 104 capabilities, 1307 providers, 8226 typed functions, 20 refused.
+# Manifest version: 74ed57a09265f0ec2c41885708809734ab609a0a9b6e82962d472c66077fcfdc
+# 104 capabilities, 1308 providers, 8247 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -47658,6 +47658,65 @@ class Prv_ford_fordMaintenanceSchedule_Out(TypedDict):
     oilLifeMonitor: bool
     disclaimer: str | None
 
+class Prv_ford_getFinanceEstimate_args_In(TypedDict):
+    nameplate: str
+    trim: str
+    year: float
+    postalCode: str
+    plan: NotRequired[Literal["finance"] | Literal["lease"]]
+    termMonths: NotRequired[float]
+    downPayment: NotRequired[float]
+    tradeInValue: NotRequired[float]
+    tradeInPayoff: NotRequired[float]
+    milesPerYear: NotRequired[float]
+    apr: NotRequired[float]
+
+class Prv_ford_fordFinanceEstimate_Out(TypedDict):
+    summary: str
+    plan: Literal["finance"] | Literal["lease"]
+    model: str
+    trim: str
+    year: float
+    postalCode: str
+    state: str
+    monthlyPayment: float
+    termMonths: float
+    apr: float
+    rateType: Literal["ford_offer"] | Literal["your_rate"] | Literal["standard"] | Literal["unknown"]
+    msrp: float
+    sellingPrice: float
+    destinationCharges: float
+    downPayment: float
+    amountFinanced: float
+    dueAtSigning: float | None
+    milesPerYear: float | None
+    residualValue: float | None
+    acquisitionFee: float | None
+    availableTerms: list[float]
+    availableMileages: list[float]
+    disclaimers: list[str]
+    offersEnd: str | None
+
+class Prv_ford_getOwnerManual_args_In(TypedDict):
+    nameplate: str
+    year: float
+
+class Prv_ford_fordOwnerManual_Out(TypedDict):
+    nameplate: str
+    model: str
+    year: float
+    pageUrl: str
+    documents: list[Prv_ford_fordOwnerDocument_Out]
+
+class Prv_ford_fordOwnerDocument_Out(TypedDict):
+    title: str
+    category: str
+    format: str
+    url: str
+    publishedAt: str | None
+    builtFrom: str | None
+    builtUpTo: str | None
+
 class Prv_ford_fordVehicleRecalls_Out(TypedDict):
     vin: str
     vehicle: Prv_ford_fordVehicleRecalls_Out_vehicle_Out
@@ -78075,6 +78134,381 @@ class Prv_miravia_MiraviaProductRow_Out(TypedDict):
     in_stock: bool | None
     image: str | None
     ad: bool
+
+class Prv_miswag_searchProducts_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["price_asc"] | Literal["price_desc"] | Literal["top_rated"]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    filters: NotRequired[Mapping[str, Sequence[str]]]
+    semantic: NotRequired[bool]
+
+class Prv_miswag_MiswagProductPage_Out(TypedDict):
+    results: list[Prv_miswag_MiswagCard_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_miswag_MiswagCard_Out(TypedDict):
+    id: str
+    title: str | None
+    brand: str | None
+    price: float | None
+    originalPrice: float | None
+    currency: str
+    rating: float | None
+    ratingCount: float | None
+    merchant: str | None
+    image: str | None
+    url: str
+
+class Prv_miswag_getProduct_args_In(TypedDict):
+    productId: str
+
+class Prv_miswag_MiswagProduct_Out(TypedDict):
+    id: str
+    itemId: str | None
+    title: str
+    brand: str | None
+    brandAlias: str | None
+    price: float | None
+    originalPrice: float | None
+    discount: float | None
+    currency: str
+    installmentMonthly: float | None
+    installmentMonths: float | None
+    available: bool | None
+    maxQuantity: float | None
+    category: list[Prv_miswag_MiswagProduct_Out_category_item_Out]
+    description: str | None
+    itemCode: str | None
+    images: list[str]
+    labels: list[str]
+    rating: float | None
+    ratingCount: float | None
+    ratingBreakdown: Mapping[str, float] | None
+    freeDelivery: bool | None
+    returnPolicy: bool | None
+    merchant: Prv_miswag_MiswagProduct_Out_merchant_u0_Out | None
+    colors: list[Prv_miswag_MiswagProduct_Out_colors_item_Out]
+    sizes: list[Prv_miswag_MiswagProduct_Out_sizes_item_Out]
+    related: list[Prv_miswag_MiswagCard_Out]
+    url: str
+
+class Prv_miswag_MiswagProduct_Out_category_item_Out(TypedDict):
+    title: str | None
+    id: str | None
+    level: str | None
+
+class Prv_miswag_MiswagProduct_Out_merchant_u0_Out(TypedDict):
+    alias: str | None
+    name: str | None
+    verified: bool
+
+class Prv_miswag_MiswagProduct_Out_colors_item_Out(TypedDict):
+    productId: str | None
+    title: str | None
+    color: str | None
+    available: bool | None
+
+class Prv_miswag_MiswagProduct_Out_sizes_item_Out(TypedDict):
+    title: str | None
+    available: bool | None
+    maxQuantity: float | None
+
+class Prv_miswag_listProductReviews_args_In(TypedDict):
+    productId: str
+    cursor: NotRequired[str]
+
+class Prv_miswag_listProductReviews_return_Out(TypedDict):
+    results: list[Prv_miswag_listProductReviews_return_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    coverage: Prv_miswag_listProductReviews_return_Out_coverage_Out
+
+class Prv_miswag_listProductReviews_return_Out_results_item_Out(TypedDict):
+    id: str | None
+    author: str | None
+    rating: float | None
+    text: str | None
+    date: str | None
+    helpfulVotes: float | None
+
+class Prv_miswag_listProductReviews_return_Out_coverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: str
+    nextCursor: str | None
+
+class Prv_miswag_getProductGuarantees_args_In(TypedDict):
+    itemId: str
+
+class Prv_miswag_getProductGuarantees_return_Out(TypedDict):
+    itemId: str
+    guarantees: list[Prv_miswag_getProductGuarantees_return_Out_guarantees_item_Out]
+
+class Prv_miswag_getProductGuarantees_return_Out_guarantees_item_Out(TypedDict):
+    type: str | None
+    supported: bool
+    title: str | None
+    days: float | None
+    duration: str | None
+    conditions: list[str]
+    note: str | None
+    contacts: list[Prv_miswag_getProductGuarantees_return_Out_guarantees_item_Out_contacts_item_Out]
+
+class Prv_miswag_getProductGuarantees_return_Out_guarantees_item_Out_contacts_item_Out(TypedDict):
+    type: str | None
+    phone: str | None
+    address: str | None
+    allCities: bool
+    cities: list[str]
+
+class Prv_miswag_getCategories_return_Out(TypedDict):
+    categories: list[Prv_miswag_getCategories_return_Out_categories_item_Out]
+
+class Prv_miswag_getCategories_return_Out_categories_item_Out(TypedDict):
+    alias: str | None
+    name: str | None
+    subcategories: list[Prv_miswag_getCategories_return_Out_categories_item_Out_subcategories_item_Out]
+    brands: list[Prv_miswag_MiswagDirectoryRow_Out]
+
+class Prv_miswag_getCategories_return_Out_categories_item_Out_subcategories_item_Out(TypedDict):
+    alias: str | None
+    name: str | None
+
+class Prv_miswag_MiswagDirectoryRow_Out(TypedDict):
+    alias: str | None
+    name: str | None
+    image: str | None
+
+class Prv_miswag_getCategory_args_In(TypedDict):
+    category: str
+
+class Prv_miswag_getCategory_return_Out(TypedDict):
+    status: Literal["ok"] | Literal["not_found"]
+    category: str
+    name: str | None
+    links: list[Prv_miswag_getCategory_return_Out_links_item_Out]
+
+class Prv_miswag_getCategory_return_Out_links_item_Out(TypedDict):
+    target: str
+    id: str
+    title: str | None
+    section: str | None
+
+class Prv_miswag_listCategoryProducts_args_In(TypedDict):
+    category: str
+    level: NotRequired[Literal[2] | Literal[3] | Literal[4]]
+    page: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["price_asc"] | Literal["price_desc"] | Literal["newest"] | Literal["most_popular"]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    filters: NotRequired[Mapping[str, Sequence[str]]]
+
+class Prv_miswag_getBrand_args_In(TypedDict):
+    brand: str
+    page: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["price_asc"] | Literal["price_desc"] | Literal["newest"] | Literal["most_popular"]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    filters: NotRequired[Mapping[str, Sequence[str]]]
+
+class Prv_miswag_getBrand_return_Out(TypedDict):
+    results: list[Prv_miswag_MiswagCard_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    brand: Prv_miswag_getBrand_return_Out_brand_Out
+
+class Prv_miswag_getBrand_return_Out_brand_Out(TypedDict):
+    alias: str
+    name: str | None
+    image: str | None
+    badges: list[str]
+
+class Prv_miswag_listBrands_args_In(TypedDict):
+    cursor: NotRequired[str]
+
+class Prv_miswag_MiswagDirectoryPage_Out(TypedDict):
+    results: list[Prv_miswag_MiswagDirectoryRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    coverage: Prv_miswag_MiswagDirectoryPage_Out_coverage_Out
+
+class Prv_miswag_MiswagDirectoryPage_Out_coverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: str
+    nextCursor: str | None
+
+class Prv_miswag_getCollection_args_In(TypedDict):
+    collection: str
+    page: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["price_asc"] | Literal["price_desc"] | Literal["newest"] | Literal["most_popular"]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    filters: NotRequired[Mapping[str, Sequence[str]]]
+
+class Prv_miswag_getCollection_return_Out(TypedDict):
+    results: list[Prv_miswag_MiswagCard_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    name: str | None
+
+class Prv_miswag_getMerchant_args_In(TypedDict):
+    merchant: str
+
+class Prv_miswag_getMerchant_return_Out(TypedDict):
+    alias: str
+    name: str | None
+    rating: float | None
+    ratingCount: float | None
+    description: str | None
+    badges: list[str]
+    delivery: Prv_miswag_getMerchant_return_Out_delivery_Out
+    guarantees: list[Prv_miswag_getMerchant_return_Out_guarantees_item_Out]
+    offers: list[Prv_miswag_getMerchant_return_Out_offers_item_Out]
+
+class Prv_miswag_getMerchant_return_Out_delivery_Out(TypedDict):
+    minDays: float | None
+    maxDays: float | None
+    minimumOrder: float | None
+    free: bool | None
+    shipsFrom: str | None
+
+class Prv_miswag_getMerchant_return_Out_guarantees_item_Out(TypedDict):
+    type: str | None
+    title: str | None
+    scope: str | None
+    available: bool
+
+class Prv_miswag_getMerchant_return_Out_offers_item_Out(TypedDict):
+    target: str
+    id: str
+    title: str | None
+
+class Prv_miswag_listMerchantProducts_args_In(TypedDict):
+    merchant: str
+    page: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["price_asc"] | Literal["price_desc"] | Literal["newest"] | Literal["most_popular"]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    filters: NotRequired[Mapping[str, Sequence[str]]]
+
+class Prv_miswag_listMerchantReviews_args_In(TypedDict):
+    merchant: str
+    cursor: NotRequired[str]
+
+class Prv_miswag_listMerchantReviews_return_Out(TypedDict):
+    results: list[Prv_miswag_listMerchantReviews_return_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    coverage: Prv_miswag_listMerchantReviews_return_Out_coverage_Out
+    averageRating: float | None
+    ratingCount: float | None
+    histogram: list[Prv_miswag_listMerchantReviews_return_Out_histogram_item_Out]
+
+class Prv_miswag_listMerchantReviews_return_Out_results_item_Out(TypedDict):
+    id: str | None
+    rating: float | None
+    text: str | None
+    date: str | None
+    productId: str | None
+    productTitle: str | None
+
+class Prv_miswag_listMerchantReviews_return_Out_coverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: str
+    nextCursor: str | None
+
+class Prv_miswag_listMerchantReviews_return_Out_histogram_item_Out(TypedDict):
+    stars: float | None
+    count: float | None
+
+class Prv_miswag_listMerchants_args_In(TypedDict):
+    cursor: NotRequired[str]
+
+class Prv_miswag_getDeliveryCities_return_Out(TypedDict):
+    cities: list[Prv_miswag_getDeliveryCities_return_Out_cities_item_Out]
+
+class Prv_miswag_getDeliveryCities_return_Out_cities_item_Out(TypedDict):
+    id: str | None
+    name: str | None
+    fee: float | None
+    currency: str
+    days: str | None
+
+class Prv_miswag_getReturnPolicy_return_Out(TypedDict):
+    title: str | None
+    text: str
+
+class Prv_miswag_listDeals_args_In(TypedDict):
+    page: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["price_asc"] | Literal["price_desc"] | Literal["newest"] | Literal["most_popular"]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    filters: NotRequired[Mapping[str, Sequence[str]]]
+
+class Prv_miswag_listNewArrivals_args_In(TypedDict):
+    page: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["price_asc"] | Literal["price_desc"] | Literal["newest"] | Literal["most_popular"]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    filters: NotRequired[Mapping[str, Sequence[str]]]
+
+class Prv_miswag_getProductFilters_args_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    level: NotRequired[Literal[2] | Literal[3] | Literal[4]]
+    brand: NotRequired[str]
+    collection: NotRequired[str]
+    merchant: NotRequired[str]
+    list: NotRequired[Literal["deals"] | Literal["new_arrivals"]]
+    filters: NotRequired[Mapping[str, Sequence[str]]]
+
+class Prv_miswag_getProductFilters_return_Out(TypedDict):
+    resultCount: float | None
+    priceRange: Prv_miswag_getProductFilters_return_Out_priceRange_u0_Out | None
+    sorts: list[str]
+    filters: list[Prv_miswag_getProductFilters_return_Out_filters_item_Out]
+
+class Prv_miswag_getProductFilters_return_Out_priceRange_u0_Out(TypedDict):
+    min: float
+    max: float
+
+class Prv_miswag_getProductFilters_return_Out_filters_item_Out(TypedDict):
+    title: str
+    values: list[Prv_miswag_getProductFilters_return_Out_filters_item_Out_values_item_Out]
+
+class Prv_miswag_getProductFilters_return_Out_filters_item_Out_values_item_Out(TypedDict):
+    key: str
+    value: str
+    label: str
 
 class Prv_mixbook_MixbookThemeResult_Out(TypedDict):
     name: str
@@ -154293,8 +154727,8 @@ class Prv_expedia(Protocol):
         checkOut: "2026-12-12" })` — reading the same results page as `searchHotels` and keeping
         only hotels whose card carries a struck-through earlier price above the current total;
         each has the current total, the previous price and the amount saved. Ordinary full-price
-        hotels are left out, so `deals` can be empty (`scanned` says how many were read).
-        `limit` caps the hotels scanned. Never books.
+        hotels are left out, so `deals` can be empty (`scanned` says how many were read: the
+        first 50, or as many as `limit` says, up to 100). Never books.
         """
 
     async def listTrips(self, opts: ConnectionOption | None = None, /) -> Prv_expedia_ExpediaTripList_Out:
@@ -154368,8 +154802,9 @@ class Prv_expedia(Protocol):
         rating out of 10, review count, amenities, free cancellation and the property's Expedia
         link with the dates. `totalLabel` is Expedia's own words for how many hotels matched
         ("300+ properties"); `totalResults` is that number, or null when Expedia states only
-        "300+". Dates default to two nights starting 14 days out. Usually one plain request (a
-        few seconds, the first few hotels); a browser load (30-60 s) when Expedia walls it.
+        "300+". Dates default to two nights starting 14 days out. The first page is 50 hotels;
+        `limit` takes up to 100. One plain request, a second or two; a browser load (30-60 s)
+        when Expedia walls it.
         """
 
     async def signup(self, args: Any, /) -> Prv_expedia_signup_return_u0_Out | Prv_expedia_signup_return_u1_Out | Prv_expedia_signup_return_u2_Out | Prv_expedia_signup_return_u3_Out:
@@ -156590,6 +157025,24 @@ class Prv_ford(Protocol):
         checklist for, and whether the car uses the Intelligent Oil Life Monitor. Returns `null`
         when Ford does not recognise the VIN. Drives the page in a browser, so expect several
         seconds.
+        """
+
+    async def getFinanceEstimate(self, args: Prv_ford_getFinanceEstimate_args_In, /) -> Prv_ford_fordFinanceEstimate_Out:
+        """Estimates the monthly payment to finance or lease a new Ford, as
+        ford.com/finance/payment-calculator does: Ford Credit's payment, APR (and whether it is
+        a Ford offer or the rate you passed), MSRP, selling price, amount financed, the terms
+        offered and the offer disclaimers. Takes `nameplate`, `trim`, `year`, `postalCode`, and
+        optionally `plan` ("finance" or "lease"), `termMonths`, `downPayment`, `tradeInValue`,
+        `tradeInPayoff`, `milesPerYear` (lease) and `apr`. An estimate, not a credit offer.
+        """
+
+    async def getOwnerManual(self, args: Prv_ford_getOwnerManual_args_In, /) -> Prv_ford_fordOwnerManual_Out | None:
+        """Lists the owner documents Ford publishes for one model year, as
+        ford.com/support/owner-manuals-details/ does: the owner's manual (web and PDF, with the
+        build-date window when Ford splits a year), warranty guides, quick reference and quick
+        start guides, each with its download `url`. Takes `nameplate` (a slug such as `f150`,
+        `explorer`, `bronco-sport`, `mustang-mach-e`) and `year`. Returns `null` when Ford lists
+        nothing for that nameplate and year.
         """
 
     async def getRecalls(self, vin: str, /) -> Prv_ford_fordVehicleRecalls_Out | None:
@@ -171268,6 +171721,68 @@ class Prv_miravia(Protocol):
         """Searches miravia.es products by keyword (Spanish works best) and returns title, price in
         euros, seller and link. 40 a page.
         """
+
+class Prv_miswag(Protocol):
+    """Miswag (miswag.com), Iraq's online store: search products and prices in IQD, product
+    detail, reviews, categories, brands, sellers, deals and delivery fees.
+    """
+
+    async def searchProducts(self, args: Prv_miswag_searchProducts_args_In, /) -> Prv_miswag_MiswagProductPage_Out:
+        """Search Miswag products by words and filters, with prices in IQD."""
+
+    async def getProduct(self, args: Prv_miswag_getProduct_args_In, /) -> Prv_miswag_MiswagProduct_Out:
+        """Read one product."""
+
+    async def listProductReviews(self, args: Prv_miswag_listProductReviews_args_In, /) -> Prv_miswag_listProductReviews_return_Out:
+        """List a product's written customer reviews."""
+
+    async def getProductGuarantees(self, args: Prv_miswag_getProductGuarantees_args_In, /) -> Prv_miswag_getProductGuarantees_return_Out:
+        """Read the seller's replacement, return and maintenance guarantees for an item."""
+
+    async def getCategories(self, /) -> Prv_miswag_getCategories_return_Out:
+        """List the main categories with their subcategories and top brands."""
+
+    async def getCategory(self, args: Prv_miswag_getCategory_args_In, /) -> Prv_miswag_getCategory_return_Out:
+        """Read a main category's landing page links."""
+
+    async def listCategoryProducts(self, args: Prv_miswag_listCategoryProducts_args_In, /) -> Prv_miswag_MiswagProductPage_Out:
+        """List the products of a subcategory, 16 per page."""
+
+    async def getBrand(self, args: Prv_miswag_getBrand_args_In, /) -> Prv_miswag_getBrand_return_Out:
+        """Read a brand page with its products, 16 per page."""
+
+    async def listBrands(self, args: Prv_miswag_listBrands_args_In, /) -> Prv_miswag_MiswagDirectoryPage_Out:
+        """List Miswag's brand directory."""
+
+    async def getCollection(self, args: Prv_miswag_getCollection_args_In, /) -> Prv_miswag_getCollection_return_Out:
+        """List the products of a collection such as free-delivery."""
+
+    async def getMerchant(self, args: Prv_miswag_getMerchant_args_In, /) -> Prv_miswag_getMerchant_return_Out:
+        """Read a seller's profile, rating, delivery terms and offers."""
+
+    async def listMerchantProducts(self, args: Prv_miswag_listMerchantProducts_args_In, /) -> Prv_miswag_MiswagProductPage_Out:
+        """List a seller's products, 16 per page."""
+
+    async def listMerchantReviews(self, args: Prv_miswag_listMerchantReviews_args_In, /) -> Prv_miswag_listMerchantReviews_return_Out:
+        """List a seller's rating histogram and written reviews."""
+
+    async def listMerchants(self, args: Prv_miswag_listMerchants_args_In, /) -> Prv_miswag_MiswagDirectoryPage_Out:
+        """List Miswag's seller directory."""
+
+    async def getDeliveryCities(self, /) -> Prv_miswag_getDeliveryCities_return_Out:
+        """List the Iraqi cities Miswag delivers to, with fee and days."""
+
+    async def getReturnPolicy(self, /) -> Prv_miswag_getReturnPolicy_return_Out:
+        """Read Miswag's return and replacement policy."""
+
+    async def listDeals(self, args: Prv_miswag_listDeals_args_In, /) -> Prv_miswag_MiswagProductPage_Out:
+        """List products on the Sales page, 16 per page."""
+
+    async def listNewArrivals(self, args: Prv_miswag_listNewArrivals_args_In, /) -> Prv_miswag_MiswagProductPage_Out:
+        """List newly added products, 16 per page."""
+
+    async def getProductFilters(self, args: Prv_miswag_getProductFilters_args_In, /) -> Prv_miswag_getProductFilters_return_Out:
+        """List the filter values and sorts of one product list."""
 
 class Prv_mixbook(Protocol):
     """Mixbook's real photo-book theme catalog, its published rate card, and each theme's live
@@ -197546,6 +198061,7 @@ class BowmarkProviders(Protocol):
     minted: Prv_minted
     mintmobile: Prv_mintmobile
     miravia: Prv_miravia
+    miswag: Prv_miswag
     mixbook: Prv_mixbook
     mlb: Prv_mlb
     mobile_de: Prv_mobile_de

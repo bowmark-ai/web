@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: e16117a3d657d55f9ee8a697be5b860dfb25767bb686aded6daf27c9e8853d75
-// 8226 checked, 20 unchecked.
+// Manifest version: 74ed57a09265f0ec2c41885708809734ab609a0a9b6e82962d472c66077fcfdc
+// 8247 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "e16117a3d657d55f9ee8a697be5b860dfb25767bb686aded6daf27c9e8853d75",
+  "version": "74ed57a09265f0ec2c41885708809734ab609a0a9b6e82962d472c66077fcfdc",
   "units": {
     "address_validation": {
       "defs": {
@@ -86904,25 +86904,25 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchPackages": "5c44c22cc0be6ea4",
-        "searchFlights": "93decd3df1a9743a",
-        "suggestDestinations": "e4d984d1fa5e0754",
-        "getHotelDetails": "0228a88954c26705",
-        "getHotelReviews": "6cd3e4308e5d09cc",
-        "searchCars": "4100b40494d46eb0",
-        "searchActivities": "7101cfc2f060568d",
-        "listDeals": "03086cd8b932527c",
-        "listTrips": "0a47b386ec95365d",
-        "getTrip": "e94bac85b2991861",
-        "listSavedLists": "741c0fa12add28de",
-        "getRewards": "96ed607f59ccc088",
-        "getProfile": "ab6acc5681e004ee",
-        "searchCruises": "a21af92f0607b4ef",
-        "getActivityDetails": "f1ef0dbf6154fe8d",
-        "searchVacationRentals": "6f343e84515d23c6",
-        "searchHotels": "370c6398f48b296c",
-        "signup": "6a16cd024504f135",
-        "confirmSignup": "95a96f697e6be76a"
+        "searchPackages": "c708107ae33ca181",
+        "searchFlights": "24c83e646d3f92f4",
+        "suggestDestinations": "f73984d66c35f40d",
+        "getHotelDetails": "23142150fbb69a4a",
+        "getHotelReviews": "c352098c42437b19",
+        "searchCars": "17bb27ec1c39ec07",
+        "searchActivities": "e5d5042b30807bcb",
+        "listDeals": "1a943fb7b77fa6b1",
+        "listTrips": "5b42ad9cccb111e7",
+        "getTrip": "3b119f1ac497b24d",
+        "listSavedLists": "4613be2d0a525663",
+        "getRewards": "7b325eecf1365801",
+        "getProfile": "fde28680c96773a1",
+        "searchCruises": "f475a988d7f162cf",
+        "getActivityDetails": "e3db9cf5899a7f56",
+        "searchVacationRentals": "066080e61eba133b",
+        "searchHotels": "d9bde4f2123592e3",
+        "signup": "651e4eca25ce0cbb",
+        "confirmSignup": "6df9ec63e886fda5"
       }
     },
     "providers.expireddomains": {
@@ -99020,6 +99020,129 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getFinanceEstimate": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "nameplate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "trim",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "year",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "postalCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "plan",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "finance"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "lease"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "termMonths",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "downPayment",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "tradeInValue",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "tradeInPayoff",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "milesPerYear",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "apr",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getOwnerManual": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "nameplate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "year",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getRecalls": [
           {
             "name": "vin",
@@ -99031,16 +99154,18 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findDealers": "e32d497fde3feab1",
-        "listNameplates": "3ba3fb82741dd8f1",
-        "getOffers": "2ba27736152e2907",
-        "getModelDetails": "cd4861b0d7bd86fc",
-        "compareModels": "7e321480e2a96d3a",
-        "listColors": "a72a63bce47679d3",
-        "searchInventory": "68f352cf0d7f09c2",
-        "getVehicle": "5c52bb9cbcd523db",
-        "getMaintenanceSchedule": "332b399545376262",
-        "getRecalls": "43ecd11ca4064dce"
+        "findDealers": "36945e260925fd64",
+        "listNameplates": "f39786eb8435a22e",
+        "getOffers": "734a1bbfe9f4e67d",
+        "getModelDetails": "b710b8577507e6a0",
+        "compareModels": "0777aed1ff3541ac",
+        "listColors": "ce4f802c9ec42a3e",
+        "searchInventory": "8a8530d09a804409",
+        "getVehicle": "76767069171adc4f",
+        "getMaintenanceSchedule": "2d863b066b078655",
+        "getFinanceEstimate": "4718c882e45befa8",
+        "getOwnerManual": "96d609016c5b2589",
+        "getRecalls": "1d499f7b3e1c48f6"
       }
     },
     "providers.formax": {
@@ -167283,6 +167408,867 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "getProduct": "1d6ec0f6d335b3bc",
         "search": "9f490bd9b2d565dd"
+      }
+    },
+    "providers.miswag": {
+      "defs": {},
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "relevance"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_asc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_desc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "top_rated"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "filters",
+                  "schema": {
+                    "k": "record",
+                    "value": {
+                      "k": "array",
+                      "of": {
+                        "k": "string"
+                      }
+                    }
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "semantic",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "productId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listProductReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "productId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "cursor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProductGuarantees": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "itemId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getCategories": [],
+        "getCategory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listCategoryProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "level",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": 2
+                      },
+                      {
+                        "k": "literal",
+                        "v": 3
+                      },
+                      {
+                        "k": "literal",
+                        "v": 4
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "relevance"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_asc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_desc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "most_popular"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "filters",
+                  "schema": {
+                    "k": "record",
+                    "value": {
+                      "k": "array",
+                      "of": {
+                        "k": "string"
+                      }
+                    }
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getBrand": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "brand",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "relevance"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_asc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_desc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "most_popular"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "filters",
+                  "schema": {
+                    "k": "record",
+                    "value": {
+                      "k": "array",
+                      "of": {
+                        "k": "string"
+                      }
+                    }
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listBrands": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "cursor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getCollection": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "collection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "relevance"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_asc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_desc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "most_popular"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "filters",
+                  "schema": {
+                    "k": "record",
+                    "value": {
+                      "k": "array",
+                      "of": {
+                        "k": "string"
+                      }
+                    }
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getMerchant": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "merchant",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listMerchantProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "merchant",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "relevance"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_asc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_desc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "most_popular"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "filters",
+                  "schema": {
+                    "k": "record",
+                    "value": {
+                      "k": "array",
+                      "of": {
+                        "k": "string"
+                      }
+                    }
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listMerchantReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "merchant",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "cursor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listMerchants": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "cursor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getDeliveryCities": [],
+        "getReturnPolicy": [],
+        "listDeals": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "relevance"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_asc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_desc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "most_popular"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "filters",
+                  "schema": {
+                    "k": "record",
+                    "value": {
+                      "k": "array",
+                      "of": {
+                        "k": "string"
+                      }
+                    }
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listNewArrivals": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "relevance"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_asc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_desc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "most_popular"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "filters",
+                  "schema": {
+                    "k": "record",
+                    "value": {
+                      "k": "array",
+                      "of": {
+                        "k": "string"
+                      }
+                    }
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProductFilters": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "level",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": 2
+                      },
+                      {
+                        "k": "literal",
+                        "v": 3
+                      },
+                      {
+                        "k": "literal",
+                        "v": 4
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "brand",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "collection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "merchant",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "list",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "deals"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "new_arrivals"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "filters",
+                  "schema": {
+                    "k": "record",
+                    "value": {
+                      "k": "array",
+                      "of": {
+                        "k": "string"
+                      }
+                    }
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "5d421e69531b9cea",
+        "getProduct": "a57fb361f8dfe683",
+        "listProductReviews": "5b053b7b871d17d0",
+        "getProductGuarantees": "62519205e922e1d2",
+        "getCategories": "93300b3bb0b8ce1c",
+        "getCategory": "bca75c637ba43e55",
+        "listCategoryProducts": "c5ab31124421528c",
+        "getBrand": "c8b66fc0e9759461",
+        "listBrands": "6c0a6c3962975778",
+        "getCollection": "db207befcdadb2dd",
+        "getMerchant": "eeeaa42e1cd1b53a",
+        "listMerchantProducts": "4ae6cbdb76a7b5ec",
+        "listMerchantReviews": "c0121909083d25a1",
+        "listMerchants": "6c0a6c3962975778",
+        "getDeliveryCities": "40f78ae3b8d07aae",
+        "getReturnPolicy": "a87b21e1c3b1f266",
+        "listDeals": "2d8a4c3b2966b727",
+        "listNewArrivals": "2d8a4c3b2966b727",
+        "getProductFilters": "2a3b3c24226f0f4f"
       }
     },
     "providers.mixbook": {
