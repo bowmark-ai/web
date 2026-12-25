@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: d09df8d0e1dd04ff5630adfc5034545da206d2c41d0a7d8494ae3fe68fc5af99
-// 104 capabilities, 1312 providers, 8333 typed functions, 20 refused.
+// Manifest version: 7103aa03a393356dc5c4e54bbe07747e146e10dcd5f2c0b27f808045bb9c1ae9
+// 104 capabilities, 1313 providers, 8339 typed functions, 20 refused.
 // 159,822 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 43,959 sites under bowmark.sites, 587,055 functions, sharing 6,942 interface(s).
 //
@@ -115220,12 +115220,13 @@ interface MeetupGroup {
 declare namespace BowmarkProvider_menards {
   // ── Menards — the unit's own declarations, verbatim ──
 interface MenardsSearchArgs {
-  query: string; // what a shopper types into Menards search, e.g. "cordless drill"
+  query: string; // what a shopper types into Menards search, e.g. "cordless drill", or a SKU
   limit?: number; // at most 40 (one results page)
+  after?: string; // coverage.nextCursor of an earlier answer for the same query
 }
 
 interface MenardsProduct {
-  sku: string; // Menards SKU #
+  sku: string | null; // Menards SKU #; null on an item sold only by special order
   itemId: string | null;
   modelNumber: string | null;
   title: string;
@@ -115241,8 +115242,18 @@ interface MenardsProduct {
 
 interface MenardsSearchResult {
   query: string;
-  totalResults: number | null;
+  totalResults: number | null; // Menards' own match count
   products: MenardsProduct[];
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -115252,10 +115263,11 @@ interface MenardsSearchResult {
    */
   interface Unit {
     /**
-     * Searches Menards' product catalog for a shopper's query (e.g. "cordless drill") and returns
-     * the first page of listings with sale price, regular price, mail-in rebate, price after
-     * rebate, SKU, model, delivery/pickup availability, image and product link. A real browser
-     * load, so expect 10-30 s.
+     * Searches Menards' product catalog for a shopper's query (e.g. "cordless drill") or a SKU and
+     * returns up to 40 listings with sale price, regular price, mail-in rebate, price after
+     * rebate, SKU, model, delivery/pickup availability, image and product link. `totalResults` is
+     * Menards' own match count; pass `coverage.nextCursor` back as `after` with the same query to
+     * read on, until it is null.
      */
     search(args: MenardsSearchArgs): Promise<MenardsSearchResult>;
   }
@@ -167259,6 +167271,171 @@ interface TagtransShipmentRateEmail {
      * not send the email.
      */
     createShipmentRateEmail(args: CreateTagtransShipmentRateEmailArgs): Promise<TagtransShipmentRateEmail>;
+  }
+}
+
+declare namespace BowmarkProvider_talabat {
+  // ── talabat — the unit's own declarations, verbatim ──
+interface TalabatArea {
+  area_id: string;
+  name: string;
+  slug: string;
+  url: string;
+}
+
+interface TalabatAreas {
+  results: TalabatArea[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  listed: number;
+  cities: { name: string; slug: string }[];
+  complete: boolean; // always false: the page lists a selection of areas
+  url: string;
+}
+
+interface TalabatRestaurant {
+  restaurant: string;
+  restaurant_id: string;
+  name: string;
+  branch_name: string | null;
+  cuisines: string[];
+  rating: number | null;
+  ratings_count: number | null;
+  status: string | null;
+  delivery_time: string | null;
+  delivery_fee: number | null;
+  minimum_order: number | null;
+  discount: string | null;
+  deal: string | null;
+  live_tracking: boolean;
+  pays_cash: boolean;
+  pays_card: boolean;
+  pre_order: boolean;
+  url: string;
+}
+
+interface TalabatOption {
+  value: string;
+  name: string;
+}
+
+interface TalabatRestaurants {
+  results: TalabatRestaurant[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  area: { area_id: string; name: string; city: string | null };
+  currency: string;
+  cuisines: TalabatOption[];
+  filters: TalabatOption[];
+  sorts: TalabatOption[];
+  url: string;
+}
+
+interface TalabatMenuItem {
+  name: string;
+  section: string | null;
+  description: string | null;
+  price: number | null;
+  old_price: number | null;
+  image: string | null;
+}
+
+interface TalabatRestaurantDetail { // status, delivery time, fee and minimum order are on listRestaurants rows only
+  restaurant: string;
+  restaurant_id: string;
+  name: string;
+  branch_name: string | null;
+  cuisines: string[];
+  rating: number | null;
+  ratings_count: number | null;
+  live_tracking: boolean;
+  pays_cash: boolean;
+  pays_card: boolean;
+  pre_order: boolean;
+  area: { area_id: string; name: string; city: string | null };
+  currency: string;
+  latitude: number | null;
+  longitude: number | null;
+  menu: TalabatMenuItem[];
+  language: string;
+  url: string;
+}
+
+interface TalabatReview {
+  date: string | null;
+  rating: number | null;
+  text: string;
+}
+
+interface TalabatReviews {
+  results: TalabatReview[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  restaurant: string;
+}
+
+interface TalabatBrandRow {
+  brand: string;
+  name: string;
+  cuisines: string[];
+  logo: string | null;
+  url: string;
+}
+
+interface TalabatBrands {
+  results: TalabatBrandRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  query: string | null;
+  url: string;
+}
+
+interface TalabatBrand {
+  brand: string;
+  brand_id: string;
+  name: string;
+  cuisines: string[];
+  rating: number | null;
+  ratings_count: number | null;
+  logo: string | null;
+  best_sellers: { name: string; category: string | null; image: string | null }[];
+  url: string;
+}
+
+  /**
+   * talabat Iraq food delivery: delivery areas, the restaurants and shops that deliver to one,
+   * menus and prices in IQD, reviews and brands.
+   */
+  interface Unit {
+    /** talabat Iraq delivery areas, 100 a page, optionally narrowed by words in the name. */
+    listAreas(args: {query?: string, page?: number, language?: "en" | "ar" | "ku-so" | "ku-ba"}): Promise<TalabatAreas>;
+
+    /** Restaurants and shops delivering to one area of Iraq, 15 a page, with filters and sort. */
+    listRestaurants(args: {area: string, page?: number, cuisines?: string | string[], filters?: string | string[], sort?: string, language?: "en" | "ar" | "ku-so" | "ku-ba"}): Promise<TalabatRestaurants>;
+
+    /** One restaurant branch as it delivers to an area, with its menu and prices. */
+    getRestaurant(args: {restaurant: string, area?: string, language?: "en" | "ar" | "ku-so" | "ku-ba"}): Promise<TalabatRestaurantDetail>;
+
+    /** What customers wrote about one restaurant branch, newest first. */
+    listReviews(args: {restaurant: string, page?: number, page_size?: number}): Promise<TalabatReviews>;
+
+    /** Restaurant and shop brands across Iraq, 30 a page, or those matching a name. */
+    listBrands(args: {query?: string, page?: number, language?: "en" | "ar" | "ku-so" | "ku-ba"}): Promise<TalabatBrands>;
+
+    /** One brand country-wide: rating, cuisines, logo and best sellers. */
+    getBrand(args: {brand: string, language?: "en" | "ar" | "ku-so" | "ku-ba"}): Promise<TalabatBrand>;
   }
 }
 
@@ -1243142,6 +1243319,7 @@ interface BowmarkProviders {
   szukajwarchiwach_gov_pl: BowmarkProvider_szukajwarchiwach_gov_pl.Unit;
   tableau_public: BowmarkProvider_tableau_public.Unit;
   tagtrans_net: BowmarkProvider_tagtrans_net.Unit;
+  talabat: BowmarkProvider_talabat.Unit;
   talbots: BowmarkProvider_talbots.Unit;
   taleo: BowmarkProvider_taleo.Unit;
   talkmezzo: BowmarkProvider_talkmezzo.Unit;

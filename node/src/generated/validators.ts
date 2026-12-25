@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: d09df8d0e1dd04ff5630adfc5034545da206d2c41d0a7d8494ae3fe68fc5af99
-// 8305 checked, 20 unchecked.
+// Manifest version: 7103aa03a393356dc5c4e54bbe07747e146e10dcd5f2c0b27f808045bb9c1ae9
+// 8311 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "d09df8d0e1dd04ff5630adfc5034545da206d2c41d0a7d8494ae3fe68fc5af99",
+  "version": "7103aa03a393356dc5c4e54bbe07747e146e10dcd5f2c0b27f808045bb9c1ae9",
   "units": {
     "address_validation": {
       "defs": {
@@ -165111,6 +165111,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -165128,7 +165135,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "55274c9c28e684ae"
+        "search": "5411e92c9117cc5f"
       }
     },
     "providers.mensjournal": {
@@ -243221,6 +243228,337 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "getShipmentRateForm": "9f2eb6bac69bf700",
         "createShipmentRateEmail": "7b75f3813c800aba"
+      }
+    },
+    "providers.talabat": {
+      "defs": {},
+      "functions": {
+        "listAreas": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "language",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "en"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ar"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ku-so"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ku-ba"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listRestaurants": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "area",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "cuisines",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "string"
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "filters",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "string"
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "language",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "en"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ar"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ku-so"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ku-ba"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getRestaurant": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "restaurant",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "area",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "language",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "en"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ar"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ku-so"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ku-ba"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "restaurant",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page_size",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listBrands": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "language",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "en"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ar"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ku-so"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ku-ba"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getBrand": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "brand",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "language",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "en"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ar"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ku-so"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ku-ba"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listAreas": "9150d98adb12b9a7",
+        "listRestaurants": "795f7116025da4c6",
+        "getRestaurant": "d94711a307b52a98",
+        "listReviews": "cd195250747a169c",
+        "listBrands": "a1391f8b3b78f609",
+        "getBrand": "90d6769380b5f2ab"
       }
     },
     "providers.talbots": {

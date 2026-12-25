@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d09df8d0e1dd04ff5630adfc5034545da206d2c41d0a7d8494ae3fe68fc5af99
-# 104 capabilities, 1312 providers, 8305 typed functions, 20 refused.
+# Manifest version: 7103aa03a393356dc5c4e54bbe07747e146e10dcd5f2c0b27f808045bb9c1ae9
+# 104 capabilities, 1313 providers, 8311 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -77605,14 +77605,16 @@ class Prv_meetup_MeetupGroup_Out(TypedDict):
 class Prv_menards_MenardsSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_menards_MenardsSearchResult_Out(TypedDict):
     query: str
     totalResults: float | None
     products: list[Prv_menards_MenardsProduct_Out]
+    coverage: Prv_menards_ListCoverage_Out
 
 class Prv_menards_MenardsProduct_Out(TypedDict):
-    sku: str
+    sku: str | None
     itemId: str | None
     modelNumber: str | None
     title: str
@@ -77624,6 +77626,14 @@ class Prv_menards_MenardsProduct_Out(TypedDict):
     availableForPickup: bool | None
     imageUrl: str | None
     url: str
+
+class Prv_menards_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_mensjournal_LatestArticlesArgs_In(TypedDict):
     query: NotRequired[str]
@@ -113542,6 +113552,183 @@ class Prv_tagtrans_net_TagtransShipmentRateEmail_Out(TypedDict):
     recipient: str
     subject: str
     body: str
+
+class Prv_talabat_listAreas_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    language: NotRequired[Literal["en"] | Literal["ar"] | Literal["ku-so"] | Literal["ku-ba"]]
+
+class Prv_talabat_TalabatAreas_Out(TypedDict):
+    results: list[Prv_talabat_TalabatArea_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    listed: float
+    cities: list[Prv_talabat_TalabatAreas_Out_cities_item_Out]
+    complete: bool
+    url: str
+
+class Prv_talabat_TalabatArea_Out(TypedDict):
+    area_id: str
+    name: str
+    slug: str
+    url: str
+
+class Prv_talabat_TalabatAreas_Out_cities_item_Out(TypedDict):
+    name: str
+    slug: str
+
+class Prv_talabat_listRestaurants_args_In(TypedDict):
+    area: str
+    page: NotRequired[float]
+    cuisines: NotRequired[str | Sequence[str]]
+    filters: NotRequired[str | Sequence[str]]
+    sort: NotRequired[str]
+    language: NotRequired[Literal["en"] | Literal["ar"] | Literal["ku-so"] | Literal["ku-ba"]]
+
+class Prv_talabat_TalabatRestaurants_Out(TypedDict):
+    results: list[Prv_talabat_TalabatRestaurant_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    area: Prv_talabat_TalabatRestaurants_Out_area_Out
+    currency: str
+    cuisines: list[Prv_talabat_TalabatOption_Out]
+    filters: list[Prv_talabat_TalabatOption_Out]
+    sorts: list[Prv_talabat_TalabatOption_Out]
+    url: str
+
+class Prv_talabat_TalabatRestaurant_Out(TypedDict):
+    restaurant: str
+    restaurant_id: str
+    name: str
+    branch_name: str | None
+    cuisines: list[str]
+    rating: float | None
+    ratings_count: float | None
+    status: str | None
+    delivery_time: str | None
+    delivery_fee: float | None
+    minimum_order: float | None
+    discount: str | None
+    deal: str | None
+    live_tracking: bool
+    pays_cash: bool
+    pays_card: bool
+    pre_order: bool
+    url: str
+
+class Prv_talabat_TalabatRestaurants_Out_area_Out(TypedDict):
+    area_id: str
+    name: str
+    city: str | None
+
+class Prv_talabat_TalabatOption_Out(TypedDict):
+    value: str
+    name: str
+
+class Prv_talabat_getRestaurant_args_In(TypedDict):
+    restaurant: str
+    area: NotRequired[str]
+    language: NotRequired[Literal["en"] | Literal["ar"] | Literal["ku-so"] | Literal["ku-ba"]]
+
+class Prv_talabat_TalabatRestaurantDetail_Out(TypedDict):
+    restaurant: str
+    restaurant_id: str
+    name: str
+    branch_name: str | None
+    cuisines: list[str]
+    rating: float | None
+    ratings_count: float | None
+    live_tracking: bool
+    pays_cash: bool
+    pays_card: bool
+    pre_order: bool
+    area: Prv_talabat_TalabatRestaurantDetail_Out_area_Out
+    currency: str
+    latitude: float | None
+    longitude: float | None
+    menu: list[Prv_talabat_TalabatMenuItem_Out]
+    language: str
+    url: str
+
+class Prv_talabat_TalabatRestaurantDetail_Out_area_Out(TypedDict):
+    area_id: str
+    name: str
+    city: str | None
+
+class Prv_talabat_TalabatMenuItem_Out(TypedDict):
+    name: str
+    section: str | None
+    description: str | None
+    price: float | None
+    old_price: float | None
+    image: str | None
+
+class Prv_talabat_listReviews_args_In(TypedDict):
+    restaurant: str
+    page: NotRequired[float]
+    page_size: NotRequired[float]
+
+class Prv_talabat_TalabatReviews_Out(TypedDict):
+    results: list[Prv_talabat_TalabatReview_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    restaurant: str
+
+class Prv_talabat_TalabatReview_Out(TypedDict):
+    date: str | None
+    rating: float | None
+    text: str
+
+class Prv_talabat_listBrands_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    language: NotRequired[Literal["en"] | Literal["ar"] | Literal["ku-so"] | Literal["ku-ba"]]
+
+class Prv_talabat_TalabatBrands_Out(TypedDict):
+    results: list[Prv_talabat_TalabatBrandRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    query: str | None
+    url: str
+
+class Prv_talabat_TalabatBrandRow_Out(TypedDict):
+    brand: str
+    name: str
+    cuisines: list[str]
+    logo: str | None
+    url: str
+
+class Prv_talabat_getBrand_args_In(TypedDict):
+    brand: str
+    language: NotRequired[Literal["en"] | Literal["ar"] | Literal["ku-so"] | Literal["ku-ba"]]
+
+class Prv_talabat_TalabatBrand_Out(TypedDict):
+    brand: str
+    brand_id: str
+    name: str
+    cuisines: list[str]
+    rating: float | None
+    ratings_count: float | None
+    logo: str | None
+    best_sellers: list[Prv_talabat_TalabatBrand_Out_best_sellers_item_Out]
+    url: str
+
+class Prv_talabat_TalabatBrand_Out_best_sellers_item_Out(TypedDict):
+    name: str
+    category: str | None
+    image: str | None
 
 class Prv_talbots_search_opts_In(TypedDict):
     limit: NotRequired[float]
@@ -172500,10 +172687,11 @@ class Prv_menards(Protocol):
     """
 
     async def search(self, args: Prv_menards_MenardsSearchArgs_In, /) -> Prv_menards_MenardsSearchResult_Out:
-        """Searches Menards' product catalog for a shopper's query (e.g. "cordless drill") and
-        returns the first page of listings with sale price, regular price, mail-in rebate, price
-        after rebate, SKU, model, delivery/pickup availability, image and product link. A real
-        browser load, so expect 10-30 s.
+        """Searches Menards' product catalog for a shopper's query (e.g. "cordless drill") or a SKU
+        and returns up to 40 listings with sale price, regular price, mail-in rebate, price
+        after rebate, SKU, model, delivery/pickup availability, image and product link.
+        `totalResults` is Menards' own match count; pass `coverage.nextCursor` back as `after`
+        with the same query to read on, until it is null.
         """
 
 class Prv_mensjournal(Protocol):
@@ -188444,6 +188632,29 @@ class Prv_tagtrans_net(Protocol):
         does not send the email.
         """
 
+class Prv_talabat(Protocol):
+    """talabat Iraq food delivery: delivery areas, the restaurants and shops that deliver to
+    one, menus and prices in IQD, reviews and brands.
+    """
+
+    async def listAreas(self, args: Prv_talabat_listAreas_args_In, /) -> Prv_talabat_TalabatAreas_Out:
+        """talabat Iraq delivery areas, 100 a page, optionally narrowed by words in the name."""
+
+    async def listRestaurants(self, args: Prv_talabat_listRestaurants_args_In, /) -> Prv_talabat_TalabatRestaurants_Out:
+        """Restaurants and shops delivering to one area of Iraq, 15 a page, with filters and sort."""
+
+    async def getRestaurant(self, args: Prv_talabat_getRestaurant_args_In, /) -> Prv_talabat_TalabatRestaurantDetail_Out:
+        """One restaurant branch as it delivers to an area, with its menu and prices."""
+
+    async def listReviews(self, args: Prv_talabat_listReviews_args_In, /) -> Prv_talabat_TalabatReviews_Out:
+        """What customers wrote about one restaurant branch, newest first."""
+
+    async def listBrands(self, args: Prv_talabat_listBrands_args_In, /) -> Prv_talabat_TalabatBrands_Out:
+        """Restaurant and shop brands across Iraq, 30 a page, or those matching a name."""
+
+    async def getBrand(self, args: Prv_talabat_getBrand_args_In, /) -> Prv_talabat_TalabatBrand_Out:
+        """One brand country-wide: rating, cuisines, logo and best sellers."""
+
 class Prv_talbots(Protocol):
     """Talbots women's clothing: search the catalog for products and categories, and read one
     product's price range, colors, sizes and stock.
@@ -199992,6 +200203,7 @@ class BowmarkProviders(Protocol):
     szukajwarchiwach_gov_pl: Prv_szukajwarchiwach_gov_pl
     tableau_public: Prv_tableau_public
     tagtrans_net: Prv_tagtrans_net
+    talabat: Prv_talabat
     talbots: Prv_talbots
     taleo: Prv_taleo
     talkmezzo: Prv_talkmezzo
