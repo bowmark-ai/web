@@ -175,6 +175,8 @@ const DIR = { n: "n", s: "s", e: "e", w: "w", north: "n", south: "s", east: "e",
 // A unit, suite or building number before the street is dropped; a direction is kept, and two
 // addresses differ when both name a direction and they disagree (100 E Randolph != 100 W Randolph).
 const PREFIX = new Set(["avenue", "ave", "st", "saint", "mount", "mt", "fort", "ft"]);
+// "560 Fourth Ave" is the state's "560 4TH AVE".
+const ORDINAL_WORDS = { first: "1", second: "2", third: "3", fourth: "4", fifth: "5", sixth: "6", seventh: "7", eighth: "8", ninth: "9", tenth: "10", eleventh: "11", twelfth: "12" };
 const addrParts = (a) => {
   const t = fold(a).replace(/[.,#]/g, " ").replace(/\b(suite|ste|unit|apt|bldg|building|fl|floor|rm|room)\s+\S+/g, " ").split(/\s+/).filter(Boolean);
   const i = t.findIndex((x) => /^\d+/.test(x));
@@ -187,7 +189,7 @@ const addrParts = (a) => {
   const endsAtType = /^(st|street|ave|avenue)$/.test(rest[1] ?? "") && /^(ne|nw|se|sw)?$/.test(rest[2] ?? "");
   const dir = endsAtType ? "" : (DIR[rest[0]] ?? "");
   const r = dir ? rest.slice(1) : rest;
-  let street = (r[0] ?? "").replace(/^(\d+)(st|nd|rd|th)$/, "$1");
+  let street = (ORDINAL_WORDS[r[0]] ?? r[0] ?? "").replace(/^(\d+)(st|nd|rd|th)$/, "$1");
   if (PREFIX.has(street) && r[1]) street = `${street} ${r[1]}`;
   return { lo, hi: hi >= lo ? hi : lo, dir, street };
 };
@@ -1372,16 +1374,17 @@ if (state === "IL" && !agentOffice(company, "")) {
   }
 }
 if (state === "IL" && ilFiled) step("illinois-sos", "skipped", "the Illinois filing already named a person at this address, or a city record named the owner");
-// A run is killed at ~82 s with nothing returned, and the SOS search allows itself 68 s (measured
-// p50 53 s, max 69 s on prod, 2026-12-25). Started later than 10 s in, it can take the whole answer
-// down with it (chi-002, chi-008), so skip it and return what is already known.
-const ilSosLate = state === "IL" && !ilFiled && Date.now() - runStartedMs > 10000;
+// A run is killed at ~82 s with nothing returned, and the SOS search takes p50 53 s, max 69 s (prod,
+// 2026-12-25). It gets only the time left before second 68 and is skipped when that is too little to
+// answer in (chi-002, chi-008 were killed with it still running).
+const ilSosBudgetMs = Math.min(68000, 68000 - (Date.now() - runStartedMs));
+const ilSosLate = state === "IL" && !ilFiled && ilSosBudgetMs < 25000;
 if (ilSosLate) step("illinois-sos", "skipped", `${Math.round((Date.now() - runStartedMs) / 1000)} s into the run: the search could not finish before the run ceiling, so the answer so far is returned`);
 if (state === "IL" && !ilFiled && !ilSosLate) {
   try {
-    // The provider owns one 30 s deadline across browser acquisition, search, retry and detail reads.
-    // Recipe scripts run in the sandbox and cannot add their own timers.
-    const search = await bowmark.providers.ilsos_gov.searchEntities({ name: company.replace(/[.,]/g, "").slice(0, 30).trim(), details: 2 });
+    // The provider owns one deadline across browser acquisition, search, retry and detail reads;
+    // recipe scripts run in the sandbox and cannot add their own timers.
+    const search = await bowmark.providers.ilsos_gov.searchEntities({ name: company.replace(/[.,]/g, "").slice(0, 30).trim(), details: 2, budgetMs: ilSosBudgetMs });
     const filings = (search.details ?? []).filter((e) => sameName(e.name, company) || (e.assumedNames ?? []).some((a) => sameName(a.name, company)));
     if (!filings.length) step("illinois-sos", "no-match", `${search.entities.length} entities named like it, none read as this business`);
     else {
@@ -1643,7 +1646,9 @@ if ((!owner || owner.confidence === "low") && isLaCounty) {
 // Only a license at THIS street number whose business or licensee name is this business (or the legal
 // name the city registration gave) counts. A withdrawn, cancelled, revoked or surrendered license is
 // someone else's past, never read. An officer is "medium"; a stockholder is only a lead.
-const ABC_DEAD = /CANCEL|WTHDRN|WITHDR|REVOK|SURREND|EXPIR/i;
+const ABC_DEAD = /CANCEL|WTHDRN|WITHDR|REVOK|AUTREV|SURREND|EXPIR/i;
+// One license number can carry several types, "47-(ACTIVE), 77-(CANCEL)": dead only when all are.
+const abcDead = (status) => String(status).split(",").every((t) => ABC_DEAD.test(t));
 const abcPerson = (raw) => {
   // "CHOI, HSIAO YING" (last, first) -> "Hsiao Ying Choi"; a company ("STABLEFORD INC.") stays as it is.
   const t = text(raw).replace(/\s+/g, " ");
@@ -1666,7 +1671,7 @@ if (state === "CA" && houseNumber && streetWord && town && (!owner || owner.conf
     if (/License Number:\s*\d+/.test(body) && !/\|\s*License Number\s*\|/.test(body)) {
       const num = body.match(/License Number:\s*(\d+)/)[1];
       const sec = (h) => (body.split(new RegExp(`##\\s*${h}\\s*\\n`))[1] ?? "").split(/\n\s*\n/)[0].trim();
-      licenses = [{ number: num, licensee: (body.match(/\*\*Licensee\*\*:\s*(.+)/) ?? [])[1] ?? "", business: sec("Business Name"), address: sec("Business Address").replace(/\s*,.*$/, ""), status: (body.match(/License Type Status:\s*(\S+)/) ?? [])[1] ?? "", page: body }];
+      licenses = [{ number: num, licensee: (body.match(/\*\*Licensee\*\*:\s*(.+)/) ?? [])[1] ?? "", business: sec("Business Name"), address: sec("Business Address").replace(/\s*,.*$/, ""), status: [...body.matchAll(/License Type Status:\s*(\S+)/g)].map((m) => m[1]).join(", "), page: body }];
     } else if (/\|\s*License Number\s*\|/.test(body)) {
       for (const line of body.split("\n")) {
         const c = line.split("|").map((x) => x.trim());
@@ -1676,7 +1681,7 @@ if (state === "CA" && houseNumber && streetWord && town && (!owner || owner.conf
       }
     } else if (!/No license found/i.test(body)) throw new Error("license lookup page changed: neither a license, a list nor 'No license found'");
     const legal = laEntityRegistrant && laEntityRegistrant !== "an unnamed entity" ? laEntityRegistrant : "";
-    const mine = licenses.filter((l) => sameAddress(l.address, address) && !ABC_DEAD.test(l.status) && (sameName(l.business, company) || sameName(l.licensee, company) || (legal && sameName(l.licensee, legal))));
+    const mine = licenses.filter((l) => sameAddress(l.address, address) && !abcDead(l.status) && (sameName(l.business, company) || sameName(l.licensee, company) || (legal && sameName(l.licensee, legal))));
     // During a sale the seller's license and the buyer's pending one sit at the same address under one
     // name; numbers are issued in order, so the newest license is the one the business runs on now.
     mine.sort((a, b) => Number(b.number) - Number(a.number));

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e94bf4ed70a99d26ad3f38cf7b1ad434fe87a62205716b6b3a302e10ecc1f35e
-# 104 capabilities, 1308 providers, 8256 typed functions, 20 refused.
+# Manifest version: f770790432d088394fb4652218b60d5f17cbf621628739d9b175c85da0dc17bf
+# 104 capabilities, 1309 providers, 8270 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -34020,6 +34020,270 @@ class Prv_delaware_corps_ListCoverage_Out(TypedDict):
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
 
+class Prv_delivery_yallago_net_listCities_args_In(TypedDict):
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_delivery_yallago_net_delivery_yallago_netCities_Out(TypedDict):
+    results: list[Prv_delivery_yallago_net_delivery_yallago_netCity_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_delivery_yallago_net_delivery_yallago_netCity_Out(TypedDict):
+    city: str | None
+    cityId: float | None
+    name: str | None
+    currency: str | None
+    timezone: str | None
+    latitude: float | None
+    longitude: float | None
+
+class Prv_delivery_yallago_net_getCityInfo_args_In(TypedDict):
+    city: NotRequired[str]
+
+class Prv_delivery_yallago_net_delivery_yallago_netCityInfo_Out(TypedDict):
+    city: str
+    minOrderPrice: float | None
+    currency: str | None
+    paymentTypes: list[str]
+    orderTypes: list[str]
+    preorder: str | None
+    openNow: bool | None
+    nextOpenTime: str | None
+    workingHours: list[Prv_delivery_yallago_net_delivery_yallago_netHours_Out]
+    timezone: str | None
+    tipsEnabled: bool
+    tipValues: list[float]
+    customerPhone: str | None
+
+Prv_delivery_yallago_net_delivery_yallago_netHours_Out = TypedDict(
+    "Prv_delivery_yallago_net_delivery_yallago_netHours_Out",
+    {
+    "day": str,
+    "from": str | None,
+    "until": str | None,
+    "crossesMidnight": bool,
+    },
+)
+
+class Prv_delivery_yallago_net_getHomePage_args_In(TypedDict):
+    city: NotRequired[str]
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+
+class Prv_delivery_yallago_net_delivery_yallago_netHomePage_Out(TypedDict):
+    city: str
+    popularRestaurantIds: list[float]
+    offerRestaurantIds: list[float]
+    restaurants: list[Prv_delivery_yallago_net_delivery_yallago_netRestaurant_Out]
+    banners: list[Prv_delivery_yallago_net_delivery_yallago_netHomePage_Out_banners_item_Out]
+
+class Prv_delivery_yallago_net_delivery_yallago_netRestaurant_Out(TypedDict):
+    restaurantId: float | None
+    name: str | None
+    rating: float | None
+    categories: list[str]
+    categoriesAr: list[str]
+    tags: list[str]
+    openNow: bool
+    available: bool
+    street: str | None
+    address: str | None
+    city: str | None
+    latitude: float | None
+    longitude: float | None
+    vendorType: str | None
+    orderTypes: list[str]
+    workingHours: list[Prv_delivery_yallago_net_delivery_yallago_netHours_Out]
+    logoUrl: str | None
+    imageUrl: str | None
+    restaurantUrl: str
+    deliveryFee: float | None
+    distanceKm: float | None
+    deliveryMinutes: list[float] | None
+
+class Prv_delivery_yallago_net_delivery_yallago_netHomePage_Out_banners_item_Out(TypedDict):
+    restaurantId: float | None
+    position: float | None
+    imageUrl: str | None
+
+class Prv_delivery_yallago_net_listCategories_args_In(TypedDict):
+    query: NotRequired[str]
+    city: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_delivery_yallago_net_delivery_yallago_netCategories_Out(TypedDict):
+    results: list[Prv_delivery_yallago_net_delivery_yallago_netCategory_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_delivery_yallago_net_delivery_yallago_netCategory_Out(TypedDict):
+    categoryId: float | None
+    name: str | None
+    nameAr: str | None
+    restaurants: float
+    subcategories: list[Prv_delivery_yallago_net_delivery_yallago_netCategory_Out_subcategories_item_Out]
+
+class Prv_delivery_yallago_net_delivery_yallago_netCategory_Out_subcategories_item_Out(TypedDict):
+    categoryId: float | None
+    name: str | None
+    nameAr: str | None
+    restaurants: float
+
+class Prv_delivery_yallago_net_searchRestaurants_args_In(TypedDict):
+    query: NotRequired[str]
+    categoryId: NotRequired[float]
+    openNow: NotRequired[bool]
+    tag: NotRequired[Literal["OFFERS"] | Literal["TOP_RATED"] | Literal["FAST_DELIVERY"] | Literal["FREE_DELIVERY"]]
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+    city: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_delivery_yallago_net_delivery_yallago_netRestaurants_Out(TypedDict):
+    results: list[Prv_delivery_yallago_net_delivery_yallago_netRestaurant_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_delivery_yallago_net_listRestaurants_args_In(TypedDict):
+    categoryId: float
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+    city: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_delivery_yallago_net_getRestaurant_args_In(TypedDict):
+    restaurantId: float | str
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+    city: NotRequired[str]
+
+class Prv_delivery_yallago_net_getMenu_args_In(TypedDict):
+    restaurantId: float | str
+
+class Prv_delivery_yallago_net_delivery_yallago_netMenu_Out(TypedDict):
+    restaurantId: float
+    restaurantName: str | None
+    currency: str
+    sections: list[Prv_delivery_yallago_net_delivery_yallago_netMenuSection_Out]
+
+class Prv_delivery_yallago_net_delivery_yallago_netMenuSection_Out(TypedDict):
+    sectionId: float | None
+    name: str | None
+    nameAr: str | None
+    available: bool
+    cookingMinutes: float | None
+    products: list[Prv_delivery_yallago_net_delivery_yallago_netProduct_Out]
+
+class Prv_delivery_yallago_net_delivery_yallago_netProduct_Out(TypedDict):
+    productId: float | None
+    name: str | None
+    nameAr: str | None
+    description: str | None
+    descriptionAr: str | None
+    price: float | None
+    originalPrice: float | None
+    available: bool
+    weight: float | None
+    tags: list[str]
+    imageUrl: str | None
+
+class Prv_delivery_yallago_net_getMenuItem_args_In(TypedDict):
+    productId: float
+
+class Prv_delivery_yallago_net_delivery_yallago_netMenuItem_Out(TypedDict):
+    productId: float | None
+    name: str | None
+    nameAr: str | None
+    description: str | None
+    descriptionAr: str | None
+    price: float | None
+    originalPrice: float | None
+    available: bool
+    weight: float | None
+    tags: list[str]
+    imageUrl: str | None
+    optionGroups: list[Prv_delivery_yallago_net_delivery_yallago_netMenuItem_Out_optionGroups_item_Out]
+
+class Prv_delivery_yallago_net_delivery_yallago_netMenuItem_Out_optionGroups_item_Out(TypedDict):
+    groupId: float | None
+    name: str | None
+    nameAr: str | None
+    required: bool
+    multiSelection: bool
+    maxChoices: float | None
+    defaultChoiceId: float | None
+    choices: list[Prv_delivery_yallago_net_delivery_yallago_netMenuItem_Out_optionGroups_item_Out_choices_item_Out]
+
+class Prv_delivery_yallago_net_delivery_yallago_netMenuItem_Out_optionGroups_item_Out_choices_item_Out(TypedDict):
+    choiceId: float | None
+    name: str | None
+    nameAr: str | None
+    price: float | None
+    available: bool
+
+class Prv_delivery_yallago_net_searchMenuItems_args_In(TypedDict):
+    query: str
+    restaurantId: NotRequired[float]
+    city: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_delivery_yallago_net_delivery_yallago_netMenuHits_Out(TypedDict):
+    results: list[Prv_delivery_yallago_net_delivery_yallago_netMenuHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_delivery_yallago_net_delivery_yallago_netMenuHit_Out(TypedDict):
+    productId: float | None
+    name: str | None
+    nameAr: str | None
+    description: str | None
+    restaurantId: float | None
+    restaurantName: str | None
+    sectionId: float | None
+
+class Prv_delivery_yallago_net_listInfoPages_args_In(TypedDict):
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_delivery_yallago_net_delivery_yallago_netInfoPages_Out(TypedDict):
+    results: list[Prv_delivery_yallago_net_delivery_yallago_netInfoPageRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_delivery_yallago_net_delivery_yallago_netInfoPageRow_Out(TypedDict):
+    pageId: float | None
+    title: str | None
+    slug: str | None
+
+class Prv_delivery_yallago_net_getInfoPage_args_In(TypedDict):
+    pageId: float
+
+class Prv_delivery_yallago_net_delivery_yallago_netInfoPage_Out(TypedDict):
+    pageId: float
+    title: str | None
+    slug: str | None
+    text: str
+
 class Prv_dell_SearchProductsArgs_In(TypedDict):
     query: str
 
@@ -62404,6 +62668,7 @@ class Prv_ilsos_gov_IlSearchEntitiesArgs_In(TypedDict):
     name: str
     method: NotRequired[Literal["name"] | Literal["partial"] | Literal["keyword"] | Literal["fileNumber"] | Literal["agent"] | Literal["president"] | Literal["secretary"]]
     details: NotRequired[float]
+    budgetMs: NotRequired[float]
 
 class Prv_ilsos_gov_IlEntitySearch_Out(TypedDict):
     query: str
@@ -103545,6 +103810,46 @@ class Prv_sfgate_sfgatePuzzle_Out(TypedDict):
     title: str
     url: str
     summary: NotRequired[str]
+
+class Prv_sfgate_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_sfgate_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_sfgate_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_sfgate_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_sfgate_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_sfgate_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_sfgate_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_sfgate_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_shein_sheinCategory_Out(TypedDict):
     id: str
@@ -151016,6 +151321,47 @@ class Prv_delaware_corps(Protocol):
         no more, so search a narrower name.
         """
 
+class Prv_delivery_yallago_net(Protocol):
+    """YallaGo! food and shop delivery in Damascus, Syria: restaurants, menus, prices in SYP,
+    delivery fees.
+    """
+
+    async def listCities(self, args: Prv_delivery_yallago_net_listCities_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netCities_Out:
+        """Lists the cities YallaGo delivers in, with their city codes."""
+
+    async def getCityInfo(self, args: Prv_delivery_yallago_net_getCityInfo_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netCityInfo_Out:
+        """Reads a city's ordering rules: minimum order, payment types, opening hours."""
+
+    async def getHomePage(self, args: Prv_delivery_yallago_net_getHomePage_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netHomePage_Out:
+        """Reads what the home page shows: popular and offer restaurants and banners."""
+
+    async def listCategories(self, args: Prv_delivery_yallago_net_listCategories_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netCategories_Out:
+        """Lists restaurant and shop categories (cuisines) with how many places each has."""
+
+    async def searchRestaurants(self, args: Prv_delivery_yallago_net_searchRestaurants_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netRestaurants_Out:
+        """Finds restaurants and shops by name, keyword, street or cuisine."""
+
+    async def listRestaurants(self, args: Prv_delivery_yallago_net_listRestaurants_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netRestaurants_Out:
+        """Lists the restaurants and shops in one category."""
+
+    async def getRestaurant(self, args: Prv_delivery_yallago_net_getRestaurant_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netRestaurant_Out:
+        """Reads one restaurant or shop, with delivery fee when given a location."""
+
+    async def getMenu(self, args: Prv_delivery_yallago_net_getMenu_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netMenu_Out:
+        """Reads one restaurant's full menu with prices."""
+
+    async def getMenuItem(self, args: Prv_delivery_yallago_net_getMenuItem_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netMenuItem_Out:
+        """Reads one menu item with its option groups and choices."""
+
+    async def searchMenuItems(self, args: Prv_delivery_yallago_net_searchMenuItems_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netMenuHits_Out:
+        """Finds menu items by word across restaurants or inside one. No prices: use getMenuItem."""
+
+    async def listInfoPages(self, args: Prv_delivery_yallago_net_listInfoPages_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netInfoPages_Out:
+        """Lists the site's information pages (terms, privacy, promo codes)."""
+
+    async def getInfoPage(self, args: Prv_delivery_yallago_net_getInfoPage_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netInfoPage_Out:
+        """Reads one information page as plain text."""
+
 class Prv_dell(Protocol):
     """Search Dell's storefront and community forums."""
 
@@ -183284,6 +183630,18 @@ class Prv_sfgate(Protocol):
         Typeshift, SpellTower…) with their links from /puzzles/.
         """
 
+    async def signup(self, args: Any, /) -> Prv_sfgate_signup_return_u0_Out | Prv_sfgate_signup_return_u1_Out | Prv_sfgate_signup_return_u2_Out | Prv_sfgate_signup_return_u3_Out:
+        """Makes a NEW SFGATE account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_sfgate_confirmSignup_return_u0_Out | Prv_sfgate_confirmSignup_return_u1_Out | Prv_sfgate_confirmSignup_return_u2_Out | Prv_sfgate_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_shein(Protocol):
     """Shein — search, categories and products read past its risk wall with a home-warmed
     browser; the bag, wishlist and orders as the signed-in caller.
@@ -197870,6 +198228,7 @@ class BowmarkProviders(Protocol):
     deepmind: Prv_deepmind
     defillama: Prv_defillama
     delaware_corps: Prv_delaware_corps
+    delivery_yallago_net: Prv_delivery_yallago_net
     dell: Prv_dell
     deltaairlines: Prv_deltaairlines
     deltadentalins: Prv_deltadentalins

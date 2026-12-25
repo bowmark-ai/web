@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: e94bf4ed70a99d26ad3f38cf7b1ad434fe87a62205716b6b3a302e10ecc1f35e
-// 104 capabilities, 1308 providers, 8284 typed functions, 20 refused.
+// Manifest version: f770790432d088394fb4652218b60d5f17cbf621628739d9b175c85da0dc17bf
+// 104 capabilities, 1309 providers, 8298 typed functions, 20 refused.
 // 159,822 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 40,198 sites under bowmark.sites, 537,001 functions, sharing 6,918 interface(s).
 //
@@ -28690,10 +28690,10 @@ interface PropertyDetails {
   description: string;
   rating: number | null;
   reviewCount: number | null;
-  amenities: string[]; // the site's own labels — read the values off a result, never guess one from prose
-  pricePerNight: number | null;
+  amenities: string[]; // the whole property's, most popular first, in the site's own labels — read the values off a result, never guess one from prose
+  pricePerNight: number | null; // the cheapest room's; null unless the url carries checkin and checkout — checkPrice() lists every room
   address: string;
-  checkInTime: string | null;
+  checkInTime: string | null; // "From 3:00 PM to 12:00 AM"
   checkOutTime: string | null;
 }
 
@@ -51753,6 +51753,238 @@ interface ListCoverage {
      * narrower name.
      */
     searchEntity(args: SearchEntityArgs): Promise<delaware_corpsSearchResult>;
+  }
+}
+
+declare namespace BowmarkProvider_delivery_yallago_net {
+  // ── YallaGo! — the unit's own declarations, verbatim ──
+interface delivery_yallago_netHours {
+  day: string;
+  from: string | null;
+  until: string | null;
+  crossesMidnight: boolean;
+}
+
+interface delivery_yallago_netCity {
+  city: string | null;
+  cityId: number | null;
+  name: string | null;
+  currency: string | null;
+  timezone: string | null;
+  latitude: number | null;
+  longitude: number | null;
+}
+
+interface delivery_yallago_netCities {
+  results: delivery_yallago_netCity[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface delivery_yallago_netCityInfo {
+  city: string;
+  minOrderPrice: number | null; // whole SYP
+  currency: string | null;
+  paymentTypes: string[];
+  orderTypes: string[];
+  preorder: string | null; // NONE when orders cannot be scheduled
+  openNow: boolean | null;
+  nextOpenTime: string | null;
+  workingHours: delivery_yallago_netHours[];
+  timezone: string | null;
+  tipsEnabled: boolean;
+  tipValues: number[];
+  customerPhone: string | null;
+}
+
+interface delivery_yallago_netRestaurant {
+  restaurantId: number | null;
+  name: string | null;
+  rating: number | null;
+  categories: string[];
+  categoriesAr: string[];
+  tags: string[];
+  openNow: boolean;
+  available: boolean;
+  street: string | null;
+  address: string | null;
+  city: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  vendorType: string | null;
+  orderTypes: string[];
+  workingHours: delivery_yallago_netHours[];
+  logoUrl: string | null;
+  imageUrl: string | null;
+  restaurantUrl: string;
+  deliveryFee: number | null; // whole SYP, only when latitude and longitude are given
+  distanceKm: number | null;
+  deliveryMinutes: number[] | null;
+}
+
+interface delivery_yallago_netRestaurants {
+  results: delivery_yallago_netRestaurant[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface delivery_yallago_netHomePage {
+  city: string;
+  popularRestaurantIds: number[];
+  offerRestaurantIds: number[];
+  restaurants: delivery_yallago_netRestaurant[];
+  banners: { restaurantId: number | null; position: number | null; imageUrl: string | null }[];
+}
+
+interface delivery_yallago_netCategory {
+  categoryId: number | null;
+  name: string | null;
+  nameAr: string | null;
+  restaurants: number;
+  subcategories: { categoryId: number | null; name: string | null; nameAr: string | null; restaurants: number }[];
+}
+
+interface delivery_yallago_netCategories {
+  results: delivery_yallago_netCategory[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface delivery_yallago_netProduct {
+  productId: number | null;
+  name: string | null;
+  nameAr: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+  price: number | null; // whole SYP, after any discount
+  originalPrice: number | null;
+  available: boolean;
+  weight: number | null; // grams, 0 when not given
+  tags: string[];
+  imageUrl: string | null;
+}
+
+interface delivery_yallago_netMenuSection {
+  sectionId: number | null;
+  name: string | null;
+  nameAr: string | null;
+  available: boolean;
+  cookingMinutes: number | null;
+  products: delivery_yallago_netProduct[];
+}
+
+interface delivery_yallago_netMenu {
+  restaurantId: number;
+  restaurantName: string | null;
+  currency: string;
+  sections: delivery_yallago_netMenuSection[];
+}
+
+interface delivery_yallago_netMenuItem {
+  productId: number | null;
+  name: string | null;
+  nameAr: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+  price: number | null; // whole SYP, after any discount
+  originalPrice: number | null;
+  available: boolean;
+  weight: number | null; // grams, 0 when not given
+  tags: string[];
+  imageUrl: string | null;
+  optionGroups: { groupId: number | null; name: string | null; nameAr: string | null; required: boolean; multiSelection: boolean; maxChoices: number | null; defaultChoiceId: number | null; choices: { choiceId: number | null; name: string | null; nameAr: string | null; price: number | null; available: boolean }[] }[];
+}
+
+interface delivery_yallago_netMenuHit {
+  productId: number | null;
+  name: string | null;
+  nameAr: string | null;
+  description: string | null;
+  restaurantId: number | null;
+  restaurantName: string | null;
+  sectionId: number | null;
+}
+
+interface delivery_yallago_netMenuHits {
+  results: delivery_yallago_netMenuHit[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface delivery_yallago_netInfoPageRow {
+  pageId: number | null;
+  title: string | null;
+  slug: string | null;
+}
+
+interface delivery_yallago_netInfoPages {
+  results: delivery_yallago_netInfoPageRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface delivery_yallago_netInfoPage {
+  pageId: number;
+  title: string | null;
+  slug: string | null;
+  text: string;
+}
+
+  /**
+   * YallaGo! food and shop delivery in Damascus, Syria: restaurants, menus, prices in SYP,
+   * delivery fees.
+   */
+  interface Unit {
+    /** Lists the cities YallaGo delivers in, with their city codes. */
+    listCities(args: {page?: number, limit?: number /* 1 to 100 */}): Promise<delivery_yallago_netCities>;
+
+    /** Reads a city's ordering rules: minimum order, payment types, opening hours. */
+    getCityInfo(args: {city?: string /* default "damascus" */}): Promise<delivery_yallago_netCityInfo>;
+
+    /** Reads what the home page shows: popular and offer restaurants and banners. */
+    getHomePage(args: {city?: string /* default "damascus" */, latitude?: number, longitude?: number}): Promise<delivery_yallago_netHomePage>;
+
+    /** Lists restaurant and shop categories (cuisines) with how many places each has. */
+    listCategories(args: {query?: string, city?: string /* default "damascus" */, page?: number, limit?: number /* 1 to 100 */}): Promise<delivery_yallago_netCategories>;
+
+    /** Finds restaurants and shops by name, keyword, street or cuisine. */
+    searchRestaurants(args: {query?: string, categoryId?: number, openNow?: boolean, tag?: "OFFERS" | "TOP_RATED" | "FAST_DELIVERY" | "FREE_DELIVERY" /* the delivery tags need latitude and longitude */, latitude?: number, longitude?: number, city?: string /* default "damascus" */, page?: number, limit?: number /* 1 to 100 */}): Promise<delivery_yallago_netRestaurants>;
+
+    /** Lists the restaurants and shops in one category. */
+    listRestaurants(args: {categoryId: number, latitude?: number, longitude?: number, city?: string /* default "damascus" */, page?: number, limit?: number /* 1 to 100 */}): Promise<delivery_yallago_netRestaurants>;
+
+    /** Reads one restaurant or shop, with delivery fee when given a location. */
+    getRestaurant(args: {restaurantId: number | string /* id or YallaGo link */, latitude?: number, longitude?: number, city?: string /* default "damascus" */}): Promise<delivery_yallago_netRestaurant>;
+
+    /** Reads one restaurant's full menu with prices. */
+    getMenu(args: {restaurantId: number | string /* id or YallaGo link */}): Promise<delivery_yallago_netMenu>;
+
+    /** Reads one menu item with its option groups and choices. */
+    getMenuItem(args: {productId: number}): Promise<delivery_yallago_netMenuItem>;
+
+    /** Finds menu items by word across restaurants or inside one. No prices: use getMenuItem. */
+    searchMenuItems(args: {query: string, restaurantId?: number, city?: string /* default "damascus" */, page?: number, limit?: number /* 1 to 100 */}): Promise<delivery_yallago_netMenuHits>;
+
+    /** Lists the site's information pages (terms, privacy, promo codes). */
+    listInfoPages(args: {page?: number, limit?: number /* 1 to 100 */}): Promise<delivery_yallago_netInfoPages>;
+
+    /** Reads one information page as plain text. */
+    getInfoPage(args: {pageId: number}): Promise<delivery_yallago_netInfoPage>;
   }
 }
 
@@ -80339,7 +80571,7 @@ interface SearchPlacesResult {
   coordinates: { lat: number; lng: number } | null;
   categories: string[];
   rating?: number;
-  reviewCount?: number;
+  reviewCount?: number; // absent = Google left it out: unknown, not zero
   hours?: { day: string; hours: string[] }[];
   openStatus?: string;
   placeId?: string; // Places API id, "ChIJ…"
@@ -92664,6 +92896,7 @@ interface IlSearchEntitiesArgs {
   name: string; // What to search for, at most 30 characters: a business name ("Sea & Flame"), one word for partial, a file number, or a person for agent/president/secretary.
   method?: IlSearchMethod; // Default "name" (the site's Business Name search, which handles several words). "partial" takes ONE word.
   details?: number; // 0-5, default 0: also read the full filing of this many matches (active first, newest filing first) in the same browser.
+  budgetMs?: number; // 10000-68000, default 68000: give up after this long, for a caller with less time left. A filing not read by then is named in warnings.
 }
 
 interface IlEntityRow {
@@ -153304,6 +153537,20 @@ interface ListSectionArticlesArgs {
      * SpellTower…) with their links from /puzzles/.
      */
     listPuzzles(): Promise<sfgatePuzzle[]>;
+
+    /**
+     * Makes a NEW SFGATE account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -1226631,6 +1226878,7 @@ interface BowmarkProviders {
   deepmind: BowmarkProvider_deepmind.Unit;
   defillama: BowmarkProvider_defillama.Unit;
   delaware_corps: BowmarkProvider_delaware_corps.Unit;
+  delivery_yallago_net: BowmarkProvider_delivery_yallago_net.Unit;
   dell: BowmarkProvider_dell.Unit;
   deltaairlines: BowmarkProvider_deltaairlines.Unit;
   deltadentalins: BowmarkProvider_deltadentalins.Unit;

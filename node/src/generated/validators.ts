@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: e94bf4ed70a99d26ad3f38cf7b1ad434fe87a62205716b6b3a302e10ecc1f35e
-// 8256 checked, 20 unchecked.
+// Manifest version: f770790432d088394fb4652218b60d5f17cbf621628739d9b175c85da0dc17bf
+// 8270 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "e94bf4ed70a99d26ad3f38cf7b1ad434fe87a62205716b6b3a302e10ecc1f35e",
+  "version": "f770790432d088394fb4652218b60d5f17cbf621628739d9b175c85da0dc17bf",
   "units": {
     "address_validation": {
       "defs": {
@@ -37503,21 +37503,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "autocompleteDestination": "398e5dab6646a0ad",
-        "search": "13597945d99f079e",
-        "getProperty": "712503e86875a772",
-        "listAvailability": "fba18f4ddff3c8cb",
-        "checkPrice": "57dcf83454031a38",
-        "listPropertyReviews": "7ec2fe76b5f94f97",
-        "listFilterOptions": "c02ae87b0ceb1974",
-        "listPropertyPhotos": "f2bebf749184651c",
-        "getReviewBreakdown": "b56e0e9f74a58074",
-        "listBookings": "627b640503a23233",
-        "getBooking": "339dcf23e79ee623",
-        "listWishlist": "92b02cfeeb50a00d",
-        "addToWishlist": "29aff5e23dc9a4ef",
-        "removeFromWishlist": "29aff5e23dc9a4ef",
-        "getAccountProfile": "dcd45c7fe360be36"
+        "autocompleteDestination": "21ee662ba07bf589",
+        "search": "e5d57178a5efe4dc",
+        "getProperty": "18e8f4905923a7aa",
+        "listAvailability": "116dffd1a5597805",
+        "checkPrice": "4ec3f417269be067",
+        "listPropertyReviews": "e378127f301d8722",
+        "listFilterOptions": "1a1fa4d826a63c34",
+        "listPropertyPhotos": "b105e3e0a7e8a1f8",
+        "getReviewBreakdown": "0a37aab3ebf3514f",
+        "listBookings": "113ec998fe7fe9a8",
+        "getBooking": "82add4037c81aa93",
+        "listWishlist": "54f627962b7f7780",
+        "addToWishlist": "f1e985f19af429e7",
+        "removeFromWishlist": "f1e985f19af429e7",
+        "getAccountProfile": "4dba5607a716589e"
       }
     },
     "providers.booksy": {
@@ -68657,6 +68657,464 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "searchEntity": "a842a5f27dbed8a9"
+      }
+    },
+    "providers.delivery_yallago_net": {
+      "defs": {},
+      "functions": {
+        "listCities": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getCityInfo": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getHomePage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "latitude",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "longitude",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listCategories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchRestaurants": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "categoryId",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "openNow",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "tag",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "OFFERS"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "TOP_RATED"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "FAST_DELIVERY"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "FREE_DELIVERY"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "latitude",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "longitude",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listRestaurants": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "categoryId",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "latitude",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "longitude",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getRestaurant": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "restaurantId",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "string"
+                      }
+                    ]
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "latitude",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "longitude",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getMenu": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "restaurantId",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "string"
+                      }
+                    ]
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getMenuItem": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "productId",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchMenuItems": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "restaurantId",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listInfoPages": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getInfoPage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "pageId",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listCities": "6d19406aa1bdbecc",
+        "getCityInfo": "256b8a8e7abb1868",
+        "getHomePage": "138a16ffdf1feb56",
+        "listCategories": "52ba7de48a69cd4b",
+        "searchRestaurants": "13cab101336b8564",
+        "listRestaurants": "ed715acfae584d1d",
+        "getRestaurant": "d0ce8c854518e924",
+        "getMenu": "d51e0c8cad564d64",
+        "getMenuItem": "91ee1d3d98ca34bd",
+        "searchMenuItems": "35502eadb1836c00",
+        "listInfoPages": "28ab6ab2a3990e19",
+        "getInfoPage": "fce7df8ef6cd8483"
       }
     },
     "providers.dell": {
@@ -113373,24 +113831,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "suggestPlaces": "7dac003d2faa88d9",
-        "searchPlaces": "ced8fab9b47f5602",
-        "searchNearby": "ba96da344d79ea33",
-        "geocodeAddress": "b15d38a16b78e13e",
-        "reverseGeocode": "d88a21a5a265266a",
-        "getPlace": "38d1c94e9cda818d",
-        "listReviews": "1d5cf1f86555d35c",
-        "listRelatedPlaces": "d369eb3f541bdd6b",
-        "getDirections": "484be95065400142",
-        "resolvePlaceUrl": "3d5b3ca01b82f177",
-        "listPhotos": "e36cf2987d47529a",
-        "getPopularTimes": "4aa9efb0025fb889",
-        "listSavedPlaces": "446d4b4c4cac0735",
-        "listMyContributions": "5266fb6a4e93d430",
-        "savePlace": "59a705733e9e5f16",
-        "writeReview": "7d45c217fd494bdf",
-        "suggestPlaceEdit": "ba4c8d5ce2c5acf0",
-        "addMissingPlace": "525fa82f85b632a9"
+        "suggestPlaces": "d4f138fadb429203",
+        "searchPlaces": "1d2bf40345907880",
+        "searchNearby": "0698799a54a65e75",
+        "geocodeAddress": "40e3c3f0d268ff94",
+        "reverseGeocode": "da578c9b56076b73",
+        "getPlace": "82ba2c6c1f3d1763",
+        "listReviews": "38471474f7779fd6",
+        "listRelatedPlaces": "fa6a923f7722df9d",
+        "getDirections": "d857561808589a05",
+        "resolvePlaceUrl": "7a6864d61c7de47c",
+        "listPhotos": "91200a5eb53d1076",
+        "getPopularTimes": "45dca4cab4c11ddd",
+        "listSavedPlaces": "cbb9ba28c0a8baab",
+        "listMyContributions": "4f6c916a158a9c66",
+        "savePlace": "451745a8b387db00",
+        "writeReview": "816b954692330f07",
+        "suggestPlaceEdit": "3bdf6eed94142342",
+        "addMissingPlace": "c628365880616b59"
       }
     },
     "providers.google_news": {
@@ -129197,6 +129655,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "budgetMs",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
             }
           ]
         },
@@ -129257,8 +129722,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchEntities": "70fb210312020921",
-        "getEntity": "00ac194a33a57c86"
+        "searchEntities": "19883a72f0791505",
+        "getEntity": "be999d34ac773334"
       }
     },
     "providers.imdb": {
@@ -223075,7 +223540,25 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listNewsletters": [],
-        "listPuzzles": []
+        "listPuzzles": [],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ]
       },
       "digests": {
         "getAccount": "06cf1b91d70069fe",
@@ -223087,7 +223570,9 @@ export const VALIDATORS: ValidatorTable = {
         "listSections": "a355f29a488bc2e9",
         "listSectionArticles": "f7452c23ed675e0d",
         "listNewsletters": "1c126ae0cba3decd",
-        "listPuzzles": "ea0ecff42e335f4b"
+        "listPuzzles": "ea0ecff42e335f4b",
+        "signup": "ad15ee82e9213e89",
+        "confirmSignup": "51fbcbbbf4aaf30d"
       }
     },
     "providers.shein": {
