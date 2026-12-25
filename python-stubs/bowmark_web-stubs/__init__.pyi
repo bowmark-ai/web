@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 74ed57a09265f0ec2c41885708809734ab609a0a9b6e82962d472c66077fcfdc
+# Manifest version: 7bd4a16c73fdfe80507c66110ac551d9af2c437d0a364c7d472f3ff2b4884aa6
 # 104 capabilities, 1308 providers, 8247 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -94871,6 +94871,9 @@ class Prv_puregym_PuregymPlan_Out(TypedDict):
     code: str
     name: str
     monthlyPrice: str | None
+    offerPrice: str | None
+    offerTerms: str | None
+    joinFee: str | None
 
 class Prv_puregym_PuregymNearbyGym_Out(TypedDict):
     slug: str
@@ -105746,6 +105749,7 @@ class Prv_solidcore_GetStudioArgs_In(TypedDict):
     slug: NotRequired[str]
 
 class Prv_solidcore_GetScheduleArgs_In(TypedDict):
+    siteId: NotRequired[str]
     locationId: str
     startDate: NotRequired[str]
     endDate: NotRequired[str]
@@ -105759,6 +105763,7 @@ class Prv_solidcore_SolidcoreClass_Out(TypedDict):
     timezone: str
     coach: str
     coachId: float
+    siteId: str
     locationId: str
     capacity: float
     openings: float
@@ -105770,6 +105775,7 @@ class Prv_solidcore_SolidcoreClass_Out(TypedDict):
 
 class Prv_solidcore_GetClassArgs_In(TypedDict):
     id: float
+    siteId: NotRequired[str]
     locationId: str
     startDate: NotRequired[str]
     endDate: NotRequired[str]
@@ -105805,6 +105811,7 @@ class Prv_solidcore_SolidcoreMuscleFocusDay_Out(TypedDict):
     muscleFocus2: str
 
 class Prv_solidcore_GetPricingArgs_In(TypedDict):
+    siteId: NotRequired[str]
     locationId: str
 
 class Prv_solidcore_SolidcorePricing_Out(TypedDict):
@@ -105831,6 +105838,7 @@ class Prv_solidcore_SolidcoreMembership_Out(TypedDict):
     numberOfPayments: float
 
 class Prv_solidcore_GetPackArgs_In(TypedDict):
+    siteId: NotRequired[str]
     locationId: str
     id: str
 
@@ -105859,6 +105867,7 @@ class Prv_solidcore_SolidcoreClassCategory_Out(TypedDict):
     descriptions: list[str]
 
 class Prv_solidcore_SearchClassesArgs_In(TypedDict):
+    siteId: NotRequired[str]
     locationId: str
     coach: NotRequired[str]
     category: NotRequired[str]
@@ -105869,6 +105878,7 @@ class Prv_solidcore_SearchClassesArgs_In(TypedDict):
 
 class Prv_solidcore_SolidcoreClassAvailability_Out(TypedDict):
     id: float
+    siteId: str
     locationId: str
     className: str
     startTime: str
@@ -133199,6 +133209,7 @@ class Prv_zenoti_ZenotiCenter_Out(TypedDict):
     state: str | None
     zipCode: str | None
     timeZone: str | None
+    canBook: bool
 
 class Prv_zenoti_ZenotiService_Out(TypedDict):
     id: str
@@ -133206,6 +133217,8 @@ class Prv_zenoti_ZenotiService_Out(TypedDict):
     description: str | None
     durationMinutes: float | None
     price: float | None
+    tax: float | None
+    hasVariants: bool
 
 class Prv_zenoti_ZenotiServiceCategory_Out(TypedDict):
     id: str
@@ -133219,12 +133232,15 @@ class Prv_zenoti_ZenotiServiceDetail_Out(TypedDict):
     description: str | None
     durationMinutes: float | None
     price: float | None
+    tax: float | None
+    hasVariants: bool
     categoryId: str | None
     categoryName: str | None
     canBook: bool
     depositRequired: bool
     depositAmount: float | None
     addOns: list[Prv_zenoti_ZenotiService_Out]
+    variants: list[Prv_zenoti_ZenotiService_Out]
 
 class Prv_zenoti_ZenotiProvider_Out(TypedDict):
     id: str
@@ -184073,16 +184089,16 @@ class Prv_solidcore(Protocol):
     async def getSchedule(self, args: Prv_solidcore_GetScheduleArgs_In, /) -> list[Prv_solidcore_SolidcoreClass_Out]:
         """Returns the class schedule for one [solidcore] studio over a date window — class name,
         coach, start/end time, capacity, openings, waitlist size and a live availability
-        ("bookable" | "waitlist" | "full_no_waitlist"). Takes { locationId } (what listStudios
-        returns) and optional { startDate, endDate } as "YYYY-MM-DD"; the window defaults to
-        today through seven days out.
+        ("bookable" | "waitlist" | "full_no_waitlist"). Takes { siteId, locationId } off a
+        listStudios row and optional { startDate, endDate } as "YYYY-MM-DD"; the window defaults
+        to today through seven days out.
         """
 
     async def getClass(self, args: Prv_solidcore_GetClassArgs_In, /) -> Prv_solidcore_SolidcoreClass_Out:
         """Returns one class's full detail — the same fields getSchedule's rows carry, since the
-        backend has no separate per-class detail endpoint. Takes { id, locationId } (both off a
-        getSchedule row) and optional { startDate, endDate } to widen the search window beyond
-        the default seven days when the class falls outside it.
+        backend has no separate per-class detail endpoint. Takes { id, siteId, locationId } (all
+        off a getSchedule row) and optional { startDate, endDate } to widen the search window
+        beyond the default seven days when the class falls outside it.
         """
 
     async def listCoaches(self, args: Prv_solidcore_ListCoachesArgs_In, /) -> list[Prv_solidcore_SolidcoreCoach_Out]:
@@ -184111,15 +184127,15 @@ class Prv_solidcore(Protocol):
     async def getPricing(self, args: Prv_solidcore_GetPricingArgs_In, /) -> Prv_solidcore_SolidcorePricing_Out:
         """Returns one [solidcore] studio's pricing: one-time passes (drop-ins and class packs,
         with the price, price-per-class and class count) and recurring memberships (the autopay
-        monthly price, first payment and total contract price). Takes { locationId } (what
-        listStudios returns); the site's catalog is filtered to what sells at that studio.
+        monthly price, first payment and total contract price). Takes { siteId, locationId } off
+        a listStudios row; the site's catalog is filtered to what sells at that studio.
         """
 
     async def getPack(self, args: Prv_solidcore_GetPackArgs_In, /) -> Prv_solidcore_SolidcorePack_Out:
         """Returns one [solidcore] class pack, drop-in or intro pass in full: price, price per
         class, class count, how long it stays valid (e.g. 90 days from purchase), whether it
-        sells online, and which studios its classes can be booked at. Takes { locationId, id } —
-        the id off a getPricing pass. No sign-in needed.
+        sells online, and which studios its classes can be booked at. Takes { siteId,
+        locationId, id } — the id off a getPricing pass. No sign-in needed.
         """
 
     async def listClassCategories(self, /) -> list[Prv_solidcore_SolidcoreClassCategory_Out]:
@@ -184134,9 +184150,9 @@ class Prv_solidcore(Protocol):
         """Narrows one [solidcore] studio's class schedule by coach, category, the day's chain-wide
         muscle focus, or live availability — the booking backend's own `/class` door takes no
         such filter, so this reads getSchedule's rows (and, for a muscleGroup search,
-        listMuscleGroups' daily calendar) and filters them. Takes { locationId } (required, what
-        listStudios returns) plus any of { coach, category, muscleGroup } (case-insensitive
-        substring match), { availability } ("bookable" | "waitlist" | "full_no_waitlist"), and {
+        listMuscleGroups' daily calendar) and filters them. Takes { siteId, locationId } off a
+        listStudios row plus any of { coach, category, muscleGroup } (case-insensitive substring
+        match), { availability } ("bookable" | "waitlist" | "full_no_waitlist"), and {
         startDate, endDate } as "YYYY-MM-DD" (defaults to today through seven days out, same as
         getSchedule).
         """
@@ -184144,7 +184160,7 @@ class Prv_solidcore(Protocol):
     async def checkAvailability(self, args: Prv_solidcore_GetClassArgs_In, /) -> Prv_solidcore_SolidcoreClassAvailability_Out:
         """Checks one [solidcore] class's live availability right now — "bookable" | "waitlist" |
         "full_no_waitlist", plus capacity, open spots, waitlist size and whether it was
-        canceled. Takes { id, locationId } (both off a getSchedule row) and optional {
+        canceled. Takes { id, siteId, locationId } (all off a getSchedule row) and optional {
         startDate, endDate } to widen the search window beyond the default seven days.
         """
 
@@ -196927,7 +196943,8 @@ class Prv_zenoti(Protocol):
 
     async def getService(self, tenant: str, centerId: str, serviceId: str, /) -> Prv_zenoti_ZenotiServiceDetail_Out:
         """Returns one service's full detail at a location: description, price, duration, category,
-        whether a deposit is required, and the add-ons bookable with it.
+        whether a deposit is required, the add-ons bookable with it, and the priced variants
+        under a menu heading ("Eyebrow").
         """
 
     async def listProviders(self, tenant: str, centerId: str, serviceId: str, /) -> list[Prv_zenoti_ZenotiProvider_Out]:

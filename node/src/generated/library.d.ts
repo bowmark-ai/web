@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 74ed57a09265f0ec2c41885708809734ab609a0a9b6e82962d472c66077fcfdc
+// Manifest version: 7bd4a16c73fdfe80507c66110ac551d9af2c437d0a364c7d472f3ff2b4884aa6
 // 104 capabilities, 1308 providers, 8275 typed functions, 20 refused.
 // 159,822 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 40,198 sites under bowmark.sites, 537,001 functions, sharing 6,918 interface(s).
@@ -140829,7 +140829,10 @@ interface PuregymFeature {
 interface PuregymPlan {
   code: string;
   name: string;
-  monthlyPrice: string | null;
+  monthlyPrice: string | null; // the standard price, before any offer
+  offerPrice: string | null; // the lower price while an offer runs
+  offerTerms: string | null; // e.g. "for your first 6 months"
+  joinFee: string | null; // this plan's own fee; plans can differ
 }
 
 interface PuregymNearbyGym {
@@ -156686,6 +156689,7 @@ interface GetStudioArgs {
 }
 
 interface GetScheduleArgs {
+  siteId?: string; // off the same listStudios row; a locationId alone can be several studios
   locationId: string; // e.g. "11" for Castro — what listStudios returns
   startDate?: string; // "YYYY-MM-DD", defaults to today
   endDate?: string; // "YYYY-MM-DD", defaults to startDate + 7 days
@@ -156700,6 +156704,7 @@ interface SolidcoreClass {
   timezone: string;
   coach: string;
   coachId: number;
+  siteId: string;
   locationId: string;
   capacity: number;
   openings: number;
@@ -156712,6 +156717,7 @@ interface SolidcoreClass {
 
 interface SolidcoreClassAvailability {
   id: number;
+  siteId: string;
   locationId: string;
   className: string;
   startTime: string;
@@ -156724,12 +156730,13 @@ interface SolidcoreClassAvailability {
 
 interface GetClassArgs {
   id: number; // a class id, e.g. from a getSchedule row
+  siteId?: string; // off the same listStudios row; a locationId alone can be several studios
   locationId: string; // the studio the class belongs to — also off a getSchedule row
   startDate?: string; // "YYYY-MM-DD", defaults to today — widen if the class falls outside it
   endDate?: string; // "YYYY-MM-DD", defaults to startDate + 7 days
 }
 
-type CheckAvailabilityArgs = GetClassArgs; // same { id, locationId } off a getSchedule row
+type CheckAvailabilityArgs = GetClassArgs; // same { id, siteId, locationId } off a getSchedule row
 
 interface GetCoachArgs {
   slug: string; // the coach's /trainer/<slug> identifier — a listCoaches row's own slug
@@ -156768,6 +156775,7 @@ interface SolidcoreCoach {
 }
 
 interface SearchClassesArgs {
+  siteId?: string; // off the same listStudios row; a locationId alone can be several studios
   locationId: string; // e.g. "11" for Castro — what listStudios returns
   coach?: string; // case-insensitive substring match against the class row's own coach name
   category?: string; // case-insensitive substring match against the class row's own category, e.g. "Strength training"
@@ -156786,6 +156794,7 @@ interface SolidcoreClassCategory {
 }
 
 interface GetPricingArgs {
+  siteId?: string; // off the same listStudios row; a locationId alone can be several studios
   locationId: string; // e.g. "11" for Castro — what listStudios returns
 }
 
@@ -156825,6 +156834,7 @@ interface BookClassArgs {
 }
 
 interface GetPackArgs {
+  siteId?: string; // off the same listStudios row; a locationId alone can be several studios
   locationId: string; // e.g. "11" for Castro — what listStudios returns
   id: string; // a pass id off getPricing, e.g. "10106"
 }
@@ -156864,7 +156874,7 @@ interface SolidcorePack extends SolidcorePass {
     /**
      * Returns the class schedule for one [solidcore] studio over a date window — class name,
      * coach, start/end time, capacity, openings, waitlist size and a live availability ("bookable"
-     * | "waitlist" | "full_no_waitlist"). Takes { locationId } (what listStudios returns) and
+     * | "waitlist" | "full_no_waitlist"). Takes { siteId, locationId } off a listStudios row and
      * optional { startDate, endDate } as "YYYY-MM-DD"; the window defaults to today through seven
      * days out.
      */
@@ -156872,8 +156882,8 @@ interface SolidcorePack extends SolidcorePass {
 
     /**
      * Returns one class's full detail — the same fields getSchedule's rows carry, since the
-     * backend has no separate per-class detail endpoint. Takes { id, locationId } (both off a
-     * getSchedule row) and optional { startDate, endDate } to widen the search window beyond the
+     * backend has no separate per-class detail endpoint. Takes { id, siteId, locationId } (all off
+     * a getSchedule row) and optional { startDate, endDate } to widen the search window beyond the
      * default seven days when the class falls outside it.
      */
     getClass(args: GetClassArgs): Promise<SolidcoreClass>;
@@ -156907,16 +156917,16 @@ interface SolidcorePack extends SolidcorePass {
     /**
      * Returns one [solidcore] studio's pricing: one-time passes (drop-ins and class packs, with
      * the price, price-per-class and class count) and recurring memberships (the autopay monthly
-     * price, first payment and total contract price). Takes { locationId } (what listStudios
-     * returns); the site's catalog is filtered to what sells at that studio.
+     * price, first payment and total contract price). Takes { siteId, locationId } off a
+     * listStudios row; the site's catalog is filtered to what sells at that studio.
      */
     getPricing(args: GetPricingArgs): Promise<SolidcorePricing>;
 
     /**
      * Returns one [solidcore] class pack, drop-in or intro pass in full: price, price per class,
      * class count, how long it stays valid (e.g. 90 days from purchase), whether it sells online,
-     * and which studios its classes can be booked at. Takes { locationId, id } — the id off a
-     * getPricing pass. No sign-in needed.
+     * and which studios its classes can be booked at. Takes { siteId, locationId, id } — the id
+     * off a getPricing pass. No sign-in needed.
      */
     getPack(args: GetPackArgs): Promise<SolidcorePack>;
 
@@ -156933,18 +156943,18 @@ interface SolidcorePack extends SolidcorePass {
      * Narrows one [solidcore] studio's class schedule by coach, category, the day's chain-wide
      * muscle focus, or live availability — the booking backend's own `/class` door takes no such
      * filter, so this reads getSchedule's rows (and, for a muscleGroup search, listMuscleGroups'
-     * daily calendar) and filters them. Takes { locationId } (required, what listStudios returns)
-     * plus any of { coach, category, muscleGroup } (case-insensitive substring match), {
-     * availability } ("bookable" | "waitlist" | "full_no_waitlist"), and { startDate, endDate } as
-     * "YYYY-MM-DD" (defaults to today through seven days out, same as getSchedule).
+     * daily calendar) and filters them. Takes { siteId, locationId } off a listStudios row plus
+     * any of { coach, category, muscleGroup } (case-insensitive substring match), { availability }
+     * ("bookable" | "waitlist" | "full_no_waitlist"), and { startDate, endDate } as "YYYY-MM-DD"
+     * (defaults to today through seven days out, same as getSchedule).
      */
     searchClasses(args: SearchClassesArgs): Promise<SolidcoreClass[]>;
 
     /**
      * Checks one [solidcore] class's live availability right now — "bookable" | "waitlist" |
      * "full_no_waitlist", plus capacity, open spots, waitlist size and whether it was canceled.
-     * Takes { id, locationId } (both off a getSchedule row) and optional { startDate, endDate } to
-     * widen the search window beyond the default seven days.
+     * Takes { id, siteId, locationId } (all off a getSchedule row) and optional { startDate,
+     * endDate } to widen the search window beyond the default seven days.
      */
     checkAvailability(args: CheckAvailabilityArgs): Promise<SolidcoreClassAvailability>;
 
@@ -196245,6 +196255,7 @@ interface ZenotiCenter {
   state: string | null;
   zipCode: string | null;
   timeZone: string | null;
+  canBook: boolean; // false for a retired duplicate or an entry that takes no bookings
 }
 
 interface ZenotiService {
@@ -196252,7 +196263,9 @@ interface ZenotiService {
   name: string;
   description: string | null;
   durationMinutes: number | null;
-  price: number | null;
+  price: number | null; // sales tax included; null on a heading with variants
+  tax: number | null; // the sales tax inside price, 0 when untaxed
+  hasVariants: boolean; // a menu heading: getService lists its variants
 }
 
 interface ZenotiServiceCategory {
@@ -196280,6 +196293,7 @@ interface ZenotiServiceDetail extends ZenotiService {
   depositRequired: boolean;
   depositAmount: number | null;
   addOns: ZenotiService[]; // bookable alongside this service
+  variants: ZenotiService[]; // the priced, bookable versions of a heading; empty otherwise
 }
 
 interface ZenotiProvider {
@@ -196405,7 +196419,8 @@ interface ZenotiProfile {
 
     /**
      * Returns one service's full detail at a location: description, price, duration, category,
-     * whether a deposit is required, and the add-ons bookable with it.
+     * whether a deposit is required, the add-ons bookable with it, and the priced variants under a
+     * menu heading ("Eyebrow").
      */
     getService(tenant: string, centerId: string, serviceId: string): Promise<ZenotiServiceDetail>;
 

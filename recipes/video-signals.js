@@ -80,7 +80,10 @@ const ignoredComments = new Set(Array.isArray(ignore.comments) ? ignore.comments
 const commentWatermarks = { ...tokenState.comments };
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const wordRe = (term) => new RegExp(`(?<![\\p{L}\\p{N}])${escape(term)}(?![\\p{L}\\p{N}])`, "iu");
+// Read the text as written (so "Acme’s" still names Acme) and with apostrophes dropped
+// (so "Malnatis", "Malnati's" and "Malnati’s" are one name).
+const plain = (s) => s.replace(/['’`]/g, "");
+const wordRe = (term) => new RegExp(`(?<![\\p{L}\\p{N}])${escape(plain(term))}(?![\\p{L}\\p{N}])`, "iu");
 const termsOf = (s) => [s.name, ...(Array.isArray(s.aliases) ? s.aliases : [])].filter((t) => typeof t === "string" && t.trim()).map((t) => t.trim());
 const sigRes = signals.map((s) => ({
   s,
@@ -89,10 +92,12 @@ const sigRes = signals.map((s) => ({
   not: (s.exclude || []).map(wordRe),
 }));
 // A signal "hits" a piece of text when a term appears whole-word, every mustInclude does and no exclude does.
-const hitIn = (sr, text) => {
-  if (!text) return null;
-  if (sr.not.some((re) => re.test(text)) || !sr.must.every((re) => re.test(text))) return null;
-  for (const { t, re } of sr.terms) if (re.test(text)) return t;
+const hitIn = (sr, raw) => {
+  if (!raw) return null;
+  const bare = plain(raw);
+  const has = (re) => re.test(raw) || re.test(bare);
+  if (sr.not.some(has) || !sr.must.every(has)) return null;
+  for (const { t, re } of sr.terms) if (has(re)) return t;
   return null;
 };
 
@@ -119,7 +124,7 @@ const searchYoutube = async () => {
       ...(sort === "views" ? { sortBy: "popularity" } : {}),
     });
     trace.push({ step: "youtube.search", signal: s.id, query, rows: rows.length });
-    for (const r of rows) if (!seen.has(r.videoId)) seen.set(r.videoId, { ...r, platform: "youtube" });
+    for (const [rank, r] of rows.entries()) if (!seen.has(r.videoId)) seen.set(r.videoId, { ...r, platform: "youtube", rank });
   }
   return [...seen.values()];
 };
@@ -133,8 +138,8 @@ const searchTiktok = async () => {
     const query = [termsOf(s)[0], s.context].filter(Boolean).join(" ");
     const found = await bowmark.providers.tiktok.searchVideos({ query });
     trace.push({ step: "tiktok.searchVideos", signal: s.id, query, rows: found.length });
-    for (const r of found) if (!seen.has(r.id)) seen.set(r.id, {
-      platform: "tiktok", videoId: r.id,
+    for (const [rank, r] of found.entries()) if (!seen.has(r.id)) seen.set(r.id, {
+      rank, platform: "tiktok", videoId: r.id,
       url: `https://www.tiktok.com/@${r.author.uniqueId}/video/${r.id}`,
       title: r.caption, description: r.caption,
       channel: r.author.nickname, channelId: r.author.id, channelHandle: r.author.uniqueId,
@@ -161,7 +166,7 @@ const searchDailymotion = async () => {
     const query = [termsOf(s)[0], s.context].filter(Boolean).join(" ");
     const found = await bowmark.providers.dailymotion.searchVideos({ query, limit: maxVideos, ...(sort === "newest" ? { sort: "recent" } : {}) });
     trace.push({ step: "dailymotion.searchVideos", signal: s.id, query, rows: found.videos.length });
-    for (const r of found.videos) if (!seen.has(r.id)) seen.set(r.id, { platform: "dailymotion", videoId: r.id, url: r.url, title: r.title, description: r.description, channel: r.owner.name, channelId: r.owner.id, channelHandle: r.owner.username, views: r.views, lengthSeconds: r.durationSeconds, publishedAt: r.publishedAt });
+    for (const [rank, r] of found.videos.entries()) if (!seen.has(r.id)) seen.set(r.id, { rank, platform: "dailymotion", videoId: r.id, url: r.url, title: r.title, description: r.description, channel: r.owner.name, channelId: r.owner.id, channelHandle: r.owner.username, views: r.views, lengthSeconds: r.durationSeconds, publishedAt: r.publishedAt });
   }
   return [...seen.values()];
 };
@@ -172,7 +177,7 @@ const searchTwitch = async () => {
     const query = [termsOf(s)[0], s.context].filter(Boolean).join(" ");
     const found = await bowmark.providers.twitch.searchVideos({ query });
     trace.push({ step: "twitch.searchVideos", signal: s.id, query, rows: found.length });
-    for (const r of found) if (!seen.has(r.id)) seen.set(r.id, { platform: "twitch", videoId: r.id, url: `https://www.twitch.tv/videos/${r.id}`, title: r.title, description: "", channel: r.creatorDisplayName, channelHandle: r.creatorLogin, views: r.viewCount, lengthSeconds: durationSeconds(r.duration), publishedAt: r.publishedAt });
+    for (const [rank, r] of found.entries()) if (!seen.has(r.id)) seen.set(r.id, { rank, platform: "twitch", videoId: r.id, url: `https://www.twitch.tv/videos/${r.id}`, title: r.title, description: "", channel: r.creatorDisplayName, channelHandle: r.creatorLogin, views: r.viewCount, lengthSeconds: durationSeconds(r.duration), publishedAt: r.publishedAt });
   }
   return [...seen.values()];
 };
@@ -183,10 +188,11 @@ const searchKick = async () => {
     const query = [termsOf(s)[0], s.context].filter(Boolean).join(" ");
     const found = await bowmark.providers.kick.search({ query });
     trace.push({ step: "kick.search", signal: s.id, query, rows: found.channels.length });
+    let rank = 0;
     for (const channel of found.channels.slice(0, 5)) {
       const listed = await bowmark.providers.kick.listChannelVideos({ channel: channel.slug });
       trace.push({ step: "kick.listChannelVideos", channel: channel.slug, rows: listed.videos.length });
-      for (const r of listed.videos) if (!seen.has(r.videoId)) seen.set(r.videoId, { platform: "kick", videoId: r.videoId, url: `https://kick.com/${channel.slug}/videos/${r.videoId}`, title: r.title || "", description: "", channel: r.channel || channel.username || channel.slug, channelId: String(channel.channelId), channelHandle: channel.slug, views: r.views, lengthSeconds: r.durationSeconds, publishedAt: r.createdAt });
+      for (const r of listed.videos) if (!seen.has(r.videoId)) seen.set(r.videoId, { rank: rank++, platform: "kick", videoId: r.videoId, url: `https://kick.com/${channel.slug}/videos/${r.videoId}`, title: r.title || "", description: "", channel: r.channel || channel.username || channel.slug, channelId: String(channel.channelId), channelHandle: channel.slug, views: r.views, lengthSeconds: r.durationSeconds, publishedAt: r.createdAt });
     }
   }
   return [...seen.values()];
@@ -198,7 +204,7 @@ const searchPodcasts = async () => {
     const query = [termsOf(s)[0], s.context].filter(Boolean).join(" ");
     const found = await bowmark.providers.itunes.searchPodcastEpisodes({ term: query, limit: maxVideos });
     trace.push({ step: "itunes.searchPodcastEpisodes", signal: s.id, query, rows: found.episodes.length });
-    for (const r of found.episodes) if (!seen.has(String(r.trackId))) seen.set(String(r.trackId), { platform: "podcasts", videoId: String(r.trackId), url: r.url, title: r.title, description: r.description || "", channel: r.show, channelId: r.showId == null ? null : String(r.showId), lengthSeconds: r.durationMs == null ? null : r.durationMs / 1000, publishedAt: r.releaseDate });
+    for (const [rank, r] of found.episodes.entries()) if (!seen.has(String(r.trackId))) seen.set(String(r.trackId), { rank, platform: "podcasts", videoId: String(r.trackId), url: r.url, title: r.title, description: r.description || "", channel: r.show, channelId: r.showId == null ? null : String(r.showId), lengthSeconds: r.durationMs == null ? null : r.durationMs / 1000, publishedAt: r.releaseDate });
   }
   return [...seen.values()];
 };
@@ -245,7 +251,8 @@ for (const r of rows) {
   if (out) { skipped.filtered++; continue; }
   keep.push({ r, key, publishedMs });
 }
-const candidates = keep.slice(0, maxVideos);
+// Every search's best rows first, so one signal or platform cannot fill the limit alone.
+const candidates = keep.sort((a, b) => a.r.rank - b.r.rank).slice(0, maxVideos);
 
 const videos = [];
 for (const { r, key, publishedMs } of candidates) {

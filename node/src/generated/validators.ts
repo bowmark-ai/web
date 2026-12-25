@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 74ed57a09265f0ec2c41885708809734ab609a0a9b6e82962d472c66077fcfdc
+// Manifest version: 7bd4a16c73fdfe80507c66110ac551d9af2c437d0a364c7d472f3ff2b4884aa6
 // 8247 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "74ed57a09265f0ec2c41885708809734ab609a0a9b6e82962d472c66077fcfdc",
+  "version": "7bd4a16c73fdfe80507c66110ac551d9af2c437d0a364c7d472f3ff2b4884aa6",
   "units": {
     "address_validation": {
       "defs": {
@@ -204508,10 +204508,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listGyms": "bd16f73c9d05eafe",
-        "getGym": "2445a801c0703c73",
-        "listCities": "1b5e808dd89a9f55",
-        "listCityGyms": "7d56210973a6781b"
+        "listGyms": "0a89a5b881a28166",
+        "getGym": "ea2163b9963f779b",
+        "listCities": "122224bec2775024",
+        "listCityGyms": "bc205dbcaa3dc6cf"
       }
     },
     "providers.purevpn": {
@@ -227713,6 +227713,13 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             },
             {
+              "name": "siteId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "locationId",
               "schema": {
                 "k": "string"
@@ -227751,6 +227758,13 @@ export const VALIDATORS: ValidatorTable = {
           "k": "object",
           "props": [
             {
+              "name": "siteId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "locationId",
               "schema": {
                 "k": "string"
@@ -227770,6 +227784,13 @@ export const VALIDATORS: ValidatorTable = {
           "k": "object",
           "props": [
             {
+              "name": "siteId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "locationId",
               "schema": {
                 "k": "string"
@@ -227781,6 +227802,13 @@ export const VALIDATORS: ValidatorTable = {
         "GetScheduleArgs": {
           "k": "object",
           "props": [
+            {
+              "name": "siteId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
             {
               "name": "locationId",
               "schema": {
@@ -227890,6 +227918,13 @@ export const VALIDATORS: ValidatorTable = {
         "SearchClassesArgs": {
           "k": "object",
           "props": [
+            {
+              "name": "siteId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
             {
               "name": "locationId",
               "schema": {
@@ -228128,20 +228163,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listStudios": "d8884e7a66ddf963",
-        "getStudio": "c9ff8ffc53362057",
-        "getSchedule": "3779336a7f491930",
-        "getClass": "da346f7edea601aa",
-        "listCoaches": "cb9a2ae1ca77e0bf",
-        "getCoach": "f70e04e60339ae7e",
-        "listMuscleGroups": "afa5ba13b6050f7c",
-        "getPricing": "67c7c40a59f5390d",
-        "getPack": "c3d6141a82d90197",
-        "listClassCategories": "cecca8f48c2bffe6",
-        "searchClasses": "5ebace78d823151a",
-        "checkAvailability": "88884a89e56702ef",
-        "bookClass": "696611fe7f013819",
-        "joinWaitlist": "696611fe7f013819"
+        "listStudios": "b4c14b144376bca7",
+        "getStudio": "fea328103920dc59",
+        "getSchedule": "9e7a822742a026f1",
+        "getClass": "37454be285aa645a",
+        "listCoaches": "5f1d98b3fa0f03bf",
+        "getCoach": "b78dbea2e1048899",
+        "listMuscleGroups": "1097cd61e0ab82ce",
+        "getPricing": "0fe3601ac4044b03",
+        "getPack": "b1266aee6db3fc56",
+        "listClassCategories": "0bd77244004abf9f",
+        "searchClasses": "0099e69fca80c99e",
+        "checkAvailability": "8a13ff98c46c3e0c",
+        "bookClass": "232311568ac9c771",
+        "joinWaitlist": "232311568ac9c771"
       }
     },
     "providers.solostove": {
@@ -288017,21 +288052,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findTenant": "332b9fe152f9ba48",
-        "listCenters": "785cf4a19e213c8a",
-        "searchServices": "b4dea120c2af5d3e",
-        "listServiceCategories": "54ffa3d1786abafe",
-        "getService": "c336d9547958d0ee",
-        "listProviders": "b8f4797dda6b30cf",
-        "listClassSessions": "c2bacacbdedcf66f",
-        "getAvailableTimes": "35421f0457ad9fa5",
-        "getMyProfile": "ead857cced61b519",
-        "listMyAppointments": "805522cc3a4ddb85",
-        "bookAppointment": "d2385166b0666dea",
-        "cancelAppointment": "1eb1a8e71e8745ee",
-        "rescheduleAppointment": "e77b0ba63f77456e",
-        "listGiftCards": "dfff14ac8843cad1",
-        "updateMyProfile": "8f0fd837fb0f3035"
+        "findTenant": "511973c72f25bb5c",
+        "listCenters": "172085a814923058",
+        "searchServices": "47c9360cc3cec8b4",
+        "listServiceCategories": "8192be9d9d4042ef",
+        "getService": "62ddbc17b18dd03f",
+        "listProviders": "98baa798d32701af",
+        "listClassSessions": "913b23125b36247f",
+        "getAvailableTimes": "5ff812584a2e150a",
+        "getMyProfile": "2e756b7bd7cc9fae",
+        "listMyAppointments": "688befbf8f52a70e",
+        "bookAppointment": "6f95c3456e12166d",
+        "cancelAppointment": "fb4f69b82be6ca0a",
+        "rescheduleAppointment": "b5d109bb640a6ba2",
+        "listGiftCards": "9ebb61ffa800cf07",
+        "updateMyProfile": "3924d17ab5bd3885"
       }
     },
     "providers.zepto": {

@@ -11,7 +11,12 @@
 //   domain    string?    its website, e.g. "hubspot.com"
 //   address   string?    its street address (works with no website)
 //   town      string?    where it is, picks the right LinkedIn page
-//   include   string[]?  blocks to turn on: "socials", "people", "tech", "news", "reviews", "ads", "hiring", "locations". Default none.
+//   include   string[]?  blocks to turn on: "socials", "people", "tech", "news", "reviews", "ads", "hiring",
+//                        "locations", "filings", "pricing", "reach", "videos". Default none.
+//   filings   object?    { state }: picks the registered entity among same-named ones
+//   videos    object?    video-signals options (platforms, filters, limit, ignore, judge, comments);
+//                        default 5 YouTube videos each for the business and `people.named` (10 max),
+//                        with `judge` on to drop namesakes
 //   reviews   object?    { complaints }: lowest-rated reviews to read per site for complaint themes
 //                        (0-50, default 10; 0 keeps only the ratings)
 //   people    object?    { max, roles, named }: how many people to return (1-10, default 10), which
@@ -29,11 +34,8 @@
 //   { "domain": "hubspot.com", "include": ["socials", "people"] }
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
-const BLOCKS = ["socials", "people", "tech", "news", "reviews", "ads", "hiring", "locations"];
-const PLANNED = [
-  "filings", "pricing", "reach", "videos",
-];
-const include = Array.isArray(input.include) ? input.include.map((b) => text(b).toLowerCase()).filter(Boolean) : [];
+const BLOCKS = ["socials", "people", "tech", "news", "reviews", "ads", "hiring", "locations", "filings", "pricing", "reach", "videos"];
+const include = Array.isArray(input.include) ? [...new Set(input.include.map((b) => text(b).toLowerCase()).filter(Boolean))] : [];
 const paid = text(input.sources?.paid) || "off";
 if (paid !== "off" && paid !== "last-resort") {
   throw new Error('input.sources.paid must be "off" or "last-resort"');
@@ -53,8 +55,9 @@ const rowsIn = Array.isArray(input.rows) ? input.rows : null;
 if (rowsIn && rowsIn.length > 25) throw new Error("input.rows holds at most 25 rows");
 
 // Rough vendor cost per block, USD (measured page reads dominate); `spent` adds what ran.
+// pricing 0.011: one measured page read. reach: DNS only.
 // reviews 0.0035: Lou Malnati's with complaints read on 3 sites, run c5a8c661 vendorCostUsd $0.0038 (2026-12-22).
-const COST = { identity: 0.0002, socials: 0, people: 0.01, named: 0.002, tech: 0, news: 0, reviews: 0.0035, ads: 0.001, hiring: 0, locations: 0.001 };
+const COST = { identity: 0.0002, socials: 0, people: 0.01, named: 0.002, tech: 0, news: 0, reviews: 0.0035, ads: 0.001, hiring: 0, locations: 0.001, filings: 0.003, pricing: 0.011, reach: 0, videos: 0.001 };
 const namedIn = Array.isArray(input.people?.named)
   ? [...new Set(input.people.named.map(text).filter(Boolean))].slice(0, 5)
   : [];
@@ -898,6 +901,93 @@ async function profile(row, known) {
       }
       return;
     }
+    if (block === "filings") {
+      const nameForBlock = company || (basics.name && basics.name.length <= 60 ? basics.name : "");
+      if (!nameForBlock) {
+        skippedBlocks.push({ block, reason: "no business name to search registers by" });
+        return;
+      }
+      const t0 = Date.now();
+      try {
+        const state = text(input.filings?.state);
+        const got = await filingsRecipe({
+          company: nameForBlock,
+          ...(state ? { state } : {}),
+          known: { basics: { ...basics, address: basics.address || address } },
+        });
+        for (const w of got.warnings) warnings.push(w);
+        trace.push({ key: `filings|${nameForBlock.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
+        if (!got.entity && !got.sec.public && got.failed.length) {
+          skippedBlocks.push({ block, reason: `${got.failed.join(", ")} did not answer` });
+          return;
+        }
+        out.filings = { entity: got.entity, candidates: got.candidates, sec: got.sec };
+        spent += COST.filings;
+        for (const m of got.missing) missing.push(`filings.${m}`);
+        blocksRun.push(block);
+      } catch (e) {
+        skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
+      }
+      return;
+    }
+    if (block === "pricing") {
+      const domainForBlock = basics.domain ?? (domain || null);
+      if (!domainForBlock) {
+        skippedBlocks.push({ block, reason: "no website to read" });
+        return;
+      }
+      const t0 = Date.now();
+      try {
+        const got = await pricingRecipe({ domain: domainForBlock });
+        for (const w of got.warnings) warnings.push(w);
+        trace.push({ key: `pricing|${domainForBlock.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
+        spent += COST.pricing;
+        if (got.tried.every((t) => t.status === "failed")) {
+          skippedBlocks.push({ block, reason: "the pricing page could not be read" });
+          return;
+        }
+        out.pricing = { ...got.pricing, plans: got.plans };
+        for (const m of got.missing) missing.push(m);
+        blocksRun.push(block);
+      } catch (e) {
+        skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
+      }
+      return;
+    }
+    if (block === "videos") {
+      const label = text(basics.domain ?? domain).replace(/^www\./, "").split(".")[0];
+      const nameForBlock = company || (basics.name && basics.name.length <= 40 ? basics.name : "") || label;
+      const options = input.videos && typeof input.videos === "object" ? input.videos : {};
+      // "439 N Wells St, Chicago, IL 60654" -> "Chicago": narrows a small business's search and tells the judge which one.
+      const parts = (address || text(typeof basics.address === "string" ? basics.address : basics.address?.full ?? basics.address?.value))
+        .replace(/,\s*(usa|us|united states)\s*$/i, "")
+        .split(",")
+        .map((s) => s.trim());
+      const where = town || (parts.length >= 3 ? parts[parts.length - 2] : "");
+      const signals = [
+        ...(nameForBlock ? [{ id: "business", kind: "business", name: nameForBlock, ...(where ? { context: where } : {}) }] : []),
+        ...namedIn.map((name) => ({ id: `person:${name}`, kind: "person", name, context: nameForBlock })),
+      ];
+      if (!signals.length && !options.signals) {
+        skippedBlocks.push({ block, reason: "no business or person name to search videos for" });
+        return;
+      }
+      const t0 = Date.now();
+      try {
+        const got = await videoRecipe({ signals, limit: { videos: Math.min(10, 5 * signals.length) }, judge: true, ...options });
+        trace.push({ key: `videos|${(nameForBlock || "signals").toLowerCase()}`, cached: false, ms: Date.now() - t0 });
+        for (const [platform, why] of Object.entries(got.skipped.failedPlatforms)) warnings.push(`${platform} video search failed: ${why}`);
+        const unjudged = got.trace.find((t) => t.step === "llm.judge" && t.error);
+        if (unjudged) warnings.push(`Videos were not checked for namesakes: ${unjudged.error}`);
+        out.videos = { videos: got.videos, skipped: got.skipped, ignoreToken: got.ignoreToken };
+        spent += COST.videos;
+        if (!got.videos.length) missing.push("videos");
+        blocksRun.push(block);
+      } catch (e) {
+        skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
+      }
+      return;
+    }
     if (block === "tech" || block === "news") {
       const domainForBlock = basics.domain ?? (domain || null);
       const nameForBlock = company || basics.name;
@@ -931,8 +1021,35 @@ async function profile(row, known) {
       }
     }
   };
+  // reach runs last: it also checks the addresses the people block found.
+  const runReach = async () => {
+    const block = "reach";
+    const domainForBlock = basics.domain ?? (domain || null);
+    if (!domainForBlock) {
+      skippedBlocks.push({ block, reason: "no website to check mail for" });
+      return;
+    }
+    const t0 = Date.now();
+    try {
+      const mail = await bowmark.business.checkEmailReach({ domain: domainForBlock });
+      for (const w of mail.warnings ?? []) warnings.push(w);
+      const addresses = [];
+      for (const person of out.people ?? []) {
+        if (!person.email?.address) continue;
+        const got = await bowmark.business.checkEmailReach({ email: person.email.address });
+        addresses.push({ name: person.name, address: person.email.address, status: got.status, addressClass: got.addressClass });
+      }
+      trace.push({ key: `reach|${domainForBlock.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
+      out.reach = { domain: mail.domain, status: mail.status, mailHost: mail.mailHost, acceptAll: mail.acceptAll, addresses };
+      for (const m of mail.missing ?? []) missing.push(`reach.${m}`);
+      blocksRun.push(block);
+    } catch (e) {
+      skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
+    }
+  };
   if (budgetUsd === null) await Promise.all(include.map(runBlock));
   else for (const block of include) await runBlock(block);
+  if (include.includes("reach") && !skippedBlocks.some((s) => s.block === "reach")) await runReach();
   const rank = (b) => include.indexOf(b);
   blocksRun.sort((a, b) => rank(a) - rank(b));
 
@@ -948,13 +1065,9 @@ async function profile(row, known) {
   };
 }
 
-const planned = unknownBlocks.filter((b) => PLANNED.includes(b));
-const nonsense = unknownBlocks.filter((b) => !PLANNED.includes(b));
-if (nonsense.length) {
-  throw new Error(`Unknown include block(s): ${nonsense.join(", ")}. Available now: ${BLOCKS.join(", ")}.`);
+if (unknownBlocks.length) {
+  throw new Error(`Unknown include block(s): ${unknownBlocks.join(", ")}. Available now: ${BLOCKS.join(", ")}.`);
 }
-// Planned blocks are named in the result instead of failing the call.
-const notYet = planned.map((block) => ({ block, reason: "not available yet" }));
 
 if (rowsIn) {
   // Rows run in small parallel groups: one after another, 20 rows outlast the run's time
@@ -967,7 +1080,6 @@ if (rowsIn) {
       group.map(async (row) => {
         try {
           const r = await profile(row ?? {}, null);
-          r.skippedBlocks.push(...notYet);
           return { input: row, ...r };
         } catch (e) {
           return { input: row, error: String(e?.message ?? e), missing: ["identity"], spent: { usd: 0, estimated: true } };
@@ -982,5 +1094,782 @@ if (rowsIn) {
 
 const known = input.known && typeof input.known === "object" && !Array.isArray(input.known) ? input.known : null;
 const result = await profile(input, known);
-result.skippedBlocks.push(...notYet);
 return result;
+
+// ── business-filings.js, run here as filingsRecipe(input) ──
+async function filingsRecipe(input) {
+// Recipe: business-filings
+//
+// What do public records say about a business's legal standing? Finds its registered entity (legal
+// name, where it is registered, active or not, when it formed, registered agent, previous names)
+// from the open company registers, and, when it is publicly traded, its latest SEC filings and
+// headline reported numbers. No model call and no paid vendor.
+//
+// Input (the `input` global):
+//   company  string?  the business's name, e.g. "HubSpot" (or known.name)
+//   state    string?  a US state ("DE", "Illinois") or country code ("gb") to pick the registered
+//                     entity among same-named ones; default: the address in `known`, else the
+//                     best-known match
+//   forms    string[]? SEC form types to list, default ["10-K","10-Q","8-K"]
+//   limit    number?  filings to list, default 5, max 20
+//   known    object?  a resolve-business result; its name and address fill gaps
+//
+// Run it:
+//   POST https://api.bowmark.ai/v1/recipes/business-filings
+//   { "company": "HubSpot" }
+//
+// What comes back:
+//   entity      { legalName, jurisdiction, jurisdictionCode, companyNumber, status, active,
+//               companyType, formed, registeredAddress, agent, previousNames, officersListed, url }
+//               or null
+//   candidates  other registered entities with the same name (other states or countries), when the
+//               registered one could not be told from them by `state`
+//   sec         { public: true, cik, ticker, name, filings: [...], annual: { revenue,
+//               netIncome, ... } } for a company listed with the SEC, else { public: false }
+//   missing     "entity" when no register holds it, "formed" when the register hides the date,
+//               "officers" always: the open registers list how many officers, not who. Not being
+//               listed with the SEC is an answer (sec.public false), never a gap
+//   failed      sources that did not answer; a retry may help
+//   warnings
+
+const text = (v) => (typeof v === "string" ? v.trim() : "");
+const known = input && typeof input.known === "object" && input.known && !Array.isArray(input.known) ? input.known : {};
+const basics = typeof known.basics === "object" && known.basics ? known.basics : known;
+const pick = (...vs) => vs.map((v) => (typeof v === "object" && v ? v.value : v)).map(text).find(Boolean) ?? "";
+const company = pick(input?.company, basics.name, basics.company, known.name, known.company);
+if (!company) throw new Error("business-filings needs a company name");
+const addrText = (a) => (typeof a === "object" && a ? [a.full, a.value, a.state, a.region].map(text).join(" ") : text(a));
+const stateIn = pick(input?.state, addrText(basics.address) || addrText(known.address));
+const limitIn = Number(input?.limit);
+const limit = Number.isFinite(limitIn) && limitIn >= 1 ? Math.min(20, Math.floor(limitIn)) : 5;
+const forms = Array.isArray(input?.forms) && input.forms.length ? input.forms.map(text).filter(Boolean).slice(0, 10) : ["10-K", "10-Q", "8-K"];
+
+const US_STATES = {
+  alabama: "al", alaska: "ak", arizona: "az", arkansas: "ar", california: "ca", colorado: "co", connecticut: "ct",
+  delaware: "de", florida: "fl", georgia: "ga", hawaii: "hi", idaho: "id", illinois: "il", indiana: "in", iowa: "ia",
+  kansas: "ks", kentucky: "ky", louisiana: "la", maine: "me", maryland: "md", massachusetts: "ma", michigan: "mi",
+  minnesota: "mn", mississippi: "ms", missouri: "mo", montana: "mt", nebraska: "ne", nevada: "nv",
+  "new hampshire": "nh", "new jersey": "nj", "new mexico": "nm", "new york": "ny", "north carolina": "nc",
+  "north dakota": "nd", ohio: "oh", oklahoma: "ok", oregon: "or", pennsylvania: "pa", "rhode island": "ri",
+  "south carolina": "sc", "south dakota": "sd", tennessee: "tn", texas: "tx", utah: "ut", vermont: "vt",
+  virginia: "va", washington: "wa", "west virginia": "wv", wisconsin: "wi", wyoming: "wy", "district of columbia": "dc",
+};
+// "DE", "Delaware", "us_de", "Chicago, IL 60601" -> "us_de"; a two-letter country code stays; else "".
+const jurisdictionOf = (s) => {
+  const t = text(s).toLowerCase();
+  if (!t) return "";
+  if (/^us[_-][a-z]{2}$/.test(t)) return t.replace("-", "_");
+  if (US_STATES[t]) return `us_${US_STATES[t]}`;
+  // The two letters before the ZIP win: "Kansas City, MO" is Missouri, "Washington St, Boston, MA" is not Washington.
+  const abbr = t.match(/,\s*([a-z]{2})(?:\s+\d{5}(?:-\d{4})?)?(?:,\s*(?:usa|us|united states))?\s*$/) ?? t.match(/^([a-z]{2})$/);
+  if (abbr && Object.values(US_STATES).includes(abbr[1])) return `us_${abbr[1]}`;
+  // A state spelled out: the last one named, longest first so "West Virginia" is not "Virginia".
+  const names = Object.keys(US_STATES).sort((a, b) => b.length - a.length).join("|");
+  const named = [...t.matchAll(new RegExp(`\\b(${names})\\b`, "g"))].pop();
+  if (named) return `us_${US_STATES[named[1]]}`;
+  return "";
+};
+const stateCode = jurisdictionOf(stateIn);
+const countryIn = !stateCode && /^[a-z]{2}$/i.test(stateIn) ? stateIn.toLowerCase() : "";
+
+// Accents folded, legal suffixes and "the" dropped, so "HUBSPOT, INC." equals "HubSpot".
+const norm = (s) =>
+  text(s)
+    .normalize("NFKD")
+    .replace(/\p{M}+/gu, "")
+    .toLowerCase()
+    .replace(/['’`]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/(^| )(inc|incorporated|llc|ltd|limited|corp|corporation|co|company|plc|the)(?= |$)/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+const sameName = (a, b) => {
+  const x = norm(a);
+  const y = norm(b);
+  return Boolean(x && y && x === y);
+};
+const why = (err) => String(err?.message ?? err).split(". ")[0];
+
+const warnings = [];
+const failed = [];
+const missing = ["officers"];
+
+const [regRes, secRes] = await Promise.allSettled([
+  bowmark.providers.opencorporates.findCompanies({ query: company, limit: 20 }),
+  bowmark.providers.sec_edgar.findCompany({ query: company, limit: 10 }),
+]);
+
+// ── The registered entity ───────────────────────────────────────────────────────────────────
+let entity = null;
+let candidates = [];
+if (regRes.status === "fulfilled") {
+  const rows = Array.isArray(regRes.value?.companies) ? regRes.value.companies : [];
+  const named = rows.filter((r) => r && sameName(r.name, company));
+  const inPlace = named.filter((r) => {
+    const j = text(r.jurisdictionCode).toLowerCase();
+    return (stateCode && j === stateCode) || (countryIn && j === countryIn);
+  });
+  const active = (r) => /^active$/i.test(text(r.status));
+  let chosen = null;
+  if (inPlace.length) {
+    chosen = inPlace.find(active) ?? inPlace[0];
+  } else if (named.length === 1) {
+    chosen = named[0];
+  } else if (named.length > 1) {
+    // Several same-named entities and nothing to pick by: the US parent (a US state register)
+    // that is active is the usual answer, but say it was a guess.
+    const us = named.filter((r) => /^us_/.test(text(r.jurisdictionCode)) && active(r));
+    if (us.length === 1) {
+      chosen = us[0];
+      warnings.push(`${named.length} registered entities are named ${company}; chose the one registered in ${us[0].jurisdictionCode}. Pass state to pick another.`);
+    } else {
+      warnings.push(`${named.length} registered entities are named ${company} and none could be picked; pass state (e.g. "DE") to choose.`);
+    }
+  }
+  if (stateIn && !inPlace.length && named.length) {
+    warnings.push(`No entity named ${company} is registered in ${stateIn}; showing the closest match.`);
+  }
+  candidates = named
+    .filter((r) => r !== chosen)
+    .slice(0, 10)
+    .map((r) => ({ name: text(r.name), jurisdictionCode: text(r.jurisdictionCode) || null, companyNumber: text(r.companyNumber) || null, status: text(r.status) || null, url: text(r.opencorporatesUrl) || null }));
+  if (chosen) {
+    let rec = null;
+    try {
+      rec = await bowmark.providers.opencorporates.getCompany({ jurisdictionCode: chosen.jurisdictionCode, companyNumber: chosen.companyNumber });
+    } catch (err) {
+      warnings.push(`The registry record did not answer: ${why(err)}; showing the register listing only.`);
+    }
+    const r = rec && typeof rec === "object" ? rec : {};
+    const status = text(r.status) || text(chosen.status) || null;
+    entity = {
+      legalName: text(r.name) || text(chosen.name),
+      jurisdiction: text(r.jurisdiction) || null,
+      jurisdictionCode: text(chosen.jurisdictionCode) || null,
+      companyNumber: text(chosen.companyNumber) || null,
+      status,
+      active: status ? /^(active|good standing|in good standing)$/i.test(status) : null,
+      companyType: text(r.companyType) || null,
+      formed: text(r.incorporationDate) || null,
+      registeredAddress: text(r.registeredAddress) || text(chosen.legalAddress) || null,
+      agent: text(r.agentName) ? { name: text(r.agentName), address: text(r.agentAddress) || null } : null,
+      previousNames: Array.isArray(r.previousNames) ? r.previousNames : [],
+      officersListed: typeof r.officersAvailable === "number" ? r.officersAvailable : null,
+      url: text(chosen.opencorporatesUrl) || text(r.url) || null,
+    };
+    if (!entity.formed) missing.push("formed");
+  } else {
+    missing.push("entity");
+  }
+} else {
+  failed.push("registry");
+  warnings.push(`The company registers did not answer: ${why(regRes.reason)}.`);
+}
+
+// ── SEC: public, or not ─────────────────────────────────────────────────────────────────────
+let sec = { public: false };
+if (secRes.status === "fulfilled") {
+  const rows = Array.isArray(secRes.value) ? secRes.value : [];
+  const hit = rows.find((r) => sameName(r.name, company)) ?? null;
+  if (hit) {
+    sec = { public: true, cik: hit.cik, ticker: hit.ticker || null, name: hit.name, filings: [], annual: null };
+    const [filRes, factRes] = await Promise.allSettled([
+      bowmark.providers.sec_edgar.listFilings({ company: hit.cik, forms, limit }),
+      bowmark.providers.sec_edgar.companyFacts({ company: hit.cik }),
+    ]);
+    if (filRes.status === "fulfilled") {
+      sec.filings = (filRes.value?.filings ?? []).slice(0, limit).map((f) => ({
+        form: f.form, filed: f.filingDate, period: f.reportDate ?? null, url: f.url,
+      }));
+    } else {
+      failed.push("sec-filings");
+      warnings.push(`SEC filings did not answer: ${why(filRes.reason)}.`);
+    }
+    if (factRes.status === "fulfilled") {
+      const annual = {};
+      for (const f of factRes.value?.facts ?? []) {
+        const a = f?.latestAnnual;
+        if (a) annual[f.key] = { value: a.value, unit: a.unit, fiscalYear: a.fiscalYear ?? null, periodEnd: a.periodEnd, form: a.form };
+      }
+      sec.annual = Object.keys(annual).length ? annual : null;
+    } else {
+      failed.push("sec-facts");
+      warnings.push(`SEC reported numbers did not answer: ${why(factRes.reason)}.`);
+    }
+  }
+} else {
+  failed.push("sec");
+  warnings.push(`SEC EDGAR did not answer: ${why(secRes.reason)}.`);
+}
+
+return { company, entity, candidates, sec, missing, failed, warnings };
+}
+
+// ── business-pricing.js, run here as pricingRecipe(input) ──
+async function pricingRecipe(input) {
+// Recipe: business-pricing
+//
+// What does a business charge? Reads the business's own public pricing page (a plain page read,
+// no login, no key, no model call) and lists each plan it can tell apart: name, headline price,
+// currency, billing period and unit. Tries /pricing, then /plans and /prices, and stops at the
+// first page that shows at least one price. A page that shows no price (a "contact us" page, a
+// quote form, a brochure site) comes back with `plans: []` and "pricing" in `missing`, never an
+// invented number.
+//
+// Input (the `input` global):
+//   domain  string?  e.g. "hubspot.com"
+//   url     string?  the exact pricing page, when you know it (skips the guesses)
+//   known   object?  a resolve-business result; its domain fills a gap
+//
+// Run it:
+//   POST https://api.bowmark.ai/v1/recipes/business-pricing
+//   { "domain": "hubspot.com" }
+//
+// What comes back:
+//   pricing   { found, url, currency, lowest, free, contactOnly }
+//   plans     [{ name, price, amount, currency, period, unit, note }]  "Free" has amount 0;
+//             "Custom" / "Contact sales" has amount null and note "contact sales"
+//   tried     [{ url, status }]  every page asked
+//   missing   ["pricing"] when no plan with a price or a contact-only tier was found
+//   warnings
+
+const text = (v) => (typeof v === "string" ? v.trim() : "");
+const known = input && typeof input.known === "object" && input.known && !Array.isArray(input.known) ? input.known : {};
+const bare = (s) =>
+  text(s)
+    .replace(/^(https?:)?\/\//i, "")
+    .replace(/^www\./i, "")
+    .replace(/[/?#].*$/, "")
+    .replace(/:\d+$/, "")
+    .toLowerCase();
+const domain = bare(text(input?.domain) || text(known.domain) || text(known.website));
+const givenUrl = text(input?.url);
+if (!domain && !givenUrl) throw new Error("business-pricing needs a domain or a url");
+const host = domain || bare(givenUrl);
+if (givenUrl && !/^https?:\/\//i.test(givenUrl)) throw new Error("business-pricing url must start with http:// or https://");
+
+const candidates = givenUrl
+  ? [givenUrl]
+  : ["pricing", "plans", "prices"].map((p) => `https://www.${host}/${p}`);
+
+const SYMBOLS = { "$": "USD", "€": "EUR", "£": "GBP" };
+const PRICE = /(^|[^\w])(US\$|CA\$|A\$|\$|€|£)\s?(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})?/;
+const PERIOD = /(?:\/|\bper\b|\ba\b)\s*(mo(?:nth)?|yr|year|week|day|hour|hr)\b|\b(monthly|annually|yearly|billed (?:monthly|annually|yearly))\b/i;
+const UNIT = /(?:\/|\bper\b)\s*(?:mo(?:nth)?|yr|year)?\s*(?:\/|\bper\b)?\s*(seat|user|member|agent|contact|location|employee)\b|\b(per|\/)\s*(seat|user|member|agent|contact|location|employee)\b/i;
+const FREE = /^\W*(free|\$0|0)\W*(forever|plan|trial)?\W*$/i;
+const CONTACT = /^\W*(custom|contact (?:us|sales)|talk to sales|get a quote|request a quote|let'?s talk)\b/i;
+const strip = (s) =>
+  s
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`#>|]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const periodOf = (s) => {
+  const m = s.match(PERIOD);
+  const w = (m?.[1] ?? m?.[2] ?? "").toLowerCase();
+  if (!w) return null;
+  if (/^mo|monthly/.test(w) || /monthly/.test(w)) return "month";
+  if (/^y|annual/.test(w) || /annual|yearly/.test(w)) return "year";
+  if (/^w/.test(w)) return "week";
+  if (/^d/.test(w)) return "day";
+  return "hour";
+};
+
+// The price as written: from the symbol to the end of its period/unit words, never into a second
+// price or a button label, and never cut mid-word.
+const headline = (line, m) => {
+  let t = line.slice(m.index + m[1].length);
+  const second = t.slice(m[0].length - m[1].length).search(PRICE);
+  if (second >= 0) t = t.slice(0, m[0].length - m[1].length + second).replace(/\s+[A-Z][a-z]+$/, "");
+  t = t.replace(/(\d)(per|a)\b/i, "$1 $2").replace(/\s+(Learn|Get|Talk|Buy|Start|Try|See|Contact)\b.*$/i, "").trim();
+  if (t.length > 40) t = t.slice(0, 40).replace(/\s+\S*$/, "");
+  return t;
+};
+
+// Walk the markdown: a heading starts a plan; the first price (or Free / Contact) within the next
+// few text lines is its headline price.
+function parse(md) {
+  const lines = md.split("\n");
+  const plans = [];
+  const seen = new Set();
+  for (let i = 0; i < lines.length; i++) {
+    const h = lines[i].match(/^\s{0,3}#{2,4}\s+(.+?)\s*#*\s*$/);
+    if (!h) continue;
+    const name = strip(h[1]);
+    if (!name || name.length > 60 || PRICE.test(name) && name.length < 3) continue;
+    let looked = 0;
+    for (let j = i + 1; j < lines.length && looked < 8; j++) {
+      if (/^\s{0,3}#{1,4}\s/.test(lines[j])) break;
+      const line = strip(lines[j]);
+      if (!line) continue;
+      looked++;
+      const m = line.match(PRICE);
+      let plan = null;
+      if (m) {
+        const sym = m[2].replace(/^(US|CA|A)/, "");
+        const amount = Number(`${m[3].replace(/,/g, "")}${m[4] ?? ""}`);
+        if (!Number.isFinite(amount)) continue;
+        plan = {
+          name,
+          price: headline(line, m),
+          amount,
+          currency: m[2].startsWith("CA") ? "CAD" : m[2].startsWith("A$") ? "AUD" : SYMBOLS[sym] ?? null,
+          period: periodOf(line),
+          unit: (line.match(UNIT)?.[1] ?? line.match(UNIT)?.[3] ?? "").toLowerCase() || null,
+          note: null,
+        };
+      } else if (FREE.test(line)) {
+        plan = { name, price: "Free", amount: 0, currency: null, period: null, unit: null, note: null };
+      } else if (CONTACT.test(line)) {
+        plan = { name, price: line.slice(0, 40), amount: null, currency: null, period: null, unit: null, note: "contact sales" };
+      }
+      if (plan) {
+        const key = `${plan.name}|${plan.price}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          plans.push(plan);
+        }
+        break;
+      }
+    }
+  }
+  return plans;
+}
+
+const warnings = [];
+const tried = [];
+let found = null;
+for (const url of candidates) {
+  let page;
+  try {
+    page = await bowmark.read.page(url);
+  } catch (e) {
+    tried.push({ url, status: "failed" });
+    warnings.push(`${url}: ${String(e?.message ?? e).slice(0, 120)}`);
+    continue;
+  }
+  if (!page?.ok || !text(page.content)) {
+    tried.push({ url, status: page?.needsLogin ? "needs-login" : "no-page" });
+    continue;
+  }
+  const plans = parse(String(page.content));
+  const priced = plans.some((p) => p.amount !== null && p.amount > 0);
+  tried.push({ url, status: plans.length ? (priced ? "priced" : "no-price") : "no-plans" });
+  if (priced) {
+    found = { url: page.url || url, plans };
+    break;
+  }
+  if (!found && plans.length) found = { url: page.url || url, plans };
+}
+
+const plans = found?.plans ?? [];
+const priced = plans.filter((p) => p.amount !== null && p.amount > 0);
+const currencies = [...new Set(priced.map((p) => p.currency).filter(Boolean))];
+if (currencies.length > 1) warnings.push(`plans quote more than one currency: ${currencies.join(", ")}`);
+const lowest = priced.length ? priced.reduce((a, b) => (b.amount < a.amount ? b : a)) : null;
+return {
+  domain: host || null,
+  pricing: {
+    found: plans.length > 0,
+    url: found?.url ?? null,
+    currency: currencies[0] ?? null,
+    lowest: lowest ? { plan: lowest.name, price: lowest.price, amount: lowest.amount } : null,
+    free: plans.some((p) => p.amount === 0),
+    contactOnly: plans.length > 0 && !priced.length && !plans.some((p) => p.amount === 0),
+  },
+  plans,
+  tried,
+  missing: plans.length ? [] : ["pricing"],
+  warnings,
+};
+}
+
+// ── video-signals.js, run here as videoRecipe(input) ──
+async function videoRecipe(input) {
+// Recipe: video-signals
+//
+// Finds videos where a signal is spoken or written: a person mentioned, a product
+// discussed, a topic raised. One search and transcript pass serves every signal.
+// Stateless: pass the returned `ignoreToken` back next run to skip videos already seen.
+//
+// Input (the `input` global):
+//   signals   object[]  1-20 of { id, kind, name, aliases?, context?, mustInclude?, exclude? }
+//   platforms string[]? default ["youtube"]. YouTube, TikTok, Dailymotion,
+//                         Twitch, Kick and podcasts are supported
+//   match     string[]? any of "spoken", "title", "description", "comments"
+//   filters   object?   { publishedAfter, publishedBefore (ISO dates), minViews,
+//                         minDurationSec, maxDurationSec, type: ["video"|"short"|"live"],
+//                         channelsOnly, channelsExclude, captionsRequired }
+//   ignore    object?   { videos: ["youtube:<id>"], channels: [], comments: [], token }
+//   comments  object?   { include: "none"|"matching"|"top"|"all", maxPerVideo, sort, since }
+//   metadata  "basic" | "full"   default "basic"
+//   transcript "matches" | "full" | "none"   default "matches"
+//   sort      "newest" | "relevance" | "views"   default "relevance"
+//   limit     object?   { videos: number (default 20) }
+//   judge     boolean?  default false. One model call over the matched videos drops namesakes (a
+//                         different person or product sharing the name, told apart by each signal's
+//                         `context`). Costs a model call; counted in skipped.namesakes. If the
+//                         judge cannot run, every video is kept and trace says why.
+
+const SUPPORTED = ["youtube", "tiktok", "dailymotion", "twitch", "kick", "podcasts"];
+const DAY = 86400;
+const signals = Array.isArray(input.signals) ? input.signals : [];
+if (signals.length < 1 || signals.length > 20) {
+  throw new Error('Give 1-20 signals, e.g. { "signals": [{ "id": "p", "kind": "person", "name": "Dharmesh Shah" }] }');
+}
+for (const s of signals) {
+  if (!s || typeof s.id !== "string" || !s.id.trim() || !((typeof s.name === "string" && s.name.trim()) || (Array.isArray(s.aliases) && s.aliases.length))) {
+    throw new Error("Each signal needs a string `id` and a `name` (or `aliases`)");
+  }
+}
+const platforms = Array.isArray(input.platforms) && input.platforms.length ? input.platforms : ["youtube"];
+const match = Array.isArray(input.match) && input.match.length ? input.match : ["spoken", "title", "description"];
+const filters = input.filters && typeof input.filters === "object" ? input.filters : {};
+const ignore = input.ignore && typeof input.ignore === "object" ? input.ignore : {};
+const commentsInput = input.comments && typeof input.comments === "object" ? input.comments : {};
+const commentsMode = ["matching", "top", "all"].includes(commentsInput.include) ? commentsInput.include : "none";
+const maxComments = Math.max(1, Math.min(Number(commentsInput.maxPerVideo) || 50, 200));
+const metadataMode = input.metadata === "full" ? "full" : "basic";
+const transcriptMode = input.transcript === "full" || input.transcript === "none" ? input.transcript : "matches";
+const sort = ["newest", "views"].includes(input.sort) ? input.sort : "relevance";
+const maxVideos = Math.max(1, Math.min(Number(input.limit?.videos) || 20, 100));
+
+const skipped = {
+  ignored: 0, filtered: 0, noCaptions: 0, belowConfidence: 0, namesakes: 0,
+  unsupportedPlatforms: platforms.filter((p) => !SUPPORTED.includes(p)),
+  unsupportedFilters: {},
+  // A platform whose search refused or broke this run: { twitch: "<why>" }. The other
+  // platforms' videos still come back; the run reads as partial, never as complete.
+  failedPlatforms: {},
+};
+const trace = [];
+const now = Date.now();
+const ms = (iso) => { const t = Date.parse(iso); return Number.isFinite(t) ? t : null; };
+const after = filters.publishedAfter ? ms(filters.publishedAfter) : null;
+const before = filters.publishedBefore ? ms(filters.publishedBefore) : null;
+if ((filters.publishedAfter && after == null) || (filters.publishedBefore && before == null)) {
+  throw new Error("filters.publishedAfter / publishedBefore must be ISO dates, e.g. 2026-11-01");
+}
+
+const tokenState = { videos: [], comments: {} };
+if (typeof ignore.token === "string" && ignore.token.startsWith("vs1.")) {
+  tokenState.videos = ignore.token.slice(4).split(",").filter(Boolean);
+} else if (typeof ignore.token === "string" && ignore.token.startsWith("vs2.")) {
+  try {
+    const decoded = JSON.parse(decodeURIComponent(ignore.token.slice(4)));
+    if (Array.isArray(decoded.videos)) tokenState.videos = decoded.videos.filter((v) => typeof v === "string");
+    if (decoded.comments && typeof decoded.comments === "object") tokenState.comments = decoded.comments;
+  } catch {}
+}
+const previouslySeenVideos = new Set(tokenState.videos);
+const explicitlyIgnoredVideos = new Set(Array.isArray(ignore.videos) ? ignore.videos : []);
+const ignoredChannels = new Set(Array.isArray(ignore.channels) ? ignore.channels : []);
+const ignoredComments = new Set(Array.isArray(ignore.comments) ? ignore.comments : []);
+const commentWatermarks = { ...tokenState.comments };
+
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Read the text as written (so "Acme’s" still names Acme) and with apostrophes dropped
+// (so "Malnatis", "Malnati's" and "Malnati’s" are one name).
+const plain = (s) => s.replace(/['’`]/g, "");
+const wordRe = (term) => new RegExp(`(?<![\\p{L}\\p{N}])${escape(plain(term))}(?![\\p{L}\\p{N}])`, "iu");
+const termsOf = (s) => [s.name, ...(Array.isArray(s.aliases) ? s.aliases : [])].filter((t) => typeof t === "string" && t.trim()).map((t) => t.trim());
+const sigRes = signals.map((s) => ({
+  s,
+  terms: termsOf(s).map((t) => ({ t, re: wordRe(t) })),
+  must: (s.mustInclude || []).map(wordRe),
+  not: (s.exclude || []).map(wordRe),
+}));
+// A signal "hits" a piece of text when a term appears whole-word, every mustInclude does and no exclude does.
+const hitIn = (sr, raw) => {
+  if (!raw) return null;
+  const bare = plain(raw);
+  const has = (re) => re.test(raw) || re.test(bare);
+  if (sr.not.some(has) || !sr.must.every(has)) return null;
+  for (const { t, re } of sr.terms) if (has(re)) return t;
+  return null;
+};
+
+// ---- youtube adapter ----
+const within = (afterMs) => {
+  if (afterMs == null) return undefined;
+  const age = (now - afterMs) / 1000;
+  return age <= DAY ? "today" : age <= 7 * DAY ? "week" : age <= 31 * DAY ? "month" : age <= 366 * DAY ? "year" : undefined;
+};
+const typeMap = { short: "shorts", video: "video" };
+const searchYoutube = async () => {
+  const wantTypes = Array.isArray(filters.type) ? filters.type : [];
+  const single = wantTypes.length === 1 ? typeMap[wantTypes[0]] : undefined;
+  if (wantTypes.includes("live") ) skipped.unsupportedFilters.youtube = [...(skipped.unsupportedFilters.youtube || []), "type:live"];
+  const seen = new Map();
+  for (const s of signals) {
+    const query = [termsOf(s)[0], s.context].filter(Boolean).join(" ");
+    const rows = await bowmark.providers.youtube.search({
+      query,
+      limit: maxVideos,
+      ...(within(after) ? { uploadedWithin: within(after) } : {}),
+      ...(single ? { type: single } : {}),
+      ...(filters.captionsRequired ? { features: ["subtitles"] } : {}),
+      ...(sort === "views" ? { sortBy: "popularity" } : {}),
+    });
+    trace.push({ step: "youtube.search", signal: s.id, query, rows: rows.length });
+    for (const [rank, r] of rows.entries()) if (!seen.has(r.videoId)) seen.set(r.videoId, { ...r, platform: "youtube", rank });
+  }
+  return [...seen.values()];
+};
+
+const searchTiktok = async () => {
+  const unsupported = ["publishedAfter", "publishedBefore", "minDurationSec", "maxDurationSec", "type", "captionsRequired"]
+    .filter((key) => filters[key] != null);
+  if (unsupported.length) skipped.unsupportedFilters.tiktok = unsupported;
+  const seen = new Map();
+  for (const s of signals) {
+    const query = [termsOf(s)[0], s.context].filter(Boolean).join(" ");
+    const found = await bowmark.providers.tiktok.searchVideos({ query });
+    trace.push({ step: "tiktok.searchVideos", signal: s.id, query, rows: found.length });
+    for (const [rank, r] of found.entries()) if (!seen.has(r.id)) seen.set(r.id, {
+      rank, platform: "tiktok", videoId: r.id,
+      url: `https://www.tiktok.com/@${r.author.uniqueId}/video/${r.id}`,
+      title: r.caption, description: r.caption,
+      channel: r.author.nickname, channelId: r.author.id, channelHandle: r.author.uniqueId,
+      views: r.stats.playCount,
+    });
+  }
+  return [...seen.values()];
+};
+
+const noteUnsupported = (platform, names) => {
+  const asked = names.filter((key) => filters[key] != null);
+  if (asked.length) skipped.unsupportedFilters[platform] = asked;
+};
+const durationSeconds = (value) => {
+  if (typeof value === "number") return value;
+  if (typeof value !== "string") return null;
+  const parts = [...value.matchAll(/(\d+)([hms])/g)];
+  return parts.reduce((sum, [, n, unit]) => sum + Number(n) * (unit === "h" ? 3600 : unit === "m" ? 60 : 1), 0) || null;
+};
+const searchDailymotion = async () => {
+  noteUnsupported("dailymotion", ["type", "captionsRequired"]);
+  const seen = new Map();
+  for (const s of signals) {
+    const query = [termsOf(s)[0], s.context].filter(Boolean).join(" ");
+    const found = await bowmark.providers.dailymotion.searchVideos({ query, limit: maxVideos, ...(sort === "newest" ? { sort: "recent" } : {}) });
+    trace.push({ step: "dailymotion.searchVideos", signal: s.id, query, rows: found.videos.length });
+    for (const [rank, r] of found.videos.entries()) if (!seen.has(r.id)) seen.set(r.id, { rank, platform: "dailymotion", videoId: r.id, url: r.url, title: r.title, description: r.description, channel: r.owner.name, channelId: r.owner.id, channelHandle: r.owner.username, views: r.views, lengthSeconds: r.durationSeconds, publishedAt: r.publishedAt });
+  }
+  return [...seen.values()];
+};
+const searchTwitch = async () => {
+  noteUnsupported("twitch", ["captionsRequired", "type"]);
+  const seen = new Map();
+  for (const s of signals) {
+    const query = [termsOf(s)[0], s.context].filter(Boolean).join(" ");
+    const found = await bowmark.providers.twitch.searchVideos({ query });
+    trace.push({ step: "twitch.searchVideos", signal: s.id, query, rows: found.length });
+    for (const [rank, r] of found.entries()) if (!seen.has(r.id)) seen.set(r.id, { rank, platform: "twitch", videoId: r.id, url: `https://www.twitch.tv/videos/${r.id}`, title: r.title, description: "", channel: r.creatorDisplayName, channelHandle: r.creatorLogin, views: r.viewCount, lengthSeconds: durationSeconds(r.duration), publishedAt: r.publishedAt });
+  }
+  return [...seen.values()];
+};
+const searchKick = async () => {
+  noteUnsupported("kick", ["captionsRequired", "type"]);
+  const seen = new Map();
+  for (const s of signals) {
+    const query = [termsOf(s)[0], s.context].filter(Boolean).join(" ");
+    const found = await bowmark.providers.kick.search({ query });
+    trace.push({ step: "kick.search", signal: s.id, query, rows: found.channels.length });
+    let rank = 0;
+    for (const channel of found.channels.slice(0, 5)) {
+      const listed = await bowmark.providers.kick.listChannelVideos({ channel: channel.slug });
+      trace.push({ step: "kick.listChannelVideos", channel: channel.slug, rows: listed.videos.length });
+      for (const r of listed.videos) if (!seen.has(r.videoId)) seen.set(r.videoId, { rank: rank++, platform: "kick", videoId: r.videoId, url: `https://kick.com/${channel.slug}/videos/${r.videoId}`, title: r.title || "", description: "", channel: r.channel || channel.username || channel.slug, channelId: String(channel.channelId), channelHandle: channel.slug, views: r.views, lengthSeconds: r.durationSeconds, publishedAt: r.createdAt });
+    }
+  }
+  return [...seen.values()];
+};
+const searchPodcasts = async () => {
+  noteUnsupported("podcasts", ["captionsRequired", "type", "minViews", "channelsOnly", "channelsExclude"]);
+  const seen = new Map();
+  for (const s of signals) {
+    const query = [termsOf(s)[0], s.context].filter(Boolean).join(" ");
+    const found = await bowmark.providers.itunes.searchPodcastEpisodes({ term: query, limit: maxVideos });
+    trace.push({ step: "itunes.searchPodcastEpisodes", signal: s.id, query, rows: found.episodes.length });
+    for (const [rank, r] of found.episodes.entries()) if (!seen.has(String(r.trackId))) seen.set(String(r.trackId), { rank, platform: "podcasts", videoId: String(r.trackId), url: r.url, title: r.title, description: r.description || "", channel: r.show, channelId: r.showId == null ? null : String(r.showId), lengthSeconds: r.durationMs == null ? null : r.durationMs / 1000, publishedAt: r.releaseDate });
+  }
+  return [...seen.values()];
+};
+
+const searchers = {
+  youtube: searchYoutube, tiktok: searchTiktok, dailymotion: searchDailymotion,
+  twitch: searchTwitch, kick: searchKick, podcasts: searchPodcasts,
+};
+const rows = [];
+for (const platform of SUPPORTED) {
+  if (!platforms.includes(platform)) continue;
+  try {
+    rows.push(...(await searchers[platform]()));
+  } catch (e) {
+    const why = String(e?.message || e).slice(0, 200);
+    skipped.failedPlatforms[platform] = why;
+    trace.push({ step: `${platform}.search`, error: why });
+  }
+}
+if (rows.length === 0 && Object.keys(skipped.failedPlatforms).length && Object.keys(skipped.failedPlatforms).length === platforms.filter((p) => SUPPORTED.includes(p)).length) {
+  throw new Error(`every platform asked for failed: ${Object.entries(skipped.failedPlatforms).map(([p, why]) => `${p}: ${why}`).join("; ")}`);
+}
+const keep = [];
+for (const r of rows) {
+  const key = `${r.platform}:${r.videoId}`;
+  const publishedMs = r.publishedAt ? ms(r.publishedAt) : r.publishedAgeSeconds == null ? null : now - r.publishedAgeSeconds * 1000;
+  const revisitingForNewComments =
+    previouslySeenVideos.has(key) &&
+    (commentsMode !== "none" || match.includes("comments")) &&
+    Number.isFinite(commentWatermarks[key]);
+  if (
+    explicitlyIgnoredVideos.has(key) ||
+    (previouslySeenVideos.has(key) && !revisitingForNewComments) ||
+    (r.channelId && ignoredChannels.has(r.channelId))
+  ) { skipped.ignored++; continue; }
+  const out =
+    (after != null && publishedMs != null && publishedMs < after) ||
+    (before != null && publishedMs != null && publishedMs > before) ||
+    (filters.minViews != null && (r.views ?? 0) < filters.minViews) ||
+    (filters.minDurationSec != null && (r.lengthSeconds ?? Infinity) < filters.minDurationSec) ||
+    (filters.maxDurationSec != null && (r.lengthSeconds ?? 0) > filters.maxDurationSec) ||
+    (Array.isArray(filters.channelsOnly) && filters.channelsOnly.length > 0 && !filters.channelsOnly.includes(r.channelId) && !filters.channelsOnly.includes(r.channelHandle)) ||
+    (Array.isArray(filters.channelsExclude) && (filters.channelsExclude.includes(r.channelId) || filters.channelsExclude.includes(r.channelHandle)));
+  if (out) { skipped.filtered++; continue; }
+  keep.push({ r, key, publishedMs });
+}
+// Every search's best rows first, so one signal or platform cannot fill the limit alone.
+const candidates = keep.sort((a, b) => a.r.rank - b.r.rank).slice(0, maxVideos);
+
+const videos = [];
+for (const { r, key, publishedMs } of candidates) {
+  const commentWatermark = Number.isFinite(commentWatermarks[key]) ? commentWatermarks[key] : null;
+  const isCommentRevisit = previouslySeenVideos.has(key) && commentWatermark != null;
+  const hits = [];
+  const add = (sr, where, text, matched, at) => hits.push({
+    id: `${key}@${at ?? 0}:${sr.s.id}`, signalId: sr.s.id, where,
+    ...(at != null ? { at, url: `${r.url}${r.url.includes("?") ? "&" : "?"}t=${Math.floor(at)}` } : { url: r.url }),
+    text, matched,
+  });
+  for (const sr of sigRes) {
+    if (!isCommentRevisit && match.includes("title")) { const m = hitIn(sr, r.title); if (m) add(sr, "title", r.title, m); }
+    if (!isCommentRevisit && match.includes("description")) { const m = hitIn(sr, r.description); if (m) add(sr, "description", r.description, m); }
+  }
+  let transcript = null;
+  let hasTranscript = false;
+  let transcriptReason;
+  const supportsTranscript = r.platform === "youtube" || r.platform === "tiktok" || r.platform === "dailymotion";
+  if ((match.includes("spoken") || transcriptMode !== "none") && supportsTranscript) {
+    try {
+      const t = await bowmark.providers[r.platform].getTranscript({ video: r.videoId });
+      trace.push({ step: `${r.platform}.getTranscript`, video: r.videoId, segments: t.segments.length });
+      hasTranscript = t.segments.length > 0;
+      if (!hasTranscript) { transcriptReason = "no caption track"; skipped.noCaptions++; }
+      else {
+        transcript = t.segments;
+        if (!isCommentRevisit && match.includes("spoken")) {
+          t.segments.forEach((seg, i) => {
+            const around = t.segments.slice(Math.max(0, i - 1), i + 2).map((x) => x.text).join(" ");
+            for (const sr of sigRes) {
+              const m = hitIn(sr, seg.text) && hitIn(sr, around);
+              if (m) add(sr, "spoken", around, hitIn(sr, seg.text), seg.startSeconds);
+            }
+          });
+        }
+      }
+    } catch (e) {
+      transcriptReason = `transcript failed: ${String(e?.message || e).slice(0, 120)}`;
+      trace.push({ step: `${r.platform}.getTranscript`, video: r.videoId, error: transcriptReason });
+    }
+  } else if (match.includes("spoken") || transcriptMode !== "none") {
+    transcriptReason = `${r.platform} does not provide transcripts`;
+    trace.push({ step: `${r.platform}.getTranscript`, video: r.videoId, unavailable: true });
+  }
+  if (filters.captionsRequired && !hasTranscript) { skipped.filtered++; continue; }
+  let fullMetadata = null;
+  if (metadataMode === "full") {
+    try {
+      const provider = r.platform === "podcasts" ? null : bowmark.providers[r.platform];
+      if (!provider) throw new Error("podcast search rows are already the full available metadata");
+      const args = r.platform === "twitch" ? { vodId: r.videoId } : { video: r.videoId, ...(r.platform === "kick" && r.channelHandle ? { channel: r.channelHandle } : {}) };
+      fullMetadata = await provider.getVideo(args);
+      trace.push({ step: `${r.platform}.getVideo`, video: r.videoId });
+    } catch (e) { trace.push({ step: `${r.platform}.getVideo`, video: r.videoId, error: String(e?.message || e).slice(0, 120) }); }
+  }
+  const comments = [];
+  if (commentsMode !== "none" || match.includes("comments")) {
+    try {
+      const page = await bowmark.providers[r.platform].listComments({ video: r.videoId, ...(r.platform === "youtube" ? { sortBy: commentsInput.sort === "newest" ? "newest" : "top" } : {}) });
+      const raw = (page.comments || []).slice(0, maxComments);
+      trace.push({ step: `${r.platform}.listComments`, video: r.videoId, rows: raw.length });
+      for (const c of raw) {
+        const id = c.commentId || c.id;
+        if (!id || ignoredComments.has(`${r.platform}:${id}`) || ignoredComments.has(id)) continue;
+        const publishedAt = c.createTime ? new Date(c.createTime * 1000).toISOString() : c.publishedTime || null;
+        const publishedAtMs = publishedAt ? Date.parse(publishedAt) : null;
+        if (Number.isFinite(publishedAtMs)) {
+          commentWatermarks[key] = Math.max(commentWatermarks[key] || 0, publishedAtMs);
+        }
+        if (commentWatermark != null && (!Number.isFinite(publishedAtMs) || publishedAtMs <= commentWatermark)) continue;
+        if (commentsInput.since && publishedAt && Date.parse(publishedAt) < Date.parse(commentsInput.since)) continue;
+        const commentHits = [];
+        for (const sr of sigRes) {
+          const m = hitIn(sr, c.text);
+          if (m) commentHits.push({ id: `${key}@comment:${id}:${sr.s.id}`, signalId: sr.s.id, where: "comment", text: c.text, matched: m, url: `${r.url}#comment-${id}` });
+        }
+        if (match.includes("comments")) hits.push(...commentHits);
+        if (commentsMode === "matching" && !commentHits.length) continue;
+        comments.push({ id, url: `${r.url}#comment-${id}`, author: typeof c.author === "object" ? { name: c.author.nickname, handle: c.author.uniqueId, id: c.author.id, avatar: c.author.avatar } : { name: c.author, handle: c.authorHandle, id: c.authorChannelId, avatar: c.authorAvatar }, text: c.text, likes: c.likeCount, replyCount: c.replyCount, publishedAt, hearted: c.isLikedByAuthor ?? c.creatorHearted ?? false, hits: commentHits });
+      }
+    } catch (e) { trace.push({ step: `${r.platform}.listComments`, video: r.videoId, error: String(e?.message || e).slice(0, 120) }); }
+  }
+  if (!hits.length) continue;
+  videos.push({
+    video: {
+      id: r.videoId, platform: r.platform, url: r.url, title: r.title,
+      channel: { id: r.channelId, name: r.channel, handle: r.channelHandle },
+      publishedAt: publishedMs == null ? null : new Date(publishedMs).toISOString().slice(0, 10),
+      publishedApprox: true, views: r.views, durationSec: r.lengthSeconds,
+      hasTranscript, ...(transcriptReason ? { transcriptReason } : {}),
+      ...(fullMetadata ? { metadata: fullMetadata } : {}),
+    },
+    hits,
+    ...(commentsMode !== "none" || match.includes("comments") ? { comments, commentsLoaded: true, stoppedEarly: comments.length >= maxComments ? "cap" : null } : {}),
+    ...(transcriptMode === "full" && transcript ? { transcript: transcript.map((x) => ({ start: x.startSeconds, text: x.text })) } : {}),
+  });
+}
+if (input.judge === true && videos.length) {
+  try {
+    const sigById = new Map(signals.map((s) => [s.id, s]));
+    const items = videos.map((v, i) => {
+      const ids = [...new Set(v.hits.map((h) => h.signalId))];
+      return {
+        id: String(i),
+        signals: ids.map((id) => { const s = sigById.get(id); return { kind: s.kind, name: s.name, context: s.context || null }; }),
+        title: v.video.title, channel: v.video.channel?.name,
+        snippets: v.hits.slice(0, 3).map((h) => String(h.text).slice(0, 240)),
+      };
+    });
+    const res = await bowmark.llm.judge({
+      question: "Each item is a video that matched a name. Set hide=true when the video is about a DIFFERENT person, product or thing that merely shares the name with the signal (use each signal's context to tell them apart). Set hide=false when it is about the signal itself, or when the evidence is too thin to rule it out.",
+      items,
+    });
+    const drop = new Set((res.verdicts || []).filter((v) => v.hide).map((v) => Number(v.id)));
+    trace.push({ step: "llm.judge", videos: videos.length, dropped: drop.size });
+    for (let i = videos.length - 1; i >= 0; i--) if (drop.has(i)) { videos.splice(i, 1); skipped.namesakes++; }
+  } catch (e) { trace.push({ step: "llm.judge", error: String(e?.message || e).slice(0, 160) }); }
+}
+if (sort === "newest") videos.sort((a, b) => (b.video.publishedAt || "").localeCompare(a.video.publishedAt || ""));
+else if (sort === "views") videos.sort((a, b) => (b.video.views || 0) - (a.video.views || 0));
+
+const seenNow = [...new Set([...tokenState.videos, ...videos.map((v) => `${v.video.platform}:${v.video.id}`)])];
+return {
+  videos,
+  skipped,
+  ignoreToken: `vs2.${encodeURIComponent(JSON.stringify({ videos: seenNow, comments: commentWatermarks }))}`,
+  trace,
+};
+}

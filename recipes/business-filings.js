@@ -60,10 +60,13 @@ const jurisdictionOf = (s) => {
   if (!t) return "";
   if (/^us[_-][a-z]{2}$/.test(t)) return t.replace("-", "_");
   if (US_STATES[t]) return `us_${US_STATES[t]}`;
-  const named = Object.keys(US_STATES).find((n) => new RegExp(`\\b${n}\\b`).test(t));
-  if (named) return `us_${US_STATES[named]}`;
-  const abbr = t.match(/,\s*([a-z]{2})(?:\s+\d{5})?\s*$/) ?? t.match(/^([a-z]{2})$/);
+  // The two letters before the ZIP win: "Kansas City, MO" is Missouri, "Washington St, Boston, MA" is not Washington.
+  const abbr = t.match(/,\s*([a-z]{2})(?:\s+\d{5}(?:-\d{4})?)?(?:,\s*(?:usa|us|united states))?\s*$/) ?? t.match(/^([a-z]{2})$/);
   if (abbr && Object.values(US_STATES).includes(abbr[1])) return `us_${abbr[1]}`;
+  // A state spelled out: the last one named, longest first so "West Virginia" is not "Virginia".
+  const names = Object.keys(US_STATES).sort((a, b) => b.length - a.length).join("|");
+  const named = [...t.matchAll(new RegExp(`\\b(${names})\\b`, "g"))].pop();
+  if (named) return `us_${US_STATES[named[1]]}`;
   return "";
 };
 const stateCode = jurisdictionOf(stateIn);
