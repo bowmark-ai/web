@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e330341a0ebf9b8b003e466d79d3ccf9dbf90f363508d25b3bc7da77eb7357e2
-# 104 capabilities, 1281 providers, 8008 typed functions, 20 refused.
+# Manifest version: 7d9d4da7ca5ddc1a71e48542d5fd49b4133388de7c056b046293627bcc8ac6f7
+# 104 capabilities, 1284 providers, 8021 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -3444,7 +3444,7 @@ class Cap_reviews_G2Summary_Out(TypedDict):
     url: str
     rating: float | None
     reviewCount: float | None
-    matchedBy: Literal["exact-name"] | Literal["core-name"]
+    matchedBy: Literal["exact-name"] | Literal["core-name"] | Literal["domain"]
     candidates: list[Cap_reviews_G2Summary_Out_candidates_item_Out]
 
 class Cap_reviews_G2Summary_Out_candidates_item_Out(TypedDict):
@@ -22985,6 +22985,44 @@ class Prv_cbp_cbpPort_Out_pedestrian_Out(TypedDict):
     standard: Prv_cbp_cbpLane_Out | None
     ready: Prv_cbp_cbpLane_Out | None
 
+class Prv_cbr_com_CbrHeadlinesArgs_In(TypedDict):
+    category: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_cbr_com_CbrCardPage_Out(TypedDict):
+    results: list[Prv_cbr_com_CbrCard_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_cbr_com_CbrCard_Out(TypedDict):
+    title: str
+    url: str
+    author: NotRequired[str]
+    published: NotRequired[str]
+    excerpt: NotRequired[str]
+    image: NotRequired[str]
+
+class Prv_cbr_com_CbrSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_cbr_com_CbrGetArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_cbr_com_CbrArticle_Out(TypedDict):
+    title: str
+    url: str
+    description: NotRequired[str]
+    author: NotRequired[str]
+    publishedAt: NotRequired[str]
+    modifiedAt: NotRequired[str]
+    sections: list[str]
+    body: list[str]
+
 class Prv_cbs_sports_ScoreboardArgs_In(TypedDict):
     limit: NotRequired[float]
 
@@ -34723,8 +34761,8 @@ class Prv_discogs_DiscogsSearchHit_Out(TypedDict):
     formats: list[str]
     labels: list[str]
     catno: str | None
-    genres: list[str]
-    styles: list[str]
+    genres: list[str] | None
+    styles: list[str] | None
     masterId: float | None
     url: str | None
     apiUrl: str | None
@@ -34781,6 +34819,7 @@ class Prv_discogs_DiscogsReleaseRow_Out(TypedDict):
     label: str | None
     catno: str | None
     mainRelease: float | None
+    versions: float | None
     url: str | None
 
 class Prv_discogs_DiscogsLabelArgs_In(TypedDict):
@@ -34901,6 +34940,7 @@ class Prv_discogs_DiscogsMasterVersionsArgs_In(TypedDict):
 class Prv_discogs_listMasterVersions_return_Out(TypedDict):
     page: Prv_discogs_DiscogsPage_Out
     versions: list[Prv_discogs_DiscogsMasterVersion_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_discogs_DiscogsMasterVersion_Out(TypedDict):
     releaseId: float | None
@@ -35008,6 +35048,7 @@ class Prv_discogs_DiscogsMarketplaceItem_Out(TypedDict):
 class Prv_discogs_listReleaseReviews_return_Out(TypedDict):
     releaseId: float
     reviews: list[Prv_discogs_DiscogsReleaseReview_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_discogs_DiscogsReleaseReview_Out(TypedDict):
     id: float | None
@@ -35180,8 +35221,8 @@ class Prv_discogs_DiscogsCollectionItem_Out(TypedDict):
     labels: list[str]
     catnos: list[str]
     formats: list[str]
-    genres: list[str]
-    styles: list[str]
+    genres: list[str] | None
+    styles: list[str] | None
     coverImage: str | None
     url: str
 
@@ -35193,6 +35234,7 @@ class Prv_discogs_DiscogsUserPagedArgs_In(TypedDict):
 class Prv_discogs_listUserContributions_return_Out(TypedDict):
     page: Prv_discogs_DiscogsPage_Out
     contributions: list[Prv_discogs_DiscogsContribution_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_discogs_DiscogsContribution_Out(TypedDict):
     releaseId: float | None
@@ -35212,6 +35254,7 @@ class Prv_discogs_DiscogsContribution_Out(TypedDict):
 class Prv_discogs_listWantlist_return_Out(TypedDict):
     page: Prv_discogs_DiscogsPage_Out
     wants: list[Prv_discogs_DiscogsWant_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_discogs_DiscogsWant_Out(TypedDict):
     releaseId: float | None
@@ -35252,6 +35295,7 @@ class Prv_discogs_DiscogsList_Out(TypedDict):
     url: str | None
     user: str | None
     items: list[Prv_discogs_DiscogsListItem_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_discogs_DiscogsListItem_Out(TypedDict):
     type: str | None
@@ -35261,18 +35305,6 @@ class Prv_discogs_DiscogsListItem_Out(TypedDict):
     url: str | None
     inWantlist: float | None
     inCollection: float | None
-
-class Prv_discogs_listUserSubmissions_return_Out(TypedDict):
-    page: Prv_discogs_DiscogsPage_Out
-    releases: list[Prv_discogs_DiscogsContribution_Out]
-    artists: list[Prv_discogs_DiscogsSubmittedName_Out]
-    labels: list[Prv_discogs_DiscogsSubmittedName_Out]
-
-class Prv_discogs_DiscogsSubmittedName_Out(TypedDict):
-    id: float | None
-    name: str | None
-    dataQuality: str | None
-    url: str | None
 
 class Prv_discord_discordDocLink_Out(TypedDict):
     title: str
@@ -47440,6 +47472,7 @@ class Prv_g2_G2SearchResult_Out(TypedDict):
     match: Literal["exact"] | Literal["contains"] | Literal["partial"] | Literal["none"]
     source: Literal["ai_card"] | Literal["ai_alternative"] | Literal["results"]
     vendor: Prv_g2_G2SearchResult_Out_vendor_u0_Out | None
+    domain: str | None
 
 class Prv_g2_G2SearchResult_Out_vendor_u0_Out(TypedDict):
     name: str
@@ -53857,6 +53890,40 @@ class Prv_greenhouse_GreenhouseJob_Out(TypedDict):
     firstPublished: str | None
     updatedAt: str | None
     requisitionId: str | None
+
+class Prv_greenhouse_getJob_options_In(TypedDict):
+    id: NotRequired[str | float]
+
+class Prv_greenhouse_GreenhouseJobDetail_Out(TypedDict):
+    id: str
+    title: str
+    location: str | None
+    department: str | None
+    url: str
+    firstPublished: str | None
+    updatedAt: str | None
+    requisitionId: str | None
+    companyName: str | None
+    departments: list[str]
+    offices: list[str]
+    description: str | None
+    payRanges: list[Prv_greenhouse_GreenhousePayRange_Out]
+    questions: list[Prv_greenhouse_GreenhouseQuestion_Out]
+    applicationDeadline: str | None
+    language: str | None
+    warnings: list[str]
+
+class Prv_greenhouse_GreenhousePayRange_Out(TypedDict):
+    label: str | None
+    min: float | None
+    max: float | None
+    currency: str | None
+    period: str | None
+
+class Prv_greenhouse_GreenhouseQuestion_Out(TypedDict):
+    label: str
+    required: bool
+    options: list[str]
 
 class Prv_grok_GetHelpArticleArgs_In(TypedDict):
     path: str
@@ -65672,7 +65739,6 @@ class Prv_kick_KickClip_Out(TypedDict):
     category: NotRequired[Prv_kick_KickClip_Out_category_Out]
     durationSeconds: NotRequired[float]
     views: NotRequired[float]
-    likes: NotRequired[float]
     createdAt: NotRequired[str]
     mature: bool
     thumbnailUrl: NotRequired[str]
@@ -67695,6 +67761,27 @@ class Prv_lemlist_LemlistLead_Out(TypedDict):
     lastName: str | None
     companyName: str | None
     campaignId: str | None
+
+class Prv_letterboxd_followMember_args_In(TypedDict):
+    member: str
+    follow: NotRequired[bool]
+
+class Prv_letterboxd_LetterboxdFollowChange_Out(TypedDict):
+    member: str
+    following: bool
+    changed: bool
+
+class Prv_letterboxd_commentOnReview_args_In(TypedDict):
+    member: str
+    slug: str
+    comment: str
+    on: NotRequired[Literal["review"] | Literal["list"]]
+
+class Prv_letterboxd_LetterboxdComment_Out(TypedDict):
+    member: str
+    slug: str
+    comment: str
+    posted: Literal[True]
 
 class Prv_letterboxd_likeReview_args_In(TypedDict):
     member: str
@@ -84763,13 +84850,14 @@ class Prv_overstock_OverstockSearchArgs_In(TypedDict):
 
 class Prv_overstock_OverstockSearch_Out(TypedDict):
     products: list[Prv_overstock_OverstockProduct_Out]
-    totalAcrossBrand: float
+    department: str | None
 
 class Prv_overstock_OverstockProduct_Out(TypedDict):
     id: str
     name: str
     url: str
     price: float | None
+    priceIsFrom: bool
     imageUrl: str | None
 
 class Prv_ovhcloud_OvhcloudHostingArgs_In(TypedDict):
@@ -97081,6 +97169,7 @@ class Prv_samsung_SearchArgs_In(TypedDict):
 
 class Prv_samsung_SearchResponse_Out(TypedDict):
     results: list[Prv_samsung_SamsungSearchResult_Out]
+    warnings: list[str]
 
 class Prv_samsung_SamsungSearchResult_Out(TypedDict):
     name: str
@@ -100296,6 +100385,94 @@ class Prv_shopdisney_ShopDisneyProduct_Out(TypedDict):
 class Prv_shopdisney_ShopDisneyProductArgs_In(TypedDict):
     url: NotRequired[str]
     id: NotRequired[str]
+
+class Prv_si_SiTeamArgs_In(TypedDict):
+    team: str
+    league: NotRequired[Literal["nfl"] | Literal["nba"] | Literal["mlb"] | Literal["wnba"]]
+
+class Prv_si_SiTeam_Out(TypedDict):
+    league: Literal["nfl"] | Literal["nba"] | Literal["mlb"] | Literal["wnba"]
+    code: str
+    name: str
+    season: str
+    record: Mapping[str, float | str | bool] | None
+    recentResults: list[Prv_si_SiGame_Out]
+    upcoming: list[Prv_si_SiGame_Out]
+
+class Prv_si_SiGame_Out(TypedDict):
+    gameId: float
+    date: str
+    status: str
+    seasonType: str | None
+    week: float | None
+    homeAway: Literal["home"] | Literal["away"]
+    opponent: Prv_si_SiGame_Out_opponent_Out
+    teamScore: float | None
+    opponentScore: float | None
+    result: Literal["W"] | Literal["L"] | Literal["T"] | None
+
+class Prv_si_SiGame_Out_opponent_Out(TypedDict):
+    code: str
+    name: str
+
+class Prv_si_SiTeamSeason_Out(TypedDict):
+    league: Literal["nfl"] | Literal["nba"] | Literal["mlb"] | Literal["wnba"]
+    code: str
+    name: str
+    games: list[Prv_si_SiGame_Out]
+    warnings: list[str]
+
+class Prv_si_SiRoster_Out(TypedDict):
+    league: Literal["nfl"] | Literal["nba"] | Literal["mlb"] | Literal["wnba"]
+    code: str
+    name: str
+    players: list[Prv_si_SiRosterPlayer_Out]
+
+class Prv_si_SiRosterPlayer_Out(TypedDict):
+    playerId: float | None
+    name: str
+    position: str | None
+    number: str | None
+    height: str | None
+    weight: str | None
+    status: str | None
+
+class Prv_si_SiPlayerArgs_In(TypedDict):
+    player: str
+    team: NotRequired[str]
+    league: NotRequired[Literal["nfl"] | Literal["nba"] | Literal["mlb"] | Literal["wnba"]]
+
+class Prv_si_SiPlayer_Out(TypedDict):
+    league: Literal["nfl"] | Literal["nba"] | Literal["mlb"] | Literal["wnba"]
+    playerId: float | None
+    name: str
+    team: Prv_si_SiPlayer_Out_team_Out
+    position: str | None
+    number: str | None
+    height: str | None
+    weight: str | None
+    status: str | None
+    seasons: list[Prv_si_SiPlayer_Out_seasons_item_Out]
+    recentGames: list[Prv_si_SiPlayer_Out_recentGames_item_Out]
+    warnings: list[str]
+
+class Prv_si_SiPlayer_Out_team_Out(TypedDict):
+    code: str
+    name: str
+
+class Prv_si_SiPlayer_Out_seasons_item_Out(TypedDict):
+    season: str
+    seasonType: str | None
+    stats: Mapping[str, float | str | bool]
+
+class Prv_si_SiPlayer_Out_recentGames_item_Out(TypedDict):
+    date: str
+    opponent: str
+    homeAway: Literal["home"] | Literal["away"]
+    result: Literal["W"] | Literal["L"] | Literal["T"] | None
+    teamScore: float | None
+    opponentScore: float | None
+    stats: Mapping[str, float | str | bool]
 
 class Prv_simplisafe_search_query_u1_In(TypedDict):
     query: NotRequired[str]
@@ -106728,6 +106905,46 @@ class Prv_stubhub_stubhubDeleteListingResult_Out(TypedDict):
     deleted: bool
     warnings: list[str]
 
+class Prv_stubhub_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_stubhub_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_stubhub_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_stubhub_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_stubhub_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_stubhub_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_stubhub_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_stubhub_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_studentaccommodationbath_StudentAccommodationBathGetListingArgs_In(TypedDict):
     listing: str | float
 
@@ -112374,6 +112591,43 @@ class Prv_tilsonhomes_TilsonhomesFinishOption_Out(TypedDict):
 class Prv_tilsonhomes_TilsonhomesFinishOption_Out_swatches_item_Out(TypedDict):
     id: float
     name: str | None
+
+class Prv_time_com_TimeListArgs_In(TypedDict):
+    section: NotRequired[str]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_time_com_TimeHeadlineList_Out(TypedDict):
+    results: list[Prv_time_com_TimeHeadline_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_time_com_TimeHeadline_Out(TypedDict):
+    title: str
+    url: str
+    section: str | None
+    summary: str | None
+    authors: list[str]
+    published: str | None
+    image: str | None
+
+class Prv_time_com_TimeGetArgs_In(TypedDict):
+    url: str
+
+class Prv_time_com_TimeArticle_Out(TypedDict):
+    url: str
+    title: str
+    summary: str | None
+    authors: list[str]
+    section: str | None
+    published: str | None
+    updated: str | None
+    image: str | None
+    text: str | None
+    textUnavailableReason: str | None
 
 class Prv_timeanddate_TimeanddateSearchArgs_In(TypedDict):
     query: str
@@ -131069,12 +131323,12 @@ class Cap_reviews(Protocol):
 
     async def forCompany(self, args: Cap_reviews_ForCompanyArgs_In, options: Cap_reviews_forCompany_options_In, /) -> Cap_reviews_CompanyReviews_Out:
         """One company's public customer feedback from G2, Trustpilot and Reddit, in parallel, as
-        one list of raw rows (`{ name: "Linear", domain: "linear.app" }`). G2 is matched by NAME
-        and left null with a warning naming the candidates when it is ambiguous (pass `g2Url` to
-        pin it); Trustpilot is read by `domain`; Reddit threads are kept only with evidence they
-        are about this company, given on each row as `matchedBy`. No scoring and no model: the
-        caller scores. A source that fails is null plus a line in `warnings`, never an empty
-        list.
+        one list of raw rows (`{ name: "Linear", domain: "linear.app" }`). G2 is matched by
+        `domain`, then by NAME, and left null with a warning naming the candidates when it is
+        ambiguous (pass `g2Url` to pin it); Trustpilot is read by `domain`; Reddit threads are
+        kept only with evidence they are about this company, given on each row as `matchedBy`.
+        No scoring and no model: the caller scores. A source that fails is null plus a line in
+        `warnings`, never an empty list.
         """
 
 class Cap_school_shopping_basket(Protocol):
@@ -140596,6 +140850,26 @@ class Prv_cbp(Protocol):
         border: "canada" | "mexico" } narrows it
         """
 
+class Prv_cbr_com(Protocol):
+    """CBR (cbr.com) comics, movie, TV, anime and game news: list the latest headlines, search
+    by keyword, and read one article's full text.
+    """
+
+    async def headlines(self, args: Prv_cbr_com_CbrHeadlinesArgs_In | None = None, /) -> Prv_cbr_com_CbrCardPage_Out:
+        """The latest headlines on cbr.com, newest first, a page at a time, optionally one category
+        (comics, movies, tv, anime, games): title, URL, author, publish text, excerpt and image.
+        """
+
+    async def search(self, args: Prv_cbr_com_CbrSearchArgs_In, /) -> Prv_cbr_com_CbrCardPage_Out:
+        """Search cbr.com articles by keyword: title, URL, author, publish text, excerpt and image
+        for each hit (the site serves at most 20).
+        """
+
+    async def getArticle(self, args: Prv_cbr_com_CbrGetArticleArgs_In, /) -> Prv_cbr_com_CbrArticle_Out:
+        """One cbr.com article read by its URL: headline, description, author, publish and modified
+        time, sections and the body paragraphs.
+        """
+
 class Prv_cbs_sports(Protocol):
     """CBS Sports' current all-sports homepage scoreboard."""
 
@@ -146368,8 +146642,9 @@ class Prv_discogs(Protocol):
     async def searchDatabase(self, args: str | Prv_discogs_DiscogsSearchArgs_In, /) -> Prv_discogs_searchDatabase_return_Out:
         """Search the Discogs music database for artists, bands, labels, releases (albums, singles,
         EPs) and masters by name or title, optionally narrowed to one type; returns each hit's
-        Discogs id, type, title, year, formats, labels and genres. Pass the id to getArtist,
-        getLabel, getRelease or getMaster.
+        Discogs id, type, title, year, country, formats, labels and catalogue number. Pass the
+        id to getArtist, getLabel, getRelease (which has the genres) or getMaster. Slow (5-25
+        s): it loads the site's search page.
         """
 
     async def getArtist(self, args: Prv_discogs_DiscogsArtistArgs_In, /) -> Prv_discogs_DiscogsArtist_Out:
@@ -146378,9 +146653,10 @@ class Prv_discogs(Protocol):
         """
 
     async def listArtistReleases(self, args: Prv_discogs_DiscogsArtistReleasesArgs_In, /) -> Prv_discogs_listArtistReleases_return_Out:
-        """List an artist's discography and credits on Discogs, paged and sortable by year, title
-        or format: one row per master (an album across editions) or release, with title, year,
-        role and format.
+        """List an artist's discography and credits on Discogs, paged: one row per master (an album
+        across editions) or release, with title, year, the artist's role, format, label and how
+        many editions the row stands for. Sort by year; by title or format only for an artist
+        with up to 500 records.
         """
 
     async def getLabel(self, args: Prv_discogs_DiscogsLabelArgs_In, /) -> Prv_discogs_DiscogsLabel_Out:
@@ -146389,8 +146665,9 @@ class Prv_discogs(Protocol):
         """
 
     async def listLabelReleases(self, args: Prv_discogs_DiscogsLabelReleasesArgs_In, /) -> Prv_discogs_listLabelReleases_return_Out:
-        """List a record label's catalogue on Discogs, paged: one row per release with title,
-        artist, catalogue number, format and year.
+        """List a record label's catalogue on Discogs, paged and sortable by year, title or format:
+        one row per catalogue entry with title, artist, catalogue number, format, year and how
+        many pressings the entry stands for.
         """
 
     async def getRelease(self, args: Prv_discogs_DiscogsReleaseArgs_In, /) -> Prv_discogs_DiscogsRelease_Out:
@@ -146401,7 +146678,7 @@ class Prv_discogs(Protocol):
 
     async def getMaster(self, args: Prv_discogs_DiscogsMasterArgs_In, /) -> Prv_discogs_DiscogsMaster_Out:
         """Read one Discogs master release (an album across all its editions) by id: title, year,
-        artists, genres, tracklist, its main and most recent release ids and marketplace lowest
+        artists, genres, tracklist, its main release id, copies for sale and marketplace lowest
         price.
         """
 
@@ -146413,7 +146690,8 @@ class Prv_discogs(Protocol):
 
     async def getReleaseRating(self, args: Prv_discogs_DiscogsReleaseRatingArgs_In, /) -> Prv_discogs_DiscogsReleaseRating_Out:
         """Read a Discogs release's community rating (average and count), and optionally one named
-        user's own rating of it.
+        user's own rating of it, which Discogs shows only for a release in that user's public
+        collection.
         """
 
     async def getReleaseMarketStats(self, args: Prv_discogs_DiscogsReleaseArgs_In, /) -> Prv_discogs_DiscogsMarketStats_Out:
@@ -146443,9 +146721,9 @@ class Prv_discogs(Protocol):
         """
 
     async def listReleaseReviews(self, args: Prv_discogs_DiscogsReleaseArgs_In, /) -> Prv_discogs_listReleaseReviews_return_Out:
-        """Read the community reviews on a Discogs release: reviewer, date, text, helpful votes and
-        reply count. Reviews carry no star rating (use getReleaseRating for that). Slow: it
-        loads the release page in a browser.
+        """Read the community reviews on a Discogs release, newest first: reviewer, date, text,
+        helpful votes and reply count. Reviews carry no star rating (use getReleaseRating for
+        that).
         """
 
     async def searchForum(self, args: str | Prv_discogs_DiscogsForumSearchArgs_In, /) -> Prv_discogs_searchForum_return_Out:
@@ -146480,7 +146758,8 @@ class Prv_discogs(Protocol):
 
     async def listSellerInventory(self, args: Prv_discogs_DiscogsSellerInventoryArgs_In, /) -> Prv_discogs_listSellerInventory_return_Out:
         """List what a Discogs seller has for sale, paged and sortable: each listing's id, release,
-        condition, price and status.
+        condition, price and currency, comments, where it ships from and when it was listed.
+        Reads up to the seller's first 2,000 items in the order asked for.
         """
 
     async def getListing(self, args: Prv_discogs_DiscogsListingArgs_In, /) -> Prv_discogs_DiscogsListing_Out:
@@ -146496,32 +146775,29 @@ class Prv_discogs(Protocol):
 
     async def listCollectionItems(self, args: Prv_discogs_DiscogsCollectionItemsArgs_In, /) -> Prv_discogs_listCollectionItems_return_Out:
         """List the releases in a Discogs user's public collection folder, paged and sortable: each
-        item's instance id, release, rating, date added, artists, labels and formats.
+        item's instance id, release, rating, artists, labels, catalogue numbers and formats.
         """
 
     async def listUserContributions(self, args: Prv_discogs_DiscogsUserPagedArgs_In, /) -> Prv_discogs_listUserContributions_return_Out:
-        """List the releases a Discogs user has submitted to the database, paged: title, artist,
-        label, year, country and review status.
+        """List the releases a Discogs user has contributed to the database, newest first and
+        paged: title, artist, label, catalogue number, year, country and the mark the site puts
+        on the entry.
         """
 
     async def listWantlist(self, args: Prv_discogs_DiscogsUserPagedArgs_In, /) -> Prv_discogs_listWantlist_return_Out:
-        """List a Discogs user's wantlist, paged: each wanted release with its artist, label,
-        formats, the user's rating (null when unrated) and date added.
+        """List a Discogs user's public wantlist, newest first and paged: each wanted release with
+        its artist, label, catalogue number, year, formats and the user's rating (null when
+        unrated).
         """
 
     async def listUserLists(self, args: Prv_discogs_DiscogsUserPagedArgs_In, /) -> Prv_discogs_listUserLists_return_Out:
-        """List the public lists a Discogs user has made, paged: each list's id, name, description
-        and dates. Pass an id to getList.
+        """List the public lists a Discogs user has made, paged: each list's id, name and when it
+        last changed. Pass an id to getList for its description and items.
         """
 
     async def getList(self, args: Prv_discogs_DiscogsListArgs_In, /) -> Prv_discogs_DiscogsList_Out:
         """Read one Discogs user list by id: its title, description, owner and the releases,
-        masters, artists or labels on it with each item's comment and community counts.
-        """
-
-    async def listUserSubmissions(self, args: Prv_discogs_DiscogsUserPagedArgs_In, /) -> Prv_discogs_listUserSubmissions_return_Out:
-        """List the database submissions a Discogs user has made, paged per kind: releases (with
-        status), artists and labels.
+        masters, artists or labels on it with each item's comment (up to 5,000 items).
         """
 
 class Prv_discord(Protocol):
@@ -155636,6 +155912,15 @@ class Prv_greenhouse(Protocol):
         (`bowmark.job_search.atCompany` finds which).
         """
 
+    async def getJob(self, company: str, options: Prv_greenhouse_getJob_options_In | None = None, /) -> Prv_greenhouse_GreenhouseJobDetail_Out:
+        """One posting on a Greenhouse board in full, live: readable description, pay ranges (min,
+        max, currency, and the period only when the posting says it), application questions,
+        departments and offices. `company` is what listJobs takes, or the posting's own URL
+        (then `options.id` is optional: the id is read from `/jobs/<id>` or `gh_jid=`).
+        Otherwise pass `{ id }` from a listJobs row. Throws, caller-fixable, when no id is given
+        or Greenhouse has no such posting on that board.
+        """
+
 class Prv_grok(Protocol):
     """Grok (grok.com, xAI) — read Grok's news and release posts, its help center articles, and
     the current subscription plans and prices. Chatting with Grok needs a signed-in account
@@ -156391,12 +156676,10 @@ class Prv_hilton(Protocol):
     """Hilton-family hotel search, award availability, reservation lookup and property details."""
 
     async def search(self, args: Prv_hilton_HiltonSearchArgs_In, /) -> list[Prv_hilton_hiltonRoomOffer_Out]:
-        """Searches Hilton's live cash room availability for one property (by its hilton.com URL
-        slug), a date range and adult count — returns the priced room types on offer: name, bed
-        configuration, features, rate plan, and nightly/total rate. Supports Hilton's current
-        dx-curated2 room cards and the prior dx-curated-ui page. Other property-app families
-        throw a clear unsupported-app error rather than returning wrong or empty data. See
-        manifest.json's reach evidence.
+        """Searches Hilton's live cash room availability for one property (a hilton.com URL slug),
+        a date range and adult count: every room type for sale with its name, bed, features and
+        the lowest nightly and total price anyone can book, plus the rate plan behind it. Every
+        Hilton brand. getRoomRates lists every rate of each room.
         """
 
     async def getRoomRates(self, args: Prv_hilton_HiltonRoomRatesArgs_In, /) -> Prv_hilton_HiltonRoomRates_Out:
@@ -161684,6 +161967,18 @@ class Prv_letterboxd(Protocol):
     registration form, solves its hCaptcha and verifies the account from the persona's
     inbox.
     """
+
+    async def followMember(self, args: Prv_letterboxd_followMember_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdFollowChange_Out:
+        """Follows or unfollows a member — { member, follow? } (follow defaults to true; member is
+        the username `searchMembers` returns). Returns whether anything changed. Signed-in only
+        (it pauses the run for a sign-in when there is none).
+        """
+
+    async def commentOnReview(self, args: Prv_letterboxd_commentOnReview_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdComment_Out:
+        """Posts a public comment under a member's review or list — { member, slug, comment, on? }
+        (on is "review", the default, with the film slug `listMemberReviews` returns, or "list"
+        with a list slug). Signed-in only (it pauses the run for a sign-in when there is none).
+        """
 
     async def likeReview(self, args: Prv_letterboxd_likeReview_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdReviewLike_Out:
         """Likes or unlikes a member's review — { member, slug, liked? } (liked defaults to true;
@@ -169964,16 +170259,18 @@ class Prv_outdoorresearch(Protocol):
 
 class Prv_overstock(Protocol):
     """Overstock online home goods and rug retailer. Searches the catalog (rugs, furniture,
-    bedding, decor) and returns name, price and a product URL, filtered to items actually
-    sold under this brand.
+    bedding, decor) and returns name, price and a product URL, off the site's own search
+    page.
     """
 
     async def search(self, args: Prv_overstock_OverstockSearchArgs_In, /) -> Prv_overstock_OverstockSearch_Out:
-        """Searches Overstock's catalog the way the site's own search box does ("area rug", "runner
-        rug") and returns matching products with name, price and a product URL. The site shares
-        its Constructor.io search index with its sibling brand Bed Bath & Beyond, so this only
-        returns rows whose URL is actually on overstock.com — a result never names a price that
-        belongs to a different storefront.
+        """Searches Overstock's catalog the way the site's own search box does ("velvet sofa",
+        "salt and pepper set") and returns the matching products (furniture, rugs, decor,
+        kitchen) in the site's order, with name, price and a product URL. `priceIsFrom` is true
+        when the card says "From": the price is the cheapest size or colour, not the only one.
+        For some words ("runner rug") the site opens a whole department instead of a list for
+        those words; `department` then names that page and the products are that department's,
+        so check the names.
         """
 
 class Prv_ovhcloud(Protocol):
@@ -177429,6 +177726,27 @@ class Prv_shopdisney(Protocol):
         price, original price, stock, category, character, rating and image.
         """
 
+class Prv_si(Protocol):
+    """Sports Illustrated (si.com): look up an NFL, NBA, MLB or WNBA team or player and read
+    the latest results, record, roster and stats.
+    """
+
+    async def getTeam(self, args: Prv_si_SiTeamArgs_In, /) -> Prv_si_SiTeam_Out:
+        """Look up an NFL, NBA, MLB or WNBA team on si.com: season record and standing, last five
+        results and next five games.
+        """
+
+    async def getTeamGames(self, args: Prv_si_SiTeamArgs_In, /) -> Prv_si_SiTeamSeason_Out:
+        """A team's whole season on si.com: every result and every game still to play."""
+
+    async def getTeamRoster(self, args: Prv_si_SiTeamArgs_In, /) -> Prv_si_SiRoster_Out:
+        """A team's current roster on si.com."""
+
+    async def getPlayer(self, args: Prv_si_SiPlayerArgs_In, /) -> Prv_si_SiPlayer_Out:
+        """Look up a player on si.com and read their latest stats: NFL season totals, NBA and MLB
+        recent game lines.
+        """
+
 class Prv_simplisafe(Protocol):
     """Lists SimpliSafe's public home-security system and professional monitoring pages, with
     their current descriptions.
@@ -180108,6 +180426,18 @@ class Prv_stubhub(Protocol):
         """Takes the caller's own listing `id` (from listMyListings) down. NEEDS THE CALLER SIGNED
         IN. The signed-in remove control is UNMEASURED, so this finds it by accessible name and
         throws a clear error if absent. Opens a browser, so expect 10-25s.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_stubhub_signup_return_u0_Out | Prv_stubhub_signup_return_u1_Out | Prv_stubhub_signup_return_u2_Out | Prv_stubhub_signup_return_u3_Out:
+        """Makes a NEW StubHub account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_stubhub_confirmSignup_return_u0_Out | Prv_stubhub_confirmSignup_return_u1_Out | Prv_stubhub_confirmSignup_return_u2_Out | Prv_stubhub_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_studentaccommodationbath(Protocol):
@@ -182888,6 +183218,19 @@ class Prv_tilsonhomes(Protocol):
         finish categories (roof, trim, body, accent) with the swatch currently assigned to each.
         The read behind 'add a covered porch and a 4th bedroom, show me the finishes'.
         """
+
+class Prv_time_com(Protocol):
+    """TIME (time.com) news: list the latest headlines, overall or for a section such as world
+    or politics, and read one article's full text.
+    """
+
+    async def listHeadlines(self, args: Prv_time_com_TimeListArgs_In | None = None, /) -> Prv_time_com_TimeHeadlineList_Out:
+        """The latest TIME headlines, overall or for one section: title, url, authors and publish
+        time.
+        """
+
+    async def getArticle(self, args: Prv_time_com_TimeGetArgs_In, /) -> Prv_time_com_TimeArticle_Out:
+        """Read one TIME article by url: title, authors, dates and full text."""
 
 class Prv_timeanddate(Protocol):
     """timeanddate.com: search for a city, country or time zone and get its world clock,
@@ -188816,7 +189159,7 @@ class Prv_x(Protocol):
         when a page found nothing new, `nextCursor` is null). When the feed went quiet before
         `limit` the stop is `unknown`, because a quiet feed is usually, not provably, X's end.
         `coverage` does not survive `JSON.stringify(rows)`, so read it before returning the
-        rows.
+        rows. An empty array means X itself said there are no results.
         """
 
     async def listHomeFeed(self, args: Prv_x_listHomeFeed_args_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_x_XTweet_Out]:
@@ -189012,8 +189355,9 @@ class Prv_xfinity(Protocol):
         """
 
     async def listInternetPlans(self, /) -> Prv_xfinity_XfinityInternetPlans_Out:
-        """Lists Xfinity Internet speed tiers (300 Mbps, 500 Mbps, 1 Gig) with the monthly price
-        and its price-guarantee term, as shown nationally on the internet page.
+        """Lists Xfinity Internet speed tiers (300 Mbps, 500 Mbps, 1 Gig and, in some areas, more)
+        with the monthly price and its price-guarantee term, as the public internet page shows
+        them to a visitor in Xfinity's area. checkServiceAvailability answers for one address.
         """
 
     async def listMobilePlans(self, /) -> Prv_xfinity_XfinityMobilePlans_Out:
@@ -191231,6 +191575,7 @@ class BowmarkProviders(Protocol):
     cb2: Prv_cb2
     cbhhomes: Prv_cbhhomes
     cbp: Prv_cbp
+    cbr_com: Prv_cbr_com
     cbs_sports: Prv_cbs_sports
     cbsnews: Prv_cbsnews
     cdc: Prv_cdc
@@ -192012,6 +192357,7 @@ class BowmarkProviders(Protocol):
     shein: Prv_shein
     shop_app: Prv_shop_app
     shopdisney: Prv_shopdisney
+    si: Prv_si
     simplisafe: Prv_simplisafe
     sitmeanssit: Prv_sitmeanssit
     sixflags: Prv_sixflags
@@ -192129,6 +192475,7 @@ class BowmarkProviders(Protocol):
     tigernet_princeton: Prv_tigernet_princeton
     tiktok: Prv_tiktok
     tilsonhomes: Prv_tilsonhomes
+    time_com: Prv_time_com
     timeanddate: Prv_timeanddate
     titlenine: Prv_titlenine
     tmobile: Prv_tmobile

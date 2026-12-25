@@ -1,5 +1,5 @@
 {
-  "version": "e330341a0ebf9b8b003e466d79d3ccf9dbf90f363508d25b3bc7da77eb7357e2",
+  "version": "7d9d4da7ca5ddc1a71e48542d5fd49b4133388de7c056b046293627bcc8ac6f7",
   "units": {
     "address_validation": {
       "defs": {
@@ -7091,7 +7091,7 @@
         ]
       },
       "digests": {
-        "forCompany": "11186214f19e57d2"
+        "forCompany": "7be3f7680e5411cb"
       }
     },
     "school_shopping_basket": {
@@ -45975,6 +45975,104 @@
         "waitTimes": "6f35e79e350c670b"
       }
     },
+    "providers.cbr_com": {
+      "defs": {
+        "CbrGetArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "CbrHeadlinesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CbrSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "headlines": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CbrHeadlinesArgs"
+            },
+            "optional": true
+          }
+        ],
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CbrSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CbrGetArticleArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "headlines": "b1cc8dfdf82cfc2d",
+        "search": "4f2c0f87c9f295b2",
+        "getArticle": "c664a4af94375fda"
+      }
+    },
     "providers.cbs_sports": {
       "defs": {
         "ScoreboardArgs": {
@@ -72037,47 +72135,36 @@
             },
             "optional": false
           }
-        ],
-        "listUserSubmissions": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "DiscogsUserPagedArgs"
-            },
-            "optional": false
-          }
         ]
       },
       "digests": {
-        "searchDatabase": "fded95e689672bae",
-        "getArtist": "3613ba0f8b62e005",
-        "listArtistReleases": "0ddd279394f8480d",
-        "getLabel": "c6b191a402b1ca54",
-        "listLabelReleases": "4c10322e997661da",
-        "getRelease": "bc34c7d26cc9de8d",
-        "getMaster": "042a3887ec387eca",
-        "listMasterVersions": "8f54430d14fe9d1a",
-        "getReleaseRating": "8e098efa3eaeb280",
-        "getReleaseMarketStats": "948abd49eea58865",
-        "listReleaseListings": "da9390423de51d1e",
-        "getSalesHistory": "9701e3ec79cfee3d",
-        "searchMarketplace": "1b5a492272a52686",
-        "listReleaseReviews": "98f4bada0942d780",
-        "searchForum": "06c7c288e6ef733c",
-        "getForumThread": "e48498ab1c35b60e",
-        "getMyIdentity": "aeb9b0bfda8966e0",
-        "getSellerFeedback": "1825fa2a641e8887",
-        "getUserProfile": "a40d7518ce7d2aa6",
-        "listSellerInventory": "658a3d4fffc95e10",
-        "getListing": "483473a93e29bd29",
-        "listCollectionFolders": "3a0647cf38ff8490",
-        "listCollectionItems": "94877ef3451c4434",
-        "listUserContributions": "b59ae22902cb9687",
-        "listWantlist": "7e50fec6e49ea58e",
-        "listUserLists": "736acf18e64bcc2d",
-        "getList": "1f8e2be870a86fdf",
-        "listUserSubmissions": "acfc6f6e960a1b80"
+        "searchDatabase": "b66ab6f0176f00bb",
+        "getArtist": "8e79113f1dac9ca9",
+        "listArtistReleases": "0ba3202bb4d46576",
+        "getLabel": "dae90591c4a08c13",
+        "listLabelReleases": "a36a1ffccfd7387c",
+        "getRelease": "0c9fdb6cf71e2ad8",
+        "getMaster": "e0641874d545c1da",
+        "listMasterVersions": "237bffa8c1a99a2d",
+        "getReleaseRating": "ef2ffc92f7e5221e",
+        "getReleaseMarketStats": "d68e26acbdc23afd",
+        "listReleaseListings": "3f9467ebb8605023",
+        "getSalesHistory": "4ba40cde26bb7a3c",
+        "searchMarketplace": "5a13b6f84061a770",
+        "listReleaseReviews": "a132752be76fcd00",
+        "searchForum": "e027c3a3d5be8e4e",
+        "getForumThread": "a1f69abaa610e0d0",
+        "getMyIdentity": "021e1c2c443271fd",
+        "getSellerFeedback": "4aca1b0e7093ccaf",
+        "getUserProfile": "044913bb0491357f",
+        "listSellerInventory": "497c3af90b8225b7",
+        "getListing": "95bdabd7a4bd38e9",
+        "listCollectionFolders": "dbb5629f67bf0c13",
+        "listCollectionItems": "4737dfbb342906a5",
+        "listUserContributions": "ebe05b624d3bfe59",
+        "listWantlist": "8aa18f4b07852d2b",
+        "listUserLists": "045222eb90fdeac9",
+        "getList": "0655c68e32eaef79"
       }
     },
     "providers.discord": {
@@ -99074,10 +99161,10 @@
         ]
       },
       "digests": {
-        "search": "9aa9cdc525c6ed55",
-        "getProduct": "8252460ed0980547",
-        "listReviews": "a81e8a33ceca9b18",
-        "getDiscussion": "fac89e3fbb7bb98a"
+        "search": "802e29042e5a76a7",
+        "getProduct": "c4a89af905031da9",
+        "listReviews": "117c0fb3951273b1",
+        "getDiscussion": "0690b5b6d858e647"
       }
     },
     "providers.gallup": {
@@ -109838,10 +109925,10 @@
         ]
       },
       "digests": {
-        "parseSearchUrl": "8566bae07fa8d6c8",
-        "search": "624feb4349a6a130",
-        "getBookingOptions": "c3af6c0651c418e7",
-        "getPriceGraph": "c760a60c999bda71"
+        "parseSearchUrl": "e1c7aafd29d2f65c",
+        "search": "22e4b5b87fbc5f31",
+        "getBookingOptions": "2a0f5a76f728c3ac",
+        "getPriceGraph": "c35f198496b0695d"
       }
     },
     "providers.google_maps": {
@@ -113598,10 +113685,44 @@
             },
             "optional": false
           }
+        ],
+        "getJob": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "number"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "listJobs": "99371645d51bcbb7"
+        "listJobs": "2fd0b2a113ec8cc3",
+        "getJob": "8e7f63e0c9de523d"
       }
     },
     "providers.grok": {
@@ -140315,37 +140436,37 @@
         ]
       },
       "digests": {
-        "search": "702db7a98f177c9a",
-        "getChannel": "eb53b12946f94c2a",
-        "getLivestream": "eeeff6e7e83c51ac",
-        "listCategories": "7dd581a353b43896",
-        "listLiveStreams": "597e94adf26ad42e",
-        "listChannelVideos": "c8bb3d5734737ca1",
-        "getPlayback": "d69b5cd213d80e16",
-        "getVideo": "77590fd3fa907c4a",
-        "getCategory": "2806d52ab64ec83c",
-        "listFeaturedLivestreams": "0fcfb126fb759577",
-        "listChannelClips": "b66a033585f7b2b2",
-        "getClip": "62629e9eecaeb850",
-        "listTopClips": "7b0da3da39d0eaea",
-        "getChatMessages": "016b6ac35941158b",
-        "getChatroomSettings": "1fc1c8268d9e2cc3",
-        "listChannelEmotes": "d75ddc664b2a7b24",
-        "getChannelLeaderboard": "b7394fc0abcfdeb7",
-        "listChannelLinks": "bd62224e1ecf8383",
-        "getChannelUser": "920d9a8726a39ea7",
-        "getCurrentUser": "a8cc55cabdc14326",
-        "listFollowedChannels": "4bc1be445c835b7f",
-        "listSubscriptions": "387766bc329c89fd",
-        "followChannel": "9a16f60f476b1ec6",
-        "muteChatUser": "7da68052233a7e2b",
-        "unmuteChatUser": "7da68052233a7e2b",
-        "unfollowChannel": "9a16f60f476b1ec6",
-        "sendChatMessage": "7ae8de3090d32328",
-        "updateProfile": "d856b59cfd2b1671",
-        "updateProfilePicture": "c9a0dee99ae3c135",
-        "updateStreamInfo": "c730e1cb92550eaf",
-        "deleteChatMessage": "ba69bc11aa336d28"
+        "search": "9a12c67c5f788daf",
+        "getChannel": "e6a18e890c8851c1",
+        "getLivestream": "a8cfabe87838fe5b",
+        "listCategories": "c4f138c25f1a26f9",
+        "listLiveStreams": "64df4570f5d50138",
+        "listChannelVideos": "c499843f29b3e2d5",
+        "getPlayback": "d35e953ba5e361be",
+        "getVideo": "7704362c92ce5ee5",
+        "getCategory": "c8f09b82333b1074",
+        "listFeaturedLivestreams": "2dd40039e24accfe",
+        "listChannelClips": "e9b92e5a5b1c3f1f",
+        "getClip": "577f7b9cb2be8aae",
+        "listTopClips": "49065a51657357fa",
+        "getChatMessages": "bd7e3efdf3189ffd",
+        "getChatroomSettings": "39bba75a7495c757",
+        "listChannelEmotes": "0785dd4a793d8512",
+        "getChannelLeaderboard": "2e153ffd27c6002c",
+        "listChannelLinks": "98642cc8073bcdc6",
+        "getChannelUser": "4a43ab5456ab9eb5",
+        "getCurrentUser": "363da2a973aeb8b7",
+        "listFollowedChannels": "35215e30c38bb946",
+        "listSubscriptions": "0756bf8fc63a8450",
+        "followChannel": "28142bacdbfa974c",
+        "muteChatUser": "b9b0872abe03079f",
+        "unmuteChatUser": "b9b0872abe03079f",
+        "unfollowChannel": "28142bacdbfa974c",
+        "sendChatMessage": "404dde4a34576e5c",
+        "updateProfile": "1e316755f01425ea",
+        "updateProfilePicture": "6df83c81d5afcc5b",
+        "updateStreamInfo": "f9b122dd3de3ffc2",
+        "deleteChatMessage": "a3ffa918317bc1f1"
       }
     },
     "providers.kickstarter": {
@@ -144058,6 +144179,118 @@
     "providers.letterboxd": {
       "defs": {},
       "functions": {
+        "followMember": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "member",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "follow",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "commentOnReview": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "member",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "comment",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "on",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "review"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "list"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "likeReview": [
           {
             "name": "args",
@@ -145287,41 +145520,43 @@
         ]
       },
       "digests": {
-        "likeReview": "526f467efa0ea0bb",
-        "film": "2858c0f78617f5e2",
-        "memberFilms": "f73cfeed2ade5244",
-        "searchFilms": "2bd95af9296d1022",
-        "searchMembers": "b4312b010dc910f3",
-        "searchLists": "ca17f1c28bd4e47a",
-        "getList": "dd3f5c9a584c1ca0",
-        "getFilmReviews": "55894c2da9a81a40",
-        "listMemberReviews": "55eddb355cd1580c",
-        "listMemberLists": "7272878621bc3186",
-        "getReview": "250ed0a524655d85",
-        "getFilmStats": "ab4bcde49eac90cf",
-        "getPerson": "bf651d22e8361037",
-        "listFollowers": "9c6dbda1cd4ee004",
-        "listFollowing": "9c6dbda1cd4ee004",
-        "browseFilms": "afc41b8c4cc794f0",
-        "listMemberLikes": "13f67f1831892864",
-        "getMemberProfile": "d1fc7150211bb309",
-        "getWatchlist": "762ba656193a28a5",
-        "memberDiary": "24de5b181b83072f",
-        "listFriendsActivity": "13d190f28c864502",
-        "addToWatchlist": "f378d6ed6685c859",
-        "removeFromWatchlist": "f378d6ed6685c859",
-        "setFilmLike": "c9fc76a82b76ea6c",
-        "markWatched": "0a00cc5d4ee23ccd",
-        "logFilm": "306a7b10c264a7e0",
-        "rateFilm": "735cc596b6bd6d9a",
-        "createList": "b0df943c16de1037",
-        "deleteList": "b3bbd6fef31b890b",
-        "addFilmToList": "1426aa086d3e998d",
-        "deleteDiaryEntry": "09ffb677989a296a",
-        "getOwnAccount": "b0980c66659b6c84",
-        "login": "20560d61625c0955",
-        "signup": "15bec8afae744515",
-        "confirmSignup": "3222168b211dcfce"
+        "followMember": "8261e744eea1524f",
+        "commentOnReview": "17a49405504ae012",
+        "likeReview": "cd50581291fdff7b",
+        "film": "66fb1f5c93253cb4",
+        "memberFilms": "fb01b2b4d4001734",
+        "searchFilms": "d21844dc16b48d66",
+        "searchMembers": "c4c65a79259a5d93",
+        "searchLists": "8fbf5f33d73dac38",
+        "getList": "4a717727b808312c",
+        "getFilmReviews": "45188dd5133d58bd",
+        "listMemberReviews": "26b3734e37068f7a",
+        "listMemberLists": "cdec2ead02b94338",
+        "getReview": "934850a783486301",
+        "getFilmStats": "d982f9d900c2be73",
+        "getPerson": "5ae42e4db8416bc7",
+        "listFollowers": "7015ece5ff9fa900",
+        "listFollowing": "7015ece5ff9fa900",
+        "browseFilms": "4831046e6e71abc6",
+        "listMemberLikes": "3f9017b687b7e7f6",
+        "getMemberProfile": "4db7e708dc00889f",
+        "getWatchlist": "08ed1348c491016f",
+        "memberDiary": "24c9dbdacd6b660c",
+        "listFriendsActivity": "e528cee6984c7ff0",
+        "addToWatchlist": "50dc3ea41d099be8",
+        "removeFromWatchlist": "50dc3ea41d099be8",
+        "setFilmLike": "95cbfe07c816e459",
+        "markWatched": "0f51727214b0534e",
+        "logFilm": "5cfe46876f13eb8a",
+        "rateFilm": "7b7088ade6f1883f",
+        "createList": "613d8a9d45b64af4",
+        "deleteList": "a5fb2e6c8ad30929",
+        "addFilmToList": "5fb36d7f0afc1b5a",
+        "deleteDiaryEntry": "e2f14b31ad743c0f",
+        "getOwnAccount": "2d1a0d55321a56c0",
+        "login": "89edc05c102cb79e",
+        "signup": "db2cd4c2b7996a31",
+        "confirmSignup": "34695740d25b4db2"
       }
     },
     "providers.levels_fyi": {
@@ -182759,7 +182994,7 @@
         ]
       },
       "digests": {
-        "search": "0f89a6f34932c125"
+        "search": "805fdfaa6aa70ac3"
       }
     },
     "providers.ovhcloud": {
@@ -211226,21 +211461,21 @@
         ]
       },
       "digests": {
-        "search": "6eef3cda12880012",
-        "listCategories": "598c748c964910e7",
-        "listCategoryProducts": "408d4f8f248fd662",
-        "getProduct": "b8c95105dc4011f2",
-        "compareProducts": "9308828caa65f708",
-        "listDeals": "c64a92774dec605e",
-        "listCarrierOffers": "50197d78f7a4d8ed",
-        "findStore": "6a4491021bdc0371",
-        "getTradeInQuote": "a35f75c4a2bed44f",
-        "listOrders": "1f629e3b05766100",
-        "getOrderStatus": "a624dd5daa93e256",
-        "listMyProducts": "e9b8cfebe7c4b215",
-        "getRewardsBalance": "19be2664f6851c91",
-        "checkWarrantyStatus": "f570e3e4a4330602",
-        "listSupportArticles": "2d1e3a9203d27590"
+        "search": "cb305dfede356f84",
+        "listCategories": "d2d91debd517ce31",
+        "listCategoryProducts": "5512c2f6b44fe523",
+        "getProduct": "92f0902cf70826cb",
+        "compareProducts": "f2b675ff2d01386c",
+        "listDeals": "e7af69c5bfde3a3e",
+        "listCarrierOffers": "beda3433543feec5",
+        "findStore": "fd406368924be0ce",
+        "getTradeInQuote": "834e92f620e33cf7",
+        "listOrders": "54f04dbdfe95df94",
+        "getOrderStatus": "a2c7f35618bd0780",
+        "listMyProducts": "0647cdc793c9d77b",
+        "getRewardsBalance": "9c5c995410d32446",
+        "checkWarrantyStatus": "3a45769b3cb96cc6",
+        "listSupportArticles": "f3bc60315a05f00c"
       }
     },
     "providers.scaletowin": {
@@ -217978,6 +218213,139 @@
       "digests": {
         "search": "8002bfe63c3ed645",
         "getProduct": "e5c96334913d7d18"
+      }
+    },
+    "providers.si": {
+      "defs": {
+        "SiPlayerArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "player",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "team",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "league",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "nfl"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "nba"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "mlb"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "wnba"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SiTeamArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "team",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "league",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "nfl"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "nba"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "mlb"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "wnba"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getTeam": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SiTeamArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTeamGames": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SiTeamArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTeamRoster": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SiTeamArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPlayer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SiPlayerArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getTeam": "70fdf56284c18148",
+        "getTeamGames": "1b53c14631b6e59d",
+        "getTeamRoster": "820e4a77e7a2fbb0",
+        "getPlayer": "3454de5ef9911b1f"
       }
     },
     "providers.simplisafe": {
@@ -230582,6 +230950,24 @@
             },
             "optional": true
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -230602,7 +230988,9 @@
         "listMyListings": "9531218b8a22be05",
         "setFavorite": "4bcaccd0ee77abe4",
         "updateListing": "cce2e7ccb54d6a2d",
-        "deleteListing": "580d90a446eb2a23"
+        "deleteListing": "580d90a446eb2a23",
+        "signup": "feab480ee8dfa39d",
+        "confirmSignup": "0f3662148cec5b17"
       }
     },
     "providers.studentaccommodationbath": {
@@ -234606,24 +234994,24 @@
         ]
       },
       "digests": {
-        "search": "6eabde3f3b2917ef",
-        "getProduct": "d20bc5b72dd61e32",
-        "checkStock": "7634597476033961",
-        "findStore": "1c7aa65fcaa7a7c4",
-        "listCategories": "af2f7c0bda7f3eac",
-        "listCategoryProducts": "ef848f7794b3fd14",
-        "listDeals": "e790594181fb5ce6",
-        "reviewPhotos": "9cbb8d1e1dcda2f2",
-        "listReviews": "c520a1a7d40b7806",
-        "listQuestions": "6c17202a58c31eb0",
-        "listOrders": "b9cabfc2983f1bdf",
-        "listWishlists": "8c90304fa4245b75",
-        "getRegistry": "b8be7d3773315c8d",
-        "getCart": "79492fbb7c4d5c71",
-        "addToCart": "e4e8780756e55055",
-        "removeFromCart": "f973140bf0c2609a",
-        "addToList": "7d320806cd911d9c",
-        "writeReview": "b64ef45799208d64"
+        "search": "f0a394cdc9aba74c",
+        "getProduct": "d949ce2ce09bf50f",
+        "checkStock": "e73cfac3cb799e53",
+        "findStore": "002ca5538a2cb602",
+        "listCategories": "0d88be0bdb5deabc",
+        "listCategoryProducts": "a901a87921fab21b",
+        "listDeals": "99d6041981a81485",
+        "reviewPhotos": "51c0c2e8412df1cc",
+        "listReviews": "0c3f96820cb3d48d",
+        "listQuestions": "764dc11a99bf463b",
+        "listOrders": "3656f48dc664be38",
+        "listWishlists": "c2ee3091d44ea54e",
+        "getRegistry": "1696dea209e1f990",
+        "getCart": "7b3ba11fda2475ad",
+        "addToCart": "b20363d359b3a032",
+        "removeFromCart": "daf0786fe3825c8d",
+        "addToList": "343a5d6e6e93fa85",
+        "writeReview": "6da682cc81423bc1"
       }
     },
     "providers.taskrabbit": {
@@ -242974,6 +243362,74 @@
       "digests": {
         "listPlans": "2c938f25501b3c6c",
         "getElevationDetails": "324e933a7223c2e1"
+      }
+    },
+    "providers.time_com": {
+      "defs": {
+        "TimeGetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "TimeListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listHeadlines": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeListArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeGetArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listHeadlines": "a420a53f538cd2f7",
+        "getArticle": "a5b6dfaf9e10d377"
       }
     },
     "providers.timeanddate": {
