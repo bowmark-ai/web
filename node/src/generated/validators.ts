@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 7d9d4da7ca5ddc1a71e48542d5fd49b4133388de7c056b046293627bcc8ac6f7
-// 8021 checked, 20 unchecked.
+// Manifest version: 9b6b5bd6b8213764933348c065202e40330a44474d67f95e83bc3b3455a1fa0f
+// 8085 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "7d9d4da7ca5ddc1a71e48542d5fd49b4133388de7c056b046293627bcc8ac6f7",
+  "version": "9b6b5bd6b8213764933348c065202e40330a44474d67f95e83bc3b3455a1fa0f",
   "units": {
     "address_validation": {
       "defs": {
@@ -15812,6 +15812,115 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "alibabaSearchFilters": {
+          "k": "object",
+          "props": [
+            {
+              "name": "assessmentCompany",
+              "schema": {
+                "k": "literal",
+                "v": "true"
+              },
+              "optional": true
+            },
+            {
+              "name": "verifiedPro",
+              "schema": {
+                "k": "literal",
+                "v": "1"
+              },
+              "optional": true
+            },
+            {
+              "name": "ta",
+              "schema": {
+                "k": "literal",
+                "v": "y"
+              },
+              "optional": true
+            },
+            {
+              "name": "halfTrust",
+              "schema": {
+                "k": "literal",
+                "v": "true"
+              },
+              "optional": true
+            },
+            {
+              "name": "moqt",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "categoryId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "reviewScore",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "4"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "5"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "4.5"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "freeSample",
+              "schema": {
+                "k": "literal",
+                "v": "1"
+              },
+              "optional": true
+            },
+            {
+              "name": "productAuthTag",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "companyAuthTag",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "knowledgeGraphId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sortType",
+              "schema": {
+                "k": "literal",
+                "v": "prodSold180"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -15860,6 +15969,14 @@ export const VALIDATORS: ValidatorTable = {
                   "name": "page",
                   "schema": {
                     "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "filters",
+                  "schema": {
+                    "k": "ref",
+                    "name": "alibabaSearchFilters"
                   },
                   "optional": true
                 }
@@ -16302,30 +16419,30 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "38bfb51d3ea8af83",
-        "getProduct": "c9ae5d3acd2c1883",
-        "listCategories": "f907fb5952afbcc5",
-        "getSuggestions": "4e6e5de019f8c986",
-        "listSuppliers": "a832c326a3f6ef34",
-        "getSupplier": "6174fb6cf0136075",
-        "getSupplierProfile": "e47e8d73d5f7c807",
-        "getProductReviews": "8bc1cd7311a05acd",
-        "listSupplierProducts": "fdc96b663af97e79",
-        "getProfile": "56246b96e77d6721",
-        "listMessages": "56246b96e77d6721",
-        "listOrders": "56246b96e77d6721",
-        "getOrder": "d987de0bfb6b56c4",
-        "listSavedItems": "56246b96e77d6721",
-        "listRfqs": "56246b96e77d6721",
-        "listInvoices": "56246b96e77d6721",
-        "getCart": "3b0587305acb896a",
-        "listConversations": "dac0006b56d1665a",
-        "getThread": "70ed67257ea475ba",
-        "getAttachment": "9b82fc3865e41e03",
-        "replyToThread": "1d0d7c7ce89a3e62",
-        "contactSupplier": "6c8c744511c82a25",
-        "signup": "34590fe772e6c33d",
-        "confirmSignup": "9c449f826c17237e"
+        "searchProducts": "0ea2576b5a73d25b",
+        "getProduct": "264c5bda7cdf8c31",
+        "listCategories": "0c4855632758d8a2",
+        "getSuggestions": "e48a4f35a8e372ec",
+        "listSuppliers": "0e75a5bb33c5eb2f",
+        "getSupplier": "aee70152eef3f395",
+        "getSupplierProfile": "2b7b86e31918d8c6",
+        "getProductReviews": "5c423ee16a9b9607",
+        "listSupplierProducts": "1a64c5f6e092abe7",
+        "getProfile": "9fbc299f297a7b03",
+        "listMessages": "9fbc299f297a7b03",
+        "listOrders": "9fbc299f297a7b03",
+        "getOrder": "62cd64747b8e29f5",
+        "listSavedItems": "9fbc299f297a7b03",
+        "listRfqs": "9fbc299f297a7b03",
+        "listInvoices": "9fbc299f297a7b03",
+        "getCart": "00e1141d23f407e5",
+        "listConversations": "6af21440531033c1",
+        "getThread": "5f87b29f322856d6",
+        "getAttachment": "bdf5bdf8d2baae77",
+        "replyToThread": "1a2581693693c0ee",
+        "contactSupplier": "f63f4593ec619c58",
+        "signup": "a945319f4a1e6e9b",
+        "confirmSignup": "614b08214f1c8589"
       }
     },
     "providers.alibaba_1688": {
@@ -16792,15 +16909,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "6b062fb03cbfe438",
-        "getProduct": "0560ee24a9c612cb",
-        "getStore": "5622837f77879cc2",
-        "listStoreProducts": "3dc7df9a555f0908",
-        "listCart": "8b275bf84f121715",
-        "addToCart": "273c4839f3e61c42",
-        "listOrders": "ecbfe6e3e85f3bac",
-        "listCategories": "5aa9c9eb8df31bcc",
-        "listWishlist": "10c4df786e2cbf75"
+        "search": "5a3f389ad0960e16",
+        "getProduct": "8ffef6cada7e2ede",
+        "getStore": "e23e218008d534c9",
+        "listStoreProducts": "af5d729435eb4519",
+        "listCart": "ace97b04161baf6f",
+        "addToCart": "ae2ba99ea1f91da5",
+        "listOrders": "5e140c730d67285c",
+        "listCategories": "e3bcd70994f648f7",
+        "listWishlist": "af9a624c13ab7edb"
       }
     },
     "providers.allied": {
@@ -18067,925 +18184,6 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.americashealthrankings": {
       "defs": {
-        "AmericasHealthRankingsCoreGeoWhere": {
-          "k": "object",
-          "props": [
-            {
-              "name": "geoId",
-              "schema": {
-                "k": "number"
-              },
-              "optional": false
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreMeasureCategoriesWhere": {
-          "k": "object",
-          "props": [
-            {
-              "name": "where",
-              "schema": {
-                "k": "ref",
-                "name": "AmericasHealthRankingsCoreMetricCategoryFilterInput"
-              },
-              "optional": true
-            },
-            {
-              "name": "order",
-              "schema": {
-                "k": "array",
-                "of": {
-                  "k": "ref",
-                  "name": "AmericasHealthRankingsCoreMetricCategorySortInput"
-                }
-              },
-              "optional": true
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreMeasureMetricDataWhere": {
-          "k": "object",
-          "props": [
-            {
-              "name": "metricId",
-              "schema": {
-                "k": "number"
-              },
-              "optional": false
-            },
-            {
-              "name": "where",
-              "schema": {
-                "k": "ref",
-                "name": "AmericasHealthRankingsCoreMetricDatumFilterInput"
-              },
-              "optional": true
-            },
-            {
-              "name": "order",
-              "schema": {
-                "k": "array",
-                "of": {
-                  "k": "ref",
-                  "name": "AmericasHealthRankingsCoreMetricDatumSortInput"
-                }
-              },
-              "optional": true
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreMeasureWhere": {
-          "k": "object",
-          "props": [
-            {
-              "name": "metricId",
-              "schema": {
-                "k": "number"
-              },
-              "optional": false
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreMeasuresByTagIDWhere": {
-          "k": "object",
-          "props": [
-            {
-              "name": "tagID",
-              "schema": {
-                "k": "number"
-              },
-              "optional": false
-            },
-            {
-              "name": "where",
-              "schema": {
-                "k": "ref",
-                "name": "AmericasHealthRankingsCoreMetricFilterInput"
-              },
-              "optional": true
-            },
-            {
-              "name": "order",
-              "schema": {
-                "k": "array",
-                "of": {
-                  "k": "ref",
-                  "name": "AmericasHealthRankingsCoreMetricSortInput"
-                }
-              },
-              "optional": true
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreMeasuresWhere": {
-          "k": "object",
-          "props": [
-            {
-              "name": "where",
-              "schema": {
-                "k": "ref",
-                "name": "AmericasHealthRankingsCoreMetricFilterInput"
-              },
-              "optional": true
-            },
-            {
-              "name": "order",
-              "schema": {
-                "k": "array",
-                "of": {
-                  "k": "ref",
-                  "name": "AmericasHealthRankingsCoreMetricSortInput"
-                }
-              },
-              "optional": true
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreMetricCategoryFilterInput": {
-          "k": "object",
-          "props": [
-            {
-              "name": "and",
-              "schema": {
-                "k": "array",
-                "of": {
-                  "k": "record",
-                  "value": {
-                    "k": "any"
-                  }
-                }
-              },
-              "optional": true
-            },
-            {
-              "name": "or",
-              "schema": {
-                "k": "array",
-                "of": {
-                  "k": "record",
-                  "value": {
-                    "k": "any"
-                  }
-                }
-              },
-              "optional": true
-            },
-            {
-              "name": "metricCategoryId",
-              "schema": {
-                "k": "record",
-                "value": {
-                  "k": "any"
-                }
-              },
-              "optional": true
-            },
-            {
-              "name": "displayName",
-              "schema": {
-                "k": "record",
-                "value": {
-                  "k": "any"
-                }
-              },
-              "optional": true
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreMetricCategorySortInput": {
-          "k": "object",
-          "props": [
-            {
-              "name": "metricCategoryId",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            },
-            {
-              "name": "displayName",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            },
-            {
-              "name": "catDesc",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            },
-            {
-              "name": "displayOrder",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreMetricDatumFilterInput": {
-          "k": "object",
-          "props": [
-            {
-              "name": "and",
-              "schema": {
-                "k": "array",
-                "of": {
-                  "k": "record",
-                  "value": {
-                    "k": "any"
-                  }
-                }
-              },
-              "optional": true
-            },
-            {
-              "name": "or",
-              "schema": {
-                "k": "array",
-                "of": {
-                  "k": "record",
-                  "value": {
-                    "k": "any"
-                  }
-                }
-              },
-              "optional": true
-            },
-            {
-              "name": "metricDataId",
-              "schema": {
-                "k": "record",
-                "value": {
-                  "k": "any"
-                }
-              },
-              "optional": true
-            },
-            {
-              "name": "metricId",
-              "schema": {
-                "k": "record",
-                "value": {
-                  "k": "any"
-                }
-              },
-              "optional": true
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreMetricDatumSortInput": {
-          "k": "object",
-          "props": [
-            {
-              "name": "metricDataId",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            },
-            {
-              "name": "metricId",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            },
-            {
-              "name": "stateCode",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            },
-            {
-              "name": "rank",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreMetricFilterInput": {
-          "k": "object",
-          "props": [
-            {
-              "name": "and",
-              "schema": {
-                "k": "array",
-                "of": {
-                  "k": "record",
-                  "value": {
-                    "k": "any"
-                  }
-                }
-              },
-              "optional": true
-            },
-            {
-              "name": "or",
-              "schema": {
-                "k": "array",
-                "of": {
-                  "k": "record",
-                  "value": {
-                    "k": "any"
-                  }
-                }
-              },
-              "optional": true
-            },
-            {
-              "name": "metricId",
-              "schema": {
-                "k": "record",
-                "value": {
-                  "k": "any"
-                }
-              },
-              "optional": true
-            },
-            {
-              "name": "description",
-              "schema": {
-                "k": "record",
-                "value": {
-                  "k": "any"
-                }
-              },
-              "optional": true
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreMetricSortInput": {
-          "k": "object",
-          "props": [
-            {
-              "name": "metricId",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            },
-            {
-              "name": "metricCategoryId",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            },
-            {
-              "name": "displayName",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            },
-            {
-              "name": "description",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreTagFilterInput": {
-          "k": "object",
-          "props": [
-            {
-              "name": "and",
-              "schema": {
-                "k": "array",
-                "of": {
-                  "k": "record",
-                  "value": {
-                    "k": "any"
-                  }
-                }
-              },
-              "optional": true
-            },
-            {
-              "name": "or",
-              "schema": {
-                "k": "array",
-                "of": {
-                  "k": "record",
-                  "value": {
-                    "k": "any"
-                  }
-                }
-              },
-              "optional": true
-            },
-            {
-              "name": "tagID",
-              "schema": {
-                "k": "record",
-                "value": {
-                  "k": "any"
-                }
-              },
-              "optional": true
-            },
-            {
-              "name": "description",
-              "schema": {
-                "k": "record",
-                "value": {
-                  "k": "any"
-                }
-              },
-              "optional": true
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreTagSortInput": {
-          "k": "object",
-          "props": [
-            {
-              "name": "tagID",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            },
-            {
-              "name": "tagTypeID",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            },
-            {
-              "name": "parentTagID",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            },
-            {
-              "name": "description",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "ASC"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "DESC"
-                  }
-                ]
-              },
-              "optional": true
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreTagWhere": {
-          "k": "object",
-          "props": [
-            {
-              "name": "tagID",
-              "schema": {
-                "k": "number"
-              },
-              "optional": false
-            }
-          ]
-        },
-        "AmericasHealthRankingsCoreTagsWhere": {
-          "k": "object",
-          "props": [
-            {
-              "name": "where",
-              "schema": {
-                "k": "ref",
-                "name": "AmericasHealthRankingsCoreTagFilterInput"
-              },
-              "optional": true
-            },
-            {
-              "name": "order",
-              "schema": {
-                "k": "array",
-                "of": {
-                  "k": "ref",
-                  "name": "AmericasHealthRankingsCoreTagSortInput"
-                }
-              },
-              "optional": true
-            }
-          ]
-        },
-        "AmericasHealthRankingsReadInput": {
-          "k": "union",
-          "of": [
-            {
-              "k": "object",
-              "props": [
-                {
-                  "name": "thing",
-                  "schema": {
-                    "k": "literal",
-                    "v": "core_measures"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "where",
-                  "schema": {
-                    "k": "ref",
-                    "name": "AmericasHealthRankingsCoreMeasuresWhere"
-                  },
-                  "optional": true
-                },
-                {
-                  "name": "fields",
-                  "schema": {
-                    "k": "array",
-                    "of": {
-                      "k": "string"
-                    }
-                  },
-                  "optional": true
-                }
-              ]
-            },
-            {
-              "k": "object",
-              "props": [
-                {
-                  "name": "thing",
-                  "schema": {
-                    "k": "literal",
-                    "v": "core_measure"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "where",
-                  "schema": {
-                    "k": "ref",
-                    "name": "AmericasHealthRankingsCoreMeasureWhere"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "fields",
-                  "schema": {
-                    "k": "array",
-                    "of": {
-                      "k": "string"
-                    }
-                  },
-                  "optional": true
-                }
-              ]
-            },
-            {
-              "k": "object",
-              "props": [
-                {
-                  "name": "thing",
-                  "schema": {
-                    "k": "literal",
-                    "v": "core_measureCategories"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "where",
-                  "schema": {
-                    "k": "ref",
-                    "name": "AmericasHealthRankingsCoreMeasureCategoriesWhere"
-                  },
-                  "optional": true
-                },
-                {
-                  "name": "fields",
-                  "schema": {
-                    "k": "array",
-                    "of": {
-                      "k": "string"
-                    }
-                  },
-                  "optional": true
-                }
-              ]
-            },
-            {
-              "k": "object",
-              "props": [
-                {
-                  "name": "thing",
-                  "schema": {
-                    "k": "literal",
-                    "v": "core_measureMetricData"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "where",
-                  "schema": {
-                    "k": "ref",
-                    "name": "AmericasHealthRankingsCoreMeasureMetricDataWhere"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "fields",
-                  "schema": {
-                    "k": "array",
-                    "of": {
-                      "k": "string"
-                    }
-                  },
-                  "optional": true
-                }
-              ]
-            },
-            {
-              "k": "object",
-              "props": [
-                {
-                  "name": "thing",
-                  "schema": {
-                    "k": "literal",
-                    "v": "core_tags"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "where",
-                  "schema": {
-                    "k": "ref",
-                    "name": "AmericasHealthRankingsCoreTagsWhere"
-                  },
-                  "optional": true
-                },
-                {
-                  "name": "fields",
-                  "schema": {
-                    "k": "array",
-                    "of": {
-                      "k": "string"
-                    }
-                  },
-                  "optional": true
-                }
-              ]
-            },
-            {
-              "k": "object",
-              "props": [
-                {
-                  "name": "thing",
-                  "schema": {
-                    "k": "literal",
-                    "v": "core_tag"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "where",
-                  "schema": {
-                    "k": "ref",
-                    "name": "AmericasHealthRankingsCoreTagWhere"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "fields",
-                  "schema": {
-                    "k": "array",
-                    "of": {
-                      "k": "string"
-                    }
-                  },
-                  "optional": true
-                }
-              ]
-            },
-            {
-              "k": "object",
-              "props": [
-                {
-                  "name": "thing",
-                  "schema": {
-                    "k": "literal",
-                    "v": "core_measuresByTagID"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "where",
-                  "schema": {
-                    "k": "ref",
-                    "name": "AmericasHealthRankingsCoreMeasuresByTagIDWhere"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "fields",
-                  "schema": {
-                    "k": "array",
-                    "of": {
-                      "k": "string"
-                    }
-                  },
-                  "optional": true
-                }
-              ]
-            },
-            {
-              "k": "object",
-              "props": [
-                {
-                  "name": "thing",
-                  "schema": {
-                    "k": "literal",
-                    "v": "core_geo"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "where",
-                  "schema": {
-                    "k": "ref",
-                    "name": "AmericasHealthRankingsCoreGeoWhere"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "fields",
-                  "schema": {
-                    "k": "array",
-                    "of": {
-                      "k": "string"
-                    }
-                  },
-                  "optional": true
-                }
-              ]
-            }
-          ]
-        },
         "GetMeasureDataArgs": {
           "k": "object",
           "props": [
@@ -19026,23 +18224,12 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
-        ],
-        "read": [
-          {
-            "name": "input",
-            "schema": {
-              "k": "ref",
-              "name": "AmericasHealthRankingsReadInput"
-            },
-            "optional": false
-          }
         ]
       },
       "digests": {
-        "listReports": "cced51f88b4ca501",
-        "searchMeasures": "62071d67901910dc",
-        "getMeasureData": "6d657ac50242854c",
-        "read": "5e1e5473fc7a8d66"
+        "listReports": "28959c7b866908f7",
+        "searchMeasures": "ab1ec58ee5fbafa2",
+        "getMeasureData": "bd39e7dba8eefff3"
       }
     },
     "providers.amex": {
@@ -19800,14 +18987,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchMessageBoards": "098dde2d861ebbae",
-        "getBoardThread": "a4927f423f3d3d12",
-        "getSurnameOrigin": "d51d450a5f7cabd9",
-        "getCollection": "702732edf9932b27",
-        "listDnaProducts": "017dd69e0d69ab90",
-        "searchCollections": "d006c1fa9b7e7b6c",
-        "listRecordCategories": "868fcf5db3d6c8fc",
-        "searchRecords": "cc27691aecfc4695"
+        "searchMessageBoards": "d75188850defb7e1",
+        "getBoardThread": "c633ca4e8ae9bbde",
+        "getSurnameOrigin": "dfebbeb41901c435",
+        "getCollection": "8611e5b35a919043",
+        "listDnaProducts": "1a2f56344fc1e92b",
+        "searchCollections": "4f7a875b11ec7744",
+        "listRecordCategories": "f826796d6cfa9d25",
+        "searchRecords": "67499da360b753cf"
       }
     },
     "providers.ancientnutrition": {
@@ -58809,6 +57996,580 @@ export const VALIDATORS: ValidatorTable = {
         "listJobs": "c4bacb9cb174b9e1"
       }
     },
+    "providers.companies_house": {
+      "defs": {
+        "companies_houseAdvancedArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "nameIncludes",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "nameExcludes",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "address",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "status",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "companyType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "companySubtype",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "sicCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "incorporatedFrom",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "incorporatedTo",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "dissolvedFrom",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "dissolvedTo",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "companies_houseAlphabeticalArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "companies_houseAppointmentsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "officerId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "companies_houseChargeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "company",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "chargeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "companies_houseChargesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "company",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "outstandingOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "companies_houseCompanyArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "company",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "companies_houseDisqualifiedArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "disqualifiedOfficerId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "companies_houseDissolvedArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "searchIn",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "name_at_dissolution"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "previous_names"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "best_match"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "alphabetical"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "companies_houseOfficerSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "location",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "companies_houseOfficersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "company",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "currentOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "companies_houseSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "companies_houseTabArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "company",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchRegister": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchCompanies": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchOfficers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseOfficerSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchDisqualifiedOfficers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchCompaniesAdvanced": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseAdvancedArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchCompaniesAlphabetical": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseAlphabeticalArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchDissolvedCompanies": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseDissolvedArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCompany": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseCompanyArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listFilingHistory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseTabArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listCompanyOfficers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseOfficersArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listPersonsWithSignificantControl": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseTabArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listCharges": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseChargesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCharge": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseChargeArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getInsolvency": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseCompanyArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listUkEstablishments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseTabArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listOfficerAppointments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseAppointmentsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getDisqualifiedOfficer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "companies_houseDisqualifiedArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchRegister": "87f66e6ebb887d05",
+        "searchCompanies": "38770feed17c4695",
+        "searchOfficers": "917b695067fbefad",
+        "searchDisqualifiedOfficers": "5b44a68ad5c639ce",
+        "searchCompaniesAdvanced": "c33da2710eae0e36",
+        "searchCompaniesAlphabetical": "ee438a41f8bfd0d8",
+        "searchDissolvedCompanies": "91b8585d395f888b",
+        "getCompany": "ebcce24cea2a56db",
+        "listFilingHistory": "11191f48c0f3e3ef",
+        "listCompanyOfficers": "9b61d265eebe73ca",
+        "listPersonsWithSignificantControl": "93dd560cd572a3ce",
+        "listCharges": "f6c41670551db4bf",
+        "getCharge": "c4a87e5dd92232c6",
+        "getInsolvency": "5c2fe0e638dd9512",
+        "listUkEstablishments": "c174dc15aab83e80",
+        "listOfficerAppointments": "e8808bfeba623611",
+        "getDisqualifiedOfficer": "51ab2b1d43a41cb1"
+      }
+    },
     "providers.compass_living": {
       "defs": {},
       "functions": {
@@ -65599,6 +65360,65 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "listRegisterableProducts": "0de1d08317b4c508",
         "identifyProduct": "3ea0b07fca631b2a"
+      }
+    },
+    "providers.daraz": {
+      "defs": {},
+      "functions": {
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "timeoutMs",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listShopProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "timeoutMs",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getProduct": "1918cc04a919e0bb",
+        "listShopProducts": "e1ea6638bf5ae099"
       }
     },
     "providers.dat": {
@@ -79091,6 +78911,186 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "addToCart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "itemId",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "removeFromCart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "itemId",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "addToWatchlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "itemId",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "removeFromWatchlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "itemId",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getCart": [
           {
             "name": "opts",
@@ -79177,20 +79177,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "06abf6a1123df18b",
-        "getItem": "248fd652d9a9f40c",
-        "searchByCategory": "bf3b02951a4f925a",
-        "getSellerListings": "e90533d34ae107b8",
-        "getSellerProfile": "6b3b2d1d6f5750db",
-        "searchAutocomplete": "a0e9b82b6aedcab6",
-        "getDeals": "c4ed9b83671ca220",
-        "searchSold": "51519c6a4542364d",
-        "getWatchlist": "c76a8fd647330ccf",
-        "getMyListings": "9aed469299b56f3f",
-        "getCart": "4744f2cdc58d524e",
-        "getMyAccount": "fb04b18d19730f97",
-        "getMyMessages": "4320d0b0046bf2f1",
-        "getProfile": "e57cbd1aa42b16d6"
+        "search": "f4f601d59c247303",
+        "getItem": "c25f40076605cc70",
+        "searchByCategory": "5fb200c494694eec",
+        "getSellerListings": "90c20ef15356947d",
+        "getSellerProfile": "7abb33cc35ebaef2",
+        "searchAutocomplete": "0d53d879d8a12539",
+        "getDeals": "c1cf3dc6e590d075",
+        "searchSold": "decf37297777e88a",
+        "getWatchlist": "cd95e9f34464fa1e",
+        "getMyListings": "aac24e9db4e8551d",
+        "addToCart": "14c65651c45611d4",
+        "removeFromCart": "14c65651c45611d4",
+        "addToWatchlist": "8cf5f1853df5a4c9",
+        "removeFromWatchlist": "8cf5f1853df5a4c9",
+        "getCart": "3a59bb0291420ed3",
+        "getMyAccount": "b746870ff583d545",
+        "getMyMessages": "653019ef9e7f3c6c",
+        "getProfile": "e2a79c287688ecb5"
       }
     },
     "providers.eclinicalworks": {
@@ -89363,6 +89367,370 @@ export const VALIDATORS: ValidatorTable = {
         "undoRevision": "1eb1dd58d01385d4"
       }
     },
+    "providers.fantasypros_com": {
+      "defs": {},
+      "functions": {
+        "findPlayers": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "sport",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "literal",
+                  "v": "nfl"
+                },
+                {
+                  "k": "literal",
+                  "v": "mlb"
+                },
+                {
+                  "k": "literal",
+                  "v": "nba"
+                },
+                {
+                  "k": "literal",
+                  "v": "nhl"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          }
+        ],
+        "getPlayer": [
+          {
+            "name": "player",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "sport",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "literal",
+                  "v": "nfl"
+                },
+                {
+                  "k": "literal",
+                  "v": "mlb"
+                },
+                {
+                  "k": "literal",
+                  "v": "nba"
+                },
+                {
+                  "k": "literal",
+                  "v": "nhl"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getPlayerStats": [
+          {
+            "name": "player",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "sport",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "literal",
+                  "v": "nfl"
+                },
+                {
+                  "k": "literal",
+                  "v": "mlb"
+                },
+                {
+                  "k": "literal",
+                  "v": "nba"
+                },
+                {
+                  "k": "literal",
+                  "v": "nhl"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getPlayerGameLog": [
+          {
+            "name": "player",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "sport",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "literal",
+                  "v": "nfl"
+                },
+                {
+                  "k": "literal",
+                  "v": "mlb"
+                },
+                {
+                  "k": "literal",
+                  "v": "nba"
+                },
+                {
+                  "k": "literal",
+                  "v": "nhl"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "findTeams": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "sport",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "literal",
+                  "v": "nfl"
+                },
+                {
+                  "k": "literal",
+                  "v": "mlb"
+                },
+                {
+                  "k": "literal",
+                  "v": "nba"
+                },
+                {
+                  "k": "literal",
+                  "v": "nhl"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          }
+        ],
+        "getTeam": [
+          {
+            "name": "team",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "sport",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "literal",
+                  "v": "nfl"
+                },
+                {
+                  "k": "literal",
+                  "v": "mlb"
+                },
+                {
+                  "k": "literal",
+                  "v": "nba"
+                },
+                {
+                  "k": "literal",
+                  "v": "nhl"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getTeamSchedule": [
+          {
+            "name": "team",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "sport",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "literal",
+                  "v": "nfl"
+                },
+                {
+                  "k": "literal",
+                  "v": "mlb"
+                },
+                {
+                  "k": "literal",
+                  "v": "nba"
+                },
+                {
+                  "k": "literal",
+                  "v": "nhl"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getRankings": [
+          {
+            "name": "sport",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "literal",
+                  "v": "nfl"
+                },
+                {
+                  "k": "literal",
+                  "v": "mlb"
+                },
+                {
+                  "k": "literal",
+                  "v": "nba"
+                },
+                {
+                  "k": "literal",
+                  "v": "nhl"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "position",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "scoring",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "literal",
+                  "v": "std"
+                },
+                {
+                  "k": "literal",
+                  "v": "ppr"
+                },
+                {
+                  "k": "literal",
+                  "v": "half"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          }
+        ],
+        "getNews": [
+          {
+            "name": "sport",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "literal",
+                  "v": "nfl"
+                },
+                {
+                  "k": "literal",
+                  "v": "mlb"
+                },
+                {
+                  "k": "literal",
+                  "v": "nba"
+                },
+                {
+                  "k": "literal",
+                  "v": "nhl"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findPlayers": "80dc8277b2016fd2",
+        "getPlayer": "bc000aa8c41ddc72",
+        "getPlayerStats": "67ddbdb432e1a5e8",
+        "getPlayerGameLog": "67ddbdb432e1a5e8",
+        "findTeams": "7ed17fc40618de5d",
+        "getTeam": "5fdf2ab74379e4a0",
+        "getTeamSchedule": "e3780fb664f1a8fa",
+        "getRankings": "a98537a1986ca717",
+        "getNews": "7d5e9209bab29ff2"
+      }
+    },
     "providers.fareharbor": {
       "defs": {
         "FareharborContact": {
@@ -99173,10 +99541,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "802e29042e5a76a7",
-        "getProduct": "c4a89af905031da9",
-        "listReviews": "117c0fb3951273b1",
-        "getDiscussion": "0690b5b6d858e647"
+        "search": "2421b48c93eaa03f",
+        "getProduct": "7d144f09a708a22c",
+        "listReviews": "fe79ce0e9f6f56ff",
+        "getDiscussion": "8cf8156c16021aba"
       }
     },
     "providers.gallup": {
@@ -143338,6 +143706,38 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listCategory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "timeoutMs",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -143405,8 +143805,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getProduct": "8f7a94d6e40569e3",
-        "search": "e13cbfb547cc82ee"
+        "getProduct": "c423c27b62078903",
+        "listCategory": "55b940c84f50cf31",
+        "search": "ec282ab863aff582"
       }
     },
     "providers.lcsc": {
@@ -143491,6 +143892,629 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "search": "e180b16af6e17bac",
         "product": "bcba98c2d034fc18"
+      }
+    },
+    "providers.learn_microsoft_com": {
+      "defs": {
+        "learn_microsoft_comArchitectureArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "learn_microsoft_comCredentialArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "role",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "level",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "beginner"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "intermediate"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "advanced"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "certification"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "examination"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "applied skills"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "learn_microsoft_comEpisodeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "showId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "learn_microsoft_comKnownIssueArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "learn_microsoft_comLifecycleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "learn_microsoft_comQuestionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "learn_microsoft_comReadArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "part",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "learn_microsoft_comReferenceArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "platform",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "dotnet"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "java"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "javascript"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "powershell"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "python"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "rest"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "version",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "learn_microsoft_comSampleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "language",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "learn_microsoft_comShowArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "show"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "series"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "event"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "learn_microsoft_comSiteArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "Documentation"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Training"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Credential"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "QnA"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Reference"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Show"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "learn_microsoft_comTrainingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "role",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "level",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "beginner"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "intermediate"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "advanced"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "module"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "learning path"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "course"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchSite": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "learn_microsoft_comSiteArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchReference": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "learn_microsoft_comReferenceArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchTraining": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "learn_microsoft_comTrainingArgs"
+            },
+            "optional": true
+          }
+        ],
+        "searchCredentials": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "learn_microsoft_comCredentialArgs"
+            },
+            "optional": true
+          }
+        ],
+        "searchCodeSamples": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "learn_microsoft_comSampleArgs"
+            },
+            "optional": true
+          }
+        ],
+        "searchShows": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "learn_microsoft_comShowArgs"
+            },
+            "optional": true
+          }
+        ],
+        "searchEpisodes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "learn_microsoft_comEpisodeArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchArchitectures": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "learn_microsoft_comArchitectureArgs"
+            },
+            "optional": true
+          }
+        ],
+        "searchLifecycleProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "learn_microsoft_comLifecycleArgs"
+            },
+            "optional": true
+          }
+        ],
+        "searchKnownIssues": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "learn_microsoft_comKnownIssueArgs"
+            },
+            "optional": true
+          }
+        ],
+        "readPage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "learn_microsoft_comReadArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getQuestion": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "learn_microsoft_comQuestionArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchSite": "00974947391a078d",
+        "searchReference": "8c734e517cda1b8b",
+        "searchTraining": "c756a88d47da615b",
+        "searchCredentials": "d388760d5f8e1552",
+        "searchCodeSamples": "fe21465b7c6cf934",
+        "searchShows": "99084b4b8bc1d40b",
+        "searchEpisodes": "a9206ad7e51d9cc1",
+        "searchArchitectures": "033e584dd6fa5ff1",
+        "searchLifecycleProducts": "581285e866c06a61",
+        "searchKnownIssues": "b3a20ee7fcc01ffc",
+        "readPage": "e7fe9fb2e7c9469a",
+        "getQuestion": "fb62c82db258af65"
       }
     },
     "providers.leboncoin": {
@@ -162091,7 +163115,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "bcce1f4507c9e593"
+        "searchProducts": "cd0b58107b8f11b0"
       }
     },
     "providers.milivault": {
@@ -192154,23 +193178,23 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getAccount": "5a6fa009ef478dbb",
-        "getNewsletterSubscriptions": "a046f65a1efb9d7c",
-        "listNewsletters": "b40fe5e6faf9e7fe",
-        "listNewsletterIssues": "65bf4c3473fec673",
-        "getNewsletterIssue": "7d727dda4a5e2e1d",
-        "search": "7b8d77eba49d860c",
-        "listHeadlines": "c14628a79f59e282",
-        "listFeeds": "4d88710b2e41f57f",
-        "getArticle": "6847ba16cbc5ae4a",
-        "getLiveUpdates": "250409a9709d02f5",
-        "listByTag": "9a513601d9ce687d",
-        "listPolls": "d387d78f21ceb3e3",
-        "listPodcasts": "c5ae16feb6d769a2",
-        "listVideos": "92a3034970848eb4",
-        "getAuthor": "9c164f223d3007c7",
-        "listSections": "ae48de842786302a",
-        "listSection": "a4f8b38dcf9ac530"
+        "getAccount": "7234e1474b5eb1e6",
+        "getNewsletterSubscriptions": "e7ba317d8b45bccd",
+        "listNewsletters": "e4d6441e4a87ddf6",
+        "listNewsletterIssues": "1167859cee428fc0",
+        "getNewsletterIssue": "457f5098b49d0f77",
+        "search": "5269b5638cff2843",
+        "listHeadlines": "70230f1d1f72b54f",
+        "listFeeds": "9d5443cb56a9ecc3",
+        "getArticle": "66afc36300fb824c",
+        "getLiveUpdates": "e62774eca9a8a17d",
+        "listByTag": "ef1958e2a1c3d153",
+        "listPolls": "e1c91f2d3323f754",
+        "listPodcasts": "624265cc3531f9a1",
+        "listVideos": "a487df5393957499",
+        "getAuthor": "e8a34f1e44cea52d",
+        "listSections": "4b06282e096768bc",
+        "listSection": "526871a64fc8fd38"
       }
     },
     "providers.polymarket": {
@@ -203241,50 +204265,50 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "dd3b3d021d9ece27",
-        "getPost": "0693cc55602006b4",
-        "getSubredditPosts": "7d2cd2a4f2ab7a83",
-        "getSubreddit": "127db298d1292150",
-        "searchSubreddits": "c9d7071e9bdecb32",
-        "getUser": "ac41f0cf6acf6d23",
-        "searchUsers": "8cf11c70e633ca03",
-        "getUserPosts": "c445780886531654",
-        "getUserComments": "7b52eed7a07df418",
-        "findPostsByUrl": "b4e5afa38b275ba4",
-        "listWikiPages": "98bfc6a8fcd77d9f",
-        "getWikiPage": "83c2bcc89bc367f7",
-        "getSubredditRules": "04aa4873c1cf859a",
-        "browseSubreddits": "49da76cc853c55e5",
-        "getCommentReplies": "30ea5ecb45228ba2",
-        "searchComments": "0a251c37bb8b032e",
-        "getMyAccount": "9bdc3aabe6ad3130",
-        "getHomeFeed": "d52d9ca3a54bd365",
-        "listMySubscriptions": "ffabbddf8dc9f7ca",
-        "listSaved": "fa92e69b809b6ce7",
-        "listInbox": "5b0c5a51958d451f",
-        "listPostFlairs": "1926d61d491c107d",
-        "joinSubreddit": "bc0fdf576c7a3f6d",
-        "leaveSubreddit": "bc0fdf576c7a3f6d",
-        "savePostOrComment": "d8cd972ed9336daa",
-        "unsavePostOrComment": "d8cd972ed9336daa",
-        "hidePost": "49eec4fd8569811f",
-        "vote": "b95ae97825ea7e27",
-        "followUser": "ef7cd1b7a8d8bcfe",
-        "blockUser": "81722cdb534f852c",
-        "createSubreddit": "19c0b6f103ccc90e",
-        "submitPost": "291ef6d1d96d00e1",
-        "postComment": "36f68e483816ebd5",
-        "replyToComment": "989087b06bc94e82",
-        "editPostOrComment": "18ee3f7ae2cbcc13",
-        "deletePostOrComment": "c285a17f230e4ae2",
-        "reportPostOrComment": "a5b79491f2bc6af0",
-        "sendDirectMessage": "f3f7a2758da510ed",
-        "updateProfile": "6f1743b91b9e91b9",
-        "setProfilePicture": "4e5cfa6dcc1c141e",
-        "getPlayback": "0c5409fe6509bd94",
-        "login": "3331188d4fb7f1f6",
-        "signup": "bae413b8291fc7cb",
-        "confirmSignup": "1aec48ec24e2d697"
+        "search": "9b191c8abc06a6a8",
+        "getPost": "c65c9376a377a95d",
+        "getSubredditPosts": "004fe77533167c78",
+        "getSubreddit": "23f6f3f76e081da1",
+        "searchSubreddits": "31ab26e45968de4b",
+        "getUser": "a3ae142ca8894c86",
+        "searchUsers": "33e8b65f2da41103",
+        "getUserPosts": "824e8918e944b293",
+        "getUserComments": "cffc2e54bc264eb1",
+        "findPostsByUrl": "e8c6e0f439ffec94",
+        "listWikiPages": "8f7079ea8d503961",
+        "getWikiPage": "18ae777c68e815a7",
+        "getSubredditRules": "9fbce645e596a2af",
+        "browseSubreddits": "215fde5fe82cae94",
+        "getCommentReplies": "6aca264034fb2def",
+        "searchComments": "54f923a9fd6cdd52",
+        "getMyAccount": "3ae7de889eace35f",
+        "getHomeFeed": "75708aee8c86595b",
+        "listMySubscriptions": "47a4b2bab6381e6b",
+        "listSaved": "ab9f876818dddde0",
+        "listInbox": "ffeece7eddbd1fd0",
+        "listPostFlairs": "996ab0d1646a2d87",
+        "joinSubreddit": "e7d95136764a9005",
+        "leaveSubreddit": "e7d95136764a9005",
+        "savePostOrComment": "235efd63dc037a19",
+        "unsavePostOrComment": "235efd63dc037a19",
+        "hidePost": "31e3dd366d9c8caa",
+        "vote": "1ce375653247b01a",
+        "followUser": "4f51fb320b2bca2a",
+        "blockUser": "1a0417637475e439",
+        "createSubreddit": "d122c05e025ba5b1",
+        "submitPost": "27ff8623b91623fa",
+        "postComment": "5a274458e30eb823",
+        "replyToComment": "591a011be6c41c6d",
+        "editPostOrComment": "78df024aa95cc181",
+        "deletePostOrComment": "f824249d49cd25c6",
+        "reportPostOrComment": "b4539b58fd3ef05d",
+        "sendDirectMessage": "b59beed1c816461c",
+        "updateProfile": "159f92943b1a4b7b",
+        "setProfilePicture": "600ef9a6b5f082f3",
+        "getPlayback": "9fc780c4d3fa5651",
+        "login": "c7190a8a0d3a2581",
+        "signup": "168e3d0d4297a446",
+        "confirmSignup": "c6bd39b7406039b4"
       }
     },
     "providers.redfin": {
@@ -209258,6 +210282,25 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.rottentomatoes": {
       "defs": {
+        "RtReviewOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "RtSearchArgs": {
           "k": "object",
           "props": [
@@ -209325,11 +210368,77 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getCriticReviews": [
+          {
+            "name": "path",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "RtReviewOptions"
+            },
+            "optional": true
+          }
+        ],
+        "getAudienceReviews": [
+          {
+            "name": "path",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "RtReviewOptions"
+            },
+            "optional": true
+          }
+        ],
+        "getWhereToWatch": [
+          {
+            "name": "path",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "search": "70c3171eee76912b",
-        "getTitle": "1a8d26b328415c1c"
+        "search": "82381469f39e2a4a",
+        "getTitle": "646dc6fe834cd304",
+        "getCriticReviews": "e6596ab028ca7362",
+        "getAudienceReviews": "4691284850b1f35b",
+        "getWhereToWatch": "1b42ded764537b5f",
+        "signup": "03860a453b67604d",
+        "confirmSignup": "410f8adee3612eac"
       }
     },
     "providers.rover": {
@@ -235450,6 +236559,443 @@ export const VALIDATORS: ValidatorTable = {
         "listJobs": "a445799587a55635"
       }
     },
+    "providers.techround_co_uk": {
+      "defs": {
+        "TechRoundArticleOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "tag",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "before",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TechRoundListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TechRoundOfficeOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "area",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "tag",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TechRoundTermKind": {
+          "k": "union",
+          "of": [
+            {
+              "k": "literal",
+              "v": "category"
+            },
+            {
+              "k": "literal",
+              "v": "tag"
+            },
+            {
+              "k": "literal",
+              "v": "office_area"
+            },
+            {
+              "k": "literal",
+              "v": "office_tag"
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchArticles": [
+          {
+            "name": "queryOrOpts",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "TechRoundArticleOptions"
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "ref",
+              "name": "TechRoundArticleOptions"
+            },
+            "optional": true
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "idOrSlugOrUrl",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchPages": [
+          {
+            "name": "queryOrOpts",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "TechRoundListOptions"
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "ref",
+              "name": "TechRoundListOptions"
+            },
+            "optional": true
+          }
+        ],
+        "getPage": [
+          {
+            "name": "idOrSlugOrUrl",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchOffices": [
+          {
+            "name": "queryOrOpts",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "TechRoundOfficeOptions"
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "ref",
+              "name": "TechRoundOfficeOptions"
+            },
+            "optional": true
+          }
+        ],
+        "getOffice": [
+          {
+            "name": "slugOrUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listTerms": [
+          {
+            "name": "kind",
+            "schema": {
+              "k": "ref",
+              "name": "TechRoundTermKind"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "ref",
+              "name": "TechRoundListOptions"
+            },
+            "optional": true
+          }
+        ],
+        "getTerm": [
+          {
+            "name": "kind",
+            "schema": {
+              "k": "ref",
+              "name": "TechRoundTermKind"
+            },
+            "optional": false
+          },
+          {
+            "name": "slugOrId",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listIncubators": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getIncubator": [
+          {
+            "name": "slugOrUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listAuthorArticles": [
+          {
+            "name": "authorSlugOrUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listStartupProfiles": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "searchSite": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "ref",
+              "name": "TechRoundListOptions"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "searchArticles": "3b033b26162ea969",
+        "getArticle": "5a5f64d81e79978f",
+        "searchPages": "7bbbc87bf74aa16a",
+        "getPage": "5a5f64d81e79978f",
+        "searchOffices": "46692efe810cf3c2",
+        "getOffice": "4610f6a1101d57a6",
+        "listTerms": "e1514c9845aa8860",
+        "getTerm": "096def4e6482f914",
+        "listIncubators": "88927ca68450f6b2",
+        "getIncubator": "46b38a5718bba533",
+        "listAuthorArticles": "8cc4b5b67869c6ee",
+        "listStartupProfiles": "01191e26aafaf994",
+        "searchSite": "89e9d9f3f4fa4612"
+      }
+    },
     "providers.teladoc": {
       "defs": {},
       "functions": {
@@ -241518,6 +243064,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetEventArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "event",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetVenueArgs": {
           "k": "object",
           "props": [
@@ -241535,6 +243093,32 @@ export const VALIDATORS: ValidatorTable = {
           "props": [
             {
               "name": "attraction",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListEventOffersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "event",
               "schema": {
                 "k": "string"
               },
@@ -241801,19 +243385,41 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
-        "listClassifications": []
+        "listClassifications": [],
+        "getEvent": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetEventArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listEventOffers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListEventOffersArgs"
+            },
+            "optional": false
+          }
+        ]
       },
       "digests": {
-        "getOrder": "0ee85cd8374e9b91",
-        "listOrders": "86c5963d5ca6683f",
-        "search": "0b2e42cfd189d84b",
-        "searchAttractions": "095ec828958e897b",
-        "searchVenues": "585db298caca129d",
-        "getAttraction": "b86acfba31ea3c7d",
-        "listAttractionReviews": "8137e06259afe6cd",
-        "listPopularEvents": "11c510db35ba3c51",
-        "getVenue": "3deaba8bce34fad9",
-        "listClassifications": "5925ca7397200167"
+        "getOrder": "d3f373d71e6809e4",
+        "listOrders": "b2466ed69b552083",
+        "search": "cd49190b8c26624f",
+        "searchAttractions": "5fb7fc43b8a1aec7",
+        "searchVenues": "92c2d954f94c6d5e",
+        "getAttraction": "ac41cca2449e66b0",
+        "listAttractionReviews": "3c13fccdc9678490",
+        "listPopularEvents": "03d3b4ece75810af",
+        "getVenue": "3a8cef17a42b5b70",
+        "listClassifications": "1ea7127fe4c7cb09",
+        "getEvent": "01849d8d7e58dcdb",
+        "listEventOffers": "1345ff583ac92c4d"
       }
     },
     "providers.ticketmaster_mx": {
@@ -253048,9 +254654,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listCities": "ad8cbd072831c7e5",
-        "searchListings": "b74fa325ef900f84",
-        "getListing": "9a9dbbe0a611c69a"
+        "listCities": "609c23ab70a45f46",
+        "searchListings": "bb76f56b1926383c",
+        "getListing": "7522da563d8b98f5"
       }
     },
     "providers.uline": {
@@ -275947,37 +277553,37 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "5d487812d3109609",
-        "getBusiness": "2157cd8e24a9e186",
-        "searchNearby": "021babc98145ecd7",
-        "suggest": "f6e6cff7253133b2",
-        "getReviews": "5c131a1bc089766a",
-        "getMenu": "f0db8f83eff0038e",
-        "getPhotos": "fad2d1082d5bb620",
-        "getQuestions": "ee38902b1f2bc177",
-        "getUser": "80e94f4391c5e22d",
-        "getCollection": "5a6ef6f47d7b46c6",
-        "getReservationAvailability": "4d9b7211012df14d",
-        "getWaitlist": "52067d7b84a1f4ad",
-        "searchEvents": "3972d044e7ce06d5",
-        "listCategories": "c58a1cec7a56914c",
-        "getOwnProfile": "2718618d66326619",
-        "getCollections": "ca669f6781c69450",
-        "getMessages": "5b0d458883c03fc1",
-        "updateProfile": "66877c9ce2ae2ce4",
-        "setProfilePhoto": "cdb58bcdec2d5fdc",
-        "uploadPhoto": "8a7fd6feb10be2ad",
-        "reactToReview": "b733d1b85eb44186",
-        "followUser": "ed64327236d7c9a2",
-        "messageBusiness": "0f7ec03a12a325dd",
-        "requestQuote": "abb31160df6865cd",
-        "makeReservation": "257b1907869c9b91",
-        "joinWaitlist": "2917a56a442371a7",
-        "askQuestion": "f2564f718539dc95",
-        "writeReview": "f12e78cc4246b839",
-        "saveBusiness": "227cfde1555f6ec5",
-        "addToCollection": "82b5b3f9ca34f65b",
-        "getBookmarks": "8477ed97a830bccc"
+        "search": "ea6b5ed3505849e6",
+        "getBusiness": "0c154a6bd00f367a",
+        "searchNearby": "9ac4603e9848da58",
+        "suggest": "2362bcd1a5246d9a",
+        "getReviews": "ab2e962dc8cc8d44",
+        "getMenu": "34f9e74842913db9",
+        "getPhotos": "66df101b95bde907",
+        "getQuestions": "2e1780f6604a5cd8",
+        "getUser": "50843d9618c90b35",
+        "getCollection": "ec714c142680c8e2",
+        "getReservationAvailability": "bc0f7c149cd06457",
+        "getWaitlist": "23dfed4ceb231bef",
+        "searchEvents": "3a775618a1230bac",
+        "listCategories": "bc1115f2b19d6617",
+        "getOwnProfile": "d78a4bb606d01073",
+        "getCollections": "a3921cfeae14414e",
+        "getMessages": "6c170ad36c17a88d",
+        "updateProfile": "5e2e44df2eb65a01",
+        "setProfilePhoto": "83a006891b9e402e",
+        "uploadPhoto": "ae3416fdbb8cc888",
+        "reactToReview": "dffaf58d9af711a7",
+        "followUser": "1cd3585316d49918",
+        "messageBusiness": "099145f0ef2080b1",
+        "requestQuote": "be97be9752871bf7",
+        "makeReservation": "bbc621f9e4d8deb8",
+        "joinWaitlist": "33f2a8640eb2270f",
+        "askQuestion": "d1c9a72fd33ea18c",
+        "writeReview": "1bcb0eb921e09adf",
+        "saveBusiness": "bb838eb3633e61d7",
+        "addToCollection": "721881ada319cfc4",
+        "getBookmarks": "fdfcf5b68a009ce7"
       }
     },
     "providers.yogatreecollective": {

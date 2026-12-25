@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7d9d4da7ca5ddc1a71e48542d5fd49b4133388de7c056b046293627bcc8ac6f7
-# 104 capabilities, 1284 providers, 8021 typed functions, 20 refused.
+# Manifest version: 9b6b5bd6b8213764933348c065202e40330a44474d67f95e83bc3b3455a1fa0f
+# 104 capabilities, 1289 providers, 8085 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -7635,6 +7635,21 @@ class Prv_alibaba_searchProducts_args_In(TypedDict):
     priceMin: NotRequired[float]
     priceMax: NotRequired[float]
     page: NotRequired[float]
+    filters: NotRequired[Prv_alibaba_alibabaSearchFilters_In]
+
+class Prv_alibaba_alibabaSearchFilters_In(TypedDict):
+    assessmentCompany: NotRequired[Literal["true"]]
+    verifiedPro: NotRequired[Literal["1"]]
+    ta: NotRequired[Literal["y"]]
+    halfTrust: NotRequired[Literal["true"]]
+    moqt: NotRequired[str]
+    categoryId: NotRequired[str]
+    reviewScore: NotRequired[Literal["4"] | Literal["5"] | Literal["4.5"]]
+    freeSample: NotRequired[Literal["1"]]
+    productAuthTag: NotRequired[str]
+    companyAuthTag: NotRequired[str]
+    knowledgeGraphId: NotRequired[str]
+    sortType: NotRequired[Literal["prodSold180"]]
 
 class Prv_alibaba_alibabaSearchRow_Out(TypedDict):
     id: float
@@ -7648,11 +7663,49 @@ class Prv_alibaba_alibabaProductRow_Out(TypedDict):
     id: float
     title: str
     price: str
+    priceBeforeDiscount: str | None
+    priceTiers: list[Prv_alibaba_alibabaProductRow_Out_priceTiers_item_Out]
+    variantPrices: list[Prv_alibaba_alibabaProductRow_Out_variantPrices_item_Out]
+    unit: str | None
     moq: float
+    sample: Prv_alibaba_alibabaProductRow_Out_sample_u0_Out | None
+    leadTimes: list[Prv_alibaba_alibabaProductRow_Out_leadTimes_item_Out]
     images: list[str]
     supplierName: str
     supplierId: float
     supplierProfileUrl: str | None
+    specs: list[Prv_alibaba_alibabaProductRow_Out_specs_item_Out]
+    variants: list[Prv_alibaba_alibabaProductRow_Out_variants_item_Out]
+
+class Prv_alibaba_alibabaProductRow_Out_priceTiers_item_Out(TypedDict):
+    minQuantity: float
+    maxQuantity: float | None
+    price: str
+
+class Prv_alibaba_alibabaProductRow_Out_variantPrices_item_Out(TypedDict):
+    variant: str
+    price: str
+
+class Prv_alibaba_alibabaProductRow_Out_sample_u0_Out(TypedDict):
+    price: str
+    maxQuantity: float | None
+
+class Prv_alibaba_alibabaProductRow_Out_leadTimes_item_Out(TypedDict):
+    minQuantity: float
+    maxQuantity: float | None
+    days: float
+
+class Prv_alibaba_alibabaProductRow_Out_specs_item_Out(TypedDict):
+    name: str
+    value: str
+
+class Prv_alibaba_alibabaProductRow_Out_variants_item_Out(TypedDict):
+    name: str
+    options: list[Prv_alibaba_alibabaProductRow_Out_variants_item_Out_options_item_Out]
+
+class Prv_alibaba_alibabaProductRow_Out_variants_item_Out_options_item_Out(TypedDict):
+    name: str
+    image: str | None
 
 class Prv_alibaba_alibabaCategoryRow_Out(TypedDict):
     id: str
@@ -8166,6 +8219,7 @@ class Prv_aliexpress_aliexpressProductDetail_Out(TypedDict):
     id: str
     title: str
     price: NotRequired[float]
+    price_sku_id: NotRequired[str | None]
     original_price: NotRequired[float]
     currency: NotRequired[str]
     images: list[str]
@@ -8803,10 +8857,13 @@ class Prv_americanvisionwindows_AmericanVisionWindowsSlotDay_Out(TypedDict):
     windows: list[str]
 
 class Prv_americashealthrankings_AmericasHealthRankingsReport_Out(TypedDict):
-    editionId: float
+    id: float
     name: str
     year: float
     reportType: Literal["annual"] | Literal["senior"] | Literal["womenAndChildren"] | Literal["other"]
+    publishedAt: str
+    url: str
+    summary: str | None
 
 class Prv_americashealthrankings_AmericasHealthRankingsMeasure_Out(TypedDict):
     id: float
@@ -8830,171 +8887,6 @@ class Prv_americashealthrankings_AmericasHealthRankingsDataPoint_Out(TypedDict):
     value: float | None
     displayValue: str | None
     rank: float | None
-
-class Prv_americashealthrankings_AmericasHealthRankingsReadInput_u0_In(TypedDict):
-    thing: Literal["core_measures"]
-    where: NotRequired[Prv_americashealthrankings_AmericasHealthRankingsCoreMeasuresWhere_In]
-    fields: NotRequired[Sequence[str]]
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreMeasuresWhere_In(TypedDict):
-    where: NotRequired[Prv_americashealthrankings_AmericasHealthRankingsCoreMetricFilterInput_In]
-    order: NotRequired[Sequence[Prv_americashealthrankings_AmericasHealthRankingsCoreMetricSortInput_In]]
-
-Prv_americashealthrankings_AmericasHealthRankingsCoreMetricFilterInput_In = TypedDict(
-    "Prv_americashealthrankings_AmericasHealthRankingsCoreMetricFilterInput_In",
-    {
-    "and": NotRequired[Sequence[Mapping[str, Any]]],
-    "or": NotRequired[Sequence[Mapping[str, Any]]],
-    "metricId": NotRequired[Mapping[str, Any]],
-    "description": NotRequired[Mapping[str, Any]],
-    },
-)
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreMetricSortInput_In(TypedDict):
-    metricId: NotRequired[Literal["ASC"] | Literal["DESC"]]
-    metricCategoryId: NotRequired[Literal["ASC"] | Literal["DESC"]]
-    displayName: NotRequired[Literal["ASC"] | Literal["DESC"]]
-    description: NotRequired[Literal["ASC"] | Literal["DESC"]]
-
-class Prv_americashealthrankings_AmericasHealthRankingsReadInput_u1_In(TypedDict):
-    thing: Literal["core_measure"]
-    where: Prv_americashealthrankings_AmericasHealthRankingsCoreMeasureWhere_In
-    fields: NotRequired[Sequence[str]]
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreMeasureWhere_In(TypedDict):
-    metricId: float
-
-class Prv_americashealthrankings_AmericasHealthRankingsReadInput_u2_In(TypedDict):
-    thing: Literal["core_measureCategories"]
-    where: NotRequired[Prv_americashealthrankings_AmericasHealthRankingsCoreMeasureCategoriesWhere_In]
-    fields: NotRequired[Sequence[str]]
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreMeasureCategoriesWhere_In(TypedDict):
-    where: NotRequired[Prv_americashealthrankings_AmericasHealthRankingsCoreMetricCategoryFilterInput_In]
-    order: NotRequired[Sequence[Prv_americashealthrankings_AmericasHealthRankingsCoreMetricCategorySortInput_In]]
-
-Prv_americashealthrankings_AmericasHealthRankingsCoreMetricCategoryFilterInput_In = TypedDict(
-    "Prv_americashealthrankings_AmericasHealthRankingsCoreMetricCategoryFilterInput_In",
-    {
-    "and": NotRequired[Sequence[Mapping[str, Any]]],
-    "or": NotRequired[Sequence[Mapping[str, Any]]],
-    "metricCategoryId": NotRequired[Mapping[str, Any]],
-    "displayName": NotRequired[Mapping[str, Any]],
-    },
-)
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreMetricCategorySortInput_In(TypedDict):
-    metricCategoryId: NotRequired[Literal["ASC"] | Literal["DESC"]]
-    displayName: NotRequired[Literal["ASC"] | Literal["DESC"]]
-    catDesc: NotRequired[Literal["ASC"] | Literal["DESC"]]
-    displayOrder: NotRequired[Literal["ASC"] | Literal["DESC"]]
-
-class Prv_americashealthrankings_AmericasHealthRankingsReadInput_u3_In(TypedDict):
-    thing: Literal["core_measureMetricData"]
-    where: Prv_americashealthrankings_AmericasHealthRankingsCoreMeasureMetricDataWhere_In
-    fields: NotRequired[Sequence[str]]
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreMeasureMetricDataWhere_In(TypedDict):
-    metricId: float
-    where: NotRequired[Prv_americashealthrankings_AmericasHealthRankingsCoreMetricDatumFilterInput_In]
-    order: NotRequired[Sequence[Prv_americashealthrankings_AmericasHealthRankingsCoreMetricDatumSortInput_In]]
-
-Prv_americashealthrankings_AmericasHealthRankingsCoreMetricDatumFilterInput_In = TypedDict(
-    "Prv_americashealthrankings_AmericasHealthRankingsCoreMetricDatumFilterInput_In",
-    {
-    "and": NotRequired[Sequence[Mapping[str, Any]]],
-    "or": NotRequired[Sequence[Mapping[str, Any]]],
-    "metricDataId": NotRequired[Mapping[str, Any]],
-    "metricId": NotRequired[Mapping[str, Any]],
-    },
-)
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreMetricDatumSortInput_In(TypedDict):
-    metricDataId: NotRequired[Literal["ASC"] | Literal["DESC"]]
-    metricId: NotRequired[Literal["ASC"] | Literal["DESC"]]
-    stateCode: NotRequired[Literal["ASC"] | Literal["DESC"]]
-    rank: NotRequired[Literal["ASC"] | Literal["DESC"]]
-
-class Prv_americashealthrankings_AmericasHealthRankingsReadInput_u4_In(TypedDict):
-    thing: Literal["core_tags"]
-    where: NotRequired[Prv_americashealthrankings_AmericasHealthRankingsCoreTagsWhere_In]
-    fields: NotRequired[Sequence[str]]
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreTagsWhere_In(TypedDict):
-    where: NotRequired[Prv_americashealthrankings_AmericasHealthRankingsCoreTagFilterInput_In]
-    order: NotRequired[Sequence[Prv_americashealthrankings_AmericasHealthRankingsCoreTagSortInput_In]]
-
-Prv_americashealthrankings_AmericasHealthRankingsCoreTagFilterInput_In = TypedDict(
-    "Prv_americashealthrankings_AmericasHealthRankingsCoreTagFilterInput_In",
-    {
-    "and": NotRequired[Sequence[Mapping[str, Any]]],
-    "or": NotRequired[Sequence[Mapping[str, Any]]],
-    "tagID": NotRequired[Mapping[str, Any]],
-    "description": NotRequired[Mapping[str, Any]],
-    },
-)
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreTagSortInput_In(TypedDict):
-    tagID: NotRequired[Literal["ASC"] | Literal["DESC"]]
-    tagTypeID: NotRequired[Literal["ASC"] | Literal["DESC"]]
-    parentTagID: NotRequired[Literal["ASC"] | Literal["DESC"]]
-    description: NotRequired[Literal["ASC"] | Literal["DESC"]]
-
-class Prv_americashealthrankings_AmericasHealthRankingsReadInput_u5_In(TypedDict):
-    thing: Literal["core_tag"]
-    where: Prv_americashealthrankings_AmericasHealthRankingsCoreTagWhere_In
-    fields: NotRequired[Sequence[str]]
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreTagWhere_In(TypedDict):
-    tagID: float
-
-class Prv_americashealthrankings_AmericasHealthRankingsReadInput_u6_In(TypedDict):
-    thing: Literal["core_measuresByTagID"]
-    where: Prv_americashealthrankings_AmericasHealthRankingsCoreMeasuresByTagIDWhere_In
-    fields: NotRequired[Sequence[str]]
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreMeasuresByTagIDWhere_In(TypedDict):
-    tagID: float
-    where: NotRequired[Prv_americashealthrankings_AmericasHealthRankingsCoreMetricFilterInput_In]
-    order: NotRequired[Sequence[Prv_americashealthrankings_AmericasHealthRankingsCoreMetricSortInput_In]]
-
-class Prv_americashealthrankings_AmericasHealthRankingsReadInput_u7_In(TypedDict):
-    thing: Literal["core_geo"]
-    where: Prv_americashealthrankings_AmericasHealthRankingsCoreGeoWhere_In
-    fields: NotRequired[Sequence[str]]
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreGeoWhere_In(TypedDict):
-    geoId: float
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreMetric_Out(TypedDict):
-    metricId: NotRequired[str | None]
-    metricCategoryId: NotRequired[float | None]
-    displayName: NotRequired[str | None]
-    description: NotRequired[str | None]
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreMetricCategory_Out(TypedDict):
-    description: NotRequired[str | None]
-    metricCategoryId: NotRequired[float | None]
-    displayName: NotRequired[str | None]
-    displayOrder: NotRequired[float | None]
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreMetricDatum_Out(TypedDict):
-    metricDataId: NotRequired[str | None]
-    valueDisplay: NotRequired[str | None]
-    metricId: NotRequired[float | None]
-    stateCode: NotRequired[str | None]
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreTag_Out(TypedDict):
-    tagID: NotRequired[float | None]
-    tagTypeID: NotRequired[float | None]
-    parentTagID: NotRequired[float | None]
-    description: NotRequired[str | None]
-
-class Prv_americashealthrankings_AmericasHealthRankingsCoreGeo_Out(TypedDict):
-    geoId: NotRequired[str | None]
-    geoTypeId: NotRequired[float | None]
-    geoName: NotRequired[str | None]
-    description: NotRequired[str | None]
 
 class Prv_amex_ListCreditCardsArgs_In(TypedDict):
     segment: NotRequired[Literal["personal"] | Literal["business"] | Literal["all"]]
@@ -29032,6 +28924,469 @@ class Prv_comeet_ComeetJob_Out(TypedDict):
     url: str
     companyPageUrl: str | None
 
+class Prv_companies_house_companies_houseSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_companies_house_companies_houseRegisterPage_Out(TypedDict):
+    results: list[Prv_companies_house_companies_houseRegisterHit_u0_Out | Prv_companies_house_companies_houseRegisterHit_u1_Out | Prv_companies_house_companies_houseDisqualifiedHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    hasMore: bool
+    nextPage: float | None
+
+class Prv_companies_house_companies_houseRegisterHit_u0_Out(TypedDict):
+    name: str
+    companyNumber: str | None
+    summary: str | None
+    incorporatedOn: str | None
+    dissolvedOn: str | None
+    matchingPreviousName: str | None
+    address: str | None
+    url: str
+    kind: Literal["company"]
+
+class Prv_companies_house_companies_houseRegisterHit_u1_Out(TypedDict):
+    name: str
+    officerId: str | None
+    appointmentCount: float | None
+    dateOfBirth: str | None
+    matchingName: str | None
+    address: str | None
+    url: str
+    kind: Literal["officer"]
+
+class Prv_companies_house_companies_houseDisqualifiedHit_Out(TypedDict):
+    name: str
+    disqualifiedOfficerId: str | None
+    kind: str
+    dateOfBirth: str | None
+    address: str | None
+    url: str
+
+class Prv_companies_house_companies_houseCompanyPage_Out(TypedDict):
+    results: list[Prv_companies_house_companies_houseCompanyHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    hasMore: bool
+    nextPage: float | None
+
+class Prv_companies_house_companies_houseCompanyHit_Out(TypedDict):
+    name: str
+    companyNumber: str | None
+    summary: str | None
+    incorporatedOn: str | None
+    dissolvedOn: str | None
+    matchingPreviousName: str | None
+    address: str | None
+    url: str
+
+class Prv_companies_house_companies_houseOfficerSearchArgs_In(TypedDict):
+    query: str
+    location: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_companies_house_companies_houseOfficerPage_Out(TypedDict):
+    results: list[Prv_companies_house_companies_houseOfficerHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    hasMore: bool
+    nextPage: float | None
+
+class Prv_companies_house_companies_houseOfficerHit_Out(TypedDict):
+    name: str
+    officerId: str | None
+    appointmentCount: float | None
+    dateOfBirth: str | None
+    matchingName: str | None
+    address: str | None
+    url: str
+
+class Prv_companies_house_companies_houseDisqualifiedPage_Out(TypedDict):
+    results: list[Prv_companies_house_companies_houseDisqualifiedHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    hasMore: bool
+    nextPage: float | None
+
+class Prv_companies_house_companies_houseAdvancedArgs_In(TypedDict):
+    nameIncludes: NotRequired[str]
+    nameExcludes: NotRequired[str]
+    address: NotRequired[str]
+    status: NotRequired[str | Sequence[str]]
+    companyType: NotRequired[str | Sequence[str]]
+    companySubtype: NotRequired[str | Sequence[str]]
+    sicCode: NotRequired[str]
+    incorporatedFrom: NotRequired[str]
+    incorporatedTo: NotRequired[str]
+    dissolvedFrom: NotRequired[str]
+    dissolvedTo: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_companies_house_companies_houseAdvancedPage_Out(TypedDict):
+    results: list[Prv_companies_house_companies_houseAdvancedRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    hasMore: bool
+    nextPage: float | None
+
+class Prv_companies_house_companies_houseAdvancedRow_Out(TypedDict):
+    name: str
+    companyNumber: str
+    companyStatus: str | None
+    companyType: str | None
+    incorporatedOn: str | None
+    dissolvedOn: str | None
+    address: str | None
+    sicCodes: list[str]
+    url: str
+
+class Prv_companies_house_companies_houseAlphabeticalArgs_In(TypedDict):
+    name: str
+    cursor: NotRequired[str]
+
+class Prv_companies_house_companies_houseIndexPage_Out(TypedDict):
+    results: list[Prv_companies_house_companies_houseIndexRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    coverage: Prv_companies_house_companies_houseIndexPage_Out_coverage_Out
+
+class Prv_companies_house_companies_houseIndexRow_Out(TypedDict):
+    name: str
+    companyNumber: str
+    companyStatus: str | None
+    url: str
+
+class Prv_companies_house_companies_houseIndexPage_Out_coverage_Out(TypedDict):
+    nextCursor: str | None
+    previousCursor: str | None
+
+class Prv_companies_house_companies_houseDissolvedArgs_In(TypedDict):
+    query: str
+    searchIn: NotRequired[Literal["name_at_dissolution"] | Literal["previous_names"]]
+    sort: NotRequired[Literal["best_match"] | Literal["alphabetical"]]
+    page: NotRequired[float]
+    cursor: NotRequired[str]
+
+class Prv_companies_house_companies_houseDissolvedPage_Out(TypedDict):
+    results: list[Prv_companies_house_companies_houseDissolvedRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    hasMore: NotRequired[bool]
+    nextPage: NotRequired[float | None]
+    coverage: NotRequired[Prv_companies_house_companies_houseDissolvedPage_Out_coverage_Out]
+
+class Prv_companies_house_companies_houseDissolvedRow_Out(TypedDict):
+    name: str
+    previousName: str | None
+    companyNumber: str
+    incorporatedOn: str | None
+    dissolvedOn: str | None
+    address: str | None
+
+class Prv_companies_house_companies_houseDissolvedPage_Out_coverage_Out(TypedDict):
+    nextCursor: str | None
+    previousCursor: str | None
+
+class Prv_companies_house_companies_houseCompanyArgs_In(TypedDict):
+    company: str
+
+class Prv_companies_house_companies_houseCompany_Out(TypedDict):
+    status: str
+    companyNumber: str
+    companyName: NotRequired[str]
+    companyStatus: NotRequired[str | None]
+    companyType: NotRequired[str | None]
+    companySubtype: NotRequired[str | None]
+    notices: NotRequired[list[str]]
+    address: NotRequired[str | None]
+    addressType: NotRequired[str | None]
+    start: NotRequired[Prv_companies_house_companies_houseCompany_Out_start_Out]
+    end: NotRequired[Prv_companies_house_companies_houseCompany_Out_end_Out]
+    accounts: NotRequired[str | None]
+    confirmationStatement: NotRequired[str | None]
+    sicCodes: NotRequired[list[str]]
+    previousNames: NotRequired[list[Prv_companies_house_companies_houseCompany_Out_previousNames_item_Out]]
+    url: NotRequired[str]
+
+class Prv_companies_house_companies_houseCompany_Out_start_Out(TypedDict):
+    label: str | None
+    date: str | None
+
+class Prv_companies_house_companies_houseCompany_Out_end_Out(TypedDict):
+    label: str | None
+    date: str | None
+
+class Prv_companies_house_companies_houseCompany_Out_previousNames_item_Out(TypedDict):
+    name: str
+    period: str
+
+class Prv_companies_house_companies_houseTabArgs_In(TypedDict):
+    company: str
+    page: NotRequired[float]
+
+class Prv_companies_house_companies_houseFilingPage_Out(TypedDict):
+    results: list[Prv_companies_house_companies_houseFiling_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    hasMore: bool
+    nextPage: float | None
+    status: str
+    companyName: str | None
+    companyNumber: str
+
+class Prv_companies_house_companies_houseFiling_Out(TypedDict):
+    date: str
+    type: str | None
+    description: str
+    documentUrl: str | None
+    pages: float | None
+
+class Prv_companies_house_companies_houseOfficersArgs_In(TypedDict):
+    company: str
+    currentOnly: NotRequired[bool]
+    page: NotRequired[float]
+
+class Prv_companies_house_companies_houseOfficersPage_Out(TypedDict):
+    results: list[Prv_companies_house_companies_houseOfficer_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    hasMore: bool
+    nextPage: float | None
+    status: str
+    companyName: str | None
+    companyNumber: str
+    officerCount: float | None
+    resignedCount: float | None
+
+class Prv_companies_house_companies_houseOfficer_Out(TypedDict):
+    name: str
+    officerId: str | None
+    role: str | None
+    officerStatus: str | None
+    appointedOn: str | None
+    resignedOn: str | None
+    dateOfBirth: str | None
+    nationality: str | None
+    countryOfResidence: str | None
+    occupation: str | None
+    address: str | None
+
+class Prv_companies_house_companies_housePersonsPage_Out(TypedDict):
+    results: list[Prv_companies_house_companies_housePerson_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    hasMore: bool
+    nextPage: float | None
+    status: str
+    companyName: str | None
+    companyNumber: str
+    listName: str
+    activeCount: float | None
+    activeStatementCount: float | None
+
+class Prv_companies_house_companies_housePerson_Out(TypedDict):
+    name: str | None
+    statement: str | None
+    pscStatus: str | None
+    notifiedOn: str | None
+    ceasedOn: str | None
+    dateOfBirth: str | None
+    nationality: str | None
+    countryOfResidence: str | None
+    naturesOfControl: list[str]
+    address: str | None
+    legalForm: str | None
+    governingLaw: str | None
+    placeRegistered: str | None
+    registrationNumber: str | None
+
+class Prv_companies_house_companies_houseChargesArgs_In(TypedDict):
+    company: str
+    outstandingOnly: NotRequired[bool]
+    page: NotRequired[float]
+
+class Prv_companies_house_companies_houseChargesPage_Out(TypedDict):
+    results: list[Prv_companies_house_companies_houseChargeRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    hasMore: bool
+    nextPage: float | None
+    status: str
+    companyName: str | None
+    companyNumber: str
+    chargeCount: float | None
+    outstandingCount: float | None
+    satisfiedCount: float | None
+    partSatisfiedCount: float | None
+
+class Prv_companies_house_companies_houseChargeRow_Out(TypedDict):
+    title: str
+    chargeId: str | None
+    chargeStatus: str | None
+    createdOn: str | None
+    deliveredOn: str | None
+    personsEntitled: list[str]
+    description: str | None
+    url: str | None
+
+class Prv_companies_house_companies_houseChargeArgs_In(TypedDict):
+    company: str
+    chargeId: str
+
+class Prv_companies_house_companies_houseCharge_Out(TypedDict):
+    status: str
+    companyNumber: str
+    chargeId: str
+    title: NotRequired[str]
+    chargeStatus: NotRequired[str | None]
+    createdOn: NotRequired[str | None]
+    deliveredOn: NotRequired[str | None]
+    satisfiedOn: NotRequired[str | None]
+    assetsCeasedReleased: NotRequired[str | None]
+    personsEntitled: NotRequired[list[str]]
+    particulars: NotRequired[list[Prv_companies_house_companies_houseCharge_Out_particulars_item_Out]]
+    transactions: NotRequired[list[str]]
+    url: NotRequired[str]
+
+class Prv_companies_house_companies_houseCharge_Out_particulars_item_Out(TypedDict):
+    heading: str
+    text: str
+
+class Prv_companies_house_companies_houseInsolvency_Out(TypedDict):
+    status: str
+    companyName: str | None
+    companyNumber: str
+    caseCount: float
+    cases: list[Prv_companies_house_companies_houseInsolvency_Out_cases_item_Out]
+
+class Prv_companies_house_companies_houseInsolvency_Out_cases_item_Out(TypedDict):
+    caseNumber: float | None
+    type: str
+    dates: list[Prv_companies_house_companies_houseInsolvency_Out_cases_item_Out_dates_item_Out]
+    practitioners: list[Prv_companies_house_companies_houseInsolvency_Out_cases_item_Out_practitioners_item_Out]
+
+class Prv_companies_house_companies_houseInsolvency_Out_cases_item_Out_dates_item_Out(TypedDict):
+    event: str
+    date: str
+
+class Prv_companies_house_companies_houseInsolvency_Out_cases_item_Out_practitioners_item_Out(TypedDict):
+    role: str
+    name: str | None
+    address: str | None
+    appointedOn: str | None
+
+class Prv_companies_house_companies_houseEstablishmentsPage_Out(TypedDict):
+    results: list[Prv_companies_house_companies_houseEstablishment_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    hasMore: bool
+    nextPage: float | None
+    status: str
+    companyName: str | None
+    companyNumber: str
+    establishmentCount: float | None
+    openCount: float | None
+    closedCount: float | None
+
+class Prv_companies_house_companies_houseEstablishment_Out(TypedDict):
+    name: str
+    companyNumber: str
+    town: str | None
+    establishmentStatus: str | None
+    url: str
+
+class Prv_companies_house_companies_houseAppointmentsArgs_In(TypedDict):
+    officerId: str
+    page: NotRequired[float]
+
+class Prv_companies_house_companies_houseAppointmentsPage_Out(TypedDict):
+    results: list[Prv_companies_house_companies_houseAppointment_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    hasMore: bool
+    nextPage: float | None
+    status: str
+    officerId: str
+    name: str | None
+    dateOfBirth: str | None
+
+class Prv_companies_house_companies_houseAppointment_Out(TypedDict):
+    companyName: str
+    companyNumber: str | None
+    companyStatus: str | None
+    role: str | None
+    appointmentStatus: str | None
+    appointedOn: str | None
+    resignedOn: str | None
+    nationality: str | None
+    countryOfResidence: str | None
+    occupation: str | None
+    address: str | None
+
+class Prv_companies_house_companies_houseDisqualifiedArgs_In(TypedDict):
+    disqualifiedOfficerId: str
+
+class Prv_companies_house_companies_houseDisqualification_Out(TypedDict):
+    status: str
+    disqualifiedOfficerId: str
+    kind: NotRequired[str]
+    name: NotRequired[str]
+    dateOfBirth: NotRequired[str | None]
+    nationality: NotRequired[str | None]
+    disqualifications: NotRequired[list[Prv_companies_house_companies_houseDisqualification_Out_disqualifications_item_Out]]
+    url: NotRequired[str]
+
+class Prv_companies_house_companies_houseDisqualification_Out_disqualifications_item_Out(TypedDict):
+    type: str
+    orderedOn: str | None
+    startDate: str | None
+    endDate: str | None
+    reason: str | None
+    companies: list[str]
+    caseReference: str | None
+    court: str | None
+    address: str | None
+
 class Prv_compass_living_CommunityWithForms_Out(TypedDict):
     name: str
     url: str
@@ -31882,6 +32237,97 @@ class Prv_dansons_dansonsRegisterableProduct_Out(TypedDict):
     sku: str
     price: float
     imageUrl: str | None
+
+class Prv_daraz_getProduct_args_In(TypedDict):
+    url: str
+    timeoutMs: NotRequired[float]
+
+class Prv_daraz_DarazProduct_Out(TypedDict):
+    id: str
+    sku_id: str
+    url: str
+    title: str
+    price: float | None
+    price_text: str | None
+    voucher_price: float | None
+    list_price: float | None
+    in_stock: bool | None
+    country: str
+    currency: str
+    brand: str | None
+    category: list[str]
+    rating: float | None
+    review_count: float | None
+    seller: Prv_daraz_DarazProduct_Out_seller_Out
+    variants: list[Prv_daraz_DarazVariant_Out]
+    delivery: list[Prv_daraz_DarazDelivery_Out]
+    deliver_to: str | None
+    attributes: Mapping[str, str]
+    highlights: str | None
+    description: str | None
+    images: list[str]
+    warnings: list[str]
+
+class Prv_daraz_DarazProduct_Out_seller_Out(TypedDict):
+    id: str | None
+    name: str | None
+    url: str | None
+    positive_rating: str | None
+
+class Prv_daraz_DarazVariant_Out(TypedDict):
+    sku_id: str
+    options: Mapping[str, str]
+    price: float | None
+    price_text: str | None
+    voucher_price: float | None
+    list_price: float | None
+    in_stock: bool | None
+    image: str | None
+    url: str
+
+class Prv_daraz_DarazDelivery_Out(TypedDict):
+    title: str
+    fee: float | None
+    fee_text: str | None
+    estimate: str | None
+
+class Prv_daraz_listShopProducts_args_In(TypedDict):
+    url: str
+    timeoutMs: NotRequired[float]
+
+class Prv_daraz_DarazShopPage_Out(TypedDict):
+    country: str
+    shop: Prv_daraz_DarazShopPage_Out_shop_Out
+    results: list[Prv_daraz_DarazShopRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_daraz_DarazShopPage_Out_shop_Out(TypedDict):
+    id: str
+    name: str | None
+    url: str
+
+class Prv_daraz_DarazShopRow_Out(TypedDict):
+    id: str
+    sku_id: str | None
+    title: str
+    url: str
+    price: float
+    price_text: str
+    list_price: float | None
+    currency: str
+    rating: float | None
+    review_count: float | None
+    sold: str | None
+    seller: str | None
+    brand: str | None
+    location: str | None
+    in_stock: bool | None
+    image: str | None
+    ad: bool
 
 class Prv_dat_DatEquipmentArgs_In(TypedDict):
     equipment: NotRequired[Literal["van"] | Literal["reefer"] | Literal["flatbed"]]
@@ -38000,6 +38446,9 @@ class Prv_ebay_ebayWatchlistItem_Out_price_u0_Out(TypedDict):
 class Prv_ebay_getMyListings_args_In(TypedDict):
     limit: NotRequired[float]
 
+class Prv_ebay_addToCart_args_u1_In(TypedDict):
+    itemId: str
+
 class Prv_ebay_ebayCart_Out(TypedDict):
     items: list[Prv_ebay_ebayCartItem_Out]
     subtotal: Prv_ebay_ebayCart_Out_subtotal_u0_Out | None
@@ -38053,6 +38502,19 @@ class Prv_ebay_ebayCheckoutItem_Out(TypedDict):
     lineTotal: str | None
     url: NotRequired[str]
     id: NotRequired[str]
+
+class Prv_ebay_removeFromCart_args_u1_In(TypedDict):
+    itemId: str
+
+class Prv_ebay_addToWatchlist_args_u1_In(TypedDict):
+    itemId: str
+
+class Prv_ebay_ebayWatchResult_Out(TypedDict):
+    itemId: str
+    watching: bool
+
+class Prv_ebay_removeFromWatchlist_args_u1_In(TypedDict):
+    itemId: str
 
 class Prv_ebay_ebayAccount_Out(TypedDict):
     email: str
@@ -42794,6 +43256,134 @@ class Prv_fandom_UndoRevisionArgs_In(TypedDict):
     revid: float | str
     undoafter: NotRequired[float | str]
     summary: NotRequired[str]
+
+class Prv_fantasypros_com_FantasyProsPlayerPage_Out(TypedDict):
+    results: list[Prv_fantasypros_com_FantasyProsPlayerRef_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_fantasypros_com_FantasyProsPlayerRef_Out(TypedDict):
+    name: str
+    player: str
+    sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"]
+    team: str | None
+    position: str | None
+    rank: float | None
+    url: str
+
+class Prv_fantasypros_com_FantasyProsPlayer_Out(TypedDict):
+    name: str
+    player: str
+    sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"]
+    url: str
+    position: str | None
+    team: str | None
+    bio: list[str]
+    news: list[Prv_fantasypros_com_FantasyProsPlayer_Out_news_item_Out]
+    tables: list[Prv_fantasypros_com_FantasyProsTable_Out]
+
+class Prv_fantasypros_com_FantasyProsPlayer_Out_news_item_Out(TypedDict):
+    title: str
+    url: str
+    text: str
+
+class Prv_fantasypros_com_FantasyProsTable_Out(TypedDict):
+    title: str | None
+    columns: list[str]
+    rows: list[Mapping[str, str]]
+
+class Prv_fantasypros_com_FantasyProsPlayerTables_Out(TypedDict):
+    name: str
+    player: str
+    sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"]
+    url: str
+    tables: list[Prv_fantasypros_com_FantasyProsTable_Out]
+
+class Prv_fantasypros_com_FantasyProsTeamPage_Out(TypedDict):
+    results: list[Prv_fantasypros_com_FantasyProsTeamRef_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_fantasypros_com_FantasyProsTeamRef_Out(TypedDict):
+    name: str
+    team: str
+    sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"]
+    url: str
+
+class Prv_fantasypros_com_FantasyProsTeam_Out(TypedDict):
+    name: str
+    team: str
+    sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"]
+    division: str | None
+    url: str
+    roster: list[Prv_fantasypros_com_FantasyProsTeam_Out_roster_item_Out]
+    stats: list[Prv_fantasypros_com_FantasyProsTable_Out]
+
+class Prv_fantasypros_com_FantasyProsTeam_Out_roster_item_Out(TypedDict):
+    name: str
+    player: str
+    group: str
+    details: Mapping[str, str]
+
+class Prv_fantasypros_com_FantasyProsSchedule_Out(TypedDict):
+    name: str
+    team: str
+    sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"]
+    url: str
+    games: list[Prv_fantasypros_com_FantasyProsSchedule_Out_games_item_Out]
+
+class Prv_fantasypros_com_FantasyProsSchedule_Out_games_item_Out(TypedDict):
+    date: str
+    opponent: str
+    week: str | None
+    score: str | None
+
+class Prv_fantasypros_com_FantasyProsRankings_Out(TypedDict):
+    results: list[Prv_fantasypros_com_FantasyProsRankings_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    season: str
+    rankingType: str
+    updated: str | None
+
+class Prv_fantasypros_com_FantasyProsRankings_Out_results_item_Out(TypedDict):
+    rank: float | None
+    name: str
+    player: str | None
+    team: str | None
+    position: str | None
+    positionRank: str | None
+    best: float | None
+    worst: float | None
+    average: float | None
+    byeWeek: float | None
+    url: str | None
+
+class Prv_fantasypros_com_FantasyProsNewsPage_Out(TypedDict):
+    results: list[Prv_fantasypros_com_FantasyProsNewsPage_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_fantasypros_com_FantasyProsNewsPage_Out_results_item_Out(TypedDict):
+    title: str
+    url: str | None
+    player: str | None
+    date: str | None
+    text: str
+    fantasyImpact: str | None
+    category: str | None
 
 class Prv_fareharbor_FareharborSearchItemsArgs_In(TypedDict):
     operator: str
@@ -67237,13 +67827,12 @@ class Prv_lazada_LazadaDelivery_Out(TypedDict):
     fee_text: str | None
     estimate: str | None
 
-class Prv_lazada_search_args_In(TypedDict):
-    query: str
-    country: Literal["SG"] | Literal["MY"] | Literal["PH"] | Literal["TH"] | Literal["ID"] | Literal["VN"]
+class Prv_lazada_listCategory_args_In(TypedDict):
+    url: str
     page: NotRequired[float]
     timeoutMs: NotRequired[float]
 
-class Prv_lazada_LazadaSearchPage_Out(TypedDict):
+class Prv_lazada_LazadaCategoryPage_Out(TypedDict):
     country: str
     results: list[Prv_lazada_LazadaSearchRow_Out]
     total: float | None
@@ -67251,6 +67840,7 @@ class Prv_lazada_LazadaSearchPage_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
+    category: list[str]
 
 class Prv_lazada_LazadaSearchRow_Out(TypedDict):
     id: str
@@ -67270,6 +67860,21 @@ class Prv_lazada_LazadaSearchRow_Out(TypedDict):
     in_stock: bool | None
     image: str | None
     ad: bool
+
+class Prv_lazada_search_args_In(TypedDict):
+    query: str
+    country: Literal["SG"] | Literal["MY"] | Literal["PH"] | Literal["TH"] | Literal["ID"] | Literal["VN"]
+    page: NotRequired[float]
+    timeoutMs: NotRequired[float]
+
+class Prv_lazada_LazadaSearchPage_Out(TypedDict):
+    country: str
+    results: list[Prv_lazada_LazadaSearchRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
 
 class Prv_lcsc_LcscSearchArgs_u1_In(TypedDict):
     query: str
@@ -67315,6 +67920,164 @@ class Prv_lcsc_LcscProduct_Out(TypedDict):
 class Prv_lcsc_LcscProduct_Out_attributes_item_Out(TypedDict):
     name: str
     value: str
+
+class Prv_learn_microsoft_com_learn_microsoft_comSiteArgs_In(TypedDict):
+    query: str
+    category: NotRequired[Literal["Documentation"] | Literal["Training"] | Literal["Credential"] | Literal["QnA"] | Literal["Reference"] | Literal["Show"]]
+    page: NotRequired[float]
+
+class Prv_learn_microsoft_com_learn_microsoft_comSiteResult_Out(TypedDict):
+    results: list[Prv_learn_microsoft_com_learn_microsoft_comSiteRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_learn_microsoft_com_learn_microsoft_comSiteRow_Out(TypedDict):
+    title: str
+    url: str
+    category: str | None
+    snippet: str | None
+    products: list[str]
+    updatedAt: str | None
+    answerCount: float | None
+    acceptedAnswer: bool | None
+
+class Prv_learn_microsoft_com_learn_microsoft_comReferenceArgs_In(TypedDict):
+    platform: Literal["dotnet"] | Literal["java"] | Literal["javascript"] | Literal["powershell"] | Literal["python"] | Literal["rest"]
+    query: str
+    version: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_learn_microsoft_com_learn_microsoft_comReferenceResult_Out(TypedDict):
+    results: list[Prv_learn_microsoft_com_learn_microsoft_comReferenceRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_learn_microsoft_com_learn_microsoft_comReferenceRow_Out(TypedDict):
+    name: str
+    type: str | None
+    summary: str | None
+    url: str
+
+class Prv_learn_microsoft_com_learn_microsoft_comTrainingArgs_In(TypedDict):
+    query: NotRequired[str]
+    product: NotRequired[str]
+    role: NotRequired[str]
+    level: NotRequired[Literal["beginner"] | Literal["intermediate"] | Literal["advanced"]]
+    type: NotRequired[Literal["module"] | Literal["learning path"] | Literal["course"]]
+    page: NotRequired[float]
+
+class Prv_learn_microsoft_com_learn_microsoft_comContentResult_Out(TypedDict):
+    results: list[Prv_learn_microsoft_com_learn_microsoft_comContentRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_learn_microsoft_com_learn_microsoft_comContentRow_Out(TypedDict):
+    title: str
+    url: str
+    summary: str | None
+    type: str | None
+    products: list[str]
+    roles: list[str]
+    levels: list[str]
+    subjects: list[str]
+    languages: list[str]
+    categories: list[str]
+    durationMinutes: float | None
+    updatedAt: str | None
+    showId: str | None
+    publishedAt: str | None
+    supportStart: str | None
+    supportEnd: str | None
+    status: str | None
+    versions: list[str]
+    examCode: str | None
+
+class Prv_learn_microsoft_com_learn_microsoft_comCredentialArgs_In(TypedDict):
+    query: NotRequired[str]
+    product: NotRequired[str]
+    role: NotRequired[str]
+    level: NotRequired[Literal["beginner"] | Literal["intermediate"] | Literal["advanced"]]
+    type: NotRequired[Literal["certification"] | Literal["examination"] | Literal["applied skills"]]
+    page: NotRequired[float]
+
+class Prv_learn_microsoft_com_learn_microsoft_comSampleArgs_In(TypedDict):
+    query: NotRequired[str]
+    product: NotRequired[str]
+    language: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_learn_microsoft_com_learn_microsoft_comShowArgs_In(TypedDict):
+    query: NotRequired[str]
+    product: NotRequired[str]
+    type: NotRequired[Literal["show"] | Literal["series"] | Literal["event"]]
+    page: NotRequired[float]
+
+class Prv_learn_microsoft_com_learn_microsoft_comEpisodeArgs_In(TypedDict):
+    showId: str
+    query: NotRequired[str]
+    product: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_learn_microsoft_com_learn_microsoft_comArchitectureArgs_In(TypedDict):
+    query: NotRequired[str]
+    product: NotRequired[str]
+    category: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_learn_microsoft_com_learn_microsoft_comLifecycleArgs_In(TypedDict):
+    query: NotRequired[str]
+    product: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_learn_microsoft_com_learn_microsoft_comKnownIssueArgs_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_learn_microsoft_com_learn_microsoft_comReadArgs_In(TypedDict):
+    url: str
+    part: NotRequired[float]
+
+class Prv_learn_microsoft_com_learn_microsoft_comPageResult_Out(TypedDict):
+    url: str
+    title: str | None
+    summary: str | None
+    updatedAt: str | None
+    part: float
+    parts: float
+    sections: list[Prv_learn_microsoft_com_learn_microsoft_comPageResult_Out_sections_item_Out]
+    text: str
+
+class Prv_learn_microsoft_com_learn_microsoft_comPageResult_Out_sections_item_Out(TypedDict):
+    heading: str
+    part: float
+
+class Prv_learn_microsoft_com_learn_microsoft_comQuestionArgs_In(TypedDict):
+    url: str
+
+class Prv_learn_microsoft_com_learn_microsoft_comQuestionResult_Out(TypedDict):
+    url: str
+    title: str
+    question: str
+    askedAt: str | None
+    votes: float | None
+    answerCount: float | None
+    answers: list[Prv_learn_microsoft_com_learn_microsoft_comAnswer_Out]
+
+class Prv_learn_microsoft_com_learn_microsoft_comAnswer_Out(TypedDict):
+    accepted: bool
+    text: str
+    votes: float | None
+    url: str | None
+    createdAt: str | None
 
 class Prv_leboncoin_search_opts_In(TypedDict):
     page: NotRequired[float]
@@ -96050,6 +96813,87 @@ class Prv_rottentomatoes_RtPopcornmeter_Out(TypedDict):
     verifiedHot: bool
     sentiment: str | None
 
+class Prv_rottentomatoes_RtReviewOptions_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_rottentomatoes_RtCriticReviews_Out(TypedDict):
+    path: str
+    url: str
+    consensus: str | None
+    reviews: list[Prv_rottentomatoes_RtCriticReview_Out]
+    coverage: Prv_rottentomatoes_ListCoverage_Out
+
+class Prv_rottentomatoes_RtCriticReview_Out(TypedDict):
+    critic: str | None
+    publication: str | None
+    quote: str
+
+class Prv_rottentomatoes_RtAudienceReviews_Out(TypedDict):
+    path: str
+    url: str
+    consensus: str | None
+    reviews: list[Prv_rottentomatoes_RtAudienceReview_Out]
+    coverage: Prv_rottentomatoes_ListCoverage_Out
+
+class Prv_rottentomatoes_RtAudienceReview_Out(TypedDict):
+    rating: float | None
+    text: str
+
+class Prv_rottentomatoes_RtWhereToWatch_Out(TypedDict):
+    path: str
+    url: str
+    title: str | None
+    options: list[Prv_rottentomatoes_RtWatchOption_Out]
+    showtimesUrl: str | None
+    summary: str | None
+
+class Prv_rottentomatoes_RtWatchOption_Out(TypedDict):
+    service: str
+    offers: list[str]
+    url: str
+    sponsored: bool
+
+class Prv_rottentomatoes_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_rottentomatoes_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_rottentomatoes_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_rottentomatoes_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_rottentomatoes_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_rottentomatoes_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_rottentomatoes_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_rottentomatoes_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_rover_searchBoarding_args_In(TypedDict):
     location: str
     startDate: str
@@ -109238,6 +110082,178 @@ class Prv_teamtailor_TeamtailorJob_Out(TypedDict):
     url: str
     publishedAt: str | None
 
+class Prv_techround_co_uk_TechRoundArticleOptions_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+    category: NotRequired[str | float]
+    tag: NotRequired[str | float]
+    after: NotRequired[str]
+    before: NotRequired[str]
+
+class Prv_techround_co_uk_TechRoundEntryPage_Out(TypedDict):
+    results: list[Prv_techround_co_uk_TechRoundEntry_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_techround_co_uk_TechRoundEntry_Out(TypedDict):
+    id: float
+    slug: str
+    title: str
+    url: str
+    publishedAt: str | None
+    modifiedAt: str | None
+    excerpt: str | None
+    author: str | None
+    categoryIds: list[float]
+    tagIds: list[float]
+
+class Prv_techround_co_uk_TechRoundDocument_Out(TypedDict):
+    id: float
+    slug: str
+    title: str
+    url: str
+    publishedAt: str | None
+    modifiedAt: str | None
+    excerpt: str | None
+    author: str | None
+    categoryIds: list[float]
+    tagIds: list[float]
+    content: str | None
+
+class Prv_techround_co_uk_TechRoundListOptions_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_techround_co_uk_TechRoundOfficeOptions_In(TypedDict):
+    query: NotRequired[str]
+    area: NotRequired[str]
+    tag: NotRequired[str | float]
+    page: NotRequired[float]
+
+class Prv_techround_co_uk_TechRoundOfficePage_Out(TypedDict):
+    results: list[Prv_techround_co_uk_TechRoundOffice_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_techround_co_uk_TechRoundOffice_Out(TypedDict):
+    name: str
+    url: str
+    slug: str
+    address: str | None
+    area: str | None
+    listedAt: str | None
+
+class Prv_techround_co_uk_TechRoundOfficeDetail_Out(TypedDict):
+    slug: str
+    url: str
+    name: str | None
+    address: str | None
+    fullAddress: str | None
+    about: str | None
+    openingHours: str | None
+
+class Prv_techround_co_uk_TechRoundTermPage_Out(TypedDict):
+    results: list[Prv_techround_co_uk_TechRoundTerm_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_techround_co_uk_TechRoundTerm_Out(TypedDict):
+    id: float
+    name: str
+    slug: str
+    url: str
+    description: str | None
+    count: float
+
+class Prv_techround_co_uk_listIncubators_opts_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_techround_co_uk_TechRoundIncubatorPage_Out(TypedDict):
+    results: list[Prv_techround_co_uk_TechRoundIncubator_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_techround_co_uk_TechRoundIncubator_Out(TypedDict):
+    name: str
+    url: str
+    date: str | None
+
+class Prv_techround_co_uk_TechRoundIncubatorDetail_Out(TypedDict):
+    slug: str
+    url: str
+    name: str | None
+    date: str | None
+    where: str | None
+    what: str | None
+    text: str | None
+
+class Prv_techround_co_uk_listAuthorArticles_opts_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_techround_co_uk_TechRoundAuthorPage_Out(TypedDict):
+    results: list[Prv_techround_co_uk_TechRoundAuthorArticle_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    author: Prv_techround_co_uk_TechRoundAuthorPage_Out_author_Out
+
+class Prv_techround_co_uk_TechRoundAuthorArticle_Out(TypedDict):
+    title: str
+    url: str
+    date: str | None
+    category: str | None
+
+class Prv_techround_co_uk_TechRoundAuthorPage_Out_author_Out(TypedDict):
+    slug: str
+    name: str | None
+    url: str
+
+class Prv_techround_co_uk_listStartupProfiles_opts_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_techround_co_uk_TechRoundProfilePage_Out(TypedDict):
+    results: list[Prv_techround_co_uk_TechRoundStartupProfile_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_techround_co_uk_TechRoundStartupProfile_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_techround_co_uk_TechRoundHitPage_Out(TypedDict):
+    results: list[Prv_techround_co_uk_TechRoundHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_techround_co_uk_TechRoundHit_Out(TypedDict):
+    id: float
+    kind: str
+    title: str
+    url: str
+
 class Prv_teladoc_teladocPricing_Out(TypedDict):
     source: str
     disclaimer: str
@@ -111967,6 +112983,66 @@ class Prv_ticketmaster_TicketmasterCategory_Out_subCategories_item_Out(TypedDict
     id: str
     name: str
     url: str
+
+class Prv_ticketmaster_GetEventArgs_In(TypedDict):
+    event: str
+
+class Prv_ticketmaster_TicketmasterEventDetail_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    startDate: str | None
+    onsaleDate: str | None
+    offsaleDate: str | None
+    timeZone: str | None
+    changeStatus: str | None
+    currency: str | None
+    resaleEnabled: bool
+    ticketLimit: str | None
+    imageUrl: str | None
+    classifications: list[Prv_ticketmaster_TicketmasterEventDetail_Out_classifications_item_Out]
+    artists: list[Prv_ticketmaster_TicketmasterEventDetail_Out_artists_item_Out]
+    venue: Prv_ticketmaster_TicketmasterVenueRef_Out | None
+
+class Prv_ticketmaster_TicketmasterEventDetail_Out_classifications_item_Out(TypedDict):
+    segment: str | None
+    genre: str | None
+    subGenre: str | None
+
+class Prv_ticketmaster_TicketmasterEventDetail_Out_artists_item_Out(TypedDict):
+    name: str
+    url: str | None
+
+class Prv_ticketmaster_ListEventOffersArgs_In(TypedDict):
+    event: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_ticketmaster_TicketmasterOffers_Out(TypedDict):
+    eventId: str
+    offers: list[Prv_ticketmaster_TicketmasterOffer_Out]
+    total: float
+    notes: list[str]
+    coverage: Prv_ticketmaster_ListCoverage_Out
+
+class Prv_ticketmaster_TicketmasterOffer_Out(TypedDict):
+    id: str
+    inventoryType: str
+    offerType: str | None
+    section: str | None
+    row: str | None
+    seatFrom: str | None
+    seatTo: str | None
+    currency: str | None
+    listPrice: float | None
+    totalPrice: float | None
+    fees: list[Prv_ticketmaster_TicketmasterOffer_Out_fees_item_Out]
+    quantities: list[float]
+    sellerNotes: str | None
+
+class Prv_ticketmaster_TicketmasterOffer_Out_fees_item_Out(TypedDict):
+    type: str | None
+    amount: float | None
 
 class Prv_ticketmaster_mx_EventLink_Out(TypedDict):
     url: str
@@ -117150,6 +118226,16 @@ class Prv_ukstudenthouses_UkshListingCard_Out(TypedDict):
     bathrooms: float | None
     priceFromPerPersonPerMonth: float | None
     availability: str | None
+    contracts: NotRequired[list[Prv_ukstudenthouses_UkshCardContract_Out]]
+
+class Prv_ukstudenthouses_UkshCardContract_Out(TypedDict):
+    title: str
+    academicYear: str | None
+    startDate: str | None
+    endDate: str | None
+    pricePerPersonPerWeek: float | None
+    pricePerPersonPerMonth: float | None
+    started: bool | None
 
 class Prv_ukstudenthouses_UkshListing_Out(TypedDict):
     id: str
@@ -133591,14 +134677,15 @@ class Prv_alibaba(Protocol):
     """
 
     async def searchProducts(self, args: Prv_alibaba_searchProducts_args_In, /) -> list[Prv_alibaba_alibabaSearchRow_Out]:
-        """Search for products by keyword, with an optional price range and page number. Suppliers
-        worldwide unless `country` (a two-letter code) names the supplier's own country; it is
-        not where you ship to.
+        """Search for products by keyword, with an optional price range, page number and
+        alibaba.com's own `filters` (verified suppliers, minimum order, category, sort by sales
+        and more). Suppliers worldwide unless `country` (a two-letter code) names the supplier's
+        own country; it is not where you ship to.
         """
 
     async def getProduct(self, idOrUrl: str | float, /) -> Prv_alibaba_alibabaProductRow_Out:
-        """Get detailed information for a single product by ID or URL, including title, price and
-        its unit, MOQ, images, spec table, variant options and supplier.
+        """Reads one product by ID or URL: today's price and its price breaks by quantity, MOQ,
+        sample price, lead times, images, spec table, variant options and supplier.
         """
 
     async def listCategories(self, /) -> list[Prv_alibaba_alibabaCategoryRow_Out]:
@@ -134134,29 +135221,23 @@ class Prv_americanvisionwindows(Protocol):
         """
 
 class Prv_americashealthrankings(Protocol):
-    """Public U.S. health-ranking report editions, measures, and state-level measure history
-    from America's Health Rankings. For a bare site request, start with the current report
-    editions.
+    """Public U.S. health-ranking reports, measures, and state-level measure history from
+    America's Health Rankings. For a bare site request, start with the current reports.
     """
 
     async def listReports(self, /) -> list[Prv_americashealthrankings_AmericasHealthRankingsReport_Out]:
-        """Lists America's Health Rankings report editions, their year, and report type."""
+        """Lists America's Health Rankings reports and briefs, newest first, with year, type,
+        summary and page URL.
+        """
 
     async def searchMeasures(self, query: str, /) -> list[Prv_americashealthrankings_AmericasHealthRankingsMeasure_Out]:
-        """Finds public health measures by name, returning ids needed to retrieve a state's
-        history.
+        """Finds public health measures by name, returning the id getMeasureData takes.
+        Descriptions come from getMeasureData.
         """
 
     async def getMeasureData(self, args: Prv_americashealthrankings_GetMeasureDataArgs_In, /) -> Prv_americashealthrankings_AmericasHealthRankingsMeasureData_Out:
-        """Returns a measure's published history and rank for one two-letter U.S. state code, e.g.
-        { measureId: 173, state: "CA" }.
-        """
-
-    async def read(self, input: Prv_americashealthrankings_AmericasHealthRankingsReadInput_u0_In | Prv_americashealthrankings_AmericasHealthRankingsReadInput_u1_In | Prv_americashealthrankings_AmericasHealthRankingsReadInput_u2_In | Prv_americashealthrankings_AmericasHealthRankingsReadInput_u3_In | Prv_americashealthrankings_AmericasHealthRankingsReadInput_u4_In | Prv_americashealthrankings_AmericasHealthRankingsReadInput_u5_In | Prv_americashealthrankings_AmericasHealthRankingsReadInput_u6_In | Prv_americashealthrankings_AmericasHealthRankingsReadInput_u7_In, /) -> list[Prv_americashealthrankings_AmericasHealthRankingsCoreMetric_Out] | Prv_americashealthrankings_AmericasHealthRankingsCoreMetric_Out | list[Prv_americashealthrankings_AmericasHealthRankingsCoreMetricCategory_Out] | list[Prv_americashealthrankings_AmericasHealthRankingsCoreMetricDatum_Out] | list[Prv_americashealthrankings_AmericasHealthRankingsCoreTag_Out] | Prv_americashealthrankings_AmericasHealthRankingsCoreTag_Out | Prv_americashealthrankings_AmericasHealthRankingsCoreGeo_Out | None:
-        """Reads anything this site offers in one call: pick a `thing` (core_measure,
-        core_measures, core_measuresByTagID, core_measureCategories, core_measureMetricData,
-        core_tag, ...), give its `where` inputs, and list the `fields` you want back as dot
-        paths like "state.stateName"; omit `fields` for every plain field.
+        """Returns a measure's published history and rank for one U.S. state ("US" is the national
+        figure), e.g. { measureId: 173, state: "CA" }.
         """
 
 class Prv_amex(Protocol):
@@ -134288,7 +135369,7 @@ class Prv_ancestry(Protocol):
 
     async def searchMessageBoards(self, args: Prv_ancestry_AncestrySearchMessageBoardsArgs_In, /) -> Prv_ancestry_AncestryBoardPage_Out:
         """Lists the threads on one Ancestry message board (a surname, locality or topic board such
-        as surnames.smith), 25 a page, with author, reply count and last post.
+        as surnames.smith), 10 a page, with author, reply count and last post.
         """
 
     async def getBoardThread(self, args: Prv_ancestry_AncestryGetBoardThreadArgs_In, /) -> Prv_ancestry_AncestryBoardThreadDetail_Out:
@@ -134745,8 +135826,7 @@ class Prv_apnews(Protocol):
 
     async def listLatestNews(self, args: Prv_apnews_ListLatestNewsArgs_In | None = None, /) -> Prv_apnews_ApLatestNews_Out:
         """Lists the stories on the apnews.com homepage right now (title, article url, last-updated
-        time), in page order. `limit` defaults to 30, max 200. Reads through a browser that
-        clears Cloudflare's challenge, so a call takes several seconds.
+        time), in page order. `limit` defaults to 30, max 200.
         """
 
     async def getArticle(self, args: Prv_apnews_GetArticleArgs_In, /) -> Prv_apnews_ApArticle_Out:
@@ -134757,8 +135837,8 @@ class Prv_apnews(Protocol):
     async def searchArticles(self, args: Prv_apnews_SearchArticlesArgs_In, /) -> Prv_apnews_ApSearchPage_Out:
         """Searches apnews.com for `query` and returns that page of matching articles, videos and
         photo galleries (title, url, type, description, byline, published time) plus the total
-        result and page counts. `page` is 1-based (default 1, 10 hits a page); `sort` is
-        relevance (default), newest or oldest.
+        result and page counts. `page` is 1-based (default 1, 10 hits a page, at most 20 pages
+        of any search); `sort` is relevance (default), newest or oldest.
         """
 
     async def listSections(self, args: Prv_apnews_ListSectionsArgs_In | None = None, /) -> Prv_apnews_listSections_return_Out:
@@ -143882,6 +144962,82 @@ class Prv_comeet(Protocol):
         board.
         """
 
+class Prv_companies_house(Protocol):
+    """Companies House, the UK company register: search companies, officers and disqualified
+    directors, and read a company's overview, filings, officers, owners, charges and
+    insolvency.
+    """
+
+    async def searchRegister(self, args: Prv_companies_house_companies_houseSearchArgs_In, /) -> Prv_companies_house_companies_houseRegisterPage_Out:
+        """DEFAULT for a bare "find-and-update.company-information.service.gov.uk" with a name in
+        hand. Searches companies, officers and disqualified officers together by name or company
+        number, as the site's search box does.
+        """
+
+    async def searchCompanies(self, args: Prv_companies_house_companies_houseSearchArgs_In, /) -> Prv_companies_house_companies_houseCompanyPage_Out:
+        """Search UK companies by name or number; returns each company number, which the other
+        reads take.
+        """
+
+    async def searchOfficers(self, args: Prv_companies_house_companies_houseOfficerSearchArgs_In, /) -> Prv_companies_house_companies_houseOfficerPage_Out:
+        """Search company officers (directors, secretaries, LLP members) by name; returns officer
+        ids for listOfficerAppointments.
+        """
+
+    async def searchDisqualifiedOfficers(self, args: Prv_companies_house_companies_houseSearchArgs_In, /) -> Prv_companies_house_companies_houseDisqualifiedPage_Out:
+        """Search people and companies disqualified from acting as a director; returns ids for
+        getDisqualifiedOfficer.
+        """
+
+    async def searchCompaniesAdvanced(self, args: Prv_companies_house_companies_houseAdvancedArgs_In, /) -> Prv_companies_house_companies_houseAdvancedPage_Out:
+        """Find companies by name words, registered address, status, type, SIC code and
+        incorporation or dissolution dates.
+        """
+
+    async def searchCompaniesAlphabetical(self, args: Prv_companies_house_companies_houseAlphabeticalArgs_In, /) -> Prv_companies_house_companies_houseIndexPage_Out:
+        """Browse company names in alphabetical order around a name."""
+
+    async def searchDissolvedCompanies(self, args: Prv_companies_house_companies_houseDissolvedArgs_In, /) -> Prv_companies_house_companies_houseDissolvedPage_Out:
+        """Search companies dissolved in past decades by their name at dissolution or a previous
+        name.
+        """
+
+    async def getCompany(self, args: Prv_companies_house_companies_houseCompanyArgs_In, /) -> Prv_companies_house_companies_houseCompany_Out:
+        """One company's overview by number or link: status, type, address, dates, accounts, SIC
+        codes, previous names.
+        """
+
+    async def listFilingHistory(self, args: Prv_companies_house_companies_houseTabArgs_In, /) -> Prv_companies_house_companies_houseFilingPage_Out:
+        """The documents filed for a company, newest first, with PDF links."""
+
+    async def listCompanyOfficers(self, args: Prv_companies_house_companies_houseOfficersArgs_In, /) -> Prv_companies_house_companies_houseOfficersPage_Out:
+        """A company's directors and secretaries, current and past (currentOnly for current)."""
+
+    async def listPersonsWithSignificantControl(self, args: Prv_companies_house_companies_houseTabArgs_In, /) -> Prv_companies_house_companies_housePersonsPage_Out:
+        """Who controls a company: persons with significant control, or an overseas entity's
+        beneficial owners.
+        """
+
+    async def listCharges(self, args: Prv_companies_house_companies_houseChargesArgs_In, /) -> Prv_companies_house_companies_houseChargesPage_Out:
+        """The charges (mortgages and other security) registered against a company."""
+
+    async def getCharge(self, args: Prv_companies_house_companies_houseChargeArgs_In, /) -> Prv_companies_house_companies_houseCharge_Out:
+        """One charge in full, by company and chargeId from listCharges."""
+
+    async def getInsolvency(self, args: Prv_companies_house_companies_houseCompanyArgs_In, /) -> Prv_companies_house_companies_houseInsolvency_Out:
+        """A company's insolvency cases: liquidation, administration, receivership, voluntary
+        arrangement.
+        """
+
+    async def listUkEstablishments(self, args: Prv_companies_house_companies_houseTabArgs_In, /) -> Prv_companies_house_companies_houseEstablishmentsPage_Out:
+        """The UK branches registered by an overseas company."""
+
+    async def listOfficerAppointments(self, args: Prv_companies_house_companies_houseAppointmentsArgs_In, /) -> Prv_companies_house_companies_houseAppointmentsPage_Out:
+        """Every company one officer record is or was appointed to."""
+
+    async def getDisqualifiedOfficer(self, args: Prv_companies_house_companies_houseDisqualifiedArgs_In, /) -> Prv_companies_house_companies_houseDisqualification_Out:
+        """One disqualified director: dates, reason, court and the companies concerned."""
+
 class Prv_compass_living(Protocol):
     """Discover senior living communities and their contact-form fields."""
 
@@ -145351,6 +146507,21 @@ class Prv_dansons(Protocol):
         product id contains the (normalized) query; empty when nothing matches. Use this before
         registering a product to confirm the exact model, without needing the shopper's serial
         number or purchase info.
+        """
+
+class Prv_daraz(Protocol):
+    """Daraz (Pakistan, Bangladesh, Sri Lanka, Nepal): read one product's prices, variants,
+    stock, seller, rating and delivery, and list a shop's products.
+    """
+
+    async def getProduct(self, args: Prv_daraz_getProduct_args_In, /) -> Prv_daraz_DarazProduct_Out:
+        """Reads one Daraz product by its page's url: price and price before the discount per
+        variant, stock, seller, rating, delivery fee and dates, description and pictures.
+        """
+
+    async def listShopProducts(self, args: Prv_daraz_listShopProducts_args_In, /) -> Prv_daraz_DarazShopPage_Out:
+        """Lists the first 40 products of one Daraz shop by the shop's url, with price, price
+        before, rating, sold count and link, and how many products the shop has.
         """
 
 class Prv_dat(Protocol):
@@ -148284,6 +149455,30 @@ class Prv_ebay(Protocol):
         `limit` caps the row count (default 20, ceiling 200).
         """
 
+    async def addToCart(self, args: str | Prv_ebay_addToCart_args_u1_In, opts: ConnectionOption | None = None, /) -> Prv_ebay_ebayCart_Out:
+        """Add one unit of a listing to the caller's own eBay cart and return the cart, with a
+        `checkout` handoff pointing at eBay's cart page. An item already in the cart is left as
+        it is. Needs a signed-in eBay account. Bowmark never checks out or pays. Throws if the
+        cart does not show the item afterwards; not yet run on a signed-in account.
+        """
+
+    async def removeFromCart(self, args: str | Prv_ebay_removeFromCart_args_u1_In, opts: ConnectionOption | None = None, /) -> Prv_ebay_ebayCart_Out:
+        """Remove a listing from the caller's own eBay cart and return what is left. Needs a
+        signed-in eBay account. Throws if the item was not in the cart or is still there
+        afterwards; not yet run on a signed-in account.
+        """
+
+    async def addToWatchlist(self, args: str | Prv_ebay_addToWatchlist_args_u1_In, opts: ConnectionOption | None = None, /) -> Prv_ebay_ebayWatchResult_Out:
+        """Add a listing to the caller's eBay watch list. Needs a signed-in eBay account. Throws if
+        the watch list does not show the item afterwards; not yet run on a signed-in account.
+        """
+
+    async def removeFromWatchlist(self, args: str | Prv_ebay_removeFromWatchlist_args_u1_In, opts: ConnectionOption | None = None, /) -> Prv_ebay_ebayWatchResult_Out:
+        """Remove a listing from the caller's eBay watch list. Needs a signed-in eBay account.
+        Throws if the item was not on the list or is still there afterwards; not yet run on a
+        signed-in account.
+        """
+
     async def getCart(self, opts: ConnectionOption | None = None, /) -> Prv_ebay_ebayCart_Out:
         """The caller's own eBay shopping cart: each item's id, title, unit price, quantity,
         condition, seller and URL, the subtotal, and a `checkout` handoff pointing at eBay's
@@ -150338,6 +151533,48 @@ class Prv_fandom(Protocol):
         `listRevisions`, optionally `undoafter` to undo a run of edits. Fails with `undofailure`
         when later edits conflict. `POST /api.php?action=edit&undo={revid}`.
         """
+
+class Prv_fantasypros_com(Protocol):
+    """Look up an NFL, MLB, NBA or NHL player or team on FantasyPros: latest news, stats, game
+    log, roster, schedule and expert consensus rankings.
+    """
+
+    async def findPlayers(self, query: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], page: float, /) -> Prv_fantasypros_com_FantasyProsPlayerPage_Out:
+        """Finds NFL, MLB, NBA and NHL players on FantasyPros by name (25 per page). Without sport
+        it searches all four.
+        """
+
+    async def getPlayer(self, player: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], /) -> Prv_fantasypros_com_FantasyProsPlayer_Out:
+        """Reads a player's FantasyPros overview: team, position, latest news, rankings,
+        projections and recent results. player is a name, slug or URL.
+        """
+
+    async def getPlayerStats(self, player: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], /) -> Prv_fantasypros_com_FantasyProsPlayerTables_Out:
+        """Reads a player's season-by-season stats. player is a name, slug or URL."""
+
+    async def getPlayerGameLog(self, player: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], /) -> Prv_fantasypros_com_FantasyProsPlayerTables_Out:
+        """Reads a player's game-by-game results for the season. player is a name, slug or URL."""
+
+    async def findTeams(self, query: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], page: float, /) -> Prv_fantasypros_com_FantasyProsTeamPage_Out:
+        """Finds NFL, MLB, NBA and NHL teams by name, or lists all of them (40 per page)."""
+
+    async def getTeam(self, team: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], /) -> Prv_fantasypros_com_FantasyProsTeam_Out:
+        """Reads a team's roster or depth chart, plus team stats for NFL. team is a name such as
+        "Chiefs", a slug or a URL.
+        """
+
+    async def getTeamSchedule(self, team: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], /) -> Prv_fantasypros_com_FantasyProsSchedule_Out:
+        """Reads a team's schedule, with scores where FantasyPros shows them (NFL rows carry no
+        score).
+        """
+
+    async def getRankings(self, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], position: str, scoring: Literal["std"] | Literal["ppr"] | Literal["half"], page: float, /) -> Prv_fantasypros_com_FantasyProsRankings_Out:
+        """Reads expert consensus rankings (50 per page). position is "overall" (default) or a
+        position such as "qb"; scoring "std", "ppr" or "half" is NFL only.
+        """
+
+    async def getNews(self, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], page: float, /) -> Prv_fantasypros_com_FantasyProsNewsPage_Out:
+        """Reads the latest player news with fantasy impact for a sport, newest first."""
 
 class Prv_fareharbor(Protocol):
     """FareHarbor tour, activity and cruise booking pages: find an operator, list its tours,
@@ -154686,7 +155923,9 @@ class Prv_google_maps(Protocol):
         own ranked list puts the landmark first — for exactly that shape, this falls back to
         that list's first entry when its name matches the query's own leading name segment and
         its address sits in the locality the query names, and says so in `warnings` rather than
-        returning it silently.
+        returning it silently. A non-US street address Google holds no place record for is
+        answered from Google's own address result or its listed address row when street, number
+        and town all agree; an address Google does not have throws saying so and what to try.
         """
 
     async def reverseGeocode(self, args: Prv_google_maps_ReverseGeocodeArgs_In, /) -> Prv_google_maps_ReverseGeocodeResult_Out:
@@ -161791,13 +163030,18 @@ class Prv_launchpad(Protocol):
 
 class Prv_lazada(Protocol):
     """Lazada (Singapore, Malaysia, the Philippines, Thailand, Indonesia, Vietnam): search its
-    products by keyword, and read one product's prices, variants, stock, seller, rating and
-    delivery.
+    products by keyword, list a category, and read one product's prices, variants, stock,
+    seller, rating and delivery.
     """
 
     async def getProduct(self, args: Prv_lazada_getProduct_args_In, /) -> Prv_lazada_LazadaProduct_Out:
         """Reads one Lazada product by its page's url: price and price before the discount per
         variant, stock, seller, rating, delivery fee and dates, description and pictures.
+        """
+
+    async def listCategory(self, args: Prv_lazada_listCategory_args_In, /) -> Prv_lazada_LazadaCategoryPage_Out:
+        """Lists one page of a Lazada category by its page's url, sort and filters included: 40
+        products with price, price before, rating, sold count, seller and link.
         """
 
     async def search(self, args: Prv_lazada_search_args_In, /) -> Prv_lazada_LazadaSearchPage_Out:
@@ -161828,6 +163072,73 @@ class Prv_lcsc(Protocol):
         """Reads one LCSC part by its code ("C8734"): everything search returns plus the parametric
         attributes (resistance, tolerance, voltage, …).
         """
+
+class Prv_learn_microsoft_com(Protocol):
+    """Microsoft Learn (learn.microsoft.com): search docs, code reference, training,
+    certifications, samples, shows, architectures, product lifecycle and Windows known
+    issues, and read any page. Asked only for learn.microsoft.com, call searchTraining()
+    with no arguments.
+    """
+
+    async def searchSite(self, args: Prv_learn_microsoft_com_learn_microsoft_comSiteArgs_In, /) -> Prv_learn_microsoft_com_learn_microsoft_comSiteResult_Out:
+        """Search all of Microsoft Learn as its search box does: documentation, training,
+        credentials, Q&A, code reference and shows, 10 rows a page with title, url, category,
+        snippet and products. Narrow with category. Open a row with readPage, or getQuestion for
+        a Q&A row.
+        """
+
+    async def searchReference(self, args: Prv_learn_microsoft_com_learn_microsoft_comReferenceArgs_In, /) -> Prv_learn_microsoft_com_learn_microsoft_comReferenceResult_Out:
+        """Search the code reference of one platform (dotnet, java, javascript, powershell, python
+        or rest) for classes, methods, cmdlets or REST operations by name, 25 rows a page.
+        """
+
+    async def searchTraining(self, args: Prv_learn_microsoft_com_learn_microsoft_comTrainingArgs_In | None = None, /) -> Prv_learn_microsoft_com_learn_microsoft_comContentResult_Out:
+        """Search or list the Microsoft Learn training catalog (modules, learning paths, courses),
+        30 a page, with duration, levels, roles and products. With no arguments it lists the
+        whole catalog, so call it that way when asked only for learn.microsoft.com.
+        """
+
+    async def searchCredentials(self, args: Prv_learn_microsoft_com_learn_microsoft_comCredentialArgs_In | None = None, /) -> Prv_learn_microsoft_com_learn_microsoft_comContentResult_Out:
+        """Search or list Microsoft certifications, exams and applied skills, 30 a page, with
+        roles, levels, products and exam code.
+        """
+
+    async def searchCodeSamples(self, args: Prv_learn_microsoft_com_learn_microsoft_comSampleArgs_In | None = None, /) -> Prv_learn_microsoft_com_learn_microsoft_comContentResult_Out:
+        """Search or list Microsoft code samples, last updated first when no words are given;
+        filter by programming language or product.
+        """
+
+    async def searchShows(self, args: Prv_learn_microsoft_com_learn_microsoft_comShowArgs_In | None = None, /) -> Prv_learn_microsoft_com_learn_microsoft_comContentResult_Out:
+        """Search or list Microsoft Learn video shows, series and recorded events, latest episode
+        first when no words are given.
+        """
+
+    async def searchEpisodes(self, args: Prv_learn_microsoft_com_learn_microsoft_comEpisodeArgs_In, /) -> Prv_learn_microsoft_com_learn_microsoft_comContentResult_Out:
+        """Search or list the episodes of one show (showId from searchShows, e.g. azure-friday),
+        newest first.
+        """
+
+    async def searchArchitectures(self, args: Prv_learn_microsoft_com_learn_microsoft_comArchitectureArgs_In | None = None, /) -> Prv_learn_microsoft_com_learn_microsoft_comContentResult_Out:
+        """Search or list the Azure Architecture Center's reference architectures, example
+        workloads and solution ideas.
+        """
+
+    async def searchLifecycleProducts(self, args: Prv_learn_microsoft_com_learn_microsoft_comLifecycleArgs_In | None = None, /) -> Prv_learn_microsoft_com_learn_microsoft_comContentResult_Out:
+        """Search or list Microsoft products with their support start and end dates (product
+        lifecycle).
+        """
+
+    async def searchKnownIssues(self, args: Prv_learn_microsoft_com_learn_microsoft_comKnownIssueArgs_In | None = None, /) -> Prv_learn_microsoft_com_learn_microsoft_comContentResult_Out:
+        """Search or list the known issues of Windows updates, with status and affected versions."""
+
+    async def readPage(self, args: Prv_learn_microsoft_com_learn_microsoft_comReadArgs_In, /) -> Prv_learn_microsoft_com_learn_microsoft_comPageResult_Out:
+        """Read one learn.microsoft.com page as Markdown: a documentation or reference article,
+        training module or path, certification, show, lifecycle product or known issue. Long
+        pages come in parts.
+        """
+
+    async def getQuestion(self, args: Prv_learn_microsoft_com_learn_microsoft_comQuestionArgs_In, /) -> Prv_learn_microsoft_com_learn_microsoft_comQuestionResult_Out:
+        """Read one Microsoft Q&A question with its accepted and suggested answers."""
 
 class Prv_leboncoin(Protocol):
     """Search leboncoin.fr, France's largest classifieds site: listings with price, city,
@@ -172201,8 +173512,9 @@ class Prv_politico(Protocol):
         """Lists the RSS feeds rss.politico.com publishes, with the slug listHeadlines takes."""
 
     async def getArticle(self, args: Prv_politico_GetArticleArgs_In, /) -> Prv_politico_PoliticoArticle_Out:
-        """Reads one article by URL or path (/news/YYYY/MM/DD/<slug>): headline, dek, authors,
-        publish and update times, image and body text (partial when paywalled).
+        """Reads one article by URL or path (/news/YYYY/MM/DD/<slug>) or one live-updates post
+        (/live-updates/YYYY/MM/DD/<topic>/<slug>): headline, dek, authors, publish and update
+        times, image and body text (partial when paywalled).
         """
 
     async def getLiveUpdates(self, args: Prv_politico_GetLiveUpdatesArgs_In, /) -> Prv_politico_PoliticoLiveUpdates_Out:
@@ -174210,20 +175522,21 @@ class Prv_reddit(Protocol):
         reddit opens a community on), with the same per-post fields `search` returns — score,
         comment count, upvote ratio, flair, stickied (pinned posts sit at the top of hot).
         `time` applies only to top and controversial (default day) and is refused on the others.
-        `r/all` and `r/popular` have no feed page, so they are refused under `new` and under
-        `detail: "brief"`. Pages of up to 100; pass `nextCursor` back as `after`. The difference
-        from `search`: this needs no topic and answers "what is this community talking about
-        right now". COST: `detail: "full"` (the default, every sort) reads each post of sort
-        "new" off its own `/duplicates/` request, so a 50-post `new` listing is about 50 reddit
-        requests and several in one script can exhaust reddit's per-address limit (a post reddit
-        refuses is named in `warnings`). The other sorts are one listing request, but reddit has
-        refused that request on every address since 2026-12-18, and then every post is read on
-        its own too (about 25 s for 25 posts, against about 4 s brief). `detail: "brief"` (any
-        sort) builds each post from the community's own feed page with NO per-post request — it
-        returns `RedditFeedPost`: id, title, author {id, name, avatarUrl}, subreddit, permalink,
-        url, domain, postType, score, upvoteRatio, numComments, createdAt, awardCount, language,
-        stickied. It does NOT carry self-text, flair, edit time, your vote or removal, so use
-        full when you need those.
+        `r/all` and `r/popular` are reddit's own feeds, not communities, and have no feed page,
+        so they are refused under `new` and under `detail: "brief"`; when reddit lists nothing
+        for one under another sort, `warnings` says so. Pages of up to 100; pass `nextCursor`
+        back as `after`. The difference from `search`: this needs no topic and answers "what is
+        this community talking about right now". COST: `detail: "full"` (the default, every
+        sort) reads each post of sort "new" off its own `/duplicates/` request, so a 50-post
+        `new` listing is about 50 reddit requests and several in one script can exhaust reddit's
+        per-address limit (a post reddit refuses is named in `warnings`). The other sorts are
+        one listing request, but reddit has refused that request on every address since
+        2026-12-18, and then every post is read on its own too (about 25 s for 25 posts, against
+        about 4 s brief). `detail: "brief"` (any sort) builds each post from the community's own
+        feed page with NO per-post request — it returns `RedditFeedPost`: id, title, author {id,
+        name, avatarUrl}, subreddit, permalink, url, domain, postType, score, upvoteRatio,
+        numComments, createdAt, awardCount, language, stickied. It does NOT carry self-text,
+        flair, edit time, your vote or removal, so use full when you need those.
         """
 
     async def getSubreddit(self, name: str, /) -> Prv_reddit_RedditSubredditProfile_Out:
@@ -175700,6 +177013,39 @@ class Prv_rottentomatoes(Protocol):
         review count, liked/not-liked, Certified Fresh) and Popcornmeter (audience %, average
         rating, rating-count band, Verified Hot), plus year, release date, rating, genres and
         synopsis. Takes a /m/… or /tv/… path or its URL.
+        """
+
+    async def getCriticReviews(self, path: str, options: Prv_rottentomatoes_RtReviewOptions_In | None = None, /) -> Prv_rottentomatoes_RtCriticReviews_Out:
+        """Read the critic reviews behind a movie's or TV season's Tomatometer: critic, publication
+        and quote, plus the critics' consensus. Takes "/m/<slug>" or "/tv/<slug>/s01" (not a
+        whole series) and limit 1-40 (default 10). The site serves at most 40 per title, with no
+        dates or fresh/rotten mark; pass coverage.nextCursor back as after for the next rows.
+        """
+
+    async def getAudienceReviews(self, path: str, options: Prv_rottentomatoes_RtReviewOptions_In | None = None, /) -> Prv_rottentomatoes_RtAudienceReviews_Out:
+        """Read audience reviews of a movie or TV season: star rating out of 5 and text, plus the
+        audience consensus when one exists. Takes "/m/<slug>" or "/tv/<slug>/s01" (not a whole
+        series) and limit 1-40 (default 10). The site serves at most 40 per title, with no
+        dates; pass coverage.nextCursor back as after for the next rows.
+        """
+
+    async def getWhereToWatch(self, path: str, /) -> Prv_rottentomatoes_RtWhereToWatch_Out:
+        """List where a movie, TV series or season can be watched, as its Rotten Tomatoes page
+        shows it: each service with what it offers (subscription, buy, rent, seasons) and its
+        link, plus the showtimes link for a movie in theaters. Takes "/m/<slug>", "/tv/<slug>"
+        or "/tv/<slug>/s01".
+        """
+
+    async def signup(self, args: Any, /) -> Prv_rottentomatoes_signup_return_u0_Out | Prv_rottentomatoes_signup_return_u1_Out | Prv_rottentomatoes_signup_return_u2_Out | Prv_rottentomatoes_signup_return_u3_Out:
+        """Makes a NEW Rotten Tomatoes account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_rottentomatoes_confirmSignup_return_u0_Out | Prv_rottentomatoes_confirmSignup_return_u1_Out | Prv_rottentomatoes_confirmSignup_return_u2_Out | Prv_rottentomatoes_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_rover(Protocol):
@@ -181437,6 +182783,55 @@ class Prv_teamtailor(Protocol):
         different ATS (`bowmark.job_search.atCompany` finds which).
         """
 
+class Prv_techround_co_uk(Protocol):
+    """TechRound (UK business and technology news): search and read articles and pages, browse
+    categories and tags, the London office directory, incubators, authors and the A-Z
+    startup profiles.
+    """
+
+    async def searchArticles(self, queryOrOpts: str | Prv_techround_co_uk_TechRoundArticleOptions_In | None = None, opts: Prv_techround_co_uk_TechRoundArticleOptions_In | None = None, /) -> Prv_techround_co_uk_TechRoundEntryPage_Out:
+        """Searches or lists TechRound's UK business and tech news articles: title, URL, UTC date,
+        excerpt, author. Filter by category, tag or date.
+        """
+
+    async def getArticle(self, idOrSlugOrUrl: str | float, /) -> Prv_techround_co_uk_TechRoundDocument_Out:
+        """Reads one TechRound article in full by id, slug or URL."""
+
+    async def searchPages(self, queryOrOpts: str | Prv_techround_co_uk_TechRoundListOptions_In | None = None, opts: Prv_techround_co_uk_TechRoundListOptions_In | None = None, /) -> Prv_techround_co_uk_TechRoundEntryPage_Out:
+        """Searches or lists TechRound's standing information pages."""
+
+    async def getPage(self, idOrSlugOrUrl: str | float, /) -> Prv_techround_co_uk_TechRoundDocument_Out:
+        """Reads one TechRound page by id, slug or URL."""
+
+    async def searchOffices(self, queryOrOpts: str | Prv_techround_co_uk_TechRoundOfficeOptions_In | None = None, opts: Prv_techround_co_uk_TechRoundOfficeOptions_In | None = None, /) -> Prv_techround_co_uk_TechRoundOfficePage_Out:
+        """Searches TechRound's London office space directory: name, address, area; filter by
+        words, area or tag.
+        """
+
+    async def getOffice(self, slugOrUrl: str, /) -> Prv_techround_co_uk_TechRoundOfficeDetail_Out:
+        """Reads one office listing: address, description, opening hours."""
+
+    async def listTerms(self, kind: Literal["category"] | Literal["tag"] | Literal["office_area"] | Literal["office_tag"], opts: Prv_techround_co_uk_TechRoundListOptions_In | None = None, /) -> Prv_techround_co_uk_TechRoundTermPage_Out:
+        """Lists TechRound's categories, tags, office areas or office tags with record counts."""
+
+    async def getTerm(self, kind: Literal["category"] | Literal["tag"] | Literal["office_area"] | Literal["office_tag"], slugOrId: str | float, /) -> Prv_techround_co_uk_TechRoundTerm_Out:
+        """Reads one category, tag, office area or office tag."""
+
+    async def listIncubators(self, opts: Prv_techround_co_uk_listIncubators_opts_In | None = None, /) -> Prv_techround_co_uk_TechRoundIncubatorPage_Out:
+        """Lists the startup incubators and accelerators TechRound profiles."""
+
+    async def getIncubator(self, slugOrUrl: str, /) -> Prv_techround_co_uk_TechRoundIncubatorDetail_Out:
+        """Reads one incubator or accelerator profile."""
+
+    async def listAuthorArticles(self, authorSlugOrUrl: str, opts: Prv_techround_co_uk_listAuthorArticles_opts_In | None = None, /) -> Prv_techround_co_uk_TechRoundAuthorPage_Out:
+        """Reads a TechRound author and their articles, newest first."""
+
+    async def listStartupProfiles(self, opts: Prv_techround_co_uk_listStartupProfiles_opts_In | None = None, /) -> Prv_techround_co_uk_TechRoundProfilePage_Out:
+        """Lists the names in TechRound's A-Z startup profile directory."""
+
+    async def searchSite(self, query: str, opts: Prv_techround_co_uk_TechRoundListOptions_In | None = None, /) -> Prv_techround_co_uk_TechRoundHitPage_Out:
+        """Searches TechRound's articles, pages and offices at once, returning title, URL and kind."""
+
 class Prv_teladoc(Protocol):
     """Virtual-care company: searches its public Health Library and self-pay visit pricing.
     Booking a visit requires a member login and is out of scope.
@@ -182800,6 +184195,19 @@ class Prv_ticketmaster(Protocol):
     async def listClassifications(self, /) -> list[Prv_ticketmaster_TicketmasterCategory_Out]:
         """The site's category tree (Concerts, Sports, Arts and Theater, Family) with genres under
         each, so a caller can pick a valid category.
+        """
+
+    async def getEvent(self, args: Prv_ticketmaster_GetEventArgs_In, /) -> Prv_ticketmaster_TicketmasterEventDetail_Out:
+        """One event in full by its id: name, start, on-sale and off-sale times, venue with
+        address, classification, artists and the ticket limit. Opens a hosted browser, so it
+        takes about 20 seconds; search already returns most of this.
+        """
+
+    async def listEventOffers(self, args: Prv_ticketmaster_ListEventOffersArgs_In, /) -> Prv_ticketmaster_TicketmasterOffers_Out:
+        """The resale tickets listed for one event, cheapest first: section, row, seats, price per
+        ticket before and with fees, and the quantities sellable. The page asks only for resale
+        listings, so box-office tickets are not included. Opens a hosted browser, about 20
+        seconds. It never buys.
         """
 
 class Prv_ticketmaster_mx(Protocol):
@@ -185119,9 +186527,12 @@ class Prv_ukstudenthouses(Protocol):
         """
 
     async def searchListings(self, city: str, /) -> Prv_ukstudenthouses_searchListings_return_Out:
-        """Lists every student house in one city (name or slug, e.g. "Derby"), across all of the
-        grid's pages, with the count: listing number, link, postcode, bedrooms, bathrooms,
-        from-price per person per month and availability tag.
+        """Lists every student house in one city (name or slug, e.g. "Derby"), for this academic
+        year and the next, with the count: listing number, link, postcode, bedrooms, bathrooms,
+        from-price per person per month and availability tag. Price and tag are those of the
+        year the site shows first, usually the next one, so a house tagged for next August may
+        be free now: `contracts` lists every contract of the house with its academic year,
+        dates, price per person per week and per month, and whether it has started.
         """
 
     async def getListing(self, listing: str, city: str | None = None, /) -> Prv_ukstudenthouses_UkshListing_Out | Prv_ukstudenthouses_UkshNotFound_Out:
@@ -191634,6 +193045,7 @@ class BowmarkProviders(Protocol):
     coinmarketcap: Prv_coinmarketcap
     collegeboard: Prv_collegeboard
     comeet: Prv_comeet
+    companies_house: Prv_companies_house
     compass_living: Prv_compass_living
     completehomewarranty_com: Prv_completehomewarranty_com
     concur: Prv_concur
@@ -191674,6 +193086,7 @@ class BowmarkProviders(Protocol):
     damai: Prv_damai
     dangotecement: Prv_dangotecement
     dansons: Prv_dansons
+    daraz: Prv_daraz
     dat: Prv_dat
     data_cityofchicago: Prv_data_cityofchicago
     data_cms: Prv_data_cms
@@ -191784,6 +193197,7 @@ class BowmarkProviders(Protocol):
     fanatics: Prv_fanatics
     fandango: Prv_fandango
     fandom: Prv_fandom
+    fantasypros_com: Prv_fantasypros_com
     fareharbor: Prv_fareharbor
     farmaciasdirect: Prv_farmaciasdirect
     faros: Prv_faros
@@ -192006,6 +193420,7 @@ class BowmarkProviders(Protocol):
     launchpad: Prv_launchpad
     lazada: Prv_lazada
     lcsc: Prv_lcsc
+    learn_microsoft_com: Prv_learn_microsoft_com
     leboncoin: Prv_leboncoin
     legacy: Prv_legacy
     legacyhomesal: Prv_legacyhomesal
@@ -192443,6 +193858,7 @@ class BowmarkProviders(Protocol):
     tdlr: Prv_tdlr
     teacherspayteachers: Prv_teacherspayteachers
     teamtailor: Prv_teamtailor
+    techround_co_uk: Prv_techround_co_uk
     teladoc: Prv_teladoc
     temu: Prv_temu
     tenders_go_ke: Prv_tenders_go_ke

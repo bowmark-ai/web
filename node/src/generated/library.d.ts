@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7d9d4da7ca5ddc1a71e48542d5fd49b4133388de7c056b046293627bcc8ac6f7
-// 104 capabilities, 1284 providers, 8049 typed functions, 20 refused.
+// Manifest version: 9b6b5bd6b8213764933348c065202e40330a44474d67f95e83bc3b3455a1fa0f
+// 104 capabilities, 1289 providers, 8113 typed functions, 20 refused.
 // 159,822 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 32,918 sites under bowmark.sites, 444,896 functions, sharing 6,855 interface(s).
 //
@@ -12320,6 +12320,21 @@ interface alibabaSearchRow {
   mainImage: string | null;
 }
 
+interface alibabaSearchFilters {
+  assessmentCompany?: "true"; // verified suppliers
+  verifiedPro?: "1"; // Verified Pro suppliers
+  ta?: "y"; // Trade Assurance
+  halfTrust?: "true"; // Alibaba Guaranteed
+  moqt?: string; // minimum order at most, "MOQT100" for 100
+  categoryId?: string; // id from a category link
+  reviewScore?: "4" | "5" | "4.5"; // supplier rated at least
+  freeSample?: "1"; // paid samples offered
+  productAuthTag?: string; // one product certificate, "CE"
+  companyAuthTag?: string; // one supplier certificate, "BSCI"
+  knowledgeGraphId?: string; // id from an attribute link
+  sortType?: "prodSold180"; // best sellers first
+}
+
 interface alibabaRow {
   id: string;
 }
@@ -12339,11 +12354,19 @@ interface alibabaProductRow {
   id: number;
   title: string;
   price: string;
+  priceBeforeDiscount: string | null;
+  priceTiers: { minQuantity: number; maxQuantity: number | null; price: string }[];
+  variantPrices: { variant: string; price: string }[];
+  unit: string | null;
   moq: number;
+  sample: { price: string; maxQuantity: number | null } | null;
+  leadTimes: { minQuantity: number; maxQuantity: number | null; days: number }[];
   images: string[];
   supplierName: string;
   supplierId: number;
   supplierProfileUrl: string | null;
+  specs: { name: string; value: string }[];
+  variants: { name: string; options: { name: string; image: string | null }[] }[];
 }
 
 interface alibabaSupplierRow {
@@ -12568,15 +12591,16 @@ interface ListCoverage {
    */
   interface Unit {
     /**
-     * Search for products by keyword, with an optional price range and page number. Suppliers
-     * worldwide unless `country` (a two-letter code) names the supplier's own country; it is not
-     * where you ship to.
+     * Search for products by keyword, with an optional price range, page number and alibaba.com's
+     * own `filters` (verified suppliers, minimum order, category, sort by sales and more).
+     * Suppliers worldwide unless `country` (a two-letter code) names the supplier's own country;
+     * it is not where you ship to.
      */
-    searchProducts(args: {query: string, language?: string, country?: string, priceMin?: number, priceMax?: number, page?: number}): Promise<alibabaSearchRow[]>;
+    searchProducts(args: {query: string, language?: string, country?: string, priceMin?: number, priceMax?: number, page?: number, filters?: alibabaSearchFilters}): Promise<alibabaSearchRow[]>;
 
     /**
-     * Get detailed information for a single product by ID or URL, including title, price and its
-     * unit, MOQ, images, spec table, variant options and supplier.
+     * Reads one product by ID or URL: today's price and its price breaks by quantity, MOQ, sample
+     * price, lead times, images, spec table, variant options and supplier.
      */
     getProduct(idOrUrl: string | number): Promise<alibabaProductRow>;
 
@@ -12924,6 +12948,9 @@ interface aliexpressProductDetail {
   id: string;
   title: string;
   price?: number;
+  price_sku_id?: string | null; // The `sku_id` of the variant `price` is for, e.g. skus.find((s) => s.sku_id === p.price_sku_id). null when
+    //  no single variant is known to cost it (a price range, none selected, or the selected one costs something else);
+    //  a note then says why.
   original_price?: number;
   currency?: string;
   images: string[];
@@ -13915,156 +13942,14 @@ interface AmericanVisionWindowsAvailability {
 
 declare namespace BowmarkProvider_americashealthrankings {
   // ── America's Health Rankings — the unit's own declarations, verbatim ──
-type AmericasHealthRankingsReadInput = { thing: "core_measures"; where?: AmericasHealthRankingsCoreMeasuresWhere; fields?: string[] } | { thing: "core_measure"; where: AmericasHealthRankingsCoreMeasureWhere; fields?: string[] } | { thing: "core_measureCategories"; where?: AmericasHealthRankingsCoreMeasureCategoriesWhere; fields?: string[] } | { thing: "core_measureMetricData"; where: AmericasHealthRankingsCoreMeasureMetricDataWhere; fields?: string[] } | { thing: "core_tags"; where?: AmericasHealthRankingsCoreTagsWhere; fields?: string[] } | { thing: "core_tag"; where: AmericasHealthRankingsCoreTagWhere; fields?: string[] } | { thing: "core_measuresByTagID"; where: AmericasHealthRankingsCoreMeasuresByTagIDWhere; fields?: string[] } | { thing: "core_geo"; where: AmericasHealthRankingsCoreGeoWhere; fields?: string[] }; // One read: pick a `thing`, give its `where` inputs, list the `fields` you want back. Also reads, the same way (left out here to fit): core_quintilesByMetricAndEdition, core_reports, core_report, core_reportTypes, core_metricData, core_metricDataImports, core_metricDataImportAggregates, core_apiVersionInfo, core_applicationInfo, core_serverStartupTime, core_apiInfo, core_populations, core_populationCat, core_population, core_sources, core_source, core_getSyncTableList, core_syncStatus, core_getTargetDatabases, core_checkTargetSetup, core_getSyncSchedule, core_listSyncSchedules, core_geos, core_geoByFips, core_geoTypes, core_geoMetrics, core_geoMetric, core_geoMetricDataByGeoMetric, core_geoMetricDataByGeo, core_geoMetricDataByFips, core_geoMetricDisparities, core_geoDataImportAggregates, core_geoDataImports.
-
-interface AmericasHealthRankingsCoreMeasuresWhere { // The `where` inputs of the `core_measures` thing.
-  where?: AmericasHealthRankingsCoreMetricFilterInput; // Conditions the results must meet, by field.
-  order?: AmericasHealthRankingsCoreMetricSortInput[]; // Sort order of the results, by field.
-}
-
-interface AmericasHealthRankingsCoreMeasureWhere { // The `where` inputs of the `core_measure` thing.
-  metricId: number; // Metric id (number).
-}
-
-interface AmericasHealthRankingsCoreMeasureCategoriesWhere { // The `where` inputs of the `core_measureCategories` thing.
-  where?: AmericasHealthRankingsCoreMetricCategoryFilterInput; // Conditions the results must meet, by field.
-  order?: AmericasHealthRankingsCoreMetricCategorySortInput[]; // Sort order of the results, by field.
-}
-
-interface AmericasHealthRankingsCoreMeasureMetricDataWhere { // The `where` inputs of the `core_measureMetricData` thing.
-  metricId: number; // Metric id (number).
-  where?: AmericasHealthRankingsCoreMetricDatumFilterInput; // Conditions the results must meet, by field.
-  order?: AmericasHealthRankingsCoreMetricDatumSortInput[]; // Sort order of the results, by field.
-}
-
-interface AmericasHealthRankingsCoreTagsWhere { // The `where` inputs of the `core_tags` thing.
-  where?: AmericasHealthRankingsCoreTagFilterInput; // Conditions the results must meet, by field.
-  order?: AmericasHealthRankingsCoreTagSortInput[]; // Sort order of the results, by field.
-}
-
-interface AmericasHealthRankingsCoreTagWhere { // The `where` inputs of the `core_tag` thing.
-  tagID: number; // Tag id (number).
-}
-
-interface AmericasHealthRankingsCoreMeasuresByTagIDWhere { // The `where` inputs of the `core_measuresByTagID` thing.
-  tagID: number; // Tag id (number).
-  where?: AmericasHealthRankingsCoreMetricFilterInput; // Conditions the results must meet, by field.
-  order?: AmericasHealthRankingsCoreMetricSortInput[]; // Sort order of the results, by field.
-}
-
-interface AmericasHealthRankingsCoreGeoWhere { // The `where` inputs of the `core_geo` thing.
-  geoId: number; // Geo id (number).
-}
-
-interface AmericasHealthRankingsReadAnswers { // What each `thing` answers. Only the `fields` you asked for are filled.
-  core_measures: AmericasHealthRankingsCoreMetric[] | null; // Reads core measures records from this site.
-  core_measure: AmericasHealthRankingsCoreMetric | null; // Reads core measure records from this site.
-  core_measureCategories: AmericasHealthRankingsCoreMetricCategory[] | null; // Reads core measure categories records from this site.
-  core_measureMetricData: AmericasHealthRankingsCoreMetricDatum[] | null; // Reads core measure metric data records from this site.
-  core_tags: AmericasHealthRankingsCoreTag[] | null; // Reads core tags records from this site.
-  core_tag: AmericasHealthRankingsCoreTag | null; // Reads core tag records from this site.
-  core_measuresByTagID: AmericasHealthRankingsCoreMetric[] | null; // Reads core measures by tag id records from this site.
-  core_geo: AmericasHealthRankingsCoreGeo | null; // Reads core geo records from this site.
-}
-
-type AmericasHealthRankingsReadAnswer = AmericasHealthRankingsCoreMetric[] | AmericasHealthRankingsCoreMetric | AmericasHealthRankingsCoreMetricCategory[] | AmericasHealthRankingsCoreMetricDatum[] | AmericasHealthRankingsCoreTag[] | AmericasHealthRankingsCoreTag | AmericasHealthRankingsCoreGeo | null; // The answer for the `thing` you picked: its type is that thing's entry in AmericasHealthRankingsReadAnswers.
-
-interface AmericasHealthRankingsCoreMetricFilterInput { // Core metric filter input record. Shows 4 of its 49 inputs; any other is accepted by name.
-  and?: Record<string, unknown>[]; // Values to match on and of core metric filter input (record).
-  or?: Record<string, unknown>[]; // Values to match on or of core metric filter input (record).
-  metricId?: Record<string, unknown>; // Match on metric id of core metric filter input (record).
-  description?: Record<string, unknown>; // Match on description of core metric filter input (record).
-}
-
-interface AmericasHealthRankingsCoreMetricSortInput { // Core metric sort input record. Shows 4 of its 29 inputs; any other is accepted by name.
-  metricId?: "ASC" | "DESC"; // Metric id of core metric sort input (one of the listed values). Values: ASC, DESC.
-  metricCategoryId?: "ASC" | "DESC"; // Metric category id of core metric sort input (one of the listed values). Values: ASC, DESC.
-  displayName?: "ASC" | "DESC"; // Display name of core metric sort input (one of the listed values). Values: ASC, DESC.
-  description?: "ASC" | "DESC"; // Description of core metric sort input (one of the listed values). Values: ASC, DESC.
-}
-
-interface AmericasHealthRankingsCoreMetric { // Core metric record. Shows 4 of its 43 fields; ask for any other by name in `fields`.
-  metricId?: string | null; // Metric id of core metric (text).
-  metricCategoryId?: number | null; // Metric category id of core metric (number).
-  displayName?: string | null; // Display name of core metric (text).
-  description?: string | null; // Description of core metric (text).
-}
-
-interface AmericasHealthRankingsCoreMetricCategoryFilterInput { // Core metric category filter input record. Shows 4 of its 8 inputs; any other is accepted by name.
-  and?: Record<string, unknown>[]; // Values to match on and of core metric category filter input (record).
-  or?: Record<string, unknown>[]; // Values to match on or of core metric category filter input (record).
-  metricCategoryId?: Record<string, unknown>; // Match on metric category id of core metric category filter input (record).
-  displayName?: Record<string, unknown>; // Match on display name of core metric category filter input (record).
-}
-
-interface AmericasHealthRankingsCoreMetricCategorySortInput { // Core metric category sort input record.
-  metricCategoryId?: "ASC" | "DESC"; // Metric category id of core metric category sort input (one of the listed values). Values: ASC, DESC.
-  displayName?: "ASC" | "DESC"; // Display name of core metric category sort input (one of the listed values). Values: ASC, DESC.
-  catDesc?: "ASC" | "DESC"; // Cat desc of core metric category sort input (one of the listed values). Values: ASC, DESC.
-  displayOrder?: "ASC" | "DESC"; // Display order of core metric category sort input (one of the listed values). Values: ASC, DESC.
-}
-
-interface AmericasHealthRankingsCoreMetricCategory { // Core metric category record. Shows 4 of its 5 fields; ask for any other by name in `fields`.
-  description?: string | null; // Description of core metric category (text).
-  metricCategoryId?: number | null; // Metric category id of core metric category (number).
-  displayName?: string | null; // Display name of core metric category (text).
-  displayOrder?: number | null; // Display order of core metric category (number).
-}
-
-interface AmericasHealthRankingsCoreMetricDatumFilterInput { // Core metric datum filter input record. Shows 4 of its 21 inputs; any other is accepted by name.
-  and?: Record<string, unknown>[]; // Values to match on and of core metric datum filter input (record).
-  or?: Record<string, unknown>[]; // Values to match on or of core metric datum filter input (record).
-  metricDataId?: Record<string, unknown>; // Match on metric data id of core metric datum filter input (record).
-  metricId?: Record<string, unknown>; // Match on metric id of core metric datum filter input (record).
-}
-
-interface AmericasHealthRankingsCoreMetricDatumSortInput { // Core metric datum sort input record. Shows 4 of its 18 inputs; any other is accepted by name.
-  metricDataId?: "ASC" | "DESC"; // Metric data id of core metric datum sort input (one of the listed values). Values: ASC, DESC.
-  metricId?: "ASC" | "DESC"; // Metric id of core metric datum sort input (one of the listed values). Values: ASC, DESC.
-  stateCode?: "ASC" | "DESC"; // State code of core metric datum sort input (one of the listed values). Values: ASC, DESC.
-  rank?: "ASC" | "DESC"; // Rank of core metric datum sort input (one of the listed values). Values: ASC, DESC.
-}
-
-interface AmericasHealthRankingsCoreMetricDatum { // Core metric datum record. Shows 4 of its 20 fields; ask for any other by name in `fields`.
-  metricDataId?: string | null; // Metric data id of core metric datum (text).
-  valueDisplay?: string | null; // Value display of core metric datum (text).
-  metricId?: number | null; // Metric id of core metric datum (number).
-  stateCode?: string | null; // State code of core metric datum (text).
-}
-
-interface AmericasHealthRankingsCoreTagFilterInput { // Core tag filter input record. Shows 4 of its 12 inputs; any other is accepted by name.
-  and?: Record<string, unknown>[]; // Values to match on and of core tag filter input (record).
-  or?: Record<string, unknown>[]; // Values to match on or of core tag filter input (record).
-  tagID?: Record<string, unknown>; // Match on tag id of core tag filter input (record).
-  description?: Record<string, unknown>; // Match on description of core tag filter input (record).
-}
-
-interface AmericasHealthRankingsCoreTagSortInput { // Core tag sort input record. Shows 4 of its 8 inputs; any other is accepted by name.
-  tagID?: "ASC" | "DESC"; // Tag id of core tag sort input (one of the listed values). Values: ASC, DESC.
-  tagTypeID?: "ASC" | "DESC"; // Tag type id of core tag sort input (one of the listed values). Values: ASC, DESC.
-  parentTagID?: "ASC" | "DESC"; // Parent tag id of core tag sort input (one of the listed values). Values: ASC, DESC.
-  description?: "ASC" | "DESC"; // Description of core tag sort input (one of the listed values). Values: ASC, DESC.
-}
-
-interface AmericasHealthRankingsCoreTag { // Core tag record. Shows 4 of its 11 fields; ask for any other by name in `fields`.
-  tagID?: number | null; // Tag id of core tag (number).
-  tagTypeID?: number | null; // Tag type id of core tag (number).
-  parentTagID?: number | null; // Parent tag id of core tag (number).
-  description?: string | null; // Description of core tag (text).
-}
-
-interface AmericasHealthRankingsCoreGeo { // Core geo record. Shows 4 of its 10 fields; ask for any other by name in `fields`.
-  geoId?: string | null; // Geo id of core geo (text).
-  geoTypeId?: number | null; // Geo type id of core geo (number).
-  geoName?: string | null; // Geo name of core geo (text).
-  description?: string | null; // Description of core geo (text).
-}
-
 interface AmericasHealthRankingsReport {
-  editionId: number;
+  id: number;
   name: string;
   year: number;
   reportType: "annual" | "senior" | "womenAndChildren" | "other";
+  publishedAt: string;
+  url: string;
+  summary: string | null;
 }
 
 interface AmericasHealthRankingsMeasure {
@@ -14095,29 +13980,27 @@ interface GetMeasureDataArgs {
 }
 
   /**
-   * Public U.S. health-ranking report editions, measures, and state-level measure history from
-   * America's Health Rankings. For a bare site request, start with the current report editions.
+   * Public U.S. health-ranking reports, measures, and state-level measure history from America's
+   * Health Rankings. For a bare site request, start with the current reports.
    */
   interface Unit {
-    /** Lists America's Health Rankings report editions, their year, and report type. */
+    /**
+     * Lists America's Health Rankings reports and briefs, newest first, with year, type, summary
+     * and page URL.
+     */
     listReports(): Promise<AmericasHealthRankingsReport[]>;
 
-    /** Finds public health measures by name, returning ids needed to retrieve a state's history. */
+    /**
+     * Finds public health measures by name, returning the id getMeasureData takes. Descriptions
+     * come from getMeasureData.
+     */
     searchMeasures(query: string): Promise<AmericasHealthRankingsMeasure[]>;
 
     /**
-     * Returns a measure's published history and rank for one two-letter U.S. state code, e.g. {
-     * measureId: 173, state: "CA" }.
+     * Returns a measure's published history and rank for one U.S. state ("US" is the national
+     * figure), e.g. { measureId: 173, state: "CA" }.
      */
     getMeasureData(args: GetMeasureDataArgs): Promise<AmericasHealthRankingsMeasureData>;
-
-    /**
-     * Reads anything this site offers in one call: pick a `thing` (core_measure, core_measures,
-     * core_measuresByTagID, core_measureCategories, core_measureMetricData, core_tag, ...), give
-     * its `where` inputs, and list the `fields` you want back as dot paths like "state.stateName";
-     * omit `fields` for every plain field.
-     */
-    read(input: AmericasHealthRankingsReadInput): Promise<AmericasHealthRankingsReadAnswer>;
   }
 }
 
@@ -14664,8 +14547,8 @@ interface AncestrySurnameOrigin {
 
 interface AncestrySearchMessageBoardsArgs {
   surname?: string; // a family name; its board is surnames.<name>
-  board?: string; // a board id, instead of surname
-  page?: number; // from 1, 25 threads a page
+  board?: string; // a board id, instead of surname; a category such as topics.cemetery answers with the boards inside it
+  page?: number; // from 1, 10 threads a page
 }
 
 interface AncestryBoardThread {
@@ -14741,7 +14624,7 @@ interface AncestryCollection {
   interface Unit {
     /**
      * Lists the threads on one Ancestry message board (a surname, locality or topic board such as
-     * surnames.smith), 25 a page, with author, reply count and last post.
+     * surnames.smith), 10 a page, with author, reply count and last post.
      */
     searchMessageBoards(args: AncestrySearchMessageBoardsArgs): Promise<AncestryBoardPage>;
 
@@ -16194,8 +16077,7 @@ interface ApHistoryEvent {
   interface Unit {
     /**
      * Lists the stories on the apnews.com homepage right now (title, article url, last-updated
-     * time), in page order. `limit` defaults to 30, max 200. Reads through a browser that clears
-     * Cloudflare's challenge, so a call takes several seconds.
+     * time), in page order. `limit` defaults to 30, max 200.
      */
     listLatestNews(args?: ListLatestNewsArgs): Promise<ApLatestNews>;
 
@@ -16208,8 +16090,8 @@ interface ApHistoryEvent {
     /**
      * Searches apnews.com for `query` and returns that page of matching articles, videos and photo
      * galleries (title, url, type, description, byline, published time) plus the total result and
-     * page counts. `page` is 1-based (default 1, 10 hits a page); `sort` is relevance (default),
-     * newest or oldest.
+     * page counts. `page` is 1-based (default 1, 10 hits a page, at most 20 pages of any search);
+     * `sort` is relevance (default), newest or oldest.
      */
     searchArticles(args: SearchArticlesArgs): Promise<ApSearchPage>;
 
@@ -44427,6 +44309,525 @@ interface ComeetBoard {
   }
 }
 
+declare namespace BowmarkProvider_companies_house {
+  // ── Companies House — the unit's own declarations, verbatim ──
+interface companies_houseCompanyHit {
+  name: string;
+  companyNumber: string | null; // what the company reads take
+  summary: string | null; // the site's date line
+  incorporatedOn: string | null;
+  dissolvedOn: string | null;
+  matchingPreviousName: string | null;
+  address: string | null;
+  url: string;
+}
+
+interface companies_houseOfficerHit {
+  name: string;
+  officerId: string | null;
+  appointmentCount: number | null;
+  dateOfBirth: string | null; // month and year
+  matchingName: string | null;
+  address: string | null;
+  url: string;
+}
+
+interface companies_houseDisqualifiedHit {
+  name: string;
+  disqualifiedOfficerId: string | null;
+  kind: string; // "person", "company", or "disqualified_officer" in searchRegister
+  dateOfBirth: string | null;
+  address: string | null;
+  url: string;
+}
+
+type companies_houseRegisterHit = { name: string; companyNumber: string | null /* what the company reads take */; summary: string | null /* the site's date line */; incorporatedOn: string | null; dissolvedOn: string | null; matchingPreviousName: string | null; address: string | null; url: string; kind: "company" } | { name: string; officerId: string | null; appointmentCount: number | null; dateOfBirth: string | null /* month and year */; matchingName: string | null; address: string | null; url: string; kind: "officer" } | companies_houseDisqualifiedHit;
+
+interface companies_houseAdvancedRow {
+  name: string;
+  companyNumber: string;
+  companyStatus: string | null;
+  companyType: string | null;
+  incorporatedOn: string | null;
+  dissolvedOn: string | null;
+  address: string | null;
+  sicCodes: string[];
+  url: string;
+}
+
+interface companies_houseIndexRow {
+  name: string;
+  companyNumber: string;
+  companyStatus: string | null;
+  url: string;
+}
+
+interface companies_houseDissolvedRow {
+  name: string;
+  previousName: string | null;
+  companyNumber: string;
+  incorporatedOn: string | null;
+  dissolvedOn: string | null;
+  address: string | null;
+}
+
+interface companies_houseCompany {
+  status: string; // "found" or "not_found"
+  companyNumber: string;
+  companyName?: string;
+  companyStatus?: string | null;
+  companyType?: string | null;
+  companySubtype?: string | null;
+  notices?: string[];
+  address?: string | null;
+  addressType?: string | null;
+  start?: { label: string | null; date: string | null };
+  end?: { label: string | null; date: string | null };
+  accounts?: string | null;
+  confirmationStatement?: string | null;
+  sicCodes?: string[];
+  previousNames?: { name: string; period: string }[];
+  url?: string;
+}
+
+interface companies_houseFiling {
+  date: string;
+  type: string | null;
+  description: string;
+  documentUrl: string | null;
+  pages: number | null;
+}
+
+interface companies_houseOfficer {
+  name: string;
+  officerId: string | null;
+  role: string | null;
+  officerStatus: string | null;
+  appointedOn: string | null;
+  resignedOn: string | null;
+  dateOfBirth: string | null;
+  nationality: string | null;
+  countryOfResidence: string | null;
+  occupation: string | null;
+  address: string | null;
+}
+
+interface companies_housePerson {
+  name: string | null;
+  statement: string | null;
+  pscStatus: string | null;
+  notifiedOn: string | null;
+  ceasedOn: string | null;
+  dateOfBirth: string | null;
+  nationality: string | null;
+  countryOfResidence: string | null;
+  naturesOfControl: string[];
+  address: string | null;
+  legalForm: string | null;
+  governingLaw: string | null;
+  placeRegistered: string | null;
+  registrationNumber: string | null;
+}
+
+interface companies_houseChargeRow {
+  title: string;
+  chargeId: string | null;
+  chargeStatus: string | null;
+  createdOn: string | null;
+  deliveredOn: string | null;
+  personsEntitled: string[];
+  description: string | null;
+  url: string | null;
+}
+
+interface companies_houseCharge {
+  status: string; // "found" or "not_found"
+  companyNumber: string;
+  chargeId: string;
+  title?: string;
+  chargeStatus?: string | null;
+  createdOn?: string | null;
+  deliveredOn?: string | null;
+  satisfiedOn?: string | null;
+  assetsCeasedReleased?: string | null;
+  personsEntitled?: string[];
+  particulars?: { heading: string; text: string }[];
+  transactions?: string[];
+  url?: string;
+}
+
+interface companies_houseInsolvency {
+  status: string; // "found" or "not_found"
+  companyName: string | null;
+  companyNumber: string;
+  caseCount: number;
+  cases: { caseNumber: number | null; type: string; dates: { event: string; date: string }[]; practitioners: { role: string; name: string | null; address: string | null; appointedOn: string | null }[] }[];
+}
+
+interface companies_houseEstablishment {
+  name: string;
+  companyNumber: string;
+  town: string | null;
+  establishmentStatus: string | null;
+  url: string;
+}
+
+interface companies_houseAppointment {
+  companyName: string;
+  companyNumber: string | null;
+  companyStatus: string | null;
+  role: string | null;
+  appointmentStatus: string | null;
+  appointedOn: string | null;
+  resignedOn: string | null;
+  nationality: string | null;
+  countryOfResidence: string | null;
+  occupation: string | null;
+  address: string | null;
+}
+
+interface companies_houseDisqualification {
+  status: string; // "found" or "not_found"
+  disqualifiedOfficerId: string;
+  kind?: string;
+  name?: string;
+  dateOfBirth?: string | null;
+  nationality?: string | null;
+  disqualifications?: { type: string; orderedOn: string | null; startDate: string | null; endDate: string | null; reason: string | null; companies: string[]; caseReference: string | null; court: string | null; address: string | null }[];
+  url?: string;
+}
+
+interface companies_houseSearchArgs {
+  query: string;
+  page?: number;
+}
+
+interface companies_houseOfficerSearchArgs {
+  query: string;
+  location?: string; // town or postcode area to prefer
+  page?: number;
+}
+
+interface companies_houseAdvancedArgs {
+  nameIncludes?: string;
+  nameExcludes?: string;
+  address?: string;
+  status?: string | string[]; // active, dissolved, liquidation, administration, …
+  companyType?: string | string[]; // ltd, plc, llp, oversea-company, …
+  companySubtype?: string | string[]; // community-interest-company, …
+  sicCode?: string; // five digits
+  incorporatedFrom?: string; // YYYY-MM-DD
+  incorporatedTo?: string; // YYYY-MM-DD
+  dissolvedFrom?: string; // YYYY-MM-DD
+  dissolvedTo?: string; // YYYY-MM-DD
+  page?: number;
+}
+
+interface companies_houseAlphabeticalArgs {
+  name: string;
+  cursor?: string;
+}
+
+interface companies_houseDissolvedArgs {
+  query: string;
+  searchIn?: "name_at_dissolution" | "previous_names";
+  sort?: "best_match" | "alphabetical";
+  page?: number;
+  cursor?: string; // with sort "alphabetical"
+}
+
+interface companies_houseCompanyArgs {
+  company: string;
+}
+
+interface companies_houseTabArgs {
+  company: string;
+  page?: number;
+}
+
+interface companies_houseOfficersArgs {
+  company: string;
+  currentOnly?: boolean;
+  page?: number;
+}
+
+interface companies_houseChargesArgs {
+  company: string;
+  outstandingOnly?: boolean;
+  page?: number;
+}
+
+interface companies_houseChargeArgs {
+  company: string;
+  chargeId: string; // from listCharges
+}
+
+interface companies_houseAppointmentsArgs {
+  officerId: string; // from searchOfficers or listCompanyOfficers
+  page?: number;
+}
+
+interface companies_houseDisqualifiedArgs {
+  disqualifiedOfficerId: string; // from searchDisqualifiedOfficers
+}
+
+interface companies_houseRegisterPage {
+  results: companies_houseRegisterHit[];
+  total: number | null; // null when the site prints no count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  hasMore: boolean;
+  nextPage: number | null;
+}
+
+interface companies_houseCompanyPage {
+  results: companies_houseCompanyHit[];
+  total: number | null; // null when the site prints no count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  hasMore: boolean;
+  nextPage: number | null;
+}
+
+interface companies_houseOfficerPage {
+  results: companies_houseOfficerHit[];
+  total: number | null; // null when the site prints no count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  hasMore: boolean;
+  nextPage: number | null;
+}
+
+interface companies_houseDisqualifiedPage {
+  results: companies_houseDisqualifiedHit[];
+  total: number | null; // null when the site prints no count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  hasMore: boolean;
+  nextPage: number | null;
+}
+
+interface companies_houseAdvancedPage {
+  results: companies_houseAdvancedRow[];
+  total: number | null; // null when the site prints no count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  hasMore: boolean;
+  nextPage: number | null;
+}
+
+interface companies_houseIndexPage {
+  results: companies_houseIndexRow[];
+  total: number | null; // null when the site prints no count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  coverage: { nextCursor: string | null; previousCursor: string | null };
+}
+
+interface companies_houseDissolvedPage {
+  results: companies_houseDissolvedRow[];
+  total: number | null; // null when the site prints no count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  hasMore?: boolean;
+  nextPage?: number | null;
+  coverage?: { nextCursor: string | null; previousCursor: string | null };
+}
+
+interface companies_houseFilingPage {
+  results: companies_houseFiling[];
+  total: number | null; // null when the site prints no count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  hasMore: boolean;
+  nextPage: number | null;
+  status: string; // "found" or "not_found"
+  companyName: string | null;
+  companyNumber: string;
+}
+
+interface companies_houseOfficersPage {
+  results: companies_houseOfficer[];
+  total: number | null; // null when the site prints no count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  hasMore: boolean;
+  nextPage: number | null;
+  status: string; // "found" or "not_found"
+  companyName: string | null;
+  companyNumber: string;
+  officerCount: number | null;
+  resignedCount: number | null;
+}
+
+interface companies_housePersonsPage {
+  results: companies_housePerson[];
+  total: number | null; // null when the site prints no count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  hasMore: boolean;
+  nextPage: number | null;
+  status: string; // "found" or "not_found"
+  companyName: string | null;
+  companyNumber: string;
+  listName: string;
+  activeCount: number | null;
+  activeStatementCount: number | null;
+}
+
+interface companies_houseChargesPage {
+  results: companies_houseChargeRow[];
+  total: number | null; // null when the site prints no count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  hasMore: boolean;
+  nextPage: number | null;
+  status: string; // "found" or "not_found"
+  companyName: string | null;
+  companyNumber: string;
+  chargeCount: number | null;
+  outstandingCount: number | null;
+  satisfiedCount: number | null;
+  partSatisfiedCount: number | null;
+}
+
+interface companies_houseEstablishmentsPage {
+  results: companies_houseEstablishment[];
+  total: number | null; // null when the site prints no count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  hasMore: boolean;
+  nextPage: number | null;
+  status: string; // "found" or "not_found"
+  companyName: string | null;
+  companyNumber: string;
+  establishmentCount: number | null;
+  openCount: number | null;
+  closedCount: number | null;
+}
+
+interface companies_houseAppointmentsPage {
+  results: companies_houseAppointment[];
+  total: number | null; // null when the site prints no count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  hasMore: boolean;
+  nextPage: number | null;
+  status: string; // "found" or "not_found"
+  officerId: string;
+  name: string | null;
+  dateOfBirth: string | null;
+}
+
+  /**
+   * Companies House, the UK company register: search companies, officers and disqualified
+   * directors, and read a company's overview, filings, officers, owners, charges and insolvency.
+   */
+  interface Unit {
+    /**
+     * DEFAULT for a bare "find-and-update.company-information.service.gov.uk" with a name in hand.
+     * Searches companies, officers and disqualified officers together by name or company number,
+     * as the site's search box does.
+     */
+    searchRegister(args: companies_houseSearchArgs): Promise<companies_houseRegisterPage>;
+
+    /**
+     * Search UK companies by name or number; returns each company number, which the other reads
+     * take.
+     */
+    searchCompanies(args: companies_houseSearchArgs): Promise<companies_houseCompanyPage>;
+
+    /**
+     * Search company officers (directors, secretaries, LLP members) by name; returns officer ids
+     * for listOfficerAppointments.
+     */
+    searchOfficers(args: companies_houseOfficerSearchArgs): Promise<companies_houseOfficerPage>;
+
+    /**
+     * Search people and companies disqualified from acting as a director; returns ids for
+     * getDisqualifiedOfficer.
+     */
+    searchDisqualifiedOfficers(args: companies_houseSearchArgs): Promise<companies_houseDisqualifiedPage>;
+
+    /**
+     * Find companies by name words, registered address, status, type, SIC code and incorporation
+     * or dissolution dates.
+     */
+    searchCompaniesAdvanced(args: companies_houseAdvancedArgs): Promise<companies_houseAdvancedPage>;
+
+    /** Browse company names in alphabetical order around a name. */
+    searchCompaniesAlphabetical(args: companies_houseAlphabeticalArgs): Promise<companies_houseIndexPage>;
+
+    /** Search companies dissolved in past decades by their name at dissolution or a previous name. */
+    searchDissolvedCompanies(args: companies_houseDissolvedArgs): Promise<companies_houseDissolvedPage>;
+
+    /**
+     * One company's overview by number or link: status, type, address, dates, accounts, SIC codes,
+     * previous names.
+     */
+    getCompany(args: companies_houseCompanyArgs): Promise<companies_houseCompany>;
+
+    /** The documents filed for a company, newest first, with PDF links. */
+    listFilingHistory(args: companies_houseTabArgs): Promise<companies_houseFilingPage>;
+
+    /** A company's directors and secretaries, current and past (currentOnly for current). */
+    listCompanyOfficers(args: companies_houseOfficersArgs): Promise<companies_houseOfficersPage>;
+
+    /**
+     * Who controls a company: persons with significant control, or an overseas entity's beneficial
+     * owners.
+     */
+    listPersonsWithSignificantControl(args: companies_houseTabArgs): Promise<companies_housePersonsPage>;
+
+    /** The charges (mortgages and other security) registered against a company. */
+    listCharges(args: companies_houseChargesArgs): Promise<companies_houseChargesPage>;
+
+    /** One charge in full, by company and chargeId from listCharges. */
+    getCharge(args: companies_houseChargeArgs): Promise<companies_houseCharge>;
+
+    /**
+     * A company's insolvency cases: liquidation, administration, receivership, voluntary
+     * arrangement.
+     */
+    getInsolvency(args: companies_houseCompanyArgs): Promise<companies_houseInsolvency>;
+
+    /** The UK branches registered by an overseas company. */
+    listUkEstablishments(args: companies_houseTabArgs): Promise<companies_houseEstablishmentsPage>;
+
+    /** Every company one officer record is or was appointed to. */
+    listOfficerAppointments(args: companies_houseAppointmentsArgs): Promise<companies_houseAppointmentsPage>;
+
+    /** One disqualified director: dates, reason, court and the companies concerned. */
+    getDisqualifiedOfficer(args: companies_houseDisqualifiedArgs): Promise<companies_houseDisqualification>;
+  }
+}
+
 declare namespace BowmarkProvider_compass_living {
   // ── Compass Living — the unit's own declarations, verbatim ──
 interface CommunityWithForms {
@@ -48853,6 +49254,104 @@ interface dansonsRegisterableProduct {
      * info.
      */
     identifyProduct(query: string): Promise<dansonsRegisterableProduct[]>;
+  }
+}
+
+declare namespace BowmarkProvider_daraz {
+  // ── Daraz — the unit's own declarations, verbatim ──
+interface DarazVariant {
+  sku_id: string;
+  options: Record<string, string>; // e.g. { "Color Family": "Black" }; empty when there is one variant
+  price: number | null; // what it sells for
+  price_text: string | null; // as printed, e.g. "Rs. 1,485"
+  voucher_price: number | null; // with the voucher on the page, which the shopper has to collect
+  list_price: number | null; // struck out, when a discount is running
+  in_stock: boolean | null; // null when Daraz does not say
+  image: string | null;
+  url: string;
+}
+
+interface DarazDelivery {
+  title: string;
+  fee: number | null;
+  fee_text: string | null;
+  estimate: string | null; // e.g. "Guaranteed by 29 Dec-4 Jan"
+}
+
+interface DarazProduct {
+  id: string;
+  sku_id: string; // the variant price, stock, delivery and images are for: the url's, else Daraz's pick
+  url: string;
+  title: string;
+  price: number | null;
+  price_text: string | null;
+  voucher_price: number | null;
+  list_price: number | null;
+  in_stock: boolean | null;
+  country: string;
+  currency: string;
+  brand: string | null;
+  category: string[]; // broadest first
+  rating: number | null; // out of 5; null when nobody rated it
+  review_count: number | null;
+  seller: { id: string | null; name: string | null; url: string | null; positive_rating: string | null /* e.g. "99%" */ };
+  variants: DarazVariant[];
+  delivery: DarazDelivery[]; // to deliver_to
+  deliver_to: string | null; // the address Daraz assumed
+  attributes: Record<string, string>;
+  highlights: string | null;
+  description: string | null;
+  images: string[];
+  warnings: string[];
+}
+
+interface DarazShopRow {
+  id: string;
+  sku_id: string | null;
+  title: string;
+  url: string; // pass it to getProduct
+  price: number;
+  price_text: string; // as printed, e.g. "Rs. 2,449"
+  list_price: number | null; // before the discount, when one is running
+  currency: string;
+  rating: number | null;
+  review_count: number | null;
+  sold: string | null; // as printed, e.g. "8.6K sold"
+  seller: string | null;
+  brand: string | null;
+  location: string | null; // ships from
+  in_stock: boolean | null;
+  image: string | null;
+  ad: boolean; // a paid placement
+}
+
+interface DarazShopPage {
+  country: string;
+  shop: { id: string; name: string | null; url: string };
+  results: DarazShopRow[];
+  total: number | null; // how many products the shop has
+  page: number; // always 1: Daraz ignores the page number of a shop list
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Daraz (Pakistan, Bangladesh, Sri Lanka, Nepal): read one product's prices, variants, stock,
+   * seller, rating and delivery, and list a shop's products.
+   */
+  interface Unit {
+    /**
+     * Reads one Daraz product by its page's url: price and price before the discount per variant,
+     * stock, seller, rating, delivery fee and dates, description and pictures.
+     */
+    getProduct(args: {url: string, timeoutMs?: number /* at most, default 45000 */}): Promise<DarazProduct>;
+
+    /**
+     * Lists the first 40 products of one Daraz shop by the shop's url, with price, price before,
+     * rating, sold count and link, and how many products the shop has.
+     */
+    listShopProducts(args: {url: string /* a /shop/<name>/ page, or seller.url from getProduct */, timeoutMs?: number /* at most, default 45000 */}): Promise<DarazShopPage>;
   }
 }
 
@@ -57667,6 +58166,11 @@ interface ebayCheckoutItem {
   id?: string;
 } // prices are decimal strings
 
+interface ebayWatchResult {
+  itemId: string;
+  watching: boolean;
+}
+
 interface ebayAccount {
   email: string;
   username: string;
@@ -57805,6 +58309,34 @@ interface ebayProfile {
      * row count (default 20, ceiling 200).
      */
     getMyListings(args?: {limit?: number}, opts?: ConnectionOption): Promise<ebayItem[]>;
+
+    /**
+     * Add one unit of a listing to the caller's own eBay cart and return the cart, with a
+     * `checkout` handoff pointing at eBay's cart page. An item already in the cart is left as it
+     * is. Needs a signed-in eBay account. Bowmark never checks out or pays. Throws if the cart
+     * does not show the item afterwards; not yet run on a signed-in account.
+     */
+    addToCart(args: string | {itemId: string}, opts?: ConnectionOption): Promise<ebayCart>;
+
+    /**
+     * Remove a listing from the caller's own eBay cart and return what is left. Needs a signed-in
+     * eBay account. Throws if the item was not in the cart or is still there afterwards; not yet
+     * run on a signed-in account.
+     */
+    removeFromCart(args: string | {itemId: string}, opts?: ConnectionOption): Promise<ebayCart>;
+
+    /**
+     * Add a listing to the caller's eBay watch list. Needs a signed-in eBay account. Throws if the
+     * watch list does not show the item afterwards; not yet run on a signed-in account.
+     */
+    addToWatchlist(args: string | {itemId: string}, opts?: ConnectionOption): Promise<ebayWatchResult>;
+
+    /**
+     * Remove a listing from the caller's eBay watch list. Needs a signed-in eBay account. Throws
+     * if the item was not on the list or is still there afterwards; not yet run on a signed-in
+     * account.
+     */
+    removeFromWatchlist(args: string | {itemId: string}, opts?: ConnectionOption): Promise<ebayWatchResult>;
 
     /**
      * The caller's own eBay shopping cart: each item's id, title, unit price, quantity, condition,
@@ -64688,6 +65220,154 @@ interface WatchResult {
   }
 }
 
+declare namespace BowmarkProvider_fantasypros_com {
+  // ── FantasyPros — the unit's own declarations, verbatim ──
+interface FantasyProsTable {
+  title: string | null; // e.g. "Passing Stats", "Game Log"
+  columns: string[];
+  rows: Record<string, string>[]; // keyed by column name; a repeated name is prefixed by its group, e.g. "Rushing yds"
+}
+
+interface FantasyProsPlayerRef {
+  name: string;
+  player: string; // page slug; pass to getPlayer with sport
+  sport: "nfl" | "mlb" | "nba" | "nhl";
+  team: string | null;
+  position: string | null;
+  rank: number | null; // overall expert consensus rank
+  url: string;
+}
+
+interface FantasyProsPlayerPage {
+  results: FantasyProsPlayerRef[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface FantasyProsPlayer {
+  name: string;
+  player: string;
+  sport: "nfl" | "mlb" | "nba" | "nhl";
+  url: string;
+  position: string | null;
+  team: string | null;
+  bio: string[];
+  news: { title: string; url: string; text: string }[];
+  tables: FantasyProsTable[]; // rankings, projections, averages, recent games
+}
+
+interface FantasyProsPlayerTables {
+  name: string;
+  player: string;
+  sport: "nfl" | "mlb" | "nba" | "nhl";
+  url: string;
+  tables: FantasyProsTable[];
+}
+
+interface FantasyProsTeamRef {
+  name: string;
+  team: string;
+  sport: "nfl" | "mlb" | "nba" | "nhl";
+  url: string;
+}
+
+interface FantasyProsTeamPage {
+  results: FantasyProsTeamRef[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface FantasyProsTeam {
+  name: string;
+  team: string;
+  sport: "nfl" | "mlb" | "nba" | "nhl";
+  division: string | null;
+  url: string;
+  roster: { name: string; player: string; group: string /* e.g. "Quarterbacks", "Pitchers" */; details: Record<string, string> }[];
+  stats: FantasyProsTable[]; // team totals; NFL only, otherwise empty
+}
+
+interface FantasyProsSchedule {
+  name: string;
+  team: string;
+  sport: "nfl" | "mlb" | "nba" | "nhl";
+  url: string;
+  games: { date: string; opponent: string; week: string | null; score: string | null }[];
+}
+
+interface FantasyProsRankings {
+  results: { rank: number | null; name: string; player: string | null; team: string | null; position: string | null; positionRank: string | null; best: number | null; worst: number | null; average: number | null; byeWeek: number | null; url: string | null }[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  season: string;
+  rankingType: string;
+  updated: string | null;
+}
+
+interface FantasyProsNewsPage {
+  results: { title: string; url: string | null; player: string | null; date: string | null; text: string; fantasyImpact: string | null; category: string | null }[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Look up an NFL, MLB, NBA or NHL player or team on FantasyPros: latest news, stats, game log,
+   * roster, schedule and expert consensus rankings.
+   */
+  interface Unit {
+    /**
+     * Finds NFL, MLB, NBA and NHL players on FantasyPros by name (25 per page). Without sport it
+     * searches all four.
+     */
+    findPlayers(query: string, sport: "nfl" | "mlb" | "nba" | "nhl", page: number): Promise<FantasyProsPlayerPage>;
+
+    /**
+     * Reads a player's FantasyPros overview: team, position, latest news, rankings, projections
+     * and recent results. player is a name, slug or URL.
+     */
+    getPlayer(player: string, sport: "nfl" | "mlb" | "nba" | "nhl"): Promise<FantasyProsPlayer>;
+
+    /** Reads a player's season-by-season stats. player is a name, slug or URL. */
+    getPlayerStats(player: string, sport: "nfl" | "mlb" | "nba" | "nhl"): Promise<FantasyProsPlayerTables>;
+
+    /** Reads a player's game-by-game results for the season. player is a name, slug or URL. */
+    getPlayerGameLog(player: string, sport: "nfl" | "mlb" | "nba" | "nhl"): Promise<FantasyProsPlayerTables>;
+
+    /** Finds NFL, MLB, NBA and NHL teams by name, or lists all of them (40 per page). */
+    findTeams(query: string, sport: "nfl" | "mlb" | "nba" | "nhl", page: number): Promise<FantasyProsTeamPage>;
+
+    /**
+     * Reads a team's roster or depth chart, plus team stats for NFL. team is a name such as
+     * "Chiefs", a slug or a URL.
+     */
+    getTeam(team: string, sport: "nfl" | "mlb" | "nba" | "nhl"): Promise<FantasyProsTeam>;
+
+    /** Reads a team's schedule, with scores where FantasyPros shows them (NFL rows carry no score). */
+    getTeamSchedule(team: string, sport: "nfl" | "mlb" | "nba" | "nhl"): Promise<FantasyProsSchedule>;
+
+    /**
+     * Reads expert consensus rankings (50 per page). position is "overall" (default) or a position
+     * such as "qb"; scoring "std", "ppr" or "half" is NFL only.
+     */
+    getRankings(sport: "nfl" | "mlb" | "nba" | "nhl", position: string, scoring: "std" | "ppr" | "half", page: number): Promise<FantasyProsRankings>;
+
+    /** Reads the latest player news with fantasy impact for a sport, newest first. */
+    getNews(sport: "nfl" | "mlb" | "nba" | "nhl", page: number): Promise<FantasyProsNewsPage>;
+  }
+}
+
 declare namespace BowmarkProvider_fareharbor {
   // ── FareHarbor — the unit's own declarations, verbatim ──
 interface FareharborSearchItemsArgs {
@@ -71531,7 +72211,7 @@ interface G2ReviewList {
   reviews: G2Review[];
   newestProven?: number; // how many of `reviews`, from the first, are proven to be the product's newest (of the `stars` asked for). All of them unless a warning says why not
   warnings?: string[]; // when G2 holds more than came back, a feed failed, or the list is not proven to be the newest `limit`
-  coverage?: ListCoverage; // how much of G2's list came back. `available` is always null (G2's own total is behind its bot wall; getProduct reads it); `nextCursor` goes back in as `after` for the rest
+  coverage?: ListCoverage; // how much of G2's list came back. `available` is G2's own review count, set only when the read had to ask G2 for it (to prove nothing is missing), otherwise null; it can lag the feeds by a few; `nextCursor` goes back in as `after` for the rest
 }
 
 interface G2Review {
@@ -78628,7 +79308,10 @@ interface ListCoverage {
      * resolved-locality position Google itself uses even though searchPlaces' own ranked list puts
      * the landmark first — for exactly that shape, this falls back to that list's first entry when
      * its name matches the query's own leading name segment and its address sits in the locality
-     * the query names, and says so in `warnings` rather than returning it silently.
+     * the query names, and says so in `warnings` rather than returning it silently. A non-US
+     * street address Google holds no place record for is answered from Google's own address result
+     * or its listed address row when street, number and town all agree; an address Google does not
+     * have throws saying so and what to try.
      */
     geocodeAddress(args: GeocodeAddressArgs): Promise<GeocodeAddressResult>;
 
@@ -100994,10 +101677,21 @@ interface LazadaSearchPage {
   warnings: string[];
 }
 
+interface LazadaCategoryPage {
+  country: string;
+  results: LazadaSearchRow[];
+  total: number | null; // what the pages hold, about 4,080 at most
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  category: string[]; // broadest first
+}
+
   /**
    * Lazada (Singapore, Malaysia, the Philippines, Thailand, Indonesia, Vietnam): search its
-   * products by keyword, and read one product's prices, variants, stock, seller, rating and
-   * delivery.
+   * products by keyword, list a category, and read one product's prices, variants, stock,
+   * seller, rating and delivery.
    */
   interface Unit {
     /**
@@ -101007,10 +101701,16 @@ interface LazadaSearchPage {
     getProduct(args: {url: string, timeoutMs?: number /* at most, default 45000 */}): Promise<LazadaProduct>;
 
     /**
+     * Lists one page of a Lazada category by its page's url, sort and filters included: 40
+     * products with price, price before, rating, sold count, seller and link.
+     */
+    listCategory(args: {url: string /* its sort and filters are kept */, page?: number /* 1 to 20, default the one in the url. Page N is N asks of 1.2-2 s each; for products past page 20 add filters to the url */, timeoutMs?: number /* at most, default 45000 */}): Promise<LazadaCategoryPage>;
+
+    /**
      * Searches one country's Lazada by keyword and returns 40 products a page with price, price
      * before, rating, sold count, seller and link. country is SG, MY, PH, TH, ID or VN.
      */
-    search(args: {query: string, country: "SG" | "MY" | "PH" | "TH" | "ID" | "VN", page?: number /* 1 to 102 */, timeoutMs?: number /* at most, default 45000 */}): Promise<LazadaSearchPage>;
+    search(args: {query: string, country: "SG" | "MY" | "PH" | "TH" | "ID" | "VN", page?: number /* 1 to 20. Page N is N asks of 1.2-2 s each; for products past page 20 use a narrower query */, timeoutMs?: number /* at most, default 45000 */}): Promise<LazadaSearchPage>;
   }
 }
 
@@ -101069,6 +101769,261 @@ type LcscProductArgs = string | { code: string };
      * attributes (resistance, tolerance, voltage, …).
      */
     product(args: LcscProductArgs): Promise<LcscProduct>;
+  }
+}
+
+declare namespace BowmarkProvider_learn_microsoft_com {
+  // ── Microsoft Learn — the unit's own declarations, verbatim ──
+interface learn_microsoft_comSiteRow {
+  title: string;
+  url: string;
+  category: string | null;
+  snippet: string | null;
+  products: string[];
+  updatedAt: string | null;
+  answerCount: number | null;
+  acceptedAnswer: boolean | null;
+}
+
+interface learn_microsoft_comReferenceRow {
+  name: string;
+  type: string | null;
+  summary: string | null;
+  url: string;
+}
+
+interface learn_microsoft_comContentRow {
+  title: string;
+  url: string;
+  summary: string | null;
+  type: string | null;
+  products: string[];
+  roles: string[];
+  levels: string[];
+  subjects: string[];
+  languages: string[];
+  categories: string[];
+  durationMinutes: number | null;
+  updatedAt: string | null;
+  showId: string | null;
+  publishedAt: string | null;
+  supportStart: string | null;
+  supportEnd: string | null;
+  status: string | null;
+  versions: string[];
+  examCode: string | null;
+}
+
+interface learn_microsoft_comSiteResult {
+  results: learn_microsoft_comSiteRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface learn_microsoft_comReferenceResult {
+  results: learn_microsoft_comReferenceRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface learn_microsoft_comContentResult {
+  results: learn_microsoft_comContentRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface learn_microsoft_comPageResult {
+  url: string;
+  title: string | null;
+  summary: string | null;
+  updatedAt: string | null;
+  part: number;
+  parts: number;
+  sections: { heading: string; part: number }[];
+  text: string;
+}
+
+interface learn_microsoft_comAnswer {
+  accepted: boolean;
+  text: string;
+  votes: number | null;
+  url: string | null;
+  createdAt: string | null;
+}
+
+interface learn_microsoft_comQuestionResult {
+  url: string;
+  title: string;
+  question: string;
+  askedAt: string | null;
+  votes: number | null;
+  answerCount: number | null;
+  answers: learn_microsoft_comAnswer[];
+}
+
+interface learn_microsoft_comSiteArgs {
+  query: string;
+  category?: "Documentation" | "Training" | "Credential" | "QnA" | "Reference" | "Show";
+  page?: number;
+}
+
+interface learn_microsoft_comReferenceArgs {
+  platform: "dotnet" | "java" | "javascript" | "powershell" | "python" | "rest";
+  query: string;
+  version?: string;
+  page?: number;
+}
+
+interface learn_microsoft_comTrainingArgs {
+  query?: string;
+  product?: string;
+  role?: string;
+  level?: "beginner" | "intermediate" | "advanced";
+  type?: "module" | "learning path" | "course";
+  page?: number;
+}
+
+interface learn_microsoft_comCredentialArgs {
+  query?: string;
+  product?: string;
+  role?: string;
+  level?: "beginner" | "intermediate" | "advanced";
+  type?: "certification" | "examination" | "applied skills";
+  page?: number;
+}
+
+interface learn_microsoft_comSampleArgs {
+  query?: string;
+  product?: string;
+  language?: string;
+  page?: number;
+}
+
+interface learn_microsoft_comShowArgs {
+  query?: string;
+  product?: string;
+  type?: "show" | "series" | "event";
+  page?: number;
+}
+
+interface learn_microsoft_comEpisodeArgs {
+  showId: string;
+  query?: string;
+  product?: string;
+  page?: number;
+}
+
+interface learn_microsoft_comArchitectureArgs {
+  query?: string;
+  product?: string;
+  category?: string;
+  page?: number;
+}
+
+interface learn_microsoft_comLifecycleArgs {
+  query?: string;
+  product?: string;
+  page?: number;
+}
+
+interface learn_microsoft_comKnownIssueArgs {
+  query?: string;
+  page?: number;
+}
+
+interface learn_microsoft_comReadArgs {
+  url: string;
+  part?: number;
+}
+
+interface learn_microsoft_comQuestionArgs {
+  url: string;
+}
+
+  /**
+   * Microsoft Learn (learn.microsoft.com): search docs, code reference, training,
+   * certifications, samples, shows, architectures, product lifecycle and Windows known issues,
+   * and read any page. Asked only for learn.microsoft.com, call searchTraining() with no
+   * arguments.
+   */
+  interface Unit {
+    /**
+     * Search all of Microsoft Learn as its search box does: documentation, training, credentials,
+     * Q&A, code reference and shows, 10 rows a page with title, url, category, snippet and
+     * products. Narrow with category. Open a row with readPage, or getQuestion for a Q&A row.
+     */
+    searchSite(args: learn_microsoft_comSiteArgs): Promise<learn_microsoft_comSiteResult>;
+
+    /**
+     * Search the code reference of one platform (dotnet, java, javascript, powershell, python or
+     * rest) for classes, methods, cmdlets or REST operations by name, 25 rows a page.
+     */
+    searchReference(args: learn_microsoft_comReferenceArgs): Promise<learn_microsoft_comReferenceResult>;
+
+    /**
+     * Search or list the Microsoft Learn training catalog (modules, learning paths, courses), 30 a
+     * page, with duration, levels, roles and products. With no arguments it lists the whole
+     * catalog, so call it that way when asked only for learn.microsoft.com.
+     */
+    searchTraining(args?: learn_microsoft_comTrainingArgs): Promise<learn_microsoft_comContentResult>;
+
+    /**
+     * Search or list Microsoft certifications, exams and applied skills, 30 a page, with roles,
+     * levels, products and exam code.
+     */
+    searchCredentials(args?: learn_microsoft_comCredentialArgs): Promise<learn_microsoft_comContentResult>;
+
+    /**
+     * Search or list Microsoft code samples, last updated first when no words are given; filter by
+     * programming language or product.
+     */
+    searchCodeSamples(args?: learn_microsoft_comSampleArgs): Promise<learn_microsoft_comContentResult>;
+
+    /**
+     * Search or list Microsoft Learn video shows, series and recorded events, latest episode first
+     * when no words are given.
+     */
+    searchShows(args?: learn_microsoft_comShowArgs): Promise<learn_microsoft_comContentResult>;
+
+    /**
+     * Search or list the episodes of one show (showId from searchShows, e.g. azure-friday), newest
+     * first.
+     */
+    searchEpisodes(args: learn_microsoft_comEpisodeArgs): Promise<learn_microsoft_comContentResult>;
+
+    /**
+     * Search or list the Azure Architecture Center's reference architectures, example workloads
+     * and solution ideas.
+     */
+    searchArchitectures(args?: learn_microsoft_comArchitectureArgs): Promise<learn_microsoft_comContentResult>;
+
+    /**
+     * Search or list Microsoft products with their support start and end dates (product
+     * lifecycle).
+     */
+    searchLifecycleProducts(args?: learn_microsoft_comLifecycleArgs): Promise<learn_microsoft_comContentResult>;
+
+    /** Search or list the known issues of Windows updates, with status and affected versions. */
+    searchKnownIssues(args?: learn_microsoft_comKnownIssueArgs): Promise<learn_microsoft_comContentResult>;
+
+    /**
+     * Read one learn.microsoft.com page as Markdown: a documentation or reference article,
+     * training module or path, certification, show, lifecycle product or known issue. Long pages
+     * come in parts.
+     */
+    readPage(args: learn_microsoft_comReadArgs): Promise<learn_microsoft_comPageResult>;
+
+    /** Read one Microsoft Q&A question with its accepted and suggested answers. */
+    getQuestion(args: learn_microsoft_comQuestionArgs): Promise<learn_microsoft_comQuestionResult>;
   }
 }
 
@@ -112814,7 +113769,7 @@ interface MidwayUsaProduct {
   url: string;
   imageUrl: string | null;
   reviewCount: number | null;
-  price: MidwayUsaPrice | null; // what you pay now: the sale/discount price when one shows, else the regular price
+  price: MidwayUsaPrice | null; // what you pay now: the sale price when one shows, else the regular price. When priceText says 'Add to Cart for Price' the sale price is hidden and this is the regular one
   listPrice: MidwayUsaPrice | null; // manufacturer list price, when shown
   regularPrice: MidwayUsaPrice | null; // MidwayUSA's 'Our Price'
   priceText: string | null; // the site's own price sentence, verbatim
@@ -112828,7 +113783,7 @@ interface MidwayUsaSearchResults {
   products: MidwayUsaProduct[]; // up to 60 per page
 }
 
-type MidwayUsaSearchArgs = string | { query: string; page?: number /* 1-based, 60 per page */ };
+type MidwayUsaSearchArgs = string | { query: string; page?: number /* 1-based, 60 per page; the site pages through the first 1,000 results only */ };
 
   /**
    * MidwayUSA (midwayusa.com) product search — shooting, hunting, reloading and outdoor gear:
@@ -133072,7 +134027,7 @@ interface politicoRow {
 
 interface PoliticoHeadline {
   title: string;
-  url: string;
+  url: string; // /news and /live-updates urls read with getArticle; /video and /gallery do not
   author: string | null;
   published: string | null; // ISO-like, from the feed
   summary: string | null;
@@ -133339,8 +134294,9 @@ interface PoliticoNewsletterSubscriptions {
     listFeeds(): Promise<{ feeds: PoliticoFeed[] }>;
 
     /**
-     * Reads one article by URL or path (/news/YYYY/MM/DD/<slug>): headline, dek, authors, publish
-     * and update times, image and body text (partial when paywalled).
+     * Reads one article by URL or path (/news/YYYY/MM/DD/<slug>) or one live-updates post
+     * (/live-updates/YYYY/MM/DD/<topic>/<slug>): headline, dek, authors, publish and update times,
+     * image and body text (partial when paywalled).
      */
     getArticle(args: GetArticleArgs): Promise<PoliticoArticle>;
 
@@ -139286,7 +140242,7 @@ interface RedditSearchResult {
   detail: "full" | "brief"; // "brief" when asked for, or when reddit refused every full post read (the first warning says so)
   posts: RedditPost[] | RedditPostBrief[]; // RedditPostBrief[] under detail "brief"
   nextCursor: string | null; // pass back as "after"; null = no more
-  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null), "limit" = your limit cut the page, "source-cap" = this call's page budget did, "source-failed" = a post reddit refused (named in warnings). Reddit states no total, so `available` is null
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null), "limit" = your limit cut the page, "source-cap" = this call's page budget did, "source-failed" = a post reddit refused (named in warnings), "unknown" = empty, and Bowmark could not check that the community exists, or it is a profile or a feed of reddit's own whose list reddit does not serve (warnings say which). Reddit states no total, so `available` is null
   warnings: string[]; // one line per result reddit refused; the posts are incomplete by these. Under sort "relevance" the first page also says that reddit leaves most posts marked adult out of it
 }
 
@@ -139331,8 +140287,8 @@ interface RedditSubredditPostsResult {
   detail: "full" | "brief";
   posts: RedditPost[] | RedditFeedPost[]; // RedditFeedPost[] under detail "brief"
   nextCursor: string | null;
-  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null), "limit" = your limit cut the page, "source-cap" = this call's page budget did, "source-failed" = a post reddit refused (named in warnings). Reddit states no total, so `available` is null
-  warnings: string[]; // one line per post reddit refused (detail "full"), the page is incomplete by these; one when a brief page has no posts at all
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null), "limit" = your limit cut the page, "source-cap" = this call's page budget did, "source-failed" = a post reddit refused (named in warnings), "unknown" = empty, and Bowmark could not check that the community exists, or it is a profile or a feed of reddit's own whose list reddit does not serve (warnings say which). Reddit states no total, so `available` is null
+  warnings: string[]; // one line per post reddit refused (detail "full"), the page is incomplete by these; one when the page is empty and Bowmark could not check that the community exists
 }
 
 interface RedditSubredditAccess {
@@ -139347,7 +140303,7 @@ interface RedditSubredditProfile {
   quarantineMessage: string | null;
   newestPostAt: string | null;
   postsLastWeek: number | null; // among its 25 newest posts
-  warnings: string[]; // always empty: read off the feed page, so no post is read and none can be refused
+  warnings: string[]; // only for a person's profile (u_<name>), whose posts no community feed lists
 }
 
 interface RedditSubredditSearchResult {
@@ -139501,7 +140457,7 @@ interface RedditCommentSearch {
   subreddit: string | null; // the community it was scoped to, or null for site-wide
   comments: RedditCommentHit[];
   nextCursor: string | null; // same as coverage.nextCursor: pass back as `cursor` for the rest
-  coverage: ListCoverage; // how much came back: "complete" = reddit has no more matches, "limit" = your limit stopped it, "source-cap" = this call's time budget did, "source-failed" = a page reddit did not deliver. `available` is null: reddit states no total
+  coverage: ListCoverage; // how much came back: "complete" = reddit has no more matches, "limit" = your limit stopped it, "source-cap" = this call's time budget did, "source-failed" = a page reddit did not deliver, "unknown" = empty, and Bowmark could not check that the community exists, or it is a profile or a feed of reddit's own whose list reddit does not serve (warnings say which). `available` is null: reddit states no total
   warnings: string[]; // what this answer lacks and why; empty when whole
 }
 
@@ -139758,19 +140714,21 @@ interface RedditPlayback {
      * opens a community on), with the same per-post fields `search` returns — score, comment
      * count, upvote ratio, flair, stickied (pinned posts sit at the top of hot). `time` applies
      * only to top and controversial (default day) and is refused on the others. `r/all` and
-     * `r/popular` have no feed page, so they are refused under `new` and under `detail: "brief"`.
-     * Pages of up to 100; pass `nextCursor` back as `after`. The difference from `search`: this
-     * needs no topic and answers "what is this community talking about right now". COST: `detail:
-     * "full"` (the default, every sort) reads each post of sort "new" off its own `/duplicates/`
-     * request, so a 50-post `new` listing is about 50 reddit requests and several in one script
-     * can exhaust reddit's per-address limit (a post reddit refuses is named in `warnings`). The
-     * other sorts are one listing request, but reddit has refused that request on every address
-     * since 2026-12-18, and then every post is read on its own too (about 25 s for 25 posts,
-     * against about 4 s brief). `detail: "brief"` (any sort) builds each post from the community's
-     * own feed page with NO per-post request — it returns `RedditFeedPost`: id, title, author {id,
-     * name, avatarUrl}, subreddit, permalink, url, domain, postType, score, upvoteRatio,
-     * numComments, createdAt, awardCount, language, stickied. It does NOT carry self-text, flair,
-     * edit time, your vote or removal, so use full when you need those.
+     * `r/popular` are reddit's own feeds, not communities, and have no feed page, so they are
+     * refused under `new` and under `detail: "brief"`; when reddit lists nothing for one under
+     * another sort, `warnings` says so. Pages of up to 100; pass `nextCursor` back as `after`. The
+     * difference from `search`: this needs no topic and answers "what is this community talking
+     * about right now". COST: `detail: "full"` (the default, every sort) reads each post of sort
+     * "new" off its own `/duplicates/` request, so a 50-post `new` listing is about 50 reddit
+     * requests and several in one script can exhaust reddit's per-address limit (a post reddit
+     * refuses is named in `warnings`). The other sorts are one listing request, but reddit has
+     * refused that request on every address since 2026-12-18, and then every post is read on its
+     * own too (about 25 s for 25 posts, against about 4 s brief). `detail: "brief"` (any sort)
+     * builds each post from the community's own feed page with NO per-post request — it returns
+     * `RedditFeedPost`: id, title, author {id, name, avatarUrl}, subreddit, permalink, url,
+     * domain, postType, score, upvoteRatio, numComments, createdAt, awardCount, language,
+     * stickied. It does NOT carry self-text, flair, edit time, your vote or removal, so use full
+     * when you need those.
      */
     getSubredditPosts(input: string | {subreddit: string, sort?: "hot" | "new" | "top" | "rising" | "controversial" | "best", time?: "hour" | "day" | "week" | "month" | "year" | "all", limit?: number, after?: string, detail?: "full" | "brief"}): Promise<RedditSubredditPostsResult>;
 
@@ -143712,6 +144670,38 @@ interface RtTitle {
   popcornmeter: RtPopcornmeter | null; // Null when the page hides or lacks the audience score. For a TV series it is the series average.
 }
 
+interface RtReviewOptions {
+  limit?: number; // 1-40, default 10.
+  after?: string; // coverage.nextCursor of an earlier answer.
+}
+
+interface RtCriticReview {
+  critic: string | null;
+  publication: string | null;
+  quote: string;
+}
+
+interface RtAudienceReview {
+  rating: number | null; // Stars out of 5, in halves.
+  text: string;
+}
+
+interface RtCriticReviews {
+  path: string;
+  url: string;
+  consensus: string | null;
+  reviews: RtCriticReview[];
+  coverage: ListCoverage;
+}
+
+interface RtAudienceReviews {
+  path: string;
+  url: string;
+  consensus: string | null;
+  reviews: RtAudienceReview[];
+  coverage: ListCoverage;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -143719,6 +144709,22 @@ interface ListCoverage {
   partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
   stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
   nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+interface RtWhereToWatch {
+  path: string;
+  url: string;
+  title: string | null;
+  options: RtWatchOption[];
+  showtimesUrl: string | null; // Set for a movie in theaters.
+  summary: string | null;
+}
+
+interface RtWatchOption {
+  service: string;
+  offers: string[]; // As the page words it, e.g. "Subscription".
+  url: string;
+  sponsored: boolean;
 }
 
   /**
@@ -143746,6 +144752,44 @@ interface ListCoverage {
      * synopsis. Takes a /m/… or /tv/… path or its URL.
      */
     getTitle(path: string): Promise<RtTitle>;
+
+    /**
+     * Read the critic reviews behind a movie's or TV season's Tomatometer: critic, publication and
+     * quote, plus the critics' consensus. Takes "/m/<slug>" or "/tv/<slug>/s01" (not a whole
+     * series) and limit 1-40 (default 10). The site serves at most 40 per title, with no dates or
+     * fresh/rotten mark; pass coverage.nextCursor back as after for the next rows.
+     */
+    getCriticReviews(path: string, options?: RtReviewOptions): Promise<RtCriticReviews>;
+
+    /**
+     * Read audience reviews of a movie or TV season: star rating out of 5 and text, plus the
+     * audience consensus when one exists. Takes "/m/<slug>" or "/tv/<slug>/s01" (not a whole
+     * series) and limit 1-40 (default 10). The site serves at most 40 per title, with no dates;
+     * pass coverage.nextCursor back as after for the next rows.
+     */
+    getAudienceReviews(path: string, options?: RtReviewOptions): Promise<RtAudienceReviews>;
+
+    /**
+     * List where a movie, TV series or season can be watched, as its Rotten Tomatoes page shows
+     * it: each service with what it offers (subscription, buy, rent, seasons) and its link, plus
+     * the showtimes link for a movie in theaters. Takes "/m/<slug>", "/tv/<slug>" or
+     * "/tv/<slug>/s01".
+     */
+    getWhereToWatch(path: string): Promise<RtWhereToWatch>;
+
+    /**
+     * Makes a NEW Rotten Tomatoes account with the person's own email and password, in a session.
+     * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person
+     * has; continue with `confirmSignup` in the same session. Ends `signed_up` with the login
+     * saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -162995,6 +164039,240 @@ interface TeamtailorBoard {
   }
 }
 
+declare namespace BowmarkProvider_techround_co_uk {
+  // ── TechRound — the unit's own declarations, verbatim ──
+interface TechRoundEntry {
+  id: number;
+  slug: string;
+  title: string;
+  url: string;
+  publishedAt: string | null; // UTC, ISO 8601
+  modifiedAt: string | null;
+  excerpt: string | null;
+  author: string | null;
+  categoryIds: number[];
+  tagIds: number[];
+}
+
+interface TechRoundDocument {
+  id: number;
+  slug: string;
+  title: string;
+  url: string;
+  publishedAt: string | null; // UTC, ISO 8601
+  modifiedAt: string | null;
+  excerpt: string | null;
+  author: string | null;
+  categoryIds: number[];
+  tagIds: number[];
+  content: string | null; // the whole body as plain text
+}
+
+interface TechRoundOffice {
+  name: string;
+  url: string;
+  slug: string;
+  address: string | null;
+  area: string | null;
+  listedAt: string | null;
+}
+
+interface TechRoundOfficeDetail {
+  slug: string;
+  url: string;
+  name: string | null;
+  address: string | null;
+  fullAddress: string | null; // with the postcode, as the page's map has it
+  about: string | null;
+  openingHours: string | null; // null when the page shows none
+}
+
+interface TechRoundTerm {
+  id: number;
+  name: string;
+  slug: string;
+  url: string;
+  description: string | null;
+  count: number;
+}
+
+interface TechRoundIncubator {
+  name: string;
+  url: string;
+  date: string | null; // e.g. "November 7, 2018"
+}
+
+interface TechRoundIncubatorDetail {
+  slug: string;
+  url: string;
+  name: string | null;
+  date: string | null;
+  where: string | null;
+  what: string | null;
+  text: string | null;
+}
+
+interface TechRoundAuthorArticle {
+  title: string;
+  url: string;
+  date: string | null;
+  category: string | null;
+}
+
+interface TechRoundStartupProfile {
+  name: string;
+  url: string; // getArticle(url) reads it
+}
+
+interface TechRoundHit {
+  id: number;
+  kind: string;
+  title: string;
+  url: string;
+}
+
+interface TechRoundListOptions {
+  query?: string;
+  page?: number; // 1-based
+  limit?: number; // 1-100, default 10
+}
+
+interface TechRoundArticleOptions {
+  query?: string;
+  page?: number; // 1-based
+  limit?: number; // 1-100, default 10
+  category?: string | number; // slug, name or id
+  tag?: string | number; // slug, name or id
+  after?: string; // ISO date
+  before?: string; // ISO date
+}
+
+interface TechRoundOfficeOptions {
+  query?: string;
+  area?: string; // e.g. "Shoreditch"
+  tag?: string | number;
+  page?: number; // 20 a page
+}
+
+type TechRoundTermKind = "category" | "tag" | "office_area" | "office_tag";
+
+interface TechRoundEntryPage {
+  results: TechRoundEntry[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface TechRoundOfficePage {
+  results: TechRoundOffice[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface TechRoundTermPage {
+  results: TechRoundTerm[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface TechRoundIncubatorPage {
+  results: TechRoundIncubator[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface TechRoundProfilePage {
+  results: TechRoundStartupProfile[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface TechRoundHitPage {
+  results: TechRoundHit[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface TechRoundAuthorPage {
+  results: TechRoundAuthorArticle[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  author: { slug: string; name: string | null; url: string };
+}
+
+  /**
+   * TechRound (UK business and technology news): search and read articles and pages, browse
+   * categories and tags, the London office directory, incubators, authors and the A-Z startup
+   * profiles.
+   */
+  interface Unit {
+    /**
+     * Searches or lists TechRound's UK business and tech news articles: title, URL, UTC date,
+     * excerpt, author. Filter by category, tag or date.
+     */
+    searchArticles(queryOrOpts?: string | TechRoundArticleOptions, opts?: TechRoundArticleOptions): Promise<TechRoundEntryPage>;
+
+    /** Reads one TechRound article in full by id, slug or URL. */
+    getArticle(idOrSlugOrUrl: string | number): Promise<TechRoundDocument>;
+
+    /** Searches or lists TechRound's standing information pages. */
+    searchPages(queryOrOpts?: string | TechRoundListOptions, opts?: TechRoundListOptions): Promise<TechRoundEntryPage>;
+
+    /** Reads one TechRound page by id, slug or URL. */
+    getPage(idOrSlugOrUrl: string | number): Promise<TechRoundDocument>;
+
+    /**
+     * Searches TechRound's London office space directory: name, address, area; filter by words,
+     * area or tag.
+     */
+    searchOffices(queryOrOpts?: string | TechRoundOfficeOptions, opts?: TechRoundOfficeOptions): Promise<TechRoundOfficePage>;
+
+    /** Reads one office listing: address, description, opening hours. */
+    getOffice(slugOrUrl: string): Promise<TechRoundOfficeDetail>;
+
+    /** Lists TechRound's categories, tags, office areas or office tags with record counts. */
+    listTerms(kind: TechRoundTermKind, opts?: TechRoundListOptions): Promise<TechRoundTermPage>;
+
+    /** Reads one category, tag, office area or office tag. */
+    getTerm(kind: TechRoundTermKind, slugOrId: string | number): Promise<TechRoundTerm>;
+
+    /** Lists the startup incubators and accelerators TechRound profiles. */
+    listIncubators(opts?: {page?: number}): Promise<TechRoundIncubatorPage>;
+
+    /** Reads one incubator or accelerator profile. */
+    getIncubator(slugOrUrl: string): Promise<TechRoundIncubatorDetail>;
+
+    /** Reads a TechRound author and their articles, newest first. */
+    listAuthorArticles(authorSlugOrUrl: string, opts?: {page?: number}): Promise<TechRoundAuthorPage>;
+
+    /** Lists the names in TechRound's A-Z startup profile directory. */
+    listStartupProfiles(opts?: {query?: string, page?: number}): Promise<TechRoundProfilePage>;
+
+    /** Searches TechRound's articles, pages and offices at once, returning title, URL and kind. */
+    searchSite(query: string, opts?: TechRoundListOptions): Promise<TechRoundHitPage>;
+  }
+}
+
 declare namespace BowmarkProvider_teladoc {
   // ── Teladoc Health — the unit's own declarations, verbatim ──
 interface teladocRow {
@@ -167055,6 +168333,58 @@ interface TicketmasterReviews {
   coverage: ListCoverage; // How much of the review list this answer is. The page state carries only the newest 10 reviews of a total that can be hundreds, so a longer list ends source-cap: coverage.nextCursor is null.
 }
 
+interface GetEventArgs {
+  event: string; // An event id from search, or a ticketmaster.com /event/<id> url.
+}
+
+interface TicketmasterEventDetail {
+  id: string;
+  name: string;
+  url: string;
+  startDate: string | null;
+  onsaleDate: string | null;
+  offsaleDate: string | null;
+  timeZone: string | null;
+  changeStatus: string | null; // the site's own label, such as "none" when nothing changed
+  currency: string | null;
+  resaleEnabled: boolean;
+  ticketLimit: string | null;
+  imageUrl: string | null;
+  classifications: { segment: string | null; genre: string | null; subGenre: string | null }[];
+  artists: { name: string; url: string | null }[];
+  venue: TicketmasterVenueRef | null;
+}
+
+interface ListEventOffersArgs {
+  event: string; // An event id from search, or a ticketmaster.com /event/<id> url.
+  limit?: number; // Offers to return, 1-200, default 50.
+  after?: string; // coverage.nextCursor from the previous answer: reads the next rows of the same list
+}
+
+interface TicketmasterOffer {
+  id: string;
+  inventoryType: string;
+  offerType: string | null;
+  section: string | null;
+  row: string | null;
+  seatFrom: string | null;
+  seatTo: string | null;
+  currency: string | null;
+  listPrice: number | null; // Per ticket, before fees.
+  totalPrice: number | null; // Per ticket, with fees.
+  fees: { type: string | null; amount: number | null }[];
+  quantities: number[]; // How many seats may be bought together.
+  sellerNotes: string | null;
+}
+
+interface TicketmasterOffers {
+  eventId: string;
+  offers: TicketmasterOffer[]; // Cheapest total price first.
+  total: number;
+  notes: string[];
+  coverage: ListCoverage;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -167133,6 +168463,21 @@ interface ListCoverage {
      * each, so a caller can pick a valid category.
      */
     listClassifications(): Promise<TicketmasterCategory[]>;
+
+    /**
+     * One event in full by its id: name, start, on-sale and off-sale times, venue with address,
+     * classification, artists and the ticket limit. Opens a hosted browser, so it takes about 20
+     * seconds; search already returns most of this.
+     */
+    getEvent(args: GetEventArgs): Promise<TicketmasterEventDetail>;
+
+    /**
+     * The resale tickets listed for one event, cheapest first: section, row, seats, price per
+     * ticket before and with fees, and the quantities sellable. The page asks only for resale
+     * listings, so box-office tickets are not included. Opens a hosted browser, about 20 seconds.
+     * It never buys.
+     */
+    listEventOffers(args: ListEventOffersArgs): Promise<TicketmasterOffers>;
   }
 }
 
@@ -174430,6 +175775,16 @@ interface UkshCity {
   url: string;
 }
 
+interface UkshCardContract {
+  title: string;
+  academicYear: string | null; // e.g. "2026/27"
+  startDate: string | null;
+  endDate: string | null; // null = the site gives no end
+  pricePerPersonPerWeek: number | null;
+  pricePerPersonPerMonth: number | null;
+  started: boolean | null; // true = can be moved into now
+}
+
 interface UkshListingCard {
   id: string;
   city: string;
@@ -174440,6 +175795,7 @@ interface UkshListingCard {
   bathrooms: number | null;
   priceFromPerPersonPerMonth: number | null;
   availability: string | null;
+  contracts?: UkshCardContract[]; // every contract, both years, earliest first
 }
 
 interface UkshContract {
@@ -174490,9 +175846,12 @@ interface UkshNotFound {
     listCities(): Promise<UkshCity[]>;
 
     /**
-     * Lists every student house in one city (name or slug, e.g. "Derby"), across all of the grid's
-     * pages, with the count: listing number, link, postcode, bedrooms, bathrooms, from-price per
-     * person per month and availability tag.
+     * Lists every student house in one city (name or slug, e.g. "Derby"), for this academic year
+     * and the next, with the count: listing number, link, postcode, bedrooms, bathrooms,
+     * from-price per person per month and availability tag. Price and tag are those of the year
+     * the site shows first, usually the next one, so a house tagged for next August may be free
+     * now: `contracts` lists every contract of the house with its academic year, dates, price per
+     * person per week and per month, and whether it has started.
      */
     searchListings(city: string): Promise<{ city: string; totalListings: number; listings: UkshListingCard[] }>;
 
@@ -188748,7 +190107,7 @@ interface YelpSearchResult {
   neighborhood: string | null;
   id: string | null; // Yelp's own business id (encid) — getBusiness takes it
   categories: YelpCategoryRef[];
-  coordinates: YelpCoordinates | null; // only when the page's map had loaded; searchNearby always has them
+  coordinates: YelpCoordinates | null; // null when Yelp did not say where it is; searchNearby always has them
   location: YelpLocation | null; // street + city; state/zip/country usually null here
 }
 
@@ -1202518,6 +1203877,7 @@ interface BowmarkProviders {
   coinmarketcap: BowmarkProvider_coinmarketcap.Unit;
   collegeboard: BowmarkProvider_collegeboard.Unit;
   comeet: BowmarkProvider_comeet.Unit;
+  companies_house: BowmarkProvider_companies_house.Unit;
   compass_living: BowmarkProvider_compass_living.Unit;
   completehomewarranty_com: BowmarkProvider_completehomewarranty_com.Unit;
   concur: BowmarkProvider_concur.Unit;
@@ -1202558,6 +1203918,7 @@ interface BowmarkProviders {
   damai: BowmarkProvider_damai.Unit;
   dangotecement: BowmarkProvider_dangotecement.Unit;
   dansons: BowmarkProvider_dansons.Unit;
+  daraz: BowmarkProvider_daraz.Unit;
   dat: BowmarkProvider_dat.Unit;
   data_cityofchicago: BowmarkProvider_data_cityofchicago.Unit;
   data_cms: BowmarkProvider_data_cms.Unit;
@@ -1202668,6 +1204029,7 @@ interface BowmarkProviders {
   fanatics: BowmarkProvider_fanatics.Unit;
   fandango: BowmarkProvider_fandango.Unit;
   fandom: BowmarkProvider_fandom.Unit;
+  fantasypros_com: BowmarkProvider_fantasypros_com.Unit;
   fareharbor: BowmarkProvider_fareharbor.Unit;
   farmaciasdirect: BowmarkProvider_farmaciasdirect.Unit;
   faros: BowmarkProvider_faros.Unit;
@@ -1202890,6 +1204252,7 @@ interface BowmarkProviders {
   launchpad: BowmarkProvider_launchpad.Unit;
   lazada: BowmarkProvider_lazada.Unit;
   lcsc: BowmarkProvider_lcsc.Unit;
+  learn_microsoft_com: BowmarkProvider_learn_microsoft_com.Unit;
   leboncoin: BowmarkProvider_leboncoin.Unit;
   legacy: BowmarkProvider_legacy.Unit;
   legacyhomesal: BowmarkProvider_legacyhomesal.Unit;
@@ -1203327,6 +1204690,7 @@ interface BowmarkProviders {
   tdlr: BowmarkProvider_tdlr.Unit;
   teacherspayteachers: BowmarkProvider_teacherspayteachers.Unit;
   teamtailor: BowmarkProvider_teamtailor.Unit;
+  techround_co_uk: BowmarkProvider_techround_co_uk.Unit;
   teladoc: BowmarkProvider_teladoc.Unit;
   temu: BowmarkProvider_temu.Unit;
   tenders_go_ke: BowmarkProvider_tenders_go_ke.Unit;
