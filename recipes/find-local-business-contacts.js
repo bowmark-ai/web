@@ -2,7 +2,8 @@
 //
 // Finds who owns a brand-new small local business (a restaurant, shop or salon that
 // often has no website or LinkedIn page yet) and a phone for it, from public records
-// first: the city's own license, inspection and permit data, then its map listing.
+// first: the city's own license, inspection and permit data, the company's state filing
+// (every state), then its map listing.
 // Each source is chosen from where the business is (state and city), and each later
 // step reads what the earlier ones found.
 //
@@ -27,11 +28,16 @@
 //   others  every other person or phone the sources named, so a human can overrule the pick
 //   trace   one line per source: ran, skipped or failed, and why
 //
-// Confidence: "high" or "medium" only when the record is tied to THIS business by both its
-// name and its street address and names the person's role; otherwise "low" with a flag.
+// Confidence: "high" or "medium" only when the record is tied to THIS business, by its name and
+// street address, or by the full legal name a record at the address gives, and names the person;
+// otherwise "low" with a flag. Three flags say a "medium" owner was tied another way than by address:
+// "filing-address-elsewhere" (the company's filing sits at another address, often the owner's home),
+// "matched-by-name-only" (the only company of exactly this name, new and in this town) and
+// "only-registration-at-address" (the address's one open city registration, and new).
 // Flags name the trap a value might be: "previous-tenant" (same address, other name),
 // "same-name-elsewhere" (same name, other address), "shared-phone" (a chain's head-office line),
-// "several-owners", "not-yet-issued", "franchisor-entity" (the brand's own company, not this storefront's operator).
+// "permit-filer-phone" (one number on permits for unrelated businesses), "many-locations" (a chain's
+// officer), "files-for-many" (a lawyer, accountant or filing clerk), "several-owners", "not-yet-issued", "franchisor-entity" (the brand's own company, not this storefront's operator).
 // "stockholder-not-manager" (a shareholder on a California alcohol license, a lead, not the person who runs it).
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
@@ -40,7 +46,7 @@ const address = text(input.address);
 if (!company || !address)
   throw new Error('input.company and input.address are required, e.g. { "company": "Windy City Gyros", "address": "225 W Pershing Rd", "town": "Chicago", "region": "IL" }');
 const town = ((t) => (t === "la" ? "los angeles" : t))(text(input.town).toLowerCase().replace(/,.*$/, "").trim());
-const STATES = { illinois: "IL", "new york": "NY", california: "CA", washington: "WA", texas: "TX", florida: "FL", connecticut: "CT", colorado: "CO", oregon: "OR", pennsylvania: "PA", "district of columbia": "DC" };
+const STATES = { alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO", connecticut: "CT", delaware: "DE", "district of columbia": "DC", florida: "FL", georgia: "GA", hawaii: "HI", idaho: "ID", illinois: "IL", indiana: "IN", iowa: "IA", kansas: "KS", kentucky: "KY", louisiana: "LA", maine: "ME", maryland: "MD", massachusetts: "MA", michigan: "MI", minnesota: "MN", mississippi: "MS", missouri: "MO", montana: "MT", nebraska: "NE", nevada: "NV", "new hampshire": "NH", "new jersey": "NJ", "new mexico": "NM", "new york": "NY", "north carolina": "NC", "north dakota": "ND", ohio: "OH", oklahoma: "OK", oregon: "OR", pennsylvania: "PA", "rhode island": "RI", "south carolina": "SC", "south dakota": "SD", tennessee: "TN", texas: "TX", utah: "UT", vermont: "VT", virginia: "VA", washington: "WA", "west virginia": "WV", wisconsin: "WI", wyoming: "WY" };
 const regionRaw = text(input.region);
 const state = (STATES[regionRaw.toLowerCase()] ?? regionRaw).toUpperCase();
 
@@ -135,6 +141,29 @@ const sameName = (a, b) => {
   const longer = new Set(l);
   return s.every((w) => longer.has(w)) && (s.length === l.length || (s.length >= 2 && s.length / l.length >= 0.6));
 };
+// One company, however its record spells it: "Mr. Jingles Christmas Trees Corporation" is "MR JINGLES
+// CHRISTMAS TREES CORP". A state never registers two live companies under one full legal name, so a
+// city record at this address and a state filing with the same key are the same company. Only a name
+// that carries its company form ("LLC", "INC") has a key; a trade name has none.
+const legalKey = (n) => {
+  const k = fold(n)
+    .replace(/&/g, " and ")
+    .replace(/\bl\.?\s?l\.?\s?c\b\.?|\blimited liability (company|co)\b/g, " llc ")
+    .replace(/\bl\.\s?p\.|\blimited partnership\b/g, " lp ")
+    .replace(/\bincorporated\b/g, " inc ")
+    .replace(/\bcorporation\b/g, " corp ")
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return /\S (llc|inc|corp|lp|llp|ltd|pllc|pc)$/.test(k) ? k : "";
+};
+// A new company that carries exactly this business's name, company form aside ("TIKIM" / "TIKIM LLC"), and
+// is the only one that does. Checked against New York's liquor applications, which print both names
+// (500 trade names, 2026-12-25): 21 of the 23 such companies were the operator's own. The name needs a
+// word of its own: "Pizza House LLC" proves nothing.
+const ownName = (n) => words(n).some((w) => w.length >= 5 && !TRADE.has(w) && !LOOSE_FILLER.has(w) && !BUSINESS_WORDS.test(w) && !/^\d/.test(w));
+const wholeName = (a, b) => !!words(a).length && words(a).join(" ") === words(b).join(" ") && ownName(a);
+const sameLegal = (a, b) => !!legalKey(a) && legalKey(a) === legalKey(b);
 // A listing ALREADY at this address names this business on a looser test: drop filler, the street,
 // the town and a branch tail ("Zhongzhong Noodles - Bronx"), fold plurals and possessives, then every
 // word of the shorter name must sit in the longer one and one of them must be a real name word, not a
@@ -189,6 +218,9 @@ const addrParts = (a) => {
   const endsAtType = /^(st|street|ave|avenue)$/.test(rest[1] ?? "") && /^(ne|nw|se|sw)?$/.test(rest[2] ?? "");
   const dir = endsAtType ? "" : (DIR[rest[0]] ?? "");
   const r = dir ? rest.slice(1) : rest;
+  // "US Highway 41", "State Route 59" and "Hwy 41 N" are named by their number, however the road is written.
+  const road = r.join(" ").match(/^(?:(?:us|state|county|old|highway|hwy|route|rte|rt|road|rd|sr|cr|fm|sh)\s+)+(\d+)\b/) ?? r.join(" ").match(/^[a-z]{2}\s+(?:(?:highway|hwy|route|rte|rt)\s+(\d+)|(\d+)\s+(?:highway|hwy))\b/);
+  if (road) return { lo, hi: hi >= lo ? hi : lo, dir, street: `hwy ${road[1] ?? road[2]}` };
   let street = (ORDINAL_WORDS[r[0]] ?? r[0] ?? "").replace(/^(\d+)(st|nd|rd|th)$/, "$1");
   if (PREFIX.has(street) && r[1]) street = `${street} ${r[1]}`;
   return { lo, hi: hi >= lo ? hi : lo, dir, street };
@@ -207,9 +239,42 @@ const parts = addrParts(address);
 const houseNumber = parts ? String(parts.lo) : "";
 const streetWord = (parts?.street.split(" ").pop() ?? "").toUpperCase();
 const zip = String(input.postalCode ?? "").trim().slice(0, 5);
+// ---- a state filing, as Bizapedia prints it ----
+// Every state words "in force" its own way ("Active", "Goodstanding", "In Existence", "A - ACTIVE").
+// "ACTIVE - NOT IN GOOD STANDING" and "Delinquent" owe a report or a fee; the company still runs.
+const liveFiling = (st) => !!text(st) && !/inactive|(not|non)[ -]active|dissol|revok|cancel|withdr|terminat|forfeit|expired|suspend|merged|void|closed|ceased|dead|defunct|\bended|convert|consolidat|surrender|annul|abandon|lapsed|struck|relinquish|retired|reject|reserved/i.test(st);
+// "100 Main St" stands in every town: the filing has to name this ZIP or this town too.
+const inTownOf = (a) => (!!zip && new RegExp(`\\b${zip}\\b`).test(a ?? "")) || (!!town && fold(a).includes(`, ${town},`)) || (!zip && !town);
+const filedHere = (a) => !!a && sameAddress(a, address) && inTownOf(a);
+// Who a filing names is only its preparer when the one person on it is an agent in some other office suite,
+// or, in Ohio (whose form prints whoever signed it), is not the person named as agent.
+const onlyPreparer = (e, named) => {
+  const agent = e?.registeredAgent;
+  if (named.length !== 1 || !agent) return false;
+  const key = (n) => fold(n).replace(/[^a-z ]+/g, " ").split(/\s+/).filter((w) => w.length > 1);
+  const a = key(agent.name), p = key(named[0].name);
+  const same = p.filter((w) => a.includes(w)).length >= 2;
+  if (same) return !filedHere(agent.address) && !filedHere(e.address) && /\b(suite|ste)\b/i.test(agent.address ?? "");
+  return state === "OH" && personShape(agent.name) && !agentOffice(agent.name, agent.address);
+};
+const NEW_FILING_MS = 400 * 864e5;
+// A company this old with a store away from its filing address is big enough that the first officer listed is
+// not who runs the store (Publix 1921, QuikTrip 1958).
+const oldFiling = (e) => !(Date.now() - Date.parse(e?.foundingDate ?? "") < 10 * 365 * 864e5);
+const newFiling = (e) => Date.now() - Date.parse(e?.foundingDate ?? "") < NEW_FILING_MS;
+// The people a filing names, the registered agent left out. A member who is also the agent comes first when
+// the agent sits at the store. Elsewhere the filing's own order stands: one lawyer was "member" and agent
+// of three Vermont stores, each with its real owner listed before him (2026-12-25).
+const filedPeople = (e) => {
+  const key = (n) => fold(n).replace(/[^a-z ]+/g, " ").split(/\s+/).filter((w) => w.length > 1).sort().join(" ");
+  const agent = key(e?.registeredAgent?.name);
+  const list = (e?.people ?? []).filter((x) => x.role !== "Registered Agent" && personShape(x.name) && !agentOffice(x.name, x.address));
+  if (!filedHere(e?.registeredAgent?.address)) return list;
+  return [...list.filter((x) => key(x.name) === agent), ...list.filter((x) => key(x.name) !== agent)];
+};
 
 const ENTITY_WORDS = /\b(llc|l\.l\.c|inc|incorporated|corp|corporation|company|co|ltd|lp|llp|pc|apc|pllc|plc|trust|holdings|group|partners|enterprises?|foundation|association|ventures|capital|industries|entertainment|studios|systems|technologies|brands|hospitality|restaurants?|church|ministries|clinic|dds|dmd|md)\b/i;
-const BUSINESS_WORDS = /\b(vending|services?|care|studio|shop|store|market|cafe|caf[eé]|restaurant|grill|kitchen|bar|center|centre|salon|spa|tackle|trees?|laundr\w*|home|homes|auto|repair|cleaning|construction|design|consulting|realty|properties|investments?|food|foods|bakery|deli|pizza|tacos?|thai|sushi|wellness|beauty|grocery|groceries|mart|supply|liquor|coffee|tea|nails?|barber\w*|express|international|global|solutions|management|productions?|media|music|art|arts|fitness|gym|transport\w*|trucking|logistics|the|and|of|&)\b/i;
+const BUSINESS_WORDS = /\b(filings?|compliance|petroleum|oil|fuels?|lounge|pub|tavern|pizzeria|taqueria|slice|noodles?|ramen|burgers?|chicken|wine|spirits|tax|retail|vending|services?|care|studio|shop|store|market|cafe|caf[eé]|restaurant|grill|kitchen|bar|center|centre|salon|spa|tackle|trees?|laundr\w*|home|homes|auto|repair|cleaning|construction|design|consulting|realty|properties|investments?|food|foods|bakery|deli|pizza|tacos?|thai|sushi|wellness|beauty|grocery|groceries|mart|supply|liquor|coffee|tea|nails?|barber\w*|express|international|global|solutions|management|productions?|media|music|art|arts|fitness|gym|transport\w*|trucking|logistics|the|and|of|&)\b/i;
 const personShape = (n) => {
   const t = String(n ?? "").trim();
   if (!t || ENTITY_WORDS.test(t) || BUSINESS_WORDS.test(t) || /\d/.test(t)) return false;
@@ -223,10 +288,11 @@ let owner = null, phone = null;
 let email = null;
 const others = [];
 // A phone the owner gave a city office (license, permit) outranks a map listing's, which may be a
-// chain's or an old tenant's. When the two disagree the winner is kept but flagged and capped at medium.
+// chain's or an old tenant's. But a permit filer's
+// line (on 3 or more addresses under other names) loses to the listing at this address. When two disagree the winner is kept but flagged and capped at medium.
 const fromMap = (p) => /^Map listing/.test(p.source ?? "");
 const pickPhone = (p) => {
-  const better = !phone || (fromMap(phone) && !fromMap(p) && p.confidence !== "low") || (fromMap(phone) === fromMap(p) && p.confidence === "high" && phone.confidence !== "high");
+  const better = !phone || ((phone.flags ?? []).includes("permit-filer-phone") && p.confidence !== "low") || (fromMap(phone) && !fromMap(p) && p.confidence !== "low") || (fromMap(phone) === fromMap(p) && p.confidence === "high" && phone.confidence !== "high");
   const [win, lose] = better ? [p, phone] : [phone, p];
   if (lose) {
     others.push({ kind: "phone", ...lose });
@@ -320,6 +386,8 @@ if (isChicago && houseNumber) {
 // ---- New York City: the restaurant permit record carries the phone the owner gave -------
 const BOROUGHS = { "new york": "", "new york city": "", nyc: "", manhattan: "Manhattan", brooklyn: "Brooklyn", queens: "Queens", bronx: "Bronx", "the bronx": "Bronx", "staten island": "Staten Island" };
 const isNyc = state === "NY" && town in BOROUGHS;
+let permitPerson = null;
+const nyLegalHere = []; // full legal names a city or state record puts at this address, for the state filing below
 if (isNyc && houseNumber) {
   try {
     const num = address.match(/\d[\d-]*/)?.[0] ?? "";
@@ -331,35 +399,40 @@ if (isNyc && houseNumber) {
     const rows = sodaRows(page, ["dba", "building", "street"]);
     const atAddress = rows.filter((r) => sameAddress(`${r.building} ${r.street}`, address));
     const mine = atAddress.filter((r) => sameName(r.dba, company)).sort((a, b) => String(b.inspection_date).localeCompare(String(a.inspection_date)))[0];
+    if (mine && legalKey(mine.dba)) nyLegalHere.push(mine.dba);
     if (!mine) step("nyc-restaurant-permits", "no-match", `${atAddress.length} records at the address, none under this name`);
     else if (!validPhone(mine.phone)) step("nyc-restaurant-permits", "ok", "matched, but its phone is blank or malformed");
     else {
       // A chain files one head-office line on every location's permit: a phone seen at 3 or more
       // different street addresses is a shared line, not this storefront's.
-      let shared = false;
+      // When those addresses run under other names, it is whoever files permits for them.
+      let shared = false, filer = false;
       try {
-        const u = `https://data.cityofnewyork.us/resource/43nn-pn8j.json?$select=building,street&$where=${encodeURIComponent(`phone='${phoneDigits(mine.phone)}'`)}&$group=building,street&$limit=10`;
+        const u = `https://data.cityofnewyork.us/resource/43nn-pn8j.json?$select=dba,building,street&$where=${encodeURIComponent(`phone='${phoneDigits(mine.phone)}'`)}&$group=dba,building,street&$limit=30`;
         const pg = await readPage(u);
         const same = sodaRows(pg);
         shared = new Set(same.map((r) => addrKey(`${r.building} ${r.street}`))).size >= 3;
+        filer = shared && new Set(same.filter((r) => !sameName(r.dba, company)).map((r) => fold(r.dba))).size >= 2;
       } catch {}
       // inspection_date 1900-01-01 is the feed's "not yet inspected" sentinel: an application on file
       // before opening. The phone is the applicant's own (who may be an expediter, not the owner),
       // so it is kept, flagged, and never read as an inspection date.
       const preOpening = /^1900-01-01/.test(String(mine.inspection_date ?? ""));
-      const flags = [...(shared ? ["shared-phone"] : []), ...(preOpening ? ["pre-opening"] : [])];
+      const flags = [...(shared ? ["shared-phone"] : []), ...(filer ? ["permit-filer-phone"] : []), ...(preOpening ? ["pre-opening"] : [])];
       step("nyc-restaurant-permits", "ok", `permit ${mine.camis}${preOpening ? " (not yet inspected: a pre-opening application)" : ""}${shared ? "; its phone is on permits at 3 or more addresses (a chain's shared line)" : ""}`);
       pickPhone({ number: phoneDigits(mine.phone), confidence: shared ? "low" : "high", contactType: "business", source: `NYC restaurant permit ${mine.camis}`, flags });
       // A permit under a person-shaped name (no LLC on the sign) is usually the applicant sole proprietor.
       const permitName = text(mine.dba) || company;
+      // But a shop name of two plain words reads the same ("Kham Koon", "Black Iris"): of 60 such permits about
+      // 4 were people (2026-12-25). So it is a lead of last resort, used only when no other source names anyone.
       if (!owner && personShape(company) && sameName(permitName, company) && personShape(permitName)) {
-        owner = {
+        permitPerson = {
           name: company,
           title: "Permit applicant (sole proprietor)",
-          confidence: preOpening && !shared ? "medium" : "low",
+          confidence: "low",
           contactType: "personal",
           source: `NYC restaurant permit ${mine.camis}`,
-          flags: [...flags, "permit-applicant-not-inspected-owner"],
+          flags: [...flags, "permit-applicant-not-inspected-owner", "name-may-be-business"],
         };
       }
     }
@@ -450,42 +523,67 @@ const MAIL_DROP = /\b(p\.?\s?o\.?\s?box|pmb\s*\d+|mailbox|ups store|postnet|c\/o
 const agentOffice = (name, addr) => AGENT_SERVICE.test(String(name ?? "")) || MAIL_DROP.test(String(addr ?? "")) || MAIL_DROP.test(String(name ?? ""));
 const isLaCity = state === "CA" && town === "los angeles";
 let laEntityRegistrant = null;
+let laOnlyOne = false; // matched as the address's only registration, not by name
+let laMailZip = "";
+let laMailing = ""; // where the city sends that company's tax mail
 if (isLaCity && houseNumber) {
   try {
     const where = `upper(street_address) like '${sql(houseNumber)} %${sql(streetWord)}%' AND location_end_date IS NULL`;
-    const url = `https://data.lacity.org/resource/r4uk-afju.json?$select=location_account,business_name,dba_name,street_address,city,zip_code,location_start_date&$where=${encodeURIComponent(where)}&$order=location_start_date DESC&$limit=50`;
+    const url = `https://data.lacity.org/resource/r4uk-afju.json?$select=location_account,business_name,dba_name,street_address,city,zip_code,mailing_address,mailing_zip_code,location_start_date&$where=${encodeURIComponent(where)}&$order=location_start_date DESC&$limit=200`;
     const page = await readPage(url);
     const rows = sodaRows(page, ["street_address"]);
     // The registrations include businesses in other cities (Torrance, Gardena): the ZIP, or with no ZIP
     // the city, has to agree.
     const inTown = (r) => (zip ? String(r.zip_code ?? "").slice(0, 5) === zip : fold(r.city ?? "") === town);
     const atAddress = rows.filter((r) => sameAddress(r.street_address, address) && inTown(r));
-    const mine = atAddress.filter((r) => sameName(r.dba_name ?? "", company) || sameName(r.business_name ?? "", company));
+    let mine = atAddress.filter((r) => sameName(r.dba_name ?? "", company) || sameName(r.business_name ?? "", company));
+    // The full legal name was given: a sister company at the address ("3981 Meier Ground Owner LP") is not it.
+    if (mine.some((r) => sameLegal(r.business_name, company))) mine = mine.filter((r) => sameLegal(r.business_name, company));
+    // The city seldom prints the trade name, so "SACCO" is on file as "SACCO HOSPITALITY, INC". A COMPANY
+    // that registered here in the last 180 days and leads with this business's own name word is it, when
+    // it is the only one. A person's name never matches this way.
+    if (!mine.length) {
+      const drop = new Set([...(parts?.street ?? "").split(" "), ...words(town)]);
+      const lead = (n) => { const w = words(n).filter((x) => !drop.has(x))[0] ?? ""; return w.length >= 5 && !TRADE.has(w) && !LOOSE_FILLER.has(w) && !BUSINESS_WORDS.test(w) && !/^\d/.test(w) ? w : ""; };
+      const fresh = (r) => { const ms = Date.now() - Date.parse(r.location_start_date ?? ""); return ms < 180 * 864e5; };
+      const kin = lead(company) ? atAddress.filter((r) => legalKey(r.business_name) && fresh(r) && lead(r.business_name) === lead(company)) : [];
+      if (new Set(kin.map((r) => legalKey(r.business_name))).size === 1) mine = kin;
+      // Nine registrations in ten show no trade name, so an unlike name says nothing. When the address has
+      // ONE open registration and it is this new, it is this business's: against the health department's
+      // owners of record, 21 of 23 such registrants were the owner (2026-12-25). Never for a unit address,
+      // where the neighbours may simply not be registered.
+      else if (atAddress.length === 1 && rows.length < 200 && fresh(atAddress[0]) && !/\b(suite|ste|unit|space|apt|rm|room|fl|floor)\b|#/i.test(address) && !text(atAddress[0].dba_name)) {
+        mine = atAddress;
+        laOnlyOne = true;
+      }
+    }
     if (!mine.length) step("la-business-tax", "no-match", `${atAddress.length} open registrations at the address, none under this name`);
     else {
-      const legalNames = [...new Set(mine.map((r) => String(r.business_name ?? "").trim()).filter(Boolean))];
+      const legalNames = [...new Map(mine.map((r) => String(r.business_name ?? "").trim()).filter(Boolean).map((n) => [legalKey(n) || n, n])).values()];
       const ambiguousAlias = legalNames.length > 1;
       for (const candidate of mine)
         addEntityEdge({ dba: candidate.dba_name || company, legalName: candidate.business_name, source: `City of Los Angeles business tax registration ${candidate.location_account}`, status: ambiguousAlias ? "ambiguous" : "current", flags: ambiguousAlias ? ["ambiguous-alias"] : [] });
       const r = mine[0];
       const legal = String(r.business_name ?? "").trim();
       const hasDba = !!r.dba_name && !sameName(r.dba_name, legal);
-      const strongPerson = personShape(legal) && (hasDba || hasInitialOrSuffix(legal));
+      const strongPerson = personShape(legal) && (hasDba || laOnlyOne || hasInitialOrSuffix(legal));
       if (ambiguousAlias) {
         step("la-business-tax", "ambiguous", `${mine.length} current registrations map this DBA to ${legalNames.length} legal names; refusing an owner`);
         for (const name of legalNames) others.push({ kind: "entity", name, title: "Ambiguous current registrant", source: "City of Los Angeles business tax registrations", flags: ["ambiguous-alias"] });
       } else if (personShape(legal)) {
-        step("la-business-tax", "ok", `account ${r.location_account}: registered to ${legal}${hasDba ? ` doing business as ${r.dba_name}` : ""}`);
+        step("la-business-tax", "ok", `account ${r.location_account}: registered to ${legal}${hasDba ? ` doing business as ${r.dba_name}` : ""}${laOnlyOne ? "; the only open registration at this address, and new" : ""}`);
         owner = {
           name: legal,
           title: "Sole proprietor (city tax registration)",
           confidence: strongPerson ? "medium" : "low",
           contactType: "personal",
           source: `City of Los Angeles business tax registration ${r.location_account}`,
-          flags: strongPerson ? [] : ["name-may-be-business"],
+          flags: strongPerson ? (laOnlyOne ? ["only-registration-at-address"] : []) : ["name-may-be-business"],
         };
       } else {
         laEntityRegistrant = legal || "an unnamed entity";
+        laMailing = text(r.mailing_address);
+        laMailZip = text(r.mailing_zip_code).slice(0, 5);
         step("la-business-tax", "entity-only", `account ${r.location_account}: registered to ${legal || "an unnamed entity"}`);
         if (legal && !sameName(legal, company)) others.push({ kind: "entity", name: legal, title: "Registered business", source: `City of Los Angeles business tax registration ${r.location_account}` });
       }
@@ -1435,27 +1533,40 @@ if (!email && !listingOwnSite && !personShape(company)) {
         const label = host.split(".").slice(0, -1).join("").replace(/[^a-z0-9]/g, "");
         if (nameKeys.every((w) => label.includes(w))) hosts.push(host);
       }
+      // A site weeks old is often not in the search yet: the name itself as a .com is tried too, when
+      // public DNS says that domain exists (reading one that does not hangs or marks the run partial).
+      const guess = `${fold(company).replace(/&/g, " and ").replace(/\b(llc|inc|corp|corporation|incorporated|ltd|co)\b\.?\s*$/, "").replace(/[^a-z0-9]+/g, "")}.com`;
+      if (guess.length >= 12 && guess.length <= 40 && !hosts.includes(guess)) {
+        const dns = await readPage(`https://dns.google/resolve?name=${guess}&type=A`).catch(() => null);
+        let rec = dns?.json;
+        try { rec ??= JSON.parse(String(dns?.content ?? "").replace(/^\s*```(json)?|```\s*$/g, "")); } catch {}
+        if (rec?.Status === 0 && (rec.Answer ?? []).length) hosts.splice(2, hosts.length, guess);
+      }
       if (!hosts.length) step("own-site-search", "no-match", `${(res?.results ?? []).length} results, no site whose domain carries the name`);
       else {
         let confirmed = null, elsewhere = [];
         // The town and ZIP ride along so a same-street address in another city is refused.
         const checkAddress = [address, [town, zip].filter(Boolean).join(" ")].filter(Boolean).join(", ");
-        for (const host of hosts.slice(0, 2)) {
+        // The number the business gave the city, or its listing at this address, proves the site as well.
+        const knownPhone = phone && phone.confidence !== "low" ? phoneDigits(phone.number) : "";
+        for (const host of hosts.slice(0, 3)) {
+          if (Date.now() - runStartedMs > 45000) break; // a dead site can take 20 s to say so
           const r = await bowmark.business.resolve({ domain: host, checkAddress }).catch(() => null);
-          if (r?.basics?.addressOnSite) { confirmed = { host, basics: r.basics }; break; }
+          if (r?.basics?.addressOnSite) { confirmed = { host, basics: r.basics, by: "address" }; break; }
+          if (knownPhone && phoneDigits(r?.basics?.phone) === knownPhone) { confirmed = { host, basics: r.basics, by: "phone" }; break; }
           elsewhere.push(host);
         }
         if (!confirmed) step("own-site-search", "unconfirmed", `${elsewhere.join(", ")} does not print ${address} on its homepage: possibly a same-name business elsewhere, not credited`);
         else {
-          const { host, basics } = confirmed;
+          const { host, basics, by } = confirmed;
           const found = basics.email ?? null;
-          step("own-site-search", "ok", `${host} prints this address${found ? " and names an email" : ", no email on its homepage"}${basics.phone ? "; homepage phone present" : ""}`);
+          step("own-site-search", "ok", `${host} prints this ${by}${found ? " and names an email" : ", no email on its homepage"}${basics.phone ? "; homepage phone present" : ""}`);
           if (found) {
             const free = !found.endsWith(`@${host}`) && !found.endsWith(`.${host}`);
-            email = { address: found, confidence: "medium", contactType: "business", source: `${host} homepage (found by a web search; it prints this address)`, flags: free ? ["free-mailbox", "own-site-search"] : ["own-site-search"] };
+            email = { address: found, confidence: "medium", contactType: "business", source: `${host} homepage (it prints this ${by})`, flags: free ? ["free-mailbox", "own-site-search"] : ["own-site-search"] };
           }
           if (basics.phone && validPhone(basics.phone) && !phone)
-            pickPhone({ number: phoneDigits(basics.phone), confidence: "medium", contactType: "business", source: `${host} homepage (found by a web search; it prints this address)`, flags: ["own-site-search"] });
+            pickPhone({ number: phoneDigits(basics.phone), confidence: "medium", contactType: "business", source: `${host} homepage (it prints this ${by})`, flags: ["own-site-search"] });
         }
       }
     } catch (e) {
@@ -1477,20 +1588,23 @@ if (state === "IL" && !agentOffice(company, "")) {
   try {
     const found = await Promise.all(tries.map((n) => bowmark.providers.bizapedia_com.lookupEntity({ name: n, state: "IL" }).then((r) => (r?.found && sameName(r.entity.name, n) ? r.entity : null)).catch(() => null)));
     const ents = found.filter(Boolean).filter((e, i, a) => a.findIndex((x) => (x.fileNumber ?? x.name) === (e.fileNumber ?? e.name)) === i);
-    const hitOf = (e) => !!e.address && sameAddress(e.address, address);
+    const hitOf = (e) => filedHere(e.address);
     const ent = [...ents].sort((a, b) => (hitOf(a) ? 0 : 1) - (hitOf(b) ? 0 : 1))[0];
-    const named = ent ? ent.people.filter((x) => x.role !== "Registered Agent" && personShape(x.name) && !agentOffice(x.name, x.address)) : [];
+    const named = filedPeople(ent);
     if (!ent) step("illinois-filing", "no-match", `no Illinois filing under ${tries.length} exact name(s); the SOS search runs`);
     else if (!named.length) step("illinois-filing", "agent-only", `${ent.name}: no member, manager or officer named; the SOS search runs`);
     else {
       const hit = hitOf(ent);
-      // The SOS search is skipped only when it could add nothing: the filing's address is this
-      // business's, or a city record already named the owner (then this is corroboration only).
-      ilFiled = hit || !!owner;
-      const active = /good ?standing|active/i.test(ent.status ?? "");
+      const active = liveFiling(ent.status);
       const src = `Illinois filing ${ent.fileNumber ?? "(no number)"} (${ent.name}) via Bizapedia`;
+      // The city's license names this exact company, or it is the only one of this name, formed in the
+      // last 400 days with its agent in this town.
+      const only = !hit && !ent.address && active && ents.length === 1 && ((!!cityLegal && sameLegal(cityLegal, ent.name) && newFiling(ent)) || (wholeName(ent.name, company) && newFiling(ent) && inTownOf(ent.registeredAgent?.address)));
       step("illinois-filing", "ok", `${ent.status ?? "status unknown"}; filing address ${ent.address ? (hit ? "matches" : "does not match") : "not listed"}; ${named.length} named person(s)${ents.length > 1 ? `; ${ents.length} filings tried` : ""}`);
-      const pick = { name: named[0].name, title: named[0].role ?? "Member, manager or officer (state filing)", confidence: hit && active ? "medium" : "low", contactType: "personal", source: src, flags: [...(hit ? [] : ["address-not-this-business"]), ...(active ? [] : ["entity-not-active"]), ...(named.length > 1 ? ["several-owners"] : []), ...(ents.length > 1 ? ["several-filings-same-name"] : [])] };
+      // The SOS search is skipped only when it could add nothing: this filing is the business's, or a
+      // city record already named the owner (then this is corroboration only).
+      ilFiled = hit || only || !!owner;
+      const pick = { name: named[0].name, title: named[0].role ?? "Member, manager or officer (state filing)", confidence: (hit && active) || only ? "medium" : "low", contactType: "personal", source: src, flags: [...(hit ? [] : only ? ["filing-address-elsewhere", ...(cityLegal && sameLegal(cityLegal, ent.name) ? [] : ["matched-by-name-only"])] : ["address-not-this-business"]), ...(active ? [] : ["entity-not-active"]), ...(named.length > 1 ? ["several-owners"] : []), ...(ents.length > 1 ? ["several-filings-same-name"] : [])] };
       if (owner) others.push({ kind: "owner", ...pick });
       else owner = pick;
       for (const x of named.slice(1)) others.push({ kind: "owner", name: x.name, title: x.role ?? "Member, manager or officer", source: src });
@@ -1585,6 +1699,7 @@ if (state === "NY" && houseNumber) {
     const src = (r) => `NY State Liquor Authority application ${r.application_id}`;
     if (mine.length) {
       const r = mine[0];
+      if (legalKey(r.legalname)) nyLegalHere.push(r.legalname);
       step("new-york-liquor-application", "ok", `application ${r.application_id} (${r.status ?? "status not stated"}) for ${r.legalname ?? "an unnamed entity"} at this address: a pending opening, no person named`);
       others.push({ kind: "opening-signal", name: r.legalname ?? r.dba ?? company, title: "Liquor-license applicant (legal entity, not a person)", source: src(r), flags: ["application-not-proof-of-opening"] });
     } else if (kin.length) {
@@ -1606,40 +1721,101 @@ if (state === "NY" && houseNumber) {
 // flagged "service-of-process-contact". Only a person's name is kept (no entity or agent-company names).
 if (!owner && state === "NY") {
   try {
-    const stem = company.replace(/[.,'"]/g, "").toUpperCase().slice(0, 30).trim();
-    const res = await bowmark.providers.data_ny_gov.queryDataset({
-      datasetId: "n9v6-gdp6",
-      where: `upper(current_entity_name) like '${stem.replace(/'/g, "''")}%'`,
-      order: "initial_dos_filing_date DESC",
-      limit: 10,
-    });
-    const filings = (res.rows ?? []).filter((r) => sameName(r.current_entity_name ?? "", company));
-    if (!filings.length) step("new-york-dos", "no-match", `${(res.rows ?? []).length} entities named like it, none read as this business`);
+    const byName = async (name) => {
+      // The state keeps the filer's punctuation ("LALY'S SNACK BAR CORP."), so a mark matches anything.
+      const stem = name.replace(/[.,'"\u2019&%_-]+/g, "%").toUpperCase().slice(0, 30).trim();
+      const res = await bowmark.providers.data_ny_gov.queryDataset({
+        datasetId: "n9v6-gdp6",
+        where: `upper(current_entity_name) like '${sql(stem)}%'`,
+        order: "initial_dos_filing_date DESC",
+        limit: 10,
+      });
+      return res.rows ?? [];
+    };
+    let rows = await byName(company);
+    let filings = rows.filter((r) => sameName(r.current_entity_name ?? "", company));
+    // The trade name is not the company's: ask again under the legal name a record at this address gives.
+    // Name-only matches are dropped then: they are often the company that ran the place before.
+    const onRecordHere = (r) => nyLegalHere.some((n) => sameLegal(n, r.current_entity_name));
+    const otherLegal = filings.some(onRecordHere) ? "" : (nyLegalHere.find((n) => !sameLegal(n, company)) ?? "");
+    if (otherLegal) {
+      rows = await byName(otherLegal);
+      filings = rows.filter((r) => sameLegal(r.current_entity_name, otherLegal));
+    }
+    // A record at this address gives the full legal name: only that company is this business.
+    if (filings.some(onRecordHere)) filings = filings.filter(onRecordHere);
+    if (!filings.length) step("new-york-dos", "no-match", `${rows.length} entities named like it, none read as this business`);
     else {
       const addrOf = (r) => [r.dos_process_address_1, r.dos_process_city, r.dos_process_state].filter(Boolean).join(", ");
       const addrHit = (r) => !!r.dos_process_address_1 && sameAddress(addrOf(r), address);
-      const isPerson = (n) => !!n && !/\b(llc|inc|corp|corporation|company|co|ltd|lp|llp|trust|holdings|agents?|registered|service|c\/o|united states|attn)\b/i.test(n) && !sameName(n, company);
+      // The field holds whatever the filer typed: "JANE DOE, MEMBER", "A SMITH &amp; B SMITH", "SMITH, JOHN",
+      // but also "ASPIRE TAX", "TRINI LAW, P.C." and "RETAIL". Take the first part that is a person's name.
+      const NOT_NAME = /\b(tax(es)?|law|legal|retail|wines?|spirits|associates|attn|agents?|registered|united states|solutions|network|same|principal office)\b|c\/o|\bp\.?c\.?$/i;
+      const personOf = (raw, at) => {
+        const t = text(raw).replace(/&(amp;)+/gi, "&").replace(/\s+/g, " ");
+        if (!t || NOT_NAME.test(t) || ENTITY_WORDS.test(t.replace(/[,-]\s*(managing )?(member|manager|president|owner|ceo)\.?$/i, "")) || agentOffice(t, at)) return "";
+        const flip = t.match(/^([A-Za-z'\u2019-]+),\s*([A-Za-z'\u2019-]+(?: [A-Za-z]\.?)?)$/);
+        if (flip && !/^(member|manager|president|owner|ceo)$/i.test(flip[2])) return `${flip[2]} ${flip[1]}`;
+        return t.split(/\s*(?:,|\/|;|&| and | - )\s*/i).find((x) => personShape(x) && !sameName(x, company)) ?? "";
+      };
       const best = [...filings].sort((a, b) => (addrHit(a) ? 0 : 1) - (addrHit(b) ? 0 : 1))[0];
+      const filed = String(best.initial_dos_filing_date ?? "").slice(0, 10);
       const filedMs = Date.parse(best.initial_dos_filing_date ?? "");
       const recent = Number.isFinite(filedMs) && Date.now() - filedMs < 400 * 864e5;
-      if (!recent && !addrHit(best)) step("new-york-dos", "stale", `DOS ${best.dos_id} was filed ${String(best.initial_dos_filing_date ?? "").slice(0, 10)}, long before this opening, at another address: probably a different business with a similar name`);
-      else if (!isPerson(best.dos_process_name)) step("new-york-dos", "empty", `DOS ${best.dos_id}: the service contact is an entity or agent company, not a person`);
+      const hit = addrHit(best), named = onRecordHere(best);
+      const only = !hit && !named && recent && rows.length < 10 && filings.length === 1 && wholeName(best.current_entity_name, company);
+      if (!recent && !hit) step("new-york-dos", "stale", `DOS ${best.dos_id} was filed ${filed}, long before this opening, at another address: probably a different business with a similar name`);
       else {
-        step("new-york-dos", "ok", `DOS ${best.dos_id} filed ${String(best.initial_dos_filing_date ?? "").slice(0, 10)}; service address ${addrHit(best) ? "matches" : "does not match"}`);
-        owner = {
-          name: best.dos_process_name.trim(),
-          title: "Service-of-process contact",
-          confidence: addrHit(best) && filings.length === 1 ? "medium" : "low",
-          contactType: "personal",
-          source: `New York Department of State, DOS ID ${best.dos_id} (${best.current_entity_name})`,
-          flags: ["service-of-process-contact", ...(addrHit(best) ? [] : ["address-not-this-business"]), ...(filings.length > 1 ? ["several-filings-same-name"] : [])],
+        // Who the filing names, best first: the service contact, the registered agent, and (when both are
+        // the company itself) whoever signed the formation papers, which the state prints for about 2 months.
+        // An accountant or a filing clerk signs for many companies, so a person who does is not the owner.
+        const many = async (id, where) => Number((await bowmark.providers.data_ny_gov.queryDataset({ datasetId: id, select: "count(*) as n", where, limit: 1 })).rows?.[0]?.n ?? NaN);
+        const up = (x) => sql(text(x).toUpperCase());
+        let who = null;
+        // A lawyer often signs without "Esq." on one filing and with it on another in the same town.
+        const lawyer = async (name, city) => {
+          const w = name.toUpperCase().replace(/[^A-Z ]+/g, " ").split(/\s+/).filter((x) => x.length > 1);
+          if (w.length < 2 || !text(city)) return false;
+          return (await many("n9v6-gdp6", `upper(dos_process_city)='${up(city)}' AND upper(dos_process_name) like '%${sql(w[0])}%${sql(w[w.length - 1])}%' AND (upper(dos_process_name) like '%ESQ%' OR upper(dos_process_name) like '% LAW%' OR upper(dos_process_name) like '%CPA%' OR upper(dos_process_name) like '%ATTORNEY%')`)) > 0;
         };
+        const contact = personOf(best.dos_process_name, best.dos_process_address_1);
+        const agentName = personOf(best.registered_agent_name, best.registered_agent_address_1);
+        if (contact) {
+          who = { name: contact, title: "Service-of-process contact", flag: "service-of-process-contact" };
+          if (!hit && (named || only)) who.n = await many("n9v6-gdp6", `upper(dos_process_name)='${up(best.dos_process_name)}' AND upper(dos_process_address_1)='${up(best.dos_process_address_1)}'`);
+          if (!hit && (named || only) && (await lawyer(contact, best.dos_process_city))) who.n = NaN;
+        } else if (agentName) {
+          who = { name: agentName, title: "Registered agent named on the filing", flag: "registered-agent-contact" };
+          who.n = await many("n9v6-gdp6", `upper(registered_agent_name)='${up(best.registered_agent_name)}'`);
+        } else if (recent && (hit || named)) {
+          const f = (await bowmark.providers.data_ny_gov.queryDataset({ datasetId: "k4vb-judh", where: `dos_id='${sql(best.dos_id)}' AND filing_type in('ARTICLES OF ORGANIZATION','CERTIFICATE OF INCORPORATION')`, limit: 1 })).rows?.[0];
+          // One-time filers share the service contact's address on 89% of new filings; an office suite is a preparer's.
+          const filer = personOf(f?.filer_name, f?.filer_addr1);
+          if (filer && !/\b(suite|ste|floor|fl|office)\b/i.test(text(f.filer_addr1))) {
+            who = { name: filer, title: "Person who filed the company's formation papers", flag: "registry-filer" };
+            who.n = await many("k4vb-judh", `upper(filer_name)='${up(f.filer_name)}'`);
+          }
+        }
+        if (!who) step("new-york-dos", "empty", `DOS ${best.dos_id}: the service contact is an entity or agent company, not a person`);
+        else {
+          const forHire = who.n !== undefined && !(who.n <= 3);
+          step("new-york-dos", "ok", `DOS ${best.dos_id} filed ${filed}; service address ${hit ? "matches" : "does not match"}${named ? "; a record at this address names this exact company" : only ? "; the only company of this exact name, formed in the last 400 days" : ""}${forHire ? `; ${who.name} is ${who.n > 3 ? `on ${who.n} filings` : "a lawyer or accountant on other filings"}, so probably files for others` : ""}`);
+          owner = {
+            name: who.name,
+            title: who.title,
+            confidence: (hit || named || only) && filings.length === 1 && !forHire ? "medium" : "low",
+            contactType: "personal",
+            source: `New York Department of State, DOS ID ${best.dos_id} (${best.current_entity_name})`,
+            flags: [who.flag, ...(hit ? [] : named ? ["filing-address-elsewhere"] : only ? ["filing-address-elsewhere", "matched-by-name-only"] : ["address-not-this-business"]), ...(forHire ? ["files-for-many"] : []), ...(filings.length > 1 ? ["several-filings-same-name"] : [])],
+          };
+        }
       }
     }
   } catch (e) {
     step("new-york-dos", "failed", String(e?.message ?? e).slice(0, 160));
   }
 } else if (state === "NY") step("new-york-dos", "skipped", "the city records already named an owner");
+if (permitPerson && !owner) owner = permitPerson;
 // ---- Pennsylvania: active registrations with governors/officers (open data) ----
 // The dataset repeats a filing once per party. An Organizer formed the entity but is not proof of
 // current control. Governor, member, general-partner, president and officer roles are owner leads
@@ -1720,6 +1896,7 @@ if ((!owner || owner.confidence === "low") && state === "PA") {
 // another address is another place ("same-name-elsewhere", "low"). A filing over 5 years old has
 // lapsed (California DBAs expire after 5), so it may be a previous owner's.
 const LA_ZIP = /^(90[0-9]|91[0-8]|935)/;
+let countyRegistrant = ""; // the one company whose DBA filing puts this name at this address
 const isLaCounty = state === "CA" && (town === "los angeles" || LA_ZIP.test(zip));
 if ((!owner || owner.confidence === "low") && isLaCounty) {
   try {
@@ -1742,6 +1919,8 @@ if ((!owner || owner.confidence === "low") && isLaCounty) {
       for (const f of companies.slice(0, 2)) if (!others.some((o) => o.kind === "entity" && sameName(o.name, f.registeredOwner))) others.push({ kind: "entity", name: f.registeredOwner, title: f.ownerType ?? "Registrant", source: `LA County DBA filing ${f.filingNumber}` });
       const names = [...new Set(people.map((f) => f.registeredOwner.trim().toUpperCase()))];
       step("la-county-dba", people.length ? "ok" : "entity-only", `${here.length} filing(s) at the address; ${people.length ? `${names.length} individual registrant(s)` : `registrant is ${companies[0]?.registeredOwner ?? "unnamed"}`}`);
+      const registrants = new Set(companies.map((f) => legalKey(f.registeredOwner)));
+      if (!people.length && !laEntityRegistrant && registrants.size === 1 && legalKey(companies[0].registeredOwner) && Date.now() - Date.parse(companies[0].filedOn ?? "") < 5 * 365 * 864e5) countyRegistrant = companies[0].registeredOwner.trim();
       if (people.length) {
         if (owner) others.push({ kind: "owner", ...owner });
         const top = people[0];
@@ -1851,8 +2030,8 @@ if (state === "CA" && houseNumber && streetWord && town && (!owner || owner.conf
 // Florida, Massachusetts and Louisiana have no register this recipe reads directly, so a company a city
 // record names there (Orlando and Miami-Dade receipts, Boston and New Orleans licenses) takes the same step.
 const FILING_STATES = { FL: "Florida", MA: "Massachusetts", LA: "Louisiana" };
-const filingEntity = laEntityRegistrant ? { name: laEntityRegistrant, st: "CA", label: "California", stepName: "ca-entity-filing" }
-  : FILING_STATES[state] ? (() => { const e = others.find((o) => o.kind === "entity" && o.name && !personShape(o.name)); return e ? { name: e.name, st: state, label: FILING_STATES[state], stepName: "state-entity-filing" } : null; })() : null;
+const filingEntity = laEntityRegistrant || countyRegistrant ? { name: laEntityRegistrant || countyRegistrant, st: "CA", label: "California", stepName: "ca-entity-filing", onRecordHere: true }
+  : FILING_STATES[state] ? (() => { const e = others.find((o) => o.kind === "entity" && o.name && !personShape(o.name)); return e ? { name: e.name, st: state, label: FILING_STATES[state], stepName: "state-entity-filing", onRecordHere: /receipt|license/i.test(e.source ?? ""), newOnly: true } : null; })() : null;
 if (filingEntity && !owner && !agentOffice(filingEntity.name, "")) {
   try {
     const r = await bowmark.providers.bizapedia_com.lookupEntity({ name: filingEntity.name, state: filingEntity.st });
@@ -1860,17 +2039,34 @@ if (filingEntity && !owner && !agentOffice(filingEntity.name, "")) {
     if (!ent || !sameName(ent.name, filingEntity.name)) step(filingEntity.stepName, "no-match", "no state filing found under the registrant's exact name");
     else {
       const filing = `${filingEntity.label} filing ${ent.fileNumber ?? "(no number)"} (${ent.name}) via Bizapedia`;
-      const hit = !!ent.address && sameAddress(ent.address, address);
-      const named = ent.people.filter((x) => x.role !== "Registered Agent" && personShape(x.name) && !agentOffice(x.name, x.address));
-      step(filingEntity.stepName, named.length ? "ok" : "agent-only", `${ent.status ?? "status unknown"}; filing address ${hit ? "matches" : "does not match"}; ${named.length} named member(s)/manager(s)${ent.registeredAgent ? "; registered agent present" : ""}`);
+      const hit = filedHere(ent.address);
+      // Most small companies file from the owner's home, so the filing's address is rarely the shop's.
+      // The city or county record already puts THIS company at this address, and its full legal name is
+      // unique in the state, so the same name on an active filing is the same company. But a chain's
+      // officer does not run this location (Kura Sushi, Philz and Dutch Bros had 1 to 5 registrations,
+      // 2026-12-25): more than 2 open registrations in the city, or tax mail to another state, is a chain.
+      // Where nothing counts locations (a county filing, another state), only a new company passes.
+      let tied = false, chain = false;
+      if (!hit && filingEntity.onRecordHere && sameLegal(ent.name, filingEntity.name) && liveFiling(ent.status)) {
+        if (laEntityRegistrant) {
+          tied = true;
+          const stem = laEntityRegistrant.replace(/[^A-Za-z0-9]+/g, "%").replace(/(%(LLC|L%L%C|INC|INCORPORATED|CORP|CORPORATION|LP|LTD))?%*$/i, "").toUpperCase();
+          const regs = sodaRows(await readPage(`https://data.lacity.org/resource/r4uk-afju.json?$select=business_name,street_address&$where=${encodeURIComponent(`upper(business_name) like '${sql(stem)}%' AND location_end_date IS NULL`)}&$limit=200`));
+          const places = new Set(regs.filter((x) => sameLegal(x.business_name, laEntityRegistrant)).map((x) => addrKey(x.street_address)));
+          chain = places.size > 2 || (!!laMailZip && !/^9[0-6]/.test(laMailZip));
+        } else tied = newFiling(ent);
+      }
+      const mailHit = !!ent.address && !!laMailing && sameAddress(ent.address, laMailing);
+      const named = filedPeople(ent);
+      step(filingEntity.stepName, named.length ? "ok" : "agent-only", `${ent.status ?? "status unknown"}; filing address ${hit ? "matches" : mailHit ? "is the company's mailing address on the city record" : "does not match"}${tied ? `; the local record names this exact company at this address${chain ? ", and looks like a chain (several locations, or tax mail to another state)" : ""}` : ""}; ${named.length} named member(s)/manager(s)${ent.registeredAgent ? "; registered agent present" : ""}`);
       if (named.length) {
         owner = {
           name: named[0].name,
           title: named[0].role ?? "Member or manager (state LLC filing)",
-          confidence: hit && /active/i.test(ent.status ?? "") ? "medium" : "low",
+          confidence: (hit && liveFiling(ent.status)) || (tied && !chain) ? "medium" : "low",
           contactType: "personal",
           source: filing,
-          flags: [...(hit ? [] : ["address-not-this-business"]), ...(/active/i.test(ent.status ?? "") ? [] : ["entity-not-active"]), ...(named.length > 1 ? ["several-owners"] : [])],
+          flags: [...(hit ? [] : tied ? ["filing-address-elsewhere", ...(laOnlyOne ? ["only-registration-at-address"] : []), ...(chain ? ["many-locations"] : [])] : ["address-not-this-business"]), ...(liveFiling(ent.status) ? [] : ["entity-not-active"]), ...(named.length > 1 ? ["several-owners"] : [])],
         };
         for (const x of named.slice(1)) others.push({ kind: "owner", name: x.name, title: x.role ?? "Member or manager", source: filing });
       } else if (ent.registeredAgent && !agentOffice(ent.registeredAgent.name, ent.registeredAgent.address)) {
@@ -1975,7 +2171,57 @@ if (!owner && SOS_OPEN_DATA[state]) {
     step(label, "failed", String(e?.message ?? e).slice(0, 160));
   }
 }
-if (!owner && !["IL", "NY", "CT", "CO", "OR", "TX", "DC"].includes(state) && !isLaCounty)step("state-registry", "skipped", `no registry route for ${state || "this state"} yet`);
+// ---- Every other state (and any the steps above left open): the company's own state filing ----
+// Bizapedia mirrors all state registers, looked up by exact company name. Measured 2026-12-25 on 241 new
+// food stores in 51 states: 43 states named a person on a filing at the store's own address. The filing is
+// this business's when (1) its address, or its person agent's, is this street address in this town; (2) the
+// caller gave the full legal name, which is unique in a state, and the filing is new or in this town; or
+// (3) it is the only company of exactly this trade name, new, and in this town. Otherwise it is only a lead.
+// Illinois and New York have their own steps (New York's mirror names agents only).
+if (!owner && /^[A-Z]{2}$/.test(state) && !["IL", "NY"].includes(state) && !agentOffice(company, "")) {
+  try {
+    const given = !!legalKey(company);
+    const recorded = others.find((o) => o.kind === "entity" && legalKey(o.name) && /receipt|license|permit/i.test(o.source ?? "") && !/of the licensee/.test(o.title ?? ""))?.name;
+    const tries = [...new Set([recorded, ...(given ? [company] : [`${company} LLC`, `${company} Inc`, company])].filter(Boolean).map((n) => n.replace(/\s+/g, " ").trim()))].slice(0, 4);
+    let failed = "";
+    const got = await Promise.all(tries.map((n) => bowmark.providers.bizapedia_com.lookupEntity({ name: n, state }).then((r) => (r?.found && (sameLegal(r.entity.name, n) || wholeName(r.entity.name, n)) ? r.entity : null)).catch((e) => { failed = String(e?.message ?? e); return null; })));
+    const ents = got.filter(Boolean).filter((e, i, a) => a.findIndex((x) => (x.fileNumber ?? x.name) === (e.fileNumber ?? e.name)) === i);
+    const agentPerson = (e) => (e.registeredAgent && personShape(e.registeredAgent.name) && !agentOffice(e.registeredAgent.name, e.registeredAgent.address) ? e.registeredAgent : null);
+    const here = (e) => filedHere(e.address) || filedHere(agentPerson(e)?.address);
+    const nearby = (e) => inTownOf(e.address) || inTownOf(agentPerson(e)?.address);
+    const whyOf = (e) =>
+      !liveFiling(e.status) ? ""
+      : here(e) ? "at this address"
+      : (given && sameLegal(e.name, company)) || (recorded && sameLegal(e.name, recorded)) ? (newFiling(e) || (nearby(e) && !oldFiling(e)) ? "under this business's full legal name" : "")
+      : ents.length === 1 && wholeName(e.name, company) && newFiling(e) && nearby(e) ? "the only one of exactly this name, new and in this town"
+      : "";
+    const rankE = (e) => (here(e) ? 0 : 1) + (whyOf(e) ? 0 : 2);
+    const best = [...ents].sort((x, y) => rankE(x) - rankE(y))[0];
+    if (!best && failed) throw new Error(failed);
+    if (!best) step("state-filing", "no-match", `no ${state} filing under ${tries.length} exact name(s)`);
+    else {
+      const named = filedPeople(best);
+      const preparer = onlyPreparer(best, named);
+      const matched = whyOf(best);
+      const why = preparer ? "" : matched;
+      const src = `${state} state filing ${best.fileNumber ?? "(no number)"} (${best.name}) via Bizapedia`;
+      const agent = agentPerson(best);
+      const byAgent = !named.length && agent && filedHere(agent.address);
+      const pick = named[0] ?? (byAgent ? agent : null);
+      const about = `${best.status ?? "status unknown"}, formed ${best.foundingDate ?? "on an unknown date"}`;
+      step("state-filing", pick ? (why ? "ok" : "unconfirmed") : "agent-only", `${best.name}: ${about}; ${matched || "at another address, not confirmed as this business"}; ${named.length} named person(s)${preparer ? ", who may only have prepared the filing" : ""}`);
+      if (pick) {
+        const flags = [...(here(best) ? [] : matched ? ["filing-address-elsewhere", ...(/only one/.test(matched) ? ["matched-by-name-only"] : [])] : ["address-not-this-business"]), ...(named.length > 1 ? ["several-owners"] : []), ...(byAgent ? ["registered-agent-contact"] : []), ...(preparer ? ["may-be-filing-preparer"] : [])];
+        const lead = { name: pick.name, title: byAgent ? "Registered agent at this address" : (pick.role ?? "Member, manager or officer (state filing)"), confidence: why ? "medium" : "low", contactType: "personal", source: src, flags };
+        if (why) owner = lead;
+        else others.push({ kind: "owner", ...lead });
+        for (const x of named.slice(1, 5)) others.push({ kind: "owner", name: x.name, title: x.role ?? "Member, manager or officer", source: src, ...(why ? {} : { flags: ["address-not-this-business"] }) });
+      }
+    }
+  } catch (e) {
+    step("state-filing", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else if (!["IL", "NY"].includes(state)) step("state-filing", "skipped", owner ? "another source already named an owner" : "no two-letter state");
 
 // ---- identity graph: one person across sources, conflicts kept visible ---------------------
 // The sources each name people on their own. Here the evidence is combined by rule, with no new
@@ -2012,7 +2258,9 @@ if (!owner && !["IL", "NY", "CT", "CO", "OR", "TX", "DC"].includes(state) && !is
       }
       return full >= 2;
     };
-    const rival = usable.filter((c) => personKey(c.name) && personKey(c.name) !== ownerKey && !compatible(c.name, owner.name) && CONTROL.test(c.title ?? ""));
+    // A second person the owner's OWN record also names (its secretary, a co-member) is a co-owner, not a rival.
+    const coOwners = others.filter((c) => (c.kind === "owner" || c.kind === "person") && c.name && sameSource(c));
+    const rival = usable.filter((c) => personKey(c.name) && personKey(c.name) !== ownerKey && !compatible(c.name, owner.name) && !coOwners.some((o) => compatible(o.name, c.name)) && CONTROL.test(c.title ?? ""));
     const flags = new Set(owner.flags ?? []);
     if (same.length && !(owner.flags ?? []).some((f) => TRAP.has(f))) {
       flags.add("corroborated");
@@ -2036,7 +2284,7 @@ if (!owner && !["IL", "NY", "CT", "CO", "OR", "TX", "DC"].includes(state) && !is
 // stale or tied. Those flags are deliberately terminal: keep the evidence in `others`, and make
 // the caller resolve the ambiguity instead of treating a low-confidence object as a match.
 if (owner) {
-  const REFUSE = new Set(["previous-tenant", "same-name-elsewhere", "address-not-this-business", "entity-not-active", "lapsed-filing", "possible-previous-owner", "several-filings-same-name", "ambiguous-alias"]);
+  const REFUSE = new Set(["files-for-many", "previous-tenant", "same-name-elsewhere", "address-not-this-business", "entity-not-active", "lapsed-filing", "possible-previous-owner", "several-filings-same-name", "ambiguous-alias"]);
   const reasons = (owner.flags ?? []).filter((f) => REFUSE.has(f));
   if (reasons.length) {
     others.push({ kind: "owner", ...owner });
