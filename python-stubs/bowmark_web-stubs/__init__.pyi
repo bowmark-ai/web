@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 0fb7dcb8e69a09786079cbf45dea8df69936c18d8fb2eeb67c9a3bc7bc64691d
-# 104 capabilities, 1311 providers, 8289 typed functions, 20 refused.
+# Manifest version: 6506f34e92325f16ca9bbcf71856d3dcecb20093741bc09bb9ce73b600e23368
+# 104 capabilities, 1311 providers, 8294 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -15236,6 +15236,34 @@ class Prv_bennington_BenningtonModel_Out(TypedDict):
     lengthOverall: str | None
     beam: str | None
     specText: str
+
+class Prv_bestbuy_getTradeInQuote_args_u2_In(TypedDict):
+    sku: str | float
+    answers: NotRequired[Mapping[str, str]]
+
+class Prv_bestbuy_bestbuyTradeInQuote_Out(TypedDict):
+    sku: str
+    name: str
+    modelNumber: str | None
+    category: str | None
+    baseValue: float | None
+    questions: list[Prv_bestbuy_bestbuyTradeInQuote_Out_questions_item_Out]
+    quote: Prv_bestbuy_bestbuyTradeInQuote_Out_quote_u0_Out | None
+
+class Prv_bestbuy_bestbuyTradeInQuote_Out_questions_item_Out(TypedDict):
+    key: str
+    text: str
+    options: list[Prv_bestbuy_bestbuyTradeInQuote_Out_questions_item_Out_options_item_Out]
+
+class Prv_bestbuy_bestbuyTradeInQuote_Out_questions_item_Out_options_item_Out(TypedDict):
+    value: str
+    label: str
+    help: str | None
+
+class Prv_bestbuy_bestbuyTradeInQuote_Out_quote_u0_Out(TypedDict):
+    baseTotal: float
+    promotionTotal: float
+    total: float
 
 class Prv_bestbuy_bestbuyOpenBoxOffers_Out(TypedDict):
     sku: str
@@ -109704,6 +109732,55 @@ class Prv_squire_SquireReservation_Out_services_item_Out(TypedDict):
     priceCents: float | None
     durationMins: float | None
 
+class Prv_ssa_SsaGetFaqArgs_In(TypedDict):
+    id: str
+
+class Prv_ssa_SsaFaq_Out(TypedDict):
+    id: str
+    question: str
+    updated: str | None
+    answer: str
+    links: list[Prv_ssa_SsaFaq_Out_links_item_Out]
+    url: str
+
+class Prv_ssa_SsaFaq_Out_links_item_Out(TypedDict):
+    label: str
+    url: str
+
+class Prv_ssa_SsaSearchFaqsArgs_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_ssa_SsaSearchFaqs_Out(TypedDict):
+    query: str | None
+    total: float
+    indexed: float
+    faqs: list[Prv_ssa_SsaFaqRef_Out]
+    sourceUrl: str
+
+class Prv_ssa_SsaFaqRef_Out(TypedDict):
+    id: str
+    question: str
+    topics: str
+    url: str
+
+class Prv_ssa_SsaWageBaseHistory_Out(TypedDict):
+    bases: list[Prv_ssa_SsaWageBase_Out]
+    sourceUrl: str
+
+class Prv_ssa_SsaWageBase_Out(TypedDict):
+    fromYear: float
+    toYear: float
+    amount: float
+
+class Prv_ssa_SsaColaHistory_Out(TypedDict):
+    colas: list[Prv_ssa_SsaColaYear_Out]
+    sourceUrl: str
+
+class Prv_ssa_SsaColaYear_Out(TypedDict):
+    year: float
+    percent: float
+    note: str | None
+
 class Prv_ssa_SsaEstimateRetirementBenefitArgs_In(TypedDict):
     birthDate: str
     earnings: float
@@ -142695,6 +142772,12 @@ class Prv_bestbuy(Protocol):
     Products API when a key is available — and looks up one product by Best Buy's own SKU
     (key required).
     """
+
+    async def getTradeInQuote(self, args: str | float | Prv_bestbuy_getTradeInQuote_args_u2_In, /) -> Prv_bestbuy_bestbuyTradeInQuote_Out:
+        """Prices a Best Buy trade-in for one device SKU. Called with a SKU alone it returns the
+        device's maximum value and the condition questions; called with `answers` for every
+        question it also returns `quote`, the gift-card amount offered. Nothing is submitted.
+        """
 
     async def listOpenBoxOffers(self, sku: str | float, /) -> Prv_bestbuy_bestbuyOpenBoxOffers_Out:
         """Lists the open-box offers for one Best Buy SKU: each condition the site sells
@@ -186400,6 +186483,26 @@ class Prv_ssa(Protocol):
     how often each hearing office or administrative law judge (ALJ) approves, denies or
     dismisses disability claims, from SSA's published ALJ disposition data. No login.
     """
+
+    async def getFaq(self, args: Prv_ssa_SsaGetFaqArgs_In, /) -> Prv_ssa_SsaFaq_Out:
+        """Read one SSA FAQ answer by its id (KA-01897) or URL: the question, the date it was
+        updated, the answer text and the links in it.
+        """
+
+    async def searchFaqs(self, args: Prv_ssa_SsaSearchFaqsArgs_In | None = None, /) -> Prv_ssa_SsaSearchFaqs_Out:
+        """Find SSA's frequently asked questions by words in the question or topic — id, question
+        and link; omit the query to list them all. Read an answer with getFaq.
+        """
+
+    async def getWageBaseHistory(self, /) -> Prv_ssa_SsaWageBaseHistory_Out:
+        """The Social Security contribution and benefit base (maximum taxable earnings) for every
+        year since 1937, including next year's once SSA publishes it.
+        """
+
+    async def getColaHistory(self, /) -> Prv_ssa_SsaColaHistory_Out:
+        """Every year's Social Security cost-of-living adjustment (COLA) since 1975: the year and
+        the percent, with SSA's footnote where a figure was revised.
+        """
 
     async def estimateRetirementBenefit(self, args: Prv_ssa_SsaEstimateRetirementBenefitArgs_In, /) -> Prv_ssa_SsaRetirementBenefitEstimate_Out:
         """Estimate a monthly Social Security retirement benefit with SSA's Quick Calculator from a

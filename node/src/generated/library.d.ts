@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 0fb7dcb8e69a09786079cbf45dea8df69936c18d8fb2eeb67c9a3bc7bc64691d
-// 104 capabilities, 1311 providers, 8317 typed functions, 20 refused.
+// Manifest version: 6506f34e92325f16ca9bbcf71856d3dcecb20093741bc09bb9ce73b600e23368
+// 104 capabilities, 1311 providers, 8322 typed functions, 20 refused.
 // 159,822 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 43,959 sites under bowmark.sites, 587,055 functions, sharing 6,942 interface(s).
 //
@@ -23822,12 +23822,29 @@ interface ListCoverage {
   nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
+interface bestbuyTradeInQuote {
+  sku: string;
+  name: string;
+  modelNumber: string | null;
+  category: string | null;
+  baseValue: number | null; // the most Best Buy pays for this device
+  questions: { key: string /* use as the key in `answers` */; text: string; options: { value: string; label: string; help: string | null }[] }[];
+  quote: { baseTotal: number; promotionTotal: number; total: number } | null; // null until every question is answered; gift-card dollars
+}
+
   /**
    * Searches the live bestbuy.com catalog by query and returns price, availability and review
    * data — off bestbuy.com's own search page with no key, or Best Buy's documented Products API
    * when a key is available — and looks up one product by Best Buy's own SKU (key required).
    */
   interface Unit {
+    /**
+     * Prices a Best Buy trade-in for one device SKU. Called with a SKU alone it returns the
+     * device's maximum value and the condition questions; called with `answers` for every question
+     * it also returns `quote`, the gift-card amount offered. Nothing is submitted.
+     */
+    getTradeInQuote(args: string | number | {sku: string | number, answers?: Record<string, string>}): Promise<bestbuyTradeInQuote>;
+
     /**
      * Lists the open-box offers for one Best Buy SKU: each condition the site sells (Excellent,
      * Good, Fair) with its price, beside the new price and the regular price. `offers` is empty
@@ -161581,6 +161598,60 @@ interface SquireBrand {
 
 declare namespace BowmarkProvider_ssa {
   // ── Social Security offices and disability hearing data — field offices by ZIP, ALJ approval rates — the unit's own declarations, verbatim ──
+interface SsaGetFaqArgs {
+  id: string; // FAQ id or its URL
+}
+
+interface SsaFaq {
+  id: string;
+  question: string;
+  updated: string | null;
+  answer: string;
+  links: { label: string; url: string }[];
+  url: string;
+}
+
+interface SsaSearchFaqsArgs {
+  query?: string; // words that must all appear in the question or topic; omit for all
+}
+
+interface SsaFaqRef {
+  id: string;
+  question: string;
+  topics: string; // SSA's topic tags, hyphenated
+  url: string;
+}
+
+interface SsaSearchFaqs {
+  query: string | null;
+  total: number; // questions matching the query
+  indexed: number; // questions on SSA's list
+  faqs: SsaFaqRef[];
+  sourceUrl: string;
+}
+
+interface SsaWageBase {
+  fromYear: number;
+  toYear: number; // same as fromYear unless the years shared one amount
+  amount: number; // maximum taxable earnings, dollars
+}
+
+interface SsaWageBaseHistory {
+  bases: SsaWageBase[];
+  sourceUrl: string;
+}
+
+interface SsaColaYear {
+  year: number; // the year the COLA was determined
+  percent: number;
+  note: string | null; // SSA's footnote on this year, if any
+}
+
+interface SsaColaHistory {
+  colas: SsaColaYear[];
+  sourceUrl: string;
+}
+
 interface SsaOfficeHours {
   day: string;
   open: string | null; // null = closed that day
@@ -161900,6 +161971,30 @@ interface ListCoverage {
    * disability claims, from SSA's published ALJ disposition data. No login.
    */
   interface Unit {
+    /**
+     * Read one SSA FAQ answer by its id (KA-01897) or URL: the question, the date it was updated,
+     * the answer text and the links in it.
+     */
+    getFaq(args: SsaGetFaqArgs): Promise<SsaFaq>;
+
+    /**
+     * Find SSA's frequently asked questions by words in the question or topic — id, question and
+     * link; omit the query to list them all. Read an answer with getFaq.
+     */
+    searchFaqs(args?: SsaSearchFaqsArgs): Promise<SsaSearchFaqs>;
+
+    /**
+     * The Social Security contribution and benefit base (maximum taxable earnings) for every year
+     * since 1937, including next year's once SSA publishes it.
+     */
+    getWageBaseHistory(): Promise<SsaWageBaseHistory>;
+
+    /**
+     * Every year's Social Security cost-of-living adjustment (COLA) since 1975: the year and the
+     * percent, with SSA's footnote where a figure was revised.
+     */
+    getColaHistory(): Promise<SsaColaHistory>;
+
     /**
      * Estimate a monthly Social Security retirement benefit with SSA's Quick Calculator from a
      * date of birth and current yearly earnings: the benefit at the earliest claiming age, full

@@ -1,5 +1,5 @@
 {
-  "version": "0fb7dcb8e69a09786079cbf45dea8df69936c18d8fb2eeb67c9a3bc7bc64691d",
+  "version": "6506f34e92325f16ca9bbcf71856d3dcecb20093741bc09bb9ce73b600e23368",
   "units": {
     "address_validation": {
       "defs": {
@@ -29766,6 +29766,53 @@
     "providers.bestbuy": {
       "defs": {},
       "functions": {
+        "getTradeInQuote": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "sku",
+                      "schema": {
+                        "k": "union",
+                        "of": [
+                          {
+                            "k": "string"
+                          },
+                          {
+                            "k": "number"
+                          }
+                        ]
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "answers",
+                      "schema": {
+                        "k": "record",
+                        "value": {
+                          "k": "string"
+                        }
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listOpenBoxOffers": [
           {
             "name": "sku",
@@ -30097,18 +30144,19 @@
         ]
       },
       "digests": {
-        "listOpenBoxOffers": "91597474511048fa",
-        "browseCategory": "68305db72094f5eb",
-        "findStores": "8d325dcf4ee63386",
-        "getProductQuestions": "314b0e797af3a474",
-        "getProductReviews": "c1360d4e2e6b5d47",
-        "listCategories": "e5a318c19ab28cf5",
-        "listDeals": "fcc93aaa47395256",
-        "getStore": "1ce6e0498cf48f0b",
-        "search": "b38a8deb0486d791",
-        "getProduct": "5ae32a2bd364f41d",
-        "signup": "74f41b987c32fda3",
-        "confirmSignup": "ac005d4dec274ae4"
+        "getTradeInQuote": "066426991f7aed6d",
+        "listOpenBoxOffers": "b32a09c6385b218e",
+        "browseCategory": "4b6a79884b9e0b0d",
+        "findStores": "5e51681f7170381d",
+        "getProductQuestions": "3c4b4e7f597a0383",
+        "getProductReviews": "141b595cfd9d8d74",
+        "listCategories": "aa170616352bfe20",
+        "listDeals": "7d7b89275c183e0e",
+        "getStore": "cadddf82744e32f8",
+        "search": "4beac5380e40c8a6",
+        "getProduct": "24d95c1bc5ba3b87",
+        "signup": "6306416d00df493c",
+        "confirmSignup": "493d2e7344e4fcac"
       }
     },
     "providers.bestbuy_ca": {
@@ -235165,6 +235213,18 @@
             }
           ]
         },
+        "SsaGetFaqArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "SsaGetFieldOfficeArgs": {
           "k": "object",
           "props": [
@@ -235277,6 +235337,18 @@
             }
           ]
         },
+        "SsaSearchFaqsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SsaSearchFormsArgs": {
           "k": "object",
           "props": [
@@ -235322,6 +235394,28 @@
         }
       },
       "functions": {
+        "getFaq": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SsaGetFaqArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchFaqs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SsaSearchFaqsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getWageBaseHistory": [],
+        "getColaHistory": [],
         "estimateRetirementBenefit": [
           {
             "name": "args",
@@ -235455,20 +235549,24 @@
         ]
       },
       "digests": {
-        "estimateRetirementBenefit": "1284036e68262810",
-        "getPublication": "0f07b3a6efc3ad14",
-        "searchPublications": "cb930180efbcdab0",
-        "getForm": "3911bbb0228ac811",
-        "searchForms": "225325b446eede6b",
-        "searchSite": "b2f36e0f90808c05",
-        "getBabyNamePopularity": "2e59b17af1bfe8fa",
-        "getPopularBabyNames": "95af41459b4fd294",
-        "getAnnualFigures": "c687c9d4fe2fafe3",
-        "getFullRetirementAge": "3e08ce9377deda2e",
-        "getFieldOffice": "c6e2025824e8e12c",
-        "listHearingOffices": "0753d574d475da78",
-        "offices": "d6921f51c973de44",
-        "aljStats": "031c9b49785e064e"
+        "getFaq": "ea2b9ff835a8dfc9",
+        "searchFaqs": "af7cc4ce55011edf",
+        "getWageBaseHistory": "ee97cc80e81ee0b2",
+        "getColaHistory": "d970e236a65ca027",
+        "estimateRetirementBenefit": "3dfd0335f6be7926",
+        "getPublication": "bcad97f949eda099",
+        "searchPublications": "dbf9653634608d48",
+        "getForm": "30050e7dda8ea63b",
+        "searchForms": "711e78f052915fa8",
+        "searchSite": "2c30b1ac8dc0079b",
+        "getBabyNamePopularity": "af576f69b0dcff2c",
+        "getPopularBabyNames": "6884c5bcbec68730",
+        "getAnnualFigures": "62f73707175cea00",
+        "getFullRetirementAge": "2fbeb833cdc088df",
+        "getFieldOffice": "8fe77a661e5a9521",
+        "listHearingOffices": "d0f622b4471ed6d4",
+        "offices": "8f4af2b4d3669527",
+        "aljStats": "93db22d4d26e2cc6"
       }
     },
     "providers.stackexchange": {
