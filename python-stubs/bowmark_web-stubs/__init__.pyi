@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: cb953ac3785e014052748b3bf48547e197499a4ae1b4c9b6c6e0e91a746233c3
-# 104 capabilities, 1292 providers, 8116 typed functions, 20 refused.
+# Manifest version: fa278f259ff364357384885eb63dd1af5d07dba198349fa7e77e86826b303dd1
+# 104 capabilities, 1305 providers, 8196 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -6381,6 +6381,68 @@ class Prv_aetna_directory_aetna_directoryProviderSearch_Out_specialty_u0_Out(Typ
     id: str
     name: str | None
 
+class Prv_affirm_affirmStoreCategoryList_Out(TypedDict):
+    results: list[Prv_affirm_affirmStoreCategory_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_affirm_affirmStoreCategory_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+
+class Prv_affirm_listStores_args_In(TypedDict):
+    category: str
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_affirm_affirmStoreList_Out(TypedDict):
+    category: str
+    total: float
+    stores: list[Prv_affirm_affirmStore_Out]
+    coverage: Prv_affirm_ListCoverage_Out
+
+class Prv_affirm_affirmStore_Out(TypedDict):
+    name: str
+    merchantId: str | None
+    collection: str | None
+    zeroAprOffer: bool
+    logoUrl: str | None
+    merchantUrl: str | None
+    storePageSlug: str | None
+
+class Prv_affirm_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_affirm_getStore_args_In(TypedDict):
+    store: str
+
+class Prv_affirm_affirmStorePage_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    title: str
+    description: str | None
+    sections: list[Prv_affirm_affirmStorePage_Out_sections_item_Out]
+    faqs: list[Prv_affirm_affirmStorePage_Out_faqs_item_Out]
+    disclaimers: list[str]
+
+class Prv_affirm_affirmStorePage_Out_sections_item_Out(TypedDict):
+    heading: str | None
+    text: str
+
+class Prv_affirm_affirmStorePage_Out_faqs_item_Out(TypedDict):
+    question: str
+    answer: str
+
 class Prv_agakhanhospitals_getHospitalInfo_location_u1_In(TypedDict):
     location: str
 
@@ -7183,6 +7245,57 @@ class Prv_airbnb_AirbnbProfile_Out(TypedDict):
     verifications: list[str]
     memberForYears: float | None
     profilePhotoUrl: str | None
+
+class Prv_airbnb_AirbnbThreads_Out(TypedDict):
+    threads: list[Prv_airbnb_AirbnbThreadSummary_Out]
+    hasMore: bool
+
+class Prv_airbnb_AirbnbThreadSummary_Out(TypedDict):
+    id: str
+    internalId: str | None
+    title: str | None
+    description: str | None
+    lastMessage: str | None
+    lastActivityAt: str | None
+    unread: bool
+    archived: bool
+    url: str | None
+
+class Prv_airbnb_getMessageThread_args_In(TypedDict):
+    threadId: NotRequired[str]
+    internalThreadId: NotRequired[float]
+
+class Prv_airbnb_AirbnbThread_Out(TypedDict):
+    id: str
+    internalId: str | None
+    url: str | None
+    messages: list[Prv_airbnb_AirbnbMessage_Out]
+    hasOlder: bool
+
+class Prv_airbnb_AirbnbMessage_Out(TypedDict):
+    id: str | None
+    senderId: str | None
+    senderType: str | None
+    sentAt: str | None
+    contentType: str | None
+    text: str | None
+
+class Prv_airbnb_messageHost_args_In(TypedDict):
+    threadId: NotRequired[str]
+    internalThreadId: NotRequired[float]
+    message: str
+
+class Prv_airbnb_AirbnbSentMessage_Out(TypedDict):
+    threadId: str
+    messageId: str | None
+    sent: Literal[True]
+
+class Prv_airbnb_updateProfile_args_In(TypedDict):
+    about: str
+
+class Prv_airbnb_AirbnbProfileUpdate_Out(TypedDict):
+    userId: str
+    updated: Literal[True]
 
 class Prv_airbnb_listWishlists_args_In(TypedDict):
     limit: NotRequired[float]
@@ -12765,6 +12878,31 @@ class Prv_audible_AudibleReviewRow_Out(TypedDict):
     rating: float | None
     performanceRating: float | None
     storyRating: float | None
+
+class Prv_audible_AudibleCategoriesPage_Out(TypedDict):
+    items: list[Prv_audible_AudibleCategoryTop_Out]
+
+class Prv_audible_AudibleCategoryTop_Out(TypedDict):
+    id: str
+    name: str
+    children: list[Prv_audible_AudibleCategoryNode_Out]
+
+class Prv_audible_AudibleCategoryNode_Out(TypedDict):
+    id: str
+    name: str
+
+class Prv_audible_AudibleBrowseCategoryArgs_In(TypedDict):
+    categoryId: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_audible_AudibleCategoryPage_Out(TypedDict):
+    categoryId: str
+    total: float
+    page: float
+    items: list[Prv_audible_AudibleTitleRow_Out]
+    coverage: Prv_audible_ListCoverage_Out
 
 class Prv_auspost_TrackingLinkArgs_In(TypedDict):
     trackingNumber: str
@@ -19615,16 +19753,12 @@ class Prv_businessinsider_com_ListMarketIndicesArgs_In(TypedDict):
 class Prv_businessinsider_com_BusinessInsiderIndexQuote_Out(TypedDict):
     name: str
     slug: str
-    url: str
-    region: str
-    country: NotRequired[str]
+    url: NotRequired[str]
     currentValue: float
     previousClose: float
     absoluteChange: float
     relativeChangePercent: float
     asOf: str | None
-    ytdChangePercent: NotRequired[float]
-    oneYearChangePercent: NotRequired[float]
 
 class Prv_businessinsider_com_ListCryptoCurrenciesArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -19637,8 +19771,6 @@ class Prv_businessinsider_com_BusinessInsiderCryptoQuote_Out(TypedDict):
     currentValue: float
     absoluteChange: float
     relativeChangePercent: float
-    marketCap: NotRequired[str]
-    circulatingSupply: NotRequired[str]
     volume: NotRequired[str]
     asOf: str | None
 
@@ -23675,6 +23807,19 @@ class Prv_census_geographiesAtPoint_args_In(TypedDict):
     latitude: float
     longitude: float
 
+class Prv_census_subscribeToUpdates_args_In(TypedDict):
+    email: str
+    acceptPrivacyPolicy: bool
+    topics: NotRequired[Sequence[str]]
+
+class Prv_census_CensusSubscription_Out(TypedDict):
+    email: str
+    subscribed: bool
+    alreadySubscriber: bool
+    confirmationRequired: bool
+    topics: list[str]
+    message: str
+
 class Prv_census_CensusMenuSection_Out(TypedDict):
     section: str
     title: str
@@ -24190,6 +24335,7 @@ Prv_cheapflights_search_query_In = TypedDict(
     "return": NotRequired[str],
     "cabin": NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]],
     "stops": NotRequired[Literal["any"] | Literal["nonstop"] | Literal["1"]],
+    "passengers": NotRequired[float],
     "market": NotRequired[Literal["com"] | Literal["co.uk"] | Literal["ca"] | Literal["com.hk"] | Literal["in"] | Literal["co.za"] | Literal["com.my"] | Literal["com.au"]],
     },
 )
@@ -24197,9 +24343,13 @@ Prv_cheapflights_search_query_In = TypedDict(
 class Prv_cheapflights_KayakFlight_Out(TypedDict):
     id: str
     price: float | None
+    pricedPassengers: float
     currency: str
     tripType: Literal["round trip"] | Literal["one way"]
     airlines: list[str]
+    fromAirport: NotRequired[str]
+    toAirport: NotRequired[str]
+    backToAirport: NotRequired[str]
     stops: float
     depart: str
     arrive: str
@@ -24209,9 +24359,13 @@ class Prv_cheapflights_KayakFlight_Out(TypedDict):
 class Prv_cheapflights_KayakFlight_In(TypedDict):
     id: str
     price: float | None
+    pricedPassengers: float
     currency: str
     tripType: Literal["round trip"] | Literal["one way"]
     airlines: Sequence[str]
+    fromAirport: NotRequired[str]
+    toAirport: NotRequired[str]
+    backToAirport: NotRequired[str]
     stops: float
     depart: str
     arrive: str
@@ -24224,6 +24378,7 @@ class Prv_cheapflights_KayakBookingOption_Out(TypedDict):
     fareType: str | None
     cabin: str | None
     price: float | None
+    pricedPassengers: float
     currency: str
     deepLink: str | None
     carryOn: str | None
@@ -28241,6 +28396,7 @@ class Prv_cnbc_com_SearchArgs_In(TypedDict):
 class Prv_cnbc_com_search_return_Out(TypedDict):
     total: float
     results: list[Prv_cnbc_com_cnbc_comSearchResult_Out]
+    warnings: list[str]
 
 class Prv_cnbc_com_cnbc_comSearchResult_Out(TypedDict):
     id: str | None
@@ -28541,12 +28697,21 @@ class Prv_coast_CoastFleetCardPricing_Out(TypedDict):
     monthlyFeeDisplay: str
     feesNotCharged: list[str]
     gallonRebateRange: str
+    tiers: list[Prv_coast_CoastTier_Out]
     url: str
+
+class Prv_coast_CoastTier_Out(TypedDict):
+    name: str
+    monthlyFeeUsd: float | None
+    includedUsers: float | None
+    additionalUserFeeUsd: float | None
+    rewards: list[str]
 
 class Prv_coast_CoastFuelRebate_Out(TypedDict):
     gallonRebateRange: str
     gallonRebateDescription: str
     nonFuelCashBackRate: str
+    tiers: list[Prv_coast_CoastTier_Out]
     url: str
 
 class Prv_code_claude_com_code_claude_comDoc_Out(TypedDict):
@@ -30084,6 +30249,36 @@ class Prv_costar_CostarArticle_Out(TypedDict):
     section: str | None
     publishedAt: str | None
     isFree: bool
+
+class Prv_costco_CostcoShoppingList_Out(TypedDict):
+    id: str
+    title: str
+    description: str | None
+    items: list[Prv_costco_CostcoShoppingList_Out_items_item_Out]
+
+class Prv_costco_CostcoShoppingList_Out_items_item_Out(TypedDict):
+    itemNumber: str
+    quantity: float | None
+    comment: str | None
+
+class Prv_costco_addToList_entry_In(TypedDict):
+    listId: str
+    itemNumber: str
+    quantity: NotRequired[float]
+
+class Prv_costco_CostcoListAddition_Out(TypedDict):
+    listId: str
+    itemNumber: str
+    quantity: float
+
+class Prv_costco_addToCart_item_In(TypedDict):
+    itemNumber: str
+    quantity: NotRequired[float]
+
+class Prv_costco_CostcoCartAddition_Out(TypedDict):
+    itemNumber: str
+    quantity: float
+    cartItemCount: float
 
 class Prv_costco_CostcoAddress_Out(TypedDict):
     id: str
@@ -36689,6 +36884,47 @@ class Prv_disney_DisneyTicketPrice_Out_child_u0_Out(TypedDict):
     tax: float
     total: float
 
+class Prv_disney_plus_DisneyPlusProfileList_Out(TypedDict):
+    profiles: list[Prv_disney_plus_DisneyPlusProfile_Out]
+    maxProfiles: float | None
+
+class Prv_disney_plus_DisneyPlusProfile_Out(TypedDict):
+    id: str
+    name: str
+    avatarId: str | None
+    isDefault: bool | None
+    kidsMode: bool | None
+    pinProtected: bool | None
+    maturityRating: str | None
+
+class Prv_disney_plus_DisneyPlusCreateProfileArgs_In(TypedDict):
+    name: str
+    avatarId: NotRequired[str]
+    kidsMode: NotRequired[bool]
+    language: NotRequired[str]
+    dateOfBirth: NotRequired[str]
+    gender: NotRequired[str]
+
+class Prv_disney_plus_DisneyPlusCreatedProfile_Out(TypedDict):
+    id: str
+    name: str
+
+class Prv_disney_plus_DisneyPlusUpdateProfileArgs_In(TypedDict):
+    id: str
+    name: NotRequired[str]
+    autoplay: NotRequired[bool]
+
+class Prv_disney_plus_DisneyPlusUpdatedProfile_Out(TypedDict):
+    id: str
+    updated: list[str]
+
+class Prv_disney_plus_DisneyPlusIdArgs_In(TypedDict):
+    id: str
+
+class Prv_disney_plus_DisneyPlusDeletedProfile_Out(TypedDict):
+    id: str
+    deleted: bool
+
 class Prv_disney_plus_DisneyPlusRow_Out(TypedDict):
     items: list[Prv_disney_plus_DisneyPlusRow_Out_items_item_Out]
     total: float
@@ -36697,9 +36933,6 @@ class Prv_disney_plus_DisneyPlusRow_Out_items_item_Out(TypedDict):
     id: str
     title: str | None
     type: str | None
-
-class Prv_disney_plus_DisneyPlusIdArgs_In(TypedDict):
-    id: str
 
 class Prv_disney_plus_DisneyPlusWatchlistArgs_In(TypedDict):
     id: str
@@ -38470,6 +38703,41 @@ class Prv_ebay_ebaySellerProfile_Out(TypedDict):
     storeUrl: str | None
     profileUrl: str
 
+class Prv_ebay_getSellerFeedback_args_u1_In(TypedDict):
+    seller: str
+    rating: NotRequired[Literal["positive"] | Literal["neutral"] | Literal["negative"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_ebay_ebaySellerFeedback_Out(TypedDict):
+    seller: str
+    comments: list[Prv_ebay_ebayFeedbackComment_Out]
+    page: float
+    totalPages: float | None
+    hasMore: bool
+    coverage: Prv_ebay_ListCoverage_Out
+
+class Prv_ebay_ebayFeedbackComment_Out(TypedDict):
+    id: str
+    rating: Literal["positive"] | Literal["neutral"] | Literal["negative"]
+    comment: str | None
+    buyer: str | None
+    buyerFeedbackScore: float | None
+    when: str | None
+    itemTitle: str | None
+    itemId: str | None
+    itemPrice: str | None
+    verifiedPurchase: bool
+
+class Prv_ebay_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_ebay_searchAutocomplete_args_u1_In(TypedDict):
     query: str
     marketplace: NotRequired[Literal["US"] | Literal["DE"]]
@@ -38511,7 +38779,7 @@ class Prv_ebay_ebaySoldSearch_Out(TypedDict):
     byCondition: Mapping[str, Prv_ebay_ebaySoldSummary_Out]
     matchedProducts: list[Prv_ebay_ebaySoldSearch_Out_matchedProducts_item_Out]
     nearestProducts: list[Prv_ebay_ebaySoldSearch_Out_nearestProducts_item_Out]
-    source: Literal["pricecharting.com"]
+    source: Literal["pricecharting.com"] | Literal["sportscardspro.com"]
     warnings: list[str]
     coverage: Prv_ebay_ListCoverage_Out
 
@@ -38540,14 +38808,6 @@ class Prv_ebay_ebaySoldSearch_Out_matchedProducts_item_Out(TypedDict):
 class Prv_ebay_ebaySoldSearch_Out_nearestProducts_item_Out(TypedDict):
     title: str
     url: str
-
-class Prv_ebay_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_ebay_getWatchlist_args_In(TypedDict):
     limit: NotRequired[float]
@@ -41994,6 +42254,7 @@ class Prv_expedia_ExpediaRentalSearch_Out(TypedDict):
     checkOut: str
     propertyType: str
     totalResults: float | None
+    totalLabel: str | None
     rentals: list[Prv_expedia_ExpediaRental_Out]
     warnings: list[str]
     url: str
@@ -42020,6 +42281,7 @@ class Prv_expedia_ExpediaHotelSearch_Out(TypedDict):
     checkOut: str
     adults: float
     totalResults: float | None
+    totalLabel: str | None
     hotels: list[Prv_expedia_ExpediaHotel_Out]
     warnings: list[str]
     url: str
@@ -44867,6 +45129,146 @@ class Prv_fieldstonehomes_FieldstonehomesCheckoutHandoff_Out_summary_u0_Out_item
     url: NotRequired[str]
     id: NotRequired[str]
 
+class Prv_fincen_gov_fincen_govGuidanceArgs_In(TypedDict):
+    topic: Literal["program"] | Literal["tip"] | Literal["retaliation"]
+
+class Prv_fincen_gov_fincen_govGuidance_Out(TypedDict):
+    topic: str
+    title: str
+    url: str
+    sections: list[Prv_fincen_gov_fincen_govSection_Out]
+    ruleUrl: str | None
+    factSheetUrl: str | None
+    contactUrl: str | None
+    referralUrl: str | None
+    links: list[Prv_fincen_gov_fincen_govLink_Out]
+
+class Prv_fincen_gov_fincen_govSection_Out(TypedDict):
+    heading: str | None
+    text: str
+
+class Prv_fincen_gov_fincen_govLink_Out(TypedDict):
+    text: str
+    url: str
+
+class Prv_fincen_gov_fincen_govPagingArgs_In(TypedDict):
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_fincen_gov_fincen_govStatuteList_Out(TypedDict):
+    results: list[Prv_fincen_gov_fincen_govStatute_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_fincen_gov_fincen_govStatute_Out(TypedDict):
+    title: str
+    documentUrl: str
+
+class Prv_fincen_gov_fincen_govProgramUpdateListArgs_In(TypedDict):
+    kind: NotRequired[Literal["bulletin"] | Literal["press_release"] | Literal["rulemaking"]]
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_fincen_gov_fincen_govProgramUpdateList_Out(TypedDict):
+    results: list[Prv_fincen_gov_fincen_govProgramUpdate_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_fincen_gov_fincen_govProgramUpdate_Out(TypedDict):
+    kind: Literal["bulletin"] | Literal["press_release"] | Literal["rulemaking"]
+    title: str
+    translationOf: str | None
+    date: str | None
+    updated: str | None
+    url: str
+
+class Prv_fincen_gov_fincen_govNewsListArgs_In(TypedDict):
+    type: NotRequired[Literal["press_releases"] | Literal["remarks"] | Literal["readouts"]]
+    query: NotRequired[str]
+    year: NotRequired[float]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_fincen_gov_fincen_govNewsList_Out(TypedDict):
+    results: list[Prv_fincen_gov_fincen_govNewsItem_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_fincen_gov_fincen_govNewsItem_Out(TypedDict):
+    title: str
+    kind: str
+    date: str | None
+    url: str
+    summary: str | None
+
+class Prv_fincen_gov_fincen_govEnforcementActionListArgs_In(TypedDict):
+    query: NotRequired[str]
+    year: NotRequired[float]
+    institution: NotRequired[Literal["casinos"] | Literal["depository-institutions"] | Literal["insurance-industry"] | Literal["money-services-businesses"] | Literal["mortgage-co-broker"] | Literal["precious-metals-jewelry-industry"] | Literal["securities-and-futures"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_fincen_gov_fincen_govEnforcementActionList_Out(TypedDict):
+    results: list[Prv_fincen_gov_fincen_govEnforcementAction_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_fincen_gov_fincen_govEnforcementAction_Out(TypedDict):
+    title: str
+    date: str | None
+    matterNumber: str | None
+    institution: str | None
+    documentUrl: str
+
+class Prv_fincen_gov_fincen_govAdvisoryListArgs_In(TypedDict):
+    kind: NotRequired[Literal["alert"] | Literal["advisory"] | Literal["notice"] | Literal["bulletin"]]
+    query: NotRequired[str]
+    year: NotRequired[float]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_fincen_gov_fincen_govAdvisoryList_Out(TypedDict):
+    results: list[Prv_fincen_gov_fincen_govAdvisory_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_fincen_gov_fincen_govAdvisory_Out(TypedDict):
+    kind: Literal["alert"] | Literal["advisory"] | Literal["notice"] | Literal["bulletin"]
+    title: str
+    date: str | None
+    description: str | None
+    url: str
+    pdfUrl: str | None
+
+class Prv_fincen_gov_fincen_govPageArgs_In(TypedDict):
+    url: str
+    offset: NotRequired[float]
+
+class Prv_fincen_gov_fincen_govPage_Out(TypedDict):
+    url: str
+    title: str
+    date: str | None
+    text: str
+    totalChars: float
+    nextOffset: float | None
+    links: list[Prv_fincen_gov_fincen_govLink_Out]
+
 class Prv_findagrave_searchMemorials_args_In(TypedDict):
     firstName: NotRequired[str]
     middleName: NotRequired[str]
@@ -47623,6 +48025,140 @@ class Prv_fred_searchSeries_args_u1_In(TypedDict):
     limit: NotRequired[float]
     after: NotRequired[str]
 
+class Prv_freelancer_searchProjects_args_In(TypedDict):
+    query: NotRequired[str]
+    skills: NotRequired[str | Sequence[str]]
+    type: NotRequired[Literal["fixed"] | Literal["hourly"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_freelancer_FreelancerProjectPage_Out(TypedDict):
+    results: list[Prv_freelancer_FreelancerProject_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    notes: NotRequired[list[str]]
+
+class Prv_freelancer_FreelancerProject_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    status: str | None
+    type: str | None
+    currency: str | None
+    budgetMin: float | None
+    budgetMax: float | None
+    bidCount: float | None
+    averageBid: float | None
+    skills: list[str]
+    description: str | None
+    country: str | None
+    postedAt: str | None
+
+class Prv_freelancer_searchFreelancers_args_u1_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_freelancer_FreelancerProfilePage_Out(TypedDict):
+    results: list[Prv_freelancer_FreelancerProfile_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    notes: NotRequired[list[str]]
+
+class Prv_freelancer_FreelancerProfile_Out(TypedDict):
+    id: float
+    username: str
+    name: str | None
+    url: str
+    tagline: str | None
+    about: str | None
+    hourlyRate: float | None
+    currency: str | None
+    country: str | None
+    city: str | None
+    rating: float | None
+    reviewCount: float | None
+    completionRate: float | None
+    skills: list[str]
+    memberSince: str | None
+
+class Prv_freelancer_getFreelancer_args_u1_In(TypedDict):
+    username: str
+
+class Prv_freelancer_listReviews_args_u1_In(TypedDict):
+    username: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_freelancer_FreelancerReviewPage_Out(TypedDict):
+    results: list[Prv_freelancer_FreelancerReview_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    notes: NotRequired[list[str]]
+
+class Prv_freelancer_FreelancerReview_Out(TypedDict):
+    project: str | None
+    rating: float | None
+    comment: str | None
+    currency: str | None
+    paidAmount: float | None
+    postedAt: str | None
+
+class Prv_freelancer_searchContests_args_In(TypedDict):
+    skills: NotRequired[str | Sequence[str]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_freelancer_FreelancerContestPage_Out(TypedDict):
+    results: list[Prv_freelancer_FreelancerContest_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    notes: NotRequired[list[str]]
+
+class Prv_freelancer_FreelancerContest_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    status: str | None
+    currency: str | None
+    prize: float | None
+    skills: list[str]
+    description: str | None
+    postedAt: str | None
+    endsAt: str | None
+
+class Prv_freelancer_listSkills_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_freelancer_FreelancerSkillPage_Out(TypedDict):
+    results: list[Prv_freelancer_FreelancerSkill_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    notes: NotRequired[list[str]]
+
+class Prv_freelancer_FreelancerSkill_Out(TypedDict):
+    id: float
+    name: str
+    category: str | None
+    url: str
+
 class Prv_frequentmiler_FrequentmilerValuationsArgs_In(TypedDict):
     category: NotRequired[Literal["bank"] | Literal["airline"] | Literal["hotel"] | Literal["other"]]
 
@@ -48289,6 +48825,98 @@ class Prv_g2_G2Discussion_Out_discussions_item_Out(TypedDict):
     question: str | None
     comments: float | None
 
+class Prv_g2_getPricing_args_u0_In(TypedDict):
+    url: str
+    timeoutMs: NotRequired[float]
+
+class Prv_g2_getPricing_args_u1_In(TypedDict):
+    slug: str
+    timeoutMs: NotRequired[float]
+
+class Prv_g2_G2Pricing_Out(TypedDict):
+    product: Prv_g2_G2ProductSummary_Out
+    url: str
+    rating: float | None
+    bestRating: float | None
+    reviewCount: float | None
+    lastUpdated: str | None
+    plans: list[Prv_g2_G2Pricing_Out_plans_item_Out]
+    faq: list[Prv_g2_G2Pricing_Out_faq_item_Out]
+    warnings: list[str]
+
+class Prv_g2_G2ProductSummary_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+
+class Prv_g2_G2Pricing_Out_plans_item_Out(TypedDict):
+    name: str
+    price: str | None
+    unit: str | None
+    description: str | None
+    features: list[str]
+
+class Prv_g2_G2Pricing_Out_faq_item_Out(TypedDict):
+    question: str
+    answer: str
+
+class Prv_g2_getFeatures_args_u0_In(TypedDict):
+    url: str
+    timeoutMs: NotRequired[float]
+
+class Prv_g2_getFeatures_args_u1_In(TypedDict):
+    slug: str
+    timeoutMs: NotRequired[float]
+
+class Prv_g2_G2Features_Out(TypedDict):
+    product: Prv_g2_G2ProductSummary_Out
+    url: str
+    rating: float | None
+    bestRating: float | None
+    reviewCount: float | None
+    groups: list[Prv_g2_G2Features_Out_groups_item_Out]
+    warnings: list[str]
+
+class Prv_g2_G2Features_Out_groups_item_Out(TypedDict):
+    name: str
+    features: list[Prv_g2_G2Features_Out_groups_item_Out_features_item_Out]
+
+class Prv_g2_G2Features_Out_groups_item_Out_features_item_Out(TypedDict):
+    name: str
+    description: str | None
+
+class Prv_g2_listCategory_args_u0_In(TypedDict):
+    url: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+    timeoutMs: NotRequired[float]
+
+class Prv_g2_listCategory_args_u1_In(TypedDict):
+    slug: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+    timeoutMs: NotRequired[float]
+
+class Prv_g2_G2Category_Out(TypedDict):
+    category: Prv_g2_G2Category_Out_category_Out
+    products: list[Prv_g2_G2Category_Out_products_item_Out]
+    coverage: Prv_g2_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_g2_G2Category_Out_category_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+    reviewCount: float | None
+
+class Prv_g2_G2Category_Out_products_item_Out(TypedDict):
+    name: str
+    url: str
+    rating: float | None
+    reviewCount: float | None
+    vendor: str | None
+    domain: str | None
+
 class Prv_gallup_searchArticles_args_In(TypedDict):
     query: str
     page: NotRequired[float]
@@ -48436,6 +49064,60 @@ class Prv_gallup_GallupApprovalPoint_Out(TypedDict):
     approve: float
     fieldStart: str
     fieldEnd: str
+
+class Prv_gallup_listReports_args_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_gallup_listReports_return_Out(TypedDict):
+    total: float
+    reports: list[Prv_gallup_GallupReportRef_Out]
+
+class Prv_gallup_GallupReportRef_Out(TypedDict):
+    title: str
+    url: str
+    kind: Literal["featured"] | Literal["section"]
+
+class Prv_gallup_getReport_args_In(TypedDict):
+    url: str
+
+class Prv_gallup_GallupReport_Out(TypedDict):
+    url: str
+    title: str
+    summary: str | None
+    sections: list[Prv_gallup_GallupReport_Out_sections_item_Out]
+    downloads: list[Prv_gallup_GallupReport_Out_downloads_item_Out]
+
+class Prv_gallup_GallupReport_Out_sections_item_Out(TypedDict):
+    heading: str
+    text: str
+
+class Prv_gallup_GallupReport_Out_downloads_item_Out(TypedDict):
+    title: str
+    url: str
+
+class Prv_gallup_listStrengthsThemes_args_In(TypedDict):
+    domain: NotRequired[str]
+
+class Prv_gallup_listStrengthsThemes_return_Out(TypedDict):
+    total: float
+    themes: list[Prv_gallup_GallupThemeRef_Out]
+
+class Prv_gallup_GallupThemeRef_Out(TypedDict):
+    theme: str
+    domain: str
+    url: str
+
+class Prv_gallup_getStrengthsTheme_args_In(TypedDict):
+    theme: str
+
+class Prv_gallup_GallupTheme_Out(TypedDict):
+    theme: str
+    domain: str
+    url: str
+    tagline: str | None
+    description: str
+    selfDescriptions: list[str]
+    applyIdeas: list[str]
 
 class Prv_gamespot_SearchGamesArgs_In(TypedDict):
     query: str
@@ -59451,10 +60133,13 @@ class Prv_idme_IdmeServiceStatus_Out_openIncidents_item_Out(TypedDict):
 
 class Prv_idme_IdmeSearchStoresArgs_In(TypedDict):
     query: str
+    page: NotRequired[float]
 
 class Prv_idme_IdmeStorePage_Out(TypedDict):
     results: list[Prv_idme_IdmeStore_Out]
     total: float | None
+    page: float
+    pageCount: float | None
     returned: float
     warnings: list[str]
 
@@ -59511,6 +60196,7 @@ class Prv_idme_IdmeStoreDetail_Out(TypedDict):
     totalOfferCount: float | None
     additionalOffers: list[Prv_idme_IdmeStoreDetail_Out_additionalOffers_item_Out]
     url: str
+    warnings: list[str]
 
 class Prv_idme_IdmeStoreDetail_Out_additionalOffers_item_Out(TypedDict):
     id: str
@@ -59560,6 +60246,7 @@ class Prv_idme_IdmeFeaturedPage_Out(TypedDict):
     deals: list[Prv_idme_IdmeFeaturedPage_Out_deals_item_Out]
     page: float
     lastPage: float
+    warnings: list[str]
 
 class Prv_idme_IdmeFeaturedPage_Out_deals_item_Out(TypedDict):
     offerId: float
@@ -59582,6 +60269,7 @@ class Prv_idme_IdmeCategoryPage_Out(TypedDict):
     totalOffers: float | None
     page: float
     lastPage: float
+    warnings: list[str]
 
 class Prv_idme_IdmeCategoryPage_Out_featuredStores_item_Out(TypedDict):
     storeId: float
@@ -59632,6 +60320,7 @@ class Prv_idme_IdmeStoreOffersPage_Out(TypedDict):
     offers: list[Prv_idme_IdmeStoreOffersPage_Out_offers_item_Out]
     page: float
     lastPage: float
+    warnings: list[str]
 
 class Prv_idme_IdmeStoreOffersPage_Out_offers_item_Out(TypedDict):
     offerId: float
@@ -64196,6 +64885,24 @@ class Prv_jasmine_dilucci_FormField_Out(TypedDict):
     step: NotRequired[str]
     options: NotRequired[list[str]]
 
+class Prv_jazzhr_JazzhrListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+
+class Prv_jazzhr_JazzhrBoard_Out(TypedDict):
+    boardUrl: str
+    companyName: str | None
+    total: float
+    jobs: list[Prv_jazzhr_JazzhrJob_Out]
+    warnings: list[str]
+
+class Prv_jazzhr_JazzhrJob_Out(TypedDict):
+    id: str
+    title: str
+    location: str | None
+    department: str | None
+    url: str
+
 class Prv_jcrew_ListCategoriesArgs_In(TypedDict):
     categoryId: NotRequired[str]
     levels: NotRequired[float]
@@ -64647,6 +65354,24 @@ class Prv_job_posting_postedPay_Out(TypedDict):
     currency: str
     basis: Literal["structured"] | Literal["text"]
     evidence: str | None
+
+class Prv_jobvite_JobviteListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+
+class Prv_jobvite_JobviteBoard_Out(TypedDict):
+    boardUrl: str
+    companyName: str | None
+    total: float
+    jobs: list[Prv_jobvite_JobviteJob_Out]
+    warnings: list[str]
+
+class Prv_jobvite_JobviteJob_Out(TypedDict):
+    id: str
+    title: str
+    location: str | None
+    department: str | None
+    url: str
 
 class Prv_joinhoney_HoneyGetStoreCouponsArgs_In(TypedDict):
     store: str
@@ -65669,6 +66394,7 @@ Prv_kayak_search_query_In = TypedDict(
     "return": NotRequired[str],
     "cabin": NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]],
     "stops": NotRequired[Literal["any"] | Literal["nonstop"] | Literal["1"]],
+    "passengers": NotRequired[float],
     "market": NotRequired[Literal["com"] | Literal["co.uk"] | Literal["de"] | Literal["co.id"] | Literal["ie"] | Literal["it"] | Literal["com.mx"] | Literal["nl"]],
     },
 )
@@ -65676,9 +66402,13 @@ Prv_kayak_search_query_In = TypedDict(
 class Prv_kayak_KayakFlight_Out(TypedDict):
     id: str
     price: float | None
+    pricedPassengers: float
     currency: str
     tripType: Literal["round trip"] | Literal["one way"]
     airlines: list[str]
+    fromAirport: NotRequired[str]
+    toAirport: NotRequired[str]
+    backToAirport: NotRequired[str]
     stops: float
     depart: str
     arrive: str
@@ -65688,9 +66418,13 @@ class Prv_kayak_KayakFlight_Out(TypedDict):
 class Prv_kayak_KayakFlight_In(TypedDict):
     id: str
     price: float | None
+    pricedPassengers: float
     currency: str
     tripType: Literal["round trip"] | Literal["one way"]
     airlines: Sequence[str]
+    fromAirport: NotRequired[str]
+    toAirport: NotRequired[str]
+    backToAirport: NotRequired[str]
     stops: float
     depart: str
     arrive: str
@@ -65703,6 +66437,7 @@ class Prv_kayak_KayakBookingOption_Out(TypedDict):
     fareType: str | None
     cabin: str | None
     price: float | None
+    pricedPassengers: float
     currency: str
     deepLink: str | None
     carryOn: str | None
@@ -66321,6 +67056,91 @@ class Prv_khanacademy_learn_khanacademy_learnExerciseDetail_Out(TypedDict):
     title: str
     slug: str
     problemType: str | None
+
+class Prv_khanacademy_learn_getStandards_args_In(TypedDict):
+    path: str
+    region: NotRequired[str]
+
+class Prv_khanacademy_learn_khanacademy_learnStandards_Out(TypedDict):
+    path: str
+    region: str
+    standards: list[Prv_khanacademy_learn_khanacademy_learnStandards_Out_standards_item_Out]
+
+class Prv_khanacademy_learn_khanacademy_learnStandards_Out_standards_item_Out(TypedDict):
+    setId: str
+    standardId: str
+    description: str
+    url: str | None
+
+class Prv_khanacademy_learn_getDiscussion_args_In(TypedDict):
+    path: str
+    type: NotRequired[Literal["questions"] | Literal["comments"]]
+    cursor: NotRequired[str]
+
+class Prv_khanacademy_learn_khanacademy_learnDiscussion_Out(TypedDict):
+    path: str
+    type: Literal["questions"] | Literal["comments"]
+    posts: list[Prv_khanacademy_learn_khanacademy_learnDiscussion_Out_posts_item_Out]
+    coverage: Prv_khanacademy_learn_khanacademy_learnDiscussion_Out_coverage_Out
+
+class Prv_khanacademy_learn_khanacademy_learnDiscussion_Out_posts_item_Out(TypedDict):
+    author: str | None
+    text: str
+    date: str
+    votes: float
+    pinned: bool
+    replyCount: float
+    topAnswers: list[Prv_khanacademy_learn_khanacademy_learnPost_Out]
+
+class Prv_khanacademy_learn_khanacademy_learnPost_Out(TypedDict):
+    author: str | None
+    text: str
+    date: str
+    votes: float
+
+class Prv_khanacademy_learn_khanacademy_learnDiscussion_Out_coverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    nextCursor: str | None
+    partial: bool
+    stopReason: str
+
+class Prv_khanacademy_learn_getCourseProgress_args_In(TypedDict):
+    courseId: str
+
+class Prv_khanacademy_learn_khanacademy_learnProgress_Out(TypedDict):
+    courseId: str
+    course: Prv_khanacademy_learn_khanacademy_learnMastery_Out
+    units: list[Prv_khanacademy_learn_khanacademy_learnProgress_Out_units_item_Out]
+    skills: list[Prv_khanacademy_learn_khanacademy_learnProgress_Out_skills_item_Out]
+
+class Prv_khanacademy_learn_khanacademy_learnMastery_Out(TypedDict):
+    pointsEarned: float | None
+    skillsProficient: float | None
+    skillsTotal: float | None
+
+class Prv_khanacademy_learn_khanacademy_learnProgress_Out_units_item_Out(TypedDict):
+    pointsEarned: float | None
+    skillsProficient: float | None
+    skillsTotal: float | None
+    unitId: str
+    percentage: float | None
+
+class Prv_khanacademy_learn_khanacademy_learnProgress_Out_skills_item_Out(TypedDict):
+    progressKey: str
+    status: str
+
+class Prv_khanacademy_learn_khanacademy_learnProfile_Out(TypedDict):
+    kaid: str
+    username: str | None
+    nickname: str | None
+    bio: str | None
+    email: str | None
+    energyPoints: float
+    videosCompleted: float | None
+    joined: str | None
+    isTeacher: bool
 
 class Prv_kick_KickSearchArgs_In(TypedDict):
     query: str
@@ -68694,6 +69514,34 @@ class Prv_lego_LegoStoreDetail_Out_openingHours_item_Out(TypedDict):
     day: str
     hours: str
 
+class Prv_lego_SearchIdeasArgs_In(TypedDict):
+    query: NotRequired[str]
+    tags: NotRequired[Sequence[str]]
+    phase: NotRequired[Literal["gathering_support"] | Literal["in_review"] | Literal["on_shelves"] | Literal["expired"]]
+    sort: NotRequired[Literal["-most_recent"] | Literal["-most_supported"] | Literal["-recent_updated"] | Literal["ending_soon"]]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_lego_SearchIdeasResult_Out(TypedDict):
+    query: str | None
+    tags: list[str]
+    total: float
+    ideas: list[Prv_lego_LegoIdea_Out]
+    coverage: Prv_lego_ListCoverage_Out
+
+class Prv_lego_LegoIdea_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    creator: str | None
+    supportCount: float
+    commentsCount: float
+    state: str
+    isGatheringSupport: bool
+    isExpired: bool
+    publishedAt: str | None
+    supportEndingAt: str | None
+
 class Prv_lemlist_LemlistCampaignList_Out(TypedDict):
     campaigns: list[Prv_lemlist_LemlistCampaign_Out]
 
@@ -68847,6 +69695,7 @@ class Prv_letterboxd_LetterboxdFilmReview_Out(TypedDict):
     liked: bool
     date: str | None
     text: str
+    truncated: bool
     likeCount: float | None
     url: str
 
@@ -70211,6 +71060,10 @@ class Prv_linkedin_LinkedinJobSearchResult_Out(TypedDict):
     isNew: bool
     hiringFlag: str | None
 
+class Prv_linkedin_listCompanyJobs_companyUrlOrHandle_u1_In(TypedDict):
+    name: str
+    website: NotRequired[str | Sequence[str]]
+
 class Prv_linkedin_LinkedinCompany_Out(TypedDict):
     id: str
     companyId: str | None
@@ -71387,6 +72240,42 @@ class Prv_lonelyplanet_LonelyPlanetSearchResult_Out(TypedDict):
     title: str
     subtitle: str | None
     collection: str
+    url: str
+
+class Prv_lotteryusa_LotteryUsaResultsArgs_In(TypedDict):
+    state: str
+    game: str
+
+class Prv_lotteryusa_LotteryUsaResults_Out(TypedDict):
+    state: str
+    game: str
+    name: str
+    draws: list[Prv_lotteryusa_LotteryUsaDraw_Out]
+    url: str
+
+class Prv_lotteryusa_LotteryUsaDraw_Out(TypedDict):
+    date: str
+    numbers: list[float]
+    bonus: Prv_lotteryusa_LotteryUsaDraw_Out_bonus_u0_Out | None
+    multiplier: str | None
+    prizeLabel: str | None
+    prize: str | None
+
+class Prv_lotteryusa_LotteryUsaDraw_Out_bonus_u0_Out(TypedDict):
+    name: str
+    number: float
+
+class Prv_lotteryusa_LotteryUsaStateArgs_In(TypedDict):
+    state: str
+
+class Prv_lotteryusa_LotteryUsaGame_Out(TypedDict):
+    state: str
+    game: str
+    url: str
+
+class Prv_lotteryusa_LotteryUsaState_Out(TypedDict):
+    slug: str
+    name: str
     url: str
 
 class Prv_louvershop_LouvershopFindLocalDealerArgs_In(TypedDict):
@@ -75015,7 +75904,7 @@ class Prv_medicare_medicareHospitalMeasureGroup_Out(TypedDict):
     footnote: str | None
 
 class Prv_medicare_medicareGetPlanQuery_In(TypedDict):
-    planType: Literal["pdp"] | Literal["ma"] | Literal["mapd"] | Literal["snp"]
+    planType: Literal["pdp"] | Literal["ma"] | Literal["mapd"] | Literal["snp"] | Literal["PLAN_TYPE_PDP"] | Literal["PLAN_TYPE_MA"] | Literal["PLAN_TYPE_MAPD"] | Literal["PLAN_TYPE_SNP"]
     contractId: str
     planId: str
     segmentId: str
@@ -77874,6 +78763,7 @@ Prv_momondo_search_query_In = TypedDict(
     "return": NotRequired[str],
     "cabin": NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]],
     "stops": NotRequired[Literal["any"] | Literal["nonstop"] | Literal["1"]],
+    "passengers": NotRequired[float],
     "market": NotRequired[Literal["com"] | Literal["co.uk"] | Literal["de"] | Literal["com.co"]],
     },
 )
@@ -77881,9 +78771,13 @@ Prv_momondo_search_query_In = TypedDict(
 class Prv_momondo_KayakFlight_Out(TypedDict):
     id: str
     price: float | None
+    pricedPassengers: float
     currency: str
     tripType: Literal["round trip"] | Literal["one way"]
     airlines: list[str]
+    fromAirport: NotRequired[str]
+    toAirport: NotRequired[str]
+    backToAirport: NotRequired[str]
     stops: float
     depart: str
     arrive: str
@@ -77893,9 +78787,13 @@ class Prv_momondo_KayakFlight_Out(TypedDict):
 class Prv_momondo_KayakFlight_In(TypedDict):
     id: str
     price: float | None
+    pricedPassengers: float
     currency: str
     tripType: Literal["round trip"] | Literal["one way"]
     airlines: Sequence[str]
+    fromAirport: NotRequired[str]
+    toAirport: NotRequired[str]
+    backToAirport: NotRequired[str]
     stops: float
     depart: str
     arrive: str
@@ -77908,6 +78806,7 @@ class Prv_momondo_KayakBookingOption_Out(TypedDict):
     fareType: str | None
     cabin: str | None
     price: float | None
+    pricedPassengers: float
     currency: str
     deepLink: str | None
     carryOn: str | None
@@ -80877,6 +81776,108 @@ class Prv_nextdoor_nextdoorTopics_Out_topics_item_Out(TypedDict):
     title: str
     url: str
 
+class Prv_nextdoor_nextdoorTopicArgs_In(TypedDict):
+    city: str
+    topic: str
+
+class Prv_nextdoor_nextdoorRecommendations_Out(TypedDict):
+    city: str
+    topic: str
+    url: str
+    question: str
+    businesses: list[Prv_nextdoor_nextdoorRecommendations_Out_businesses_item_Out]
+    coverage: Prv_nextdoor_ListCoverage_Out
+
+class Prv_nextdoor_nextdoorRecommendations_Out_businesses_item_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+    address: str | None
+    recommendations: float | None
+    comments: list[str]
+
+class Prv_nextdoor_nextdoorSearchArgs_In(TypedDict):
+    query: str
+    city: str
+
+class Prv_nextdoor_nextdoorBusinessList_Out(TypedDict):
+    query: str
+    city: str
+    url: str
+    businesses: list[Prv_nextdoor_nextdoorBusinessList_Out_businesses_item_Out]
+    coverage: Prv_nextdoor_ListCoverage_Out
+
+class Prv_nextdoor_nextdoorBusinessList_Out_businesses_item_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+    address: str | None
+    neighborhoodFavorite: bool
+    categories: list[str]
+
+class Prv_nextdoor_nextdoorBusinessArgs_In(TypedDict):
+    slug: str
+
+class Prv_nextdoor_nextdoorBusinessPage_Out(TypedDict):
+    slug: str
+    url: str
+    name: str
+    description: str
+    website: str | None
+    address: str | None
+    phone: str | None
+    email: str | None
+    licenseId: str | None
+    status: str | None
+    recommendationCount: float | None
+    summary: str | None
+    categories: list[str]
+    favoriteYears: list[float]
+    hours: list[Prv_nextdoor_nextdoorBusinessPage_Out_hours_item_Out]
+    recommendations: list[Prv_nextdoor_nextdoorBusinessPage_Out_recommendations_item_Out]
+
+class Prv_nextdoor_nextdoorBusinessPage_Out_hours_item_Out(TypedDict):
+    day: str
+    intervals: list[str]
+
+class Prv_nextdoor_nextdoorBusinessPage_Out_recommendations_item_Out(TypedDict):
+    author: str
+    location: str
+    text: str
+
+class Prv_nextdoor_nextdoorEventsArgs_In(TypedDict):
+    city: str
+
+class Prv_nextdoor_nextdoorEvents_Out(TypedDict):
+    city: str
+    events: list[Prv_nextdoor_nextdoorEvents_Out_events_item_Out]
+    coverage: Prv_nextdoor_ListCoverage_Out
+
+class Prv_nextdoor_nextdoorEvents_Out_events_item_Out(TypedDict):
+    title: str
+    description: str
+    date: str
+    attendees: float | None
+    imageUrl: str | None
+    url: str
+
+class Prv_nextdoor_nextdoorDirectories_Out(TypedDict):
+    categories: list[Prv_nextdoor_nextdoorDirectories_Out_categories_item_Out]
+    states: list[Prv_nextdoor_nextdoorDirectories_Out_states_item_Out]
+    coverage: Prv_nextdoor_ListCoverage_Out
+
+class Prv_nextdoor_nextdoorDirectories_Out_categories_item_Out(TypedDict):
+    url: str
+    name: str
+
+class Prv_nextdoor_nextdoorDirectories_Out_states_item_Out(TypedDict):
+    state: str
+    searches: list[Prv_nextdoor_nextdoorDirectories_Out_states_item_Out_searches_item_Out]
+
+class Prv_nextdoor_nextdoorDirectories_Out_states_item_Out_searches_item_Out(TypedDict):
+    name: str
+    url: str
+
 class Prv_nfa_futures_org_NfaEntity_Out(TypedDict):
     nfaId: str
     name: str
@@ -83834,9 +84835,23 @@ class Prv_nyt_games_NytTilesPalette_Out(TypedDict):
     filename: str
     createdBy: str
 
-class Prv_nyt_games_CrosswordPuzzleList_Out(TypedDict):
-    puzzles: list[Prv_nyt_games_CrosswordPuzzle_Out]
-    status: str
+Prv_nyt_games_ListCrosswordPuzzlesArgs_In = TypedDict(
+    "Prv_nyt_games_ListCrosswordPuzzlesArgs_In",
+    {
+    "from": NotRequired[str],
+    "to": NotRequired[str],
+    },
+)
+
+Prv_nyt_games_CrosswordPuzzleList_Out = TypedDict(
+    "Prv_nyt_games_CrosswordPuzzleList_Out",
+    {
+    "puzzles": list[Prv_nyt_games_CrosswordPuzzle_Out],
+    "status": str,
+    "from": str,
+    "to": str,
+    },
+)
 
 class Prv_nyt_games_CrosswordPuzzle_Out(TypedDict):
     puzzleId: float
@@ -85901,6 +86916,109 @@ class Prv_originenergy_com_au_OriginBusinessElectricityPlan_Out(TypedDict):
     percentSavingVsReference: float | None
     isRegulated: bool
 
+class Prv_osc_ca_osc_caGuidanceArgs_In(TypedDict):
+    topic: Literal["program"] | Literal["awards"] | Literal["protections"] | Literal["reporting_checklist"] | Literal["submission_guide"]
+
+class Prv_osc_ca_osc_caGuidance_Out(TypedDict):
+    topic: str
+    title: str
+    url: str
+    sections: list[Prv_osc_ca_osc_caSection_Out]
+    reportFormUrl: str | None
+    supplementalFormUrl: str | None
+    policyUrl: str | None
+    statuteUrls: list[str]
+    links: list[Prv_osc_ca_osc_caLink_Out]
+
+class Prv_osc_ca_osc_caSection_Out(TypedDict):
+    heading: str | None
+    level: float | None
+    text: str
+
+class Prv_osc_ca_osc_caLink_Out(TypedDict):
+    text: str
+    url: str
+
+class Prv_osc_ca_osc_caSearchArgs_In(TypedDict):
+    query: str
+    section: NotRequired[Literal["all"] | Literal["rules"] | Literal["orders"]]
+    page: NotRequired[float]
+
+class Prv_osc_ca_osc_caSearchList_Out(TypedDict):
+    results: list[Prv_osc_ca_osc_caSearchResult_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_osc_ca_osc_caSearchResult_Out(TypedDict):
+    title: str
+    type: str | None
+    date: str | None
+    url: str
+
+Prv_osc_ca_osc_caNewsArgs_In = TypedDict(
+    "Prv_osc_ca_osc_caNewsArgs_In",
+    {
+    "query": NotRequired[str],
+    "category": NotRequired[Literal["osc"] | Literal["csa"] | Literal["investor_alert"] | Literal["enforcement"] | Literal["before_the_court"] | Literal["iap"] | Literal["other"]],
+    "from": NotRequired[str],
+    "to": NotRequired[str],
+    "page": NotRequired[float],
+    },
+)
+
+class Prv_osc_ca_osc_caNewsList_Out(TypedDict):
+    results: list[Prv_osc_ca_osc_caNewsItem_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_osc_ca_osc_caNewsItem_Out(TypedDict):
+    title: str
+    date: str | None
+    categories: list[str]
+    url: str
+
+Prv_osc_ca_osc_caInvestorWarningArgs_In = TypedDict(
+    "Prv_osc_ca_osc_caInvestorWarningArgs_In",
+    {
+    "query": NotRequired[str],
+    "from": NotRequired[str],
+    "to": NotRequired[str],
+    "page": NotRequired[float],
+    },
+)
+
+class Prv_osc_ca_osc_caInvestorWarningList_Out(TypedDict):
+    results: list[Prv_osc_ca_osc_caInvestorWarning_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_osc_ca_osc_caInvestorWarning_Out(TypedDict):
+    name: str
+    date: str | None
+    url: str
+
+class Prv_osc_ca_osc_caPageArgs_In(TypedDict):
+    url: str
+    offset: NotRequired[float]
+
+class Prv_osc_ca_osc_caPage_Out(TypedDict):
+    url: str
+    title: str
+    date: str | None
+    text: str
+    totalChars: float
+    nextOffset: float | None
+    links: list[Prv_osc_ca_osc_caLink_Out]
+
 class Prv_osu_OsuSearchArgs_In(TypedDict):
     query: str
     term: NotRequired[str]
@@ -87292,6 +88410,29 @@ class Prv_paycom_PaycomJob_Out(TypedDict):
     isHotJob: bool
     url: str
     applyUrl: str
+
+class Prv_paylocity_PaylocityListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+
+class Prv_paylocity_PaylocityBoard_Out(TypedDict):
+    boardUrl: str
+    companyName: str | None
+    total: float
+    jobs: list[Prv_paylocity_PaylocityJob_Out]
+    warnings: list[str]
+
+class Prv_paylocity_PaylocityJob_Out(TypedDict):
+    id: str
+    title: str
+    location: str | None
+    city: str | None
+    state: str | None
+    country: str | None
+    remote: bool
+    department: str | None
+    postedDate: str | None
+    url: str
 
 class Prv_paypal_PaypalEstimateFeeArgs_In(TypedDict):
     amount: float
@@ -88791,6 +89932,7 @@ class Prv_pinterest_searchPins_options_In(TypedDict):
 class Prv_pinterest_searchPins_return_Out(TypedDict):
     pins: list[Prv_pinterest_PinterestPin_Out]
     bookmark: str | None
+    warnings: list[str]
 
 class Prv_pinterest_PinterestPin_Out(TypedDict):
     id: str
@@ -88808,6 +89950,7 @@ class Prv_pinterest_PinterestPin_Out_pinner_Out(TypedDict):
 class Prv_pinterest_PinterestPin_Out_board_Out(TypedDict):
     id: str
     name: str
+    url: NotRequired[str]
 
 class Prv_pinterest_PinterestPin_Out_images_value_Out(TypedDict):
     width: float
@@ -88857,6 +90000,35 @@ class Prv_pinterest_searchVideos_options_In(TypedDict):
 class Prv_pinterest_searchVideos_return_Out(TypedDict):
     pins: list[Prv_pinterest_PinterestPin_Out]
     bookmark: str | None
+
+class Prv_pinterest_PinterestPin_In(TypedDict):
+    id: str
+    grid_title: str
+    link: str
+    pinner: NotRequired[Prv_pinterest_PinterestPin_In_pinner_In]
+    board: NotRequired[Prv_pinterest_PinterestPin_In_board_In]
+    images: NotRequired[Mapping[str, Prv_pinterest_PinterestPin_In_images_value_In]]
+    product_metadata: NotRequired[Prv_pinterest_PinterestPin_In_product_metadata_In]
+
+class Prv_pinterest_PinterestPin_In_pinner_In(TypedDict):
+    username: str
+    full_name: NotRequired[str]
+
+class Prv_pinterest_PinterestPin_In_board_In(TypedDict):
+    id: str
+    name: str
+    url: NotRequired[str]
+
+class Prv_pinterest_PinterestPin_In_images_value_In(TypedDict):
+    width: float
+    height: float
+    url: str
+
+class Prv_pinterest_PinterestPin_In_product_metadata_In(TypedDict):
+    price_val: NotRequired[float]
+    price_currency: NotRequired[str]
+    rating: NotRequired[float]
+    review_count: NotRequired[float]
 
 class Prv_pinterest_PinterestPinDetail_Out(TypedDict):
     id: str
@@ -96561,6 +97733,69 @@ class Prv_revisionskincare_RevisionRecommendedProduct_Out(TypedDict):
     averageRating: float | None
     approvedReviewsCount: float | None
 
+class Prv_rewardsforjustice_listRewardOffers_args_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[Literal["terrorism"] | Literal["acts_of_terrorism"] | Literal["terrorist_organizations"] | Literal["terrorist_individuals"] | Literal["terrorism_financing"] | Literal["hostages_kidnapping"] | Literal["north_korea"] | Literal["cyber"] | Literal["election_interference"]]
+    region: NotRequired[Literal["africa"] | Literal["east_asia_pacific"] | Literal["europe_eurasia"] | Literal["global"] | Literal["near_east"] | Literal["south_central_asia"] | Literal["western_hemisphere"]]
+    page: NotRequired[float]
+
+class Prv_rewardsforjustice_rewardsforjusticeOfferPage_Out(TypedDict):
+    results: list[Prv_rewardsforjustice_rewardsforjusticeOfferSummary_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_rewardsforjustice_rewardsforjusticeOfferSummary_Out(TypedDict):
+    title: str
+    offerUrl: str
+    category: str | None
+    region: str | None
+    organization: str | None
+    reward: str | None
+    summary: str | None
+
+class Prv_rewardsforjustice_getRewardOffer_args_In(TypedDict):
+    offer: str
+
+class Prv_rewardsforjustice_rewardsforjusticeOffer_Out(TypedDict):
+    title: str
+    offerUrl: str
+    region: str | None
+    reward: str | None
+    description: list[str]
+    locations: str | None
+    organizations: str | None
+    dateOfBirth: str | None
+    sex: str | None
+    posterUrls: list[str]
+
+class Prv_rewardsforjustice_rewardsforjusticeOverview_Out(TypedDict):
+    title: str
+    url: str
+    sections: list[Prv_rewardsforjustice_rewardsforjusticeSection_Out]
+
+class Prv_rewardsforjustice_rewardsforjusticeSection_Out(TypedDict):
+    heading: str | None
+    blocks: list[str]
+
+class Prv_rewardsforjustice_listProgramFaqs_args_In(TypedDict):
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_rewardsforjustice_rewardsforjusticeFaqPage_Out(TypedDict):
+    results: list[Prv_rewardsforjustice_rewardsforjusticeFaq_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_rewardsforjustice_rewardsforjusticeFaq_Out(TypedDict):
+    question: str
+    answer: str
+
 class Prv_rezdy_FindOperatorArgs_In(TypedDict):
     operator: str
 
@@ -97194,6 +98429,44 @@ class Prv_roblox_robloxLibrary_Out_favorites_item_Out_creator_u0_Out(TypedDict):
     id: float
     name: str
     type: str
+
+class Prv_rockauto_searchParts_args_In(TypedDict):
+    partNumber: str
+
+class Prv_rockauto_rockautoSearch_Out(TypedDict):
+    partNumber: str
+    url: str
+    total: float
+    results: list[Prv_rockauto_rockautoPart_Out]
+
+class Prv_rockauto_rockautoPart_Out(TypedDict):
+    brand: str
+    partNumber: str
+    description: str | None
+    notes: list[str]
+    price: float | None
+    priceText: str | None
+    partKey: str | None
+    moreInfoUrl: str | None
+
+class Prv_rockauto_browseCatalog_args_In(TypedDict):
+    path: NotRequired[str]
+    make: NotRequired[str]
+    year: NotRequired[float | str]
+    model: NotRequired[str]
+
+class Prv_rockauto_rockautoCatalogPage_Out(TypedDict):
+    path: str
+    url: str
+    level: str
+    childrenAre: str | None
+    children: list[Prv_rockauto_rockautoNode_Out]
+    parts: list[Prv_rockauto_rockautoPart_Out]
+
+class Prv_rockauto_rockautoNode_Out(TypedDict):
+    name: str
+    path: str
+    url: str
 
 class Prv_roofmaxx_RoofmaxxCalculatorSettings_Out(TypedDict):
     title: str
@@ -102163,6 +103436,67 @@ class Prv_sleeper_SleeperMatchup_Out(TypedDict):
     starters: list[str]
     players: list[str]
 
+class Prv_sleepy_end_listMarketListings_args_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_sleepy_end_listMarketListings_return_Out(TypedDict):
+    results: list[Prv_sleepy_end_SleepyEndListing_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    notes: NotRequired[list[str]]
+
+class Prv_sleepy_end_SleepyEndListing_Out(TypedDict):
+    itemId: float | None
+    name: str
+    category: str | None
+    quantity: float | None
+    priceMesos: float | None
+    priceBasis: str | None
+    room: float | None
+    channel: float | None
+    shopTitle: str | None
+    seller: str | None
+    seenAt: str | None
+    stats: Mapping[str, float]
+
+class Prv_sleepy_end_searchItems_args_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    type: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_sleepy_end_searchItems_return_Out(TypedDict):
+    results: list[Prv_sleepy_end_SleepyEndItem_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    notes: NotRequired[list[str]]
+
+class Prv_sleepy_end_SleepyEndItem_Out(TypedDict):
+    id: float
+    name: str
+    category: str | None
+    type: str | None
+    iconUrl: str
+
+class Prv_sleepy_end_SleepyEndItemDetail_Out(TypedDict):
+    id: float
+    name: str
+    category: str | None
+    type: str | None
+    iconUrl: str
+    description: str | None
+    stats: Mapping[str, float | bool]
+
 class Prv_slice_SliceLocation_Out(TypedDict):
     address: str
     latitude: float
@@ -107056,6 +108390,8 @@ class Prv_statefarm_StatefarmRentersQuote_Out(TypedDict):
 
 class Prv_statefarm_StatefarmBusinessQuoteQuery_In(TypedDict):
     identity: Prv_statefarm_QuoteIdentity_In
+    ownerTitle: Literal["Board Member"] | Literal["Business Owner"] | Literal["Business Partner"] | Literal["Corporate Officer"] | Literal["Executor/Administrator"] | Literal["Member"] | Literal["Trustee"]
+    ownerPhoneType: Literal["Mobile"] | Literal["Home"] | Literal["Work"] | Literal["TDD"]
     businessName: str
     businessDescription: str
     organizationType: str
@@ -108941,6 +110277,28 @@ class Prv_substack_SubstackPost_Out(TypedDict):
 class Prv_substack_SubstackPost_Out_authors_item_Out(TypedDict):
     name: str
     handle: str | None
+
+class Prv_successfactors_SuccessFactorsListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+
+class Prv_successfactors_SuccessFactorsBoard_Out(TypedDict):
+    boardUrl: str
+    companyName: str | None
+    total: float
+    totalKnown: bool
+    jobs: list[Prv_successfactors_SuccessFactorsJob_Out]
+    warnings: list[str]
+
+class Prv_successfactors_SuccessFactorsJob_Out(TypedDict):
+    id: str
+    title: str
+    location: str | None
+    department: str | None
+    employmentType: str | None
+    requisitionId: str | None
+    postedOn: str | None
+    url: str
 
 class Prv_suitsupply_SuitsupplyListArgs_In(TypedDict):
     cursor: NotRequired[str]
@@ -111941,6 +113299,7 @@ class Prv_thefork_TheforkSearchArgs_In(TypedDict):
 class Prv_thefork_TheforkSearchResult_Out(TypedDict):
     results: list[Prv_thefork_TheforkRestaurant_Out]
     near: Prv_thefork_TheforkSearchResult_Out_near_u0_Out | None
+    warnings: NotRequired[list[str]]
 
 class Prv_thefork_TheforkRestaurant_Out(TypedDict):
     id: str
@@ -111950,10 +113309,33 @@ class Prv_thefork_TheforkRestaurant_Out(TypedDict):
     zipcode: str | None
     photoUrl: str | None
     url: str
+    distanceKm: float | None
 
 class Prv_thefork_TheforkSearchResult_Out_near_u0_Out(TypedDict):
     lat: float
     lng: float
+
+class Prv_thefork_TheforkAvailabilityArgs_In(TypedDict):
+    restaurantId: str | float
+    date: str
+    partySize: NotRequired[float]
+
+class Prv_thefork_TheforkAvailability_Out(TypedDict):
+    restaurantId: str
+    name: str
+    url: str
+    date: str
+    partySize: float
+    slots: list[Prv_thefork_TheforkSlot_Out]
+    partySizes: list[float]
+    openDates: list[str]
+
+class Prv_thefork_TheforkSlot_Out(TypedDict):
+    time: str
+    startsAt: str
+    service: str | None
+    offer: str | None
+    discountPercent: float | None
 
 class Prv_theguardian_com_GuardianListSectionsResult_Out(TypedDict):
     sections: list[Prv_theguardian_com_GuardianSection_Out]
@@ -113549,6 +114931,7 @@ class Prv_ticketmaster_mx_EventDetails_Out(TypedDict):
     priceNote: NotRequired[str]
     description: NotRequired[str]
     image: NotRequired[str]
+    warnings: NotRequired[list[str]]
 
 class Prv_ticketmaster_mx_EventDetails_Out_priceRange_Out(TypedDict):
     minPrice: NotRequired[float]
@@ -114772,6 +116155,7 @@ class Prv_tmobile_TmobileCoverage_Out(TypedDict):
     longitude: float
     technology: Literal["5G"] | Literal["4G LTE"] | Literal["none"]
     layers: list[Prv_tmobile_TmobileCoverage_Out_layers_item_Out]
+    warnings: list[str]
 
 class Prv_tmobile_TmobileCoverage_Out_layers_item_Out(TypedDict):
     layer: str
@@ -114803,6 +116187,7 @@ class Prv_tmobile_TmobileTradeInValue_Out(TypedDict):
     goodConditionUsd: float | None
     damagedConditionUsd: float | None
     note: str | None
+    warnings: list[str]
 
 class Prv_tmobile_TmobileAccountSummary_Out(TypedDict):
     sourceUrl: str
@@ -119839,6 +121224,7 @@ class Prv_ups_UpsSimpleRateQuote_Out(TypedDict):
     daysInTransit: float | None
     deliveredBy: str | None
     guaranteed: bool
+    shipDate: str
 
 class Prv_ups_calculateTimeAndCost_args_In(TypedDict):
     fromCountry: str
@@ -119863,6 +121249,7 @@ class Prv_ups_UpsTimeAndCostQuote_Out(TypedDict):
     daysInTransit: float | None
     deliveredBy: str | None
     guaranteed: bool
+    shipDate: str
     pricedFor: Prv_ups_UpsTimeAndCostQuote_Out_pricedFor_Out
 
 class Prv_ups_UpsTimeAndCostQuote_Out_pricedFor_Out(TypedDict):
@@ -122035,6 +123422,7 @@ class Prv_vrbo_VrboSearch_Out(TypedDict):
     checkOut: str
     adults: float
     totalResults: float | None
+    totalLabel: str | None
     rentals: list[Prv_vrbo_VrboRental_Out]
     url: str
     warnings: list[str]
@@ -124828,6 +126216,161 @@ class Prv_whatsapp_WhatsappGroupInviteLink_Out(TypedDict):
     name: str
     code: str
     url: str
+
+class Prv_whistleblower_gov_whistleblower_govNoticeListArgs_In(TypedDict):
+    query: NotRequired[str]
+    year: NotRequired[float]
+    openOnly: NotRequired[bool]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_whistleblower_gov_whistleblower_govNoticeList_Out(TypedDict):
+    results: list[Prv_whistleblower_gov_whistleblower_govNoticeRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_whistleblower_gov_whistleblower_govNoticeRow_Out(TypedDict):
+    noticeNumber: str
+    title: str
+    posted: str
+    claimDue: str | None
+    open: bool
+    url: str
+
+class Prv_whistleblower_gov_whistleblower_govNoticeArgs_In(TypedDict):
+    noticeNumber: str
+
+class Prv_whistleblower_gov_whistleblower_govNotice_Out(TypedDict):
+    noticeNumber: str
+    title: str
+    posted: str
+    claimDue: str | None
+    open: bool
+    url: str
+    details: str
+    documents: list[Prv_whistleblower_gov_whistleblower_govLink_Out]
+
+class Prv_whistleblower_gov_whistleblower_govLink_Out(TypedDict):
+    text: str
+    url: str
+
+class Prv_whistleblower_gov_whistleblower_govDeterminationListArgs_In(TypedDict):
+    query: NotRequired[str]
+    year: NotRequired[float]
+    result: NotRequired[Literal["granted"] | Literal["denied"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_whistleblower_gov_whistleblower_govDeterminationList_Out(TypedDict):
+    results: list[Prv_whistleblower_gov_whistleblower_govDetermination_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_whistleblower_gov_whistleblower_govDetermination_Out(TypedDict):
+    orderNumber: str | None
+    title: str
+    result: str
+    releaseDate: str | None
+    finalOrderDate: str | None
+    pdfUrl: str | None
+    pressReleases: list[Prv_whistleblower_gov_whistleblower_govLink_Out]
+
+class Prv_whistleblower_gov_whistleblower_govGuidanceArgs_In(TypedDict):
+    topic: Literal["tip"] | Literal["jurisdiction"] | Literal["award"] | Literal["protections"] | Literal["overview"] | Literal["eligible_orders"] | Literal["preliminary_determinations"] | Literal["final_orders"] | Literal["faq"] | Literal["things_to_know"] | Literal["rules"] | Literal["about"] | Literal["contact"]
+
+class Prv_whistleblower_gov_whistleblower_govGuidance_Out(TypedDict):
+    topic: str
+    title: str
+    pageUrls: list[str]
+    sections: list[Prv_whistleblower_gov_whistleblower_govSection_Out]
+    formUrl: str | None
+    formPdfUrl: str | None
+    email: str | None
+    links: list[Prv_whistleblower_gov_whistleblower_govLink_Out]
+
+class Prv_whistleblower_gov_whistleblower_govSection_Out(TypedDict):
+    heading: str | None
+    text: str
+
+class Prv_whistleblower_gov_whistleblower_govDatedListArgs_In(TypedDict):
+    query: NotRequired[str]
+    year: NotRequired[float]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_whistleblower_gov_whistleblower_govNewsList_Out(TypedDict):
+    results: list[Prv_whistleblower_gov_whistleblower_govNews_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_whistleblower_gov_whistleblower_govNews_Out(TypedDict):
+    title: str
+    publication: str | None
+    date: str | None
+    url: str | None
+    summary: str | None
+
+class Prv_whistleblower_gov_whistleblower_govReportListArgs_In(TypedDict):
+    year: NotRequired[float]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_whistleblower_gov_whistleblower_govReportList_Out(TypedDict):
+    results: list[Prv_whistleblower_gov_whistleblower_govReport_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_whistleblower_gov_whistleblower_govReport_Out(TypedDict):
+    fiscalYear: float
+    title: str
+    pdfUrl: str
+
+class Prv_whistleblower_gov_whistleblower_govAlertListArgs_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_whistleblower_gov_whistleblower_govAlertList_Out(TypedDict):
+    results: list[Prv_whistleblower_gov_whistleblower_govAlert_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_whistleblower_gov_whistleblower_govAlert_Out(TypedDict):
+    topic: str
+    title: str
+    summary: str
+    pdfUrl: str | None
+    webUrl: str | None
+
+class Prv_whistleblower_gov_whistleblower_govEventList_Out(TypedDict):
+    results: list[Prv_whistleblower_gov_whistleblower_govEvent_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_whistleblower_gov_whistleblower_govEvent_Out(TypedDict):
+    date: str | None
+    dates: str
+    location: str | None
+    details: str
+    links: list[Prv_whistleblower_gov_whistleblower_govLink_Out]
 
 class Prv_wholefoodsmarket_SearchResults_Out(TypedDict):
     products: list[Prv_wholefoodsmarket_Product_Out]
@@ -127735,7 +129278,7 @@ class Prv_xpresswellnessurgentcare_XpressWaitTime_Out(TypedDict):
     facilityName: str
     address: str | None
     phone: str | None
-    waitTimeText: str
+    waitTimeText: str | None
     hoursText: str | None
     url: str
 
@@ -129352,6 +130895,7 @@ class Prv_youku_YoukuRow_Out(TypedDict):
     url: str
     source: str | None
     on_youku: bool
+    paid: bool | None
     details: str | None
     episode_total: float | None
     director: str | None
@@ -129366,6 +130910,7 @@ class Prv_youku_YoukuRow_Out(TypedDict):
 class Prv_youku_YoukuEpisode_Out(TypedDict):
     title: str
     url: str
+    seconds: float | None
 
 class Prv_yourarborhome_SearchHomesFilters_In(TypedDict):
     city: NotRequired[str]
@@ -131561,22 +133106,22 @@ class Cap_cars(Protocol):
     async def search(self, query: Cap_cars_CarQuery_In, limit: float | None = None, options: Cap_cars_CallOptions_In | None = None, /) -> Cap_cars_CarSearchResult_Out:
         """Searches car hire for an airport and date range — `{ pickup: "SFO", pickupDate:
         "2027-09-01", dropoffDate: "2027-09-05" }` — and returns up to `limit` normalized offers
-        (default and max 50), cheapest TOTAL first, with unpriced offers last. Set `dropoff` for
-        a one-way hire, `pickupHour`/`dropoffHour` (0-23) to move off the site's default 10:00,
-        and `driverAge` when the driver is under 25, which changes which fleet is quotable at
-        all. Sponsored rows are dropped. THROWS on a non-airport `pickup`, because these sites
-        quote on IATA codes and a city name would come back as an empty list an agent would
-        misread as "no cars available". `warnings` is always present and names anything dropped
-        or clamped — INCLUDING a site that timed out or failed, which quoted nothing and is not
-        the same as an airport with no availability. And when NO site answered at all this
-        THROWS rather than returning `cars: []`, because those two are the same value and only
-        one of them means there are no cars: a list you receive is always a list a site actually
-        gave. `options.timeoutMs` sets the per-site budget (default 30000; each site is given at
-        least 50000, because a site that refuses its fast path is searched in a real browser,
-        ~10-25s). Momondo, Kayak and Cheapflights are searched together and the same offer is
-        returned once, at its cheapest. Each car carries `checkout`, a handoff URL (the offer's
-        booking link) plus which account to use: give the person that and stop, Bowmark never
-        books or pays.
+        (default every one found; at most 300), cheapest TOTAL first, with unpriced offers last.
+        Set `dropoff` for a one-way hire, `pickupHour`/`dropoffHour` (0-23) to move off the
+        site's default 10:00, and `driverAge` when the driver is under 25, which changes which
+        fleet is quotable at all. Sponsored rows are dropped. THROWS on a non-airport `pickup`,
+        because these sites quote on IATA codes and a city name would come back as an empty list
+        an agent would misread as "no cars available". `warnings` is always present and names
+        anything dropped or clamped — INCLUDING a site that timed out or failed, which quoted
+        nothing and is not the same as an airport with no availability. And when NO site
+        answered at all this THROWS rather than returning `cars: []`, because those two are the
+        same value and only one of them means there are no cars: a list you receive is always a
+        list a site actually gave. `options.timeoutMs` sets the per-site budget (default 30000;
+        each site is given at least 50000, because a site that refuses its fast path is searched
+        in a real browser, ~10-25s). Momondo, Kayak and Cheapflights are searched together and
+        the same offer is returned once, at its cheapest. Each car carries `checkout`, a handoff
+        URL (the offer's booking link) plus which account to use: give the person that and stop,
+        Bowmark never books or pays.
         """
 
 class Cap_concert_setlist(Protocol):
@@ -132170,28 +133715,28 @@ class Cap_hotels(Protocol):
         """Metasearch across agencies for hotel stays in a location — NOT a single-property
         calendar reader. Searches stays for a place and a date range — `{ location: "SFO",
         checkIn: "2026-08-29", checkOut: "2026-09-01" }` — and returns up to `limit` normalized
-        properties from multiple agencies (default and max 50), cheapest TOTAL stay first, with
-        unpriced properties last. `location` takes an IATA airport code (the measured form) or a
-        city name. Set `adults` for total guests and `rooms` when a party needs more than one —
-        occupancy is a rating input, so it changes which rooms are quotable at all, and two
-        rooms for four guests is not priced like one. THROWS on a malformed date or a `checkOut`
-        that is not after `checkIn`, because these sites answer that by silently re-dating the
-        search and returning real-looking rows for dates you never asked about. Each row names
-        the cheapest SELLER and how many sellers quoted that property, so an agent can tell a
-        genuinely cheap hotel from one nobody is competing on. `price` is the WHOLE booking —
-        every night and every room — while `nightPrice` is per night per ROOM, so multiplying
-        `nightPrice` by the night count on a multi-room search is out by a factor of `rooms`;
-        compare on `price`. `warnings` is always present and names anything dropped or clamped —
-        INCLUDING a site that timed out or failed, which returned nothing and is not the same as
-        a sold-out destination. And when NO site answered at all this THROWS rather than
-        returning `hotels: []`, because those two are the same value and only one of them means
-        there is nowhere to stay. Kayak and Cheapflights are searched together and the same
-        property is returned once, at its cheapest. This route drives a real browser and is the
-        slowest thing in the library: 11-26s measured; each site is given at least 50000ms
-        whatever `options.timeoutMs` says, because a refused exit costs a second browser
-        session. Each hotel carries `checkout`, a handoff URL (the property page with the dates
-        and guests in it) plus which account to use: give the person that and stop, Bowmark
-        never books or pays.
+        properties from multiple agencies (default every one found; at most 300), cheapest TOTAL
+        stay first, with unpriced properties last. `location` takes an IATA airport code (the
+        measured form) or a city name. Set `adults` for total guests and `rooms` when a party
+        needs more than one — occupancy is a rating input, so it changes which rooms are
+        quotable at all, and two rooms for four guests is not priced like one. THROWS on a
+        malformed date or a `checkOut` that is not after `checkIn`, because these sites answer
+        that by silently re-dating the search and returning real-looking rows for dates you
+        never asked about. Each row names the cheapest SELLER and how many sellers quoted that
+        property, so an agent can tell a genuinely cheap hotel from one nobody is competing on.
+        `price` is the WHOLE booking — every night and every room — while `nightPrice` is per
+        night per ROOM, so multiplying `nightPrice` by the night count on a multi-room search is
+        out by a factor of `rooms`; compare on `price`. `warnings` is always present and names
+        anything dropped or clamped — INCLUDING a site that timed out or failed, which returned
+        nothing and is not the same as a sold-out destination. And when NO site answered at all
+        this THROWS rather than returning `hotels: []`, because those two are the same value and
+        only one of them means there is nowhere to stay. Kayak and Cheapflights are searched
+        together and the same property is returned once, at its cheapest. This route drives a
+        real browser and is the slowest thing in the library: 11-26s measured; each site is
+        given at least 50000ms whatever `options.timeoutMs` says, because a refused exit costs a
+        second browser session. Each hotel carries `checkout`, a handoff URL (the property page
+        with the dates and guests in it) plus which account to use: give the person that and
+        stop, Bowmark never books or pays.
         """
 
 class Cap_hvac(Protocol):
@@ -132382,9 +133927,10 @@ class Cap_job_search(Protocol):
     """Open jobs two ways: for a role in a city off Indeed's own regional results page (US,
     Canada, Netherlands), or EVERY open job at one company, live off its own
     applicant-tracking system — Greenhouse, Lever, Ashby, Workable, SmartRecruiters,
-    Recruitee, Workday, Teamtailor, BambooHR, Rippling, Personio, Breezy HR, Gem, Comeet, a
-    Phenom, Eightfold, Avature or Taleo careers site or an iCIMS career portal, detected
-    from the company's site or name.
+    Recruitee, Workday, Teamtailor, BambooHR, Rippling, Personio, Breezy HR, Gem, Comeet,
+    Paylocity, Jobvite, JazzHR, a Phenom, Eightfold, Avature, SuccessFactors or Taleo
+    careers site or an iCIMS career portal, detected from the company's site or name, or the
+    openings its own careers page lists when it has none.
     """
 
     async def search(self, args: Cap_job_search_JobSearchArgs_In, /) -> Cap_job_search_job_searchResult_Out:
@@ -132395,7 +133941,7 @@ class Cap_job_search(Protocol):
     async def atCompany(self, args: Cap_job_search_AtCompanyArgs_In, /) -> Cap_job_search_CompanyJobsResult_Out:
         """Every open job at ONE company, read live off its own applicant-tracking system. Give
         `url` (its site "stripe.com", its careers page, or any
-        Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Recruitee/Workday/Teamtailor/BambooHR/Rippling/Personio/Breezy/Gem/Comeet/iCIMS/Phenom/Taleo/Eightfold/Avature
+        Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Recruitee/Workday/Teamtailor/BambooHR/Rippling/Personio/Breezy/Gem/Comeet/iCIMS/Phenom/Taleo/Eightfold/Avature/SuccessFactors/Paylocity/Jobvite/JazzHR
         link) and/or `company` (its name). It follows the company's careers link to find which
         ATS it uses, and falls back to asking each ATS for a board under the company's name
         (`detectedBy: "name"`), then to a web search for its careers page (`detectedBy:
@@ -132408,9 +133954,14 @@ class Cap_job_search(Protocol):
         blank: `details: true` reads each job's own page and fills only the blanks from its
         JobPosting data, and `payFromIndeed: true` fills blank pay from the same employer's
         Indeed listing when title and city match (`salarySource` says which). Neither ever fails
-        the call; what they could not do is in `warnings`. Throws when no supported ATS is
-        found, naming what it checked — an ATS it does not support, or a careers page that loads
-        jobs only in the browser, is the usual reason.
+        the call; what they could not do is in `warnings`. When no ATS answers and the company's
+        own careers page lists its openings itself (opened in a browser when a script fills the
+        list in), those are returned with `ats: "company_page"` (title, link, often location and
+        department). When neither can be read, the openings LinkedIn lists for the company are
+        returned with `ats: "linkedin"` and a warning saying so. Throws when it finds neither,
+        naming what it checked — an ATS it does not support is the usual reason; when the
+        company's own page says it has no openings, or it publishes none anywhere, the error
+        says that.
         """
 
 class Cap_kenya_fuel_prices(Protocol):
@@ -132988,7 +134539,7 @@ class Cap_read(Protocol):
         parsing `{ format: "html" }`. RUN-ONLY: because how each page is loaded is decided per
         call, neither `session()` nor the bare top-level `bowmark` client (which opens a session
         internally, even for one call) can serve this — both are refused with code
-        "rung_undeclared". Call it through `run()` instead. CONTENT IS CAPPED at 200,000
+        "rung_undeclared". Call it through `run()` instead. CONTENT IS CAPPED at 3,000,000
         characters by default: a longer page comes back cut, with `truncated: true` and status
         `partial`. Pass `{ maxChars }` to raise it, or read `result.structured` for its JSON-LD
         and the tables it embeds as JSON (an HTML `<table>` is not in `structured`; it is in
@@ -133033,15 +134584,16 @@ class Cap_read(Protocol):
         start page, followed breadth-first to `depth` hops (default 1 = the start page's own
         links). Returns urls only, never page content. Each row says whether it came from a
         sitemap, a link or both, how many hops from the start page, and the sitemap's `lastmod`.
-        Bounded three ways — `maxUrls` (500), `maxPages` (20 fetched for links) and `timeoutMs`
-        (45,000) — and every bound that cut the list short is named in `warnings`. Those are the
-        CALL's bounds; the RUN has its own time and memory ceiling above them, and a big crawl
-        (`depth: 2`+, a high `maxPages`) on a large site can hit it — the run then comes back
-        `status: "partial"` with `result: null` and `incomplete.cutOff.by` = `"time"` or
-        `"memory"`, never a `warnings` entry. Check `status` before reading `result.urls`, and
-        start narrow (`pathPrefix`, `depth: 1`). A start page that renders its navigation in
-        JavaScript under-lists links, and `warnings` says so; the sitemap half is unaffected.
-        `pathPrefix: "/blog/"` scopes the list to one section. RUN-ONLY, same as `page`.
+        Bounded three ways — `maxUrls` (20,000), `maxPages` (20 fetched for links) and
+        `timeoutMs` (45,000) — and every bound that cut the list short is named in `warnings`.
+        Those are the CALL's bounds; the RUN has its own time and memory ceiling above them, and
+        a big crawl (`depth: 2`+, a high `maxPages`) on a large site can hit it — the run then
+        comes back `status: "partial"` with `result: null` and `incomplete.cutOff.by` = `"time"`
+        or `"memory"`, never a `warnings` entry. Check `status` before reading `result.urls`,
+        and start narrow (`pathPrefix`, `depth: 1`). A start page that draws its menu by script
+        is loaded in full once when the site publishes no list of its own (10-30 s more), and
+        `warnings` says when even that did not show the menu. `pathPrefix: "/blog/"` scopes the
+        list to one section. RUN-ONLY, same as `page`.
         """
 
 class Cap_real_estate_listings(Protocol):
@@ -133167,13 +134719,13 @@ class Cap_school_shopping_basket(Protocol):
 
 class Cap_screenshot(Protocol):
     """A real browser screenshot of any public web page, as base64 PNG or JPEG. Viewport by
-    default (1280x800); fullPage captures the whole page up to 8000 px tall. Returns the
+    default (1280x800); fullPage captures the whole page up to 24000 px tall. Returns the
     site's HTTP status with the image.
     """
 
     async def take(self, url: str | Cap_screenshot_take_url_u1_In, options: Cap_screenshot_ScreenshotRequest_In | None = None, /) -> Cap_screenshot_Screenshot_Out:
         """Opens the page in a hosted browser and returns an image of it. Defaults: the 1280x800
-        viewport, PNG. `fullPage: true` captures the whole scroll height up to 8000 px
+        viewport, PNG. `fullPage: true` captures the whole scroll height up to 24000 px
         (`truncated` says when it was cut) and takes several times longer, so it costs more;
         `format: "jpeg"` with `quality` keeps a large page small. width 320-3840, height
         240-4320. A page that answers 4xx/5xx is still captured, with `status` and a warning, so
@@ -134855,6 +136407,20 @@ class Prv_aetna_directory(Protocol):
         omitted); limit defaults to 20, max 100
         """
 
+class Prv_affirm(Protocol):
+    """Affirm buy-now-pay-later: which stores take Affirm, store pages, the Affirm Card, help
+    articles; signed-in loans for the caller (unbuilt).
+    """
+
+    async def listStoreCategories(self, /) -> Prv_affirm_affirmStoreCategoryList_Out:
+        """List Affirm's shopping categories with their slugs."""
+
+    async def listStores(self, args: Prv_affirm_listStores_args_In, /) -> Prv_affirm_affirmStoreList_Out:
+        """List the stores that take Affirm in one shopping category, with logo and 0% APR flag."""
+
+    async def getStore(self, args: Prv_affirm_getStore_args_In, /) -> Prv_affirm_affirmStorePage_Out:
+        """Read one store's Affirm page: how to pay with Affirm there and its FAQ."""
+
 class Prv_agakhanhospitals(Protocol):
     """Reads the Aga Khan Hospital, Kisumu (AKHK)'s public contact info, department leadership
     and full specialty-clinic catalog straight off agakhanhospitals.org's own Next.js page
@@ -135198,6 +136764,38 @@ class Prv_airbnb(Protocol):
         years as a member and photo. Runs through the caller's own Chrome when Bowmark Buddy is
         attached, otherwise from a saved Airbnb sign-in; with neither, the run pauses for the
         caller to sign in.
+        """
+
+    async def listMessageThreads(self, opts: ConnectionOption | None = None, /) -> Prv_airbnb_AirbnbThreads_Out:
+        """SIGNED IN — the caller's own Airbnb inbox: the newest message threads with their id,
+        title, description line, last message, last activity time, unread and archived flags and
+        page. `hasMore` says older threads exist. Runs through the caller's own Chrome when
+        Bowmark Buddy is attached, otherwise from a saved Airbnb sign-in; with neither, the run
+        pauses for the caller to sign in.
+        """
+
+    async def getMessageThread(self, args: Prv_airbnb_getMessageThread_args_In, opts: ConnectionOption | None = None, /) -> Prv_airbnb_AirbnbThread_Out:
+        """SIGNED IN — the messages of one of the caller's inbox threads, oldest to newest (up to
+        the latest 50; `hasOlder` says there are more): sender, time, content type and text.
+        Pass `threadId` from listMessageThreads or `internalThreadId`, the number in
+        /guest/messages/<n>. Runs through the caller's own Chrome when Bowmark Buddy is
+        attached, otherwise from a saved Airbnb sign-in; with neither, the run pauses for the
+        caller to sign in.
+        """
+
+    async def messageHost(self, args: Prv_airbnb_messageHost_args_In, opts: ConnectionOption | None = None, /) -> Prv_airbnb_AirbnbSentMessage_Out:
+        """SIGNED IN — SENDS a message to a host, from the caller's own account, into an EXISTING
+        inbox thread: `{ threadId | internalThreadId, message }`. It cannot start a first
+        conversation about a listing; find the thread with listMessageThreads. Runs through the
+        caller's own Chrome when Bowmark Buddy is attached, otherwise from a saved Airbnb
+        sign-in; with neither, the run pauses for the caller to sign in.
+        """
+
+    async def updateProfile(self, args: Prv_airbnb_updateProfile_args_In, opts: ConnectionOption | None = None, /) -> Prv_airbnb_AirbnbProfileUpdate_Out:
+        """SIGNED IN — CHANGES the "about" text on the caller's own Airbnb profile: `{ about }`.
+        Only that field; location, work and languages are not editable here. Runs through the
+        caller's own Chrome when Bowmark Buddy is attached, otherwise from a saved Airbnb
+        sign-in; with neither, the run pauses for the caller to sign in.
         """
 
     async def listWishlists(self, args: Prv_airbnb_listWishlists_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_airbnb_AirbnbWishlists_Out:
@@ -135714,9 +137312,10 @@ class Prv_amazon(Protocol):
         list price, whether it is in stock, the star rating and how many ratings it has, the
         bullet-point features, the specification table, the images, its category breadcrumb, its
         Best Sellers Rank, and who it is sold by. Pass the search row itself, `{ asin: row.asin
-        }`, or its ASIN/URL. The URL selects the market: an amazon.co.za URL, or an ASIN with `{
-        market: "co.za" }`, answers from amazon.co.za in ZAR. Take the URL or ASIN from
-        searchProducts; never guess one. The single most-wanted read on the whole site.
+        }`, or its ASIN/URL, a share link (a.co, amzn.to, amzn.eu) included. The URL selects the
+        market: an amazon.co.za URL, or an ASIN with `{ market: "co.za" }`, answers from
+        amazon.co.za in ZAR. Take the URL or ASIN from searchProducts; never guess one. The
+        single most-wanted read on the whole site.
         """
 
     async def listVariations(self, asinOrUrl: str | Prv_amazon_AmazonProductReference_u1_In | Prv_amazon_AmazonProductReference_u2_In | Prv_amazon_AmazonProductReference_u3_In | Prv_amazon_AmazonProductReference_u4_In, options: Prv_amazon_AmazonMarketOptions_In | None = None, /) -> list[Prv_amazon_AmazonVariation_Out]:
@@ -137711,11 +139310,12 @@ class Prv_att(Protocol):
         """
 
     async def listTvPlans(self, /) -> list[Prv_att_AttTvPlan_Out]:
-        """Every AT&T TV package on AT&T's own TV page (att.com/tv/): streaming (ENTERTAINMENT,
-        CHOICE, ULTIMATE, PREMIER), satellite and Spanish-language packages, plus the genre
-        packs (MyKids, MySports...), each with channel count and shop URL. Genre packs carry
-        their monthly price; base packages are priced live per address, so monthlyUsd is null
-        and regularMonthlyUsd is set only where the page's fine print names it (ENTERTAINMENT).
+        """Every AT&T TV package, which DIRECTV now sells (att.com/tv/ redirects to
+        directv.com/stream/): streaming (ENTERTAINMENT, CHOICE, ULTIMATE, PREMIER), satellite
+        and Spanish-language packages, plus the genre packs (MyKids, MySports...), each with its
+        channel count. The four main streaming packages and the main genre packs carry their
+        regular monthly price (before new-customer offers, taxes and fees) and a shop URL; the
+        page shows no price for satellite packages, mini packs and duos, so theirs are null.
         """
 
     async def listInternetPlans(self, /) -> list[Prv_att_AttInternetPlan_Out]:
@@ -137850,6 +139450,16 @@ class Prv_audible(Protocol):
     async def getProductReviews(self, args: Prv_audible_AudibleReviewsArgs_In, /) -> Prv_audible_AudibleReviewsPage_Out:
         """Lists a title's customer reviews with their overall, performance and story ratings, most
         helpful first.
+        """
+
+    async def listCategories(self, /) -> Prv_audible_AudibleCategoriesPage_Out:
+        """Lists the catalogue's category tree: top-level categories, each with its subcategories
+        and their ids.
+        """
+
+    async def browseCategory(self, args: Prv_audible_AudibleBrowseCategoryArgs_In, /) -> Prv_audible_AudibleCategoryPage_Out:
+        """Lists one category's titles by bestsellers, paged. Pass a categoryId from
+        listCategories.
         """
 
 class Prv_auspost(Protocol):
@@ -138345,7 +139955,8 @@ class Prv_barclays(Protocol):
 
     async def getCreditCard(self, card: str | Prv_barclays_BarclaysCardRef_u1_In, /) -> Prv_barclays_BarclaysCreditCardDetail_Out:
         """One Barclays card by the id listCreditCards returned (or its name or URL): the listing
-        row plus the card page's own reward terms, including the full welcome-offer condition.
+        row plus the reward terms Barclays publishes for the card, namely the full welcome-offer
+        condition and what each earning category includes and excludes.
         """
 
 class Prv_barletta(Protocol):
@@ -139332,7 +140943,9 @@ class Prv_bing(Protocol):
     async def findPlace(self, query: str, /) -> Prv_bing_BingMapsFindPlaceResult_Out:
         """Looks up a place on Bing Maps by name or address and returns its name, full address,
         latitude/longitude coordinates, and category — the door function a caller holding a
-        place name needs before any maps read that requires a location.
+        place name needs before any maps read that requires a location. `place` is null, with a
+        warning, when Bing knows only the city in the query; a lone place that matches none of
+        the query's own words comes with a warning too.
         """
 
     async def searchPlaces(self, query: str, /) -> Prv_bing_BingMapsSearchPlacesResult_Out:
@@ -139340,7 +140953,7 @@ class Prv_bing(Protocol):
         near Pike Place' wants several places, not one), each with name, address, coordinates,
         category, rating, rating count, phone, website and open-hours text when Bing publishes
         them. The same page findPlace reads, read in full rather than taking only the first
-        card.
+        card, with the same warnings; `places` is empty where findPlace answers null.
         """
 
     async def listSaves(self, opts: ConnectionOption | None = None, /) -> Prv_bing_BingListSavesResult_Out:
@@ -140162,7 +141775,10 @@ class Prv_bmwusa(Protocol):
         currently sells on that page: each trim's own name, its build-your-own model code (the
         same code buildVehicle takes), 0-60 time, horsepower, starting MSRP (null when the site
         shows '--' — not yet published), engine type, drivetrain, transmission, fuel type, fuel
-        efficiency (MPG or MPGe) and seating capacity.
+        efficiency (MPG or MPGe) and seating capacity. BMW is moving model pages to a layout
+        without a trim table (the 2027 X5 is one): there the trims come from BMW's Build Your
+        Own list, with transmission and seating capacity null and only highway MPG (or combined
+        MPGe).
         """
 
     async def listOffers(self, zip: str, /) -> Prv_bmwusa_BmwusaOffersResult_Out:
@@ -140175,14 +141791,16 @@ class Prv_bmwusa(Protocol):
         """
 
     async def listModels(self, /) -> list[Prv_bmwusa_BmwusaModelListing_Out]:
-        """Lists BMW's current US lineup — every model BMW sells, with its bmwusa.com
-        model-overview URL, body style, powertrain category (electric / plug-in hybrid /
-        performance / gasoline) and starting MSRP band — so an agent can resolve a person's
-        vague 'a BMW SUV under $60k' into the specific models that exist, with their real
-        prices, before looking up any one of them. Reads /all-bmws.html for the 49-card catalog,
-        then fans out (concurrency 5) to each model-overview page for MSRP; pages with no trim
-        table (BMW iX, certain M models) still appear in the result with null MSRPs and null
-        body style rather than dropping the model.
+        """Lists BMW's current US lineup — every model BMW sells (X5 SUV, 4 Series Coupe, M3), with
+        its bmwusa.com model page URL, body style, powertrain category and the lowest and
+        highest starting MSRP among its trims — so an agent can resolve a person's vague 'a BMW
+        SUV under $60k' into the specific models that exist, with their real prices, before
+        looking up any one of them. One row per model: a trim such as the X1 M35i is inside its
+        model's price band, not a row of its own (`getModel` lists the trims). powertrain is
+        read off the trims' names: plugInHybrid as soon as one name ends in `e` (X5 50e, 550e),
+        so the X5 and 5 Series say so although they also sell gasoline trims, and performance
+        for M cars, the plug-in M5 and XM included. MSRPs are null where BMW has not published
+        one.
         """
 
 class Prv_bobs(Protocol):
@@ -141231,14 +142849,14 @@ class Prv_businessinsider_com(Protocol):
         """
 
     async def listMarketIndices(self, args: Prv_businessinsider_com_ListMarketIndicesArgs_In, /) -> list[Prv_businessinsider_com_BusinessInsiderIndexQuote_Out]:
-        """Lists major world market indices (S&P 500, Dow Jones, Nasdaq, DAX, etc) with their
-        current level, change and YTD/1-year return, grouped by the site's own region, off
-        markets.businessinsider.com/indices.
+        """Lists major market indices (S&P 500, Dow Jones, Nasdaq, Russell, VIX, and Dow Jones
+        regional and sector indices) with their current level, previous close and change, off
+        businessinsider.com/markets/indices.
         """
 
     async def listCryptoCurrencies(self, args: Prv_businessinsider_com_ListCryptoCurrenciesArgs_In, /) -> list[Prv_businessinsider_com_BusinessInsiderCryptoQuote_Out]:
-        """Lists cryptocurrencies ranked by market cap with their current price, change, market
-        cap, circulating supply and volume, off markets.businessinsider.com/cryptocurrencies.
+        """Lists the 20 most active cryptocurrencies with their current USD price, change and
+        volume (in units of the coin), off businessinsider.com/markets/cryptocurrencies.
         """
 
     async def listTrendingArticles(self, args: Prv_businessinsider_com_ListTrendingArticlesArgs_In, /) -> list[Prv_businessinsider_com_BusinessInsiderTrendingArticle_Out]:
@@ -143003,6 +144621,13 @@ class Prv_census(Protocol):
     async def geographiesAtPoint(self, args: Prv_census_geographiesAtPoint_args_In, /) -> Prv_census_CensusGeographies_Out:
         """Returns the US Census geographies (state, county, tract, block, congressional district)
         at a latitude and longitude.
+        """
+
+    async def subscribeToUpdates(self, args: Prv_census_subscribeToUpdates_args_In, /) -> Prv_census_CensusSubscription_Out:
+        """Subscribes an email address to Census Bureau email updates. Pass the address owner's own
+        email and acceptPrivacyPolicy: true. topics are names or ids (default "Census Updates").
+        The Bureau mails a confirmation link; updates start only after it is clicked. An address
+        that already subscribes is left unchanged.
         """
 
     async def siteMenu(self, /) -> list[Prv_census_CensusMenuSection_Out]:
@@ -145402,8 +147027,8 @@ class Prv_cnbc_com(Protocol):
 
     async def listArticlesByAuthor(self, args: Prv_cnbc_com_ListArticlesByAuthorArgs_In, /) -> Prv_cnbc_com_listArticlesByAuthor_return_Out:
         """Lists a CNBC journalist's stories, newest first — title, link, description, date and
-        section — plus how many they have published in total. Pages back through the whole
-        archive with limit (up to 100) and offset.
+        section — plus how many they have published in total. Pages with limit (up to 100) and
+        offset through the newest ~220, where CNBC's own list ends; `search` finds older ones.
         """
 
     async def getVideo(self, args: Prv_cnbc_com_GetVideoArgs_In, /) -> Prv_cnbc_com_cnbc_comVideo_Out:
@@ -145414,8 +147039,9 @@ class Prv_cnbc_com(Protocol):
 
     async def listVideosByCategory(self, args: Prv_cnbc_com_ListVideosByCategoryArgs_In | None = None, /) -> list[Prv_cnbc_com_cnbc_comListItem_Out]:
         """Lists CNBC videos from a video page (the video hub by default, or latest video, CEO
-        interviews, digital originals) — title, link, description, duration in seconds, show and
-        thumbnail.
+        interviews, digital originals), newest first — title, link, description, duration in
+        seconds, show and thumbnail. Every video CNBC serves for the page (its newest ~200)
+        unless `limit` asks for fewer.
         """
 
     async def signup(self, args: Any, /) -> Prv_cnbc_com_signup_return_u0_Out | Prv_cnbc_com_signup_return_u1_Out | Prv_cnbc_com_signup_return_u2_Out | Prv_cnbc_com_signup_return_u3_Out:
@@ -146117,6 +147743,21 @@ class Prv_costco(Protocol):
     """Costco's own search-bar autocomplete suggestions, and its discounted gift cards with
     brand, face value and price.
     """
+
+    async def listShoppingLists(self, opts: ConnectionOption | None = None, /) -> list[Prv_costco_CostcoShoppingList_Out]:
+        """The signed-in member's Costco shopping lists: each list's id, name, description and the
+        item numbers on it.
+        """
+
+    async def addToList(self, entry: Prv_costco_addToList_entry_In, opts: ConnectionOption | None = None, /) -> Prv_costco_CostcoListAddition_Out:
+        """Adds a product, by item number (from findProducts) and quantity (default 1), to one of
+        the signed-in member's shopping lists (listId from listShoppingLists).
+        """
+
+    async def addToCart(self, item: Prv_costco_addToCart_item_In, opts: ConnectionOption | None = None, /) -> Prv_costco_CostcoCartAddition_Out:
+        """Adds a product, by item number (from findProducts) and quantity (default 1), to the
+        signed-in member's cart and returns the cart's item count. It never checks out or pays.
+        """
 
     async def listAddresses(self, opts: ConnectionOption | None = None, /) -> list[Prv_costco_CostcoAddress_Out]:
         """The signed-in member's saved Costco shipping addresses: id, name, street lines, city,
@@ -149191,6 +150832,26 @@ class Prv_disney_plus(Protocol):
     watchlist, profiles and account once signed in. Declared, not yet built.
     """
 
+    async def listProfiles(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusProfileList_Out:
+        """Lists the profiles on the signed-in caller's Disney+ account: id, name, avatar id,
+        default and kids flags, PIN lock and maturity rating. Needs the caller signed in.
+        """
+
+    async def createProfile(self, args: Prv_disney_plus_DisneyPlusCreateProfileArgs_In, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusCreatedProfile_Out:
+        """Creates a profile on the signed-in caller's own Disney+ account from a name, with
+        optional avatar, kids mode, language, birth date and gender. Needs the caller signed in.
+        """
+
+    async def updateProfile(self, args: Prv_disney_plus_DisneyPlusUpdateProfileArgs_In, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusUpdatedProfile_Out:
+        """Renames a profile or turns its autoplay on or off on the signed-in caller's own Disney+
+        account, by the id listProfiles returns. Needs the caller signed in.
+        """
+
+    async def deleteProfile(self, args: Prv_disney_plus_DisneyPlusIdArgs_In, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusDeletedProfile_Out:
+        """Deletes a profile from the signed-in caller's own Disney+ account, by the id
+        listProfiles returns. Needs the caller signed in.
+        """
+
     async def getWatchlist(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
         """Reads the signed-in caller's own Disney+ watchlist: each title's id and name. Needs the
         caller signed in.
@@ -149305,9 +150966,9 @@ class Prv_docs_github_com(Protocol):
     """
 
     async def searchDocs(self, query: str, limit: float | None = None, page: float | None = None, /) -> Prv_docs_github_com_docs_github_comSearchPage_Out:
-        """Searches GitHub Docs (docs.github.com) by topic. Returns a page: up to `limit` matching
-        articles (ten a page) in `results`, the site's own count in `total`, and a warning when
-        the page is partial. Pass a path from a result to getDocPage.
+        """Searches GitHub Docs (docs.github.com) by topic. Returns up to `limit` matching articles
+        (default 10, max 50) in `results` and the site's own count in `total`; `page` (from 1,
+        in pages of `limit`) reads on. Pass a path from a result to getDocPage.
         """
 
     async def getDocPage(self, pathOrUrl: str, /) -> Prv_docs_github_com_docs_github_comDoc_Out:
@@ -150167,6 +151828,13 @@ class Prv_ebay(Protocol):
         one. Needs no eBay OAuth key. Throws for a username eBay has no profile for.
         """
 
+    async def getSellerFeedback(self, args: str | Prv_ebay_getSellerFeedback_args_u1_In, /) -> Prv_ebay_ebaySellerFeedback_Out:
+        """Reads the written comments buyers left a seller on eBay, newest first — rating, comment
+        text, masked buyer name, item and price, verified purchase. `rating: "negative"` (or
+        neutral/positive) narrows to the last 12 months; page with `page` while `hasMore`. Needs
+        no eBay OAuth key.
+        """
+
     async def searchAutocomplete(self, args: str | Prv_ebay_searchAutocomplete_args_u1_In, /) -> Prv_ebay_ebayAutocompleteResult_Out:
         """Reads eBay's own search-box autosuggest — the same suggestions typed into ebay.com's
         search field would show — via `autosug.ebay.com/autosug`, eBay's undocumented but
@@ -150188,13 +151856,15 @@ class Prv_ebay(Protocol):
     async def searchSold(self, args: str | Prv_ebay_searchSold_args_u1_In, /) -> Prv_ebay_ebaySoldSearch_Out:
         """Find sold listings on eBay: sold prices from PriceCharting's record of completed eBay
         sales (what a Nintendo Switch, game, console or card sold for); covers video games,
-        consoles, trading cards, comics and Lego only, in USD for ebay.com. Returns what each
-        item actually SOLD for (not asking prices): title, sold price, sold date, condition
-        bucket and the listing URL, newest first, with a median and 25th/75th-percentile
-        `summary` for ONE condition named in `summaryCondition` (Loose for games and consoles,
-        Ungraded for cards, New for sealed sets, or the grade named in the query such as "psa
-        10"), and `byCondition` for the rest. Keyless (eBay's own sold-listings page is blocked
-        by Akamai on every route we have). A query with no closely matching product returns no
+        consoles, trading cards, sports cards (from its sister site SportsCardsPro), comics and
+        Lego only, in USD for ebay.com. Returns what each item actually SOLD for (not asking
+        prices): title, sold price, sold date, condition bucket and the listing URL, newest
+        first, with a median and 25th/75th-percentile `summary` for ONE condition named in
+        `summaryCondition` (Loose for games and consoles, Ungraded for cards, New for sealed
+        sets, or the grade named in the query such as "psa 10"), and `byCondition` for the rest.
+        Keyless (eBay shows its own sold-listings page only to a signed-in person). A sports
+        card is matched on every word of the query: name the player, year, set and version, and
+        the card number when two share them. A query with no closely matching product returns no
         rows, count 0 and a warning, with the closest titles in `nearestProducts` (not matches),
         never another product's sales. Reads ONE product per call, named in `matchedProducts`;
         `site`-less, USD, query up to 200 characters. `limit` caps the rows (default 60, ceiling
@@ -151287,7 +152957,8 @@ class Prv_eventbrite(Protocol):
     async def getOrganizer(self, args: Prv_eventbrite_getOrganizer_args_In, /) -> Prv_eventbrite_EventbriteOrganizerDetail_Out:
         """Reads an organizer's public page — name, bio, verification status, website,
         follower/hosting-tenure/total-events/attendees-hosted stats, and their upcoming events —
-        taking an organizer url or the numeric organizer id found on any of their events.
+        taking an organizer url, the numeric organizer id found on any of their events, or an
+        event url (its organizer).
         """
 
     async def getSavedEvents(self, opts: ConnectionOption | None = None, /) -> Prv_eventbrite_getSavedEvents_return_Out:
@@ -151708,9 +153379,10 @@ class Prv_expedia(Protocol):
         — and returns the properties in Expedia's order: name, area, the total for the stay, the
         price before a discount and the property's Expedia link. `propertyType` is apartment
         (default, the broadest), house, villa or condo; Expedia has no single "vacation rental"
-        filter, so apartment can still list an aparthotel. `totalResults` is Expedia's own
-        count. `limit` caps the list (default 25). A plain request as Expedia's own app, a few
-        seconds. Never books.
+        filter, so apartment can still list an aparthotel. `totalLabel` is Expedia's own words
+        for how many matched ("300+ properties"); `totalResults` is that number, or null when
+        Expedia states only "300+". `limit` caps the list (default 25). A plain request as
+        Expedia's own app, a few seconds. Never books.
         """
 
     async def searchHotels(self, args: str | Prv_expedia_ExpediaSearchHotelsArgs_In, /) -> Prv_expedia_ExpediaHotelSearch_Out:
@@ -151719,9 +153391,10 @@ class Prv_expedia(Protocol):
         returns the hotels its first results page lists, in Expedia's order (paid placements
         flagged `sponsored`): name, total price for the stay with taxes, nightly price, guest
         rating out of 10, review count, amenities, free cancellation and the property's Expedia
-        link with the dates. Dates default to two nights starting 14 days out. Usually one plain
-        request (a few seconds, the first few hotels); a browser load (30-60 s) when Expedia
-        walls it.
+        link with the dates. `totalLabel` is Expedia's own words for how many hotels matched
+        ("300+ properties"); `totalResults` is that number, or null when Expedia states only
+        "300+". Dates default to two nights starting 14 days out. Usually one plain request (a
+        few seconds, the first few hotels); a browser load (30-60 s) when Expedia walls it.
         """
 
     async def signup(self, args: Any, /) -> Prv_expedia_signup_return_u0_Out | Prv_expedia_signup_return_u1_Out | Prv_expedia_signup_return_u2_Out | Prv_expedia_signup_return_u3_Out:
@@ -152753,6 +154426,35 @@ class Prv_fieldstonehomes(Protocol):
         """Validates a requested Fieldstone appointment against the live form and returns its exact
         handoff values. Never submits the POST.
         """
+
+class Prv_fincen_gov(Protocol):
+    """The U.S. Treasury's Financial Crimes Enforcement Network: whistleblower program
+    guidance, statutes and updates, news releases, enforcement actions, and alerts,
+    advisories and notices.
+    """
+
+    async def getWhistleblowerGuidance(self, args: Prv_fincen_gov_fincen_govGuidanceArgs_In, /) -> Prv_fincen_gov_fincen_govGuidance_Out:
+        """FinCEN's whistleblower guidance: what the program covers, what to put in a tip, or
+        retaliation protections, with the official links
+        """
+
+    async def listWhistleblowerStatutes(self, args: Prv_fincen_gov_fincen_govPagingArgs_In, /) -> Prv_fincen_gov_fincen_govStatuteList_Out:
+        """The laws FinCEN cites for its whistleblower program, with document links"""
+
+    async def listWhistleblowerUpdates(self, args: Prv_fincen_gov_fincen_govProgramUpdateListArgs_In, /) -> Prv_fincen_gov_fincen_govProgramUpdateList_Out:
+        """Whistleblower bulletins, their translations, press releases and rulemakings"""
+
+    async def listNews(self, args: Prv_fincen_gov_fincen_govNewsListArgs_In, /) -> Prv_fincen_gov_fincen_govNewsList_Out:
+        """FinCEN press releases, speeches and testimony, or readouts, newest first"""
+
+    async def listEnforcementActions(self, args: Prv_fincen_gov_fincen_govEnforcementActionListArgs_In, /) -> Prv_fincen_gov_fincen_govEnforcementActionList_Out:
+        """FinCEN enforcement actions since 1999, with matter number and order PDF"""
+
+    async def listAdvisories(self, args: Prv_fincen_gov_fincen_govAdvisoryListArgs_In, /) -> Prv_fincen_gov_fincen_govAdvisoryList_Out:
+        """FinCEN alerts, advisories, notices, bulletins and fact sheets, newest first"""
+
+    async def getPage(self, args: Prv_fincen_gov_fincen_govPageArgs_In, /) -> Prv_fincen_gov_fincen_govPage_Out:
+        """The full text and links of any page on www.fincen.gov"""
 
 class Prv_findagrave(Protocol):
     """Find a Grave (findagrave.com): search grave and memorial records by name, read a
@@ -154303,6 +156005,46 @@ class Prv_fred(Protocol):
         indicator name. A query matching nothing returns an empty array rather than an error.
         """
 
+class Prv_freelancer(Protocol):
+    """Freelancer.com marketplace: search open freelance projects and contests, search
+    freelancers, read profiles and reviews. No sign-in.
+    """
+
+    async def searchProjects(self, args: Prv_freelancer_searchProjects_args_In, /) -> Prv_freelancer_FreelancerProjectPage_Out:
+        """Searches the OPEN projects (freelance jobs) on freelancer.com by `query`, `skills`
+        (names, see listSkills) and `type` ("fixed" or "hourly"); with no argument, the newest
+        ones. Each row has budget, bid count, average bid, skills and description.
+        """
+
+    async def getProject(self, args: str | float, /) -> Prv_freelancer_FreelancerProject_Out:
+        """Reads one freelancer.com project by id or URL: description, budget, bids, skills and
+        status.
+        """
+
+    async def searchFreelancers(self, args: str | Prv_freelancer_searchFreelancers_args_u1_In, /) -> Prv_freelancer_FreelancerProfilePage_Out:
+        """Searches freelancer.com's freelancer directory by skill, service or name: rating, review
+        count, hourly rate, country and skills.
+        """
+
+    async def getFreelancer(self, args: str | Prv_freelancer_getFreelancer_args_u1_In, /) -> Prv_freelancer_FreelancerProfile_Out:
+        """Reads one freelancer's public profile by username or profile URL."""
+
+    async def listReviews(self, args: str | Prv_freelancer_listReviews_args_u1_In, /) -> Prv_freelancer_FreelancerReviewPage_Out:
+        """Lists the reviews clients left one freelancer, newest first, with rating, comment and
+        amount paid.
+        """
+
+    async def searchContests(self, args: Prv_freelancer_searchContests_args_In, /) -> Prv_freelancer_FreelancerContestPage_Out:
+        """Lists the open design and other contests on freelancer.com, optionally by `skills`:
+        prize, deadline and brief.
+        """
+
+    async def getContest(self, args: str | float, /) -> Prv_freelancer_FreelancerContest_Out:
+        """Reads one freelancer.com contest by id or URL."""
+
+    async def listSkills(self, args: Prv_freelancer_listSkills_args_In, /) -> Prv_freelancer_FreelancerSkillPage_Out:
+        """Lists freelancer.com's skill names (its job categories), optionally filtered by `query`."""
+
 class Prv_frequentmiler(Protocol):
     """Frequent Miler's Reasonable Redemption Values: cents per point for bank, airline, hotel
     and other programs.
@@ -154501,19 +156243,20 @@ class Prv_g2(Protocol):
         (Notion, Slack), and a few hundred usually end before that: `newestProven` says how many
         of `reviews`, from the first, are proven to be the newest, and a warning says why it is
         not all of them. `newest: false` skips that proof: any recent `limit` reviews, after one
-        to a few requests. One call reads feeds for 22-40 s, fitted to what its run has left (or
-        for `timeoutMs` less 3 s) and returns `coverage.nextCursor` when feeds are left; pass it
-        back as `{ after }` (alone, or with the same product) for the rest, which returns only
-        reviews not returned before. A `limit` cut also carries a cursor. Takes a G2 product URL
-        (product page, reviews page or a single review URL — `{ url }`) or `{ slug }`, an
-        optional `stars` filter (whole stars 1-5, one number or an array; G2's own buckets, so 5
-        also returns 4.5-star reviews and 1 returns 0-1), an optional `limit` (1-500, default
-        all), `newest`, `after` (a `coverage.nextCursor`) and `timeoutMs` (this call's deadline,
-        4000 or more). Returns `product` { slug, name, url } — the CURRENT slug, so a renamed
-        product comes back under its new one — and `reviews`, each with id, url, title, rating
-        (0-5, half stars), publishedAt (ISO), reviewer { name, role, companySize, industry }
-        ("Verified User" when anonymous), likes, dislikes, problemsSolved, recommendations and
-        every question/answer pair verbatim. `coverage` says whether the walk is complete
+        to a few requests. One call reads feeds for 22-40 s, fitted to what its run has left (up
+        to 45 s when it is the run's only G2 call and has a `limit`; or for `timeoutMs` less 3
+        s) and returns `coverage.nextCursor` when feeds are left; pass it back as `{ after }`
+        (alone, or with the same product) for the rest, which returns only reviews not returned
+        before. A `limit` cut also carries a cursor. Takes a G2 product URL (product page,
+        reviews page or a single review URL — `{ url }`) or `{ slug }`, an optional `stars`
+        filter (whole stars 1-5, one number or an array; G2's own buckets, so 5 also returns
+        4.5-star reviews and 1 returns 0-1), an optional `limit` (1-500, default all), `newest`,
+        `after` (a `coverage.nextCursor`) and `timeoutMs` (this call's deadline, 4000 or more).
+        Returns `product` { slug, name, url } — the CURRENT slug, so a renamed product comes
+        back under its new one — and `reviews`, each with id, url, title, rating (0-5, half
+        stars), publishedAt (ISO), reviewer { name, role, companySize, industry } ("Verified
+        User" when anonymous), likes, dislikes, problemsSolved, recommendations and every
+        question/answer pair verbatim. `coverage` says whether the walk is complete
         (`stopReason: "complete"`); `warnings` names a feed that failed (the cursor reads it
         again), one still full after every filter, or that a full feed was split by company
         size, region or role, which can leave a few reviews out (`coverage.partial` is then
@@ -154532,6 +156275,34 @@ class Prv_g2(Protocol):
         question, comment count), with `coverage.nextCursor` naming the next `page` when G2 has
         one. Read off G2's own `comments.js` and `discuss.js` endpoints, which answer a plain
         GET where the HTML pages answer a DataDome 403.
+        """
+
+    async def getPricing(self, args: Prv_g2_getPricing_args_u0_In | Prv_g2_getPricing_args_u1_In | str, /) -> Prv_g2_G2Pricing_Out:
+        """One G2 product's pricing tab (`/products/<slug>/pricing`), browserless: every plan G2
+        lists (name, price as G2 words it, what the price is per, description, features), when
+        G2 last updated it, the pricing FAQ, and the product's star rating and review count.
+        Takes `{ url }` (any tab of the product, or the url as a string) or `{ slug }`, plus
+        optional `timeoutMs`. Prices are what G2 publishes, supplied by the vendor or gathered
+        from public material. Read off G2's own `pricing.js`, which answers a plain GET where
+        the page answers a DataDome 403.
+        """
+
+    async def getFeatures(self, args: Prv_g2_getFeatures_args_u0_In | Prv_g2_getFeatures_args_u1_In | str, /) -> Prv_g2_G2Features_Out:
+        """One G2 product's features tab (`/products/<slug>/features`), browserless: the features
+        G2 lists for it, grouped as G2 groups them, each with G2's description, plus the
+        product's star rating and review count. Takes `{ url }` (any tab of the product, or the
+        url as a string) or `{ slug }`, plus optional `timeoutMs`. Read off G2's own
+        `features.js`, which answers a plain GET where the page answers a DataDome 403.
+        """
+
+    async def listCategory(self, args: Prv_g2_listCategory_args_u0_In | Prv_g2_listCategory_args_u1_In | str, /) -> Prv_g2_G2Category_Out:
+        """The products G2's own search lists in one category (`/categories/<slug>`), most reviewed
+        first, browserless: name, url, star rating, review count, vendor and website. Takes `{
+        url }` of the category page (or the url or slug as a string) or `{ slug }`, optional
+        `limit` (1-200, default 50), `after` (a `coverage.nextCursor`, for the rows past
+        `limit`) and `timeoutMs`. It is NOT the category page's Grid ranking and may not hold
+        every product of the category: that page is behind G2's bot wall, and `warnings` says
+        so. Use it for which products a category holds and how they are rated.
         """
 
 class Prv_gallup(Protocol):
@@ -154592,6 +156363,27 @@ class Prv_gallup(Protocol):
     async def getPresidentialApproval(self, /) -> Prv_gallup_GallupPresidentialApproval_Out:
         """Reads Gallup's Presidential Job Approval Center: the current president's latest approval
         percent with field dates, the series, and every president's average, high and low.
+        """
+
+    async def listReports(self, args: Prv_gallup_listReports_args_In, /) -> Prv_gallup_listReports_return_Out:
+        """Lists the research reports Gallup features on www.gallup.com/analytics and its analytics
+        section pages (World Happiness, State of the Global Workplace, Global Safety, public
+        datasets), optionally filtered by a title word; the finder for getReport.
+        """
+
+    async def getReport(self, args: Prv_gallup_getReport_args_In, /) -> Prv_gallup_GallupReport_Out:
+        """Reads one Gallup report or hub page (url from listReports): headline, summary, each
+        section's heading and text, and the PDF or data download links.
+        """
+
+    async def listStrengthsThemes(self, args: Prv_gallup_listStrengthsThemes_args_In, /) -> Prv_gallup_listStrengthsThemes_return_Out:
+        """Lists the 34 CliftonStrengths themes with their domain (Executing, Influencing,
+        Relationship Building, Strategic Thinking) and page url, optionally for one domain.
+        """
+
+    async def getStrengthsTheme(self, args: Prv_gallup_getStrengthsTheme_args_In, /) -> Prv_gallup_GallupTheme_Out:
+        """Reads one CliftonStrengths theme (e.g. Achiever): its domain, short definition, full
+        description, how people strong in it describe themselves and ideas for applying it.
         """
 
 class Prv_gamespot(Protocol):
@@ -155609,7 +157401,7 @@ class Prv_glassdoor(Protocol):
     photos, community posts, top-company and award rankings, each from a read of the public
     page with no browser. searchCompanies finds an employer (its URLs are what the employer
     reads take). getEmployerReviews takes just a company name and answers its rating and
-    review counts. The first reviews and salary rows run in a hosted browser.
+    review counts. The first salary rows run in a hosted browser.
     """
 
     async def searchJobs(self, query: str, options: Prv_glassdoor_GlassdoorJobSearchOptions_In, /) -> Prv_glassdoor_GlassdoorJobSearch_Out:
@@ -156689,6 +158481,10 @@ class Prv_google_maps(Protocol):
         returning it silently. A non-US street address Google holds no place record for is
         answered from Google's own address result or its listed address row when street, number
         and town all agree; an address Google does not have throws saying so and what to try.
+        When Google answers a numbered address with ONE place at another number or street (the
+        house next door, the neighbourhood, a business streets away), the place comes back with
+        a `warnings` line naming it and what differs, and the run is `partial`: check that line
+        before using the point.
         """
 
     async def reverseGeocode(self, args: Prv_google_maps_ReverseGeocodeArgs_In, /) -> Prv_google_maps_ReverseGeocodeResult_Out:
@@ -159631,7 +161427,8 @@ class Prv_huggingface(Protocol):
     async def runSpace(self, args: Prv_huggingface_HuggingFaceRunSpaceArgs_In, /) -> Prv_huggingface_HuggingFaceSpaceRun_Out:
         """Calls a running public Gradio Space's own API the way its Submit button does and returns
         the outputs. `endpoint` is the Space's api_name ("generate"), `data` its inputs in
-        order. THROWS on a paused or non-Gradio Space and on an app error; a ZeroGPU Space may
+        order; inputs left off the end take the Space's declared defaults. THROWS on a paused or
+        non-Gradio Space, on a missing required input and on an app error; a ZeroGPU Space may
         refuse an anonymous call for GPU quota. Example: runSpace({ space:
         "baidu/Unlimited-SVG", endpoint: "generate" }).
         """
@@ -160109,8 +161906,8 @@ class Prv_idme(Protocol):
         """The ID.me Shop category tree, each node with its slug"""
 
     async def listTrendingOffers(self, args: Prv_idme_IdmeTrendingArgs_In | None = None, /) -> Prv_idme_IdmeTrendingPage_Out:
-        """The deals trending on ID.me Shop right now, paged by offset: offer id, store, title,
-        cash-back benefit and link
+        """The deals trending on ID.me Shop right now, the site's one short list (about six): offer
+        id, store, title, cash-back benefit and link
         """
 
     async def listFeaturedDeals(self, args: Prv_idme_IdmeFeaturedArgs_In | None = None, /) -> Prv_idme_IdmeFeaturedPage_Out:
@@ -161264,19 +163061,23 @@ class Prv_instagram(Protocol):
         about the newest six posts only; a post whose isPaidPartnership is null was not covered,
         so its [] means unknown, not none (use getPost). The logged-out site serves no post
         count, no per-post like/comment/view counts on the grid (use getPost), no business
-        fields and no similar accounts, so those are null / []. A private account returns its
-        profile with no posts. Throws if Instagram shows a logged-out reader no such account: a
-        username nobody holds, or an account it shows only to signed-in viewers (age- or
-        country-restricted, as alcohol brands are); the error says the account exists when
-        Instagram's own profile page names it, and names both readings otherwise.
+        fields and no similar accounts, so those are null / []. If the profile preview supplies
+        the posts instead, its counts can miss likes or overstate comments. Use
+        getPost(shortcode) for totals. A private account returns its profile with no posts.
+        Throws if Instagram shows a logged-out reader no such account: a username nobody holds,
+        or an account it shows only to signed-in viewers (age- or country-restricted, as alcohol
+        brands are); the error says the account exists when Instagram's own profile page names
+        it, and names both readings otherwise.
         """
 
     async def getPosts(self, username: str, /) -> list[Prv_instagram_InstagramPost_Out]:
         """Reads the most recent posts (the newest six, newest first) on one public Instagram
         profile — shortcode, permalink, image/video flag, caption, like count, comment count and
-        posting time (`takenAt`, ISO 8601; there is no `timestamp` key). Throws if Instagram
-        shows a logged-out reader no such account: a username nobody holds, a private account,
-        or one it shows only to signed-in viewers (age- or country-restricted).
+        posting time (`takenAt`, ISO 8601; there is no `timestamp` key). The profile preview can
+        omit more than half the likes and show a different comment count. Use getPost(shortcode)
+        for totals before comparing posts. Throws if Instagram shows a logged-out reader no such
+        account: a username nobody holds, a private account, or one it shows only to signed-in
+        viewers (age- or country-restricted).
         """
 
     async def commentsPage(self, input: Prv_instagram_commentsPage_input_In, /) -> Prv_instagram_FeedCommentsPage_Out:
@@ -162146,6 +163947,19 @@ class Prv_jasmine_dilucci(Protocol):
         markers.
         """
 
+class Prv_jazzhr(Protocol):
+    """Every open job on an employer's JazzHR job board ({company}.applytojob.com, e.g.
+    Aerotech, NurseCore) — title, location, department where given, and link — with the
+    company's name, live off the board itself.
+    """
+
+    async def listJobs(self, company: str, options: Prv_jazzhr_JazzhrListOptions_In, /) -> Prv_jazzhr_JazzhrBoard_Out:
+        """Every open job on one company's JazzHR job board, live, with the company's name.
+        `company` is the board link ("https://aerotech.applytojob.com/apply") or the code in it
+        ("aerotech"). `query` keeps the jobs whose title, department or place has every word.
+        Throws, caller-fixable, when JazzHR has no such board.
+        """
+
 class Prv_jcrew(Protocol):
     """Search and read J.Crew's clothing catalogue — products, prices, colours, sizes and stock
     — off the site's own OCAPI storefront API, no browser and no account. US store by
@@ -162362,6 +164176,20 @@ class Prv_job_posting(Protocol):
         Workday, Greenhouse, Lever, iCIMS, SmartRecruiters or any careers page). Returns `{ pay
         }` with min, max, period (as the page states it, never converted) and where on the page
         it was read, or `pay: null` when the page states none.
+        """
+
+class Prv_jobvite(Protocol):
+    """Open jobs on a company's Jobvite job board (jobs.jobvite.com, e.g. Ziff Davis, WebMD,
+    Imagine Learning) — title, location, department where the board shows one, and posting
+    link — with the company's name, live off the board's own search.
+    """
+
+    async def listJobs(self, company: str, options: Prv_jobvite_JobviteListOptions_In, /) -> Prv_jobvite_JobviteBoard_Out:
+        """Open jobs on one company's Jobvite job board, live, up to `maxJobs` (default 500, at
+        most 2000), with the company's name. `company` is the board link
+        ("https://jobs.jobvite.com/ziffdavis/jobs") or the code in it ("ziffdavis"); `query` is
+        the board's own keyword search, which also reads descriptions, so filter titles after.
+        Throws, caller-fixable, when Jobvite has no such board.
         """
 
 class Prv_joinhoney(Protocol):
@@ -163063,44 +164891,68 @@ class Prv_khanacademy_learn(Protocol):
     articles.
     """
 
-    async def searchContent(self, args: Prv_khanacademy_learn_searchContent_args_In, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnSearch_Out:
+    async def searchContent(self, args: Prv_khanacademy_learn_searchContent_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnSearch_Out:
         """Searches Khan Academy's courses, lessons, videos, exercises and articles by words: each
         hit's kind, title, description, url path and id. Returns one page of 10 hits; pass
         `coverage.nextCursor` back as `cursor` for the next page (null once a page comes back
         short). No account needed.
         """
 
-    async def listSubjects(self, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnSubjects_Out:
+    async def listSubjects(self, /) -> Prv_khanacademy_learn_khanacademy_learnSubjects_Out:
         """Lists Khan Academy's subjects (Math, Science, Computing...) with the courses under each:
         title, slug, url path and course id. No account needed.
         """
 
-    async def getCourse(self, args: Prv_khanacademy_learn_getCourse_args_In, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnCourseDetail_Out:
+    async def getCourse(self, args: Prv_khanacademy_learn_getCourse_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnCourseDetail_Out:
         """Reads one course's outline from its url path (for example /math/algebra, from
         listSubjects): its units in order, each unit's lessons, and the videos, articles and
         exercises in each lesson, with titles and paths. No account needed.
         """
 
-    async def getLesson(self, args: Prv_khanacademy_learn_getLesson_args_In, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnLessonDetail_Out:
+    async def getLesson(self, args: Prv_khanacademy_learn_getLesson_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnLessonDetail_Out:
         """Reads one lesson from its url path (from getCourse): title, description and the ordered
         videos, articles and exercises in it, each with kind, id, title and path. No account
         needed.
         """
 
-    async def getVideo(self, args: Prv_khanacademy_learn_getVideo_args_In, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnVideoDetail_Out:
+    async def getVideo(self, args: Prv_khanacademy_learn_getVideo_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnVideoDetail_Out:
         """Reads one video from its /v/ url path (from getCourse or getLesson): title, description,
         YouTube id, duration, authors, key moments and the timed transcript. No account needed.
         """
 
-    async def getArticle(self, args: Prv_khanacademy_learn_getArticle_args_In, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnArticleDetail_Out:
+    async def getArticle(self, args: Prv_khanacademy_learn_getArticle_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnArticleDetail_Out:
         """Reads one article from its /a/ url path (from getCourse or getLesson): title,
         description and the body as ordered markdown sections (math in LaTeX). No account
         needed.
         """
 
-    async def getExercise(self, args: Prv_khanacademy_learn_getExercise_args_In, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnExerciseDetail_Out:
+    async def getExercise(self, args: Prv_khanacademy_learn_getExercise_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnExerciseDetail_Out:
         """Reads one exercise's metadata from its /e/ url path (from getCourse or getLesson): id,
         title and problem type. Does not return the practice questions. No account needed.
+        """
+
+    async def getStandards(self, args: Prv_khanacademy_learn_getStandards_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnStandards_Out:
+        """Lists the curriculum standards (Common Core, or a state's own such as TEKS) a video,
+        article or exercise is mapped to, from its url path: set, standard code, description and
+        url. `region` (default "US", e.g. "US-TX") picks the state's set. Many items have none.
+        No account needed.
+        """
+
+    async def getDiscussion(self, args: Prv_khanacademy_learn_getDiscussion_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnDiscussion_Out:
+        """Reads the questions (with the top answer) or comments under a video or article, from its
+        url path: author, text, date, votes and reply count. Pass `coverage.nextCursor` back as
+        `cursor` for the next page. No account needed.
+        """
+
+    async def getCourseProgress(self, args: Prv_khanacademy_learn_getCourseProgress_args_In, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnProgress_Out:
+        """Reads the signed-in learner's mastery in one course (courseId from listSubjects): course
+        and per-unit points and proficient skills, and each skill's status. Needs the caller
+        signed in to Khan Academy.
+        """
+
+    async def getMyProfile(self, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnProfile_Out:
+        """Reads the signed-in learner's own profile: username, nickname, bio, email, energy
+        points, videos completed and join date. Needs the caller signed in to Khan Academy.
         """
 
 class Prv_kick(Protocol):
@@ -164036,6 +165888,11 @@ class Prv_lego(Protocol):
         notice.
         """
 
+    async def searchIdeas(self, args: Prv_lego_SearchIdeasArgs_In, /) -> Prv_lego_SearchIdeasResult_Out:
+        """Search LEGO Ideas fan projects by text, tag, phase or sort: title, creator, support
+        count, comments and days left to support.
+        """
+
 class Prv_lemlist(Protocol):
     """List lemlist outreach campaigns and look up leads with the caller's own lemlist API key."""
 
@@ -164122,7 +165979,7 @@ class Prv_letterboxd(Protocol):
 
     async def getFilmReviews(self, args: Prv_letterboxd_getFilmReviews_args_In, /) -> Prv_letterboxd_getFilmReviews_return_Out:
         """Lists members' written reviews of one film — { slug: "parasite-2019" }, with `limit`
-        capping rows (default 24, max 60, 12 per page). Returns author (the username
+        capping rows (default 24, max 300, 12 per page). Returns author (the username
         `memberFilms` takes), displayName, star rating (0.5-5), liked, date, review text,
         likeCount and the review URL, most popular first. A `warnings` entry says when more
         pages exist. Runs in a browser because letterboxd challenges plain clients on review
@@ -164131,15 +165988,15 @@ class Prv_letterboxd(Protocol):
 
     async def listMemberReviews(self, args: Prv_letterboxd_listMemberReviews_args_In, /) -> Prv_letterboxd_listMemberReviews_return_Out:
         """Lists a member's written reviews, newest first — { member: "davidehrlich" }, with
-        `limit` capping rows (default 24, max 60, 12 per page). Returns film slug (what `film`
-        takes), title, year, rating, date, text, likeCount and the review URL; long reviews are
-        excerpts flagged `truncated` (`getReview` has the full text). Runs in a browser because
-        letterboxd challenges plain clients.
+        `limit` capping rows (default 24, max 300, 12 per page). Returns film slug (what `film`
+        takes), title, year, rating, date, text, likeCount and the review URL; a review
+        letterboxd would not serve whole is an excerpt flagged `truncated` (`getReview` reads
+        it). Runs in a browser because letterboxd challenges plain clients.
         """
 
     async def listMemberLists(self, args: Prv_letterboxd_listMemberLists_args_In, /) -> Prv_letterboxd_listMemberLists_return_Out:
         """Lists the lists a member made — { member: "davidehrlich" }, with `limit` capping rows
-        (default 24, max 60, 12 per page). Returns slug (what `getList` takes with owner),
+        (default 24, max 300, 12 per page). Returns slug (what `getList` takes with owner),
         title, filmCount, likeCount, commentCount, description and URL. Runs in a browser
         because letterboxd challenges plain clients.
         """
@@ -164169,14 +166026,14 @@ class Prv_letterboxd(Protocol):
 
     async def listFollowers(self, args: Prv_letterboxd_listFollowers_args_In, /) -> Prv_letterboxd_listFollowers_return_Out:
         """Lists the members following a member — { member: "davidehrlich" }, with `limit` capping
-        rows (default 25, max 100, 25 per page). Returns username (what `memberFilms` takes),
+        rows (default 25, max 300, 25 per page). Returns username (what `memberFilms` takes),
         displayName, profileUrl, follower and following counts, films watched and list count.
         Runs in a browser because letterboxd challenges plain clients.
         """
 
     async def listFollowing(self, args: Prv_letterboxd_listFollowing_args_In, /) -> Prv_letterboxd_listFollowing_return_Out:
         """Lists the members a member follows — { member: "davidehrlich" }, with `limit` capping
-        rows (default 25, max 100, 25 per page). Returns username (what `memberFilms` takes),
+        rows (default 25, max 300, 25 per page). Returns username (what `memberFilms` takes),
         displayName, profileUrl, follower and following counts, films watched and list count.
         Runs in a browser because letterboxd challenges plain clients.
         """
@@ -164738,15 +166595,17 @@ class Prv_linkedin(Protocol):
         the rows.
         """
 
-    async def listCompanyJobs(self, companyUrlOrHandle: str, query: Prv_linkedin_LinkedinJobSearchQuery_In | None = None, /) -> list[Prv_linkedin_LinkedinJobSearchResult_Out]:
+    async def listCompanyJobs(self, companyUrlOrHandle: str | Prv_linkedin_listCompanyJobs_companyUrlOrHandle_u1_In, query: Prv_linkedin_LinkedinJobSearchQuery_In | None = None, /) -> list[Prv_linkedin_LinkedinJobSearchResult_Out]:
         """Returns the open roles one named company is currently advertising — the hiring-signal
         read: what a company is building right now. Unlike `searchJobs`, this filters to that
         company; use `searchJobs` for a keyword search, whose matches can broaden beyond the
         keywords. Returns 10 rows by default. Pass `limit` to request more, up to 1000. Pass
         `location` for a market, for example `{ location: "Sweden" }`; when location, geoId and
         keywords are all absent, it searches "Worldwide". This is a current sample, not a stable
-        snapshot, so repeated pulls are not reliable for a diff. If a handle is wrong, call
-        `searchCompanies` first. `searchJobs` filtered to that one employer, not a distinct
+        snapshot, so repeated pulls are not reliable for a diff. Takes a company address or
+        handle, or `{ name, website }` when you know neither: LinkedIn is asked which company of
+        exactly that name gives that website, with no sign-in (`website` may be left out when
+        one company holds the name). `searchJobs` filtered to that one employer, not a distinct
         surface: it resolves the company's numeric LinkedIn id off its public page (one
         `getCompany` call, no session) and adds LinkedIn's own `f_C=<id>` employer filter to the
         same guest job-search surface `searchJobs` uses, so every row, the paging, the
@@ -166045,6 +167904,25 @@ class Prv_lonelyplanet(Protocol):
         or guide they want.
         """
 
+class Prv_lotteryusa(Protocol):
+    """Lottery USA (lotteryusa.com): winning numbers and jackpots for every US state lottery
+    game (Powerball, Mega Millions, Pick 3, Cash 5 …), per state, newest draw first.
+    """
+
+    async def getResults(self, args: Prv_lotteryusa_LotteryUsaResultsArgs_In, /) -> Prv_lotteryusa_LotteryUsaResults_Out:
+        """Reads the latest winning numbers for one lottery game in one US state on Lottery USA,
+        the ~10 draws the page shows, newest first, with bonus ball, multiplier and jackpot or
+        top prize.
+        """
+
+    async def listGames(self, args: Prv_lotteryusa_LotteryUsaStateArgs_In, /) -> list[Prv_lotteryusa_LotteryUsaGame_Out]:
+        """Lists the lottery games Lottery USA tracks for one US state (Powerball, Mega Millions,
+        Pick 3, Cash 5 …) with their game slugs.
+        """
+
+    async def listStates(self, /) -> list[Prv_lotteryusa_LotteryUsaState_Out]:
+        """Lists the US states and territories Lottery USA publishes lottery results for."""
+
 class Prv_louvershop(Protocol):
     """Window treatments (interior/exterior shutters, blinds, shades) dealer network.
     findLocalDealer is live — the same lookup the site's own free-quote/consultant-locator
@@ -166498,9 +168376,10 @@ class Prv_mango(Protocol):
         shirt") and returns each product with variant sizes, sale and compare-at prices and
         per-size stock — filterable to a size, on-sale and in-stock only, paged past 60 with
         offset/nextOffset (hasMore says the category goes on), from the US store or the Canadian
-        one (country: "ca", CAD). A query no category matches ("socks") name-matches up to 120
-        listed products per call, so zero hits with hasMore true is not a none: keep paging. The
-        way in; returns the productId getProduct takes.
+        one (country: "ca", CAD). One call reads up to 400 listed products, which is most
+        categories whole; the largest (women's dresses, tops, pants) and a query no category
+        matches ("socks", matched by name) run longer, so zero hits with hasMore true is not a
+        none: keep paging. The way in; returns the productId getProduct takes.
         """
 
     async def getProduct(self, productId: str | Prv_mango_MangoProduct_In | Prv_mango_getProduct_productId_u2_In, /) -> Prv_mango_MangoProduct_Out:
@@ -170168,6 +172047,29 @@ class Prv_nextdoor(Protocol):
         recommendations.
         """
 
+    async def getLocalRecommendations(self, args: Prv_nextdoor_nextdoorTopicArgs_In, /) -> Prv_nextdoor_nextdoorRecommendations_Out:
+        """Read a city's 'best of' recommendation page: the businesses neighbors named, with
+        recommendation counts and their quoted comments.
+        """
+
+    async def searchBusinesses(self, args: Prv_nextdoor_nextdoorSearchArgs_In, /) -> Prv_nextdoor_nextdoorBusinessList_Out:
+        """Find local businesses of one category (plumber, restaurant) in a city from Nextdoor's
+        public directory.
+        """
+
+    async def getBusinessPage(self, args: Prv_nextdoor_nextdoorBusinessArgs_In, /) -> Prv_nextdoor_nextdoorBusinessPage_Out:
+        """Read one public business page: address, phone, website, hours, recommendation count and
+        neighbor recommendations.
+        """
+
+    async def listEvents(self, args: Prv_nextdoor_nextdoorEventsArgs_In, /) -> Prv_nextdoor_nextdoorEvents_Out:
+        """List public local events in a city from Nextdoor's events calendar."""
+
+    async def listDirectories(self, /) -> Prv_nextdoor_nextdoorDirectories_Out:
+        """List Nextdoor's popular business categories and the category-by-city directory pages in
+        each state.
+        """
+
 class Prv_nfa_futures_org(Protocol):
     """NFA's own BASIC registry — search a firm or individual by name, or look one up by NFA
     ID, for its current membership status, registration types and whether it carries
@@ -171443,10 +173345,10 @@ class Prv_nyt_games(Protocol):
         no arguments.
         """
 
-    async def listCrosswordPuzzles(self, /) -> Prv_nyt_games_CrosswordPuzzleList_Out:
-        """Lists all available crossword puzzles from NYT, including daily, mini, and midi, ordered
-        by publication date (newest first). Each puzzle includes its ID, author, editor, title,
-        and publication date.
+    async def listCrosswordPuzzles(self, args: Prv_nyt_games_ListCrosswordPuzzlesArgs_In | None = None, /) -> Prv_nyt_games_CrosswordPuzzleList_Out:
+        """Lists the NYT crosswords (daily, mini and midi) of the last 31 days, newest first, each
+        with its ID, author, editor, title and publication date. Pass { from: "YYYY-MM-DD", to:
+        "YYYY-MM-DD" } for another stretch, at most 31 days a call.
         """
 
     async def getCrosswordArchive(self, args: Prv_nyt_games_GetCrosswordArchiveArgs_In, /) -> Prv_nyt_games_NytCrossword_Out:
@@ -172057,7 +173959,10 @@ class Prv_openai(Protocol):
         """
 
     async def helpArticle(self, args: Prv_openai_openaiHelpArticleArgs_In, /) -> str:
-        """Retrieves the full text of a help article by its ID from OpenAI's documentation."""
+        """Retrieves the full text of an OpenAI help article. `id` is the part of its
+        learn.chatgpt.com/docs/ address after "/docs/", e.g. "quickstart" or
+        "config-file/config-reference".
+        """
 
 class Prv_openai_com(Protocol):
     """OpenAI's research, news and announcement posts on openai.com — list the whole archive by
@@ -172318,6 +174223,29 @@ class Prv_originenergy_com_au(Protocol):
         `serviceable: false` with an empty `plans` array is Origin's own honest answer for a
         postcode it does not retail electricity into (WA, TAS, NT), not a failure.
         """
+
+class Prv_osc_ca(Protocol):
+    """Ontario's securities regulator: whistleblower program guidance and report forms,
+    investor warnings by company name, news releases, and site search over rules, orders and
+    decisions.
+    """
+
+    async def getWhistleblowerGuidance(self, args: Prv_osc_ca_osc_caGuidanceArgs_In, /) -> Prv_osc_ca_osc_caGuidance_Out:
+        """The OSC whistleblower program's guidance: overview, award eligibility, protections,
+        reporting checklist or submission guide, with the report forms
+        """
+
+    async def search(self, args: Prv_osc_ca_osc_caSearchArgs_In, /) -> Prv_osc_ca_osc_caSearchList_Out:
+        """Search all of osc.ca, or only its rules and policies, or its orders and decisions"""
+
+    async def listNews(self, args: Prv_osc_ca_osc_caNewsArgs_In, /) -> Prv_osc_ca_osc_caNewsList_Out:
+        """OSC and CSA news releases, by words, category or date"""
+
+    async def listInvestorWarnings(self, args: Prv_osc_ca_osc_caInvestorWarningArgs_In, /) -> Prv_osc_ca_osc_caInvestorWarningList_Out:
+        """Companies and people the OSC has warned investors about, by name or date"""
+
+    async def getPage(self, args: Prv_osc_ca_osc_caPageArgs_In, /) -> Prv_osc_ca_osc_caPage_Out:
+        """The full text and links of any page on www.osc.ca"""
 
 class Prv_osu(Protocol):
     """Search The Ohio State University's (osu.edu) public Class Search: courses by keyword,
@@ -172939,6 +174867,21 @@ class Prv_paycom(Protocol):
         No matching job returns `jobs: []`. Errors start with a code word: `not_found` (no board
         for that client key, caller-fixable), `source_down`, `rate_limited`, `captcha_gate`,
         `login_required`, `schema_drift`.
+        """
+
+class Prv_paylocity(Protocol):
+    """Every open job on an employer's Paylocity job board (recruiting.paylocity.com, e.g.
+    Welch Packaging, Shelby American) — title, location, department, posted date and link —
+    with the company's name, live off the board itself.
+    """
+
+    async def listJobs(self, company: str, options: Prv_paylocity_PaylocityListOptions_In, /) -> Prv_paylocity_PaylocityBoard_Out:
+        """Every open job on one company's Paylocity job board, live, with the company's name.
+        `company` is the board link
+        ("https://recruiting.paylocity.com/recruiting/jobs/All/f263d6ee-3055-4d60-94ce-3c964d790daf");
+        a company NAME cannot be turned into one, so find the board with
+        `bowmark.job_search.atCompany`. `query` keeps the jobs whose title, department or place
+        has every word. Throws, caller-fixable, when Paylocity has no such board.
         """
 
 class Prv_paypal(Protocol):
@@ -173622,30 +175565,35 @@ class Prv_pinterest(Protocol):
         on an empty or non-string query.
         """
 
-    async def getPin(self, id: str, /) -> Prv_pinterest_PinterestPinDetail_Out:
+    async def getPin(self, pin: str | Prv_pinterest_PinterestPin_In, /) -> Prv_pinterest_PinterestPinDetail_Out:
         """Read one pin in full: title, `seo_title`, the description Pinterest renders, the
         outbound `link` and `link_domain`, `created_at`, the pinner and the board it was saved
         to, every image size, `repin_count` / `share_count` / `reaction_counts`, `price_value`
         and `price_currency` when it is shoppable, `carousel_data` and `videos` when it is not a
         still, and the `aggregated_pin_data.id` that `listPinComments` needs (not the pin id).
-        `POST/GET /resource/PinResource/get/` with `field_set_key: "auth_web_main_pin"`. THROWS
+        Takes a numeric pin id, or a whole row from a search or feed: the `e1_…` id of a row
+        opens nothing by itself, so its board and picture are used to find the number (works for
+        about half of search rows; the rest THROW and say so). `POST/GET
+        /resource/PinResource/get/` with `field_set_key: "auth_web_main_pin"`. THROWS
         `PinterestInputError` on an empty or non-string id.
         """
 
-    async def getProduct(self, id: str, /) -> Prv_pinterest_PinterestProduct_Out:
+    async def getProduct(self, pin: str | Prv_pinterest_PinterestPin_In, /) -> Prv_pinterest_PinterestProduct_Out:
         """Read the product behind a shoppable pin: `price`, `currency`, `rating` and
         `review_count`, `availability` and `item_id`, plus the `item_set_id` if there are
-        variants. Stops at the merchant's link - it never buys. `POST/GET
-        /resource/PinResource/get/` with `field_set_key: "auth_web_main_pin"`, extracting
-        product metadata. THROWS `PinterestInputError` on an empty or non-string id.
+        variants. Stops at the merchant's link - it never buys. Takes what `getPin` takes: a
+        numeric pin id or a whole row. `POST/GET /resource/PinResource/get/` with
+        `field_set_key: "auth_web_main_pin"`, extracting product metadata. THROWS
+        `PinterestInputError` on an empty or non-string id.
         """
 
-    async def listVisualObjects(self, id: str, /) -> Prv_pinterest_listVisualObjects_return_Out:
+    async def listVisualObjects(self, pin: str | Prv_pinterest_PinterestPin_In, /) -> Prv_pinterest_listVisualObjects_return_Out:
         """The objects Pinterest's own computer vision found inside a pin's image — each with a
         `label`, a `label_id`, a confidence `score`, and a bounding box (`x`/`y`/`w`/`h`,
         fractions of the image, not pixels) — so an agent can say "the lamp in this photo" and
         hand that object on to `findVisuallySimilar`. Some detected objects carry no `label` at
-        all. `POST/GET /resource/PinResource/get/` with `field_set_key: "auth_web_main_pin"` and
+        all. Takes what `getPin` takes: a numeric pin id or a whole row. `POST/GET
+        /resource/PinResource/get/` with `field_set_key: "auth_web_main_pin"` and
         `fetch_visual_search_objects: true`. THROWS `PinterestInputError` on an empty or
         non-string id.
         """
@@ -173702,11 +175650,10 @@ class Prv_pinterest(Protocol):
         }`. THROWS `PinterestInputError` on an empty or non-string username or slug.
         """
 
-    async def listRelatedPins(self, pinId: str, options: Prv_pinterest_listRelatedPins_options_In | None = None, /) -> Prv_pinterest_listRelatedPins_return_Out:
+    async def listRelatedPins(self, pin: str | Prv_pinterest_PinterestPin_In, options: Prv_pinterest_listRelatedPins_options_In | None = None, /) -> Prv_pinterest_listRelatedPins_return_Out:
         """The "More like this" rail under a pin: the pins Pinterest recommends next, same row
-        shape as `searchPins`, with a `bookmark` for the next page. Takes a NUMERIC pin id (the
-        `id` `getPin` was given); the opaque `e1_…` ids that search and board feeds now return
-        are not accepted by Pinterest. Pinterest often answers an empty list at first while it
+        shape as `searchPins`, with a `bookmark` for the next page. Takes what `getPin` takes: a
+        numeric pin id or a whole row. Pinterest often answers an empty list at first while it
         computes the feed, so this asks again up to six times, 1.5 s apart, and THROWS if every
         answer was empty rather than report "no related pins". `GET
         /resource/RelatedPinFeedResource/get/` with `{ pin, page_size: 12 }`. THROWS
@@ -173722,12 +175669,12 @@ class Prv_pinterest(Protocol):
         refused (the run asks for a fresh sign-in).
         """
 
-    async def listRelatedProducts(self, pinId: str, options: Prv_pinterest_listRelatedProducts_options_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_pinterest_listRelatedProducts_return_Out:
+    async def listRelatedProducts(self, pin: str | Prv_pinterest_PinterestPin_In, options: Prv_pinterest_listRelatedProducts_options_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_pinterest_listRelatedProducts_return_Out:
         """The other products Pinterest shows beside a shoppable pin. Needs the caller signed in to
         Pinterest: `GET /resource/RelatedModulesResource/get/` with `{ pin_id, page_size: 12,
         is_pdp: true }` and their replayed session (logged out it answers 412 Login required).
-        Takes a numeric pin id. THROWS `PinterestInputError` on an empty or non-string pin id,
-        and when the saved session is refused.
+        Takes what `getPin` takes: a numeric pin id or a whole row. THROWS `PinterestInputError`
+        on an empty or non-string pin id, and when the saved session is refused.
         """
 
     async def listBoardPins(self, boardId: str, options: Prv_pinterest_listBoardPins_options_In | None = None, /) -> Prv_pinterest_listBoardPins_return_Out:
@@ -175087,12 +177034,12 @@ class Prv_progressive(Protocol):
         against Progressive's own ~1,500-entry NAICS taxonomy and the class it actually rated
         comes back in `businessClass`, because that is the single biggest lever on the price;
         `details` carries the rating facts carriers knock out on (year built, square feet,
-        payroll, revenue), and everything the walk had to answer on the caller's behalf is
-        listed in `assumed`, so a price is never quoted without its assumptions. THROWS when no
-        business class matches the trade, when the funnel adds a question this shape cannot
-        answer, and when an application completes with no carrier response at all — an empty
-        market is a refusal to price, never an empty result. Reads a price and stops; nothing is
-        bound, bought or paid.
+        payroll, revenue), and everything the walk had to answer on the caller's behalf, or a
+        carrier had already filled in, is listed in `assumed`, so a price is never quoted
+        without its assumptions. THROWS when no business class matches the trade, when the
+        funnel adds a question this shape cannot answer, and when an application completes with
+        no carrier response at all — an empty market is a refusal to price, never an empty
+        result. Reads a price and stops; nothing is bound, bought or paid.
         """
 
     async def getHomeownersQuote(self, query: Prv_progressive_ProgressiveHomeownersQuoteQuery_In, /) -> Prv_progressive_ProgressiveHomeownersQuote_Out:
@@ -176275,7 +178222,7 @@ class Prv_redbull(Protocol):
         padel…) — with name, discipline, start and end date, venue, country and event page link.
         Filter by `country` (ISO code, e.g. "IT" for Italy), by free-text `query` matched
         against name, discipline, description and venue, and by `when` (upcoming by default, or
-        past / all). Canceled events are left out. A real browser load, so expect 15-40 s.
+        past / all). Canceled events are left out.
         """
 
 class Prv_reddit(Protocol):
@@ -176353,13 +178300,14 @@ class Prv_reddit(Protocol):
         reddit opens a community on), with the same per-post fields `search` returns — score,
         comment count, upvote ratio, flair, stickied (pinned posts sit at the top of hot).
         `time` applies only to top and controversial (default day) and is refused on the others.
-        `r/all` and `r/popular` are reddit's own feeds, not communities, and have no feed page,
-        so they are refused under `new` and under `detail: "brief"`; when reddit lists nothing
-        for one under another sort, `warnings` says so. Pages of up to 100; pass `nextCursor`
-        back as `after`. The difference from `search`: this needs no topic and answers "what is
-        this community talking about right now". COST: `detail: "full"` (the default, every
-        sort) reads each post of sort "new" off its own `/duplicates/` request, so a 50-post
-        `new` listing is about 50 reddit requests and several in one script can exhaust reddit's
+        `subreddit: "popular"` is Reddit's own front page, posts from every community, under any
+        sort (its pages can repeat a post, so key by id); `r/all` is closed to visitors, so it
+        is refused under `new` and under `detail: "brief"`, and when reddit lists nothing for it
+        under another sort, `warnings` says so. Pages of up to 100; pass `nextCursor` back as
+        `after`. The difference from `search`: this needs no topic and answers "what is this
+        community talking about right now". COST: `detail: "full"` (the default, every sort)
+        reads each post of sort "new" off its own `/duplicates/` request, so a 50-post `new`
+        listing is about 50 reddit requests and several in one script can exhaust reddit's
         per-address limit (a post reddit refuses is named in `warnings`). The other sorts are
         one listing request, but reddit has refused that request on every address since
         2026-12-18, and then every post is read on its own too (about 25 s for 25 posts, against
@@ -176819,8 +178767,9 @@ class Prv_redfin(Protocol):
         """Homes for sale on Redfin in one region, live. Pass a redfin.com city / neighborhood /
         county URL ("https://www.redfin.com/city/16163/WA/Seattle") or { regionId, regionType }
         (6 city, 1 neighborhood, 5 county). Filters (minPrice, maxPrice, minBeds, propertyType)
-        run on the up-to-350 rows Redfin returns; limit defaults to 50. A ZIP or free-text place
-        is refused — Redfin blocks its place lookup — so find the city URL first.
+        run on the whole region (up to 5,000 homes); returns every match, at most 350 (`total`
+        counts them all), or the first `limit`. A ZIP or free-text place is refused — Redfin
+        blocks its place lookup — so find the city URL first.
         """
 
     async def signup(self, args: Any, /) -> Prv_redfin_signup_return_u0_Out | Prv_redfin_signup_return_u1_Out | Prv_redfin_signup_return_u2_Out | Prv_redfin_signup_return_u3_Out:
@@ -176865,7 +178814,9 @@ class Prv_rei(Protocol):
 
     async def getSku(self, args: Prv_rei_ReiGetSkuArgs_In, /) -> Prv_rei_ReiSku_Out:
         """Reads one REI SKU (from search's colors[].sampleSku): its size, colour, price,
-        compare-at price and sale flag, plus every sibling SKU of the same product.
+        compare-at price and sale flag, plus every SKU of the same product REI sells right now.
+        REI publishes only what it sells now, so a sold-out SKU is refused, naming the ones on
+        sale.
         """
 
     async def getProduct(self, args: Prv_rei_ReiGetProductArgs_In, /) -> Prv_rei_ReiProductDetails_Out:
@@ -177535,6 +179486,24 @@ class Prv_revisionskincare(Protocol):
         computed product recommendations.
         """
 
+class Prv_rewardsforjustice(Protocol):
+    """The U.S. Department of State's Rewards for Justice program: published reward offers
+    (terrorism, cyber, North Korea, election interference, hostages), each offer's full
+    text, the program overview and FAQ.
+    """
+
+    async def listRewardOffers(self, args: Prv_rewardsforjustice_listRewardOffers_args_In | None = None, /) -> Prv_rewardsforjustice_rewardsforjusticeOfferPage_Out:
+        """Published reward offers with the reward as printed, by category, region or words"""
+
+    async def getRewardOffer(self, args: Prv_rewardsforjustice_getRewardOffer_args_In, /) -> Prv_rewardsforjustice_rewardsforjusticeOffer_Out:
+        """One reward offer's full text, reward and posters"""
+
+    async def getProgramOverview(self, /) -> Prv_rewardsforjustice_rewardsforjusticeOverview_Out:
+        """How the Rewards for Justice program works, including how rewards are reviewed"""
+
+    async def listProgramFaqs(self, args: Prv_rewardsforjustice_listProgramFaqs_args_In | None = None, /) -> Prv_rewardsforjustice_rewardsforjusticeFaqPage_Out:
+        """The program FAQ on reporting, eligibility, confidentiality and rewards"""
+
 class Prv_rezdy(Protocol):
     """Rezdy booking sites used by tour and activity operators: an operator's products, session
     availability and prices, and guest booking up to the payment step.
@@ -177786,6 +179755,24 @@ class Prv_roblox(Protocol):
         have favorited (games.roblox.com/v2/users/<id>/favorite/games, all pages), newest first,
         with universeId, creator, visits and URL. Needs the caller signed in to Roblox. Play
         history is not included — Roblox publishes no endpoint for it.
+        """
+
+class Prv_rockauto(Protocol):
+    """RockAuto auto parts: search by part number, or browse the catalog by make, year, model
+    and engine down to the parts that fit, with prices.
+    """
+
+    async def searchParts(self, args: Prv_rockauto_searchParts_args_In, /) -> Prv_rockauto_rockautoSearch_Out:
+        """Searches RockAuto auto parts by part number (an OEM or aftermarket number, e.g. 5W30QT)
+        and returns every matching listing: brand, part number, description, category note,
+        price and part key. No account needed.
+        """
+
+    async def browseCatalog(self, args: Prv_rockauto_browseCatalog_args_In, /) -> Prv_rockauto_rockautoCatalogPage_Out:
+        """Browses the RockAuto auto parts catalog tree by vehicle: makes, then years, models,
+        engines, part categories and part types; at a part-type path it returns the parts that
+        fit with brand, part number, notes and price. Call with {} for every make, or { make,
+        year, model }, or a path such as 'honda,2015,civic'. No account needed.
         """
 
 class Prv_roofmaxx(Protocol):
@@ -180068,6 +182055,27 @@ class Prv_sleeper(Protocol):
     async def getMatchups(self, leagueId: str, week: float, /) -> list[Prv_sleeper_SleeperMatchup_Out]:
         """A Sleeper league's matchups and points for one week."""
 
+class Prv_sleepy_end(Protocol):
+    """MapleStory Classic fan tool: its player-shop market listings (price, room, channel,
+    seller) and its item database with stats.
+    """
+
+    async def listMarketListings(self, args: Prv_sleepy_end_listMarketListings_args_In, /) -> Prv_sleepy_end_listMarketListings_return_Out:
+        """Lists the MapleStory Classic player-shop listings sleepy-end has recorded: price in
+        mesos, quantity, Free Market room and channel, shop title, seller and when seen. Filter
+        by item name query or category (equip, use, setup, etc, cash).
+        """
+
+    async def searchItems(self, args: Prv_sleepy_end_searchItems_args_In, /) -> Prv_sleepy_end_searchItems_return_Out:
+        """Searches sleepy-end's MapleStory item database by name, category (Equipment, Use, Setup,
+        Etc, Cash Shop, Cosmetic) or type (for example Hat, Claw). Returns ids, names and icons.
+        """
+
+    async def getItem(self, item: str | float, /) -> Prv_sleepy_end_SleepyEndItemDetail_Out:
+        """Reads one MapleStory item from sleepy-end by name or item id: description, required
+        level and stats, upgrade slots, bonuses and NPC price.
+        """
+
 class Prv_slice(Protocol):
     """Slice online ordering for independent pizzerias: find the pizzerias that deliver to an
     address or sit in a city, a shop's menu, sizes, add-on choices, prices, hours, delivery
@@ -182115,36 +184123,40 @@ class Prv_statefarm(Protocol):
         """
 
     async def getBusinessQuote(self, query: Prv_statefarm_StatefarmBusinessQuoteQuery_In, /) -> Prv_statefarm_StatefarmBusinessQuote_Out:
-        """Prices a State Farm Business Owners Policy — commercial property and liability bundled —
-        for one small business, and returns the carrier's own rated numbers: the assumed monthly
-        instalment, the full 12-month premium, the deductible the price assumes, every named
-        discount that moved it, and all ~60 coverages in the bundle with which are actually
-        switched on. Measured 2026-08-01: an accounting LLC in Springfield IL is $52.92/mo and
-        $635 for the term on a $1,000 deductible with 38 of 60 coverages selected, while an
-        attorneys' corporation in Austin TX is $57.66/mo and $691.92 with 37 of 59 — the
-        coverage counts differ because State Farm rates a BOP off state forms, so the SAME
-        business is a different policy in a different state. This is the commercial line, not a
-        personal one, so it asks for facts no personal-lines quote does: the trade
-        classification, whether the premises are tenanted or owner-occupied, floor area, year
-        built, gross annual receipts, headcount and the business personal property to insure.
-        None of them is defaulted, because a defaulted square footage returns a real premium for
-        a business that does not exist. It is a RATE LOOKUP that State Farm will not perform
-        anonymously: the engine refuses to price until it has the owner's name, date of birth,
-        email and phone, so `identity` is a required argument carrying the CALLER's own details,
-        passed at call time and never held. The four underwriting answers are required too and
-        are deliberately not defaulted — State Farm refuses an online quote outright to a
-        business with a loss in the past five years or an existing State Farm business policy,
-        so answering those on the caller's behalf would hand back a price the carrier would not
-        have given them. What comes back is a price, not an offer, and State Farm's own words
-        for that are returned verbatim as `disclaimer`. Where State Farm declines to quote
-        online it says WHY rather than returning nothing: `StatefarmBusinessNotQuotable` carries
-        the carrier's own reason code and a severity, and the two mean opposite things — a SOFT
-        kickout (an unsupported trade, an owner-occupied building, a religious or government
-        organisation) means an agent writes that policy, while a HARD one (11 states, a prior
-        loss, an existing policy) means there is no online quote to be had at all. Commercial
-        auto and workers' compensation are NOT this function: State Farm's own application
-        router sends commercial auto to a no-quote page and publishes no online application for
-        workers' comp, contractors or farm-and-ranch.
+        """NO PRICE AT THE MOMENT: measured 2026-12-24, State Farm's own engine fails on the page
+        with the owner's details, so this call ends in an error that says so. Prices a State
+        Farm Business Owners Policy — commercial property and liability bundled — for one small
+        business, and returns the carrier's own rated numbers: the assumed monthly instalment,
+        the full 12-month premium, the deductible the price assumes, every named discount that
+        moved it, and all ~60 coverages in the bundle with which are actually switched on.
+        Measured 2026-08-01: an accounting LLC in Springfield IL is $52.92/mo and $635 for the
+        term on a $1,000 deductible with 38 of 60 coverages selected, while an attorneys'
+        corporation in Austin TX is $57.66/mo and $691.92 with 37 of 59 — the coverage counts
+        differ because State Farm rates a BOP off state forms, so the SAME business is a
+        different policy in a different state. This is the commercial line, not a personal one,
+        so it asks for facts no personal-lines quote does: the trade classification, whether the
+        premises are tenanted or owner-occupied, floor area, year built, gross annual receipts,
+        headcount and the business personal property to insure. None of them is defaulted,
+        because a defaulted square footage returns a real premium for a business that does not
+        exist. It is a RATE LOOKUP that State Farm will not perform anonymously: the engine
+        refuses to price until it has the owner's name, date of birth, email and phone, so
+        `identity` is a required argument carrying the CALLER's own details, passed at call time
+        and never held. The four underwriting answers are required too and are deliberately not
+        defaulted — State Farm refuses an online quote outright to a business with a loss in the
+        past five years or an existing State Farm business policy, so answering those on the
+        caller's behalf would hand back a price the carrier would not have given them. What
+        comes back is a price, not an offer, and State Farm's own words for that are returned
+        verbatim as `disclaimer`. Where State Farm declines to quote online it says WHY rather
+        than returning nothing: `StatefarmBusinessNotQuotable` carries the carrier's own reason
+        code and a severity, and the two mean opposite things — a SOFT kickout (an unsupported
+        trade, an owner-occupied building, a religious or government organisation) means an
+        agent writes that policy, while a HARD one (11 states, a prior loss, an existing policy)
+        means there is no online quote to be had at all. Commercial auto and workers'
+        compensation are NOT this function: State Farm's own application router sends commercial
+        auto to a no-quote page and publishes no online application for workers' comp,
+        contractors or farm-and-ranch. `identity` must be the business's owner or officer: ask
+        that person for their details, their `ownerTitle` and their `ownerPhoneType`, and never
+        fill those in yourself. State Farm receives the details once per call.
         """
 
 class Prv_statista(Protocol):
@@ -182863,6 +184875,21 @@ class Prv_substack(Protocol):
         """Reads one Substack post by URL (or publication + slug): title, authors, date, likes,
         comments and the full body as HTML and plain text — only the free preview when the post
         is paywalled.
+        """
+
+class Prv_successfactors(Protocol):
+    """Open jobs on a company's SAP SuccessFactors career site (careers.ey.com, jobs.dsv.com,
+    careers.cintas.com, basf.jobs) — title, location, department, posted date and posting
+    link — live off the site's own search, with its keyword search and its own count.
+    """
+
+    async def listJobs(self, company: str, options: Prv_successfactors_SuccessFactorsListOptions_In, /) -> Prv_successfactors_SuccessFactorsBoard_Out:
+        """Open jobs on one SAP SuccessFactors career site, live, up to `maxJobs` (default 500, at
+        most 2000). `company` is the site's address or any link on it
+        ("https://careers.ey.com"); a link under a brand's own path
+        ("https://careers.ebscoind.com/EXCO/search/") lists that brand alone. `query` is the
+        site's own keyword search, which also reads descriptions, so filter titles after.
+        Throws, caller-fixable, when the address is not a SuccessFactors career site.
         """
 
 class Prv_suitsupply(Protocol):
@@ -184160,8 +186187,20 @@ class Prv_thefork(Protocol):
     async def search(self, args: Prv_thefork_TheforkSearchArgs_In, /) -> Prv_thefork_TheforkSearchResult_Out:
         """Finds restaurants on TheFork by name, optionally near a city — a Barcelona tapas bar
         such as Paco Meralgo or Paco Alcalde, a bistro in Paris — returning each match's TheFork
-        id, city, country and booking-page url. Only restaurants TheFork lists come back (Paco
+        id, city, country and booking-page url. With `near`, those within 50 km are listed first
+        and each row carries `distanceKm` (TheFork's own order ranks words before distance); a
+        note says when none is that close. Only restaurants TheFork lists come back (Paco
         Meralgo itself was not listed on 2026-10-26).
+        """
+
+    async def checkAvailability(self, args: Prv_thefork_TheforkAvailabilityArgs_In, /) -> Prv_thefork_TheforkAvailability_Out:
+        """Open reservation times at one TheFork restaurant for a date and party size, read live
+        from its booking widget's own data. `restaurantId` is a search row's `id` or `url`,
+        `date` "YYYY-MM-DD", `partySize` default 2. Returns each time (`time`, `service` such as
+        LUNCH or DINER, and any `offer` / `discountPercent` on it), the `partySizes` the
+        restaurant takes online and `openDates`, every date with a table for that party. `slots:
+        []` is a complete answer, with a note saying why (closed or full that day, or a size it
+        does not take online). Does not book.
         """
 
 class Prv_theguardian_com(Protocol):
@@ -185123,9 +187162,9 @@ class Prv_tiktok(Protocol):
         code and AI-label flag, whether it is a video or a photo post (with the photo post's
         image URLs), and TikTok's "Paid partnership" label (with the partner's handles) and
         "Promotional content" label. Takes a `/@<handle>/video/<id>` or `/@<handle>/photo/<id>`
-        URL or a bare numeric id. Also duetEnabled/stitchEnabled, isAd, stats.repostCount and
-        music.original. Pass `lite: true` for the phone render at about half the bytes, without
-        those five.
+        URL or a bare numeric id, or the app's share link (`vm.tiktok.com/<code>`). Also
+        duetEnabled/stitchEnabled, isAd, stats.repostCount and music.original. Pass `lite: true`
+        for the phone render at about half the bytes, without those five.
         """
 
     async def getTranscript(self, args: Prv_tiktok_GetTranscriptArgs_In, /) -> Prv_tiktok_tiktokTranscript_Out:
@@ -185217,16 +187256,18 @@ class Prv_tiktok(Protocol):
         """The accounts that follow a TikTok creator, newest first, each in getProfile's shape
         (handle, nickname, bio, secUid, avatar, verified/private flags, exact follower,
         following, video and heart counts). Takes a username or a secUid; a username costs one
-        profile page first to find the secUid. 30 per page, up to 200 with limit. No browser, no
-        login. Throws when the account is private.
+        profile page first to find the secUid. 30 per page, up to 200 with limit. No login.
+        Takes 5-25 s: TikTok gives this list only to its own page, so a browser asks. Throws
+        when the account is private.
         """
 
     async def listFollowing(self, args: Prv_tiktok_ListFollowingArgs_In, /) -> list[Prv_tiktok_tiktokProfile_Out]:
         """The accounts a TikTok creator follows, each in getProfile's shape (handle, nickname,
         bio, secUid, avatar, verified/private flags, exact follower, following, video and heart
         counts). Takes a username or a secUid; a username costs one profile page first to find
-        the secUid. 30 per page, up to 200 with limit. No browser, no login. Throws when the
-        account is private or hides its following list, which many large creators do.
+        the secUid. 30 per page, up to 200 with limit. No login. Takes 5-25 s: TikTok gives this
+        list only to its own page, so a browser asks. Throws when the account is private or
+        hides its following list, which many large creators do.
         """
 
     async def getHashtag(self, args: Prv_tiktok_GetHashtagArgs_In, /) -> Prv_tiktok_tiktokHashtag_Out:
@@ -185671,8 +187712,8 @@ class Prv_tmobile(Protocol):
         """
 
     async def findStores(self, arg: Prv_tmobile_findStores_arg_In, /) -> Prv_tmobile_TmobileStoreList_Out:
-        """Finds T-Mobile stores in a city (first 20, by distance from the city centre) with
-        address, phone, hours, coordinates and services.
+        """Finds every T-Mobile store in a city, by distance from the city centre, with address,
+        phone, hours, coordinates and services.
         """
 
     async def checkCoverage(self, arg: Prv_tmobile_checkCoverage_arg_In, /) -> Prv_tmobile_TmobileCoverage_Out:
@@ -187731,16 +189772,19 @@ class Prv_ups(Protocol):
     async def calculateShippingCost(self, args: Prv_ups_calculateShippingCost_args_In, /) -> list[Prv_ups_UpsSimpleRateQuote_Out]:
         """Flat-rate shipping quote from ups.com's own public calculator's UPS® Simple Rate — no
         account, no weight, no dimensions. `packageSize` is one of UPS's own five box-size
-        categories ("extraSmall" through "extraLarge"); `shipDate` defaults to today. Returns
-        one row per UPS service level the calculator quoted (Ground, 3 Day Select, 2nd Day Air,
-        Next Day Air Saver, etc.) with cost, days in transit and the site's own delivery-date
-        wording. A DIFFERENT product from `getRate` (negotiated, weight-based pricing through
-        the keyed Rating API) — this is the flat retail price any anonymous visitor sees. No key
-        needed; drives the calculator's own multi-step wizard in a headless browser.
-        International: pass `toCountry` (ISO 2-letter, default "US"), the destination postal
-        code as `toZip`, ideally `toCity`, and instead of `packageSize` give `weightLbs`,
-        `lengthIn`, `widthIn`, `heightIn` and `customsValue` (USD) — Simple Rate is US-only, so
-        those lanes are priced by weight and box, and `daysInTransit` comes back null.
+        categories ("extraSmall" through "extraLarge"); `shipDate` defaults to today. On a
+        Sunday or a holiday UPS prices from its next business day, even for a date you named, so
+        read each row's `shipDate`: it is the day UPS really used, and if it is not the day
+        asked for, tell the person. Returns one row per UPS service level the calculator quoted
+        (Ground, 3 Day Select, 2nd Day Air, Next Day Air Saver, etc.) with cost, days in transit
+        and the site's own delivery-date wording. A DIFFERENT product from `getRate`
+        (negotiated, weight-based pricing through the keyed Rating API) — this is the flat
+        retail price any anonymous visitor sees. No key and no browser: it posts the
+        calculator's own form. International: pass `toCountry` (ISO 2-letter, default "US"), the
+        destination postal code as `toZip`, ideally `toCity`, and instead of `packageSize` give
+        `weightLbs`, `lengthIn`, `widthIn`, `heightIn` and `customsValue` (USD) — Simple Rate is
+        US-only, so those lanes are priced by weight and box, and `daysInTransit` comes back
+        null.
         """
 
     async def calculateTimeAndCost(self, args: Prv_ups_calculateTimeAndCost_args_In, /) -> list[Prv_ups_UpsTimeAndCostQuote_Out]:
@@ -187757,12 +189801,16 @@ class Prv_ups(Protocol):
         refuses many lanes with "Please complete the highlighted fields … City" when they are
         missing; `units` defaults to "metric" (weight in kg, box in cm), "imperial" is lb and
         in. `customsValue` (in the origin currency) is needed on a lane that crosses customs and
-        ignored inside one customs union. Returns one row per UPS service (UPS Standard, Express
-        Saver, Express, Express Plus…) with cost and the currency the calculator quoted in (the
+        ignored inside one customs union. `shipDate` defaults to today, or to the first later
+        weekday UPS takes parcels on the lane (around a holiday that can be a week off). On some
+        closed days UPS prices from its next business day instead, even for a date you named.
+        Every row's `shipDate` is the day UPS really used; when it is not the day asked for,
+        `pricedFor.note` says so. Returns one row per UPS service (UPS Standard, Express Saver,
+        Express, Express Plus…) with cost and the currency the calculator quoted in (the
         origin's, e.g. EUR from Germany), the delivery date and whether it is guaranteed. Use
         this rather than `calculateShippingCost` when the origin is not in the US. Every row
-        carries `pricedFor` (weight, box, units and a `note`): state it with the price. Drives
-        the calculator in a headless browser, so it takes about a minute.
+        carries `pricedFor` (weight, box, units and a `note`): state it with the price. No
+        browser: it posts the calculator's own form and answers in seconds.
         """
 
     async def findNearbyLocation(self, args: Prv_ups_findNearbyLocation_args_In, /) -> list[Prv_ups_UpsNearbyLocation_Out]:
@@ -188629,15 +190677,15 @@ class Prv_visible(Protocol):
 
     async def getPlans(self, /) -> Prv_visible_VisibleGetPlansResult_Out:
         """Returns the three tiers Visible sells today (Visible, Visible+, Visible+ Pro) as the
-        plans page renders them — each tier's headline monthly price, the regular price the
-        running promo unlocks (e.g. $19/mo with code SAVE6 unlocking $25/mo), the promo code
-        itself, the "Taxes & fees included" guarantee, the marketing badge ("Most popular" /
-        "Best value" / "Ultimate experience"), the CTA button code that pre-fills
-        /shop/plan-selected, and four labelled feature sections (Network, Mobile Hotspot,
-        International, The Extras) with every bullet the page shows. Reads the LIVE page only,
-        never the site's own /docs/visible_plans.md, which is dated 2025-11-12 and answers the
-        same prompt with two stale tiers and no code. Three tiers is hard — a future fourth tier
-        changes the answer visibly rather than reading as a half-broken response.
+        plans page renders them — each tier's headline monthly price on the "Pay monthly" option
+        (annual plans are not returned), the regular price it reverts to without the running
+        promo (e.g. $19/mo with a code, regularly $25/mo), the promo code itself and how long it
+        lasts, the "Taxes and fees included" guarantee, the marketing badge ("Most popular" /
+        "Best value" / "Ultimate experience"), the plan code that pre-fills /shop/plan-selected,
+        and four labelled feature sections (Network, Mobile Hotspot, International, The Extras)
+        with every bullet the page shows. Reads the LIVE page only, never the site's own
+        /docs/visible_plans.md, which is dated 2025-11-12 and answers the same prompt with two
+        stale tiers and no code.
         """
 
 class Prv_vistaprint(Protocol):
@@ -188677,8 +190725,10 @@ class Prv_vrbo(Protocol):
         bedrooms, highlight, amenities, rating out of 10, review count, nightly price, total
         price for the stay with fees, cancellation and the listing link with the dates, plus
         `region`, the place Vrbo actually searched (a mismatch with `destination` is named in
-        `warnings`). Read-only: to book, the person opens `url`. Usually one plain GET (~2 s);
-        when the Vrbo bot wall refuses it, a real browser load (30-60 s).
+        `warnings`). `totalLabel` is Vrbo's own words for how many matched ("300+ properties",
+        "66 properties"); `totalResults` is that number, or null when Vrbo states only "300+".
+        Read-only: to book, the person opens `url`. Usually one plain GET (~2 s); when the Vrbo
+        bot wall refuses it, a real browser load (30-60 s).
         """
 
 class Prv_vscode(Protocol):
@@ -189356,7 +191406,9 @@ class Prv_weather_channel(Protocol):
         """Searches weather.com articles and videos — e.g. `searchNews("winter storm")` — the same
         search its site search runs. Each result carries the article/video title, URL, publish
         date, relevance score, thumbnail URL, and for videos the watch time in minutes.
-        `collection` names the source (articles or videos). Results are ordered by relevance.
+        `collection` names the source (articles, videos or liveblogs). Results are ordered by
+        relevance: the site answers its nearest five rows to any query, so read `score` before
+        treating one as a match.
         """
 
     async def getCMSContent(self, urlOrPath: str, /) -> Prv_weather_channel_CMSContent_Out:
@@ -189550,8 +191602,12 @@ class Prv_weather_channel(Protocol):
     async def getPollenHealth(self, location: str | Prv_weather_channel_Location_u1_In, condition: Literal["coldAndFlu"] | Literal["migraine"] | None = None, /) -> Prv_weather_channel_HealthRiskResult_Out:
         """weather.com's 5-day health-risk forecast — cold & flu risk by default, or migraine risk
         — one `riskLevel` per day (0 = lowest). The only two condition types the site's API
-        accepts (measured 2026-11-07; others 400). Empty `days` with a `note` when the site has
-        no data for the place.
+        accepts (measured 2026-11-07; others 400). Cold & flu runs 0 to 4 and covers the United
+        States; its `expiresAt` is null where the day comes off the site's flu map, which
+        publishes none. A point just off the map (a pier, a beach) gets the nearest US area
+        within 5 km, named in `note`. Where the site holds only today's reading, `days` is that
+        one row and `note` says so. Empty `days` with a `note` when the site has no data for the
+        place.
         """
 
     async def getRainTiming(self, location: str | Prv_weather_channel_Location_u1_In, /) -> Prv_weather_channel_RainTiming_Out:
@@ -190366,6 +192422,40 @@ class Prv_whatsapp(Protocol):
         opened by its exact displayed name (from listChats). Refuses when the caller is not an
         admin. Needs the caller signed in.
         """
+
+class Prv_whistleblower_gov(Protocol):
+    """The CFTC Whistleblower Program: Notices of Covered Action with award-claim deadlines,
+    award determinations, and the official guidance on tips, jurisdiction, awards and
+    protections.
+    """
+
+    async def listCoveredActions(self, args: Prv_whistleblower_gov_whistleblower_govNoticeListArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govNoticeList_Out:
+        """Notices of Covered Action, newest first, each with its award-claim deadline and whether
+        it is still open
+        """
+
+    async def getCoveredAction(self, args: Prv_whistleblower_gov_whistleblower_govNoticeArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govNotice_Out:
+        """One notice's full text, deadline and case documents, by notice number"""
+
+    async def listAwardDeterminations(self, args: Prv_whistleblower_gov_whistleblower_govDeterminationListArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govDeterminationList_Out:
+        """Final orders on whistleblower award claims: granted or denied, with the order PDF"""
+
+    async def getGuidance(self, args: Prv_whistleblower_gov_whistleblower_govGuidanceArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govGuidance_Out:
+        """The program's own guidance by topic: how to submit a tip, jurisdiction, claiming an
+        award, confidentiality and retaliation protections, FAQ, contact
+        """
+
+    async def listNews(self, args: Prv_whistleblower_gov_whistleblower_govDatedListArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govNewsList_Out:
+        """News items about the program, newest first"""
+
+    async def listAnnualReports(self, args: Prv_whistleblower_gov_whistleblower_govReportListArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govReportList_Out:
+        """The program's annual reports to Congress, as PDFs"""
+
+    async def listAlerts(self, args: Prv_whistleblower_gov_whistleblower_govAlertListArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govAlertList_Out:
+        """The office's whistleblower alerts on trending misconduct, by topic"""
+
+    async def listEvents(self, args: Prv_whistleblower_gov_whistleblower_govDatedListArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govEventList_Out:
+        """Public appearances by Whistleblower Office staff, newest first"""
 
 class Prv_wholefoodsmarket(Protocol):
     """Search Whole Foods product catalog by a SPECIFIC product or category name (e.g. 'organic
@@ -191738,12 +193828,11 @@ class Prv_xpresswellnessurgentcare(Protocol):
         """
 
     async def checkWaitTime(self, facilityId: str, /) -> Prv_xpresswellnessurgentcare_XpressWaitTime_Out:
-        """Reads one clinic's live estimated wait time, hours-today status and confirmed identity
-        straight off its healow openaccess widget. facilityId is the numeric id listFacilities
-        returns (e.g. "10"). Confirms the facility resolved by cross-checking the widget's own
-        embedded facility name before returning a reading; THROWS with the caller-facing
-        facility_id named if the widget carries no name (an unknown id) or no wait-time reading
-        (the widget's markup changed).
+        """Reads one clinic's check-in widget: its confirmed name, and the estimated wait and
+        today's hours when the clinic shows them. Today none does: `waitTimeText` and
+        `hoursText` are null and a note says so, so never report a wait from this alone.
+        facilityId is the numeric id listFacilities returns (e.g. "10"); an id no clinic has is
+        refused.
         """
 
 class Prv_yahoo_auctions_jp(Protocol):
@@ -192298,8 +194387,8 @@ class Prv_yelp(Protocol):
         """Lists a business's reviews a page at a time through Yelp's own review feed, with its
         sorts (relevance, newest, oldest, highest, lowest, elites), a star filter and its
         search-within-reviews box: each review's text, rating, date, photos, reactions, owner
-        reply and the reviewer's name, location, counts and Elite year. One call reads one page
-        of `limit` reviews (at most 50); `coverage` says how much of the filtered list it is
+        reply and the reviewer's name, location, counts and Elite year. One call reads up to
+        `limit` reviews (at most 200); `coverage` says how much of the filtered list it is
         (Yelp's own count as `available`), and `coverage.nextCursor` passed back as `after`,
         with the same business, sort, stars and query, reads on; null at the end. Read-only.
         """
@@ -192566,8 +194655,8 @@ class Prv_youku(Protocol):
 
     async def search(self, args: Prv_youku_search_args_In, /) -> Prv_youku_YoukuSearchPage_Out:
         """Searches Youku by keyword (Chinese works best) and returns shows, films and short videos
-        with title, link, where each plays and episode count. Up to 100 a page, every show on
-        page 1; page 2 holds further short videos.
+        with title, link, where each plays, whether a show is paid or free, and episode count.
+        Up to 100 a page, every show on page 1; page 2 holds further short videos.
         """
 
 class Prv_yourarborhome(Protocol):
@@ -193648,6 +195737,7 @@ class BowmarkProviders(Protocol):
     ads_google: Prv_ads_google
     adsmanager_facebook: Prv_adsmanager_facebook
     aetna_directory: Prv_aetna_directory
+    affirm: Prv_affirm
     agakhanhospitals: Prv_agakhanhospitals
     agenticskills: Prv_agenticskills
     agentskill: Prv_agentskill
@@ -194082,6 +196172,7 @@ class BowmarkProviders(Protocol):
     ferguson: Prv_ferguson
     fidelity: Prv_fidelity
     fieldstonehomes: Prv_fieldstonehomes
+    fincen_gov: Prv_fincen_gov
     findagrave: Prv_findagrave
     finders: Prv_finders
     findmcp_app: Prv_findmcp_app
@@ -194112,6 +196203,7 @@ class BowmarkProviders(Protocol):
     framebridge: Prv_framebridge
     franklinbbq_com: Prv_franklinbbq_com
     fred: Prv_fred
+    freelancer: Prv_freelancer
     frequentmiler: Prv_frequentmiler
     fresha: Prv_fresha
     frontiersin: Prv_frontiersin
@@ -194248,12 +196340,14 @@ class BowmarkProviders(Protocol):
     ivoryhomes: Prv_ivoryhomes
     iyc: Prv_iyc
     jasmine_dilucci: Prv_jasmine_dilucci
+    jazzhr: Prv_jazzhr
     jcrew: Prv_jcrew
     jennikayne: Prv_jennikayne
     jetblue: Prv_jetblue
     jibe: Prv_jibe
     jlcpcb: Prv_jlcpcb
     job_posting: Prv_job_posting
+    jobvite: Prv_jobvite
     joinhoney: Prv_joinhoney
     joybird: Prv_joybird
     joycefactorydirect: Prv_joycefactorydirect
@@ -194318,6 +196412,7 @@ class BowmarkProviders(Protocol):
     loc_gov: Prv_loc_gov
     loft_com: Prv_loft_com
     lonelyplanet: Prv_lonelyplanet
+    lotteryusa: Prv_lotteryusa
     louvershop: Prv_louvershop
     lovelybride: Prv_lovelybride
     lowes: Prv_lowes
@@ -194472,6 +196567,7 @@ class BowmarkProviders(Protocol):
     oracle_recruiting: Prv_oracle_recruiting
     oreilly: Prv_oreilly
     originenergy_com_au: Prv_originenergy_com_au
+    osc_ca: Prv_osc_ca
     osu: Prv_osu
     othership: Prv_othership
     otto: Prv_otto
@@ -194492,6 +196588,7 @@ class BowmarkProviders(Protocol):
     pausestudio: Prv_pausestudio
     pawsup: Prv_pawsup
     paycom: Prv_paycom
+    paylocity: Prv_paylocity
     paypal: Prv_paypal
     pcpartpicker: Prv_pcpartpicker
     peek: Prv_peek
@@ -194586,6 +196683,7 @@ class BowmarkProviders(Protocol):
     retailmenot: Prv_retailmenot
     reuters: Prv_reuters
     revisionskincare: Prv_revisionskincare
+    rewardsforjustice: Prv_rewardsforjustice
     rezdy: Prv_rezdy
     rightmove: Prv_rightmove
     ring: Prv_ring
@@ -194595,6 +196693,7 @@ class BowmarkProviders(Protocol):
     rivian: Prv_rivian
     roame: Prv_roame
     roblox: Prv_roblox
+    rockauto: Prv_rockauto
     roofmaxx: Prv_roofmaxx
     roomandboard: Prv_roomandboard
     rottentomatoes: Prv_rottentomatoes
@@ -194656,6 +196755,7 @@ class BowmarkProviders(Protocol):
     skyscanner: Prv_skyscanner
     slack: Prv_slack
     sleeper: Prv_sleeper
+    sleepy_end: Prv_sleepy_end
     slice: Prv_slice
     slickdeals: Prv_slickdeals
     smartrecruiters: Prv_smartrecruiters
@@ -194707,6 +196807,7 @@ class BowmarkProviders(Protocol):
     sturents: Prv_sturents
     styleseat: Prv_styleseat
     substack: Prv_substack
+    successfactors: Prv_successfactors
     suitsupply: Prv_suitsupply
     summerfridaysquiz: Prv_summerfridaysquiz
     sunhomesaunas: Prv_sunhomesaunas
@@ -194871,6 +196972,7 @@ class BowmarkProviders(Protocol):
     westelm: Prv_westelm
     whatnow: Prv_whatnow
     whatsapp: Prv_whatsapp
+    whistleblower_gov: Prv_whistleblower_gov
     wholefoodsmarket: Prv_wholefoodsmarket
     wikidata: Prv_wikidata
     wikipedia: Prv_wikipedia
