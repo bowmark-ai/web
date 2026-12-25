@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 9b6b5bd6b8213764933348c065202e40330a44474d67f95e83bc3b3455a1fa0f
-// 8085 checked, 20 unchecked.
+// Manifest version: cb953ac3785e014052748b3bf48547e197499a4ae1b4c9b6c6e0e91a746233c3
+// 8116 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "9b6b5bd6b8213764933348c065202e40330a44474d67f95e83bc3b3455a1fa0f",
+  "version": "cb953ac3785e014052748b3bf48547e197499a4ae1b4c9b6c6e0e91a746233c3",
   "units": {
     "address_validation": {
       "defs": {
@@ -6253,7 +6253,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "screenCompany": "cfc4499b4a685528"
+        "screenCompany": "3b856e4a0d0bc718"
       }
     },
     "purchase_rewards": {
@@ -68596,6 +68596,146 @@ export const VALIDATORS: ValidatorTable = {
         "getDialogpostRates": "5d710474ba057dd5"
       }
     },
+    "providers.developer_mozilla_org": {
+      "defs": {},
+      "functions": {
+        "searchDocs": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "language",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          },
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
+        ],
+        "getDoc": [
+          {
+            "name": "page",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "language",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          },
+          {
+            "name": "part",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
+        ],
+        "listSidebarLinks": [
+          {
+            "name": "doc",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "filter",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          },
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          },
+          {
+            "name": "language",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          }
+        ],
+        "listBlogPosts": [
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
+        ],
+        "getBlogPost": [
+          {
+            "name": "post",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "part",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
+        ],
+        "listCurriculumModules": [
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
+        ],
+        "getCurriculumPage": [
+          {
+            "name": "page",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "part",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "searchDocs": "9fbfdc3e68189727",
+        "getDoc": "13667d14b019a89c",
+        "listSidebarLinks": "ae760043a036af2d",
+        "listBlogPosts": "1b0562503efe3c64",
+        "getBlogPost": "4168a146e381fc44",
+        "listCurriculumModules": "29c166d22b9731b7",
+        "getCurriculumPage": "5dd87d98e1d89c2c"
+      }
+    },
     "providers.developer_x_com": {
       "defs": {},
       "functions": {
@@ -111009,24 +111149,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "suggestPlaces": "365314893f5982c3",
-        "searchPlaces": "b1108bbf515cc7f1",
-        "searchNearby": "bece6cd0eb6c65d9",
-        "geocodeAddress": "7f2a1e1544a0f0b9",
-        "reverseGeocode": "577fe9ef7501b3b8",
-        "getPlace": "752433504833464c",
-        "listReviews": "6867be1359e3643a",
-        "listRelatedPlaces": "4188335e6ecddf75",
-        "getDirections": "171d3a35493dd89b",
-        "resolvePlaceUrl": "fc2daed70eb0ff8d",
-        "listPhotos": "714c160335829e74",
-        "getPopularTimes": "20b74d3a0039538e",
-        "listSavedPlaces": "9c109f126cd453f9",
-        "listMyContributions": "2a8e7f79fc5dfd1a",
-        "savePlace": "814232ef81c45b53",
-        "writeReview": "7c63e99378244aea",
-        "suggestPlaceEdit": "39d051c77f7001c9",
-        "addMissingPlace": "2c995a3d2259e729"
+        "suggestPlaces": "7dac003d2faa88d9",
+        "searchPlaces": "ced8fab9b47f5602",
+        "searchNearby": "ba96da344d79ea33",
+        "geocodeAddress": "b15d38a16b78e13e",
+        "reverseGeocode": "d88a21a5a265266a",
+        "getPlace": "38d1c94e9cda818d",
+        "listReviews": "1d5cf1f86555d35c",
+        "listRelatedPlaces": "d369eb3f541bdd6b",
+        "getDirections": "484be95065400142",
+        "resolvePlaceUrl": "3d5b3ca01b82f177",
+        "listPhotos": "e36cf2987d47529a",
+        "getPopularTimes": "4aa9efb0025fb889",
+        "listSavedPlaces": "446d4b4c4cac0735",
+        "listMyContributions": "5266fb6a4e93d430",
+        "savePlace": "59a705733e9e5f16",
+        "writeReview": "7d45c217fd494bdf",
+        "suggestPlaceEdit": "ba4c8d5ce2c5acf0",
+        "addMissingPlace": "525fa82f85b632a9"
       }
     },
     "providers.google_news": {
@@ -123988,6 +124128,25 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.ign": {
       "defs": {
+        "IgnAddToListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "listId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "gameSlug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "IgnArticleArgs": {
           "k": "object",
           "props": [
@@ -124012,6 +124171,32 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "IgnCreateListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "description",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "isPrivate",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
         "IgnGameArgs": {
           "k": "object",
           "props": [
@@ -124021,6 +124206,32 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            }
+          ]
+        },
+        "IgnLibraryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "status",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -124068,6 +124279,32 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            }
+          ]
+        },
+        "IgnSetStatusArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gameSlug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "status",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "value",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
             }
           ]
         },
@@ -124128,6 +124365,122 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "addToList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnAddToListArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "createList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnCreateListArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getMyLibrary": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnLibraryArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "setGameStatus": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnSetStatusArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listMaps": [
           {
             "name": "args",
@@ -124320,25 +124673,29 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listMaps": "6b6ba196fbb9a01f",
-        "getMap": "832cbe8fe7f8c9d1",
-        "listChecklists": "0dc8c9ef00224c99",
-        "getPlaylistProfile": "fd60c32176710753",
-        "getPlaylistList": "d3a6a4839632e088",
-        "getVideo": "b8c8b8270e5fb373",
-        "listVideos": "9c7d2f7d80e55fc0",
-        "getArticle": "1ced13d463cc3295",
-        "getReview": "1ced13d463cc3295",
-        "listReviews": "e0d2e60445bc90cc",
-        "listNews": "e0d2e60445bc90cc",
-        "listUpcomingReleases": "e88b17ee9bb62a1a",
-        "getWiki": "eb59d42cd294b2d3",
-        "getWikiPage": "12d2a0e5e40f23f0",
-        "search": "eecd605cb23255b9",
-        "getMovie": "5d67c6a124bee197",
-        "getTvShow": "5d67c6a124bee197",
-        "getGame": "5d67c6a124bee197",
-        "listUserReviews": "0e9693e2bb8416a6"
+        "addToList": "129473d91e55051c",
+        "createList": "7429f7f73f631a5a",
+        "getMyLibrary": "c06dd357e646094d",
+        "setGameStatus": "debf5cf3189fea82",
+        "listMaps": "d4feb1dba76bab99",
+        "getMap": "86e99c6e2d2c46eb",
+        "listChecklists": "623f4324b3641fd7",
+        "getPlaylistProfile": "f9f4fa6473076c59",
+        "getPlaylistList": "f81273e22c8ee265",
+        "getVideo": "d904d77efbaff5ca",
+        "listVideos": "39f9456fa4996adb",
+        "getArticle": "bd4ac53df11673b9",
+        "getReview": "bd4ac53df11673b9",
+        "listReviews": "a2c83d46509b3223",
+        "listNews": "a2c83d46509b3223",
+        "listUpcomingReleases": "42e402bb748a9802",
+        "getWiki": "52f16a35edc243dc",
+        "getWikiPage": "e8425b3c5203aaf2",
+        "search": "1ceebf0fbee0ea9f",
+        "getMovie": "557ac5b8ca0b1d24",
+        "getTvShow": "557ac5b8ca0b1d24",
+        "getGame": "557ac5b8ca0b1d24",
+        "listUserReviews": "3ff4bb328f21f951"
       }
     },
     "providers.ihg": {
@@ -169956,6 +170313,391 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "getMealPlan": "deed7eba15c68aad"
+      }
+    },
+    "providers.n8n": {
+      "defs": {},
+      "functions": {
+        "searchWorkflows": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "apps",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "string"
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "relevancy"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "popularity"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "most_recent"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listWorkflowCategories": [],
+        "listWorkflowApps": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getWorkflow": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "workflow",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchIntegrations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "subcategory",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "node_type",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "all"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "regular"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "trigger"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "core_nodes"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "partner_built_only",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "popularity"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "name"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "oldest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listIntegrationCategories": [],
+        "getIntegrationCategory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getIntegration": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "integration",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchIntegrationPairings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "integration",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "popularity"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "name"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "oldest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getIntegrationPairing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "integration",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "with_integration",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listCreators": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getCreator": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "creator",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchWorkflows": "34db651f7e0aef01",
+        "listWorkflowCategories": "4f02de165a9ad2c2",
+        "listWorkflowApps": "33f9bb28ff78afbd",
+        "getWorkflow": "85b3039bb6a8141f",
+        "searchIntegrations": "69d5f2a27928a19b",
+        "listIntegrationCategories": "898d9dac27307f59",
+        "getIntegrationCategory": "4eced40ae500235e",
+        "getIntegration": "2a82e188347ecadd",
+        "searchIntegrationPairings": "d85c897d3bf80d9f",
+        "getIntegrationPairing": "4c1037a5eb236e42",
+        "listCreators": "1f0abfefda573cd8",
+        "getCreator": "cb30a0b44ca2f885"
       }
     },
     "providers.nafdac": {
@@ -236115,24 +236857,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "f0a394cdc9aba74c",
-        "getProduct": "d949ce2ce09bf50f",
-        "checkStock": "e73cfac3cb799e53",
-        "findStore": "002ca5538a2cb602",
-        "listCategories": "0d88be0bdb5deabc",
-        "listCategoryProducts": "a901a87921fab21b",
-        "listDeals": "99d6041981a81485",
-        "reviewPhotos": "51c0c2e8412df1cc",
-        "listReviews": "0c3f96820cb3d48d",
-        "listQuestions": "764dc11a99bf463b",
-        "listOrders": "3656f48dc664be38",
-        "listWishlists": "c2ee3091d44ea54e",
-        "getRegistry": "1696dea209e1f990",
-        "getCart": "7b3ba11fda2475ad",
-        "addToCart": "b20363d359b3a032",
-        "removeFromCart": "daf0786fe3825c8d",
-        "addToList": "343a5d6e6e93fa85",
-        "writeReview": "6da682cc81423bc1"
+        "search": "e023b630caa6b6eb",
+        "getProduct": "30952057dd63ab84",
+        "checkStock": "fe24398d7e6c1737",
+        "findStore": "8025704a7aec6b8c",
+        "listCategories": "ae5be6e903a1e255",
+        "listCategoryProducts": "b720331b32dbdf33",
+        "listDeals": "749ca32e2e4877bc",
+        "reviewPhotos": "e2fab5516f764dcc",
+        "listReviews": "cd5ab24259030aec",
+        "listQuestions": "153685e5ebbc511a",
+        "listOrders": "c166617adf91ff3a",
+        "listWishlists": "220bd5f249d93762",
+        "getRegistry": "d0c50c6a952c22e2",
+        "getCart": "e40de2a38bffcbff",
+        "addToCart": "169a1bdda016fbb8",
+        "removeFromCart": "140fb89bfe21c6cb",
+        "addToList": "037be778f9db8d36",
+        "writeReview": "e0d6239dbb3705d3"
       }
     },
     "providers.taskrabbit": {
@@ -240932,7 +241674,8 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
-        ]
+        ],
+        "listTopStories": []
       },
       "digests": {
         "searchArticles": "1c7002094c61dcd0",
@@ -240941,7 +241684,8 @@ export const VALIDATORS: ValidatorTable = {
         "listSections": "788adee77f1521f7",
         "listSectionArticles": "20f2cdb43930db3d",
         "searchTopics": "6f8daca31f72236a",
-        "listTopicArticles": "aa44259f1ed54ff5"
+        "listTopicArticles": "aa44259f1ed54ff5",
+        "listTopStories": "5259df4f0a2a2e17"
       }
     },
     "providers.thepioneerwoman": {
@@ -249226,6 +249970,209 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "getQuote": "2e9c2fd72237068b",
         "getPlanPremium": "0888278a452bc78f"
+      }
+    },
+    "providers.treg": {
+      "defs": {},
+      "functions": {
+        "searchTools": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "best"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "addedWithinDays",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "free",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "findToolsForJob": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "job",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "platform",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listPlatforms": [],
+        "getTool": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "toolId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getPlatform": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "platform",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "includeHidden",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getComparison": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "platform",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "job",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProvider": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "provider",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchTools": "f12aad0bf7d5952c",
+        "findToolsForJob": "bb2270c366336e68",
+        "listPlatforms": "842a3974197a3c75",
+        "getTool": "746ed8b373af0b4d",
+        "getPlatform": "46043e19da69d45d",
+        "getComparison": "3a1048484d529cda",
+        "getProvider": "ce837d51d8810d83"
       }
     },
     "providers.trektravel": {

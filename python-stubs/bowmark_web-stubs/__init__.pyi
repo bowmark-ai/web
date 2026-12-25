@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9b6b5bd6b8213764933348c065202e40330a44474d67f95e83bc3b3455a1fa0f
-# 104 capabilities, 1289 providers, 8085 typed functions, 20 refused.
+# Manifest version: cb953ac3785e014052748b3bf48547e197499a4ae1b4c9b6c6e0e91a746233c3
+# 104 capabilities, 1292 providers, 8116 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -2990,7 +2990,7 @@ class Cap_prospect_screening_ProspectScreeningResult_Out(TypedDict):
     fetchedUrl: str
     sizeSignal: Cap_prospect_screening_CompanySizeSignal_Out
     interactiveFlow: Cap_prospect_screening_InteractiveFlowSignal_Out
-    verdict: Literal["candidate"] | Literal["no-interactive-flow"] | Literal["not-mid-market"] | Literal["insufficient-size-data"]
+    verdict: Literal["candidate"] | Literal["no-interactive-flow"] | Literal["not-mid-market"] | Literal["insufficient-size-data"] | Literal["could-not-read"]
     warnings: list[str]
 
 class Cap_prospect_screening_CompanySizeSignal_Out(TypedDict):
@@ -33867,6 +33867,131 @@ class Prv_deutschepost_DialogpostRate_Out(TypedDict):
     currency: str
     description: NotRequired[str]
 
+class Prv_developer_mozilla_org_developer_mozilla_orgSearchPage_Out(TypedDict):
+    results: list[Prv_developer_mozilla_org_developer_mozilla_orgLink_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_developer_mozilla_org_developer_mozilla_orgLink_Out(TypedDict):
+    title: str
+    url: str
+
+class Prv_developer_mozilla_org_developer_mozilla_orgDoc_Out(TypedDict):
+    status: Literal["found"] | Literal["not_found"] | Literal["moved"]
+    url: str
+    movedTo: str | None
+    movedFrom: str | None
+    language: str
+    title: str | None
+    summary: str | None
+    pageType: str | None
+    lastModified: str | None
+    otherLanguages: list[str]
+    sections: list[Prv_developer_mozilla_org_developer_mozilla_orgSection_Out]
+    part: float
+    parts: float
+    nextPart: float | None
+
+class Prv_developer_mozilla_org_developer_mozilla_orgSection_Out(TypedDict):
+    id: str | None
+    title: str | None
+    level: float
+    text: str
+    continued: bool
+
+class Prv_developer_mozilla_org_developer_mozilla_orgSidebar_Out(TypedDict):
+    status: Literal["found"] | Literal["not_found"] | Literal["moved"]
+    url: str
+    pageTitle: str | None
+    movedFrom: str | None
+    hasSidebar: bool
+    totalLinks: float
+    results: list[Prv_developer_mozilla_org_developer_mozilla_orgLink_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_developer_mozilla_org_developer_mozilla_orgBlogList_Out(TypedDict):
+    results: list[Prv_developer_mozilla_org_developer_mozilla_orgBlogRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_developer_mozilla_org_developer_mozilla_orgBlogRow_Out(TypedDict):
+    title: str
+    description: str | None
+    author: str | None
+    published: str | None
+    readingTimeMinutes: float | None
+    sponsored: bool
+    url: str
+
+class Prv_developer_mozilla_org_developer_mozilla_orgBlogPost_Out(TypedDict):
+    status: Literal["found"] | Literal["not_found"] | Literal["moved"]
+    url: str
+    movedTo: NotRequired[str | None]
+    title: NotRequired[str]
+    description: NotRequired[str | None]
+    author: NotRequired[str | None]
+    authorLink: NotRequired[str | None]
+    published: NotRequired[str | None]
+    readingTimeMinutes: NotRequired[float | None]
+    sponsored: NotRequired[bool]
+    image: NotRequired[str | None]
+    previousPost: NotRequired[Prv_developer_mozilla_org_developer_mozilla_orgLink_Out | None]
+    nextPost: NotRequired[Prv_developer_mozilla_org_developer_mozilla_orgLink_Out | None]
+    sections: NotRequired[list[Prv_developer_mozilla_org_developer_mozilla_orgSection_Out]]
+    part: NotRequired[float]
+    parts: NotRequired[float]
+    nextPart: NotRequired[float | None]
+
+class Prv_developer_mozilla_org_developer_mozilla_orgCurriculum_Out(TypedDict):
+    results: list[Prv_developer_mozilla_org_developer_mozilla_orgModule_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    groups: list[Prv_developer_mozilla_org_developer_mozilla_orgCurriculum_Out_groups_item_Out]
+    otherPages: list[Prv_developer_mozilla_org_developer_mozilla_orgLink_Out]
+
+class Prv_developer_mozilla_org_developer_mozilla_orgModule_Out(TypedDict):
+    title: str
+    group: str | None
+    topic: str | None
+    summary: str | None
+    url: str
+
+class Prv_developer_mozilla_org_developer_mozilla_orgCurriculum_Out_groups_item_Out(TypedDict):
+    title: str
+    summary: str | None
+    url: str
+
+class Prv_developer_mozilla_org_developer_mozilla_orgCurriculumPage_Out(TypedDict):
+    status: Literal["found"] | Literal["not_found"] | Literal["moved"]
+    url: str
+    movedTo: NotRequired[str | None]
+    title: NotRequired[str]
+    summary: NotRequired[str | None]
+    kind: NotRequired[str | None]
+    group: NotRequired[str | None]
+    topic: NotRequired[str | None]
+    breadcrumbs: NotRequired[list[Prv_developer_mozilla_org_developer_mozilla_orgLink_Out]]
+    modules: NotRequired[list[Prv_developer_mozilla_org_developer_mozilla_orgModule_Out] | None]
+    previousPage: NotRequired[Prv_developer_mozilla_org_developer_mozilla_orgLink_Out | None]
+    nextPage: NotRequired[Prv_developer_mozilla_org_developer_mozilla_orgLink_Out | None]
+    sections: NotRequired[list[Prv_developer_mozilla_org_developer_mozilla_orgSection_Out]]
+    part: NotRequired[float]
+    parts: NotRequired[float]
+    nextPart: NotRequired[float | None]
+
 class Prv_developer_x_com_developer_x_comDoc_Out(TypedDict):
     url: str
     title: str | None
@@ -59554,6 +59679,65 @@ class Prv_idme_IdmeOfferSearchRow_Out(TypedDict):
     cashBack: str | None
     url: str
 
+class Prv_ign_IgnAddToListArgs_In(TypedDict):
+    listId: float
+    gameSlug: str
+
+class Prv_ign_IgnListAddition_Out(TypedDict):
+    listId: float
+    gameSlug: str
+    itemCount: float | None
+
+class Prv_ign_IgnCreateListArgs_In(TypedDict):
+    name: str
+    description: NotRequired[str]
+    isPrivate: NotRequired[bool]
+
+class Prv_ign_IgnOwnList_Out(TypedDict):
+    id: float
+    name: str
+    slug: str | None
+    description: str | None
+    isPrivate: bool
+
+class Prv_ign_IgnLibraryArgs_In(TypedDict):
+    status: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_ign_IgnLibrary_Out(TypedDict):
+    total: float | None
+    hasMore: bool
+    items: list[Prv_ign_IgnLibrary_Out_items_item_Out]
+    coverage: Prv_ign_ListCoverage_Out
+
+class Prv_ign_IgnLibrary_Out_items_item_Out(TypedDict):
+    id: float
+    gameId: str
+    slug: str | None
+    name: str | None
+    url: str | None
+    statuses: list[str]
+    updatedAt: str | None
+
+class Prv_ign_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_ign_IgnSetStatusArgs_In(TypedDict):
+    gameSlug: str
+    status: str
+    value: NotRequired[bool]
+
+class Prv_ign_IgnStatusChange_Out(TypedDict):
+    gameSlug: str
+    status: str
+    value: bool
+
 class Prv_ign_IgnNoArgs_In(TypedDict):
     pass
 
@@ -78795,6 +78979,312 @@ class Prv_myollie_OllieMealPlanOption_Out(TypedDict):
     startingPricePerWeek: float
     availableCadences: list[float]
     defaultCadence: float
+
+class Prv_n8n_searchWorkflows_args_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    apps: NotRequired[str | Sequence[str]]
+    sort: NotRequired[Literal["relevancy"] | Literal["popularity"] | Literal["most_recent"]]
+    page: NotRequired[float]
+
+class Prv_n8n_N8nWorkflowSearch_Out(TypedDict):
+    query: str
+    category: str | None
+    apps: list[str]
+    sort: str
+    results: list[Prv_n8n_N8nWorkflowRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    has_more: bool
+    warnings: list[str]
+
+class Prv_n8n_N8nWorkflowRow_Out(TypedDict):
+    workflow_id: str
+    name: str
+    creator: str | None
+    creator_id: str | None
+    creator_verified: bool
+    views: float | None
+    created_at: str | None
+    price: float | None
+    currency: str | None
+    purchase_url: str | None
+    description: str
+    integrations: list[str]
+    url: str
+
+class Prv_n8n_listWorkflowCategories_return_Out(TypedDict):
+    categories: list[Prv_n8n_N8nWorkflowCategory_Out]
+
+class Prv_n8n_N8nWorkflowCategory_Out(TypedDict):
+    category: str
+    display_name: str
+    parent: str | None
+    url: str
+
+class Prv_n8n_listWorkflowApps_args_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_n8n_N8nAppList_Out(TypedDict):
+    results: list[str]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    has_more: bool
+    warnings: list[str]
+
+class Prv_n8n_getWorkflow_args_In(TypedDict):
+    workflow: str
+
+class Prv_n8n_N8nWorkflow_Out(TypedDict):
+    found: bool
+    workflow_id: str
+    name: NotRequired[str]
+    description: NotRequired[str]
+    categories: NotRequired[list[str]]
+    creator: NotRequired[str | None]
+    creator_id: NotRequired[str | None]
+    creator_verified: NotRequired[bool]
+    integrations: NotRequired[list[Prv_n8n_N8nWorkflow_Out_integrations_item_Out]]
+    views: NotRequired[float | None]
+    created_at: NotRequired[str | None]
+    updated_at: NotRequired[str | None]
+    price: NotRequired[float | None]
+    currency: NotRequired[str | None]
+    purchase_url: NotRequired[str | None]
+    url: NotRequired[str]
+
+class Prv_n8n_N8nWorkflow_Out_integrations_item_Out(TypedDict):
+    integration_id: str | None
+    name: str
+    url: str | None
+
+class Prv_n8n_searchIntegrations_args_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    subcategory: NotRequired[str]
+    node_type: NotRequired[Literal["all"] | Literal["regular"] | Literal["trigger"] | Literal["core_nodes"]]
+    partner_built_only: NotRequired[bool]
+    sort: NotRequired[Literal["popularity"] | Literal["name"] | Literal["oldest"] | Literal["newest"]]
+    page: NotRequired[float]
+
+class Prv_n8n_N8nIntegrationSearch_Out(TypedDict):
+    query: str
+    category: str | None
+    subcategory: str | None
+    node_type: str
+    partner_built_only: bool
+    sort: str
+    results: list[Prv_n8n_N8nIntegrationRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    has_more: bool
+    warnings: list[str]
+
+class Prv_n8n_N8nIntegrationRow_Out(TypedDict):
+    integration_id: str
+    name: str
+    description: str
+    categories: list[str]
+    is_trigger: bool
+    is_core: bool
+    is_partner_built: bool
+    added_at: str | None
+    url: str
+
+class Prv_n8n_listIntegrationCategories_return_Out(TypedDict):
+    categories: list[Prv_n8n_N8nIntegrationCategoryRow_Out]
+
+class Prv_n8n_N8nIntegrationCategoryRow_Out(TypedDict):
+    category: str
+    name: str
+    url: str
+    subcategories: list[Prv_n8n_N8nSubcategory_Out]
+
+class Prv_n8n_N8nSubcategory_Out(TypedDict):
+    subcategory: str
+    name: str
+    url: str
+
+class Prv_n8n_getIntegrationCategory_args_In(TypedDict):
+    category: str
+
+class Prv_n8n_N8nIntegrationCategory_Out(TypedDict):
+    found: bool
+    category: str
+    name: NotRequired[str]
+    sentence: NotRequired[str]
+    subcategories: NotRequired[list[Prv_n8n_N8nSubcategory_Out]]
+    questions: NotRequired[list[Prv_n8n_N8nQuestion_Out]]
+    url: NotRequired[str]
+
+class Prv_n8n_N8nQuestion_Out(TypedDict):
+    question: str
+    answer: str
+
+class Prv_n8n_getIntegration_args_In(TypedDict):
+    integration: str
+
+class Prv_n8n_N8nIntegration_Out(TypedDict):
+    found: bool
+    integration_id: str
+    name: NotRequired[str]
+    description: NotRequired[str]
+    categories: NotRequired[list[str]]
+    is_trigger: NotRequired[bool]
+    is_core: NotRequired[bool]
+    is_partner_built: NotRequired[bool]
+    added_at: NotRequired[str | None]
+    url: NotRequired[str]
+    subcategories: NotRequired[list[str]]
+    has_own_node: NotRequired[bool]
+    updated_at: NotRequired[str | None]
+    website: NotRequired[str | None]
+    documentation_url: NotRequired[str | None]
+    credentials_documentation_url: NotRequired[str | None]
+    built_by: NotRequired[str | None]
+    version: NotRequired[str | None]
+    source_code_url: NotRequired[str | None]
+    deprecation_note: NotRequired[str | None]
+    questions: NotRequired[list[Prv_n8n_N8nQuestion_Out]]
+
+class Prv_n8n_searchIntegrationPairings_args_In(TypedDict):
+    integration: str
+    query: NotRequired[str]
+    sort: NotRequired[Literal["popularity"] | Literal["name"] | Literal["oldest"] | Literal["newest"]]
+    page: NotRequired[float]
+
+class Prv_n8n_N8nPairingSearch_Out(TypedDict):
+    found: bool
+    integration_id: str
+    name: NotRequired[str]
+    query: NotRequired[str]
+    sort: NotRequired[str]
+    results: NotRequired[list[Prv_n8n_N8nPairingRow_Out]]
+    total: NotRequired[float | None]
+    page: NotRequired[float]
+    pageCount: NotRequired[float | None]
+    returned: NotRequired[float]
+    has_more: NotRequired[bool]
+    warnings: NotRequired[list[str]]
+
+class Prv_n8n_N8nPairingRow_Out(TypedDict):
+    integration_id: str
+    name: str
+    categories: list[str]
+    is_trigger: bool
+    is_core: bool
+    is_partner_built: bool
+    added_at: str | None
+    pairing_url: str
+
+class Prv_n8n_getIntegrationPairing_args_In(TypedDict):
+    integration: str
+    with_integration: str
+
+class Prv_n8n_N8nPairing_Out(TypedDict):
+    found: bool
+    integrations: NotRequired[list[Prv_n8n_N8nPairingSide_Out]]
+    featured_workflow: NotRequired[Prv_n8n_N8nWorkflowLink_Out | None]
+    workflows_total: NotRequired[float | None]
+    workflows: NotRequired[list[Prv_n8n_N8nWorkflowLink_Out]]
+    related_posts: NotRequired[list[Prv_n8n_N8nPost_Out]]
+    community_posts: NotRequired[list[Prv_n8n_N8nPost_Out]]
+    url: NotRequired[str]
+
+class Prv_n8n_N8nPairingSide_Out(TypedDict):
+    integration_id: str
+    name: str
+    description: str
+    categories: list[str]
+    is_trigger: bool
+    is_core: bool
+    is_partner_built: bool
+    added_at: str | None
+    url: str
+    subcategories: list[str]
+    has_own_node: bool
+    updated_at: str | None
+    website: str | None
+    documentation_url: str | None
+    credentials_documentation_url: str | None
+    built_by: str | None
+    version: str | None
+    source_code_url: str | None
+    deprecation_note: str | None
+    questions: list[Prv_n8n_N8nQuestion_Out]
+    supported_actions: list[str]
+
+class Prv_n8n_N8nWorkflowLink_Out(TypedDict):
+    workflow_id: str
+    name: str
+    creator_id: str | None
+    url: str
+
+class Prv_n8n_N8nPost_Out(TypedDict):
+    title: str
+    url: str
+
+class Prv_n8n_listCreators_args_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_n8n_N8nCreatorList_Out(TypedDict):
+    results: list[Prv_n8n_N8nCreatorRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    has_more: bool
+    warnings: list[str]
+
+class Prv_n8n_N8nCreatorRow_Out(TypedDict):
+    creator_id: str
+    name: str
+    bio: str
+    verified: bool
+    links: list[str]
+    workflows_total: float | None
+    views: float | None
+    url: str
+
+class Prv_n8n_getCreator_args_In(TypedDict):
+    creator: str
+    page: NotRequired[float]
+
+class Prv_n8n_N8nCreator_Out(TypedDict):
+    found: bool
+    creator_id: str
+    name: NotRequired[str]
+    bio: NotRequired[str]
+    verified: NotRequired[bool]
+    links: NotRequired[list[str]]
+    workflows_total: NotRequired[float | None]
+    views: NotRequired[float | None]
+    url: NotRequired[str]
+    total: NotRequired[float | None]
+    page: NotRequired[float]
+    pageCount: NotRequired[float | None]
+    returned: NotRequired[float]
+    has_more: NotRequired[bool]
+    warnings: NotRequired[list[str]]
+    workflows: NotRequired[list[Prv_n8n_N8nCreatorWorkflow_Out]]
+
+class Prv_n8n_N8nCreatorWorkflow_Out(TypedDict):
+    workflow_id: str
+    name: str
+    categories: list[str]
+    views: float | None
+    created_at: str | None
+    updated_at: str | None
+    price: float | None
+    currency: str | None
+    purchase_url: str | None
+    url: str
 
 class Prv_nafdac_verifyRegistration_args_In(TypedDict):
     nafdacNumber: str
@@ -116137,6 +116627,239 @@ class Prv_trawickinternational_TrawickPremium_Out(TypedDict):
     buyNowLink: str
     dayCount: str | None
 
+class Prv_treg_searchTools_args_In(TypedDict):
+    query: NotRequired[str]
+    sort: NotRequired[Literal["best"] | Literal["newest"]]
+    addedWithinDays: NotRequired[float]
+    free: NotRequired[bool]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_treg_TregSearch_Out(TypedDict):
+    query: str
+    sort: str
+    free: bool
+    addedWithinDays: float | None
+    results: list[Prv_treg_TregSearchHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_treg_TregSearchHit_Out(TypedDict):
+    toolId: str
+    name: str
+    summary: str
+    kind: str
+    provider: str
+    providerName: str
+    price: str | None
+    priceUsd: float | None
+    ownKeyOnly: bool
+    verifiedOn: str | None
+    addedOn: str | None
+    platform: str | None
+    job: str | None
+    jobDescription: str | None
+
+class Prv_treg_findToolsForJob_args_In(TypedDict):
+    job: str
+    platform: NotRequired[str]
+
+class Prv_treg_TregJobSearch_Out(TypedDict):
+    job: str
+    platform: str | None
+    verdict: str
+    candidatesRead: float
+    total: float
+    tools: list[Prv_treg_TregJobTool_Out]
+
+class Prv_treg_TregJobTool_Out(TypedDict):
+    toolId: str
+    name: str
+    provider: str
+    providerName: str
+    platform: str | None
+    job: str | None
+    jobDescription: str | None
+    price: str | None
+    priceUsd: float | None
+    ownKeyOnly: bool
+    fit: float | None
+
+class Prv_treg_TregPlatformList_Out(TypedDict):
+    total: float
+    platforms: list[Prv_treg_TregPlatformRow_Out]
+    providers: list[Prv_treg_TregPlatformList_Out_providers_item_Out]
+
+class Prv_treg_TregPlatformRow_Out(TypedDict):
+    platform: str
+    name: str
+    category: str | None
+    summary: str
+    tools: float | None
+    jobs: float | None
+    priceFrom: str | None
+    priceFromUsd: float | None
+    providers: list[str]
+    url: str
+
+class Prv_treg_TregPlatformList_Out_providers_item_Out(TypedDict):
+    provider: str
+    name: str
+
+class Prv_treg_getTool_args_In(TypedDict):
+    toolId: str
+
+class Prv_treg_TregToolDetail_Out(TypedDict):
+    found: bool
+    closest: NotRequired[list[str]]
+    toolId: str
+    name: NotRequired[str]
+    summary: NotRequired[str]
+    kind: NotRequired[str]
+    provider: NotRequired[str]
+    providerName: NotRequired[str]
+    price: NotRequired[str | None]
+    priceUsd: NotRequired[float | None]
+    ownKeyOnly: NotRequired[bool]
+    verifiedOn: NotRequired[str | None]
+    addedOn: NotRequired[str | None]
+    platform: NotRequired[str | None]
+    job: NotRequired[str | None]
+    jobDescription: NotRequired[str | None]
+    platformName: NotRequired[str | None]
+    priceNote: NotRequired[str | None]
+    ownKeyReason: NotRequired[str | None]
+    method: NotRequired[str | None]
+    path: NotRequired[str | None]
+    inputs: NotRequired[list[Prv_treg_TregToolInput_Out]]
+    inputNote: NotRequired[str | None]
+    exampleCall: NotRequired[str | None]
+    exampleResponse: NotRequired[Any]
+    reliability: NotRequired[Prv_treg_TregToolDetail_Out_reliability_u0_Out | None]
+    routesTo: NotRequired[list[str]]
+    alternatives: NotRequired[list[Prv_treg_TregToolDetail_Out_alternatives_item_Out]]
+    relatedJobs: NotRequired[list[Prv_treg_TregToolDetail_Out_relatedJobs_item_Out]]
+    docsUrl: NotRequired[str | None]
+    pricingUrl: NotRequired[str | None]
+    url: NotRequired[str]
+
+Prv_treg_TregToolInput_Out = TypedDict(
+    "Prv_treg_TregToolInput_Out",
+    {
+    "name": str,
+    "in": Literal["path"] | Literal["query"] | Literal["body"] | Literal["header"],
+    "type": str | None,
+    "required": bool,
+    "note": str | None,
+    "choices": list[str],
+    "default": Any,
+    "example": Any,
+    },
+)
+
+class Prv_treg_TregToolDetail_Out_reliability_u0_Out(TypedDict):
+    calls: float | None
+    successRate: float | None
+    medianMs: float | None
+    p95Ms: float | None
+
+class Prv_treg_TregToolDetail_Out_alternatives_item_Out(TypedDict):
+    toolId: str
+    name: str
+    provider: str
+    price: str | None
+    priceUsd: float | None
+    ownKeyOnly: bool
+
+class Prv_treg_TregToolDetail_Out_relatedJobs_item_Out(TypedDict):
+    job: str
+    description: str
+    toolId: str
+
+class Prv_treg_getPlatform_args_In(TypedDict):
+    platform: str
+    includeHidden: NotRequired[bool]
+    page: NotRequired[float]
+
+class Prv_treg_TregPlatform_Out(TypedDict):
+    found: bool
+    closest: NotRequired[list[str]]
+    platform: str
+    name: NotRequired[str]
+    category: NotRequired[str | None]
+    totalTools: NotRequired[float]
+    hiddenTools: NotRequired[float]
+    page: NotRequired[float]
+    pageCount: NotRequired[float]
+    comparisons: NotRequired[list[Prv_treg_TregPlatform_Out_comparisons_item_Out]]
+    jobs: NotRequired[list[Prv_treg_TregPlatform_Out_jobs_item_Out]]
+    url: NotRequired[str]
+
+class Prv_treg_TregPlatform_Out_comparisons_item_Out(TypedDict):
+    job: str
+    name: str | None
+    providers: float
+
+class Prv_treg_TregPlatform_Out_jobs_item_Out(TypedDict):
+    job: str | None
+    description: str | None
+    comparison: str | None
+    tools: list[Prv_treg_TregTool_Out]
+
+class Prv_treg_TregTool_Out(TypedDict):
+    toolId: str
+    name: str
+    summary: str
+    kind: str
+    provider: str
+    providerName: str
+    price: str | None
+    priceUsd: float | None
+    ownKeyOnly: bool
+    verifiedOn: str | None
+    addedOn: str | None
+
+class Prv_treg_getComparison_args_In(TypedDict):
+    platform: str
+    job: NotRequired[str]
+
+class Prv_treg_TregComparison_Out(TypedDict):
+    found: bool
+    closest: NotRequired[list[str]]
+    platform: str
+    job: str
+    name: NotRequired[str | None]
+    providers: NotRequired[float]
+    tools: NotRequired[list[Prv_treg_TregTool_Out]]
+    comparisons: NotRequired[list[str]]
+    url: NotRequired[str]
+
+class Prv_treg_getProvider_args_In(TypedDict):
+    provider: str
+    page: NotRequired[float]
+
+class Prv_treg_TregProvider_Out(TypedDict):
+    found: bool
+    closest: NotRequired[list[str]]
+    provider: str
+    name: NotRequired[str]
+    pricingUrl: NotRequired[str | None]
+    docsUrl: NotRequired[str | None]
+    totalTools: NotRequired[float]
+    page: NotRequired[float]
+    pageCount: NotRequired[float]
+    platforms: NotRequired[list[Prv_treg_TregProvider_Out_platforms_item_Out]]
+    url: NotRequired[str]
+
+class Prv_treg_TregProvider_Out_platforms_item_Out(TypedDict):
+    platform: str
+    name: str
+    toolsTotal: float
+    tools: list[Prv_treg_TregTool_Out]
+
 class Prv_trektravel_TrekTravelSearchFilters_In(TypedDict):
     query: NotRequired[str]
     destination: NotRequired[str]
@@ -147266,6 +147989,46 @@ class Prv_deutschepost(Protocol):
         not covered.
         """
 
+class Prv_developer_mozilla_org(Protocol):
+    """MDN Web Docs: find HTML, CSS, JavaScript, Web API and HTTP reference pages by title,
+    read a page, its sidebar, the MDN Blog and the front-end Curriculum.
+    """
+
+    async def searchDocs(self, query: str, language: str | None = None, page: float | None = None, /) -> Prv_developer_mozilla_org_developer_mozilla_orgSearchPage_Out:
+        """Finds MDN documentation pages whose TITLE holds every word typed (never the page text),
+        exact titles first, 20 per page. language: en-US (default), de, es, fr, ja, ko, pt-BR,
+        ru, zh-CN, zh-TW.
+        """
+
+    async def getDoc(self, page: str, language: str | None = None, part: float | None = None, /) -> Prv_developer_mozilla_org_developer_mozilla_orgDoc_Out:
+        """Reads one documentation page (a link or the path after /docs/) as titled Markdown
+        sections; long pages come in parts. status: found, not_found or moved. A page that moved
+        is followed and movedFrom holds the link asked for.
+        """
+
+    async def listSidebarLinks(self, doc: str, filter: str | None = None, page: float | None = None, language: str | None = None, /) -> Prv_developer_mozilla_org_developer_mozilla_orgSidebar_Out:
+        """Lists the left-hand navigation links of a documentation page; filter keeps links whose
+        text holds every word typed. 200 per page.
+        """
+
+    async def listBlogPosts(self, page: float | None = None, /) -> Prv_developer_mozilla_org_developer_mozilla_orgBlogList_Out:
+        """Lists every post of the MDN Blog (English), newest first, all on page 1."""
+
+    async def getBlogPost(self, post: str, part: float | None = None, /) -> Prv_developer_mozilla_org_developer_mozilla_orgBlogPost_Out:
+        """Reads one MDN Blog post (link or slug from listBlogPosts) as titled Markdown sections.
+        status: found, not_found or moved.
+        """
+
+    async def listCurriculumModules(self, page: float | None = None, /) -> Prv_developer_mozilla_org_developer_mozilla_orgCurriculum_Out:
+        """Lists every module of the MDN front-end Curriculum in site order, with its groups and
+        other pages.
+        """
+
+    async def getCurriculumPage(self, page: str, part: float | None = None, /) -> Prv_developer_mozilla_org_developer_mozilla_orgCurriculumPage_Out:
+        """Reads one Curriculum module, group overview or plain page (link or path after
+        /curriculum/). status: found, not_found or moved.
+        """
+
 class Prv_developer_x_com(Protocol):
     """Reads X's developer platform documentation (developer.x.com, now docs.x.com) — the X API
     v2, Enterprise, Ads API and SDK docs — as clean markdown from the site's own .md source,
@@ -159387,6 +160150,22 @@ class Prv_ign(Protocol):
     the caller's Playlist library, lists and reviews.
     """
 
+    async def addToList(self, args: Prv_ign_IgnAddToListArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnListAddition_Out:
+        """Adds a game to one of the caller's Playlist lists."""
+
+    async def createList(self, args: Prv_ign_IgnCreateListArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnOwnList_Out:
+        """Creates a Playlist list on the caller's account (name, description; private unless
+        isPrivate is false).
+        """
+
+    async def getMyLibrary(self, args: Prv_ign_IgnLibraryArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnLibrary_Out:
+        """Reads the caller's Playlist library (up to 100 games), optionally only one status."""
+
+    async def setGameStatus(self, args: Prv_ign_IgnSetStatusArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnStatusChange_Out:
+        """Sets or clears a game's status (playing, completed, wishlist, backlog, paused, archived)
+        in the caller's library.
+        """
+
     async def listMaps(self, args: Prv_ign_IgnNoArgs_In, /) -> Prv_ign_IgnMapList_Out:
         """Lists the games with an IGN interactive map and each game's map slugs."""
 
@@ -168556,6 +169335,58 @@ class Prv_myollie(Protocol):
         the answers into the site's own checkout. Recovered from the onboarding quiz's own API,
         not guessed at.
         """
+
+class Prv_n8n(Protocol):
+    """n8n (n8n.io), the workflow automation tool: search and read its public workflow
+    templates, its integrations (nodes) and pairings, and its template creators.
+    """
+
+    async def searchWorkflows(self, args: Prv_n8n_searchWorkflows_args_In | None = None, /) -> Prv_n8n_N8nWorkflowSearch_Out:
+        """Search n8n.io's workflow templates by words, category and apps, sorted by relevancy,
+        popularity or most_recent, 20 a page. With no arguments it lists every template, so a
+        bare n8n.io means searchWorkflows().
+        """
+
+    async def listWorkflowCategories(self, /) -> Prv_n8n_listWorkflowCategories_return_Out:
+        """Every category the workflow template search can filter by, with its parent."""
+
+    async def listWorkflowApps(self, args: Prv_n8n_listWorkflowApps_args_In | None = None, /) -> Prv_n8n_N8nAppList_Out:
+        """Every app name the workflow template search can filter by, 500 a page."""
+
+    async def getWorkflow(self, args: Prv_n8n_getWorkflow_args_In, /) -> Prv_n8n_N8nWorkflow_Out:
+        """One workflow template: full description, categories, creator, integrations used, views,
+        dates and price.
+        """
+
+    async def searchIntegrations(self, args: Prv_n8n_searchIntegrations_args_In | None = None, /) -> Prv_n8n_N8nIntegrationSearch_Out:
+        """Search n8n's integrations (nodes) by name or alias, category, node type and
+        partner-built, 50 a page.
+        """
+
+    async def listIntegrationCategories(self, /) -> Prv_n8n_listIntegrationCategories_return_Out:
+        """The categories and subcategories the integration search can filter by."""
+
+    async def getIntegrationCategory(self, args: Prv_n8n_getIntegrationCategory_args_In, /) -> Prv_n8n_N8nIntegrationCategory_Out:
+        """One integration category: its introduction sentence, subcategories and questions."""
+
+    async def getIntegration(self, args: Prv_n8n_getIntegration_args_In, /) -> Prv_n8n_N8nIntegration_Out:
+        """One integration as its page shows it: description, categories, flags, documentation
+        links, builder and questions.
+        """
+
+    async def searchIntegrationPairings(self, args: Prv_n8n_searchIntegrationPairings_args_In, /) -> Prv_n8n_N8nPairingSearch_Out:
+        """The integrations that pair with one integration, searchable and sortable, 16 a page."""
+
+    async def getIntegrationPairing(self, args: Prv_n8n_getIntegrationPairing_args_In, /) -> Prv_n8n_N8nPairing_Out:
+        """The page of two n8n integrations together: both sides, the workflows that use both and
+        related posts.
+        """
+
+    async def listCreators(self, args: Prv_n8n_listCreators_args_In | None = None, /) -> Prv_n8n_N8nCreatorList_Out:
+        """The directory of verified n8n template creators, 100 a page."""
+
+    async def getCreator(self, args: Prv_n8n_getCreator_args_In, /) -> Prv_n8n_N8nCreator_Out:
+        """One template creator and their workflow templates, 50 a page."""
 
 class Prv_nafdac(Protocol):
     """Verify a Nigerian NAFDAC product registration number — product, manufacturer, approval
@@ -182545,9 +183376,10 @@ class Prv_target(Protocol):
     async def checkStock(self, args: Prv_target_checkStock_args_In, /) -> Prv_target_TargetCheckStockResult_Out | None:
         """Answers whether a product (by TCIN) is available for same-day pickup or ship-to at a
         given store or ZIP — the check a caller does before committing to a product. Pass
-        `storeId` or `zip` for pickup; an unscoped call answers ship availability only. Returns
-        null if the TCIN is not in the results for `keyword`; throws when Target's bot wall
-        refuses every try.
+        `storeId` or `zip` for pickup; an unscoped call answers ship availability only.
+        `inStock` is true when shipping alone works, so for "does this store have it" read
+        `fulfillmentOptions.pickup`. Returns null if the TCIN is not in the results for
+        `keyword`; throws when Target's bot wall refuses every try.
         """
 
     async def findStore(self, args: Prv_target_findStore_args_In, /) -> Prv_target_TargetStoreSearch_Out:
@@ -183535,6 +184367,11 @@ class Prv_thehill(Protocol):
 
     async def listTopicArticles(self, args: Prv_thehill_TopicArticlesArgs_In, /) -> Prv_thehill_ArticlePage_Out:
         """List the newest articles on one topic page, from a searchTopics row."""
+
+    async def listTopStories(self, /) -> Prv_thehill_ArticlePage_Out:
+        """List the stories The Hill's editors have placed at the top of its homepage right now:
+        the featured story, Top Stories and More Top Stories, in their order.
+        """
 
 class Prv_thepioneerwoman(Protocol):
     """Search The Pioneer Woman (Ree Drummond) recipes and read one recipe's ingredients,
@@ -185563,6 +186400,42 @@ class Prv_trawickinternational(Protocol):
         pricing endpoint, given a plan from getQuote and (optionally) which rating options to
         select.
         """
+
+class Prv_treg(Protocol):
+    """treg (treg.to), the catalogue of tools and APIs that AI agents can call: search tools by
+    word or by job, compare providers and prices for one job, and read a tool's inputs,
+    price and measured reliability.
+    """
+
+    async def searchTools(self, args: Prv_treg_searchTools_args_In | None = None, /) -> Prv_treg_TregSearch_Out:
+        """Search treg.to's catalogue of agent-callable tools by words, newest first, by days since
+        added, or free only. With no arguments it lists the newest tools, so a bare treg.to
+        means searchTools().
+        """
+
+    async def findToolsForJob(self, args: Prv_treg_findToolsForJob_args_In, /) -> Prv_treg_TregJobSearch_Out:
+        """Describe a job in plain words and get the tools treg judges able to do it, with its
+        verdict and a fit score each.
+        """
+
+    async def listPlatforms(self, /) -> Prv_treg_TregPlatformList_Out:
+        """Every platform in the catalogue with its tool count and starting price, and every
+        provider's short name.
+        """
+
+    async def getTool(self, args: Prv_treg_getTool_args_In, /) -> Prv_treg_TregToolDetail_Out:
+        """One tool in full: price, inputs, example call and response, measured reliability, and
+        other providers' tools for the same job.
+        """
+
+    async def getPlatform(self, args: Prv_treg_getPlatform_args_In, /) -> Prv_treg_TregPlatform_Out:
+        """One platform's tools grouped by the job they do, 100 tools a page."""
+
+    async def getComparison(self, args: Prv_treg_getComparison_args_In, /) -> Prv_treg_TregComparison_Out:
+        """The providers that do one job on one platform, side by side with prices."""
+
+    async def getProvider(self, args: Prv_treg_getProvider_args_In, /) -> Prv_treg_TregProvider_Out:
+        """Every tool one provider offers, filed by platform, 100 tools a page."""
 
 class Prv_trektravel(Protocol):
     """Trek Travel's guided cycling and hiking tour catalog — search by destination, activity,
@@ -193119,6 +193992,7 @@ class BowmarkProviders(Protocol):
     depop: Prv_depop
     designeer: Prv_designeer
     deutschepost: Prv_deutschepost
+    developer_mozilla_org: Prv_developer_mozilla_org
     developer_x_com: Prv_developer_x_com
     developers_cloudflare_com: Prv_developers_cloudflare_com
     developersopenai: Prv_developersopenai
@@ -193532,6 +194406,7 @@ class BowmarkProviders(Protocol):
     my_fsf_org: Prv_my_fsf_org
     myanimelist: Prv_myanimelist
     myollie: Prv_myollie
+    n8n: Prv_n8n
     nafdac: Prv_nafdac
     naic: Prv_naic
     namecheap: Prv_namecheap
@@ -193911,6 +194786,7 @@ class BowmarkProviders(Protocol):
     travelinsured: Prv_travelinsured
     travelodge: Prv_travelodge
     trawickinternational: Prv_trawickinternational
+    treg: Prv_treg
     trektravel: Prv_trektravel
     trip: Prv_trip
     tripadvisor: Prv_tripadvisor

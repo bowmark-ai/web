@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9b6b5bd6b8213764933348c065202e40330a44474d67f95e83bc3b3455a1fa0f
-// 104 capabilities, 1289 providers, 8113 typed functions, 20 refused.
+// Manifest version: cb953ac3785e014052748b3bf48547e197499a4ae1b4c9b6c6e0e91a746233c3
+// 104 capabilities, 1292 providers, 8144 typed functions, 20 refused.
 // 159,822 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 32,918 sites under bowmark.sites, 444,896 functions, sharing 6,855 interface(s).
 //
@@ -4929,7 +4929,7 @@ interface ProspectScreeningResult {
   fetchedUrl: string;
   sizeSignal: CompanySizeSignal;
   interactiveFlow: InteractiveFlowSignal;
-  verdict: "candidate" | "no-interactive-flow" | "not-mid-market" | "insufficient-size-data";
+  verdict: "candidate" | "no-interactive-flow" | "not-mid-market" | "insufficient-size-data" | "could-not-read"; // could-not-read: the homepage was blocked or did not load, so nothing is known about the company
   warnings: string[];
 }
 
@@ -51942,6 +51942,187 @@ interface DialogpostRate {
   }
 }
 
+declare namespace BowmarkProvider_developer_mozilla_org {
+  // ── MDN Web Docs — the unit's own declarations, verbatim ──
+interface developer_mozilla_orgLink {
+  title: string;
+  url: string;
+}
+
+interface developer_mozilla_orgSection {
+  id: string | null;
+  title: string | null;
+  level: number;
+  text: string; // Markdown
+  continued: boolean; // carries on from the previous part
+}
+
+interface developer_mozilla_orgSearchPage {
+  results: developer_mozilla_orgLink[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface developer_mozilla_orgDoc {
+  status: "found" | "not_found" | "moved";
+  url: string;
+  movedTo: string | null;
+  movedFrom: string | null; // the link asked for, when the page moved
+  language: string;
+  title: string | null;
+  summary: string | null;
+  pageType: string | null;
+  lastModified: string | null; // ISO timestamp, UTC
+  otherLanguages: string[];
+  sections: developer_mozilla_orgSection[];
+  part: number;
+  parts: number;
+  nextPart: number | null; // pass as part to continue
+}
+
+interface developer_mozilla_orgSidebar {
+  status: "found" | "not_found" | "moved";
+  url: string;
+  pageTitle: string | null;
+  movedFrom: string | null;
+  hasSidebar: boolean;
+  totalLinks: number; // links before the filter
+  results: developer_mozilla_orgLink[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface developer_mozilla_orgBlogRow {
+  title: string;
+  description: string | null;
+  author: string | null;
+  published: string | null;
+  readingTimeMinutes: number | null;
+  sponsored: boolean;
+  url: string;
+}
+
+interface developer_mozilla_orgBlogList {
+  results: developer_mozilla_orgBlogRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface developer_mozilla_orgBlogPost {
+  status: "found" | "not_found" | "moved";
+  url: string;
+  movedTo?: string | null;
+  title?: string;
+  description?: string | null;
+  author?: string | null;
+  authorLink?: string | null;
+  published?: string | null;
+  readingTimeMinutes?: number | null;
+  sponsored?: boolean;
+  image?: string | null;
+  previousPost?: developer_mozilla_orgLink | null;
+  nextPost?: developer_mozilla_orgLink | null;
+  sections?: developer_mozilla_orgSection[];
+  part?: number;
+  parts?: number;
+  nextPart?: number | null;
+}
+
+interface developer_mozilla_orgModule {
+  title: string;
+  group: string | null;
+  topic: string | null;
+  summary: string | null;
+  url: string;
+}
+
+interface developer_mozilla_orgCurriculum {
+  results: developer_mozilla_orgModule[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  groups: { title: string; summary: string | null; url: string }[];
+  otherPages: developer_mozilla_orgLink[];
+}
+
+interface developer_mozilla_orgCurriculumPage {
+  status: "found" | "not_found" | "moved";
+  url: string;
+  movedTo?: string | null;
+  title?: string;
+  summary?: string | null;
+  kind?: string | null;
+  group?: string | null;
+  topic?: string | null;
+  breadcrumbs?: developer_mozilla_orgLink[];
+  modules?: developer_mozilla_orgModule[] | null;
+  previousPage?: developer_mozilla_orgLink | null;
+  nextPage?: developer_mozilla_orgLink | null;
+  sections?: developer_mozilla_orgSection[];
+  part?: number;
+  parts?: number;
+  nextPart?: number | null;
+}
+
+  /**
+   * MDN Web Docs: find HTML, CSS, JavaScript, Web API and HTTP reference pages by title, read a
+   * page, its sidebar, the MDN Blog and the front-end Curriculum.
+   */
+  interface Unit {
+    /**
+     * Finds MDN documentation pages whose TITLE holds every word typed (never the page text),
+     * exact titles first, 20 per page. language: en-US (default), de, es, fr, ja, ko, pt-BR, ru,
+     * zh-CN, zh-TW.
+     */
+    searchDocs(query: string, language?: string, page?: number): Promise<developer_mozilla_orgSearchPage>;
+
+    /**
+     * Reads one documentation page (a link or the path after /docs/) as titled Markdown sections;
+     * long pages come in parts. status: found, not_found or moved. A page that moved is followed
+     * and movedFrom holds the link asked for.
+     */
+    getDoc(page: string, language?: string, part?: number): Promise<developer_mozilla_orgDoc>;
+
+    /**
+     * Lists the left-hand navigation links of a documentation page; filter keeps links whose text
+     * holds every word typed. 200 per page.
+     */
+    listSidebarLinks(doc: string, filter?: string, page?: number, language?: string): Promise<developer_mozilla_orgSidebar>;
+
+    /** Lists every post of the MDN Blog (English), newest first, all on page 1. */
+    listBlogPosts(page?: number): Promise<developer_mozilla_orgBlogList>;
+
+    /**
+     * Reads one MDN Blog post (link or slug from listBlogPosts) as titled Markdown sections.
+     * status: found, not_found or moved.
+     */
+    getBlogPost(post: string, part?: number): Promise<developer_mozilla_orgBlogPost>;
+
+    /**
+     * Lists every module of the MDN front-end Curriculum in site order, with its groups and other
+     * pages.
+     */
+    listCurriculumModules(page?: number): Promise<developer_mozilla_orgCurriculum>;
+
+    /**
+     * Reads one Curriculum module, group overview or plain page (link or path after /curriculum/).
+     * status: found, not_found or moved.
+     */
+    getCurriculumPage(page: string, part?: number): Promise<developer_mozilla_orgCurriculumPage>;
+  }
+}
+
 declare namespace BowmarkProvider_developer_x_com {
   // ── X Developer Platform — the unit's own declarations, verbatim ──
 interface developer_x_comDoc {
@@ -79014,7 +79195,8 @@ interface GeocodeAddressResult {
   name: string;
   formattedAddress: string;
   coordinates: { lat: number; lng: number } | null;
-  warnings?: string[];
+  warnings?: string[]; // Set when the place is not Google's own answer to the address as written: found by asking
+    // again without a unit or neighbourhood, or another place than the one asked for.
 }
 
 interface ReverseGeocodeArgs {
@@ -89738,12 +89920,89 @@ interface IgnChecklistList {
   checklists: IgnChecklistSummary[];
 }
 
+interface IgnLibraryArgs {
+  status?: string; // "playing" | "completed" | "wishlist" | "backlog" | "paused" | "archived"
+  limit?: number; // 1 to 100, default 50
+  after?: string; // coverage.nextCursor from the previous page
+}
+
+interface IgnLibrary {
+  total: number | null;
+  hasMore: boolean;
+  items: { id: number; gameId: string; slug: string | null; name: string | null; url: string | null; statuses: string[]; updatedAt: string | null }[];
+  coverage: ListCoverage;
+}
+
+interface IgnSetStatusArgs {
+  gameSlug: string;
+  status: string; // "playing" | "completed" | "wishlist" | "backlog" | "paused" | "archived"
+  value?: boolean; // false clears it; default true
+}
+
+interface IgnStatusChange {
+  gameSlug: string;
+  status: string;
+  value: boolean;
+}
+
+interface IgnCreateListArgs {
+  name: string;
+  description?: string;
+  isPrivate?: boolean; // default true
+}
+
+interface IgnOwnList {
+  id: number;
+  name: string;
+  slug: string | null;
+  description: string | null;
+  isPrivate: boolean;
+}
+
+interface IgnAddToListArgs {
+  listId: number;
+  gameSlug: string;
+}
+
+interface IgnListAddition {
+  listId: number;
+  gameSlug: string;
+  itemCount: number | null;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * IGN video game and entertainment coverage: search, game pages with review and community
    * scores, reviews, news, upcoming releases, wiki guides and maps, videos, Playlist lists; the
    * caller's Playlist library, lists and reviews.
    */
   interface Unit {
+    /** Adds a game to one of the caller's Playlist lists. */
+    addToList(args: IgnAddToListArgs, opts?: ConnectionOption): Promise<IgnListAddition>;
+
+    /**
+     * Creates a Playlist list on the caller's account (name, description; private unless isPrivate
+     * is false).
+     */
+    createList(args: IgnCreateListArgs, opts?: ConnectionOption): Promise<IgnOwnList>;
+
+    /** Reads the caller's Playlist library (up to 100 games), optionally only one status. */
+    getMyLibrary(args: IgnLibraryArgs, opts?: ConnectionOption): Promise<IgnLibrary>;
+
+    /**
+     * Sets or clears a game's status (playing, completed, wishlist, backlog, paused, archived) in
+     * the caller's library.
+     */
+    setGameStatus(args: IgnSetStatusArgs, opts?: ConnectionOption): Promise<IgnStatusChange>;
+
     /** Lists the games with an IGN interactive map and each game's map slugs. */
     listMaps(args: IgnNoArgs): Promise<IgnMapList>;
 
@@ -118005,6 +118264,339 @@ interface GetMealPlanResult {
      * checkout. Recovered from the onboarding quiz's own API, not guessed at.
      */
     getMealPlan(args: MyollieGetMealPlanArgs): Promise<GetMealPlanResult>;
+  }
+}
+
+declare namespace BowmarkProvider_n8n {
+  // ── n8n — the unit's own declarations, verbatim ──
+interface N8nWorkflowRow {
+  workflow_id: string;
+  name: string;
+  creator: string | null;
+  creator_id: string | null; // pass to getCreator
+  creator_verified: boolean;
+  views: number | null;
+  created_at: string | null; // ISO 8601, UTC
+  price: number | null; // US dollars, null when free
+  currency: string | null;
+  purchase_url: string | null;
+  description: string; // first 300 characters; getWorkflow has all of it
+  integrations: string[];
+  url: string;
+}
+
+interface N8nWorkflowSearch {
+  query: string;
+  category: string | null;
+  apps: string[];
+  sort: string;
+  results: N8nWorkflowRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  has_more: boolean;
+  warnings: string[];
+}
+
+interface N8nWorkflowCategory {
+  category: string; // the value searchWorkflows takes
+  display_name: string;
+  parent: string | null; // null for a root category
+  url: string;
+}
+
+interface N8nAppList {
+  results: string[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  has_more: boolean;
+  warnings: string[];
+}
+
+interface N8nWorkflow {
+  found: boolean; // false when n8n.io has no such item; the other fields are then absent
+  workflow_id: string;
+  name?: string;
+  description?: string; // full text, Markdown
+  categories?: string[];
+  creator?: string | null;
+  creator_id?: string | null;
+  creator_verified?: boolean;
+  integrations?: { integration_id: string | null; name: string; url: string | null }[];
+  views?: number | null; // as on its page
+  created_at?: string | null; // ISO 8601, UTC
+  updated_at?: string | null; // ISO 8601, UTC
+  price?: number | null; // US dollars, null when free
+  currency?: string | null;
+  purchase_url?: string | null;
+  url?: string;
+}
+
+interface N8nIntegrationRow {
+  integration_id: string;
+  name: string;
+  description: string;
+  categories: string[];
+  is_trigger: boolean;
+  is_core: boolean;
+  is_partner_built: boolean;
+  added_at: string | null; // ISO 8601, UTC
+  url: string;
+}
+
+interface N8nIntegrationSearch {
+  query: string;
+  category: string | null;
+  subcategory: string | null;
+  node_type: string;
+  partner_built_only: boolean;
+  sort: string;
+  results: N8nIntegrationRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  has_more: boolean;
+  warnings: string[];
+}
+
+interface N8nSubcategory {
+  subcategory: string;
+  name: string;
+  url: string;
+}
+
+interface N8nIntegrationCategoryRow {
+  category: string;
+  name: string;
+  url: string;
+  subcategories: N8nSubcategory[];
+}
+
+interface N8nQuestion {
+  question: string;
+  answer: string;
+}
+
+interface N8nIntegrationCategory {
+  found: boolean; // false when n8n.io has no such item; the other fields are then absent
+  category: string;
+  name?: string;
+  sentence?: string;
+  subcategories?: N8nSubcategory[];
+  questions?: N8nQuestion[];
+  url?: string;
+}
+
+interface N8nIntegration {
+  found: boolean; // false when n8n.io has no such item; the other fields are then absent
+  integration_id: string;
+  name?: string;
+  description?: string;
+  categories?: string[];
+  is_trigger?: boolean;
+  is_core?: boolean;
+  is_partner_built?: boolean;
+  added_at?: string | null; // ISO 8601, UTC
+  url?: string;
+  subcategories?: string[];
+  has_own_node?: boolean; // false when reached only through the HTTP Request node
+  updated_at?: string | null; // ISO 8601, UTC
+  website?: string | null;
+  documentation_url?: string | null;
+  credentials_documentation_url?: string | null;
+  built_by?: string | null;
+  version?: string | null;
+  source_code_url?: string | null;
+  deprecation_note?: string | null;
+  questions?: N8nQuestion[];
+}
+
+interface N8nPairingRow {
+  integration_id: string;
+  name: string;
+  categories: string[];
+  is_trigger: boolean;
+  is_core: boolean;
+  is_partner_built: boolean;
+  added_at: string | null; // ISO 8601, UTC
+  pairing_url: string;
+}
+
+interface N8nPairingSearch {
+  found: boolean; // false when n8n.io has no such item; the other fields are then absent
+  integration_id: string;
+  name?: string;
+  query?: string;
+  sort?: string;
+  results?: N8nPairingRow[];
+  total?: number | null;
+  page?: number;
+  pageCount?: number | null;
+  returned?: number;
+  has_more?: boolean;
+  warnings?: string[];
+}
+
+interface N8nWorkflowLink {
+  workflow_id: string;
+  name: string;
+  creator_id: string | null;
+  url: string;
+}
+
+interface N8nPost {
+  title: string;
+  url: string;
+}
+
+interface N8nPairingSide {
+  integration_id: string;
+  name: string;
+  description: string;
+  categories: string[];
+  is_trigger: boolean;
+  is_core: boolean;
+  is_partner_built: boolean;
+  added_at: string | null; // ISO 8601, UTC
+  url: string;
+  subcategories: string[];
+  has_own_node: boolean; // false when reached only through the HTTP Request node
+  updated_at: string | null; // ISO 8601, UTC
+  website: string | null;
+  documentation_url: string | null;
+  credentials_documentation_url: string | null;
+  built_by: string | null;
+  version: string | null;
+  source_code_url: string | null;
+  deprecation_note: string | null;
+  questions: N8nQuestion[];
+  supported_actions: string[];
+}
+
+interface N8nPairing {
+  found: boolean; // false when n8n.io has no such item; the other fields are then absent
+  integrations?: N8nPairingSide[];
+  featured_workflow?: N8nWorkflowLink | null;
+  workflows_total?: number | null;
+  workflows?: N8nWorkflowLink[]; // the first that use both
+  related_posts?: N8nPost[];
+  community_posts?: N8nPost[];
+  url?: string;
+}
+
+interface N8nCreatorRow {
+  creator_id: string;
+  name: string;
+  bio: string;
+  verified: boolean;
+  links: string[];
+  workflows_total: number | null;
+  views: number | null;
+  url: string;
+}
+
+interface N8nCreatorList {
+  results: N8nCreatorRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  has_more: boolean;
+  warnings: string[];
+}
+
+interface N8nCreatorWorkflow {
+  workflow_id: string;
+  name: string;
+  categories: string[];
+  views: number | null;
+  created_at: string | null; // ISO 8601, UTC
+  updated_at: string | null; // ISO 8601, UTC
+  price: number | null; // US dollars, null when free
+  currency: string | null;
+  purchase_url: string | null;
+  url: string;
+}
+
+interface N8nCreator {
+  found: boolean; // false when n8n.io has no such item; the other fields are then absent
+  creator_id: string;
+  name?: string;
+  bio?: string;
+  verified?: boolean;
+  links?: string[];
+  workflows_total?: number | null;
+  views?: number | null;
+  url?: string;
+  total?: number | null;
+  page?: number;
+  pageCount?: number | null;
+  returned?: number;
+  has_more?: boolean;
+  warnings?: string[];
+  workflows?: N8nCreatorWorkflow[];
+}
+
+  /**
+   * n8n (n8n.io), the workflow automation tool: search and read its public workflow templates,
+   * its integrations (nodes) and pairings, and its template creators.
+   */
+  interface Unit {
+    /**
+     * Search n8n.io's workflow templates by words, category and apps, sorted by relevancy,
+     * popularity or most_recent, 20 a page. With no arguments it lists every template, so a bare
+     * n8n.io means searchWorkflows().
+     */
+    searchWorkflows(args?: {query?: string /* one or a few words */, category?: string /* one value from listWorkflowCategories */, apps?: string | string[] /* names from listWorkflowApps, comma-separated or a list; all must be used */, sort?: "relevancy" | "popularity" | "most_recent", page?: number /* from 1 */}): Promise<N8nWorkflowSearch>;
+
+    /** Every category the workflow template search can filter by, with its parent. */
+    listWorkflowCategories(): Promise<{ categories: N8nWorkflowCategory[] }>;
+
+    /** Every app name the workflow template search can filter by, 500 a page. */
+    listWorkflowApps(args?: {page?: number /* from 1 */}): Promise<N8nAppList>;
+
+    /**
+     * One workflow template: full description, categories, creator, integrations used, views,
+     * dates and price.
+     */
+    getWorkflow(args: {workflow: string /* template number or page link */}): Promise<N8nWorkflow>;
+
+    /**
+     * Search n8n's integrations (nodes) by name or alias, category, node type and partner-built,
+     * 50 a page.
+     */
+    searchIntegrations(args?: {query?: string /* part of a name or alias */, category?: string /* from listIntegrationCategories, e.g. ai */, subcategory?: string, node_type?: "all" | "regular" | "trigger" | "core_nodes", partner_built_only?: boolean, sort?: "popularity" | "name" | "oldest" | "newest", page?: number /* from 1 */}): Promise<N8nIntegrationSearch>;
+
+    /** The categories and subcategories the integration search can filter by. */
+    listIntegrationCategories(): Promise<{ categories: N8nIntegrationCategoryRow[] }>;
+
+    /** One integration category: its introduction sentence, subcategories and questions. */
+    getIntegrationCategory(args: {category: string /* category value or page link */}): Promise<N8nIntegrationCategory>;
+
+    /**
+     * One integration as its page shows it: description, categories, flags, documentation links,
+     * builder and questions.
+     */
+    getIntegration(args: {integration: string /* integration_id or page link */}): Promise<N8nIntegration>;
+
+    /** The integrations that pair with one integration, searchable and sortable, 16 a page. */
+    searchIntegrationPairings(args: {integration: string, query?: string, sort?: "popularity" | "name" | "oldest" | "newest", page?: number /* from 1 */}): Promise<N8nPairingSearch>;
+
+    /**
+     * The page of two n8n integrations together: both sides, the workflows that use both and
+     * related posts.
+     */
+    getIntegrationPairing(args: {integration: string, with_integration: string}): Promise<N8nPairing>;
+
+    /** The directory of verified n8n template creators, 100 a page. */
+    listCreators(args?: {page?: number /* from 1 */}): Promise<N8nCreatorList>;
+
+    /** One template creator and their workflow templates, 50 a page. */
+    getCreator(args: {creator: string /* creator_id or page link */, page?: number /* from 1 */}): Promise<N8nCreator>;
   }
 }
 
@@ -163180,10 +163772,10 @@ interface TargetReviewPhotos {
 
 interface TargetCheckStockResult {
   tcin: string;
-  available: boolean; // whether the product is available for same-day pickup or ship-to at this store
+  available: boolean; // true when Target ships it OR the store offers it for pickup; for one store read fulfillmentOptions.pickup
   availabilityStatus: string; // the site's own availability status code — the site's own labels — read the values off a result, never guess one from prose
-  inStock: boolean;
-  fulfillmentOptions: { ship: boolean; pickup: boolean };
+  inStock: boolean; // the same as available: shipping alone makes it true
+  fulfillmentOptions: { ship: boolean; pickup: boolean /* whether the store asked about offers it for pickup; false when no store was named */ };
   storeId?: number; // which Target store these results are scoped to
   warnings: string[];
 }
@@ -163442,8 +164034,10 @@ interface ListCoverage {
     /**
      * Answers whether a product (by TCIN) is available for same-day pickup or ship-to at a given
      * store or ZIP — the check a caller does before committing to a product. Pass `storeId` or
-     * `zip` for pickup; an unscoped call answers ship availability only. Returns null if the TCIN
-     * is not in the results for `keyword`; throws when Target's bot wall refuses every try.
+     * `zip` for pickup; an unscoped call answers ship availability only. `inStock` is true when
+     * shipping alone works, so for "does this store have it" read `fulfillmentOptions.pickup`.
+     * Returns null if the TCIN is not in the results for `keyword`; throws when Target's bot wall
+     * refuses every try.
      */
     checkStock(args: {tcin: string, keyword?: string, storeId?: number, zip?: string}): Promise<TargetCheckStockResult | null>;
 
@@ -166506,6 +167100,12 @@ interface ListCoverage {
 
     /** List the newest articles on one topic page, from a searchTopics row. */
     listTopicArticles(args: TopicArticlesArgs): Promise<ArticlePage>;
+
+    /**
+     * List the stories The Hill's editors have placed at the top of its homepage right now: the
+     * featured story, Top Stories and More Top Stories, in their order.
+     */
+    listTopStories(): Promise<ArticlePage>;
   }
 }
 
@@ -172692,6 +173292,224 @@ interface TrawickPremium {
      * select.
      */
     getPlanPremium(query: TrawickPremiumQuery): Promise<TrawickPremium>;
+  }
+}
+
+declare namespace BowmarkProvider_treg {
+  // ── treg — the unit's own declarations, verbatim ──
+interface TregTool {
+  toolId: string; // pass to getTool
+  name: string;
+  summary: string;
+  kind: string; // "data", "routed" (treg picks the provider), "utility", "account"…
+  provider: string;
+  providerName: string;
+  price: string | null; // as treg.to words it: "$0.0276+/call", "free", or "own account" when it sells none
+  priceUsd: number | null; // US dollars: the top of a range, the start of a + price
+  ownKeyOnly: boolean; // true when it needs your own account with the provider
+  verifiedOn: string | null; // the day treg last checked it live, YYYY-MM-DD
+  addedOn: string | null;
+}
+
+interface TregSearchHit {
+  toolId: string; // pass to getTool
+  name: string;
+  summary: string;
+  kind: string; // "data", "routed" (treg picks the provider), "utility", "account"…
+  provider: string;
+  providerName: string;
+  price: string | null; // as treg.to words it: "$0.0276+/call", "free", or "own account" when it sells none
+  priceUsd: number | null; // US dollars: the top of a range, the start of a + price
+  ownKeyOnly: boolean; // true when it needs your own account with the provider
+  verifiedOn: string | null; // the day treg last checked it live, YYYY-MM-DD
+  addedOn: string | null;
+  platform: string | null;
+  job: string | null; // platform-prefixed
+  jobDescription: string | null;
+}
+
+interface TregSearch {
+  query: string;
+  sort: string;
+  free: boolean;
+  addedWithinDays: number | null;
+  results: TregSearchHit[];
+  total: number | null; // every match; the site serves at most the first 100
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface TregJobTool {
+  toolId: string;
+  name: string;
+  provider: string;
+  providerName: string;
+  platform: string | null;
+  job: string | null; // platform-prefixed
+  jobDescription: string | null;
+  price: string | null; // as treg.to words it: "$0.0276+/call", "free", or "own account" when it sells none
+  priceUsd: number | null; // US dollars: the top of a range, the start of a + price
+  ownKeyOnly: boolean; // true when it needs your own account with the provider
+  fit: number | null; // treg's own score, 0 to 1
+}
+
+interface TregJobSearch {
+  job: string;
+  platform: string | null;
+  verdict: string; // "strong" when tools fit, "none" when nothing does
+  candidatesRead: number;
+  total: number;
+  tools: TregJobTool[];
+}
+
+interface TregPlatformRow {
+  platform: string; // the short name other functions take
+  name: string;
+  category: string | null;
+  summary: string;
+  tools: number | null;
+  jobs: number | null;
+  priceFrom: string | null;
+  priceFromUsd: number | null;
+  providers: string[];
+  url: string;
+}
+
+interface TregPlatformList {
+  total: number;
+  platforms: TregPlatformRow[];
+  providers: { provider: string; name: string }[];
+}
+
+interface TregToolInput {
+  name: string;
+  in: "path" | "query" | "body" | "header";
+  type: string | null;
+  required: boolean;
+  note: string | null;
+  choices: string[];
+  default: unknown;
+  example: unknown;
+}
+
+interface TregToolDetail {
+  found: boolean; // false when treg.to has no such item; then only `closest` and the names asked are set
+  closest?: string[]; // near names, set when not found
+  toolId: string; // pass to getTool
+  name?: string;
+  summary?: string;
+  kind?: string; // "data", "routed" (treg picks the provider), "utility", "account"…
+  provider?: string;
+  providerName?: string;
+  price?: string | null; // as treg.to words it: "$0.0276+/call", "free", or "own account" when it sells none
+  priceUsd?: number | null; // US dollars: the top of a range, the start of a + price
+  ownKeyOnly?: boolean; // true when it needs your own account with the provider
+  verifiedOn?: string | null; // the day treg last checked it live, YYYY-MM-DD
+  addedOn?: string | null;
+  platform?: string | null;
+  job?: string | null; // platform-prefixed
+  jobDescription?: string | null;
+  platformName?: string | null;
+  priceNote?: string | null;
+  ownKeyReason?: string | null;
+  method?: string | null;
+  path?: string | null;
+  inputs?: TregToolInput[];
+  inputNote?: string | null;
+  exampleCall?: string | null; // the treg command-line call
+  exampleResponse?: unknown; // a captured answer, cut short by the site
+  reliability?: { calls: number | null; successRate: number | null; medianMs: number | null; p95Ms: number | null } | null; // measured by treg on real calls; successRate is 0 to 1
+  routesTo?: string[]; // for a routed tool, the tools it picks among
+  // other tools for the same job
+  alternatives?: { toolId: string; name: string; provider: string; price: string | null /* as treg.to words it: "$0.0276+/call", "free", or "own account" when it sells none */; priceUsd: number | null /* US dollars: the top of a range, the start of a + price */; ownKeyOnly: boolean /* true when it needs your own account with the provider */ }[];
+  relatedJobs?: { job: string; description: string; toolId: string }[];
+  docsUrl?: string | null;
+  pricingUrl?: string | null;
+  url?: string; // its platform's page; treg.to has no page per tool
+}
+
+interface TregPlatform {
+  found: boolean; // false when treg.to has no such item; then only `closest` and the names asked are set
+  closest?: string[]; // near names, set when not found
+  platform: string;
+  name?: string;
+  category?: string | null;
+  totalTools?: number;
+  hiddenTools?: number; // account and utility tools left out; see includeHidden
+  page?: number;
+  pageCount?: number;
+  comparisons?: { job: string; name: string | null; providers: number }[]; // every job here that several providers do; pass job to getComparison
+  jobs?: { job: string | null /* null for a tool filed under no job */; description: string | null; comparison: string | null /* the job getComparison takes, or null */; tools: TregTool[] }[];
+  url?: string;
+}
+
+interface TregComparison {
+  found: boolean; // false when treg.to has no such item; then only `closest` and the names asked are set
+  closest?: string[]; // near names, set when not found
+  platform: string;
+  job: string;
+  name?: string | null;
+  providers?: number; // how many, not counting treg's own routed tool
+  tools?: TregTool[];
+  comparisons?: string[]; // when not found, the jobs that can be compared
+  url?: string;
+}
+
+interface TregProvider {
+  found: boolean; // false when treg.to has no such item; then only `closest` and the names asked are set
+  closest?: string[]; // near names, set when not found
+  provider: string;
+  name?: string;
+  pricingUrl?: string | null;
+  docsUrl?: string | null;
+  totalTools?: number;
+  page?: number;
+  pageCount?: number;
+  platforms?: { platform: string; name: string; toolsTotal: number; tools: TregTool[] }[];
+  url?: string;
+}
+
+  /**
+   * treg (treg.to), the catalogue of tools and APIs that AI agents can call: search tools by
+   * word or by job, compare providers and prices for one job, and read a tool's inputs, price
+   * and measured reliability.
+   */
+  interface Unit {
+    /**
+     * Search treg.to's catalogue of agent-callable tools by words, newest first, by days since
+     * added, or free only. With no arguments it lists the newest tools, so a bare treg.to means
+     * searchTools().
+     */
+    searchTools(args?: {query?: string /* a few words that must match together */, sort?: "best" | "newest" /* best by default, newest when nothing is asked; newest leaves out tools with no added date */, addedWithinDays?: number, free?: boolean /* true: only tools that can be tried at no cost */, limit?: number /* 1 to 100, default 25 */, page?: number /* from 1 */}): Promise<TregSearch>;
+
+    /**
+     * Describe a job in plain words and get the tools treg judges able to do it, with its verdict
+     * and a fit score each.
+     */
+    findToolsForJob(args: {job: string, platform?: string /* only this platform's tools */}): Promise<TregJobSearch>;
+
+    /**
+     * Every platform in the catalogue with its tool count and starting price, and every provider's
+     * short name.
+     */
+    listPlatforms(): Promise<TregPlatformList>;
+
+    /**
+     * One tool in full: price, inputs, example call and response, measured reliability, and other
+     * providers' tools for the same job.
+     */
+    getTool(args: {toolId: string}): Promise<TregToolDetail>;
+
+    /** One platform's tools grouped by the job they do, 100 tools a page. */
+    getPlatform(args: {platform: string /* short name, display name or page link */, includeHidden?: boolean /* also list account and utility tools */, page?: number /* from 1 */}): Promise<TregPlatform>;
+
+    /** The providers that do one job on one platform, side by side with prices. */
+    getComparison(args: {platform: string /* short name, display name or page link */, job?: string /* a job from getPlatform's comparisons; needed unless platform is a comparison link */}): Promise<TregComparison>;
+
+    /** Every tool one provider offers, filed by platform, 100 tools a page. */
+    getProvider(args: {provider: string /* short name, display name or page link */, page?: number /* from 1 */}): Promise<TregProvider>;
   }
 }
 
@@ -1203951,6 +1204769,7 @@ interface BowmarkProviders {
   depop: BowmarkProvider_depop.Unit;
   designeer: BowmarkProvider_designeer.Unit;
   deutschepost: BowmarkProvider_deutschepost.Unit;
+  developer_mozilla_org: BowmarkProvider_developer_mozilla_org.Unit;
   developer_x_com: BowmarkProvider_developer_x_com.Unit;
   developers_cloudflare_com: BowmarkProvider_developers_cloudflare_com.Unit;
   developersopenai: BowmarkProvider_developersopenai.Unit;
@@ -1204364,6 +1205183,7 @@ interface BowmarkProviders {
   my_fsf_org: BowmarkProvider_my_fsf_org.Unit;
   myanimelist: BowmarkProvider_myanimelist.Unit;
   myollie: BowmarkProvider_myollie.Unit;
+  n8n: BowmarkProvider_n8n.Unit;
   nafdac: BowmarkProvider_nafdac.Unit;
   naic: BowmarkProvider_naic.Unit;
   namecheap: BowmarkProvider_namecheap.Unit;
@@ -1204743,6 +1205563,7 @@ interface BowmarkProviders {
   travelinsured: BowmarkProvider_travelinsured.Unit;
   travelodge: BowmarkProvider_travelodge.Unit;
   trawickinternational: BowmarkProvider_trawickinternational.Unit;
+  treg: BowmarkProvider_treg.Unit;
   trektravel: BowmarkProvider_trektravel.Unit;
   trip: BowmarkProvider_trip.Unit;
   tripadvisor: BowmarkProvider_tripadvisor.Unit;
