@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 6506f34e92325f16ca9bbcf71856d3dcecb20093741bc09bb9ce73b600e23368
-// 104 capabilities, 1311 providers, 8322 typed functions, 20 refused.
+// Manifest version: d09df8d0e1dd04ff5630adfc5034545da206d2c41d0a7d8494ae3fe68fc5af99
+// 104 capabilities, 1312 providers, 8333 typed functions, 20 refused.
 // 159,822 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 43,959 sites under bowmark.sites, 587,055 functions, sharing 6,942 interface(s).
 //
@@ -133681,6 +133681,428 @@ interface AvailabilityResult {
      * larger than the biggest unit (9) is refused.
      */
     checkAvailability(args: {checkInDate: string, checkOutDate: string, guests?: number, children?: number}): Promise<AvailabilityResult>;
+  }
+}
+
+declare namespace BowmarkProvider_paya_realestate {
+  // ── Paya Real Estate (paya-realestate.com) — the unit's own declarations, verbatim ──
+interface PayaProperty {
+  propertyId: number;
+  propertyKey: string | null;
+  title: string;
+  url: string;
+  purpose: "sale" | "rent" | "daily_rent" | null;
+  propertyType: string | null;
+  propertyTypeId: number | null;
+  city: string | null;
+  cityId: number | null;
+  locality: string | null;
+  localityId: number | null;
+  price: number | null;
+  currency: "USD" | "IQD" | null;
+  priceType: string | null;
+  negotiable: boolean;
+  areaM2: number | null;
+  beds: number | null;
+  baths: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  listerId: number | null;
+  listerType: "agency" | "agent" | "individual" | null;
+  sold: boolean;
+  image: string | null;
+  listedAt: string | null;
+}
+
+interface PayaSpec {
+  label: string;
+  value: string;
+}
+
+interface PayaPropertyDetail {
+  propertyId: number;
+  propertyKey: string | null;
+  title: string;
+  url: string;
+  purpose: "sale" | "rent" | "daily_rent" | null;
+  propertyType: string | null;
+  propertyTypeId: number | null;
+  city: string | null;
+  cityId: number | null;
+  locality: string | null;
+  localityId: number | null;
+  price: number | null;
+  currency: "USD" | "IQD" | null;
+  priceType: string | null;
+  negotiable: boolean;
+  areaM2: number | null;
+  beds: number | null;
+  baths: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  listerId: number | null;
+  listerType: "agency" | "agent" | "individual" | null;
+  sold: boolean;
+  image: string | null;
+  listedAt: string | null;
+  description: string | null;
+  listingStatus: string | null;
+  currentStatus: string | null;
+  furnishing: string | null;
+  buildingName: string | null;
+  floorNumber: number | null;
+  numberOfFloors: number | null;
+  hallRooms: number | null;
+  livingRooms: number | null;
+  kitchenRooms: number | null;
+  orientation: string | null;
+  hasBalcony: boolean | null;
+  hasGarage: boolean | null;
+  hasGarden: boolean | null;
+  atCorner: boolean | null;
+  oppositeGarden: boolean | null;
+  specs: PayaSpec[];
+  amenities: string[];
+  images: string[];
+  floorPlans: string[];
+  videos: string[];
+  listerName: string | null;
+  phones: string[];
+  similar: PayaProperty[];
+}
+
+interface PayaProject {
+  projectId: number;
+  name: string;
+  url: string;
+  status: string | null;
+  projectType: string | null;
+  projectTypeId: number | null;
+  city: string | null;
+  cityId: number | null;
+  locality: string | null;
+  localityId: number | null;
+  address: string | null;
+  unitCount: number | null;
+  minPrice: number | null;
+  maxPrice: number | null;
+  currency: "USD" | "IQD" | null;
+  image: string | null;
+  listedAt: string | null;
+}
+
+interface PayaLink {
+  name: string;
+  url: string;
+}
+
+interface PayaUnit {
+  unitId: number;
+  propertyType: string | null;
+  beds: number | null;
+  baths: number | null;
+  areaM2: number | null;
+  price: number | null;
+  currency: "USD" | "IQD" | null;
+  buildingName: string | null;
+  status: string | null;
+  floorPlans: string[];
+}
+
+interface PayaDeveloper {
+  name: string | null;
+  phones: string[];
+  email: string | null;
+  links: PayaLink[];
+}
+
+interface PayaProjectDetail {
+  projectId: number;
+  name: string;
+  url: string;
+  status: string | null;
+  projectType: string | null;
+  projectTypeId: number | null;
+  city: string | null;
+  cityId: number | null;
+  locality: string | null;
+  localityId: number | null;
+  address: string | null;
+  unitCount: number | null;
+  minPrice: number | null;
+  maxPrice: number | null;
+  currency: "USD" | "IQD" | null;
+  image: string | null;
+  listedAt: string | null;
+  projectKey: string | null;
+  description: string | null;
+  offer: string | null;
+  minAreaM2: number | null;
+  maxAreaM2: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  developer: PayaDeveloper;
+  amenities: string[];
+  images: string[];
+  videos: string[];
+  units: PayaUnit[];
+  installments: unknown[];
+}
+
+interface PayaAgency {
+  agencyId: number;
+  name: string;
+  url: string;
+  city: string | null;
+  cityId: number | null;
+  locality: string | null;
+  localityId: number | null;
+  address: string | null;
+  logo: string | null;
+  branchCount: number;
+  propertyCount: number;
+}
+
+interface PayaBranch {
+  listerId: number;
+  name: string;
+  city: string | null;
+  locality: string | null;
+  propertyCount: number;
+}
+
+interface PayaAgencyDetail {
+  agencyId: number;
+  name: string;
+  url: string;
+  city: string | null;
+  cityId: number | null;
+  locality: string | null;
+  localityId: number | null;
+  address: string | null;
+  logo: string | null;
+  kind: "agency" | "agent";
+  ownerId: number | null;
+  about: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  phones: string[];
+  email: string | null;
+  website: string | null;
+  links: PayaLink[];
+  spokenLanguages: string[];
+  skills: string[];
+  ownPropertyCount: number;
+  branches: PayaBranch[];
+}
+
+interface PayaCompany {
+  companyId: number;
+  name: string;
+  url: string;
+  category: string | null;
+  categoryId: number | null;
+  city: string | null;
+  cityId: number | null;
+  locality: string | null;
+  localityId: number | null;
+  address: string | null;
+  about: string | null;
+  establishedYear: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  phones: string[];
+  email: string | null;
+  website: string | null;
+  links: PayaLink[];
+  logo: string | null;
+}
+
+interface PayaCompanyDetail {
+  companyId: number;
+  name: string;
+  url: string;
+  category: string | null;
+  categoryId: number | null;
+  city: string | null;
+  cityId: number | null;
+  locality: string | null;
+  localityId: number | null;
+  address: string | null;
+  about: string | null;
+  establishedYear: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  phones: string[];
+  email: string | null;
+  website: string | null;
+  links: PayaLink[];
+  logo: string | null;
+  images: string[];
+  videos: string[];
+}
+
+interface PayaServiceCategory {
+  categoryId: number;
+  name: string;
+  companyCount: number;
+  image: string | null;
+  url: string;
+}
+
+interface PayaLocality {
+  localityId: number;
+  name: string;
+  nameEnglish: string | null;
+  nameArabic: string | null;
+  nameKurdish: string | null;
+  city: string | null;
+  cityId: number | null;
+  country: string | null;
+  latitude: number | null;
+  longitude: number | null;
+}
+
+interface PayaCity {
+  cityId: number;
+  name: string;
+  country: string | null;
+  countryCode: string | null;
+  latitude: number | null;
+  longitude: number | null;
+}
+
+interface PayaPropertyType {
+  propertyTypeId: number;
+  name: string;
+  hasBeds: boolean;
+  hasFurnishing: boolean;
+}
+
+interface PayaProjectType {
+  projectTypeId: number;
+  name: string;
+}
+
+interface PayaSearchOptions {
+  cities: PayaCity[];
+  propertyTypes: PayaPropertyType[];
+  beds: string[];
+  projectTypes: PayaProjectType[];
+}
+
+interface PayaPropertyPage {
+  results: PayaProperty[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface PayaLocalityPage {
+  results: PayaLocality[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface PayaProjectPage {
+  results: PayaProject[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface PayaAgencyPage {
+  results: PayaAgency[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface PayaServiceCategoryPage {
+  results: PayaServiceCategory[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface PayaCompanyPage {
+  results: PayaCompany[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Iraq and Kurdistan property marketplace: search apartments, houses and land for sale or
+   * rent, developer projects, real estate agencies and home-service companies.
+   */
+  interface Unit {
+    /**
+     * Reads one Paya agency or agent: published phones, email, links, address, about text and its
+     * agents with listing counts.
+     */
+    getAgency(agency: number | string): Promise<PayaAgencyDetail>;
+
+    /**
+     * Reads one developer project: description, units with prices and floor plans, areas,
+     * amenities, payment plans and developer contacts.
+     */
+    getProject(project: number | string): Promise<PayaProjectDetail>;
+
+    /**
+     * Reads one property by id, property key or link: description, price, rooms, furnishing,
+     * floor, amenities, photos and agency phones.
+     */
+    getProperty(property: number | string): Promise<PayaPropertyDetail>;
+
+    /**
+     * Lists the cities, property types, bedroom choices and project types that Paya's searches
+     * accept, with their ids.
+     */
+    getSearchOptions(args: {language?: "en" | "ar" | "ckb"}): Promise<PayaSearchOptions>;
+
+    /** Reads one home-service company: phones, address, links, about text and gallery. */
+    getServiceCompany(company: number | string): Promise<PayaCompanyDetail>;
+
+    /** Lists Paya's home-service categories in Iraq, such as cleaning, interior design and movers. */
+    listServiceCategories(args: {page?: number, language?: "en" | "ar" | "ckb"}): Promise<PayaServiceCategoryPage>;
+
+    /** Lists the home-service companies in one category with phones, address and description. */
+    listServiceCompanies(args: {categoryId: number | string, query?: string, page?: number, language?: "en" | "ar" | "ckb"}): Promise<PayaCompanyPage>;
+
+    /** Searches real estate agencies in Iraq by name and city, most listings first, 15 per page. */
+    searchAgencies(args: {query?: string, city?: string | number, page?: number, language?: "en" | "ar" | "ckb"}): Promise<PayaAgencyPage>;
+
+    /**
+     * Finds neighbourhoods and residential compounds in Iraq by name; their ids filter
+     * searchProperties.
+     */
+    searchLocalities(args: {query: string, city?: string | number | (string | number)[], limit?: number, page?: number}): Promise<PayaLocalityPage>;
+
+    /**
+     * Searches developers' projects in Iraq by name, city, type and building status, newest first,
+     * 15 per page.
+     */
+    searchProjects(args: {query?: string, city?: string | number, projectTypeId?: number, status?: "ready_to_move" | "under_construction" | "upcoming", page?: number, language?: "en" | "ar" | "ckb"}): Promise<PayaProjectPage>;
+
+    /**
+     * Searches homes, land and commercial property for sale, rent or daily rent in Iraq by city,
+     * area, type, beds, price and furnishing, 15 per page.
+     */
+    searchProperties(args: {purpose?: "sale" | "rent" | "daily_rent", city?: string | number | (string | number)[], localityIds?: string | number | (string | number)[], propertyType?: string | number | (string | number)[], beds?: string | number | (string | number)[], minPrice?: number, maxPrice?: number, furnishing?: "furnished" | "semi_furnished" | "unfurnished", agencyId?: number, listerId?: string | number | (string | number)[], sort?: "newest" | "oldest" | "lowest_price" | "highest_price" | "smallest_area" | "largest_area", page?: number}): Promise<PayaPropertyPage>;
   }
 }
 
@@ -1242484,6 +1242906,7 @@ interface BowmarkProviders {
   paulgraham: BowmarkProvider_paulgraham.Unit;
   pausestudio: BowmarkProvider_pausestudio.Unit;
   pawsup: BowmarkProvider_pawsup.Unit;
+  paya_realestate: BowmarkProvider_paya_realestate.Unit;
   paycom: BowmarkProvider_paycom.Unit;
   paylocity: BowmarkProvider_paylocity.Unit;
   paypal: BowmarkProvider_paypal.Unit;

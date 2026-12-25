@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6506f34e92325f16ca9bbcf71856d3dcecb20093741bc09bb9ce73b600e23368
-# 104 capabilities, 1311 providers, 8294 typed functions, 20 refused.
+# Manifest version: d09df8d0e1dd04ff5630adfc5034545da206d2c41d0a7d8494ae3fe68fc5af99
+# 104 capabilities, 1312 providers, 8305 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -90384,6 +90384,387 @@ class Prv_pawsup_PawsUpStayOption_Out(TypedDict):
     stayWithTaxesAndFees: float | None
     cancellationText: str | None
 
+class Prv_paya_realestate_PayaAgencyDetail_Out(TypedDict):
+    agencyId: float
+    name: str
+    url: str
+    city: str | None
+    cityId: float | None
+    locality: str | None
+    localityId: float | None
+    address: str | None
+    logo: str | None
+    kind: Literal["agency"] | Literal["agent"]
+    ownerId: float | None
+    about: str | None
+    latitude: float | None
+    longitude: float | None
+    phones: list[str]
+    email: str | None
+    website: str | None
+    links: list[Prv_paya_realestate_PayaLink_Out]
+    spokenLanguages: list[str]
+    skills: list[str]
+    ownPropertyCount: float
+    branches: list[Prv_paya_realestate_PayaBranch_Out]
+
+class Prv_paya_realestate_PayaLink_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_paya_realestate_PayaBranch_Out(TypedDict):
+    listerId: float
+    name: str
+    city: str | None
+    locality: str | None
+    propertyCount: float
+
+class Prv_paya_realestate_PayaProjectDetail_Out(TypedDict):
+    projectId: float
+    name: str
+    url: str
+    status: str | None
+    projectType: str | None
+    projectTypeId: float | None
+    city: str | None
+    cityId: float | None
+    locality: str | None
+    localityId: float | None
+    address: str | None
+    unitCount: float | None
+    minPrice: float | None
+    maxPrice: float | None
+    currency: Literal["USD"] | Literal["IQD"] | None
+    image: str | None
+    listedAt: str | None
+    projectKey: str | None
+    description: str | None
+    offer: str | None
+    minAreaM2: float | None
+    maxAreaM2: float | None
+    latitude: float | None
+    longitude: float | None
+    developer: Prv_paya_realestate_PayaDeveloper_Out
+    amenities: list[str]
+    images: list[str]
+    videos: list[str]
+    units: list[Prv_paya_realestate_PayaUnit_Out]
+    installments: list[Any]
+
+class Prv_paya_realestate_PayaDeveloper_Out(TypedDict):
+    name: str | None
+    phones: list[str]
+    email: str | None
+    links: list[Prv_paya_realestate_PayaLink_Out]
+
+class Prv_paya_realestate_PayaUnit_Out(TypedDict):
+    unitId: float
+    propertyType: str | None
+    beds: float | None
+    baths: float | None
+    areaM2: float | None
+    price: float | None
+    currency: Literal["USD"] | Literal["IQD"] | None
+    buildingName: str | None
+    status: str | None
+    floorPlans: list[str]
+
+class Prv_paya_realestate_PayaPropertyDetail_Out(TypedDict):
+    propertyId: float
+    propertyKey: str | None
+    title: str
+    url: str
+    purpose: Literal["sale"] | Literal["rent"] | Literal["daily_rent"] | None
+    propertyType: str | None
+    propertyTypeId: float | None
+    city: str | None
+    cityId: float | None
+    locality: str | None
+    localityId: float | None
+    price: float | None
+    currency: Literal["USD"] | Literal["IQD"] | None
+    priceType: str | None
+    negotiable: bool
+    areaM2: float | None
+    beds: float | None
+    baths: float | None
+    latitude: float | None
+    longitude: float | None
+    listerId: float | None
+    listerType: Literal["agency"] | Literal["agent"] | Literal["individual"] | None
+    sold: bool
+    image: str | None
+    listedAt: str | None
+    description: str | None
+    listingStatus: str | None
+    currentStatus: str | None
+    furnishing: str | None
+    buildingName: str | None
+    floorNumber: float | None
+    numberOfFloors: float | None
+    hallRooms: float | None
+    livingRooms: float | None
+    kitchenRooms: float | None
+    orientation: str | None
+    hasBalcony: bool | None
+    hasGarage: bool | None
+    hasGarden: bool | None
+    atCorner: bool | None
+    oppositeGarden: bool | None
+    specs: list[Prv_paya_realestate_PayaSpec_Out]
+    amenities: list[str]
+    images: list[str]
+    floorPlans: list[str]
+    videos: list[str]
+    listerName: str | None
+    phones: list[str]
+    similar: list[Prv_paya_realestate_PayaProperty_Out]
+
+class Prv_paya_realestate_PayaSpec_Out(TypedDict):
+    label: str
+    value: str
+
+class Prv_paya_realestate_PayaProperty_Out(TypedDict):
+    propertyId: float
+    propertyKey: str | None
+    title: str
+    url: str
+    purpose: Literal["sale"] | Literal["rent"] | Literal["daily_rent"] | None
+    propertyType: str | None
+    propertyTypeId: float | None
+    city: str | None
+    cityId: float | None
+    locality: str | None
+    localityId: float | None
+    price: float | None
+    currency: Literal["USD"] | Literal["IQD"] | None
+    priceType: str | None
+    negotiable: bool
+    areaM2: float | None
+    beds: float | None
+    baths: float | None
+    latitude: float | None
+    longitude: float | None
+    listerId: float | None
+    listerType: Literal["agency"] | Literal["agent"] | Literal["individual"] | None
+    sold: bool
+    image: str | None
+    listedAt: str | None
+
+class Prv_paya_realestate_getSearchOptions_args_In(TypedDict):
+    language: NotRequired[Literal["en"] | Literal["ar"] | Literal["ckb"]]
+
+class Prv_paya_realestate_PayaSearchOptions_Out(TypedDict):
+    cities: list[Prv_paya_realestate_PayaCity_Out]
+    propertyTypes: list[Prv_paya_realestate_PayaPropertyType_Out]
+    beds: list[str]
+    projectTypes: list[Prv_paya_realestate_PayaProjectType_Out]
+
+class Prv_paya_realestate_PayaCity_Out(TypedDict):
+    cityId: float
+    name: str
+    country: str | None
+    countryCode: str | None
+    latitude: float | None
+    longitude: float | None
+
+class Prv_paya_realestate_PayaPropertyType_Out(TypedDict):
+    propertyTypeId: float
+    name: str
+    hasBeds: bool
+    hasFurnishing: bool
+
+class Prv_paya_realestate_PayaProjectType_Out(TypedDict):
+    projectTypeId: float
+    name: str
+
+class Prv_paya_realestate_PayaCompanyDetail_Out(TypedDict):
+    companyId: float
+    name: str
+    url: str
+    category: str | None
+    categoryId: float | None
+    city: str | None
+    cityId: float | None
+    locality: str | None
+    localityId: float | None
+    address: str | None
+    about: str | None
+    establishedYear: float | None
+    latitude: float | None
+    longitude: float | None
+    phones: list[str]
+    email: str | None
+    website: str | None
+    links: list[Prv_paya_realestate_PayaLink_Out]
+    logo: str | None
+    images: list[str]
+    videos: list[str]
+
+class Prv_paya_realestate_listServiceCategories_args_In(TypedDict):
+    page: NotRequired[float]
+    language: NotRequired[Literal["en"] | Literal["ar"] | Literal["ckb"]]
+
+class Prv_paya_realestate_PayaServiceCategoryPage_Out(TypedDict):
+    results: list[Prv_paya_realestate_PayaServiceCategory_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_paya_realestate_PayaServiceCategory_Out(TypedDict):
+    categoryId: float
+    name: str
+    companyCount: float
+    image: str | None
+    url: str
+
+class Prv_paya_realestate_listServiceCompanies_args_In(TypedDict):
+    categoryId: float | str
+    query: NotRequired[str]
+    page: NotRequired[float]
+    language: NotRequired[Literal["en"] | Literal["ar"] | Literal["ckb"]]
+
+class Prv_paya_realestate_PayaCompanyPage_Out(TypedDict):
+    results: list[Prv_paya_realestate_PayaCompany_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_paya_realestate_PayaCompany_Out(TypedDict):
+    companyId: float
+    name: str
+    url: str
+    category: str | None
+    categoryId: float | None
+    city: str | None
+    cityId: float | None
+    locality: str | None
+    localityId: float | None
+    address: str | None
+    about: str | None
+    establishedYear: float | None
+    latitude: float | None
+    longitude: float | None
+    phones: list[str]
+    email: str | None
+    website: str | None
+    links: list[Prv_paya_realestate_PayaLink_Out]
+    logo: str | None
+
+class Prv_paya_realestate_searchAgencies_args_In(TypedDict):
+    query: NotRequired[str]
+    city: NotRequired[str | float]
+    page: NotRequired[float]
+    language: NotRequired[Literal["en"] | Literal["ar"] | Literal["ckb"]]
+
+class Prv_paya_realestate_PayaAgencyPage_Out(TypedDict):
+    results: list[Prv_paya_realestate_PayaAgency_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_paya_realestate_PayaAgency_Out(TypedDict):
+    agencyId: float
+    name: str
+    url: str
+    city: str | None
+    cityId: float | None
+    locality: str | None
+    localityId: float | None
+    address: str | None
+    logo: str | None
+    branchCount: float
+    propertyCount: float
+
+class Prv_paya_realestate_searchLocalities_args_In(TypedDict):
+    query: str
+    city: NotRequired[str | float | Sequence[str | float]]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_paya_realestate_PayaLocalityPage_Out(TypedDict):
+    results: list[Prv_paya_realestate_PayaLocality_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_paya_realestate_PayaLocality_Out(TypedDict):
+    localityId: float
+    name: str
+    nameEnglish: str | None
+    nameArabic: str | None
+    nameKurdish: str | None
+    city: str | None
+    cityId: float | None
+    country: str | None
+    latitude: float | None
+    longitude: float | None
+
+class Prv_paya_realestate_searchProjects_args_In(TypedDict):
+    query: NotRequired[str]
+    city: NotRequired[str | float]
+    projectTypeId: NotRequired[float]
+    status: NotRequired[Literal["ready_to_move"] | Literal["under_construction"] | Literal["upcoming"]]
+    page: NotRequired[float]
+    language: NotRequired[Literal["en"] | Literal["ar"] | Literal["ckb"]]
+
+class Prv_paya_realestate_PayaProjectPage_Out(TypedDict):
+    results: list[Prv_paya_realestate_PayaProject_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_paya_realestate_PayaProject_Out(TypedDict):
+    projectId: float
+    name: str
+    url: str
+    status: str | None
+    projectType: str | None
+    projectTypeId: float | None
+    city: str | None
+    cityId: float | None
+    locality: str | None
+    localityId: float | None
+    address: str | None
+    unitCount: float | None
+    minPrice: float | None
+    maxPrice: float | None
+    currency: Literal["USD"] | Literal["IQD"] | None
+    image: str | None
+    listedAt: str | None
+
+class Prv_paya_realestate_searchProperties_args_In(TypedDict):
+    purpose: NotRequired[Literal["sale"] | Literal["rent"] | Literal["daily_rent"]]
+    city: NotRequired[str | float | Sequence[str | float]]
+    localityIds: NotRequired[str | float | Sequence[str | float]]
+    propertyType: NotRequired[str | float | Sequence[str | float]]
+    beds: NotRequired[str | float | Sequence[str | float]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    furnishing: NotRequired[Literal["furnished"] | Literal["semi_furnished"] | Literal["unfurnished"]]
+    agencyId: NotRequired[float]
+    listerId: NotRequired[str | float | Sequence[str | float]]
+    sort: NotRequired[Literal["newest"] | Literal["oldest"] | Literal["lowest_price"] | Literal["highest_price"] | Literal["smallest_area"] | Literal["largest_area"]]
+    page: NotRequired[float]
+
+class Prv_paya_realestate_PayaPropertyPage_Out(TypedDict):
+    results: list[Prv_paya_realestate_PayaProperty_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
 class Prv_paycom_PaycomListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
@@ -177514,6 +177895,62 @@ class Prv_pawsup(Protocol):
         booking horizon. A party larger than the biggest unit (9) is refused.
         """
 
+class Prv_paya_realestate(Protocol):
+    """Iraq and Kurdistan property marketplace: search apartments, houses and land for sale or
+    rent, developer projects, real estate agencies and home-service companies.
+    """
+
+    async def getAgency(self, agency: float | str, /) -> Prv_paya_realestate_PayaAgencyDetail_Out:
+        """Reads one Paya agency or agent: published phones, email, links, address, about text and
+        its agents with listing counts.
+        """
+
+    async def getProject(self, project: float | str, /) -> Prv_paya_realestate_PayaProjectDetail_Out:
+        """Reads one developer project: description, units with prices and floor plans, areas,
+        amenities, payment plans and developer contacts.
+        """
+
+    async def getProperty(self, property: float | str, /) -> Prv_paya_realestate_PayaPropertyDetail_Out:
+        """Reads one property by id, property key or link: description, price, rooms, furnishing,
+        floor, amenities, photos and agency phones.
+        """
+
+    async def getSearchOptions(self, args: Prv_paya_realestate_getSearchOptions_args_In, /) -> Prv_paya_realestate_PayaSearchOptions_Out:
+        """Lists the cities, property types, bedroom choices and project types that Paya's searches
+        accept, with their ids.
+        """
+
+    async def getServiceCompany(self, company: float | str, /) -> Prv_paya_realestate_PayaCompanyDetail_Out:
+        """Reads one home-service company: phones, address, links, about text and gallery."""
+
+    async def listServiceCategories(self, args: Prv_paya_realestate_listServiceCategories_args_In, /) -> Prv_paya_realestate_PayaServiceCategoryPage_Out:
+        """Lists Paya's home-service categories in Iraq, such as cleaning, interior design and
+        movers.
+        """
+
+    async def listServiceCompanies(self, args: Prv_paya_realestate_listServiceCompanies_args_In, /) -> Prv_paya_realestate_PayaCompanyPage_Out:
+        """Lists the home-service companies in one category with phones, address and description."""
+
+    async def searchAgencies(self, args: Prv_paya_realestate_searchAgencies_args_In, /) -> Prv_paya_realestate_PayaAgencyPage_Out:
+        """Searches real estate agencies in Iraq by name and city, most listings first, 15 per
+        page.
+        """
+
+    async def searchLocalities(self, args: Prv_paya_realestate_searchLocalities_args_In, /) -> Prv_paya_realestate_PayaLocalityPage_Out:
+        """Finds neighbourhoods and residential compounds in Iraq by name; their ids filter
+        searchProperties.
+        """
+
+    async def searchProjects(self, args: Prv_paya_realestate_searchProjects_args_In, /) -> Prv_paya_realestate_PayaProjectPage_Out:
+        """Searches developers' projects in Iraq by name, city, type and building status, newest
+        first, 15 per page.
+        """
+
+    async def searchProperties(self, args: Prv_paya_realestate_searchProperties_args_In, /) -> Prv_paya_realestate_PayaPropertyPage_Out:
+        """Searches homes, land and commercial property for sale, rent or daily rent in Iraq by
+        city, area, type, beds, price and furnishing, 15 per page.
+        """
+
 class Prv_paycom(Protocol):
     """Open jobs on an employer's public Paycom job board
     (paycomonline.net/v4/ats/web.php/jobs?clientkey=…, used by many US hospitals and nursing
@@ -199319,6 +199756,7 @@ class BowmarkProviders(Protocol):
     paulgraham: Prv_paulgraham
     pausestudio: Prv_pausestudio
     pawsup: Prv_pawsup
+    paya_realestate: Prv_paya_realestate
     paycom: Prv_paycom
     paylocity: Prv_paylocity
     paypal: Prv_paypal

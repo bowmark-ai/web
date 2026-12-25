@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 6506f34e92325f16ca9bbcf71856d3dcecb20093741bc09bb9ce73b600e23368
-// 8294 checked, 20 unchecked.
+// Manifest version: d09df8d0e1dd04ff5630adfc5034545da206d2c41d0a7d8494ae3fe68fc5af99
+// 8305 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "6506f34e92325f16ca9bbcf71856d3dcecb20093741bc09bb9ce73b600e23368",
+  "version": "d09df8d0e1dd04ff5630adfc5034545da206d2c41d0a7d8494ae3fe68fc5af99",
   "units": {
     "address_validation": {
       "defs": {
@@ -193363,6 +193363,694 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "checkAvailability": "962cf738fa68cb0d"
+      }
+    },
+    "providers.paya_realestate": {
+      "defs": {},
+      "functions": {
+        "getAgency": [
+          {
+            "name": "agency",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProject": [
+          {
+            "name": "project",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProperty": [
+          {
+            "name": "property",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getSearchOptions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "language",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "en"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ar"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ckb"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getServiceCompany": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listServiceCategories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "language",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "en"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ar"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ckb"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listServiceCompanies": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "categoryId",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "string"
+                      }
+                    ]
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "language",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "en"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ar"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ckb"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchAgencies": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "number"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "language",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "en"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ar"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ckb"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchLocalities": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "union",
+                          "of": [
+                            {
+                              "k": "string"
+                            },
+                            {
+                              "k": "number"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchProjects": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "number"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "projectTypeId",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "status",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "ready_to_move"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "under_construction"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "upcoming"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "language",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "en"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ar"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ckb"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchProperties": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "purpose",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "sale"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "rent"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "daily_rent"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "union",
+                          "of": [
+                            {
+                              "k": "string"
+                            },
+                            {
+                              "k": "number"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "localityIds",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "union",
+                          "of": [
+                            {
+                              "k": "string"
+                            },
+                            {
+                              "k": "number"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "propertyType",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "union",
+                          "of": [
+                            {
+                              "k": "string"
+                            },
+                            {
+                              "k": "number"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "beds",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "union",
+                          "of": [
+                            {
+                              "k": "string"
+                            },
+                            {
+                              "k": "number"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "furnishing",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "furnished"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "semi_furnished"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "unfurnished"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "agencyId",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "listerId",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "union",
+                          "of": [
+                            {
+                              "k": "string"
+                            },
+                            {
+                              "k": "number"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "oldest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "lowest_price"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "highest_price"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "smallest_area"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "largest_area"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getAgency": "89e8237a54668bb2",
+        "getProject": "4589137997f6a637",
+        "getProperty": "8efc2c63979690c1",
+        "getSearchOptions": "b6e370f52b47795b",
+        "getServiceCompany": "53bd89619ee8aae3",
+        "listServiceCategories": "f3cfe438f331ec88",
+        "listServiceCompanies": "fd62358e7defc47e",
+        "searchAgencies": "10fd94185e01d231",
+        "searchLocalities": "4f6daa6b5d9b546f",
+        "searchProjects": "6dbec9905c98eca6",
+        "searchProperties": "319b950db80c9809"
       }
     },
     "providers.paycom": {
