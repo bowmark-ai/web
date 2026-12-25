@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7bd4a16c73fdfe80507c66110ac551d9af2c437d0a364c7d472f3ff2b4884aa6
-// 104 capabilities, 1308 providers, 8275 typed functions, 20 refused.
+// Manifest version: a2d683375fa40faa8b2f9105b7148cd9f2626335600155238b5048af67861439
+// 104 capabilities, 1308 providers, 8281 typed functions, 20 refused.
 // 159,822 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 40,198 sites under bowmark.sites, 537,001 functions, sharing 6,918 interface(s).
 //
@@ -20756,19 +20756,14 @@ interface SearchResult {
   services: string[]; // the site's own labels — read the values off a result, never guess one from prose
 }
 
-interface SearchArgs {
-  location?: string;
-  service?: string;
-}
-
   /** Search for available clinics and services at Avenue Healthcare locations in Kenya. */
   interface Unit {
     /**
-     * Search for available clinics and services across Avenue Healthcare locations in Kenya
-     * (Nairobi, Kisumu, Thika, Nakuru, Eldoret, Mombasa). Returns the site's own list of
-     * locations, medical centres and services.
+     * Every location, medical centre and service Avenue Healthcare's booking form offers in Kenya
+     * (Nairobi, Kisumu, Thika, Nakuru, Eldoret, Mombasa). Takes no filter: the form does not say
+     * which centre offers which service.
      */
-    search(args: SearchArgs): Promise<SearchResult>;
+    search(): Promise<SearchResult>;
   }
 }
 
@@ -28684,8 +28679,8 @@ interface SearchArgs {
   destination: string;
   checkIn: string;
   checkOut: string;
-  adults?: number;
-  children?: number;
+  adults?: number; // default 2
+  children?: number; // default 0; each is counted as 10 years old
 }
 
 interface PropertyDetails {
@@ -46901,6 +46896,17 @@ interface CraigslistSearchArgs {
   after?: string; // coverage.nextCursor from the previous page of the SAME search
 }
 
+interface CraigslistSaveSearchArgs {
+  query?: string;
+  area?: string;
+  category?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  sort?: "date" | "priceasc" | "pricedsc" | "rel";
+  postal?: string;
+  distanceMiles?: number;
+}
+
 interface CraigslistHousingArgs extends CraigslistSearchArgs {
   kind?: string;
   minBedrooms?: number;
@@ -47123,7 +47129,7 @@ interface ListCoverage {
      * saved searches, then reads the saved-searches tab back to confirm it is listed. Needs the
      * caller signed in; a dead sign-in throws.
      */
-    saveSearch(args: string | CraigslistSearchArgs, opts?: ConnectionOption): Promise<CraigslistSaveSearchResult>;
+    saveSearch(args: string | CraigslistSaveSearchArgs, opts?: ConnectionOption): Promise<CraigslistSaveSearchResult>;
 
     /**
      * Returns every photo of one Craigslist listing (a URL a search returned) as a thumbnail and a
@@ -47950,6 +47956,29 @@ interface CrunchyrollReleaseCalendar {
   days: { date: string; episodes: { releasedAt: string; seriesId: string; seriesTitle: string; seasonNumber: number | null; episodeLabel: string | null; title: string; episodeId: string; audioLocales: string[] }[] }[];
 }
 
+interface CrunchyrollAccount {
+  accountId: string;
+  email: string;
+  emailVerified: boolean | null;
+  createdAt: string | null;
+}
+
+interface CrunchyrollProfileList {
+  total: number;
+  items: { id: string; name: string; avatar: string | null; maturityRating: string | null; isPrimary: boolean | null }[];
+}
+
+interface CrunchyrollWatchlistArgs {
+  limit?: number; // default 50
+  after?: string; // coverage.nextCursor of an earlier answer: the next rows
+}
+
+interface CrunchyrollWatchlist {
+  total: number;
+  items: { id: string; title: string; seriesId: string | null; seriesTitle: string | null; hasNewEpisode: boolean | null; isFavorite: boolean | null; fullyWatched: boolean | null }[];
+  coverage: ListCoverage;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -47964,6 +47993,18 @@ interface ListCoverage {
    * and simulcast season; watchlist, history and lists for a signed-in caller.
    */
   interface Unit {
+    /**
+     * Reads the signed-in caller's account: id, email, whether the email is verified and when it
+     * was created.
+     */
+    getAccount(opts?: ConnectionOption): Promise<CrunchyrollAccount>;
+
+    /** Lists the signed-in caller's watchlist with whether each title has a new episode. */
+    getWatchlist(args?: CrunchyrollWatchlistArgs, opts?: ConnectionOption): Promise<CrunchyrollWatchlist>;
+
+    /** Lists the profiles on the signed-in caller's account (name, avatar, maturity setting). */
+    listProfiles(opts?: ConnectionOption): Promise<CrunchyrollProfileList>;
+
     /**
      * Search Crunchyroll's anime catalog by title words: series, movies or episodes with ids that
      * feed getSeries, listSeasons and listEpisodes.
@@ -48032,6 +48073,20 @@ interface ListCoverage {
      * and dub languages. Past releases only, not upcoming.
      */
     getReleaseCalendar(args: CrunchyrollReleaseCalendarArgs): Promise<CrunchyrollReleaseCalendar>;
+
+    /**
+     * Makes a NEW Crunchyroll account with the person's own email and password, in a session.
+     * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person
+     * has; continue with `confirmSignup` in the same session. Ends `signed_up` with the login
+     * saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -58983,7 +59038,9 @@ interface ebayProfile {
     searchByCategory(args: string | {categoryId: string, query?: string, limit?: number, source?: "api" | "site"}): Promise<ebayItem[]>;
 
     /**
-     * Lists one seller's own eBay listings by seller username, searched by `query` when given.
+     * Lists one seller's own eBay listings, searched by `query` when given. `seller` is a
+     * username, an eBay store's name or a store/seller page address; a store's username is looked
+     * up and named in a note. Throws for a name eBay has neither a username nor a store for.
      * Without a `query` it reads eBay's own page even if you sent a key (eBay's Browse API cannot
      * filter by seller alone). Returns listing title, price, condition, buying option, seller and
      * item URL. No key needed: without one (or with a key eBay refuses) it reads eBay's own
@@ -58995,18 +59052,19 @@ interface ebayProfile {
     getSellerListings(args: {seller: string, query?: string, limit?: number, source?: "api" | "site"}): Promise<ebayItem[]>;
 
     /**
-     * Reads one eBay seller's public feedback profile by username — lifetime feedback score,
-     * positive-feedback percentage over the last 12 months, business or individual seller, the
-     * date they joined, the country eBay lists them in, and their eBay Store when they run one.
-     * Needs no eBay OAuth key. Throws for a username eBay has no profile for.
+     * Reads one eBay seller's public feedback profile by username, eBay store name or store/seller
+     * page address (a store's username is looked up and named in a note) — lifetime feedback
+     * score, positive-feedback percentage over the last 12 months, business or individual seller,
+     * the date they joined, the country eBay lists them in, and their eBay Store when they run
+     * one. Needs no eBay OAuth key. Throws for a name eBay has neither a username nor a store for.
      */
     getSellerProfile(args: string | {seller: string}): Promise<ebaySellerProfile>;
 
     /**
      * Reads the written comments buyers left a seller on eBay, newest first — rating, comment
      * text, masked buyer name, item and price, verified purchase. `rating: "negative"` (or
-     * neutral/positive) narrows to the last 12 months; page with `page` while `hasMore`. Needs no
-     * eBay OAuth key.
+     * neutral/positive) narrows to the last 12 months; page with `page` while `hasMore`. `seller`
+     * is a username, an eBay store name or a store/seller page address. Needs no eBay OAuth key.
      */
     getSellerFeedback(args: string | {seller: string, rating?: "positive" | "neutral" | "negative", page?: number, limit?: number, after?: string /* coverage.nextCursor of an earlier answer, unchanged */}): Promise<ebaySellerFeedback>;
 
@@ -84553,10 +84611,6 @@ interface ApplicationStatus {
   lastChecked: string;
 }
 
-interface CheckApplicationAvailabilityArgs {
-  refresh?: boolean;
-}
-
   /**
    * Checks application availability and appointment scheduling for Highlands' adult education
    * programs.
@@ -84566,7 +84620,7 @@ interface CheckApplicationAvailabilityArgs {
      * Checks if the HCCTS online application form is currently accessible and returns the
      * application status.
      */
-    checkApplicationAvailability(args: CheckApplicationAvailabilityArgs): Promise<ApplicationStatus>;
+    checkApplicationAvailability(): Promise<ApplicationStatus>;
   }
 }
 
@@ -88911,16 +88965,22 @@ interface HuggingFaceRepoArgs {
   type?: "model" | "dataset" | "space";
   revision?: string;
   path?: string;
-  recursive?: boolean;
-  limit?: number;
 }
 
-interface HuggingFaceRepoListArgs {
+interface HuggingFaceRepoFilesArgs {
   id: string;
   type?: "model" | "dataset" | "space";
   revision?: string;
   path?: string;
   recursive?: boolean;
+  limit?: number; // entries a page, 1-1000, default 1000
+  after?: string;
+}
+
+interface HuggingFaceRepoCommitsArgs {
+  id: string;
+  type?: "model" | "dataset" | "space";
+  revision?: string;
   limit?: number;
   after?: string;
 }
@@ -88961,8 +89021,13 @@ interface HuggingFaceDiscussionArgs {
   type?: "model" | "dataset" | "space";
   status?: "all" | "open" | "closed";
   page?: number;
-  num?: number;
   after?: string;
+}
+
+interface HuggingFaceOneDiscussionArgs {
+  id: string;
+  type?: "model" | "dataset" | "space";
+  num: number; // the discussion's number, from listDiscussions
 }
 
 interface HuggingFaceDiscussionRow {
@@ -89606,14 +89671,14 @@ interface HuggingFaceFollowSet {
     /**
      * The files and folders of a public model, dataset or Space repo (`type` defaults to model) at
      * a `revision` (default main), with sizes and whether a file is stored in LFS. `path` opens a
-     * subfolder, `recursive: true` walks everything. THROWS on a repo the Hub has no public copy
-     * of. Example: listRepoFiles({ id: "openai-community/gpt2" }). The array also carries
-     * `coverage` (the Hub states no total; a folder past 1,000 entries comes in pages): pass
-     * `rows.coverage?.nextCursor` back as `after` with the same arguments for the next page, null
-     * when the folder ended. `coverage` does not survive `JSON.stringify(rows)`, so read it off
-     * the array first.
+     * subfolder, `recursive: true` walks everything, `limit` 1-1000 (default 1000) is the page
+     * size. THROWS on a repo the Hub has no public copy of. Example: listRepoFiles({ id:
+     * "openai-community/gpt2" }). The array also carries `coverage` (the Hub states no total; a
+     * folder past 1,000 entries comes in pages): pass `rows.coverage?.nextCursor` back as `after`
+     * with the same arguments for the next page, null when the folder ended. `coverage` does not
+     * survive `JSON.stringify(rows)`, so read it off the array first.
      */
-    listRepoFiles(args: string | HuggingFaceRepoListArgs): Promise<HuggingFaceRepoEntry[]>;
+    listRepoFiles(args: string | HuggingFaceRepoFilesArgs): Promise<HuggingFaceRepoEntry[]>;
 
     /**
      * One text file from a public repo, README.md (the model or dataset card) by default, or any
@@ -89632,7 +89697,7 @@ interface HuggingFaceFollowSet {
      * `limit`), null when the history ended. `coverage` does not survive `JSON.stringify(rows)`,
      * so read it off the array first.
      */
-    listRepoCommits(args: string | HuggingFaceRepoListArgs): Promise<HuggingFaceCommit[]>;
+    listRepoCommits(args: string | HuggingFaceRepoCommitsArgs): Promise<HuggingFaceCommit[]>;
 
     /**
      * The discussions and pull requests on a public model, dataset or Space repo, newest first, 50
@@ -89650,7 +89715,7 @@ interface HuggingFaceFollowSet {
      * status changes and commits. Hidden comments come back with `hidden: true` and no text. Take
      * `num` from listDiscussions. Example: getDiscussion({ id: "openai-community/gpt2", num: 1 }).
      */
-    getDiscussion(args: HuggingFaceDiscussionArgs): Promise<HuggingFaceDiscussion>;
+    getDiscussion(args: HuggingFaceOneDiscussionArgs): Promise<HuggingFaceDiscussion>;
 
     /**
      * A Hugging Face user profile: name, bio, followers, following, counts of models, datasets,
@@ -162367,8 +162432,8 @@ interface GetGameVideosResponse {
 interface ListNewsArgs {
   appid: string | number;
   count?: number;
-  feedname?: string;
-  maxLength?: number;
+  feedname?: string; // one feed only, by an item's own feedName, e.g. "steam_community_announcements"
+  maxLength?: number; // cut each item's contents to this many characters; whole when left out
 }
 
 interface SteamNewsItem {
@@ -165754,8 +165819,9 @@ interface SweathouzCancelResult {
      * Cancels the signed-in customer's SWTHZ appointment matching the given studio, date and time.
      * NEEDS A SIGN-IN: pauses the run for a caller sign-in when none is held. The account
      * dashboard's own layout has never been captured, so this matches a booking row by its visible
-     * date/time text and a nearby "Cancel" control, and REFUSES rather than guess when no such row
-     * is found. `message` is whatever the site's own UI reported after the attempt.
+     * studio, date and time text and the one "Cancel" control, and REFUSES rather than guess when
+     * no such row, or more than one, is found. `message` is whatever the site's own UI reported
+     * after the attempt.
      */
     cancel(args: SweathouzBookingTargetArgs, opts?: ConnectionOption): Promise<SweathouzCancelResult>;
   }
@@ -171893,6 +171959,7 @@ declare namespace BowmarkProvider_tigernet_princeton {
   // ── TigerNet — Princeton Alumni — the unit's own declarations, verbatim ──
 interface TigernetEvent {
   id: string | null;
+  description: string | null;
   title: string;
   startsAt: string;
   endsAt: string | null;
@@ -171903,19 +171970,34 @@ interface TigernetEvent {
   cancelled: boolean;
 }
 
+interface TigerNetOptions {
+  after?: string;
+  from?: string;
+  to?: string;
+  days?: number;
+  location?: string;
+  limit?: number;
+}
+
   /**
    * Lists upcoming public events on Princeton's TigerNet alumni calendar. The rest of TigerNet
    * needs a Princeton login.
    */
   interface Unit {
     /**
-     * Lists the upcoming public events on Princeton's TigerNet alumni calendar (regional club
-     * gatherings, TigerSide Chats, class events): title, start and end time with offset, address,
-     * organizer and event URL. Takes no argument and needs no sign-in (the site's ?page=2 returns
-     * a superset of page 1, so there is no paging). Everything else on TigerNet (directory,
-     * groups, feeds, notifications) is behind a Princeton login and is not built.
+     * Lists public Princeton TigerNet events by start time across calendar pages. Defaults to the
+     * next 30 days and 50 results. Filter by upcoming ISO from (inclusive), to (exclusive), days
+     * (1–365), location (address contains), or limit (1–200). Pass coverage.nextCursor as after
+     * with the same filters for more results. Member profiles, groups and notifications require
+     * your own Princeton connection and are unavailable here.
      */
-    listEvents(): Promise<TigernetEvent[]>;
+    listEvents(options?: TigerNetOptions): Promise<TigernetEvent[]>;
+
+    /**
+     * Reads a public TigerNet event by string ID from listEvents, including the site's description
+     * when available. Member-only details are unavailable.
+     */
+    getEvent(eventId: string): Promise<TigernetEvent>;
   }
 }
 

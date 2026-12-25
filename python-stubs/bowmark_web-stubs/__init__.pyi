@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7bd4a16c73fdfe80507c66110ac551d9af2c437d0a364c7d472f3ff2b4884aa6
-# 104 capabilities, 1308 providers, 8247 typed functions, 20 refused.
+# Manifest version: a2d683375fa40faa8b2f9105b7148cd9f2626335600155238b5048af67861439
+# 104 capabilities, 1308 providers, 8253 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -13362,10 +13362,6 @@ class Prv_avature_AvatureJob_Out(TypedDict):
     postedOn: str | None
     requisitionId: str | None
     url: str
-
-class Prv_avenuehealthcare_SearchArgs_In(TypedDict):
-    location: NotRequired[str]
-    service: NotRequired[str]
 
 class Prv_avenuehealthcare_SearchResult_Out(TypedDict):
     locations: list[str]
@@ -31010,7 +31006,7 @@ class Prv_craigslist_CraigslistManageResult_Out(TypedDict):
     done: bool
     warnings: list[str]
 
-class Prv_craigslist_CraigslistSearchArgs_In(TypedDict):
+class Prv_craigslist_CraigslistSaveSearchArgs_In(TypedDict):
     query: NotRequired[str]
     area: NotRequired[str]
     category: NotRequired[str]
@@ -31019,9 +31015,6 @@ class Prv_craigslist_CraigslistSearchArgs_In(TypedDict):
     sort: NotRequired[Literal["date"] | Literal["priceasc"] | Literal["pricedsc"] | Literal["rel"]]
     postal: NotRequired[str]
     distanceMiles: NotRequired[float]
-    limit: NotRequired[float]
-    details: NotRequired[bool | float]
-    after: NotRequired[str]
 
 class Prv_craigslist_CraigslistSaveSearchResult_Out(TypedDict):
     url: str
@@ -31056,6 +31049,19 @@ class Prv_craigslist_CraigslistCategory_Out(TypedDict):
     code: str
     name: str
     group: str
+
+class Prv_craigslist_CraigslistSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    area: NotRequired[str]
+    category: NotRequired[str]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    sort: NotRequired[Literal["date"] | Literal["priceasc"] | Literal["pricedsc"] | Literal["rel"]]
+    postal: NotRequired[str]
+    distanceMiles: NotRequired[float]
+    limit: NotRequired[float]
+    details: NotRequired[bool | float]
+    after: NotRequired[str]
 
 class Prv_craigslist_CraigslistSearchResult_Out(TypedDict):
     query: str
@@ -31480,6 +31486,49 @@ class Prv_crunchbase_CrunchbaseOrganizationSearchHit_Out(TypedDict):
     shortDescription: str | None
     url: str
 
+class Prv_crunchyroll_CrunchyrollAccount_Out(TypedDict):
+    accountId: str
+    email: str
+    emailVerified: bool | None
+    createdAt: str | None
+
+class Prv_crunchyroll_CrunchyrollWatchlistArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_crunchyroll_CrunchyrollWatchlist_Out(TypedDict):
+    total: float
+    items: list[Prv_crunchyroll_CrunchyrollWatchlist_Out_items_item_Out]
+    coverage: Prv_crunchyroll_ListCoverage_Out
+
+class Prv_crunchyroll_CrunchyrollWatchlist_Out_items_item_Out(TypedDict):
+    id: str
+    title: str
+    seriesId: str | None
+    seriesTitle: str | None
+    hasNewEpisode: bool | None
+    isFavorite: bool | None
+    fullyWatched: bool | None
+
+class Prv_crunchyroll_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_crunchyroll_CrunchyrollProfileList_Out(TypedDict):
+    total: float
+    items: list[Prv_crunchyroll_CrunchyrollProfileList_Out_items_item_Out]
+
+class Prv_crunchyroll_CrunchyrollProfileList_Out_items_item_Out(TypedDict):
+    id: str
+    name: str
+    avatar: str | None
+    maturityRating: str | None
+    isPrimary: bool | None
+
 class Prv_crunchyroll_CrunchyrollSearchCatalogArgs_In(TypedDict):
     query: str
     type: NotRequired[Literal["series"] | Literal["movie_listing"] | Literal["episode"] | Literal["top_results"]]
@@ -31530,14 +31579,6 @@ class Prv_crunchyroll_CrunchyrollEpisodeRow_Out(TypedDict):
     slug: str | None
     url: str | None
     thumbnail: str | None
-
-class Prv_crunchyroll_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_crunchyroll_CrunchyrollBrowseCatalogArgs_In(TypedDict):
     sort: NotRequired[Literal["popularity"] | Literal["newly_added"] | Literal["alphabetical"]]
@@ -31737,6 +31778,46 @@ class Prv_crunchyroll_CrunchyrollReleaseCalendar_Out_days_item_Out_episodes_item
     title: str
     episodeId: str
     audioLocales: list[str]
+
+class Prv_crunchyroll_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_crunchyroll_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_crunchyroll_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_crunchyroll_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_crunchyroll_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_crunchyroll_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_crunchyroll_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_crunchyroll_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_crutchfield_SearchArgs_In(TypedDict):
     query: str
@@ -56536,9 +56617,6 @@ class Prv_haydenhomes_HaydenhomesQuickMoveIn_Out(TypedDict):
     latitude: float | None
     longitude: float | None
 
-class Prv_hccts_CheckApplicationAvailabilityArgs_In(TypedDict):
-    refresh: NotRequired[bool]
-
 class Prv_hccts_ApplicationStatus_Out(TypedDict):
     available: bool
     formUrl: str
@@ -59691,7 +59769,7 @@ class Prv_huggingface_HuggingFaceTag_Out(TypedDict):
     label: str
     group: str
 
-class Prv_huggingface_HuggingFaceRepoListArgs_In(TypedDict):
+class Prv_huggingface_HuggingFaceRepoFilesArgs_In(TypedDict):
     id: str
     type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
     revision: NotRequired[str]
@@ -59711,8 +59789,6 @@ class Prv_huggingface_HuggingFaceRepoArgs_In(TypedDict):
     type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
     revision: NotRequired[str]
     path: NotRequired[str]
-    recursive: NotRequired[bool]
-    limit: NotRequired[float]
 
 class Prv_huggingface_HuggingFaceRepoFile_Out(TypedDict):
     id: str
@@ -59722,6 +59798,13 @@ class Prv_huggingface_HuggingFaceRepoFile_Out(TypedDict):
     content: str
     truncated: bool
     frontMatter: Mapping[str, str | list[str]] | None
+
+class Prv_huggingface_HuggingFaceRepoCommitsArgs_In(TypedDict):
+    id: str
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
+    revision: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_huggingface_HuggingFaceCommit_Out(TypedDict):
     id: str
@@ -59735,7 +59818,6 @@ class Prv_huggingface_HuggingFaceDiscussionArgs_In(TypedDict):
     type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
     status: NotRequired[Literal["all"] | Literal["open"] | Literal["closed"]]
     page: NotRequired[float]
-    num: NotRequired[float]
     after: NotRequired[str]
 
 class Prv_huggingface_HuggingFaceDiscussionList_Out(TypedDict):
@@ -59764,6 +59846,11 @@ class Prv_huggingface_ListCoverage_Out(TypedDict):
     partial: bool | None
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
+
+class Prv_huggingface_HuggingFaceOneDiscussionArgs_In(TypedDict):
+    id: str
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
+    num: float
 
 class Prv_huggingface_HuggingFaceDiscussion_Out(TypedDict):
     id: str
@@ -116290,8 +116377,21 @@ class Prv_ticketmaster_nl_EventRow_Out(TypedDict):
     saleStatus: str
     url: str
 
+Prv_tigernet_princeton_TigerNetOptions_In = TypedDict(
+    "Prv_tigernet_princeton_TigerNetOptions_In",
+    {
+    "after": NotRequired[str],
+    "from": NotRequired[str],
+    "to": NotRequired[str],
+    "days": NotRequired[float],
+    "location": NotRequired[str],
+    "limit": NotRequired[float],
+    },
+)
+
 class Prv_tigernet_princeton_TigernetEvent_Out(TypedDict):
     id: str | None
+    description: str | None
     title: str
     startsAt: str
     endsAt: str | None
@@ -140964,10 +141064,10 @@ class Prv_avature(Protocol):
 class Prv_avenuehealthcare(Protocol):
     """Search for available clinics and services at Avenue Healthcare locations in Kenya."""
 
-    async def search(self, args: Prv_avenuehealthcare_SearchArgs_In, /) -> Prv_avenuehealthcare_SearchResult_Out:
-        """Search for available clinics and services across Avenue Healthcare locations in Kenya
-        (Nairobi, Kisumu, Thika, Nakuru, Eldoret, Mombasa). Returns the site's own list of
-        locations, medical centres and services.
+    async def search(self, /) -> Prv_avenuehealthcare_SearchResult_Out:
+        """Every location, medical centre and service Avenue Healthcare's booking form offers in
+        Kenya (Nairobi, Kisumu, Thika, Nakuru, Eldoret, Mombasa). Takes no filter: the form does
+        not say which centre offers which service.
         """
 
 class Prv_avis(Protocol):
@@ -149427,7 +149527,7 @@ class Prv_craigslist(Protocol):
         Needs the caller signed in; a dead sign-in throws.
         """
 
-    async def saveSearch(self, args: str | Prv_craigslist_CraigslistSearchArgs_In, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistSaveSearchResult_Out:
+    async def saveSearch(self, args: str | Prv_craigslist_CraigslistSaveSearchArgs_In, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistSaveSearchResult_Out:
         """Saves a Craigslist search (keyword, area, category, price range) to the signed-in
         caller's saved searches, then reads the saved-searches tab back to confirm it is listed.
         Needs the caller signed in; a dead sign-in throws.
@@ -149675,6 +149775,17 @@ class Prv_crunchyroll(Protocol):
     genre and simulcast season; watchlist, history and lists for a signed-in caller.
     """
 
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_crunchyroll_CrunchyrollAccount_Out:
+        """Reads the signed-in caller's account: id, email, whether the email is verified and when
+        it was created.
+        """
+
+    async def getWatchlist(self, args: Prv_crunchyroll_CrunchyrollWatchlistArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_crunchyroll_CrunchyrollWatchlist_Out:
+        """Lists the signed-in caller's watchlist with whether each title has a new episode."""
+
+    async def listProfiles(self, opts: ConnectionOption | None = None, /) -> Prv_crunchyroll_CrunchyrollProfileList_Out:
+        """Lists the profiles on the signed-in caller's account (name, avatar, maturity setting)."""
+
     async def searchCatalog(self, args: Prv_crunchyroll_CrunchyrollSearchCatalogArgs_In, /) -> Prv_crunchyroll_CrunchyrollSearchPage_Out:
         """Search Crunchyroll's anime catalog by title words: series, movies or episodes with ids
         that feed getSeries, listSeasons and listEpisodes.
@@ -149731,6 +149842,18 @@ class Prv_crunchyroll(Protocol):
     async def getReleaseCalendar(self, args: Prv_crunchyroll_CrunchyrollReleaseCalendarArgs_In, /) -> Prv_crunchyroll_CrunchyrollReleaseCalendar_Out:
         """Lists the episodes released in the last 1-14 days (default 7) grouped by day, with
         series and dub languages. Past releases only, not upcoming.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_crunchyroll_signup_return_u0_Out | Prv_crunchyroll_signup_return_u1_Out | Prv_crunchyroll_signup_return_u2_Out | Prv_crunchyroll_signup_return_u3_Out:
+        """Makes a NEW Crunchyroll account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_crunchyroll_confirmSignup_return_u0_Out | Prv_crunchyroll_confirmSignup_return_u1_Out | Prv_crunchyroll_confirmSignup_return_u2_Out | Prv_crunchyroll_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_crutchfield(Protocol):
@@ -153235,29 +153358,34 @@ class Prv_ebay(Protocol):
         """
 
     async def getSellerListings(self, args: Prv_ebay_getSellerListings_args_In, /) -> list[Prv_ebay_ebayItem_Out]:
-        """Lists one seller's own eBay listings by seller username, searched by `query` when given.
-        Without a `query` it reads eBay's own page even if you sent a key (eBay's Browse API
-        cannot filter by seller alone). Returns listing title, price, condition, buying option,
-        seller and item URL. No key needed: without one (or with a key eBay refuses) it reads
-        eBay's own www.ebay.com pages in a browser (slower, ~30-45 s; seller null on search
-        rows); your eBay OAuth key uses the Browse API. `limit` caps the row count (default 20,
-        ceiling 200). `source` on each result says which door answered; `source: "api"` forces
-        the Browse API (never falls back), `source: "site"` forces eBay's own page (never spends
-        the key).
+        """Lists one seller's own eBay listings, searched by `query` when given. `seller` is a
+        username, an eBay store's name or a store/seller page address; a store's username is
+        looked up and named in a note. Throws for a name eBay has neither a username nor a store
+        for. Without a `query` it reads eBay's own page even if you sent a key (eBay's Browse
+        API cannot filter by seller alone). Returns listing title, price, condition, buying
+        option, seller and item URL. No key needed: without one (or with a key eBay refuses) it
+        reads eBay's own www.ebay.com pages in a browser (slower, ~30-45 s; seller null on
+        search rows); your eBay OAuth key uses the Browse API. `limit` caps the row count
+        (default 20, ceiling 200). `source` on each result says which door answered; `source:
+        "api"` forces the Browse API (never falls back), `source: "site"` forces eBay's own page
+        (never spends the key).
         """
 
     async def getSellerProfile(self, args: str | Prv_ebay_getSellerProfile_args_u1_In, /) -> Prv_ebay_ebaySellerProfile_Out:
-        """Reads one eBay seller's public feedback profile by username — lifetime feedback score,
-        positive-feedback percentage over the last 12 months, business or individual seller, the
-        date they joined, the country eBay lists them in, and their eBay Store when they run
-        one. Needs no eBay OAuth key. Throws for a username eBay has no profile for.
+        """Reads one eBay seller's public feedback profile by username, eBay store name or
+        store/seller page address (a store's username is looked up and named in a note) —
+        lifetime feedback score, positive-feedback percentage over the last 12 months, business
+        or individual seller, the date they joined, the country eBay lists them in, and their
+        eBay Store when they run one. Needs no eBay OAuth key. Throws for a name eBay has
+        neither a username nor a store for.
         """
 
     async def getSellerFeedback(self, args: str | Prv_ebay_getSellerFeedback_args_u1_In, /) -> Prv_ebay_ebaySellerFeedback_Out:
         """Reads the written comments buyers left a seller on eBay, newest first — rating, comment
         text, masked buyer name, item and price, verified purchase. `rating: "negative"` (or
-        neutral/positive) narrows to the last 12 months; page with `page` while `hasMore`. Needs
-        no eBay OAuth key.
+        neutral/positive) narrows to the last 12 months; page with `page` while `hasMore`.
+        `seller` is a username, an eBay store name or a store/seller page address. Needs no eBay
+        OAuth key.
         """
 
     async def searchAutocomplete(self, args: str | Prv_ebay_searchAutocomplete_args_u1_In, /) -> Prv_ebay_ebayAutocompleteResult_Out:
@@ -161612,7 +161740,7 @@ class Prv_hccts(Protocol):
     education programs.
     """
 
-    async def checkApplicationAvailability(self, args: Prv_hccts_CheckApplicationAvailabilityArgs_In, /) -> Prv_hccts_ApplicationStatus_Out:
+    async def checkApplicationAvailability(self, /) -> Prv_hccts_ApplicationStatus_Out:
         """Checks if the HCCTS online application form is currently accessible and returns the
         application status.
         """
@@ -162818,15 +162946,16 @@ class Prv_huggingface(Protocol):
         "pipeline_tag" }).
         """
 
-    async def listRepoFiles(self, args: str | Prv_huggingface_HuggingFaceRepoListArgs_In, /) -> list[Prv_huggingface_HuggingFaceRepoEntry_Out]:
+    async def listRepoFiles(self, args: str | Prv_huggingface_HuggingFaceRepoFilesArgs_In, /) -> list[Prv_huggingface_HuggingFaceRepoEntry_Out]:
         """The files and folders of a public model, dataset or Space repo (`type` defaults to
         model) at a `revision` (default main), with sizes and whether a file is stored in LFS.
-        `path` opens a subfolder, `recursive: true` walks everything. THROWS on a repo the Hub
-        has no public copy of. Example: listRepoFiles({ id: "openai-community/gpt2" }). The
-        array also carries `coverage` (the Hub states no total; a folder past 1,000 entries
-        comes in pages): pass `rows.coverage?.nextCursor` back as `after` with the same
-        arguments for the next page, null when the folder ended. `coverage` does not survive
-        `JSON.stringify(rows)`, so read it off the array first.
+        `path` opens a subfolder, `recursive: true` walks everything, `limit` 1-1000 (default
+        1000) is the page size. THROWS on a repo the Hub has no public copy of. Example:
+        listRepoFiles({ id: "openai-community/gpt2" }). The array also carries `coverage` (the
+        Hub states no total; a folder past 1,000 entries comes in pages): pass
+        `rows.coverage?.nextCursor` back as `after` with the same arguments for the next page,
+        null when the folder ended. `coverage` does not survive `JSON.stringify(rows)`, so read
+        it off the array first.
         """
 
     async def getRepoFile(self, args: str | Prv_huggingface_HuggingFaceRepoArgs_In, /) -> Prv_huggingface_HuggingFaceRepoFile_Out:
@@ -162837,7 +162966,7 @@ class Prv_huggingface(Protocol):
         "openai-community/gpt2" }).
         """
 
-    async def listRepoCommits(self, args: str | Prv_huggingface_HuggingFaceRepoListArgs_In, /) -> list[Prv_huggingface_HuggingFaceCommit_Out]:
+    async def listRepoCommits(self, args: str | Prv_huggingface_HuggingFaceRepoCommitsArgs_In, /) -> list[Prv_huggingface_HuggingFaceCommit_Out]:
         """The commit history of a public model, dataset or Space repo, newest first: id, title,
         message, author usernames and date. `revision` defaults to main; `limit` 1-100, default
         20. Example: listRepoCommits({ id: "openai-community/gpt2", limit: 5 }). The array also
@@ -162857,7 +162986,7 @@ class Prv_huggingface(Protocol):
         not repeated), null when the list ended.
         """
 
-    async def getDiscussion(self, args: Prv_huggingface_HuggingFaceDiscussionArgs_In, /) -> Prv_huggingface_HuggingFaceDiscussion_Out:
+    async def getDiscussion(self, args: Prv_huggingface_HuggingFaceOneDiscussionArgs_In, /) -> Prv_huggingface_HuggingFaceDiscussion_Out:
         """One discussion or pull request on a public repo, with its events in order: comments
         (text), status changes and commits. Hidden comments come back with `hidden: true` and no
         text. Take `num` from listDiscussions. Example: getDiscussion({ id:
@@ -186817,9 +186946,9 @@ class Prv_sweathouz(Protocol):
         """Cancels the signed-in customer's SWTHZ appointment matching the given studio, date and
         time. NEEDS A SIGN-IN: pauses the run for a caller sign-in when none is held. The
         account dashboard's own layout has never been captured, so this matches a booking row by
-        its visible date/time text and a nearby "Cancel" control, and REFUSES rather than guess
-        when no such row is found. `message` is whatever the site's own UI reported after the
-        attempt.
+        its visible studio, date and time text and the one "Cancel" control, and REFUSES rather
+        than guess when no such row, or more than one, is found. `message` is whatever the
+        site's own UI reported after the attempt.
         """
 
 class Prv_szukajwarchiwach_gov_pl(Protocol):
@@ -188705,13 +188834,17 @@ class Prv_tigernet_princeton(Protocol):
     TigerNet needs a Princeton login.
     """
 
-    async def listEvents(self, /) -> list[Prv_tigernet_princeton_TigernetEvent_Out]:
-        """Lists the upcoming public events on Princeton's TigerNet alumni calendar (regional club
-        gatherings, TigerSide Chats, class events): title, start and end time with offset,
-        address, organizer and event URL. Takes no argument and needs no sign-in (the site's
-        ?page=2 returns a superset of page 1, so there is no paging). Everything else on
-        TigerNet (directory, groups, feeds, notifications) is behind a Princeton login and is
-        not built.
+    async def listEvents(self, options: Prv_tigernet_princeton_TigerNetOptions_In | None = None, /) -> list[Prv_tigernet_princeton_TigernetEvent_Out]:
+        """Lists public Princeton TigerNet events by start time across calendar pages. Defaults to
+        the next 30 days and 50 results. Filter by upcoming ISO from (inclusive), to
+        (exclusive), days (1–365), location (address contains), or limit (1–200). Pass
+        coverage.nextCursor as after with the same filters for more results. Member profiles,
+        groups and notifications require your own Princeton connection and are unavailable here.
+        """
+
+    async def getEvent(self, eventId: str, /) -> Prv_tigernet_princeton_TigernetEvent_Out:
+        """Reads a public TigerNet event by string ID from listEvents, including the site's
+        description when available. Member-only details are unavailable.
         """
 
 class Prv_tiktok(Protocol):

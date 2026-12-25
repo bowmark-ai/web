@@ -1,5 +1,5 @@
 {
-  "version": "7bd4a16c73fdfe80507c66110ac551d9af2c437d0a364c7d472f3ff2b4884aa6",
+  "version": "a2d683375fa40faa8b2f9105b7148cd9f2626335600155238b5048af67861439",
   "units": {
     "address_validation": {
       "defs": {
@@ -26573,41 +26573,12 @@
       }
     },
     "providers.avenuehealthcare": {
-      "defs": {
-        "SearchArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "location",
-              "schema": {
-                "k": "string"
-              },
-              "optional": true
-            },
-            {
-              "name": "service",
-              "schema": {
-                "k": "string"
-              },
-              "optional": true
-            }
-          ]
-        }
-      },
+      "defs": {},
       "functions": {
-        "search": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "SearchArgs"
-            },
-            "optional": false
-          }
-        ]
+        "search": []
       },
       "digests": {
-        "search": "5122b23beb28c06c"
+        "search": "da385137a2ebbb07"
       }
     },
     "providers.avis": {
@@ -37520,21 +37491,21 @@
         ]
       },
       "digests": {
-        "autocompleteDestination": "6ba4a6a765bf4cab",
-        "search": "d63042d1022650ff",
-        "getProperty": "6cf5359559c49767",
-        "listAvailability": "375c584a0940944c",
-        "checkPrice": "2a7b3648ec1549c4",
-        "listPropertyReviews": "3286919c134093c9",
-        "listFilterOptions": "90853e2fd1701fe7",
-        "listPropertyPhotos": "2fec80c97e0072f8",
-        "getReviewBreakdown": "798810beead5ea2f",
-        "listBookings": "427049ec26ffc19f",
-        "getBooking": "d7e2f8249c44a317",
-        "listWishlist": "5e1cd0a3dc9034fc",
-        "addToWishlist": "b832338a85717020",
-        "removeFromWishlist": "b832338a85717020",
-        "getAccountProfile": "1d1470bf918cf04b"
+        "autocompleteDestination": "398e5dab6646a0ad",
+        "search": "13597945d99f079e",
+        "getProperty": "712503e86875a772",
+        "listAvailability": "fba18f4ddff3c8cb",
+        "checkPrice": "57dcf83454031a38",
+        "listPropertyReviews": "7ec2fe76b5f94f97",
+        "listFilterOptions": "c02ae87b0ceb1974",
+        "listPropertyPhotos": "f2bebf749184651c",
+        "getReviewBreakdown": "b56e0e9f74a58074",
+        "listBookings": "627b640503a23233",
+        "getBooking": "339dcf23e79ee623",
+        "listWishlist": "92b02cfeeb50a00d",
+        "addToWishlist": "29aff5e23dc9a4ef",
+        "removeFromWishlist": "29aff5e23dc9a4ef",
+        "getAccountProfile": "dcd45c7fe360be36"
       }
     },
     "providers.booksy": {
@@ -61812,6 +61783,85 @@
             }
           ]
         },
+        "CraigslistSaveSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "area",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "minPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "date"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "priceasc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "pricedsc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "rel"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "postal",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "distanceMiles",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "CraigslistSearchArgs": {
           "k": "object",
           "props": [
@@ -62342,7 +62392,7 @@
                 },
                 {
                   "k": "ref",
-                  "name": "CraigslistSearchArgs"
+                  "name": "CraigslistSaveSearchArgs"
                 }
               ]
             },
@@ -62602,30 +62652,30 @@
         ]
       },
       "digests": {
-        "getListing": "c7afba9bf7d81db9",
-        "getAccountHome": "b148cef6f144412b",
-        "listFavorites": "f7b4790fa938334d",
-        "listSavedSearches": "e38799cca5557d40",
-        "addFavorite": "a8314151f62c1a4e",
-        "editPosting": "7deca95cafe47491",
-        "createPosting": "a3b37c4902246125",
-        "replyToListing": "feaa7132a6db4b4f",
-        "updateAccountSettings": "905fa47fa27095ed",
-        "deletePosting": "e0a36d2c56b0cc67",
-        "renewPosting": "e0a36d2c56b0cc67",
-        "repostPosting": "e0a36d2c56b0cc67",
-        "saveSearch": "e5b9f32bcf1e73eb",
-        "getListingImages": "66e3334911046bd6",
-        "getListingMap": "b724337f30d61503",
-        "listAreas": "5abdcd72bfa4198b",
-        "listCategories": "207ebe2eef674e82",
-        "searchForSale": "e2728db2e32b3dc1",
-        "searchHousing": "f070cca1e5f0b2e9",
-        "searchNearby": "2431f2eb00efaa6e",
-        "searchJobs": "16d83329540ca6e2",
-        "searchListings": "e2728db2e32b3dc1",
-        "signup": "0e9fd728066a40e3",
-        "confirmSignup": "2a4da0a4c910865a"
+        "getListing": "c78b34583cd2da61",
+        "getAccountHome": "bfcacad63d96489c",
+        "listFavorites": "1c7a181a9e0ec686",
+        "listSavedSearches": "503bc1bea5626269",
+        "addFavorite": "1db3185187f35e32",
+        "editPosting": "68804b21ce85e672",
+        "createPosting": "d956daf5af280d30",
+        "replyToListing": "3ad760e7045323b2",
+        "updateAccountSettings": "f06a86df248c28d7",
+        "deletePosting": "99f99352b3e444a4",
+        "renewPosting": "99f99352b3e444a4",
+        "repostPosting": "99f99352b3e444a4",
+        "saveSearch": "09d544b23c5f2bb6",
+        "getListingImages": "baf4bfe2d7db075c",
+        "getListingMap": "aac96102c65bb4e5",
+        "listAreas": "9ffcd4265521e23b",
+        "listCategories": "800a9847c41430c9",
+        "searchForSale": "676f9e55ca8c4669",
+        "searchHousing": "05e43135e4b04a79",
+        "searchNearby": "3714e86696862505",
+        "searchJobs": "e36b487cb431c9ef",
+        "searchListings": "676f9e55ca8c4669",
+        "signup": "754c612a8fdc2b34",
+        "confirmSignup": "bd978eae6031be2d"
       }
     },
     "providers.crateandbarrel": {
@@ -63275,9 +63325,99 @@
               "optional": false
             }
           ]
+        },
+        "CrunchyrollWatchlistArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getWatchlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CrunchyrollWatchlistArgs"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listProfiles": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "searchCatalog": [
           {
             "name": "args",
@@ -63379,21 +63519,44 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchCatalog": "48657585d1c76063",
-        "browseCatalog": "9e719d2ff9412b1c",
-        "listGenres": "be84ad183cc8e3e9",
-        "listSimulcastSeasons": "21b7c6a2c30124d4",
-        "getSeries": "c02266c6790a7959",
-        "listSeasons": "26a98fb7d22a07fb",
-        "listEpisodes": "9ec54f2c6c73ebd5",
-        "getSimilarSeries": "c8827412b1965a59",
-        "getEpisode": "fb2a69361a75325b",
-        "getSeriesRating": "064936999a3d9fc8",
-        "getMovie": "a60cc4fc9dce3174",
-        "getReleaseCalendar": "3add70c5e8bb7e73"
+        "getAccount": "c01835fa07d430de",
+        "getWatchlist": "1850fbaeb89f613d",
+        "listProfiles": "be12708ada6b8fe3",
+        "searchCatalog": "2238c82e07ec8d58",
+        "browseCatalog": "418f6cb57356e312",
+        "listGenres": "69ee04610a5b4c87",
+        "listSimulcastSeasons": "b2659b282c6d2745",
+        "getSeries": "11feccc91d93c530",
+        "listSeasons": "33befe72f364f44a",
+        "listEpisodes": "4f370de0aaac2cf9",
+        "getSimilarSeries": "78156d1089ab092b",
+        "getEpisode": "8e7c08a139c8d3c1",
+        "getSeriesRating": "1cfbace50b9620f3",
+        "getMovie": "0575f77ad48188ff",
+        "getReleaseCalendar": "cd69e86ce60faf42",
+        "signup": "980aa37f6b6363fa",
+        "confirmSignup": "b8e639dda16e0859"
       }
     },
     "providers.crutchfield": {
@@ -117910,34 +118073,12 @@
       }
     },
     "providers.hccts": {
-      "defs": {
-        "CheckApplicationAvailabilityArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "refresh",
-              "schema": {
-                "k": "boolean"
-              },
-              "optional": true
-            }
-          ]
-        }
-      },
+      "defs": {},
       "functions": {
-        "checkApplicationAvailability": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "CheckApplicationAvailabilityArgs"
-            },
-            "optional": false
-          }
-        ]
+        "checkApplicationAvailability": []
       },
       "digests": {
-        "checkApplicationAvailability": "11904e1e0b3ad51d"
+        "checkApplicationAvailability": "c0f19b2a1ad5d411"
       }
     },
     "providers.healthcare_gov": {
@@ -123652,13 +123793,6 @@
               "optional": true
             },
             {
-              "name": "num",
-              "schema": {
-                "k": "number"
-              },
-              "optional": true
-            },
-            {
               "name": "after",
               "schema": {
                 "k": "string"
@@ -123754,6 +123888,46 @@
                 "k": "string"
               },
               "optional": true
+            }
+          ]
+        },
+        "HuggingFaceOneDiscussionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "model"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "dataset"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "space"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "num",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
             }
           ]
         },
@@ -123925,11 +124099,44 @@
                 "k": "string"
               },
               "optional": true
+            }
+          ]
+        },
+        "HuggingFaceRepoCommitsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
             },
             {
-              "name": "recursive",
+              "name": "type",
               "schema": {
-                "k": "boolean"
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "model"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "dataset"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "space"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "revision",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             },
@@ -123939,10 +124146,17 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
-        "HuggingFaceRepoListArgs": {
+        "HuggingFaceRepoFilesArgs": {
           "k": "object",
           "props": [
             {
@@ -124728,7 +124942,7 @@
                 },
                 {
                   "k": "ref",
-                  "name": "HuggingFaceRepoListArgs"
+                  "name": "HuggingFaceRepoFilesArgs"
                 }
               ]
             },
@@ -124764,7 +124978,7 @@
                 },
                 {
                   "k": "ref",
-                  "name": "HuggingFaceRepoListArgs"
+                  "name": "HuggingFaceRepoCommitsArgs"
                 }
               ]
             },
@@ -124786,7 +125000,7 @@
             "name": "args",
             "schema": {
               "k": "ref",
-              "name": "HuggingFaceDiscussionArgs"
+              "name": "HuggingFaceOneDiscussionArgs"
             },
             "optional": false
           }
@@ -125479,56 +125693,56 @@
         ]
       },
       "digests": {
-        "listTrendingModels": "5c8581d95a2cb23c",
-        "searchModels": "6ed7ce069b73e9ba",
-        "getModel": "a46ef42451929822",
-        "searchDatasets": "d4de90714633d21d",
-        "listTrendingDatasets": "0fb988a432d3eda6",
-        "getDataset": "63e7f8d2e1d2f561",
-        "listDatasetSplits": "45521ec03a4c55b8",
-        "previewDatasetRows": "d7ba7b516a41b36a",
-        "searchDatasetRows": "ec4b10e1b9c424aa",
-        "searchSpaces": "b6a0355d07f834d7",
-        "listTrendingSpaces": "9fad42d547ad19ae",
-        "getSpace": "c148f31b8b5b6722",
-        "quickSearch": "3616727e2deab60b",
-        "listTasks": "11388302eb8e6534",
-        "listRepoFiles": "b8e34e4065425274",
-        "getRepoFile": "f127c470a39b7b28",
-        "listRepoCommits": "775ec59cbd9263fd",
-        "listDiscussions": "d06d93377042d310",
-        "getDiscussion": "2e75b0e843026362",
-        "getUser": "96d3e7aeb81cea4b",
-        "getOrganization": "96d3e7aeb81cea4b",
-        "listRepoLikers": "fc9393b119a42beb",
-        "listOrganizationMembers": "7d10706e52967e48",
-        "listUserFollowers": "7d10706e52967e48",
-        "listUserFollowing": "7d10706e52967e48",
-        "searchCollections": "c43909c0adbb8be6",
-        "getCollection": "22a6ee05ba0f4bdd",
-        "listUserActivity": "f5b2e0e4b4edd145",
-        "listDailyPapers": "ebe90eba4ed2924e",
-        "searchPapers": "c07625ffe0acd8fa",
-        "getPaper": "3429594f5d35b59b",
-        "listPosts": "29cc7c7c6455a8f5",
-        "followUser": "8dfe26d1edfd770d",
-        "unfollowUser": "8dfe26d1edfd770d",
-        "runSpace": "e4b9a626cb63f279",
-        "listBlogPosts": "91bc8f8358bf60e2",
-        "getMyAccount": "fb7e6ec13314812b",
-        "listNotifications": "ace0fc07a80d83e1",
-        "likeRepo": "373cb4874641caf3",
-        "unlikeRepo": "373cb4874641caf3",
-        "createCollection": "f6c855173a7bb3f0",
-        "addToCollection": "d549019cfe37d75a",
-        "deleteCollection": "bcf4212d9e98e505",
-        "createRepo": "77c7c47228100687",
-        "deleteRepo": "ab711460c3b0b1cd",
-        "uploadFile": "05aa02261b542d35",
-        "updateRepoSettings": "47cebe61b6b36d32",
-        "createDiscussion": "9781fa3646bbb1d2",
-        "commentOnDiscussion": "135f053ed7eb1272",
-        "requestRepoAccess": "a8f5124a30469f63"
+        "listTrendingModels": "5a91532a83dad4e8",
+        "searchModels": "6a4394c04dc9089e",
+        "getModel": "362d45f906218f23",
+        "searchDatasets": "9d7128ef91f6d8a8",
+        "listTrendingDatasets": "43b84527e89e7055",
+        "getDataset": "2487e32c92c976d6",
+        "listDatasetSplits": "0f350d0b20b220de",
+        "previewDatasetRows": "2d02aca03170e9fe",
+        "searchDatasetRows": "8e9ad9ddb1963266",
+        "searchSpaces": "17d863c170dc3ac8",
+        "listTrendingSpaces": "d1c4e3998d846612",
+        "getSpace": "324b9af7b98f422b",
+        "quickSearch": "dc1b9a282725e898",
+        "listTasks": "8cb5c22b24352aeb",
+        "listRepoFiles": "5655a95f488264ad",
+        "getRepoFile": "1e3886fa06ec8542",
+        "listRepoCommits": "c7fa0890798f7e09",
+        "listDiscussions": "7fc26ef0483848e3",
+        "getDiscussion": "473f5e17ae0e83cb",
+        "getUser": "5674a2f5b23b8a2a",
+        "getOrganization": "5674a2f5b23b8a2a",
+        "listRepoLikers": "90a7303c337b644b",
+        "listOrganizationMembers": "c9b52ed124535448",
+        "listUserFollowers": "c9b52ed124535448",
+        "listUserFollowing": "c9b52ed124535448",
+        "searchCollections": "85543eee825df83e",
+        "getCollection": "0744c62a2e1f194f",
+        "listUserActivity": "fd60d51b56fff3e5",
+        "listDailyPapers": "33724c79593d3a00",
+        "searchPapers": "7b745f9d65a51afc",
+        "getPaper": "fd32188f0993d864",
+        "listPosts": "2eec4892a76647dc",
+        "followUser": "31036e6995774292",
+        "unfollowUser": "31036e6995774292",
+        "runSpace": "f5934dabe30e3844",
+        "listBlogPosts": "03b5a202024c4769",
+        "getMyAccount": "d9c2e07ca47c5f2a",
+        "listNotifications": "ba3c99c19c04158b",
+        "likeRepo": "a733851f903709e5",
+        "unlikeRepo": "a733851f903709e5",
+        "createCollection": "09932d85ee631973",
+        "addToCollection": "aa8a92eeb060fa7b",
+        "deleteCollection": "c2a8f31d1604d7dd",
+        "createRepo": "e994cbf322bf2585",
+        "deleteRepo": "115fa6d86d128436",
+        "uploadFile": "b6de8dd6ad57e770",
+        "updateRepoSettings": "7c28e2434219a070",
+        "createDiscussion": "b7abb3a08673c87a",
+        "commentOnDiscussion": "b8cb57e195484fbd",
+        "requestRepoAccess": "ecb9f4f7d108c19a"
       }
     },
     "providers.hulu": {
@@ -236788,38 +237002,38 @@
         ]
       },
       "digests": {
-        "searchGames": "a79e4f062981f8be",
-        "getGameDetails": "75f9e4d8c9e66511",
-        "listFeaturedGames": "a2115b8fd9168446",
-        "listGamesByCategory": "751189a2ac549dfe",
-        "getGameReviews": "1ff837db0ed3fa2a",
-        "getGameScreenshots": "b8b935ec752a7bb1",
-        "getGameVideos": "fa44f9aa8cb07747",
-        "getGameStats": "82ad2119b7f8a653",
-        "listNews": "c4772b423ec891bd",
-        "getNewsItem": "f28676ed1fd29250",
-        "searchNews": "c5c63d72538f48ed",
-        "listGameTags": "0213c81a851e7def",
-        "getAchievements": "067f21423807ced5",
-        "addToWishlist": "20c9216b5e083825",
-        "removeFromWishlist": "25c112888fc9b1e3",
-        "getWishlist": "28167448d176d34d",
-        "getLibrary": "d9725da1451cbcee",
-        "getProfile": "9b9172f0798ed431",
-        "editProfile": "6968b1d104c689e5",
-        "viewFriends": "963179b1e1f7cae3",
-        "addFriend": "c2008629190020b0",
-        "removeFriend": "f308a3e64985c19b",
-        "postComment": "c1c77abbb3a2700f",
-        "getPlayTime": "9f6a7651422a8637",
-        "viewMarketHistory": "58805bf832a59acb",
-        "viewInventory": "93f71f5ca62a706f",
-        "getMarketPrice": "abe98a0bf7200472",
-        "searchMarket": "a814fff0d78c5373",
-        "getCommunityHub": "7ca84e8b3f2f032e",
-        "listStoreSpecials": "e59622bec4afcf01",
-        "getGameDlc": "2ddb02b3d7ff9fd6",
-        "getSteamDeckCompatibility": "039bdf481e048aec"
+        "searchGames": "0da3cb139662995d",
+        "getGameDetails": "1d31b81dee94c2fb",
+        "listFeaturedGames": "7094f8882d5dfd77",
+        "listGamesByCategory": "9a93bbb1eb561fee",
+        "getGameReviews": "57389941da35f4cd",
+        "getGameScreenshots": "4482b31335325db6",
+        "getGameVideos": "a9c182017c617de1",
+        "getGameStats": "54d28e3197ab4f82",
+        "listNews": "a7aeff7bfa64a0b4",
+        "getNewsItem": "f3e84605d999c275",
+        "searchNews": "3a7a81e65ee5ad2c",
+        "listGameTags": "15ed092379b208e7",
+        "getAchievements": "5b91eec7ff7f8dd4",
+        "addToWishlist": "526b26717b1e94eb",
+        "removeFromWishlist": "79faa729b342692d",
+        "getWishlist": "f19edf7d622a1e40",
+        "getLibrary": "3b01f60ae3c87b3c",
+        "getProfile": "bd28505acd797242",
+        "editProfile": "01893d36a1c34b18",
+        "viewFriends": "5141303f22f6a7e3",
+        "addFriend": "ce4a46fdbd1cb6b9",
+        "removeFriend": "c929fa709644bdea",
+        "postComment": "de241736d45547aa",
+        "getPlayTime": "444798041850c6aa",
+        "viewMarketHistory": "00ba7da87f83d219",
+        "viewInventory": "daf94d894e1b39e0",
+        "getMarketPrice": "64eb6df663181444",
+        "searchMarket": "033a1bedf68f0016",
+        "getCommunityHub": "f6df59356690f4a4",
+        "listStoreSpecials": "8dcf2d249cf4bcd7",
+        "getGameDlc": "065b4918eb5afd06",
+        "getSteamDeckCompatibility": "faab62fa0d9f1998"
       }
     },
     "providers.stepstone": {
@@ -249842,12 +250056,79 @@
       }
     },
     "providers.tigernet_princeton": {
-      "defs": {},
+      "defs": {
+        "TigerNetOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "from",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "to",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "days",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "location",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
-        "listEvents": []
+        "listEvents": [
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "TigerNetOptions"
+            },
+            "optional": true
+          }
+        ],
+        "getEvent": [
+          {
+            "name": "eventId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
       },
       "digests": {
-        "listEvents": "42505716e00df468"
+        "listEvents": "86cc2bd6d73b7fb6",
+        "getEvent": "3b653ca71f5162cf"
       }
     },
     "providers.tiktok": {

@@ -104,7 +104,8 @@ const sodaRows = (page, need = []) => {
     try { msg = String(JSON.parse(b).message ?? "").slice(0, 100); } catch { /* not JSON */ }
     throw new Error(`source returned an error, not rows${msg ? `: ${msg}` : ""}`);
   }
-  const rows = JSON.parse(b.slice(b.indexOf("["), b.lastIndexOf("]") + 1) || "[]");
+  if (!b.includes("[")) throw new Error("source did not return a list of rows");
+  const rows = JSON.parse(b.slice(b.indexOf("["), b.lastIndexOf("]") + 1));
   if (!Array.isArray(rows)) throw new Error("source did not return a list of rows");
   const gone = rows.length ? need.filter((c) => !rows.some((r) => r && r[c] != null)) : [];
   if (gone.length) throw new Error(`source schema changed: no row carries ${gone.join(", ")}`);
@@ -814,6 +815,105 @@ if (isMiamiDade && houseNumber) {
     step("miami-dade-tax-receipt", "failed", String(e?.message ?? e).slice(0, 160));
   }
 } else step("miami-dade-tax-receipt", "skipped", isMiamiDade ? "no house number in the address" : "not in Miami-Dade County");
+
+// ---- Texas: the Comptroller's sales-tax permits name the taxpayer behind every outlet -----------
+// data.texas.gov jrea-zgmq, one row per outlet, any town in the state. A sole owner (IS) or couple
+// (PI) is the taxpayer themselves. A company's officers come from its franchise-tax account, joined
+// on the taxpayer number the permit row carries, never by name. A company too new to have filed a
+// public information report lists no officers: its registered agent is only a lead unless the
+// registered office is this storefront. No phone in either source.
+const isTexas = state === "TX";
+const TX_AGENT = /\b(registered|agents?|corporate|service|filings?|legalzoom|llc|inc)\b/i;
+// sameAddress ignores suites and reads "FM 1960" and "FM 2920" as one street ("fm"): an airport
+// concourse or a highway needs both to agree before a permit is this storefront's.
+const suiteOf = (s) => (/(?:\b(?:suite|ste|unit|spc|space|apt)\b\.?\s*#?|#)\s*([a-z0-9-]+)/i.exec(String(s ?? ""))?.[1] ?? "").replace(/-/g, "").toLowerCase();
+const roadOf = (s) => /\b(?:fm|rm|rr|sh|us|ih|cr|county road|state highway|highway|hwy|loop|spur|interstate)\s*(\d+)/i.exec(String(s ?? ""))?.[1] ?? "";
+const samePremises = (other) => [suiteOf, roadOf].every((of) => !of(address) || !of(other) || of(address) === of(other));
+const titled = (s) => String(s ?? "").replace(/\s+/g, " ").trim().toLowerCase().replace(/(^|[\s-]|\bo')([a-z])/g, (_, a, b) => a + b.toUpperCase());
+if (isTexas && houseNumber && streetWord && (/^\d{5}$/.test(zip) || town)) {
+  try {
+    const place = /^\d{5}$/.test(zip) ? `outlet_zip_code='${zip}'` : `upper(outlet_city)='${sql(town.toUpperCase())}'`;
+    const where = `${place} AND upper(outlet_address) like '${sql(houseNumber)} %${sql(streetWord)}%'`;
+    const rows = sodaRows(await readPage(`https://data.texas.gov/resource/jrea-zgmq.json?$select=taxpayer_number,taxpayer_name,taxpayer_organization_type,taxpayer_state,outlet_name,outlet_address,outlet_city,outlet_zip_code,outlet_permit_issue_date&$where=${encodeURIComponent(where)}&$order=outlet_permit_issue_date DESC&$limit=100`), ["taxpayer_name", "outlet_address"]);
+    const atAddress = rows.filter((r) => sameAddress(String(r.outlet_address ?? ""), address) && samePremises(r.outlet_address));
+    const mine = atAddress.filter((r) => sameNameHere(r.outlet_name ?? "", company, address, town) || sameName(r.taxpayer_name ?? "", company));
+    if (!mine.length) step("texas-sales-tax-permit", "no-match", `${atAddress.length} sales-tax permits at the address, none under this name`);
+    else if (new Set(mine.map((x) => x.taxpayer_number)).size > 1) {
+      // The table lists active permits only, so two holders of one name here are both trading
+      // (airport and food-hall operators): picking either one is a guess.
+      for (const x of mine.slice(0, 4)) others.push({ kind: "entity", name: String(x.taxpayer_name ?? ""), title: "Sales-tax permit holder", source: `Texas Comptroller sales tax permit, taxpayer ${x.taxpayer_number}` });
+      step("texas-sales-tax-permit", "ambiguous", "several different permit holders trade under this name at the address; refusing to pick one");
+    } else {
+      const r = mine[0];
+      const flags = [];
+      const src = `Texas Comptroller sales tax permit, taxpayer ${r.taxpayer_number}`;
+      const holder = String(r.taxpayer_name ?? "").replace(/\s+/g, " ").trim();
+      const individual = /^(IS|PI)$/.test(String(r.taxpayer_organization_type ?? ""));
+      step("texas-sales-tax-permit", "ok", `${individual ? "sole owner" : "company"} ${holder || "not stated"}, permit issued ${String(r.outlet_permit_issue_date ?? "").slice(0, 10)}`);
+      const offer = (cand) => {
+        if (!owner || (owner.confidence === "low" && cand.confidence !== "low")) {
+          if (owner) others.push({ kind: "owner", ...owner });
+          owner = cand;
+        } else others.push({ kind: "owner", ...cand });
+      };
+      if (individual) {
+        const [first, ...rest] = holder.split(/\s+AND\s+/i).map(titled).filter(personShape);
+        if (first) offer({ name: first, title: rest.length ? "Partner who holds the sales-tax permit" : "Sole owner on the sales-tax permit", confidence: "medium", contactType: "personal", source: src, flags: [...flags, ...(rest.length ? ["several-owners"] : [])] });
+        for (const p of rest) others.push({ kind: "owner", name: p, title: "Partner who holds the sales-tax permit", confidence: "medium", contactType: "personal", source: src, flags: [] });
+      } else if (holder) {
+        others.push({ kind: "entity", name: holder, title: "Sales-tax permit holder", source: src });
+        addEntityEdge({ dba: r.outlet_name, legalName: holder, source: src });
+        if (!owner || owner.confidence === "low") {
+          // Officers are the people running a storefront only for a small Texas operator. A chain's
+          // are head office (Starbucks, In-N-Out, Sweetgreen): out-of-state mail, or many outlets.
+          let local = false;
+          try {
+            if (String(r.taxpayer_state ?? "").toUpperCase() !== "TX") step("texas-officer-report", "skipped", "the permit holder's mailing address is outside Texas: its officers are head office, not this location");
+            else {
+              const [size] = sodaRows(await readPage(`https://data.texas.gov/resource/jrea-zgmq.json?$select=max(outlet_number::number) as last_outlet&$where=${encodeURIComponent(`taxpayer_number='${sql(r.taxpayer_number)}'`)}`), ["last_outlet"]);
+              local = Number(size?.last_outlet) <= 20;
+              if (!local) step("texas-officer-report", "skipped", `the permit holder has numbered ${size?.last_outlet ?? "an unknown number of"} outlets: its officers are head office, not this location`);
+            }
+          } catch (e) {
+            step("texas-officer-report", "failed", String(e?.message ?? e).slice(0, 160));
+          }
+          if (local) try {
+            const { account } = await spend("page", "https://comptroller.texas.gov", () => bowmark.providers.tx_comptroller.franchiseTaxStatus({ taxpayerId: String(r.taxpayer_number) }));
+            // Never write "franchise" here: the franchise graph below reads `source` for franchisor markers.
+            const acct = `Texas Comptroller officer report, taxpayer ${r.taxpayer_number} (${account?.name ?? holder})`;
+            const active = /^active/i.test(account?.rightToTransactTX ?? "");
+            const dead = active || !account?.rightToTransactTX ? [] : ["entity-not-active"];
+            const RANK = [/owner/i, /^(president|chief exec|ceo)/i, /^managing/i, /manag/i, /member/i, /partner/i, /director/i];
+            const rankOf = (t) => { const i = RANK.findIndex((re) => re.test(t ?? "")); return i < 0 ? RANK.length : i; };
+            const latest = Math.max(0, ...(account?.officers ?? []).map((o) => Number(o.year) || 0));
+            const people = (account?.officers ?? [])
+              .filter((o) => (Number(o.year) || 0) === latest && personShape(o.name) && !ENTITY_WORDS.test(o.name))
+              .sort((a, b) => rankOf(a.title) - rankOf(b.title));
+            const officers = people.filter((o, i) => people.findIndex((q) => fold(q.name) === fold(o.name)) === i);
+            const agent = String(account?.registeredAgent ?? "").trim();
+            const agentPerson = agent && !TX_AGENT.test(agent) && personShape(agent) ? titled(agent) : "";
+            step("texas-officer-report", officers.length ? "ok" : "empty", officers.length ? `${officers.length} officer(s) on the ${latest} report` : `no officer on file${agentPerson ? `; registered agent ${agentPerson}` : ""}`);
+            const officerTitle = (o) => titled(o.title).replace(/^Managing M$/, "Managing member").replace(/^General Pa$/, "General partner") || "Officer";
+            const [top, ...rest] = officers;
+            if (top) {
+              offer({ name: titled(top.name), title: officerTitle(top), confidence: active ? "medium" : "low", contactType: "personal", source: acct, entityName: account?.name ?? holder, flags: [...flags, ...dead, ...(rest.length ? ["several-owners"] : [])] });
+              for (const o of rest) others.push({ kind: "owner", name: titled(o.name), title: officerTitle(o), confidence: active ? "medium" : "low", contactType: "personal", source: acct, flags: [] });
+            } else if (agentPerson) {
+              // The same number and street in another city, or another suite, is a lawyer's office.
+              const office = String(account?.registeredOfficeAddress ?? "");
+              const here = sameAddress(office, address) && samePremises(office) && (!suiteOf(office) || suiteOf(address) === suiteOf(office)) && (zip ? office.includes(zip) : office.toLowerCase().includes(town));
+              offer({ name: agentPerson, title: "Registered agent", confidence: here && active ? "medium" : "low", contactType: "personal", source: acct, entityName: account?.name ?? holder, flags: [...flags, ...dead, "registry-filer"] });
+            }
+          } catch (e) {
+            step("texas-officer-report", "failed", String(e?.message ?? e).slice(0, 160));
+          }
+        }
+      }
+    }
+  } catch (e) {
+    step("texas-sales-tax-permit", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else step("texas-sales-tax-permit", "skipped", isTexas ? "needs a house number, street and a ZIP or town" : "not in Texas");
 
 // ---- Washington: the Secretary of State's filing for the license's UBI names the governors ----
 // The city license carries the entity's UBI, so the filing is matched exactly, never by name. A
@@ -1661,7 +1761,7 @@ if (!owner && SOS_OPEN_DATA[state]) {
     step(label, "failed", String(e?.message ?? e).slice(0, 160));
   }
 }
-if (!owner && !["IL", "NY", "CT", "CO", "OR"].includes(state) && !isLaCounty) step("state-registry", "skipped", `no registry route for ${state || "this state"} yet`);
+if (!owner && !["IL", "NY", "CT", "CO", "OR", "TX"].includes(state) && !isLaCounty)step("state-registry", "skipped", `no registry route for ${state || "this state"} yet`);
 
 // ---- identity graph: one person across sources, conflicts kept visible ---------------------
 // The sources each name people on their own. Here the evidence is combined by rule, with no new
