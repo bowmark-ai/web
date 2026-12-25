@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f770790432d088394fb4652218b60d5f17cbf621628739d9b175c85da0dc17bf
-# 104 capabilities, 1309 providers, 8270 typed functions, 20 refused.
+# Manifest version: d8b27b6f3e2d353d0d2594cf995c1c2943c98a2862263222035947c06b764038
+# 104 capabilities, 1310 providers, 8282 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -65661,6 +65661,232 @@ class Prv_iproyal_IproyalPlanTier_Out(TypedDict):
     price: float
     unit: str
     billingMode: Literal["subscription"] | Literal["payAsYouGo"] | None
+
+class Prv_iqcars_IqCarDetail_Out(TypedDict):
+    car: str
+    url: str
+    brand: str
+    model: str
+    brandArabic: str | None
+    modelArabic: str | None
+    trim: str | None
+    year: float | None
+    condition: str | None
+    mileage: float | None
+    mileageUnit: str | None
+    city: str
+    price: float | None
+    currency: Literal["USD"] | Literal["IQD"] | None
+    sold: bool
+    engine: str | None
+    cylinders: str | None
+    fuel: list[str]
+    transmission: str | None
+    seats: str | None
+    seatMaterial: str | None
+    color: str | None
+    paint: str | None
+    importCountry: str | None
+    plateType: str | None
+    plateCity: str | None
+    specifications: list[str]
+    showroom: str | None
+    listedAt: str | None
+
+class Prv_iqcars_IqDealDetail_Out(TypedDict):
+    deal: str
+    url: str
+    title: str
+    titleArabic: str | None
+    summary: str | None
+    category: str | None
+    price: float | None
+    regularPrice: float | None
+    currency: Literal["USD"] | Literal["IQD"] | None
+    endsAt: str | None
+    description: str | None
+    terms: str | None
+    image: str | None
+    related: list[Prv_iqcars_IqDeal_Out]
+
+class Prv_iqcars_IqDeal_Out(TypedDict):
+    deal: str
+    url: str
+    title: str
+    titleArabic: str | None
+    summary: str | None
+    category: str | None
+    price: float | None
+    regularPrice: float | None
+    currency: Literal["USD"] | Literal["IQD"] | None
+    endsAt: str | None
+
+class Prv_iqcars_IqShowroomDetail_Out(TypedDict):
+    showroom: str
+    name: str
+    nameArabic: str | None
+    city: str | None
+    carCount: float | None
+    url: str
+    id: float | None
+    address: str | None
+    image: str | None
+    carsListed: float
+    cars: list[Prv_iqcars_IqCar_Out]
+
+class Prv_iqcars_IqCar_Out(TypedDict):
+    car: str
+    url: str
+    brand: str
+    model: str
+    brandArabic: str | None
+    modelArabic: str | None
+    trim: str | None
+    year: float | None
+    condition: str | None
+    mileage: float | None
+    mileageUnit: str | None
+    city: str
+    price: float | None
+    currency: Literal["USD"] | Literal["IQD"] | None
+    sold: bool
+
+class Prv_iqcars_IqBrandList_Out(TypedDict):
+    results: list[Prv_iqcars_IqBrand_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_iqcars_IqBrand_Out(TypedDict):
+    brand: str
+    brandArabic: str | None
+
+class Prv_iqcars_listCategoryCars_args_In(TypedDict):
+    category: Literal["family"] | Literal["muscle"] | Literal["pickup"] | Literal["personal"] | Literal["van"] | Literal["us"] | Literal["gcc"] | Literal["ev"]
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_iqcars_IqCarPage_Out(TypedDict):
+    results: list[Prv_iqcars_IqCar_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_iqcars_listDeals_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_iqcars_IqDealPage_Out(TypedDict):
+    results: list[Prv_iqcars_IqDeal_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_iqcars_listModels_args_In(TypedDict):
+    brand: str
+
+class Prv_iqcars_IqModelList_Out(TypedDict):
+    results: list[Prv_iqcars_IqModel_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_iqcars_IqModel_Out(TypedDict):
+    model: str
+    modelArabic: str | None
+
+class Prv_iqcars_listNewModels_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_iqcars_IqNewModelPage_Out(TypedDict):
+    results: list[Prv_iqcars_IqNewModel_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_iqcars_IqNewModel_Out(TypedDict):
+    brand: str
+    model: str
+    year: float | None
+    url: str
+
+class Prv_iqcars_listNews_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_iqcars_IqNewsPage_Out(TypedDict):
+    results: list[Prv_iqcars_IqNews_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_iqcars_IqNews_Out(TypedDict):
+    title: str
+    publishedAt: str | None
+    url: str
+
+class Prv_iqcars_listPlates_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_iqcars_IqPlatePage_Out(TypedDict):
+    results: list[Prv_iqcars_IqPlate_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_iqcars_IqPlate_Out(TypedDict):
+    city: str
+    letter: str | None
+    number: str
+    plateType: str | None
+    price: float | None
+    currency: Literal["USD"] | Literal["IQD"] | None
+    url: str
+
+class Prv_iqcars_listShowrooms_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_iqcars_IqShowroomPage_Out(TypedDict):
+    results: list[Prv_iqcars_IqShowroom_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_iqcars_IqShowroom_Out(TypedDict):
+    showroom: str
+    name: str
+    nameArabic: str | None
+    city: str | None
+    carCount: float | None
+    url: str
+
+class Prv_iqcars_searchCars_args_In(TypedDict):
+    brand: NotRequired[str]
+    model: NotRequired[str]
+    condition: NotRequired[Literal["New"] | Literal["Used"]]
+    city: NotRequired[str]
+    minYear: NotRequired[float]
+    maxUsd: NotRequired[float]
+    page: NotRequired[float]
 
 class Prv_irs_IrsTaxTopicEntry_Out(TypedDict):
     number: str
@@ -158215,19 +158441,19 @@ class Prv_g2(Protocol):
         of `reviews`, from the first, are proven to be the newest, and a warning says why it is
         not all of them. `newest: false` skips that proof: any recent `limit` reviews, after one
         to a few requests. One call reads feeds for 22-40 s, fitted to what its run has left (up
-        to 45 s when it is the run's only G2 call and has a `limit`; or for `timeoutMs` less 3
-        s) and returns `coverage.nextCursor` when feeds are left; pass it back as `{ after }`
-        (alone, or with the same product) for the rest, which returns only reviews not returned
-        before. A `limit` cut also carries a cursor. Takes a G2 product URL (product page,
-        reviews page or a single review URL — `{ url }`) or `{ slug }`, an optional `stars`
-        filter (whole stars 1-5, one number or an array; G2's own buckets, so 5 also returns
-        4.5-star reviews and 1 returns 0-1), an optional `limit` (1-500, default all), `newest`,
-        `after` (a `coverage.nextCursor`) and `timeoutMs` (this call's deadline, 4000 or more).
-        Returns `product` { slug, name, url } — the CURRENT slug, so a renamed product comes
-        back under its new one — and `reviews`, each with id, url, title, rating (0-5, half
-        stars), publishedAt (ISO), reviewer { name, role, companySize, industry } ("Verified
-        User" when anonymous), likes, dislikes, problemsSolved, recommendations and every
-        question/answer pair verbatim. `coverage` says whether the walk is complete
+        to 45 s when it is the run's only G2 call, has a `limit` and will finish by then; or for
+        `timeoutMs` less 3 s) and returns `coverage.nextCursor` when feeds are left; pass it
+        back as `{ after }` (alone, or with the same product) for the rest, which returns only
+        reviews not returned before. A `limit` cut also carries a cursor. Takes a G2 product URL
+        (product page, reviews page or a single review URL — `{ url }`) or `{ slug }`, an
+        optional `stars` filter (whole stars 1-5, one number or an array; G2's own buckets, so 5
+        also returns 4.5-star reviews and 1 returns 0-1), an optional `limit` (1-500, default
+        all), `newest`, `after` (a `coverage.nextCursor`) and `timeoutMs` (this call's deadline,
+        4000 or more). Returns `product` { slug, name, url } — the CURRENT slug, so a renamed
+        product comes back under its new one — and `reviews`, each with id, url, title, rating
+        (0-5, half stars), publishedAt (ISO), reviewer { name, role, companySize, industry }
+        ("Verified User" when anonymous), likes, dislikes, problemsSolved, recommendations and
+        every question/answer pair verbatim. `coverage` says whether the walk is complete
         (`stopReason: "complete"`); `warnings` names a feed that failed (the cursor reads it
         again), one still full after every filter, or that a full feed was split by company
         size, region or role, which can leave a few reviews out (`coverage.partial` is then
@@ -165830,6 +166056,55 @@ class Prv_iproyal(Protocol):
         "datacenter", "isp" or "mobile") to read just that line. Residential tiers also carry
         billingMode (subscription vs. pay-as-you-go); the other lines publish one price per tier
         and leave it null.
+        """
+
+class Prv_iqcars(Protocol):
+    """Iraq's car marketplace: search new and used cars for sale with prices in USD or IQD, car
+    details, dealers, plates, deals, new models and car news.
+    """
+
+    async def getCar(self, car: str, /) -> Prv_iqcars_IqCarDetail_Out:
+        """Reads one car listing: engine, fuel, mileage, seats, transmission, paint, import
+        country, plate city and price. No seller contacts.
+        """
+
+    async def getDeal(self, deal: str, /) -> Prv_iqcars_IqDealDetail_Out:
+        """Reads one IQ Cars deal: English and Arabic title, description, price, category and
+        related deals.
+        """
+
+    async def getShowroom(self, showroom: str, /) -> Prv_iqcars_IqShowroomDetail_Out:
+        """Reads one IQ Cars dealer page: name, city, image and the cars it lists with prices."""
+
+    async def listBrands(self, /) -> Prv_iqcars_IqBrandList_Out:
+        """Lists IQ Cars' featured car manufacturers with English and Arabic names."""
+
+    async def listCategoryCars(self, args: Prv_iqcars_listCategoryCars_args_In, /) -> Prv_iqcars_IqCarPage_Out:
+        """Lists cars in one browse category: family, muscle, pickup, personal, van, us, gcc or ev."""
+
+    async def listDeals(self, args: Prv_iqcars_listDeals_args_In, /) -> Prv_iqcars_IqDealPage_Out:
+        """Lists featured IQ Cars offers on parts, maintenance and car services."""
+
+    async def listModels(self, args: Prv_iqcars_listModels_args_In, /) -> Prv_iqcars_IqModelList_Out:
+        """Lists the model names of one featured manufacturer, such as Toyota."""
+
+    async def listNewModels(self, args: Prv_iqcars_listNewModels_args_In, /) -> Prv_iqcars_IqNewModelPage_Out:
+        """Lists new car models in the IQ Cars buying guide with make, model and year."""
+
+    async def listNews(self, args: Prv_iqcars_listNews_args_In, /) -> Prv_iqcars_IqNewsPage_Out:
+        """Lists IQ Cars automotive news articles with title, date and link."""
+
+    async def listPlates(self, args: Prv_iqcars_listPlates_args_In, /) -> Prv_iqcars_IqPlatePage_Out:
+        """Lists licence plate numbers for sale in Iraq with city, type, price and link. No seller
+        contacts.
+        """
+
+    async def listShowrooms(self, args: Prv_iqcars_listShowrooms_args_In, /) -> Prv_iqcars_IqShowroomPage_Out:
+        """Lists IQ Cars featured car dealers with city, advertised car count and link."""
+
+    async def searchCars(self, args: Prv_iqcars_searchCars_args_In, /) -> Prv_iqcars_IqCarPage_Out:
+        """Searches new and used cars for sale in Iraq by brand, model and condition, 33 per page
+        with price (USD or IQD), mileage and city.
         """
 
 class Prv_irs(Protocol):
@@ -181912,10 +182187,13 @@ class Prv_rockauto(Protocol):
         """
 
     async def browseCatalog(self, args: Prv_rockauto_browseCatalog_args_In, /) -> Prv_rockauto_rockautoCatalogPage_Out:
-        """Browses the RockAuto auto parts catalog tree by vehicle: makes, then years, models,
-        engines, part categories and part types; at a part-type path it returns the parts that
-        fit with brand, part number, notes and price. Call with {} for every make, or { make,
-        year, model }, or a path such as 'honda,2015,civic'. No account needed.
+        """Browses the RockAuto auto parts catalog tree by vehicle. Every reply names the node it
+        is AT (`level`: root, make, year, model, engine, category or partType) and lists that
+        node's `children`, with `childrenAre` naming what they are: { make: 'honda', year: 2015,
+        model: 'civic' } returns level 'model' with children that are engines, so pick an engine
+        from `children` and call again with its path. A part-type node returns `parts` that fit,
+        with brand, part number, notes and price. Call with {} for every make, or { make, year,
+        model }, or a path such as 'honda,2015,civic'. No account needed.
         """
 
 class Prv_roofmaxx(Protocol):
@@ -198490,6 +198768,7 @@ class BowmarkProviders(Protocol):
     investopedia: Prv_investopedia
     ipinfo: Prv_ipinfo
     iproyal: Prv_iproyal
+    iqcars: Prv_iqcars
     irs: Prv_irs
     islllc: Prv_islllc
     istanbulkart: Prv_istanbulkart

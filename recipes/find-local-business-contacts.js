@@ -835,6 +835,132 @@ if (isDc && houseNumber && streetWord) {
   }
 } else step("dc-business-license", "skipped", isDc ? "no house number and street in the address" : "not in Washington DC");
 
+// ---- City license feeds: one reader, one row of config per city --------------------------------
+// Each feed answers the same question from the city's own license list: who is named on the license
+// at this street number under this name, and which phone is filed with it. Columns differ, so each
+// city only says where they are. A company as "owner" is an entity lead, never a person.
+const ARC = "https://services1.arcgis.com";
+// "SHEA, JAMES L, JR" and "BORROMEO, SALVADOR III" are people; "LAND, P.C." and "PARK OFFICE 5" are not.
+const NAME_SUFFIX = /^(jr|sr|ii|iii|iv)\.?$/i;
+const NOT_A_PERSON = /\b(p\.?\s?c|pllc|p\.a|limited|bldg|building|office|plaza|park|center|centre|associates|assoc|partnership)\b/i;
+const flipName = (raw) => {
+  let t = text(raw).replace(/\s+/g, " ");
+  if (NOT_A_PERSON.test(t) || ENTITY_WORDS.test(t)) return "";
+  const suffix = [];
+  const main = t.split(/\s*,\s*/).map((part) => part.split(" ").filter((w) => !NAME_SUFFIX.test(w) || !suffix.push(w)).join(" ")).filter(Boolean);
+  t = (main.length === 2 ? [main[1], main[0]] : main).concat(suffix).join(" ");
+  return t.toLowerCase().replace(/(^|[\s'-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\b(Ii|Iii|Iv)\b/g, (x) => x.toUpperCase());
+};
+// A license names a business exactly: the same words, give or take what kind of place it is. A looser
+// rule credited booth tenants, event vendors and a sister company ("Desert Oasis II").
+const PLACE_KIND = /^(restaurant|bar|grill|lounge|kitchen|cafe|shop|store|salon|llc|inc|co|corp|company|ltd|the|and)$/;
+const licensedName = (name, company) => {
+  const x = words(name), y = words(company);
+  if (!x.length || !y.length) return false;
+  return x.every((w) => y.includes(w) || PLACE_KIND.test(w)) && y.every((w) => x.includes(w) || PLACE_KIND.test(w)) && x.some((w) => y.includes(w) && !PLACE_KIND.test(w));
+};
+const BOSS_ROLE = /^(owner|managing member|member|president|pres|manager|sole)$/i;
+const arcQuery = (layer, where, outFields) => `${layer}/query?${new URLSearchParams({ where, outFields, returnGeometry: "false", resultRecordCount: "200", f: "json" })}`;
+const CITY_FEEDS = [
+  {
+    // City of Las Vegas business licenses: one row per person, "DUMITRU, RADU GABRIEL - Member".
+    here: state === "NV" && /^(las vegas|north las vegas|henderson)$/.test(town),
+    city: "Las Vegas",
+    url: `${ARC}/F1v0ufATbBQScMtY/arcgis/rest/services/Business_Licenses_OpenData/FeatureServer/0`,
+    where: (num, street) => `UPPER(Address) LIKE '${num} %${street}%'`,
+    fields: "Business_Name,Address,Zip_Code,Phone,License__,Status,Owner_and_Owner_Title",
+    row: (a) => {
+      const [who, role = ""] = String(a.Owner_and_Owner_Title ?? "").split(/\s+-\s+(?=[^-]*$)/);
+      return { trade: a.Business_Name, legal: who, address: a.Address, zip: a.Zip_Code, phone: a.Phone, open: /^(active|issued|temp active|pending)$/i.test(a.Status ?? ""), person: flipName(who), title: role.trim(), strong: BOSS_ROLE.test(role.trim()), id: a.License__ };
+    },
+    phoneWhere: (n) => `Phone='(${n.slice(0, 3)})${n.slice(3, 6)}-${n.slice(6)}'`,
+  },
+  {
+    // Virginia Beach business licenses: Owner_Name is "CHLAN, KEVIN A" for a sole owner, else the company.
+    here: state === "VA" && town === "virginia beach",
+    city: "Virginia Beach",
+    url: "https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Business_Licenses_view/FeatureServer/0",
+    where: (num, street) => `UPPER(Business_Address) LIKE '${num} %${street}%'`,
+    fields: "Trade_Name,Owner_Name,Business_Address,Business_ZipCode,Telephone",
+    row: (a) => {
+      const holder = text(a.Owner_Name);
+      return { trade: a.Trade_Name, legal: holder, address: a.Business_Address, zip: a.Business_ZipCode, phone: a.Telephone, open: true, person: holder.includes(",") && !ENTITY_WORDS.test(holder) ? flipName(holder) : "", title: "Sole owner on the business license", strong: true, id: "" };
+    },
+    phoneWhere: (n) => `Telephone='${n.slice(0, 3)}-${n.slice(3, 6)}-${n.slice(6)}'`,
+  },
+  {
+    // Baltimore liquor licenses: the natural person(s) holding the license. No phone.
+    here: state === "MD" && town === "baltimore",
+    city: "Baltimore",
+    url: `${ARC}/UWYHeuuJISiGmgXx/arcgis/rest/services/LIquor_Licenses/FeatureServer/0`,
+    where: (num, street) => `AddrStreet LIKE '${num}%${street}%' AND LicenseYear >= ${new Date().getFullYear() - 1}`,
+    fields: "TradeName,CorpName,AddrStreet,AddrZip,LicenseNumber,LicenseStatus,LicenseeFirstName,LicenseeLastName",
+    row: (a) => ({ trade: a.TradeName, legal: a.CorpName, address: a.AddrStreet, zip: a.AddrZip, phone: "", open: !/closed|transferred/i.test(a.LicenseStatus ?? ""), person: flipName(`${text(a.LicenseeFirstName)} ${text(a.LicenseeLastName)}`), title: "Liquor licensee", strong: true, id: a.LicenseNumber }),
+  },
+  {
+    // Nashville beer permits: the permit holder's name. No phone.
+    here: state === "TN" && town === "nashville",
+    city: "Nashville",
+    url: "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Beer_Permit_Locations_Feature_Layer_view/FeatureServer/0",
+    where: (num, street) => `UPPER(Address) LIKE '${num}%${street}%'`,
+    fields: "Permit__,Status,Business_Name,Business_Owner,Address,ZIP",
+    row: (a) => ({ trade: a.Business_Name, legal: a.Business_Owner, address: a.Address, zip: a.ZIP, phone: "", open: /issued/i.test(a.Status ?? ""), person: flipName(a.Business_Owner), title: "Beer permit owner", strong: true, id: a.Permit__ }),
+  },
+  {
+    // Milwaukee liquor licenses (CKAN): "ALPESH B PATEL, Agt" is the company's appointed agent. No phone.
+    here: state === "WI" && town === "milwaukee",
+    city: "Milwaukee",
+    request: (num) => `https://data.milwaukee.gov/api/3/action/datastore_search?${new URLSearchParams({ resource_id: "45c027b5-fa66-4de2-aa7e-d9314292093d", filters: JSON.stringify({ HOUSE_NR: num }), limit: "200" })}`,
+    records: (body) => body?.result?.records,
+    row: (a) => ({ trade: a.TRADE_NAME, legal: a.CORP_NAME, address: [a.HOUSE_NR, a.SDIR, a.STREET, a.STTYPE].filter(Boolean).join(" "), zip: "", phone: "", open: String(a.EXP_DATE ?? "") >= new Date().toISOString().slice(0, 10), person: flipName(String(a.LICENSEE ?? "").replace(/,\s*agt\.?\s*$/i, "")), title: /agt/i.test(a.LICENSEE ?? "") ? "Agent on the liquor license" : "Liquor licensee", strong: true, id: "" }),
+  },
+];
+const cityFeed = CITY_FEEDS.find((f) => f.here);
+if (cityFeed && houseNumber && streetWord) {
+  try {
+    const query = async (url) => {
+      const body = jsonBody(await readPage(url));
+      const records = cityFeed.records ? cityFeed.records(body) : body?.features?.map((f) => f.attributes ?? {});
+      if (body?.error || !Array.isArray(records)) throw new Error(`source did not return rows${body?.error?.message ? `: ${body.error.message}` : ""}`);
+      return records.map((r) => cityFeed.row(r));
+    };
+    const rows = (await query(cityFeed.request ? cityFeed.request(houseNumber) : arcQuery(cityFeed.url, cityFeed.where(sql(houseNumber), sql(streetWord)), cityFeed.fields))).filter((r) => sameAddress(String(r.address ?? ""), address) && (!zip || !r.zip || String(r.zip).slice(0, 5) === zip));
+    const mine = rows.filter((r) => r.open && [r.trade, r.legal].some((n) => licensedName(n, company)));
+    if (!mine.length) step("city-license-feed", "no-match", `${rows.length} ${cityFeed.city} license rows at the address, none open under this name`);
+    else {
+      const src = `City of ${cityFeed.city} license${mine[0].id ? ` ${mine[0].id}` : ""}`;
+      const people = mine.filter((r) => r.person && personShape(r.person) && !agentOffice(r.person, "")).sort((a, b) => Number(b.strong) - Number(a.strong)).filter((r, i, all) => all.findIndex((x) => fold(x.person) === fold(r.person)) === i);
+      const entity = mine.map((r) => text(r.legal)).find((n) => n && ENTITY_WORDS.test(n));
+      if (entity && !sameName(entity, company)) {
+        addEntityEdge({ dba: mine[0].trade, legalName: entity, source: src });
+        others.push({ kind: "entity", name: entity, title: "License holder", source: src });
+      }
+      const [top, ...rest] = people;
+      if (top) {
+        const cand = { name: top.person, title: top.title || "Person on the license", confidence: top.strong ? "medium" : "low", contactType: "personal", source: src, flags: [...(top.strong ? [] : ["role-unclear"]), ...(rest.length ? ["several-owners"] : [])] };
+        if (!owner || (owner.confidence === "low" && cand.confidence !== "low")) {
+          if (owner) others.push({ kind: "owner", ...owner });
+          owner = cand;
+        } else others.push({ kind: "owner", ...cand });
+        for (const r of rest) others.push({ kind: "owner", name: r.person, title: r.title || "Person on the license", source: src });
+      }
+      const filed = mine.map((r) => phoneDigits(r.phone)).find((n) => validPhone(n));
+      if (filed) {
+        let shared = false;
+        try {
+          // One office can file its number for many businesses, at one address or across several.
+          const filers = await query(arcQuery(cityFeed.url, cityFeed.phoneWhere(filed), cityFeed.fields));
+          shared = new Set(filers.map((r) => addrKey(r.address))).size >= 3 || new Set(filers.map((r) => fold(r.trade))).size >= 3;
+        } catch {}
+        pickPhone({ number: filed, confidence: shared ? "low" : "medium", contactType: "business", source: src, flags: shared ? ["shared-phone"] : [] });
+      }
+      step("city-license-feed", "ok", `${mine.length} license row(s) under this name; ${people.length} named person(s)${filed ? "; phone filed" : ""}`);
+    }
+  } catch (e) {
+    step("city-license-feed", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else step("city-license-feed", "skipped", cityFeed ? "no house number in the address" : "no license feed wired for this city");
+
 // ---- Miami-Dade County: the local business tax receipt names the entity and the person in charge ----
 // Every business in the county (and each of its cities) holds a county Local Business Tax receipt.
 // OWNERNAME reads "<ENTITY> C/O <PERSON> <ROLE>" (e.g. "ONYX FAMILY LLC C/O YITSY JULIET ENDRES MARTINEZ MGR"):

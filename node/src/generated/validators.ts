@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: f770790432d088394fb4652218b60d5f17cbf621628739d9b175c85da0dc17bf
-// 8270 checked, 20 unchecked.
+// Manifest version: d8b27b6f3e2d353d0d2594cf995c1c2943c98a2862263222035947c06b764038
+// 8282 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "f770790432d088394fb4652218b60d5f17cbf621628739d9b175c85da0dc17bf",
+  "version": "d8b27b6f3e2d353d0d2594cf995c1c2943c98a2862263222035947c06b764038",
   "units": {
     "address_validation": {
       "defs": {
@@ -137384,6 +137384,332 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "getPlans": "be697833de9e209e"
+      }
+    },
+    "providers.iqcars": {
+      "defs": {},
+      "functions": {
+        "getCar": [
+          {
+            "name": "car",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getDeal": [
+          {
+            "name": "deal",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getShowroom": [
+          {
+            "name": "showroom",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listBrands": [],
+        "listCategoryCars": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "family"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "muscle"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "pickup"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "personal"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "van"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "us"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "gcc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ev"
+                      }
+                    ]
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listDeals": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listModels": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "brand",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listNewModels": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listPlates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listShowrooms": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchCars": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "brand",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "model",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "condition",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "New"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "Used"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minYear",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxUsd",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getCar": "7d639b7cf9a4ace4",
+        "getDeal": "dd5c9ad5644773c7",
+        "getShowroom": "4e44f666eb93039c",
+        "listBrands": "5dd6649a57ce4ee8",
+        "listCategoryCars": "923940490fc9b3c8",
+        "listDeals": "1ea039f1b7fb6a01",
+        "listModels": "e1161227d4532de6",
+        "listNewModels": "1a8a2427b8208b60",
+        "listNews": "f9f821c93456099f",
+        "listPlates": "772cc1a413c9f31b",
+        "listShowrooms": "9e24db55dbde862d",
+        "searchCars": "55c55f2835c62538"
       }
     },
     "providers.irs": {

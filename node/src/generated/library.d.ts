@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f770790432d088394fb4652218b60d5f17cbf621628739d9b175c85da0dc17bf
-// 104 capabilities, 1309 providers, 8298 typed functions, 20 refused.
+// Manifest version: d8b27b6f3e2d353d0d2594cf995c1c2943c98a2862263222035947c06b764038
+// 104 capabilities, 1310 providers, 8310 typed functions, 20 refused.
 // 159,822 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 40,198 sites under bowmark.sites, 537,001 functions, sharing 6,918 interface(s).
 //
@@ -73819,23 +73819,23 @@ interface G2Category {
      * are proven to be the newest, and a warning says why it is not all of them. `newest: false`
      * skips that proof: any recent `limit` reviews, after one to a few requests. One call reads
      * feeds for 22-40 s, fitted to what its run has left (up to 45 s when it is the run's only G2
-     * call and has a `limit`; or for `timeoutMs` less 3 s) and returns `coverage.nextCursor` when
-     * feeds are left; pass it back as `{ after }` (alone, or with the same product) for the rest,
-     * which returns only reviews not returned before. A `limit` cut also carries a cursor. Takes a
-     * G2 product URL (product page, reviews page or a single review URL — `{ url }`) or `{ slug
-     * }`, an optional `stars` filter (whole stars 1-5, one number or an array; G2's own buckets,
-     * so 5 also returns 4.5-star reviews and 1 returns 0-1), an optional `limit` (1-500, default
-     * all), `newest`, `after` (a `coverage.nextCursor`) and `timeoutMs` (this call's deadline,
-     * 4000 or more). Returns `product` { slug, name, url } — the CURRENT slug, so a renamed
-     * product comes back under its new one — and `reviews`, each with id, url, title, rating (0-5,
-     * half stars), publishedAt (ISO), reviewer { name, role, companySize, industry } ("Verified
-     * User" when anonymous), likes, dislikes, problemsSolved, recommendations and every
-     * question/answer pair verbatim. `coverage` says whether the walk is complete (`stopReason:
-     * "complete"`); `warnings` names a feed that failed (the cursor reads it again), one still
-     * full after every filter, or that a full feed was split by company size, region or role,
-     * which can leave a few reviews out (`coverage.partial` is then true). Reviews are deduped on
-     * `id` and sorted by publishedAt, newest first. No aggregate rating here — that is
-     * `getProduct`.
+     * call, has a `limit` and will finish by then; or for `timeoutMs` less 3 s) and returns
+     * `coverage.nextCursor` when feeds are left; pass it back as `{ after }` (alone, or with the
+     * same product) for the rest, which returns only reviews not returned before. A `limit` cut
+     * also carries a cursor. Takes a G2 product URL (product page, reviews page or a single review
+     * URL — `{ url }`) or `{ slug }`, an optional `stars` filter (whole stars 1-5, one number or
+     * an array; G2's own buckets, so 5 also returns 4.5-star reviews and 1 returns 0-1), an
+     * optional `limit` (1-500, default all), `newest`, `after` (a `coverage.nextCursor`) and
+     * `timeoutMs` (this call's deadline, 4000 or more). Returns `product` { slug, name, url } —
+     * the CURRENT slug, so a renamed product comes back under its new one — and `reviews`, each
+     * with id, url, title, rating (0-5, half stars), publishedAt (ISO), reviewer { name, role,
+     * companySize, industry } ("Verified User" when anonymous), likes, dislikes, problemsSolved,
+     * recommendations and every question/answer pair verbatim. `coverage` says whether the walk is
+     * complete (`stopReason: "complete"`); `warnings` names a feed that failed (the cursor reads
+     * it again), one still full after every filter, or that a full feed was split by company size,
+     * region or role, which can leave a few reviews out (`coverage.partial` is then true). Reviews
+     * are deduped on `id` and sorted by publishedAt, newest first. No aggregate rating here — that
+     * is `getProduct`.
      */
     listReviews(args: {url?: string, slug?: string, stars?: number | number[], limit?: number, newest?: boolean, after?: string, timeoutMs?: number} | string): Promise<G2ReviewList>;
 
@@ -97381,6 +97381,271 @@ interface IproyalPlanTier {
      * vs. pay-as-you-go); the other lines publish one price per tier and leave it null.
      */
     getPlans(productType?: IproyalProductType): Promise<IproyalPlanTier[]>;
+  }
+}
+
+declare namespace BowmarkProvider_iqcars {
+  // ── IQ Cars (iqcars.net) — the unit's own declarations, verbatim ──
+interface IqCar {
+  car: string;
+  url: string;
+  brand: string;
+  model: string;
+  brandArabic: string | null;
+  modelArabic: string | null;
+  trim: string | null;
+  year: number | null;
+  condition: string | null;
+  mileage: number | null;
+  mileageUnit: string | null;
+  city: string;
+  price: number | null;
+  currency: "USD" | "IQD" | null;
+  sold: boolean;
+}
+
+interface IqCarDetail {
+  car: string;
+  url: string;
+  brand: string;
+  model: string;
+  brandArabic: string | null;
+  modelArabic: string | null;
+  trim: string | null;
+  year: number | null;
+  condition: string | null;
+  mileage: number | null;
+  mileageUnit: string | null;
+  city: string;
+  price: number | null;
+  currency: "USD" | "IQD" | null;
+  sold: boolean;
+  engine: string | null;
+  cylinders: string | null;
+  fuel: string[];
+  transmission: string | null;
+  seats: string | null;
+  seatMaterial: string | null;
+  color: string | null;
+  paint: string | null;
+  importCountry: string | null;
+  plateType: string | null;
+  plateCity: string | null;
+  specifications: string[];
+  showroom: string | null;
+  listedAt: string | null;
+}
+
+interface IqCarPage {
+  results: IqCar[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface IqBrand {
+  brand: string;
+  brandArabic: string | null;
+}
+
+interface IqModel {
+  model: string;
+  modelArabic: string | null;
+}
+
+interface IqShowroom {
+  showroom: string;
+  name: string;
+  nameArabic: string | null;
+  city: string | null;
+  carCount: number | null;
+  url: string;
+}
+
+interface IqShowroomDetail {
+  showroom: string;
+  name: string;
+  nameArabic: string | null;
+  city: string | null;
+  carCount: number | null;
+  url: string;
+  id: number | null;
+  address: string | null;
+  image: string | null;
+  carsListed: number;
+  cars: IqCar[];
+}
+
+interface IqDeal {
+  deal: string;
+  url: string;
+  title: string;
+  titleArabic: string | null;
+  summary: string | null;
+  category: string | null;
+  price: number | null;
+  regularPrice: number | null;
+  currency: "USD" | "IQD" | null;
+  endsAt: string | null;
+}
+
+interface IqDealDetail {
+  deal: string;
+  url: string;
+  title: string;
+  titleArabic: string | null;
+  summary: string | null;
+  category: string | null;
+  price: number | null;
+  regularPrice: number | null;
+  currency: "USD" | "IQD" | null;
+  endsAt: string | null;
+  description: string | null;
+  terms: string | null;
+  image: string | null;
+  related: IqDeal[];
+}
+
+interface IqNewModel {
+  brand: string;
+  model: string;
+  year: number | null;
+  url: string;
+}
+
+interface IqPlate {
+  city: string;
+  letter: string | null;
+  number: string;
+  plateType: string | null;
+  price: number | null;
+  currency: "USD" | "IQD" | null;
+  url: string;
+}
+
+interface IqNews {
+  title: string;
+  publishedAt: string | null;
+  url: string;
+}
+
+interface IqBrandList {
+  results: IqBrand[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface IqModelList {
+  results: IqModel[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface IqShowroomPage {
+  results: IqShowroom[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface IqDealPage {
+  results: IqDeal[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface IqNewModelPage {
+  results: IqNewModel[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface IqPlatePage {
+  results: IqPlate[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface IqNewsPage {
+  results: IqNews[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Iraq's car marketplace: search new and used cars for sale with prices in USD or IQD, car
+   * details, dealers, plates, deals, new models and car news.
+   */
+  interface Unit {
+    /**
+     * Reads one car listing: engine, fuel, mileage, seats, transmission, paint, import country,
+     * plate city and price. No seller contacts.
+     */
+    getCar(car: string): Promise<IqCarDetail>;
+
+    /**
+     * Reads one IQ Cars deal: English and Arabic title, description, price, category and related
+     * deals.
+     */
+    getDeal(deal: string): Promise<IqDealDetail>;
+
+    /** Reads one IQ Cars dealer page: name, city, image and the cars it lists with prices. */
+    getShowroom(showroom: string): Promise<IqShowroomDetail>;
+
+    /** Lists IQ Cars' featured car manufacturers with English and Arabic names. */
+    listBrands(): Promise<IqBrandList>;
+
+    /** Lists cars in one browse category: family, muscle, pickup, personal, van, us, gcc or ev. */
+    listCategoryCars(args: {category: "family" | "muscle" | "pickup" | "personal" | "van" | "us" | "gcc" | "ev", query?: string, page?: number}): Promise<IqCarPage>;
+
+    /** Lists featured IQ Cars offers on parts, maintenance and car services. */
+    listDeals(args: {query?: string, page?: number}): Promise<IqDealPage>;
+
+    /** Lists the model names of one featured manufacturer, such as Toyota. */
+    listModels(args: {brand: string}): Promise<IqModelList>;
+
+    /** Lists new car models in the IQ Cars buying guide with make, model and year. */
+    listNewModels(args: {query?: string, page?: number}): Promise<IqNewModelPage>;
+
+    /** Lists IQ Cars automotive news articles with title, date and link. */
+    listNews(args: {query?: string, page?: number}): Promise<IqNewsPage>;
+
+    /**
+     * Lists licence plate numbers for sale in Iraq with city, type, price and link. No seller
+     * contacts.
+     */
+    listPlates(args: {query?: string, page?: number}): Promise<IqPlatePage>;
+
+    /** Lists IQ Cars featured car dealers with city, advertised car count and link. */
+    listShowrooms(args: {query?: string, page?: number}): Promise<IqShowroomPage>;
+
+    /**
+     * Searches new and used cars for sale in Iraq by brand, model and condition, 33 per page with
+     * price (USD or IQD), mileage and city.
+     */
+    searchCars(args: {brand?: string, model?: string, condition?: "New" | "Used", city?: string, minYear?: number, maxUsd?: number, page?: number}): Promise<IqCarPage>;
   }
 }
 
@@ -147956,8 +148221,11 @@ interface rockautoCatalogPage {
     searchParts(args: {partNumber: string}): Promise<rockautoSearch>;
 
     /**
-     * Browses the RockAuto auto parts catalog tree by vehicle: makes, then years, models, engines,
-     * part categories and part types; at a part-type path it returns the parts that fit with
+     * Browses the RockAuto auto parts catalog tree by vehicle. Every reply names the node it is AT
+     * (`level`: root, make, year, model, engine, category or partType) and lists that node's
+     * `children`, with `childrenAre` naming what they are: { make: 'honda', year: 2015, model:
+     * 'civic' } returns level 'model' with children that are engines, so pick an engine from
+     * `children` and call again with its path. A part-type node returns `parts` that fit, with
      * brand, part number, notes and price. Call with {} for every make, or { make, year, model },
      * or a path such as 'honda,2015,civic'. No account needed.
      */
@@ -1227140,6 +1227408,7 @@ interface BowmarkProviders {
   investopedia: BowmarkProvider_investopedia.Unit;
   ipinfo: BowmarkProvider_ipinfo.Unit;
   iproyal: BowmarkProvider_iproyal.Unit;
+  iqcars: BowmarkProvider_iqcars.Unit;
   irs: BowmarkProvider_irs.Unit;
   islllc: BowmarkProvider_islllc.Unit;
   istanbulkart: BowmarkProvider_istanbulkart.Unit;
