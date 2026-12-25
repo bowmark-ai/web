@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d8b27b6f3e2d353d0d2594cf995c1c2943c98a2862263222035947c06b764038
-# 104 capabilities, 1310 providers, 8282 typed functions, 20 refused.
+# Manifest version: 0fb7dcb8e69a09786079cbf45dea8df69936c18d8fb2eeb67c9a3bc7bc64691d
+# 104 capabilities, 1311 providers, 8289 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -75234,6 +75234,30 @@ class Prv_maplestory_io_MapRow_Out(TypedDict):
     name: str
     streetName: str
 
+class Prv_mapquest_MapquestGeocodeArgs_In(TypedDict):
+    street: str
+    city: NotRequired[str]
+    state: NotRequired[str]
+    zip: NotRequired[str]
+    country: NotRequired[str]
+
+class Prv_mapquest_MapquestGeocode_Out(TypedDict):
+    address: Prv_mapquest_MapquestAddress_Out | None
+
+class Prv_mapquest_MapquestAddress_Out(TypedDict):
+    id: str
+    name: str | None
+    formatted: str | None
+    street: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    county: str | None
+    country: str | None
+    latitude: float
+    longitude: float
+    url: str | None
+
 class Prv_mapquest_MapquestDirectionsArgs_In(TypedDict):
     origin: str | Prv_mapquest_MapquestDirectionsArgs_In_origin_u1_In
     destination: str | Prv_mapquest_MapquestDirectionsArgs_In_destination_u1_In
@@ -75311,6 +75335,67 @@ class Prv_mapquest_MapquestStep_Out(TypedDict):
     street: str | None
     distance: float
     durationSeconds: float
+
+class Prv_mapquest_MapquestSuggestArgs_In(TypedDict):
+    query: str
+    near: NotRequired[Prv_mapquest_MapquestSuggestArgs_In_near_In]
+    categories: NotRequired[bool]
+
+class Prv_mapquest_MapquestSuggestArgs_In_near_In(TypedDict):
+    latitude: float
+    longitude: float
+
+class Prv_mapquest_MapquestSuggestions_Out(TypedDict):
+    suggestions: list[Prv_mapquest_MapquestSuggestion_Out]
+
+class Prv_mapquest_MapquestSuggestion_Out(TypedDict):
+    type: str
+    id: str
+    name: str
+    address: str | None
+    latitude: float | None
+    longitude: float | None
+    url: str | None
+
+class Prv_mapquest_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_mapquest_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_mapquest_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_mapquest_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_mapquest_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_mapquest_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_mapquest_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_mapquest_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_marianatek_marianatekFindStudioArgs_In(TypedDict):
     studio: str
@@ -88580,6 +88665,7 @@ class Prv_opentable_OpenTableAvailability_Out(TypedDict):
     time: str
     partySize: float
     slots: list[Prv_opentable_OpenTableSlot_Out]
+    noTimes: NotRequired[str]
 
 class Prv_opentable_OpenTableSlot_Out(TypedDict):
     dateTime: str
@@ -95574,8 +95660,11 @@ class Prv_pushpress_PushpressPlan_Out(TypedDict):
     amount: float
     amountRecurring: float | None
     interval: float
+    intervalUnit: Literal["day"] | Literal["week"] | Literal["month"] | Literal["year"] | None
     setupFee: float
-    calendarItemTypes: list[str]
+    sessions: float | None
+    sessionsPer: str | None
+    calendarItemTypes: list[str] | None
     category: str | None
 
 class Prv_pushpress_PushpressPlanDetail_Out(TypedDict):
@@ -101959,6 +102048,57 @@ class Prv_scheels_ScheelsSearchItem_Out(TypedDict):
     regularPrice: float | None
     rating: float | None
     reviewCount: float | None
+
+class Prv_schwab_searchSymbols_args_In(TypedDict):
+    query: str
+
+class Prv_schwab_SchwabSymbol_Out(TypedDict):
+    symbol: str
+    name: str
+    assetType: str
+    optionable: bool
+
+class Prv_schwab_getQuote_args_In(TypedDict):
+    symbol: str
+
+class Prv_schwab_SchwabQuote_Out(TypedDict):
+    symbol: str
+    name: str
+    exchange: str | None
+    price: float
+    change: float | None
+    changePercent: float | None
+    volume: float | None
+    asOf: str | None
+    open: float | None
+    previousClose: float | None
+    dayLow: float | None
+    dayHigh: float | None
+    week52Low: float | None
+    week52High: float | None
+    marketCap: float | None
+    url: str
+
+class Prv_schwab_getFund_args_In(TypedDict):
+    symbol: str
+
+class Prv_schwab_SchwabFund_Out(TypedDict):
+    symbol: str
+    name: str
+    nav: float
+    change: float | None
+    changePercent: float | None
+    netExpenseRatioPercent: float | None
+    ytdReturnPercent: float | None
+    quoteAsOf: str | None
+    returnAsOf: str | None
+    category: str | None
+    minimumInvestment: str | None
+    inceptionDate: str | None
+    totalAssets: float | None
+    totalHoldings: float | None
+    strategy: str | None
+    url: str
 
 class Prv_scottfraser_co_uk_ScottFraserListing_Out(TypedDict):
     reference: str
@@ -122182,6 +122322,7 @@ class Prv_ubereats_clearCart_args_In(TypedDict):
     cartUuid: str
     shoppingCartItemUuids: Sequence[str]
     store: NotRequired[str]
+    remaining: NotRequired[Sequence[Prv_ubereats_UbereatsCartItemRef_In]]
 
 class Prv_ubereats_clearCart_return_Out(TypedDict):
     draftOrderUuid: str
@@ -170851,12 +170992,36 @@ class Prv_mapquest(Protocol):
     caller's saved maps, places and routes.
     """
 
-    async def getDirections(self, args: Prv_mapquest_MapquestDirectionsArgs_In, /) -> Prv_mapquest_MapquestDirections_Out:
+    async def geocodeAddress(self, args: Prv_mapquest_MapquestGeocodeArgs_In, opts: ConnectionOption | None = None, /) -> Prv_mapquest_MapquestGeocode_Out:
+        """Turn a street address into coordinates, a formatted address and a MapQuest address id. {
+        street, city?, state?, zip?, country? } (city or zip is required; country defaults to
+        "US"). `address` is null when MapQuest has no match.
+        """
+
+    async def getDirections(self, args: Prv_mapquest_MapquestDirectionsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_mapquest_MapquestDirections_Out:
         """Get a route between two places (with optional waypoints) by car, truck, walking, bicycle
         or transit: distance, time, traffic delay, turn-by-turn steps and transit lines, with
         roads to avoid and up to 3 route choices. { origin, destination, mode?, waypoints?,
         avoid?, unit?, alternatives? }, e.g. { origin: "New York, NY", destination: "Boston,
         MA", avoid: ["toll_road"] }. A place may also be { latitude, longitude }.
+        """
+
+    async def suggestPlaces(self, args: Prv_mapquest_MapquestSuggestArgs_In, opts: ConnectionOption | None = None, /) -> Prv_mapquest_MapquestSuggestions_Out:
+        """Turn partial words into places, brands, categories and addresses near a point, the way
+        MapQuest's search box suggests them. { query, near?: { latitude, longitude },
+        categories? (default true) }.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_mapquest_signup_return_u0_Out | Prv_mapquest_signup_return_u1_Out | Prv_mapquest_signup_return_u2_Out | Prv_mapquest_signup_return_u3_Out:
+        """Makes a NEW MapQuest account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_mapquest_confirmSignup_return_u0_Out | Prv_mapquest_confirmSignup_return_u1_Out | Prv_mapquest_confirmSignup_return_u2_Out | Prv_mapquest_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_marianatek(Protocol):
@@ -176524,7 +176689,8 @@ class Prv_opentable(Protocol):
         around `time` on `date` for `partySize`, with OpenTable's own booking link per time,
         plus the restaurant's details. Each slot carries `checkout`, a handoff URL the person
         opens to reserve that time themselves (Bowmark never books). `slots: []` is a real
-        "nothing open". A real browser load, so expect 15-40 s.
+        "nothing open", and `noTimes` says why (full, not on sale yet, party too big). A real
+        browser load, so expect 15-40 s.
         """
 
     async def startBooking(self, args: Prv_opentable_OpenTableStartBookingArgs_In, /) -> Prv_opentable_OpenTableBookingStarted_Out:
@@ -179393,15 +179559,17 @@ class Prv_producthunt(Protocol):
     """
 
     async def listLaunches(self, args: Prv_producthunt_ListLaunchesArgs_In | None = None, /) -> list[Prv_producthunt_producthuntLaunch_Out]:
-        """Lists the latest launches on Product Hunt (up to 50, newest first, read from Product
-        Hunt's own Atom feed): each with `name`, `tagline`, `url` (its Product Hunt page),
-        `websiteUrl`, `hunter` and `publishedAt`. Optional `query` keeps only launches whose
-        name or tagline contains every word; `limit` caps the count. Vote and comment counts are
-        NOT in the feed and are not returned. Only recent launches across ALL products: for one
-        company's own launch history use `listProductLaunches`. The array carries `coverage`:
-        `coverage.nextCursor` passed back as `after` (same query) gives the feed's launches this
-        walk has not had yet; the feed is a 50-launch window and takes no paging, so a walk ends
-        `source-cap` (older launches exist that the feed no longer carries).
+        """Lists launches on Product Hunt, each with `name`, `tagline`, `url` (its Product Hunt
+        page), `websiteUrl`, `hunter` and `publishedAt`. Without `query`: the latest launches
+        (up to 50, newest first, from Product Hunt's own feed). With `query`: the latest
+        launches whose name or tagline contains every word, or, when none of them does, Product
+        Hunt's own search over ALL its launches (best match first, any year, so check
+        `publishedAt`; `websiteUrl` and `hunter` are null there). `limit` caps the count. Vote
+        and comment counts are not returned. For one company's own launch history use
+        `listProductLaunches`. The array carries `coverage`: `coverage.nextCursor` passed back
+        as `after` (same query) reads on, for a query from the latest matches into the search
+        (up to 1,000 launches); without a query the feed is a 50-launch window, so a walk ends
+        `source-cap`.
         """
 
     async def listProductLaunches(self, args: Prv_producthunt_ListProductLaunchesArgs_In, /) -> Prv_producthunt_producthuntProductLaunches_Out:
@@ -180084,7 +180252,7 @@ class Prv_pushpress(Protocol):
 
     async def listPlans(self, gym: str, /) -> list[Prv_pushpress_PushpressPlan_Out]:
         """Lists a gym's public memberships, class packs, drop-ins and trials with price, billing
-        interval and which class types each allows.
+        interval and its unit, how many classes each includes, and which class types it allows.
         """
 
     async def getPlan(self, gym: str, planId: str, /) -> Prv_pushpress_PushpressPlanDetail_Out:
@@ -182906,6 +183074,26 @@ class Prv_scheels(Protocol):
     async def searchProducts(self, args: Prv_scheels_SearchProductsArgs_In, /) -> Prv_scheels_ScheelsSearchResult_Out:
         """Searches scheels.com the way its search box does and returns products with SKU, price,
         sale price, rating and review count.
+        """
+
+class Prv_schwab(Protocol):
+    """Charles Schwab: published fees, cash and money-market rates, quotes, fund research,
+    commentary and branches; the account half on the caller's own login.
+    """
+
+    async def searchSymbols(self, args: Prv_schwab_searchSymbols_args_In, /) -> list[Prv_schwab_SchwabSymbol_Out]:
+        """Finds ticker symbols for a company, ETF or fund name in Schwab's symbol search. The door
+        for getQuote and getFund.
+        """
+
+    async def getQuote(self, args: Prv_schwab_getQuote_args_In, /) -> Prv_schwab_SchwabQuote_Out:
+        """Gets a stock or ETF quote from Schwab research: last price, change, volume, day and
+        52-week range, market cap.
+        """
+
+    async def getFund(self, args: Prv_schwab_getFund_args_In, /) -> Prv_schwab_SchwabFund_Out:
+        """Reads a mutual fund's research summary by ticker: NAV, net expense ratio, YTD return,
+        category, minimum, assets and strategy.
         """
 
 class Prv_scottfraser_co_uk(Protocol):
@@ -191641,7 +191829,9 @@ class Prv_ubereats(Protocol):
         """Lists the restaurants and stores Uber Eats delivers from to one address — the
         delivery-address home feed, deduplicated across its carousels — each with uuid, title,
         url, rating, ETA/delivery-fee badges when the feed shows one, and whether it's orderable
-        right now. Read-only; resolves the address the same way findAddress does.
+        right now. The first page of the feed (about 140 stores in a city): the run's notes say
+        so when the site has more. Read-only; resolves the address the same way findAddress
+        does.
         """
 
     async def checkDeliveryAvailability(self, args: Prv_ubereats_UbereatsCheckDeliveryAvailabilityArgs_In, /) -> Prv_ubereats_UbereatsDeliveryAvailability_Out:
@@ -191724,21 +191914,22 @@ class Prv_ubereats(Protocol):
 
     async def addToCart(self, args: Prv_ubereats_UbereatsAddToCartArgs_In, /) -> Prv_ubereats_addToCart_return_Out:
         """Adds one menu item (from getStore()'s menu or getMenuItem()) to a NEW Uber Eats cart for
-        that store, with quantity and chosen customization options, and returns the cart item
-        reference updateCartItem/removeFromCart/clearCart take back. Anonymous — Uber Eats' own
-        guest cart, no sign-in needed (measured 2026-11-02); sign-in is only needed to place the
-        order. Pass { address } so the cart has a delivery location; without it, Uber Eats
-        refuses the cart unless an earlier call in the same run (checkDeliveryAvailability,
-        browseStores, findChainStore, searchStoreProducts) already set one. Also returns
-        `checkout`: the store page the items came from plus the items to add again (a guest cart
-        no link can open; delivery fee and tip are set at Uber Eats' own checkout), or a refusal
-        when `store` was not a store URL.
+        that store, with quantity (1 to 99) and chosen customization options, and returns the
+        cart item reference updateCartItem/removeFromCart/clearCart take back. Anonymous — Uber
+        Eats' own guest cart, no sign-in needed (measured 2026-11-02); sign-in is only needed to
+        place the order. Pass { address } so the cart has a delivery location; without it, Uber
+        Eats refuses the cart unless an earlier call in the same run (checkDeliveryAvailability,
+        browseStores, findChainStore, searchStoreProducts) already set one. Refused, naming the
+        valid choices, when a group getMenuItem() lists with minPermitted above 0 is left out.
+        Also returns `checkout`: the store page the items came from plus the items to add again
+        (a guest cart no link can open; delivery fee and tip are set at Uber Eats' own
+        checkout), or a refusal when `store` was not a store URL.
         """
 
     async def updateCartItem(self, args: Prv_ubereats_updateCartItem_args_In, /) -> Prv_ubereats_updateCartItem_return_Out:
         """Changes the quantity of one cart item — pass the exact object addToCart() returned, with
-        a new quantity (at least 1; use removeFromCart to take it out entirely). Anonymous, same
-        as addToCart (measured 2026-11-02). Also returns `checkout`, the same store-page handoff
+        a new quantity (1 to 99; use removeFromCart to take it out entirely). Anonymous, same as
+        addToCart (measured 2026-11-02). Also returns `checkout`, the same store-page handoff
         for the updated item (pass `store` when addToCart's storeUrl was null).
         """
 
@@ -191755,7 +191946,8 @@ class Prv_ubereats(Protocol):
         clearDraftOrderV2/discardDraftOrderV2/cancelDraftOrderV2/deleteDraftOrderV2/emptyCartV2
         all answer ERR_MISSING_HANDLER), so the caller passes every item id to remove at once.
         Anonymous, same as addToCart (measured 2026-11-02). Also returns `checkout`: a refusal
-        saying the cart is empty.
+        saying the cart is empty, or, like removeFromCart, the items still in it when Bowmark
+        knows of others (added in this run, or passed as `remaining`).
         """
 
 class Prv_ubuntu_keyserver(Protocol):
@@ -199154,6 +199346,7 @@ class BowmarkProviders(Protocol):
     scaletowin: Prv_scaletowin
     scentbird: Prv_scentbird
     scheels: Prv_scheels
+    schwab: Prv_schwab
     scottfraser_co_uk: Prv_scottfraser_co_uk
     scrapecreators: Prv_scrapecreators
     scraperapi: Prv_scraperapi

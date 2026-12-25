@@ -1,5 +1,5 @@
 {
-  "version": "d8b27b6f3e2d353d0d2594cf995c1c2943c98a2862263222035947c06b764038",
+  "version": "0fb7dcb8e69a09786079cbf45dea8df69936c18d8fb2eeb67c9a3bc7bc64691d",
   "units": {
     "address_validation": {
       "defs": {
@@ -160209,9 +160209,120 @@
               "optional": true
             }
           ]
+        },
+        "MapquestGeocodeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "street",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "MapquestSuggestArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "near",
+              "schema": {
+                "k": "object",
+                "props": [
+                  {
+                    "name": "latitude",
+                    "schema": {
+                      "k": "number"
+                    },
+                    "optional": false
+                  },
+                  {
+                    "name": "longitude",
+                    "schema": {
+                      "k": "number"
+                    },
+                    "optional": false
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "categories",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "geocodeAddress": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MapquestGeocodeArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getDirections": [
           {
             "name": "args",
@@ -160220,11 +160331,81 @@
               "name": "MapquestDirectionsArgs"
             },
             "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "suggestPlaces": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MapquestSuggestArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
           }
         ]
       },
       "digests": {
-        "getDirections": "b0309a40bd12e7b5"
+        "geocodeAddress": "68292784387c295f",
+        "getDirections": "dc8f27b7814a0af3",
+        "suggestPlaces": "55cc4fafc0d4a57d",
+        "signup": "39f957c1d6044797",
+        "confirmSignup": "e5fc8c374a8879ec"
       }
     },
     "providers.marianatek": {
@@ -189628,13 +189809,13 @@
         ]
       },
       "digests": {
-        "search": "9aeabb25f7cc7669",
-        "checkAvailability": "4d91c4c12464c13d",
-        "startBooking": "774d7bb2ada31e08",
-        "confirmBooking": "bd4a4148c131ba3f",
-        "cancelBooking": "82eeaa90a5f4ea05",
-        "getBooking": "7b20e344dd085c3c",
-        "listMyReservations": "22965c0e0e55f341"
+        "search": "799e734f2dd238c1",
+        "checkAvailability": "779ae227a0ae543b",
+        "startBooking": "206ac63b6ae59b76",
+        "confirmBooking": "c8b935ad00eea21b",
+        "cancelBooking": "6dc3c6290cedf488",
+        "getBooking": "c230a3d749315be1",
+        "listMyReservations": "7aaff8490767e6d4"
       }
     },
     "providers.ophanimus_com": {
@@ -206024,23 +206205,23 @@
         ]
       },
       "digests": {
-        "getGym": "7a83dbe7e3e0e265",
-        "listClasses": "3adb3514d7121af0",
-        "getClass": "aed0567bb8f3eb6e",
-        "listPlans": "8939bc432b910a8f",
-        "getPlan": "e5a733323b8afef8",
-        "listLocations": "147116a97c0d3c24",
-        "listCoaches": "29e6e464752d3762",
-        "listAppointmentTypes": "a08771aea5ccd891",
-        "getMyProfile": "8923962b4473c42e",
-        "listMyPlans": "67ce49341ebdfcfb",
-        "listMyBookings": "947b5fb4f1d08f5c",
-        "bookClass": "87eb2b605e0a0d9e",
-        "joinWaitlist": "e54f4234c1c6fe40",
-        "cancelBooking": "f62e99254ab0dc09",
-        "listMyDocuments": "a6aec662726d945d",
-        "signWaiver": "ec15718675803da0",
-        "listMyInvoices": "7e4387d889873691"
+        "getGym": "1d73d4b9e2690109",
+        "listClasses": "3530bbd1b28f0936",
+        "getClass": "d971a9bd581645f2",
+        "listPlans": "4df5ed4e491786cd",
+        "getPlan": "3d57f92b5f1bb0a9",
+        "listLocations": "d97d03b011819569",
+        "listCoaches": "ef28796bf229ab02",
+        "listAppointmentTypes": "028c72f68380bf28",
+        "getMyProfile": "73851666d03be227",
+        "listMyPlans": "85dc30a5b1136a37",
+        "listMyBookings": "06bccec6fabfabf6",
+        "bookClass": "a6e0778eaaf8d0b3",
+        "joinWaitlist": "fe3df08f74cb5305",
+        "cancelBooking": "efc8a389611af66b",
+        "listMyDocuments": "4477d192ad7319bf",
+        "signWaiver": "4c7e21486938c2e6",
+        "listMyInvoices": "6157007a3047682e"
       }
     },
     "providers.pypi": {
@@ -219462,6 +219643,70 @@
       "digests": {
         "getProduct": "a6037801f48312cd",
         "searchProducts": "9f11a97a793e9f2c"
+      }
+    },
+    "providers.schwab": {
+      "defs": {},
+      "functions": {
+        "searchSymbols": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getQuote": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "symbol",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getFund": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "symbol",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchSymbols": "c64b3bc937e2a232",
+        "getQuote": "41ac49716aecbbc7",
+        "getFund": "4e395e0979f07ee5"
       }
     },
     "providers.scottfraser_co_uk": {
@@ -262006,6 +262251,17 @@
                     "k": "string"
                   },
                   "optional": true
+                },
+                {
+                  "name": "remaining",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "ref",
+                      "name": "UbereatsCartItemRef"
+                    }
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -262014,26 +262270,26 @@
         ]
       },
       "digests": {
-        "search": "b0fcf9970689669b",
-        "findAddress": "86e3c4fd574b26e2",
-        "getStore": "4a0c16b8c7c26fbe",
-        "browseStores": "8b07c2a60a1ff0e7",
-        "checkDeliveryAvailability": "0f94f2cdbeed7519",
-        "findChainStore": "324ad123af2d9630",
-        "getMenuItem": "4ca716f495817561",
-        "searchStoreProducts": "92a240656e17484e",
-        "listOrders": "e45aa6a688883bfa",
-        "getOrder": "6e41a1037e2b1c33",
-        "listActiveOrders": "90660658ace25fd7",
-        "getCart": "b55314c3f42b72a8",
-        "getCheckoutTotal": "fc2cf033376b0bae",
-        "applyPromoCode": "8bf3bf072498ba5c",
-        "getMyAccount": "3d97ef1762803c1a",
-        "listMyAddresses": "b8eb9e4d84cb0a06",
-        "addToCart": "27d1caa569a19f91",
-        "updateCartItem": "ec7b4427f398c711",
-        "removeFromCart": "4542e1c12ea90134",
-        "clearCart": "ca05c93831d78065"
+        "search": "40022c36fe09d036",
+        "findAddress": "3aa2f8158ffa9c41",
+        "getStore": "d13a4b6cd359aba2",
+        "browseStores": "40b06956186d2952",
+        "checkDeliveryAvailability": "5c264d30bf5d2962",
+        "findChainStore": "b2aa86ab596b68fe",
+        "getMenuItem": "e64a100545c9fd86",
+        "searchStoreProducts": "a484c264a68fb56e",
+        "listOrders": "d0ab87a76f5455ac",
+        "getOrder": "0e97493ff47ca48d",
+        "listActiveOrders": "00d2a006e430ff43",
+        "getCart": "a0fd5d6a69fa3c78",
+        "getCheckoutTotal": "1e1d2e96638449c8",
+        "applyPromoCode": "71a2d6b14d7e615f",
+        "getMyAccount": "0a1048dc4cb5f347",
+        "listMyAddresses": "a0eac8e9a85c3956",
+        "addToCart": "ec69340a9801fa2e",
+        "updateCartItem": "86775b426d5abcbb",
+        "removeFromCart": "972920fb53e60669",
+        "clearCart": "972920fb53e60669"
       }
     },
     "providers.ubuntu_keyserver": {
