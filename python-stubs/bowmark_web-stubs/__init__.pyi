@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: dd8d9666703b2260fe532a683004b1d56a53a581ab258341617e126a51467eff
-# 104 capabilities, 1306 providers, 8215 typed functions, 20 refused.
+# Manifest version: e16117a3d657d55f9ee8a697be5b860dfb25767bb686aded6daf27c9e8853d75
+# 104 capabilities, 1307 providers, 8226 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -7768,9 +7768,26 @@ class Prv_alibaba_alibabaSearchRow_Out(TypedDict):
     id: float
     title: str
     price: str
+    priceBeforeDiscount: str | None
+    unit: str | None
+    moq: str | None
+    url: str | None
     supplierName: str
     supplierId: float
+    supplierYears: float | None
     mainImage: str | None
+
+class Prv_alibaba_searchByImage_args_In(TypedDict):
+    imageUrl: str
+    page: NotRequired[float]
+
+class Prv_alibaba_searchByImage_return_Out(TypedDict):
+    results: list[Prv_alibaba_alibabaSearchRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
 
 class Prv_alibaba_alibabaProductRow_Out(TypedDict):
     id: float
@@ -7783,6 +7800,9 @@ class Prv_alibaba_alibabaProductRow_Out(TypedDict):
     moq: float
     sample: Prv_alibaba_alibabaProductRow_Out_sample_u0_Out | None
     leadTimes: list[Prv_alibaba_alibabaProductRow_Out_leadTimes_item_Out]
+    customizationOptions: list[Prv_alibaba_alibabaProductRow_Out_customizationOptions_item_Out]
+    packageSize: str | None
+    packageWeight: str | None
     images: list[str]
     supplierName: str
     supplierId: float
@@ -7807,6 +7827,11 @@ class Prv_alibaba_alibabaProductRow_Out_leadTimes_item_Out(TypedDict):
     minQuantity: float
     maxQuantity: float | None
     days: float
+
+class Prv_alibaba_alibabaProductRow_Out_customizationOptions_item_Out(TypedDict):
+    option: str
+    minQuantity: float
+    extraPrice: str | None
 
 class Prv_alibaba_alibabaProductRow_Out_specs_item_Out(TypedDict):
     name: str
@@ -7924,9 +7949,72 @@ class Prv_alibaba_alibabaSupplierFullProfile_Out_products_item_Out(TypedDict):
     id: str
     title: str
     price: str | None
+    unit: str | None
     moq: str | None
     url: str | None
     imageUrl: str | None
+
+class Prv_alibaba_alibabaSupplierReviewsArgs_In(TypedDict):
+    profileUrl: str
+    page: NotRequired[float]
+    pageSize: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_alibaba_alibabaSupplierReviews_Out(TypedDict):
+    name: str | None
+    url: str
+    score: float | None
+    maxScore: float
+    ratedOrders: float
+    aspects: list[Prv_alibaba_alibabaSupplierReviews_Out_aspects_item_Out]
+    totalCount: float
+    page: float
+    reviews: list[Prv_alibaba_alibabaSupplierReviews_Out_reviews_item_Out]
+    coverage: Prv_alibaba_ListCoverage_Out
+
+class Prv_alibaba_alibabaSupplierReviews_Out_aspects_item_Out(TypedDict):
+    aspect: str
+    score: float | None
+    stars: list[Prv_alibaba_alibabaSupplierReviews_Out_aspects_item_Out_stars_item_Out]
+
+class Prv_alibaba_alibabaSupplierReviews_Out_aspects_item_Out_stars_item_Out(TypedDict):
+    stars: float
+    count: float
+    percent: float
+
+class Prv_alibaba_alibabaSupplierReviews_Out_reviews_item_Out(TypedDict):
+    date: str | None
+    reviewer: str | None
+    country: str | None
+    countryCode: str | None
+    ratings: list[Prv_alibaba_alibabaSupplierReviews_Out_reviews_item_Out_ratings_item_Out]
+    items: list[Prv_alibaba_alibabaSupplierReviews_Out_reviews_item_Out_items_item_Out]
+
+class Prv_alibaba_alibabaSupplierReviews_Out_reviews_item_Out_ratings_item_Out(TypedDict):
+    aspect: str
+    stars: float
+
+class Prv_alibaba_alibabaSupplierReviews_Out_reviews_item_Out_items_item_Out(TypedDict):
+    productId: str
+    product: str | None
+    url: str | None
+    stars: float | None
+    text: str | None
+    photos: list[str]
+    reply: Prv_alibaba_alibabaSupplierReviews_Out_reviews_item_Out_items_item_Out_reply_u0_Out | None
+    lines: float
+
+class Prv_alibaba_alibabaSupplierReviews_Out_reviews_item_Out_items_item_Out_reply_u0_Out(TypedDict):
+    text: str
+    date: str | None
+
+class Prv_alibaba_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_alibaba_alibabaProductReviewsArgs_In(TypedDict):
     product: str | float
@@ -7953,20 +8041,36 @@ class Prv_alibaba_alibabaProductReview_Out(TypedDict):
     helpfulCount: float
     variant: Mapping[str, str] | None
 
-class Prv_alibaba_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
-
 class Prv_alibaba_alibabaSupplierProductRow_Out(TypedDict):
     id: str
     title: str
     price: str
+    unit: str | None
     moq: str | None
     imageUrl: str | None
+    url: str | None
+
+class Prv_alibaba_alibabaProfilePage_Out(TypedDict):
+    url: str
+    title: str | None
+    profile: Prv_alibaba_alibabaProfile_Out | None
+    html: str | None
+
+class Prv_alibaba_alibabaProfile_Out(TypedDict):
+    firstName: str | None
+    lastName: str | None
+    email: str | None
+    emailVerified: bool | None
+    loginId: str | None
+    region: str | None
+    registeredYear: float | None
+    company: Prv_alibaba_alibabaProfile_Out_company_Out
+    activity: Mapping[str, float]
+
+class Prv_alibaba_alibabaProfile_Out_company_Out(TypedDict):
+    name: str | None
+    region: str | None
+    verified: bool | None
     url: str | None
 
 class Prv_alibaba_alibabaAccountPage_Out(TypedDict):
@@ -7974,8 +8078,118 @@ class Prv_alibaba_alibabaAccountPage_Out(TypedDict):
     title: str | None
     html: str
 
+class Prv_alibaba_alibabaOrderList_Out(TypedDict):
+    url: str
+    title: str | None
+    orders: list[Prv_alibaba_alibabaOrder_Out] | None
+    totalCount: float | None
+    coverage: Prv_alibaba_ListCoverage_Out | None
+    html: str | None
+
+class Prv_alibaba_alibabaOrder_Out(TypedDict):
+    orderId: str
+    status: str | None
+    statusCode: str | None
+    createdAt: str | None
+    supplier: Prv_alibaba_alibabaOrder_Out_supplier_Out
+    currency: str | None
+    total: float | None
+    paid: float | None
+    paymentFee: float | None
+    shippingFee: float | None
+    tax: float | None
+    shippingMethod: str | None
+    shipToCountry: str | None
+    products: list[Prv_alibaba_alibabaOrderProduct_Out]
+    productCount: float | None
+    productsComplete: bool | None
+    url: str | None
+
+class Prv_alibaba_alibabaOrder_Out_supplier_Out(TypedDict):
+    aliId: str | None
+    companyName: str | None
+    contactName: str | None
+    url: str | None
+
+class Prv_alibaba_alibabaOrderProduct_Out(TypedDict):
+    productId: str | None
+    name: str | None
+    sku: str | None
+    quantity: float | None
+    unit: str | None
+    unitPrice: float | None
+    imageUrl: str | None
+    url: str | None
+
 class Prv_alibaba_alibabaGetOrderArgs_In(TypedDict):
     orderId: str
+
+class Prv_alibaba_alibabaOrderPage_Out(TypedDict):
+    url: str
+    title: str | None
+    order: Prv_alibaba_alibabaOrderDetail_Out | None
+    html: str | None
+
+class Prv_alibaba_alibabaOrderDetail_Out(TypedDict):
+    orderId: str
+    status: str | None
+    createdAt: str | None
+    supplier: Prv_alibaba_alibabaOrderDetail_Out_supplier_Out
+    products: list[Prv_alibaba_alibabaOrderProduct_Out]
+    payment: Prv_alibaba_alibabaOrderDetail_Out_payment_Out
+    shipping: Prv_alibaba_alibabaOrderDetail_Out_shipping_Out
+    steps: list[Prv_alibaba_alibabaOrderDetail_Out_steps_item_Out]
+    history: list[Prv_alibaba_alibabaOrderDetail_Out_history_item_Out]
+
+class Prv_alibaba_alibabaOrderDetail_Out_supplier_Out(TypedDict):
+    aliId: str | None
+    companyName: str | None
+    contactName: str | None
+    email: str | None
+    phone: str | None
+    url: str | None
+
+class Prv_alibaba_alibabaOrderDetail_Out_payment_Out(TypedDict):
+    currency: str | None
+    total: float | None
+    paid: float | None
+    paymentFee: float | None
+    tax: float | None
+    method: str | None
+    paidAt: str | None
+    refunds: list[Prv_alibaba_alibabaOrderDetail_Out_payment_Out_refunds_item_Out]
+
+class Prv_alibaba_alibabaOrderDetail_Out_payment_Out_refunds_item_Out(TypedDict):
+    amount: float | None
+    at: str | None
+
+class Prv_alibaba_alibabaOrderDetail_Out_shipping_Out(TypedDict):
+    method: str | None
+    terms: str | None
+    status: str | None
+    shipBy: str | None
+    estimatedArrival: str | None
+    address: str | None
+    shipments: list[Prv_alibaba_alibabaOrderDetail_Out_shipping_Out_shipments_item_Out]
+
+class Prv_alibaba_alibabaOrderDetail_Out_shipping_Out_shipments_item_Out(TypedDict):
+    trackingNumber: str | None
+    carrier: str | None
+    shippedAt: str | None
+    events: list[Prv_alibaba_alibabaOrderDetail_Out_shipping_Out_shipments_item_Out_events_item_Out]
+
+class Prv_alibaba_alibabaOrderDetail_Out_shipping_Out_shipments_item_Out_events_item_Out(TypedDict):
+    at: str | None
+    name: str | None
+    location: str | None
+
+class Prv_alibaba_alibabaOrderDetail_Out_steps_item_Out(TypedDict):
+    name: str | None
+    state: Literal["done"] | Literal["current"] | Literal["ahead"] | None
+
+class Prv_alibaba_alibabaOrderDetail_Out_history_item_Out(TypedDict):
+    at: str | None
+    action: str | None
 
 class Prv_alibaba_alibabaCart_Out(TypedDict):
     itemCount: float | None
@@ -7997,6 +8211,7 @@ class Prv_alibaba_alibabaConversation_Out(TypedDict):
     conversationId: str
     counterpart: Prv_alibaba_alibabaConversation_Out_counterpart_Out
     lastMessage: str | None
+    lastFrom: Literal["me"] | Literal["them"] | None
     lastAt: str | None
     unreadCount: float
     createdAt: str | None
@@ -8136,6 +8351,9 @@ class Prv_alibaba_1688_search_args_In(TypedDict):
     page: NotRequired[float]
     min_price: NotRequired[float]
     max_price: NotRequired[float]
+    province: NotRequired[str]
+    city: NotRequired[str]
+    quantity: NotRequired[float]
 
 class Prv_alibaba_1688_A1688OfferPage_Out(TypedDict):
     results: list[Prv_alibaba_1688_A1688OfferRow_Out]
@@ -8156,12 +8374,18 @@ class Prv_alibaba_1688_A1688OfferRow_Out(TypedDict):
     seller: str | None
     ship_from: str | None
     sold: str | None
+    sold_period: Literal["month"] | Literal["year"] | None
     image: str | None
     ad: bool
 
 class Prv_alibaba_1688_listShopOffers_args_In(TypedDict):
     shop: str
     page: NotRequired[float]
+    keyword: NotRequired[str]
+    category: NotRequired[str | float]
+    sort: NotRequired[Literal["sales"] | Literal["price_low"] | Literal["price_high"] | Literal["recent"]]
+    min_price: NotRequired[float]
+    max_price: NotRequired[float]
 
 class Prv_alibaba_1688_A1688ShopOfferPage_Out(TypedDict):
     results: list[Prv_alibaba_1688_A1688OfferRow_Out]
@@ -8171,6 +8395,13 @@ class Prv_alibaba_1688_A1688ShopOfferPage_Out(TypedDict):
     returned: float
     warnings: list[str]
     shop_member_id: str
+    categories: NotRequired[list[Prv_alibaba_1688_A1688ShopOfferPage_Out_categories_item_Out]]
+
+class Prv_alibaba_1688_A1688ShopOfferPage_Out_categories_item_Out(TypedDict):
+    id: str
+    name: str
+    parent: str | None
+    offers: float | None
 
 class Prv_alibaba_1688_searchShops_args_In(TypedDict):
     keyword: str
@@ -8281,14 +8512,14 @@ class Prv_alibaba_1688_A1688Offer_Out(TypedDict):
     unit: str | None
     stock: float | None
     sold: str | None
+    sold_period: Literal["month"] | Literal["year"] | None
     skus: list[Prv_alibaba_1688_A1688Offer_Out_skus_item_Out]
+    weight_kg: float | None
     images: list[str]
     video: str | None
     attributes: list[Prv_alibaba_1688_A1688Offer_Out_attributes_item_Out]
     ship_from: str | None
     ships_within: str | None
-    rating: float | None
-    review_count: float | None
     seller: Prv_alibaba_1688_A1688Offer_Out_seller_Out
 
 class Prv_alibaba_1688_A1688Offer_Out_before_discount_u0_Out(TypedDict):
@@ -8304,6 +8535,7 @@ class Prv_alibaba_1688_A1688Offer_Out_skus_item_Out(TypedDict):
     options: Mapping[str, str]
     price: float | None
     stock: float | None
+    weight_kg: float | None
 
 class Prv_alibaba_1688_A1688Offer_Out_attributes_item_Out(TypedDict):
     name: str
@@ -8313,20 +8545,33 @@ class Prv_alibaba_1688_A1688Offer_Out_seller_Out(TypedDict):
     name: str | None
     member_id: str | None
     url: str | None
+    rating: float | None
+    review_count: float | None
 
 class Prv_aliexpress_SearchArgs_In(TypedDict):
     query: str
+    sort: NotRequired[Literal["best_match"] | Literal["top_sales"] | Literal["price_low"] | Literal["price_high"]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    page: NotRequired[float]
 
 class Prv_aliexpress_aliexpressProduct_Out(TypedDict):
     id: str
     title: str
     price: float
-    shop_name: str
+    currency: NotRequired[str]
+    deal: NotRequired[str]
     rating: NotRequired[float]
+    review_count: NotRequired[float]
+    sold: NotRequired[str]
+    sold_count: NotRequired[float]
+    url: str
     shipping_free: NotRequired[bool]
 
 class Prv_aliexpress_GetProductArgs_In(TypedDict):
     id: str
+    country: NotRequired[str]
+    currency: NotRequired[str]
 
 class Prv_aliexpress_aliexpressProductDetail_Out(TypedDict):
     id: str
@@ -8344,6 +8589,7 @@ class Prv_aliexpress_aliexpressProductDetail_Out(TypedDict):
     review_count: NotRequired[float]
     store: NotRequired[Prv_aliexpress_aliexpressProductDetail_Out_store_Out]
     url: str
+    warnings: NotRequired[list[str]]
 
 class Prv_aliexpress_aliexpressProductDetail_Out_variants_item_Out(TypedDict):
     name: str
@@ -8375,6 +8621,47 @@ class Prv_aliexpress_aliexpressProductDetail_Out_store_Out(TypedDict):
     name: str
     url: NotRequired[str]
     positive_rate: NotRequired[str]
+
+class Prv_aliexpress_ListReviewsArgs_In(TypedDict):
+    id: str
+    stars: NotRequired[float]
+    withImages: NotRequired[bool]
+    page: NotRequired[float]
+
+class Prv_aliexpress_aliexpressReviewPage_Out(TypedDict):
+    product_id: str
+    rating: float | None
+    review_count: float | None
+    star_counts: Prv_aliexpress_aliexpressReviewPage_Out_star_counts_u0_Out | None
+    results: list[Prv_aliexpress_aliexpressReview_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+Prv_aliexpress_aliexpressReviewPage_Out_star_counts_u0_Out = TypedDict(
+    "Prv_aliexpress_aliexpressReviewPage_Out_star_counts_u0_Out",
+    {
+    "1": float,
+    "2": float,
+    "3": float,
+    "4": float,
+    "5": float,
+    },
+)
+
+class Prv_aliexpress_aliexpressReview_Out(TypedDict):
+    id: str
+    stars: float
+    text: str
+    follow_up: str | None
+    date: str | None
+    country: str | None
+    variant: str | None
+    images: list[str]
+    helpful: float
+    similar_item: bool
 
 class Prv_aliexpress_GetStoreArgs_In(TypedDict):
     id: str
@@ -32379,17 +32666,12 @@ class Prv_dailymotion_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
-class Prv_damai_search_args_In(TypedDict):
-    keyword: str
+class Prv_damai_listFeatured_args_In(TypedDict):
     city: NotRequired[str]
-    page: NotRequired[float]
 
-class Prv_damai_DamaiSearchPage_Out(TypedDict):
+class Prv_damai_DamaiFeatured_Out(TypedDict):
+    city: str | None
     results: list[Prv_damai_DamaiShow_Out]
-    total: float | None
-    page: float
-    pageCount: float | None
-    returned: float
     warnings: list[str]
 
 class Prv_damai_DamaiShow_Out(TypedDict):
@@ -32406,6 +32688,19 @@ class Prv_damai_DamaiShow_Out(TypedDict):
     performers: list[str]
     status: str | None
     image: str | None
+
+class Prv_damai_search_args_In(TypedDict):
+    keyword: str
+    city: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_damai_DamaiSearchPage_Out(TypedDict):
+    results: list[Prv_damai_DamaiShow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
 
 class Prv_dangotecement_FindDistributorsFilters_In(TypedDict):
     query: NotRequired[str]
@@ -32512,6 +32807,7 @@ class Prv_daraz_DarazShopRow_Out(TypedDict):
     url: str
     price: float
     price_text: str
+    voucher_price: float | None
     list_price: float | None
     currency: str
     rating: float | None
@@ -50469,10 +50765,12 @@ class Prv_github_GithubListPullRequestsOptions_In(TypedDict):
     per_page: NotRequired[float]
     page: NotRequired[float]
     after: NotRequired[str]
+    withTotal: NotRequired[bool]
 
 class Prv_github_GithubListPullRequestsResult_Out(TypedDict):
     pullRequests: list[Prv_github_GithubPullRequest_Out]
     coverage: Prv_github_ListCoverage_Out
+    totalCount: NotRequired[float]
     warnings: list[str]
 
 class Prv_github_GithubPullRequest_Out(TypedDict):
@@ -69275,6 +69573,7 @@ class Prv_lazada_LazadaSearchRow_Out(TypedDict):
     url: str
     price: float
     price_text: str
+    voucher_price: float | None
     list_price: float | None
     currency: str
     rating: float | None
@@ -69286,6 +69585,66 @@ class Prv_lazada_LazadaSearchRow_Out(TypedDict):
     in_stock: bool | None
     image: str | None
     ad: bool
+
+class Prv_lazada_listReviews_args_In(TypedDict):
+    url: str
+    stars: NotRequired[Literal["1"] | Literal["3"] | Literal["1-2"]]
+    page: NotRequired[float]
+    timeoutMs: NotRequired[float]
+
+class Prv_lazada_LazadaReviewPage_Out(TypedDict):
+    country: str
+    product_id: str
+    title: str | None
+    rating: float | None
+    rating_count: float | None
+    star_counts: Prv_lazada_LazadaReviewPage_Out_star_counts_u0_Out | None
+    results: list[Prv_lazada_LazadaReview_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+Prv_lazada_LazadaReviewPage_Out_star_counts_u0_Out = TypedDict(
+    "Prv_lazada_LazadaReviewPage_Out_star_counts_u0_Out",
+    {
+    "1": float,
+    "2": float,
+    "3": float,
+    "4": float,
+    "5": float,
+    },
+)
+
+class Prv_lazada_LazadaReview_Out(TypedDict):
+    id: str
+    stars: float
+    text: str
+    date: str | None
+    variant: str | None
+    images: list[str]
+    likes: float
+    reply: str | None
+
+class Prv_lazada_listShopProducts_args_In(TypedDict):
+    url: str
+    timeoutMs: NotRequired[float]
+
+class Prv_lazada_LazadaShopPage_Out(TypedDict):
+    country: str
+    shop: Prv_lazada_LazadaShopPage_Out_shop_Out
+    results: list[Prv_lazada_LazadaSearchRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_lazada_LazadaShopPage_Out_shop_Out(TypedDict):
+    id: str
+    name: str | None
+    url: str
 
 class Prv_lazada_search_args_In(TypedDict):
     query: str
@@ -77639,6 +77998,55 @@ class Prv_mintmobile_MintMobilePlan_Out(TypedDict):
     onSale: bool
     inStock: bool
     url: str
+
+class Prv_miravia_getProduct_args_In(TypedDict):
+    url: str
+
+class Prv_miravia_MiraviaProduct_Out(TypedDict):
+    id: str
+    sku_id: str
+    url: str
+    title: str
+    price: float | None
+    price_text: str | None
+    price_before: float | None
+    currency: str
+    in_stock: bool | None
+    brand: str | None
+    category: list[str]
+    rating: float | None
+    review_count: float | None
+    sold: float | None
+    seller: Prv_miravia_MiraviaProduct_Out_seller_Out
+    variants: list[Prv_miravia_MiraviaVariant_Out]
+    delivery: list[Prv_miravia_MiraviaProduct_Out_delivery_item_Out]
+    deliver_to: str | None
+    ships_from: str | None
+    attributes: Mapping[str, str]
+    description: str | None
+    images: list[str]
+    warnings: list[str]
+
+class Prv_miravia_MiraviaProduct_Out_seller_Out(TypedDict):
+    id: str | None
+    name: str | None
+    url: str | None
+
+class Prv_miravia_MiraviaVariant_Out(TypedDict):
+    sku_id: str
+    options: Mapping[str, str]
+    price: float | None
+    price_text: str | None
+    price_before: float | None
+    in_stock: bool | None
+    max_quantity: float | None
+    image: str | None
+    url: str
+
+class Prv_miravia_MiraviaProduct_Out_delivery_item_Out(TypedDict):
+    title: str | None
+    estimate: str | None
+    fee_text: str | None
 
 class Prv_miravia_search_args_In(TypedDict):
     keyword: str
@@ -111590,6 +111998,29 @@ class Prv_tamarackidaho_tamarackidahoUnit_Out(TypedDict):
     unitName: str
     totalPrice: float
 
+class Prv_taobao_search_args_In(TypedDict):
+    keyword: str
+
+class Prv_taobao_TaobaoSearchPage_Out(TypedDict):
+    results: list[Prv_taobao_TaobaoProduct_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_taobao_TaobaoProduct_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    price: float
+    currency: str
+    shop: str | None
+    shop_id: str | None
+    description_score: float | None
+    free_shipping: bool | None
+    image: str | None
+
 class Prv_tapfiliate_ListAffiliatesArgs_In(TypedDict):
     page: NotRequired[float]
     email: NotRequired[str]
@@ -114714,33 +115145,48 @@ class Prv_thezebra_thezebraAutoQuotesQuery_In(TypedDict):
     vehicle: Prv_thezebra_thezebraAutoVehicle_In
     state: str
     zip: str
-    county: str
+    county: NotRequired[str]
+    coverageLevel: NotRequired[Literal["MINIMUM"] | Literal["BASIC"] | Literal["BETTER"] | Literal["BEST"]]
     currentlyInsured: NotRequired[bool]
     userPurchaseTimeframe: NotRequired[Literal["TODAY"] | Literal["FUTURE"]]
+    currentBodilyInjuryPerPerson: NotRequired[float]
+    currentBodilyInjuryPerAccident: NotRequired[float]
 
 class Prv_thezebra_thezebraAutoDriver_In(TypedDict):
     firstName: str
     lastName: str
     dob: str
     email: str
+    phone: str
+    gender: NotRequired[Literal["MALE"] | Literal["FEMALE"] | Literal["NON_BINARY"]]
+    maritalStatus: NotRequired[Literal["SINGLE"] | Literal["MARRIED"] | Literal["DIVORCED"] | Literal["WIDOWED"] | Literal["DOMESTIC_PARTNER"]]
+    licenseStatus: NotRequired[Literal["VALID"] | Literal["PERMIT"] | Literal["SUSPENDED"] | Literal["EXPIRED"] | Literal["REVOKED"] | Literal["FOREIGN"]]
     ageFirstLicensed: NotRequired[float]
-    violations: NotRequired[Prv_thezebra_thezebraAutoDriver_In_violations_In]
     occupation: NotRequired[str]
     residenceOwnership: NotRequired[Literal[0] | Literal[1] | Literal[2] | Literal[3]]
-
-class Prv_thezebra_thezebraAutoDriver_In_violations_In(TypedDict):
-    accidents: float
-    claims: float
-    tickets: float
+    creditScore: NotRequired[Literal["EXCELLENT"] | Literal["GOOD"] | Literal["AVERAGE"] | Literal["POOR"]]
+    education: NotRequired[Literal["NO_DIPLOMA"] | Literal["HIGH_SCHOOL_DIPLOMA"] | Literal["BACHELORS_DEGREE"] | Literal["MASTERS_DEGREE"] | Literal["DOCTORAL_DEGREE"]]
+    hasMilitaryAffiliation: NotRequired[bool]
+    insuredLength: NotRequired[Literal[0] | Literal[1] | Literal[2] | Literal[3]]
+    employment: NotRequired[Literal[0] | Literal[1] | Literal[2] | Literal[3] | Literal[4] | Literal[5]]
+    currentCarrier: NotRequired[float | str]
 
 class Prv_thezebra_thezebraAutoVehicle_In(TypedDict):
     year: float
     make: str
     model: str
+    submodel: NotRequired[str]
+    garagingAddress: str
+    ownership: NotRequired[Literal["OWN"] | Literal["LEASE"] | Literal["FINANCE"]]
+    primaryUse: NotRequired[Literal["COMMUTE"] | Literal["PLEASURE"] | Literal["BUSINESS"] | Literal["FARM"]]
+    annualMileage: NotRequired[float]
+    ownershipLength: NotRequired[Literal["NOT_YET_PURCHASED"] | Literal["UNDER_1_MONTH"] | Literal["FROM_1_TO_12_MONTHS"] | Literal["FROM_1_TO_3_YEARS"] | Literal["FROM_3_TO_5_YEARS"] | Literal["OVER_5_YEARS"]]
 
 class Prv_thezebra_thezebraAutoQuotes_Out(TypedDict):
     quotes: list[Prv_thezebra_thezebraAutoQuote_Out]
-    advertisedCarriers: list[str]
+    coverageLevel: Literal["MINIMUM"] | Literal["BASIC"] | Literal["BETTER"] | Literal["BEST"] | None
+    submodel: str
+    quoteHandle: str
     warnings: list[str]
     url: str
 
@@ -114750,9 +115196,21 @@ class Prv_thezebra_thezebraAutoQuote_Out(TypedDict):
     monthlyPremium: float
     sixMonthPremium: float | None
     totalPremium: float | None
-    policyLengthMonths: float | None
-    deductible: float | None
-    coverages: list[str]
+    policyLengthMonths: float
+    downPayment: float
+    bodilyInjuryPerPerson: float | None
+    bodilyInjuryPerAccident: float | None
+    propertyDamage: float | None
+    collisionDeductible: float | None
+    comprehensiveDeductible: float | None
+    coverageDifferences: list[Prv_thezebra_thezebraAutoQuote_Out_coverageDifferences_item_Out]
+    quoteId: str
+    purchasePath: Literal["chat"] | Literal["licensed_insurance_agent"]
+
+class Prv_thezebra_thezebraAutoQuote_Out_coverageDifferences_item_Out(TypedDict):
+    coverage: str
+    requested: float | str | None
+    quoted: float | str | None
 
 class Prv_thezebra_thezebraListCarriersQuery_In(TypedDict):
     query: NotRequired[str]
@@ -123390,6 +123848,64 @@ class Prv_verizon_VerizonDeviceSku_Out(TypedDict):
     monthlyPriceUsd: float | None
     monthlyTermMonths: float | None
     inStock: bool
+
+class Prv_verizon_VerizonAccessoryQuery_In(TypedDict):
+    category: NotRequired[str]
+    query: NotRequired[str]
+    brand: NotRequired[str]
+    maxPrice: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_verizon_VerizonAccessorySearch_Out(TypedDict):
+    accessories: list[Prv_verizon_VerizonAccessory_Out]
+    total: float | None
+    coverage: Prv_verizon_ListCoverage_Out
+
+class Prv_verizon_VerizonAccessory_Out(TypedDict):
+    productId: str
+    name: str
+    brand: str | None
+    url: str
+    image: str | None
+    priceUsd: float | None
+    originalPriceUsd: float | None
+    colors: list[str]
+    rating: float | None
+    reviewCount: float
+    outOfStock: bool
+
+class Prv_verizon_VerizonAccessoryRef_In(TypedDict):
+    slug: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_verizon_VerizonAccessoryDetail_Out(TypedDict):
+    productId: str | None
+    skuId: str | None
+    name: str
+    url: str
+    description: str | None
+    image: str | None
+    priceUsd: float | None
+    originalPriceUsd: float | None
+    color: str | None
+    rating: float | None
+    reviewCount: float
+    inStock: bool | None
+
+class Prv_verizon_VerizonSupportRef_In(TypedDict):
+    url: NotRequired[str]
+    slug: NotRequired[str]
+
+class Prv_verizon_VerizonSupportArticle_Out(TypedDict):
+    title: str
+    url: str
+    faqs: list[Prv_verizon_VerizonSupportArticle_Out_faqs_item_Out]
+    body: str | None
+
+class Prv_verizon_VerizonSupportArticle_Out_faqs_item_Out(TypedDict):
+    question: str
+    answer: str
 
 class Prv_vervecoffee_VervecoffeeSubscription_Out(TypedDict):
     id: str
@@ -135877,14 +136393,14 @@ class Prv_a16z_speedrun(Protocol):
 class Prv_a1storage(Protocol):
     """Reads A-1 Self Storage's own live unit availability, pricing and per-unit itemized
     move-in cost — real size, category, live rate and any active promo, and the exact
-    pre-rental total for a selected unit — off the site's own Storage Essentials REST API,
-    the way its facility pages compute the same numbers client-side.
+    pre-rental total for a selected unit — off the site's own storage API, the way its
+    facility pages compute the same numbers client-side.
     """
 
     async def listFacilities(self, filters: Prv_a1storage_a1storageFacilitySearchFilters_In | None = None, /) -> list[Prv_a1storage_a1storageFacility_Out]:
-        """Lists every A-1 Self Storage facility (51 today), optionally narrowed by US state or
-        city. Each row carries the facilityId getFacilityUnits/getMoveInCost take, plus address,
-        phone, email, lat/lng and a public locationUrl.
+        """Lists every A-1 Self Storage facility (50 on 2026-12-25), optionally narrowed by US
+        state or city. Each row carries the facilityId getFacilityUnits/getMoveInCost take, plus
+        address, phone, lat/lng and a public locationUrl.
         """
 
     async def getFacilityUnits(self, facilityId: str, /) -> list[Prv_a1storage_a1storageUnitGroup_Out]:
@@ -137423,7 +137939,17 @@ class Prv_alibaba(Protocol):
         """Search for products by keyword, with an optional price range, page number and
         alibaba.com's own `filters` (verified suppliers, minimum order, category, sort by sales
         and more). Suppliers worldwide unless `country` (a two-letter code) names the supplier's
-        own country; it is not where you ship to.
+        own country; it is not where you ship to. Each row's `price` is what is charged now, per
+        `unit` (piece, kilogram, metric ton), null when the site does not say; `moq` is the
+        smallest order.
+        """
+
+    async def searchByImage(self, args: Prv_alibaba_searchByImage_args_In, /) -> Prv_alibaba_searchByImage_return_Out:
+        """Search by picture: the products that look like the one at `imageUrl`, an address on
+        Alibaba's own servers (any `mainImage` of searchProducts, any image of getProduct).
+        `results` holds 48 a page, best match first, three pages at most (`pageCount`). Rows as
+        in searchProducts, except that `price` is what the smallest order pays and `unit` is
+        always null.
         """
 
     async def getProduct(self, idOrUrl: str | float, /) -> Prv_alibaba_alibabaProductRow_Out:
@@ -137453,6 +137979,14 @@ class Prv_alibaba(Protocol):
         never in it. getSupplier is the short form.
         """
 
+    async def getSupplierReviews(self, supplier: str | Prv_alibaba_alibabaSupplierReviewsArgs_In, /) -> Prv_alibaba_alibabaSupplierReviews_Out:
+        """A supplier's buyer reviews and ratings, from its listSuppliers() profileUrl: the score,
+        each aspect's score and star split (service, on-time shipment, product quality), the
+        review count, and one page of reviews with date, stars, masked reviewer, country and the
+        products ordered. The score and star splits cover the last 12 months, the reviews every
+        year. For the next page pass `coverage.nextCursor` back as `after`; null at the end.
+        """
+
     async def getProductReviews(self, product: str | float | Prv_alibaba_alibabaProductReviewsArgs_In, /) -> Prv_alibaba_alibabaProductReviews_Out:
         """One page of a product's buyer reviews — stars, text, date, masked reviewer and country,
         verified-purchase flag — plus the total count. Pass supplierId from getProduct to skip a
@@ -137463,28 +137997,31 @@ class Prv_alibaba(Protocol):
         """
 
     async def listSupplierProducts(self, profileUrl: str, /) -> list[Prv_alibaba_alibabaSupplierProductRow_Out]:
-        """List the other products a supplier's storefront carries, from its listSuppliers()
-        profileUrl.
+        """List the products a supplier's storefront carries, from its listSuppliers() profileUrl.
+        `unit` is what `price` is per, null when the site does not say.
         """
 
-    async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaAccountPage_Out:
-        """The signed-in caller's own Alibaba.com profile page (raw). Pauses for sign-in when the
-        caller has none.
+    async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaProfilePage_Out:
+        """The signed-in caller's own Alibaba.com profile: name, email, region, company and account
+        activity counts. Pauses for sign-in when the caller has none.
         """
 
     async def listMessages(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaAccountPage_Out:
-        """The signed-in caller's Alibaba.com message centre (raw), where supplier conversations
-        live. Pauses for sign-in when needed.
+        """The signed-in caller's Alibaba.com message centre page (raw HTML, an empty frame: it
+        holds no conversations). To read supplier messages use listConversations, then
+        getThread. Pauses for sign-in when needed.
         """
 
-    async def listOrders(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaAccountPage_Out:
-        """The signed-in caller's buyer order list (raw). Pauses for sign-in when the caller has
-        none.
+    async def listOrders(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaOrderList_Out:
+        """The signed-in caller's buyer orders, the first page of ten: order number, status, date,
+        supplier, total, amount paid, and each product with quantity and price. `totalCount` is
+        how many orders the account has. Pauses for sign-in when the caller has none.
         """
 
-    async def getOrder(self, args: Prv_alibaba_alibabaGetOrderArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaAccountPage_Out:
-        """One of the signed-in caller's orders by order number (raw detail page). Pauses for
-        sign-in when needed.
+    async def getOrder(self, args: Prv_alibaba_alibabaGetOrderArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaOrderPage_Out:
+        """One of the signed-in caller's orders by order number: status and steps, products,
+        payment and refunds, supplier contact, and shipping with tracking numbers and events.
+        Pauses for sign-in when needed.
         """
 
     async def listSavedItems(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaAccountPage_Out:
@@ -137509,9 +138046,10 @@ class Prv_alibaba(Protocol):
 
     async def listConversations(self, args: Prv_alibaba_alibabaListConversationsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaConversationList_Out:
         """The signed-in buyer's supplier conversations, newest first: conversationId, the
-        supplier, last message, time and unread count. The answer carries `coverage`; pass
-        `coverage.nextCursor` back as `after` (or `nextCursor` as `cursor`) for the next `limit`
-        conversations, null at the end. Pauses for sign-in when needed.
+        supplier, last message, who wrote it (`lastFrom`), time and unread count. The answer
+        carries `coverage`; pass `coverage.nextCursor` back as `after` (or `nextCursor` as
+        `cursor`) for the next `limit` conversations, null at the end. Pauses for sign-in when
+        needed.
         """
 
     async def getThread(self, args: Prv_alibaba_alibabaGetThreadArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaThread_Out:
@@ -137558,11 +138096,13 @@ class Prv_alibaba_1688(Protocol):
 
     async def search(self, args: Prv_alibaba_1688_search_args_In, /) -> Prv_alibaba_1688_A1688OfferPage_Out:
         """Searches 1688.com's wholesale products by keyword (Chinese works best), with an optional
-        price range in yuan. 60 a page.
+        price range in yuan, place it ships from and quantity you want. 60 a page.
         """
 
     async def listShopOffers(self, args: Prv_alibaba_1688_listShopOffers_args_In, /) -> Prv_alibaba_1688_A1688ShopOfferPage_Out:
-        """Lists what one 1688.com shop sells, from the shop's address or member id."""
+        """Lists what one 1688.com shop sells, from the shop's address or member id: everything, or
+        by its own category, a keyword, a price range or an order.
+        """
 
     async def searchShops(self, args: Prv_alibaba_1688_searchShops_args_In, /) -> Prv_alibaba_1688_A1688ShopPage_Out:
         """Finds 1688.com factories and shops by what they make or sell, in one province or city if
@@ -137576,21 +138116,28 @@ class Prv_alibaba_1688(Protocol):
 
     async def getOffer(self, args: Prv_alibaba_1688_getOffer_args_In, /) -> Prv_alibaba_1688_A1688Offer_Out:
         """Reads one 1688.com offer: price per variant or per quantity, minimum order, stock,
-        images, attributes, shipping and seller.
+        packed weight, images, attributes, shipping and seller.
         """
 
 class Prv_aliexpress(Protocol):
     """AliExpress product search — a keyword in, priced product rows out."""
 
     async def search(self, args: Prv_aliexpress_SearchArgs_In, /) -> list[Prv_aliexpress_aliexpressProduct_Out]:
-        """Searches AliExpress's product catalog by keyword, returning matching products with price
-        and rating.
+        """Searches AliExpress by keyword, up to 60 products a page: title, price, rating, review
+        count, sold count and link. Can sort by most ordered or by price, filter by price in US
+        dollars, and turn pages.
         """
 
     async def getProduct(self, args: Prv_aliexpress_GetProductArgs_In, /) -> Prv_aliexpress_aliexpressProductDetail_Out:
         """Fetches per-variant pricing and shipping details for one AliExpress product by id —
         includes every SKU's price, stock status, variant attributes (color, size, etc), and
-        shipping costs to the default country.
+        shipping cost and days to the country you name (the US by default).
+        """
+
+    async def listReviews(self, args: Prv_aliexpress_ListReviewsArgs_In, /) -> Prv_aliexpress_aliexpressReviewPage_Out:
+        """Lists what buyers wrote about one AliExpress product by id or link, 50 a page: stars,
+        text, date, country, variant bought, pictures, and how the stars split. Takes `stars` (1
+        to 5) for the complaints alone.
         """
 
     async def getStore(self, args: Prv_aliexpress_GetStoreArgs_In, /) -> Prv_aliexpress_aliexpressStoreInfo_Out:
@@ -149248,8 +149795,14 @@ class Prv_dailymotion(Protocol):
 
 class Prv_damai(Protocol):
     """Damai (damai.cn, 大麦), Alibaba Group's ticketing site for concerts, theatre and sport in
-    China: search its shows by keyword and city.
+    China: search its shows by keyword and city, or list what its home page shows.
     """
+
+    async def listFeatured(self, args: Prv_damai_listFeatured_args_In | None = None, /) -> Prv_damai_DamaiFeatured_Out:
+        """Lists the shows on Damai's home page, up to 7 each of concerts, theatre, sport and
+        children's shows, for all of China or one city, with title, city, venue, dates, ticket
+        price range and link.
+        """
 
     async def search(self, args: Prv_damai_search_args_In, /) -> Prv_damai_DamaiSearchPage_Out:
         """Searches Damai by keyword (Chinese works best), optionally in one city, and returns
@@ -157533,7 +158086,9 @@ class Prv_github(Protocol):
 
     async def listPullRequests(self, owner: str, repo: str, options: Prv_github_GithubListPullRequestsOptions_In | None = None, /) -> Prv_github_GithubListPullRequestsResult_Out:
         """Lists pull requests on a public repository off GitHub's own unauthenticated REST
-        pull-requests endpoint — each PR's number, title, body, creator, state, draft flag,
+        pull-requests endpoint. For a count, pass `options.withTotal: true`. One extra request
+        returns `totalCount` for the same filters when GitHub provides enough pagination
+        information. Each row includes the PR's number, title, body, creator, state, draft flag,
         base/head branch names, and created/updated/closed timestamps. `merged` is derived from
         GitHub's own `merged_at`, since GitHub reports `state: "closed"` for both a merged PR
         and one closed without merging. `options.state` (`"open"`/`"closed"`/`"all"`, default
@@ -166166,8 +166721,8 @@ class Prv_launchpad(Protocol):
 
 class Prv_lazada(Protocol):
     """Lazada (Singapore, Malaysia, the Philippines, Thailand, Indonesia, Vietnam): search its
-    products by keyword, list a category, and read one product's prices, variants, stock,
-    seller, rating and delivery.
+    products by keyword, list a category or a shop, and read one product's prices, variants,
+    stock, seller, rating, delivery and reviews.
     """
 
     async def getProduct(self, args: Prv_lazada_getProduct_args_In, /) -> Prv_lazada_LazadaProduct_Out:
@@ -166178,6 +166733,17 @@ class Prv_lazada(Protocol):
     async def listCategory(self, args: Prv_lazada_listCategory_args_In, /) -> Prv_lazada_LazadaCategoryPage_Out:
         """Lists one page of a Lazada category by its page's url, sort and filters included: 40
         products with price, price before, rating, sold count, seller and link.
+        """
+
+    async def listReviews(self, args: Prv_lazada_listReviews_args_In, /) -> Prv_lazada_LazadaReviewPage_Out:
+        """Lists what buyers wrote about one Lazada product by its page's url, 50 a page: stars,
+        text, date, variant bought, pictures, and how the stars split. stars: "1-2" gives the
+        complaints only.
+        """
+
+    async def listShopProducts(self, args: Prv_lazada_listShopProducts_args_In, /) -> Prv_lazada_LazadaShopPage_Out:
+        """Lists the first 40 products of one Lazada shop by the shop's url, with price, price
+        before, rating, sold count and link, and how many products the shop has.
         """
 
     async def search(self, args: Prv_lazada_search_args_In, /) -> Prv_lazada_LazadaSearchPage_Out:
@@ -170690,8 +171256,13 @@ class Prv_mintmobile(Protocol):
 
 class Prv_miravia(Protocol):
     """Miravia (miravia.es), Alibaba Group's online shop for Spain: search its products by
-    keyword, with prices in euros.
+    keyword and read one product with every variant's price and stock, in euros.
     """
+
+    async def getProduct(self, args: Prv_miravia_getProduct_args_In, /) -> Prv_miravia_MiraviaProduct_Out:
+        """Reads one miravia.es product by its page's url: price and stock of every variant, price
+        before the discount, shop, delivery, rating, attributes, description and pictures.
+        """
 
     async def search(self, args: Prv_miravia_search_args_In, /) -> Prv_miravia_MiraviaProductPage_Out:
         """Searches miravia.es products by keyword (Spanish works best) and returns title, price in
@@ -185870,6 +186441,17 @@ class Prv_tamarackidaho(Protocol):
         nothing available for that stay, not a failure.
         """
 
+class Prv_taobao(Protocol):
+    """Taobao (taobao.com, 淘宝), Alibaba Group's marketplace in China: its best-selling products
+    for a keyword, with prices in yuan, without a sign-in.
+    """
+
+    async def search(self, args: Prv_taobao_search_args_In, /) -> Prv_taobao_TaobaoSearchPage_Out:
+        """Lists the 20 best-selling Taobao products for a keyword (Chinese finds the most) from
+        Taobao's public list, with title, price in yuan, shop, picture and link, and how many
+        products there are. Only common words have a list; any other word throws.
+        """
+
 class Prv_tapfiliate(Protocol):
     """List the affiliates in your own Tapfiliate affiliate-program account, on Tapfiliate's
     documented REST API with your API key.
@@ -187060,11 +187642,10 @@ class Prv_theweathernetwork_com(Protocol):
         """
 
 class Prv_thezebra(Protocol):
-    """US insurance comparison marketplace — side-by-side auto, home and renters rates from
-    100+ carriers, plus published rate research by state, city, vehicle, carrier and driver
-    history. Its state rate research is live; the quote flows are still declarations. It
-    does NOT quote life insurance: that surface is editorial only, measured 2026-08-01 (see
-    getLifeQuotes).
+    """US insurance comparison marketplace — real car and renters insurance quotes for one
+    person, side by side from the carriers that will write them, plus published rate
+    research by state, city, vehicle, carrier and driver history. It does NOT price home or
+    life insurance.
     """
 
     async def getStateRates(self, query: Prv_thezebra_thezebraStateRatesQuery_In, /) -> Prv_thezebra_thezebraStateRates_Out:
@@ -187222,63 +187803,31 @@ class Prv_thezebra(Protocol):
         USD and `monthlyPremium` is per MONTH — the card's own period is checked rather than
         assumed, and a card printing any other term THROWS instead of relabelling a figure.
         `totalPremium` is the site's own whole-term number and is never divided out of the
-        monthly one. Renters is the only line The Zebra actually prices: its homeowners funnel
-        reaches the same results page and publishes no premium anywhere on it.
+        monthly one. Its homeowners funnel reaches the same results page and publishes no
+        premium anywhere on it.
         """
 
     async def getAutoQuotes(self, query: Prv_thezebra_thezebraAutoQuotesQuery_In, /) -> Prv_thezebra_thezebraAutoQuotes_Out:
-        """Returns REAL auto insurance quotes for one driver and one vehicle at a US ZIP — each
-        carrier's own monthly and six-month premium, deductible, and the coverage it priced, as
-        The Zebra's auto quote funnel prices them. This is a priced offer for the person asking,
-        NOT the published averages `getStateRates` and its siblings return. Pass `driver`
-        (`firstName`, `lastName`, `dob` ISO YYYY-MM-DD, `email`, a real `employment` and
-        `currentCarrier` — REQUIRED, see their own doc comments, never invented, same rule as a
-        quote identity — and optionally
-        `ageFirstLicensed`/`violations`/`occupation`/`residenceOwnership`/`creditScore`/`education`/`hasMilitaryAffiliation`/`insuredLength`,
-        each defaulting to a clean-record, non-committal placeholder when omitted), one
-        `vehicle` (`year`, `make`, `model`, and a real `garagingAddress` — REQUIRED, never
-        invented, same rule as a quote identity — a model The Zebra does not rate THROWS naming
-        the URL it tried), the 2-letter `state`, a 5-digit `zip`, `county` (the county the ZIP
-        sits in — The Zebra validates it server-side and a missing or wrong county is bounced),
-        and optionally
-        `userPurchaseTimeframe`/`currentBodilyInjuryPerPerson`/`currentBodilyInjuryPerAccident`
-        (`currentlyInsured` defaults `true` and `false` is refused — see its own doc comment).
-        **Measured 2026-09-05: `driver.employment` and `driver.currentCarrier` are REQUIRED
-        because the funnel's own `/car/manual/drivers/details/` page will not complete without a
-        real answer to both, and neither has an honest default** — a call omitting either now
-        throws immediately rather than discovering the same dead end after a full, ~60-90s
-        funnel walk. **The write always binds** — the GraphQL gateway at
-        `graphql-gateway.production.thezebra.com` accepts the seed and returns 200. **AS OF
-        2026-09-05 all six of the funnel's pages are answered and the results route is REACHED**
-        — the last gate was never a missing mutation field: `/car/manual/coverage-selection/`
-        computes personalized coverage packages on a THIRD backend
-        (`coverage-service.production.thezebra.com`) and only unlocks the redirect once its own
-        "Show quotes at this coverage" button PATCHes a chosen package, which this function now
-        drives (the "Best" tier — the site's own recommended default). See the write site's own
-        comment for the measured chain. **A separate, unresolved question**: with the funnel
-        fully answered, the results page itself sometimes renders a legitimate-looking "we
-        checked with over 30 insurers and were unable to get any quotes for you … most insurance
-        companies aren't selling new policies in your area due to temporary restrictions" state
-        instead of quote cards — reproduced on two (address, zip, county) pairs 200 miles apart
-        with the same placeholder identity, so it does not look address-specific. Whether that
-        is genuine carrier unavailability or a soft decline on this function's synthetic/proxied
-        traffic is not yet determined;
-        `agents/richard/problems/thezebra-getautoquotes-broken.md` carries the evidence. This
-        function does NOT throw on that state — an empty `quotes` array is what it looks like,
-        and `parseAutoResults` already treats a page with no `results-card_q2b_*` elements as a
-        legitimate empty answer rather than an error, which is the correct call for a genuine
-        carrier-side "nothing to quote" as well as this one. The function throws only when the
-        funnel itself refuses to reach the coverage-selection or results routes, with a message
-        naming the redirect target and, where readable, the funnel's own list of which pages are
-        still unanswered. **`advertisedCarriers` is not a quote list and must never be read as
-        one**: the results page would carry paid carrier placements alongside real offers,
-        separated by `data-cy="results-card_ad_<carrier>"` (ad) versus
-        `data-cy="results-card_q2b_<carrier>"` (real offer), and the advertised names are
-        returned in their own field with no price attached. Every premium is USD and
-        `monthlyPremium` is per MONTH — the card's own period is checked rather than assumed,
-        and a card printing any other term THROWS instead of relabelling a figure.
-        `totalPremium` is the site's own whole-term number and is never divided out of the
-        monthly one.
+        """Returns REAL car insurance quotes for one driver and one vehicle at a US address, from
+        the service The Zebra runs for AI agents: each carrier's monthly premium, the total and
+        length of the term, the down payment, and the liability limits and deductibles that
+        price buys, cheapest first. Usually 6 to 12 carriers in about 30 seconds. These are The
+        Zebra's estimates for the person asking, NOT the published averages `getStateRates` and
+        its siblings return; the carrier sets the final price at purchase, so say they come from
+        The Zebra and are estimates. Pass `driver` (`firstName`, `lastName`, `dob` YYYY-MM-DD,
+        `email`, `phone`), `vehicle` (`year`, `make`, `model`, `garagingAddress`: the street
+        line it is parked at), `state` and `zip`. All of those are REQUIRED, must be the
+        person's own and are never made up. One call puts these details in front of real
+        insurers, once: call it only for a person who wants quotes, once per car, and when an
+        error says insurers may already be pricing, do not call again without asking them. **It
+        prices a clean driving record only**: a driver with accidents, claims or tickets is
+        refused, because The Zebra gives them no quotes here. Every other answer left out is
+        filled in and named in `warnings`; pass the person's own `vehicle.submodel` (trim),
+        `driver.gender`, `maritalStatus`, `creditScore`, `education`, `employment` and
+        `occupation`, since each moves the price. `coverageLevel` is the state "MINIMUM" up to
+        "BEST"; left out, The Zebra picks what it recommends. An unknown make, model or trim
+        THROWS with the site's own list. `quotes: []` is an answer: no carrier has a quote this
+        driver can buy there.
         """
 
     async def listCarriers(self, query: Prv_thezebra_thezebraListCarriersQuery_In | None = None, /) -> Prv_thezebra_thezebraCarrierList_Out:
@@ -190968,6 +191517,22 @@ class Prv_verizon(Protocol):
         """Read one Verizon device page by slug or URL from searchPhones: every color and storage
         SKU with full retail and monthly price and stock, current promos, specs, rating and
         description.
+        """
+
+    async def searchAccessories(self, options: Prv_verizon_VerizonAccessoryQuery_In | None = None, /) -> Prv_verizon_VerizonAccessorySearch_Out:
+        """Search Verizon's accessories by category (chargers, headphones, cases and so on), with
+        keyword, brand and price filters. Reads the category's first page of products and
+        reports the category's full size.
+        """
+
+    async def getAccessory(self, accessory: Prv_verizon_VerizonAccessoryRef_In, /) -> Prv_verizon_VerizonAccessoryDetail_Out:
+        """Read one Verizon accessory page by slug or URL from searchAccessories: price, color,
+        stock, rating and description.
+        """
+
+    async def getSupportArticle(self, article: Prv_verizon_VerizonSupportRef_In, /) -> Prv_verizon_VerizonSupportArticle_Out:
+        """Read one Verizon support page by URL or slug: the questions and answers of an FAQ page,
+        or the text of an article.
         """
 
 class Prv_vervecoffee(Protocol):
@@ -197331,6 +197896,7 @@ class BowmarkProviders(Protocol):
     taleo: Prv_taleo
     talkmezzo: Prv_talkmezzo
     tamarackidaho: Prv_tamarackidaho
+    taobao: Prv_taobao
     tapfiliate: Prv_tapfiliate
     target: Prv_target
     taskrabbit: Prv_taskrabbit

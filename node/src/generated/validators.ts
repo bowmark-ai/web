@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: dd8d9666703b2260fe532a683004b1d56a53a581ab258341617e126a51467eff
-// 8215 checked, 20 unchecked.
+// Manifest version: e16117a3d657d55f9ee8a697be5b860dfb25767bb686aded6daf27c9e8853d75
+// 8226 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "dd8d9666703b2260fe532a683004b1d56a53a581ab258341617e126a51467eff",
+  "version": "e16117a3d657d55f9ee8a697be5b860dfb25767bb686aded6daf27c9e8853d75",
   "units": {
     "address_validation": {
       "defs": {
@@ -16139,6 +16139,39 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "alibabaSupplierReviewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "profileUrl",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "pageSize",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -16195,6 +16228,31 @@ export const VALIDATORS: ValidatorTable = {
                   "schema": {
                     "k": "ref",
                     "name": "alibabaSearchFilters"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchByImage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "imageUrl",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
                   },
                   "optional": true
                 }
@@ -16262,6 +16320,24 @@ export const VALIDATORS: ValidatorTable = {
             "name": "profileUrl",
             "schema": {
               "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getSupplierReviews": [
+          {
+            "name": "supplier",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "alibabaSupplierReviewsArgs"
+                }
+              ]
             },
             "optional": false
           }
@@ -16637,30 +16713,32 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "0ea2576b5a73d25b",
-        "getProduct": "264c5bda7cdf8c31",
-        "listCategories": "0c4855632758d8a2",
-        "getSuggestions": "e48a4f35a8e372ec",
-        "listSuppliers": "0e75a5bb33c5eb2f",
-        "getSupplier": "aee70152eef3f395",
-        "getSupplierProfile": "2b7b86e31918d8c6",
-        "getProductReviews": "5c423ee16a9b9607",
-        "listSupplierProducts": "1a64c5f6e092abe7",
-        "getProfile": "9fbc299f297a7b03",
-        "listMessages": "9fbc299f297a7b03",
-        "listOrders": "9fbc299f297a7b03",
-        "getOrder": "62cd64747b8e29f5",
-        "listSavedItems": "9fbc299f297a7b03",
-        "listRfqs": "9fbc299f297a7b03",
-        "listInvoices": "9fbc299f297a7b03",
-        "getCart": "00e1141d23f407e5",
-        "listConversations": "6af21440531033c1",
-        "getThread": "5f87b29f322856d6",
-        "getAttachment": "bdf5bdf8d2baae77",
-        "replyToThread": "1a2581693693c0ee",
-        "contactSupplier": "f63f4593ec619c58",
-        "signup": "a945319f4a1e6e9b",
-        "confirmSignup": "614b08214f1c8589"
+        "searchProducts": "3f784307cf160cbf",
+        "searchByImage": "3d1cff32403e971a",
+        "getProduct": "6a54885ed0b8e9b2",
+        "listCategories": "67845b13fd397aba",
+        "getSuggestions": "94664282f0799eb6",
+        "listSuppliers": "fd6f4d77adfbb84b",
+        "getSupplier": "abb0b026dee01759",
+        "getSupplierProfile": "feae1397f1b14ffa",
+        "getSupplierReviews": "552f3226b5bb0599",
+        "getProductReviews": "2df7d0f9d3cf371f",
+        "listSupplierProducts": "1a5bed2532856313",
+        "getProfile": "ba97b7d75a28e73b",
+        "listMessages": "1b05e2f3527e88b3",
+        "listOrders": "350bc94903cb81c8",
+        "getOrder": "cae0ab98d0329f9f",
+        "listSavedItems": "1b05e2f3527e88b3",
+        "listRfqs": "1b05e2f3527e88b3",
+        "listInvoices": "1b05e2f3527e88b3",
+        "getCart": "b013e8fb98200060",
+        "listConversations": "fa5b61a24f2144e0",
+        "getThread": "bc8c727019114431",
+        "getAttachment": "19363bd7cb278929",
+        "replyToThread": "1e7b62b9e204a4c8",
+        "contactSupplier": "20d8c82546bd0858",
+        "signup": "1e3b6de5f5a75a89",
+        "confirmSignup": "7c6eb1343afe1d69"
       }
     },
     "providers.alibaba_1688": {
@@ -16699,6 +16777,27 @@ export const VALIDATORS: ValidatorTable = {
                     "k": "number"
                   },
                   "optional": true
+                },
+                {
+                  "name": "province",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "quantity",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -16720,6 +16819,67 @@ export const VALIDATORS: ValidatorTable = {
                 },
                 {
                   "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "keyword",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "number"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "sales"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_low"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_high"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "recent"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "min_price",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "max_price",
                   "schema": {
                     "k": "number"
                   },
@@ -16807,11 +16967,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "dcae60c937105f64",
-        "listShopOffers": "48ee32b0a1dc036d",
-        "searchShops": "405465d96f297cfe",
-        "getShop": "8b80a9906887fdd7",
-        "getOffer": "c3fbb45d0bea992e"
+        "search": "a35846288bf97d04",
+        "listShopOffers": "a2be975943a2d27f",
+        "searchShops": "15576e7d7681af5e",
+        "getShop": "bf30b0418a9bab20",
+        "getOffer": "f1248fc1df48cea3"
       }
     },
     "providers.aliexpress": {
@@ -16851,6 +17011,20 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "currency",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -16881,6 +17055,39 @@ export const VALIDATORS: ValidatorTable = {
         "ListOrdersArgs": {
           "k": "object",
           "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListReviewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "stars",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "withImages",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
             {
               "name": "page",
               "schema": {
@@ -16962,6 +17169,52 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "best_match"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "top_sales"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_low"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_high"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "minPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
             }
           ]
         }
@@ -16983,6 +17236,16 @@ export const VALIDATORS: ValidatorTable = {
             "schema": {
               "k": "ref",
               "name": "GetProductArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListReviewsArgs"
             },
             "optional": false
           }
@@ -17127,15 +17390,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "5a3f389ad0960e16",
-        "getProduct": "8ffef6cada7e2ede",
-        "getStore": "e23e218008d534c9",
-        "listStoreProducts": "af5d729435eb4519",
-        "listCart": "ace97b04161baf6f",
-        "addToCart": "ae2ba99ea1f91da5",
-        "listOrders": "5e140c730d67285c",
-        "listCategories": "e3bcd70994f648f7",
-        "listWishlist": "af9a624c13ab7edb"
+        "search": "25e6f24be6650e31",
+        "getProduct": "6dd151210d9d1453",
+        "listReviews": "51915637973d6a11",
+        "getStore": "2e9d226d45b738e2",
+        "listStoreProducts": "4636f2dba7c9ef85",
+        "listCart": "09cf1c5daf15dee7",
+        "addToCart": "b72d5c735f9abf7f",
+        "listOrders": "d8c2dfee87ca2302",
+        "listCategories": "cc49e208c5229e6f",
+        "listWishlist": "539a48378b27f390"
       }
     },
     "providers.allied": {
@@ -65688,6 +65952,24 @@ export const VALIDATORS: ValidatorTable = {
     "providers.damai": {
       "defs": {},
       "functions": {
+        "listFeatured": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -65722,7 +66004,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "71861ad1eebe5a46"
+        "listFeatured": "734de7bc75666628",
+        "search": "1f73d367572745e2"
       }
     },
     "providers.dangotecement": {
@@ -65871,8 +66154,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getProduct": "1918cc04a919e0bb",
-        "listShopProducts": "e1ea6638bf5ae099"
+        "getProduct": "522ca883b419c8fd",
+        "listShopProducts": "11be4de1f2575860"
       }
     },
     "providers.dat": {
@@ -104498,6 +104781,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": true
+            },
+            {
+              "name": "withTotal",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
             }
           ]
         },
@@ -106338,52 +106628,52 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listWorkflowRuns": "70c645d8ee697977",
-        "compareCommits": "956f168a56c48dbf",
-        "listSecurityAdvisories": "873ac68c30a633b9",
-        "listCommits": "55cce3fa11d4f366",
-        "listReleases": "a8e9378ed5fa67fd",
-        "listContributors": "9d2faeb7a273ab0d",
-        "getFileContents": "fdca0da48b73b16d",
-        "listIssueComments": "bcb56cba6cf7ac12",
-        "listPullRequestFiles": "093ddf4e4b3e9ff6",
-        "searchIssues": "e1c88f3cd7ed875f",
-        "getReadme": "673a5f6d200dce54",
-        "getRepo": "73a1f81d1d46317d",
-        "getProfileReadme": "9e3e83d5a3059bb0",
-        "searchRepositories": "eeeefd7f4893da0d",
-        "getUserRepositories": "c9138be0508cd40e",
-        "listOrganizationRepositories": "b54fc702fad83080",
-        "getUser": "7d51f3edb359789f",
-        "searchUsers": "1c364749d98a4fb6",
-        "listOrganizationMembers": "ed5e88aa15e19a75",
-        "getSocialAccounts": "04c8ad75eff0ceb1",
-        "getOrganization": "727cfaf717763227",
-        "listIssues": "92a85be5eec77114",
-        "listPullRequests": "8dd626a4b1eb5d6b",
-        "getIssue": "c27b6858f2a59329",
-        "getPullRequest": "7327d3928926fafd",
-        "listTrendingRepositories": "b09cca7561deaac8",
-        "listTopics": "4361dac81ad121db",
-        "listMarketplaceActions": "1d5ebda2974bfd15",
-        "getSponsorPage": "edb6d49d9b998114",
-        "searchCode": "f3a6a5b3479b10a2",
-        "listNotifications": "90e40fe89bbbd20c",
-        "listStarredRepositories": "5e936f931ee452a5",
-        "updateIssue": "6998f297d3c356d8",
-        "createIssue": "ee625e7e5f9ff8a3",
-        "createPullRequest": "cf7c21712340bf7d",
-        "createComment": "c2cf7e69554b84ee",
-        "updateComment": "176ed6924bafe6f4",
-        "deleteComment": "71c9d4716b9ff077",
-        "updatePullRequest": "0ceacda7e0f57262",
-        "watchRepository": "de87e032e280bebe",
-        "unwatchRepository": "de87e032e280bebe",
-        "starRepository": "1843c5840402a799",
-        "unstarRepository": "1843c5840402a799",
-        "mergePullRequest": "f59c97281bee5c1c",
-        "createReview": "5b21a7b87a598232",
-        "createReviewComment": "21d4401c9b15349f"
+        "listWorkflowRuns": "b076b5d49e992f36",
+        "compareCommits": "6280d9092f6f8470",
+        "listSecurityAdvisories": "43c470c98b1cadcd",
+        "listCommits": "9bc6b4954314babb",
+        "listReleases": "2c62aa072dcc2fb5",
+        "listContributors": "0e53abebbfe2f42e",
+        "getFileContents": "32c1eba0b46dd303",
+        "listIssueComments": "80d0c2164639965b",
+        "listPullRequestFiles": "68fa382d0ad58557",
+        "searchIssues": "e7a4d252e68f66bd",
+        "getReadme": "39cda820a1ef11d0",
+        "getRepo": "5548f3d084cbd592",
+        "getProfileReadme": "e2bfcf137ae751df",
+        "searchRepositories": "272132fc3004b5e4",
+        "getUserRepositories": "9e831d1d34d627ac",
+        "listOrganizationRepositories": "0c1e1357997f7905",
+        "getUser": "a0d5b2506a11dedb",
+        "searchUsers": "09c099dfaf53028f",
+        "listOrganizationMembers": "fea5d474a9a6af21",
+        "getSocialAccounts": "31f4b02020e587d1",
+        "getOrganization": "891c3cb96f4638d9",
+        "listIssues": "69d1eda55f29f05f",
+        "listPullRequests": "44d5ab6dce2994b8",
+        "getIssue": "2624d806efdf0fe6",
+        "getPullRequest": "f4931438468d1fe4",
+        "listTrendingRepositories": "d8a158bc94de899c",
+        "listTopics": "e05e6fdc2852cdd2",
+        "listMarketplaceActions": "4ba54521085e9787",
+        "getSponsorPage": "2fa3a307b9d7c5b7",
+        "searchCode": "b2a88196b08cdd75",
+        "listNotifications": "70ad1e4ae3ef13c7",
+        "listStarredRepositories": "eb09448093b261fc",
+        "updateIssue": "b5bd9ab5f6070818",
+        "createIssue": "05dee826072d1319",
+        "createPullRequest": "8818bd1a7f573938",
+        "createComment": "b96116e82d938640",
+        "updateComment": "abe8d485999b75bb",
+        "deleteComment": "4033165b1553d9fe",
+        "updatePullRequest": "94bdb5eb5fd07fca",
+        "watchRepository": "b41b9a4e69b02356",
+        "unwatchRepository": "b41b9a4e69b02356",
+        "starRepository": "bc3011d353b89bb4",
+        "unstarRepository": "bc3011d353b89bb4",
+        "mergePullRequest": "70ac3ce7dc0e82ae",
+        "createReview": "03b757cf0fc20b2b",
+        "createReviewComment": "6702f65ed5969c28"
       }
     },
     "providers.gitlab": {
@@ -146560,6 +146850,84 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "stars",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "1"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "3"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "1-2"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "timeoutMs",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listShopProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "timeoutMs",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -146627,9 +146995,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getProduct": "c423c27b62078903",
-        "listCategory": "55b940c84f50cf31",
-        "search": "ec282ab863aff582"
+        "getProduct": "6de1563778778f4a",
+        "listCategory": "ba1dc6f380e45978",
+        "listReviews": "14658b9b6d020f2c",
+        "listShopProducts": "f10cdbe5b48c131a",
+        "search": "f07e04f03d68c633"
       }
     },
     "providers.lcsc": {
@@ -166866,6 +167236,24 @@ export const VALIDATORS: ValidatorTable = {
     "providers.miravia": {
       "defs": {},
       "functions": {
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -166893,7 +167281,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "288b6d8bb803bc69"
+        "getProduct": "1d6ec0f6d335b3bc",
+        "search": "9f490bd9b2d565dd"
       }
     },
     "providers.mixbook": {
@@ -240007,6 +240396,32 @@ export const VALIDATORS: ValidatorTable = {
         "searchLodging": "0cc83a37401264c5"
       }
     },
+    "providers.taobao": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "keyword",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "45bf3bc467737e72"
+      }
+    },
     "providers.tapfiliate": {
       "defs": {
         "ListAffiliatesArgs": {
@@ -246051,39 +246466,99 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             },
             {
-              "name": "ageFirstLicensed",
+              "name": "phone",
               "schema": {
-                "k": "number"
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "gender",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "MALE"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "FEMALE"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "NON_BINARY"
+                  }
+                ]
               },
               "optional": true
             },
             {
-              "name": "violations",
+              "name": "maritalStatus",
               "schema": {
-                "k": "object",
-                "props": [
+                "k": "union",
+                "of": [
                   {
-                    "name": "accidents",
-                    "schema": {
-                      "k": "number"
-                    },
-                    "optional": false
+                    "k": "literal",
+                    "v": "SINGLE"
                   },
                   {
-                    "name": "claims",
-                    "schema": {
-                      "k": "number"
-                    },
-                    "optional": false
+                    "k": "literal",
+                    "v": "MARRIED"
                   },
                   {
-                    "name": "tickets",
-                    "schema": {
-                      "k": "number"
-                    },
-                    "optional": false
+                    "k": "literal",
+                    "v": "DIVORCED"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "WIDOWED"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "DOMESTIC_PARTNER"
                   }
                 ]
+              },
+              "optional": true
+            },
+            {
+              "name": "licenseStatus",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "VALID"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "PERMIT"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "SUSPENDED"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "EXPIRED"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "REVOKED"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "FOREIGN"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "ageFirstLicensed",
+              "schema": {
+                "k": "number"
               },
               "optional": true
             },
@@ -246114,6 +246589,140 @@ export const VALIDATORS: ValidatorTable = {
                   {
                     "k": "literal",
                     "v": 3
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "creditScore",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "EXCELLENT"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "GOOD"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "AVERAGE"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "POOR"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "education",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "NO_DIPLOMA"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "HIGH_SCHOOL_DIPLOMA"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "BACHELORS_DEGREE"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "MASTERS_DEGREE"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "DOCTORAL_DEGREE"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "hasMilitaryAffiliation",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "insuredLength",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": 0
+                  },
+                  {
+                    "k": "literal",
+                    "v": 1
+                  },
+                  {
+                    "k": "literal",
+                    "v": 2
+                  },
+                  {
+                    "k": "literal",
+                    "v": 3
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "employment",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": 0
+                  },
+                  {
+                    "k": "literal",
+                    "v": 1
+                  },
+                  {
+                    "k": "literal",
+                    "v": 2
+                  },
+                  {
+                    "k": "literal",
+                    "v": 3
+                  },
+                  {
+                    "k": "literal",
+                    "v": 4
+                  },
+                  {
+                    "k": "literal",
+                    "v": 5
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "currentCarrier",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
                   }
                 ]
               },
@@ -246159,7 +246768,32 @@ export const VALIDATORS: ValidatorTable = {
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
+            },
+            {
+              "name": "coverageLevel",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "MINIMUM"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "BASIC"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "BETTER"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "BEST"
+                  }
+                ]
+              },
+              "optional": true
             },
             {
               "name": "currentlyInsured",
@@ -246182,6 +246816,20 @@ export const VALIDATORS: ValidatorTable = {
                     "v": "FUTURE"
                   }
                 ]
+              },
+              "optional": true
+            },
+            {
+              "name": "currentBodilyInjuryPerPerson",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "currentBodilyInjuryPerAccident",
+              "schema": {
+                "k": "number"
               },
               "optional": true
             }
@@ -246210,6 +246858,106 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "submodel",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "garagingAddress",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "ownership",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "OWN"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "LEASE"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "FINANCE"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "primaryUse",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "COMMUTE"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "PLEASURE"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "BUSINESS"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "FARM"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "annualMileage",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "ownershipLength",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "NOT_YET_PURCHASED"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "UNDER_1_MONTH"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "FROM_1_TO_12_MONTHS"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "FROM_1_TO_3_YEARS"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "FROM_3_TO_5_YEARS"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "OVER_5_YEARS"
+                  }
+                ]
+              },
+              "optional": true
             }
           ]
         },
@@ -246553,17 +247301,17 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getStateRates": "d982eaee072dcd89",
-        "getStateRequirements": "3a21cd89d90d89f5",
-        "getCityRates": "852fb1d4d19e7660",
-        "getRatesByDriverProfile": "77d540467a62a549",
-        "getVehicleRates": "7da908e006b4ae2e",
-        "getCarrierRates": "af32520ad46b4f09",
-        "getRentersQuotes": "4983c19faa3a4570",
-        "getAutoQuotes": "3fee5521876fece2",
-        "listCarriers": "0543f3502b192832",
-        "listVehicles": "fca4124f55458ecb",
-        "getDiscounts": "4226dc0cdba5ad12"
+        "getStateRates": "7313d5b6d11709a6",
+        "getStateRequirements": "27e93c1c1d7bb7cd",
+        "getCityRates": "957154f21d8d2114",
+        "getRatesByDriverProfile": "f80fb0755c9e5210",
+        "getVehicleRates": "0d10b64ee814e856",
+        "getCarrierRates": "6037f6bc8a0becd8",
+        "getRentersQuotes": "47734fd457ed18d2",
+        "getAutoQuotes": "30010f87cb027b66",
+        "listCarriers": "dd09810338f1b669",
+        "listVehicles": "8f377e48b73c04e6",
+        "getDiscounts": "bf69b94b15199939"
       }
     },
     "providers.thibautdesign": {
@@ -264019,6 +264767,72 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.verizon": {
       "defs": {
+        "VerizonAccessoryQuery": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "brand",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "VerizonAccessoryRef": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "VerizonDealsQuery": {
           "k": "object",
           "props": [
@@ -264172,6 +264986,25 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "VerizonSupportRef": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -264215,14 +265048,47 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "searchAccessories": [
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "VerizonAccessoryQuery"
+            },
+            "optional": true
+          }
+        ],
+        "getAccessory": [
+          {
+            "name": "accessory",
+            "schema": {
+              "k": "ref",
+              "name": "VerizonAccessoryRef"
+            },
+            "optional": false
+          }
+        ],
+        "getSupportArticle": [
+          {
+            "name": "article",
+            "schema": {
+              "k": "ref",
+              "name": "VerizonSupportRef"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchPhones": "5a1c1ff05a58ae47",
-        "searchDevices": "139522d5cedebd66",
-        "listDeals": "7cd5ec40e26558f1",
-        "listPlanPerks": "e13a56806b724edb",
-        "getDevice": "08d0099daddcb49f"
+        "searchPhones": "429c5cad377f725f",
+        "searchDevices": "52dd79581ab30140",
+        "listDeals": "5177c9679b7b6481",
+        "listPlanPerks": "7f175897205bd5b1",
+        "getDevice": "77d9fc03ad4d348b",
+        "searchAccessories": "436c44c33317e54d",
+        "getAccessory": "fb1917f6f0102d00",
+        "getSupportArticle": "2fdab47ff1f57f6c"
       }
     },
     "providers.vervecoffee": {

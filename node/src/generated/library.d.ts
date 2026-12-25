@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: dd8d9666703b2260fe532a683004b1d56a53a581ab258341617e126a51467eff
-// 104 capabilities, 1306 providers, 8243 typed functions, 20 refused.
+// Manifest version: e16117a3d657d55f9ee8a697be5b860dfb25767bb686aded6daf27c9e8853d75
+// 104 capabilities, 1307 providers, 8254 typed functions, 20 refused.
 // 159,822 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 37,174 sites under bowmark.sites, 499,952 functions, sharing 6,809 interface(s).
 //
@@ -7811,14 +7811,14 @@ interface a1storageMoveInCost {
   /**
    * Reads A-1 Self Storage's own live unit availability, pricing and per-unit itemized move-in
    * cost — real size, category, live rate and any active promo, and the exact pre-rental total
-   * for a selected unit — off the site's own Storage Essentials REST API, the way its facility
-   * pages compute the same numbers client-side.
+   * for a selected unit — off the site's own storage API, the way its facility pages compute the
+   * same numbers client-side.
    */
   interface Unit {
     /**
-     * Lists every A-1 Self Storage facility (51 today), optionally narrowed by US state or city.
-     * Each row carries the facilityId getFacilityUnits/getMoveInCost take, plus address, phone,
-     * email, lat/lng and a public locationUrl.
+     * Lists every A-1 Self Storage facility (50 on 2026-12-25), optionally narrowed by US state or
+     * city. Each row carries the facilityId getFacilityUnits/getMoveInCost take, plus address,
+     * phone, lat/lng and a public locationUrl.
      */
     listFacilities(filters?: a1storageFacilitySearchFilters): Promise<a1storageFacility[]>;
 
@@ -12467,9 +12467,14 @@ declare namespace BowmarkProvider_alibaba {
 interface alibabaSearchRow {
   id: number;
   title: string;
-  price: string;
+  price: string; // charged now
+  priceBeforeDiscount: string | null;
+  unit: string | null; // what price is per, e.g. metric ton
+  moq: string | null; // smallest order, e.g. "50 yards"
+  url: string | null;
   supplierName: string;
   supplierId: number;
+  supplierYears: number | null; // years on Alibaba
   mainImage: string | null;
 }
 
@@ -12514,6 +12519,10 @@ interface alibabaProductRow {
   moq: number;
   sample: { price: string; maxQuantity: number | null } | null;
   leadTimes: { minQuantity: number; maxQuantity: number | null; days: number }[];
+  // a logo, packaging or colour made to order; each has its own minimum
+  customizationOptions: { option: string; minQuantity: number; extraPrice: string | null /* added per unit, from */ }[];
+  packageSize: string | null; // one unit packed, e.g. "23X19X1 cm"
+  packageWeight: string | null;
   images: string[];
   supplierName: string;
   supplierId: number;
@@ -12526,7 +12535,7 @@ interface alibabaSupplierRow {
   id: string;
   name: string;
   country: string | null;
-  rating: number | null;
+  rating: number | null; // null: no rating in the last 12 months; getSupplierReviews has older ones
   yearsOnPlatform: string | null;
   profileUrl: string | null;
 }
@@ -12536,7 +12545,7 @@ interface alibabaSupplierProfileRow {
   name: string;
   country: string | null;
   verified: boolean;
-  rating: number | null;
+  rating: number | null; // null: no rating in the last 12 months; getSupplierReviews has older ones
   maxRating: number | null;
   yearsOnPlatform: string | null;
   staffCount: number | null;
@@ -12573,10 +12582,31 @@ interface alibabaProductReviewsArgs {
   after?: string; // coverage.nextCursor of an earlier answer for the same product: the next page (its page size and seller ride in it)
 }
 
+interface alibabaSupplierReviews {
+  name: string | null;
+  url: string;
+  score: number | null; // of the last 12 months; null when no order was rated in them
+  maxScore: number;
+  ratedOrders: number; // orders behind score, last 12 months
+  aspects: { aspect: string /* "Supplier Service", "On-time Shipment", "Product Quality" */; score: number | null; stars: { stars: number; count: number; percent: number }[] }[];
+  totalCount: number; // every review the shop has, of any year
+  page: number;
+  reviews: { date: string | null /* YYYY-MM-DD */; reviewer: string | null /* masked by the site */; country: string | null; countryCode: string | null; ratings: { aspect: string; stars: number }[]; items: { productId: string; product: string | null; url: string | null; stars: number | null; text: string | null; photos: string[]; reply: { text: string; date: string | null } | null; lines: number /* order lines with these same words */ }[] /* what was ordered; videos are not given */ }[];
+  coverage: ListCoverage; // available is totalCount; pass nextCursor back as after, null at the end
+}
+
+interface alibabaSupplierReviewsArgs {
+  profileUrl: string; // listSuppliers().profileUrl
+  page?: number; // default 1
+  pageSize?: number; // 1-50, default 20
+  after?: string; // coverage.nextCursor of an earlier answer for the same supplier
+}
+
 interface alibabaSupplierProductRow {
   id: string;
   title: string;
   price: string;
+  unit: string | null;
   moq: string | null;
   imageUrl: string | null;
   url: string | null;
@@ -12585,7 +12615,85 @@ interface alibabaSupplierProductRow {
 interface alibabaAccountPage {
   url: string; // where the page finally answered
   title: string | null;
-  html: string; // the signed-in page, raw: its shape is not yet measured
+  html: string; // the signed-in page, raw
+}
+
+interface alibabaOrderProduct {
+  productId: string | null;
+  name: string | null;
+  sku: string | null; // the variant ordered, as the site words it
+  quantity: number | null;
+  unit: string | null;
+  unitPrice: number | null;
+  imageUrl: string | null;
+  url: string | null;
+}
+
+interface alibabaOrder {
+  orderId: string;
+  status: string | null; // e.g. Waiting for supplier to ship
+  statusCode: string | null;
+  createdAt: string | null;
+  supplier: { aliId: string | null /* counterpart.aliId in listConversations */; companyName: string | null; contactName: string | null; url: string | null };
+  currency: string | null;
+  total: number | null; // shipping and tax included
+  paid: number | null; // paid towards total, without paymentFee; null while nothing is paid
+  paymentFee: number | null; // charged on top for the payment itself
+  shippingFee: number | null;
+  tax: number | null;
+  shippingMethod: string | null;
+  shipToCountry: string | null;
+  products: alibabaOrderProduct[];
+  productCount: number | null; // products in the order; `products` has one line per variant
+  productsComplete: boolean | null; // false when the list page left products or variants out; getOrder has them all
+  url: string | null;
+}
+
+interface alibabaOrderList {
+  url: string;
+  title: string | null;
+  orders: alibabaOrder[] | null;
+  totalCount: number | null;
+  coverage: ListCoverage | null;
+  html: string | null; // the page itself, only when its data could not be read in full; null otherwise
+}
+
+interface alibabaOrderDetail {
+  orderId: string;
+  status: string | null;
+  createdAt: string | null;
+  supplier: { aliId: string | null; companyName: string | null; contactName: string | null; email: string | null; phone: string | null; url: string | null };
+  products: alibabaOrderProduct[];
+  payment: { currency: string | null; total: number | null /* shipping and tax included */; paid: number | null /* paid towards total, without paymentFee */; paymentFee: number | null; tax: number | null; method: string | null; paidAt: string | null; refunds: { amount: number | null; at: string | null }[] };
+  shipping: { method: string | null; terms: string | null; status: string | null; shipBy: string | null; estimatedArrival: string | null; address: string | null; shipments: { trackingNumber: string | null; carrier: string | null; shippedAt: string | null; events: { at: string | null; name: string | null; location: string | null }[] }[] };
+  steps: { name: string | null; state: "done" | "current" | "ahead" | null }[];
+  history: { at: string | null; action: string | null }[];
+}
+
+interface alibabaOrderPage {
+  url: string;
+  title: string | null;
+  order: alibabaOrderDetail | null;
+  html: string | null; // the page itself, only when its data could not be read in full; null otherwise
+}
+
+interface alibabaProfile {
+  firstName: string | null;
+  lastName: string | null;
+  email: string | null;
+  emailVerified: boolean | null;
+  loginId: string | null;
+  region: string | null;
+  registeredYear: number | null;
+  company: { name: string | null; region: string | null; verified: boolean | null; url: string | null };
+  activity: Record<string, number>; // the site's own counts, e.g. totalOrderCount, tradeSupplierCount, loginDays
+}
+
+interface alibabaProfilePage {
+  url: string;
+  title: string | null;
+  profile: alibabaProfile | null;
+  html: string | null; // the page itself, only when its data could not be read in full; null otherwise
 }
 
 interface alibabaGetOrderArgs {
@@ -12602,6 +12710,7 @@ interface alibabaConversation {
   conversationId: string;
   counterpart: { uid: string; aliId: string; name: string | null; companyName: string | null };
   lastMessage: string | null;
+  lastFrom: "me" | "them" | null; // who wrote lastMessage; null for a notice of the site itself
   lastAt: string | null;
   unreadCount: number;
   createdAt: string | null;
@@ -12723,7 +12832,7 @@ interface alibabaSupplierFullProfile {
   certifications: { name: string; kind: string | null; number: string | null; validity: string | null; issuedBy: string | null; covers: string | null; imageUrl: string | null; verified: boolean /* Alibaba checked it; false = the supplier only uploaded it */; ownership: string | null /* "Supplier-owned", or "Manufacturer-authorized": another company holds it */ }[];
   photos: { section: string; images: { url: string; caption: string | null }[] }[];
   customization: { label: string; value: string }[];
-  products: { id: string; title: string; price: string | null; moq: string | null; url: string | null; imageUrl: string | null }[];
+  products: { id: string; title: string; price: string | null; unit: string | null; moq: string | null; url: string | null; imageUrl: string | null }[];
   reportUrl: string | null;
   missing: string[]; // sections the profile page has that are not in this answer
   warnings: string[];
@@ -12747,9 +12856,19 @@ interface ListCoverage {
      * Search for products by keyword, with an optional price range, page number and alibaba.com's
      * own `filters` (verified suppliers, minimum order, category, sort by sales and more).
      * Suppliers worldwide unless `country` (a two-letter code) names the supplier's own country;
-     * it is not where you ship to.
+     * it is not where you ship to. Each row's `price` is what is charged now, per `unit` (piece,
+     * kilogram, metric ton), null when the site does not say; `moq` is the smallest order.
      */
-    searchProducts(args: {query: string, language?: string, country?: string, priceMin?: number, priceMax?: number, page?: number, filters?: alibabaSearchFilters}): Promise<alibabaSearchRow[]>;
+    searchProducts(args: {query: string, language?: string, country?: string, priceMin?: number /* US dollars, before a discount */, priceMax?: number, page?: number, filters?: alibabaSearchFilters}): Promise<alibabaSearchRow[]>;
+
+    /**
+     * Search by picture: the products that look like the one at `imageUrl`, an address on
+     * Alibaba's own servers (any `mainImage` of searchProducts, any image of getProduct).
+     * `results` holds 48 a page, best match first, three pages at most (`pageCount`). Rows as in
+     * searchProducts, except that `price` is what the smallest order pays and `unit` is always
+     * null.
+     */
+    searchByImage(args: {imageUrl: string /* a picture on alicdn.com */, page?: number}): Promise<{ results: alibabaSearchRow[]; total: number | null /* always null: the site's count is wrong */; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
 
     /**
      * Reads one product by ID or URL: today's price and its price breaks by quantity, MOQ, sample
@@ -12782,6 +12901,15 @@ interface ListCoverage {
     getSupplierProfile(profileUrl: string): Promise<alibabaSupplierFullProfile>;
 
     /**
+     * A supplier's buyer reviews and ratings, from its listSuppliers() profileUrl: the score, each
+     * aspect's score and star split (service, on-time shipment, product quality), the review
+     * count, and one page of reviews with date, stars, masked reviewer, country and the products
+     * ordered. The score and star splits cover the last 12 months, the reviews every year. For the
+     * next page pass `coverage.nextCursor` back as `after`; null at the end.
+     */
+    getSupplierReviews(supplier: string | alibabaSupplierReviewsArgs): Promise<alibabaSupplierReviews>;
+
+    /**
      * One page of a product's buyer reviews — stars, text, date, masked reviewer and country,
      * verified-purchase flag — plus the total count. Pass supplierId from getProduct to skip a
      * page load. `coverage` says how much of the review list the page is (`available` is the
@@ -12792,31 +12920,37 @@ interface ListCoverage {
     getProductReviews(product: string | number | alibabaProductReviewsArgs): Promise<alibabaProductReviews>;
 
     /**
-     * List the other products a supplier's storefront carries, from its listSuppliers()
-     * profileUrl.
+     * List the products a supplier's storefront carries, from its listSuppliers() profileUrl.
+     * `unit` is what `price` is per, null when the site does not say.
      */
     listSupplierProducts(profileUrl: string): Promise<alibabaSupplierProductRow[]>;
 
     /**
-     * The signed-in caller's own Alibaba.com profile page (raw). Pauses for sign-in when the
-     * caller has none.
+     * The signed-in caller's own Alibaba.com profile: name, email, region, company and account
+     * activity counts. Pauses for sign-in when the caller has none.
      */
-    getProfile(opts?: ConnectionOption): Promise<alibabaAccountPage>;
+    getProfile(opts?: ConnectionOption): Promise<alibabaProfilePage>;
 
     /**
-     * The signed-in caller's Alibaba.com message centre (raw), where supplier conversations live.
-     * Pauses for sign-in when needed.
+     * The signed-in caller's Alibaba.com message centre page (raw HTML, an empty frame: it holds
+     * no conversations). To read supplier messages use listConversations, then getThread. Pauses
+     * for sign-in when needed.
      */
     listMessages(opts?: ConnectionOption): Promise<alibabaAccountPage>;
 
-    /** The signed-in caller's buyer order list (raw). Pauses for sign-in when the caller has none. */
-    listOrders(opts?: ConnectionOption): Promise<alibabaAccountPage>;
+    /**
+     * The signed-in caller's buyer orders, the first page of ten: order number, status, date,
+     * supplier, total, amount paid, and each product with quantity and price. `totalCount` is how
+     * many orders the account has. Pauses for sign-in when the caller has none.
+     */
+    listOrders(opts?: ConnectionOption): Promise<alibabaOrderList>;
 
     /**
-     * One of the signed-in caller's orders by order number (raw detail page). Pauses for sign-in
-     * when needed.
+     * One of the signed-in caller's orders by order number: status and steps, products, payment
+     * and refunds, supplier contact, and shipping with tracking numbers and events. Pauses for
+     * sign-in when needed.
      */
-    getOrder(args: alibabaGetOrderArgs, opts?: ConnectionOption): Promise<alibabaAccountPage>;
+    getOrder(args: alibabaGetOrderArgs, opts?: ConnectionOption): Promise<alibabaOrderPage>;
 
     /**
      * The signed-in caller's saved (favourited) products page (raw). Pauses for sign-in when the
@@ -12844,9 +12978,9 @@ interface ListCoverage {
 
     /**
      * The signed-in buyer's supplier conversations, newest first: conversationId, the supplier,
-     * last message, time and unread count. The answer carries `coverage`; pass
-     * `coverage.nextCursor` back as `after` (or `nextCursor` as `cursor`) for the next `limit`
-     * conversations, null at the end. Pauses for sign-in when needed.
+     * last message, who wrote it (`lastFrom`), time and unread count. The answer carries
+     * `coverage`; pass `coverage.nextCursor` back as `after` (or `nextCursor` as `cursor`) for the
+     * next `limit` conversations, null at the end. Pauses for sign-in when needed.
      */
     listConversations(args: alibabaListConversationsArgs, opts?: ConnectionOption): Promise<alibabaConversationList>;
 
@@ -12903,9 +13037,10 @@ interface A1688OfferRow {
   currency: string; // CNY; USD for a keyword 1688 only takes on its English page
   min_order: number | null;
   unit: string | null;
-  seller: string | null;
+  seller: string | null; // null in a narrowed listShopOffers()
   ship_from: string | null;
   sold: string | null; // as printed, e.g. "3000+"
+  sold_period: "month" | "year" | null; // what sold counts; lists say month, offers year; null when 1688 names none
   image: string | null;
   ad: boolean; // a paid placement; 1688 repeats them on every page
 }
@@ -12927,6 +13062,8 @@ interface A1688ShopOfferPage {
   returned: number;
   warnings: string[];
   shop_member_id: string;
+  // the shop's own; only with a keyword, category, sort or price
+  categories?: { id: string /* pass as category */; name: string; parent: string | null; offers: number | null }[];
 }
 
 interface A1688ShopRow {
@@ -12995,15 +13132,15 @@ interface A1688Offer {
   unit: string | null;
   stock: number | null;
   sold: string | null;
-  skus: { id: string; options: Record<string, string>; price: number | null /* null when price_tiers sets it */; stock: number | null }[];
+  sold_period: "month" | "year" | null; // what sold counts; lists say month, offers year; null when 1688 names none
+  skus: { id: string; options: Record<string, string>; price: number | null /* null when price_tiers sets it */; stock: number | null; weight_kg: number | null /* one piece packed, as the seller entered it for the freight; a few enter nonsense */ }[];
+  weight_kg: number | null; // one weight for all variants; null when each has its own, see skus
   images: string[];
   video: string | null;
   attributes: { name: string; value: string }[];
   ship_from: string | null;
   ships_within: string | null;
-  rating: number | null;
-  review_count: number | null;
-  seller: { name: string | null; member_id: string | null; url: string | null /* pass to getShop() or listShopOffers() */ };
+  seller: { name: string | null; member_id: string | null; url: string | null /* pass to getShop() or listShopOffers() */; rating: number | null /* the whole shop's, out of 5; 1688 shows none for one offer */; review_count: number | null /* the whole shop's too */ };
 }
 
   /**
@@ -13014,12 +13151,15 @@ interface A1688Offer {
   interface Unit {
     /**
      * Searches 1688.com's wholesale products by keyword (Chinese works best), with an optional
-     * price range in yuan. 60 a page.
+     * price range in yuan, place it ships from and quantity you want. 60 a page.
      */
-    search(args: {keyword: string, page?: number, min_price?: number /* yuan */, max_price?: number /* yuan */}): Promise<A1688OfferPage>;
+    search(args: {keyword: string, page?: number, min_price?: number /* yuan */, max_price?: number /* yuan */, province?: string /* ships from, in Chinese: "浙江" */, city?: string /* needs its province: "金华" */, quantity?: number /* units you want: only offers whose min_order allows it */}): Promise<A1688OfferPage>;
 
-    /** Lists what one 1688.com shop sells, from the shop's address or member id. */
-    listShopOffers(args: {shop: string /* getOffer().seller.url or .member_id */, page?: number}): Promise<A1688ShopOfferPage>;
+    /**
+     * Lists what one 1688.com shop sells, from the shop's address or member id: everything, or by
+     * its own category, a keyword, a price range or an order.
+     */
+    listShopOffers(args: {shop: string /* getOffer().seller.url or .member_id, a 1688.com/factory/… page, or the address of the product list of the shop, whose category, keyword, order and price are used */, page?: number, keyword?: string /* Chinese works best */, category?: string | number /* an id from categories */, sort?: "sales" | "price_low" | "price_high" | "recent" /* recent: by when the shop last posted the offer */, min_price?: number /* yuan */, max_price?: number /* yuan */}): Promise<A1688ShopOfferPage>;
 
     /**
      * Finds 1688.com factories and shops by what they make or sell, in one province or city if
@@ -13031,13 +13171,13 @@ interface A1688Offer {
      * Reads one 1688.com shop's company profile: registration, address, contact, years on 1688,
      * ratings and its last 90 days of trade.
      */
-    getShop(args: {shop: string /* getOffer().seller.url or .member_id */}): Promise<A1688Shop>;
+    getShop(args: {shop: string /* getOffer().seller.url or .member_id, or a 1688.com/factory/ page */}): Promise<A1688Shop>;
 
     /**
-     * Reads one 1688.com offer: price per variant or per quantity, minimum order, stock, images,
-     * attributes, shipping and seller.
+     * Reads one 1688.com offer: price per variant or per quantity, minimum order, stock, packed
+     * weight, images, attributes, shipping and seller.
      */
-    getOffer(args: {offer: string /* an id, or the address of an offer page */}): Promise<A1688Offer>;
+    getOffer(args: {offer: string /* an id, the address of an offer page, or a share link (qr.1688.com/s/…) */}): Promise<A1688Offer>;
   }
 }
 
@@ -13080,21 +13220,32 @@ interface AliexpressCheckoutHandoff {
 }
 
 interface SearchArgs {
-  query: string;
+  query: string; // A word AliExpress does not know still gets products, unrelated ones: check titles.
+  sort?: "best_match" | "top_sales" | "price_low" | "price_high"; // Default best_match. top_sales is most ordered first. A price sort orders each page by itself and leaves products out: a cheaper one can be on a later page or under another sort.
+  minPrice?: number; // US dollars.
+  maxPrice?: number; // US dollars.
+  page?: number; // From 1 to 60, up to 60 products each. Default 1. A product can be on two pages: compare `id`.
 }
 
 interface aliexpressProduct {
   id: string;
   title: string;
-  price: number; // The card's own price in the page currency (USD), sale price when there is one. Never a
-    //  stand-in 0: a result whose price could not be read is left out of the list.
-  shop_name: string; // Always "" — AliExpress's search card does not carry the seller's name.
+  price: number; // The card's own price, sale price when there is one. Never a stand-in 0: a result whose price could
+    //  not be read is left out of the list.
+  currency?: string; // "USD" unless AliExpress says otherwise.
+  deal?: string; // Set when `price` holds only inside a bundle offer, e.g. "Dollar Express" (several items bought together). `url` is then the offer's page; getProduct gives the price of one alone.
   rating?: number;
+  review_count?: number; // Exact below 1000. Above, AliExpress prints "2K+" and this is 2000.
+  sold?: string; // As AliExpress prints it, e.g. "10K+ sold".
+  sold_count?: number; // The exact number of orders, e.g. 17173.
+  url: string;
   shipping_free?: boolean;
 }
 
 interface GetProductArgs {
   id: string; // The numeric product id from a search row's `id`, an /item/<id>.html url, or a share or affiliate link (a.aliexpress.com, s.click.aliexpress.com).
+  country?: string; // Where it is delivered to, as two letters: "DE". Default "US".
+  currency?: string; // What the prices and fees are in: "EUR". Default "USD", whatever the country.
 }
 
 interface aliexpressProductDetail {
@@ -13109,13 +13260,48 @@ interface aliexpressProductDetail {
   images: string[];
   variants: { name: string; values: string[] }[]; // SKU dimensions, e.g. { name: "Color", values: ["black", "white"] }.
   skus: { sku_id: string; options: Record<string, string>; price?: number; original_price?: number; currency?: string; stock?: number; available: boolean }[]; // Every SKU with its OWN price, e.g. { options: { Color: "black", Length: "1m" }, price: 1.09 }.
-    //  `price` above is only the page's selected SKU.
-  shipping: { ship_to: string; ship_from?: string; fee?: number; currency?: string; carrier?: string; delivery_days_min?: number; delivery_days_max?: number }[]; // Delivery to the ship-to country AliExpress resolved (US through our proxy); not choosable yet.
+    //  `price` above is only the page's selected SKU. Two SKUs can carry the same option names (a
+    //  sold-out one beside a live one): `available` says which can be bought, and those come first.
+  shipping: { ship_to: string; ship_from?: string; fee?: number; currency?: string; carrier?: string; delivery_days_min?: number; delivery_days_max?: number }[]; // Delivery to `country` (California where the United States needs a state). Empty when AliExpress gave no option, and `warnings` says so.
   properties: { name: string; value: string }[];
   rating?: number;
   review_count?: number;
   store?: { name: string; url?: string; positive_rate?: string };
   url: string;
+  warnings?: string[]; // Set when AliExpress gave no delivery option, or when a bot check kept the full product back: title, price, main image and usually shipping and rating are still here, and the warning names what is not. An empty skus or variants list then means not read.
+}
+
+interface ListReviewsArgs {
+  id: string; // As getProduct takes it: an id, an item url or a share link.
+  stars?: number; // Only these, 1 to 5. Default all.
+  withImages?: boolean; // Only the ones with pictures; not together with `stars`.
+  page?: number; // From 1, 50 reviews each.
+}
+
+interface aliexpressReview {
+  id: string;
+  stars: number;
+  text: string; // In the buyer's own language.
+  follow_up: string | null; // What the buyer added later.
+  date: string | null; // As printed: "08 May 2026".
+  country: string | null; // The buyer's, as two letters: "KR".
+  variant: string | null; // What was bought: "Base Diameter:51mm".
+  images: string[];
+  helpful: number;
+  similar_item: boolean; // Written about a similar item of another seller, not about this product.
+}
+
+interface aliexpressReviewPage {
+  product_id: string;
+  rating: number | null; // Of all buyers, whatever `stars` asks for. On many products it and the counts cover similar items too, which a warning says.
+  review_count: number | null;
+  star_counts: { "1": number; "2": number; "3": number; "4": number; "5": number } | null;
+  results: aliexpressReview[];
+  total: number | null; // Reviews that match the filter.
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
 }
 
 interface GetStoreArgs {
@@ -13135,7 +13321,7 @@ interface aliexpressStoreInfo {
 interface ListStoreProductsArgs {
   store: string; // A store's address (https://www.aliexpress.com/store/<number>, or a product's own `store.url`) or a seller id.
   query?: string; // Only this store's products matching these words.
-  sort?: "best_match" | "top_sales" | "price_low" | "price_high"; // Default best_match.
+  sort?: "best_match" | "top_sales" | "price_low" | "price_high"; // Default best_match. AliExpress sorts within a page, not the whole store: a cheaper product can be on a later one.
   page?: number; // From 1 to 60, 50 products each. Default 1.
 }
 
@@ -13226,17 +13412,25 @@ interface aliexpressWishlistItem {
   /** AliExpress product search — a keyword in, priced product rows out. */
   interface Unit {
     /**
-     * Searches AliExpress's product catalog by keyword, returning matching products with price and
-     * rating.
+     * Searches AliExpress by keyword, up to 60 products a page: title, price, rating, review
+     * count, sold count and link. Can sort by most ordered or by price, filter by price in US
+     * dollars, and turn pages.
      */
     search(args: SearchArgs): Promise<aliexpressProduct[]>;
 
     /**
      * Fetches per-variant pricing and shipping details for one AliExpress product by id — includes
-     * every SKU's price, stock status, variant attributes (color, size, etc), and shipping costs
-     * to the default country.
+     * every SKU's price, stock status, variant attributes (color, size, etc), and shipping cost
+     * and days to the country you name (the US by default).
      */
     getProduct(args: GetProductArgs): Promise<aliexpressProductDetail>;
+
+    /**
+     * Lists what buyers wrote about one AliExpress product by id or link, 50 a page: stars, text,
+     * date, country, variant bought, pictures, and how the stars split. Takes `stars` (1 to 5) for
+     * the complaints alone.
+     */
+    listReviews(args: ListReviewsArgs): Promise<aliexpressReviewPage>;
 
     /**
      * Fetches a store's profile — name, logo, follower count and open/closed status — by seller id
@@ -49430,11 +49624,24 @@ interface DamaiSearchPage {
   warnings: string[];
 }
 
+interface DamaiFeatured {
+  city: string | null; // null is all of China
+  results: DamaiShow[]; // up to 28; category says which list
+  warnings: string[];
+}
+
   /**
    * Damai (damai.cn, 大麦), Alibaba Group's ticketing site for concerts, theatre and sport in
-   * China: search its shows by keyword and city.
+   * China: search its shows by keyword and city, or list what its home page shows.
    */
   interface Unit {
+    /**
+     * Lists the shows on Damai's home page, up to 7 each of concerts, theatre, sport and
+     * children's shows, for all of China or one city, with title, city, venue, dates, ticket price
+     * range and link.
+     */
+    listFeatured(args?: {city?: string}): Promise<DamaiFeatured>;
+
     /**
      * Searches Damai by keyword (Chinese works best), optionally in one city, and returns shows
      * with title, city, venue, dates, ticket price range and link. Up to 30 a page. city is the
@@ -49578,7 +49785,8 @@ interface DarazShopRow {
   title: string;
   url: string; // pass it to getProduct
   price: number;
-  price_text: string; // as printed, e.g. "Rs. 2,449"
+  price_text: string; // `price` as printed, e.g. "Rs. 2,449"
+  voucher_price: number | null; // with the shop's voucher, which the shopper has to collect
   list_price: number | null; // before the discount, when one is running
   currency: string;
   rating: number | null;
@@ -75430,11 +75638,13 @@ interface GithubListPullRequestsOptions {
   per_page?: number;
   page?: number;
   after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
+  withTotal?: boolean; // true: also return totalCount, the exact number of pull requests matching the filters (one extra request). Use this for any 'how many pull requests' question
 }
 
 interface GithubListPullRequestsResult {
   pullRequests: GithubPullRequest[];
   coverage: ListCoverage; // How much of the pull request list this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
+  totalCount?: number; // The exact number of pull requests matching the filters, present only when options.withTotal was true
   warnings: string[];
 }
 
@@ -75926,7 +76136,9 @@ interface ListCoverage {
 
     /**
      * Lists pull requests on a public repository off GitHub's own unauthenticated REST
-     * pull-requests endpoint — each PR's number, title, body, creator, state, draft flag,
+     * pull-requests endpoint. For a count, pass `options.withTotal: true`. One extra request
+     * returns `totalCount` for the same filters when GitHub provides enough pagination
+     * information. Each row includes the PR's number, title, body, creator, state, draft flag,
      * base/head branch names, and created/updated/closed timestamps. `merged` is derived from
      * GitHub's own `merged_at`, since GitHub reports `state: "closed"` for both a merged PR and
      * one closed without merging. `options.state` (`"open"`/`"closed"`/`"all"`, default `"open"`)
@@ -103397,7 +103609,8 @@ interface LazadaSearchRow {
   title: string;
   url: string; // pass it to getProduct
   price: number;
-  price_text: string; // as printed, e.g. "₫87,529"
+  price_text: string; // `price` as printed, e.g. "₫87,529"
+  voucher_price: number | null; // with the shop's voucher, which the shopper has to collect
   list_price: number | null; // before the discount, when one is running
   currency: string;
   rating: number | null;
@@ -103432,10 +103645,47 @@ interface LazadaCategoryPage {
   category: string[]; // broadest first
 }
 
+interface LazadaReview {
+  id: string;
+  stars: number;
+  text: string; // "" for stars alone
+  date: string | null; // as printed: "09 Apr 2024", "1 day ago"
+  variant: string | null; // what was bought: "Color:Mickey"
+  images: string[];
+  likes: number;
+  reply: string | null; // the shop's answer
+}
+
+interface LazadaReviewPage {
+  country: string;
+  product_id: string;
+  title: string | null;
+  rating: number | null; // of all buyers, whatever `stars` asks
+  rating_count: number | null;
+  star_counts: { "1": number; "2": number; "3": number; "4": number; "5": number } | null;
+  results: LazadaReview[];
+  total: number | null; // reviews with the stars asked for
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface LazadaShopPage {
+  country: string;
+  shop: { id: string; name: string | null; url: string };
+  results: LazadaSearchRow[];
+  total: number | null; // how many products the shop has
+  page: number; // always 1: Lazada ignores the page number of a shop list
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
   /**
    * Lazada (Singapore, Malaysia, the Philippines, Thailand, Indonesia, Vietnam): search its
-   * products by keyword, list a category, and read one product's prices, variants, stock,
-   * seller, rating and delivery.
+   * products by keyword, list a category or a shop, and read one product's prices, variants,
+   * stock, seller, rating, delivery and reviews.
    */
   interface Unit {
     /**
@@ -103448,13 +103698,26 @@ interface LazadaCategoryPage {
      * Lists one page of a Lazada category by its page's url, sort and filters included: 40
      * products with price, price before, rating, sold count, seller and link.
      */
-    listCategory(args: {url: string /* its sort and filters are kept */, page?: number /* 1 to 20, default the one in the url. Page N is N asks of 1.2-2 s each; for products past page 20 add filters to the url */, timeoutMs?: number /* at most, default 45000 */}): Promise<LazadaCategoryPage>;
+    listCategory(args: {url: string /* its sort and filters are kept */, page?: number /* 1 to 20, default the one in the url. Page N is N asks of 1.2-2 s each, or one ask when the run has read the page before it; for products past page 20 add filters to the url */, timeoutMs?: number /* at most, default 45000 */}): Promise<LazadaCategoryPage>;
+
+    /**
+     * Lists what buyers wrote about one Lazada product by its page's url, 50 a page: stars, text,
+     * date, variant bought, pictures, and how the stars split. stars: "1-2" gives the complaints
+     * only.
+     */
+    listReviews(args: {url: string /* the product page, as getProduct takes it */, stars?: "1" | "3" | "1-2" /* the only filters Lazada has that were checked; default all */, page?: number /* from 1, 50 reviews each */, timeoutMs?: number /* at most, default 45000 */}): Promise<LazadaReviewPage>;
+
+    /**
+     * Lists the first 40 products of one Lazada shop by the shop's url, with price, price before,
+     * rating, sold count and link, and how many products the shop has.
+     */
+    listShopProducts(args: {url: string /* a /shop/<name>/ page, or seller.url from getProduct */, timeoutMs?: number /* at most, default 45000 */}): Promise<LazadaShopPage>;
 
     /**
      * Searches one country's Lazada by keyword and returns 40 products a page with price, price
      * before, rating, sold count, seller and link. country is SG, MY, PH, TH, ID or VN.
      */
-    search(args: {query: string, country: "SG" | "MY" | "PH" | "TH" | "ID" | "VN", page?: number /* 1 to 20. Page N is N asks of 1.2-2 s each; for products past page 20 use a narrower query */, timeoutMs?: number /* at most, default 45000 */}): Promise<LazadaSearchPage>;
+    search(args: {query: string, country: "SG" | "MY" | "PH" | "TH" | "ID" | "VN", page?: number /* 1 to 20. Page N is N asks of 1.2-2 s each, or one ask when the run has read the page before it; for products past page 20 use a narrower query */, timeoutMs?: number /* at most, default 45000 */}): Promise<LazadaSearchPage>;
   }
 }
 
@@ -116141,11 +116404,55 @@ interface MiraviaProductPage {
   warnings: string[];
 }
 
+interface MiraviaVariant {
+  sku_id: string;
+  options: Record<string, string>; // e.g. { "Color": "NEGRO", "Tamaño": "38" }; empty when there is one
+  price: number | null; // euros
+  price_text: string | null;
+  price_before: number | null; // struck out, when a discount is running
+  in_stock: boolean | null;
+  max_quantity: number | null; // the most one order may hold
+  image: string | null;
+  url: string;
+}
+
+interface MiraviaProduct {
+  id: string;
+  sku_id: string; // the variant price, stock, delivery and pictures are for: the url's, else the page's own
+  url: string;
+  title: string;
+  price: number | null; // euros; other variants can cost less
+  price_text: string | null;
+  price_before: number | null;
+  currency: string; // EUR
+  in_stock: boolean | null;
+  brand: string | null;
+  category: string[]; // broadest first
+  rating: number | null; // out of 5; null when nobody rated it
+  review_count: number | null;
+  sold: number | null;
+  seller: { id: string | null; name: string | null; url: string | null };
+  variants: MiraviaVariant[];
+  delivery: { title: string | null; estimate: string | null /* e.g. "Recíbelo aprox. 30 dic" */; fee_text: string | null }[];
+  deliver_to: string | null; // the address Miravia assumed
+  ships_from: string | null;
+  attributes: Record<string, string>;
+  description: string | null;
+  images: string[];
+  warnings: string[];
+}
+
   /**
-   * Miravia (miravia.es), Alibaba Group's online shop for Spain: search its products by keyword,
-   * with prices in euros.
+   * Miravia (miravia.es), Alibaba Group's online shop for Spain: search its products by keyword
+   * and read one product with every variant's price and stock, in euros.
    */
   interface Unit {
+    /**
+     * Reads one miravia.es product by its page's url: price and stock of every variant, price
+     * before the discount, shop, delivery, rating, attributes, description and pictures.
+     */
+    getProduct(args: {url: string}): Promise<MiraviaProduct>;
+
     /**
      * Searches miravia.es products by keyword (Spanish works best) and returns title, price in
      * euros, seller and link. 40 a page.
@@ -165733,6 +166040,44 @@ interface tamarackidahoUnit {
   }
 }
 
+declare namespace BowmarkProvider_taobao {
+  // ── Taobao — the unit's own declarations, verbatim ──
+interface TaobaoProduct {
+  id: string;
+  title: string; // in traditional characters
+  url: string; // opens without a sign-in
+  price: number; // yuan
+  currency: string; // CNY
+  shop: string | null;
+  shop_id: string | null;
+  description_score: number | null; // buyers' score for "as described", out of 5
+  free_shipping: boolean | null;
+  image: string | null;
+}
+
+interface TaobaoSearchPage {
+  results: TaobaoProduct[]; // at most 20, best selling first
+  total: number | null; // how many Taobao counts for the keyword
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Taobao (taobao.com, 淘宝), Alibaba Group's marketplace in China: its best-selling products for
+   * a keyword, with prices in yuan, without a sign-in.
+   */
+  interface Unit {
+    /**
+     * Lists the 20 best-selling Taobao products for a keyword (Chinese finds the most) from
+     * Taobao's public list, with title, price in yuan, shop, picture and link, and how many
+     * products there are. Only common words have a list; any other word throws.
+     */
+    search(args: {keyword: string}): Promise<TaobaoSearchPage>;
+  }
+}
+
 declare namespace BowmarkProvider_tapfiliate {
   // ── Tapfiliate — the unit's own declarations, verbatim ──
 interface TapfiliateAffiliate {
@@ -170019,48 +170364,73 @@ interface thezebraRentersQuotes {
 interface thezebraAutoDriver {
   firstName: string;
   lastName: string;
-  dob: string; // ISO YYYY-MM-DD — carriers rate on the DATE, not on an age
+  dob: string; // YYYY-MM-DD, 15 or older; carriers rate on the DATE, not on an age
   email: string;
-  ageFirstLicensed?: number; // default 16 when omitted
-  violations?: { accidents: number; claims: number; tickets: number }; // default a clean record
-  occupation?: string; // default "OTHER" — the only two confirmed-valid values are "OTHER" and "ENGINEER"
-  residenceOwnership?: 0 | 1 | 2 | 3; // own home/condo/rent/other; default 3 ("Other")
+  phone: string; // a 10-digit US number. The carriers refuse to price without one; texts are opted out
+  gender?: "MALE" | "FEMALE" | "NON_BINARY"; // default "MALE"
+  maritalStatus?: "SINGLE" | "MARRIED" | "DIVORCED" | "WIDOWED" | "DOMESTIC_PARTNER"; // default "SINGLE"
+  licenseStatus?: "VALID" | "PERMIT" | "SUSPENDED" | "EXPIRED" | "REVOKED" | "FOREIGN"; // default "VALID"
+  ageFirstLicensed?: number; // 14 up to the age today; default 16
+  occupation?: string; // one The Zebra lists, "ATTORNEY", "NURSE_RN"; default "OTHER"
+  residenceOwnership?: 0 | 1 | 2 | 3; // 0 owns a home, 1 owns a condo, 2 rents, 3 other; default 3
+  creditScore?: "EXCELLENT" | "GOOD" | "AVERAGE" | "POOR"; // 720+, 680-719, 580-679, below 580; default "AVERAGE"
+  education?: "NO_DIPLOMA" | "HIGH_SCHOOL_DIPLOMA" | "BACHELORS_DEGREE" | "MASTERS_DEGREE" | "DOCTORAL_DEGREE"; // default "HIGH_SCHOOL_DIPLOMA"
+  hasMilitaryAffiliation?: boolean; // the driver or close family served; default false
+  insuredLength?: 0 | 1 | 2 | 3; // how long the driver has been insured: 0 under 6 months, 1 6-12 months, 2 1-3 years, 3 longer; default 3
+  employment?: 0 | 1 | 2 | 3 | 4 | 5; // 0 employed, 1 self-employed, 2 full-time student, 3 homemaker, 4 retired, 5 not employed; left blank when omitted
+  currentCarrier?: number | string; // the insurer today, by name ("GEICO") or the site's number; blank when omitted
 }
 
 interface thezebraAutoVehicle {
-  year: number; // 4-digit; a model year The Zebra does not rate THROWS
+  year: number; // 4-digit model year
   make: string; // "Toyota", "Tesla"
-  model: string; // "Camry", "Model 3" — a TRIM is not a page
+  model: string; // "Camry", "Model 3"; not a trim
+  submodel?: string; // the trim, "LE 4dr Sedan"; default the site's own base trim. Every result names the one priced
+  garagingAddress: string; // the street line where the car is parked overnight, without city, state or ZIP
+  ownership?: "OWN" | "LEASE" | "FINANCE"; // default "OWN"
+  primaryUse?: "COMMUTE" | "PLEASURE" | "BUSINESS" | "FARM"; // default "COMMUTE"
+  annualMileage?: number; // up to 100000; default 12000
+  ownershipLength?: "NOT_YET_PURCHASED" | "UNDER_1_MONTH" | "FROM_1_TO_12_MONTHS" | "FROM_1_TO_3_YEARS" | "FROM_3_TO_5_YEARS" | "OVER_5_YEARS"; // default the longest a car of that year can have been owned, "OVER_5_YEARS" for most
 }
 
 interface thezebraAutoQuotesQuery {
   driver: thezebraAutoDriver;
   vehicle: thezebraAutoVehicle;
   state: string; // 2-letter postal code
-  zip: string; // 5 digits
-  county: string; // the county the ZIP sits in — the gateway validates server-side
-  currentlyInsured?: boolean; // default true
+  zip: string; // 5 digits, in that state
+  county?: string; // the county the ZIP sits in; the site finds it by itself
+  coverageLevel?: "MINIMUM" | "BASIC" | "BETTER" | "BEST"; // the state minimum up to $100k/$300k liability; left out, what The Zebra recommends for this person
+  currentlyInsured?: boolean; // default true; false ignores currentCarrier and insuredLength
   userPurchaseTimeframe?: "TODAY" | "FUTURE"; // default "TODAY"
+  currentBodilyInjuryPerPerson?: number; // today's liability limits in dollars, 100000 with 300000; both or neither. Left out, The Zebra estimates them
+  currentBodilyInjuryPerAccident?: number;
 }
 
 interface thezebraAutoQuote {
-  carrier: string; // e.g. "Progressive"
-  carrierSlug: string; // the site's own slug, e.g. "progressive"
-  monthlyPremium: number; // USD per MONTH; the card's period is asserted
-  sixMonthPremium: number | null; // USD per 6-month policy, where the card publishes one
-  totalPremium: number | null; // USD for the whole term, never derived
-  policyLengthMonths: number | null;
-  deductible: number | null;
-  coverages: string[]; // every coverage the card lists, verbatim
+  carrier: string; // e.g. "Bristol West"
+  carrierSlug: string; // e.g. "bristol-west"
+  monthlyPremium: number; // USD per MONTH, an estimate
+  sixMonthPremium: number | null; // USD for a 6-month policy; null when the term is another length
+  totalPremium: number | null; // USD for the whole term on the carrier's recommended pay plan; null when not given
+  policyLengthMonths: number;
+  downPayment: number; // USD due when the policy is bought
+  bodilyInjuryPerPerson: number | null; // liability limits, USD
+  bodilyInjuryPerAccident: number | null;
+  propertyDamage: number | null;
+  collisionDeductible: number | null; // null without that cover
+  comprehensiveDeductible: number | null;
+  coverageDifferences: { coverage: string; requested: number | string | null; quoted: number | string | null }[]; // where this price is for other coverage than was asked for; [] when none
+  quoteId: string;
+  purchasePath: "chat" | "licensed_insurance_agent"; // how it is bought: "chat" goes on with bowmark.sites["thezebra.com"].zebra_get_rate_action({ quote_handle, quote_id })
 }
 
 interface thezebraAutoQuotes {
-  quotes: thezebraAutoQuote[]; // cheapest monthly premium first; [] is a real answer
-    // The carriers ADVERTISED beside the quotes — paid placements with no price.
-    // Returned under their own name so they can never be read as offers.
-  advertisedCarriers: string[];
-  warnings: string[]; // names every dropped source / what the gateway refused
-  url: string;
+  quotes: thezebraAutoQuote[]; // cheapest monthly premium first; when [], `warnings` says why
+  coverageLevel: "MINIMUM" | "BASIC" | "BETTER" | "BEST" | null; // as asked for; null at The Zebra's recommended coverage
+  submodel: string; // the trim that was priced; pass it back as vehicle.submodel
+  quoteHandle: string; // this quote at The Zebra, for 7 days
+  warnings: string[]; // the answers that were filled in for you, and how far the prices hold
+  url: string; // where a person starts the same quote by hand
 }
 
 interface thezebraListCarriersQuery {
@@ -170142,10 +170512,9 @@ interface thezebraDiscounts {
 }
 
   /**
-   * US insurance comparison marketplace — side-by-side auto, home and renters rates from 100+
-   * carriers, plus published rate research by state, city, vehicle, carrier and driver history.
-   * Its state rate research is live; the quote flows are still declarations. It does NOT quote
-   * life insurance: that surface is editorial only, measured 2026-08-01 (see getLifeQuotes).
+   * US insurance comparison marketplace — real car and renters insurance quotes for one person,
+   * side by side from the carriers that will write them, plus published rate research by state,
+   * city, vehicle, carrier and driver history. It does NOT price home or life insurance.
    */
   interface Unit {
     /**
@@ -170305,60 +170674,31 @@ interface thezebraDiscounts {
      * `warnings` says so. Every premium is USD and `monthlyPremium` is per MONTH — the card's own
      * period is checked rather than assumed, and a card printing any other term THROWS instead of
      * relabelling a figure. `totalPremium` is the site's own whole-term number and is never
-     * divided out of the monthly one. Renters is the only line The Zebra actually prices: its
-     * homeowners funnel reaches the same results page and publishes no premium anywhere on it.
+     * divided out of the monthly one. Its homeowners funnel reaches the same results page and
+     * publishes no premium anywhere on it.
      */
     getRentersQuotes(query: thezebraRentersQuotesQuery): Promise<thezebraRentersQuotes>;
 
     /**
-     * Returns REAL auto insurance quotes for one driver and one vehicle at a US ZIP — each
-     * carrier's own monthly and six-month premium, deductible, and the coverage it priced, as The
-     * Zebra's auto quote funnel prices them. This is a priced offer for the person asking, NOT the
-     * published averages `getStateRates` and its siblings return. Pass `driver` (`firstName`,
-     * `lastName`, `dob` ISO YYYY-MM-DD, `email`, a real `employment` and `currentCarrier` —
-     * REQUIRED, see their own doc comments, never invented, same rule as a quote identity — and
-     * optionally
-     * `ageFirstLicensed`/`violations`/`occupation`/`residenceOwnership`/`creditScore`/`education`/`hasMilitaryAffiliation`/`insuredLength`,
-     * each defaulting to a clean-record, non-committal placeholder when omitted), one `vehicle`
-     * (`year`, `make`, `model`, and a real `garagingAddress` — REQUIRED, never invented, same rule
-     * as a quote identity — a model The Zebra does not rate THROWS naming the URL it tried), the
-     * 2-letter `state`, a 5-digit `zip`, `county` (the county the ZIP sits in — The Zebra
-     * validates it server-side and a missing or wrong county is bounced), and optionally
-     * `userPurchaseTimeframe`/`currentBodilyInjuryPerPerson`/`currentBodilyInjuryPerAccident`
-     * (`currentlyInsured` defaults `true` and `false` is refused — see its own doc comment).
-     * **Measured 2026-09-05: `driver.employment` and `driver.currentCarrier` are REQUIRED because
-     * the funnel's own `/car/manual/drivers/details/` page will not complete without a real answer
-     * to both, and neither has an honest default** — a call omitting either now throws immediately
-     * rather than discovering the same dead end after a full, ~60-90s funnel walk. **The write
-     * always binds** — the GraphQL gateway at `graphql-gateway.production.thezebra.com` accepts
-     * the seed and returns 200. **AS OF 2026-09-05 all six of the funnel's pages are answered and
-     * the results route is REACHED** — the last gate was never a missing mutation field:
-     * `/car/manual/coverage-selection/` computes personalized coverage packages on a THIRD backend
-     * (`coverage-service.production.thezebra.com`) and only unlocks the redirect once its own
-     * "Show quotes at this coverage" button PATCHes a chosen package, which this function now
-     * drives (the "Best" tier — the site's own recommended default). See the write site's own
-     * comment for the measured chain. **A separate, unresolved question**: with the funnel fully
-     * answered, the results page itself sometimes renders a legitimate-looking "we checked with
-     * over 30 insurers and were unable to get any quotes for you … most insurance companies aren't
-     * selling new policies in your area due to temporary restrictions" state instead of quote
-     * cards — reproduced on two (address, zip, county) pairs 200 miles apart with the same
-     * placeholder identity, so it does not look address-specific. Whether that is genuine carrier
-     * unavailability or a soft decline on this function's synthetic/proxied traffic is not yet
-     * determined; `agents/richard/problems/thezebra-getautoquotes-broken.md` carries the evidence.
-     * This function does NOT throw on that state — an empty `quotes` array is what it looks like,
-     * and `parseAutoResults` already treats a page with no `results-card_q2b_*` elements as a
-     * legitimate empty answer rather than an error, which is the correct call for a genuine
-     * carrier-side "nothing to quote" as well as this one. The function throws only when the
-     * funnel itself refuses to reach the coverage-selection or results routes, with a message
-     * naming the redirect target and, where readable, the funnel's own list of which pages are
-     * still unanswered. **`advertisedCarriers` is not a quote list and must never be read as
-     * one**: the results page would carry paid carrier placements alongside real offers, separated
-     * by `data-cy="results-card_ad_<carrier>"` (ad) versus `data-cy="results-card_q2b_<carrier>"`
-     * (real offer), and the advertised names are returned in their own field with no price
-     * attached. Every premium is USD and `monthlyPremium` is per MONTH — the card's own period is
-     * checked rather than assumed, and a card printing any other term THROWS instead of
-     * relabelling a figure. `totalPremium` is the site's own whole-term number and is never
-     * divided out of the monthly one.
+     * Returns REAL car insurance quotes for one driver and one vehicle at a US address, from the
+     * service The Zebra runs for AI agents: each carrier's monthly premium, the total and length
+     * of the term, the down payment, and the liability limits and deductibles that price buys,
+     * cheapest first. Usually 6 to 12 carriers in about 30 seconds. These are The Zebra's
+     * estimates for the person asking, NOT the published averages `getStateRates` and its siblings
+     * return; the carrier sets the final price at purchase, so say they come from The Zebra and
+     * are estimates. Pass `driver` (`firstName`, `lastName`, `dob` YYYY-MM-DD, `email`, `phone`),
+     * `vehicle` (`year`, `make`, `model`, `garagingAddress`: the street line it is parked at),
+     * `state` and `zip`. All of those are REQUIRED, must be the person's own and are never made
+     * up. One call puts these details in front of real insurers, once: call it only for a person
+     * who wants quotes, once per car, and when an error says insurers may already be pricing, do
+     * not call again without asking them. **It prices a clean driving record only**: a driver with
+     * accidents, claims or tickets is refused, because The Zebra gives them no quotes here. Every
+     * other answer left out is filled in and named in `warnings`; pass the person's own
+     * `vehicle.submodel` (trim), `driver.gender`, `maritalStatus`, `creditScore`, `education`,
+     * `employment` and `occupation`, since each moves the price. `coverageLevel` is the state
+     * "MINIMUM" up to "BEST"; left out, The Zebra picks what it recommends. An unknown make, model
+     * or trim THROWS with the site's own list. `quotes: []` is an answer: no carrier has a quote
+     * this driver can buy there.
      */
     getAutoQuotes(query: thezebraAutoQuotesQuery): Promise<thezebraAutoQuotes>;
 
@@ -182212,6 +182552,67 @@ interface VerizonPerkBundles {
   coverage: ListCoverage;
 }
 
+interface VerizonAccessory {
+  productId: string;
+  name: string;
+  brand: string | null;
+  url: string; // pass to getAccessory
+  image: string | null;
+  priceUsd: number | null;
+  originalPriceUsd: number | null;
+  colors: string[];
+  rating: number | null;
+  reviewCount: number;
+  outOfStock: boolean;
+}
+
+interface VerizonAccessorySearch {
+  accessories: VerizonAccessory[];
+  total: number | null; // size of the whole category; only its first page is read
+  coverage: ListCoverage;
+}
+
+interface VerizonAccessoryQuery {
+  category?: string; // a verizon.com/products/ slug such as "chargers"; default all
+  query?: string;
+  brand?: string;
+  maxPrice?: number;
+  limit?: number; // default 25
+  after?: string; // a previous answer's `coverage.nextCursor`
+}
+
+interface VerizonAccessoryDetail {
+  productId: string | null;
+  skuId: string | null;
+  name: string;
+  url: string;
+  description: string | null;
+  image: string | null;
+  priceUsd: number | null;
+  originalPriceUsd: number | null;
+  color: string | null;
+  rating: number | null;
+  reviewCount: number;
+  inStock: boolean | null; // any color shippable
+}
+
+interface VerizonAccessoryRef {
+  slug?: string;
+  url?: string;
+}
+
+interface VerizonSupportArticle {
+  title: string;
+  url: string;
+  faqs: { question: string; answer: string }[];
+  body: string | null; // set when the page is not a list of FAQs
+}
+
+interface VerizonSupportRef {
+  url?: string;
+  slug?: string;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -182260,6 +182661,25 @@ interface ListCoverage {
      * with full retail and monthly price and stock, current promos, specs, rating and description.
      */
     getDevice(device: VerizonDeviceQuery): Promise<VerizonDevice>;
+
+    /**
+     * Search Verizon's accessories by category (chargers, headphones, cases and so on), with
+     * keyword, brand and price filters. Reads the category's first page of products and reports
+     * the category's full size.
+     */
+    searchAccessories(options?: VerizonAccessoryQuery): Promise<VerizonAccessorySearch>;
+
+    /**
+     * Read one Verizon accessory page by slug or URL from searchAccessories: price, color, stock,
+     * rating and description.
+     */
+    getAccessory(accessory: VerizonAccessoryRef): Promise<VerizonAccessoryDetail>;
+
+    /**
+     * Read one Verizon support page by URL or slug: the questions and answers of an FAQ page, or
+     * the text of an article.
+     */
+    getSupportArticle(article: VerizonSupportRef): Promise<VerizonSupportArticle>;
   }
 }
 
@@ -1207303,6 +1207723,7 @@ interface BowmarkProviders {
   taleo: BowmarkProvider_taleo.Unit;
   talkmezzo: BowmarkProvider_talkmezzo.Unit;
   tamarackidaho: BowmarkProvider_tamarackidaho.Unit;
+  taobao: BowmarkProvider_taobao.Unit;
   tapfiliate: BowmarkProvider_tapfiliate.Unit;
   target: BowmarkProvider_target.Unit;
   taskrabbit: BowmarkProvider_taskrabbit.Unit;
