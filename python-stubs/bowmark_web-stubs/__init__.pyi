@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a2d683375fa40faa8b2f9105b7148cd9f2626335600155238b5048af67861439
-# 104 capabilities, 1308 providers, 8253 typed functions, 20 refused.
+# Manifest version: e94bf4ed70a99d26ad3f38cf7b1ad434fe87a62205716b6b3a302e10ecc1f35e
+# 104 capabilities, 1308 providers, 8256 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -21396,6 +21396,7 @@ class Prv_canadacomputers_CanadaComputersSearchResult_Out(TypedDict):
     searchUrl: str
     totalResults: float | None
     products: list[Prv_canadacomputers_CanadaComputersProduct_Out]
+    warnings: list[str]
 
 class Prv_canadacomputers_CanadaComputersProduct_Out(TypedDict):
     id: str
@@ -33864,8 +33865,8 @@ class Prv_decksdirect_DdProduct_Out(TypedDict):
     name: str
     url: str
     stockStatus: str
-    basePrice: float
-    basePriceFormatted: str
+    basePrice: float | None
+    basePriceFormatted: str | None
     options: list[Prv_decksdirect_DdOption_Out]
     variants: list[Prv_decksdirect_DdVariant_Out]
 
@@ -35395,7 +35396,7 @@ class Prv_dillards_dillardsStockResult_Out(TypedDict):
     size: str
     color: str
     store: str
-    carriedByStore: bool
+    carriedByStore: bool | None
     onHand: float
     inStoreStock: bool
     shipsOnline: bool
@@ -82195,6 +82196,16 @@ class Prv_nbcnews_Newsletter_Out(TypedDict):
     sampleUrl: NotRequired[str]
     subscribersOnly: bool
 
+class Prv_nbcnews_SubscribeToNewsletterArgs_In(TypedDict):
+    email: str
+    newsletter: str
+
+class Prv_nbcnews_Subscription_Out(TypedDict):
+    subscribed: Literal[True]
+    email: str
+    newsletter: str
+    alsoSubscribes: list[str]
+
 class Prv_nbcnews_GetAuthorArgs_In(TypedDict):
     url: str
 
@@ -82219,6 +82230,46 @@ class Prv_nbcnews_ListMyNewslettersArgs_In(TypedDict):
 
 class Prv_nbcnews_ListSavedItemsArgs_In(TypedDict):
     limit: NotRequired[float]
+
+class Prv_nbcnews_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_nbcnews_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_nbcnews_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_nbcnews_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_nbcnews_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_nbcnews_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_nbcnews_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_nbcnews_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_nbcsports_NbcSportsSearchArgs_In(TypedDict):
     query: str
@@ -96598,6 +96649,7 @@ class Prv_reddit_RedditPost_Out(TypedDict):
     thumbnail: str | None
     isVideo: bool
     viewer: Prv_reddit_RedditPost_Out_viewer_u0_Out | None
+    unread: NotRequired[list[str]]
 
 class Prv_reddit_RedditPost_Out_viewer_u0_Out(TypedDict):
     vote: Literal["up"] | Literal["down"] | None
@@ -133319,6 +133371,7 @@ class Prv_zenoti_ZenotiService_Out(TypedDict):
     price: float | None
     tax: float | None
     hasVariants: bool
+    categoryName: str | None
 
 class Prv_zenoti_ZenotiServiceCategory_Out(TypedDict):
     id: str
@@ -133334,8 +133387,8 @@ class Prv_zenoti_ZenotiServiceDetail_Out(TypedDict):
     price: float | None
     tax: float | None
     hasVariants: bool
-    categoryId: str | None
     categoryName: str | None
+    categoryId: str | None
     canBook: bool
     depositRequired: bool
     depositAmount: float | None
@@ -149929,13 +149982,12 @@ class Prv_currys(Protocol):
         since there is no umbrella name like "small kitchen appliances". Currys tags loosely: a
         filter like Coffee machines also returns accessories (milk jugs, frothers) whose
         `category` reads e.g. `SDA ACCESSORIES`, so filter on each row's `category` if you need
-        only the appliances. A real browser load, so expect 15-40 s.
+        only the appliances.
         """
 
     async def search(self, args: Prv_currys_search_args_In, /) -> Prv_currys_CurrysListing_Out:
         """Searches Currys' catalogue for a shopper's query (e.g. "air fryer") and returns a page
-        of listings with price, was-price, stock status and link. A real browser load, so expect
-        15-40 s.
+        of listings with price, was-price, stock status and link.
         """
 
 class Prv_customs_go_jp(Protocol):
@@ -151608,20 +151660,21 @@ class Prv_dillards(Protocol):
 
     async def checkStock(self, query: Prv_dillards_dillardsCheckStockQuery_In, /) -> Prv_dillards_dillardsStockResult_Out:
         """Answers whether one exact size/color of a product is available right now — both for
-        shipping (the site's own online availability) and for pickup at ONE named store — the
-        way dillards.com's own "Find In Store" button does. Pass `url` (a product page URL,
-        exactly as `search` returns it), `size` and `color` (exactly as the product page
-        publishes them — an unmatched combination THROWS and lists every one the product
-        actually offers, the same pattern `search` uses for an unrecognised `department`) and
-        `store` (Dillard's own store number, e.g. "0153"). Returns the site's own `sku` for that
-        size/color, `onHand` (units physically on the shelf at that store right now),
-        `inStoreStock` (`onHand > 0`), `carriedByStore` (whether the store's inventory system
-        stocks this sku at all) and `shipsOnline` (the site's own online-availability flag for
-        the same size/color, independent of any store). **`carriedByStore` cannot tell a real
-        store that never stocks this item apart from a store NUMBER the site does not
-        recognise** — measured 2026-08-04, dillards.com's inventory endpoint answers an unknown
-        store id with the identical all-zero shape it gives a real, non-stocking one, so a
-        caller must already have a genuine Dillard's store number.
+        shipping (the site's own online availability) and for pickup at ONE named store — read
+        off the per-store counts dillards.com's own product page carries for its "Set Your
+        Store" picker. Pass `url` (a product page URL, exactly as `search` returns it), `size`
+        and `color` (exactly as the product page publishes them — an unmatched combination
+        THROWS and lists every one the product actually offers, the same pattern `search` uses
+        for an unrecognised `department`) and `store` (Dillard's own 4-digit store number, e.g.
+        "0153", which `findStores` returns as `storeNumber`). Returns the site's own `sku` for
+        that size/color, `onHand` (units at that store as the page counts them), `inStoreStock`
+        (`onHand > 0`), `carriedByStore` and `shipsOnline` (the site's own online-availability
+        flag for the same size/color, independent of any store). **The page lists only stores
+        that have units**: a store it does not list comes back as `onHand: 0` with
+        `carriedByStore: null`, because the page does not say whether that store sold out, never
+        carries the item or does not exist, so a caller must already have a genuine Dillard's
+        store number. Dillard's itself says in-store availability can change and is not
+        guaranteed.
         """
 
     async def getProduct(self, query: Prv_dillards_dillardsGetProductQuery_In, /) -> Prv_dillards_dillardsProduct_Out:
@@ -162634,15 +162687,17 @@ class Prv_homedepot(Protocol):
         """
 
     async def getStoreAvailability(self, args: Prv_homedepot_HomeDepotStoreAvailabilityArgs_In, /) -> Prv_homedepot_HomeDepotStoreAvailability_Out:
-        """Selects an exact Home Depot store on a product page and reads pickup stock, quantity,
-        date, aisle and bay from that store's fulfillment block.
+        """Reads what one Home Depot store holds of one item: whether it can be picked up there,
+        how many are on the shelf, the pickup day, and the aisle and bay when Home Depot names
+        them (null when it does not). An item the store does not keep says ship_to_store with
+        the first day it would arrive.
         """
 
     async def searchProducts(self, args: Prv_homedepot_HomeDepotSearchArgs_In, /) -> Prv_homedepot_HomeDepotSearchResult_Out:
         """Searches Home Depot for shopper words and returns product item ids, names, prices,
         images and ratings. `coverage` says how much of the site's result list an answer is;
         pass `coverage.nextCursor` back as `after` (same query) for the next products. Home
-        Depot itself serves only the first 744 results of a longer list.
+        Depot itself stops a longer list after 372 to 744 results.
         """
 
 class Prv_homele(Protocol):
@@ -167613,46 +167668,43 @@ class Prv_letterboxd(Protocol):
     async def memberFilms(self, args: Prv_letterboxd_memberFilms_args_In, /) -> list[Prv_letterboxd_LetterboxdMemberFilm_Out]:
         """Lists the films a member has logged, newest first — { member: "davidehrlich" }, with
         `limit` capping rows (default 72, max 200). Returns slug, title, year and URL per film,
-        which is what `film` takes to go deeper on any one of them.
+        which is what `film` takes to go deeper on any one of them. The array's `coverage` says
+        whether the list was cut: `coverage.stopReason` is "limit" at your `limit`,
+        "source-failed" when a later page could not be read.
         """
 
     async def searchFilms(self, args: Prv_letterboxd_searchFilms_args_In, /) -> list[Prv_letterboxd_LetterboxdMemberFilm_Out]:
         """Finds films by title words — { query: "parasite" }, with `limit` capping rows (default
         20, max 100). Returns slug, title, year and URL per hit, best match first; the slug is
-        what `film` takes. Runs in a browser because letterboxd challenges plain clients on
-        search.
+        what `film` takes.
         """
 
     async def searchMembers(self, args: Prv_letterboxd_searchMembers_args_In, /) -> list[Prv_letterboxd_LetterboxdMemberHit_Out]:
         """Finds letterboxd members by name or username — { query: "david" }, with `limit` capping
         rows (default 20, max 100). Returns username, displayName, profileUrl, avatarUrl and
         badge (patron / pro / null) per member; the username is what `memberFilms` and
-        `memberDiary` take. Runs in a browser because letterboxd challenges plain clients on
-        search.
+        `memberDiary` take.
         """
 
     async def searchLists(self, args: Prv_letterboxd_searchLists_args_In, /) -> Prv_letterboxd_searchLists_return_Out:
         """Finds public lists by title words — { query: "david lynch" }, with `limit` capping rows
         (default 20, max 100). Returns owner, slug, title, url, ownerDisplayName, filmCount and
-        likeCount per list; `owner` and `slug` are what `getList` takes. Runs in a browser
-        because letterboxd challenges plain clients on search.
+        likeCount per list; `owner` and `slug` are what `getList` takes.
         """
 
     async def getList(self, args: Prv_letterboxd_getList_args_In, /) -> Prv_letterboxd_LetterboxdList_Out:
         """Reads one list — { owner: "csking", slug: "david-lynch" } or { url }, with `limit`
         capping films (default and max 100, the first page). Returns the title, the list's film
         count and each film in list order with position, slug, title, year and URL; the slug is
-        what `film` takes. Runs in a browser because letterboxd challenges plain clients on list
-        pages.
+        what `film` takes.
         """
 
     async def getFilmReviews(self, args: Prv_letterboxd_getFilmReviews_args_In, /) -> Prv_letterboxd_getFilmReviews_return_Out:
         """Lists members' written reviews of one film — { slug: "parasite-2019" }, with `limit`
         capping rows (default 24, max 300, 12 per page). Returns author (the username
         `memberFilms` takes), displayName, star rating (0.5-5), liked, date, review text,
-        likeCount and the review URL, most popular first. A `warnings` entry says when more
-        pages exist. Runs in a browser because letterboxd challenges plain clients on review
-        pages.
+        likeCount and the review URL, newest first. A `warnings` entry says when more pages
+        exist.
         """
 
     async def listMemberReviews(self, args: Prv_letterboxd_listMemberReviews_args_In, /) -> Prv_letterboxd_listMemberReviews_return_Out:
@@ -167660,51 +167712,47 @@ class Prv_letterboxd(Protocol):
         `limit` capping rows (default 24, max 300, 12 per page). Returns film slug (what `film`
         takes), title, year, rating, date, text, likeCount and the review URL; a review
         letterboxd would not serve whole is an excerpt flagged `truncated` (`getReview` reads
-        it). Runs in a browser because letterboxd challenges plain clients.
+        it).
         """
 
     async def listMemberLists(self, args: Prv_letterboxd_listMemberLists_args_In, /) -> Prv_letterboxd_listMemberLists_return_Out:
         """Lists the lists a member made — { member: "davidehrlich" }, with `limit` capping rows
         (default 24, max 300, 12 per page). Returns slug (what `getList` takes with owner),
-        title, filmCount, likeCount, commentCount, description and URL. Runs in a browser
-        because letterboxd challenges plain clients.
+        title, filmCount, likeCount, commentCount, description and URL.
         """
 
     async def getReview(self, args: Prv_letterboxd_getReview_args_In, /) -> Prv_letterboxd_LetterboxdReview_Out:
         """Reads one member's review of one film — { member: "davidehrlich", slug: "the-holy-boy" }
-        or { url }. Returns the full review text, star rating (0.5-5), watched date, likeCount,
-        film title/year and the review URL. Runs in a browser because letterboxd challenges
-        plain clients.
+        or { url }. Returns the full review text (empty for an entry with a rating and no
+        review), star rating (0.5-5), watched date, likeCount, film title/year and the review
+        URL.
         """
 
     async def getFilmStats(self, args: Prv_letterboxd_getFilmStats_args_In, /) -> Prv_letterboxd_LetterboxdFilmStats_Out:
         """Reads a film's public statistics — { slug: "parasite-2019" }. Returns watchedCount,
         listedCount and likedCount (exact member and list counts), topFilmRank (its place in
         letterboxd's Top 500, or null), ratingCount, and ratingHistogram: one row per star level
-        from 0.5 to 5 with its count and percent. A `warnings` entry says which part did not
-        load. Runs in a browser because letterboxd challenges plain clients.
+        from 0.5 to 5 with its count and percent, or none for a film nobody has rated. A
+        `warnings` entry says which part did not load.
         """
 
     async def getPerson(self, args: Prv_letterboxd_getPerson_args_In, /) -> Prv_letterboxd_LetterboxdPerson_Out:
         """Reads a film person's filmography — { slug: "bong-joon-ho", role: "director" } (role:
         director, actor, writer, producer, cinematography, editor, composer; default director).
         Returns the name, role, page URL and every film on the first page with slug (what `film`
-        takes), title, year and URL. Runs in a browser because letterboxd challenges plain
-        clients.
+        takes), title, year and URL.
         """
 
     async def listFollowers(self, args: Prv_letterboxd_listFollowers_args_In, /) -> Prv_letterboxd_listFollowers_return_Out:
         """Lists the members following a member — { member: "davidehrlich" }, with `limit` capping
         rows (default 25, max 300, 25 per page). Returns username (what `memberFilms` takes),
         displayName, profileUrl, follower and following counts, films watched and list count.
-        Runs in a browser because letterboxd challenges plain clients.
         """
 
     async def listFollowing(self, args: Prv_letterboxd_listFollowing_args_In, /) -> Prv_letterboxd_listFollowing_return_Out:
         """Lists the members a member follows — { member: "davidehrlich" }, with `limit` capping
         rows (default 25, max 300, 25 per page). Returns username (what `memberFilms` takes),
         displayName, profileUrl, follower and following counts, films watched and list count.
-        Runs in a browser because letterboxd challenges plain clients.
         """
 
     async def browseFilms(self, args: Prv_letterboxd_browseFilms_args_In, /) -> Prv_letterboxd_browseFilms_return_Out:
@@ -167714,23 +167762,18 @@ class Prv_letterboxd(Protocol):
         slug (what `film` takes), title, year and URL, 72 per page, `limit` up to 144, with
         `total` the size of the whole list the browser states and `coverage` saying how much of
         it this answer is; pass `coverage.nextCursor` back as `after` with the same browse to
-        read on (null on the last page). Runs in a browser because letterboxd challenges plain
-        clients.
+        read on (null on the last page).
         """
 
     async def listMemberLikes(self, args: Prv_letterboxd_listMemberLikes_args_In, /) -> Prv_letterboxd_listMemberLikes_return_Out:
         """Lists the films a member has liked — { member: "davidehrlich" }, with `limit` capping
         rows (default 72, max 144, 72 per page). Returns slug (what `film` takes), title, year
         and URL, with `total` the member's like count. Films only, not liked reviews or lists.
-        Runs in a browser: a cold page load is challenged by Cloudflare, so it fetches the page
-        from inside a loaded letterboxd page, retrying.
         """
 
     async def getMemberProfile(self, args: Prv_letterboxd_getMemberProfile_args_In, /) -> Prv_letterboxd_LetterboxdMemberProfile_Out:
         """Reads a member's profile — { member: "davidehrlich" }: display name, bio, location, the
-        four favourite films, and the film, this-year, list, following and follower counts. Runs
-        in a browser: the profile root is challenged by Cloudflare on a cold load, so it fetches
-        the page from inside a loaded letterboxd page, retrying.
+        four favourite films, and the film, this-year, list, following and follower counts.
         """
 
     async def getWatchlist(self, args: Prv_letterboxd_getWatchlist_args_In, /) -> Prv_letterboxd_getWatchlist_return_Out:
@@ -173301,6 +173344,11 @@ class Prv_nbcnews(Protocol):
         subscribers-only flag).
         """
 
+    async def subscribeToNewsletter(self, args: Prv_nbcnews_SubscribeToNewsletterArgs_In, /) -> Prv_nbcnews_Subscription_Out:
+        """Sign an email address up for one NBC News newsletter through the site's own logged-out
+        form, which also adds it to NBC News's main mailing list.
+        """
+
     async def getAuthor(self, args: Prv_nbcnews_GetAuthorArgs_In, /) -> Prv_nbcnews_Author_Out:
         """Read an NBC News journalist's page: name, title, bio, photo and profile links."""
 
@@ -173316,6 +173364,18 @@ class Prv_nbcnews(Protocol):
 
     async def listSavedItems(self, args: Prv_nbcnews_ListSavedItemsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_nbcnews_HeadlineList_Out:
         """List the stories the signed-in reader has saved (needs the caller signed in)."""
+
+    async def signup(self, args: Any, /) -> Prv_nbcnews_signup_return_u0_Out | Prv_nbcnews_signup_return_u1_Out | Prv_nbcnews_signup_return_u2_Out | Prv_nbcnews_signup_return_u3_Out:
+        """Makes a NEW NBC News account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_nbcnews_confirmSignup_return_u0_Out | Prv_nbcnews_confirmSignup_return_u1_Out | Prv_nbcnews_confirmSignup_return_u2_Out | Prv_nbcnews_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
 
 class Prv_nbcsports(Protocol):
     """NBC Sports news: search teams, players and stories, list a sport section's latest
@@ -180072,8 +180132,9 @@ class Prv_reddit(Protocol):
         r/AskHistorians). Each result carries its name (exactly what `getSubredditPosts` and
         `search({subreddit})` take), title, description, subscriber count, active users, NSFW
         flag, type and creation date, ranked as reddit ranks them. Communities marked adult are
-        listed too. Pages of up to 100; pass `nextCursor` back as `after`. No match returns an
-        empty list.
+        listed too. `limit` up to 30 (default 10, one page of reddit's own search); pass
+        `nextCursor` back as `after`. Reddit answers a name nobody has with its nearest ones, so
+        check `name`.
         """
 
     async def getUser(self, name: str, /) -> Any:
@@ -184322,7 +184383,8 @@ class Prv_solostove(Protocol):
         Backyard". Returns each match's own bundleId — feed it straight into checkBundle.
         Filters out non-bundle products the same search also matches (a single-SKU product that
         happens to be named "…Bundle" is not this site's bundle TYPE). An unmatched query
-        returns an empty list, not an error.
+        returns an empty list, not an error. The site can list a bundle it no longer sells: if
+        checkBundle says it has none, try the next bundleId.
         """
 
     async def checkBundle(self, args: Prv_solostove_checkBundle_args_In, /) -> Prv_solostove_SolostoveBundleCheck_Out:

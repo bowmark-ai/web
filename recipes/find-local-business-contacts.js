@@ -40,7 +40,7 @@ const address = text(input.address);
 if (!company || !address)
   throw new Error('input.company and input.address are required, e.g. { "company": "Windy City Gyros", "address": "225 W Pershing Rd", "town": "Chicago", "region": "IL" }');
 const town = ((t) => (t === "la" ? "los angeles" : t))(text(input.town).toLowerCase().replace(/,.*$/, "").trim());
-const STATES = { illinois: "IL", "new york": "NY", california: "CA", washington: "WA", texas: "TX", florida: "FL", connecticut: "CT", colorado: "CO", oregon: "OR", pennsylvania: "PA" };
+const STATES = { illinois: "IL", "new york": "NY", california: "CA", washington: "WA", texas: "TX", florida: "FL", connecticut: "CT", colorado: "CO", oregon: "OR", pennsylvania: "PA", "district of columbia": "DC" };
 const regionRaw = text(input.region);
 const state = (STATES[regionRaw.toLowerCase()] ?? regionRaw).toUpperCase();
 
@@ -760,6 +760,79 @@ if (isPhiladelphia && houseNumber && streetWord) {
   }
 } else step("philadelphia-licenses", "skipped", isPhiladelphia ? "no house number and street in the address" : "not in Philadelphia");
 
+// ---- Washington DC: the basic business license names the owner or the filer -----------------------
+// opendata.dc.gov "Basic Business Licenses": a sole proprietor's row carries the owner's name; a
+// company's carries its registered agent. The agent is "medium" only when the license bills to this
+// storefront (a small operator filing for themselves), else "low". No phone. The quadrant is part of
+// the street: "406 H St NE" and "406 H St NW" are different places.
+const isDc = state === "DC";
+if (isDc && houseNumber && streetWord) {
+  try {
+    const street1 = (a) => String(a ?? "").replace(/\./g, "").split(/,\s*washington/i)[0];
+    const quadrant = (a) => /\b(NE|NW|SE|SW)\b/i.exec(street1(a))?.[1].toUpperCase() ?? "";
+    // "1747 Pennsylvania Ave NW, Suite 1000" is a law office, not the ground-floor business.
+    const unit = (a) => street1(a).split(",").slice(1).join("").replace(/\b(suite|ste|unit)\b/gi, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
+    const NOT_A_FILER = /\b(registered|agents?|resigned|compliance|filings?|services?|legal|corporate|rent)\b/i;
+    const here = (a) => sameAddress(String(a ?? ""), address) && (!quadrant(a) || !quadrant(address) || quadrant(a) === quadrant(address));
+    // A lettered street ("920 I St") is one character, so it has to match as a whole word.
+    const like = (pattern) => `UPPER(PREMISEADDRESS) LIKE '${pattern}'`;
+    const num = sql(houseNumber), road = sql(streetWord);
+    const street = /^[A-Z]$/.test(streetWord) ? `(${like(`${num} ${road} %`)} OR ${like(`${num} % ${road} %`)})` : like(`${num} %${road}%`);
+    const where = `${street} AND LICENSESTATUS='Active'`;
+    const q = new URLSearchParams({ where, outFields: "CUSTOMERNUMBER,ENTITYNAME,ENTITYTRADENAME,PREMISEADDRESS,BILLINGADDRESS,BUSINESSOWNERFIRSTNAME,BUSINESSOWNERLASTNAME,AGENTFIRSTNAME,AGENTLASTNAME,AGENTENTITY,INITIALISSUEDATE", orderByFields: "INITIALISSUEDATE DESC", resultRecordCount: "200", returnGeometry: "false", f: "json" });
+    const page = await readPage(`https://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/DCRA/FeatureServer/0/query?${q}`);
+    const body = jsonBody(page);
+    if (body?.error || !Array.isArray(body?.features)) throw new Error(`source did not return features${body?.error?.message ? `: ${body.error.message}` : ""}`);
+    const atAddress = body.features.map((f) => f.attributes ?? {}).filter((r) => here(r.PREMISEADDRESS));
+    const clean = (v) => (/^n\/a$/i.test(text(v)) ? "" : text(v));
+    const mine = atAddress.filter((r) => [clean(r.ENTITYTRADENAME), clean(r.ENTITYNAME)].some((n) => n && sameNameHere(n, company, address, town)));
+    const holders = new Set(mine.map((r) => fold(clean(r.ENTITYNAME)) || r.CUSTOMERNUMBER));
+    if (!mine.length) step("dc-business-license", "no-match", `${atAddress.length} active licenses at the address, none under this name`);
+    else if (holders.size > 1) step("dc-business-license", "ambiguous", "several license holders trade under this name at the address; refusing to pick one");
+    else {
+      const r = mine[0];
+      const src = `District of Columbia basic business license, customer ${r.CUSTOMERNUMBER}`;
+      const entity = clean(r.ENTITYNAME);
+      const personal = (first, last) => [first, last].map(text).filter(Boolean).join(" ").toLowerCase().replace(/(^|[\s-]|\bo')([a-z])/g, (_, a, b) => a + b.toUpperCase());
+      const named = mine.map((x) => personal(x.BUSINESSOWNERFIRSTNAME, x.BUSINESSOWNERLASTNAME)).find(personShape);
+      const agentRow = mine.find((x) => text(x.AGENTLASTNAME) && (!text(x.AGENTENTITY) || personShape(x.AGENTENTITY)) && !NOT_A_FILER.test(`${x.AGENTFIRSTNAME} ${x.AGENTLASTNAME} ${text(x.AGENTENTITY)}`));
+      const agent = agentRow ? personal(agentRow.AGENTFIRSTNAME, agentRow.AGENTLASTNAME) : "";
+      step("dc-business-license", "ok", `customer ${r.CUSTOMERNUMBER}: ${entity || "no entity"}${named ? `, owner ${named}` : agent ? `, agent ${agent}` : ", no person named"}`);
+      if (entity && !sameName(entity, company)) {
+        others.push({ kind: "entity", name: entity, title: "License holder", source: src });
+        addEntityEdge({ dba: clean(r.ENTITYTRADENAME) || company, legalName: entity, source: src });
+      }
+      let cand = named ? { name: named, title: "Owner on the business license", confidence: "medium", contactType: "personal", source: src, flags: [] } : null;
+      if (!cand && agent && personShape(agent)) {
+        const billing = String(agentRow.BILLINGADDRESS ?? "");
+        const atStorefront = here(billing) && /washington/i.test(billing) && (!unit(billing) || unit(billing) === unit(agentRow.PREMISEADDRESS));
+        cand = { name: agent, title: "Registered agent", confidence: atStorefront ? "medium" : "low", contactType: "personal", source: src, flags: ["registry-filer"] };
+        if (atStorefront) {
+          // A person filing for many companies is a filer for hire, not this storefront's operator.
+          try {
+            const upper = (v) => sql(text(v).toUpperCase());
+            const list = new URLSearchParams({ where: `UPPER(AGENTFIRSTNAME)='${upper(agentRow.AGENTFIRSTNAME)}' AND UPPER(AGENTLASTNAME)='${upper(agentRow.AGENTLASTNAME)}'`, outFields: "ENTITYNAME", returnDistinctValues: "true", returnGeometry: "false", resultRecordCount: "200", f: "json" });
+            const served = jsonBody(await readPage(`https://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/DCRA/FeatureServer/0/query?${list}`))?.features;
+            // The same company is spelled several ways ("SERG-DC L.L.C.", "SERG-DC LLC").
+            const companies = new Set((served ?? []).map((f) => words(String(f.attributes?.ENTITYNAME ?? "").replace(/\./g, "")).join(" ")));
+            if (!Array.isArray(served) || companies.size > 8) cand = { ...cand, confidence: "low", flags: ["registry-filer", "files-for-several-companies"] };
+          } catch {
+            cand = { ...cand, confidence: "low", flags: ["registry-filer", "filer-reach-unchecked"] };
+          }
+        }
+      }
+      if (cand) {
+        if (!owner || (owner.confidence === "low" && cand.confidence !== "low")) {
+          if (owner) others.push({ kind: "owner", ...owner });
+          owner = cand;
+        } else others.push({ kind: "owner", ...cand });
+      }
+    }
+  } catch (e) {
+    step("dc-business-license", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else step("dc-business-license", "skipped", isDc ? "no house number and street in the address" : "not in Washington DC");
+
 // ---- Miami-Dade County: the local business tax receipt names the entity and the person in charge ----
 // Every business in the county (and each of its cities) holds a county Local Business Tax receipt.
 // OWNERNAME reads "<ENTITY> C/O <PERSON> <ROLE>" (e.g. "ONYX FAMILY LLC C/O YITSY JULIET ENDRES MARTINEZ MGR"):
@@ -768,7 +841,7 @@ if (isPhiladelphia && houseNumber && streetWord) {
 // so its order is unknown and it stays out of `owner`.
 const MIAMI_DADE_TOWNS = /^(miami|miami beach|hialeah|hialeah gardens|homestead|florida city|doral|coral gables|north miami|north miami beach|miami lakes|miami gardens|miami springs|miami shores|cutler bay|palmetto bay|pinecrest|south miami|west miami|key biscayne|sweetwater|surfside|aventura|sunny isles beach|bal harbour|bay harbor islands|golden beach|north bay village|opa-locka|opa locka|medley|virginia gardens|el portal|biscayne park|kendall|westchester|brickell|coconut grove|little havana|wynwood|little river|edgewater)$/;
 const isMiamiDade = state === "FL" && (MIAMI_DADE_TOWNS.test(town) || /^33(01[0-8]|03[0-5]|039|05[4-6]|1\d\d)$/.test(zip));
-const COUNTY_ROLES = { MGR: "Manager", MNG: "Manager", MGRM: "Managing member", MGMB: "Managing member", AMBR: "Managing member", MBR: "Member", MEM: "Member", PRES: "President", P: "President", VP: "Vice president", CEO: "Chief executive", OWNER: "Owner", OWN: "Owner", DIR: "Director", SEC: "Secretary", TREAS: "Treasurer", AUTH: "Authorized person", AP: "Authorized person" };
+const COUNTY_ROLES = { MGR: "Manager", MGHR: "Manager", MNG: "Manager", MGRM: "Managing member", MGMB: "Managing member", AMBR: "Managing member", MBR: "Member", MEM: "Member", PRES: "President", P: "President", VP: "Vice president", CEO: "Chief executive", OWNER: "Owner", OWN: "Owner", DIR: "Director", SEC: "Secretary", TREAS: "Treasurer", AUTH: "Authorized person", AP: "Authorized person" };
 // "TOSSITUP INC C/O JEFFREY S FORT JR PRES" -> { entity: "TOSSITUP INC", person: "Jeffrey S Fort Jr", title: "President" }
 const countyOwner = (raw) => {
   const [entity, careOf] = String(raw ?? "").replace(/\s+/g, " ").trim().split(/\s+C\/O\s+/i);
@@ -778,22 +851,32 @@ const countyOwner = (raw) => {
   const name = (role ? w.slice(0, -1) : w).join(" ").replace(/[.,]/g, "").replace(/^(attn|attention)\s+/i, "");
   // An office, a filing agent or a professional suffix is not the person who runs the business.
   if (/\b(dept|department|accounting|tax|network|agents?|services?|registered|esq|cpa|ra|trustee|pa|p a|office)\b/i.test(name)) return { entity: text(entity), person: "", title: "", careOf };
-  const cased = name.toLowerCase().replace(/(^|[\s'-])([a-z])/g, (_, a, b) => a + b.toUpperCase());
+  const cased = name.toLowerCase().replace(/(^|[\s'-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\b(Ii|Iii|Iv)$/, (m) => m.toUpperCase());
   return { entity: text(entity), person: personShape(cased) ? cased : "", title: role ?? "", careOf };
 };
 if (isMiamiDade && houseNumber) {
   try {
-    // House number, then the street's first word at a word start ("8222 NE 2nd Ave" -> "8222 % 2%"); the
-    // exact street (2ND, not 22ND) is settled by sameAddress on the rows that come back.
-    const streetTok = String(parts?.street ?? "").split(" ")[0].toUpperCase();
-    const where = `BUSADDR LIKE '${sql(houseNumber)} %${streetTok ? ` ${sql(streetTok)}%` : ""}'${zip ? ` AND ZIPCODE LIKE '${sql(zip)}%'` : ""} AND ACCSTATUS = 'Active'`;
+    // House number, then the street's first word at a word start, with or without a direction between
+    // ("8222 NE 2nd Ave", "2921 Biscayne Blvd"); the exact street (2ND, not 22ND) is settled by
+    // sameAddress on the rows that come back.
+    const streetTok = sql(String(parts?.street ?? "").split(" ")[0].toUpperCase());
+    const num = sql(houseNumber);
+    const where = `(BUSADDR LIKE '${num} ${streetTok}%' OR BUSADDR LIKE '${num} % ${streetTok}%')${zip ? ` AND ZIPCODE LIKE '${sql(zip)}%'` : ""} AND ACCSTATUS = 'Active'`;
     const q = new URLSearchParams({ where, outFields: "BUSNAME,OWNERNAME,BUSADDR,BUSCITY,ZIPCODE,ACCOUNTNO,NEWBUS,BUSSDATE,OCCDESC", returnGeometry: "false", resultRecordCount: "100", f: "json" });
     const page = await readPage(`https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/Local_Business_Tax_Feature_Layer_View/FeatureServer/0/query?${q}`);
     const body = jsonBody(page);
     if (body?.error || !Array.isArray(body?.features)) throw new Error(`source did not return features${body?.error?.message ? `: ${body.error.message}` : ""}`);
     const rows = body.features.map((f) => f.attributes ?? {}).filter((r) => sameAddress(r.BUSADDR, address));
     const capped = body.exceededTransferLimit ? " (the county returned only its first 100 matches; add a ZIP to narrow it)" : "";
-    const mine = rows.filter((r) => [r.BUSNAME, countyOwner(r.OWNERNAME).entity].some((n) => n && sameName(n, company)));
+    // A franchisee files under the brand's store name ("JIMMY JOHNS GOURMET SANDWICHES #3032",
+    // "SUBWAY 60051"): the name, its store number dropped, plus only store words. Anything wider
+    // names a neighbour ("Saks" is not "Cafe at Saks", "Regal" is not "Regal Nails").
+    const STORE_WORD = /^(gourmet|sandwich|sandwiches|donuts|restaurants?|store|franchise)$/;
+    const storeName = (busname) => {
+      const want = words(company), got = words(String(busname ?? "").replace(/(\bpc\s*)?#\s*\d+|\b\d{3,}\b/gi, " "));
+      return want.length > 0 && want.every((w, i) => got[i] === w) && got.slice(want.length).every((w) => STORE_WORD.test(w));
+    };
+    const mine = rows.filter((r) => [r.BUSNAME, countyOwner(r.OWNERNAME).entity].some((n) => n && sameName(n, company)) || storeName(r.BUSNAME));
     if (!mine.length) step("miami-dade-tax-receipt", "no-match", `${rows.length} county business tax receipts at the address, none under this name${capped}`);
     else {
       // The newest receipt first: a business re-registered at the same address keeps the old account too.
@@ -1761,7 +1844,7 @@ if (!owner && SOS_OPEN_DATA[state]) {
     step(label, "failed", String(e?.message ?? e).slice(0, 160));
   }
 }
-if (!owner && !["IL", "NY", "CT", "CO", "OR", "TX"].includes(state) && !isLaCounty)step("state-registry", "skipped", `no registry route for ${state || "this state"} yet`);
+if (!owner && !["IL", "NY", "CT", "CO", "OR", "TX", "DC"].includes(state) && !isLaCounty)step("state-registry", "skipped", `no registry route for ${state || "this state"} yet`);
 
 // ---- identity graph: one person across sources, conflicts kept visible ---------------------
 // The sources each name people on their own. Here the evidence is combined by rule, with no new

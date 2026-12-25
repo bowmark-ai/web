@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a2d683375fa40faa8b2f9105b7148cd9f2626335600155238b5048af67861439
-// 104 capabilities, 1308 providers, 8281 typed functions, 20 refused.
+// Manifest version: e94bf4ed70a99d26ad3f38cf7b1ad434fe87a62205716b6b3a302e10ecc1f35e
+// 104 capabilities, 1308 providers, 8284 typed functions, 20 refused.
 // 159,822 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 40,198 sites under bowmark.sites, 537,001 functions, sharing 6,918 interface(s).
 //
@@ -32902,6 +32902,7 @@ interface CanadaComputersSearchResult {
   totalResults: number | null; // The site's own result count. 0 = the store carries nothing for this query, and
     //  products is [] (no error).
   products: CanadaComputersProduct[];
+  warnings: string[]; // What this answer lacks: rows left out, or rows with no price. Empty when nothing is.
 }
 
 interface CanadaComputersSearchArgs {
@@ -48291,15 +48292,13 @@ interface CurrysListing {
      * on every call** — call `listClearance({})` once to get them (about 110), since there is no
      * umbrella name like "small kitchen appliances". Currys tags loosely: a filter like Coffee
      * machines also returns accessories (milk jugs, frothers) whose `category` reads e.g. `SDA
-     * ACCESSORIES`, so filter on each row's `category` if you need only the appliances. A real
-     * browser load, so expect 15-40 s.
+     * ACCESSORIES`, so filter on each row's `category` if you need only the appliances.
      */
     listClearance(args?: CurrysClearanceArgs): Promise<CurrysListing>;
 
     /**
      * Searches Currys' catalogue for a shopper's query (e.g. "air fryer") and returns a page of
-     * listings with price, was-price, stock status and link. A real browser load, so expect 15-40
-     * s.
+     * listings with price, was-price, stock status and link.
      */
     search(args: {query: string, page?: number}): Promise<CurrysListing>;
   }
@@ -51528,8 +51527,8 @@ interface DdProduct {
   name: string;
   url: string;
   stockStatus: string; // the site's own labels — read the values off a result, never guess one from prose
-  basePrice: number;
-  basePriceFormatted: string;
+  basePrice: number | null; // null when nothing of it is left to sell
+  basePriceFormatted: string | null;
   options: DdOption[];
   variants: DdVariant[];
 }
@@ -53821,7 +53820,8 @@ interface dillardsStockResult {
   size: string;
   color: string;
   store: string;
-  carriedByStore: boolean;
+  carriedByStore: boolean | null; // true when the product page lists this store for the sku; null when it does not (sold out
+    // there, never carried, or no such store: the page does not say which).
   onHand: number;
   inStoreStock: boolean;
   shipsOnline: boolean;
@@ -53938,19 +53938,20 @@ interface dillardsFindStoresQuery {
 
     /**
      * Answers whether one exact size/color of a product is available right now — both for shipping
-     * (the site's own online availability) and for pickup at ONE named store — the way
-     * dillards.com's own "Find In Store" button does. Pass `url` (a product page URL, exactly as
-     * `search` returns it), `size` and `color` (exactly as the product page publishes them — an
-     * unmatched combination THROWS and lists every one the product actually offers, the same
-     * pattern `search` uses for an unrecognised `department`) and `store` (Dillard's own store
-     * number, e.g. "0153"). Returns the site's own `sku` for that size/color, `onHand` (units
-     * physically on the shelf at that store right now), `inStoreStock` (`onHand > 0`),
-     * `carriedByStore` (whether the store's inventory system stocks this sku at all) and
+     * (the site's own online availability) and for pickup at ONE named store — read off the
+     * per-store counts dillards.com's own product page carries for its "Set Your Store" picker.
+     * Pass `url` (a product page URL, exactly as `search` returns it), `size` and `color` (exactly
+     * as the product page publishes them — an unmatched combination THROWS and lists every one the
+     * product actually offers, the same pattern `search` uses for an unrecognised `department`)
+     * and `store` (Dillard's own 4-digit store number, e.g. "0153", which `findStores` returns as
+     * `storeNumber`). Returns the site's own `sku` for that size/color, `onHand` (units at that
+     * store as the page counts them), `inStoreStock` (`onHand > 0`), `carriedByStore` and
      * `shipsOnline` (the site's own online-availability flag for the same size/color, independent
-     * of any store). **`carriedByStore` cannot tell a real store that never stocks this item apart
-     * from a store NUMBER the site does not recognise** — measured 2026-08-04, dillards.com's
-     * inventory endpoint answers an unknown store id with the identical all-zero shape it gives a
-     * real, non-stocking one, so a caller must already have a genuine Dillard's store number.
+     * of any store). **The page lists only stores that have units**: a store it does not list
+     * comes back as `onHand: 0` with `carriedByStore: null`, because the page does not say whether
+     * that store sold out, never carries the item or does not exist, so a caller must already have
+     * a genuine Dillard's store number. Dillard's itself says in-store availability can change and
+     * is not guaranteed.
      */
     checkStock(query: dillardsCheckStockQuery): Promise<dillardsStockResult>;
 
@@ -87891,7 +87892,7 @@ interface HomeDepotStoreAvailability {
   pickupDate: string | null;
   aisle: string | null;
   bay: string | null;
-  fulfillmentText: string; // The exact selected-store fulfillment block.
+  fulfillmentText: string; // What Home Depot says of this item at this store, one line each: pickup and count, ship to store, delivery, aisle.
 }
 
 interface ListCoverage {
@@ -87927,8 +87928,10 @@ interface ListCoverage {
     getProduct(args: HomeDepotGetProductArgs): Promise<HomeDepotProduct>;
 
     /**
-     * Selects an exact Home Depot store on a product page and reads pickup stock, quantity, date,
-     * aisle and bay from that store's fulfillment block.
+     * Reads what one Home Depot store holds of one item: whether it can be picked up there, how
+     * many are on the shelf, the pickup day, and the aisle and bay when Home Depot names them
+     * (null when it does not). An item the store does not keep says ship_to_store with the first
+     * day it would arrive.
      */
     getStoreAvailability(args: HomeDepotStoreAvailabilityArgs): Promise<HomeDepotStoreAvailability>;
 
@@ -87936,7 +87939,7 @@ interface ListCoverage {
      * Searches Home Depot for shopper words and returns product item ids, names, prices, images
      * and ratings. `coverage` says how much of the site's result list an answer is; pass
      * `coverage.nextCursor` back as `after` (same query) for the next products. Home Depot itself
-     * serves only the first 744 results of a longer list.
+     * stops a longer list after 372 to 744 results.
      */
     searchProducts(args: HomeDepotSearchArgs): Promise<HomeDepotSearchResult>;
   }
@@ -105138,14 +105141,16 @@ interface LetterboxdMemberProfile {
     /**
      * Lists the films a member has logged, newest first — { member: "davidehrlich" }, with `limit`
      * capping rows (default 72, max 200). Returns slug, title, year and URL per film, which is
-     * what `film` takes to go deeper on any one of them.
+     * what `film` takes to go deeper on any one of them. The array's `coverage` says whether the
+     * list was cut: `coverage.stopReason` is "limit" at your `limit`, "source-failed" when a later
+     * page could not be read.
      */
     memberFilms(args: {member: string, limit?: number}): Promise<LetterboxdMemberFilm[]>;
 
     /**
      * Finds films by title words — { query: "parasite" }, with `limit` capping rows (default 20,
      * max 100). Returns slug, title, year and URL per hit, best match first; the slug is what
-     * `film` takes. Runs in a browser because letterboxd challenges plain clients on search.
+     * `film` takes.
      */
     searchFilms(args: {query: string, limit?: number}): Promise<LetterboxdMemberFilm[]>;
 
@@ -105153,15 +105158,13 @@ interface LetterboxdMemberProfile {
      * Finds letterboxd members by name or username — { query: "david" }, with `limit` capping rows
      * (default 20, max 100). Returns username, displayName, profileUrl, avatarUrl and badge
      * (patron / pro / null) per member; the username is what `memberFilms` and `memberDiary` take.
-     * Runs in a browser because letterboxd challenges plain clients on search.
      */
     searchMembers(args: {query: string, limit?: number}): Promise<LetterboxdMemberHit[]>;
 
     /**
      * Finds public lists by title words — { query: "david lynch" }, with `limit` capping rows
      * (default 20, max 100). Returns owner, slug, title, url, ownerDisplayName, filmCount and
-     * likeCount per list; `owner` and `slug` are what `getList` takes. Runs in a browser because
-     * letterboxd challenges plain clients on search.
+     * likeCount per list; `owner` and `slug` are what `getList` takes.
      */
     searchLists(args: {query: string, limit?: number}): Promise<{ results: LetterboxdListHit[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
 
@@ -105169,7 +105172,7 @@ interface LetterboxdMemberProfile {
      * Reads one list — { owner: "csking", slug: "david-lynch" } or { url }, with `limit` capping
      * films (default and max 100, the first page). Returns the title, the list's film count and
      * each film in list order with position, slug, title, year and URL; the slug is what `film`
-     * takes. Runs in a browser because letterboxd challenges plain clients on list pages.
+     * takes.
      */
     getList(args: {owner?: string, slug?: string, url?: string, limit?: number}): Promise<LetterboxdList>;
 
@@ -105177,8 +105180,7 @@ interface LetterboxdMemberProfile {
      * Lists members' written reviews of one film — { slug: "parasite-2019" }, with `limit` capping
      * rows (default 24, max 300, 12 per page). Returns author (the username `memberFilms` takes),
      * displayName, star rating (0.5-5), liked, date, review text, likeCount and the review URL,
-     * most popular first. A `warnings` entry says when more pages exist. Runs in a browser because
-     * letterboxd challenges plain clients on review pages.
+     * newest first. A `warnings` entry says when more pages exist.
      */
     getFilmReviews(args: {slug: string, limit?: number}): Promise<{ results: LetterboxdFilmReview[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
 
@@ -105186,24 +105188,21 @@ interface LetterboxdMemberProfile {
      * Lists a member's written reviews, newest first — { member: "davidehrlich" }, with `limit`
      * capping rows (default 24, max 300, 12 per page). Returns film slug (what `film` takes),
      * title, year, rating, date, text, likeCount and the review URL; a review letterboxd would not
-     * serve whole is an excerpt flagged `truncated` (`getReview` reads it). Runs in a browser
-     * because letterboxd challenges plain clients.
+     * serve whole is an excerpt flagged `truncated` (`getReview` reads it).
      */
     listMemberReviews(args: {member: string, limit?: number}): Promise<{ results: LetterboxdMemberReview[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
 
     /**
      * Lists the lists a member made — { member: "davidehrlich" }, with `limit` capping rows
      * (default 24, max 300, 12 per page). Returns slug (what `getList` takes with owner), title,
-     * filmCount, likeCount, commentCount, description and URL. Runs in a browser because
-     * letterboxd challenges plain clients.
+     * filmCount, likeCount, commentCount, description and URL.
      */
     listMemberLists(args: {member: string, limit?: number}): Promise<{ results: LetterboxdMemberList[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
 
     /**
      * Reads one member's review of one film — { member: "davidehrlich", slug: "the-holy-boy" } or
-     * { url }. Returns the full review text, star rating (0.5-5), watched date, likeCount, film
-     * title/year and the review URL. Runs in a browser because letterboxd challenges plain
-     * clients.
+     * { url }. Returns the full review text (empty for an entry with a rating and no review), star
+     * rating (0.5-5), watched date, likeCount, film title/year and the review URL.
      */
     getReview(args: {member?: string, slug?: string, url?: string}): Promise<LetterboxdReview>;
 
@@ -105211,8 +105210,8 @@ interface LetterboxdMemberProfile {
      * Reads a film's public statistics — { slug: "parasite-2019" }. Returns watchedCount,
      * listedCount and likedCount (exact member and list counts), topFilmRank (its place in
      * letterboxd's Top 500, or null), ratingCount, and ratingHistogram: one row per star level
-     * from 0.5 to 5 with its count and percent. A `warnings` entry says which part did not load.
-     * Runs in a browser because letterboxd challenges plain clients.
+     * from 0.5 to 5 with its count and percent, or none for a film nobody has rated. A `warnings`
+     * entry says which part did not load.
      */
     getFilmStats(args: {slug: string}): Promise<LetterboxdFilmStats>;
 
@@ -105220,23 +105219,21 @@ interface LetterboxdMemberProfile {
      * Reads a film person's filmography — { slug: "bong-joon-ho", role: "director" } (role:
      * director, actor, writer, producer, cinematography, editor, composer; default director).
      * Returns the name, role, page URL and every film on the first page with slug (what `film`
-     * takes), title, year and URL. Runs in a browser because letterboxd challenges plain clients.
+     * takes), title, year and URL.
      */
     getPerson(args: {slug: string, role?: string}): Promise<LetterboxdPerson>;
 
     /**
      * Lists the members following a member — { member: "davidehrlich" }, with `limit` capping rows
      * (default 25, max 300, 25 per page). Returns username (what `memberFilms` takes),
-     * displayName, profileUrl, follower and following counts, films watched and list count. Runs
-     * in a browser because letterboxd challenges plain clients.
+     * displayName, profileUrl, follower and following counts, films watched and list count.
      */
     listFollowers(args: {member: string, limit?: number}): Promise<{ results: LetterboxdMemberRow[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
 
     /**
      * Lists the members a member follows — { member: "davidehrlich" }, with `limit` capping rows
      * (default 25, max 300, 25 per page). Returns username (what `memberFilms` takes),
-     * displayName, profileUrl, follower and following counts, films watched and list count. Runs
-     * in a browser because letterboxd challenges plain clients.
+     * displayName, profileUrl, follower and following counts, films watched and list count.
      */
     listFollowing(args: {member: string, limit?: number}): Promise<{ results: LetterboxdMemberRow[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
 
@@ -105247,24 +105244,20 @@ interface LetterboxdMemberProfile {
      * `film` takes), title, year and URL, 72 per page, `limit` up to 144, with `total` the size of
      * the whole list the browser states and `coverage` saying how much of it this answer is; pass
      * `coverage.nextCursor` back as `after` with the same browse to read on (null on the last
-     * page). Runs in a browser because letterboxd challenges plain clients.
+     * page).
      */
     browseFilms(args: {sort?: string, genre?: string, year?: string | number, decade?: string, limit?: number, after?: string /* coverage.nextCursor from the previous page of the SAME browse */}): Promise<{ results: LetterboxdMemberFilm[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: ListCoverage /* How much of the browse list this answer is; pass coverage.nextCursor back as after for the next page, null on the last */ }>;
 
     /**
      * Lists the films a member has liked — { member: "davidehrlich" }, with `limit` capping rows
      * (default 72, max 144, 72 per page). Returns slug (what `film` takes), title, year and URL,
-     * with `total` the member's like count. Films only, not liked reviews or lists. Runs in a
-     * browser: a cold page load is challenged by Cloudflare, so it fetches the page from inside a
-     * loaded letterboxd page, retrying.
+     * with `total` the member's like count. Films only, not liked reviews or lists.
      */
     listMemberLikes(args: {member: string, limit?: number}): Promise<{ results: LetterboxdMemberFilm[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
 
     /**
      * Reads a member's profile — { member: "davidehrlich" }: display name, bio, location, the four
-     * favourite films, and the film, this-year, list, following and follower counts. Runs in a
-     * browser: the profile root is challenged by Cloudflare on a cold load, so it fetches the page
-     * from inside a loaded letterboxd page, retrying.
+     * favourite films, and the film, this-year, list, following and follower counts.
      */
     getMemberProfile(args: {member: string}): Promise<LetterboxdMemberProfile>;
 
@@ -121604,6 +121597,18 @@ interface NewsletterList {
   items: Newsletter[];
 }
 
+interface SubscribeToNewsletterArgs {
+  email: string; // the address to sign up; its owner gets NBC News mail
+  newsletter: string; // an id from listNewsletters: sub_breaking, sub_dateline, sub_morningrundown, sub_politics or sub_nbcnewsupdates
+}
+
+interface Subscription {
+  subscribed: true;
+  email: string;
+  newsletter: string;
+  alsoSubscribes: string[]; // other newsletter ids the site's form adds with this one
+}
+
 interface GetAuthorArgs {
   url: string; // an https://www.nbcnews.com/author/<slug>-<id> URL, linked from an article byline
 }
@@ -121839,6 +121844,12 @@ interface SearchResult {
      */
     listNewsletters(args: ListHeadlinesArgs): Promise<NewsletterList>;
 
+    /**
+     * Sign an email address up for one NBC News newsletter through the site's own logged-out form,
+     * which also adds it to NBC News's main mailing list.
+     */
+    subscribeToNewsletter(args: SubscribeToNewsletterArgs): Promise<Subscription>;
+
     /** Read an NBC News journalist's page: name, title, bio, photo and profile links. */
     getAuthor(args: GetAuthorArgs): Promise<Author>;
 
@@ -121856,6 +121867,20 @@ interface SearchResult {
 
     /** List the stories the signed-in reader has saved (needs the caller signed in). */
     listSavedItems(args: ListSavedItemsArgs, opts?: ConnectionOption): Promise<HeadlineList>;
+
+    /**
+     * Makes a NEW NBC News account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -143244,6 +143269,7 @@ interface RedditPost {
   thumbnail: string | null;
   isVideo: boolean;
   viewer: { vote: "up" | "down" | null; saved: boolean; hidden: boolean } | null; // null when not signed in
+  unread?: string[]; // fields reddit did not give for this post, e.g. editedAt, removed, stickied: their null or false says nothing. Absent when every field was read
 }
 
 interface RedditComment {
@@ -143803,7 +143829,8 @@ interface RedditPlayback {
      * r/AskHistorians). Each result carries its name (exactly what `getSubredditPosts` and
      * `search({subreddit})` take), title, description, subscriber count, active users, NSFW flag,
      * type and creation date, ranked as reddit ranks them. Communities marked adult are listed
-     * too. Pages of up to 100; pass `nextCursor` back as `after`. No match returns an empty list.
+     * too. `limit` up to 30 (default 10, one page of reddit's own search); pass `nextCursor` back
+     * as `after`. Reddit answers a name nobody has with its nearest ones, so check `name`.
      */
     searchSubreddits(query: string | {query: string, limit?: number, after?: string}): Promise<RedditSubredditSearchResult>;
 
@@ -157090,7 +157117,8 @@ interface SolostoveBundleCheck {
      * Returns each match's own bundleId — feed it straight into checkBundle. Filters out
      * non-bundle products the same search also matches (a single-SKU product that happens to be
      * named "…Bundle" is not this site's bundle TYPE). An unmatched query returns an empty list,
-     * not an error.
+     * not an error. The site can list a bundle it no longer sells: if checkBundle says it has
+     * none, try the next bundleId.
      */
     listBundles(query: string): Promise<SolostoveBundleSearch>;
 
@@ -196348,6 +196376,7 @@ interface ZenotiService {
   price: number | null; // sales tax included; null on a heading with variants
   tax: number | null; // the sales tax inside price, 0 when untaxed
   hasVariants: boolean; // a menu heading: getService lists its variants
+  categoryName: string | null; // the menu section it sits in
 }
 
 interface ZenotiServiceCategory {
@@ -196370,7 +196399,6 @@ interface ZenotiGiftCard {
 
 interface ZenotiServiceDetail extends ZenotiService {
   categoryId: string | null;
-  categoryName: string | null;
   canBook: boolean;
   depositRequired: boolean;
   depositAmount: number | null;
