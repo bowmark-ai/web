@@ -1189,10 +1189,10 @@ if (state === "IL" && !agentOffice(company, "")) {
   }
 }
 if (state === "IL" && ilFiled) step("illinois-sos", "skipped", "the Illinois filing already named a person at this address, or a city record named the owner");
-// A run is killed at ~85 s with nothing returned, and the SOS search can spend its whole 30 s
-// deadline plus detail reads. Past 45 s of this run it cannot finish inside the ceiling, so skip it
-// and return what is already known instead of losing the whole answer (chi-003, 2026-12-22).
-const ilSosLate = state === "IL" && !ilFiled && Date.now() - runStartedMs > 45000;
+// A run is killed at ~82 s with nothing returned, and the SOS search allows itself 68 s (measured
+// p50 53 s, max 69 s on prod, 2026-12-25). Started later than 10 s in, it can take the whole answer
+// down with it (chi-002, chi-008), so skip it and return what is already known.
+const ilSosLate = state === "IL" && !ilFiled && Date.now() - runStartedMs > 10000;
 if (ilSosLate) step("illinois-sos", "skipped", `${Math.round((Date.now() - runStartedMs) / 1000)} s into the run: the search could not finish before the run ceiling, so the answer so far is returned`);
 if (state === "IL" && !ilFiled && !ilSosLate) {
   try {
