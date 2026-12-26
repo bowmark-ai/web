@@ -1715,6 +1715,66 @@ if (state === "NY" && houseNumber) {
   }
 } else if (state === "NY") step("new-york-liquor-application", "skipped", "no house number in the address");
 
+// ---- New York State Liquor Authority: the principals on a license or pending application ----
+// LAMP (lamp.sla.ny.gov), the Authority's own map, publishes each premises' PRINCIPALS by name: bars,
+// restaurants, liquor stores and grocers selling beer. Only a record at this street address AND under
+// this business's trade or legal name counts; a pending application wins over an older license.
+if (state === "NY" && !owner && houseNumber) {
+  try {
+    const num = address.match(/\d[\d-]*/)?.[0] ?? "";
+    const lamp = (layer, where, extra) =>
+      readPage(`https://services8.arcgis.com/kHNnQD79LvY0XnKy/arcgis/rest/services/${layer}/FeatureServer/0/query?${new URLSearchParams({ where, returnGeometry: "false", f: "json", ...extra })}`).then((page) => {
+        const body = jsonBody(page);
+        if (body?.error || !Array.isArray(body?.features)) throw new Error(`source did not return records${body?.error?.message ? `: ${body.error.message}` : ""}`);
+        return body;
+      });
+    const where = `PremiseAddress1 LIKE '${sql(num)} %' AND UPPER(PremiseAddress1) LIKE '%${sql(streetWord)}%'${zip ? ` AND PremiseZIP LIKE '${sql(zip)}%'` : ""}`;
+    // The newest record of each layer first: an operator who left can still have a license on file.
+    const [pending, active] = await Promise.all([["PendingLicensesV3", "ReceivedDate"], ["ActiveLicensesV3", "Lic_Original_Date"]].map(async ([layer, dated]) => {
+      const body = await lamp(layer, where, { outFields: `PremiseName,PremiseDBA,PremiseAddress1,PremiseCity,Principals,Description,${dated}`, resultRecordCount: "100" });
+      return body.features.map((f) => ({ ...(f.attributes ?? {}), layer })).sort((a, b) => Number(b[dated] ?? 0) - Number(a[dated] ?? 0));
+    }));
+    // Without a ZIP the same street address stands in many towns, so the town has to agree.
+    const atAddress = [...pending, ...active].filter((r) => sameAddress(r.PremiseAddress1 ?? "", address) && (zip || fold(r.PremiseCity).trim() === town));
+    const named = atAddress.filter((r) => [r.PremiseDBA, r.PremiseName].some((n) => n && sameName(n, company)) || nyLegalHere.some((n) => sameLegal(n, r.PremiseName)));
+    const mine = atAddress.filter((r) => named.some((n) => n === r || sameLegal(n.PremiseName, r.PremiseName)));
+    // "LAST, FIRST MIDDLE;...". A principal can also be a company (often written "NAME, ENTITY") or a
+    // trust ("... TRUS, ..."), neither of which is a person.
+    const principals = (raw) =>
+      text(raw).split(";").flatMap((entry) => {
+        const [last, first, ...more] = entry.split(",").map((x) => x.replace(/\s+/g, " ").trim());
+        if (!last || !first || more.length || /\d/.test(entry) || ENTITY_WORDS.test(entry) || /\b(entity|trus|tru|hold|ll|limited|family|vehicle|fund|children|irr|irrv|tr|int|estate|sas|societe|etal|associes|consulting)\b|&|\bs\.a\./i.test(entry)) return [];
+        const bare = (n) => n.split(" ").filter((w) => !NAME_SUFFIX.test(w));
+        const suffix = `${first} ${last}`.split(" ").find((w) => NAME_SUFFIX.test(w));
+        if (!bare(first).length || !bare(last).length) return [];
+        return [[...bare(first), ...bare(last), ...(suffix ? [suffix] : [])].join(" ").toLowerCase().replace(/(^|[\s'-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\b(Ii|Iii|Iv)$/, (x) => x.toUpperCase())];
+      });
+    // A members' club's principals are its elected officers, not owners.
+    const rec = mine.find((r) => !/^(?!night |bottle ).*\bclub$/i.test(text(r.Description)) && principals(r.Principals).length);
+    if (!mine.length) step("new-york-liquor-principals", "no-match", `${atAddress.length} liquor license record(s) at this address, none under this name`);
+    else if (!rec) {
+      for (const r of mine) if (legalKey(r.PremiseName)) nyLegalHere.push(r.PremiseName);
+      step("new-york-liquor-principals", "empty", "the license record under this name lists no owner by name (a company, a trust or a club)");
+    } else {
+      // One company, or one sign name (chains often form a company per store), licensed at more than 2
+      // premises is a chain: the person listed does not run this one.
+      const brand = (n) => text(n).toUpperCase().replace(/#\s*\d+|\b\d{3,}\b/g, " ").trim();
+      const names = [["PremiseName", brand(rec.PremiseName)], ["PremiseDBA", brand(rec.PremiseDBA)]].filter(([, n]) => words(n).length);
+      const like = (n) => `${sql(n.replace(/[^A-Z0-9]+/g, "%").replace(/^%|%$/g, ""))}%`;
+      const licensed = names.length ? (await lamp("ActiveLicensesV3", names.map(([f, n]) => `UPPER(${f}) LIKE '${like(n)}'`).join(" OR "), { outFields: "PremiseName,PremiseDBA,PremiseAddress1,PremiseCity", resultRecordCount: "200" })).features.map((f) => f.attributes ?? {}) : [];
+      const chain = names.some(([f, n]) => new Set(licensed.filter((r) => words(brand(r[f])).join(" ") === words(n).join(" ")).map((r) => `${addrKey(r.PremiseAddress1)}|${fold(r.PremiseCity)}`)).size > 2);
+      const people = [...new Set(principals(rec.Principals))];
+      const src = `NY State Liquor Authority ${rec.layer === "PendingLicensesV3" ? "pending license application" : "active license"} (${rec.PremiseName})`;
+      step("new-york-liquor-principals", "ok", `${people.length} principal(s) on the ${rec.layer === "PendingLicensesV3" ? "pending application" : "license"} at this address under this name${chain ? "; the company holds licenses at several premises" : ""}`);
+      if (legalKey(rec.PremiseName) && !sameName(rec.PremiseName, company)) addEntityEdge({ dba: rec.PremiseDBA || company, legalName: rec.PremiseName, source: src });
+      owner = { name: people[0], title: "Principal on the liquor license (owner or officer)", confidence: chain ? "low" : "medium", contactType: "personal", source: src, flags: [...(people.length > 1 ? ["several-owners"] : []), ...(chain ? ["many-locations"] : [])] };
+      for (const name of people.slice(1, 6)) others.push({ kind: "owner", name, title: "Principal on the liquor license", source: src });
+    }
+  } catch (e) {
+    step("new-york-liquor-principals", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else if (state === "NY") step("new-york-liquor-principals", "skipped", owner ? "another source already named an owner" : "no house number in the address");
+
 // The filing names a "service of process" contact, NOT an owner: for a small new business it is usually
 // the person who filed, but it can be a lawyer, an accountant or a registered-agent company. So it is
 // "low" unless the filing's address is this business's street address, then "medium"; and always
@@ -1814,7 +1874,7 @@ if (!owner && state === "NY") {
   } catch (e) {
     step("new-york-dos", "failed", String(e?.message ?? e).slice(0, 160));
   }
-} else if (state === "NY") step("new-york-dos", "skipped", "the city records already named an owner");
+} else if (state === "NY") step("new-york-dos", "skipped", "an earlier record already named an owner");
 if (permitPerson && !owner) owner = permitPerson;
 // ---- Pennsylvania: active registrations with governors/officers (open data) ----
 // The dataset repeats a filing once per party. An Organizer formed the entity but is not proof of
