@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 159ac3eab09e0efdbb88742b8495065821a8d52889a432803c6eaa3ed904a763
-# 104 capabilities, 1321 providers, 8398 typed functions, 20 refused.
+# Manifest version: 8aaf0de81a821adbeb21f88aacc00402d110777aca361e6a8a86793c9020229a
+# 104 capabilities, 1321 providers, 8400 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -9135,6 +9135,7 @@ class Prv_amazon_AmazonSellerOffer_Out(TypedDict):
     sellerId: str | None
     sellerRating: float | None
     sellerRatingCount: float | None
+    featured: bool
 
 class Prv_amazon_getCart_opts_In(TypedDict):
     connection: NotRequired[str]
@@ -18837,7 +18838,7 @@ class Prv_booking_com_RoomRate_Out(TypedDict):
     pricePerNight: float | None
     totalPrice: float | None
     roomsLeft: float | None
-    cancellationPolicy: Literal["free_cancellation"] | Literal["non_refundable"] | None
+    cancellationPolicy: Literal["free_cancellation"] | Literal["non_refundable"] | Literal["cancellation_fee"] | None
     cancellationDetail: str | None
     breakfastIncluded: bool
 
@@ -97531,9 +97532,12 @@ class Prv_pushpress_PushpressClass_Out(TypedDict):
     classType: str | None
     start: str
     end: str
+    localStart: str | None
     attendanceCap: float
     spotsLeft: float | None
     coachUuid: str | None
+    coachName: str | None
+    description: str | None
     locationName: str | None
     price: str | None
     bookingOpensAt: str | None
@@ -133518,6 +133522,62 @@ class Prv_xfinity_XfinityAvailabilityOffer_Out(TypedDict):
     promoPriceUsdPerMonth: float | None
     promoTerm: str | None
 
+class Prv_xfinity_getBroadbandLabel_arg_In(TypedDict):
+    address: str
+    speed: NotRequired[str]
+    planType: NotRequired[Literal["POSTPAID"] | Literal["PREPAID"]]
+
+class Prv_xfinity_XfinityBroadbandLabels_Out(TypedDict):
+    address: str
+    planType: Literal["POSTPAID"] | Literal["PREPAID"]
+    speeds: list[str]
+    labels: list[Prv_xfinity_XfinityBroadbandLabel_Out]
+    total: float
+
+class Prv_xfinity_XfinityBroadbandLabel_Out(TypedDict):
+    planName: str
+    labelId: str
+    offerId: str
+    priceLockMonths: float | None
+    monthlyPrices: list[Prv_xfinity_XfinityBroadbandLabel_Out_monthlyPrices_item_Out]
+    advertisedDownload: str | None
+    advertisedUpload: str | None
+    typicalDownload: str | None
+    typicalUpload: str | None
+    typicalLatency: str | None
+    monthlyFees: list[Prv_xfinity_XfinityBroadbandLabel_Out_monthlyFees_item_Out]
+    oneTimeFees: list[Prv_xfinity_XfinityBroadbandLabel_Out_oneTimeFees_item_Out]
+    otherFees: list[Prv_xfinity_XfinityBroadbandLabel_Out_otherFees_item_Out]
+
+class Prv_xfinity_XfinityBroadbandLabel_Out_monthlyPrices_item_Out(TypedDict):
+    usd: float
+    startMonth: float
+    endMonth: float | None
+
+class Prv_xfinity_XfinityBroadbandLabel_Out_monthlyFees_item_Out(TypedDict):
+    name: str
+    usd: float
+    included: bool
+
+class Prv_xfinity_XfinityBroadbandLabel_Out_oneTimeFees_item_Out(TypedDict):
+    name: str
+    usd: float
+    included: bool
+
+class Prv_xfinity_XfinityBroadbandLabel_Out_otherFees_item_Out(TypedDict):
+    name: str
+    value: str
+
+class Prv_xfinity_XfinityHomeSecurityPlans_Out(TypedDict):
+    plans: list[Prv_xfinity_XfinityHomeSecurityPlan_Out]
+    total: float
+
+class Prv_xfinity_XfinityHomeSecurityPlan_Out(TypedDict):
+    name: str
+    description: str | None
+    monthlyPriceUsd: float
+    url: str
+
 class Prv_xfinity_searchDevices_arg_In(TypedDict):
     query: NotRequired[str]
     brand: NotRequired[str]
@@ -142023,12 +142083,11 @@ class Prv_amazon(Protocol):
     async def listSellerOffers(self, asinOrUrl: str | Prv_amazon_AmazonProductReference_u1_In | Prv_amazon_AmazonProductReference_u2_In | Prv_amazon_AmazonProductReference_u3_In | Prv_amazon_AmazonProductReference_u4_In, options: Prv_amazon_AmazonMarketOptions_In | None = None, /) -> Prv_amazon_AmazonSellerOffersResult_Out:
         """Every seller offering the same listing side by side — condition (new, used, its grade),
         price, shipping cost and estimate, and the seller's own name, id and star rating — read
-        off the site's "All Offers Display" modal rather than the buy-box winner alone. What
-        tells an agent who has it cheapest, and whether the cheap one is Amazon itself or a
-        thirty-rating marketplace seller. Page one only (up to 10 offers, `totalOfferCount`
-        reports the site's own full count) — no paging control was found in the modal's static
-        markup this pass. Empty `offers` on a listing with no other sellers is a real answer,
-        not a parse failure.
+        off the site's "All Offers Display" modal not just the buy-box winner. What tells an
+        agent who has it cheapest, and whether the cheap one is Amazon itself or a thirty-rating
+        marketplace seller. The buy-box offer comes first (`featured: true`), then page one of
+        the others (up to 10; `totalOfferCount` is the site's own count of those others). Empty
+        `offers` means nobody has it for sale.
         """
 
     async def getCart(self, opts: Prv_amazon_getCart_opts_In | None = None, /) -> Prv_amazon_AmazonCart_Out:
@@ -183091,14 +183150,14 @@ class Prv_pushpress(Protocol):
 
     async def listClasses(self, gym: str, date: str, endDate: str | None = None, /) -> list[Prv_pushpress_PushpressClass_Out]:
         """Lists a gym's classes and events for one local day (YYYY-MM-DD), or a range of local
-        days ending on endDate. spotsLeft is a count (attendanceCap minus active registrations),
-        never other members' ids.
+        days ending on endDate. spotsLeft is the site's own count of open spots, never other
+        members' ids; localStart is the time on the gym's clock.
         """
 
     async def getClass(self, gym: str, classId: str, /) -> Prv_pushpress_PushpressClass_Out:
-        """Returns one class or event by the id listClasses returns: description, coach, location,
-        capacity and spots available. Throws a caller-fixable error for an id this gym does not
-        know.
+        """Returns one class or event by the id listClasses returns: description (often the
+        workout), coach, location, price, true start time, capacity and spots available. Throws
+        a caller-fixable error for an id this gym does not know.
         """
 
     async def listPlans(self, gym: str, /) -> list[Prv_pushpress_PushpressPlan_Out]:
@@ -199274,6 +199333,19 @@ class Prv_xfinity(Protocol):
         """Checks whether Xfinity serves a street address and lists the internet speed tiers
         orderable there with list and promotional monthly prices, by driving the plan builder's
         address check in a browser.
+        """
+
+    async def getBroadbandLabel(self, arg: Prv_xfinity_getBroadbandLabel_arg_In, /) -> Prv_xfinity_XfinityBroadbandLabels_Out:
+        """Reads the FCC broadband facts labels for Xfinity internet plans at one street address
+        (`address`): monthly price by month, price lock, advertised and typical speeds, latency,
+        equipment, install and late fees. Narrow with `speed` (e.g. `500 Mbps`) or `planType`
+        PREPAID.
+        """
+
+    async def listHomeSecurityPlans(self, /) -> Prv_xfinity_XfinityHomeSecurityPlans_Out:
+        """Lists Xfinity's home security plans (Shield Select, Xfinity Home Security) with each
+        plan's monthly price as the page shows it (with Xfinity Internet), description and page.
+        Equipment, taxes and fees are extra.
         """
 
     async def searchDevices(self, arg: Prv_xfinity_searchDevices_arg_In, /) -> Prv_xfinity_XfinityDevices_Out:

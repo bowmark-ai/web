@@ -1,5 +1,5 @@
 {
-  "version": "159ac3eab09e0efdbb88742b8495065821a8d52889a432803c6eaa3ed904a763",
+  "version": "8aaf0de81a821adbeb21f88aacc00402d110777aca361e6a8a86793c9020229a",
   "units": {
     "address_validation": {
       "defs": {
@@ -18560,26 +18560,26 @@
         ]
       },
       "digests": {
-        "searchProducts": "b183803cb3ecebc8",
-        "searchWholeFoods": "c36e03484387d9b9",
-        "listCategoryProducts": "89e11a22ca8e395f",
-        "suggestKeywords": "627b7852c74a0e45",
-        "listBestSellerCategories": "c571daa0882b423d",
-        "getProduct": "9e9aaf32a91b6a10",
-        "listVariations": "4080acad7d1ce3fa",
-        "listReviews": "5f4169ead4aa3ccb",
-        "getReviewSummary": "9c31bf9bd4be89bd",
-        "listRelatedProducts": "70134cff69497c3f",
-        "listBestSellers": "020a4e0b585d5989",
-        "listNewReleases": "020a4e0b585d5989",
-        "listMostWishedFor": "dbac934e22aabe27",
-        "listDeals": "2b95676ac1beadcd",
-        "getSeller": "56fcac32232c8f98",
-        "getDeliveryEstimate": "06e005e06af41a23",
-        "listSellerOffers": "aa1fe92f4f415613",
-        "getCart": "cccd3d45a9343f5b",
-        "addToCart": "08056f86ade12182",
-        "listOrders": "234e4d02eae11fc2"
+        "searchProducts": "e7ec6cb8ccb9d0b8",
+        "searchWholeFoods": "1cac794cc919fa30",
+        "listCategoryProducts": "6dbe97649c498457",
+        "suggestKeywords": "252355381c6fcc9e",
+        "listBestSellerCategories": "ad1ec0fae12cc058",
+        "getProduct": "1ac5ae8595263190",
+        "listVariations": "8ab69c07ad2cd032",
+        "listReviews": "82d5eaee7a95c8b9",
+        "getReviewSummary": "c3cd40a80ca099fc",
+        "listRelatedProducts": "177ca07112a256b3",
+        "listBestSellers": "488cc2366373f969",
+        "listNewReleases": "488cc2366373f969",
+        "listMostWishedFor": "bb8a7625a63c13f1",
+        "listDeals": "381ee5c8d63cff0a",
+        "getSeller": "7cc9920591251bfe",
+        "getDeliveryEstimate": "35dd9983f818c76f",
+        "listSellerOffers": "9509faa331455e03",
+        "getCart": "18530281cd37aafb",
+        "addToCart": "db746d82d29be027",
+        "listOrders": "d1b02add5463618a"
       }
     },
     "providers.amazon_br": {
@@ -38198,21 +38198,21 @@
         ]
       },
       "digests": {
-        "autocompleteDestination": "21ee662ba07bf589",
-        "search": "e5d57178a5efe4dc",
-        "getProperty": "18e8f4905923a7aa",
-        "listAvailability": "116dffd1a5597805",
-        "checkPrice": "4ec3f417269be067",
-        "listPropertyReviews": "e378127f301d8722",
-        "listFilterOptions": "1a1fa4d826a63c34",
-        "listPropertyPhotos": "b105e3e0a7e8a1f8",
-        "getReviewBreakdown": "0a37aab3ebf3514f",
-        "listBookings": "113ec998fe7fe9a8",
-        "getBooking": "82add4037c81aa93",
-        "listWishlist": "54f627962b7f7780",
-        "addToWishlist": "f1e985f19af429e7",
-        "removeFromWishlist": "f1e985f19af429e7",
-        "getAccountProfile": "4dba5607a716589e"
+        "autocompleteDestination": "b4606c843bc9f4d6",
+        "search": "c01e9ff925c12442",
+        "getProperty": "3999dacc97c95ff2",
+        "listAvailability": "f7e37d675569dfe1",
+        "checkPrice": "6e74631c177a161f",
+        "listPropertyReviews": "7045a67d30b0c0aa",
+        "listFilterOptions": "7eaf452156c2dfab",
+        "listPropertyPhotos": "8013399d145cab20",
+        "getReviewBreakdown": "a2f6f3f29eaa6013",
+        "listBookings": "2baff619c952d84f",
+        "getBooking": "302ea66730272afe",
+        "listWishlist": "88d971fe0041deb0",
+        "addToWishlist": "de92a29608eae71c",
+        "removeFromWishlist": "de92a29608eae71c",
+        "getAccountProfile": "b8441d5d86938ac9"
       }
     },
     "providers.booksy": {
@@ -209788,23 +209788,23 @@
         ]
       },
       "digests": {
-        "getGym": "1d73d4b9e2690109",
-        "listClasses": "3530bbd1b28f0936",
-        "getClass": "d971a9bd581645f2",
-        "listPlans": "4df5ed4e491786cd",
-        "getPlan": "3d57f92b5f1bb0a9",
-        "listLocations": "d97d03b011819569",
-        "listCoaches": "ef28796bf229ab02",
-        "listAppointmentTypes": "028c72f68380bf28",
-        "getMyProfile": "73851666d03be227",
-        "listMyPlans": "85dc30a5b1136a37",
-        "listMyBookings": "06bccec6fabfabf6",
-        "bookClass": "a6e0778eaaf8d0b3",
-        "joinWaitlist": "fe3df08f74cb5305",
-        "cancelBooking": "efc8a389611af66b",
-        "listMyDocuments": "4477d192ad7319bf",
-        "signWaiver": "4c7e21486938c2e6",
-        "listMyInvoices": "6157007a3047682e"
+        "getGym": "9f11dfce58b31c56",
+        "listClasses": "e9451a5d3789d329",
+        "getClass": "b4e90716facf35d3",
+        "listPlans": "2a761e23ececbc08",
+        "getPlan": "fab03f42a573a680",
+        "listLocations": "4afca13264ddf4b5",
+        "listCoaches": "2273d58e757acfa4",
+        "listAppointmentTypes": "fce6cca4be37967b",
+        "getMyProfile": "51df162c8b913766",
+        "listMyPlans": "6e6ac5225f3da399",
+        "listMyBookings": "cd897fae78212c35",
+        "bookClass": "a505480bef5bb1de",
+        "joinWaitlist": "2b046d3d6383faf0",
+        "cancelBooking": "1e621f6ef19908dc",
+        "listMyDocuments": "99d11c7308992236",
+        "signWaiver": "d7e3ad5f61e0b689",
+        "listMyInvoices": "d97b1705a92bd69d"
       }
     },
     "providers.pypi": {
@@ -262139,7 +262139,7 @@
         ]
       },
       "digests": {
-        "searchJobs": "32476ad6c8997dc2"
+        "searchJobs": "6072e67e0ab8d84b"
       }
     },
     "providers.trustpilot": {
@@ -286571,6 +286571,49 @@
             "optional": false
           }
         ],
+        "getBroadbandLabel": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "address",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "speed",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "planType",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "POSTPAID"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "PREPAID"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listHomeSecurityPlans": [],
         "searchDevices": [
           {
             "name": "arg",
@@ -286757,20 +286800,22 @@
         ]
       },
       "digests": {
-        "checkServiceAvailability": "e07ce500791c0abd",
-        "searchDevices": "dbf5de8b0f4c1935",
-        "listDeals": "42a1a8f5d5a528b3",
-        "getChannelLineup": "f1265f4fc3cabe39",
-        "listTvAddOns": "a824b02a47089279",
-        "listTvPackages": "55752deea1f7ba34",
-        "listInternetPlans": "4f1d9784cecd3356",
-        "listMobilePlans": "d1f1b424f0151a09",
-        "getInternationalCallingRates": "06ad462ed568155a",
-        "getMobileRoamingRates": "1cab41855c38fc77",
-        "findStores": "bd69fc69ad0450e9",
-        "getStore": "04e9e6da39516b5d",
-        "searchSupportArticles": "bd1f9abdac6d7ea9",
-        "getSupportArticle": "b53c2fa294dcf7b5"
+        "checkServiceAvailability": "584af8044433f5fb",
+        "getBroadbandLabel": "f03bc69435e827d9",
+        "listHomeSecurityPlans": "c9713732cece54ee",
+        "searchDevices": "37e5fa10d2f98017",
+        "listDeals": "f8a8458fbbfbe70b",
+        "getChannelLineup": "d91e83c957a6ace2",
+        "listTvAddOns": "4febb9afb3a476f7",
+        "listTvPackages": "121ef083fcc674dd",
+        "listInternetPlans": "d78aeb6752667b91",
+        "listMobilePlans": "c01771f1d7edbd97",
+        "getInternationalCallingRates": "5d06b4d4f4689a3a",
+        "getMobileRoamingRates": "652cfc6c15e483ee",
+        "findStores": "8ab24b9b068d1132",
+        "getStore": "3fbc3b8ddc37a588",
+        "searchSupportArticles": "00d795010c6bdfad",
+        "getSupportArticle": "0bade3f71fba1257"
       }
     },
     "providers.xola": {
