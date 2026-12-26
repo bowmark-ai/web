@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 947f1beefb8e155dc3cbc1ad63746feb634d2211b29ffb921d6a9df5126d6ea9
-# 103 capabilities, 1326 providers, 8419 typed functions, 20 refused.
+# Manifest version: 7d3a297221a264ccedf5195c7e60e0cbe2224d5fb3e965a24d06e8f29fb679ea
+# 103 capabilities, 1327 providers, 8427 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -52172,7 +52172,8 @@ class Prv_github_GithubRepository_Out(TypedDict):
     defaultBranch: str
     stars: float
     forks: float
-    openIssues: float
+    openIssues: float | None
+    openPullRequests: float | None
     language: str | None
     license: str | None
     homepage: str | None
@@ -55571,7 +55572,7 @@ class Prv_google_maps_SearchPlacesResult_Out(TypedDict):
     countryCode: NotRequired[str]
     timezone: NotRequired[str]
     orderOnlineUrl: NotRequired[str]
-    businessStatus: NotRequired[Literal["closed"]]
+    businessStatus: NotRequired[Literal["closed"] | Literal["temporarily_closed"]]
     claimed: bool
     priceRange: str | None
     orderUrls: list[Prv_google_maps_SearchPlacesResult_Out_orderUrls_item_Out]
@@ -55586,6 +55587,8 @@ class Prv_google_maps_SearchPlacesResult_Out_coordinates_u0_Out(TypedDict):
 class Prv_google_maps_SearchPlacesResult_Out_hours_item_Out(TypedDict):
     day: str
     hours: list[str]
+    date: NotRequired[str]
+    holidayNote: NotRequired[str]
 
 class Prv_google_maps_SearchPlacesResult_Out_orderUrls_item_Out(TypedDict):
     url: str
@@ -55650,7 +55653,7 @@ class Prv_google_maps_GetPlaceResult_Out(TypedDict):
     serviceOptions: NotRequired[list[str]]
     orderOnlineUrl: NotRequired[str]
     warnings: NotRequired[list[str]]
-    businessStatus: NotRequired[Literal["closed"]]
+    businessStatus: NotRequired[Literal["closed"] | Literal["temporarily_closed"]]
 
 class Prv_google_maps_GetPlaceResult_Out_coordinates_u0_Out(TypedDict):
     lat: float
@@ -55659,6 +55662,8 @@ class Prv_google_maps_GetPlaceResult_Out_coordinates_u0_Out(TypedDict):
 class Prv_google_maps_GetPlaceResult_Out_hours_item_Out(TypedDict):
     day: str
     hours: list[str]
+    date: NotRequired[str]
+    holidayNote: NotRequired[str]
 
 class Prv_google_maps_ListReviewsArgs_In(TypedDict):
     query: NotRequired[str]
@@ -58274,7 +58279,7 @@ class Prv_healthcaresource_HealthcareSourceListOptions_In(TypedDict):
 
 class Prv_healthcaresource_HealthcareSourceBoard_Out(TypedDict):
     boardUrl: str
-    total: float
+    total: float | None
     jobs: list[Prv_healthcaresource_HealthcareSourceJob_Out]
     warnings: list[str]
 
@@ -65388,7 +65393,7 @@ class Prv_infor_cloudsuite_InforCloudSuiteListOptions_In(TypedDict):
 
 class Prv_infor_cloudsuite_InforCloudSuiteBoard_Out(TypedDict):
     boardUrl: str
-    total: float
+    total: float | None
     jobs: list[Prv_infor_cloudsuite_InforCloudSuiteJob_Out]
     warnings: list[str]
 
@@ -65483,6 +65488,7 @@ class Prv_instacart_InstacartItem_Out(TypedDict):
     brand: str | None
     price: str | None
     fullPrice: str | None
+    priceCondition: str | None
     pricePerUnit: str | None
     available: bool | None
     stockLevel: str | None
@@ -65524,6 +65530,7 @@ class Prv_instacart_InstacartProduct_Out_store_u0_Out(TypedDict):
     brand: str | None
     price: str | None
     fullPrice: str | None
+    priceCondition: str | None
     pricePerUnit: str | None
     available: bool | None
     stockLevel: str | None
@@ -65550,6 +65557,7 @@ class Prv_instacart_InstacartDeal_Out(TypedDict):
     brand: str | None
     price: str | None
     fullPrice: str | None
+    priceCondition: str | None
     pricePerUnit: str | None
     available: bool | None
     stockLevel: str | None
@@ -84058,6 +84066,72 @@ class Prv_namecheap_namecheapDomainResult_Out(TypedDict):
     registrar: str | None
     registeredYear: float | None
     warnings: list[str]
+
+class Prv_namepros_getForums_return_Out(TypedDict):
+    forums: list[Prv_namepros_Forum_Out]
+
+class Prv_namepros_Forum_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+
+class Prv_namepros_listThreads_args_In(TypedDict):
+    forum: str
+    page: NotRequired[float]
+
+class Prv_namepros_ThreadPage_Out(TypedDict):
+    results: list[Prv_namepros_ThreadRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_namepros_ThreadRow_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    prefix: str | None
+    author: str | None
+    startedAt: str | None
+    replies: float | None
+    views: float | None
+    lastPostAt: str | None
+
+class Prv_namepros_getThread_args_In(TypedDict):
+    thread: str
+    page: NotRequired[float]
+
+class Prv_namepros_Thread_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    prefix: str | None
+    forum: str | None
+    page: float
+    pageCount: float
+    posts: list[Prv_namepros_Post_Out]
+    warnings: list[str]
+
+class Prv_namepros_Post_Out(TypedDict):
+    id: str
+    url: str
+    author: str | None
+    postedAt: str | None
+    text: str
+
+class Prv_namepros_getRecentThreads_return_Out(TypedDict):
+    threads: list[Prv_namepros_RecentThread_Out]
+
+class Prv_namepros_RecentThread_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    forum: str | None
+    author: str | None
+    lastActivityAt: str | None
+    replies: float | None
+    firstPost: str
 
 class Prv_nansen_listPages_args_In(TypedDict):
     query: NotRequired[str]
@@ -103978,6 +104052,7 @@ class Prv_sameday_costco_SamedayCostcoProductRow_Out(TypedDict):
     brand: str | None
     price: str | None
     fullPrice: str | None
+    priceCondition: str | None
     pricePerUnit: str | None
     available: bool | None
     stockLevel: str | None
@@ -103995,6 +104070,7 @@ class Prv_sameday_costco_SamedayCostcoProduct_Out(TypedDict):
     brand: str | None
     price: str | None
     fullPrice: str | None
+    priceCondition: str | None
     pricePerUnit: str | None
     available: bool | None
     stockLevel: str | None
@@ -117109,6 +117185,94 @@ class Prv_tesla_teslaFinanceOffer_Out(TypedDict):
     downPayment: float | None
     partner: str | None
 
+class Prv_tesla_teslaGetInventoryVehicleArgs_In(TypedDict):
+    vin: str
+    model: NotRequired[str]
+
+class Prv_tesla_teslaVehicleDetail_Out(TypedDict):
+    vin: str
+    model: str
+    trim: str | None
+    year: float | None
+    price: float | None
+    totalPrice: float | None
+    orderFee: float | None
+    currency: str | None
+    odometer: float | None
+    odometerUnit: str | None
+    paint: str | None
+    interior: str | None
+    wheels: str | None
+    titleStatus: str | None
+    isDemo: bool
+    options: list[Prv_tesla_teslaOption_Out]
+    url: str
+    city: str | None
+    state: str | None
+    rangeMiles: float | None
+    topSpeedMph: float | None
+    zeroToSixtySeconds: float | None
+    equipment: list[str]
+    vehicleHistory: str | None
+    damageDisclosed: bool | None
+    photos: list[str]
+
+class Prv_tesla_teslaOption_Out(TypedDict):
+    code: str
+    name: str
+    price: float | None
+
+class Prv_tesla_teslaSearchSupportArgs_In(TypedDict):
+    query: str
+
+class Prv_tesla_teslaSupportHits_Out(TypedDict):
+    total: float
+    articles: list[Prv_tesla_teslaSupportHits_Out_articles_item_Out]
+
+class Prv_tesla_teslaSupportHits_Out_articles_item_Out(TypedDict):
+    title: str
+    url: str
+
+class Prv_tesla_teslaListEventsArgs_In(TypedDict):
+    zip: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_tesla_teslaEvents_Out(TypedDict):
+    total: float
+    page: float
+    pageCount: float
+    events: list[Prv_tesla_teslaEvent_Out]
+
+class Prv_tesla_teslaEvent_Out(TypedDict):
+    title: str
+    url: str
+    summary: str | None
+    startDate: str | None
+    endDate: str | None
+    hours: str | None
+    venue: str | None
+    street: str | None
+    city: str | None
+    state: str | None
+    postalCode: str | None
+
+class Prv_tesla_teslaListShopProductsArgs_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+
+class Prv_tesla_teslaShopProducts_Out(TypedDict):
+    url: str
+    products: list[Prv_tesla_teslaShopProduct_Out]
+
+class Prv_tesla_teslaShopProduct_Out(TypedDict):
+    name: str
+    url: str
+    sku: str | None
+    price: float | None
+    priceText: str | None
+    image: str | None
+
 class Prv_tesla_teslaGetSupportArticleArgs_In(TypedDict):
     url: str
 
@@ -117232,11 +117396,6 @@ class Prv_tesla_teslaVehicle_Out(TypedDict):
     titleStatus: str | None
     isDemo: bool
     options: list[Prv_tesla_teslaOption_Out]
-
-class Prv_tesla_teslaOption_Out(TypedDict):
-    code: str
-    name: str
-    price: float | None
 
 class Prv_texas_gov_texasGovAgency_Out(TypedDict):
     name: str
@@ -133692,10 +133851,11 @@ class Prv_x_XProfile_Out(TypedDict):
     following: float
     tweets: float
     joined: str
-    verified: bool
+    verified: bool | None
     avatarUrl: str
     mentions: list[str]
     links: list[str]
+    warnings: NotRequired[list[str]]
 
 class Prv_x_post_args_u0_In(TypedDict):
     url: str
@@ -162459,14 +162619,15 @@ class Prv_github(Protocol):
 
     async def getRepo(self, owner: str, repo: str, /) -> Prv_github_GithubRepository_Out:
         """Returns a public repository's own metadata — its full name, description, default branch,
-        star/fork/open-issue counts, primary language, license (if declared), homepage URL (if
-        declared), and creation/update timestamps. `updatedAt` is GitHub's last-update time,
-        which moves on events other than commits (issues, stars, settings), so it is not the
-        date of the last commit: for that, use `bowmark.git_commit_history.commitHistory`. Off
-        GitHub's own documented unauthenticated REST repos endpoint. Takes an owner and repo
-        name, or a github.com URL. A moved repo is followed to its new home; under a strict
-        Bowmark Buddy run (egress "link") it is resolved by name and `warnings` says which repo
-        was picked. THROWS on an unknown owner/repo (404) or a rate limit (403/429).
+        star/fork counts, open issues and open pull requests counted apart, primary language,
+        license (if declared), homepage URL (if declared), and creation/update timestamps.
+        `updatedAt` is GitHub's last-update time, which moves on events other than commits
+        (issues, stars, settings), so it is not the date of the last commit: for that, use
+        `bowmark.git_commit_history.commitHistory`. Off GitHub's own documented unauthenticated
+        REST repos endpoint. Takes an owner and repo name, or a github.com URL. A moved repo is
+        followed to its new home; under a strict Bowmark Buddy run (egress "link") it is
+        resolved by name and `warnings` says which repo was picked. THROWS on an unknown
+        owner/repo (404) or a rate limit (403/429).
         """
 
     async def getProfileReadme(self, handle: str, /) -> Prv_github_GithubProfileReadme_Out:
@@ -163936,20 +164097,21 @@ class Prv_google_maps(Protocol):
         line (openStatus), and the business record — Places API `placeId`, `cid`, `website`,
         `phone`, Google's own one-line `description`, lead `image`, `reviewsUrl`, the postal
         address parts (`streetAddress`, `borough`, `city`, `postalCode`, `state`,
-        `countryCode`), `timezone`, `orderOnlineUrl` and `businessStatus` ("closed" only when
-        Google flags a permanent closure; absence never means open) — each present only when the
-        site's own response carried it, all read off the record the response already carries at
-        no extra byte. The location lives in the query text itself; Google resolves it from
-        there, not from a separate coordinate. Every place also carries six parity fields,
-        always present (null or [] when the record carries nothing): `claimed` (false when
-        Google shows "Claim this business"), `priceRange` (the "$$" level — the anonymous door
-        has not been seen to carry one, 0 of 140 places on 2026-10-29, so expect null),
-        `orderUrls` ([{ url, platform }] — Google's own ordering link; the DoorDash/Uber Eats
-        partner list behind it is not in this response), `tags` (service options such as
-        "Takeout", "Delivery", positive evidence only), `about` (the About attributes as text,
-        e.g. "Accessibility: Wheelchair accessible entrance"; only that section reaches an
-        anonymous read) and `streetAddressSupplement` (the suite or unit off the street line,
-        e.g. "Ste 480").
+        `countryCode`), `timezone`, `orderOnlineUrl` and `businessStatus` (only when Google
+        flags it: "closed" for permanent, "temporarily_closed" for temporary; absence never
+        means open; a `hours` day marked as a holiday also carries `date` and `holidayNote`) —
+        each present only when the site's own response carried it, all read off the record the
+        response already carries at no extra byte. The location lives in the query text itself;
+        Google resolves it from there, not from a separate coordinate. Every place also carries
+        six parity fields, always present (null or [] when the record carries nothing):
+        `claimed` (false when Google shows "Claim this business"), `priceRange` (the "$$" level
+        — the anonymous door has not been seen to carry one, 0 of 140 places on 2026-10-29, so
+        expect null), `orderUrls` ([{ url, platform }] — Google's own ordering link; the
+        DoorDash/Uber Eats partner list behind it is not in this response), `tags` (service
+        options such as "Takeout", "Delivery", positive evidence only), `about` (the About
+        attributes as text, e.g. "Accessibility: Wheelchair accessible entrance"; only that
+        section reaches an anonymous read) and `streetAddressSupplement` (the suite or unit off
+        the street line, e.g. "Ste 480").
         """
 
     async def searchNearby(self, args: Prv_google_maps_SearchNearbyArgs_In, /) -> list[Prv_google_maps_SearchPlacesResult_Out]:
@@ -163999,25 +164161,26 @@ class Prv_google_maps(Protocol):
         full address, coordinates, category, neighborhood, phone, website, rating, review count,
         weekly hours, the site's own live open/closed line (e.g. "Closed · Opens 7 AM"), its
         accessibility labels (e.g. "Wheelchair accessible entrance") and businessStatus, present
-        and always "closed" ONLY when the site has flagged the listing permanently closed — each
-        present only when the site's own response carried it. openStatus is the site's rendered
-        string, not a boolean this provider computed — hours' display strings carry no timezone,
-        so a caller cannot derive open-right-now from them without it. accessibility is absent
-        when the site publishes nothing for that place, never a guess — the field mask carries
-        no other amenity category (Wi-Fi, outdoor seating, …) at all — service options come from
-        separate signals, see serviceOptions. businessStatus reports a CONFIRMED closure
-        honestly (measured live against Mamnoon, Plum Bistro, Harbor City Restaurant and Copine,
-        all recently closed) but its absence never means the business is open — Google does not
-        flag every real-world closure, confirmed live against two long-defunct Toys "R" Us
-        locations that carry no marker at all. This retries a few times to see past a
-        reduced/rich flap in the site's own response and merges the richest draw; `warnings` is
-        non-empty when every attempt drew the reduced record, meaning
-        reviewCount/hours/openStatus could not be confirmed either way rather than being
-        genuinely absent. `serviceOptions` (the result field) lists how the place serves food —
-        "Dine-in", "Takeout", "Delivery", "Drive-through" — read browserless from three signals
-        in the same record: a per-service hours block Google publishes ("Delivery 6 AM–9:30
-        PM"), the order types the place's "Order online" action takes, and reviewers' own
-        answers to "Did you dine in, take out, or get delivery?"; measured 2026-10-03 on
+        ONLY when the site has flagged the listing permanently closed ("closed") or temporarily
+        closed ("temporarily_closed"); a day in `hours` that Google marks as a holiday carries
+        `date` and `holidayNote` — each present only when the site's own response carried it.
+        openStatus is the site's rendered string, not a boolean this provider computed — hours'
+        display strings carry no timezone, so a caller cannot derive open-right-now from them
+        without it. accessibility is absent when the site publishes nothing for that place,
+        never a guess — the field mask carries no other amenity category (Wi-Fi, outdoor
+        seating, …) at all — service options come from separate signals, see serviceOptions.
+        businessStatus reports a CONFIRMED closure honestly (measured live against Mamnoon, Plum
+        Bistro, Harbor City Restaurant and Copine, all recently closed) but its absence never
+        means the business is open — Google does not flag every real-world closure, confirmed
+        live against two long-defunct Toys "R" Us locations that carry no marker at all. This
+        retries a few times to see past a reduced/rich flap in the site's own response and
+        merges the richest draw; `warnings` is non-empty when every attempt drew the reduced
+        record, meaning reviewCount/hours/openStatus could not be confirmed either way rather
+        than being genuinely absent. `serviceOptions` (the result field) lists how the place
+        serves food — "Dine-in", "Takeout", "Delivery", "Drive-through" — read browserless from
+        three signals in the same record: a per-service hours block Google publishes ("Delivery
+        6 AM–9:30 PM"), the order types the place's "Order online" action takes, and reviewers'
+        own answers to "Did you dine in, take out, or get delivery?"; measured 2026-10-03 on
         McDonald's, Chipotle, Canlis, Thai Tom and Dick's Drive-In. It is POSITIVE evidence
         only: an option missing from it is unknown, never "does not offer", and the field is
         absent when no signal exists (Pagliacci Pizza). `orderOnlineUrl` is the site's own
@@ -168462,8 +168625,8 @@ class Prv_infor_cloudsuite(Protocol):
         most 1000), 20 a page. `company` is the board URL
         ("https://css-leememorial-prd.inforcloudsuite.com/hcm/Jobs/form/JobBoard(1000,EXTERNAL).JobSearchCompositeForm?csk.JobBoard=EXTERNAL&csk.HROrganization=1000");
         `query` is the board's fuzzy keyword filter (it also returns near titles). The board
-        sends no count, so `total` is the jobs read. Throws, caller-fixable, when the URL names
-        no board.
+        sends no count, so `total` is null unless the read reached its end. Throws,
+        caller-fixable, when the URL names no board.
         """
 
 class Prv_inspirecommunities(Protocol):
@@ -177291,6 +177454,23 @@ class Prv_namecheap(Protocol):
         row each for .com, .net, .org, .io, .co and .ai). A read: nothing is registered or added
         to a cart.
         """
+
+class Prv_namepros(Protocol):
+    """NamePros (www.namepros.com), the domain-name forum: its forums, the threads in one
+    (domains for sale, discussion), a thread's posts, and the newest threads.
+    """
+
+    async def getForums(self, /) -> Prv_namepros_getForums_return_Out:
+        """Every forum on NamePros with its id, name and url."""
+
+    async def listThreads(self, args: Prv_namepros_listThreads_args_In, /) -> Prv_namepros_ThreadPage_Out:
+        """One page of a forum's threads; forum is a name, id or url from getForums()."""
+
+    async def getThread(self, args: Prv_namepros_getThread_args_In, /) -> Prv_namepros_Thread_Out:
+        """One page of a thread's posts; thread is its url or id."""
+
+    async def getRecentThreads(self, /) -> Prv_namepros_getRecentThreads_return_Out:
+        """The threads with the newest activity across all of NamePros."""
 
 class Prv_nansen(Protocol):
     """Nansen (nansen.ai) onchain analytics and trading: list and read its public research and
@@ -191985,6 +192165,26 @@ class Prv_tesla(Protocol):
         down payment) for the default trim.
         """
 
+    async def getInventoryVehicle(self, args: Prv_tesla_teslaGetInventoryVehicleArgs_In, /) -> Prv_tesla_teslaVehicleDetail_Out:
+        """Reads one Tesla inventory car by the `vin` searchInventory returns: price, fees,
+        odometer, paint, equipment, range and performance, location, history and photos.
+        """
+
+    async def searchSupport(self, args: Prv_tesla_teslaSearchSupportArgs_In, /) -> Prv_tesla_teslaSupportHits_Out:
+        """Finds Tesla support articles by subject words, matched against article addresses;
+        returns title and url for getSupportArticle.
+        """
+
+    async def listEvents(self, args: Prv_tesla_teslaListEventsArgs_In, /) -> Prv_tesla_teslaEvents_Out:
+        """Lists Tesla events and demo-drive events around a US ZIP, a page at a time: title,
+        dates, hours, venue and address.
+        """
+
+    async def listShopProducts(self, args: Prv_tesla_teslaListShopProductsArgs_In, /) -> Prv_tesla_teslaShopProducts_Out:
+        """Searches shop.tesla.com or browses one of its categories: name, price, SKU, image and
+        product url.
+        """
+
     async def getSupportArticle(self, args: Prv_tesla_teslaGetSupportArticleArgs_In, /) -> Prv_tesla_teslaSupportArticle_Out:
         """Reads one Tesla support or owner's manual page (tesla.com/support/...,
         /ownersmanual/...) as text: title and main body.
@@ -202753,6 +202953,7 @@ class BowmarkProviders(Protocol):
     nafdac: Prv_nafdac
     naic: Prv_naic
     namecheap: Prv_namecheap
+    namepros: Prv_namepros
     nansen: Prv_nansen
     nasa: Prv_nasa
     nationalbusinessfurniture: Prv_nationalbusinessfurniture

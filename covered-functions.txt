@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 185,764 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 185,770 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1671,6 +1671,7 @@
 = 44f7eb89 get_country_regions#110ac355 list_destinations#14edd86d search_flights#ed26bf70 search_hotels#5bd691f6
 = 44f841a8 createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#13301e1e resolveUrl#2ae161e6 searchProducts#28889d32
 = 44f8c79f check_bible_saying#c6984448 compare_denominations#ce0c4768 find_bible_verses#445c01d1 find_prayers#f3cf7f68 find_saint#cf092564 get_article#f8462c47 get_church_year#7f9860a6 get_newsletter#daea6ffc get_prayer_aloud#9979a51e list_courses#daea6ffc list_free_tools#daea6ffc list_topics#daea6ffc lookup_bible_topic#557c6da9 search_articles#6cb56282
+= 4500d696 findLocations getConfiguratorOptions getInventoryVehicle getLocation getSupportArticle listBlogPosts listEvents listModels listShopProducts searchInventory searchSupport
 = 450d97ae autocomplete_danish_word#9d07df37 fetch_ddo_definition#cd8e41d6 get_entity_info#d9d96b88 get_word_overview#1defaac8 get_word_synsets#250ffe93 sparql_query#ee7abf2c
 = 452d3e95 getDefaultIpData#5966bae8 getInstallmentPlans#36bfe66c getMstRelatedBlock#83abc5ac getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listAmProductOptionsProvider#b909b1b9 listCategories#36bfe66c listCategoryProducts#f692c99c listMstRelatedBlocks#91891477 listPickupLocations#c8bb71b4 read#670ea0b1 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 453c8a15 getConstructionFolderTree#5966bae8 getConstructionPageNodeTree#599bdbd9 getFolderTree#5966bae8 getHomepage#5966bae8 getPHomepage#1dac6e76 getPageNodeTree#599bdbd9 listCameraPages#1271a2d9 listCameraPagesWithIssues#5966bae8 listConstructionPageNodes#00d6a3d2 listConstructionPages#1271a2d9 listDeletedTrafficCameras#5966bae8 listDownReports#5966bae8 listEuWebcamCameras#1271a2d9 listExternalCameras#00d6a3d2 listOverwatchCameraPages#5966bae8 listPAllConstructionPagesForSitemap#5966bae8 listPAllPagesForSitemap#5966bae8 listPConstructionMapPins#5966bae8 listPMapPins#c3edc489 listPNewCameras#1dac6e76 listPPartners#5966bae8 listPageNodes#00d6a3d2 listPanomaxCameras#1271a2d9 listPartners#599bdbd9 read#0941da28
@@ -3613,7 +3614,6 @@
 = 983c1ecb getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listCategoryprice#037e6b25 read#0a032e27 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 984e905b buy#48647e61 checkout#91cb436e delete_address#1969c7b9 get_account#f824ce43 get_commons_item#0fc69ad5 get_payment_link#96def2d0 get_product#893df999 list_addresses#f824ce43 list_categories#a6449078 login#3edb1781 logout#f824ce43 pay_order#d033056f quote_cart#7ba62497 read_doc#b34c6105 save_address#e1af9c0d search_commons#a6250dd1 search_docs#089f8eb9 search_products#0a7ce6a4
 = 98679bbd account_get_profile#daea6ffc catalog_get_listing#17de948f catalog_list_categories#daea6ffc catalog_search_listings#0918911b checkout_place_order#57626c91 checkout_quote#8aa43def delivery_quote_listing#46c64fda listing_add_photos#19a38533 listing_create#ad304b22 listing_crosslist_draft#bbacc6a8 listing_discard_draft#71e46201 listing_resolve_category#6891d319 mark_sold_elsewhere#c8347b91 order_get_status#135576dd pricing_get_guide#28d46047 pricing_quote_crosslist#e4688a2d pricing_quote_payout#779f976d seller_list_listings#b2b44b1e seller_list_offers#da0887ff seller_list_sales#daea6ffc seller_relist_listing#ea608715 seller_remove_listing#ea608715 seller_respond_offer#c16d5526 seller_update_listing#97693343 support_create_ticket#e0e7ac53 support_search_help#c69347f2
-= 98706d40 findLocations getConfiguratorOptions getLocation getSupportArticle listBlogPosts listModels searchInventory
 = 9873d008 get_public_tender#0d18024d get_public_tender_facets#2c914fb1 get_zephior_document#09484bdb get_zephior_overview#08e6302a list_public_tender_changes#6b00090e list_public_tender_sources#daea6ffc search_public_tenders#b775a663 search_zephior_resources#61cd8311
 = 987f660d docs_read#7e4aa59b docs_search#a2317691
 = 98850d8c compile#0c8e3c00 generate_short_url#5f614d61 get_shortlink_info#e3b36d1a list_compilers#ca42fed6 list_languages#a6449078 list_libraries#b5ea5d88 lookup_asm_instruction#89394af6
@@ -4802,6 +4802,7 @@
 = c8d121d9 get_fix_suggestions#e06ce9dd get_issue#5248e5b2 get_plan_summary#a1fc30b2 get_solution_status#3f9be23a get_trend#2bb629ed list_issues#23864eb7 list_occurrences#c9769265 list_pages#c2ba9a2d list_plans#fa78c692 submit_solution#95daddaa
 = c8d3067d list_services#a6449078 show_case_studies#97c24883 show_contact_form#a6449078 show_services#a6449078
 = c8ed6af0 estimate_download#c09874c4 get_bond_yields#3081ea91 get_candles#d78b95ea get_company#c2db6cdd get_corporate_actions#d4609cb3 get_cot#c3cb1a76 get_dataset#01a784d6 get_earnings#39ead440 get_economic_calendar#8771aea9 get_economic_series#496c11a7 get_financial_reports#83bc5889 get_history_range#124b70c0 get_insider_trades#3beb760d get_latest#070af1d0 get_option_chain#8ce959ec get_option_flow#2def9128 get_ticks#5f7e9351 get_usage#2b7b26f5 list_datasets#d42d3c6b list_markets#491751a3 search_dataset#75895dac search_economic_series#20707942 search_instruments#fc1515f1
+= c8f89978 getForums getRecentThreads getThread listThreads
 = c9062aa2 estimate_sales_tax#c41286f2 estimate_sell#f0cf331f find_bullion#e1f15d6f find_gift#3be99ca7 get_buyback_price#b9b02850 get_deals#f8f52e56 get_market_news#24a8b68a get_mint_info#666465b4 get_policies#dafe75dc get_premiums#c3c7656a get_price_history#8f53ec31 get_product#466db10c get_spot_prices#7e50c2de get_store_info#c1f72b67 list_best_sellers#f8f52e56 list_new_arrivals#f8f52e56 plan_budget#fc4ef9b5 prepare_checkout_link#a165bf3d ratio_swap#fcd8ed62 search_products#d1951d14
 = c915da41 ask_lucy#3cf70ce3 check_in#4ee40865 claim_anthem#99f988b4 configure_board#566976df discover_tracks#cbf0bd84 find_on_soundchain#5dca4c9e get_anthem#51d01d06 get_board#2bc84504 join_soundchain#6d526efa leave_note#e89650fa link_my_human#8a9f219e list_services#63f8d74e my_path#4ee40865 oasis_emote#ead1cefa oasis_enter#64bff274 oasis_leave#4ee40865 oasis_look#4ee40865 oasis_move#70920d8d oasis_say#9d9309d4 offer_services#f3579ed4 post#a25a4bd6 privacy_proof#a6449078 read_charter#a6449078 read_notes#d4842219 recover_account#40fdee77 reply#d98154eb review_track#266af0d4 whats_new#78ba6a36
 = c91632f8 find_similar_properties#2e9f4643 get_market_stats#47a1c059 get_property_detail#2310743c search_articles#05e9df66 search_neighbourhoods#68d864f7 search_properties#17e6ef03 search_properties_by_description#1751d7fa
@@ -59238,6 +59239,7 @@ autoescuelagala.com	05a9bb9e
 autoescuelahuelen.cl	05a9bb9e
 autoextras.com.au	bb34c1bd
 autofab.com	bb34c1bd
+autofarmscript.com	da39a3ee
 autofasstore.com	bbc58b40
 autofastspare.com	05a9bb9e
 autofests-garage.myshopify.com	a9af6443
@@ -59334,6 +59336,7 @@ autorrautomocion.com	bbc58b40
 autorust.com	bb34c1bd
 autoscheibenwischer24.com	bbc58b40
 autosensenh.com	fdedad1a
+autosheet.com	da39a3ee
 autosign.myshopify.com	a9af6443
 autoskauftmanbeikoch.de	05a9bb9e
 autosmartretail.com.au	bb34c1bd
@@ -113969,6 +113972,7 @@ justtabletennis.com.au	bb34c1bd
 justtheshirt.co.uk	bb34c1bd
 justtheskills.com	bb34c1bd
 justthetweets.com	bb34c1bd
+justthrivehealth.com	da39a3ee
 justtoolspinetown.co.za	bb34c1bd
 justvapesaustralia.com	bb34c1bd
 justvintagechristmas.com	bb34c1bd
@@ -123022,6 +123026,7 @@ lordlucy.myshopify.com	a9af6443
 lordofbattles.com	bb34c1bd
 lordofcbd.fr	05a9bb9e
 lordofthenations.world	bb34c1bd
+lordsandlabradors.co.uk	da39a3ee
 lordsindia.myshopify.com	a9af6443
 lordwillys.myshopify.com	a9af6443
 lorec-ranch.myshopify.com	a9af6443
@@ -125778,6 +125783,7 @@ mana-bg.myshopify.com	a9af6443
 mana-collection-ltd.myshopify.com	a9af6443
 mana-natural-health.myshopify.com	a9af6443
 mana-vault-games.myshopify.com	61e64875
+manaabijoux.com	da39a3ee
 manabeautyspirit.com	bbc58b40
 manabinoki.myshopify.com	a9af6443
 manacat.com.au	fc552df4
@@ -134779,6 +134785,7 @@ nameitbuyit.myshopify.com	a9af6443
 namektoys.com	bb34c1bd
 nameless-coffee-co.myshopify.com	a9af6443
 nameplateshop.com	bb34c1bd
+namepros.com	c8f89978
 namesakebrewingonline.myshopify.com	a9af6443
 namesakehome.com	bbc58b40
 namesforgood.myshopify.com	a9af6443
@@ -169475,7 +169482,7 @@ sweetwaterscafe.myshopify.com	a9af6443
 sweetwatersteel.net	bb34c1bd
 sweetzy.co.uk	bb34c1bd
 swefico.se	05a9bb9e
-swell.com	bbc58b40
+swell.com	fc552df4
 swellbottle.com	97e5c747
 swellinc.myshopify.com	a9af6443
 swelltune-records.myshopify.com	a9af6443
@@ -171834,7 +171841,7 @@ tesevo.com	bbc58b40
 tesfa-farms.myshopify.com	a9af6443
 teskeys.com	a8234137
 tesla-science-center-wardenclyffe.myshopify.com	a9af6443
-tesla.com	98706d40
+tesla.com	4500d696
 teslaacessories.com	e029e283
 teslaany.com	a9af6443
 teslabs.de	fc552df4

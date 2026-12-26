@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 947f1beefb8e155dc3cbc1ad63746feb634d2211b29ffb921d6a9df5126d6ea9
-// 103 capabilities, 1326 providers, 8447 typed functions, 20 refused.
+// Manifest version: 7d3a297221a264ccedf5195c7e60e0cbe2224d5fb3e965a24d06e8f29fb679ea
+// 103 capabilities, 1327 providers, 8455 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,923 sites under bowmark.sites, 671,525 functions, sharing 6,930 interface(s).
 //
@@ -11129,7 +11129,7 @@ interface AgodaDestination {
   region: string;
   cityId: number | null;
   countryCode: string | null;
-  hotelCount: number | null;
+  hotelCount: number | null; // hotels Agoda counts in this place; null on a single hotel
 }
 
 interface SearchHotelsArgs {
@@ -13639,7 +13639,7 @@ interface AmazonProductDetail {
   url: string;
   brand: string | null;
   price: number | null;
-  listPrice: number | null;
+  listPrice: number | null; // the struck "List Price:", or "Typical price:" (90-day median paid)
   currency: string; // ISO 4217 of the prices on this row, as the page printed them: the call's market ("USD" on amazon.com, "INR" on amazon.in)
   inStock: boolean;
   availabilityText: string | null;
@@ -16599,7 +16599,7 @@ interface AppStoreApp {
   bundleId: string;
   developer: { id: string; name: string; url: string | null; website: string | null }; // url = their apps.apple.com page, website = their own site
   price: { amount: number; currency: string; formatted: string; isFree: boolean } | null;
-  rating: { average: number; count: number } | null; // all versions, this storefront
+  rating: { average: number; count: number } | null; // all versions, this storefront; null with no ratings
   currentVersionRating: { average: number; count: number } | null;
   category: string; // primary genre name
   categoryId: string | null; // primary genre id — listTopCharts' genreId
@@ -19397,7 +19397,7 @@ interface AshbyPosting {
   employmentType: string | null; // "FullTime", "Intern", …
   location: string | null;
   secondaryLocations: string[];
-  isRemote: boolean | null;
+  isRemote: boolean | null; // false on a Hybrid job unless one of its locations is a remote one
   workplaceType: string | null; // "Remote" | "Hybrid" | "OnSite"
   publishedAt: string | null; // ISO
   url: string;
@@ -21815,8 +21815,8 @@ interface BananaRepublicColor {
   percentOff: number | null;
   onSale: boolean;
   inStock: boolean;
-  sizesInStock: string[];
-  sizesOutOfStock: string[];
+  sizesInStock: string[]; // each size once, in any length
+  sizesOutOfStock: string[]; // sold out in every length; one length's stock is in skus
   image: string | null; // main photo of this color
   images: string[]; // main photo first, then the alternate views
   swatch: string | null; // fabric swatch
@@ -24067,7 +24067,7 @@ interface bestbuyProduct {
   manufacturer: string | null;
   modelNumber: string | null;
   upc: string | null;
-  customerReviewAverage: number | null;
+  customerReviewAverage: number | null; // stars out of 5; null when the item has no reviews
   customerReviewCount: number | null;
   marketplace: boolean | null; // true: a Best Buy Marketplace (third-party) seller; false: sold by Best Buy; null: not reported.
 }
@@ -38212,7 +38212,7 @@ interface KayakFlight {
   pricedPassengers: number; // how many people `price` covers: the party asked for (1 if the site did not say so)
   currency: string;
   tripType: "round trip" | "one way";
-  airlines: string[];
+  airlines: string[]; // every carrier, both ways on a round trip, in the order flown
   fromAirport?: string; // the airport this flight leaves from, "OAK"
   toAirport?: string;
   backToAirport?: string; // round trip: where the way back lands
@@ -38231,7 +38231,7 @@ interface KayakBookingOption {
   provider: string | null; // who you buy from, e.g. "Super.com", "JetBlue"
   providerCode: string; // their raw code, e.g. "SUPERAIR", "B6"
   fareType: string | null; // "Basic Economy", "Main Cabin", "Main Flex", "Mint"
-  cabin: string | null; // "Economy", "Prem Economy", "Business", "First"
+  cabin: string | null; // "Economy", "Prem Economy", "Business", "First"; "Business / Economy" when the flights differ
   price: number | null; // what `pricedPassengers` people pay together, as on the row
   pricedPassengers: number;
   currency: string;
@@ -47105,7 +47105,7 @@ interface CostcoProduct {
   description: string | null;
   image: string | null;
   ratingValue: number | null;
-  ratingCount: number | null;
+  ratingCount: number | null; // null when the page or catalogue row read states no ratings
   url: string;
   soldOnline: boolean | null; // false when Costco's catalogue lists the item but costco.com sells it with no page (warehouse-only, retired or unreleased)
   inWarehouse: boolean | null; // true when Costco's catalogue says warehouses carry it; null when unknown
@@ -75237,8 +75237,8 @@ interface GapColor {
   percentOff: number | null;
   onSale: boolean;
   inStock: boolean;
-  sizesInStock: string[];
-  sizesOutOfStock: string[];
+  sizesInStock: string[]; // each size once, in any length
+  sizesOutOfStock: string[]; // sold out in every length; one length's stock is in skus
   image: string | null; // main photo of this color
   images: string[]; // main photo first, then the alternate views
   swatch: string | null; // fabric swatch
@@ -75368,8 +75368,8 @@ interface GapFactoryColor {
   percentOff: number | null;
   onSale: boolean;
   inStock: boolean;
-  sizesInStock: string[];
-  sizesOutOfStock: string[];
+  sizesInStock: string[]; // each size once, in any length
+  sizesOutOfStock: string[]; // sold out in every length; one length's stock is in skus
   image: string | null; // main photo of this color
   images: string[]; // main photo first, then the alternate views
   swatch: string | null; // fabric swatch
@@ -76894,7 +76894,8 @@ interface GithubRepository {
   defaultBranch: string;
   stars: number;
   forks: number;
-  openIssues: number;
+  openIssues: number | null; // Open issues only, without pull requests; null when the split could not be read.
+  openPullRequests: number | null;
   language: string | null;
   license: string | null;
   homepage: string | null;
@@ -77629,14 +77630,15 @@ interface ListCoverage {
 
     /**
      * Returns a public repository's own metadata — its full name, description, default branch,
-     * star/fork/open-issue counts, primary language, license (if declared), homepage URL (if
-     * declared), and creation/update timestamps. `updatedAt` is GitHub's last-update time, which
-     * moves on events other than commits (issues, stars, settings), so it is not the date of the
-     * last commit: for that, use `bowmark.git_commit_history.commitHistory`. Off GitHub's own
-     * documented unauthenticated REST repos endpoint. Takes an owner and repo name, or a
-     * github.com URL. A moved repo is followed to its new home; under a strict Bowmark Buddy run
-     * (egress "link") it is resolved by name and `warnings` says which repo was picked. THROWS on
-     * an unknown owner/repo (404) or a rate limit (403/429).
+     * star/fork counts, open issues and open pull requests counted apart, primary language,
+     * license (if declared), homepage URL (if declared), and creation/update timestamps.
+     * `updatedAt` is GitHub's last-update time, which moves on events other than commits (issues,
+     * stars, settings), so it is not the date of the last commit: for that, use
+     * `bowmark.git_commit_history.commitHistory`. Off GitHub's own documented unauthenticated REST
+     * repos endpoint. Takes an owner and repo name, or a github.com URL. A moved repo is followed
+     * to its new home; under a strict Bowmark Buddy run (egress "link") it is resolved by name and
+     * `warnings` says which repo was picked. THROWS on an unknown owner/repo (404) or a rate limit
+     * (403/429).
      */
     getRepo(owner: string, repo: string): Promise<GithubRepository>;
 
@@ -81870,7 +81872,7 @@ interface SearchPlacesResult {
   categories: string[];
   rating?: number;
   reviewCount?: number; // absent = Google left it out: unknown, not zero
-  hours?: { day: string; hours: string[] }[];
+  hours?: { day: string; hours: string[]; date?: string /* YYYY-MM-DD; only with holidayNote */; holidayNote?: string /* Google's own line on a holiday: "New Year's Eve hours" (hours are for that date only) or "… might affect these hours" (unconfirmed). */ }[];
   openStatus?: string;
   placeId?: string; // Places API id, "ChIJ…"
   cid?: string;
@@ -81887,7 +81889,7 @@ interface SearchPlacesResult {
   countryCode?: string;
   timezone?: string;
   orderOnlineUrl?: string;
-  businessStatus?: "closed"; // absence never means open
+  businessStatus?: "closed" | "temporarily_closed"; // "closed" is permanent; absence never means open
     // Always present; null / [] when Google's record carries nothing.
   claimed: boolean; // false when Google shows "Claim this business"
   priceRange: string | null; // "$$"; not seen on the anonymous door yet
@@ -81951,14 +81953,14 @@ interface GetPlaceResult {
   website?: string;
   rating?: number;
   reviewCount?: number;
-  hours?: { day: string; hours: string[] }[];
+  hours?: { day: string; hours: string[]; date?: string /* YYYY-MM-DD; only with holidayNote */; holidayNote?: string /* Google's own line on a holiday: "New Year's Eve hours" (hours are for that date only) or "… might affect these hours" (unconfirmed). */ }[];
   openStatus?: string;
   accessibility?: string[];
   serviceOptions?: string[]; // Positive evidence only ("Dine-in", "Takeout", "Delivery", "Drive-through"):
     // a missing option is unknown, never "does not offer".
   orderOnlineUrl?: string;
   warnings?: string[];
-  businessStatus?: "closed";
+  businessStatus?: "closed" | "temporarily_closed"; // "closed" is permanent; absence never means open
 }
 
 interface ListReviewsArgs {
@@ -82175,18 +82177,20 @@ interface ListCoverage {
      * business record — Places API `placeId`, `cid`, `website`, `phone`, Google's own one-line
      * `description`, lead `image`, `reviewsUrl`, the postal address parts (`streetAddress`,
      * `borough`, `city`, `postalCode`, `state`, `countryCode`), `timezone`, `orderOnlineUrl` and
-     * `businessStatus` ("closed" only when Google flags a permanent closure; absence never means
-     * open) — each present only when the site's own response carried it, all read off the record
-     * the response already carries at no extra byte. The location lives in the query text itself;
-     * Google resolves it from there, not from a separate coordinate. Every place also carries six
-     * parity fields, always present (null or [] when the record carries nothing): `claimed` (false
-     * when Google shows "Claim this business"), `priceRange` (the "$$" level — the anonymous door
-     * has not been seen to carry one, 0 of 140 places on 2026-10-29, so expect null), `orderUrls`
-     * ([{ url, platform }] — Google's own ordering link; the DoorDash/Uber Eats partner list
-     * behind it is not in this response), `tags` (service options such as "Takeout", "Delivery",
-     * positive evidence only), `about` (the About attributes as text, e.g. "Accessibility:
-     * Wheelchair accessible entrance"; only that section reaches an anonymous read) and
-     * `streetAddressSupplement` (the suite or unit off the street line, e.g. "Ste 480").
+     * `businessStatus` (only when Google flags it: "closed" for permanent, "temporarily_closed"
+     * for temporary; absence never means open; a `hours` day marked as a holiday also carries
+     * `date` and `holidayNote`) — each present only when the site's own response carried it, all
+     * read off the record the response already carries at no extra byte. The location lives in the
+     * query text itself; Google resolves it from there, not from a separate coordinate. Every
+     * place also carries six parity fields, always present (null or [] when the record carries
+     * nothing): `claimed` (false when Google shows "Claim this business"), `priceRange` (the "$$"
+     * level — the anonymous door has not been seen to carry one, 0 of 140 places on 2026-10-29, so
+     * expect null), `orderUrls` ([{ url, platform }] — Google's own ordering link; the
+     * DoorDash/Uber Eats partner list behind it is not in this response), `tags` (service options
+     * such as "Takeout", "Delivery", positive evidence only), `about` (the About attributes as
+     * text, e.g. "Accessibility: Wheelchair accessible entrance"; only that section reaches an
+     * anonymous read) and `streetAddressSupplement` (the suite or unit off the street line, e.g.
+     * "Ste 480").
      */
     searchPlaces(args: SearchPlacesArgs): Promise<SearchPlacesResult[]>;
 
@@ -82238,42 +82242,43 @@ interface ListCoverage {
      * availability. Returns everything Google Maps shows on one business's panel — name, full
      * address, coordinates, category, neighborhood, phone, website, rating, review count, weekly
      * hours, the site's own live open/closed line (e.g. "Closed · Opens 7 AM"), its accessibility
-     * labels (e.g. "Wheelchair accessible entrance") and businessStatus, present and always
-     * "closed" ONLY when the site has flagged the listing permanently closed — each present only
-     * when the site's own response carried it. openStatus is the site's rendered string, not a
-     * boolean this provider computed — hours' display strings carry no timezone, so a caller
-     * cannot derive open-right-now from them without it. accessibility is absent when the site
-     * publishes nothing for that place, never a guess — the field mask carries no other amenity
-     * category (Wi-Fi, outdoor seating, …) at all — service options come from separate signals,
-     * see serviceOptions. businessStatus reports a CONFIRMED closure honestly (measured live
-     * against Mamnoon, Plum Bistro, Harbor City Restaurant and Copine, all recently closed) but
-     * its absence never means the business is open — Google does not flag every real-world
-     * closure, confirmed live against two long-defunct Toys "R" Us locations that carry no marker
-     * at all. This retries a few times to see past a reduced/rich flap in the site's own response
-     * and merges the richest draw; `warnings` is non-empty when every attempt drew the reduced
-     * record, meaning reviewCount/hours/openStatus could not be confirmed either way rather than
-     * being genuinely absent. `serviceOptions` (the result field) lists how the place serves food
-     * — "Dine-in", "Takeout", "Delivery", "Drive-through" — read browserless from three signals in
-     * the same record: a per-service hours block Google publishes ("Delivery 6 AM–9:30 PM"), the
-     * order types the place's "Order online" action takes, and reviewers' own answers to "Did you
-     * dine in, take out, or get delivery?"; measured 2026-10-03 on McDonald's, Chipotle, Canlis,
-     * Thai Tom and Dick's Drive-In. It is POSITIVE evidence only: an option missing from it is
-     * unknown, never "does not offer", and the field is absent when no signal exists (Pagliacci
-     * Pizza). `orderOnlineUrl` is the site's own Google ordering link when the place takes orders
-     * through Google. `website` is ONE url, the business's own homepage link from the panel. It is
-     * not a list of every link Google shows: a separate Reserve or Book button (a booking platform
-     * such as Planity, Treatwell or OpenTable) is not read into any field, so a missing booking
-     * link here never means the business takes no online bookings. To check that, read its website
-     * with `bowmark.read.page` (the default markdown format keeps every link's url).
-     * `serviceOptions: true` (the argument) additionally opts into a SEPARATE ~15s browser read of
-     * the About tab — an anonymous read of that tab serves Google's own "limited view" banner and
-     * no Service options section (measured 2026-09-30 against Pagliacci Pizza, Thai Tom and Dick's
-     * Drive-In), so it only adds anything with the caller's own Google session granted, and pushes
-     * a `warnings` entry rather than staying silent when the panel came back limited. A THIRD
-     * reading of searchPlaces' door: takes exactly one of `query` (a name plus address),
-     * `featureId`, `placeId` or `url` (each as a searchPlaces row carries it; also any Maps place,
-     * ?cid= or maps.app.goo.gl link), and throws when the query names a category or list rather
-     * than one business.
+     * labels (e.g. "Wheelchair accessible entrance") and businessStatus, present ONLY when the
+     * site has flagged the listing permanently closed ("closed") or temporarily closed
+     * ("temporarily_closed"); a day in `hours` that Google marks as a holiday carries `date` and
+     * `holidayNote` — each present only when the site's own response carried it. openStatus is the
+     * site's rendered string, not a boolean this provider computed — hours' display strings carry
+     * no timezone, so a caller cannot derive open-right-now from them without it. accessibility is
+     * absent when the site publishes nothing for that place, never a guess — the field mask
+     * carries no other amenity category (Wi-Fi, outdoor seating, …) at all — service options come
+     * from separate signals, see serviceOptions. businessStatus reports a CONFIRMED closure
+     * honestly (measured live against Mamnoon, Plum Bistro, Harbor City Restaurant and Copine, all
+     * recently closed) but its absence never means the business is open — Google does not flag
+     * every real-world closure, confirmed live against two long-defunct Toys "R" Us locations that
+     * carry no marker at all. This retries a few times to see past a reduced/rich flap in the
+     * site's own response and merges the richest draw; `warnings` is non-empty when every attempt
+     * drew the reduced record, meaning reviewCount/hours/openStatus could not be confirmed either
+     * way rather than being genuinely absent. `serviceOptions` (the result field) lists how the
+     * place serves food — "Dine-in", "Takeout", "Delivery", "Drive-through" — read browserless
+     * from three signals in the same record: a per-service hours block Google publishes ("Delivery
+     * 6 AM–9:30 PM"), the order types the place's "Order online" action takes, and reviewers' own
+     * answers to "Did you dine in, take out, or get delivery?"; measured 2026-10-03 on McDonald's,
+     * Chipotle, Canlis, Thai Tom and Dick's Drive-In. It is POSITIVE evidence only: an option
+     * missing from it is unknown, never "does not offer", and the field is absent when no signal
+     * exists (Pagliacci Pizza). `orderOnlineUrl` is the site's own Google ordering link when the
+     * place takes orders through Google. `website` is ONE url, the business's own homepage link
+     * from the panel. It is not a list of every link Google shows: a separate Reserve or Book
+     * button (a booking platform such as Planity, Treatwell or OpenTable) is not read into any
+     * field, so a missing booking link here never means the business takes no online bookings. To
+     * check that, read its website with `bowmark.read.page` (the default markdown format keeps
+     * every link's url). `serviceOptions: true` (the argument) additionally opts into a SEPARATE
+     * ~15s browser read of the About tab — an anonymous read of that tab serves Google's own
+     * "limited view" banner and no Service options section (measured 2026-09-30 against Pagliacci
+     * Pizza, Thai Tom and Dick's Drive-In), so it only adds anything with the caller's own Google
+     * session granted, and pushes a `warnings` entry rather than staying silent when the panel
+     * came back limited. A THIRD reading of searchPlaces' door: takes exactly one of `query` (a
+     * name plus address), `featureId`, `placeId` or `url` (each as a searchPlaces row carries it;
+     * also any Maps place, ?cid= or maps.app.goo.gl link), and throws when the query names a
+     * category or list rather than one business.
      */
     getPlace(args: GetPlaceArgs): Promise<GetPlaceResult>;
 
@@ -86705,7 +86710,7 @@ interface HealthcareSourceJob {
 
 interface HealthcareSourceBoard {
   boardUrl: string; // e.g. "https://umcelpasocareers.hctsportals.com/jobs/search"
-  total: number; // matches: the Position Manager count; jobs read on a hctsportals.com portal
+  total: number | null; // every match on the board, read or not; null = the portal did not say
   jobs: HealthcareSourceJob[];
   warnings: string[];
 }
@@ -96145,7 +96150,7 @@ interface InforCloudSuiteJob {
 
 interface InforCloudSuiteBoard {
   boardUrl: string; // the candidate job-search page
-  total: number; // jobs read: the board sends no count
+  total: number | null; // every job; null = the read stopped before the board's end
   jobs: InforCloudSuiteJob[];
   warnings: string[];
 }
@@ -96167,7 +96172,8 @@ interface InforCloudSuiteListOptions {
      * 1000), 20 a page. `company` is the board URL
      * ("https://css-leememorial-prd.inforcloudsuite.com/hcm/Jobs/form/JobBoard(1000,EXTERNAL).JobSearchCompositeForm?csk.JobBoard=EXTERNAL&csk.HROrganization=1000");
      * `query` is the board's fuzzy keyword filter (it also returns near titles). The board sends
-     * no count, so `total` is the jobs read. Throws, caller-fixable, when the URL names no board.
+     * no count, so `total` is null unless the read reached its end. Throws, caller-fixable, when
+     * the URL names no board.
      */
     listJobs(company: string, options: InforCloudSuiteListOptions): Promise<InforCloudSuiteBoard>;
   }
@@ -96262,8 +96268,9 @@ interface InstacartItem {
   size: string | null;
   brand: string | null;
   price: string | null;
-  fullPrice: string | null;
-  pricePerUnit: string | null;
+  fullPrice: string | null; // The price before a discount, or what a shopper without the loyalty card pays.
+  priceCondition: string | null; // What `price` requires, e.g. "With loyalty card"; null when every shopper pays it.
+  pricePerUnit: string | null; // e.g. "$0.44/oz" or "$4.09 / lb". On a by-weight item with a loyalty price it is the rate without the card.
   available: boolean | null;
   stockLevel: string | null;
   imageUrl: string | null;
@@ -102345,7 +102352,7 @@ interface KayakFlight {
   pricedPassengers: number; // how many people `price` covers: the party asked for (1 if the site did not say so)
   currency: string;
   tripType: "round trip" | "one way";
-  airlines: string[];
+  airlines: string[]; // every carrier, both ways on a round trip, in the order flown
   fromAirport?: string; // the airport this flight leaves from, "OAK"
   toAirport?: string;
   backToAirport?: string; // round trip: where the way back lands
@@ -102364,7 +102371,7 @@ interface KayakBookingOption {
   provider: string | null; // who you buy from, e.g. "Super.com", "JetBlue"
   providerCode: string; // their raw code, e.g. "SUPERAIR", "B6"
   fareType: string | null; // "Basic Economy", "Main Cabin", "Main Flex", "Mint"
-  cabin: string | null; // "Economy", "Prem Economy", "Business", "First"
+  cabin: string | null; // "Economy", "Prem Economy", "Business", "First"; "Business / Economy" when the flights differ
   price: number | null; // what `pricedPassengers` people pay together, as on the row
   pricedPassengers: number;
   currency: string;
@@ -105128,7 +105135,7 @@ interface LandsEndProduct {
   onSale: boolean;
   promoCode: string | null;
   promoPrice: number | null;
-  rating: number | null;
+  rating: number | null; // Average stars; null with no reviews.
   fabrics: string[];
   fit: string[];
   sizeRange: string | null;
@@ -106023,7 +106030,7 @@ declare namespace BowmarkProvider_lcsc {
   // ── LCSC Electronics — the unit's own declarations, verbatim ──
 interface LcscPriceBreak {
   quantity: number;
-  usd: number;
+  usd: number; // unit price charged at this quantity, after the site's own discount (its struck-through price is not given)
 }
 
 interface LcscPart {
@@ -112784,7 +112791,7 @@ interface MangoProduct {
   url: string;
   model: string | null;
   collection: string | null;
-  gender: string | null;
+  gender: string | null; // Who it is for, as the product page's address says it: "men", "women", "girls", "boys" or a baby section; null for a product in none of them.
   families: string[];
   colors: MangoColor[];
   minPrice: number | null;
@@ -121082,7 +121089,7 @@ interface KayakFlight {
   pricedPassengers: number; // how many people `price` covers: the party asked for (1 if the site did not say so)
   currency: string;
   tripType: "round trip" | "one way";
-  airlines: string[];
+  airlines: string[]; // every carrier, both ways on a round trip, in the order flown
   fromAirport?: string; // the airport this flight leaves from, "OAK"
   toAirport?: string;
   backToAirport?: string; // round trip: where the way back lands
@@ -121101,7 +121108,7 @@ interface KayakBookingOption {
   provider: string | null; // who you buy from, e.g. "Super.com", "JetBlue"
   providerCode: string; // their raw code, e.g. "SUPERAIR", "B6"
   fareType: string | null; // "Basic Economy", "Main Cabin", "Main Flex", "Mint"
-  cabin: string | null; // "Economy", "Prem Economy", "Business", "First"
+  cabin: string | null; // "Economy", "Prem Economy", "Business", "First"; "Business / Economy" when the flights differ
   price: number | null; // what `pricedPassengers` people pay together, as on the row
   pricedPassengers: number;
   currency: string;
@@ -123551,6 +123558,85 @@ interface namecheapDomainResult {
      * .org, .io, .co and .ai). A read: nothing is registered or added to a cart.
      */
     search(args: string | {domain: string}): Promise<namecheapDomainResult[]>;
+  }
+}
+
+declare namespace BowmarkProvider_namepros {
+  // ── NamePros — the unit's own declarations, verbatim ──
+interface Forum {
+  id: string;
+  name: string;
+  url: string;
+}
+
+interface ThreadRow {
+  id: string;
+  title: string;
+  url: string;
+  prefix: string | null; // the thread label, e.g. "priced"
+  author: string | null;
+  startedAt: string | null;
+  replies: number | null;
+  views: number | null;
+  lastPostAt: string | null;
+}
+
+interface ThreadPage {
+  results: ThreadRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface Post {
+  id: string;
+  url: string;
+  author: string | null;
+  postedAt: string | null;
+  text: string;
+}
+
+interface Thread {
+  id: string;
+  title: string;
+  url: string;
+  prefix: string | null;
+  forum: string | null;
+  page: number;
+  pageCount: number;
+  posts: Post[];
+  warnings: string[];
+}
+
+interface RecentThread {
+  id: string;
+  title: string;
+  url: string;
+  forum: string | null;
+  author: string | null; // who started the thread
+  lastActivityAt: string | null;
+  replies: number | null;
+  firstPost: string;
+}
+
+  /**
+   * NamePros (www.namepros.com), the domain-name forum: its forums, the threads in one (domains
+   * for sale, discussion), a thread's posts, and the newest threads.
+   */
+  interface Unit {
+    /** Every forum on NamePros with its id, name and url. */
+    getForums(): Promise<{ forums: Forum[] }>;
+
+    /** One page of a forum's threads; forum is a name, id or url from getForums(). */
+    listThreads(args: {forum: string, page?: number /* from 1 */}): Promise<ThreadPage>;
+
+    /** One page of a thread's posts; thread is its url or id. */
+    getThread(args: {thread: string, page?: number}): Promise<Thread>;
+
+    /** The threads with the newest activity across all of NamePros. */
+    getRecentThreads(): Promise<{ threads: RecentThread[] }>;
   }
 }
 
@@ -131223,8 +131309,8 @@ interface OldNavyColor {
   percentOff: number | null;
   onSale: boolean;
   inStock: boolean;
-  sizesInStock: string[];
-  sizesOutOfStock: string[];
+  sizesInStock: string[]; // each size once, in any length
+  sizesOutOfStock: string[]; // sold out in every length; one length's stock is in skus
   image: string | null; // main photo of this color
   images: string[]; // main photo first, then the alternate views
   swatch: string | null; // fabric swatch
@@ -152519,6 +152605,7 @@ interface SamedayCostcoProductRow {
   brand: string | null;
   price: string | null; // Same-Day price as shown, e.g. "$4.59"
   fullPrice: string | null; // price before a discount, when on sale
+  priceCondition: string | null; // what `price` requires, e.g. a loyalty card; `fullPrice` is then the price without it
   pricePerUnit: string | null;
   available: boolean | null;
   stockLevel: string | null; // e.g. "highlyInStock"
@@ -152543,6 +152630,7 @@ interface SamedayCostcoProduct {
   brand: string | null;
   price: string | null; // Same-Day price as shown, e.g. "$4.59"
   fullPrice: string | null; // price before a discount, when on sale
+  priceCondition: string | null; // what `price` requires, e.g. a loyalty card; `fullPrice` is then the price without it
   pricePerUnit: string | null;
   available: boolean | null;
   stockLevel: string | null; // e.g. "highlyInStock"
@@ -158917,7 +159005,7 @@ interface SlickdealsDeal {
   title: string;
   url: string;
   price: number | null;
-  store: string | null;
+  store: string | null; // The host of the post's first link to a shop; null where it links to none (a video or a forum is not one).
   thumbScore: number | null;
   summary: string | null;
   image: string | null;
@@ -171648,6 +171736,40 @@ interface teslaInventory {
   vehicles: teslaVehicle[];
 }
 
+interface teslaGetInventoryVehicleArgs {
+  vin: string;
+  model?: string;
+}
+
+interface teslaVehicleDetail {
+  vin: string;
+  model: string;
+  trim: string | null;
+  year: number | null;
+  price: number | null;
+  totalPrice: number | null;
+  orderFee: number | null;
+  currency: string | null;
+  odometer: number | null;
+  odometerUnit: string | null;
+  paint: string | null;
+  interior: string | null;
+  wheels: string | null;
+  titleStatus: string | null;
+  isDemo: boolean;
+  options: teslaOption[];
+  url: string;
+  city: string | null;
+  state: string | null;
+  rangeMiles: number | null;
+  topSpeedMph: number | null;
+  zeroToSixtySeconds: number | null;
+  equipment: string[];
+  vehicleHistory: string | null;
+  damageDisclosed: boolean | null;
+  photos: string[];
+}
+
 interface teslaLocation {
   id: string;
   slug: string;
@@ -171734,6 +171856,61 @@ interface teslaBlogPosts {
   posts: teslaBlogPost[];
 }
 
+interface teslaListEventsArgs {
+  zip: string;
+  page?: number;
+  limit?: number;
+}
+
+interface teslaEvent {
+  title: string;
+  url: string;
+  summary: string | null;
+  startDate: string | null;
+  endDate: string | null;
+  hours: string | null;
+  venue: string | null;
+  street: string | null;
+  city: string | null;
+  state: string | null;
+  postalCode: string | null;
+}
+
+interface teslaEvents {
+  total: number;
+  page: number;
+  pageCount: number;
+  events: teslaEvent[];
+}
+
+interface teslaListShopProductsArgs { // exactly one of query or category
+  query?: string;
+  category?: string;
+}
+
+interface teslaShopProduct {
+  name: string;
+  url: string;
+  sku: string | null;
+  price: number | null;
+  priceText: string | null;
+  image: string | null;
+}
+
+interface teslaShopProducts {
+  url: string;
+  products: teslaShopProduct[];
+}
+
+interface teslaSearchSupportArgs {
+  query: string;
+}
+
+interface teslaSupportHits {
+  total: number;
+  articles: { title: string; url: string }[];
+}
+
 interface teslaGetSupportArticleArgs {
   url: string;
 }
@@ -171789,6 +171966,30 @@ interface teslaConfigurator {
      * payment) for the default trim.
      */
     getConfiguratorOptions(args: teslaGetConfiguratorOptionsArgs): Promise<teslaConfigurator>;
+
+    /**
+     * Reads one Tesla inventory car by the `vin` searchInventory returns: price, fees, odometer,
+     * paint, equipment, range and performance, location, history and photos.
+     */
+    getInventoryVehicle(args: teslaGetInventoryVehicleArgs): Promise<teslaVehicleDetail>;
+
+    /**
+     * Finds Tesla support articles by subject words, matched against article addresses; returns
+     * title and url for getSupportArticle.
+     */
+    searchSupport(args: teslaSearchSupportArgs): Promise<teslaSupportHits>;
+
+    /**
+     * Lists Tesla events and demo-drive events around a US ZIP, a page at a time: title, dates,
+     * hours, venue and address.
+     */
+    listEvents(args: teslaListEventsArgs): Promise<teslaEvents>;
+
+    /**
+     * Searches shop.tesla.com or browses one of its categories: name, price, SKU, image and
+     * product url.
+     */
+    listShopProducts(args: teslaListShopProductsArgs): Promise<teslaShopProducts>;
 
     /**
      * Reads one Tesla support or owner's manual page (tesla.com/support/..., /ownersmanual/...) as
@@ -183237,7 +183438,7 @@ interface ultimate_guitarTabRow {
   version: number | null;
   rating: number | null; // Average stars, 0-5.
   votes: number | null;
-  difficulty: string | null;
+  difficulty: string | null; // On search and list rows, the uploader's tag ("novice"); getTab has the one the sheet prints, which can differ.
   tuning: string | null;
 }
 
@@ -183261,14 +183462,14 @@ interface ultimate_guitarTab {
   version: number | null;
   rating: number | null; // Average stars, 0-5.
   votes: number | null;
-  difficulty: string | null;
+  difficulty: string | null; // As the sheet prints it: "beginner", "intermediate", "advanced".
   tuning: string | null;
   key: string | null;
   capo: number | null;
   tuningName: string | null;
   views: number | null;
   favorites: number | null;
-  author: string | null;
+  author: string | null; // The sheet's own "Author" line.
   chords: string[]; // Chord names the sheet uses.
   content: string; // Full text with chords marked [ch]Am[/ch].
   text: string; // The same text with the markers removed.
@@ -183289,7 +183490,7 @@ interface ultimate_guitarArtist {
 
 interface ultimate_guitarTopTabs {
   type: string;
-  tabs: { tabId: number | null; url: string | null /* Tab page URL; pass it to getTab. */; artist: string | null; artistId: number | null; artistUrl: string | null /* Artist page URL; pass it to getArtist. */; song: string | null; type: string | null /* Chords, Tabs, Bass Tabs, Ukulele Chords, Drum Tabs, Power, Pro. */; version: number | null; rating: number | null /* Average stars, 0-5. */; votes: number | null; difficulty: string | null; tuning: string | null; hits: number | null /* Views today on the chart. */ }[];
+  tabs: { tabId: number | null; url: string | null /* Tab page URL; pass it to getTab. */; artist: string | null; artistId: number | null; artistUrl: string | null /* Artist page URL; pass it to getArtist. */; song: string | null; type: string | null /* Chords, Tabs, Bass Tabs, Ukulele Chords, Drum Tabs, Power, Pro. */; version: number | null; rating: number | null /* Average stars, 0-5. */; votes: number | null; difficulty: string | null /* On search and list rows, the uploader's tag ("novice"); getTab has the one the sheet prints, which can differ. */; tuning: string | null; hits: number | null /* Views today on the chart. */ }[];
 }
 
 interface ultimate_guitarExplore {
@@ -183303,7 +183504,7 @@ interface ultimate_guitarExplore {
 interface ultimate_guitarTabVersions {
   song: string | null;
   artist: string | null;
-  versions: { tabId: number | null; url: string | null /* Tab page URL; pass it to getTab. */; artist: string | null; artistId: number | null; artistUrl: string | null /* Artist page URL; pass it to getArtist. */; song: string | null; type: string | null /* Chords, Tabs, Bass Tabs, Ukulele Chords, Drum Tabs, Power, Pro. */; version: number | null; rating: number | null /* Average stars, 0-5. */; votes: number | null; difficulty: string | null; tuning: string | null; key: string | null; description: string | null; date: number | null /* Unix seconds. */ }[];
+  versions: { tabId: number | null; url: string | null /* Tab page URL; pass it to getTab. */; artist: string | null; artistId: number | null; artistUrl: string | null /* Artist page URL; pass it to getArtist. */; song: string | null; type: string | null /* Chords, Tabs, Bass Tabs, Ukulele Chords, Drum Tabs, Power, Pro. */; version: number | null; rating: number | null /* Average stars, 0-5. */; votes: number | null; difficulty: string | null /* On search and list rows, the uploader's tag ("novice"); getTab has the one the sheet prints, which can differ. */; tuning: string | null; key: string | null; description: string | null; date: number | null /* Unix seconds. */ }[];
 }
 
 interface ultimate_guitarTabComments {
@@ -183621,7 +183822,7 @@ interface UniqloSku {
   onSale: boolean;
   inStock: boolean; // IN_STOCK or LOW_STOCK
   lowStock: boolean;
-  quantity: number | null; // units the site reports
+  quantity: number | null; // units the site reports; it stops counting at 11, so 11 means 11 or more
   status: string | null; // "IN_STOCK" | "LOW_STOCK" | "STOCK_OUT"
 }
 
@@ -195373,15 +195574,16 @@ interface XProfile {
   bio: string;
   location: string;
   url: string;
-  website: string | null;
+  website: string | null; // null when the profile has none, or when this read's source did not give it (`warnings` says which)
   followers: number;
   following: number;
   tweets: number;
   joined: string;
-  verified: boolean;
+  verified: boolean | null; // null when this read's source did not say (`warnings` says so)
   avatarUrl: string;
   mentions: string[]; // handles the bio @-mentions, without the "@"
   links: string[]; // every link on the profile, expanded (website first, then bio urls)
+  warnings?: string[]; // present only when this read lacks something
 }
 
 interface XPostMedia {
@@ -1250469,6 +1250671,7 @@ interface BowmarkProviders {
   nafdac: BowmarkProvider_nafdac.Unit;
   naic: BowmarkProvider_naic.Unit;
   namecheap: BowmarkProvider_namecheap.Unit;
+  namepros: BowmarkProvider_namepros.Unit;
   nansen: BowmarkProvider_nansen.Unit;
   nasa: BowmarkProvider_nasa.Unit;
   nationalbusinessfurniture: BowmarkProvider_nationalbusinessfurniture.Unit;
