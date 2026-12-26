@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 185,730 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 185,729 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3884,7 +3884,6 @@
 = a3c5c32d get_book_details#b01ebcea get_curated_room_books#b39b2dcf list_curated_rooms#1d03f073 recommend_books#b9ebce93 search_books#6def2802 search_quotes#57edf1e6
 = a3cc2cd6 find_deals#7c769bc6 get_price_verdict#a1d2d0b7 get_product#a1d2d0b7 search_products#a2d670ae
 = a3d5992c get_application_status#e59f9fea get_credit_card_offer#6579a11e start_registration#5c3b3081 submit_credit_card_application#cc8827f4 validate_credit_card_application#e5bdd90c
-= a3e3c0df add_collection_project#040f8719 create_collection#bbfc6ec9 delete_collection#6ca2b8ca follow_project#95fb3ce9 get_collection#6ca2b8ca get_cve#ed05c63a get_project#d658397d list_collection_projects#f0f3f813 list_collections#8c08e24c list_followed_project_cves#b525e9db list_followed_projects#8c08e24c list_project_cves#963ef322 list_project_release_notes#800e6f23 list_project_releases#c144897f list_registries#d9873742 remove_collection_project#3527ab9c scan_dependencies#6d3011c6 search_cves#ca1ee0e5 search_projects#9104a468 unfollow_project#d658397d update_collection#ba444043
 = a4006613 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#2ddcdc2d resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
 = a400db0b soeg_paa_spard#ee62741b
 = a40d2bc9 check_coverage#95dcc8d0 create_inquiry#f58d6b46 list_offers#ac3d3c02 search_address#6259d083
@@ -97721,7 +97720,7 @@ genesisempresarial.org	d4328d3f
 genesisgallery.in	bb34c1bd
 genesisgrouplv.com	05a9bb9e
 genesisimperialarts.com	bb34c1bd
-genesispc.in	bbc58b40
+genesispc.in	61e64875
 genetech-japan.myshopify.com	a9af6443
 geneticpcr.com	bb34c1bd
 geneticprotocol.com	a9af6443
@@ -152316,7 +152315,6 @@ relayto.com	f51285f2
 release-living.myshopify.com	a9af6443
 release-main.myshopify.com	a9af6443
 release-serenity.myshopify.com	a9af6443
-releasealert.dev	a3e3c0df
 releasefoundation.myshopify.com	a9af6443
 releasemyad.com	30c9895f
 relentlessdragon.com	bb34c1bd

@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8624f113f71372b7a3a42a2f9a2cba9eb404d8330cdeffecee773bc6fadc8b2c
+// Manifest version: e3eb22bac33cefeeac1a5b9cf66ca3892115468a28c84188744dbfd8b1de5118
 // 104 capabilities, 1317 providers, 8392 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,880 sites under bowmark.sites, 669,210 functions, sharing 6,922 interface(s).
@@ -3725,6 +3725,7 @@ interface LeadInput {
 
 interface EnrichOptions {
   linkedin?: boolean; // read the LinkedIn profile, default true; needs a saved LinkedIn login on the run. Pass false once your daily LinkedIn budget (~80 profiles) is spent
+  githubSearch?: boolean; // search GitHub for the person's own account, default true; false skips it (a passed `github` and the company's commits are still read), for a caller that wants only the work email
   talks?: boolean; // talks, podcasts and speaker pages (YouTube + transcripts, Apple Podcasts episodes, the Sessionize profile), default true; the slowest leg
   events?: boolean; // the company's own Luma calendar (needs `domain`): events they host, and the LinkedIn, X and site on their Luma host record; default true
   web?: boolean; // open-web search for booking pages, events and articles, default false: each query is a metered Serper credit (up to 4 per person)
@@ -3835,7 +3836,8 @@ interface Lead {
      * probe, read with its event types or description) comes after; a booking link is NEVER
      * `verified`, only `probable` with `evidence` at most, because a link's words are its owner's
      * choice and a relative or namesake can spell the same, and the company's own team booking
-     * page goes to `other`, labelled the company's. With no `github` handle passed, the GitHub
+     * page goes to `other`, labelled the company's. With no `github` handle passed (and unless
+     * `githubSearch: false`, which skips the search and lists "github" in `pending`), the GitHub
      * account is FOUND: GitHub's user search for the full name plus the company org's public
      * members (at most 4 profiles read), each scored and tiered; a found account is `verified`
      * only on two independent anchors (public membership of the company org, its commits to the

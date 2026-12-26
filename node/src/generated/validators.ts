@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 8624f113f71372b7a3a42a2f9a2cba9eb404d8330cdeffecee773bc6fadc8b2c
+// Manifest version: e3eb22bac33cefeeac1a5b9cf66ca3892115468a28c84188744dbfd8b1de5118
 // 8364 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "8624f113f71372b7a3a42a2f9a2cba9eb404d8330cdeffecee773bc6fadc8b2c",
+  "version": "e3eb22bac33cefeeac1a5b9cf66ca3892115468a28c84188744dbfd8b1de5118",
   "units": {
     "address_validation": {
       "defs": {
@@ -4725,6 +4725,13 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
+              "name": "githubSearch",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
               "name": "talks",
               "schema": {
                 "k": "boolean"
@@ -4875,7 +4882,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "enrich": "037c9c7ddd304775"
+        "enrich": "6aa1bb713d2bce41"
       }
     },
     "llm": {

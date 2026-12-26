@@ -84,11 +84,19 @@ async function lookupNamed(person, ctx) {
   if (!row && li?.searchPeople && company) {
     const t0 = Date.now();
     try {
-      const page = await li.searchPeople({ query: `${person} ${company}`, limit: 5 });
+      // First and last named apart: a bare "Name Company" also asks the directory for the company as a surname.
+      const words = person.split(/\s+/).filter((w) => w && !/^(jr|sr|ii|iii|iv|phd|md)\.?$/i.test(w.replace(/,/g, "")));
+      const split = words.length > 1 ? { firstName: words[0], lastName: words[words.length - 1].replace(/,$/, "") } : {};
+      const page = await li.searchPeople({ query: `${person} ${company}`, ...split, limit: 5 });
       trace.push({ key: `people|named:${person.toLowerCase()}|${company.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
-      const hit = (page.results ?? []).find((p) => p?.name && samePerson(p.name, person));
+      // A namesake elsewhere is not this person: the profile must say they work here now.
+      const flat = (t) => ` ${nameTokens(t).map((w) => w.replace(/s$/, "")).join(" ")} `;
+      const want = flat(company);
+      const hit = (page.profiles ?? []).find(
+        (p) => p?.name && samePerson(p.name, person) && [p.currentEmployer, p.headline].some((t) => flat(t).includes(want)),
+      );
       if (hit) {
-        const title = hit.headline ?? hit.title ?? null;
+        const title = hit.currentTitle ?? hit.headline ?? hit.title ?? null;
         row = { name: hit.name, title, linkedin: hit.url ?? null, linkedinState: "unknown", role: roleOf(title) };
       }
     } catch (e) {
@@ -107,7 +115,8 @@ async function lookupNamed(person, ctx) {
         ...(row.linkedin ? { linkedin: row.linkedin } : {}),
         ...(githubOrg ? { githubOrg } : {}),
       },
-      { allowPatternEmail: true, talks: false, linkedin: false, events: false, deadlineMs: 60000 },
+      // No GitHub name search: this row takes a title and a work email, and the company's commits give the email.
+      { allowPatternEmail: true, githubSearch: false, talks: false, linkedin: false, events: false, deadlineMs: 60000 },
     );
     trace.push({ key: `lead|${row.name.toLowerCase()}|${domain.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
     const work = (lead.emails ?? []).filter((e) => e?.kind === "work" && e.address);
@@ -125,6 +134,51 @@ async function lookupNamed(person, ctx) {
     warnings.push(`Email lookup for ${row.name} failed: ${String(e?.message ?? e).slice(0, 160)}`);
   }
   return row;
+}
+
+// Leaders off public profile pages a web search lists: LinkedIn's own directory searches person
+// names only. A row counts only when a phrase of its title or snippet STARTS with a leading role
+// and ENDS at this company's name, so "Reported to the CEO of X", "former Owner at X" and
+// "Owner at X Catering" do not.
+const LEADER = "(?:(?:co-?)?founder|(?:co-?)?owner|chief [a-z]+ officer|c[efmortp]o|[se]?vp|vice president|president|managing director|managing partner|general manager|director|principal|proprietor|partner|head|manager)";
+const QUALIFIER = "(?:(?:senior|sr|regional|area|district|general|executive|managing|assistant|marketing|sales|operations|product|store|kitchen)\\s+){0,2}";
+function leadersFrom(results, company) {
+  const words = company.replace(/\b(inc|llc|ltd|corp|co)\b\.?/gi, " ").match(/[\p{L}\p{N}]+/gu) ?? [];
+  if (!words.length) return [];
+  const one = `${QUALIFIER}${LEADER}(?:\\s*\\([a-z]{2,8}\\))?`;
+  const roles = `${one}(?:\\s*(?:&|and|,|/)\\s*${one})*(?:\\s+(?:of|for)\\s+[a-z&]+(?:\\s+[a-z&]+){0,2}?)??`;
+  const name = `${words.join("[\\s'’.&-]*")}(?:['’]?s)?(?=\\s*(?:$|[.,;!|·…]|\\s[-–]\\s))`;
+  const at = new RegExp(`^(?:experience\\s*[:·]?\\s*)?(${roles})(?:\\s+(?:at|of)\\s+|\\s*@\\s*)(?:the\\s+)?${name}`, "iu");
+  // LinkedIn's own experience line: "Owner. Company. Jun 2025 - Present".
+  const current = new RegExp(`(?:^|·\\s*)(${roles})\\.\\s*${name}\\.\\s*[a-z]{3,9} \\d{4} - present`, "iu");
+  const past = /\b(19|20)\d\d\s*[-–]\s*(19|20)\d\d\b|\b(until|former|formerly|previously|alumni|alumnus)\b/i;
+  const out = [];
+  for (const r of results) {
+    if (!/linkedin\.com\/in\//i.test(r?.url ?? "")) continue;
+    const [first, ...rest] = String(r.title ?? "").split(/\s+[-–|]\s+/);
+    const who = first.split(",")[0].trim();
+    if (nameTokens(who).length < 2 || nameTokens(who).join(" ") === nameTokens(company).join(" ")) continue;
+    let role = null;
+    for (const raw of [rest.join(" - "), String(r.snippet ?? "")]) {
+      // "Sr." must not end a phrase, or "Former Sr. Director" loses its "Former".
+      const text = raw.replace(/\b(sr|jr|st)\./gi, "$1");
+      for (const phrase of text.split(/(?<=[.!?])\s+|\s*[;|·•]\s*/)) {
+        const m = phrase.trim().match(at);
+        if (m && !past.test(phrase)) { role = m[1].trim(); break; }
+      }
+      role = role ?? text.match(current)?.[1]?.trim() ?? null;
+      if (role) break;
+    }
+    if (!role) continue;
+    out.push({
+      name: who,
+      title: `${role} at ${company}`,
+      linkedin: r.url,
+      linkedinState: "unknown",
+      role: /vice president/i.test(role) ? "owns-work" : /\bchief\b/i.test(role) ? "decides" : roleOf(role),
+    });
+  }
+  return out;
 }
 
 // reviews block: star rating and review count off each review site that lists the business,
@@ -691,27 +745,15 @@ async function profile(row, known) {
         linkedinState: "unknown",
         role: roleOf(p.headline ?? p.title),
       });
-      const ownerish = /\b(owner|founder|co-founder|ceo|chief executive|president|managing director|director)\b/i;
-      const mentionsBiz = (headline) => {
-        const h = headline ?? "";
-        const bits = name
-          .toLowerCase()
-          .replace(/[^a-z0-9& ]+/g, " ")
-          .split(/\s+/)
-          .filter((w) => w.length > 2 && !/^(inc|llc|ltd|co|the|and|group)$/.test(w));
-        return bits.length ? bits.some((w) => h.toLowerCase().includes(w)) : name.length > 2 && h.toLowerCase().includes(name.toLowerCase());
-      };
-
-      if (li?.searchPeople) {
+      if (bowmark.search?.web) {
         try {
-          const query = `${name} founder OR CEO OR president`;
-          const page = await li.searchPeople({ query, limit: 8 });
+          const found = await bowmark.search.web({
+            query: `site:linkedin.com/in "${name}" ${town} owner OR founder OR CEO OR president`.replace(/\s+/g, " "),
+            limit: 10,
+          });
           trace.push({ key: `people|search:${name.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
-          for (const w of page.warnings ?? []) if (!warnings.includes(w)) warnings.push(w);
-          const ranked = (page.results ?? [])
-            .filter((p) => p?.name && (ownerish.test(p.headline ?? "") || mentionsBiz(p.headline)))
-            .slice(0, 10);
-          people = ranked.map(personRow);
+          for (const w of found.warnings ?? []) if (!warnings.includes(w)) warnings.push(w);
+          people = leadersFrom(found.results ?? [], name);
         } catch (e) {
           warnings.push(`Public people search failed: ${String(e?.message ?? e)}`);
         }
