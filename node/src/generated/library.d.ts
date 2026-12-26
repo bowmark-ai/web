@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ab90cf7064a8164bc8908d235edbbc0baee73d63c525a17483a893f2444acb1a
-// 104 capabilities, 1325 providers, 8443 typed functions, 20 refused.
+// Manifest version: cf17b058a9c16996dc016b5ad61715aaf9316623774e5e3eff506ad486bb8161
+// 104 capabilities, 1325 providers, 8447 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,901 sites under bowmark.sites, 669,347 functions, sharing 6,921 interface(s).
 //
@@ -6038,14 +6038,15 @@ interface CallOptions {
      * engine reached is not the same as nothing found. A Google zero is asked twice before it is
      * believed, then Bing and DuckDuckGo are asked; zero rows that still stand carry a warning
      * saying to retry, because a Google zero has been measured to be transient. Google often
-     * serves only 7 rows on its first page: when it answers fewer than `limit` but at least half
-     * of it, its second page is read too (one more metered ask) and its new rows are appended, and
-     * the run's `notes` say how many came from it. An empty second page is asked once more before
-     * it is believed, and a page still short of `limit` says so, and why, in `notes`. Google reads
-     * every word as required, so a query padded with generic words ("alternatives comparison forum
-     * discussions") can answer 1-2 rows: when Google answers under half of `limit` and the query
-     * carries two or more such words, it is asked once more without them, the new rows follow
-     * yours, and an advisory warning names the wider query they answer.
+     * serves only 7 rows on its first page: when it answers fewer than `limit` but at least half a
+     * page, its second page is read too (one more metered ask, and one for its third when `limit`
+     * is over 10: a page holds at most 10) and its new rows are appended, and the run's `notes`
+     * say how many came from it. An empty second page is asked once more before it is believed,
+     * and a page still short of `limit` says so, and why, in `notes`. Google reads every word as
+     * required, so a query padded with generic words ("alternatives comparison forum discussions")
+     * can answer 1-2 rows: when Google answers under half of `limit` and the query carries two or
+     * more such words, it is asked once more without them, the new rows follow yours, and an
+     * advisory warning names the wider query they answer.
      */
     web(query: string | {query: string, limit?: number}, limit?: number, options?: CallOptions): Promise<SearchWebResult>;
 
@@ -11347,7 +11348,7 @@ interface SearchHotelsArgs {
   checkOut: string;
   adults?: number;
   rooms?: number;
-  currency?: string;
+  currency?: string; // ISO code, default USD; one Agoda does not price in is refused
   limit?: number; // 1-50, default 20
   after?: string; // coverage.nextCursor of an earlier answer with the same city, dates, adults, rooms and currency: the next hotels, none already served
 }
@@ -12030,7 +12031,7 @@ interface AirbnbProfileUpdate {
      * results 18 at a time. Returns each place's title, subtitle, star rating, review count, the
      * site's own display price string, cover photo and `/rooms/<id>` url.
      */
-    search(args: {location: string, checkin?: string, checkout?: string, adults?: number, children?: number, infants?: number, pets?: number, minPrice?: number, maxPrice?: number, roomType?: "entire_home" | "private_room" | "shared_room" | "hotel_room", minBedrooms?: number, minBeds?: number, minBathrooms?: number, page?: number}): Promise<AirbnbListing[]>;
+    search(args: {location: string, checkin?: string, checkout?: string, adults?: number, children?: number, infants?: number, pets?: number, minPrice?: number, maxPrice?: number, roomType?: "entire_home" | "private_room" | "hotel_room", minBedrooms?: number, minBeds?: number, minBathrooms?: number, page?: number}): Promise<AirbnbListing[]>;
 
     /**
      * Check the availability calendar for one Airbnb listing: is the vacation rental available for
@@ -13057,7 +13058,7 @@ interface ListCoverage {
      * it is not where you ship to. Each row's `price` is what is charged now, per `unit` (piece,
      * kilogram, metric ton), null when the site does not say; `moq` is the smallest order.
      */
-    searchProducts(args: {query: string, language?: string, country?: string, priceMin?: number /* US dollars, before a discount */, priceMax?: number, page?: number, filters?: alibabaSearchFilters}): Promise<alibabaSearchRow[]>;
+    searchProducts(args: {query: string, language?: string /* of the titles: en (default), es, pt, fr, de, it, ru, ja, ko, ar, tr, th, vi, id, hi, he, nl, pl or zh; others are refused */, country?: string, priceMin?: number /* US dollars, before a discount */, priceMax?: number, page?: number, filters?: alibabaSearchFilters}): Promise<alibabaSearchRow[]>;
 
     /**
      * Search by picture: the products that look like the one at `imageUrl`, an address on
@@ -13760,6 +13761,8 @@ declare namespace BowmarkProvider_amazon {
   // ── Amazon — the unit's own declarations, verbatim ──
 type AmazonMarket = "com" | "in" | "com.br" | "ca" | "co.uk" | "de" | "fr" | "com.mx" | "co.za" | "co.jp" | "nl";
 
+type AmazonSort = "relevanceblender" | "price-asc-rank" | "price-desc-rank" | "review-rank" | "date-desc-rank" | "exact-aware-popularity-rank" | string; // Amazon's own "Sort by" menu: Featured, price low to high, price high to low, average customer review, newest, best sellers. Plain words ("price_low", "newest") are accepted; any other value is refused
+
 interface AmazonMarketOptions {
   market?: AmazonMarket; // which Amazon store to ask; amazon.com when omitted. A product URL on another store's host selects it by itself
 }
@@ -13772,7 +13775,7 @@ interface AmazonProduct {
   url: string;
   price: number | null;
   listPrice: number | null;
-  currency: string; // ISO 4217 of the prices on this row: the call's market ("USD" on amazon.com, "INR" on amazon.in)
+  currency: string; // ISO 4217 of the prices on this row, as the page printed them: the call's market ("USD" on amazon.com, "INR" on amazon.in)
   rating: number | null;
   ratingCount: number | null;
   sponsored: boolean;
@@ -13788,18 +13791,18 @@ interface AmazonSearchResult {
 
 // `query` is the same field as `keywords`: the runtime reads either, so the type admits either.
 // `market` picks which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za", "co.jp", "nl".
-type SearchProductsArgs = { market?: AmazonMarket; keywords: string; department?: string; sort?: string; priceMin?: number; priceMax?: number; brand?: string; page?: number } | { market?: AmazonMarket; query: string; department?: string; sort?: string; priceMin?: number; priceMax?: number; brand?: string; page?: number };
+type SearchProductsArgs = { market?: AmazonMarket; keywords: string; department?: string /* a search alias or department name ("electronics", "Pet Supplies"); one Amazon does not have is refused with the list */; sort?: AmazonSort; priceMin?: number /* in the store's own currency */; priceMax?: number /* in the store's own currency */; brand?: string; page?: number } | { market?: AmazonMarket; query: string; department?: string /* a search alias or department name ("electronics", "Pet Supplies"); one Amazon does not have is refused with the list */; sort?: AmazonSort; priceMin?: number /* in the store's own currency */; priceMax?: number /* in the store's own currency */; brand?: string; page?: number };
 
 interface SearchWholeFoodsArgs {
   keywords: string;
-  sort?: string;
+  sort?: AmazonSort;
   page?: number;
 }
 
 interface ListCategoryProductsArgs {
   market?: AmazonMarket; // which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za", "co.jp", "nl"
   department: string;
-  sort?: string;
+  sort?: AmazonSort;
   page?: number;
 }
 
@@ -13830,7 +13833,7 @@ interface AmazonBestSellerEntry {
   title: string;
   url: string;
   price: number | null;
-  currency: string; // ISO 4217 of the prices on this row: the call's market ("USD" on amazon.com, "INR" on amazon.in)
+  currency: string; // ISO 4217 of the prices on this row, as the page printed them: the call's market ("USD" on amazon.com, "INR" on amazon.in)
   rating: number | null;
   ratingCount: number | null;
 }
@@ -13847,7 +13850,7 @@ interface AmazonProductDetail {
   brand: string | null;
   price: number | null;
   listPrice: number | null;
-  currency: string; // ISO 4217 of the prices on this row: the call's market ("USD" on amazon.com, "INR" on amazon.in)
+  currency: string; // ISO 4217 of the prices on this row, as the page printed them: the call's market ("USD" on amazon.com, "INR" on amazon.in)
   inStock: boolean;
   availabilityText: string | null;
   rating: number | null;
@@ -13901,7 +13904,7 @@ interface AmazonRelatedProduct {
   title: string;
   url: string;
   price: number | null;
-  currency: string; // ISO 4217 of the prices on this row: the call's market ("USD" on amazon.com, "INR" on amazon.in)
+  currency: string; // ISO 4217 of the prices on this row, as the page printed them: the call's market ("USD" on amazon.com, "INR" on amazon.in)
   rating: number | null; // null on a "Frequently bought together" row — that rail never shows one
   ratingCount: number | null;
 }
@@ -13918,7 +13921,7 @@ interface AmazonDeal {
   url: string;
   dealPrice: number;
   listPrice: number | null;
-  currency: string; // ISO 4217 of the prices on this row: the call's market ("USD" on amazon.com, "INR" on amazon.in)
+  currency: string; // ISO 4217 of the prices on this row, as the page printed them: the call's market ("USD" on amazon.com, "INR" on amazon.in)
   percentOff: number | null;
   limitedTimeText: string | null; // e.g. "Limited time deal", or "Ends in 2026-09-16T06:59:59.000Z" for a countdown deal
 }
@@ -13957,7 +13960,7 @@ interface AmazonDeliveryEstimate {
 interface AmazonSellerOffer {
   condition: string; // e.g. "New", "Used - Good", "Used - Acceptable" — read the values off a result, never guess one from prose
   price: number | null;
-  currency: string; // ISO 4217 of the prices on this row: the call's market ("USD" on amazon.com, "INR" on amazon.in)
+  currency: string; // ISO 4217 of the prices on this row, as the page printed them: the call's market ("USD" on amazon.com, "INR" on amazon.in)
   shippingCost: number | null; // derived from shippingLabel ("FREE" -> 0)
   shippingLabel: string | null; // the site's own delivery-price label, e.g. "FREE" or "$3.99"
   deliveryEstimate: string | null; // e.g. "September 24 - 29"
@@ -14042,8 +14045,10 @@ interface SignedInOrderPage {
      * parameter is fully supported: page 2 returns rows 49-96 (a genuinely different set, not page
      * one repeated), page 3 returns rows 97-144, and you can continue paging to reach all 6000+
      * results. The totalResultCount field tells you how many total rows exist so you can page
-     * efficiently. Optionally narrowed to a department, a brand, a price range, a sort order. THE
-     * provider's door: every function below that takes an ASIN is fed by this one.
+     * efficiently. Optionally narrowed to a department, a brand, a price range (in the store's own
+     * currency), a sort order. A department, a sort or a price window Amazon would ignore is
+     * refused, naming what it takes. THE provider's door: every function below that takes an ASIN
+     * is fed by this one.
      */
     searchProducts(args: SearchProductsArgs): Promise<AmazonSearchResult>;
 
@@ -14336,7 +14341,7 @@ interface amctheatresShowtime {
 
 interface amctheatresShowtimesArgs {
   theatre: string; // ref or url from findTheatres
-  date?: string; // YYYY-MM-DD; default today
+  date?: string; // YYYY-MM-DD, today or later; default today. A day that is over is refused
 }
 
 interface amctheatresShowtimes {
@@ -16833,7 +16838,7 @@ type AppStorePlatform = "iphone" | "ipad" | "mac";
 interface SearchAppsArgs {
   term: string;
   platform?: AppStorePlatform;
-  genreId?: string | number;
+  genreId?: string | number; // a category id or name from listCategories, e.g. 6014 or "Games"
   country?: string;
   limit?: number;
 }
@@ -16842,8 +16847,9 @@ interface AppStoreSearchResult {
   term: string;
   platform: AppStorePlatform;
   country: string;
-  total: number;
+  total: number; // how many apps Apple answered with; with genreId, how many of them are in it
   apps: AppStoreApp[];
+  coverage: ListCoverage;
 }
 
 interface GetAppArgs {
@@ -17189,6 +17195,15 @@ interface ListReviewsResult {
   reviews: AppStoreReview[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Search every iPhone, iPad and Mac app Apple lists, read one app's price, rating, reviews,
    * in-app purchases and privacy labels, and see what is charting right now — off Apple's own
@@ -17198,8 +17213,10 @@ interface ListReviewsResult {
     /**
      * Search the App Store for what a person would actually type — "budget tracker", "slack",
      * "photo editor" — and get back the apps Apple's own store search ranks, narrowable by
-     * platform (iPhone/iPad/Mac), category and store country. THE door: every id-taking function
-     * in this provider is fed by an id this returns.
+     * platform (iPhone/iPad/Mac), category (`genreId`, an id or a name such as "Games") and store
+     * country. Apple gives at most 200 apps for a term and no way to page: `coverage` says whether
+     * that or `limit` cut the answer, and `genreId` picks from those 200. THE door: every
+     * id-taking function in this provider is fed by an id this returns.
      */
     searchApps(args: SearchAppsArgs): Promise<AppStoreSearchResult>;
 
@@ -18385,7 +18402,7 @@ interface archive_orgAvailability {
 }
 
 interface archive_orgSnapshotOptions {
-  scope?: "exact" | "prefix"; // default: "prefix" for a bare domain (every page under it), "exact" for a url with a path
+  scope?: "exact" | "prefix"; // default: "prefix" for a bare domain (every page under it), "exact" for a url with a path; "prefix" with a path lists the pages under that path
   limit?: number; // 1-500, default 50 — newest first
   pathContains?: string[]; // keep only urls whose path contains one of these, e.g. ["about", "team", "contact"]
 }
@@ -18518,9 +18535,10 @@ interface ListCoverage {
      * Lists what the Wayback Machine has captured, newest first. A bare domain ("humanlayer.dev")
      * returns the newest capture of every distinct page under it — narrow it with `pathContains:
      * ["about", "team", "contact"]`. A url with a path returns every distinct VERSION of that one
-     * page, which is the axis that answers "was this ever on the page". Each row carries the
-     * capture timestamp, the original url and its browsable archive url. Use getSnapshot to read
-     * one.
+     * page, which is the axis that answers "was this ever on the page". `{ scope: "prefix" }` on a
+     * url with a path returns every page under that path ("humanlayer.dev/docs"). Each row carries
+     * the capture timestamp, the original url and its browsable archive url. Use getSnapshot to
+     * read one.
      */
     listSnapshots(site: string, opts?: archive_orgSnapshotOptions): Promise<archive_orgSnapshotList>;
 
@@ -19277,7 +19295,7 @@ interface ArticleProduct {
   category: string | null;
   finish: string | null;
   prices: ArticlePrice[];
-  dimensions: { height: string | null; width: string | null; depth: string | null };
+  dimensions: { height: string | null /* inches: "32" */; width: string | null; depth: string | null };
   specs: { key: string; value: string }[];
   features: string[];
   care: string[];
@@ -24252,7 +24270,7 @@ interface bestbuyProduct {
   url: string | null;
   imageUrl: string | null;
   onlineAvailability: boolean | null;
-  inStoreAvailability: boolean;
+  inStoreAvailability: boolean | null;
   manufacturer: string | null;
   modelNumber: string | null;
   upc: string | null;
@@ -24473,13 +24491,13 @@ interface bestbuyTradeInQuote {
      * matching products — name, sale/regular price, online and in-store availability and review
      * stats. With a Best Buy developer key (yours, on the `x-bowmark-vendor-key-bestbuy` header)
      * it reads the documented Products API and also fills UPC. With no key it reads bestbuy.com's
-     * own search results page, where `upc` is null. `pageSize` caps the row count (default 10).
-     * The array carries `coverage`: `available` is Best Buy's own match count, and
-     * `coverage.nextCursor` passed back as `after` with the same query reads on (the keyless page
-     * shows 18 a page); null at the end. The keyless page fills only its first few cards itself;
-     * the rest are read from Best Buy's own product gateway, whose rows carry `onlineAvailability:
-     * null` (it does not say stock to this caller). A page whose cards could not all be read says
-     * `stopReason: "source-failed"`.
+     * own search results page, where `upc` is null and `inStoreAvailability` is null unless the
+     * card states store pickup. `pageSize` caps the row count (default 10). The array carries
+     * `coverage`: `available` is Best Buy's own match count, and `coverage.nextCursor` passed back
+     * as `after` with the same query reads on (the keyless page shows 18 a page); null at the end.
+     * The keyless page fills only its first few cards itself; the rest are read from Best Buy's
+     * own product gateway, whose rows carry `onlineAvailability: null` (it does not say stock to
+     * this caller). A page whose cards could not all be read says `stopReason: "source-failed"`.
      */
     search(args: string | {query: string, pageSize?: number, after?: string /* `coverage.nextCursor` of the previous answer, passed back unchanged with the same query */}): Promise<bestbuyProduct[]>;
 
@@ -24487,8 +24505,8 @@ interface bestbuyTradeInQuote {
      * Looks up one product by Best Buy's own numeric SKU (the id `search`'s rows carry) and
      * returns its full detail — the same fields as `search`. With a Best Buy developer key
      * (`x-bowmark-vendor-key-bestbuy`) it reads the documented Products API; with no key it reads
-     * the SKU's own page data, where the UPC is null and `inStoreAvailability` is not known
-     * (false).
+     * the SKU's own page data, where the UPC is null and `inStoreAvailability` is null (not
+     * stated).
      */
     getProduct(sku: string | number): Promise<bestbuyProduct>;
 
@@ -29316,8 +29334,9 @@ interface ListAvailabilityArgs {
 
 interface RoomRate {
   roomType: string; // the site's own room name, e.g. "Superior Double or Twin Room"
-  pricePerNight: number | null;
-  totalPrice: number | null;
+  sleeps: number | null; // the most guests this price covers in one room; a room is listed once per number of guests
+  pricePerNight: number | null; // one room
+  totalPrice: number | null; // one room, the whole stay
   roomsLeft: number | null; // "We have 3 left"; null when the site states no scarcity
   cancellationPolicy: "free_cancellation" | "non_refundable" | "cancellation_fee" | null;
   cancellationDetail: string | null; // e.g. "before November 12, 2026", or for cancellation_fee "Costs first night to cancel"; null for non_refundable or when absent
@@ -29337,7 +29356,7 @@ interface CheckPriceArgs {
   checkIn: string; // YYYY-MM-DD
   checkOut: string; // YYYY-MM-DD
   adults?: number; // default 2
-  rooms?: number; // default 1
+  rooms?: number; // default 1; it decides which rooms booking.com offers the party, never the price, which stays per room
 }
 
 interface FilterOption {
@@ -29461,7 +29480,9 @@ interface AccountProfile {
     /**
      * Check a specific property's own room rate table for given dates — every room offered, its
      * price in USD, how many are left, cancellation policy and whether breakfast is included.
-     * `rates[].totalPrice` and `rates[].pricePerNight` are USD in Bowmark's production route.
+     * `rates[].totalPrice` and `rates[].pricePerNight` are USD in Bowmark's production route. Each
+     * rate is ONE room for the whole stay, whatever `rooms` is: for several rooms add up the ones
+     * you pick, by `sleeps`.
      */
     checkPrice(args: CheckPriceArgs): Promise<PropertyPriceCheck>;
 
@@ -33026,16 +33047,18 @@ interface CaliberhealthJobListing {
 
 interface CaliberhealthSearchResult {
   jobs: CaliberhealthJobListing[];
-  jobsOnPage: number;
-  page: number;
+  jobsOnPage: number; // job cards on `page`, before the filters
+  page: number; // the page read, or the last of the pages read
+  pagesRead: number;
   hasMorePages: boolean;
+  warnings?: string[]; // set only when a later page could not be read
 }
 
 interface CaliberhealthSearchArgs {
   specialty?: string; // substring of a card's specialty, or of its credential + specialty ("MD/DO OB/GYN, Hospitalist")
-  location?: string;
-  keywords?: string;
-  page?: number;
+  location?: string; // a US state, by code or name ("TX", "Texas"), several of them ("TX, CA"), or a zip code; the board names no city
+  keywords?: string; // substring of the job title
+  page?: number; // read exactly this page, 10 jobs each
 }
 
 interface CaliberhealthJobDetail {
@@ -33063,8 +33086,10 @@ interface CaliberhealthJobDetail {
   interface Unit {
     /**
      * Runs Caliber Healthcare Solutions' own live job-board search and returns the real open
-     * locum-tenens jobs on the requested page, filtered by specialty/location/keywords. Call again
-     * with an incremented `page` while `hasMorePages` is true.
+     * locum-tenens jobs, filtered by specialty/location/keywords. The filters run over the board
+     * 10 jobs at a time: without `page` a filtered search reads on until it has 10 matches or the
+     * board ends (up to about a minute), and `page` in the answer is the last one read; for more,
+     * call again with that `page` + 1 while `hasMorePages` is true, which reads one page.
      */
     search(args?: CaliberhealthSearchArgs): Promise<CaliberhealthSearchResult>;
 
@@ -38395,9 +38420,11 @@ interface KayakFlight {
   toAirport?: string;
   backToAirport?: string; // round trip: where the way back lands
   stops: number;
-  depart: string; // ISO-ish local departure
+  depart: string; // clock time only, "4:01 PM"; dates are in `legs`
   arrive: string;
   durationMinutes: number | null;
+  // the way there, then on a round trip the way back; stops and times above are the first one's
+  legs?: { from: string | null; to: string | null; departAt: string | null /* local, "2027-02-10T16:01:00" */; arriveAt: string | null; durationMinutes: number | null; stops: number; flights: string[] /* "IB 4241" */ }[];
   url?: string; // this brand's results URL for the query
 }
 
@@ -63953,8 +63980,8 @@ interface EventbriteSearchArgs {
   location: string;
   category?: string;
   free?: boolean;
-  startDate?: string;
-  endDate?: string;
+  startDate?: string; // YYYY-MM-DD; alone, from this day on
+  endDate?: string; // YYYY-MM-DD; alone, from today to this day
   page?: number;
 }
 
@@ -64019,9 +64046,10 @@ interface EventbriteListNearbyCitiesResult {
     /**
      * Searches live events by location (a city/region like "New York, NY", or the literal string
      * "online"), with an optional category or free-text keyword, an optional free: true (free
-     * events only) and an optional start/end date range, and returns each match's id, title, url,
-     * start time, timezone and venue. Paged (20/page); call again with "page" incremented. Ticket
-     * price is NOT on this result — call getEvent for it.
+     * events only) and an optional date range ("startDate", "endDate" or both, YYYY-MM-DD; one
+     * alone leaves the other end open), and returns each match's id, title, url, start time,
+     * timezone and venue. Paged (20/page); call again with "page" incremented. Ticket price is NOT
+     * on this result — call getEvent for it.
      */
     searchEvents(args: EventbriteSearchArgs): Promise<EventbriteSearchResult>;
 
@@ -66627,7 +66655,7 @@ interface FandangoShowtimesResult {
 
 interface FandangoShowtimesArgs {
   zip: string;
-  date?: string; // YYYY-MM-DD; today when omitted
+  date?: string; // YYYY-MM-DD, today or later; today when omitted
   movie?: string; // keep only titles containing this text
   page?: number; // 10 theaters a page, from 1
 }
@@ -67493,7 +67521,7 @@ interface FareharborSlot {
   isSoldOut: boolean;
   isWaitlist: boolean;
   isBookableOnlyByPhone: boolean;
-  approximateCapacity: number | null; // FareHarbor's own approximate figure; reads 0 on slots that still book.
+  approximateCapacity: number | null; // FareHarbor's own approximate figure; null when the operator hides it.
   bookingUrl: string;
 }
 
@@ -77026,7 +77054,7 @@ interface GithubCommit {
 interface GithubListCommitsOptions {
   sha?: string;
   since?: string;
-  until?: string;
+  until?: string; // a bare day includes that whole day, UTC
   author?: string; // a login or an email: only commits by that author
   per_page?: number;
   page?: number;
@@ -77133,7 +77161,7 @@ interface GithubUserRepository {
 }
 
 interface GithubGetUserRepositoriesOptions {
-  sort?: "created" | "updated" | "pushed" | "full_name";
+  sort?: "created" | "updated" | "pushed" | "full_name" | "stars";
   direction?: "asc" | "desc";
   per_page?: number;
   page?: number;
@@ -77278,7 +77306,7 @@ interface GithubReadme {
 
 interface GithubListOrganizationRepositoriesOptions {
   type?: "all" | "public" | "sources" | "forks" | "member";
-  sort?: "created" | "updated" | "pushed" | "full_name";
+  sort?: "created" | "updated" | "pushed" | "full_name" | "stars";
   direction?: "asc" | "desc";
   per_page?: number;
   page?: number;
@@ -77697,17 +77725,17 @@ interface ListCoverage {
      * Returns a public repo's commit log off GitHub's own unauthenticated REST commits endpoint —
      * each commit's sha, author name/email, author date, message and its own github.com URL.
      * `options.sha` starts from a branch/tag/commit other than the default branch;
-     * `options.since`/`until` (ISO 8601) window by date; `options.author` (a login or an email)
-     * keeps only that author's commits; `options.per_page` (GitHub's own 1-100 ceiling, default
-     * 30) and `options.page` page through history. Unauthenticated calls are capped at 60
-     * requests/hour per IP — GitHub's own published ceiling, not something this provider adds.
-     * THROWS on an unknown owner/repo (404) or a rate limit (403/429); a repo with no commits yet
-     * (409, GitHub's own empty-history response) returns `commits: []`, not a throw. `coverage`
-     * says how much of the list this page is (`stopReason`, and `nextCursor` while more remains);
-     * pass `coverage.nextCursor` back as `options.after` with the same other options to read the
-     * next page (a search stops at the 1,000-result cap GitHub sets and says so). A commit-log
-     * cursor is pinned to the commit the first page started at, so new commits landing between
-     * pages never shift it.
+     * `options.since`/`until` (ISO 8601) window by date, and a bare `until` day includes that
+     * whole day (UTC); `options.author` (a login or an email) keeps only that author's commits;
+     * `options.per_page` (GitHub's own 1-100 ceiling, default 30) and `options.page` page through
+     * history. Unauthenticated calls are capped at 60 requests/hour per IP — GitHub's own
+     * published ceiling, not something this provider adds. THROWS on an unknown owner/repo (404)
+     * or a rate limit (403/429); a repo with no commits yet (409, GitHub's own empty-history
+     * response) returns `commits: []`, not a throw. `coverage` says how much of the list this page
+     * is (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back as
+     * `options.after` with the same other options to read the next page (a search stops at the
+     * 1,000-result cap GitHub sets and says so). A commit-log cursor is pinned to the commit the
+     * first page started at, so new commits landing between pages never shift it.
      */
     listCommits(owner: string, repo: string, options?: GithubListCommitsOptions): Promise<GithubListCommitsResult>;
 
@@ -77784,12 +77812,12 @@ interface ListCoverage {
      * terminal crash"`; add `is:issue` or `is:pr` to narrow. Returns `totalCount` and each hit's
      * number, title, state, whether it is a PR, author, labels, comment count, dates, repository
      * (`owner/name`) and URL. `options.sort` (`comments`/`reactions`/`created`/`updated`, default
-     * relevance), `options.order`, `options.per_page` (1-100) and `options.page`. Uses the
-     * stricter search ceiling: 10 requests/minute per IP. THROWS on an invalid query (422) or a
-     * rate limit (403/429). `coverage` says how much of the list this page is (`stopReason`, and
-     * `nextCursor` while more remains); pass `coverage.nextCursor` back as `options.after` with
-     * the same other options to read the next page (a search stops at the 1,000-result cap GitHub
-     * sets and says so).
+     * relevance), `options.order` (`desc`/`asc`; `asc` needs a `sort`), `options.per_page` (1-100)
+     * and `options.page`. Uses the stricter search ceiling: 10 requests/minute per IP. THROWS on
+     * an invalid query (422) or a rate limit (403/429). `coverage` says how much of the list this
+     * page is (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back
+     * as `options.after` with the same other options to read the next page (a search stops at the
+     * 1,000-result cap GitHub sets and says so).
      */
     searchIssues(query: string, options?: GithubSearchIssuesOptions): Promise<GithubSearchIssuesResult>;
 
@@ -77846,14 +77874,15 @@ interface ListCoverage {
      * Lists every PUBLIC repository a user owns, off GitHub's own unauthenticated REST endpoint.
      * Each row carries the repo's name, description, fork/archived flags, default branch,
      * star/fork counts, primary language, URL and update/push timestamps. `options.sort`
-     * (`created`/`updated`/`pushed`/`full_name`, default `full_name`) and `options.direction`
-     * (`asc`/`desc`) control ordering; `options.per_page` (1-100, default 30) and `options.page`
-     * page through a user with many repos. Shares the same 60 requests/hour per IP unauthenticated
-     * ceiling as `listCommits`/`listReleases`/`getRepo`. THROWS on an unknown username (404) or a
-     * rate limit (403/429); a user who owns no public repos returns `repositories: []`, not a
-     * throw. `coverage` says how much of the list this page is (`stopReason`, and `nextCursor`
-     * while more remains); pass `coverage.nextCursor` back as `options.after` with the same other
-     * options to read the next page.
+     * (`created`/`updated`/`pushed`/`full_name`/`stars`, default `full_name`) and
+     * `options.direction` (`asc`/`desc`) control ordering (`stars`, most first, is read off
+     * GitHub's search, which serves 1,000 repos at most); `options.per_page` (1-100, default 30)
+     * and `options.page` page through a user with many repos. Shares the same 60 requests/hour per
+     * IP unauthenticated ceiling as `listCommits`/`listReleases`/`getRepo`. THROWS on an unknown
+     * username (404) or a rate limit (403/429); a user who owns no public repos returns
+     * `repositories: []`, not a throw. `coverage` says how much of the list this page is
+     * (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back as
+     * `options.after` with the same other options to read the next page.
      */
     getUserRepositories(username: string, options?: GithubGetUserRepositoriesOptions): Promise<GithubGetUserRepositoriesResult>;
 
@@ -77861,11 +77890,12 @@ interface ListCoverage {
      * Lists an organization's public repositories off GitHub's own unauthenticated REST endpoint —
      * same row shape as `getUserRepositories` (name, description, fork/archived flags, default
      * branch, stars, forks, language, URL, timestamps). `options.type`
-     * (`all`/`public`/`sources`/`forks`/`member`), `sort`, `direction`, `per_page` (1-100) and
-     * `page`. Shares the 60 requests/hour per IP ceiling. THROWS on an unknown organization (404)
-     * or a rate limit (403/429). `coverage` says how much of the list this page is (`stopReason`,
-     * and `nextCursor` while more remains); pass `coverage.nextCursor` back as `options.after`
-     * with the same other options to read the next page.
+     * (`all`/`public`/`sources`/`forks`/`member`), `sort`
+     * (`created`/`updated`/`pushed`/`full_name`/`stars`, default `created`), `direction`,
+     * `per_page` (1-100) and `page`. Shares the 60 requests/hour per IP ceiling. THROWS on an
+     * unknown organization (404) or a rate limit (403/429). `coverage` says how much of the list
+     * this page is (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor`
+     * back as `options.after` with the same other options to read the next page.
      */
     listOrganizationRepositories(org: string, options?: GithubListOrganizationRepositoriesOptions): Promise<GithubGetUserRepositoriesResult>;
 
@@ -82102,7 +82132,10 @@ interface ReverseGeocodeResult {
 }
 
 interface GetPlaceArgs {
-  query: string;
+  query?: string; // A name plus address. Or pass one of the three below.
+  featureId?: string;
+  placeId?: string;
+  url?: string; // A searchPlaces row's `url`, or any Maps place link
   serviceOptions?: boolean; // Opt in to a browser read of the About tab's Service options row, on top of
     // what the default call reads. Rides the caller's Google session when one is
     // granted; never required. Anonymous reads get Google's "limited view".
@@ -82439,10 +82472,10 @@ interface ListCoverage {
      * no Service options section (measured 2026-09-30 against Pagliacci Pizza, Thai Tom and Dick's
      * Drive-In), so it only adds anything with the caller's own Google session granted, and pushes
      * a `warnings` entry rather than staying silent when the panel came back limited. A THIRD
-     * reading of searchPlaces' door: takes the same resolving query geocodeAddress does (typically
-     * a name plus address, since this does not take a feature id — measured live, neither the raw
-     * id nor a cid string resolves through this door), and throws when the query names a category
-     * or list rather than one business.
+     * reading of searchPlaces' door: takes exactly one of `query` (a name plus address),
+     * `featureId`, `placeId` or `url` (each as a searchPlaces row carries it; also any Maps place,
+     * ?cid= or maps.app.goo.gl link), and throws when the query names a category or list rather
+     * than one business.
      */
     getPlace(args: GetPlaceArgs): Promise<GetPlaceResult>;
 
@@ -83166,7 +83199,7 @@ interface GooglePlayReviewsResult {
      * in-app purchase range, ads, content rating, chart rank, version and minimum Android, release
      * and update dates, icon/cover/trailer/screenshots, permissions, and the full data-safety form
      * (data shared, data collected, purposes, security practices). `hl`/`gl` pick the store
-     * language and country.
+     * language and country; a code that names neither is refused.
      */
     getApp(args: GetAppArgs): Promise<GooglePlayApp>;
 
@@ -85704,15 +85737,16 @@ interface HackerNewsGetThreadArgs {
      * Search Hacker News comments for community discussion and opinion on a topic. Keyword search
      * over every Hacker News comment (not just stories), through HN's own search (hn.algolia.com)
      * — what the community said. Each hit has the plain-text comment, author, post date, and the
-     * story it was posted under. `since` / `until` filter by date (ISO date or unix seconds);
-     * `sort` is "relevance" (default) or "date" (newest first); `limit` 1-100 per answer, default
-     * 20. The array carries `coverage`; pass `coverage.nextCursor` back as `after` (same query,
-     * sort, since and until) to read on. HN search serves only the first 1,000 matches of a
-     * relevance search, so that walk ends `source-cap` there (and shifts if matches are added
-     * mid-walk): sort "date" reads every match, to the oldest. Words match as written (no typo
-     * matching), so `coverage.available` is HN's exact count; a walk that cannot confirm it ends
-     * `unknown`, never `complete`. Research community opinion and discussion. Returns [] on no
-     * match. Example: searchComments({ query: "rust", since: "2026-01-01" }).
+     * story it was posted under. `since` / `until` filter by date (ISO date or unix seconds; a
+     * bare `until` date includes that whole day, UTC); `sort` is "relevance" (default) or "date"
+     * (newest first); `limit` 1-100 per answer, default 20. The array carries `coverage`; pass
+     * `coverage.nextCursor` back as `after` (same query, sort, since and until) to read on. HN
+     * search serves only the first 1,000 matches of a relevance search, so that walk ends
+     * `source-cap` there (and shifts if matches are added mid-walk): sort "date" reads every
+     * match, to the oldest. Words match as written (no typo matching), so `coverage.available` is
+     * HN's exact count; a walk that cannot confirm it ends `unknown`, never `complete`. Research
+     * community opinion and discussion. Returns [] on no match. Example: searchComments({ query:
+     * "rust", since: "2026-01-01" }).
      */
     searchComments(args: string | HackerNewsSearchCommentsArgs): Promise<HackerNewsCommentHit[]>;
 
@@ -93716,7 +93750,7 @@ interface ihgRow {
   lowestCashOnlyCost: { baseAmount: string; ratePlanType: string | null } | null;
   highestCashOnlyCost: { baseAmount: string; ratePlanType: string | null } | null;
   propertyCurrency: string | null;
-  distance: number | null;
+  distance: number | null; // miles by IHG's own count, which can pass the straight-line radius
   distanceKm: number | null;
 }
 
@@ -93833,9 +93867,9 @@ interface ihgOffer {
      * Searches IHG's live cash availability for a destination and increasing ISO
      * check-in/check-out dates. Returns IHG's hotel mnemonic, brand code, availability status,
      * cash-price range, currency and distance; IHG's availability endpoint does not include
-     * display names.
+     * display names. An empty list means IHG has no hotel in the radius.
      */
-    search(args: {destination: string, checkIn: string, checkOut: string, adults?: number, rooms?: number, radius?: number}): Promise<ihgRow[]>;
+    search(args: {destination: string, checkIn: string, checkOut: string, adults?: number, rooms?: number, radius?: number /* miles from the place in a straight line, default 30. IHG gives at most the 250 nearest hotels. */}): Promise<ihgRow[]>;
 
     /**
      * Resolves a place name to IHG's destination candidates (city, airport, landmark) with their
@@ -93933,7 +93967,7 @@ interface IkeaSearchProduct {
 
 interface SearchProductsArgs {
   query: string;
-  limit?: number;
+  limit?: number; // How many products, default 50. IKEA answers one search with 1000 at most.
 }
 
 interface SuggestSearchTermsArgs {
@@ -95409,7 +95443,7 @@ interface IndeedSearchJobsArgs {
   location?: string;
   country?: string; // two-letter country of the Indeed site to search, e.g. "CA", "GB", "DE"; default "US"
   limit?: number; // listings to collect, paging the site's own results; omitted reads one page; capped at 500
-  postedWithinDays?: number; // only listings posted in the last N days (Indeed's own filter)
+  postedWithinDays?: number; // only listings posted in the last N days (Indeed's own filter; the older ads it adds to a short page are left out)
   after?: string; // `coverage.nextCursor` of an earlier answer, unchanged; it carries the search, which wins over the filters beside it
 }
 
@@ -95454,7 +95488,7 @@ interface IndeedJobResult {
   remote: boolean;
   salary: IndeedSalary | null;
   postedRelative: string | null;
-  postedAt: string | null; // ISO timestamp off the card's own publication date
+  postedAt: string | null; // ISO timestamp of the first publication; a reposted job reads older here than in `postedRelative`
   snippet: string | null;
   url: string;
 }
@@ -95576,8 +95610,10 @@ interface IndeedSalaryDetails {
      * search) for the rest, skipping listings already returned; null at the last page. After a
      * page failed it points at that page, so the same call tries it again. `coverage` does not
      * survive `JSON.stringify(rows)`, so read it before returning the rows. `postedWithinDays` is
-     * Indeed's own posted-within filter. `salary` is null when Indeed's own listing carries none —
-     * that is the site's answer, not a gap; `salary.max` is null on a "From $16" card.
+     * Indeed's own posted-within filter; the older ads Indeed adds when a search runs short are
+     * left out, and the run's notes say how many. `salary` is null when Indeed's own listing
+     * carries none — that is the site's answer, not a gap; `salary.max` is null on a "From $16"
+     * card.
      */
     searchJobs(args: IndeedSearchJobsArgs): Promise<IndeedJobResult[]>;
 
@@ -96478,7 +96514,7 @@ interface InstacartListDealsArgs {
   postalCode: string;
   latitude: number;
   longitude: number;
-  maxDeals?: number; // Default 20, max 50.
+  maxDeals?: number; // Default 20, max 100.
 }
 
 interface InstacartDeal extends InstacartItem {
@@ -96524,7 +96560,7 @@ interface InstacartListDepartmentProductsArgs {
   postalCode: string;
   latitude: number;
   longitude: number;
-  maxProducts?: number; // Default 20, max 50.
+  maxProducts?: number; // Default 20, max 100.
 }
 
 interface InstacartDepartmentProducts {
@@ -96532,6 +96568,8 @@ interface InstacartDepartmentProducts {
   departmentName: string;
   slug: string;
   products: InstacartItem[];
+  coverage: ListCoverage;
+  warnings?: string[];
 }
 
 interface InstacartGetDeliveryEstimateArgs {
@@ -96859,6 +96897,15 @@ interface InstacartSearchHelpArticlesArgs {
 
 type InstacartSearchHelpArticlesResult = { id: string /* Identifier for the help article. */; sectionId: string /* Identifier for the section containing the article. */; title: string /* The help article’s title. */; snippet: string /* A short preview of the help article. */; searchEventId: string; __typename: string }[];
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
 interface InstacartReorderArgs {
   orderId: string; // from listOrders()
 }
@@ -96982,7 +97029,9 @@ interface InstacartUpdateMyAccountResult {
 
     /**
      * Lists what is on sale at a store right now — its Sales collection, with each product's
-     * regular and sale price and the coupon-style savings line Instacart shows.
+     * regular and sale price and the coupon-style savings line Instacart shows. `maxDeals` up to
+     * 100, about all Instacart lists; the array also carries `coverage`, which says whether
+     * `maxDeals` or Instacart cut it.
      */
     listDeals(args: InstacartListDealsArgs): Promise<InstacartDeal[]>;
 
@@ -96992,7 +97041,11 @@ interface InstacartUpdateMyAccountResult {
      */
     listDepartments(args: InstacartListDepartmentsArgs): Promise<InstacartDepartment[]>;
 
-    /** Lists the products in one store department or aisle by its slug, each with price and stock. */
+    /**
+     * Lists the products in one store department or aisle by its slug, each with price and stock.
+     * `maxProducts` up to 100, about all Instacart lists of one; `coverage` says whether
+     * `maxProducts` or Instacart cut it.
+     */
     listDepartmentProducts(args: InstacartListDepartmentProductsArgs): Promise<InstacartDepartmentProducts>;
 
     /**
@@ -100075,7 +100128,7 @@ interface SearchProductsArgs {
   count?: number; // Rows per page, 1-200 (default 25) — 200 walks ~1,000 sale items in 6 calls.
   after?: string; // coverage.nextCursor from the previous answer, passed back unchanged with the same
     // other arguments, instead of start (keeps that answer's count).
-  sort?: string; // One of listSortOptions()' ids, e.g. "Price-Low-to-High".
+  sort?: string; // "Price-Low-to-High" | "Price-High-to-Low" | "Top-Rated" | "Newest" | "Best Seller", in any case; one J.Crew does not have is refused.
   refine?: Record<string, string>; // Filters, refinement id -> value from listSearchRefinements(), e.g.
     // { c_isSaleSkuUs: "true" } (items actually marked down),
     // { c_productGender: "Men" } (keeps women's items out of a search),
@@ -100251,7 +100304,7 @@ interface BrowseCategoryArgs {
   count?: number; // Rows per page, 1-200 (default 25) — 200 walks ~1,000 sale items in 6 calls.
   after?: string; // coverage.nextCursor from the previous answer, passed back unchanged with the same
     // other arguments, instead of start (keeps that answer's count).
-  sort?: string; // One of listSortOptions()' ids, e.g. "Price-Low-to-High".
+  sort?: string; // "Price-Low-to-High" | "Price-High-to-Low" | "Top-Rated" | "Newest" | "Best Seller", in any case; one J.Crew does not have is refused.
   refine?: Record<string, string>; // Filters, refinement id -> value from listSearchRefinements(), e.g.
     // { c_isSaleSkuUs: "true" } (items actually marked down),
     // { c_productGender: "Men" } (keeps women's items out of a search),
@@ -102492,9 +102545,11 @@ interface KayakFlight {
   toAirport?: string;
   backToAirport?: string; // round trip: where the way back lands
   stops: number;
-  depart: string; // ISO-ish local departure
+  depart: string; // clock time only, "4:01 PM"; dates are in `legs`
   arrive: string;
   durationMinutes: number | null;
+  // the way there, then on a round trip the way back; stops and times above are the first one's
+  legs?: { from: string | null; to: string | null; departAt: string | null /* local, "2027-02-10T16:01:00" */; arriveAt: string | null; durationMinutes: number | null; stops: number; flights: string[] /* "IB 4241" */ }[];
   url?: string; // this brand's results URL for the query
 }
 
@@ -105236,7 +105291,7 @@ interface LandsEndSearchArgs {
   onSale?: boolean; // Keep only items priced below full retail. Walks the catalogue (up to 500
     // matches) until limit sale items are found.
   promoCode?: string; // A promo code (e.g. from getActivePromo) — fills promoPrice per product.
-  sort?: "relevance" | "price_ascending" | "price_descending";
+  sort?: "relevance" | "price_ascending" | "price_descending"; // The site's own order: ascending goes by each product's lowest price (`price`), descending by its highest (`maxPrice`).
   page?: number;
   limit?: number; // 1-100, default 24.
   after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged with the same query, sizes, sort and onSale (wins over `page`, and keeps that answer's page size).
@@ -108889,7 +108944,7 @@ interface LinkedinJobSearchResult {
 interface LinkedinJobSearchQuery {
   keywords?: string;
   location?: string;
-  geoId?: string; // LinkedIn's numeric region id, where a place name is ambiguous
+  geoId?: string; // LinkedIn's numeric region id, where a place name is ambiguous; it wins over `location`, and `warnings` says so
   postedWithin?: "24h" | "week" | "month";
   limit?: number; // default 10, capped at 1000
   after?: string; // `coverage.nextCursor` of an earlier answer to the same search, unchanged
@@ -112871,7 +112926,7 @@ type MangoCountry = "us" | "ca";
 interface MangoSearchArgs {
   query?: string; // Shopper words — "sweater", "long sleeve shirt". Matched to a category; with no category match, to product names.
   category?: string; // A category id from listCategories(); overrides the match.
-  gender?: "men" | "women" | "kids";
+  gender?: "men" | "women" | "girls" | "boys" | "baby" | "kids"; // Without one (here or in the query) men's is searched, or women's for a word only it has ("dress"). Mango lists girls and boys apart: "kids" reads one list and says which.
   size?: string; // Size label as Mango prints it: "M", "XL", "32", "One size".
   onSaleOnly?: boolean;
   inStockOnly?: boolean;
@@ -112951,9 +113006,9 @@ interface ListCoverage {
 
   /**
    * Mango (mango.com) fashion store, US catalog by default or the Canadian store (country: "ca",
-   * CAD prices). Lists a men's/women's category (sweaters, shirts, jeans…) with per-color price,
-   * sale compare-at price and per-size stock, filtered by size, on-sale and in-stock; and reads
-   * one product's variant sizes, prices and live stock.
+   * CAD prices). Lists a men's, women's, girls' or boys' category (sweaters, shirts, jeans…)
+   * with per-color price, sale compare-at price and per-size stock, filtered by size, on-sale
+   * and in-stock; and reads one product's variant sizes, prices and live stock.
    */
   interface Unit {
     /**
@@ -112969,7 +113024,9 @@ interface ListCoverage {
      * offset/nextOffset (hasMore says the category goes on), from the US store or the Canadian one
      * (country: "ca", CAD). One call reads up to 400 listed products, which is most categories
      * whole; the largest (women's dresses, tops, pants) and a query no category matches ("socks",
-     * matched by name) run longer, so zero hits with hasMore true is not a none: keep paging. The
+     * matched by name) run longer, so zero hits with hasMore true is not a none: keep paging.
+     * Mango has no text search: words are matched to a category (a colour word, "red dress", to
+     * the product's own colours), and words that narrowed nothing are named in the run notes. The
      * way in; returns the productId getProduct takes.
      */
     searchProducts(args: MangoSearchArgs | string): Promise<MangoSearchResult>;
@@ -121218,9 +121275,11 @@ interface KayakFlight {
   toAirport?: string;
   backToAirport?: string; // round trip: where the way back lands
   stops: number;
-  depart: string; // ISO-ish local departure
+  depart: string; // clock time only, "4:01 PM"; dates are in `legs`
   arrive: string;
   durationMinutes: number | null;
+  // the way there, then on a round trip the way back; stops and times above are the first one's
+  legs?: { from: string | null; to: string | null; departAt: string | null /* local, "2027-02-10T16:01:00" */; arriveAt: string | null; durationMinutes: number | null; stops: number; flights: string[] /* "IB 4241" */ }[];
   url?: string; // this brand's results URL for the query
 }
 
@@ -133152,7 +133211,7 @@ interface OpenTableSearchArgs {
   date?: string; // "YYYY-MM-DD", default tomorrow (UTC)
   time?: string; // "HH:mm" 24h, local to the restaurants, default "19:00"
   partySize?: number; // 1-20, default 2
-  latitude?: number; // where to search around; orders same-name restaurants nearest first
+  latitude?: number; // where to search around, needed for a cuisine or dish; orders same-name restaurants nearest first
   longitude?: number;
 }
 
@@ -133162,6 +133221,7 @@ interface OpenTableSearchResult {
   time: string;
   partySize: number;
   restaurants: OpenTableRestaurant[];
+  warnings?: string[]; // set when no point was given: which city these results are for
 }
 
 interface OpenTableAvailabilityArgs {
@@ -133236,7 +133296,8 @@ interface OpenTableBookingStatus {
      * and party limit are null there; `checkAvailability` returns them). A query that names no
      * restaurant (a cuisine, a dish) is answered from OpenTable's search page, with those fields
      * filled. It returns no times; pass a row's `restaurantId` to `checkAvailability` for those.
-     * Pass `latitude`/`longitude` to put the restaurants nearest that point first. A real browser
+     * Pass `latitude`/`longitude` to put the restaurants nearest that point first: without them a
+     * cuisine or dish is searched in a city OpenTable picks, named in `warnings`. A real browser
      * load, so expect 10-30 s.
      */
     search(args: string | OpenTableSearchArgs): Promise<OpenTableSearchResult>;
@@ -146484,7 +146545,7 @@ interface RedditSearchResult {
   detail: "full" | "brief"; // "brief" when asked for, or when reddit refused every full post read (the first warning says so)
   posts: RedditPost[] | RedditPostBrief[]; // RedditPostBrief[] under detail "brief"
   nextCursor: string | null; // pass back as "after"; null = no more
-  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null), "limit" = your limit cut the page, "source-cap" = this call's page budget did, "source-failed" = a post reddit refused (named in warnings), "unknown" = empty, and Bowmark could not check that the community exists, or it is a profile or a feed of reddit's own whose list reddit does not serve (warnings say which). Reddit states no total, so `available` is null
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null), "limit" = your limit cut the page, "source-cap" = this call's page budget or its 100 ceiling did, "source-failed" = a post reddit refused (named in warnings), "unknown" = empty, and Bowmark could not check that the community exists, or it is a profile or a feed of reddit's own whose list reddit does not serve (warnings say which). Reddit states no total, so `available` is null
   warnings: string[]; // one line per result reddit refused; the posts are incomplete by these. Under sort "relevance" the first page also says that reddit leaves most posts marked adult out of it
 }
 
@@ -146529,7 +146590,7 @@ interface RedditSubredditPostsResult {
   detail: "full" | "brief";
   posts: RedditPost[] | RedditFeedPost[]; // RedditFeedPost[] under detail "brief"
   nextCursor: string | null;
-  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null), "limit" = your limit cut the page, "source-cap" = this call's page budget did, "source-failed" = a post reddit refused (named in warnings), "unknown" = empty, and Bowmark could not check that the community exists, or it is a profile or a feed of reddit's own whose list reddit does not serve (warnings say which). Reddit states no total, so `available` is null
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null), "limit" = your limit cut the page, "source-cap" = this call's page budget or its 100 ceiling did, "source-failed" = a post reddit refused (named in warnings), "unknown" = empty, and Bowmark could not check that the community exists, or it is a profile or a feed of reddit's own whose list reddit does not serve (warnings say which). Reddit states no total, so `available` is null
   warnings: string[]; // one line per post reddit refused (detail "full"), the page is incomplete by these; one when the page is empty and Bowmark could not check that the community exists
 }
 
@@ -146552,7 +146613,7 @@ interface RedditSubredditSearchResult {
   query: string;
   subreddits: RedditSubredditInfo[];
   nextCursor: string | null;
-  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "source-cap" = you asked for more than one call gives, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditThread {
@@ -146560,7 +146621,7 @@ interface RedditThread {
   sort: "confidence" | "top" | "new" | "controversial" | "old" | "qa";
   comments: RedditComment[]; // nested
   moreComments: { count: number; ids: string[] } | null; // top-level comments still unread when the walk stopped; ids empty
-  coverage: ListCoverage; // how much of the thread's comments came back: `available` is the post's comment count (it counts removed comments, so reaching the end reads "complete" below it). "limit" = your limit stopped the walk, "source-cap" = this call's time budget did, "source-failed" = a slice reddit did not deliver. Whenever comments are left, `nextCursor` is set: pass it back as `after` to continue
+  coverage: ListCoverage; // how much of the thread's comments came back: `available` is the post's comment count (it counts removed comments, so reaching the end reads "complete" below it). "limit" = your limit stopped the walk, "source-cap" = this call's time budget or its 500 ceiling did, "source-failed" = a slice reddit did not deliver. Whenever comments are left, `nextCursor` is set: pass it back as `after` to continue
   warnings: string[]; // what this answer lacks and why (a slice reddit did not deliver); empty when whole
 }
 
@@ -146612,18 +146673,18 @@ interface RedditUserSearch {
   query: string;
   users: RedditUserInfo[];
   nextCursor: string | null; // pass back as `after`
-  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "source-cap" = you asked for more than one call gives, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditUserPosts {
   user: string;
   sort: "new" | "top" | "hot" | "controversial";
-  time: string | null; // only for top / controversial
+  time: string | null; // for top / controversial, and new when you asked for a window
   posts: RedditPost[];
   nextCursor: string | null;
   window: string; // says: a recent window (~1,000 per sort), not the full history
   warnings: string[];
-  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "source-cap" = you asked for more than one call gives, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditPostsByUrl {
@@ -146678,7 +146739,7 @@ interface RedditSubredditBrowse {
   list: "popular" | "new";
   subreddits: RedditSubredditInfo[];
   nextCursor: string | null;
-  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "source-cap" = you asked for more than one call gives, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditCommentHit {
@@ -146728,20 +146789,20 @@ interface RedditHomeFeed {
   time: "hour" | "day" | "week" | "month" | "year" | "all" | null; // only for "top"
   posts: RedditPost[]; // viewer carries the caller's vote / saved / hidden
   nextCursor: string | null; // pass as `after`; null = no more
-  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "source-cap" = you asked for more than one call gives, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditMySubscriptions {
   subreddits: RedditSubredditInfo[];
   nextCursor: string | null;
-  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "source-cap" = you asked for more than one call gives, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditInbox {
   filter: "all" | "unread" | "messages" | "mentions" | "comment_replies" | "post_replies";
   messages: RedditMessage[];
   nextCursor: string | null;
-  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "source-cap" = you asked for more than one call gives, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditPostFlair {
@@ -146844,7 +146905,7 @@ interface RedditUserComments {
   nextCursor: string | null;
   window: string;
   warnings: string[];
-  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "source-cap" = you asked for more than one call gives, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditCommentReplies {
@@ -146859,7 +146920,7 @@ type RedditSavedItem = { kind: "post"; post: RedditPost } | { kind: "comment"; c
 interface RedditSavedList {
   items: RedditSavedItem[]; // newest save first
   nextCursor: string | null;
-  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "source-cap" = you asked for more than one call gives, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditEdited {
@@ -146899,26 +146960,27 @@ interface RedditPlayback {
      * ENFORCED on every sort: a post created before the window opens is never returned, even where
      * reddit itself ignores the window (it does under `new`), so `{sort: "new", time: "day"}` is
      * the last 24 hours, newest first, and the walk stops at older posts — a quiet query can
-     * return fewer than `limit`, or none. `limit` is per page (max 100). COST: with `detail:
-     * "full"` (the default) each result costs reddit ONE extra request (50 results is about 50
-     * requests, so several large searches in one script can exhaust reddit's per-address limit);
-     * when reddit refuses a post's record the post is read off its own thread page instead (a
-     * warning names the few fields that page lacks); a result reddit refuses both ways is left out
-     * and named in `warnings`; when reddit refuses EVERY one both ways, or those reads run past
-     * about 30 s, the call answers brief off the rows the search page already gave (`detail` says
-     * which you got, and the first warning says why), so a full search answers in well under a
-     * minute instead of running into the script limit. `detail: "brief"` costs one request per 7
-     * results instead — it returns each post as the search page shows it (`RedditPostBrief`: id,
-     * title, author, subreddit, permalink, score, comment count, age, nsfw, spoiler, thumbnail and
-     * the matched snippet; NO self-text, link, upvote ratio or flair) — so use brief to scan many
-     * results or run several searches, then `getPost` the few worth reading. Pass `nextCursor`
-     * back as `after`, unchanged, for the next page (it is opaque: reddit pages search 7 posts at
-     * a time and the cursor says where in one of its pages this call stopped). Every post's `id`
-     * is exactly what `getPost` takes. Under `sort: "new"` reddit matches the words anywhere in a
-     * post's body, so a site-wide search returns every recent post that mentions them, unrelated
-     * uses included; for "what does Reddit say about X", keep the default relevance. No match
-     * returns an empty `posts` array; a search page reddit rate limits on every address throws at
-     * once, saying so; a community that does not exist throws.
+     * return fewer than `limit`, or none. `limit` is per page (max 100; asking for more gives 100
+     * and reads `stopReason: "source-cap"`). COST: with `detail: "full"` (the default) each result
+     * costs reddit ONE extra request (50 results is about 50 requests, so several large searches
+     * in one script can exhaust reddit's per-address limit); when reddit refuses a post's record
+     * the post is read off its own thread page instead (a warning names the few fields that page
+     * lacks); a result reddit refuses both ways is left out and named in `warnings`; when reddit
+     * refuses EVERY one both ways, or those reads run past about 30 s, the call answers brief off
+     * the rows the search page already gave (`detail` says which you got, and the first warning
+     * says why), so a full search answers in well under a minute instead of running into the
+     * script limit. `detail: "brief"` costs one request per 7 results instead — it returns each
+     * post as the search page shows it (`RedditPostBrief`: id, title, author, subreddit,
+     * permalink, score, comment count, age, nsfw, spoiler, thumbnail and the matched snippet; NO
+     * self-text, link, upvote ratio or flair) — so use brief to scan many results or run several
+     * searches, then `getPost` the few worth reading. Pass `nextCursor` back as `after`,
+     * unchanged, for the next page (it is opaque: reddit pages search 7 posts at a time and the
+     * cursor says where in one of its pages this call stopped). Every post's `id` is exactly what
+     * `getPost` takes. Under `sort: "new"` reddit matches the words anywhere in a post's body, so
+     * a site-wide search returns every recent post that mentions them, unrelated uses included;
+     * for "what does Reddit say about X", keep the default relevance. No match returns an empty
+     * `posts` array; a search page reddit rate limits on every address throws at once, saying so;
+     * a community that does not exist throws.
      */
     search(query: string | {query: string, subreddit?: string, sort?: "relevance" | "hot" | "top" | "new" | "comments", time?: "hour" | "day" | "week" | "month" | "year" | "all", limit?: number, after?: string, detail?: "full" | "brief"}): Promise<RedditSearchResult>;
 
@@ -146927,27 +146989,28 @@ interface RedditPlayback {
      * score, comment count and body, and the comment TREE — each comment nested under the one it
      * replies to, with its score, author, body (plain text, as reddit renders it), depth and a
      * permalink to that exact reply. `sort` is reddit's own comment sort (default confidence, i.e.
-     * Best); `limit` is how many comments to gather before stopping (default 100, max 500). It
-     * unfolds the thread ITSELF — every "load more" slice and every folded reply branch, one paced
-     * request each — until `limit` or its own time budget (about 22 s; pass your deadline as
-     * `timeoutMs` to move it). Whenever comments are left, `coverage.nextCursor` is set: call
-     * `getPost({ post, after: coverage.nextCursor })` and you get only the comments not yet
-     * returned (each root carries the `parentId` it hangs under), until `nextCursor` is null.
+     * Best); `limit` is the most comments a call gives, replies included (default 100, max 500); a
+     * small one gives top-level comments first, and `moreReplies.count` says what it held back
+     * under each. It unfolds the thread ITSELF — every "load more" slice and every folded reply
+     * branch, one paced request each — until `limit` or its own time budget (about 22 s; pass your
+     * deadline as `timeoutMs` to move it). Whenever comments are left, `coverage.nextCursor` is
+     * set: call `getPost({ post, after: coverage.nextCursor })` and you get only the comments not
+     * yet returned (each root carries the `parentId` it hangs under), until `nextCursor` is null.
      * `coverage.stopReason`: "complete" (everything reddit still serves; `available`, the post's
      * own count, includes removed and deleted comments, so complete can read below it), "limit",
-     * "source-cap" (the time budget), "source-failed" (a slice reddit did not deliver, named in
-     * `warnings`; the cursor retries it). A comment's `moreReplies.count` and the thread's
-     * `moreComments.count` say what is still folded where the walk stopped; their `ids` are empty,
-     * because reddit names a folded branch by an opaque cursor rather than by comment ids. A
-     * deleted author is `null`; `editedAt`, `stickied` and `distinguished` are not on this door
-     * and read `null`/`false`. When reddit refuses the post's own record, the post is read off the
-     * thread's page instead and the first warning names the fields that page lacks. When reddit
-     * refuses the thread itself and this run holds a key for the fallback route, the thread is
-     * read through that route instead: the first warning says so, every "load more" branch reddit
-     * serves is unfolded up to `limit`, 20 requests or the time budget, and `coverage.nextCursor`
-     * (starting `rsc1.`) resumes it on the same route; a post read that way names the fields it
-     * lacks. Without that key, reddit's refusal is thrown as before. Throws when the thread does
-     * not exist.
+     * "source-cap" (the time budget, or the 500 ceiling), "source-failed" (a slice reddit did not
+     * deliver, named in `warnings`; the cursor retries it). A comment's `moreReplies.count` and
+     * the thread's `moreComments.count` say what is still folded where the walk stopped; their
+     * `ids` are empty, because reddit names a folded branch by an opaque cursor rather than by
+     * comment ids. A deleted author is `null`; `editedAt`, `stickied` and `distinguished` are not
+     * on this door and read `null`/`false`. When reddit refuses the post's own record, the post is
+     * read off the thread's page instead and the first warning names the fields that page lacks.
+     * When reddit refuses the thread itself and this run holds a key for the fallback route, the
+     * thread is read through that route instead: the first warning says so, every "load more"
+     * branch reddit serves is unfolded up to `limit`, 20 requests or the time budget, and
+     * `coverage.nextCursor` (starting `rsc1.`) resumes it on the same route; a post read that way
+     * names the fields it lacks. Without that key, reddit's refusal is thrown as before. Throws
+     * when the thread does not exist.
      */
     getPost(post: string | {post: string, sort?: "confidence" | "top" | "new" | "controversial" | "old" | "qa", limit?: number, after?: string, timeoutMs?: number}): Promise<RedditThread>;
 
@@ -147021,14 +147084,14 @@ interface RedditPlayback {
     /**
      * The posts one redditor has submitted, newest (default), top, hot or controversial first —
      * each with title, subreddit, score, comment count, link and permalink. `time` applies to top
-     * and controversial (default all). `limit` up to 100; pass `nextCursor` back as `after`. The
-     * result is a RECENT WINDOW, not a complete history: reddit serves about the last 1,000 items
-     * per sort, so absence here does not mean they never posted it. A top/controversial all-time
-     * page can come back empty on a big account; `warnings` says so — try time "year". Posts
-     * pinned to the profile come first whatever the sort (`stickied: true`), so the first row is
-     * not always the newest. A member can hide their posts: the list is then empty and `warnings`
-     * says it is hidden. Throws when the account does not exist (getUser tells not-found from
-     * suspended).
+     * and controversial (default all) and to new, where only rows inside the window are given; hot
+     * takes none and refuses it. `limit` up to 100; pass `nextCursor` back as `after`. The result
+     * is a RECENT WINDOW, not a complete history: reddit serves about the last 1,000 items per
+     * sort, so absence here does not mean they never posted it. A top/controversial all-time page
+     * can come back empty on a big account; `warnings` says so — try time "year". Posts pinned to
+     * the profile come first whatever the sort (`stickied: true`), so the first row is not always
+     * the newest. A member can hide their posts: the list is then empty and `warnings` says it is
+     * hidden. Throws when the account does not exist (getUser tells not-found from suspended).
      */
     getUserPosts(user: string | {user: string, sort?: "new" | "top" | "hot" | "controversial", time?: "hour" | "day" | "week" | "month" | "year" | "all", limit?: number, after?: string}): Promise<RedditUserPosts>;
 
@@ -151236,8 +151299,8 @@ interface royal_caribbeanSearchCruisesArgs {
   destination?: string;
   departurePort?: string;
   ship?: string;
-  from?: string;
-  to?: string;
+  from?: string; // YYYY-MM-DD, first day the trip may start
+  to?: string; // YYYY-MM-DD, last day the trip may start
   minNights?: number;
   maxNights?: number;
   limit?: number; // 1-200, default 25
@@ -151266,7 +151329,9 @@ interface ListCoverage {
      * Europe, Bahamas or Mexico; ship and departurePort match by name; limit 1-200 (default 25).
      * The answer carries `coverage` (how much of the matching list it is); pass
      * `coverage.nextCursor` back as `after` with the same filters for the next `limit` cruises,
-     * null at the end.
+     * null at the end. from and to hold the day a trip starts: a cruisetour that starts on land is
+     * in the answer when its land part starts in range, so its sail date can be a few days past
+     * to.
      */
     searchCruises(args: royal_caribbeanSearchCruisesArgs): Promise<royal_caribbeanSearchResult>;
   }
@@ -155246,13 +155311,13 @@ interface SerperOrganicResult {
 }
 
 interface SerperSearchOptions {
-  num?: number; // 1-100, default 10
+  num?: number; // 1-100, default 10. A Google page holds at most 10: for more, pass `coverage.nextCursor` back as `after`
   gl?: string; // country, e.g. "us"
   hl?: string; // language, e.g. "en"
 }
 
 interface SerperWebSearchOptions {
-  num?: number; // 1-100, default 10
+  num?: number; // 1-100, default 10. A Google page holds at most 10: for more, pass `coverage.nextCursor` back as `after`
   gl?: string; // country, e.g. "us"
   hl?: string; // language, e.g. "en"
   after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (e.g. "2:10": the next Google results page and the page size it was cut at, which wins over `num`)
@@ -156120,7 +156185,7 @@ interface GetAvailabilityArgs {
   venue: string;
   date: string; // YYYY-MM-DD.
   partySize?: number; // Default 2.
-  time?: string; // Preferred time, "HH:mm" 24h. Default "19:00".
+  time?: string; // "HH:mm" 24h. Not a filter: the whole day comes back whatever it is, so pick the slots you want by timeIso.
   numDays?: number; // Default 1, at most 14.
 }
 
@@ -156213,10 +156278,10 @@ type SevenroomsPromoValidation = { status: "VALID"; promoCode: SevenroomsPromoCo
     getAvailableDates(args: GetAvailableDatesArgs): Promise<string[]>;
 
     /**
-     * A SevenRooms venue's open reservation times for a date, party size and preferred time: per
-     * shift (lunch, dinner), each slot's time, duration, whether it needs a card, a deposit or
-     * prepayment, its cost, minimum spend and cancellation policy. Empty means nothing is open
-     * that day.
+     * A SevenRooms venue's open reservation times for a date (or up to 14 days) and party size:
+     * the whole day, per shift (lunch, dinner), each slot's time, duration, whether it needs a
+     * card, a deposit or prepayment, its cost, minimum spend and cancellation policy. Empty shifts
+     * mean nothing is open that day.
      */
     getAvailability(args: GetAvailabilityArgs): Promise<SevenroomsAvailabilityDay[]>;
 
@@ -160017,7 +160082,7 @@ interface SoftwareAdviceReview {
 }
 
 interface SoftwareAdviceListReviewsResult {
-  url: string; // The product's reviews page.
+  url: string; // The product's reviews page, or its profile page where it has no reviews page.
   seoId: string; // Software Advice's numeric product id.
   totalReviews: number | null; // Software Advice's own count of the product's reviews.
   reviews: SoftwareAdviceReview[];
@@ -160042,9 +160107,9 @@ interface ListCoverage {
     /**
      * Every review of one Software Advice product (title, comments, pros, cons, the five star
      * ratings, reviewer name as shown, industry, company size, how long used, vendor reply, date),
-     * in the site's own order. The page shows 25 at a time behind a Next button; this pages
-     * through them. `totalReviews` is the site's stated count; pass `coverage.nextCursor` back as
-     * `after` for more.
+     * in the site's own order, past the 25 (or, for a product with no reviews page, the 10 on its
+     * profile) the page shows at a time. `totalReviews` is the site's stated count; pass
+     * `coverage.nextCursor` back as `after` for more.
      */
     listReviews(args: SoftwareAdviceListReviewsArgs): Promise<SoftwareAdviceListReviewsResult>;
   }
@@ -168205,6 +168270,7 @@ interface SubstackPostsResult {
   publication: string;
   posts: SubstackPostSummary[];
   nextCursor: string | null; // Pass back as cursor for the next, older page. Null at the end.
+  warnings?: string[]; // Set only when a later page did not answer, so fewer posts than `limit` came back.
 }
 
 interface SubstackPost extends SubstackPostSummary {
@@ -170359,13 +170425,14 @@ interface ListCoverage {
 
     /**
      * Answers whether a product (by TCIN) is available for same-day pickup or ship-to at a given
-     * store or ZIP — the check a caller does before committing to a product. Pass `storeId` or
-     * `zip` for pickup; an unscoped call answers ship availability only. `inStock` is true when
-     * shipping alone works, so for "does this store have it" read `fulfillmentOptions.pickup`.
-     * Returns null if the TCIN is not in the results for `keyword`; throws when Target's bot wall
-     * refuses every try.
+     * store or ZIP — the check a caller does before committing to a product. Pass `storeId` (from
+     * findStore) or `zip` for pickup; a ZIP is answered for its nearest store, named in the run
+     * notes and in `storeId`, and a ZIP or store Target does not know is refused. An unscoped call
+     * answers ship availability only. `inStock` is true when shipping alone works, so for "does
+     * this store have it" read `fulfillmentOptions.pickup`. Returns null if the TCIN is not in the
+     * results for `keyword`; throws when Target's bot wall refuses every try.
      */
-    checkStock(args: {tcin: string, keyword?: string, storeId?: number, zip?: string}): Promise<TargetCheckStockResult | null>;
+    checkStock(args: {tcin: string, keyword?: string, storeId?: number | string, zip?: string /* 5-digit US ZIP; asked about its nearest Target. storeId wins over it */}): Promise<TargetCheckStockResult | null>;
 
     /**
      * Searches the store-locator for nearby Targets by ZIP, partial ZIP, city, or street+city, and
@@ -190466,10 +190533,10 @@ interface WegmansStores {
 declare namespace BowmarkProvider_wellfound {
   // ── Wellfound — the unit's own declarations, verbatim ──
 interface WellfoundSearchJobsArgs {
-  role?: string; // A role or title matched against the site's own role taxonomy, e.g. "software engineer". Slugified before the request.
-  location?: string; // A city matched against the site's own location taxonomy, e.g. "New York". Slugified before the request. With role also given, it is a client-side post-filter.
-  remoteOnly?: boolean; // Keep only rows with remote: true. Applied client-side.
-  page?: number; // 1-based. Only meaningful with role; ignored otherwise.
+  role?: string; // A job title from Wellfound's own list, e.g. "software engineer".
+  location?: string; // A city or country as Wellfound names it, e.g. "New York" or "United Kingdom".
+  remoteOnly?: boolean; // Remote jobs only. With a location, the remote rows of each page, so a page can hold few.
+  page?: number | string; // 1-based, or coverage.nextCursor of the page before. Needs a role, a location or remoteOnly.
 }
 
 interface WellfoundSearchCompaniesArgs {
@@ -190564,10 +190631,11 @@ interface wellfoundCompanyDetail {
    */
   interface Unit {
     /**
-     * Searches Wellfound's startup job board — by role (`/role/<slug>`) or by city
-     * (`/location/<slug>`), each a real paginated search — returning postings with the SALARY BAND
-     * and EQUITY range the site publishes. `{ role, location }` together is a client-side
-     * post-filter: the site's two search routes do not compose natively (measured 2026-08-04).
+     * Searches Wellfound's startup job board by role, by city or country, or both, with the site's
+     * own searches, returning postings with the SALARY BAND and EQUITY range the site publishes.
+     * About 40 jobs a page: `coverage.available` is how many Wellfound counts and
+     * `coverage.nextCursor` is the next `page`, null on the last one. Wellfound shows only some of
+     * each startup's jobs in a search, so all pages together can hold fewer than it counts.
      */
     searchJobs(args?: WellfoundSearchJobsArgs): Promise<wellfoundRow[]>;
 
@@ -195303,7 +195371,7 @@ declare namespace BowmarkProvider_x {
   // ── X — the unit's own declarations, verbatim ──
 interface UserTimelineArgs {
   handle: string;
-  limit?: number;
+  limit?: number; // posts to collect, 1 or more; default 10
 }
 
 interface GetPostRepliesArgs {
@@ -195524,7 +195592,12 @@ interface XUploadProfilePictureResult {
 
   /** Read public user timelines and post data from X (Twitter). */
   interface Unit {
-    /** Returns a public user's recent tweets from their timeline. */
+    /**
+     * Returns a public user's recent tweets from their timeline, paging until `limit` (default
+     * 10). The array also carries `coverage` (how many came back and why it stopped; X states no
+     * total): `source-failed` means X's public mirror stopped answering, with a warning, so fewer
+     * came back than the account has. There is no cursor: raise `limit` for more.
+     */
     userTimeline(args: UserTimelineArgs): Promise<XTweet[]>;
 
     /**
@@ -196749,9 +196822,10 @@ interface YahooFinanceWatchlists {
      * contract at the requested expiration, with strike, last price, bid/ask, volume, open
      * interest and implied volatility. `expirationDate` is an optional ISO date ("YYYY-MM-DD")
      * naming one of the dates this same function lists under `expirationDates`; omitted, Yahoo
-     * Finance answers its own nearest expiration. An unrecognized ticker answers an empty chain
-     * (no calls, no puts), an honest empty result rather than a throw; an empty or non-string
-     * symbol throws before any request is sent.
+     * Finance answers its own nearest expiration. A date it does not list throws, naming the
+     * nearest listed ones. An unrecognized ticker answers an empty chain (no calls, no puts), an
+     * honest empty result rather than a throw; an empty or non-string symbol throws before any
+     * request is sent.
      */
     getOptionsChain(symbol: string, expirationDate?: string): Promise<YahooFinanceOptionsChain>;
 
@@ -198986,7 +199060,7 @@ interface YoutubeSearchVideo {
   publishedAgeSeconds: number | null; // YouTube's rounded relative phrase in seconds, for newest-first ordering; equal older values are one bucket, not exact dates
   length: string | null; // e.g. "22:28"; null for a live stream
   lengthSeconds: number | null; // length in whole seconds; null exactly when length is
-  views: number | null;
+  views: number | null; // exact for a video; for a Short, YouTube's rounded count (1.1M = 1100000)
   thumbnail: string | null;
   channelAvatar: string | null; // the channel's avatar picture (absolute https URL); null when the row has none
 }
@@ -200673,6 +200747,25 @@ interface ZestListing {
 
 declare namespace BowmarkProvider_zillow {
   // ── Zillow — the unit's own declarations, verbatim ──
+interface ZillowZpidArgs {
+  zpid: string;
+}
+
+interface ZillowUpdateProfileArgs {
+  firstName: string;
+  lastName: string;
+}
+
+interface ZillowHomeWriteResult {
+  zpid: string;
+  done: boolean;
+}
+
+interface ZillowProfileName {
+  firstName: string;
+  lastName: string;
+}
+
 /** One match from `searchLocations`: a region (city, ZIP, county, neighborhood, state) or a street address. */
 interface ZillowLocation {
   display: string; // The text Zillow shows, e.g. "Austin, TX" or "78704" or "11008 Sierra Ridge Ct Austin, TX 78739".
@@ -200701,7 +200794,7 @@ interface SearchHomesArgs {
   minBeds?: number;
   minBaths?: number;
   homeType?: string; // One of SINGLE_FAMILY, CONDO, TOWNHOUSE, MULTI_FAMILY, LOT, MANUFACTURED.
-  page?: number; // One-based results page, 41 homes per page. Default 1. Pass a result's nextPage here to read the next page.
+  page?: number; // One-based results page, 41 homes per page. Default 1. Pass a result's nextPage here as it is: after `limit` cut a page it is a fraction (1.1 is page 1 after its 10th row).
   limit?: number; // 1-41, default 41. Larger values are clamped to 41.
 }
 
@@ -200740,9 +200833,9 @@ interface ZillowHomeSearch {
   totalInRegion: number; // Homes matching the region on Zillow, before this call's filters.
   page: number;
   totalPages: number;
-  hasMore: boolean; // Whether Zillow has another page after this one.
-  nextPage: number | null; // The page number to pass back as `page` for the next 41 homes, or null on the last page.
-  nextPageUrl: string | null; // Zillow's own URL for the next results page, or null on the last page.
+  hasMore: boolean; // Whether there are more homes after these, on this page or a later one.
+  nextPage: number | null; // What to pass back as `page` to go on where these homes stopped, or null after the last.
+  nextPageUrl: string | null; // Zillow's own URL of the page the next homes are on, or null after the last.
   region: string;
   appliedLimit: number;
   source: string;
@@ -201074,6 +201167,24 @@ interface ListSavedHomesResult {
    * rates, and calculate payments and affordability.
    */
   interface Unit {
+    /**
+     * Saves (hearts) a home on the signed-in caller's account by zpid. Example: { zpid: '29456830'
+     * }.
+     */
+    saveHome(args: ZillowZpidArgs, opts?: ConnectionOption): Promise<ZillowHomeWriteResult>;
+
+    /** Removes a home from the signed-in caller's saved homes by zpid. */
+    unsaveHome(args: ZillowZpidArgs, opts?: ConnectionOption): Promise<ZillowHomeWriteResult>;
+
+    /** Hides a home from the signed-in caller's search results by zpid. */
+    hideHome(args: ZillowZpidArgs, opts?: ConnectionOption): Promise<ZillowHomeWriteResult>;
+
+    /**
+     * Changes the first and last name on the signed-in caller's Zillow profile. Names are the only
+     * profile fields it edits.
+     */
+    updateProfile(args: ZillowUpdateProfileArgs, opts?: ConnectionOption): Promise<ZillowProfileName>;
+
     /** Lists the homes the signed-in caller has saved (hearted). */
     listSavedHomes(opts?: ConnectionOption): Promise<ListSavedHomesResult>;
 
@@ -201101,8 +201212,8 @@ interface ListSavedHomesResult {
      * York (real estate listings). Example: { location: 'Austin, TX', listingType: 'sale',
      * maxPrice: 600000, minBeds: 3 }. Each home has zpid, address, price, status, beds, baths,
      * living area, lot size, Zestimate, Rent Zestimate, broker, days on Zillow and the listing
-     * url. 41 homes a page; the result's nextPage (with hasMore and nextPageUrl) is the page to
-     * pass back for the next 41. Price and bed filters apply to the page's rows.
+     * url. 41 homes a page; pass the result's nextPage back as page to go on where the rows
+     * stopped, also when limit cut the page. Price and bed filters apply to the page's rows.
      */
     searchHomes(args: SearchHomesArgs): Promise<ZillowHomeSearch>;
 

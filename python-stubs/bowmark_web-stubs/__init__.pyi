@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ab90cf7064a8164bc8908d235edbbc0baee73d63c525a17483a893f2444acb1a
-# 104 capabilities, 1325 providers, 8415 typed functions, 20 refused.
+# Manifest version: cf17b058a9c16996dc016b5ad61715aaf9316623774e5e3eff506ad486bb8161
+# 104 capabilities, 1325 providers, 8419 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -7357,7 +7357,7 @@ class Prv_airbnb_search_args_In(TypedDict):
     pets: NotRequired[float]
     minPrice: NotRequired[float]
     maxPrice: NotRequired[float]
-    roomType: NotRequired[Literal["entire_home"] | Literal["private_room"] | Literal["shared_room"] | Literal["hotel_room"]]
+    roomType: NotRequired[Literal["entire_home"] | Literal["private_room"] | Literal["hotel_room"]]
     minBedrooms: NotRequired[float]
     minBeds: NotRequired[float]
     minBathrooms: NotRequired[float]
@@ -9011,7 +9011,7 @@ class Prv_amazon_SearchProductsArgs_u0_In(TypedDict):
     market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"] | Literal["nl"]]
     keywords: str
     department: NotRequired[str]
-    sort: NotRequired[str]
+    sort: NotRequired[Literal["relevanceblender"] | Literal["price-asc-rank"] | Literal["price-desc-rank"] | Literal["review-rank"] | Literal["date-desc-rank"] | Literal["exact-aware-popularity-rank"] | str]
     priceMin: NotRequired[float]
     priceMax: NotRequired[float]
     brand: NotRequired[str]
@@ -9021,7 +9021,7 @@ class Prv_amazon_SearchProductsArgs_u1_In(TypedDict):
     market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"] | Literal["nl"]]
     query: str
     department: NotRequired[str]
-    sort: NotRequired[str]
+    sort: NotRequired[Literal["relevanceblender"] | Literal["price-asc-rank"] | Literal["price-desc-rank"] | Literal["review-rank"] | Literal["date-desc-rank"] | Literal["exact-aware-popularity-rank"] | str]
     priceMin: NotRequired[float]
     priceMax: NotRequired[float]
     brand: NotRequired[str]
@@ -9046,13 +9046,13 @@ class Prv_amazon_AmazonProduct_Out(TypedDict):
 
 class Prv_amazon_SearchWholeFoodsArgs_In(TypedDict):
     keywords: str
-    sort: NotRequired[str]
+    sort: NotRequired[Literal["relevanceblender"] | Literal["price-asc-rank"] | Literal["price-desc-rank"] | Literal["review-rank"] | Literal["date-desc-rank"] | Literal["exact-aware-popularity-rank"] | str]
     page: NotRequired[float]
 
 class Prv_amazon_ListCategoryProductsArgs_In(TypedDict):
     market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"] | Literal["nl"]]
     department: str
-    sort: NotRequired[str]
+    sort: NotRequired[Literal["relevanceblender"] | Literal["price-asc-rank"] | Literal["price-desc-rank"] | Literal["review-rank"] | Literal["date-desc-rank"] | Literal["exact-aware-popularity-rank"] | str]
     page: NotRequired[float]
 
 class Prv_amazon_AmazonCategoryListing_Out(TypedDict):
@@ -10922,6 +10922,7 @@ class Prv_app_store_AppStoreSearchResult_Out(TypedDict):
     country: str
     total: float
     apps: list[Prv_app_store_AppStoreApp_Out]
+    coverage: Prv_app_store_ListCoverage_Out
 
 class Prv_app_store_AppStoreApp_Out(TypedDict):
     id: str
@@ -10971,6 +10972,14 @@ class Prv_app_store_AppStoreApp_Out_rating_u0_Out(TypedDict):
 class Prv_app_store_AppStoreApp_Out_currentVersionRating_u0_Out(TypedDict):
     average: float
     count: float
+
+class Prv_app_store_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_app_store_GetAppArgs_In(TypedDict):
     app: str | float
@@ -15790,7 +15799,7 @@ class Prv_bestbuy_bestbuyProduct_Out(TypedDict):
     url: str | None
     imageUrl: str | None
     onlineAvailability: bool | None
-    inStoreAvailability: bool
+    inStoreAvailability: bool | None
     manufacturer: str | None
     modelNumber: str | None
     upc: str | None
@@ -18940,6 +18949,7 @@ class Prv_booking_com_PropertyPriceCheck_Out(TypedDict):
 
 class Prv_booking_com_RoomRate_Out(TypedDict):
     roomType: str
+    sleeps: float | None
     pricePerNight: float | None
     totalPrice: float | None
     roomsLeft: float | None
@@ -21625,7 +21635,9 @@ class Prv_caliberhealth_CaliberhealthSearchResult_Out(TypedDict):
     jobs: list[Prv_caliberhealth_CaliberhealthJobListing_Out]
     jobsOnPage: float
     page: float
+    pagesRead: float
     hasMorePages: bool
+    warnings: NotRequired[list[str]]
 
 class Prv_caliberhealth_CaliberhealthJobListing_Out(TypedDict):
     title: str
@@ -25190,7 +25202,21 @@ class Prv_cheapflights_KayakFlight_Out(TypedDict):
     depart: str
     arrive: str
     durationMinutes: float | None
+    legs: NotRequired[list[Prv_cheapflights_KayakFlight_Out_legs_item_Out]]
     url: NotRequired[str]
+
+Prv_cheapflights_KayakFlight_Out_legs_item_Out = TypedDict(
+    "Prv_cheapflights_KayakFlight_Out_legs_item_Out",
+    {
+    "from": str | None,
+    "to": str | None,
+    "departAt": str | None,
+    "arriveAt": str | None,
+    "durationMinutes": float | None,
+    "stops": float,
+    "flights": list[str],
+    },
+)
 
 class Prv_cheapflights_KayakFlight_In(TypedDict):
     id: str
@@ -25206,7 +25232,21 @@ class Prv_cheapflights_KayakFlight_In(TypedDict):
     depart: str
     arrive: str
     durationMinutes: float | None
+    legs: NotRequired[Sequence[Prv_cheapflights_KayakFlight_In_legs_item_In]]
     url: NotRequired[str]
+
+Prv_cheapflights_KayakFlight_In_legs_item_In = TypedDict(
+    "Prv_cheapflights_KayakFlight_In_legs_item_In",
+    {
+    "from": str | None,
+    "to": str | None,
+    "departAt": str | None,
+    "arriveAt": str | None,
+    "durationMinutes": float | None,
+    "stops": float,
+    "flights": Sequence[str],
+    },
+)
 
 class Prv_cheapflights_KayakBookingOption_Out(TypedDict):
     provider: str | None
@@ -52228,7 +52268,7 @@ class Prv_github_GithubRepositorySearchResult_Out(TypedDict):
     updatedAt: str
 
 class Prv_github_GithubGetUserRepositoriesOptions_In(TypedDict):
-    sort: NotRequired[Literal["created"] | Literal["updated"] | Literal["pushed"] | Literal["full_name"]]
+    sort: NotRequired[Literal["created"] | Literal["updated"] | Literal["pushed"] | Literal["full_name"] | Literal["stars"]]
     direction: NotRequired[Literal["asc"] | Literal["desc"]]
     per_page: NotRequired[float]
     page: NotRequired[float]
@@ -52255,7 +52295,7 @@ class Prv_github_GithubUserRepository_Out(TypedDict):
 
 class Prv_github_GithubListOrganizationRepositoriesOptions_In(TypedDict):
     type: NotRequired[Literal["all"] | Literal["public"] | Literal["sources"] | Literal["forks"] | Literal["member"]]
-    sort: NotRequired[Literal["created"] | Literal["updated"] | Literal["pushed"] | Literal["full_name"]]
+    sort: NotRequired[Literal["created"] | Literal["updated"] | Literal["pushed"] | Literal["full_name"] | Literal["stars"]]
     direction: NotRequired[Literal["asc"] | Literal["desc"]]
     per_page: NotRequired[float]
     page: NotRequired[float]
@@ -55637,7 +55677,10 @@ class Prv_google_maps_ReverseGeocodeResult_Out_coordinates_Out(TypedDict):
     lng: float
 
 class Prv_google_maps_GetPlaceArgs_In(TypedDict):
-    query: str
+    query: NotRequired[str]
+    featureId: NotRequired[str]
+    placeId: NotRequired[str]
+    url: NotRequired[str]
     serviceOptions: NotRequired[bool]
 
 class Prv_google_maps_GetPlaceResult_Out(TypedDict):
@@ -65590,6 +65633,16 @@ class Prv_instacart_InstacartDepartmentProducts_Out(TypedDict):
     departmentName: str
     slug: str
     products: list[Prv_instacart_InstacartItem_Out]
+    coverage: Prv_instacart_ListCoverage_Out
+    warnings: NotRequired[list[str]]
+
+class Prv_instacart_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_instacart_InstacartGetDeliveryEstimateArgs_In(TypedDict):
     retailerId: str
@@ -69326,7 +69379,21 @@ class Prv_kayak_KayakFlight_Out(TypedDict):
     depart: str
     arrive: str
     durationMinutes: float | None
+    legs: NotRequired[list[Prv_kayak_KayakFlight_Out_legs_item_Out]]
     url: NotRequired[str]
+
+Prv_kayak_KayakFlight_Out_legs_item_Out = TypedDict(
+    "Prv_kayak_KayakFlight_Out_legs_item_Out",
+    {
+    "from": str | None,
+    "to": str | None,
+    "departAt": str | None,
+    "arriveAt": str | None,
+    "durationMinutes": float | None,
+    "stops": float,
+    "flights": list[str],
+    },
+)
 
 class Prv_kayak_KayakFlight_In(TypedDict):
     id: str
@@ -69342,7 +69409,21 @@ class Prv_kayak_KayakFlight_In(TypedDict):
     depart: str
     arrive: str
     durationMinutes: float | None
+    legs: NotRequired[Sequence[Prv_kayak_KayakFlight_In_legs_item_In]]
     url: NotRequired[str]
+
+Prv_kayak_KayakFlight_In_legs_item_In = TypedDict(
+    "Prv_kayak_KayakFlight_In_legs_item_In",
+    {
+    "from": str | None,
+    "to": str | None,
+    "departAt": str | None,
+    "arriveAt": str | None,
+    "durationMinutes": float | None,
+    "stops": float,
+    "flights": Sequence[str],
+    },
+)
 
 class Prv_kayak_KayakBookingOption_Out(TypedDict):
     provider: str | None
@@ -76338,7 +76419,7 @@ class Prv_mango_MangoCategory_Out(TypedDict):
 class Prv_mango_MangoSearchArgs_In(TypedDict):
     query: NotRequired[str]
     category: NotRequired[str]
-    gender: NotRequired[Literal["men"] | Literal["women"] | Literal["kids"]]
+    gender: NotRequired[Literal["men"] | Literal["women"] | Literal["girls"] | Literal["boys"] | Literal["baby"] | Literal["kids"]]
     size: NotRequired[str]
     onSaleOnly: NotRequired[bool]
     inStockOnly: NotRequired[bool]
@@ -82395,7 +82476,21 @@ class Prv_momondo_KayakFlight_Out(TypedDict):
     depart: str
     arrive: str
     durationMinutes: float | None
+    legs: NotRequired[list[Prv_momondo_KayakFlight_Out_legs_item_Out]]
     url: NotRequired[str]
+
+Prv_momondo_KayakFlight_Out_legs_item_Out = TypedDict(
+    "Prv_momondo_KayakFlight_Out_legs_item_Out",
+    {
+    "from": str | None,
+    "to": str | None,
+    "departAt": str | None,
+    "arriveAt": str | None,
+    "durationMinutes": float | None,
+    "stops": float,
+    "flights": list[str],
+    },
+)
 
 class Prv_momondo_KayakFlight_In(TypedDict):
     id: str
@@ -82411,7 +82506,21 @@ class Prv_momondo_KayakFlight_In(TypedDict):
     depart: str
     arrive: str
     durationMinutes: float | None
+    legs: NotRequired[Sequence[Prv_momondo_KayakFlight_In_legs_item_In]]
     url: NotRequired[str]
+
+Prv_momondo_KayakFlight_In_legs_item_In = TypedDict(
+    "Prv_momondo_KayakFlight_In_legs_item_In",
+    {
+    "from": str | None,
+    "to": str | None,
+    "departAt": str | None,
+    "arriveAt": str | None,
+    "durationMinutes": float | None,
+    "stops": float,
+    "flights": Sequence[str],
+    },
+)
 
 class Prv_momondo_KayakBookingOption_Out(TypedDict):
     provider: str | None
@@ -90385,6 +90494,7 @@ class Prv_opentable_OpenTableSearchResult_Out(TypedDict):
     time: str
     partySize: float
     restaurants: list[Prv_opentable_OpenTableRestaurant_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_opentable_OpenTableRestaurant_Out(TypedDict):
     restaurantId: float
@@ -114640,6 +114750,7 @@ class Prv_substack_SubstackPostsResult_Out(TypedDict):
     publication: str
     posts: list[Prv_substack_SubstackPostSummary_Out]
     nextCursor: str | None
+    warnings: NotRequired[list[str]]
 
 class Prv_substack_SubstackPostArgs_In(TypedDict):
     url: NotRequired[str]
@@ -115859,7 +115970,7 @@ class Prv_target_DeliveryOption_Out(TypedDict):
 class Prv_target_checkStock_args_In(TypedDict):
     tcin: str
     keyword: NotRequired[str]
-    storeId: NotRequired[float]
+    storeId: NotRequired[float | str]
     zip: NotRequired[str]
 
 class Prv_target_TargetCheckStockResult_Out(TypedDict):
@@ -130265,7 +130376,7 @@ class Prv_wellfound_WellfoundSearchJobsArgs_In(TypedDict):
     role: NotRequired[str]
     location: NotRequired[str]
     remoteOnly: NotRequired[bool]
-    page: NotRequired[float]
+    page: NotRequired[float | str]
 
 class Prv_wellfound_wellfoundRow_Out(TypedDict):
     id: str
@@ -137059,6 +137170,21 @@ class Prv_zestlovesproperty_ZestListing_Out_address_u0_Out(TypedDict):
     region: str | None
     postcode: str | None
 
+class Prv_zillow_ZillowZpidArgs_In(TypedDict):
+    zpid: str
+
+class Prv_zillow_ZillowHomeWriteResult_Out(TypedDict):
+    zpid: str
+    done: bool
+
+class Prv_zillow_ZillowUpdateProfileArgs_In(TypedDict):
+    firstName: str
+    lastName: str
+
+class Prv_zillow_ZillowProfileName_Out(TypedDict):
+    firstName: str
+    lastName: str
+
 class Prv_zillow_ListSavedHomesResult_Out(TypedDict):
     raw: Mapping[str, Any]
 
@@ -139820,14 +139946,15 @@ class Cap_search(Protocol):
         Google zero is asked twice before it is believed, then Bing and DuckDuckGo are asked;
         zero rows that still stand carry a warning saying to retry, because a Google zero has
         been measured to be transient. Google often serves only 7 rows on its first page: when
-        it answers fewer than `limit` but at least half of it, its second page is read too (one
-        more metered ask) and its new rows are appended, and the run's `notes` say how many came
-        from it. An empty second page is asked once more before it is believed, and a page still
-        short of `limit` says so, and why, in `notes`. Google reads every word as required, so a
-        query padded with generic words ("alternatives comparison forum discussions") can answer
-        1-2 rows: when Google answers under half of `limit` and the query carries two or more
-        such words, it is asked once more without them, the new rows follow yours, and an
-        advisory warning names the wider query they answer.
+        it answers fewer than `limit` but at least half a page, its second page is read too (one
+        more metered ask, and one for its third when `limit` is over 10: a page holds at most
+        10) and its new rows are appended, and the run's `notes` say how many came from it. An
+        empty second page is asked once more before it is believed, and a page still short of
+        `limit` says so, and why, in `notes`. Google reads every word as required, so a query
+        padded with generic words ("alternatives comparison forum discussions") can answer 1-2
+        rows: when Google answers under half of `limit` and the query carries two or more such
+        words, it is asked once more without them, the new rows follow yours, and an advisory
+        warning names the wider query they answer.
         """
 
     async def news(self, query: str | Cap_search_news_query_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchNewsResult_Out:
@@ -142346,8 +142473,10 @@ class Prv_amazon(Protocol):
         page 2 returns rows 49-96 (a genuinely different set, not page one repeated), page 3
         returns rows 97-144, and you can continue paging to reach all 6000+ results. The
         totalResultCount field tells you how many total rows exist so you can page efficiently.
-        Optionally narrowed to a department, a brand, a price range, a sort order. THE
-        provider's door: every function below that takes an ASIN is fed by this one.
+        Optionally narrowed to a department, a brand, a price range (in the store's own
+        currency), a sort order. A department, a sort or a price window Amazon would ignore is
+        refused, naming what it takes. THE provider's door: every function below that takes an
+        ASIN is fed by this one.
         """
 
     async def searchWholeFoods(self, args: Prv_amazon_SearchWholeFoodsArgs_In, /) -> Prv_amazon_AmazonSearchResult_Out:
@@ -143342,8 +143471,10 @@ class Prv_app_store(Protocol):
     async def searchApps(self, args: Prv_app_store_SearchAppsArgs_In, /) -> Prv_app_store_AppStoreSearchResult_Out:
         """Search the App Store for what a person would actually type — "budget tracker", "slack",
         "photo editor" — and get back the apps Apple's own store search ranks, narrowable by
-        platform (iPhone/iPad/Mac), category and store country. THE door: every id-taking
-        function in this provider is fed by an id this returns.
+        platform (iPhone/iPad/Mac), category (`genreId`, an id or a name such as "Games") and
+        store country. Apple gives at most 200 apps for a term and no way to page: `coverage`
+        says whether that or `limit` cut the answer, and `genreId` picks from those 200. THE
+        door: every id-taking function in this provider is fed by an id this returns.
         """
 
     async def getApp(self, args: Prv_app_store_GetAppArgs_In, /) -> Prv_app_store_AppStoreApp_Out:
@@ -143860,8 +143991,9 @@ class Prv_archive_org(Protocol):
         ("humanlayer.dev") returns the newest capture of every distinct page under it — narrow
         it with `pathContains: ["about", "team", "contact"]`. A url with a path returns every
         distinct VERSION of that one page, which is the axis that answers "was this ever on the
-        page". Each row carries the capture timestamp, the original url and its browsable
-        archive url. Use getSnapshot to read one.
+        page". `{ scope: "prefix" }` on a url with a path returns every page under that path
+        ("humanlayer.dev/docs"). Each row carries the capture timestamp, the original url and
+        its browsable archive url. Use getSnapshot to read one.
         """
 
     async def getSnapshot(self, url: str, timestamp: str, /) -> Prv_archive_org_archive_orgSnapshotPage_Out:
@@ -145670,21 +145802,21 @@ class Prv_bestbuy(Protocol):
         review stats. With a Best Buy developer key (yours, on the
         `x-bowmark-vendor-key-bestbuy` header) it reads the documented Products API and also
         fills UPC. With no key it reads bestbuy.com's own search results page, where `upc` is
-        null. `pageSize` caps the row count (default 10). The array carries `coverage`:
-        `available` is Best Buy's own match count, and `coverage.nextCursor` passed back as
-        `after` with the same query reads on (the keyless page shows 18 a page); null at the
-        end. The keyless page fills only its first few cards itself; the rest are read from Best
-        Buy's own product gateway, whose rows carry `onlineAvailability: null` (it does not say
-        stock to this caller). A page whose cards could not all be read says `stopReason:
-        "source-failed"`.
+        null and `inStoreAvailability` is null unless the card states store pickup. `pageSize`
+        caps the row count (default 10). The array carries `coverage`: `available` is Best Buy's
+        own match count, and `coverage.nextCursor` passed back as `after` with the same query
+        reads on (the keyless page shows 18 a page); null at the end. The keyless page fills
+        only its first few cards itself; the rest are read from Best Buy's own product gateway,
+        whose rows carry `onlineAvailability: null` (it does not say stock to this caller). A
+        page whose cards could not all be read says `stopReason: "source-failed"`.
         """
 
     async def getProduct(self, sku: str | float, /) -> Prv_bestbuy_bestbuyProduct_Out:
         """Looks up one product by Best Buy's own numeric SKU (the id `search`'s rows carry) and
         returns its full detail — the same fields as `search`. With a Best Buy developer key
         (`x-bowmark-vendor-key-bestbuy`) it reads the documented Products API; with no key it
-        reads the SKU's own page data, where the UPC is null and `inStoreAvailability` is not
-        known (false).
+        reads the SKU's own page data, where the UPC is null and `inStoreAvailability` is null
+        (not stated).
         """
 
     async def signup(self, args: Any, /) -> Prv_bestbuy_signup_return_u0_Out | Prv_bestbuy_signup_return_u1_Out | Prv_bestbuy_signup_return_u2_Out | Prv_bestbuy_signup_return_u3_Out:
@@ -147358,7 +147490,8 @@ class Prv_booking_com(Protocol):
         """Check a specific property's own room rate table for given dates — every room offered,
         its price in USD, how many are left, cancellation policy and whether breakfast is
         included. `rates[].totalPrice` and `rates[].pricePerNight` are USD in Bowmark's
-        production route.
+        production route. Each rate is ONE room for the whole stay, whatever `rooms` is: for
+        several rooms add up the ones you pick, by `sleeps`.
         """
 
     async def listPropertyReviews(self, args: Prv_booking_com_GetPropertyArgs_In, /) -> Prv_booking_com_listPropertyReviews_return_Out:
@@ -148461,8 +148594,11 @@ class Prv_caliberhealth(Protocol):
 
     async def search(self, args: Prv_caliberhealth_CaliberhealthSearchArgs_In | None = None, /) -> Prv_caliberhealth_CaliberhealthSearchResult_Out:
         """Runs Caliber Healthcare Solutions' own live job-board search and returns the real open
-        locum-tenens jobs on the requested page, filtered by specialty/location/keywords. Call
-        again with an incremented `page` while `hasMorePages` is true.
+        locum-tenens jobs, filtered by specialty/location/keywords. The filters run over the
+        board 10 jobs at a time: without `page` a filtered search reads on until it has 10
+        matches or the board ends (up to about a minute), and `page` in the answer is the last
+        one read; for more, call again with that `page` + 1 while `hasMorePages` is true, which
+        reads one page.
         """
 
     async def getJob(self, url: str, /) -> Prv_caliberhealth_CaliberhealthJobDetail_Out:
@@ -158258,8 +158394,9 @@ class Prv_eventbrite(Protocol):
     async def searchEvents(self, args: Prv_eventbrite_EventbriteSearchArgs_In, /) -> Prv_eventbrite_EventbriteSearchResult_Out:
         """Searches live events by location (a city/region like "New York, NY", or the literal
         string "online"), with an optional category or free-text keyword, an optional free: true
-        (free events only) and an optional start/end date range, and returns each match's id,
-        title, url, start time, timezone and venue. Paged (20/page); call again with "page"
+        (free events only) and an optional date range ("startDate", "endDate" or both,
+        YYYY-MM-DD; one alone leaves the other end open), and returns each match's id, title,
+        url, start time, timezone and venue. Paged (20/page); call again with "page"
         incremented. Ticket price is NOT on this result — call getEvent for it.
         """
 
@@ -162333,17 +162470,18 @@ class Prv_github(Protocol):
         """Returns a public repo's commit log off GitHub's own unauthenticated REST commits
         endpoint — each commit's sha, author name/email, author date, message and its own
         github.com URL. `options.sha` starts from a branch/tag/commit other than the default
-        branch; `options.since`/`until` (ISO 8601) window by date; `options.author` (a login or
-        an email) keeps only that author's commits; `options.per_page` (GitHub's own 1-100
-        ceiling, default 30) and `options.page` page through history. Unauthenticated calls are
-        capped at 60 requests/hour per IP — GitHub's own published ceiling, not something this
-        provider adds. THROWS on an unknown owner/repo (404) or a rate limit (403/429); a repo
-        with no commits yet (409, GitHub's own empty-history response) returns `commits: []`,
-        not a throw. `coverage` says how much of the list this page is (`stopReason`, and
-        `nextCursor` while more remains); pass `coverage.nextCursor` back as `options.after`
-        with the same other options to read the next page (a search stops at the 1,000-result
-        cap GitHub sets and says so). A commit-log cursor is pinned to the commit the first page
-        started at, so new commits landing between pages never shift it.
+        branch; `options.since`/`until` (ISO 8601) window by date, and a bare `until` day
+        includes that whole day (UTC); `options.author` (a login or an email) keeps only that
+        author's commits; `options.per_page` (GitHub's own 1-100 ceiling, default 30) and
+        `options.page` page through history. Unauthenticated calls are capped at 60
+        requests/hour per IP — GitHub's own published ceiling, not something this provider adds.
+        THROWS on an unknown owner/repo (404) or a rate limit (403/429); a repo with no commits
+        yet (409, GitHub's own empty-history response) returns `commits: []`, not a throw.
+        `coverage` says how much of the list this page is (`stopReason`, and `nextCursor` while
+        more remains); pass `coverage.nextCursor` back as `options.after` with the same other
+        options to read the next page (a search stops at the 1,000-result cap GitHub sets and
+        says so). A commit-log cursor is pinned to the commit the first page started at, so new
+        commits landing between pages never shift it.
         """
 
     async def listReleases(self, owner: str, repo: str, options: Prv_github_GithubListReleasesOptions_In | None = None, /) -> Prv_github_GithubListReleasesResult_Out:
@@ -162416,13 +162554,13 @@ class Prv_github(Protocol):
         terminal crash"`; add `is:issue` or `is:pr` to narrow. Returns `totalCount` and each
         hit's number, title, state, whether it is a PR, author, labels, comment count, dates,
         repository (`owner/name`) and URL. `options.sort`
-        (`comments`/`reactions`/`created`/`updated`, default relevance), `options.order`,
-        `options.per_page` (1-100) and `options.page`. Uses the stricter search ceiling: 10
-        requests/minute per IP. THROWS on an invalid query (422) or a rate limit (403/429).
-        `coverage` says how much of the list this page is (`stopReason`, and `nextCursor` while
-        more remains); pass `coverage.nextCursor` back as `options.after` with the same other
-        options to read the next page (a search stops at the 1,000-result cap GitHub sets and
-        says so).
+        (`comments`/`reactions`/`created`/`updated`, default relevance), `options.order`
+        (`desc`/`asc`; `asc` needs a `sort`), `options.per_page` (1-100) and `options.page`.
+        Uses the stricter search ceiling: 10 requests/minute per IP. THROWS on an invalid query
+        (422) or a rate limit (403/429). `coverage` says how much of the list this page is
+        (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back as
+        `options.after` with the same other options to read the next page (a search stops at the
+        1,000-result cap GitHub sets and says so).
         """
 
     async def getReadme(self, owner: str, repo: str, /) -> Prv_github_GithubReadme_Out:
@@ -162475,9 +162613,10 @@ class Prv_github(Protocol):
         """Lists every PUBLIC repository a user owns, off GitHub's own unauthenticated REST
         endpoint. Each row carries the repo's name, description, fork/archived flags, default
         branch, star/fork counts, primary language, URL and update/push timestamps.
-        `options.sort` (`created`/`updated`/`pushed`/`full_name`, default `full_name`) and
-        `options.direction` (`asc`/`desc`) control ordering; `options.per_page` (1-100, default
-        30) and `options.page` page through a user with many repos. Shares the same 60
+        `options.sort` (`created`/`updated`/`pushed`/`full_name`/`stars`, default `full_name`)
+        and `options.direction` (`asc`/`desc`) control ordering (`stars`, most first, is read
+        off GitHub's search, which serves 1,000 repos at most); `options.per_page` (1-100,
+        default 30) and `options.page` page through a user with many repos. Shares the same 60
         requests/hour per IP unauthenticated ceiling as `listCommits`/`listReleases`/`getRepo`.
         THROWS on an unknown username (404) or a rate limit (403/429); a user who owns no public
         repos returns `repositories: []`, not a throw. `coverage` says how much of the list this
@@ -162489,11 +162628,13 @@ class Prv_github(Protocol):
         """Lists an organization's public repositories off GitHub's own unauthenticated REST
         endpoint — same row shape as `getUserRepositories` (name, description, fork/archived
         flags, default branch, stars, forks, language, URL, timestamps). `options.type`
-        (`all`/`public`/`sources`/`forks`/`member`), `sort`, `direction`, `per_page` (1-100) and
-        `page`. Shares the 60 requests/hour per IP ceiling. THROWS on an unknown organization
-        (404) or a rate limit (403/429). `coverage` says how much of the list this page is
-        (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back as
-        `options.after` with the same other options to read the next page.
+        (`all`/`public`/`sources`/`forks`/`member`), `sort`
+        (`created`/`updated`/`pushed`/`full_name`/`stars`, default `created`), `direction`,
+        `per_page` (1-100) and `page`. Shares the 60 requests/hour per IP ceiling. THROWS on an
+        unknown organization (404) or a rate limit (403/429). `coverage` says how much of the
+        list this page is (`stopReason`, and `nextCursor` while more remains); pass
+        `coverage.nextCursor` back as `options.after` with the same other options to read the
+        next page.
         """
 
     async def getUser(self, username: str, /) -> Prv_github_GithubUser_Out:
@@ -164004,10 +164145,10 @@ class Prv_google_maps(Protocol):
         banner and no Service options section (measured 2026-09-30 against Pagliacci Pizza, Thai
         Tom and Dick's Drive-In), so it only adds anything with the caller's own Google session
         granted, and pushes a `warnings` entry rather than staying silent when the panel came
-        back limited. A THIRD reading of searchPlaces' door: takes the same resolving query
-        geocodeAddress does (typically a name plus address, since this does not take a feature
-        id — measured live, neither the raw id nor a cid string resolves through this door), and
-        throws when the query names a category or list rather than one business.
+        back limited. A THIRD reading of searchPlaces' door: takes exactly one of `query` (a
+        name plus address), `featureId`, `placeId` or `url` (each as a searchPlaces row carries
+        it; also any Maps place, ?cid= or maps.app.goo.gl link), and throws when the query names
+        a category or list rather than one business.
         """
 
     async def listReviews(self, args: Prv_google_maps_ListReviewsArgs_In, /) -> Prv_google_maps_ListReviewsResult_Out:
@@ -164487,7 +164628,7 @@ class Prv_google_play(Protocol):
         in-app purchase range, ads, content rating, chart rank, version and minimum Android,
         release and update dates, icon/cover/trailer/screenshots, permissions, and the full
         data-safety form (data shared, data collected, purposes, security practices). `hl`/`gl`
-        pick the store language and country.
+        pick the store language and country; a code that names neither is refused.
         """
 
     async def listReviews(self, args: Prv_google_play_ListReviewsArgs_In, /) -> Prv_google_play_GooglePlayReviewsResult_Out:
@@ -165408,15 +165549,15 @@ class Prv_hackernews(Protocol):
         search over every Hacker News comment (not just stories), through HN's own search
         (hn.algolia.com) — what the community said. Each hit has the plain-text comment, author,
         post date, and the story it was posted under. `since` / `until` filter by date (ISO date
-        or unix seconds); `sort` is "relevance" (default) or "date" (newest first); `limit`
-        1-100 per answer, default 20. The array carries `coverage`; pass `coverage.nextCursor`
-        back as `after` (same query, sort, since and until) to read on. HN search serves only
-        the first 1,000 matches of a relevance search, so that walk ends `source-cap` there (and
-        shifts if matches are added mid-walk): sort "date" reads every match, to the oldest.
-        Words match as written (no typo matching), so `coverage.available` is HN's exact count;
-        a walk that cannot confirm it ends `unknown`, never `complete`. Research community
-        opinion and discussion. Returns [] on no match. Example: searchComments({ query: "rust",
-        since: "2026-01-01" }).
+        or unix seconds; a bare `until` date includes that whole day, UTC); `sort` is
+        "relevance" (default) or "date" (newest first); `limit` 1-100 per answer, default 20.
+        The array carries `coverage`; pass `coverage.nextCursor` back as `after` (same query,
+        sort, since and until) to read on. HN search serves only the first 1,000 matches of a
+        relevance search, so that walk ends `source-cap` there (and shifts if matches are added
+        mid-walk): sort "date" reads every match, to the oldest. Words match as written (no typo
+        matching), so `coverage.available` is HN's exact count; a walk that cannot confirm it
+        ends `unknown`, never `complete`. Research community opinion and discussion. Returns []
+        on no match. Example: searchComments({ query: "rust", since: "2026-01-01" }).
         """
 
     async def getThread(self, args: Prv_hackernews_HackerNewsGetThreadArgs_In | float | str, /) -> Prv_hackernews_HackerNewsThread_Out:
@@ -167679,7 +167820,7 @@ class Prv_ihg(Protocol):
         """Searches IHG's live cash availability for a destination and increasing ISO
         check-in/check-out dates. Returns IHG's hotel mnemonic, brand code, availability status,
         cash-price range, currency and distance; IHG's availability endpoint does not include
-        display names.
+        display names. An empty list means IHG has no hotel in the radius.
         """
 
     async def searchDestinations(self, args: Prv_ihg_searchDestinations_args_In, /) -> list[Prv_ihg_ihgDestination_Out]:
@@ -168202,9 +168343,10 @@ class Prv_indeed(Protocol):
         `query`; the cursor carries the search) for the rest, skipping listings already
         returned; null at the last page. After a page failed it points at that page, so the same
         call tries it again. `coverage` does not survive `JSON.stringify(rows)`, so read it
-        before returning the rows. `postedWithinDays` is Indeed's own posted-within filter.
-        `salary` is null when Indeed's own listing carries none — that is the site's answer, not
-        a gap; `salary.max` is null on a "From $16" card.
+        before returning the rows. `postedWithinDays` is Indeed's own posted-within filter; the
+        older ads Indeed adds when a search runs short are left out, and the run's notes say how
+        many. `salary` is null when Indeed's own listing carries none — that is the site's
+        answer, not a gap; `salary.max` is null on a "From $16" card.
         """
 
     async def getJobDetails(self, args: Prv_indeed_GetJobDetailsArgs_In, /) -> Prv_indeed_IndeedJobDetails_Out:
@@ -168482,7 +168624,9 @@ class Prv_instacart(Protocol):
 
     async def listDeals(self, args: Prv_instacart_InstacartListDealsArgs_In, /) -> list[Prv_instacart_InstacartDeal_Out]:
         """Lists what is on sale at a store right now — its Sales collection, with each product's
-        regular and sale price and the coupon-style savings line Instacart shows.
+        regular and sale price and the coupon-style savings line Instacart shows. `maxDeals` up
+        to 100, about all Instacart lists; the array also carries `coverage`, which says whether
+        `maxDeals` or Instacart cut it.
         """
 
     async def listDepartments(self, args: Prv_instacart_InstacartListDepartmentsArgs_In, /) -> list[Prv_instacart_InstacartDepartment_Out]:
@@ -168492,7 +168636,8 @@ class Prv_instacart(Protocol):
 
     async def listDepartmentProducts(self, args: Prv_instacart_InstacartListDepartmentProductsArgs_In, /) -> Prv_instacart_InstacartDepartmentProducts_Out:
         """Lists the products in one store department or aisle by its slug, each with price and
-        stock.
+        stock. `maxProducts` up to 100, about all Instacart lists of one; `coverage` says
+        whether `maxProducts` or Instacart cut it.
         """
 
     async def getDeliveryEstimate(self, args: Prv_instacart_InstacartGetDeliveryEstimateArgs_In, /) -> list[Prv_instacart_InstacartDeliveryEstimate_Out]:
@@ -174109,9 +174254,10 @@ class Prv_mailchimp(Protocol):
 
 class Prv_mango(Protocol):
     """Mango (mango.com) fashion store, US catalog by default or the Canadian store (country:
-    "ca", CAD prices). Lists a men's/women's category (sweaters, shirts, jeans…) with
-    per-color price, sale compare-at price and per-size stock, filtered by size, on-sale and
-    in-stock; and reads one product's variant sizes, prices and live stock.
+    "ca", CAD prices). Lists a men's, women's, girls' or boys' category (sweaters, shirts,
+    jeans…) with per-color price, sale compare-at price and per-size stock, filtered by
+    size, on-sale and in-stock; and reads one product's variant sizes, prices and live
+    stock.
     """
 
     async def listCategories(self, /) -> list[Prv_mango_MangoCategory_Out]:
@@ -174128,7 +174274,9 @@ class Prv_mango(Protocol):
         one (country: "ca", CAD). One call reads up to 400 listed products, which is most
         categories whole; the largest (women's dresses, tops, pants) and a query no category
         matches ("socks", matched by name) run longer, so zero hits with hasMore true is not a
-        none: keep paging. The way in; returns the productId getProduct takes.
+        none: keep paging. Mango has no text search: words are matched to a category (a colour
+        word, "red dress", to the product's own colours), and words that narrowed nothing are
+        named in the run notes. The way in; returns the productId getProduct takes.
         """
 
     async def getProduct(self, productId: str | Prv_mango_MangoProduct_In | Prv_mango_getProduct_productId_u2_In, /) -> Prv_mango_MangoProduct_Out:
@@ -179983,7 +180131,8 @@ class Prv_opentable(Protocol):
         them). A query that names no restaurant (a cuisine, a dish) is answered from OpenTable's
         search page, with those fields filled. It returns no times; pass a row's `restaurantId`
         to `checkAvailability` for those. Pass `latitude`/`longitude` to put the restaurants
-        nearest that point first. A real browser load, so expect 10-30 s.
+        nearest that point first: without them a cuisine or dish is searched in a city OpenTable
+        picks, named in `warnings`. A real browser load, so expect 10-30 s.
         """
 
     async def checkAvailability(self, args: Prv_opentable_OpenTableAvailabilityArgs_In, /) -> Prv_opentable_OpenTableAvailability_Out:
@@ -184213,18 +184362,19 @@ class Prv_reddit(Protocol):
         returned, even where reddit itself ignores the window (it does under `new`), so `{sort:
         "new", time: "day"}` is the last 24 hours, newest first, and the walk stops at older
         posts — a quiet query can return fewer than `limit`, or none. `limit` is per page (max
-        100). COST: with `detail: "full"` (the default) each result costs reddit ONE extra
-        request (50 results is about 50 requests, so several large searches in one script can
-        exhaust reddit's per-address limit); when reddit refuses a post's record the post is
-        read off its own thread page instead (a warning names the few fields that page lacks); a
-        result reddit refuses both ways is left out and named in `warnings`; when reddit refuses
-        EVERY one both ways, or those reads run past about 30 s, the call answers brief off the
-        rows the search page already gave (`detail` says which you got, and the first warning
-        says why), so a full search answers in well under a minute instead of running into the
-        script limit. `detail: "brief"` costs one request per 7 results instead — it returns
-        each post as the search page shows it (`RedditPostBrief`: id, title, author, subreddit,
-        permalink, score, comment count, age, nsfw, spoiler, thumbnail and the matched snippet;
-        NO self-text, link, upvote ratio or flair) — so use brief to scan many results or run
+        100; asking for more gives 100 and reads `stopReason: "source-cap"`). COST: with
+        `detail: "full"` (the default) each result costs reddit ONE extra request (50 results is
+        about 50 requests, so several large searches in one script can exhaust reddit's
+        per-address limit); when reddit refuses a post's record the post is read off its own
+        thread page instead (a warning names the few fields that page lacks); a result reddit
+        refuses both ways is left out and named in `warnings`; when reddit refuses EVERY one
+        both ways, or those reads run past about 30 s, the call answers brief off the rows the
+        search page already gave (`detail` says which you got, and the first warning says why),
+        so a full search answers in well under a minute instead of running into the script
+        limit. `detail: "brief"` costs one request per 7 results instead — it returns each post
+        as the search page shows it (`RedditPostBrief`: id, title, author, subreddit, permalink,
+        score, comment count, age, nsfw, spoiler, thumbnail and the matched snippet; NO
+        self-text, link, upvote ratio or flair) — so use brief to scan many results or run
         several searches, then `getPost` the few worth reading. Pass `nextCursor` back as
         `after`, unchanged, for the next page (it is opaque: reddit pages search 7 posts at a
         time and the cursor says where in one of its pages this call stopped). Every post's `id`
@@ -184240,28 +184390,30 @@ class Prv_reddit(Protocol):
         its score, comment count and body, and the comment TREE — each comment nested under the
         one it replies to, with its score, author, body (plain text, as reddit renders it),
         depth and a permalink to that exact reply. `sort` is reddit's own comment sort (default
-        confidence, i.e. Best); `limit` is how many comments to gather before stopping (default
-        100, max 500). It unfolds the thread ITSELF — every "load more" slice and every folded
-        reply branch, one paced request each — until `limit` or its own time budget (about 22 s;
-        pass your deadline as `timeoutMs` to move it). Whenever comments are left,
-        `coverage.nextCursor` is set: call `getPost({ post, after: coverage.nextCursor })` and
-        you get only the comments not yet returned (each root carries the `parentId` it hangs
-        under), until `nextCursor` is null. `coverage.stopReason`: "complete" (everything reddit
-        still serves; `available`, the post's own count, includes removed and deleted comments,
-        so complete can read below it), "limit", "source-cap" (the time budget), "source-failed"
-        (a slice reddit did not deliver, named in `warnings`; the cursor retries it). A
-        comment's `moreReplies.count` and the thread's `moreComments.count` say what is still
-        folded where the walk stopped; their `ids` are empty, because reddit names a folded
-        branch by an opaque cursor rather than by comment ids. A deleted author is `null`;
-        `editedAt`, `stickied` and `distinguished` are not on this door and read `null`/`false`.
-        When reddit refuses the post's own record, the post is read off the thread's page
-        instead and the first warning names the fields that page lacks. When reddit refuses the
-        thread itself and this run holds a key for the fallback route, the thread is read
-        through that route instead: the first warning says so, every "load more" branch reddit
-        serves is unfolded up to `limit`, 20 requests or the time budget, and
-        `coverage.nextCursor` (starting `rsc1.`) resumes it on the same route; a post read that
-        way names the fields it lacks. Without that key, reddit's refusal is thrown as before.
-        Throws when the thread does not exist.
+        confidence, i.e. Best); `limit` is the most comments a call gives, replies included
+        (default 100, max 500); a small one gives top-level comments first, and
+        `moreReplies.count` says what it held back under each. It unfolds the thread ITSELF —
+        every "load more" slice and every folded reply branch, one paced request each — until
+        `limit` or its own time budget (about 22 s; pass your deadline as `timeoutMs` to move
+        it). Whenever comments are left, `coverage.nextCursor` is set: call `getPost({ post,
+        after: coverage.nextCursor })` and you get only the comments not yet returned (each root
+        carries the `parentId` it hangs under), until `nextCursor` is null.
+        `coverage.stopReason`: "complete" (everything reddit still serves; `available`, the
+        post's own count, includes removed and deleted comments, so complete can read below it),
+        "limit", "source-cap" (the time budget, or the 500 ceiling), "source-failed" (a slice
+        reddit did not deliver, named in `warnings`; the cursor retries it). A comment's
+        `moreReplies.count` and the thread's `moreComments.count` say what is still folded where
+        the walk stopped; their `ids` are empty, because reddit names a folded branch by an
+        opaque cursor rather than by comment ids. A deleted author is `null`; `editedAt`,
+        `stickied` and `distinguished` are not on this door and read `null`/`false`. When reddit
+        refuses the post's own record, the post is read off the thread's page instead and the
+        first warning names the fields that page lacks. When reddit refuses the thread itself
+        and this run holds a key for the fallback route, the thread is read through that route
+        instead: the first warning says so, every "load more" branch reddit serves is unfolded
+        up to `limit`, 20 requests or the time budget, and `coverage.nextCursor` (starting
+        `rsc1.`) resumes it on the same route; a post read that way names the fields it lacks.
+        Without that key, reddit's refusal is thrown as before. Throws when the thread does not
+        exist.
         """
 
     async def getSubredditPosts(self, input: str | Prv_reddit_getSubredditPosts_input_u1_In, /) -> Prv_reddit_RedditSubredditPostsResult_Out:
@@ -184332,7 +184484,8 @@ class Prv_reddit(Protocol):
     async def getUserPosts(self, user: str | Prv_reddit_getUserPosts_user_u1_In, /) -> Prv_reddit_RedditUserPosts_Out:
         """The posts one redditor has submitted, newest (default), top, hot or controversial first
         — each with title, subreddit, score, comment count, link and permalink. `time` applies
-        to top and controversial (default all). `limit` up to 100; pass `nextCursor` back as
+        to top and controversial (default all) and to new, where only rows inside the window are
+        given; hot takes none and refuses it. `limit` up to 100; pass `nextCursor` back as
         `after`. The result is a RECENT WINDOW, not a complete history: reddit serves about the
         last 1,000 items per sort, so absence here does not mean they never posted it. A
         top/controversial all-time page can come back empty on a big account; `warnings` says so
@@ -185864,7 +186017,9 @@ class Prv_royal_caribbean(Protocol):
         name such as Alaska, Europe, Bahamas or Mexico; ship and departurePort match by name;
         limit 1-200 (default 25). The answer carries `coverage` (how much of the matching list
         it is); pass `coverage.nextCursor` back as `after` with the same filters for the next
-        `limit` cruises, null at the end.
+        `limit` cruises, null at the end. from and to hold the day a trip starts: a cruisetour
+        that starts on land is in the answer when its land part starts in range, so its sail
+        date can be a few days past to.
         """
 
 class Prv_rtings(Protocol):
@@ -187329,10 +187484,10 @@ class Prv_sevenrooms(Protocol):
         """
 
     async def getAvailability(self, args: Prv_sevenrooms_GetAvailabilityArgs_In, /) -> list[Prv_sevenrooms_SevenroomsAvailabilityDay_Out]:
-        """A SevenRooms venue's open reservation times for a date, party size and preferred time:
-        per shift (lunch, dinner), each slot's time, duration, whether it needs a card, a
-        deposit or prepayment, its cost, minimum spend and cancellation policy. Empty means
-        nothing is open that day.
+        """A SevenRooms venue's open reservation times for a date (or up to 14 days) and party
+        size: the whole day, per shift (lunch, dinner), each slot's time, duration, whether it
+        needs a card, a deposit or prepayment, its cost, minimum spend and cancellation policy.
+        Empty shifts mean nothing is open that day.
         """
 
     async def getBookingTerms(self, args: Prv_sevenrooms_GetBookingTermsArgs_In, /) -> Prv_sevenrooms_SevenroomsBookingTerms_Out:
@@ -188477,9 +188632,9 @@ class Prv_softwareadvice(Protocol):
     async def listReviews(self, args: Prv_softwareadvice_SoftwareAdviceListReviewsArgs_In, /) -> Prv_softwareadvice_SoftwareAdviceListReviewsResult_Out:
         """Every review of one Software Advice product (title, comments, pros, cons, the five star
         ratings, reviewer name as shown, industry, company size, how long used, vendor reply,
-        date), in the site's own order. The page shows 25 at a time behind a Next button; this
-        pages through them. `totalReviews` is the site's stated count; pass
-        `coverage.nextCursor` back as `after` for more.
+        date), in the site's own order, past the 25 (or, for a product with no reviews page, the
+        10 on its profile) the page shows at a time. `totalReviews` is the site's stated count;
+        pass `coverage.nextCursor` back as `after` for more.
         """
 
 class Prv_solidcore(Protocol):
@@ -191482,10 +191637,12 @@ class Prv_target(Protocol):
     async def checkStock(self, args: Prv_target_checkStock_args_In, /) -> Prv_target_TargetCheckStockResult_Out | None:
         """Answers whether a product (by TCIN) is available for same-day pickup or ship-to at a
         given store or ZIP — the check a caller does before committing to a product. Pass
-        `storeId` or `zip` for pickup; an unscoped call answers ship availability only.
-        `inStock` is true when shipping alone works, so for "does this store have it" read
-        `fulfillmentOptions.pickup`. Returns null if the TCIN is not in the results for
-        `keyword`; throws when Target's bot wall refuses every try.
+        `storeId` (from findStore) or `zip` for pickup; a ZIP is answered for its nearest store,
+        named in the run notes and in `storeId`, and a ZIP or store Target does not know is
+        refused. An unscoped call answers ship availability only. `inStock` is true when
+        shipping alone works, so for "does this store have it" read `fulfillmentOptions.pickup`.
+        Returns null if the TCIN is not in the results for `keyword`; throws when Target's bot
+        wall refuses every try.
         """
 
     async def findStore(self, args: Prv_target_findStore_args_In, /) -> Prv_target_TargetStoreSearch_Out:
@@ -197828,10 +197985,12 @@ class Prv_wellfound(Protocol):
     """
 
     async def searchJobs(self, args: Prv_wellfound_WellfoundSearchJobsArgs_In | None = None, /) -> list[Prv_wellfound_wellfoundRow_Out]:
-        """Searches Wellfound's startup job board — by role (`/role/<slug>`) or by city
-        (`/location/<slug>`), each a real paginated search — returning postings with the SALARY
-        BAND and EQUITY range the site publishes. `{ role, location }` together is a client-side
-        post-filter: the site's two search routes do not compose natively (measured 2026-08-04).
+        """Searches Wellfound's startup job board by role, by city or country, or both, with the
+        site's own searches, returning postings with the SALARY BAND and EQUITY range the site
+        publishes. About 40 jobs a page: `coverage.available` is how many Wellfound counts and
+        `coverage.nextCursor` is the next `page`, null on the last one. Wellfound shows only
+        some of each startup's jobs in a search, so all pages together can hold fewer than it
+        counts.
         """
 
     async def searchCompanies(self, args: Prv_wellfound_WellfoundSearchCompaniesArgs_In, /) -> list[Prv_wellfound_wellfoundCompanyRow_Out]:
@@ -199627,7 +199786,11 @@ class Prv_x(Protocol):
     """Read public user timelines and post data from X (Twitter)."""
 
     async def userTimeline(self, args: Prv_x_UserTimelineArgs_In, /) -> list[Prv_x_XTweet_Out]:
-        """Returns a public user's recent tweets from their timeline."""
+        """Returns a public user's recent tweets from their timeline, paging until `limit` (default
+        10). The array also carries `coverage` (how many came back and why it stopped; X states
+        no total): `source-failed` means X's public mirror stopped answering, with a warning, so
+        fewer came back than the account has. There is no cursor: raise `limit` for more.
+        """
 
     async def profile(self, args: Prv_x_profile_args_In, /) -> Prv_x_XProfile_Out:
         """Reads an X (Twitter) profile by handle or URL: name, bio, location, website, follower
@@ -200107,9 +200270,10 @@ class Prv_yahoo_finance(Protocol):
         put contract at the requested expiration, with strike, last price, bid/ask, volume, open
         interest and implied volatility. `expirationDate` is an optional ISO date ("YYYY-MM-DD")
         naming one of the dates this same function lists under `expirationDates`; omitted, Yahoo
-        Finance answers its own nearest expiration. An unrecognized ticker answers an empty
-        chain (no calls, no puts), an honest empty result rather than a throw; an empty or
-        non-string symbol throws before any request is sent.
+        Finance answers its own nearest expiration. A date it does not list throws, naming the
+        nearest listed ones. An unrecognized ticker answers an empty chain (no calls, no puts),
+        an honest empty result rather than a throw; an empty or non-string symbol throws before
+        any request is sent.
         """
 
     async def getCompanyProfile(self, symbol: str, /) -> Prv_yahoo_finance_YahooFinanceCompanyProfile_Out:
@@ -201605,6 +201769,22 @@ class Prv_zillow(Protocol):
     mortgage rates, and calculate payments and affordability.
     """
 
+    async def saveHome(self, args: Prv_zillow_ZillowZpidArgs_In, opts: ConnectionOption | None = None, /) -> Prv_zillow_ZillowHomeWriteResult_Out:
+        """Saves (hearts) a home on the signed-in caller's account by zpid. Example: { zpid:
+        '29456830' }.
+        """
+
+    async def unsaveHome(self, args: Prv_zillow_ZillowZpidArgs_In, opts: ConnectionOption | None = None, /) -> Prv_zillow_ZillowHomeWriteResult_Out:
+        """Removes a home from the signed-in caller's saved homes by zpid."""
+
+    async def hideHome(self, args: Prv_zillow_ZillowZpidArgs_In, opts: ConnectionOption | None = None, /) -> Prv_zillow_ZillowHomeWriteResult_Out:
+        """Hides a home from the signed-in caller's search results by zpid."""
+
+    async def updateProfile(self, args: Prv_zillow_ZillowUpdateProfileArgs_In, opts: ConnectionOption | None = None, /) -> Prv_zillow_ZillowProfileName_Out:
+        """Changes the first and last name on the signed-in caller's Zillow profile. Names are the
+        only profile fields it edits.
+        """
+
     async def listSavedHomes(self, opts: ConnectionOption | None = None, /) -> Prv_zillow_ListSavedHomesResult_Out:
         """Lists the homes the signed-in caller has saved (hearted)."""
 
@@ -201630,9 +201810,9 @@ class Prv_zillow(Protocol):
         Phoenix or New York (real estate listings). Example: { location: 'Austin, TX',
         listingType: 'sale', maxPrice: 600000, minBeds: 3 }. Each home has zpid, address, price,
         status, beds, baths, living area, lot size, Zestimate, Rent Zestimate, broker, days on
-        Zillow and the listing url. 41 homes a page; the result's nextPage (with hasMore and
-        nextPageUrl) is the page to pass back for the next 41. Price and bed filters apply to
-        the page's rows.
+        Zillow and the listing url. 41 homes a page; pass the result's nextPage back as page to
+        go on where the rows stopped, also when limit cut the page. Price and bed filters apply
+        to the page's rows.
         """
 
     async def getHome(self, args: Prv_zillow_GetHomeArgs_In, /) -> Prv_zillow_ZillowHomeDetail_Out:

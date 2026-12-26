@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 185,745 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 185,749 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -4210,6 +4210,7 @@
 = b19eb0dd addFilmToList addToWatchlist browseFilms commentOnReview createList deleteDiaryEntry deleteList film followMember getFilmReviews getFilmStats getList getMemberProfile getOwnAccount getPerson getReview getWatchlist likeReview listFollowers listFollowing listFriendsActivity listMemberLikes listMemberLists listMemberReviews logFilm markWatched memberDiary memberFilms rateFilm removeFromWatchlist searchFilms searchLists searchMembers setFilmLike
 = b1a63e34 getAvailability getShow listShows
 = b1cffae9 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#1d705edb resolveUrl#2ae161e6 searchProducts#5ac04471
+= b1d12881 calculateAffordability calculateMortgagePayment getAccount getAgent getBuilding getHome getMarketOverview getMortgageRates getNewConstructionCommunity getZestimate hideHome listConversations listSavedHomes listSavedSearches saveHome searchAgents searchHomes searchLocations unsaveHome updateProfile
 = b1d2d21f getAmLabelSetting#36bfe66c getAmRichSnippets#36bfe66c getCategoryFilters#a49b062d getPage#2281b221 getProduct#edb50186 getSearchFilters#a49b062d getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmLabelProvider#757fa662 listAmbrandlist#36a4c14e listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c listXsearchBestsellerProducts#36bfe66c read#3e6787f6 resolveUrl#2ae161e6 searchProducts#cfcf9dac searchXsearchBlogs#c699f635 searchXsearchBrands#d4a10546 searchXsearchCategories#c9aa9f91 searchXsearchFaqs#275cad62 searchXsearchIncrementPopularity#224a006e searchXsearchLandings#c699f635 searchXsearchMultiStore#4079b327 searchXsearchPages#441eaad3
 = b1e777d3 about_valor#daea6ffc get_owner_situations#5648825d get_owner_tools#daea6ffc get_provider_due_diligence#e80e2658 get_resource_guides#5648825d get_services_and_coverage#daea6ffc lookup_operator#d379c966 search_faq#fe4fd724 search_glossary#50c896c0
 = b1eb9659 create_comp_report#310d6ade create_export#615c24dd create_filter_data#8e179b3b getProduct get_comp_report#47ee9059 get_export#ab037c85 get_filter_data_filter_values#e92854f8 get_market_research_stats#30158a08 get_property#dd42165a listCategories listProducts list_comp_reports#8d77bf7f list_exports#02b4680f list_filter_data_filters#d9873742 list_market_research_stats_breakdown#b6675c71 list_properties#c41c1d8f searchProducts skip_trace_create#caec4c96 skip_trace_get#c8761065 skip_trace_list#33d218ce skip_trace_single_lookup#86264096 skip_trace_single_lookup_get#08de6140
@@ -6005,7 +6006,6 @@
 = fd422ae1 book_stay#acfbb5e5 contact_host#ad8adca3 find_direct_booking#1e161916 get_listing_details#2fe560db get_property#536ff50e health_check#99a82ecf refine_search#2a8461e4 save_shortlist#99a7999c search_vacation_rentals#051b085d
 = fd425a7f base_rate#e9698ddf buy_coin#463c3411 candles#5395dfe1 check_coin#6092de12 coin_holders#a591aef0 coin_price#2b557eb2 deployer_record#fd871af8 describe_table#3267005f find_coin#f9139819 graduations#a970ef18 launch_record#f704b5b4 launches_since#16c08a07 list_tables#daea6ffc live_events#7508f05c my_positions#42e5fe10 odds_by_market_cap#daea6ffc query#4b06d48b quote_coin#7511e4b4 replay#a4ea5ae1 replay_result#3098e791 screener#991ba534 sell_coin#322ab4d9 send_feedback#aceb6169 send_tx#fe2025a2 similar_launches#d88bf0a1 stats#09a4b8f0 ticker_crowd#041fc910 today_live#daea6ffc top_wallets#164a0ebe trending#85cefaf1 wallet_pnl#3ea79b20 wallet_positions#42e5fe10 wallet_records#fe63135c wallet_trades#d9919736 whale_trades#02114c20 who_funded#5a12e90f
 = fd4578f9 listJobs readPay
-= fd522ce8 calculateAffordability calculateMortgagePayment getAccount getAgent getBuilding getHome getMarketOverview getMortgageRates getNewConstructionCommunity getZestimate listConversations listSavedHomes listSavedSearches searchAgents searchHomes searchLocations
 = fd5843dc coupons_near#64aae825 guide#97a087fb listing_coupons#b54c2d14 listing_menus#3519d879 listing_products#b54c2d14 listing_programs#b54c2d14 listing_services#b54c2d14 listing_status#584ef8a2 open_now_near#40b8593c search#fc67a3e6 whats_on#0d807e97
 = fd5f8da2 get_attraction#3e1db2e3 list_categories#cdda326b list_regions#cdda326b nearby_attractions#4bd6e8b8 search_attractions#b0cc224c
 = fd613cc2 about_shrivu#909f7669 get_coffee_chat_link#750fd1af get_post#cecb1f82 get_project#eecb3931 latest_posts#fae3341e search_posts#f9427f5d search_projects#36995790
@@ -80302,6 +80302,7 @@ databazaar.com	bbc58b40
 datablitz.com.ph	fc552df4
 databuddy.cc	a6ff9433
 datacamp.com	604f7953
+datacampus.fr	da39a3ee
 datacartel.myshopify.com	a9af6443
 datacenterresources.com	bb34c1bd
 datacrew.myshopify.com	a9af6443
@@ -100919,6 +100920,7 @@ greatsouthernsunnies.com.au	bbc58b40
 greatsox.com	e6c30c75
 greatstellar.com	bbc58b40
 greatwarplanes.com	bb34c1bd
+greatwolf.com	da39a3ee
 greatworthclassicsparts.myshopify.com	a9af6443
 greavesjams.com	bb34c1bd
 greazystore.myshopify.com	a9af6443
@@ -119043,6 +119045,7 @@ lapaca-at.myshopify.com	a9af6443
 lapagedepavoshop.myshopify.com	a9af6443
 lapagoda.net	a9af6443
 lapalestina.com.mx	bbc58b40
+lapalfa.com	da39a3ee
 lapalmacasas.com	bb34c1bd
 lapalmerarosa.com	05a9bb9e
 lapalomaboutique.myshopify.com	a9af6443
@@ -122257,6 +122260,7 @@ livingproofgol.myshopify.com	a9af6443
 livingshapes.in	97e5c747
 livingskygrains.myshopify.com	a9af6443
 livingspace.co.nz	bb34c1bd
+livingspaces.com	da39a3ee
 livingstone.com.au	bbc58b40
 livingstones.co.za	bb34c1bd
 livingthecurvylife.myshopify.com	a9af6443
@@ -191368,7 +191372,7 @@ zillacoutureofficial.myshopify.com	a9af6443
 zillazon.com	bb34c1bd
 zillinger-weinshop.myshopify.com	a9af6443
 zillionparts.com	b5e0405f
-zillow.com	fd522ce8
+zillow.com	b1d12881
 zillymonkey.com	a8234137
 zilmoney.com	e72ddc41
 zilmor.com	bbc58b40
