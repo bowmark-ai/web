@@ -221,7 +221,8 @@ export interface RunOptions extends ClientOptions {
    * `"link"` (only a person's Chrome with Bowmark Buddy), `"link-first"`, `"local"` (only
    * this Node process, over a channel `run()` holds open while the run is out) or
    * `"local-first"` (this process first, Bowmark's connection for what it cannot do) or
-   * `"rotating"` (every public request from a new rotating residential IP, per-site throttles lifted).
+   * `"rotating"` (every public request from a new rotating residential IP, per-site throttles lifted:
+   * only for a big batch on a site whose public reads are paced, like LinkedIn).
    * Left out, Bowmark picks. Same as the HTTP body field. `"local"` needs Node 22 or later. */
   egress?: RunEgress;
   /** Only with `egress: "local"` or `"local-first"` (any other egress is refused): the limits
