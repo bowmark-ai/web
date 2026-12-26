@@ -36,7 +36,7 @@
 // "only-registration-at-address" (the address's one open city registration, and new).
 // Flags name the trap a value might be: "previous-tenant" (same address, other name),
 // "same-name-elsewhere" (same name, other address), "shared-phone" (a chain's head-office line),
-// "permit-filer-phone" (one number on permits for unrelated businesses), "several-businesses" (a person who
+// "state-contact-number" (the contact number on a state license; a map listing's number wins), "out-of-state-number", "permit-filer-phone" (one number on permits for unrelated businesses), "several-businesses" (a person who
 // holds licenses for three or more), "many-locations" (a chain's
 // officer), "files-for-many" (a lawyer, accountant or filing clerk), "several-owners", "not-yet-issued", "franchisor-entity" (the brand's own company, not this storefront's operator).
 // "stockholder-not-manager" (a shareholder on a California alcohol license, a lead, not the person who runs it).
@@ -315,8 +315,10 @@ const others = [];
 // chain's or an old tenant's. But a permit filer's
 // line (on 3 or more addresses under other names), or a chain's office line, loses to the listing at this address. When two disagree the winner is kept but flagged and capped at medium.
 const fromMap = (p) => /^Map listing/.test(p.source ?? "");
+// A state license's contact number is sometimes a corporate or agent line: a map listing's number keeps the place.
+const stateLine = (p) => (p.flags ?? []).includes("state-contact-number");
 const pickPhone = (p) => {
-  const better = !phone || (/permit-filer-phone|shared-phone/.test((phone.flags ?? []).join()) && phone.confidence === "low" && p.confidence !== "low") || ((phone.flags ?? []).includes("permit-filer-phone") && p.confidence !== "low") || (fromMap(phone) && !fromMap(p) && p.confidence !== "low") || (fromMap(phone) === fromMap(p) && p.confidence === "high" && phone.confidence !== "high");
+  const better = !phone || (stateLine(phone) && fromMap(p) && p.confidence !== "low") || (/permit-filer-phone|shared-phone/.test((phone.flags ?? []).join()) && phone.confidence === "low" && p.confidence !== "low") || ((phone.flags ?? []).includes("permit-filer-phone") && p.confidence !== "low") || (fromMap(phone) && !fromMap(p) && !stateLine(p) && p.confidence !== "low") || (fromMap(phone) === fromMap(p) && p.confidence === "high" && phone.confidence !== "high");
   const [win, lose] = better ? [p, phone] : [phone, p];
   if (lose) {
     others.push({ kind: "phone", ...lose });
@@ -1011,6 +1013,14 @@ const VENTURA = "https://services.arcgis.com/dBVj4EXO3IdRPOqb/arcgis/rest/servic
 const VENTURA_FIELDS = "ACCTNO,STATUSDESC,COMPNAME,DBA,ADDRESS,ZIPCODE,BUSPHONE,MAINEMAIL,DATESTART";
 const CHESAPEAKE = "https://services1.arcgis.com/OAphVRUvJVpBRovs/arcgis/rest/services/Business_Licenses/FeatureServer/1";
 const CHESAPEAKE_FIELDS = "ACCOUNTNUMBER,TRADENAME,ADDRESS,ZIPCODE,PHONE,OUTDATE,STARTDATE";
+const MIAMI_DADE_TOWNS = /^(miami|miami beach|hialeah|hialeah gardens|homestead|florida city|doral|coral gables|north miami|north miami beach|miami lakes|miami gardens|miami springs|miami shores|cutler bay|palmetto bay|pinecrest|south miami|west miami|key biscayne|sweetwater|surfside|aventura|sunny isles beach|bal harbour|bay harbor islands|golden beach|north bay village|opa-locka|opa locka|medley|virginia gardens|el portal|biscayne park|kendall|westchester|brickell|coconut grove|little havana|wynwood|little river|edgewater)$/;
+const isMiamiDade = state === "FL" && (MIAMI_DADE_TOWNS.test(town) || /^33(01[0-8]|03[0-5]|039|05[4-6]|1\d\d)$/.test(zip));
+const MIAMI_TAX = "https://gis.miamidade.gov/arcgis/rest/services/BusinessTracker/MapServer/0";
+const MIAMI_TAX_FIELDS = "ACCOUNTNO,BUSNAME,OWNERNAME,BUSADDR,ZIPCODE,PHONENO,EMAIL,BUSSDATE,ACCSTATUS";
+const TAMPA = "https://arcgis.tampagov.net/arcgis/rest/services/Planning/AlcoholBeverage/FeatureServer/0";
+const TAMPA_FIELDS = "APP_NUM,HISTORY_ACTION,BUS_NAME,BUS_OWNER_NAME,PERMIT_ADDR,PERMIT_ZIP,BUS_PHONE,BUS_OWN_PHONE,BUS_OWN_EMAIL,ORD_LTR_DT,CREATEDATE";
+const COLUMBUS = "https://maps2.columbus.gov/arcgis/rest/services/Schemas/Health/MapServer/3";
+const COLUMBUS_FIELDS = "RECORD_ID,BUSINESS_NAME,SITE_ADDRESS,ZIP,PHONE,PERMIT_ENTERED_DATE,PERMIT_TO_DATE";
 const isChildCare = /\b(child\w*|kids?|kiddie\w*|day\s?care|montessori|pre-?school|nursery|early|learning|head start|tots?|toddlers?|infants?|kinder\w*|academy|school|tiny|little)\b/i.test(company);
 const TX_CARE = "https://data.texas.gov/resource/bc5r-88dy";
 const TX_CARE_FIELDS = "operation_number,operation_name,address_line,zipcode,phone_number,email_address,administrator_director_name,issuance_date";
@@ -1027,6 +1037,12 @@ const MIAMI_USE = (list) => `https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis
 const MIAMI_USE_FIELDS = "CERTIFICATE_NUM,CORPORATION_NAME,DBA,BUSINESS_ADDRESS,BUSINESS_ZIPCODE,PHONE1,PERMIT_ISSUED_DATE";
 const SAC = "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/account_data_with_header_NEW/FeatureServer/0";
 const SAC_FIELDS = "Account_Number,Business_Name,Current_License_Status,Business_Start_Date,Location_Street_Number,Location_Direction,Location_Street_Name,Location_Street_Type,Location_Zip_code,Primary_Phone_number,Principal_Owner_First_name,Principal_Owner_Last_Name";
+const isHealthCare = /\b(health\w*|hospice|care\w*|clinic\w*|medical|dialysis|surgery|surgical|nursing|rehab\w*|post[- ]?acute|convalescent|palliative|hospital|therapy|adhc)\b/i.test(company);
+const CA_HEALTH_FIELDS = `"FACID","FACNAME","BUSINESS_NAME","ADDRESS","ZIP","CONTACT_PHONE_NUMBER","CONTACT_EMAIL","FACADMIN","INITIAL_LICENSE_DATE"`;
+const caHealth = (where) => `https://data.chhs.ca.gov/api/3/action/datastore_search_sql?sql=${encodeURIComponent(`SELECT ${CA_HEALTH_FIELDS} FROM "f0ae5731-fef8-417f-839d-54a0ed3a126e" WHERE "FAC_STATUS_TYPE_CODE"='OPEN' AND ${where} LIMIT 200`)}`;
+const CA_OR_TOLL_FREE = /^(2(09|13|79)|3(10|23|41|50|57|69)|4(08|15|24|42)|5(10|30|59|62)|6(19|26|28|50|57|61|69)|7(07|14|38|47|52|60)|8(00|05|18|20|31|33|37|40|44|55|58|66|77|88)|9(09|16|25|49|51))/;
+const HEALTH_WORDS = /^(health|healthcare|care|home|hospice|medical|center|centre|clinic|service|services|community|nursing|hospital|family|for|the|and)$/i;
+const rowSuite = (a) => (/(?:\b(?:suite|ste|unit)\b\.?|#)\s*#?\s*([a-z0-9-]+)/i.exec(a ?? "")?.[1] ?? "").toLowerCase();
 const CITY_FEEDS = [
   {
     // City of Las Vegas business licenses: one row per person, "DUMITRU, RADU GABRIEL - Member".
@@ -1147,6 +1163,47 @@ const CITY_FEEDS = [
     row: (a) => ({ trade: text(a.DBA_Name) || a.Business_Name, legal: a.Business_Name, address: a.Business_Address_Line_1, zip: a.Business_Zip, phone: a.Business_Phone, email: text(a.Business_Email) || a.Owner_Email, open: !/closed|inactive|void/i.test(a.Account_Status ?? ""), person: flipName(a.Owner_Name), holder: a.Owner_Name, title: "Owner on the business tax account", strong: true, id: a.Account__, since: a.Business_Start_Date }),
     sharing: (column, value) => arcQuery(BROWARD, { phone: phoneLike("Business_Phone", value), email: `Business_Email='${sql(value.toUpperCase())}'`, person: `Owner_Name='${sql(value.toUpperCase())}'` }[column], BROWARD_FIELDS),
   },
+  {
+    // Miami-Dade County's own map of local business tax accounts, every city in the county: the phone and
+    // email filed with the account. The person in charge is read by the county receipt step further down.
+    here: isMiamiDade && !isBroward,
+    city: "Miami-Dade County",
+    label: "Miami-Dade business tax account",
+    url: MIAMI_TAX,
+    where: (num, street) => `UPPER(BUSADDR) LIKE '${num} %${street}%' AND ACCSTATUS='Active'`,
+    fields: MIAMI_TAX_FIELDS,
+    row: (a) => ({ trade: a.BUSNAME, legal: String(a.OWNERNAME ?? "").split(/\s+C\/O\s+/i)[0], address: a.BUSADDR, zip: a.ZIPCODE, phone: a.PHONENO, email: a.EMAIL, open: a.ACCSTATUS === "Active", person: "", title: "", strong: false, id: a.ACCOUNTNO, since: a.BUSSDATE }),
+    sharing: (column, value) => column !== "person" && arcQuery(MIAMI_TAX, `${column === "phone" ? phoneLike("PHONENO", value) : `UPPER(EMAIL)='${sql(value.toUpperCase())}'`} AND ACCSTATUS='Active'`, MIAMI_TAX_FIELDS),
+  },
+  {
+    // City of Tampa alcohol sales permits (shops, bars, restaurants that sell drink): the holder, the
+    // business phone and the holder's email. The second name column ("C/O NAME") is often a lawyer or an
+    // accountant, so it is not read.
+    here: state === "FL" && town === "tampa",
+    city: "Tampa",
+    label: "Tampa alcohol sales permit",
+    url: TAMPA,
+    where: (num, street) => `UPPER(PERMIT_ADDR) LIKE '${num} %${street}%' AND HISTORY_ACTION='Active'`,
+    fields: TAMPA_FIELDS,
+    row: (a) => {
+      const holder = text(a.BUS_OWNER_NAME);
+      const sole = holder && !ENTITY_WORDS.test(holder) ? flipName(holder) : "";
+      return { trade: a.BUS_NAME, legal: holder, address: a.PERMIT_ADDR, zip: a.PERMIT_ZIP, phone: a.BUS_PHONE, email: a.BUS_OWN_EMAIL, open: a.HISTORY_ACTION === "Active", person: sole, title: "Holder of the alcohol permit", strong: true, id: /^[A-Z]+\d/.test(a.APP_NUM ?? "") ? a.APP_NUM : "", since: a.ORD_LTR_DT || a.CREATEDATE };
+    },
+    // The holder's own-phone column often carries a filer's line: count it when asking who else uses a number.
+    sharing: (column, value) => column !== "person" && arcQuery(TAMPA, `${column === "phone" ? `(${phoneLike("BUS_PHONE", value)} OR ${phoneLike("BUS_OWN_PHONE", value)})` : `UPPER(BUS_OWN_EMAIL)='${sql(value.toUpperCase())}'`} AND HISTORY_ACTION='Active'`, TAMPA_FIELDS),
+  },
+  {
+    // Columbus Public Health's inspected restaurants and markets: the phone on the food license.
+    here: state === "OH" && town === "columbus",
+    city: "Columbus",
+    label: "Columbus food license",
+    url: COLUMBUS,
+    where: (num, street) => `UPPER(SITE_ADDRESS) LIKE '${num} %${street}%'`,
+    fields: COLUMBUS_FIELDS,
+    row: (a) => ({ trade: a.BUSINESS_NAME, legal: a.BUSINESS_NAME, address: a.SITE_ADDRESS, zip: a.ZIP, phone: a.PHONE, open: !a.PERMIT_TO_DATE || a.PERMIT_TO_DATE > Date.now(), person: "", title: "", strong: false, id: a.RECORD_ID, since: a.PERMIT_ENTERED_DATE }),
+    sharing: (column, value) => column === "phone" && arcQuery(COLUMBUS, phoneLike("PHONE", value), COLUMBUS_FIELDS),
+  },
   // Miami-Dade certificates of use, one list for its cities and one for the rest of the county: the phone
   // the applicant gave for this address.
   ...["CertificateOfUseMunic_gdb", "CertificateOfUseUnincorp_gdb"].map((list) => ({
@@ -1224,6 +1281,20 @@ const CITY_FEEDS = [
     row: (a) => ({ trade: a.TRADENAME, legal: "", address: a.ADDRESS, zip: a.ZIPCODE, phone: a.PHONE, open: /^0001/.test(a.OUTDATE ?? "0001"), person: "", title: "", strong: false, id: a.ACCOUNTNUMBER, since: a.STARTDATE }),
     sharing: (column, value) => column === "phone" && arcQuery(CHESAPEAKE, phoneLike("PHONE", value), CHESAPEAKE_FIELDS),
   },
+  {
+    // California's licensed health facilities (home health, hospice, clinics, nursing homes): the phone,
+    // email, administrator and legal company on the state license. Asked only for a health-care name.
+    here: isHealthCare && state === "CA",
+    city: "California health facility",
+    phoneFlags: ["state-contact-number"],
+    // One company licenses several facilities, often at one address, and consultants file for them.
+    facility: { areaCodes: CA_OR_TOLL_FREE, genericWords: HEALTH_WORDS },
+    label: "California health facility license",
+    request: (num, street) => caHealth(`upper("ADDRESS") LIKE '${num} %${street}%'`),
+    records: (body) => body?.result?.records,
+    row: (a) => ({ trade: a.FACNAME, legal: a.BUSINESS_NAME, address: a.ADDRESS, zip: a.ZIP, phone: a.CONTACT_PHONE_NUMBER, email: a.CONTACT_EMAIL, open: true, person: "", admin: flipName(a.FACADMIN), holder: a.BUSINESS_NAME, title: "", strong: false, id: a.FACID, since: a.INITIAL_LICENSE_DATE }),
+    sharing: (column, value) => column !== "person" && caHealth(column === "phone" ? phoneLike('"CONTACT_PHONE_NUMBER"', value) : `upper("CONTACT_EMAIL")='${sql(value.toUpperCase())}'`),
+  },
   // State child care licenses: the center's phone, its email in Texas and Pennsylvania, its director in Texas.
   // Asked only for a name that reads like a child care center's.
   {
@@ -1277,6 +1348,13 @@ for (const cityFeed of houseNumber && streetWord ? cityFeeds : []) {
     };
     const rows = (await Promise.all(streetSpellings.map((street) => query(cityFeed.request ? cityFeed.request(sql(houseNumber), street) : arcQuery(cityFeed.url, cityFeed.where(sql(houseNumber), street), cityFeed.fields))))).flat().filter((r) => sameAddress(String(r.address ?? ""), address) && (!zip || !r.zip || String(r.zip).slice(0, 5) === zip || (cityFeed.county && String(r.zip).slice(0, 3) === zip.slice(0, 3))));
     let mine = rows.filter((r) => r.open && [r.trade, r.legal].some((n) => licensedName(n, company)));
+    if (cityFeed.facility) {
+      // A facility of this name beats a sister facility that only shares the company's name; so does this suite.
+      const named = mine.filter((r) => licensedName(r.trade, company));
+      if (named.length) mine = named;
+      const suite = mine.filter((r) => rowSuite(address) && rowSuite(r.address) === rowSuite(address));
+      if (suite.length) mine = suite;
+    }
     // A shop sold under its old name has two records, often both open. Only the newest holder's count.
     if (mine.some((r) => r.since)) {
       const age = (r) => (typeof r.since === "number" ? new Date(r.since).toISOString() : String(r.since ?? ""));
@@ -1311,6 +1389,8 @@ for (const cityFeed of houseNumber && streetWord ? cityFeeds : []) {
         others.push({ kind: "entity", name: entity, title: "License holder", source: src });
         if (state === "NY" && legalKey(entity)) nyLegalHere.push(entity);
       }
+      // An administrator runs the facility and may not own it: listed, never claimed as the owner.
+      for (const admin of new Set(mine.map((r) => r.admin).filter((n) => n && personShape(n)))) others.push({ kind: "person", name: admin, title: "Administrator on the state health license", source: src, flags: ["role-unclear"] });
       const [top, ...rest] = people;
       if (top) {
         const many = !!cityFeed.sharing && (await sharedBy("person", text(top.holder || top.legal)));
@@ -1321,20 +1401,27 @@ for (const cityFeed of houseNumber && streetWord ? cityFeeds : []) {
         } else others.push({ kind: "owner", ...cand });
         for (const r of rest) others.push({ kind: "owner", name: r.person, title: r.title || "Person on the license", source: src });
       }
+      const mailbox = mine.map((r) => text(r.email).toLowerCase()).find((e) => /^[^@\s,;]+@[^@\s,;]+\.[a-z]{2,}$/.test(e));
+      // A bookkeeper's or permit runner's mailbox is not the business's.
+      const filersMailbox = !!mailbox && (/account|bookkeep|\bcpa|cpa\b|tax|permit|expedit|filing|licens|architect|legal|law\b|law(group|firm|office)/.test(mailbox.split("@")[1]) || /^(ap|corp\w*|headquarters|hq)@|account|bookkeep|\btax(es)?[^a-z]|tax(es)?@|licens|permit|legal|compliance|payable|tax\w{0,4}serv/.test(mailbox) || (!/cpa|account|consult|planning|law|tax|contab/i.test(company) && /cpa|contador|contab|consult|planning|lawyer|lawfirm|law@|lecense|kpmg|cscglobal|gray-?robinson/.test(mailbox)));
+      // A row filed with a lawyer's, accountant's or tax outsourcer's mailbox may carry their phone too.
+      const filedForThem = (!!cityFeed.facility && filersMailbox) || (!/cpa|account|law|tax|contab/i.test(company) && /cpa|account|bookkeep|contador|lawyer|lawfirm|law@|lecense|taxdept|@(cscglobal|kpmg|avalara|gray-?robinson)\./.test(mailbox ?? ""));
       const filed = mine.map((r) => phoneDigits(r.phone)).find((n) => validPhone(n));
       if (filed) {
         const shared = await sharedBy("phone", filed);
-        pickPhone({ number: filed, confidence: shared ? "low" : "medium", contactType: "business", source: src, flags: shared ? ["shared-phone"] : [] });
+        const away = !!cityFeed.facility && !cityFeed.facility.areaCodes.test(filed);
+        pickPhone({ number: filed, confidence: shared || filedForThem || away ? "low" : "medium", contactType: "business", source: src, flags: [...(cityFeed.phoneFlags ?? []), ...(away ? ["out-of-state-number"] : []), ...(shared ? ["shared-phone"] : filedForThem ? ["permit-filer-phone"] : [])] });
       }
-      const mailbox = mine.map((r) => text(r.email).toLowerCase()).find((e) => /^[^@\s,;]+@[^@\s,;]+\.[a-z]{2,}$/.test(e));
       let mailNote = "";
       if (mailbox && !email) {
-        // A bookkeeper's or permit runner's mailbox is not the business's.
-        const filer = /account|bookkeep|\bcpa|cpa\b|tax|permit|expedit|filing|licens|architect|legal|law\b/.test(mailbox.split("@")[1]) || /^(ap|corp\w*|headquarters|hq)@|account|bookkeep|\btax(es)?[^a-z]|tax(es)?@|licens|permit|legal|compliance|payable/.test(mailbox) || (await sharedBy("email", mailbox));
+        const filer = filersMailbox || (await sharedBy("email", mailbox));
         mailNote = filer ? "; the email filed belongs to a filer for others" : "; email filed";
         if (!filer) {
           const free = /@(gmail|yahoo|hotmail|outlook|icloud|aol|live|msn|comcast|me|ymail|att|sbcglobal|cox)\./.test(mailbox);
-          email = { address: mailbox, confidence: "medium", contactType: free ? "personal" : "business", source: `${src}: the email filed with it`, flags: free ? ["free-mailbox"] : [] };
+          // A company domain that shares nothing with the business's names may be anyone's who filed.
+          const domain = mailbox.split("@")[1].replace(/[^a-z0-9.]/g, "").split(".")[0];
+          const unrelated = !free && !mine.flatMap((r) => [company, r.trade, r.legal]).flatMap((n) => words(n)).some((w) => w.length > 2 && !PLACE_KIND.test(w) && !cityFeed.facility?.genericWords.test(w) && domain.includes(w.slice(0, 5)));
+          email = { address: mailbox, confidence: unrelated ? "low" : "medium", contactType: free ? "personal" : "business", source: `${src}: the email filed with it`, flags: free ? ["free-mailbox"] : unrelated ? ["unrelated-domain"] : [] };
         }
       }
       step("city-license-feed", "ok", `${mine.length} license row(s) under this name; ${people.length} named person(s)${filed ? "; phone filed" : ""}${mailNote}${unchecked ? "; could not check who else files with it" : ""}`);
@@ -1351,8 +1438,6 @@ if (!cityFeeds.length || !houseNumber || !streetWord) step("city-license-feed", 
 // the person is who the county has on file for that entity, so with a role and a name+address match
 // it is "medium". No phone in this source. A sole proprietor reads "<LAST> <FIRST> ..." with no C/O,
 // so its order is unknown and it stays out of `owner`.
-const MIAMI_DADE_TOWNS = /^(miami|miami beach|hialeah|hialeah gardens|homestead|florida city|doral|coral gables|north miami|north miami beach|miami lakes|miami gardens|miami springs|miami shores|cutler bay|palmetto bay|pinecrest|south miami|west miami|key biscayne|sweetwater|surfside|aventura|sunny isles beach|bal harbour|bay harbor islands|golden beach|north bay village|opa-locka|opa locka|medley|virginia gardens|el portal|biscayne park|kendall|westchester|brickell|coconut grove|little havana|wynwood|little river|edgewater)$/;
-const isMiamiDade = state === "FL" && (MIAMI_DADE_TOWNS.test(town) || /^33(01[0-8]|03[0-5]|039|05[4-6]|1\d\d)$/.test(zip));
 const COUNTY_ROLES = { MGR: "Manager", MGHR: "Manager", MNG: "Manager", MGRM: "Managing member", MGMB: "Managing member", AMBR: "Managing member", MBR: "Member", MEM: "Member", PRES: "President", P: "President", VP: "Vice president", CEO: "Chief executive", OWNER: "Owner", OWN: "Owner", DIR: "Director", SEC: "Secretary", TREAS: "Treasurer", AUTH: "Authorized person", AP: "Authorized person" };
 // "TOSSITUP INC C/O JEFFREY S FORT JR PRES" -> { entity: "TOSSITUP INC", person: "Jeffrey S Fort Jr", title: "President" }
 const countyOwner = (raw) => {
