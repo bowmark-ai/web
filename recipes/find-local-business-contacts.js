@@ -92,8 +92,10 @@ const readPage = (url, opts) => spend("page", url, () => bowmark.read.page(url, 
 // read.page parses a JSON body into `json`; `content` can carry rendered tables after the fenced copy.
 const jsonBody = (page) => page?.json ?? JSON.parse(String(page?.content ?? "").replace(/^```\w*\n?|```[\s\S]*$/g, "").trim() || "{}");
 const entityEdges = [];
-const addEntityEdge = ({ dba, legalName, source, status = "current", flags = [] }) => {
+const legalOnRecord = []; // full company names a current record gives this business, even when they read like its trade name
+const addEntityEdge = ({ dba, legalName, source, status = "current", flags = [], closed = false }) => {
   const alias = text(dba), legal = text(legalName);
+  if (legal && status === "current" && !closed && !flags.length && legalKey(legal)) legalOnRecord.push(legal);
   if (!alias || !legal || sameName(alias, legal)) return;
   const edge = { dba: alias, legalName: legal, source, status, flags };
   if (!entityEdges.some((e) => fold(e.dba) === fold(alias) && fold(e.legalName) === fold(legal) && e.source === source && e.status === status)) entityEdges.push(edge);
@@ -178,6 +180,22 @@ const legalKey = (n) => {
 const ownName = (n) => words(n).some((w) => w.length >= 5 && !TRADE.has(w) && !LOOSE_FILLER.has(w) && !BUSINESS_WORDS.test(w) && !/^\d/.test(w));
 const wholeName = (a, b) => !!words(a).length && words(a).join(" ") === words(b).join(" ") && ownName(a);
 const sameLegal = (a, b) => !!legalKey(a) && legalKey(a) === legalKey(b);
+// "ROMAINE EMPIRE INC FARMER'S FRIDGE", "Norflo Holding Corp. DBA Norman's": the filed company and the name on
+// the door in one string. Without a "dba" the rest must read as a name of its own, never a branch
+// tail ("ALDI INC STORE 14", "HOST INTERNATIONAL INC-GOOSE ISLAND T3"), so a digit or a place word ends it.
+const splitName = (n) => {
+  const s = text(n);
+  const said = /^(.{3,}?)[\s,/(-]+d\s?[./]?\s?b\s?[./]?\s?a\b[\s.:/-]*(.{3,})$/i.exec(s);
+  const run = said ?? /^(.{2,}?[\s,]+(?:l\.?l\.?c|inc|corp|corporation|incorporated)\b\.?)[\s,/-]+(.{3,})$/i.exec(s);
+  if (!run) return null;
+  const legal = run[1].replace(/[\s,/(-]+$/, ""), brand = run[2].replace(/[\s)]+$/, "");
+  const here = new Set([...words(town), state.toLowerCase()]); // "LOCKSMITH PLUS INC SEATTLE WA" ends on its town
+  if (!ownName(words(brand).filter((w) => !here.has(w)).join(" ")) || /^(fka|formerly)\b/i.test(brand) || sameName(legal, brand)) return null;
+  // A guess: "COMPASS GROUP USA INC SPACE NEEDLE" is a caterer inside someone else's venue, "MONSTERS INC COMEDY
+  // CLUB" is one name. It is only looked for when the whole name finds no site, and only a legal page proves it.
+  if (!said && (/\d|[()]/.test(brand) || /^(of|and|or|at|no|co|company|corporation|ltd|store|booth|div|division|a)\b/i.test(brand) || words(brand).length < 2)) return null;
+  return { legal, brand, said: !!said };
+};
 // A listing ALREADY at this address names this business on a looser test: drop filler, the street,
 // the town and a branch tail ("Zhongzhong Noodles - Bronx"), fold plurals and possessives, then every
 // word of the shorter name must sit in the longer one and one of them must be a real name word, not a
@@ -763,7 +781,7 @@ if (isOrlando && houseNumber) {
         } else others.push({ kind: "owner", ...cand });
       } else if (holder && !sameName(holder, company)) {
         others.push({ kind: "entity", name: holder, title: "Owner on the business tax receipt", source: src });
-        addEntityEdge({ dba: r.business_name, legalName: holder, source: src });
+        addEntityEdge({ dba: r.business_name, legalName: holder, source: src, closed });
       }
       // The email the business gave the city (about 12% of receipts carry one). Same exact name + address
       // match as the phone; staff-per-person receipts ("A B/FIRM") share the firm's inbox, so it is the
@@ -852,7 +870,7 @@ if (isSanFrancisco && houseNumber) {
           } else others.push({ kind: "owner", ...cand });
         } else {
           others.push({ kind: "entity", name: holder, title: "Owner on the business registration", source: src });
-          addEntityEdge({ dba: r.dba_name, legalName: holder, source: src });
+          addEntityEdge({ dba: r.dba_name, legalName: holder, source: src, closed });
         }
       }
     }
@@ -897,7 +915,7 @@ if (isPhiladelphia && houseNumber && streetWord) {
       if (!filerIsEntity && filer && personShape(filer) && !sameName(filer, company)) asOwner(filer, "Individual who holds the business license");
       else if (filer && filerIsEntity && !sameName(filer, company)) {
         others.push({ kind: "entity", name: filer, title: "Filer of the business license", source: src });
-        addEntityEdge({ dba: r.business_name, legalName: filer, source: src });
+        addEntityEdge({ dba: r.business_name, legalName: filer, source: src, closed });
       }
       for (const p of people) {
         if (personShape(p) && !sameName(p, company)) asOwner(p, "Person named on the business license");
@@ -1426,7 +1444,7 @@ for (const cityFeed of houseNumber && streetWord ? cityFeeds : []) {
       const people = mine.filter((r) => r.person && personShape(r.person) && !shopName(r) && !agentOffice(r.person, "")).sort((a, b) => Number(b.strong) - Number(a.strong)).filter((r, i, all) => all.findIndex((x) => fold(x.person) === fold(r.person)) === i);
       const entity = mine.map((r) => text(r.legal)).find((n) => n && ENTITY_WORDS.test(n));
       if (entity && !sameName(entity, company)) {
-        addEntityEdge({ dba: mine[0].trade, legalName: entity, source: src });
+        addEntityEdge({ dba: mine[0].trade, legalName: entity, source: src, closed: !mine.some((r) => r.open && text(r.legal) === entity) });
         others.push({ kind: "entity", name: entity, title: "License holder", source: src });
         if (state === "NY" && legalKey(entity)) nyLegalHere.push(entity);
       }
@@ -2014,30 +2032,45 @@ const listingOwnSite = !!listingHost && !NOT_OWN_SITE.test(listingHost);
 // only a middle initial or suffix, or a record naming that same person, says the name is a person's.
 const ownerIsName = !!owner && sameName(owner.name, company) && !(owner.flags ?? []).includes("name-may-be-business");
 const personalName = personShape(company) && (hasInitialOrSuffix(company) || ownerIsName);
+const nameParts = splitName(company);
+const siteName = nameParts?.said ? nameParts.brand : company; // what its own domain would carry
+let legalLeads = []; // [host, name it matches]: like-named sites a legal page may still tie
 let siteLeads = []; // like-named sites that did not print this address: the owner's name may still tie one
 if (!email && !listingOwnSite && !personalName) {
-  const nameKeys = [...new Set(fold(company).replace(/&/g, " ").split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !SITE_NAME_SKIP.has(w)))];
+  const nameKeys = [...new Set(fold(siteName).replace(/&/g, " ").split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !SITE_NAME_SKIP.has(w)))];
   const keyLetters = nameKeys.join("").length;
   if (!nameKeys.length || keyLetters < 5) step("own-site-search", "skipped", "the name has too few distinctive letters to tell its own site from another's");
   else {
     try {
       const where = [town || "", state].filter(Boolean).join(" ");
-      const res = await spend("search", "google.serper.dev", () => bowmark.providers.serper.search(`${company} ${where}`.trim(), { num: 10 }));
-      const hosts = [];
-      for (const r of res?.results ?? []) {
-        const host = String(r.link ?? r.url ?? "").replace(/^https?:\/\//i, "").split(/[/?#]/)[0].replace(/^www\./i, "").toLowerCase();
-        if (!host || hosts.includes(host) || NOT_OWN_SITE.test(host) || DIRECTORY_SITE.test(host) || /\.(gov|edu)$/.test(host)) continue;
-        const label = host.split(".").slice(0, -1).join("").replace(/[^a-z0-9]/g, "");
-        if (nameKeys.every((w) => label.includes(w))) hosts.push(host);
-      }
+      const hostsNamed = (results, keys) => {
+        const hosts = [];
+        for (const r of results ?? []) {
+          const host = String(r.link ?? r.url ?? "").replace(/^https?:\/\//i, "").split(/[/?#]/)[0].replace(/^www\./i, "").toLowerCase();
+          if (!host || hosts.includes(host) || NOT_OWN_SITE.test(host) || DIRECTORY_SITE.test(host) || /\.(gov|edu)$/.test(host)) continue;
+          const label = host.split(".").slice(0, -1).join("").replace(/[^a-z0-9]/g, "");
+          if (keys.every((w) => label.includes(w))) hosts.push(host);
+        }
+        return hosts;
+      };
+      const search = (name) => spend("search", "google.serper.dev", () => bowmark.providers.serper.search(`${name} ${where}`.trim(), { num: 10 }));
+      const res = await search(siteName);
+      const hosts = hostsNamed(res?.results, nameKeys);
       // A site weeks old is often not in the search yet: the name itself as a .com is tried too, when
       // public DNS says that domain exists (reading one that does not hangs or marks the run partial).
-      const guess = `${fold(company).replace(/&/g, " and ").replace(/\b(llc|inc|corp|corporation|incorporated|ltd|co)\b\.?\s*$/, "").replace(/[^a-z0-9]+/g, "")}.com`;
+      const guess = `${fold(siteName).replace(/&/g, " and ").replace(/\b(llc|inc|corp|corporation|incorporated|ltd|co)\b\.?\s*$/, "").replace(/[^a-z0-9]+/g, "")}.com`;
       if (guess.length >= 12 && guess.length <= 40 && !hosts.includes(guess)) {
         const dns = await readPage(`https://dns.google/resolve?name=${guess}&type=A`).catch(() => null);
         let rec = dns?.json;
         try { rec ??= JSON.parse(String(dns?.content ?? "").replace(/^\s*```(json)?|```\s*$/g, "")); } catch {}
         if (rec?.Status === 0 && (rec.Answer ?? []).length) hosts.splice(2, hosts.length, guess);
+      }
+      legalLeads = hosts.slice(0, 3).map((h) => [h, siteName]);
+      if (!hosts.length && nameParts && !nameParts.said) {
+        const { brand } = nameParts;
+        const keys = [...new Set(fold(brand).replace(/&/g, " ").split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !SITE_NAME_SKIP.has(w)))];
+        const more = keys.join("").length >= 5 ? await search(brand).catch(() => null) : null;
+        legalLeads = hostsNamed(more?.results, keys).slice(0, 2).map((h) => [h, brand]);
       }
       if (!hosts.length) step("own-site-search", "no-match", `${(res?.results ?? []).length} results, no site whose domain carries the name`);
       else {
@@ -3063,6 +3096,27 @@ const MADE_BY = /(?:founded|owned|opened|started|created)(?: (?:and|&) [a-z]+)? 
 // Someone else's words, someone else's business, or an owner who has left.
 const NOT_THEIR_ROLE = /\b(reviews?|reviewer|reviewed|photos?|photograph\w*|credits?|broker|for sale|agent|site by|website|design\w*|testimonials?|article|written|former|formerly|previous|previously|late|affiliated)\b/;
 const COMPANY_DESK = /^(info|hello|hi|hey|hola|aloha|contact|contactus|contact-us|mail|email|office|team|sales|orders?|catering|events|inquiries|enquiries|general|admin|ask)$/;
+const pageBefore70 = async (url) => {
+  // A page that has not answered by second 70 is left: the run is killed near 82 with nothing returned.
+  const left = 70000 - (Date.now() - runStartedMs);
+  if (left < 4000) return null;
+  const p = await readPage(url, { timeoutMs: Math.min(10000, left) }).catch(() => null);
+  return p && p.ok !== false && !p.wall ? { url: String(p.url ?? url), text: String(p.content ?? "").slice(0, 200000) } : null;
+};
+const linksOn = (lead, urls) => [...new Set(urls)].filter((h) => hostOf(h) === lead && /^https?:/i.test(h) && !/\.(jpe?g|png|svg|webp|gif|avif|pdf)\b/i.test(h));
+const pathOf = (u) => u.replace(/^https?:\/\/[^/]+/i, "");
+const homes = {}; // one read per site, for both steps below
+const siteHome = async (lead) => {
+  if (lead in homes) return homes[lead];
+  const home = await pageBefore70(`https://${lead}/`);
+  if (!home || hostOf(home.url) !== lead || /\b(domain|\.com) (name )?is for sale\b|buy this domain/i.test(home.text)) return (homes[lead] = null);
+  const root = `https://${home.url.replace(/^https?:\/\//i, "").split("/")[0]}`;
+  const links = linksOn(lead, [...home.text.matchAll(/\]\(([^)\s]{1,300})/g)].map((m) => (m[1].startsWith("/") && !m[1].startsWith("//") ? root + m[1] : m[1])));
+  return (homes[lead] = { ...home, links, next: (re) => links.find((h) => re.test(pathOf(h))) });
+};
+const deskMail = (p, lead, own) => (p ? (p.text.toLowerCase().match(/(?<![a-z0-9._%+-])[a-z0-9._+-]{1,40}@[a-z0-9.-]{1,80}\.[a-z]{2,}/g) ?? []) : [])
+  .find((e) => e.endsWith(`@${lead}`) && (COMPANY_DESK.test(e.split("@")[0]) || squash(e.split("@")[0]) === own)) ?? null;
+
 const nameSites = siteLeads.filter((h) => ownHandle(squash(h.split(".")[0])) && h.split(".").length <= 3);
 if (!email && nameSites.length && owner && owner.confidence !== "low" && Date.now() - runStartedMs < 50000) {
   const people = [owner, ...others.filter((o) => o.kind === "owner" && o.source === owner.source && o.confidence !== "low" && /\b(owner|member|manager|president|proprietor|principal|partner|ceo|governor)\b/i.test(o.title ?? ""))]
@@ -3071,13 +3125,6 @@ if (!email && nameSites.length && owner && owner.confidence !== "low" && Date.no
     .filter((o) => o.w.length >= 2)
     // Every word of the recorded name in order, side by side; the page may add a middle initial.
     .map((o) => ({ ...o, re: new RegExp(`(?<![a-z-])${o.w.join(" (?:([a-z])\\.? )?")}(?![a-z-])`, "g") }));
-  const open = async (url) => {
-    // A page that has not answered by second 70 is left: the run is killed near 82 with nothing returned.
-    const left = 70000 - (Date.now() - runStartedMs);
-    if (left < 4000) return null;
-    const p = await readPage(url, { timeoutMs: Math.min(10000, left) }).catch(() => null);
-    return p && p.ok !== false && !p.wall ? { url: String(p.url ?? url), text: String(p.content ?? "").slice(0, 200000) } : null;
-  };
   const saysWho = (p) => {
     if (!p) return null;
     // One line per block, so two names in a list never read as one person's.
@@ -3102,25 +3149,21 @@ if (!email && nameSites.length && owner && owner.confidence !== "low" && Date.no
   try {
     let tie = null;
     for (const lead of people.length ? nameSites.slice(0, 2) : []) {
-      const home = await open(`https://${lead}/`);
-      if (!home || hostOf(home.url) !== lead || /\b(domain|\.com) (name )?is for sale\b|buy this domain/i.test(home.text)) continue;
-      const root = `https://${home.url.replace(/^https?:\/\//i, "").split("/")[0]}`;
-      const links = [...home.text.matchAll(/\]\(([^)\s]{1,300})/g)].map((m) => (m[1].startsWith("/") && !m[1].startsWith("//") ? root + m[1] : m[1]))
-        .filter((h) => hostOf(h) === lead && /^https?:/i.test(h) && !/\.(jpe?g|png|svg|webp|gif|avif|pdf)\b/i.test(h));
-      const next = (re) => links.find((h) => re.test(h.replace(/^https?:\/\/[^/]+/i, "")));
-      const mailOn = (p) => (p ? (p.text.toLowerCase().match(/(?<![a-z0-9._%+-])[a-z0-9._+-]{1,40}@[a-z0-9.-]{1,80}\.[a-z]{2,}/g) ?? []) : [])
-        .find((e) => e.endsWith(`@${lead}`) && (COMPANY_DESK.test(e.split("@")[0]) || squash(e.split("@")[0]) === fbName)) ?? null;
+      const home = await siteHome(lead);
+      if (!home) continue;
+      const next = home.next;
+      const mailOn = (p) => deskMail(p, lead, fbName);
       let who = saysWho(home), found = mailOn(home);
       if (!who) {
         const about = next(/\/[^/]*(about|story|founder)[^/]*\/?$/i);
-        const page = about ? await open(about) : null;
+        const page = about ? await pageBefore70(about) : null;
         who = saysWho(page);
         found ??= mailOn(page);
       }
       if (!who) continue;
       for (const re of [/\/contact[^/]*\/?$/i, /\/[^/]*privacy[^/]*\/?$/i]) {
         const url = found ? null : next(re);
-        if (url) found = mailOn(await open(url));
+        if (url) found = mailOn(await pageBefore70(url));
       }
       tie = { host: lead, found, who: who.name };
       break;
@@ -3129,6 +3172,109 @@ if (!email && nameSites.length && owner && owner.confidence !== "low" && Date.no
     if (tie?.found) email = { address: tie.found, confidence: "medium", contactType: "business", source: `${tie.host} (the site names ${tie.who}, an owner on record)`, flags: ["company-wide-mailbox", "own-site-search"] };
   } catch (e) {
     step("own-site-owner", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+}
+
+// ---- A like-named site whose own terms or privacy page names the filed company ----------------
+// "This site is run by Smitty Supply Craft Company LLC" (Seattle's license for SMITTY SUPPLY CO gives that
+// legal name), "between you and Romaine Empire, Inc., d/b/a Farmer's Fridge" (2026-12-26). A site's legal page
+// says who runs it, so the company a current record names for this business proves the site. Only a
+// sentence that says so counts: legal pages also name vendors, landlords, partners and past owners.
+// A filed name that is only the trade name with "LLC" can exist in another state, so then the page
+// must place that company in this state as well.
+const filedNames = [...new Map([nameParts?.legal, company, waEntity?.legal, ...legalOnRecord, ...nyLegalHere].map(text).filter((n) => n && legalKey(n)).map((n) => [legalKey(n), n])).values()];
+const STATE_NAMES = Object.fromEntries(Object.entries(STATES).filter(([, code]) => /^[A-Z]{2}$/.test(code)).map(([name, code]) => [code, name]));
+const legalSites = legalLeads.filter(([h, name]) => {
+  const own = squash(words(name).join(""));
+  return h.split(".").length <= 3 && own.length >= 5 && squash(h.split(".")[0]).startsWith(own);
+});
+if (!email && legalSites.length && filedNames.length && Date.now() - runStartedMs < 55000) {
+  const COMPANY = "(?:llc|corp|inc|lp|llp|ltd|pllc|company)";
+  // One sentence per line, legal endings spelled one way, brackets kept: '("we")' is how a page defines itself.
+  const sentences = (t) => fold(t.replace(/!?\[([^\]]{0,300})\]\([^)]{0,2000}\)/g, "$1").replace(/https?:\/\/\S+/g, " "))
+    .replace(/&/g, " and ").replace(/©/g, " copyright ").replace(/\b([a-z0-9-]+)\.(com|co|net|org|shop|store|us)\b(?=[\s,)]|\.\s|$)/g, "$1 ")
+    .replace(/\bl\.?\s?l\.?\s?c\b\.?|\blimited liability (company|co)\b/g, " llc ").replace(/\b(inc|incorporated)\b\.?/g, " inc ").replace(/\b(corp|corporation)\b\.?/g, " corp ")
+    .replace(/\bd\s?[./]?\s?b\s?[./]?\s?a\b\.?|\bdoing business as\b/g, " dba ").replace(/\bd\.\s?c\b\.?/g, " dc ").replace(/\bu\.\s?s\b\.?/g, " us ").replace(/\b(co|ltd|no|st)\./g, "$1 ")
+    .split(/[.!?;|\n•]+/).map((l) => ` ${l.replace(/([()])/g, " $1 ").replace(/[^a-z0-9()]+/g, " ").trim()} `);
+  // The site itself or the name on its door, never "our booking site", "the platform", "the service": a vendor
+  // runs those. And who owns or operates it, not who hosts, maintains or provides it.
+  const siteOf = (own) => `(?:(?:this|our|the) (?:${own} )?(?:official )?(?:web ?site|site|online store|online shop)(?: ${own})?|${own})`;
+  const RUN = "(?:(?:owned|operated|run|published|controlled)(?: and)? ){1,2}";
+  const CONTRACT = "(?:this|these) (?:[a-z()]+ ){0,20}?(?:between|among)";
+  const YOU = "(?:\\( )?(?:you|the user|the customer)";
+  // What stands before the name: "this site is run by", "this agreement is between you and", "'we' refers to", "(c) 2026".
+  const before = (own) => new RegExp(`(?: ${siteOf(own)} (?:is|are) ${RUN}by| ${CONTRACT} ${YOU}(?: [a-z()]+){0,8} and| (?:we|us|our|the company|company)(?: \\))?(?: (?:and|or) (?:we|us|our)){0,3} (?:refers? to|means?)|^(?: all rights reserved)?(?: ${own})?(?: copyright| c| ( )?20\\d\\d){1,6}) $`);
+  // What stands after it: "dba <brand>", '("the Site", "we", "us")', "operates this website".
+  const after = (own) => new RegExp(`^(?: an? (?:[a-z]+ ){1,3}${COMPANY})?(?: and its(?: [a-z]+){1,4}?)? (?:dba ${own} |\\( (?:[a-z0-9]+ ){0,12}?we (?:[a-z0-9]+ ){0,12}\\) |(?:owns|operates|runs)(?: and (?:owns|operates|runs))? ${siteOf(own)} $)`);
+  const DENIED = / (not|never|formerly|previously|former|until|longer|unaffiliated|independently|landlord|sponsor\w*|supplier|vendor|sister|partners?|photos?|design\w*|bought|sold|leased?) /;
+  // "HERE" as a state, never Washington, D.C. or Washington County.
+  const HERE = STATE_NAMES[state] ?? "";
+  const ours = state === "DC" ? "(?:district of columbia|washington dc)" : `${HERE}(?! d ?c | county )`;
+  const otherStates = Object.values(STATE_NAMES).filter((n) => n !== HERE).join("|");
+  const LAW = / (govern|constru|interpret)[a-z]* /;
+  const saysCompany = (p, name) => {
+    if (!p) return null;
+    // "smitty supply", "smittysupply", "smitty supply co": the words may be run together and a "co" may follow.
+    const own = `(?:the )?${words(name).join(" ?")}(?: (?:co|company))?`;
+    const lines = sentences(p.text), BEFORE = before(own), AFTER = after(own);
+    return filedNames.find((n) => {
+      const key = legalKey(n);
+      let said = null;
+      for (const l of lines) {
+        for (let at = l.indexOf(` ${key} `); at >= 0 && said == null; at = l.indexOf(` ${key} `, at + 1)) {
+          const pre = `${l.slice(0, at)} `, post = l.slice(at + key.length + 1);
+          if (DENIED.test(pre.slice(-90)) || / (on behalf of|with permission|the manufacturer) /.test(post)) continue;
+          // After the name, the name must open there: "Big Green Heron LLC" is another company.
+          const opens = /(^ | (by|and|of|to|with|is|are|the|from|between|at|how|that|when) )$/.test(pre);
+          if (BEFORE.test(pre) || (opens && AFTER.test(post)) || (new RegExp(` ${CONTRACT} $`).test(pre) && new RegExp(`^(?: \\([^)]*\\))? and ${YOU} `).test(post))) said = post;
+        }
+        if (said != null) break;
+      }
+      if (said == null) return false;
+      // "a Washington limited liability company". Delaware says nothing about where a company works.
+      const home = new RegExp(`^ an? ((?:[a-z]+ ){1,3})${COMPANY} `).exec(said)?.[1].replace(/ (state )?$/, "");
+      const homeState = home && Object.values(STATE_NAMES).concat("washington dc").find((x) => x === home && x !== "delaware");
+      if (homeState) return new RegExp(`^${ours}$`).test(homeState);
+      // The trade name alone, or with a word any operator adds ("Green Heron Hospitality LLC"), exists elsewhere too.
+      const extra = words(n).filter((w) => !words(name).includes(w) && !/^(hospitality|partners?|dining|concepts?|brands?|restaurants?|capital|trading|industries|operations?|operating|catering|associates|collective|development|franchis\w*|usa|america)$/.test(w));
+      if (ownName(extra.join(" "))) return true;
+      if (!HERE) return false;
+      const laws = lines.filter((l) => LAW.test(l));
+      if (new RegExp(` (?:${otherStates}) `).test(laws.join(" "))) return false;
+      const law = new RegExp(` (?:(?:laws?|courts?) (?:of|in) (?:the )?(?:state of |commonwealth of )?${ours} |${ours} (?:state )?laws? )`);
+      const place = town ? new RegExp(` ${fold(town).replace(/[^a-z]+/g, " ").trim()} (?:${HERE}|${state.toLowerCase()}) \\d{5} `) : null;
+      return laws.some((l) => law.test(l) && !/ residents? /.test(l)) || lines.some((l) => place?.test(l));
+    }) ?? null;
+  };
+  try {
+    let tie = null;
+    for (const [lead, name] of legalSites.slice(0, 2)) {
+      const home = await siteHome(lead);
+      if (!home) continue;
+      const own = squash(words(name).join(""));
+      let who = saysCompany(home, name), found = deskMail(home, lead, own);
+      // The page text leaves out the footer, which is where the terms link stands, so its links are read apart.
+      const left = 70000 - (Date.now() - runStartedMs);
+      const footer = left < 4000 ? null : await spend("page", `links of ${lead}`, () => bowmark.read.contacts(`https://${lead}/`, { timeoutMs: Math.min(10000, left) })).catch(() => null);
+      const links = linksOn(lead, [...home.links, ...(footer?.links ?? []).map((l) => String(l?.url ?? "").split("#")[0])]);
+      const legal = links.filter((h) => /\/[^/]*(terms|privacy|legal|polic(y|ies)|imprint)[^/]*\/?$/i.test(pathOf(h)) && !/(refund|return|shipping|cookie|accessib)/i.test(h))
+        .sort((a, b) => Number(/privacy/i.test(a)) - Number(/privacy/i.test(b)));
+      for (const url of legal.slice(0, 2)) {
+        if (who && found) break;
+        const page = await pageBefore70(url);
+        who ??= saysCompany(page, name);
+        found ??= deskMail(page, lead, own);
+      }
+      if (!who) continue;
+      const contact = found ? null : links.find((h) => /\/contact[^/]*\/?$/i.test(pathOf(h)));
+      if (contact) found = deskMail(await pageBefore70(contact), lead, own);
+      tie = { host: lead, found, who };
+      break;
+    }
+    step("own-site-company", tie ? "ok" : "no-match", tie ? `${tie.host} says it is run by ${tie.who}, the company on record${tie.found ? ", and prints a general email" : "; no general email on it"}` : `${legalSites.slice(0, 2).map(([h]) => h).join(", ")} does not say the company on record runs it`);
+    if (tie?.found) email = { address: tie.found, confidence: "medium", contactType: "business", source: `${tie.host} (its own pages name ${tie.who}, the company on record)`, flags: ["company-wide-mailbox", "own-site-search"] };
+  } catch (e) {
+    step("own-site-company", "failed", String(e?.message ?? e).slice(0, 160));
   }
 }
 

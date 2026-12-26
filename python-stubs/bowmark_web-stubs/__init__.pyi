@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7d3a297221a264ccedf5195c7e60e0cbe2224d5fb3e965a24d06e8f29fb679ea
-# 103 capabilities, 1327 providers, 8427 typed functions, 20 refused.
+# Manifest version: ae5bcdb67dfe8440ff79a525e003f60dd1c011509a095f4e97b489af89e6e953
+# 103 capabilities, 1328 providers, 8434 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -2919,7 +2919,7 @@ class Cap_products_ProductSearchResult_Out_results_item_Out(TypedDict):
     price: float | None
     wasPrice: float | None
     url: str | None
-    inStock: bool
+    inStock: bool | None
     rating: float | None
     ratingCount: float | None
     condition: Literal["new"] | Literal["used"] | Literal["unknown"]
@@ -3968,6 +3968,7 @@ class Cap_vacation_rental_VacationRentalListing_Out(TypedDict):
     reviewCount: float | None
     displayPrice: str | None
     priceBasis: Literal["stay_total"] | Literal["per_night"] | None
+    priceNights: float | None
     photoUrl: str | None
     url: str
     provider: str
@@ -6579,6 +6580,7 @@ class Prv_agakhanhospitals_AgakhanhospitalsHospitalInfo_Out(TypedDict):
     patientCareFacilities: list[Prv_agakhanhospitals_AgakhanhospitalsHospitalInfo_Out_patientCareFacilities_item_Out]
     specialtyHighlights: list[str]
     sourceUrl: str
+    url: str
 
 class Prv_agakhanhospitals_AgakhanhospitalsHospitalInfo_Out_emergency_u0_Out(TypedDict):
     heading: str
@@ -7310,6 +7312,7 @@ class Prv_airbnb_AirbnbListing_Out(TypedDict):
     rating: float | None
     reviewCount: float | None
     price: str | None
+    priceQualifier: str | None
     photoUrl: str | None
     url: str
 
@@ -9152,6 +9155,7 @@ class Prv_amazon_AmazonDeliveryEstimate_Out(TypedDict):
     zip: str
     zipResolved: bool
     deliveryDate: str | None
+    deliveryDateIso: str | None
     priceLabel: str | None
     condition: str | None
     options: list[Prv_amazon_AmazonDeliveryEstimate_Out_options_item_Out]
@@ -23358,10 +23362,13 @@ class Prv_cars_carsModelResearch_Out(TypedDict):
     model: str
     title: str | None
     startingPrice: float | None
+    averageListingPrice: float | None
     bodyType: str | None
     drivetrain: str | None
     seatingCapacity: float | None
     milesPerGallonCombined: float | None
+    milesPerGallonCity: float | None
+    milesPerGallonHighway: float | None
     trims: list[str]
     consumerRating: Prv_cars_carsModelResearch_Out_consumerRating_u0_Out | None
     expertReview: Prv_cars_carsModelResearch_Out_expertReview_u0_Out | None
@@ -25626,6 +25633,7 @@ class Prv_checkfront_CheckfrontCart_Out(TypedDict):
     due: str
     deposit: str | None
     lines: list[Prv_checkfront_CheckfrontCartLine_Out]
+    checkout: Prv_checkfront_CheckfrontCheckoutHandoff_Out
 
 class Prv_checkfront_CheckfrontCartTax_Out(TypedDict):
     name: str
@@ -25639,6 +25647,35 @@ class Prv_checkfront_CheckfrontCartLine_Out(TypedDict):
     rateTotal: str
     slip: str
     available: float
+
+class Prv_checkfront_CheckfrontCheckoutHandoff_Out(TypedDict):
+    status: Literal["ready_to_checkout"] | Literal["needs_login"] | Literal["unavailable"]
+    url: str
+    urlKind: NotRequired[Literal["carries_items"] | Literal["signed_in_cart"] | Literal["product_page"]]
+    reason: NotRequired[str]
+    detail: NotRequired[str]
+    account: Prv_checkfront_CheckfrontCheckoutHandoff_Out_account_Out
+    summary: Prv_checkfront_CheckfrontCheckoutHandoff_Out_summary_u0_Out | None
+    warnings: list[str]
+
+class Prv_checkfront_CheckfrontCheckoutHandoff_Out_account_Out(TypedDict):
+    site: str
+    hint: str
+    signedInAs: NotRequired[str]
+
+class Prv_checkfront_CheckfrontCheckoutHandoff_Out_summary_u0_Out(TypedDict):
+    items: list[Prv_checkfront_CheckfrontCheckoutHandoff_Out_summary_u0_Out_items_item_Out]
+    total: str | None
+    currency: str
+
+class Prv_checkfront_CheckfrontCheckoutHandoff_Out_summary_u0_Out_items_item_Out(TypedDict):
+    title: str
+    variant: str | None
+    quantity: float
+    unitPrice: str | None
+    lineTotal: str | None
+    url: NotRequired[str]
+    id: NotRequired[str]
 
 class Prv_checkfront_CheckfrontGetCartArgs_In(TypedDict):
     host: str
@@ -26946,6 +26983,7 @@ class Prv_classichome_ClassicHomeProductDetail_Out(TypedDict):
 class Prv_classichome_ClassicHomeVariant_Out(TypedDict):
     optionValue: str
     sku: str
+    variantId: NotRequired[str]
     price: float
     available: bool
 
@@ -29317,6 +29355,7 @@ class Prv_cnbc_com_cnbc_comRow_Out(TypedDict):
     symbol: str
     name: NotRequired[str]
     price: NotRequired[str]
+    currency: NotRequired[str]
     change: NotRequired[str]
     changePercent: NotRequired[str]
     open: NotRequired[str]
@@ -29390,6 +29429,7 @@ class Prv_cnbc_com_cnbc_comMarketData_Out(TypedDict):
     symbol: str
     name: NotRequired[str]
     price: NotRequired[str]
+    currency: NotRequired[str]
     change: NotRequired[str]
     changePercent: NotRequired[str]
     open: NotRequired[str]
@@ -29417,6 +29457,7 @@ class Prv_cnbc_com_cnbc_comSector_Out(TypedDict):
     symbol: str
     name: NotRequired[str]
     price: NotRequired[str]
+    currency: NotRequired[str]
     change: NotRequired[str]
     changePercent: NotRequired[str]
     open: NotRequired[str]
@@ -40229,6 +40270,7 @@ class Prv_ebay_searchSold_args_u1_In(TypedDict):
 class Prv_ebay_ebaySoldSearch_Out(TypedDict):
     items: list[Prv_ebay_ebaySoldItem_Out]
     summary: Prv_ebay_ebaySoldSummary_Out
+    summaryCondition: str | None
     byCondition: Mapping[str, Prv_ebay_ebaySoldSummary_Out]
     matchedProducts: list[Prv_ebay_ebaySoldSearch_Out_matchedProducts_item_Out]
     nearestProducts: list[Prv_ebay_ebaySoldSearch_Out_nearestProducts_item_Out]
@@ -43347,6 +43389,7 @@ Prv_expedia_ExpediaPackageSearch_Out = TypedDict(
     "departDate": str,
     "returnDate": str,
     "adults": float,
+    "totalResults": float | None,
     "packages": list[Prv_expedia_ExpediaPackage_Out],
     "warnings": list[str],
     "url": str,
@@ -44082,6 +44125,7 @@ class Prv_facebook_FacebookProfile_Out(TypedDict):
     profilePhotoUrl: NotRequired[str]
     bio: NotRequired[str]
     friendCount: NotRequired[float]
+    followerCount: NotRequired[float]
 
 class Prv_facebook_ListConversationsArgs_In(TypedDict):
     pass
@@ -44121,6 +44165,7 @@ class Prv_facebook_FacebookPageInfo_Out(TypedDict):
     category: NotRequired[str]
     about: NotRequired[str]
     likeCount: NotRequired[float]
+    followerCount: NotRequired[float]
     profilePhotoUrl: NotRequired[str]
     coverPhotoUrl: NotRequired[str]
 
@@ -44725,6 +44770,26 @@ class Prv_fanatics_FanaticsProduct_Out(TypedDict):
     ratingCount: float | None
     imageUrl: str | None
     url: str
+
+class Prv_fandango_FandangoSeatMap_Out(TypedDict):
+    movie: str | None
+    theater: str | None
+    showing: str | None
+    url: str
+    reserved: bool
+    free: float | None
+    taken: float | None
+    rows: list[Prv_fandango_FandangoSeatMap_Out_rows_item_Out]
+
+class Prv_fandango_FandangoSeatMap_Out_rows_item_Out(TypedDict):
+    row: str
+    seats: list[Prv_fandango_FandangoSeatMap_Out_rows_item_Out_seats_item_Out]
+    freeTogether: list[list[str]]
+
+class Prv_fandango_FandangoSeatMap_Out_rows_item_Out_seats_item_Out(TypedDict):
+    seat: str
+    kind: Literal["seat"] | Literal["wheelchair space"] | Literal["companion seat"]
+    free: bool
 
 class Prv_fandango_FandangoShowtimesArgs_In(TypedDict):
     zip: str
@@ -49042,7 +49107,8 @@ class Prv_fourseasonsyachts_FourseasonsyachtsSuite_Out(TypedDict):
     description: str
     totalCabins: float
     availableCabins: float
-    price: float
+    waitlistOnly: bool
+    price: float | None
     currency: str
 
 class Prv_foxnews_SearchArticlesArgs_In(TypedDict):
@@ -49566,6 +49632,8 @@ class Prv_fred_fredCategory_Out(TypedDict):
     parentId: float
     children: list[Prv_fred_fredCategoryRow_Out]
     series: list[Prv_fred_fredSeries_Out]
+    seriesTotal: float
+    seriesTruncated: bool
 
 class Prv_fred_fredCategoryRow_Out(TypedDict):
     id: float
@@ -58181,6 +58249,7 @@ class Prv_healthcare_gov_healthcare_govPlan_Out(TypedDict):
     issuer: str
     issuerId: str
     metalLevel: str
+    formularyUrl: str | None
     planType: str
     premium: float
     premiumWithCredit: float
@@ -58652,7 +58721,7 @@ class Prv_hilton_HiltonRatePlan_Out(TypedDict):
     ratePlanCode: str
     name: str
     description: str | None
-    refundable: bool
+    refundable: bool | None
     cancellationPolicy: str | None
     membersOnly: bool
     nightly: Prv_hilton_HiltonMoney_Out | None
@@ -58836,6 +58905,8 @@ class Prv_hilton_HiltonDeal_Out(TypedDict):
     id: str
     headline: str
     description: str
+    image: str | None
+    cta: str
     tags: list[str]
     url: str | None
 
@@ -66562,14 +66633,11 @@ class Prv_insurify_insurifyCityRates_Out(TypedDict):
     stateSlug: str
     citySlug: str
     url: str
-    averageMonthly: Prv_insurify_insurifyCityRates_Out_averageMonthly_Out
+    averageMonthlyOverall: float | None
+    averageMonthlyLiabilityOnly: float | None
+    averageMonthlyFullCoverage: float | None
     cheapestCarriers: list[Prv_insurify_insurifyCarrierRate_Out]
     asOf: str | None
-
-class Prv_insurify_insurifyCityRates_Out_averageMonthly_Out(TypedDict):
-    overall: float | None
-    liabilityOnly: float | None
-    fullCoverage: float | None
 
 class Prv_insurify_insurifyCarrierRate_Out(TypedDict):
     carrier: str
@@ -67953,6 +68021,7 @@ class Prv_jcrew_GetProductsResult_Out(TypedDict):
     currency: str
     products: list[Prv_jcrew_GetProductsItem_Out]
     missing: list[str]
+    warnings: NotRequired[list[str]]
 
 class Prv_jcrew_GetProductsItem_Out(TypedDict):
     id: str
@@ -76021,6 +76090,7 @@ class Prv_luma_LumaEvent_Out(TypedDict):
     longitude: float | None
     isFree: bool | None
     price: Prv_luma_LumaEvent_Out_price_u0_Out | None
+    maxPrice: Prv_luma_LumaEvent_Out_maxPrice_u0_Out | None
     spotsRemaining: float | None
     isSoldOut: bool
     requiresApproval: bool
@@ -76036,6 +76106,10 @@ class Prv_luma_LumaEvent_Out(TypedDict):
     registrationQuestions: list[Prv_luma_LumaRegistrationQuestion_Out] | None
 
 class Prv_luma_LumaEvent_Out_price_u0_Out(TypedDict):
+    cents: float
+    currency: str
+
+class Prv_luma_LumaEvent_Out_maxPrice_u0_Out(TypedDict):
     cents: float
     currency: str
 
@@ -77643,6 +77717,70 @@ class Prv_marketplace_visualstudio_marketplaceSearchResult_Out(TypedDict):
     averageRating: float | None
     ratingCount: float
 
+class Prv_marketwatch_GetArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_marketwatch_Article_Out(TypedDict):
+    title: str
+    url: str
+    summary: str | None
+    authors: list[str]
+    publishedAt: str | None
+    section: str | None
+    paragraphs: list[str]
+    body: str
+    isPreview: bool
+
+class Prv_marketwatch_AuthorArticlesArgs_In(TypedDict):
+    author: str
+    page: NotRequired[float]
+
+class Prv_marketwatch_AuthorArticlePage_Out(TypedDict):
+    results: list[Prv_marketwatch_AuthorArticle_Out]
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_marketwatch_AuthorArticle_Out(TypedDict):
+    title: str
+    url: str
+    section: str | None
+    symbols: list[str]
+    publishedAt: str | None
+
+class Prv_marketwatch_AuthorArgs_In(TypedDict):
+    author: str
+
+class Prv_marketwatch_AuthorProfile_Out(TypedDict):
+    slug: str
+    name: str
+    title: str | None
+    bio: str | None
+    email: str | None
+    xUrl: str | None
+    url: str
+    articlePages: float | None
+
+class Prv_marketwatch_GetEarningsCalendarArgs_In(TypedDict):
+    date: NotRequired[str]
+
+class Prv_marketwatch_EarningsCalendar_Out(TypedDict):
+    results: list[Prv_marketwatch_EarningsReport_Out]
+    days: list[str]
+    source: str
+    warnings: list[str]
+
+class Prv_marketwatch_EarningsReport_Out(TypedDict):
+    date: str
+    company: str
+    symbol: str
+    url: str | None
+    fiscalQuarter: str | None
+    epsForecast: str | None
+    epsActual: str | None
+    surprise: str | None
+
 class Prv_marketwatch_SectionRow_Out(TypedDict):
     name: str
     url: str
@@ -77661,20 +77799,6 @@ class Prv_marketwatch_ArticleRow_Out(TypedDict):
     author: str | None
     publishedEt: str | None
     source: str
-
-class Prv_marketwatch_GetArticleArgs_In(TypedDict):
-    url: str
-
-class Prv_marketwatch_Article_Out(TypedDict):
-    title: str
-    url: str
-    summary: str | None
-    authors: list[str]
-    publishedAt: str | None
-    section: str | None
-    paragraphs: list[str]
-    body: str
-    isPreview: bool
 
 class Prv_marketwatch_ListHeadlinesArgs_In(TypedDict):
     feed: NotRequired[Literal["topstories"] | Literal["realtimeheadlines"] | Literal["marketpulse"] | Literal["bulletins"]]
@@ -82739,6 +82863,7 @@ class Prv_movoto_MovotoSearchArgs_u1_In(TypedDict):
     minPrice: NotRequired[float]
     maxPrice: NotRequired[float]
     minBeds: NotRequired[float]
+    page: NotRequired[float]
     limit: NotRequired[float]
 
 class Prv_movoto_MovotoSearch_Out(TypedDict):
@@ -84869,7 +84994,10 @@ class Prv_netflix_NetflixTudumSearchEntry_Out(TypedDict):
 class Prv_netflix_NetflixViewingHistoryEntry_Out(TypedDict):
     titleId: str
     title: str
-    lastWatchedDate: NotRequired[str]
+    seriesTitle: NotRequired[str]
+    date: NotRequired[str]
+    durationSeconds: NotRequired[float]
+    url: str
 
 class Prv_netflix_NetflixTitleMatch_Out(TypedDict):
     id: str
@@ -94230,7 +94358,7 @@ class Prv_pinterest_searchPins_return_Out(TypedDict):
 class Prv_pinterest_PinterestPin_Out(TypedDict):
     id: str
     grid_title: str
-    link: str
+    link: NotRequired[str]
     pinner: NotRequired[Prv_pinterest_PinterestPin_Out_pinner_Out]
     board: NotRequired[Prv_pinterest_PinterestPin_Out_board_Out]
     images: NotRequired[Mapping[str, Prv_pinterest_PinterestPin_Out_images_value_Out]]
@@ -94297,7 +94425,7 @@ class Prv_pinterest_searchVideos_return_Out(TypedDict):
 class Prv_pinterest_PinterestPin_In(TypedDict):
     id: str
     grid_title: str
-    link: str
+    link: NotRequired[str]
     pinner: NotRequired[Prv_pinterest_PinterestPin_In_pinner_In]
     board: NotRequired[Prv_pinterest_PinterestPin_In_board_In]
     images: NotRequired[Mapping[str, Prv_pinterest_PinterestPin_In_images_value_In]]
@@ -96225,6 +96353,7 @@ class Prv_prime_video_PrimeVideoTitle_Out(TypedDict):
     releaseYear: float | None
     maturityRating: str | None
     entitled: bool
+    benefit: str | None
     watchMessage: str | None
 
 class Prv_prime_video_PrimeVideoTitleSuggestion_Out(TypedDict):
@@ -96374,6 +96503,7 @@ class Prv_prime_video_PrimeVideoTop10Entry_Out(TypedDict):
     releaseYear: float | None
     maturityRating: str | None
     entitled: bool
+    benefit: str | None
     watchMessage: str | None
     position: float
     list: Literal["tv"] | Literal["movies"] | Literal["channel"]
@@ -96382,6 +96512,7 @@ class Prv_prime_video_PrimeVideoChannel_Out(TypedDict):
     name: str
     channelId: str | None
     benefitId: str | None
+    benefit: str | None
     synopsis: str | None
     offerMessage: str | None
 
@@ -103928,6 +104059,36 @@ class Prv_safeway_AddToCartResult_Out(TypedDict):
     quantity: float
     storeId: str
     cart: Prv_safeway_SafewayCart_Out | None
+    checkout: NotRequired[Prv_safeway_SafewayCheckoutHandoff_Out]
+
+class Prv_safeway_SafewayCheckoutHandoff_Out(TypedDict):
+    status: Literal["ready_to_checkout"] | Literal["needs_login"] | Literal["unavailable"]
+    url: str
+    urlKind: NotRequired[Literal["carries_items"] | Literal["signed_in_cart"] | Literal["product_page"]]
+    reason: NotRequired[str]
+    detail: NotRequired[str]
+    account: Prv_safeway_SafewayCheckoutHandoff_Out_account_Out
+    summary: Prv_safeway_SafewayCheckoutHandoff_Out_summary_u0_Out | None
+    warnings: list[str]
+
+class Prv_safeway_SafewayCheckoutHandoff_Out_account_Out(TypedDict):
+    site: str
+    hint: str
+    signedInAs: NotRequired[str]
+
+class Prv_safeway_SafewayCheckoutHandoff_Out_summary_u0_Out(TypedDict):
+    items: list[Prv_safeway_SafewayCheckoutHandoff_Out_summary_u0_Out_items_item_Out]
+    total: str | None
+    currency: str
+
+class Prv_safeway_SafewayCheckoutHandoff_Out_summary_u0_Out_items_item_Out(TypedDict):
+    title: str
+    variant: str | None
+    quantity: float
+    unitPrice: str | None
+    lineTotal: str | None
+    url: NotRequired[str]
+    id: NotRequired[str]
 
 class Prv_safeway_UpdateCartItemArgs_In(TypedDict):
     productId: str
@@ -103942,6 +104103,7 @@ class Prv_safeway_UpdateCartItemResult_Out(TypedDict):
     quantity: float
     storeId: str
     cart: Prv_safeway_SafewayCart_Out | None
+    checkout: NotRequired[Prv_safeway_SafewayCheckoutHandoff_Out]
 
 class Prv_safeway_RemoveFromCartArgs_In(TypedDict):
     productId: str
@@ -103954,6 +104116,7 @@ class Prv_safeway_RemoveFromCartResult_Out(TypedDict):
     productId: str
     storeId: str
     cart: Prv_safeway_SafewayCart_Out | None
+    checkout: NotRequired[Prv_safeway_SafewayCheckoutHandoff_Out]
 
 class Prv_saltandstone_ScentFamily_Out(TypedDict):
     handle: str
@@ -104201,6 +104364,7 @@ class Prv_samsclub_SamsclubMembershipPlan_Out(TypedDict):
     name: str
     price: str
     regularPrice: str | None
+    bestValue: bool
     description: str
     benefits: list[Prv_samsclub_SamsclubMembershipBenefit_Out]
 
@@ -104253,6 +104417,7 @@ class Prv_samsung_GetProductArgs_In(TypedDict):
 
 class Prv_samsung_GetProductResponse_Out(TypedDict):
     product: Prv_samsung_SamsungProductDetail_Out
+    warnings: list[str]
 
 class Prv_samsung_SamsungProductDetail_Out(TypedDict):
     name: str
@@ -104278,6 +104443,7 @@ class Prv_samsung_CompareProductsArgs_In(TypedDict):
 class Prv_samsung_CompareProductsResponse_Out(TypedDict):
     products: list[Prv_samsung_ComparedProduct_Out]
     specs: list[Prv_samsung_ComparisonSpec_Out]
+    warnings: list[str]
 
 class Prv_samsung_ComparedProduct_Out(TypedDict):
     name: str
@@ -110233,13 +110399,24 @@ Prv_speedrun_Game_Out = TypedDict(
     "released": float,
     "release-date": str,
     "platforms": NotRequired[list[str]],
+    "regions": NotRequired[list[str]],
+    "genres": NotRequired[list[str]],
+    "engines": NotRequired[list[str]],
+    "developers": NotRequired[list[str]],
+    "publishers": NotRequired[list[str]],
+    "moderators": NotRequired[Mapping[str, str]],
+    "created": NotRequired[str | None],
+    "assets": NotRequired[Mapping[str, Prv_speedrun_Game_Out_assets_value_Out]],
     "ruleset": NotRequired[Prv_speedrun_Game_Out_ruleset_Out],
     },
 )
 
 class Prv_speedrun_Game_Out_names_Out(TypedDict):
     international: str
-    japanese: NotRequired[str]
+    japanese: NotRequired[str | None]
+
+class Prv_speedrun_Game_Out_assets_value_Out(TypedDict):
+    uri: str | None
 
 Prv_speedrun_Game_Out_ruleset_Out = TypedDict(
     "Prv_speedrun_Game_Out_ruleset_Out",
@@ -116303,6 +116480,7 @@ class Prv_target_TargetCart_Out(TypedDict):
     checkout: NotRequired[Prv_target_TargetCart_Out_checkout_Out]
 
 class Prv_target_TargetCartItem_Out(TypedDict):
+    cartItemId: str
     tcin: str
     title: str | None
     quantity: float
@@ -120095,6 +120273,9 @@ class Prv_tiktok_tiktokVideoSummary_Out(TypedDict):
     id: str
     caption: str
     playCount: NotRequired[float]
+    likeCount: NotRequired[float]
+    commentCount: NotRequired[float]
+    shareCount: NotRequired[float]
     coverUrl: NotRequired[str]
     playAddr: NotRequired[str]
     author: NotRequired[Prv_tiktok_tiktokVideoSummary_Out_author_Out]
@@ -129472,6 +129653,8 @@ class Prv_washingtonpost_WashingtonpostPodcastEpisode_Out(TypedDict):
     show: NotRequired[str]
     summary: NotRequired[str]
     imageUrl: NotRequired[str]
+    durationSeconds: NotRequired[float]
+    audioUrl: NotRequired[str]
 
 class Prv_washingtonpost_WashingtonpostPodcast_Out(TypedDict):
     slug: str
@@ -129538,6 +129721,56 @@ class Prv_washingtonpost_WashingtonpostWriterArchive_Out(TypedDict):
 class Prv_washingtonpost_WashingtonpostSavedArticleResult_Out(TypedDict):
     url: str
     saved: bool
+
+class Prv_waterfallsnorthwest_com_waterfallSearchArgs_In(TypedDict):
+    name: str
+    page: NotRequired[float]
+
+class Prv_waterfallsnorthwest_com_waterfallList_Out(TypedDict):
+    results: list[Prv_waterfallsnorthwest_com_waterfallRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_waterfallsnorthwest_com_waterfallRow_Out(TypedDict):
+    id: str
+    name: str
+    county: str | None
+    state: str | None
+    status: str | None
+    rating: float | None
+    heightFeet: float | None
+    access: list[str]
+    url: str
+
+class Prv_waterfallsnorthwest_com_waterfallArgs_In(TypedDict):
+    id: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_waterfallsnorthwest_com_waterfallDetail_Out(TypedDict):
+    id: str
+    name: str
+    county: str | None
+    state: str | None
+    status: str | None
+    magnitude: float | None
+    iwcRating: float | None
+    totalHeightFeet: float | None
+    tallestDropFeet: float | None
+    drops: float | None
+    form: str | None
+    watershed: str | None
+    stream: str | None
+    latitude: float | None
+    longitude: float | None
+    elevationFeet: float | None
+    description: str | None
+    directions: str | None
+    access: list[str]
+    statistics: Mapping[str, str]
+    url: str
 
 class Prv_waterfurnace_lookupHomeDetails_input_In(TypedDict):
     address: str
@@ -131588,6 +131821,7 @@ class Prv_wholefoodsmarket_Product_Out(TypedDict):
     id: str
     name: str
     price: NotRequired[float]
+    pricePer: NotRequired[str]
     unit: NotRequired[str]
     brand: NotRequired[str]
     unitPrice: NotRequired[float]
@@ -131640,6 +131874,9 @@ class Prv_wikidata_WikidataEntity_Out(TypedDict):
 class Prv_wikidata_WikidataClaimValue_Out(TypedDict):
     value: str
     type: str
+    unit: NotRequired[str]
+    rank: NotRequired[Literal["preferred"] | Literal["deprecated"]]
+    precision: NotRequired[Literal["decade"] | Literal["century"] | Literal["millennium"]]
 
 class Prv_wikidata_WikidataSparqlArgs_In(TypedDict):
     query: str
@@ -134636,6 +134873,10 @@ class Prv_yahoo_finance_YahooFinanceMover_Out(TypedDict):
     marketCap: str | None
     volume: float | None
 
+class Prv_yahoo_finance_getHistoricalPrices_options_In(TypedDict):
+    range: NotRequired[str]
+    interval: NotRequired[Literal["1d"] | Literal["1wk"] | Literal["1mo"] | Literal["3mo"]]
+
 class Prv_yahoo_finance_YahooFinanceHistoricalPrices_Out(TypedDict):
     symbol: str
     currency: str | None
@@ -136485,6 +136726,7 @@ class Prv_youtube_YoutubePlayback_Out(TypedDict):
     durationMs: float | None
     live: bool
     embed: Prv_youtube_YoutubePlayback_Out_embed_u0_Out | None
+    hls: Prv_youtube_YoutubePlayback_Out_hls_u0_Out | None
     files: Prv_youtube_YoutubePlayback_Out_files_Out
     expiresAt: str | None
     referrer: Literal["any"] | Literal["none"] | str
@@ -136496,6 +136738,11 @@ class Prv_youtube_YoutubePlayback_Out_embed_u0_Out(TypedDict):
     url: str
     hasAds: bool | Literal["unknown"]
     note: str
+
+class Prv_youtube_YoutubePlayback_Out_hls_u0_Out(TypedDict):
+    url: str
+    live: bool
+    boundTo: Literal["reader"]
 
 class Prv_youtube_YoutubePlayback_Out_files_Out(TypedDict):
     muxed: list[Prv_youtube_YoutubePlaybackFile_Out]
@@ -136771,6 +137018,7 @@ class Prv_youtube_addToPlaylist_input_In(TypedDict):
 class Prv_youtube_YoutubePlaylistEdit_Out(TypedDict):
     playlistId: str
     added: list[str]
+    removed: NotRequired[list[str]]
     url: str
 
 class Prv_youtube_removeFromPlaylist_input_In(TypedDict):
@@ -141942,8 +142190,9 @@ class Prv_airbnb(Protocol):
         `children`, `infants`, `pets`) and filters (`minPrice`/`maxPrice` per night in the
         site's currency, `roomType`, `minBedrooms`, `minBeds`, `minBathrooms`); `page` (1-15,
         default 1) walks the results 18 at a time. Returns each place's title, subtitle, star
-        rating, review count, the site's own display price string, cover photo and `/rooms/<id>`
-        url.
+        rating, review count, the site's own display price string with what it covers
+        (`priceQualifier`, e.g. "for 2 nights": a stay total, not a nightly rate), cover photo
+        and `/rooms/<id>` url.
         """
 
     async def getListing(self, args: Prv_airbnb_getListing_args_In, /) -> Prv_airbnb_AirbnbListingAvailability_Out:
@@ -144032,12 +144281,13 @@ class Prv_archive_org(Protocol):
 
     async def listSnapshots(self, site: str, opts: Prv_archive_org_archive_orgSnapshotOptions_In | None = None, /) -> Prv_archive_org_archive_orgSnapshotList_Out:
         """Lists what the Wayback Machine has captured, newest first. A bare domain
-        ("humanlayer.dev") returns the newest capture of every distinct page under it — narrow
-        it with `pathContains: ["about", "team", "contact"]`. A url with a path returns every
-        distinct VERSION of that one page, which is the axis that answers "was this ever on the
-        page". `{ scope: "prefix" }` on a url with a path returns every page under that path
-        ("humanlayer.dev/docs"). Each row carries the capture timestamp, the original url and
-        its browsable archive url. Use getSnapshot to read one.
+        ("humanlayer.dev") returns every distinct page under it, each with its OLDEST capture
+        (pass that page as the url for its later ones) — narrow it with `pathContains: ["about",
+        "team", "contact"]`. A url with a path returns every distinct VERSION of that one page,
+        which is the axis that answers "was this ever on the page". `{ scope: "prefix" }` on a
+        url with a path returns every page under that path ("humanlayer.dev/docs"). Each row
+        carries the capture timestamp, the original url and its browsable archive url. Use
+        getSnapshot to read one.
         """
 
     async def getSnapshot(self, url: str, timestamp: str, /) -> Prv_archive_org_archive_orgSnapshotPage_Out:
@@ -159255,8 +159505,18 @@ class Prv_fanatics(Protocol):
 
 class Prv_fandango(Protocol):
     """Fandango movie search, the list of movies now in theaters, and theaters near a US ZIP
-    with each movie's showtimes and ticket links.
+    with each movie's showtimes and ticket links, and a showing's seat map: which seats are
+    free and which are side by side.
     """
+
+    async def getSeatMap(self, ticketUrl: str, /) -> Prv_fandango_FandangoSeatMap_Out:
+        """Reads the seat map of one showing: every seat by row with its kind (seat, wheelchair
+        space, companion seat) and whether it is free, the counts, and the runs of free seats
+        side by side (`freeTogether`). Takes the `ticketUrl` getShowtimes gives a showing; any
+        chain Fandango sells. A showing sold without seat numbers comes back with `reserved:
+        false` and no rows. Ask for several at once: they are read three at a time in one
+        browser. Reads only: it holds and buys nothing.
+        """
 
     async def getShowtimes(self, args: Prv_fandango_FandangoShowtimesArgs_In, /) -> Prv_fandango_FandangoShowtimesResult_Out:
         """Theaters near a US ZIP code on one date, each with the movies it is showing and every
@@ -174082,17 +174342,16 @@ class Prv_lululemon(Protocol):
         it is filed under, the collection description, the trademarked fabric it is cut from,
         the fit and the rise, every product-detail bullet verbatim, and — in the store's own
         words — what the garment is FOR (`activities`, e.g. ["Dance","Pilates","Yoga"]), plus
-        its collections. ONE keyless GET, no browser: it read the rendered product page through
-        a headed Google Chrome until 2026-09-20 and was ~10-20x the latency of `getProduct`; it
-        is now comparable. IT DOES NOT RETURN THE REVIEW AGGREGATE. `ratingValue` and
-        `reviewCount` are published only in the product page's ld+json, so they come back null
-        and `provenance` marks them `unreachable` with the reason — which is NOT a claim that
-        the garment has no reviews. `completeness.ratio` is therefore below 1 on a perfectly
-        healthy read (0.75 typically, lower when a garment has no rise). It THROWS when the door
-        does not answer, rather than returning an empty record: this function has no browser
-        fallback, by declaration, so a caller can trust that a field it did get was actually
-        read. `country: "ca"` (or an /en-ca/ product URL as `productId`) reads the Canadian
-        store's record.
+        its collections. Keyless, no browser: it read the rendered product page through a headed
+        Google Chrome until 2026-09-20 and was ~10-20x the latency of `getProduct`; it is now
+        comparable. `ratingValue` and `reviewCount` are the ones the product page shows, from
+        the store's review service in a second request; when that one does not answer they are
+        null and `provenance` marks them `unreachable`, which is NOT a claim that the garment
+        has no reviews. `completeness.ratio` is below 1 when the garment publishes no rise or
+        fabric. It THROWS when the door does not answer, rather than returning an empty record:
+        this function has no browser fallback, by declaration, so a caller can trust that a
+        field it did get was actually read. `country: "ca"` (or an /en-ca/ product URL as
+        `productId`) reads the Canadian store's record.
         """
 
     async def getSimilarProducts(self, query: Prv_lululemon_getSimilarProducts_query_u0_In | Prv_lululemon_LululemonRow_In, /) -> Prv_lululemon_LululemonSimilarProducts_Out:
@@ -174788,6 +175047,20 @@ class Prv_marketwatch(Protocol):
     """MarketWatch (Dow Jones) market news, headlines and stock quotes — surveyed, functions
     not yet built.
     """
+
+    async def getArticleFullText(self, args: Prv_marketwatch_GetArticleArgs_In, opts: ConnectionOption | None = None, /) -> Prv_marketwatch_Article_Out:
+        """Reads a MarketWatch story with the caller's own sign-in; returns it only when the site
+        marks it unlocked.
+        """
+
+    async def listArticlesByAuthor(self, args: Prv_marketwatch_AuthorArticlesArgs_In, /) -> Prv_marketwatch_AuthorArticlePage_Out:
+        """Lists one MarketWatch author's articles, newest first, 20 a page."""
+
+    async def getAuthor(self, args: Prv_marketwatch_AuthorArgs_In, /) -> Prv_marketwatch_AuthorProfile_Out:
+        """Gets a MarketWatch author's profile: name, title, bio and contact links."""
+
+    async def getEarningsCalendar(self, args: Prv_marketwatch_GetEarningsCalendarArgs_In, /) -> Prv_marketwatch_EarningsCalendar_Out:
+        """Lists this week's company earnings reports with EPS forecast, actual and surprise."""
 
     async def listSections(self, /) -> list[Prv_marketwatch_SectionRow_Out]:
         """Lists MarketWatch's site sections and subsections (Markets, Economy, Investing …) with
@@ -184473,16 +184746,15 @@ class Prv_reddit(Protocol):
         reddit did not deliver, named in `warnings`; the cursor retries it). A comment's
         `moreReplies.count` and the thread's `moreComments.count` say what is still folded where
         the walk stopped; their `ids` are empty, because reddit names a folded branch by an
-        opaque cursor rather than by comment ids. A deleted author is `null`; `editedAt`,
-        `stickied` and `distinguished` are not on this door and read `null`/`false`. When reddit
-        refuses the post's own record, the post is read off the thread's page instead and the
-        first warning names the fields that page lacks. When reddit refuses the thread itself
-        and this run holds a key for the fallback route, the thread is read through that route
-        instead: the first warning says so, every "load more" branch reddit serves is unfolded
-        up to `limit`, 20 requests or the time budget, and `coverage.nextCursor` (starting
-        `rsc1.`) resumes it on the same route; a post read that way names the fields it lacks.
-        Without that key, reddit's refusal is thrown as before. Throws when the thread does not
-        exist.
+        opaque cursor rather than by comment ids. A deleted author is `null`; A score reddit is
+        still hiding is `null`. When reddit refuses the post's own record, the post is read off
+        the thread's page instead and the first warning names the fields that page lacks. When
+        reddit refuses the thread itself and this run holds a key for the fallback route, the
+        thread is read through that route instead: the first warning says so, every "load more"
+        branch reddit serves is unfolded up to `limit`, 20 requests or the time budget, and
+        `coverage.nextCursor` (starting `rsc1.`) resumes it on the same route; a post read that
+        way names the fields it lacks. Without that key, reddit's refusal is thrown as before.
+        Throws when the thread does not exist.
         """
 
     async def getSubredditPosts(self, input: str | Prv_reddit_getSubredditPosts_input_u1_In, /) -> Prv_reddit_RedditSubredditPostsResult_Out:
@@ -191704,13 +191976,13 @@ class Prv_target(Protocol):
 
     async def search(self, args: Prv_target_search_args_In, /) -> Prv_target_TargetSearchResults_Out:
         """Searches target.com's catalog for a keyword and returns one page of matching products —
-        TCIN, title, brand, product URL, image, price (plus the pre-markdown price when the
-        site's regular price is genuinely higher), ship availability, rating and review count,
-        and the site's own sponsored-placement flag — in the site's own default relevance order.
-        A page is up to 24 organic rows plus whatever sponsored placements the site adds on top
-        of them; `offset` reads the next page. The site's total match count comes back too, but
-        it counts what the site would SHOW: a nonsense query returns unrelated fallback rows
-        rather than nothing.
+        TCIN, title, brand, product URL, image, price (plus the price the site strikes through
+        beside it), ship availability, rating and review count, and the site's own
+        sponsored-placement flag — in the site's own default relevance order. A page is up to 24
+        organic rows plus whatever sponsored placements the site adds on top of them; `offset`
+        reads the next page. The site's total match count comes back too, but it counts what the
+        site would SHOW: a query it has no match for returns unrelated rows rather than nothing,
+        and `warnings` says so when no title carries a word of the query.
         """
 
     async def getProduct(self, args: Prv_target_getProduct_args_In, /) -> Prv_target_TargetProduct_Out:
@@ -197664,6 +197936,21 @@ class Prv_washingtonpost(Protocol):
         persona's.
         """
 
+class Prv_waterfallsnorthwest_com(Protocol):
+    """Northwest Waterfall Survey: find waterfalls in Washington, Oregon and Idaho by name,
+    with height, county, coordinates and directions
+    """
+
+    async def searchWaterfalls(self, args: Prv_waterfallsnorthwest_com_waterfallSearchArgs_In, /) -> Prv_waterfallsnorthwest_com_waterfallList_Out:
+        """Search Northwest (WA, OR, ID) waterfalls by name: county, survey status, rating, height,
+        page URL
+        """
+
+    async def getWaterfall(self, args: Prv_waterfallsnorthwest_com_waterfallArgs_In, /) -> Prv_waterfallsnorthwest_com_waterfallDetail_Out:
+        """One waterfall's record: height, drops, form, coordinates, elevation, description and
+        directions
+        """
+
 class Prv_waterfurnace(Protocol):
     """WaterFurnace's Savings Calculator, run for real — the site's own computed Free Savings
     Report (annual dollar savings, energy comparison, carbon footprint, recommended
@@ -200317,12 +200604,13 @@ class Prv_yahoo_finance(Protocol):
         current state, not one ticker's.
         """
 
-    async def getHistoricalPrices(self, symbol: str, /) -> Prv_yahoo_finance_YahooFinanceHistoricalPrices_Out:
-        """Reads a ticker's daily open/high/low/close/volume history over a requested range
-        (default: last 5 days), the way the site's own History tab does — the raw table an agent
-        would otherwise have to read off a chart. Returns the currency and one row per trading
-        day (the exchange's own date) with OHLCV (open, high, low, close, volume) data, plus
-        adjusted close. An unknown or empty ticker throws before any request is sent.
+    async def getHistoricalPrices(self, symbol: str, options: Prv_yahoo_finance_getHistoricalPrices_options_In | None = None, /) -> Prv_yahoo_finance_YahooFinanceHistoricalPrices_Out:
+        """Reads a ticker's open/high/low/close/volume history over the range asked (default: last
+        5 days) in daily, weekly, monthly or quarterly bars (default: daily), the way the site's
+        own History tab does — the raw table an agent would otherwise have to read off a chart.
+        Returns the currency and one row per bar, dated its first day on the exchange's own
+        calendar, with OHLCV (open, high, low, close, volume) data, plus adjusted close; the
+        last bar runs up to now. An unknown or empty ticker throws before any request is sent.
         """
 
     async def getAnalystEstimates(self, symbol: str, /) -> Prv_yahoo_finance_YahooFinanceAnalystEstimates_Out:
@@ -203415,6 +203703,7 @@ class BowmarkProviders(Protocol):
     walmart: Prv_walmart
     walmart_ca: Prv_walmart_ca
     washingtonpost: Prv_washingtonpost
+    waterfallsnorthwest_com: Prv_waterfallsnorthwest_com
     waterfurnace: Prv_waterfurnace
     wayfair: Prv_wayfair
     wealthbox: Prv_wealthbox
