@@ -36,7 +36,8 @@
 // "only-registration-at-address" (the address's one open city registration, and new).
 // Flags name the trap a value might be: "previous-tenant" (same address, other name),
 // "same-name-elsewhere" (same name, other address), "shared-phone" (a chain's head-office line),
-// "permit-filer-phone" (one number on permits for unrelated businesses), "many-locations" (a chain's
+// "permit-filer-phone" (one number on permits for unrelated businesses), "several-businesses" (a person who
+// holds licenses for three or more), "many-locations" (a chain's
 // officer), "files-for-many" (a lawyer, accountant or filing clerk), "several-owners", "not-yet-issued", "franchisor-entity" (the brand's own company, not this storefront's operator).
 // "stockholder-not-manager" (a shareholder on a California alcohol license, a lead, not the person who runs it).
 
@@ -119,16 +120,22 @@ const sodaRows = (page, need = []) => {
 };
 
 // ---- matching helpers -------------------------------------------------------------------
-const STOP = new Set(["inc", "llc", "corp", "corporation", "co", "company", "ltd", "the", "and", "of", "restaurant", "dba"]);
+const STOP = new Set(["inc", "llc", "corp", "corporation", "co", "company", "ltd", "the", "and", "y", "of", "restaurant", "restaurante", "dba"]);
+// Accents come off by splitting the letter from its mark; these letters have no mark to split. A map
+// listing prints "Đồng Hương" where the city's license says "DONG HUONG".
+const PLAIN_LETTER = { \u0111: "d", \u00f0: "d", \u00f8: "o", \u0142: "l", \u0131: "i", \u00df: "ss", \u00e6: "ae", \u0153: "oe", \u00fe: "th" };
 const fold = (s) =>
   String(s ?? "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/['\u2019]/g, "");
+    .replace(/[\u0111\u00f0\u00f8\u0142\u0131\u00df\u00e6\u0153\u00fe]/g, (c) => PLAIN_LETTER[c])
+    .replace(/['\u2018\u2019\u02bc`]/g, "");
 const words = (s) =>
   fold(s)
     .replace(/&/g, " and ")
+    // "L.L.C." spelled with points is still a legal ending, not three letters of the name.
+    .replace(/\b(p\.\s?)?l\.\s?l\.\s?c\b\.?/g, " ")
     .replace(/[^a-z0-9 ]+/g, " ")
     .split(/\s+/)
     .filter((w) => w && !STOP.has(w));
@@ -186,8 +193,25 @@ const looseWords = (s, drop) => {
   return [...new Set(w.filter((x) => !LOOSE_FILLER.has(x) && !drop.has(x)))];
 };
 const distinct = (w) => w.filter((x) => x.length >= 3 && !TRADE.has(x) && !/^\d+$/.test(x));
+// The same name spelled a little differently: spaces moved ("GREENLAKE" / "Green Lake"), or a slip inside a
+// word ("KENBEDY" / "Kennedy"). Every word has to agree, and numbers exactly. Measured 2026-12-25 on 337,617
+// pairs of a New York or Seattle license and a map record at one address, a shared phone proving the pair:
+// scoring words by rarity and accepting partial agreement found more, but 9 to 20% of the extra was wrong.
+const oneSlip = (a, b) => {
+  if (a === b) return true;
+  if (a.length < 5 || b.length < 5 || /\d/.test(a + b) || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  const x = a.slice(i), y = b.slice(i);
+  return x.slice(1) === y || x === y.slice(1) || x.slice(1) === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+};
+const sameSpelling = (a, b) => {
+  const x = words(a), y = words(b);
+  if (x.join("").length < 4 || !y.length) return false;
+  return x.join("") === y.join("") || (x.length === y.length && x.every((w, i) => oneSlip(w, y[i])));
+};
 const sameNameHere = (listing, company, address, town) => {
-  if (sameName(listing, company)) return true;
+  if (sameName(listing, company) || sameSpelling(listing, company)) return true;
   const street = addrParts(address)?.street ?? "";
   const drop = new Set([...street.split(" "), ...words(town)].filter(Boolean).map((x) => (x.length > 3 ? x.replace(/s$/, "") : x)));
   const x = looseWords(listing, drop), y = looseWords(company, drop);
@@ -219,7 +243,7 @@ const addrParts = (a) => {
   const dir = endsAtType ? "" : (DIR[rest[0]] ?? "");
   const r = dir ? rest.slice(1) : rest;
   // "US Highway 41", "State Route 59" and "Hwy 41 N" are named by their number, however the road is written.
-  const road = r.join(" ").match(/^(?:(?:us|state|county|old|highway|hwy|route|rte|rt|road|rd|sr|cr|fm|sh)\s+)+(\d+)\b/) ?? r.join(" ").match(/^[a-z]{2}\s+(?:(?:highway|hwy|route|rte|rt)\s+(\d+)|(\d+)\s+(?:highway|hwy))\b/);
+  const road = r.join(" ").match(/^(?:(?:us|state|county|old|highway|hwy|hy|route|rte|rt|road|rd|sr|cr|fm|sh)\s+)+(\d+)\b/) ?? r.join(" ").match(/^[a-z]{2}\s+(?:(?:highway|hwy|route|rte|rt)\s+(\d+)|(\d+)\s+(?:highway|hwy))\b/);
   if (road) return { lo, hi: hi >= lo ? hi : lo, dir, street: `hwy ${road[1] ?? road[2]}` };
   let street = (ORDINAL_WORDS[r[0]] ?? r[0] ?? "").replace(/^(\d+)(st|nd|rd|th)$/, "$1");
   if (PREFIX.has(street) && r[1]) street = `${street} ${r[1]}`;
@@ -944,6 +968,8 @@ const NOT_A_PERSON = /\b(p\.?\s?c|pllc|p\.a|limited|bldg|building|office|plaza|p
 const flipName = (raw) => {
   let t = text(raw).replace(/\s+/g, " ");
   if (NOT_A_PERSON.test(t) || ENTITY_WORDS.test(t)) return "";
+  // "MILLER PRES", "ATANAS IVANOV QUAL": a role typed after the name.
+  t = t.replace(/[\s,]+(qual(ifier)?|pres(ident)?|v\.?p|ceo|cfo|p\.?a|owner|mgr|manager)\.?$/i, "");
   const suffix = [];
   const main = t.split(/\s*,\s*/).map((part) => part.split(" ").filter((w) => !NAME_SUFFIX.test(w) || !suffix.push(w)).join(" ")).filter(Boolean);
   t = (main.length === 2 ? [main[1], main[0]] : main).concat(suffix).join(" ");
@@ -952,13 +978,45 @@ const flipName = (raw) => {
 // A license names a business exactly: the same words, give or take what kind of place it is. A looser
 // rule credited booth tenants, event vendors and a sister company ("Desert Oasis II").
 const PLACE_KIND = /^(restaurant|bar|grill|lounge|kitchen|cafe|shop|store|salon|llc|inc|co|corp|company|ltd|the|and)$/;
+// A store number ("#5159"), a plural ("Halal Meats") and a split word ("Super Market") are spelling, not name.
+const plainName = (n) => words(text(n).replace(/#\s*\d+/g, " ").replace(/(\S\s+)\d{3,}\s*$/, "$1")).map((w) => (w.length > 3 ? w.replace(/s$/, "") : w));
 const licensedName = (name, company) => {
-  const x = words(name), y = words(company);
+  const x = plainName(name), y = plainName(company);
   if (!x.length || !y.length) return false;
+  if (x.join("") === y.join("") && x.some((w) => !PLACE_KIND.test(w))) return true;
+  if (sameSpelling(name, company)) return true;
   return x.every((w) => y.includes(w) || PLACE_KIND.test(w)) && y.every((w) => x.includes(w) || PLACE_KIND.test(w)) && x.some((w) => y.includes(w) && !PLACE_KIND.test(w));
 };
 const BOSS_ROLE = /^(owner|managing member|member|president|pres|manager|sole)$/i;
-const arcQuery = (layer, where, outFields) => `${layer}/query?${new URLSearchParams({ where, outFields, returnGeometry: "false", resultRecordCount: "200", f: "json" })}`;
+const sodaQuery = (dataset, where, select) => `${dataset}.json?${new URLSearchParams({ $select: select, $where: where, $limit: "1000" })}`;
+const sodaList = (body) => (Array.isArray(body) ? body : null);
+const arcQuery = (layer, where, outFields) => `${layer}/query?${new URLSearchParams({ where, outFields, returnGeometry: "false", resultRecordCount: "1000", f: "json" })}`;
+// Each feed writes phones its own way, and some write them several ways: match the digits, not the marks.
+const phoneLike = (column, n) => `${column} like '%${n.slice(0, 3)}%${n.slice(3, 6)}%${n.slice(6)}%'`;
+const CIN_FIELDS = "distinct license_no,business_name,address,postal_code,phone_number,license_status";
+const CIN_CURRENT = "license_no like 'CIN-HEFD%' AND license_status='Issued'";
+const SD_FOOD = "https://internal-sandiegocounty.data.socrata.com/resource/r2v4-ba3x";
+const SD_FIELDS = "record_id,record_open_date,record_name,address,zip,permit_owner_full_name,permit_owner_business_phone,permit_owner_email";
+const MO_LIQUOR = "https://data.mo.gov/resource/yyhn-562y";
+const MO_FIELDS = "distinct primary_license,licensee,dbaname,street_number,street,zipcode,phone_number,assoc,name";
+const TX_FIELDS = "license_number,business_name,business_address_line1,business_city_state_zip,business_telephone,owner_name,license_expiration_date_mmddccyy";
+const dueDate = (mdy) => Date.parse(String(mdy ?? "").replace(/^(\d\d)\/(\d\d)\/(\d{4})$/, "$3-$1-$2")) || 0;
+const isChildCare = /\b(child\w*|kids?|kiddie\w*|day\s?care|montessori|pre-?school|nursery|early|learning|head start|tots?|toddlers?|infants?|kinder\w*|academy|school|tiny|little)\b/i.test(company);
+const TX_CARE = "https://data.texas.gov/resource/bc5r-88dy";
+const TX_CARE_FIELDS = "operation_number,operation_name,address_line,zipcode,phone_number,email_address,administrator_director_name,issuance_date";
+const PA_CARE = "https://data.pa.gov/resource/ajn5-kaxt";
+const PA_CARE_FIELDS = "mpi_id,facility_name,legal_entity_name,facility_address,facility_zip_code,facility_phone,facility_email";
+const NY_CARE = "https://data.ny.gov/resource/cb42-qumz";
+const NY_CARE_FIELDS = "facility_id,facility_name,provider_name,facility_status,facility_opened_date,street_number,street_name,zip_code,phone_number";
+const CT_CARE = "https://data.ct.gov/resource/h8mr-dn95";
+const CT_CARE_FIELDS = "licensenumber,name,address2,zipcode,phone,status,firsteffectivedate";
+const isBroward = state === "FL" && (/^(333|3344[123])/.test(zip) || /^330(04|08|09|19|2\d|6\d|7[1-7])/.test(zip) || (!zip && /^(fort lauderdale|hollywood|pembroke pines|miramar|coral springs|pompano beach|davie|plantation|sunrise|weston|deerfield beach|tamarac|lauderhill|margate|coconut creek|oakland park|hallandale beach|cooper city|dania beach|parkland)$/.test(town)));
+const BROWARD = "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/BrowardLocalTaxBusinessesEmailPhone/FeatureServer/0";
+const BROWARD_FIELDS = "Account__,Business_Name,DBA_Name,Owner_Name,Business_Address_Line_1,Business_Zip,Business_Phone,Business_Email,Owner_Email,Account_Status,Business_Start_Date";
+const MIAMI_USE = (list) => `https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/${list}/FeatureServer/0`;
+const MIAMI_USE_FIELDS = "CERTIFICATE_NUM,CORPORATION_NAME,DBA,BUSINESS_ADDRESS,BUSINESS_ZIPCODE,PHONE1,PERMIT_ISSUED_DATE";
+const SAC = "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/account_data_with_header_NEW/FeatureServer/0";
+const SAC_FIELDS = "Account_Number,Business_Name,Current_License_Status,Business_Start_Date,Location_Street_Number,Location_Direction,Location_Street_Name,Location_Street_Type,Location_Zip_code,Primary_Phone_number,Principal_Owner_First_name,Principal_Owner_Last_Name";
 const CITY_FEEDS = [
   {
     // City of Las Vegas business licenses: one row per person, "DUMITRU, RADU GABRIEL - Member".
@@ -1012,9 +1070,143 @@ const CITY_FEEDS = [
     records: (body) => body?.result?.records,
     row: (a) => ({ trade: a.TRADE_NAME, legal: a.CORP_NAME, address: [a.HOUSE_NR, a.SDIR, a.STREET, a.STTYPE].filter(Boolean).join(" "), zip: "", phone: "", open: String(a.EXP_DATE ?? "") >= new Date().toISOString().slice(0, 10), person: flipName(String(a.LICENSEE ?? "").replace(/,\s*agt\.?\s*$/i, "")), title: /agt/i.test(a.LICENSEE ?? "") ? "Agent on the liquor license" : "Liquor licensee", strong: true, id: "" }),
   },
+  {
+    // San Diego County food permits, every city in the county: the permit owner with the phone and email
+    // they gave the county (96% of open permits carry an email, 2026-12-25).
+    here: state === "CA" && (/^(919|920|921)/.test(zip) || (!zip && /^(san diego|chula vista|oceanside|escondido|carlsbad|el cajon|vista|san marcos|encinitas|la mesa|national city|santee|poway|imperial beach|coronado|del mar|solana beach|lemon grove)$/.test(town))),
+    city: "San Diego County",
+    county: true, // its ZIPs are sometimes a neighbour's; the number, street and name still agree
+    label: "San Diego County food permit",
+    request: (num, street) => sodaQuery(SD_FOOD, `active_permit=true AND upper(address) like '${num} %${street}%'`, SD_FIELDS),
+    records: sodaList,
+    row: (a) => ({ trade: a.record_name, legal: a.permit_owner_full_name, address: a.address, zip: a.zip, phone: a.permit_owner_business_phone, email: a.permit_owner_email, open: true, person: flipName(a.permit_owner_full_name), title: "Owner on the food permit", strong: true, id: a.record_id, since: a.record_open_date }),
+    sharing: (column, value) => sodaQuery(SD_FOOD, `active_permit=true AND ${{ phone: phoneLike("permit_owner_business_phone", value), email: `upper(permit_owner_email)='${sql(value.toUpperCase())}'`, person: `upper(permit_owner_full_name)='${sql(value.toUpperCase())}'` }[column]}`, SD_FIELDS),
+  },
+  {
+    // Santa Clara County food businesses (San Jose and its neighbours): the phone the business gave the county.
+    here: state === "CA" && /^(san jose|santa clara|sunnyvale|mountain view|milpitas|palo alto|cupertino|campbell|gilroy|morgan hill|los gatos|los altos|los altos hills|saratoga|monte sereno|san martin|stanford|alviso)$/.test(town),
+    city: "Santa Clara County",
+    county: true,
+    label: "Santa Clara County food business record",
+    request: (num, street) => sodaQuery("https://data.sccgov.org/resource/vuw7-jmjk", `upper(address) like '${num} %${street}%'`, "business_id,name,address,postal_code,phone_number"),
+    records: sodaList,
+    row: (a) => ({ trade: a.name, legal: "", address: a.address, zip: a.postal_code, phone: a.phone_number, open: true, person: "", title: "", strong: false, id: a.business_id }),
+    sharing: (column, value) => column === "phone" && sodaQuery("https://data.sccgov.org/resource/vuw7-jmjk", phoneLike("phone_number", value), "business_id,name,address,postal_code,phone_number"),
+  },
+  {
+    // Cincinnati food safety licenses: the phone on the license. Only the current system's "CIN-HEFD" records:
+    // the retired FSO/RFE ones still read as licensed years after the shop closed.
+    here: state === "OH" && town === "cincinnati",
+    city: "Cincinnati",
+    label: "Cincinnati food license",
+    request: (num, street) => sodaQuery("https://data.cincinnati-oh.gov/resource/rg6p-b3h3", `upper(address) like '${num} %${street}%' AND ${CIN_CURRENT}`, CIN_FIELDS),
+    records: sodaList,
+    row: (a) => ({ trade: a.business_name, legal: "", address: a.address, zip: a.postal_code, phone: a.phone_number, open: true, person: "", title: "", strong: false, id: a.license_no, since: a.license_no }),
+    sharing: (column, value) => column === "phone" && sodaQuery("https://data.cincinnati-oh.gov/resource/rg6p-b3h3", phoneLike("phone_number", value), CIN_FIELDS),
+  },
+  {
+    // Missouri liquor licenses, the whole state: the managing officer by name and the store's phone. The
+    // officer's own number is in the feed too and is left out: it is a private line, not the business's.
+    here: state === "MO",
+    city: "Missouri",
+    label: "Missouri liquor license",
+    request: (num, street) => sodaQuery(MO_LIQUOR, `street_number='${num}' AND upper(street) like '%${street}%'`, MO_FIELDS),
+    records: sodaList,
+    row: (a) => ({ trade: a.dbaname, legal: a.licensee, address: `${text(a.street_number)} ${text(a.street)}`, zip: a.zipcode, phone: a.phone_number, open: true, person: /^(mgr|own|part)$/i.test(a.assoc ?? "") ? flipName(a.name) : "", holder: a.name, title: /^(own|part)$/i.test(a.assoc ?? "") ? "Owner on the liquor license" : "Managing officer on the liquor license", strong: true, id: a.primary_license, since: String(a.primary_license ?? "").padStart(9, "0") }),
+    sharing: (column, value) => sodaQuery(MO_LIQUOR, column === "phone" ? `phone_number='${value}'` : `upper(name)='${sql(value.toUpperCase())}'`, MO_FIELDS),
+  },
+  {
+    // Texas salon, barber and spa licenses, the whole state: the shop's phone. The owner column repeats the
+    // shop's name ("HEY, ALEXA"), so it names nobody.
+    here: state === "TX",
+    city: "Texas",
+    label: "Texas salon license",
+    request: (num, street) => sodaQuery("https://data.texas.gov/resource/7358-krk7", `license_type like '%Establishment%' AND upper(business_address_line1) like '${num} %${street}%'`, TX_FIELDS),
+    records: sodaList,
+    row: (a) => ({ trade: a.business_name, legal: a.owner_name, address: a.business_address_line1, zip: String(a.business_city_state_zip ?? "").match(/\b(\d{5})(-\d{4})?\s*$/)?.[1] ?? "", phone: a.business_telephone, open: dueDate(a.license_expiration_date_mmddccyy) >= Date.now(), person: "", title: "", strong: false, id: a.license_number, since: String(a.license_number ?? "").padStart(9, "0") }),
+    sharing: (column, value) => column === "phone" && sodaQuery("https://data.texas.gov/resource/7358-krk7", `license_type like '%Establishment%' AND business_telephone='${value}'`, TX_FIELDS),
+  },
+  {
+    // Broward County local business tax (Fort Lauderdale, Hollywood, Pompano Beach...): owner, phone, email.
+    here: isBroward,
+    city: "Broward County",
+    label: "Broward County business tax account",
+    url: BROWARD,
+    where: (num, street) => `Business_Address_Line_1 LIKE '${num} %${street}%'`,
+    fields: BROWARD_FIELDS,
+    row: (a) => ({ trade: text(a.DBA_Name) || a.Business_Name, legal: a.Business_Name, address: a.Business_Address_Line_1, zip: a.Business_Zip, phone: a.Business_Phone, email: text(a.Business_Email) || a.Owner_Email, open: !/closed|inactive|void/i.test(a.Account_Status ?? ""), person: flipName(a.Owner_Name), holder: a.Owner_Name, title: "Owner on the business tax account", strong: true, id: a.Account__, since: a.Business_Start_Date }),
+    sharing: (column, value) => arcQuery(BROWARD, { phone: phoneLike("Business_Phone", value), email: `Business_Email='${sql(value.toUpperCase())}'`, person: `Owner_Name='${sql(value.toUpperCase())}'` }[column], BROWARD_FIELDS),
+  },
+  // Miami-Dade certificates of use, one list for its cities and one for the rest of the county: the phone
+  // the applicant gave for this address.
+  ...["CertificateOfUseMunic_gdb", "CertificateOfUseUnincorp_gdb"].map((list) => ({
+    here: state === "FL" && !isBroward && /^(331|3301|3303|3305)/.test(zip),
+    city: "Miami-Dade County",
+    label: "Miami-Dade certificate of use",
+    url: MIAMI_USE(list),
+    where: (num, street) => `BUSINESS_ADDRESS LIKE '${num} %${street}%'`,
+    fields: MIAMI_USE_FIELDS,
+    row: (a) => {
+      const [legal, dba] = text(a.CORPORATION_NAME).split(/\.?\s*\bdba\b:?\s*/i);
+      return { trade: text(a.DBA) || dba || legal, legal, address: a.BUSINESS_ADDRESS, zip: a.BUSINESS_ZIPCODE, phone: a.PHONE1, open: true, person: "", title: "", strong: false, id: a.CERTIFICATE_NUM, since: a.PERMIT_ISSUED_DATE };
+    },
+    sharing: (column, value) => column === "phone" && arcQuery(MIAMI_USE(list), phoneLike("PHONE1", value), MIAMI_USE_FIELDS),
+  })),
+  {
+    // Sacramento business operation tax: the principal owner and the phone on the account.
+    here: state === "CA" && town === "sacramento",
+    city: "Sacramento",
+    label: "Sacramento business tax account",
+    url: SAC,
+    where: (num, street) => `Location_Street_Number='${num}' AND UPPER(Location_Street_Name) LIKE '%${street}%'`,
+    fields: SAC_FIELDS,
+    row: (a) => ({ trade: a.Business_Name, legal: a.Principal_Owner_First_name ? "" : a.Principal_Owner_Last_Name, address: [a.Location_Street_Number, a.Location_Direction, a.Location_Street_Name, a.Location_Street_Type].filter(Boolean).join(" "), zip: a.Location_Zip_code, phone: a.Primary_Phone_number, open: /active|current|issued|pending/i.test(a.Current_License_Status ?? "") && !/inactive/i.test(a.Current_License_Status ?? ""), person: a.Principal_Owner_First_name ? flipName(`${text(a.Principal_Owner_First_name)} ${text(a.Principal_Owner_Last_Name)}`) : "", holder: `${text(a.Principal_Owner_First_name)}|${text(a.Principal_Owner_Last_Name)}`, title: "Principal owner on the business tax account", strong: true, id: a.Account_Number, since: a.Business_Start_Date }),
+    sharing: (column, value) => arcQuery(SAC, column === "phone" ? phoneLike("Primary_Phone_number", value) : `Principal_Owner_First_name='${sql(value.split("|")[0])}' AND Principal_Owner_Last_Name='${sql(value.split("|")[1] ?? "")}'`, SAC_FIELDS),
+  },
+  // State child care licenses: the center's phone, its email in Texas and Pennsylvania, its director in Texas.
+  // Asked only for a name that reads like a child care center's.
+  {
+    here: isChildCare && state === "TX",
+    city: "Texas child care",
+    label: "Texas child care license",
+    request: (num, street) => sodaQuery(TX_CARE, `upper(address_line) like '${num} %${street}%' AND operation_status='Y'`, TX_CARE_FIELDS),
+    records: sodaList,
+    row: (a) => ({ trade: a.operation_name, legal: "", address: a.address_line, zip: a.zipcode, phone: a.phone_number, email: a.email_address, open: true, person: flipName(a.administrator_director_name), holder: a.administrator_director_name, title: "Director on the child care license", strong: true, id: a.operation_number, since: a.issuance_date }),
+    sharing: (column, value) => sodaQuery(TX_CARE, `operation_status='Y' AND ${{ phone: `phone_number='${value}'`, email: `upper(email_address)='${sql(value.toUpperCase())}'`, person: `upper(administrator_director_name)='${sql(value.toUpperCase())}'` }[column]}`, TX_CARE_FIELDS),
+  },
+  {
+    here: isChildCare && state === "PA",
+    city: "Pennsylvania child care",
+    label: "Pennsylvania child care listing",
+    request: (num, street) => sodaQuery(PA_CARE, `upper(facility_address) like '${num} %${street}%'`, PA_CARE_FIELDS),
+    records: sodaList,
+    row: (a) => ({ trade: a.facility_name, legal: a.legal_entity_name, address: a.facility_address, zip: a.facility_zip_code, phone: a.facility_phone, email: a.facility_email, open: true, person: "", title: "", strong: false, id: a.mpi_id }),
+    sharing: (column, value) => column !== "person" && sodaQuery(PA_CARE, column === "phone" ? phoneLike("facility_phone", value) : `upper(facility_email)='${sql(value.toUpperCase())}'`, PA_CARE_FIELDS),
+  },
+  {
+    here: isChildCare && state === "NY",
+    city: "New York child care",
+    label: "New York child care license",
+    request: (num, street) => sodaQuery(NY_CARE, `street_number='${num}' AND upper(street_name) like '%${street}%'`, NY_CARE_FIELDS),
+    records: sodaList,
+    row: (a) => ({ trade: a.facility_name, legal: "", address: `${text(a.street_number)} ${text(a.street_name)}`, zip: a.zip_code, phone: a.phone_number, open: /^(license|registration)/i.test(a.facility_status ?? ""), person: flipName(a.provider_name), holder: a.provider_name, title: "Named on the child care license", strong: false, id: a.facility_id, since: a.facility_opened_date }),
+    sharing: (column, value) => column === "phone" && sodaQuery(NY_CARE, phoneLike("phone_number", value), NY_CARE_FIELDS),
+  },
+  {
+    here: isChildCare && state === "CT",
+    city: "Connecticut child care",
+    label: "Connecticut child care license",
+    request: (num, street) => sodaQuery(CT_CARE, `upper(address2) like '${num} %${street}%' AND status='ACTIVE'`, CT_CARE_FIELDS),
+    records: sodaList,
+    row: (a) => ({ trade: a.name, legal: "", address: a.address2, zip: a.zipcode, phone: a.phone, open: true, person: "", title: "", strong: false, id: a.licensenumber, since: a.firsteffectivedate }),
+    sharing: (column, value) => column === "phone" && sodaQuery(CT_CARE, `${phoneLike("phone", value)} AND status='ACTIVE'`, CT_CARE_FIELDS),
+  },
 ];
-const cityFeed = CITY_FEEDS.find((f) => f.here);
-if (cityFeed && houseNumber && streetWord) {
+const cityFeeds = CITY_FEEDS.filter((f) => f.here);
+// "Third Ave" and "3rd Ave", "O'Hara Dr" and "OHARA DR": ask for the street the ways a clerk types it.
+const ordinalWord = Object.keys(ORDINAL_WORDS).find((w) => ORDINAL_WORDS[w] === streetWord);
+const streetSpellings = [...new Set([sql(streetWord), ...(ordinalWord ? [ordinalWord.toUpperCase()] : []), ...(/\bO['\u2019]\w/i.test(address) && /^O/.test(streetWord) ? [`O%${streetWord.slice(1)}`] : [])])];
+for (const cityFeed of houseNumber && streetWord ? cityFeeds : []) {
   try {
     const query = async (url) => {
       const body = jsonBody(await readPage(url));
@@ -1022,12 +1214,36 @@ if (cityFeed && houseNumber && streetWord) {
       if (body?.error || !Array.isArray(records)) throw new Error(`source did not return rows${body?.error?.message ? `: ${body.error.message}` : ""}`);
       return records.map((r) => cityFeed.row(r));
     };
-    const rows = (await query(cityFeed.request ? cityFeed.request(houseNumber) : arcQuery(cityFeed.url, cityFeed.where(sql(houseNumber), sql(streetWord)), cityFeed.fields))).filter((r) => sameAddress(String(r.address ?? ""), address) && (!zip || !r.zip || String(r.zip).slice(0, 5) === zip));
-    const mine = rows.filter((r) => r.open && [r.trade, r.legal].some((n) => licensedName(n, company)));
+    const rows = (await Promise.all(streetSpellings.map((street) => query(cityFeed.request ? cityFeed.request(sql(houseNumber), street) : arcQuery(cityFeed.url, cityFeed.where(sql(houseNumber), street), cityFeed.fields))))).flat().filter((r) => sameAddress(String(r.address ?? ""), address) && (!zip || !r.zip || String(r.zip).slice(0, 5) === zip || (cityFeed.county && String(r.zip).slice(0, 3) === zip.slice(0, 3))));
+    let mine = rows.filter((r) => r.open && [r.trade, r.legal].some((n) => licensedName(n, company)));
+    // A shop sold under its old name has two records, often both open. Only the newest holder's count.
+    if (mine.some((r) => r.since)) {
+      const age = (r) => (typeof r.since === "number" ? new Date(r.since).toISOString() : String(r.since ?? ""));
+      const newest = [...mine].sort((a, b) => age(b).localeCompare(age(a)))[0];
+      const who = (r) => fold(r.holder || r.legal);
+      mine = [newest, ...mine.filter((r) => r !== newest && (r.id === newest.id || (who(r) && who(r) === who(newest))))];
+    }
     if (!mine.length) step("city-license-feed", "no-match", `${rows.length} ${cityFeed.city} license rows at the address, none open under this name`);
     else {
-      const src = `City of ${cityFeed.city} license${mine[0].id ? ` ${mine[0].id}` : ""}`;
-      const people = mine.filter((r) => r.person && personShape(r.person) && !agentOffice(r.person, "")).sort((a, b) => Number(b.strong) - Number(a.strong)).filter((r, i, all) => all.findIndex((x) => fold(x.person) === fold(r.person)) === i);
+      const src = `${cityFeed.label ?? `City of ${cityFeed.city} license`}${mine[0].id ? ` ${mine[0].id}` : ""}`;
+      // One office can file for many businesses, at one address or across several: a number, a mailbox or
+      // a name it shares with three of them says who filed, not who runs this one.
+      const sharedBy = async (column, value) => {
+        const url = cityFeed.sharing ? cityFeed.sharing(column, value) : column === "phone" && cityFeed.phoneWhere ? arcQuery(cityFeed.url, cityFeed.phoneWhere(value), cityFeed.fields) : "";
+        if (!url) return false;
+        try {
+          const filers = await query(url);
+          return new Set(filers.map((r) => addrKey(r.address))).size >= 3 || new Set(filers.map((r) => fold(r.trade))).size >= 3;
+        } catch {
+          // Not knowing is not a clean answer: treat it as shared, and say so.
+          unchecked = true;
+          return true;
+        }
+      };
+      let unchecked = false;
+      // An account that repeats the shop's own name as its owner ("ANDIAS FROZEN YOGURT") names nobody.
+      const shopName = (r) => words(r.person).every((w) => words(`${r.trade} ${company}`).includes(w));
+      const people = mine.filter((r) => r.person && personShape(r.person) && !shopName(r) && !agentOffice(r.person, "")).sort((a, b) => Number(b.strong) - Number(a.strong)).filter((r, i, all) => all.findIndex((x) => fold(x.person) === fold(r.person)) === i);
       const entity = mine.map((r) => text(r.legal)).find((n) => n && ENTITY_WORDS.test(n));
       if (entity && !sameName(entity, company)) {
         addEntityEdge({ dba: mine[0].trade, legalName: entity, source: src });
@@ -1035,7 +1251,8 @@ if (cityFeed && houseNumber && streetWord) {
       }
       const [top, ...rest] = people;
       if (top) {
-        const cand = { name: top.person, title: top.title || "Person on the license", confidence: top.strong ? "medium" : "low", contactType: "personal", source: src, flags: [...(top.strong ? [] : ["role-unclear"]), ...(rest.length ? ["several-owners"] : [])] };
+        const many = !!cityFeed.sharing && (await sharedBy("person", text(top.holder || top.legal)));
+        const cand = { name: top.person, title: top.title || "Person on the license", confidence: top.strong && !many ? "medium" : "low", contactType: "personal", source: src, flags: [...(top.strong ? [] : ["role-unclear"]), ...(many ? ["several-businesses"] : []), ...(rest.length ? ["several-owners"] : [])] };
         if (!owner || (owner.confidence === "low" && cand.confidence !== "low")) {
           if (owner) others.push({ kind: "owner", ...owner });
           owner = cand;
@@ -1044,20 +1261,27 @@ if (cityFeed && houseNumber && streetWord) {
       }
       const filed = mine.map((r) => phoneDigits(r.phone)).find((n) => validPhone(n));
       if (filed) {
-        let shared = false;
-        try {
-          // One office can file its number for many businesses, at one address or across several.
-          const filers = await query(arcQuery(cityFeed.url, cityFeed.phoneWhere(filed), cityFeed.fields));
-          shared = new Set(filers.map((r) => addrKey(r.address))).size >= 3 || new Set(filers.map((r) => fold(r.trade))).size >= 3;
-        } catch {}
+        const shared = await sharedBy("phone", filed);
         pickPhone({ number: filed, confidence: shared ? "low" : "medium", contactType: "business", source: src, flags: shared ? ["shared-phone"] : [] });
       }
-      step("city-license-feed", "ok", `${mine.length} license row(s) under this name; ${people.length} named person(s)${filed ? "; phone filed" : ""}`);
+      const mailbox = mine.map((r) => text(r.email).toLowerCase()).find((e) => /^[^@\s,;]+@[^@\s,;]+\.[a-z]{2,}$/.test(e));
+      let mailNote = "";
+      if (mailbox && !email) {
+        // A bookkeeper's or permit runner's mailbox is not the business's.
+        const filer = /account|bookkeep|\bcpa|cpa\b|tax|permit|expedit|filing|licens|architect|legal|law\b/.test(mailbox.split("@")[1]) || /^(ap|corp\w*|headquarters|hq)@|account|bookkeep|\btax(es)?[^a-z]|tax(es)?@|licens|permit|legal|compliance|payable/.test(mailbox) || (await sharedBy("email", mailbox));
+        mailNote = filer ? "; the email filed belongs to a filer for others" : "; email filed";
+        if (!filer) {
+          const free = /@(gmail|yahoo|hotmail|outlook|icloud|aol|live|msn|comcast|me|ymail|att|sbcglobal|cox)\./.test(mailbox);
+          email = { address: mailbox, confidence: "medium", contactType: free ? "personal" : "business", source: `${src}: the email the owner gave the county`, flags: free ? ["free-mailbox"] : [] };
+        }
+      }
+      step("city-license-feed", "ok", `${mine.length} license row(s) under this name; ${people.length} named person(s)${filed ? "; phone filed" : ""}${mailNote}${unchecked ? "; could not check who else files with it" : ""}`);
     }
   } catch (e) {
     step("city-license-feed", "failed", String(e?.message ?? e).slice(0, 160));
   }
-} else step("city-license-feed", "skipped", cityFeed ? "no house number in the address" : "no license feed wired for this city");
+}
+if (!cityFeeds.length || !houseNumber || !streetWord) step("city-license-feed", "skipped", cityFeeds.length ? "no house number in the address" : "no license feed wired for this city");
 
 // ---- Miami-Dade County: the local business tax receipt names the entity and the person in charge ----
 // Every business in the county (and each of its cities) holds a county Local Business Tax receipt.
@@ -1441,6 +1665,7 @@ if (fitoutCity && houseNumber) {
 
 // ---- Every city: its map listing, only when the listing sits at the same address ---------
 let listingSite = null;
+let mapPoint = null; // where the listing at this address sits, for the open-data lookup below
 try {
   const hits = await spend("maps", "maps.google", () => bowmark.providers.google_maps.searchPlaces({ query: `${company} ${address} ${input.town ?? ""} ${state}`.trim() }));
   if (!Array.isArray(hits)) throw new Error("map search returned no list");
@@ -1457,6 +1682,7 @@ try {
   const loose = here.filter((p) => sameNameHere(p.name, company, address, town));
   const mine = here.find((p) => sameName(p.name, company)) ?? (new Set(loose.map((p) => fold(p.name))).size === 1 ? loose[0] : undefined);
   if (mine?.website) listingSite = { url: mine.website, listing: mine.name };
+  mapPoint = (mine ?? here[0])?.coordinates ?? null;
   if (mine) {
     // The listing is this business (same name, same address) even when it prints no phone: its
     // site still feeds website-email. 18 benchmark rows read "other-name" for the same name (2026-12-22).
@@ -1476,6 +1702,70 @@ try {
   step("map-listing", "failed", String(e?.message ?? e).slice(0, 160));
 }
 
+// ---- Every city: Overture Maps' open places, tied by street address and name ------------------
+// A free monthly dataset with phones, emails, websites and Facebook pages. Measured 2026-12-25 on
+// the benchmark: 7 of 100 new businesses are in it under this name at this address (new ones are
+// slow to appear), and every phone it shared with another source agreed. One ~200 KB read, no wall. A place counts only at this street address under this
+// business's name, and only from a record the business's own public page stands behind ("meta"): a
+// data broker's record at the same address linked another company's site. It fills a missing phone,
+// never replaces one; its email and website are used below only when nothing better was found.
+let openPlace = null;
+if ((!email || !phone || phone.confidence === "low") && parts?.street && Date.now() - runStartedMs < 45000) {
+  try {
+    let point = mapPoint;
+    if (!point) {
+      const oneLine = [address, input.town, [state, zip].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+      const geo = await spend("page", "https://geocoding.geo.census.gov", () => bowmark.providers.census.geocodeAddress({ address: oneLine }));
+      point = geo ? { lat: geo.latitude, lng: geo.longitude } : null;
+    }
+    if (!point) step("overture-places", "no-match", "the address could not be placed on a map");
+    else {
+      // The house number as written ("135-15" in Queens is one door, not the block), and asked of the
+      // provider: a Midtown block holds thousands of places.
+      const numberOf = (a) => /^\s*(\d+(?:-\d+)?)\b/.exec(a ?? "")?.[1] ?? "";
+      const res = await spend("page", "https://overturemaps.org", () => bowmark.providers.overturemaps.placesNear({ latitude: point.lat, longitude: point.lng, radiusMeters: 250, limit: 200, houseNumber: numberOf(address) }));
+      const atAddress = (res?.places ?? []).filter((p) => p.name && (p.sources ?? []).includes("meta") && p.operatingStatus !== "permanently_closed" && sameAddress(p.address, address) && numberOf(p.address) === numberOf(address) &&
+        (!zip || !p.postcode || p.postcode.slice(0, 3) === zip.slice(0, 3)) && (state.length !== 2 || !p.region || p.region.endsWith(state)));
+      // Stricter than the map listing's test, because this data is noisier: the same words, else one
+      // name opening with the whole of the other (two words or more). The same words win.
+      const nameOf = (n) => fold(n).replace(/['’]/g, "").split(/[^a-z0-9]+/).filter((w) => w && !/^(llc|inc|corp|co|ltd|the|and|dba)$/.test(w));
+      const wanted = nameOf(company);
+      const exact = atAddress.filter((p) => wanted.length && nameOf(p.name).join(" ") === wanted.join(" "));
+      const mine = exact.length ? exact : atAddress.filter((p) => {
+        const [short, long] = [nameOf(p.name), wanted].sort((a, b) => a.length - b.length);
+        return short.length >= 2 && short.every((w, i) => long[i] === w);
+      });
+      if (!mine.length) step("overture-places", "no-match", `${atAddress.length} open-data place(s) with a business page at the address, none under this name`);
+      // Two different names passing the loose test means a shared building: neither is taken.
+      else if (!exact.length && new Set(mine.map((p) => fold(p.name))).size > 1) step("overture-places", "ambiguous", "several places at the address could be this business; none is taken");
+      else {
+        // Not a mistyped free mailbox, and not a head office's desk for complaints or job seekers.
+        const mailbox = (e) => /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e) &&
+          !/@(gamil|gmil|gmai|gmial|gmal|gmall|gmaill|gmali|gnail|gemail|gmsil|hotmial|hotmai|yaho|yahooo)\.|@gmail\.(?!com$)|@(yahoo|hotmail|outlook|aol|icloud)\.co$/.test(e) &&
+          !/^(customerservice|customercare|customer\.service|guestservices|guestrelations|support|feedback|corporate|careers|jobs|hr|press|media|privacy|webmaster)@/.test(e);
+        const listed = mine.flatMap((p) => p.phones ?? []).find(validPhone);
+        const lead = wanted.find((w) => w.length >= 3);
+        const sites = mine.flatMap((p) => p.websites ?? []);
+        // A store-locator link is a chain's: its page's mail goes to a head office, not this shop.
+        const chain = sites.some((u) => /store-?locator|\/(stores?|locations?)\//i.test(String(u)));
+        openPlace = {
+          name: mine[0].name,
+          email: chain ? null : mine.flatMap((p) => p.emails ?? []).map((e) => String(e).trim().toLowerCase()).find(mailbox) ?? null,
+          // Pages link all sorts of sites; only one whose domain opens on the business's own name is read.
+          website: chain ? null : sites.find((u) => lead && String(u).toLowerCase().replace(/^https?:\/\/(www\.)?/, "").split(/[/?#]/)[0].replace(/[^a-z0-9]/g, "").includes(lead)) ?? null,
+        };
+        step("overture-places", "ok", `"${openPlace.name}" at this address${listed ? "; lists a phone" : ""}${openPlace.email ? "; lists an email" : ""}${openPlace.website ? "; links a site" : ""}`);
+        if (listed && (!phone || phone.confidence === "low")) {
+          if (phone) others.push({ kind: "phone", ...phone });
+          phone = { number: phoneDigits(listed), confidence: "medium", contactType: "business", source: `Overture Maps "${openPlace.name}" at this street address`, flags: ["open-data-listing"] };
+        }
+      }
+    }
+  } catch (e) {
+    step("overture-places", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+}
+
 // ---- Illinois: the Secretary of State register, independently checks the city's owner --------
 // A new LLC lists its managers, a new corporation often only its registered agent (usually the
 // owner). "medium" needs the filing to match THIS business by name AND street address (the
@@ -1485,9 +1775,15 @@ try {
 // (business.resolve, no paid page read). A delivery, booking, link-in-bio or social page is not
 // the business's own site. The address must be on that site's domain or a free mailbox.
 const NOT_OWN_SITE = /(^|\.)(facebook|instagram|tiktok|x|twitter|linktr|linkin|doordash|ubereats|grubhub|toasttab|square|squareup|clover|yelp|opentable|resy|tock|exploretock|chownow|menufy|slicelife|beyondmenu|seamless|google|business\.site|wixsite|sites\.google)\.(com|ee|bio|site|io)$/i;
-if (!email && listingSite) {
-  const host = String(listingSite.url).replace(/^https?:\/\//i, "").split(/[/?#]/)[0].replace(/^www\./i, "").toLowerCase();
-  if (!host || NOT_OWN_SITE.test(host)) step("website-email", "skipped", `the listing links ${host || "no site"}, not the business's own site`);
+// The map listing's site, else the one the open-data record at this address links.
+const hostOf = (u) => String(u ?? "").replace(/^https?:\/\//i, "").split(/[/?#]/)[0].replace(/^www\./i, "").toLowerCase();
+const ownSite = !!listingSite && !NOT_OWN_SITE.test(hostOf(listingSite.url));
+const site = !ownSite && openPlace?.website && !NOT_OWN_SITE.test(hostOf(openPlace.website))
+  ? { url: openPlace.website, by: `the Overture Maps record "${openPlace.name}"` }
+  : listingSite && { url: listingSite.url, by: `the map listing "${listingSite.listing}"` };
+if (!email && site) {
+  const host = String(site.url).replace(/^https?:\/\//i, "").split(/[/?#]/)[0].replace(/^www\./i, "").toLowerCase();
+  if (!host || NOT_OWN_SITE.test(host)) step("website-email", "skipped", `${site.by} links ${host || "no site"}, not the business's own site`);
   else {
     try {
       const r = await bowmark.business.resolve({ domain: host });
@@ -1495,12 +1791,18 @@ if (!email && listingSite) {
       step("website-email", found ? "ok" : "no-match", found ? `${host} homepage` : `${host} homepage names no email on its own domain`);
       if (found) {
         const free = !found.endsWith(`@${host}`) && !found.endsWith(`.${host}`);
-        email = { address: found, confidence: "medium", contactType: "business", source: `${host} homepage (the site the map listing "${listingSite.listing}" links)`, flags: free ? ["free-mailbox"] : [] };
+        email = { address: found, confidence: "medium", contactType: "business", source: `${host} homepage (the site ${site.by} links)`, flags: free ? ["free-mailbox"] : [] };
       }
     } catch (e) {
       step("website-email", "failed", String(e?.message ?? e).slice(0, 160));
     }
   }
+}
+
+// The open-data record's own email, when the business's homepage gave none.
+if (!email && openPlace?.email) {
+  const free = /@(gmail|yahoo|hotmail|outlook|aol|icloud)\./.test(openPlace.email);
+  email = { address: openPlace.email, confidence: "medium", contactType: "business", source: `Overture Maps "${openPlace.name}" at this street address`, flags: free ? ["free-mailbox", "open-data-listing"] : ["open-data-listing"] };
 }
 
 // ---- Every city: the business's own site from a web search, when no map listing linked one ----
@@ -1682,7 +1984,7 @@ if (state === "NY" && houseNumber) {
       limit: 20,
     });
     const DEAD = /withdraw|denied|deni|expired|abandon|cancel|revok|surrender|closed/i;
-    const atAddress = (res.rows ?? []).filter((r) => sameAddress(`${r.actual_address_of_premises ?? ""} ${r.city ?? ""}`, address) && !DEAD.test(String(r.status ?? "")));
+    const atAddress = (res.rows ?? []).filter((r) => sameAddress(String(r.actual_address_of_premises ?? ""), address) && !DEAD.test(String(r.status ?? "")));
     const mine = atAddress.filter((r) => sameName(r.dba ?? "", company) || sameName(r.legalname ?? "", company));
     // A legal name often shares only the trade name's one distinctive word ("Sushi Nagi" is run by
     // "Nagi Group Inc"): that is a possible same operator, never a previous tenant and never a match.
@@ -2149,11 +2451,15 @@ if (state === "CT") {
         .then((pg) => sodaRows(pg));
     // The register keeps the filer's punctuation ("Amy Roberts, NP", "Salgado's"), so match on the first
     // word only (newest first), then let sameName decide.
-    const first = company.replace(/^the\s+/i, "").split(/[\s,.'"\u2019]+/)[0].toUpperCase();
-    const ents = (await soqlCt("n7gp-d28j", `upper(name) like '${sql(first)}%' AND date_registration > '${new Date(Date.now() - 800 * 864e5).toISOString().slice(0, 10)}'`, "date_registration DESC", 100)).filter((r) => sameName(r.name ?? "", company));
+    const first = company.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^the\s+/i, "").split(/[\s,.'"\u2019]+/)[0].toUpperCase();
+    // New companies, and any older one filed at this street number: a store can open or change hands years
+    // after its company formed. Asked apart, because a common first word fills the newest hundred alone.
+    const ents = (await Promise.all([`date_registration > '${new Date(Date.now() - 800 * 864e5).toISOString().slice(0, 10)}'`, ...(houseNumber ? [`billingstreet like '${sql(houseNumber)} %'`] : [])].map((w) => soqlCt("n7gp-d28j", `upper(name) like '${sql(first)}%' AND ${w}`, "date_registration DESC", 100))))
+      .flat()
+      .filter((r, i, all) => sameName(r.name ?? "", company) && !(r.status && !liveFiling(r.status)) && all.findIndex((x) => x.id === r.id) === i);
     if (!ents.length) step("connecticut-registry", "no-match", "no entity registered under this name");
     else {
-      const addrHit = (r) => !!r.billingstreet && sameAddress(`${r.billingstreet} ${r.billingcity ?? ""}`, address);
+      const addrHit = (r) => !!r.billingstreet && sameAddress(String(r.billingstreet), address);
       const best = [...ents].sort((a, b) => (addrHit(a) ? 0 : 1) - (addrHit(b) ? 0 : 1))[0];
       const regMs = Date.parse(best.date_registration ?? "");
       const recent = Number.isFinite(regMs) && Date.now() - regMs < 400 * 864e5;
@@ -2170,8 +2476,12 @@ if (state === "CT") {
           owner = { name: names[0], title: String(first?.designation ?? "Principal").replace(/;/g, ", "), confidence: conf, contactType: "personal", source: `Connecticut Secretary of the State, account ${best.accountnumber} (${best.name})`, flags };
           for (const n of names.slice(1)) others.push({ kind: "person", name: n, source: `Connecticut Secretary of the State, account ${best.accountnumber}` });
         }
-        if (best.business_email_address && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(best.business_email_address))
-          email = { address: best.business_email_address.trim().toLowerCase(), confidence: conf, contactType: "personal", source: `Connecticut Secretary of the State, account ${best.accountnumber}: the email the filer entered`, flags: ["registry-filer", ...(hit ? [] : ["address-not-this-business"])] };
+        const filed = String(best.business_email_address ?? "").trim();
+        if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(filed) && (!email || (email.confidence === "low" && conf !== "low"))) {
+          // An accountant files for many companies with one mailbox: it is not this business's.
+          const files = await soqlCt("n7gp-d28j", `upper(business_email_address)='${sql(filed.toUpperCase())}'`, "", 5).catch(() => null);
+          if (files && files.length < 5) email = { address: filed.toLowerCase(), confidence: conf, contactType: "personal", source: `Connecticut Secretary of the State, account ${best.accountnumber}: the email the filer entered`, flags: ["registry-filer", ...(hit ? [] : ["address-not-this-business"])] };
+        }
       }
     }
   } catch (e) {
@@ -2187,6 +2497,7 @@ const SOS_OPEN_DATA = {
   CO: { id: "4ykn-tg5h", host: "data.colorado.gov", src: "Colorado Secretary of State" },
   OR: { id: "tckn-sxa6", host: "data.oregon.gov", src: "Oregon Secretary of State" },
 };
+let registryLead = null;
 if (!owner && SOS_OPEN_DATA[state]) {
   const reg = SOS_OPEN_DATA[state];
   const label = state === "CO" ? "colorado-registry" : "oregon-registry";
@@ -2194,19 +2505,25 @@ if (!owner && SOS_OPEN_DATA[state]) {
     const q = (where, order, limit) =>
       readPage(`https://${reg.host}/resource/${reg.id}.json?$where=${encodeURIComponent(where)}&$order=${encodeURIComponent(order)}&$limit=${limit}`)
         .then((pg) => sodaRows(pg));
-    const first = company.replace(/^the\s+/i, "").split(/[\s,.'"\u2019]+/)[0].toUpperCase();
+    const first = company.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^the\s+/i, "").split(/[\s,.'"\u2019]+/)[0].toUpperCase();
     const since = new Date(Date.now() - 800 * 864e5).toISOString().slice(0, 10);
     const nameCol = state === "CO" ? "entityname" : "business_name";
     const dateCol = state === "CO" ? "entityformdate" : "registry_date";
-    const rows = (await q(`upper(${nameCol}) like '${sql(first)}%' AND ${dateCol} > '${since}'`, `${dateCol} DESC`, 100)).filter((r) => sameName(r[nameCol] ?? "", company));
+    // A company older than that is still this store's when it is filed at this street number: of 100 new
+    // Colorado stores (2026-12-25), several had taken over a lease or changed hands years after forming.
+    const streetCol = state === "CO" ? "principaladdress1" : "address";
+    const rows = (await Promise.all([`${dateCol} > '${since}'`, ...(houseNumber ? [`${streetCol} like '${sql(houseNumber)} %'`] : [])].map((w) => q(`upper(${nameCol}) like '${sql(first)}%' AND ${w}`, `${dateCol} DESC`, 100))))
+      .flat()
+      .filter((r) => sameName(r[nameCol] ?? "", company) && !(r.entitystatus && !liveFiling(r.entitystatus)));
     const idOf = (r) => (state === "CO" ? r.entityid : r.registry_number);
     const ids = [...new Set(rows.map(idOf))];
-    if (!ids.length) step(label, "no-match", "no entity registered under this name in the last 2 years");
+    if (!ids.length) step(label, "no-match", "no entity under this name registered in the last 2 years or filed at this address");
     else {
       // Colorado: one row per entity. Oregon: one row per associated name, so group by registry number.
       const grouped = ids.map((id) => rows.filter((r) => idOf(r) === id));
       const placeOf = (g) => g.find((r) => state === "CO" || /PRINCIPAL PLACE/i.test(r.associated_name_type ?? "")) ?? g[0];
-      const streetOf = (r) => (state === "CO" ? `${r.principaladdress1 ?? ""} ${r.principalcity ?? ""}` : `${r.address ?? ""} ${r.city ?? ""}`);
+      // The street line alone: "229 West Ave Rifle" would read as Ave, west.
+      const streetOf = (r) => String((state === "CO" ? r.principaladdress1 : r.address) ?? "");
       const hitOf = (g) => g.some((r) => sameAddress(streetOf(r), address));
       const best = [...grouped].sort((a, b) => (hitOf(a) ? 0 : 1) - (hitOf(b) ? 0 : 1))[0];
       const hit = hitOf(best);
@@ -2214,16 +2531,19 @@ if (!owner && SOS_OPEN_DATA[state]) {
       if (state === "CO") {
         const r = best[0];
         const nm = [r.agentfirstname, r.agentlastname, r.agentsuffix].filter(Boolean).join(" ").replace(/\s+/g, " ").trim().toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
-        if (nm && !r.agentorganizationname && !agentOffice(nm, `${r.agentprincipaladdress1 ?? ""}`)) people = [{ name: nm, title: "Registered agent", agentHere: sameAddress(`${r.agentprincipaladdress1 ?? ""} ${r.agentprincipalcity ?? ""}`, address) }];
+        if (nm && !r.agentorganizationname && !agentOffice(nm, `${r.agentprincipaladdress1 ?? ""}`)) people = [{ name: nm, title: "Registered agent", agentHere: sameAddress(String(r.agentprincipaladdress1 ?? ""), address) }];
       } else {
         const full = await q(`registry_number='${sql(idOf(best[0]))}'`, "associated_name_type", 20);
-        people = full.filter((r) => r.last_name && !/^(PRINCIPAL|MAILING|PLACE)/i.test(r.associated_name_type ?? "")).map((r) => ({ name: [r.first_name, r.last_name, r.suffix].filter(Boolean).join(" ").replace(/\s+/g, " ").trim().toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()), title: String(r.associated_name_type ?? "").toLowerCase().replace(/^\w/, (c) => c.toUpperCase()), agentHere: sameAddress(`${r.address ?? ""} ${r.city ?? ""}`, address) }));
+        people = full.filter((r) => r.last_name && !/^(PRINCIPAL|MAILING|PLACE)/i.test(r.associated_name_type ?? "")).map((r) => ({ name: [r.first_name, r.last_name, r.suffix].filter(Boolean).join(" ").replace(/\s+/g, " ").trim().toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()), title: String(r.associated_name_type ?? "").toLowerCase().replace(/^\w/, (c) => c.toUpperCase()), agentHere: sameAddress(String(r.address ?? ""), address) }));
       }
       const when = String(placeOf(best)[dateCol] ?? "").slice(0, 10);
       step(label, people.length ? "ok" : "empty", `entity ${idOf(best[0])} registered ${when}; address ${hit ? "matches" : "does not match"}; ${people.length} people`);
       if (people.length) {
         const conf = hit && ids.length === 1 && people[0].agentHere ? "medium" : "low";
-        owner = { name: people[0].name, title: people[0].title, confidence: conf, contactType: "personal", source: `${reg.src}, entity ${idOf(best[0])}`, flags: ["registry-filer", ...(hit ? [] : ["address-not-this-business"]), ...(ids.length > 1 ? ["several-filings-same-name"] : []), ...(people.length > 1 ? ["several-owners"] : [])] };
+        const named = { name: people[0].name, title: people[0].title, confidence: conf, contactType: "personal", source: `${reg.src}, entity ${idOf(best[0])}`, flags: ["registry-filer", ...(hit ? [] : ["address-not-this-business"]), ...(ids.length > 1 ? ["several-filings-same-name"] : []), ...(people.length > 1 ? ["several-owners"] : [])] };
+        // An unproven agent waits: the filing step below may name the company's own officer.
+        if (conf === "low") registryLead = named;
+        else owner = named;
         for (const p of people.slice(1)) others.push({ kind: "person", name: p.name, title: p.title, source: `${reg.src}, entity ${idOf(best[0])}` });
       }
     }
@@ -2282,6 +2602,8 @@ if (!owner && /^[A-Z]{2}$/.test(state) && !["IL", "NY"].includes(state) && !agen
     step("state-filing", "failed", String(e?.message ?? e).slice(0, 160));
   }
 } else if (!["IL", "NY"].includes(state)) step("state-filing", "skipped", owner ? "another source already named an owner" : "no two-letter state");
+if (registryLead && !owner) owner = registryLead;
+else if (registryLead) others.push({ kind: "owner", ...registryLead });
 
 // ---- identity graph: one person across sources, conflicts kept visible ---------------------
 // The sources each name people on their own. Here the evidence is combined by rule, with no new

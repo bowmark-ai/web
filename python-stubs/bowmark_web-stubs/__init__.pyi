@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ffb309bd17e97c0ccbc057723034ce69ed487e16e0cf2ff1f3d2d003373f0c8a
-# 104 capabilities, 1313 providers, 8330 typed functions, 20 refused.
+# Manifest version: ffe76d3e5625e8e4c25e3c40cf2f9302411440e27443858e0d0bec2491ce73a5
+# 104 capabilities, 1317 providers, 8348 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -13643,6 +13643,157 @@ class Prv_avocatparis_org_AvocatParisLawyer_Out(TypedDict):
     statusNote: str | None
     profileUrl: str
 
+class Prv_aws_amazon_com_AwsEc2Search_In(TypedDict):
+    region: NotRequired[str]
+    instanceType: NotRequired[str]
+    os: NotRequired[Literal["Linux"] | Literal["Windows"] | Literal["RHEL"] | Literal["SUSE"] | Literal["Ubuntu Pro"] | Literal["RHEL with HA"] | Literal["Linux with SQL Web"] | Literal["Linux with SQL Standard"] | Literal["Linux with SQL Enterprise"] | Literal["Windows with SQL Web"] | Literal["Windows with SQL Standard"] | Literal["Windows with SQL Enterprise"]]
+    minVcpu: NotRequired[float]
+    minMemoryGib: NotRequired[float]
+    maxHourlyUsd: NotRequired[float]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_aws_amazon_com_AwsEc2PricePage_Out(TypedDict):
+    results: list[Prv_aws_amazon_com_AwsEc2Price_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_aws_amazon_com_AwsEc2Price_Out(TypedDict):
+    instanceType: str
+    hourlyUsd: float
+    vCpu: float | None
+    memoryGib: float | None
+    storage: str | None
+    network: str | None
+    family: str | None
+    os: str
+    region: str
+
+class Prv_aws_amazon_com_AwsServicePriceSearch_In(TypedDict):
+    service: str
+    region: NotRequired[str]
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_aws_amazon_com_AwsServicePricePage_Out(TypedDict):
+    results: list[Prv_aws_amazon_com_AwsServicePrice_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_aws_amazon_com_AwsServicePrice_Out(TypedDict):
+    sku: str
+    description: str
+    price: float
+    currency: str
+    unit: str
+    fromQuantity: str | None
+    toQuantity: str | None
+    productFamily: str | None
+    usageType: str | None
+    effectiveDate: str | None
+    attributes: Mapping[str, str]
+
+class Prv_aws_amazon_com_AwsListFilter_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_aws_amazon_com_AwsPricedServicePage_Out(TypedDict):
+    results: list[Prv_aws_amazon_com_AwsPricedService_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_aws_amazon_com_AwsPricedService_Out(TypedDict):
+    code: str
+    priceListUrl: str
+
+class Prv_aws_amazon_com_AwsRegionPage_Out(TypedDict):
+    results: list[Prv_aws_amazon_com_AwsRegion_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_aws_amazon_com_AwsRegion_Out(TypedDict):
+    code: str
+    name: str
+    type: str
+    continent: str | None
+
+class Prv_aws_amazon_com_AwsProductSearch_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_aws_amazon_com_AwsProductPage_Out(TypedDict):
+    results: list[Prv_aws_amazon_com_AwsProduct_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_aws_amazon_com_AwsProduct_Out(TypedDict):
+    name: str
+    category: str | None
+    summary: str | None
+    url: str | None
+    pricingUrl: str | None
+    freeTier: str | None
+    launchDate: str | None
+
+class Prv_aws_amazon_com_AwsWhatsNewSearch_In(TypedDict):
+    query: NotRequired[str]
+    year: NotRequired[float]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_aws_amazon_com_AwsAnnouncementPage_Out(TypedDict):
+    results: list[Prv_aws_amazon_com_AwsAnnouncement_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_aws_amazon_com_AwsAnnouncement_Out(TypedDict):
+    title: str
+    url: str | None
+    publishedAt: str | None
+    body: str | None
+
+class Prv_aws_amazon_com_AwsBlogSearch_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_aws_amazon_com_AwsBlogPostPage_Out(TypedDict):
+    results: list[Prv_aws_amazon_com_AwsBlogPost_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_aws_amazon_com_AwsBlogPost_Out(TypedDict):
+    title: str
+    url: str | None
+    publishedAt: str | None
+    authors: str | None
+    excerpt: str | None
+
 class Prv_ayreshotels_AyreshotelsCheckRatesArgs_In(TypedDict):
     property: str
     checkIn: str
@@ -20229,6 +20380,42 @@ class Prv_buzzfeed_BuzzfeedSaveArgs_In(TypedDict):
 class Prv_buzzfeed_BuzzfeedSaveResult_Out(TypedDict):
     postId: str
     saved: bool
+
+class Prv_buzzfeed_BuzzfeedPostCommentArgs_In(TypedDict):
+    postId: str
+    text: str
+    parentId: NotRequired[str]
+
+class Prv_buzzfeed_BuzzfeedPostCommentResult_Out(TypedDict):
+    postId: str
+    commentId: str
+
+class Prv_buzzfeed_BuzzfeedDeleteCommentArgs_In(TypedDict):
+    commentId: str
+
+class Prv_buzzfeed_BuzzfeedDeleteCommentResult_Out(TypedDict):
+    commentId: str
+    deleted: Literal[True]
+
+class Prv_buzzfeed_BuzzfeedSavedPostsArgs_In(TypedDict):
+    after: NotRequired[str]
+
+class Prv_buzzfeed_BuzzfeedSavedPosts_Out(TypedDict):
+    posts: list[Prv_buzzfeed_BuzzfeedSavedPosts_Out_posts_item_Out]
+    coverage: Prv_buzzfeed_BuzzfeedSavedCoverage_Out
+
+class Prv_buzzfeed_BuzzfeedSavedPosts_Out_posts_item_Out(TypedDict):
+    id: str
+    title: str | None
+    url: str | None
+
+class Prv_buzzfeed_BuzzfeedSavedCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: str
+    nextCursor: str | None
 
 class Prv_buzzfeed_BuzzfeedReactArgs_In(TypedDict):
     postId: str
@@ -37862,6 +38049,40 @@ class Prv_dmv_virginia_gov_DmvVirginiaGovLocation_Out(TypedDict):
     distance: str | None
     locationUrl: str
 
+class Prv_docs_dune_com_docs_dune_comSearchPage_Out(TypedDict):
+    results: list[Prv_docs_dune_com_docs_dune_comHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_docs_dune_com_docs_dune_comHit_Out(TypedDict):
+    path: str
+    url: str
+    title: str
+    excerpt: str | None
+
+class Prv_docs_dune_com_docs_dune_comDoc_Out(TypedDict):
+    path: str
+    url: str
+    title: str | None
+    body: str
+
+class Prv_docs_dune_com_docs_dune_comListPage_Out(TypedDict):
+    results: list[Prv_docs_dune_com_docs_dune_comDocPage_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_docs_dune_com_docs_dune_comDocPage_Out(TypedDict):
+    path: str
+    url: str
+    title: str
+    description: str | None
+
 class Prv_docs_github_com_docs_github_comSearchPage_Out(TypedDict):
     results: list[Prv_docs_github_com_docs_github_comHit_Out]
     total: float | None
@@ -52007,6 +52228,21 @@ class Prv_glassdoor_GlassdoorBowlPost_Out(TypedDict):
     shareCount: float | None
     bowlName: str | None
     bowlSlug: str
+
+class Prv_glassdoor_GlassdoorBowlSearch_Out(TypedDict):
+    query: str
+    returned: float
+    bowls: list[Prv_glassdoor_GlassdoorBowlSearch_Out_bowls_item_Out]
+    warnings: list[str]
+    url: str
+
+class Prv_glassdoor_GlassdoorBowlSearch_Out_bowls_item_Out(TypedDict):
+    slug: str
+    url: str
+    name: str
+    description: str | None
+    memberCount: float | None
+    type: str | None
 
 class Prv_glassdoor_GlassdoorBowl_Out(TypedDict):
     bowlId: str
@@ -89646,6 +89882,48 @@ class Prv_overstock_OverstockProduct_Out(TypedDict):
     priceIsFrom: bool
     imageUrl: str | None
 
+class Prv_overturemaps_PlacesNearArgs_In(TypedDict):
+    latitude: float
+    longitude: float
+    radiusMeters: NotRequired[float]
+    houseNumber: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_overturemaps_overturemapsPlaces_Out(TypedDict):
+    release: str
+    places: list[Prv_overturemaps_overturemapsPlace_Out]
+    coverage: Prv_overturemaps_ListCoverage_Out
+    attribution: str
+
+class Prv_overturemaps_overturemapsPlace_Out(TypedDict):
+    id: str
+    name: str | None
+    category: str | None
+    address: str | None
+    locality: str | None
+    region: str | None
+    postcode: str | None
+    country: str | None
+    latitude: float
+    longitude: float
+    distanceMeters: float
+    phones: list[str]
+    emails: list[str]
+    websites: list[str]
+    socials: list[str]
+    confidence: float | None
+    operatingStatus: str | None
+    sources: list[str]
+
+class Prv_overturemaps_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_ovhcloud_OvhcloudHostingArgs_In(TypedDict):
     address: str
 
@@ -126024,6 +126302,95 @@ class Prv_variety_VarietyNewsletterIssue_Out(TypedDict):
     url: str
     publishedAt: str
 
+class Prv_vast_ai_VastSearchOffersArgs_In(TypedDict):
+    gpu: NotRequired[str]
+    numGpus: NotRequired[float]
+    minGpuRamGb: NotRequired[float]
+    maxPricePerHour: NotRequired[float]
+    countries: NotRequired[Sequence[str]]
+    rentalType: NotRequired[Literal["on-demand"] | Literal["interruptible"]]
+    sortBy: NotRequired[Literal["price"] | Literal["performancePerDollar"] | Literal["performance"] | Literal["reliability"]]
+    verifiedOnly: NotRequired[bool]
+    datacenterOnly: NotRequired[bool]
+    minReliability: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_vast_ai_VastOfferPage_Out(TypedDict):
+    results: list[Prv_vast_ai_VastOffer_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_vast_ai_VastOffer_Out(TypedDict):
+    id: float
+    gpu: str
+    gpuCount: float
+    gpuRamGb: float | None
+    pricePerHour: float
+    pricePerGpuHour: float
+    minBidPerHour: float | None
+    location: str | None
+    verified: bool
+    datacenter: bool
+    reliability: float | None
+    dlperf: float | None
+    dlperfPerDollar: float | None
+    cudaMax: float | None
+    cpu: str | None
+    cpuCores: float | None
+    machineRamGb: float | None
+    diskGb: float | None
+    downloadMbps: float | None
+    uploadMbps: float | None
+    downloadCostPerTb: float | None
+    uploadCostPerTb: float | None
+
+class Prv_vast_ai_VastGpuPricesArgs_In(TypedDict):
+    gpu: NotRequired[str]
+
+class Prv_vast_ai_VastGpuPrices_Out(TypedDict):
+    gpus: list[Prv_vast_ai_VastGpuPrice_Out]
+    updatedAt: str | None
+    attribution: str
+
+class Prv_vast_ai_VastGpuPrice_Out(TypedDict):
+    gpu: str
+    vramGb: float | None
+    tier: str | None
+    offersAvailable: float | None
+    minPerHour: float | None
+    p10PerHour: float | None
+    medianPerHour: float | None
+    history: NotRequired[list[Prv_vast_ai_VastGpuPrice_Out_history_item_Out]]
+
+class Prv_vast_ai_VastGpuPrice_Out_history_item_Out(TypedDict):
+    date: str
+    median: float
+
+class Prv_vast_ai_VastTemplatesArgs_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_vast_ai_VastTemplatePage_Out(TypedDict):
+    results: list[Prv_vast_ai_VastTemplate_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_vast_ai_VastTemplate_Out(TypedDict):
+    id: float
+    hash: str
+    name: str
+    description: str | None
+    image: str
+    tag: str | None
+    url: str | None
+    recommendedDiskGb: float | None
+
 class Prv_vbt_listTours_return_Out(TypedDict):
     tours: list[Prv_vbt_VbtTourListing_Out]
 
@@ -142954,6 +143321,42 @@ class Prv_avocatparis_org(Protocol):
         details, practice areas, specialties, languages, firm and swearing-in date.
         """
 
+class Prv_aws_amazon_com(Protocol):
+    """Amazon Web Services (aws.amazon.com) public data, no AWS account: EC2 instance prices by
+    region, prices for S3, Lambda and other services, the product list, What's New
+    announcements and blog posts.
+    """
+
+    async def searchEc2Prices(self, args: Prv_aws_amazon_com_AwsEc2Search_In | None = None, /) -> Prv_aws_amazon_com_AwsEc2PricePage_Out:
+        """EC2 on-demand instance prices per hour in one AWS region, cheapest first, with vCPU,
+        memory and storage. Filter by instance type or family, OS, minimum vCPU or memory, or
+        top price.
+        """
+
+    async def searchServicePrices(self, args: Prv_aws_amazon_com_AwsServicePriceSearch_In, /) -> Prv_aws_amazon_com_AwsServicePricePage_Out:
+        """On-demand prices for one AWS service in one region (S3, Lambda, DynamoDB, SQS,
+        Bedrock…), from AWS's public price list. Not for EC2 instances or RDS.
+        """
+
+    async def listPricedServices(self, args: Prv_aws_amazon_com_AwsListFilter_In | None = None, /) -> Prv_aws_amazon_com_AwsPricedServicePage_Out:
+        """Lists the service codes AWS publishes prices for, optionally narrowed by a word."""
+
+    async def listRegions(self, args: Prv_aws_amazon_com_AwsListFilter_In | None = None, /) -> Prv_aws_amazon_com_AwsRegionPage_Out:
+        """Lists AWS regions, Local Zones and Wavelength Zones with their codes and names."""
+
+    async def searchProducts(self, args: Prv_aws_amazon_com_AwsProductSearch_In | None = None, /) -> Prv_aws_amazon_com_AwsProductPage_Out:
+        """Searches AWS's products and features by word or category: summary, page, pricing page
+        and launch date.
+        """
+
+    async def searchWhatsNew(self, args: Prv_aws_amazon_com_AwsWhatsNewSearch_In | None = None, /) -> Prv_aws_amazon_com_AwsAnnouncementPage_Out:
+        """Searches AWS What's New announcements, newest first, by words and year, with the full
+        text.
+        """
+
+    async def searchBlogPosts(self, args: Prv_aws_amazon_com_AwsBlogSearch_In | None = None, /) -> Prv_aws_amazon_com_AwsBlogPostPage_Out:
+        """Searches the AWS blogs, newest first: title, authors, date, excerpt and url."""
+
 class Prv_ayreshotels(Protocol):
     """Boutique Southern California hotel group. checkRates is live — it calls the site's own
     IBE (Internet Booking Engine, an Amadeus Hospitality / TravelClick booking engine on
@@ -146231,6 +146634,15 @@ class Prv_buzzfeed(Protocol):
 
     async def savePost(self, args: Prv_buzzfeed_BuzzfeedSaveArgs_In, opts: ConnectionOption | None = None, /) -> Prv_buzzfeed_BuzzfeedSaveResult_Out:
         """Bookmarks a BuzzFeed post for the signed-in caller, or removes the bookmark."""
+
+    async def postComment(self, args: Prv_buzzfeed_BuzzfeedPostCommentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_buzzfeed_BuzzfeedPostCommentResult_Out:
+        """Posts a comment or a reply on a BuzzFeed post as the signed-in caller."""
+
+    async def deleteComment(self, args: Prv_buzzfeed_BuzzfeedDeleteCommentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_buzzfeed_BuzzfeedDeleteCommentResult_Out:
+        """Deletes one of the signed-in caller's own comments."""
+
+    async def listSavedPosts(self, args: Prv_buzzfeed_BuzzfeedSavedPostsArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_buzzfeed_BuzzfeedSavedPosts_Out:
+        """Lists the posts the signed-in caller has bookmarked."""
 
     async def reactToPost(self, args: Prv_buzzfeed_BuzzfeedReactArgs_In, /) -> Prv_buzzfeed_BuzzfeedReactResult_Out:
         """Adds an emoji reaction to a BuzzFeed post; needs no sign-in."""
@@ -154377,6 +154789,27 @@ class Prv_dmv_virginia_gov(Protocol):
         their published address, hours, distance, and location page.
         """
 
+class Prv_docs_dune_com(Protocol):
+    """Searches and reads Dune's own documentation (docs.dune.com, now dune.com/docs): API,
+    DuneSQL, data catalog and MCP pages as markdown.
+    """
+
+    async def searchDocs(self, query: str, page: float | None = None, /) -> Prv_docs_dune_com_docs_dune_comSearchPage_Out:
+        """Searches Dune's documentation (docs.dune.com) by topic. Returns the matching pages, 5
+        per `page`, out of the about ten passages the site's search answers. Pass a path to
+        getDocPage.
+        """
+
+    async def getDocPage(self, pathOrUrl: str, /) -> Prv_docs_dune_com_docs_dune_comDoc_Out:
+        """Reads one Dune documentation page by path (e.g. "/api-reference/overview/rate-limits")
+        or URL and returns its title and body as markdown. THROWS if the page does not exist.
+        """
+
+    async def listDocPages(self, section: str | None = None, page: float | None = None, /) -> Prv_docs_dune_com_docs_dune_comListPage_Out:
+        """Lists Dune documentation pages (title, path, description), 100 per `page`, optionally
+        only one section such as "api-reference" or "data-catalog".
+        """
+
 class Prv_docs_github_com(Protocol):
     """Searches and reads GitHub's own documentation (docs.github.com) — find an article by
     topic, then read it as markdown — from the site's own search and article APIs.
@@ -160955,6 +161388,12 @@ class Prv_glassdoor(Protocol):
         title or company, the bowl they were posted in, like, comment and share counts and the
         post url for getPost, plus the total number of posts. Takes the employer as a Glassdoor
         URL or { employerId, name }.
+        """
+
+    async def searchBowls(self, query: str, /) -> Prv_glassdoor_GlassdoorBowlSearch_Out:
+        """Finds community bowls (topic, industry and company groups) by name
+        (`searchBowls("engineering")`): each bowl's slug for getBowl, url, name, description,
+        member count and kind. An empty list means Glassdoor found none.
         """
 
     async def getBowl(self, bowl: str, /) -> Prv_glassdoor_GlassdoorBowl_Out:
@@ -178107,6 +178546,17 @@ class Prv_overstock(Protocol):
         so check the names.
         """
 
+class Prv_overturemaps(Protocol):
+    """Look up the businesses at a coordinate in Overture Maps' free open data: phone, email,
+    website, social pages and open/closed status.
+    """
+
+    async def placesNear(self, args: Prv_overturemaps_PlacesNearArgs_In, /) -> Prv_overturemaps_overturemapsPlaces_Out:
+        """Businesses and points of interest around a coordinate, from Overture Maps' free open
+        data: name, street address, phone, email, website, social pages and open/closed status,
+        nearest first.
+        """
+
 class Prv_ovhcloud(Protocol):
     """European cloud and web host. Checks whether a site, domain or IP is hosted by OVHcloud,
     and files, reads, confirms or cancels an abuse report (phishing, malware, spam,
@@ -183598,9 +184048,12 @@ class Prv_rockauto(Protocol):
         is AT (`level`: root, make, year, model, engine, category or partType) and lists that
         node's `children`, with `childrenAre` naming what they are: { make: 'honda', year: 2015,
         model: 'civic' } returns level 'model' with children that are engines, so pick an engine
-        from `children` and call again with its path. A part-type node returns `parts` that fit,
-        with brand, part number, notes and price. Call with {} for every make, or { make, year,
-        model }, or a path such as 'honda,2015,civic'. No account needed.
+        from `children` and call again with its path. A part-type node is named for the site's
+        category (e.g. 'Brake Pad', 'Oil Filter'), so 'front brake pads' is the 'Brake Pad'
+        node: front or rear is written in each listing's `notes`, not in the node name. A
+        part-type node returns `parts` that fit, with brand, part number, notes and price. Call
+        with {} for every make, or { make, year, model }, or a path such as 'honda,2015,civic'.
+        No account needed.
         """
 
 class Prv_roofmaxx(Protocol):
@@ -194296,6 +194749,27 @@ class Prv_variety(Protocol):
         title, URL, description and time.
         """
 
+class Prv_vast_ai(Protocol):
+    """Vast.ai (vast.ai) GPU cloud marketplace: search rentable GPU offers with hourly prices,
+    get the current min, p10 and median price per GPU model, and list the recommended
+    machine templates.
+    """
+
+    async def searchOffers(self, args: Prv_vast_ai_VastSearchOffersArgs_In | None = None, /) -> Prv_vast_ai_VastOfferPage_Out:
+        """Search GPUs for rent on vast.ai right now: hourly price, GPU model and count, VRAM,
+        location, reliability and machine specs, filtered and sorted.
+        """
+
+    async def getGpuPrices(self, args: Prv_vast_ai_VastGpuPricesArgs_In | None = None, /) -> Prv_vast_ai_VastGpuPrices_Out:
+        """vast.ai GPU rental pricing per model: cheapest, p10 and median $/hour and offers
+        available, with 30 days of median history for a named GPU.
+        """
+
+    async def listRecommendedTemplates(self, args: Prv_vast_ai_VastTemplatesArgs_In | None = None, /) -> Prv_vast_ai_VastTemplatePage_Out:
+        """vast.ai's recommended instance templates (Ollama, ComfyUI, PyTorch and so on): name,
+        description, Docker image and disk needed.
+        """
+
 class Prv_vbt(Protocol):
     """Reads VBT's own tour pages — every self-guided/guided bike and walking tour it sells —
     and returns its current departure dates, stop-sell flags and Tour-Only /
@@ -199749,6 +200223,7 @@ class BowmarkProviders(Protocol):
     avenuehealthcare: Prv_avenuehealthcare
     avis: Prv_avis
     avocatparis_org: Prv_avocatparis_org
+    aws_amazon_com: Prv_aws_amazon_com
     ayreshotels: Prv_ayreshotels
     azazie: Prv_azazie
     azblue: Prv_azblue
@@ -200027,6 +200502,7 @@ class BowmarkProviders(Protocol):
     disney: Prv_disney
     disney_plus: Prv_disney_plus
     dmv_virginia_gov: Prv_dmv_virginia_gov
+    docs_dune_com: Prv_docs_dune_com
     docs_github_com: Prv_docs_github_com
     doctorofcredit: Prv_doctorofcredit
     dollartree: Prv_dollartree
@@ -200500,6 +200976,7 @@ class BowmarkProviders(Protocol):
     otto: Prv_otto
     outdoorresearch: Prv_outdoorresearch
     overstock: Prv_overstock
+    overturemaps: Prv_overturemaps
     ovhcloud: Prv_ovhcloud
     pacificabeauty: Prv_pacificabeauty
     pacificcompanies: Prv_pacificcompanies
@@ -200865,6 +201342,7 @@ class BowmarkProviders(Protocol):
     vacationstogo: Prv_vacationstogo
     vagaro: Prv_vagaro
     variety: Prv_variety
+    vast_ai: Prv_vast_ai
     vbt: Prv_vbt
     vercel: Prv_vercel
     verizon: Prv_verizon

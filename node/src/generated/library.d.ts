@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ffb309bd17e97c0ccbc057723034ce69ed487e16e0cf2ff1f3d2d003373f0c8a
-// 104 capabilities, 1313 providers, 8358 typed functions, 20 refused.
+// Manifest version: ffe76d3e5625e8e4c25e3c40cf2f9302411440e27443858e0d0bec2491ce73a5
+// 104 capabilities, 1317 providers, 8376 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 48,936 sites under bowmark.sites, 653,681 functions, sharing 6,951 interface(s).
 //
@@ -21048,6 +21048,217 @@ interface AvocatParisLawyer {
   }
 }
 
+declare namespace BowmarkProvider_aws_amazon_com {
+  // ── AWS (Amazon Web Services) — the unit's own declarations, verbatim ──
+interface AwsEc2Price {
+  instanceType: string;
+  hourlyUsd: number;
+  vCpu: number | null;
+  memoryGib: number | null;
+  storage: string | null;
+  network: string | null;
+  family: string | null;
+  os: string;
+  region: string;
+}
+
+interface AwsServicePrice {
+  sku: string;
+  description: string;
+  price: number;
+  currency: string;
+  unit: string;
+  fromQuantity: string | null;
+  toQuantity: string | null;
+  productFamily: string | null;
+  usageType: string | null;
+  effectiveDate: string | null;
+  attributes: Record<string, string>;
+}
+
+interface AwsPricedService {
+  code: string;
+  priceListUrl: string;
+}
+
+interface AwsRegion {
+  code: string;
+  name: string;
+  type: string;
+  continent: string | null;
+}
+
+interface AwsProduct {
+  name: string;
+  category: string | null;
+  summary: string | null;
+  url: string | null;
+  pricingUrl: string | null;
+  freeTier: string | null;
+  launchDate: string | null;
+}
+
+interface AwsAnnouncement {
+  title: string;
+  url: string | null;
+  publishedAt: string | null;
+  body: string | null;
+}
+
+interface AwsBlogPost {
+  title: string;
+  url: string | null;
+  publishedAt: string | null;
+  authors: string | null;
+  excerpt: string | null;
+}
+
+interface AwsEc2PricePage {
+  results: AwsEc2Price[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface AwsServicePricePage {
+  results: AwsServicePrice[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface AwsPricedServicePage {
+  results: AwsPricedService[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface AwsRegionPage {
+  results: AwsRegion[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface AwsProductPage {
+  results: AwsProduct[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface AwsAnnouncementPage {
+  results: AwsAnnouncement[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface AwsBlogPostPage {
+  results: AwsBlogPost[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface AwsEc2Search {
+  region?: string;
+  instanceType?: string;
+  os?: "Linux" | "Windows" | "RHEL" | "SUSE" | "Ubuntu Pro" | "RHEL with HA" | "Linux with SQL Web" | "Linux with SQL Standard" | "Linux with SQL Enterprise" | "Windows with SQL Web" | "Windows with SQL Standard" | "Windows with SQL Enterprise";
+  minVcpu?: number;
+  minMemoryGib?: number;
+  maxHourlyUsd?: number;
+  page?: number;
+  limit?: number;
+}
+
+interface AwsServicePriceSearch {
+  service: string;
+  region?: string;
+  query?: string;
+  page?: number;
+  limit?: number;
+}
+
+interface AwsListFilter {
+  query?: string;
+  page?: number;
+  limit?: number;
+}
+
+interface AwsProductSearch {
+  query?: string;
+  category?: string;
+  page?: number;
+  limit?: number;
+}
+
+interface AwsWhatsNewSearch {
+  query?: string;
+  year?: number;
+  page?: number;
+  limit?: number;
+}
+
+interface AwsBlogSearch {
+  query?: string;
+  page?: number;
+  limit?: number;
+}
+
+  /**
+   * Amazon Web Services (aws.amazon.com) public data, no AWS account: EC2 instance prices by
+   * region, prices for S3, Lambda and other services, the product list, What's New announcements
+   * and blog posts.
+   */
+  interface Unit {
+    /**
+     * EC2 on-demand instance prices per hour in one AWS region, cheapest first, with vCPU, memory
+     * and storage. Filter by instance type or family, OS, minimum vCPU or memory, or top price.
+     */
+    searchEc2Prices(args?: AwsEc2Search): Promise<AwsEc2PricePage>;
+
+    /**
+     * On-demand prices for one AWS service in one region (S3, Lambda, DynamoDB, SQS, Bedrock…),
+     * from AWS's public price list. Not for EC2 instances or RDS.
+     */
+    searchServicePrices(args: AwsServicePriceSearch): Promise<AwsServicePricePage>;
+
+    /** Lists the service codes AWS publishes prices for, optionally narrowed by a word. */
+    listPricedServices(args?: AwsListFilter): Promise<AwsPricedServicePage>;
+
+    /** Lists AWS regions, Local Zones and Wavelength Zones with their codes and names. */
+    listRegions(args?: AwsListFilter): Promise<AwsRegionPage>;
+
+    /**
+     * Searches AWS's products and features by word or category: summary, page, pricing page and
+     * launch date.
+     */
+    searchProducts(args?: AwsProductSearch): Promise<AwsProductPage>;
+
+    /** Searches AWS What's New announcements, newest first, by words and year, with the full text. */
+    searchWhatsNew(args?: AwsWhatsNewSearch): Promise<AwsAnnouncementPage>;
+
+    /** Searches the AWS blogs, newest first: title, authors, date, excerpt and url. */
+    searchBlogPosts(args?: AwsBlogSearch): Promise<AwsBlogPostPage>;
+  }
+}
+
 declare namespace BowmarkProvider_ayreshotels {
   // ── Ayres Hotels — the unit's own declarations, verbatim ──
 interface AyreshotelsCheckRatesArgs {
@@ -31421,6 +31632,44 @@ interface BuzzfeedSaveResult {
   saved: boolean;
 }
 
+interface BuzzfeedPostCommentArgs {
+  postId: string;
+  text: string;
+  parentId?: string;
+}
+
+interface BuzzfeedPostCommentResult {
+  postId: string;
+  commentId: string;
+}
+
+interface BuzzfeedDeleteCommentArgs {
+  commentId: string;
+}
+
+interface BuzzfeedDeleteCommentResult {
+  commentId: string;
+  deleted: true;
+}
+
+interface BuzzfeedSavedPostsArgs {
+  after?: string;
+}
+
+interface BuzzfeedSavedCoverage {
+  returned: number;
+  found: number;
+  available: number | null;
+  partial: boolean | null;
+  stopReason: string;
+  nextCursor: string | null;
+}
+
+interface BuzzfeedSavedPosts {
+  posts: { id: string; title: string | null; url: string | null }[];
+  coverage: BuzzfeedSavedCoverage;
+}
+
 interface BuzzfeedReactArgs {
   postId: string;
   reaction: string;
@@ -31447,6 +31696,15 @@ interface BuzzfeedCommentList {
 
     /** Bookmarks a BuzzFeed post for the signed-in caller, or removes the bookmark. */
     savePost(args: BuzzfeedSaveArgs, opts?: ConnectionOption): Promise<BuzzfeedSaveResult>;
+
+    /** Posts a comment or a reply on a BuzzFeed post as the signed-in caller. */
+    postComment(args: BuzzfeedPostCommentArgs, opts?: ConnectionOption): Promise<BuzzfeedPostCommentResult>;
+
+    /** Deletes one of the signed-in caller's own comments. */
+    deleteComment(args: BuzzfeedDeleteCommentArgs, opts?: ConnectionOption): Promise<BuzzfeedDeleteCommentResult>;
+
+    /** Lists the posts the signed-in caller has bookmarked. */
+    listSavedPosts(args?: BuzzfeedSavedPostsArgs, opts?: ConnectionOption): Promise<BuzzfeedSavedPosts>;
 
     /** Adds an emoji reaction to a BuzzFeed post; needs no sign-in. */
     reactToPost(args: BuzzfeedReactArgs): Promise<BuzzfeedReactResult>;
@@ -56898,6 +57156,72 @@ interface DmvVirginiaGovSearchLocationsArgs {
   }
 }
 
+declare namespace BowmarkProvider_docs_dune_com {
+  // ── Dune Docs — the unit's own declarations, verbatim ──
+interface docs_dune_comHit {
+  path: string;
+  url: string;
+  title: string;
+  excerpt: string | null; // a line of the matching passage, when readable
+}
+
+interface docs_dune_comSearchPage {
+  results: docs_dune_comHit[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface docs_dune_comDocPage {
+  path: string;
+  url: string;
+  title: string;
+  description: string | null;
+}
+
+interface docs_dune_comListPage {
+  results: docs_dune_comDocPage[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface docs_dune_comDoc {
+  path: string;
+  url: string;
+  title: string | null;
+  body: string; // page markdown
+}
+
+  /**
+   * Searches and reads Dune's own documentation (docs.dune.com, now dune.com/docs): API,
+   * DuneSQL, data catalog and MCP pages as markdown.
+   */
+  interface Unit {
+    /**
+     * Searches Dune's documentation (docs.dune.com) by topic. Returns the matching pages, 5 per
+     * `page`, out of the about ten passages the site's search answers. Pass a path to getDocPage.
+     */
+    searchDocs(query: string, page?: number): Promise<docs_dune_comSearchPage>;
+
+    /**
+     * Reads one Dune documentation page by path (e.g. "/api-reference/overview/rate-limits") or
+     * URL and returns its title and body as markdown. THROWS if the page does not exist.
+     */
+    getDocPage(pathOrUrl: string): Promise<docs_dune_comDoc>;
+
+    /**
+     * Lists Dune documentation pages (title, path, description), 100 per `page`, optionally only
+     * one section such as "api-reference" or "data-catalog".
+     */
+    listDocPages(section?: string, page?: number): Promise<docs_dune_comListPage>;
+  }
+}
+
 declare namespace BowmarkProvider_docs_github_com {
   // ── GitHub Docs — the unit's own declarations, verbatim ──
 interface docs_github_comHit {
@@ -77539,6 +77863,14 @@ interface GlassdoorAwardList {
   url: string;
 }
 
+interface GlassdoorBowlSearch {
+  query: string;
+  returned: number;
+  bowls: { slug: string /* pass to getBowl */; url: string; name: string; description: string | null; memberCount: number | null; type: string | null }[];
+  warnings: string[]; // says how much of the list this answer carries and what was not read
+  url: string;
+}
+
   /**
    * Glassdoor without a sign-in: search job listings and read one, pay by job title (nationally
    * and at one employer), employer profiles, ratings, benefits, interviews, photos, community
@@ -77624,6 +77956,13 @@ interface GlassdoorAwardList {
      * employerId, name }.
      */
     listCompanyConversations(company: GlassdoorEmployerArg): Promise<GlassdoorCompanyConversations>;
+
+    /**
+     * Finds community bowls (topic, industry and company groups) by name
+     * (`searchBowls("engineering")`): each bowl's slug for getBowl, url, name, description, member
+     * count and kind. An empty list means Glassdoor found none.
+     */
+    searchBowls(query: string): Promise<GlassdoorBowlSearch>;
 
     /**
      * A Glassdoor community bowl by slug or URL (`getBowl("the-worklife-bowl")`): its name,
@@ -132362,6 +132701,68 @@ interface OverstockSearch {
   }
 }
 
+declare namespace BowmarkProvider_overturemaps {
+  // ── Overture Maps — the unit's own declarations, verbatim ──
+interface overturemapsPlace {
+  id: string; // Overture's stable place id (GERS)
+  name: string | null;
+  category: string | null;
+  address: string | null; // street line, e.g. "4030 W 26th St"
+  locality: string | null;
+  region: string | null; // e.g. "US-IL"
+  postcode: string | null;
+  country: string | null;
+  latitude: number;
+  longitude: number;
+  distanceMeters: number;
+  phones: string[];
+  emails: string[];
+  websites: string[];
+  socials: string[]; // page URLs, usually Facebook
+  confidence: number | null; // Overture's 0-1 score that the place exists
+  operatingStatus: string | null; // "open", "permanently_closed", ...
+  sources: string[]; // who contributed the record, e.g. "meta"
+}
+
+interface overturemapsPlaces {
+  release: string; // the monthly data release read, e.g. "2026-12-16.0"
+  places: overturemapsPlace[]; // nearest first
+  coverage: ListCoverage; // `coverage.nextCursor` passed back as `after` returns the next, farther places
+  attribution: string;
+}
+
+interface PlacesNearArgs {
+  latitude: number;
+  longitude: number;
+  radiusMeters?: number; // default 150, max 500
+  houseNumber?: string; // keep only places whose street line carries this house number, e.g. "135-15"; a dense block holds thousands of places, so pass it when looking for one address
+  limit?: number; // default 50, max 200
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Look up the businesses at a coordinate in Overture Maps' free open data: phone, email,
+   * website, social pages and open/closed status.
+   */
+  interface Unit {
+    /**
+     * Businesses and points of interest around a coordinate, from Overture Maps' free open data:
+     * name, street address, phone, email, website, social pages and open/closed status, nearest
+     * first.
+     */
+    placesNear(args: PlacesNearArgs): Promise<overturemapsPlaces>;
+  }
+}
+
 declare namespace BowmarkProvider_ovhcloud {
   // ── OVHcloud — the unit's own declarations, verbatim ──
 interface OvhcloudHostingArgs {
@@ -149144,9 +149545,11 @@ interface rockautoCatalogPage {
      * (`level`: root, make, year, model, engine, category or partType) and lists that node's
      * `children`, with `childrenAre` naming what they are: { make: 'honda', year: 2015, model:
      * 'civic' } returns level 'model' with children that are engines, so pick an engine from
-     * `children` and call again with its path. A part-type node returns `parts` that fit, with
-     * brand, part number, notes and price. Call with {} for every make, or { make, year, model },
-     * or a path such as 'honda,2015,civic'. No account needed.
+     * `children` and call again with its path. A part-type node is named for the site's category
+     * (e.g. 'Brake Pad', 'Oil Filter'), so 'front brake pads' is the 'Brake Pad' node: front or
+     * rear is written in each listing's `notes`, not in the node name. A part-type node returns
+     * `parts` that fit, with brand, part number, notes and price. Call with {} for every make, or
+     * { make, year, model }, or a path such as 'honda,2015,civic'. No account needed.
      */
     browseCatalog(args: {path?: string, make?: string, year?: number | string, model?: string}): Promise<rockautoCatalogPage>;
   }
@@ -184439,6 +184842,128 @@ interface VarietyHeadline {
      * URL, description and time.
      */
     listVideos(args?: VarietyListRowsArgs): Promise<VarietyRowPage>;
+  }
+}
+
+declare namespace BowmarkProvider_vast_ai {
+  // ── Vast.ai — the unit's own declarations, verbatim ──
+interface VastSearchOffersArgs {
+  gpu?: string; // GPU model, e.g. "RTX 4090"; "H100" covers every H100 variant.
+  numGpus?: number; // Exact GPUs per machine.
+  minGpuRamGb?: number; // VRAM per GPU, GB.
+  maxPricePerHour?: number; // USD for the whole offer.
+  countries?: string[]; // e.g. ["US", "DE"].
+  rentalType?: "on-demand" | "interruptible"; // Default on-demand.
+  sortBy?: "price" | "performancePerDollar" | "performance" | "reliability"; // Default price, cheapest first.
+  verifiedOnly?: boolean; // Default true; false adds unverified hosts.
+  datacenterOnly?: boolean;
+  minReliability?: number; // Fraction up to 1, e.g. 0.99.
+  page?: number; // 1-based, 20 rows, 64 offers at most.
+}
+
+interface VastOffer {
+  id: number;
+  gpu: string;
+  gpuCount: number;
+  gpuRamGb: number | null;
+  pricePerHour: number; // USD, whole offer, storage included.
+  pricePerGpuHour: number;
+  minBidPerHour: number | null;
+  location: string | null;
+  verified: boolean;
+  datacenter: boolean;
+  reliability: number | null;
+  dlperf: number | null; // vast.ai's deep-learning benchmark score.
+  dlperfPerDollar: number | null;
+  cudaMax: number | null;
+  cpu: string | null;
+  cpuCores: number | null;
+  machineRamGb: number | null;
+  diskGb: number | null;
+  downloadMbps: number | null;
+  uploadMbps: number | null;
+  downloadCostPerTb: number | null;
+  uploadCostPerTb: number | null;
+}
+
+interface VastOfferPage {
+  results: VastOffer[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface VastGpuPricesArgs {
+  gpu?: string; // Omit for every model.
+}
+
+interface VastGpuPrice {
+  gpu: string;
+  vramGb: number | null;
+  tier: string | null;
+  offersAvailable: number | null;
+  minPerHour: number | null; // USD per GPU hour.
+  p10PerHour: number | null;
+  medianPerHour: number | null;
+  history?: { date: string; median: number }[]; // Only when a gpu was named; newest first, 30 days.
+}
+
+interface VastGpuPrices {
+  gpus: VastGpuPrice[];
+  updatedAt: string | null;
+  attribution: string;
+}
+
+interface VastTemplatesArgs {
+  query?: string; // e.g. "comfyui".
+  page?: number;
+}
+
+interface VastTemplate {
+  id: number;
+  hash: string;
+  name: string;
+  description: string | null;
+  image: string;
+  tag: string | null;
+  url: string | null;
+  recommendedDiskGb: number | null;
+}
+
+interface VastTemplatePage {
+  results: VastTemplate[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Vast.ai (vast.ai) GPU cloud marketplace: search rentable GPU offers with hourly prices, get
+   * the current min, p10 and median price per GPU model, and list the recommended machine
+   * templates.
+   */
+  interface Unit {
+    /**
+     * Search GPUs for rent on vast.ai right now: hourly price, GPU model and count, VRAM,
+     * location, reliability and machine specs, filtered and sorted.
+     */
+    searchOffers(args?: VastSearchOffersArgs): Promise<VastOfferPage>;
+
+    /**
+     * vast.ai GPU rental pricing per model: cheapest, p10 and median $/hour and offers available,
+     * with 30 days of median history for a named GPU.
+     */
+    getGpuPrices(args?: VastGpuPricesArgs): Promise<VastGpuPrices>;
+
+    /**
+     * vast.ai's recommended instance templates (Ollama, ComfyUI, PyTorch and so on): name,
+     * description, Docker image and disk needed.
+     */
+    listRecommendedTemplates(args?: VastTemplatesArgs): Promise<VastTemplatePage>;
   }
 }
 
@@ -1252260,6 +1252785,7 @@ interface BowmarkProviders {
   avenuehealthcare: BowmarkProvider_avenuehealthcare.Unit;
   avis: BowmarkProvider_avis.Unit;
   avocatparis_org: BowmarkProvider_avocatparis_org.Unit;
+  aws_amazon_com: BowmarkProvider_aws_amazon_com.Unit;
   ayreshotels: BowmarkProvider_ayreshotels.Unit;
   azazie: BowmarkProvider_azazie.Unit;
   azblue: BowmarkProvider_azblue.Unit;
@@ -1252538,6 +1253064,7 @@ interface BowmarkProviders {
   disney: BowmarkProvider_disney.Unit;
   disney_plus: BowmarkProvider_disney_plus.Unit;
   dmv_virginia_gov: BowmarkProvider_dmv_virginia_gov.Unit;
+  docs_dune_com: BowmarkProvider_docs_dune_com.Unit;
   docs_github_com: BowmarkProvider_docs_github_com.Unit;
   doctorofcredit: BowmarkProvider_doctorofcredit.Unit;
   dollartree: BowmarkProvider_dollartree.Unit;
@@ -1253011,6 +1253538,7 @@ interface BowmarkProviders {
   otto: BowmarkProvider_otto.Unit;
   outdoorresearch: BowmarkProvider_outdoorresearch.Unit;
   overstock: BowmarkProvider_overstock.Unit;
+  overturemaps: BowmarkProvider_overturemaps.Unit;
   ovhcloud: BowmarkProvider_ovhcloud.Unit;
   pacificabeauty: BowmarkProvider_pacificabeauty.Unit;
   pacificcompanies: BowmarkProvider_pacificcompanies.Unit;
@@ -1253376,6 +1253904,7 @@ interface BowmarkProviders {
   vacationstogo: BowmarkProvider_vacationstogo.Unit;
   vagaro: BowmarkProvider_vagaro.Unit;
   variety: BowmarkProvider_variety.Unit;
+  vast_ai: BowmarkProvider_vast_ai.Unit;
   vbt: BowmarkProvider_vbt.Unit;
   vercel: BowmarkProvider_vercel.Unit;
   verizon: BowmarkProvider_verizon.Unit;

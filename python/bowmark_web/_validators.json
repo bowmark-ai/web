@@ -1,5 +1,5 @@
 {
-  "version": "ffb309bd17e97c0ccbc057723034ce69ed487e16e0cf2ff1f3d2d003373f0c8a",
+  "version": "ffe76d3e5625e8e4c25e3c40cf2f9302411440e27443858e0d0bec2491ce73a5",
   "units": {
     "address_validation": {
       "defs": {
@@ -26938,6 +26938,360 @@
         "getLawyer": "dc7dec499506a5c3"
       }
     },
+    "providers.aws_amazon_com": {
+      "defs": {
+        "AwsBlogSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AwsEc2Search": {
+          "k": "object",
+          "props": [
+            {
+              "name": "region",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "instanceType",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "os",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "Linux"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Windows"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "RHEL"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "SUSE"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Ubuntu Pro"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "RHEL with HA"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Linux with SQL Web"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Linux with SQL Standard"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Linux with SQL Enterprise"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Windows with SQL Web"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Windows with SQL Standard"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Windows with SQL Enterprise"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "minVcpu",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "minMemoryGib",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxHourlyUsd",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AwsListFilter": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AwsProductSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AwsServicePriceSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "service",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "region",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AwsWhatsNewSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchEc2Prices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AwsEc2Search"
+            },
+            "optional": true
+          }
+        ],
+        "searchServicePrices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AwsServicePriceSearch"
+            },
+            "optional": false
+          }
+        ],
+        "listPricedServices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AwsListFilter"
+            },
+            "optional": true
+          }
+        ],
+        "listRegions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AwsListFilter"
+            },
+            "optional": true
+          }
+        ],
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AwsProductSearch"
+            },
+            "optional": true
+          }
+        ],
+        "searchWhatsNew": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AwsWhatsNewSearch"
+            },
+            "optional": true
+          }
+        ],
+        "searchBlogPosts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AwsBlogSearch"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "searchEc2Prices": "cac4ad424a141b5c",
+        "searchServicePrices": "a22eb4763a13aacf",
+        "listPricedServices": "c6de0307ef74c199",
+        "listRegions": "4bee51e9d0297694",
+        "searchProducts": "048afa2553e33813",
+        "searchWhatsNew": "6d1209cd992ffb6b",
+        "searchBlogPosts": "115508b5f8557e75"
+      }
+    },
     "providers.ayreshotels": {
       "defs": {
         "AyreshotelsCheckRatesArgs": {
@@ -40864,6 +41218,44 @@
             }
           ]
         },
+        "BuzzfeedDeleteCommentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "commentId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "BuzzfeedPostCommentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "postId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "text",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "parentId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "BuzzfeedQuizListArgs": {
           "k": "object",
           "props": [
@@ -40909,6 +41301,18 @@
               "name": "saved",
               "schema": {
                 "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "BuzzfeedSavedPostsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -41021,6 +41425,93 @@
               "name": "BuzzfeedSaveArgs"
             },
             "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "postComment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BuzzfeedPostCommentArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "deleteComment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BuzzfeedDeleteCommentArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listSavedPosts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BuzzfeedSavedPostsArgs"
+            },
+            "optional": true
           },
           {
             "name": "opts",
@@ -41165,26 +41656,29 @@
         ]
       },
       "digests": {
-        "getMyProfile": "6b6c023ee6ae0443",
-        "savePost": "b0b74eaced75bd9e",
-        "reactToPost": "9a36ede1752c6a45",
-        "listTagPosts": "a133460d15b748dc",
-        "getAuthor": "fac70cb26ed63af5",
-        "listGames": "6ce9fe9d49e0d113",
-        "listNewsletters": "6be09a876aa31844",
-        "listVideos": "8d9ccf430fbccc99",
-        "listShoppingGuides": "96cb4cb348ee7647",
-        "listQuizzes": "837bd3a6ee194b36",
-        "listSectionPosts": "c7f3a0a6fa9724ab",
-        "listSections": "779cf151a0c4cad4",
-        "listTrending": "5792971243b4b823",
-        "getPost": "edb09dccb9845778",
-        "listComments": "75f286255c160042",
-        "getQuiz": "29551b8911c24a37",
-        "searchPosts": "77f85dab9503053f",
-        "suggestSearch": "dd8b0fb9ecbebe37",
-        "signup": "409f0d2bc72fe6af",
-        "confirmSignup": "05a58ef90a5bd249"
+        "getMyProfile": "7442a5e30a36811d",
+        "savePost": "54b43ca7c389aa4d",
+        "postComment": "9d04d6f3e97ab474",
+        "deleteComment": "efecb2715ce54a6b",
+        "listSavedPosts": "2886ca05a6a7b312",
+        "reactToPost": "52add26d9ee5d042",
+        "listTagPosts": "db0929251c793a1e",
+        "getAuthor": "85688b1ca6c6c9b0",
+        "listGames": "d59ccb8513abfad7",
+        "listNewsletters": "1f44d4a45a186655",
+        "listVideos": "4936afc82a37d42d",
+        "listShoppingGuides": "3d93dba91a3e5afd",
+        "listQuizzes": "b4d39e8dc7036fd2",
+        "listSectionPosts": "244e1974abc5a762",
+        "listSections": "36713a59ea6e3e5e",
+        "listTrending": "c8b52988c1f98c94",
+        "getPost": "451e709b06599f21",
+        "listComments": "22b0c267794974d3",
+        "getQuiz": "7864ca86525231ec",
+        "searchPosts": "0a43d6785e8258d7",
+        "suggestSearch": "4fd1714fa04564ea",
+        "signup": "a49cfafce65539e7",
+        "confirmSignup": "a1cadc8171c4a2ca"
       }
     },
     "providers.bykoket": {
@@ -76344,6 +76838,57 @@
         "searchLocations": "9541a4b32052aa5b"
       }
     },
+    "providers.docs_dune_com": {
+      "defs": {},
+      "functions": {
+        "searchDocs": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
+        ],
+        "getDocPage": [
+          {
+            "name": "pathOrUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listDocPages": [
+          {
+            "name": "section",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          },
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "searchDocs": "37a66c19d0d59bb2",
+        "getDocPage": "1aa8e76f389793df",
+        "listDocPages": "556c340c904b1edb"
+      }
+    },
     "providers.docs_github_com": {
       "defs": {},
       "functions": {
@@ -108238,6 +108783,15 @@
             "optional": false
           }
         ],
+        "searchBowls": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "getBowl": [
           {
             "name": "bowl",
@@ -108394,27 +108948,28 @@
         ]
       },
       "digests": {
-        "searchJobs": "45c61b759b367cfb",
-        "getJob": "6930b2e7fd86cdd8",
-        "listCompanyJobs": "5aadbdf999adc487",
-        "getCompanySalary": "e1dd1ed1b019fd86",
-        "getJobTitleSalary": "8f01c902fed586d5",
-        "getCompanyOverview": "ca14e683e7ecba3e",
-        "listCompanyInterviews": "90583a63eec9f764",
-        "listCompanyPhotos": "7e6f2ae820da8990",
-        "listCompanyConversations": "b5e6e73b788a99ab",
-        "getBowl": "d2544649b569149e",
-        "getPost": "71c7a135cc3471b6",
-        "listTopCompanies": "c974fc2da037194b",
-        "listBestPlacesToWork": "f9e3d8b314a672e8",
-        "getCompanyBenefits": "4ee54b805a55779c",
-        "getCompanyRatings": "b7332f42d2f8e66f",
-        "listCompanyReviews": "1a16c2d2bf302a0b",
-        "listCompanySalaries": "98f71d4d46313019",
-        "getEmployerReviews": "3fdfbe64c91665a1",
-        "searchCompanies": "2a22263ff00ad7c1",
-        "signup": "85ef092710bee7d1",
-        "confirmSignup": "bea307572f37f5ec"
+        "searchJobs": "b129614064307982",
+        "getJob": "1035e21c0095ed95",
+        "listCompanyJobs": "4b6e5ba72a47d78a",
+        "getCompanySalary": "70d0264db65f592f",
+        "getJobTitleSalary": "f4138ba91cc1b652",
+        "getCompanyOverview": "4c859dfdd100d77a",
+        "listCompanyInterviews": "3b438bc15d3feb01",
+        "listCompanyPhotos": "4d80cbed142b9eb0",
+        "listCompanyConversations": "22c411fb51a54c84",
+        "searchBowls": "eeb59d0347b670b1",
+        "getBowl": "c690594a4b5b1c02",
+        "getPost": "a876f9ac53221144",
+        "listTopCompanies": "aa829fa7e38f9c37",
+        "listBestPlacesToWork": "39d358f8dfe10964",
+        "getCompanyBenefits": "9838941a77cf66d8",
+        "getCompanyRatings": "cbbe85f138a727a7",
+        "listCompanyReviews": "ad6429f6f372ffe9",
+        "listCompanySalaries": "d013ad65bc1eb74e",
+        "getEmployerReviews": "9a6c69114fc7d70f",
+        "searchCompanies": "55b4e5718f89103d",
+        "signup": "5a163580027cfaaa",
+        "confirmSignup": "948f59e384974560"
       }
     },
     "providers.glassesusa": {
@@ -191225,6 +191780,72 @@
         "search": "805fdfaa6aa70ac3"
       }
     },
+    "providers.overturemaps": {
+      "defs": {
+        "PlacesNearArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "latitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "longitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "radiusMeters",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "houseNumber",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "placesNear": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PlacesNearArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "placesNear": "8e8fbad8cc525683"
+      }
+    },
     "providers.ovhcloud": {
       "defs": {
         "OvhcloudAbuseReportArgs": {
@@ -269017,6 +269638,191 @@
         "getVariety500Profile": "960a7f316b9928d0",
         "listNewsletters": "ec4c9968bb131699",
         "listVideos": "6450302a0340ff8d"
+      }
+    },
+    "providers.vast_ai": {
+      "defs": {
+        "VastGpuPricesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gpu",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "VastSearchOffersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gpu",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "numGpus",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "minGpuRamGb",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPricePerHour",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "countries",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "rentalType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "on-demand"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "interruptible"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "sortBy",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "price"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "performancePerDollar"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "performance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "reliability"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "verifiedOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "datacenterOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "minReliability",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "VastTemplatesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchOffers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VastSearchOffersArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getGpuPrices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VastGpuPricesArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listRecommendedTemplates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VastTemplatesArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "searchOffers": "6741d17e847dc102",
+        "getGpuPrices": "5c353b10c4f9ff03",
+        "listRecommendedTemplates": "72afa63078f3f9ab"
       }
     },
     "providers.vbt": {
