@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 185,734 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 185,744 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -50897,6 +50897,7 @@ achatz-dessous.myshopify.com	a9af6443
 achbal.myshopify.com	61e64875
 achc.myshopify.com	a9af6443
 ache.edu	05a9bb9e
+acheipneus.com.br	da39a3ee
 achemtek.com	bbc58b40
 acheter-or-argent.fr	05a9bb9e
 acheve-dimprimer.myshopify.com	a9af6443
@@ -57416,6 +57417,7 @@ artchalet57.myshopify.com	a9af6443
 artchinauk.com	bb34c1bd
 artcollazomore.myshopify.com	a9af6443
 artcollector.net.au	bb34c1bd
+artcomputer.ch	da39a3ee
 artcraft.co.in	bbc58b40
 artcreationsbyamyb.myshopify.com	a9af6443
 artcuts.co.uk	bb34c1bd
@@ -74547,6 +74549,7 @@ clawscustomboxes.co.uk	bb34c1bd
 clay-by-nature-pottery.myshopify.com	a9af6443
 clay-cafe-online.myshopify.com	a9af6443
 clay-king.com	bb34c1bd
+clay.com	da39a3ee
 clayartcenter.net	bb34c1bd
 claybotik.com	bb34c1bd
 clayboxsupplies.myshopify.com	a9af6443
@@ -78670,6 +78673,7 @@ ctrl-alt-del.myshopify.com	a9af6443
 ctrl8.in	bbc58b40
 ctrlfrek.myshopify.com	61e64875
 ctrlpaint.myshopify.com	a9af6443
+ctrlwrld.com	da39a3ee
 ctrshoeshop.com	bb34c1bd
 cts-workwear.com	bbc58b40
 ctscargotiedown.com	bb34c1bd
@@ -98979,6 +98983,7 @@ glasshousestore.com	bb34c1bd
 glassinebags.co.uk	a9af6443
 glasskinsman.myshopify.com	a9af6443
 glassmakerwine.myshopify.com	a9af6443
+glassmania.com	da39a3ee
 glassmastersonline.myshopify.com	a9af6443
 glassnode.com	ff87ddc3
 glassparts.ca	bbc58b40
@@ -101845,6 +101850,7 @@ gulkhancorporate.com	bb34c1bd
 gull-meadow-farm.myshopify.com	a9af6443
 gullclothes.com	bb34c1bd
 gullfoss.is	bb34c1bd
+gullfunn.no	da39a3ee
 gulljee.com	bbc58b40
 gullon.es	05a9bb9e
 gullsweep.myshopify.com	a9af6443
@@ -102099,6 +102105,7 @@ gzaworld.myshopify.com	a9af6443
 gzkc4s-jj.myshopify.com	a9af6443
 gzone.pk	bb34c1bd
 gzrichtone.com	05a9bb9e
+gzstoretns.com.br	da39a3ee
 h-a-r-m-clothing.myshopify.com	a9af6443
 h-activa.myshopify.com	a9af6443
 h-andover.com	8b50d914
@@ -123600,6 +123607,7 @@ ltdsports.myshopify.com	a9af6443
 ltegear.com.au	bb34c1bd
 ltr-music-and-video-popup.myshopify.com	61e64875
 lts-flyfishing.com	05a9bb9e
+ltsecurityinc.com	da39a3ee
 lttstore.com	bbc58b40
 lu.ac.ir	53f1910f
 lua-art.com	05a9bb9e
@@ -142511,6 +142519,7 @@ pantinoshop.com	bbc58b40
 pantofiori.ro	05a9bb9e
 pantofola-doro-store.myshopify.com	a9af6443
 pantoful-galben.com	a8234137
+pantofultau.ro	da39a3ee
 pantproject.com	bbc58b40
 pantriswswen.co.uk	bb34c1bd
 pantry-magic.id	bb34c1bd
@@ -182638,6 +182647,7 @@ vaqueiros.mx	05a9bb9e
 vaquera-style.myshopify.com	a9af6443
 vaqueria.com.ar	06f08d57
 vaqueroboots.com	a8234137
+vaquitaexpress.com.co	da39a3ee
 varanchi.com	bbc58b40
 varanga.in	bbc58b40
 vararam-com.myshopify.com	a9af6443
