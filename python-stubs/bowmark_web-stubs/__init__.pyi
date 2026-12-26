@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7103aa03a393356dc5c4e54bbe07747e146e10dcd5f2c0b27f808045bb9c1ae9
+# Manifest version: 649410136cbc64ee51cc99a3bbbac31e57d8daa5b7fe5452bbb794919c2f6a85
 # 104 capabilities, 1313 providers, 8311 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -11407,7 +11407,17 @@ class Prv_apple_AppleCoverageResult_Out(TypedDict):
     serial: str
     found: bool
     errorToken: NotRequired[str]
-    raw: NotRequired[str]
+    device: NotRequired[str | None]
+    purchaseDate: NotRequired[str | None]
+    coverage: NotRequired[list[Prv_apple_AppleDeviceCoverage_Out]]
+
+class Prv_apple_AppleDeviceCoverage_Out(TypedDict):
+    title: str
+    active: bool | None
+    endDate: str | None
+    validity: str | None
+    benefits: list[str]
+    notes: list[str]
 
 class Prv_apple_bookGeniusBarAppointment_request_In(TypedDict):
     locale: str
@@ -141517,9 +141527,10 @@ class Prv_apple(Protocol):
         """What warranty or AppleCare a device still has, from its serial number — NO sign-in
         needed (apple.com's own captcha-gated lookup, solved automatically). `found: false` with
         `errorToken: "INVALID_SERIAL_NUMBER"` is a real, complete answer for a serial Apple does
-        not recognize. `found: true`'s `raw` field is UNMEASURED — no real Apple serial has been
-        tried against this chain — so it carries the result page's own markup rather than typed
-        fields; read it defensively.
+        not recognize. `found: true` carries `device` (Apple's model name), `purchaseDate` and
+        `coverage`, one entry per kind of coverage with its `title`, `active`, `endDate`,
+        Apple's own `validity` line, `benefits` and `notes`. A null is something Apple's page
+        did not say.
         """
 
     async def bookGeniusBarAppointment(self, request: Prv_apple_bookGeniusBarAppointment_request_In, opts: ConnectionOption | None = None, /) -> Prv_apple_AppleGeniusBarBookingResult_Out:
@@ -179671,9 +179682,11 @@ class Prv_porkbun(Protocol):
         """
 
     async def searchTldPricing(self, args: Prv_porkbun_porkbunSearchTldPricingArgs_In, /) -> Prv_porkbun_porkbunTldPricePage_Out:
-        """List or search Porkbun's domain prices across every TLD it sells: filter by text and a
-        maximum registration price, sort by tld or by registration, renewal or transfer price.
-        Handshake TLDs are left out unless includeHandshake is true.
+        """List or search Porkbun's domain prices across every TLD it sells. Called with no
+        arguments it lists every TLD with its registration, renewal and transfer price in USD.
+        Otherwise filter by text and a maximum registration price, sort by tld or by
+        registration, renewal or transfer price. Handshake TLDs are left out unless
+        includeHandshake is true.
         """
 
 class Prv_poshmark(Protocol):
