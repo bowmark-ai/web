@@ -65686,7 +65686,7 @@ catwatches.com	Cat Watches	6
 catworkwear.com	Caterpillar Workwear	22
 catxman.myshopify.com	CATXMAN	10
 catzpawstore.myshopify.com	CatzPaw Online Store	10
-caudabe.com	Caudabe	9
+caudabe.com	Caudabe	22
 caudalie.com	Caudalie	5
 caulders.co.uk	Caulders Garden Centres	6
 cause-concerts.myshopify.com	Cause Concerts Merch Store	10
@@ -84696,7 +84696,7 @@ ezellcompany.com	Ezell Company	6
 ezermester.hu	ezermester.hu	10
 ezform.com	Ezform	4
 ezfurnitureofmayfair.com	ezfurnitureofmayfair.com	14
-ezgains.co.uk	ezgains.co.uk	1
+ezgains.co.uk	ezgains.co.uk	14
 ezgo-wallets.myshopify.com	EZGO WALLET	10
 ezhottubparts.com	EZ Hot Tub Parts	6
 ezigaro.myshopify.com	EZIGARO Vapeshop	10
@@ -87130,7 +87130,7 @@ firehosenozzlesdirect.com	FireHoseNozzlesDirect.com	10
 firehousecoffee1881.myshopify.com	firehousecoffee1881	10
 firehouseeliteproshop.myshopify.com	Firehouse Elite OC	10
 firehuntertools.com	FireHunter	22
-firelabel.co.uk	firelabel.co.uk	14
+firelabel.co.uk	firelabel.co.uk	1
 fireladyfur.com	Firelady Fur	24
 firelandsgames.myshopify.com	Firelands Games	10
 firelineequipment.com	Fire Line Equipment	6
@@ -95575,7 +95575,6 @@ grupolemoseandrade.com	grupolemoseandrade.com	3
 grupolomonaco.com	Grupolomonaco	4
 grupoluisiglesias.com	Grupoluisiglesias	4
 grupopapelerogutierrez.com.mx	Grupo Papelero Gutíerrez	22
-grupopremium.com.br	grupopremium.com.br	16
 gruporojemac.com.br	gruporojemac.com.br	14
 gruposequencial.com.br	Gruposequencial	4
 grupostop.com	Grupostop	22
@@ -97333,7 +97332,7 @@ hatti24.com	Hatti24 - Online Shopping Platform In Pakistan	6
 hattipattisson.myshopify.com	Hatti Pattisson	10
 hattonsumhlanga.co.za	Hattons Umhlanga	6
 hatzzi.com	Hatzzi	6
-hauck.de	hauck.de	14
+hauck.de	hauck.de	1
 haudenschild-racing-93.myshopify.com	Shop Haud	10
 haufsonstore.myshopify.com	Haufson	8
 haugerudhage.myshopify.com	Haugerud Hage	10
@@ -111514,7 +111513,7 @@ kp31ed-eb.myshopify.com	AutoLawn USA	10
 kpactive.com	KP Active	22
 kparkerjoinery.co.za	K Parker Joinery Wooden Doors Manufacturer	6
 kpartsholland.com	K Parts Holland	22
-kpaulmotors.com	KPaul Motors	9
+kpaulmotors.com	KPaul Motors	22
 kpautocare.in	Kpautocare	6
 kpcustoms-tx.myshopify.com	KPCUSTOMS	10
 kpekdz-nw.myshopify.com	VersaChock	10
@@ -118188,7 +118187,7 @@ luvelli.myshopify.com	LUVELLI	10
 luveon.com	Luveon	22
 luvflowercake.com	Luv Flower & Cake	6
 luviabeauty.co.ke	Luvia Beauty	6
-luviay.com	LUVIAY	22
+luviay.com	LUVIAY	9
 luvie.shop	Luviê	22
 luvingift.com	LuvinGift	6
 luvland.co.za	Luvland	22
@@ -128104,7 +128103,7 @@ mylittlewardrobe.com.au	My Little Wardrobe	9
 mylivana.com	Livana	22
 mylko.myshopify.com	Mylko	10
 mylky-5095.myshopify.com	Mylky	10
-mylky.it	Mylky	9
+mylky.it	Mylky	22
 mylo-swim.myshopify.com	Mylo Swim	10
 mylocalgasman.co.uk	My Local Gas Man	6
 mylola-com.myshopify.com	LOLA	10
@@ -128418,7 +128417,7 @@ mystrom.ch	Mystrom	4
 mystycsky.myshopify.com	MystycSky	10
 mystyle-nz.myshopify.com	MYstyle nz	10
 mystylebags.com	My Style Bags	24
-mystylebags.it	mystylebags.it	1
+mystylebags.it	mystylebags.it	16
 mystylelabel.com	My Style Label	6
 mystylemode.myshopify.com	MYSTYLEMODE	10
 mystylesquad.com	mystylesquad.com	14
@@ -140355,7 +140354,7 @@ playtex.it	playtex.it	14
 playtherapytrainingresources.com	Play Therapy Training Resources	6
 playtoday.nl	Playtoday	4
 playtrailmakers.com	playtrailmakers.com	10
-playtrisarasota.com	Playtri Sarasota	24
+playtrisarasota.com	Playtri Sarasota	9
 playusout.com	PlayUsOut	6
 playvital.com	PlayVital	22
 playworld.co.za	Play World Toys	6
@@ -159322,7 +159321,7 @@ spacegasboards.myshopify.com	Space Gas Boards	10
 spacegoods.com	Spacegoods	22
 spacehalloffame.org	International Space Hall of Fame Gift Shop	6
 spaceinterio.co.in	Home -	6
-spacelifestore.in	Space Life Store	22
+spacelifestore.in	Space Life Store	9
 spacelighting.com	Space Lighting	6
 spacemolt.com	spacemolt.com	6
 spacemonkey-models.myshopify.com	Spacemonkey Models	10
@@ -160161,7 +160160,7 @@ spring-whitaker.myshopify.com	Spring Whitaker	10
 springair.com.mx	Spring Air MX	22
 springandsummer.lk	Spring & Summer	9
 springboardsandmore.com	Springboardsandmore	4
-springbokretail.com	Springbok Official	9
+springbokretail.com	Springbok Official	24
 springcolours.com.au	Just a moment...	6
 springcopenhagen.com	Spring Copenhagen	22
 springcreektexasbeef.myshopify.com	Spring Creek Texas Beef	10
@@ -160451,7 +160450,7 @@ stabilekids.myshopify.com	stabile:kids	10
 stabilus-safety.de	Stabilus Safety GmbH	22
 stablemassage.myshopify.com	Stable Massage Online Store	10
 stablewarez.com	StableWAREZ	6
-stabraq.com	stabraq.com	1
+stabraq.com	stabraq.com	16
 stabzaeune.at	stabzaeune.at	10
 staceygoldendesigns.myshopify.com	Stacey Golden Designs	10
 staceywest.net	Staceywest	4
@@ -160966,7 +160965,7 @@ steelmax.com	Steelmax	6
 steelmillmodelerssupply.com	Tully Models	6
 steelpanther.com	Steel Panther	22
 steelpantherrocks.com	steelpantherrocks.com	14
-steelpro.mx	Steelpro Technologies	9
+steelpro.mx	Steelpro Technologies	22
 steelpulse.myshopify.com	Steel Pulse	10
 steelseries.com	Steelseries	8
 steelsigns.ca	SteelSigns.ca	6
@@ -162172,7 +162171,7 @@ styled-abode.myshopify.com	Styled Abode	10
 styled-by-stephanie-b-boutique.myshopify.com	Styled by Stephanie B. Boutique	10
 styled-nikita-pink-boutique.myshopify.com	Styled Nikita Pink	10
 styledandco.myshopify.com	The Greenkeeper	10
-styledbyalx.com	styledbyalx.com	1
+styledbyalx.com	styledbyalx.com	14
 styledbysusan.com	Styled By Susan	22
 styledemocracy.com	StyleDemocracy.com	10
 styledleather.com	Styled Leather	6
@@ -164822,7 +164821,7 @@ tasteofthesouthmagazine.com	Tasteofthesouthmagazine	4
 tasteofthewildpetfood.com	Tasteofthewildpetfood	4
 tasteoftulbagh.com	Taste of Tulbagh	6
 tasteovs.com	Taste OVS - Olive Oil, Vinegar, Spices	6
-tastesalud.com	Taste Salud	9
+tastesalud.com	Taste Salud	22
 tastesheriff.com	Tastesheriff	4
 tasteythreads.com	Tastey Threads	22
 tastico.com.bd	Tastico	4
@@ -165023,6 +165022,7 @@ tcg-corner.com	TCG Corner	22
 tcg.store	TCG.Store - TCGDotStore	10
 tcgakki.com	TC楽器 - TCGAKKI	24
 tcgbinderlabzzz.myshopify.com	BinderLabzzz	10
+tcgcharts.com	tcgcharts.com	20
 tcgcollectornz.com	TCG Collector NZ	9
 tcgculture.com	TCGCulture	9
 tcgdominion.com	Tcgdominion	4

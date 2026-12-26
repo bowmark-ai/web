@@ -2612,7 +2612,6 @@
 = 6dd9af48 browseSection browseTopic getArticle getAuthor getCrossword getGuide getPodcast getRecipe getVideo listGuides listHeadlines listLatestArticles listMyNewsletters listNewsletters listNewsroomContacts listPodcasts listPuzzles listSections listTopics listVideos searchArticles searchRecipes subscribeToNewsletter unsubscribeFromNewsletter
 = 6ddb69f8 analyze_shopee_market#7db653f4 compare_shopee_products#d3f427c1 find_affiliate_products#e74af422 find_affiliate_shops#65829469 get_shop_affiliate_products#d06cd664 get_shopee_commission_history#02093e54 get_shopee_price_history#09fed3ad get_shopee_product#72f3cb5b list_shopee_campaigns#84154512
 = 6ddc3dce ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getFragranceQuizIntro get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 lookup_locations#bcfc1803 search_catalog#00f04bbe search_locations#461c84b1 update_cart#e19c1555 update_checkout#b07b0bbe
-= 6dfaac78 createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listCustomQuote#3a5f4630 listCustomQuoteSellers#550e42d2 listCustomQuoteShippingMethods#3a5f4630 listCustomQuoteStores#c00a341a listCustomQuotes#a05e1aa9 listPickupLocations#c8bb71b4 listPostcodeAutocomplete#15b2aca5 read#5aee7019 resolveUrl#2ae161e6 searchProducts#3dfc6f8b
 = 6dfaf527 build_custom_pipeline_url#cfdb74f3 catalog_stats#82f76ad9 find_free_alternative#b7150e88 get_ai_tool_details#df16a7e9 get_mcp_details#853f3aaf get_mcp_install_config#b78e5267 get_my_saved_tools#f6c8fd5e get_my_stack_health#b4e9262f get_pipeline_details#cfc3b6d2 get_popular_pipelines#a7df7b02 get_tutorial_details#8539e2db list_ai_tool_categories#9a8d4b7e list_mcp_categories#25a76229 search_ai_tools#d4b0e77a search_mcp_servers#cddb2ccd search_mcp_tutorials#26d9119e search_pipelines#2f5ec060 search_prompts#ae7769ac search_qa_cases#19320cfb
 = 6e135349 compareProducts getProduct searchProducts
 = 6e15c119 findNearbyRetailers getProduct listProducts
@@ -101663,7 +101662,6 @@ grupolemoseandrade.com	688814ed
 grupolomonaco.com	05a9bb9e
 grupoluisiglesias.com	05a9bb9e
 grupopapelerogutierrez.com.mx	bbc58b40
-grupopremium.com.br	6dfaac78
 gruporojemac.com.br	97e5c747
 gruposequencial.com.br	05a9bb9e
 grupostop.com	bbc58b40
@@ -171111,6 +171109,7 @@ tcg-corner.com	bbc58b40
 tcg.store	a9af6443
 tcgakki.com	2e2c1a57
 tcgbinderlabzzz.myshopify.com	a9af6443
+tcgcharts.com	da39a3ee
 tcgcollectornz.com	fc552df4
 tcgculture.com	fc552df4
 tcgdominion.com	05a9bb9e

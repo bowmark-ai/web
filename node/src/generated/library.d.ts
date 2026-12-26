@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ae5bcdb67dfe8440ff79a525e003f60dd1c011509a095f4e97b489af89e6e953
+// Manifest version: 70a1a3ea478b0a6fd031030de67e6c04c26d1d21d2e408cd64454c519faaf9ae
 // 103 capabilities, 1328 providers, 8462 typed functions, 20 refused.
 // 171,214 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,923 sites under bowmark.sites, 671,525 functions, sharing 6,930 interface(s).
@@ -770,7 +770,7 @@ interface businessNewsResult {
      * through one per-run memo, so a later business.* call in the same run reuses the homepage
      * this read.
      */
-    resolve(business: {domain?: string, company?: string, address?: string, checkAddress?: string}): Promise<businessResolveResult>;
+    resolve(business: {domain?: string, company?: string, address?: string, checkAddress?: string, domainIsGuess?: boolean}): Promise<businessResolveResult>;
 
     /**
      * Social accounts for a business (from its own site) or a person (from profile URLs you pass).
