@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 185,723 sites, generated 2026-12-26.
+# Every website Bowmark covers: 185,725 sites, generated 2026-12-26.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -46418,7 +46418,7 @@ airchina.com	Air China	1
 aircoenverwarmen.nl	Aircoenverwarmen	4
 aircompressoragent.com	Seadweer	6
 aircompressorservices.com	Air Compressor Services	22
-aircompressorzone.com	Air Compressor Zone	22
+aircompressorzone.com	Air Compressor Zone	9
 airconcentre.co.uk	Airconcentre.co.uk	22
 airconditioner.com	airconditioner.com	10
 aircraftmaintainer.com	Aircraft Maintainer	6
@@ -47611,7 +47611,7 @@ allprintheads.com	Allprintheads	22
 allpronutrition.myshopify.com	All Pro Nutrition Inc.	10
 allproperties.com.ng	Allproperties	6
 allpsych.com	Allpsych	4
-allrags.com	All Rags	22
+allrags.com	All Rags	9
 allrightcheftools.com	allrightcheftools.com	14
 allroundercricket.com	All Rounder Cricket	22
 allrugo.pk	ALLRUGO Pakistan	22
@@ -54781,7 +54781,7 @@ banfiwines.myshopify.com	Banfi Wines & Spirits	10
 bang-biz-clothing.myshopify.com	Bang Biz Clothing	10
 bangaliesbazar.com	BangaliesBazar	6
 bangaloreradiators.com	Bangaloreradiators	4
-bangalorerefinery.com	Bangalore Refinery	22
+bangalorerefinery.com	Bangalore Refinery	9
 bangalorewatchco.in	bangalorewatchco.in	14
 bangarang-cornhole.myshopify.com	Cornhole Jockey	10
 bangbang-bijoux.myshopify.com	BangBang Bijoux	10
@@ -54934,7 +54934,6 @@ barcodesite.com	BarCodeSite	22
 barcomade.com	Barco	22
 barcontainer.com	Barcontainer	6
 barconwood.co.uk	Barconwood	6
-barcoproducts.com	barcoproducts.com	15
 bardawilco.com	Bardawil & Co.	6
 barder-rod.co.uk	The Edward Barder Rod Company	6
 bardi.co.id	Bardi	4
@@ -55223,7 +55222,7 @@ basiclook.com	The Basic Look	9
 basicmastery.co	basicmastery.co	10
 basics-shirts-tops.myshopify.com	BEST WEAR - casual - basics - shirts - tops - longsleeves - sheer shirts - see t	10
 basicsclothing.com	Basics Clothing Store	22
-basicslife.com	BasicsLife	22
+basicslife.com	BasicsLife	9
 basicstyle-youta.myshopify.com	豊岡鞄認定ダレスバッグ-YOUTA	10
 basikebrasil.com.br	basikebrasil.com.br	8
 basildonacr.co.uk	Basildon Acr	6
@@ -66059,7 +66058,7 @@ cellbell.in	Cellbell	9
 cellbes.dk	cellbes.dk	15
 cellblock-fcs-llc.myshopify.com	CellBlock	10
 cellcore.com	CellCore Biosciences	22
-cellecor.com	Cellecor	24
+cellecor.com	Cellecor	11
 celleheute.de	celleheute.de	10
 cellexialabs.com	Cellexia Labs	22
 cellfy.com.br	Cellfy BR	22
@@ -71295,7 +71294,7 @@ coverboutiquebd.com	coverboutique	6
 coverchord.com	COVERCHORD	22
 covercompany.com.uy	covercompany.com.uy	16
 covered6.com	Covered 6	6
-coveritup.com	Cover It Up	22
+coveritup.com	Cover It Up	9
 coverking.com	CoverkingUSA	22
 coveropolis.com	coveropolis.com	14
 coverright.com	coverright.com	25
@@ -86984,7 +86983,7 @@ fioreljoyeria.com	Fiorel Joyeria	22
 fiorgrass.myshopify.com	fior Familie GmbH	10
 fioriecolori.it	Fiori e Colori	6
 fioriflorals.myshopify.com	Fiori Florals Design Studio	10
-fioriscas-store.com	Fioriscas	22
+fioriscas-store.com	Fioriscas	9
 fioriwatches-com.myshopify.com	FIORI	10
 fiorucci.com	Fiorucci	22
 fipco-storefront.myshopify.com	FIPCO Storefront	10
@@ -96190,7 +96189,7 @@ haikusmiles.myshopify.com	Haiku Smiles	10
 haileybrookdesigns.com	Hailey Brook Designs	22
 haileysjewelryhouse.com	Hailey’s Jewelry House	22
 hailiecompany.myshopify.com	Hailie's Creation Company	10
-hailthekale.com.au	Hail the Kale	22
+hailthekale.com.au	Hail the Kale	9
 hainute-2.myshopify.com	Livada cu "Pofta de viata"	10
 hainutemagice.ro	Hainutemagice	4
 hair-bible-llc.myshopify.com	Hair Bible	10
@@ -109802,7 +109801,7 @@ kidhans.com	Kidhans.com	6
 kidiastore.com	Kidiastore	4
 kidichic.co.il	kidichic.co.il	14
 kidichic.eu	קידי שיק	22
-kidichicusa.com	Kidichic	22
+kidichicusa.com	Kidichic	9
 kidipoo.com	Kidipoo	22
 kidkatco.myshopify.com	kidkatco	10
 kidkraft.com	KidKraft.com	9
@@ -111434,6 +111433,7 @@ kraftersland.com	Krafter's Land Cabinetry	6
 krafthouseware.com	Kraft Houseware	22
 kraftmatics.com	Krafmatics	6
 kraftmusic.com	Kraft Music	22
+kraftprofesional.ro	kraftprofesional.ro	1
 krafty-kreations.co.uk	Krafty-Kreations	6
 krajen.pl	Krajen	4
 krakatoaunderwear.com	krakatoaunderwear.com	14
@@ -119271,7 +119271,7 @@ maisondor.it	Maisondor	4
 maisondor.ro	maisondor.ro	25
 maisondudrone.com	Maisondudrone	4
 maisonette.com	Maisonette	22
-maisonflaneur.com	Maison Flâneur	22
+maisonflaneur.com	Maison Flâneur	9
 maisonfleursdebach.fr	Maison Fleurs de Bach	22
 maisonh.com	Maison Hotel	24
 maisonheroine.myshopify.com	Maison Hēroïne	10
@@ -129522,6 +129522,7 @@ nebelland.myshopify.com	Nebelland	10
 nebelspalter.myshopify.com	Nebelspalter Shop	10
 nebetgallery.com	Nebet Gallery	6
 nebhatraders.com	Nebha Traders	6
+nebius.com	Nebius	4
 nebraska-outlaws-general-store.myshopify.com	Johnstown Outlaws General Store	10
 nebraska.gov	Nebraska Administrative Rules	8
 nebraskapf.com	Nebraskapf	4
@@ -131061,7 +131062,7 @@ no-one-listens-to-me.myshopify.com	No one listens to me	10
 no-ordinary-moments-nutrition.myshopify.com	No Ordinary Moments Nutrition	10
 no-place-for-fear.myshopify.com	No Place For Fear	10
 no-prep-racing.myshopify.com	No Prep Racing	10
-no-prompt-club.vercel.app	no-prompt-club.vercel.app	4
+no-prompt-club.vercel.app	no-prompt-club.vercel.app	5
 no-quarter-trading-co.myshopify.com	No Quarter Trading Co.	10
 no-regrets-mens-ministry-inc.myshopify.com	No Regrets Mens Ministry	10
 no-risk-europe.myshopify.com	No Risk	10
@@ -131643,7 +131644,7 @@ northroplabelprinters.co.uk	Alan Northrop Label Printers Label & Digital Printin
 norths-devils-rlfc-merchandise-shop.myshopify.com	Norths Devils RLFC Merchandise Shop	10
 northsails.com	North Sails	22
 northseajazz.myshopify.com	Jazz Merchandise	10
-northshorenewquay.co.uk	Northshore Surf Shop	24
+northshorenewquay.co.uk	Northshore Surf Shop	9
 northshoretech.net	Northshoretech	4
 northside-29-restaurant.myshopify.com	Northside 29 Restaurant	10
 northsideproduceagency.com.au	Northside Produce Agency	22
@@ -138649,7 +138650,7 @@ petrune.myshopify.com	petrune	10
 petrusse.com	petrusse.com	16
 pets-2951.myshopify.com	Pawviva	10
 pets-as-therapy.myshopify.com	Pets As Therapy Shop	10
-pets-dreams.uk	pets-dreams.uk	22
+pets-dreams.uk	pets-dreams.uk	9
 pets-of-the-homeless-australia.myshopify.com	Pets Of The Homeless Australia	10
 pets-store-premade.myshopify.com	Pets Store (Premade)	8
 petsandcare.co.uk	Pets and Care	6
@@ -152761,6 +152762,7 @@ senetti.eu	Senetti®	6
 senghuat.com.my	Senghuat	4
 sengifted.org	Sengifted	4
 sengpan.com	Sengpan	6
+sengunpartners.com	sengunpartners.com	4
 senior-awards.myshopify.com	National Mature Media Awards	10
 senior-housing-news.myshopify.com	Senior Housing News	10
 senior-influenser.no	Senior-Influenser.no	10
@@ -163897,7 +163899,7 @@ tacticalworldstore.com	tacticalworldstore.com	14
 tacticool22.com	Tacticool22	4
 tacticoolgun.com	Tacti-Cool Guns Ammo and Gear	6
 tactilearning.myshopify.com	TactiLearning	10
-tactileturn.com	Tactile Turn	9
+tactileturn.com	Tactile Turn	24
 tactilevisiongraphics.com	Tactile Vision Graphics	6
 tactiloop.shop	TactiLoop Shop	22
 tactipup.com	Tactipup	22
@@ -171827,7 +171829,7 @@ torchdrinks.com	Torchdrinks	4
 torchtrust.org.uk	Torch Trust eShop	6
 torchwood-eu.xyz	TORCHWOOD EU	6
 toreachworks.myshopify.com	toREACH WORKS	10
-torec.mx	Tornillos TOREC	22
+torec.mx	Tornillos TOREC	9
 torecacamp-pokemon.com	トレカキャンプ Torecacamp	22
 torecat.shop	トレキャット	22
 torggler.com	Torggler	6
@@ -173465,7 +173467,7 @@ tryrivanta.com	Rivanta	22
 tryrosabella.com	Rosabella	22
 tryrosanova.com	Rosanova	22
 tryrovina.com	Rovina	22
-trysaphire.com	Saphire Saffron	22
+trysaphire.com	Saphire Saffron	9
 trysaute.myshopify.com	Sauté	10
 tryscent.co	tryscent.co	14
 trysculptique.com	Sculptique	22
@@ -174009,7 +174011,7 @@ twelveboardstore.com.au	Twelve Board Store	22
 twelvesouth.com	Twelve South	22
 twenix.com	Twenix	4
 twenty-knots.myshopify.com	TwentyKnots	10
-twentyfourseven.co.il	twentyfourseven	22
+twentyfourseven.co.il	twentyfourseven	9
 twentynickels.net	Twentynickels	4
 twentyseven-eg.com	27	22
 twentysidedstore.com	twentysidedstore.com	16

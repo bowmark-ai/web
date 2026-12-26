@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f063f865ea1339a5c2f32b0b7e8d6dab96c67fd077fbfc614baa8dac8d174d67
-# 104 capabilities, 1319 providers, 8388 typed functions, 20 refused.
+# Manifest version: a9cc3d6278ee56d7745fb279639d7117c455fe4c93caa416ad864ed0f57c93e8
+# 104 capabilities, 1320 providers, 8392 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -84183,6 +84183,81 @@ class Prv_nclottery_NclotteryDrawing_Out(TypedDict):
 class Prv_nclottery_NclotteryDrawing_Out_bonus_u0_Out(TypedDict):
     name: str
     value: float
+
+class Prv_nebius_com_nebius_comPricing_Out(TypedDict):
+    currency: str
+    gpus: list[Prv_nebius_com_nebius_comGpu_Out]
+    cpus: list[Prv_nebius_com_nebius_comCpu_Out]
+    storage: list[Prv_nebius_com_nebius_comStorage_Out]
+    otherServices: list[Prv_nebius_com_nebius_comService_Out]
+    url: str
+
+class Prv_nebius_com_nebius_comGpu_Out(TypedDict):
+    item: str
+    vcpus: str
+    ramGb: str
+    preemptibleFromUsdPerGpuHour: float | None
+    preemptibleText: str
+    onDemandUsdPerGpuHour: float | None
+    onDemandText: str
+
+class Prv_nebius_com_nebius_comCpu_Out(TypedDict):
+    item: str
+    vcpus: str
+    ramGb: str
+    usdPerCpuHour: float | None
+    priceText: str
+
+class Prv_nebius_com_nebius_comStorage_Out(TypedDict):
+    item: str
+    priceUsd: float | None
+    priceText: str
+    unit: str
+
+class Prv_nebius_com_nebius_comService_Out(TypedDict):
+    item: str
+    priceUsd: float | None
+    priceText: str
+
+class Prv_nebius_com_getSpotPrices_args_In(TypedDict):
+    platform: NotRequired[str]
+    region: NotRequired[str]
+
+class Prv_nebius_com_getSpotPrices_return_Out(TypedDict):
+    snapshotTime: str | None
+    prices: list[Prv_nebius_com_nebius_comSpotPrice_Out]
+
+class Prv_nebius_com_nebius_comSpotPrice_Out(TypedDict):
+    skuId: str
+    product: str
+    platform: str | None
+    region: str
+    priceUsd: float | None
+    unit: str | None
+    effectiveTime: str | None
+
+class Prv_nebius_com_searchDocs_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_nebius_com_nebius_comDocPage_Out(TypedDict):
+    results: list[Prv_nebius_com_nebius_comDocHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_nebius_com_nebius_comDocHit_Out(TypedDict):
+    title: str
+    url: str
+    score: float
+    snippet: str
+
+class Prv_nebius_com_nebius_comDoc_Out(TypedDict):
+    url: str
+    title: str | None
+    body: str
 
 class Prv_nerdwallet_NerdWalletCreditCardComparison_Out(TypedDict):
     cards: list[Prv_nerdwallet_NerdWalletCreditCard_Out]
@@ -176724,6 +176799,32 @@ class Prv_nclottery(Protocol):
         numbers on the page).
         """
 
+class Prv_nebius_com(Protocol):
+    """Nebius AI cloud: published GPU, CPU and storage prices, live spot GPU prices by region,
+    and its documentation (search and read pages).
+    """
+
+    async def getPricing(self, /) -> Prv_nebius_com_nebius_comPricing_Out:
+        """Nebius's published price list: GPU instances (on-demand and preemptible-from, per
+        GPU-hour), CPU instances, storage and other services, in USD.
+        """
+
+    async def getSpotPrices(self, args: Prv_nebius_com_getSpotPrices_args_In, /) -> Prv_nebius_com_getSpotPrices_return_Out:
+        """Live spot (preemptible) GPU prices per region, from Nebius's public API. platform
+        matches the platform id or product name (e.g. "h100"); region is exact (e.g.
+        "eu-north1").
+        """
+
+    async def searchDocs(self, args: Prv_nebius_com_searchDocs_args_In, /) -> Prv_nebius_com_nebius_comDocPage_Out:
+        """Searches Nebius's documentation; returns matching page sections with links, 5 per page
+        (the search itself returns about 10).
+        """
+
+    async def getDocPage(self, url: str, /) -> Prv_nebius_com_nebius_comDoc_Out:
+        """Reads one page of docs.nebius.com or nebius.com as Markdown, by full url or docs path
+        (e.g. "compute/quickstart").
+        """
+
 class Prv_nerdwallet(Protocol):
     """NerdWallet's current best-credit-card picks, ratings, fees, rewards and APRs."""
 
@@ -201834,6 +201935,7 @@ class BowmarkProviders(Protocol):
     nbcsports: Prv_nbcsports
     ncl: Prv_ncl
     nclottery: Prv_nclottery
+    nebius_com: Prv_nebius_com
     nerdwallet: Prv_nerdwallet
     netflix: Prv_netflix
     newageproducts: Prv_newageproducts

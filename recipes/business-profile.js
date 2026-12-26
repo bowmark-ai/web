@@ -228,8 +228,23 @@ const revStreet = (s) => {
     .match(/^\s*(\d+[a-z]?)\s+(?:(?:n|s|e|w|north|south|east|west|ne|nw|se|sw)\.?\s+)?([\p{L}\p{N}]+)/u);
   return m ? `${m[1]} ${m[2]}` : null;
 };
+const REV_STATES = Object.fromEntries(
+  "alabama:AL,alaska:AK,arizona:AZ,arkansas:AR,california:CA,colorado:CO,connecticut:CT,delaware:DE,district of columbia:DC,florida:FL,georgia:GA,hawaii:HI,idaho:ID,illinois:IL,indiana:IN,iowa:IA,kansas:KS,kentucky:KY,louisiana:LA,maine:ME,maryland:MD,massachusetts:MA,michigan:MI,minnesota:MN,mississippi:MS,missouri:MO,montana:MT,nebraska:NE,nevada:NV,new hampshire:NH,new jersey:NJ,new mexico:NM,new york:NY,north carolina:NC,north dakota:ND,ohio:OH,oklahoma:OK,oregon:OR,pennsylvania:PA,rhode island:RI,south carolina:SC,south dakota:SD,tennessee:TN,texas:TX,utah:UT,vermont:VT,virginia:VA,washington:WA,west virginia:WV,wisconsin:WI,wyoming:WY"
+    .split(",")
+    .map((pair) => pair.split(":")),
+);
+// The state at the end of "street, City, ST 12345" (or spelled out); null when the text names none.
+const revState = (s) => {
+  const parts = text(s).replace(/,\s*(usa|us|united states)\s*$/i, "").split(",");
+  const last = parts.pop().trim().replace(/\s+\d{5}(-\d{4})?$/, "");
+  if (/^[A-Za-z]{2}$/.test(last)) return last.toUpperCase();
+  // A lone "New York" or "Washington" is a city, so a spelled-out state needs something before it.
+  return parts.length ? (REV_STATES[last.toLowerCase()] ?? null) : null;
+};
+const revFull = (p) =>
+  [p.address, p.location?.displayAddress].flat().filter((v) => typeof v === "string").join(", ");
 const revNum = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
-async function readReviews(name, domain, address) {
+async function readReviews(name, domain, address, town) {
   const warnings = [];
   const ratings = [];
   const missing = [];
@@ -245,9 +260,27 @@ async function readReviews(name, domain, address) {
     }
   };
   const key = revStreet(address);
+  const near = address || town || "";
+  const state = revState(address) ?? revState(town);
+  const city = revNorm(text(town).split(",")[0]).replace(/\bsaint\b/g, "st");
+  const inCity = (p) => ` ${revNorm(revFull(p)).replace(/\bsaint\b/g, "st")} `.includes(` ${city} `);
   const hostOf = (u) => String(u ?? "").toLowerCase().replace(/^(https?:)?\/\//, "").replace(/^www\./, "").replace(/[/?#:].*$/, "");
   const pickOne = (site, list, addrOf, siteOf) => {
-    let same = list.filter((p) => revSame(p.name, name));
+    const named = list.filter((p) => revSame(p.name, name));
+    // Same name, or same house number and street word, in another state is another business.
+    let same = named.filter((p) => {
+      const at = revState(revFull(p));
+      if (state && at && at !== state) return false;
+      // With no state to go by, only the town tells two same-named businesses apart.
+      return !(city && !key && !state && revFull(p) && !inCity(p));
+    });
+    if (!same.length && named.length) warnings.push(`${site} lists ${name}, but none in ${near}; left out.`);
+    if (city && !key && same.length) {
+      const here = same.filter(inCity);
+      if (here.length) same = here;
+      // A neighbourhood and its city ("Astoria", "Queens") read as two towns, so it is kept and said.
+      else if (revFull(same[0])) warnings.push(`${site} lists ${name} at ${revFull(same[0])}, not in ${text(town)}; check it is the same business.`);
+    }
     // No street given: a listing whose own website is the asked domain beats a same-named branch elsewhere.
     if (!key && domain && siteOf) {
       const d = String(domain).toLowerCase();
@@ -268,7 +301,7 @@ async function readReviews(name, domain, address) {
   const err1 = (e) => String(e?.message ?? e).split(". ")[0];
   if (name) {
     try {
-      const places = await bowmark.providers.google_maps.searchPlaces({ query: [name, address].filter(Boolean).join(" ") });
+      const places = await bowmark.providers.google_maps.searchPlaces({ query: [name, near].filter(Boolean).join(" ") });
       const place = pickOne("Google Maps", Array.isArray(places) ? places : [], (p) => p.streetAddress ?? p.address ?? null, (p) => p.website);
       if (place) {
         const row = {
@@ -296,9 +329,9 @@ async function readReviews(name, domain, address) {
       failed.push("google");
       warnings.push(`Google Maps search failed: ${err1(e)}.`);
     }
-    if (address) {
+    if (near) {
       try {
-        const found = await bowmark.providers.yelp.search({ term: name, location: address, limit: 10 });
+        const found = await bowmark.providers.yelp.search({ term: name, location: near, limit: 10 });
         const biz = pickOne("Yelp", Array.isArray(found) ? found : [], (b) => b.location?.address1 ?? null);
         if (biz) {
           ratings.push({
@@ -678,7 +711,7 @@ async function readLocations(name, domain, where) {
 
 async function profile(row, known) {
   const company = text(row.company);
-  const domain = text(row.domain);
+  let domain = text(row.domain);
   const address = text(row.address);
   const town = text(row.town);
   const warnings = [];
@@ -699,6 +732,8 @@ async function profile(row, known) {
   }
   for (const w of resolved.warnings ?? []) warnings.push(w);
   const basics = resolved.basics;
+  // A parked domain is a seller's page: no block may read it as the business's site.
+  if ((resolved.warnings ?? []).some((w) => String(w).includes("is parked or for sale"))) domain = "";
   const trace = [...(resolved.trace ?? [])];
   const out = {
     identity: {
@@ -838,7 +873,7 @@ async function profile(row, known) {
       }
       const t0 = Date.now();
       try {
-        const got = await readReviews(nameForBlock, domainForBlock, addressForBlock);
+        const got = await readReviews(nameForBlock, domainForBlock, addressForBlock, town);
         for (const w of got.warnings) warnings.push(w);
         trace.push({ key: `reviews|${(domainForBlock || nameForBlock).toLowerCase()}`, cached: false, ms: Date.now() - t0 });
         if (!got.value) {
@@ -1784,10 +1819,14 @@ for (const r of rows) {
   keep.push({ r, key, publishedMs });
 }
 // Every search's best rows first, so one signal or platform cannot fill the limit alone.
-const candidates = keep.sort((a, b) => a.r.rank - b.r.rank).slice(0, maxVideos);
+// A date filter drops some rows only once their real date is read, so spare rows stand behind them.
+const spare = after != null || before != null ? 3 : 1;
+const candidates = keep.sort((a, b) => a.r.rank - b.r.rank).slice(0, maxVideos * spare);
+let taken = 0;
 
 const videos = [];
 for (const { r, key, publishedMs } of candidates) {
+  if (taken >= maxVideos) break;
   const commentWatermark = Number.isFinite(commentWatermarks[key]) ? commentWatermarks[key] : null;
   const isCommentRevisit = previouslySeenVideos.has(key) && commentWatermark != null;
   const hits = [];
@@ -1800,6 +1839,27 @@ for (const { r, key, publishedMs } of candidates) {
     if (!isCommentRevisit && match.includes("title")) { const m = hitIn(sr, r.title); if (m) add(sr, "title", r.title, m); }
     if (!isCommentRevisit && match.includes("description")) { const m = hitIn(sr, r.description); if (m) add(sr, "description", r.description, m); }
   }
+  let fullMetadata = null;
+  // A search row often carries only "3 weeks ago", which puts a video up to a unit too new, so a
+  // date filter is checked against the video's own upload date.
+  const checkDate = (after != null || before != null) && !r.publishedAt && r.platform !== "podcasts";
+  let exactMs = null;
+  if (metadataMode === "full" || checkDate) {
+    try {
+      const provider = r.platform === "podcasts" ? null : bowmark.providers[r.platform];
+      if (!provider) throw new Error("podcast search rows are already the full available metadata");
+      const args = r.platform === "twitch" ? { vodId: r.videoId } : { video: r.videoId, ...(r.platform === "kick" && r.channelHandle ? { channel: r.channelHandle } : {}) };
+      fullMetadata = await provider.getVideo(args);
+      trace.push({ step: `${r.platform}.getVideo`, video: r.videoId });
+    } catch (e) { trace.push({ step: `${r.platform}.getVideo`, video: r.videoId, error: String(e?.message || e).slice(0, 120) }); }
+  }
+  if (checkDate && fullMetadata?.uploadDate) exactMs = ms(fullMetadata.uploadDate);
+  if (exactMs != null && ((after != null && exactMs < after) || (before != null && exactMs > before))) {
+    skipped.filtered++;
+    continue;
+  }
+  if (metadataMode !== "full") fullMetadata = null;
+  taken++;
   let transcript = null;
   let hasTranscript = false;
   let transcriptReason;
@@ -1831,16 +1891,6 @@ for (const { r, key, publishedMs } of candidates) {
     trace.push({ step: `${r.platform}.getTranscript`, video: r.videoId, unavailable: true });
   }
   if (filters.captionsRequired && !hasTranscript) { skipped.filtered++; continue; }
-  let fullMetadata = null;
-  if (metadataMode === "full") {
-    try {
-      const provider = r.platform === "podcasts" ? null : bowmark.providers[r.platform];
-      if (!provider) throw new Error("podcast search rows are already the full available metadata");
-      const args = r.platform === "twitch" ? { vodId: r.videoId } : { video: r.videoId, ...(r.platform === "kick" && r.channelHandle ? { channel: r.channelHandle } : {}) };
-      fullMetadata = await provider.getVideo(args);
-      trace.push({ step: `${r.platform}.getVideo`, video: r.videoId });
-    } catch (e) { trace.push({ step: `${r.platform}.getVideo`, video: r.videoId, error: String(e?.message || e).slice(0, 120) }); }
-  }
   const comments = [];
   if (commentsMode !== "none" || match.includes("comments")) {
     try {
@@ -1873,8 +1923,8 @@ for (const { r, key, publishedMs } of candidates) {
     video: {
       id: r.videoId, platform: r.platform, url: r.url, title: r.title,
       channel: { id: r.channelId, name: r.channel, handle: r.channelHandle },
-      publishedAt: publishedMs == null ? null : new Date(publishedMs).toISOString().slice(0, 10),
-      publishedApprox: true, views: r.views, durationSec: r.lengthSeconds,
+      publishedAt: (exactMs ?? publishedMs) == null ? null : new Date(exactMs ?? publishedMs).toISOString().slice(0, 10),
+      publishedApprox: exactMs == null, views: r.views, durationSec: r.lengthSeconds,
       hasTranscript, ...(transcriptReason ? { transcriptReason } : {}),
       ...(fullMetadata ? { metadata: fullMetadata } : {}),
     },

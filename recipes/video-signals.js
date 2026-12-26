@@ -252,10 +252,14 @@ for (const r of rows) {
   keep.push({ r, key, publishedMs });
 }
 // Every search's best rows first, so one signal or platform cannot fill the limit alone.
-const candidates = keep.sort((a, b) => a.r.rank - b.r.rank).slice(0, maxVideos);
+// A date filter drops some rows only once their real date is read, so spare rows stand behind them.
+const spare = after != null || before != null ? 3 : 1;
+const candidates = keep.sort((a, b) => a.r.rank - b.r.rank).slice(0, maxVideos * spare);
+let taken = 0;
 
 const videos = [];
 for (const { r, key, publishedMs } of candidates) {
+  if (taken >= maxVideos) break;
   const commentWatermark = Number.isFinite(commentWatermarks[key]) ? commentWatermarks[key] : null;
   const isCommentRevisit = previouslySeenVideos.has(key) && commentWatermark != null;
   const hits = [];
@@ -268,6 +272,27 @@ for (const { r, key, publishedMs } of candidates) {
     if (!isCommentRevisit && match.includes("title")) { const m = hitIn(sr, r.title); if (m) add(sr, "title", r.title, m); }
     if (!isCommentRevisit && match.includes("description")) { const m = hitIn(sr, r.description); if (m) add(sr, "description", r.description, m); }
   }
+  let fullMetadata = null;
+  // A search row often carries only "3 weeks ago", which puts a video up to a unit too new, so a
+  // date filter is checked against the video's own upload date.
+  const checkDate = (after != null || before != null) && !r.publishedAt && r.platform !== "podcasts";
+  let exactMs = null;
+  if (metadataMode === "full" || checkDate) {
+    try {
+      const provider = r.platform === "podcasts" ? null : bowmark.providers[r.platform];
+      if (!provider) throw new Error("podcast search rows are already the full available metadata");
+      const args = r.platform === "twitch" ? { vodId: r.videoId } : { video: r.videoId, ...(r.platform === "kick" && r.channelHandle ? { channel: r.channelHandle } : {}) };
+      fullMetadata = await provider.getVideo(args);
+      trace.push({ step: `${r.platform}.getVideo`, video: r.videoId });
+    } catch (e) { trace.push({ step: `${r.platform}.getVideo`, video: r.videoId, error: String(e?.message || e).slice(0, 120) }); }
+  }
+  if (checkDate && fullMetadata?.uploadDate) exactMs = ms(fullMetadata.uploadDate);
+  if (exactMs != null && ((after != null && exactMs < after) || (before != null && exactMs > before))) {
+    skipped.filtered++;
+    continue;
+  }
+  if (metadataMode !== "full") fullMetadata = null;
+  taken++;
   let transcript = null;
   let hasTranscript = false;
   let transcriptReason;
@@ -299,16 +324,6 @@ for (const { r, key, publishedMs } of candidates) {
     trace.push({ step: `${r.platform}.getTranscript`, video: r.videoId, unavailable: true });
   }
   if (filters.captionsRequired && !hasTranscript) { skipped.filtered++; continue; }
-  let fullMetadata = null;
-  if (metadataMode === "full") {
-    try {
-      const provider = r.platform === "podcasts" ? null : bowmark.providers[r.platform];
-      if (!provider) throw new Error("podcast search rows are already the full available metadata");
-      const args = r.platform === "twitch" ? { vodId: r.videoId } : { video: r.videoId, ...(r.platform === "kick" && r.channelHandle ? { channel: r.channelHandle } : {}) };
-      fullMetadata = await provider.getVideo(args);
-      trace.push({ step: `${r.platform}.getVideo`, video: r.videoId });
-    } catch (e) { trace.push({ step: `${r.platform}.getVideo`, video: r.videoId, error: String(e?.message || e).slice(0, 120) }); }
-  }
   const comments = [];
   if (commentsMode !== "none" || match.includes("comments")) {
     try {
@@ -341,8 +356,8 @@ for (const { r, key, publishedMs } of candidates) {
     video: {
       id: r.videoId, platform: r.platform, url: r.url, title: r.title,
       channel: { id: r.channelId, name: r.channel, handle: r.channelHandle },
-      publishedAt: publishedMs == null ? null : new Date(publishedMs).toISOString().slice(0, 10),
-      publishedApprox: true, views: r.views, durationSec: r.lengthSeconds,
+      publishedAt: (exactMs ?? publishedMs) == null ? null : new Date(exactMs ?? publishedMs).toISOString().slice(0, 10),
+      publishedApprox: exactMs == null, views: r.views, durationSec: r.lengthSeconds,
       hasTranscript, ...(transcriptReason ? { transcriptReason } : {}),
       ...(fullMetadata ? { metadata: fullMetadata } : {}),
     },

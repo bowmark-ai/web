@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f063f865ea1339a5c2f32b0b7e8d6dab96c67fd077fbfc614baa8dac8d174d67
-// 104 capabilities, 1319 providers, 8416 typed functions, 20 refused.
+// Manifest version: a9cc3d6278ee56d7745fb279639d7117c455fe4c93caa416ad864ed0f57c93e8
+// 104 capabilities, 1320 providers, 8420 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,898 sites under bowmark.sites, 668,490 functions, sharing 6,928 interface(s).
 //
@@ -123994,6 +123994,111 @@ interface NclotteryGame {
      * if no game matches. Keno, Fast Play and Cash POP are not returned (no numbers on the page).
      */
     getWinningNumbers(game?: string): Promise<NclotteryGame[]>;
+  }
+}
+
+declare namespace BowmarkProvider_nebius_com {
+  // ── Nebius — the unit's own declarations, verbatim ──
+interface nebius_comGpu {
+  item: string;
+  vcpus: string;
+  ramGb: string;
+  preemptibleFromUsdPerGpuHour: number | null;
+  preemptibleText: string;
+  onDemandUsdPerGpuHour: number | null; // null = contact sales
+  onDemandText: string; // as printed, e.g. "from $1.55"
+}
+
+interface nebius_comCpu {
+  item: string;
+  vcpus: string;
+  ramGb: string;
+  usdPerCpuHour: number | null;
+  priceText: string;
+}
+
+interface nebius_comStorage {
+  item: string;
+  priceUsd: number | null;
+  priceText: string;
+  unit: string;
+}
+
+interface nebius_comService {
+  item: string;
+  priceUsd: number | null;
+  priceText: string;
+}
+
+interface nebius_comPricing {
+  currency: string;
+  gpus: nebius_comGpu[];
+  cpus: nebius_comCpu[];
+  storage: nebius_comStorage[];
+  otherServices: nebius_comService[];
+  url: string;
+}
+
+interface nebius_comSpotPrice {
+  skuId: string;
+  product: string;
+  platform: string | null;
+  region: string;
+  priceUsd: number | null;
+  unit: string | null;
+  effectiveTime: string | null;
+}
+
+interface nebius_comDocHit {
+  title: string;
+  url: string;
+  score: number;
+  snippet: string;
+}
+
+interface nebius_comDoc {
+  url: string;
+  title: string | null;
+  body: string;
+}
+
+interface nebius_comDocPage {
+  results: nebius_comDocHit[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Nebius AI cloud: published GPU, CPU and storage prices, live spot GPU prices by region, and
+   * its documentation (search and read pages).
+   */
+  interface Unit {
+    /**
+     * Nebius's published price list: GPU instances (on-demand and preemptible-from, per GPU-hour),
+     * CPU instances, storage and other services, in USD.
+     */
+    getPricing(): Promise<nebius_comPricing>;
+
+    /**
+     * Live spot (preemptible) GPU prices per region, from Nebius's public API. platform matches
+     * the platform id or product name (e.g. "h100"); region is exact (e.g. "eu-north1").
+     */
+    getSpotPrices(args: {platform?: string, region?: string}): Promise<{ snapshotTime: string | null; prices: nebius_comSpotPrice[] }>;
+
+    /**
+     * Searches Nebius's documentation; returns matching page sections with links, 5 per page (the
+     * search itself returns about 10).
+     */
+    searchDocs(args: {query: string, page?: number}): Promise<nebius_comDocPage>;
+
+    /**
+     * Reads one page of docs.nebius.com or nebius.com as Markdown, by full url or docs path (e.g.
+     * "compute/quickstart").
+     */
+    getDocPage(url: string): Promise<nebius_comDoc>;
   }
 }
 
@@ -1248994,6 +1249099,7 @@ interface BowmarkProviders {
   nbcsports: BowmarkProvider_nbcsports.Unit;
   ncl: BowmarkProvider_ncl.Unit;
   nclottery: BowmarkProvider_nclottery.Unit;
+  nebius_com: BowmarkProvider_nebius_com.Unit;
   nerdwallet: BowmarkProvider_nerdwallet.Unit;
   netflix: BowmarkProvider_netflix.Unit;
   newageproducts: BowmarkProvider_newageproducts.Unit;

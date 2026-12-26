@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 185,723 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 185,725 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1755,7 +1755,6 @@
 = 4943a19b bulk_update_library_items#cba0f938 create_monitor#7b6a6929 create_news_query#8a2c5b84 discover_feed_inputs#9a4ae103 follow_feeds#d8cce2f0 get_article#18bd6f52 get_feed_changes#30dd5222 get_library_asset#457ec95c get_library_changes#16b3f6ec get_library_object#c4cb2ee3 get_saved_article#c08e91d0 listDocPages list_library#3487b6db list_library_objects#a4214b8a manage_collections#aee6c67f manage_feed_consumers#8aab1a03 manage_feed_filter#bdf0f539 mutate_feeds#08e24f44 open_web_pages#ca9d86b6 query_feeds#c2e21598 readArticle remove_library_item#3439faff save_article#741c362c save_content#1eadb3e3 search_article#2c61de56 search_feeds#d3ec8ec4 search_saved_item#267a98de search_web#3d6b9eff set_feed_feedback#972a0c34 update_library_item#49313ecb
 = 494b659e generate_component#6aac5720 get_account#13623b6d get_background#1767b2bc get_component#978dc7c9 get_creator#d2c24563 get_pricing#fc4ff621 get_style_reference#793c3d5b get_template#2a09752f list_categories#a30c7807 manage_request#8bfdbeeb open_builder#5be9c4b4 refine_component#cc064d65 request_template#2f34f414 save_item#7f69ca6d search_catalog#9971fb7a send_feedback#680bc929
 = 495c8bb6 getChallenge getClass getClassPack getMembership getOnDemandVideo getProfile getSchedule getStudio getTeacher getWorkshop listChallenges listClassPackPrices listClasses listFavoriteTeachers listMembershipPrices listMilestones listMyBookings listMyClassPacks listMyMemberships listMyVisits listOnDemandVideos listSavedPayments listSchedules listStudios listTeachers listWorkshops
-= 49731f10 addToCart#07819fcf createCart#50771620 getCommerceOptimizer#36bfe66c getPage#2281b221 getProduct#1f2df331 getSirvAssets#800d7b62 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listCustomProductOptions#800d7b62 listMwFileDownloads#524101af read#d9763bea removeFromCart#22ff1c6e resolveUrl#2ae161e6 searchProducts#6acbf921
 = 4986e097 getBoletNElectrNico#36bfe66c getBoletin#36bfe66c getCJWNewsletter#36bfe66c getClipping#36bfe66c getContent#36bfe66c getGalerA#36bfe66c getMedia#36bfe66c getNode#51fc9958 getRetransmisiones#36bfe66c getSetup#36bfe66c getTipo#5966bae8 read#4c66e3ae
 = 498b71ed getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#5a21958b resolveUrl#2ae161e6 searchProducts#dce19661
 = 498c05bb get_category#17799a8e get_entity#b5242c86 get_site#6c039973 list_sites#d703bf1c search#de46fe77
@@ -4623,6 +4622,7 @@
 = c11907a4 getObituary searchObituaries
 = c1219782 get_catalog_status#6579a11e get_concert_artist#74db0eb5 get_event#54d6daa3 get_select_event#54d6daa3 get_weekend_guide#ac585351 get_weekend_picks#09666549 list_categories#03622a92 search_concert_tours#f3c99a42 search_events#b1f6fa02 search_select_events#e2aa8a4d
 = c129f58a lookup search
+= c12b96d4 getDocPage getPricing getSpotPrices searchDocs
 = c12c9100 getAutoQuotes getCarrierRates getCityRates getDiscounts getRatesByDriverProfile getRentersQuotes getStateRates getStateRequirements getVehicleRates listCarriers listVehicles zebra_ask_company_agent#d19b7071 zebra_enroll_rate_watch#5116a54c zebra_get_rate_action#53cf69d1 zebra_get_rc1_rates#67681e2d zebra_get_rc2_price#8431c941 zebra_get_rc2_questions#53cf69d1 zebra_start_session#c67a347f zebra_submit_rc2_answers#8b6c3761
 = c13ac639 add_finding_link#093bc29f add_finding_relation#b8624d7e archive_notification#d0c41bbd bulk_set_finding_stage#7cfa59fe bulk_update_test_cases#c9353bf1 create_comment#7911c256 create_custom_letter#adfe8899 create_draft#d6c9dfb8 create_final_report#948fd500 create_finding#f16e5495 create_intake_finding#85c80ba7 delete_comment#abbae436 delete_custom_letter#61619b05 delete_draft#08063d0b delete_final_report#29b9da2c delete_finding#de03eb7d delete_finding_link#d9a50ba0 delete_test_case_suite#ea917225 delete_test_cases#f4a231e5 draft_client_update#013e0ae8 export_attestation_pdf#26990394 export_custom_letter_pdf#547487fb export_final_report_pdf#898f95bd export_finding_markdown#de03eb7d export_finding_pdf#de03eb7d get_asset#7824f304 get_custom_letter#61619b05 get_dark_web_analytics#b206ca7d get_dark_web_status#b39d5229 get_draft#08063d0b get_final_report#29b9da2c get_final_report_draft#013e0ae8 get_finding#de03eb7d get_finding_by_identifier#71bd8a2f get_progress_update_history#013e0ae8 get_project#013e0ae8 get_project_deadline#013e0ae8 get_project_summary#71a1aa26 get_test_case_auto_progress#013e0ae8 get_unread_notification_count#b39d5229 get_update_history_entry#8faf3316 hydrate_final_report#013e0ae8 list_activities#de03eb7d list_asset_changes#c29d7994 list_assets#38124019 list_comments#de03eb7d list_custom_letters#daea6ffc list_dark_web_leaks#449ca604 list_drafts#80af72eb list_final_reports#013e0ae8 list_finding_attachments#de03eb7d list_finding_links#de03eb7d list_finding_relations#de03eb7d list_findings#7eb20fba list_intake_findings#1dc65c68 list_labels#013e0ae8 list_members#013e0ae8 list_notifications#36743b2b list_projects#b39d5229 list_states#013e0ae8 list_test_case_checklists#daea6ffc list_test_case_suites#013e0ae8 list_test_cases#371ad5c0 list_update_history#f892f82e list_workspace_deadlines#b39d5229 list_workspace_members#b39d5229 list_workspaces#daea6ffc mark_all_notifications_read#86d8fab8 mark_notification_read#6b3c277f mark_test_cases_tested_percent#8d345b4e preview_custom_letter#7539b573 preview_final_report#c46b6507 publish_draft#41f4d28f request_retest#98cc54b1 save_final_report_draft#3fc2eac2 search_findings#e35ad0e2 seed_test_cases#155dcc42 send_client_update#ef19b390 send_progress_update#1a18ebc0 set_finding_stage#c048bc09 set_project_deadline#1e7d6659 triage_intake_finding#fe80e057 update_comment#0b7c1225 update_custom_letter#d9d919e2 update_dark_web_leak_status#da5f863d update_draft#6a19d9d8 update_final_report#647e02d0 update_finding#62aa0e1c update_test_case#67e34c38 update_test_case_auto_progress#28749336 update_test_case_suite#431ea7b8 whoami#daea6ffc
 = c13f9c68 find_niche#c1ebe553 get_item#4b31668f get_rankings#fc7b8c0f
@@ -61003,7 +61003,6 @@ barcodesite.com	bbc58b40
 barcomade.com	bbc58b40
 barcontainer.com	bb34c1bd
 barconwood.co.uk	bb34c1bd
-barcoproducts.com	49731f10
 bardawilco.com	bb34c1bd
 barder-rod.co.uk	bb34c1bd
 bardi.co.id	05a9bb9e
@@ -117503,6 +117502,7 @@ kraftersland.com	bb34c1bd
 krafthouseware.com	bbc58b40
 kraftmatics.com	bb34c1bd
 kraftmusic.com	bbc58b40
+kraftprofesional.ro	da39a3ee
 krafty-kreations.co.uk	bb34c1bd
 krajen.pl	05a9bb9e
 krakatoaunderwear.com	97e5c747
@@ -135591,6 +135591,7 @@ nebelland.myshopify.com	a9af6443
 nebelspalter.myshopify.com	a9af6443
 nebetgallery.com	bb34c1bd
 nebhatraders.com	bb34c1bd
+nebius.com	c12b96d4
 nebraska-outlaws-general-store.myshopify.com	a9af6443
 nebraska.gov	f4ca89d6
 nebraskapf.com	05a9bb9e
@@ -158830,6 +158831,7 @@ senetti.eu	bb34c1bd
 senghuat.com.my	05a9bb9e
 sengifted.org	05a9bb9e
 sengpan.com	bb34c1bd
+sengunpartners.com	da39a3ee
 senior-awards.myshopify.com	a9af6443
 senior-housing-news.myshopify.com	a9af6443
 senior-influenser.no	a9af6443

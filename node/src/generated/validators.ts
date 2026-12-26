@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: f063f865ea1339a5c2f32b0b7e8d6dab96c67fd077fbfc614baa8dac8d174d67
-// 8388 checked, 20 unchecked.
+// Manifest version: a9cc3d6278ee56d7745fb279639d7117c455fe4c93caa416ad864ed0f57c93e8
+// 8392 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "f063f865ea1339a5c2f32b0b7e8d6dab96c67fd077fbfc614baa8dac8d174d67",
+  "version": "a9cc3d6278ee56d7745fb279639d7117c455fe4c93caa416ad864ed0f57c93e8",
   "units": {
     "address_validation": {
       "defs": {
@@ -180030,6 +180030,77 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "getWinningNumbers": "c056fac052bf6a7f"
+      }
+    },
+    "providers.nebius_com": {
+      "defs": {},
+      "functions": {
+        "getPricing": [],
+        "getSpotPrices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "platform",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "region",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchDocs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getDocPage": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getPricing": "645687a330b67645",
+        "getSpotPrices": "eff8b67a5c0a6dbc",
+        "searchDocs": "3e0c485b32cc6f42",
+        "getDocPage": "d4ed9a36e282e20d"
       }
     },
     "providers.nerdwallet": {
