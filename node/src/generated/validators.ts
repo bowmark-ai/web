@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: bd1cd5678ab0f6baa14591534182192f4cccf48af71a04329b87c6dcb50c55a2
-// 8314 checked, 20 unchecked.
+// Manifest version: ffb309bd17e97c0ccbc057723034ce69ed487e16e0cf2ff1f3d2d003373f0c8a
+// 8330 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "bd1cd5678ab0f6baa14591534182192f4cccf48af71a04329b87c6dcb50c55a2",
+  "version": "ffb309bd17e97c0ccbc057723034ce69ed487e16e0cf2ff1f3d2d003373f0c8a",
   "units": {
     "address_validation": {
       "defs": {
@@ -10327,6 +10327,84 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetExitPollArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GetLiveBlogArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GetPhotoGalleryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GetVideoArgs": {
           "k": "object",
           "props": [
@@ -10401,6 +10479,32 @@ export const VALIDATORS: ValidatorTable = {
           "props": [
             {
               "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListShowEpisodesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "show",
               "schema": {
                 "k": "string"
               },
@@ -10529,6 +10633,46 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getLiveBlog": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetLiveBlogArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPhotoGallery": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetPhotoGalleryArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getExitPoll": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetExitPollArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listShowEpisodes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListShowEpisodesArgs"
+            },
+            "optional": false
+          }
+        ],
         "listAuthors": [
           {
             "name": "args",
@@ -10635,20 +10779,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listAuthors": "e161469eedba72f6",
-        "getAuthor": "5e5dcb06dc708dd2",
-        "getLiveStream": "717cbcea4922a553",
-        "listLatestVideos": "4009570e0b8f9281",
-        "listSections": "6ccc6143ca038b14",
-        "listSectionStories": "06795c06210adf44",
-        "listShows": "6ccc6143ca038b14",
-        "listTopicStories": "9d055a23dbae07b0",
-        "getVideoTranscript": "5baa1595e6a9dd7c",
-        "getVideo": "8c517a2b97adb06b",
-        "listTopStories": "afba211903d8b954",
-        "getArticle": "a6b934caf8420ac0",
-        "searchNews": "237ac7ce68c39ac8",
-        "listLatestStories": "41012064b9903721"
+        "getLiveBlog": "edda0a9bc32c6cd6",
+        "getPhotoGallery": "a0afa3d80c872020",
+        "getExitPoll": "9c6ae3bb55e334ae",
+        "listShowEpisodes": "a1bc345a9496ec61",
+        "listAuthors": "3bdbef46ede9daf3",
+        "getAuthor": "db351cdb9511d1e7",
+        "getLiveStream": "ee66147a19097430",
+        "listLatestVideos": "301b04d0f3cc602b",
+        "listSections": "4b5b9886afe2cdbb",
+        "listSectionStories": "0dec50aeaef900f5",
+        "listShows": "4b5b9886afe2cdbb",
+        "listTopicStories": "247c6aaebfbbd427",
+        "getVideoTranscript": "0b93fefc48c5e311",
+        "getVideo": "ca8dddbdb875964b",
+        "listTopStories": "9234e54c9502fcee",
+        "getArticle": "a3b00295e0287a9d",
+        "searchNews": "355169eaf08a37ea",
+        "listLatestStories": "fbbd3956c79e5b4c"
       }
     },
     "providers.abercrombie": {
@@ -25049,11 +25197,27 @@ export const VALIDATORS: ValidatorTable = {
               "k": "string"
             },
             "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "descriptions",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
           }
         ]
       },
       "digests": {
-        "listJobs": "c4db4491d04cce1d"
+        "listJobs": "2bc434f0670d14a9"
       }
     },
     "providers.ashleyfurniture": {
@@ -104964,6 +105128,92 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.gettyimages": {
       "defs": {
+        "GettyAssetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GettyEventArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GettyListEventsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "news"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "sport"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "entertainment"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "fashion"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "archival"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GettySearchImagesArgs": {
           "k": "object",
           "props": [
@@ -105042,9 +105292,121 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "GettySearchVideosArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "family",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "creative"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "editorial"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "mostpopular"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "best"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "oldest"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "getSimilarImages": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GettyAssetArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listPopularSearches": [],
+        "getEvent": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GettyEventArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listEditorialEvents": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GettyListEventsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getImage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GettyAssetArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getVideo": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GettyAssetArgs"
+            },
+            "optional": false
+          }
+        ],
         "searchImages": [
           {
             "name": "args",
@@ -105054,10 +105416,27 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "searchVideos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GettySearchVideosArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchImages": "69c0579aa75add8b"
+        "getSimilarImages": "2d1924f81774a4e6",
+        "listPopularSearches": "a35fac1027a6e2f4",
+        "getEvent": "8b2c5815ed5f0c0e",
+        "listEditorialEvents": "01993bc2890e2231",
+        "getImage": "fd45e89f3d3f0706",
+        "getVideo": "855ebd2880b5fb50",
+        "searchImages": "4044834ea59fbf3b",
+        "searchVideos": "3286f5dc23654740"
       }
     },
     "providers.github": {
@@ -118601,6 +118980,133 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.healthcare_gov": {
       "defs": {
+        "healthcare_govCompareCoverageArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "drugs",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "providers",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "providerType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "Individual"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Facility"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "income",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "people",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "age",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "usesTobacco",
+                      "schema": {
+                        "k": "boolean"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "relationship",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "countyfips",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "planIds",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            }
+          ]
+        },
         "healthcare_govEnrollmentQuery": {
           "k": "object",
           "props": [
@@ -118640,6 +119146,16 @@ export const VALIDATORS: ValidatorTable = {
         "getPlan": null,
         "checkDrugCoverage": null,
         "checkProviderCoverage": null,
+        "compareCoverage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "healthcare_govCompareCoverageArgs"
+            },
+            "optional": false
+          }
+        ],
         "searchDentalPlans": null,
         "estimateOutOfPocketCosts": null,
         "checkEnrollmentEligibility": [
@@ -118656,15 +119172,16 @@ export const VALIDATORS: ValidatorTable = {
         "findLocalHelp": null
       },
       "digests": {
-        "searchPlans": "2383402fd25b6585",
-        "getPlan": "747a0a9466b706f7",
-        "checkDrugCoverage": "c5e776d7786e23da",
-        "checkProviderCoverage": "b54c821d40f2ec0c",
-        "searchDentalPlans": "ab8aee80c4c2f79b",
-        "estimateOutOfPocketCosts": "18f8d427741bec57",
-        "checkEnrollmentEligibility": "35c469b0f3d3c378",
-        "estimateEligibility": "101a23a922b2a517",
-        "findLocalHelp": "ddc38c3e4a07bbab"
+        "searchPlans": "48fad9f26ac54138",
+        "getPlan": "dc11e55116d07b64",
+        "checkDrugCoverage": "679430a3687ee0c4",
+        "checkProviderCoverage": "422265359dea3543",
+        "compareCoverage": "51f295c36cd52ec0",
+        "searchDentalPlans": "7627f87efbefe3f4",
+        "estimateOutOfPocketCosts": "73f07e1e61e80129",
+        "checkEnrollmentEligibility": "fc8bbed9ca2187c8",
+        "estimateEligibility": "257a467a41a2dcbe",
+        "findLocalHelp": "2bd899c1553575e3"
       }
     },
     "providers.healthcaresource": {
@@ -145860,20 +146377,193 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "addToWishlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "productId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "skuId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "quantity",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listOrders": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getOrder": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "orderId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "updateProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "firstName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "lastName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "search": "5715df860afa3727",
-        "getProduct": "99a5f0996aa226c1",
-        "listCategories": "bcad9157f343deef",
-        "listDeals": "149d738f8b4c360c",
-        "findStores": "5dcd803b96c1a40b",
-        "getProductReviews": "30eee1e8e1a8a60f",
-        "getCart": "aafb6abdd961cd6f",
-        "addToCart": "edcef4c91222b96e",
-        "removeFromCart": "e7b5ec7fa8e45e8c",
-        "getRewards": "6468404105e7f11d",
-        "listWishlist": "7b46a95fe492df89"
+        "search": "a69b2503f3b6e640",
+        "getProduct": "47ec1bce14ae11c9",
+        "listCategories": "151ea78c4e40c496",
+        "listDeals": "688e2eb1fa1c0ed9",
+        "findStores": "12787d1645df9d5a",
+        "getProductReviews": "a9e4666797cbf87b",
+        "getCart": "1b747a3691d9adeb",
+        "addToCart": "ab77345490b46b6b",
+        "removeFromCart": "b5500cf724d7c071",
+        "getRewards": "65cbd4fc61228f15",
+        "listWishlist": "aec6361a2a1bce76",
+        "addToWishlist": "f29ec0e96f6c8913",
+        "listOrders": "c820225491cf647c",
+        "getOrder": "ea0dad62d005351c",
+        "updateProfile": "6ea5d7f067127324"
       }
     },
     "providers.kompan": {

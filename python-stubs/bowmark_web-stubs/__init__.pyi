@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: bd1cd5678ab0f6baa14591534182192f4cccf48af71a04329b87c6dcb50c55a2
-# 104 capabilities, 1313 providers, 8314 typed functions, 20 refused.
+# Manifest version: ffb309bd17e97c0ccbc057723034ce69ed487e16e0cf2ff1f3d2d003373f0c8a
+# 104 capabilities, 1313 providers, 8330 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4832,6 +4832,105 @@ class Prv_aauto_AautoProduct_Out(TypedDict):
     image: str | None
     url: str
 
+class Prv_abcnews_GetLiveBlogArgs_In(TypedDict):
+    url: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_abcnews_LiveBlog_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    description: str | None
+    coverageStartsAt: str | None
+    coverageEndsAt: str | None
+    totalEntries: float
+    entries: list[Prv_abcnews_LiveBlog_Out_entries_item_Out]
+    unreadEntryIds: list[str]
+    coverage: Prv_abcnews_ListCoverage_Out
+
+class Prv_abcnews_LiveBlog_Out_entries_item_Out(TypedDict):
+    id: str
+    url: str
+    headline: str | None
+    publishedAt: str | None
+    modifiedAt: str | None
+    text: str
+
+class Prv_abcnews_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_abcnews_GetPhotoGalleryArgs_In(TypedDict):
+    url: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_abcnews_PhotoGallery_Out(TypedDict):
+    url: str
+    title: str
+    description: str | None
+    total: float
+    photos: list[Prv_abcnews_PhotoGallery_Out_photos_item_Out]
+    coverage: Prv_abcnews_ListCoverage_Out
+
+class Prv_abcnews_PhotoGallery_Out_photos_item_Out(TypedDict):
+    imageUrl: str
+    caption: str | None
+    credit: str | None
+
+class Prv_abcnews_GetExitPollArgs_In(TypedDict):
+    url: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_abcnews_ExitPoll_Out(TypedDict):
+    title: str
+    chamber: str | None
+    url: str
+    total: float
+    questions: list[Prv_abcnews_ExitPoll_Out_questions_item_Out]
+    coverage: Prv_abcnews_ListCoverage_Out
+
+class Prv_abcnews_ExitPoll_Out_questions_item_Out(TypedDict):
+    question: str
+    respondents: float | None
+    answers: list[Prv_abcnews_ExitPoll_Out_questions_item_Out_answers_item_Out]
+
+class Prv_abcnews_ExitPoll_Out_questions_item_Out_answers_item_Out(TypedDict):
+    label: str
+    percent: float | None
+    breakdown: list[Prv_abcnews_ExitPoll_Out_questions_item_Out_answers_item_Out_breakdown_item_Out]
+
+class Prv_abcnews_ExitPoll_Out_questions_item_Out_answers_item_Out_breakdown_item_Out(TypedDict):
+    label: str
+    percent: float | None
+
+class Prv_abcnews_ListShowEpisodesArgs_In(TypedDict):
+    show: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_abcnews_SectionStories_Out(TypedDict):
+    title: str | None
+    total: float
+    items: list[Prv_abcnews_StoryRow_Out]
+    coverage: Prv_abcnews_ListCoverage_Out
+
+class Prv_abcnews_StoryRow_Out(TypedDict):
+    id: str | None
+    kind: str
+    headline: str
+    description: str | None
+    section: str | None
+    url: str
+    publishedAt: str | None
+    imageUrl: str | None
+
 class Prv_abcnews_ListAuthorsArgs_In(TypedDict):
     name: NotRequired[str]
     limit: NotRequired[float]
@@ -4847,14 +4946,6 @@ class Prv_abcnews_AuthorRow_Out(TypedDict):
     id: str
     name: str
     url: str
-
-class Prv_abcnews_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_abcnews_GetAuthorArgs_In(TypedDict):
     url: str
@@ -4874,16 +4965,6 @@ class Prv_abcnews_AuthorSocial_Out(TypedDict):
     platform: str
     handle: str | None
     url: str
-
-class Prv_abcnews_StoryRow_Out(TypedDict):
-    id: str | None
-    kind: str
-    headline: str
-    description: str | None
-    section: str | None
-    url: str
-    publishedAt: str | None
-    imageUrl: str | None
 
 class Prv_abcnews_LiveStream_Out(TypedDict):
     title: str | None
@@ -4933,12 +5014,6 @@ class Prv_abcnews_ListSectionStoriesArgs_In(TypedDict):
     section: str
     limit: NotRequired[float]
     after: NotRequired[str]
-
-class Prv_abcnews_SectionStories_Out(TypedDict):
-    title: str | None
-    total: float
-    items: list[Prv_abcnews_StoryRow_Out]
-    coverage: Prv_abcnews_ListCoverage_Out
 
 class Prv_abcnews_ListTopicStoriesArgs_In(TypedDict):
     topic: str
@@ -12497,6 +12572,9 @@ class Prv_asendia_AsendiaTranslations_Out(TypedDict):
     locale: str
     strings: Mapping[str, Any]
 
+class Prv_ashby_listJobs_options_In(TypedDict):
+    descriptions: NotRequired[bool]
+
 class Prv_ashby_AshbyBoard_Out(TypedDict):
     name: str
     boardUrl: str
@@ -12519,6 +12597,7 @@ class Prv_ashby_AshbyPosting_Out(TypedDict):
     applyUrl: str | None
     compensationSummary: str | None
     salary: Prv_ashby_AshbySalary_Out | None
+    description: NotRequired[str | None]
 
 class Prv_ashby_AshbySalary_Out(TypedDict):
     min: float | None
@@ -50723,21 +50802,45 @@ Prv_georgia_lottery_GeorgiaLotteryPastOptions_In = TypedDict(
     },
 )
 
-class Prv_gettyimages_GettySearchImagesArgs_In(TypedDict):
+class Prv_gettyimages_GettyAssetArgs_In(TypedDict):
+    id: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_gettyimages_GettySimilarImages_Out(TypedDict):
+    results: list[Prv_gettyimages_GettySimilarImages_Out_results_item_Out]
+
+class Prv_gettyimages_GettySimilarImages_Out_results_item_Out(TypedDict):
+    id: str
+    title: str | None
+    url: str
+    thumbUrl: str | None
+
+class Prv_gettyimages_GettyPopularSearches_Out(TypedDict):
+    results: list[Prv_gettyimages_GettyPopularSearches_Out_results_item_Out]
+
+class Prv_gettyimages_GettyPopularSearches_Out_results_item_Out(TypedDict):
+    rank: float
     query: str
-    family: NotRequired[Literal["creative"] | Literal["editorial"]]
-    orientation: NotRequired[str | Sequence[str]]
-    sort: NotRequired[Literal["mostpopular"] | Literal["best"] | Literal["newest"] | Literal["oldest"]]
+    url: str
+
+class Prv_gettyimages_GettyEventArgs_In(TypedDict):
+    id: NotRequired[str]
+    url: NotRequired[str]
     page: NotRequired[float]
 
-class Prv_gettyimages_GettySearchImagesPage_Out(TypedDict):
+class Prv_gettyimages_GettyEventPage_Out(TypedDict):
+    event: Prv_gettyimages_GettyEventPage_Out_event_Out
     results: list[Prv_gettyimages_GettyImageResult_Out]
     total: float | None
     page: float
     pageCount: float | None
     returned: float
-    correctedQuery: str | None
     warnings: list[str]
+
+class Prv_gettyimages_GettyEventPage_Out_event_Out(TypedDict):
+    id: str
+    name: str
+    date: str | None
 
 class Prv_gettyimages_GettyImageResult_Out(TypedDict):
     id: str
@@ -50760,6 +50863,137 @@ class Prv_gettyimages_GettyImageResult_Out(TypedDict):
     releaseCode: str | None
     eventName: str | None
     eventId: str | None
+
+class Prv_gettyimages_GettyListEventsArgs_In(TypedDict):
+    section: Literal["news"] | Literal["sport"] | Literal["entertainment"] | Literal["fashion"] | Literal["archival"]
+    page: NotRequired[float]
+
+class Prv_gettyimages_GettyEventsPage_Out(TypedDict):
+    results: list[Prv_gettyimages_GettyEventSummary_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_gettyimages_GettyEventSummary_Out(TypedDict):
+    id: str
+    name: str
+    date: str | None
+    url: str
+    imageCount: float | None
+    videoCount: float | None
+    thumbUrl: str | None
+
+class Prv_gettyimages_GettyImage_Out(TypedDict):
+    id: str
+    title: str | None
+    caption: str | None
+    url: str
+    previewUrl: str | None
+    family: str | None
+    licenseType: str | None
+    editorialOnly: bool
+    releaseType: str | None
+    orientation: str | None
+    artist: str | None
+    collection: str | None
+    location: str | None
+    dateCreated: str | None
+    dateSubmitted: str | None
+    eventId: str | None
+    keywords: list[str]
+    sizes: list[Prv_gettyimages_GettyAssetSize_Out]
+    mediaType: str | None
+
+class Prv_gettyimages_GettyAssetSize_Out(TypedDict):
+    label: str | None
+    pixels: str | None
+    fileSize: str | None
+    format: str | None
+    dpi: float | None
+    frameRate: float | None
+    codec: str | None
+
+class Prv_gettyimages_GettyVideo_Out(TypedDict):
+    id: str
+    title: str | None
+    caption: str | None
+    url: str
+    previewUrl: str | None
+    family: str | None
+    licenseType: str | None
+    editorialOnly: bool
+    releaseType: str | None
+    orientation: str | None
+    artist: str | None
+    collection: str | None
+    location: str | None
+    dateCreated: str | None
+    dateSubmitted: str | None
+    eventId: str | None
+    keywords: list[str]
+    sizes: list[Prv_gettyimages_GettyAssetSize_Out]
+    durationSeconds: float | None
+    definition: str | None
+    previewVideoUrl: str | None
+    masteredTo: str | None
+
+class Prv_gettyimages_GettySearchImagesArgs_In(TypedDict):
+    query: str
+    family: NotRequired[Literal["creative"] | Literal["editorial"]]
+    orientation: NotRequired[str | Sequence[str]]
+    sort: NotRequired[Literal["mostpopular"] | Literal["best"] | Literal["newest"] | Literal["oldest"]]
+    page: NotRequired[float]
+
+class Prv_gettyimages_GettySearchImagesPage_Out(TypedDict):
+    results: list[Prv_gettyimages_GettyImageResult_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    correctedQuery: str | None
+    warnings: list[str]
+
+class Prv_gettyimages_GettySearchVideosArgs_In(TypedDict):
+    query: str
+    family: NotRequired[Literal["creative"] | Literal["editorial"]]
+    sort: NotRequired[Literal["mostpopular"] | Literal["best"] | Literal["newest"] | Literal["oldest"]]
+    page: NotRequired[float]
+
+class Prv_gettyimages_GettySearchVideosPage_Out(TypedDict):
+    results: list[Prv_gettyimages_GettyVideoResult_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    correctedQuery: str | None
+    warnings: list[str]
+
+class Prv_gettyimages_GettyVideoResult_Out(TypedDict):
+    id: str
+    title: str | None
+    caption: str | None
+    url: str | None
+    thumbUrl: str | None
+    thumbWidth: float | None
+    thumbHeight: float | None
+    family: str | None
+    licenseType: str | None
+    editorialOnly: bool
+    mediaType: str | None
+    orientation: str | None
+    artist: str | None
+    collection: str | None
+    dateCreated: str | None
+    dateSubmitted: str | None
+    people: list[str]
+    releaseCode: str | None
+    eventName: str | None
+    eventId: str | None
+    duration: str | None
+    definition: str | None
+    previewVideoUrl: str | None
 
 class Prv_github_GithubListWorkflowRunsOptions_In(TypedDict):
     branch: NotRequired[str]
@@ -56925,6 +57159,118 @@ class Prv_hccts_ApplicationStatus_Out(TypedDict):
     formUrl: str
     message: str
     lastChecked: str
+
+class Prv_healthcare_gov_healthcare_govCompareCoverageArgs_In(TypedDict):
+    drugs: NotRequired[Sequence[str]]
+    providers: NotRequired[Sequence[str]]
+    providerType: NotRequired[Literal["Individual"] | Literal["Facility"]]
+    zip: NotRequired[str]
+    income: NotRequired[float]
+    people: NotRequired[Sequence[Prv_healthcare_gov_healthcare_govCompareCoverageArgs_In_people_item_In]]
+    year: NotRequired[float]
+    countyfips: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+    planIds: NotRequired[Sequence[str]]
+
+class Prv_healthcare_gov_healthcare_govCompareCoverageArgs_In_people_item_In(TypedDict):
+    age: float
+    usesTobacco: NotRequired[bool]
+    relationship: NotRequired[str]
+
+class Prv_healthcare_gov_compareCoverage_return_Out(TypedDict):
+    drugs: list[Prv_healthcare_gov_healthcare_govDrug_Out]
+    providers: list[Prv_healthcare_gov_healthcare_govProvider_Out]
+    county: Prv_healthcare_gov_healthcare_govCounty_Out | None
+    otherCounties: list[Prv_healthcare_gov_healthcare_govCounty_Out]
+    year: float
+    total: float | None
+    cheapestCoveringAll: Prv_healthcare_gov_healthcare_govPlanComparison_Out | None
+    plans: list[Prv_healthcare_gov_healthcare_govPlanComparison_Out]
+    coverage: Prv_healthcare_gov_ListCoverage_Out
+
+class Prv_healthcare_gov_healthcare_govDrug_Out(TypedDict):
+    rxcui: str
+    name: str
+    strength: str
+    route: str
+    fullName: str
+    doseForm: str
+
+class Prv_healthcare_gov_healthcare_govProvider_Out(TypedDict):
+    npi: str
+    name: str
+    providerType: str
+    specialties: list[str]
+    facilityTypes: list[str]
+    taxonomy: str
+    gender: str
+    languages: list[str]
+    address: Prv_healthcare_gov_healthcare_govAddress_Out | None
+    distanceMiles: float | None
+
+class Prv_healthcare_gov_healthcare_govAddress_Out(TypedDict):
+    street1: str
+    street2: str
+    city: str
+    state: str
+    zip: str
+    phone: str | None
+
+class Prv_healthcare_gov_healthcare_govCounty_Out(TypedDict):
+    name: str
+    fips: str
+    state: str
+
+class Prv_healthcare_gov_healthcare_govPlanComparison_Out(TypedDict):
+    planId: str
+    plan: Prv_healthcare_gov_healthcare_govPlan_Out | None
+    drugs: list[Prv_healthcare_gov_healthcare_govPlanComparison_Out_drugs_item_Out]
+    providers: list[Prv_healthcare_gov_healthcare_govPlanComparison_Out_providers_item_Out]
+    coversAll: bool
+
+class Prv_healthcare_gov_healthcare_govPlan_Out(TypedDict):
+    id: str
+    name: str
+    issuer: str
+    issuerId: str
+    metalLevel: str
+    planType: str
+    premium: float
+    premiumWithCredit: float
+    deductible: Prv_healthcare_gov_healthcare_govPlan_Out_deductible_Out
+    outOfPocketMax: float | None
+    hsaEligible: bool
+    hasNationalNetwork: bool
+    specialistReferralRequired: bool
+    qualityRating: float | None
+    qualityRatingNote: str | None
+    benefitsUrl: str | None
+    networkUrl: str | None
+
+class Prv_healthcare_gov_healthcare_govPlan_Out_deductible_Out(TypedDict):
+    combined: float | None
+    medical: float | None
+    drug: float | None
+    csr: str | None
+
+class Prv_healthcare_gov_healthcare_govPlanComparison_Out_drugs_item_Out(TypedDict):
+    rxcui: str
+    status: Literal["covered"] | Literal["genericOnly"] | Literal["notCovered"] | Literal["unknown"]
+    genericRxcui: str | None
+
+class Prv_healthcare_gov_healthcare_govPlanComparison_Out_providers_item_Out(TypedDict):
+    npi: str
+    status: Literal["covered"] | Literal["notCovered"] | Literal["unknown"]
+    accepting: Literal["accepting"] | Literal["notAccepting"] | Literal["unknown"]
+
+class Prv_healthcare_gov_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_healthcare_gov_healthcare_govEnrollmentQuery_In(TypedDict):
     zip: str
@@ -69264,6 +69610,48 @@ class Prv_kohls_KohlsWishlist_Out_items_item_Out(TypedDict):
     webId: str | None
     skuId: str | None
     title: str | None
+
+class Prv_kohls_addToWishlist_args_In(TypedDict):
+    productId: str
+    skuId: str
+    quantity: NotRequired[float]
+
+class Prv_kohls_listOrders_args_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_kohls_KohlsOrderList_Out(TypedDict):
+    orders: list[Prv_kohls_KohlsOrderList_Out_orders_item_Out]
+    page: float
+    totalOrders: float | None
+
+class Prv_kohls_KohlsOrderList_Out_orders_item_Out(TypedDict):
+    orderId: str
+    placedAt: str | None
+    status: str
+    total: float | None
+
+class Prv_kohls_getOrder_args_In(TypedDict):
+    orderId: str
+
+class Prv_kohls_KohlsOrder_Out(TypedDict):
+    orderId: str
+    status: str | None
+    items: list[Prv_kohls_KohlsOrder_Out_items_item_Out]
+    trackingLinks: list[str]
+
+class Prv_kohls_KohlsOrder_Out_items_item_Out(TypedDict):
+    name: str
+    status: str | None
+    imageUrl: str | None
+
+class Prv_kohls_updateProfile_args_In(TypedDict):
+    firstName: NotRequired[str]
+    lastName: NotRequired[str]
+
+class Prv_kohls_KohlsProfile_Out(TypedDict):
+    firstName: str
+    lastName: str
+    email: str
 
 class Prv_kompan_KompanSearchResult_Out(TypedDict):
     productNo: str
@@ -138504,8 +138892,28 @@ class Prv_aauto(Protocol):
 
 class Prv_abcnews(Protocol):
     """ABC News (abcnews.com): top stories, section fronts, articles, search, videos and
-    transcripts, live blogs, authors and shows. Surveyed, not built yet.
+    transcripts, live blogs, photo galleries, voter polls, authors and shows.
     """
+
+    async def getLiveBlog(self, args: Prv_abcnews_GetLiveBlogArgs_In, /) -> Prv_abcnews_LiveBlog_Out:
+        """Read an ABC News live-updates page by URL: title, coverage window and its timestamped
+        updates, newest first, each with headline and text.
+        """
+
+    async def getPhotoGallery(self, args: Prv_abcnews_GetPhotoGalleryArgs_In, /) -> Prv_abcnews_PhotoGallery_Out:
+        """Read an ABC News photo gallery by URL: title, description and each photo with its
+        caption, credit and image URL.
+        """
+
+    async def getExitPoll(self, args: Prv_abcnews_GetExitPollArgs_In, /) -> Prv_abcnews_ExitPoll_Out:
+        """Read an ABC News voter-poll page (by default the National Voter Poll for the House):
+        each question, its answer shares, party breakdown and respondent count.
+        """
+
+    async def listShowEpisodes(self, args: Prv_abcnews_ListShowEpisodesArgs_In, /) -> Prv_abcnews_SectionStories_Out:
+        """List the episodes and clips on an ABC News show's page (World News Tonight, Nightline,
+        20/20, This Week, GMA, What Would You Do?), by show name or URL.
+        """
 
     async def listAuthors(self, args: Prv_abcnews_ListAuthorsArgs_In, /) -> Prv_abcnews_AuthorList_Out:
         """List ABC News's contributors from the /Author index, optionally filtered by a name
@@ -142018,10 +142426,13 @@ class Prv_ashby(Protocol):
     remote flag and the posted pay range — live off Ashby's own public job-posting API.
     """
 
-    async def listJobs(self, company: str, /) -> Prv_ashby_AshbyBoard_Out:
+    async def listJobs(self, company: str, options: Prv_ashby_listJobs_options_In | None = None, /) -> Prv_ashby_AshbyBoard_Out:
         """Every listed posting on one company's Ashby board, live, with the pay range the posting
         shows. `company` is the Ashby board name ("openai"), any jobs.ashbyhq.com URL, or the
-        company name ("OpenAI"). Throws, caller-fixable, when Ashby has no board by that name —
+        company name ("OpenAI"). Pass `{ descriptions: true }` second to get the full text of
+        each posting as `description`, for reading requirements, tools named or visa lines
+        across a whole board in one call; it is left out by default because the text of a large
+        board runs to megabytes. Throws, caller-fixable, when Ashby has no board by that name —
         the company may use a different ATS (`bowmark.job_search.atCompany` finds which).
         """
 
@@ -159840,9 +160251,43 @@ class Prv_georgia_lottery(Protocol):
         """
 
 class Prv_gettyimages(Protocol):
-    """Getty Images: search stock and editorial photos and illustrations by phrase, family,
-    orientation and sort.
+    """Getty Images: search stock and editorial photos, illustrations and video clips, and read
+    one image's or clip's details.
     """
+
+    async def getSimilarImages(self, args: Prv_gettyimages_GettyAssetArgs_In, /) -> Prv_gettyimages_GettySimilarImages_Out:
+        """Lists the images Getty shows as similar to one image (the 'more like this' strip on its
+        page): id, title, page url and preview.
+        """
+
+    async def listPopularSearches(self, /) -> Prv_gettyimages_GettyPopularSearches_Out:
+        """Lists the most popular image searches on Getty Images in the United States over the past
+        year, ranked (top 200).
+        """
+
+    async def getEvent(self, args: Prv_gettyimages_GettyEventArgs_In, /) -> Prv_gettyimages_GettyEventPage_Out:
+        """Reads one editorial event's photos by event id or url, 60 a page (a signed-out read gets
+        the first 300): the event's name and date and each picture's id, caption, detail-page
+        url, preview, photographer and people.
+        """
+
+    async def listEditorialEvents(self, args: Prv_gettyimages_GettyListEventsArgs_In, /) -> Prv_gettyimages_GettyEventsPage_Out:
+        """Lists the latest editorial events in one section (news, sport, entertainment, fashion,
+        archival), 60 a page with the site's total: id, name, date, url, image and video counts
+        and a preview. The door for getEvent.
+        """
+
+    async def getImage(self, args: Prv_gettyimages_GettyAssetArgs_In, /) -> Prv_gettyimages_GettyImage_Out:
+        """Reads one Getty Images photo or illustration by id or detail-page url: title, caption,
+        artist, collection, licence type, release status, location, dates, keywords and the
+        downloadable sizes (pixels, dpi, file size).
+        """
+
+    async def getVideo(self, args: Prv_gettyimages_GettyAssetArgs_In, /) -> Prv_gettyimages_GettyVideo_Out:
+        """Reads one Getty Images video clip by id or detail-page url: title, caption, duration,
+        definition, licence type, release status, dates, keywords, preview video url and the
+        downloadable formats (resolution, frame rate, codec, file size).
+        """
 
     async def searchImages(self, args: Prv_gettyimages_GettySearchImagesArgs_In, /) -> Prv_gettyimages_GettySearchImagesPage_Out:
         """Searches Getty Images photos and illustrations by phrase, 60 a page in the site's order
@@ -159852,6 +160297,13 @@ class Prv_gettyimages(Protocol):
         "oldest") and page (1 to 5: a signed-out read gets the first 300 images of a search). A
         spelling Getty corrected is named in `correctedQuery` and `warnings`. `results` is []
         when nothing matches.
+        """
+
+    async def searchVideos(self, args: Prv_gettyimages_GettySearchVideosArgs_In, /) -> Prv_gettyimages_GettySearchVideosPage_Out:
+        """Searches Getty Images stock and editorial video clips by phrase, 80 a page with the
+        site's own total: id, title, detail-page url, preview image and video, duration,
+        definition, licence type and artist. Optional family ("creative" or "editorial"), sort
+        ("mostpopular", "best", "newest", "oldest") and page (1 to 5).
         """
 
 class Prv_github(Protocol):
@@ -163230,6 +163682,22 @@ class Prv_healthcare_gov(Protocol):
     # argument, so there is no honest signature to emit.
     # It is CALLABLE at runtime; `bowmark.providers.healthcare_gov.checkProviderCoverage` is a checker error here on purpose.
     # An `(*args: Any) -> Any` stand-in would pass and tell you nothing.
+
+    async def compareCoverage(self, args: Prv_healthcare_gov_healthcare_govCompareCoverageArgs_In, /) -> Prv_healthcare_gov_compareCoverage_return_Out:
+        """Checks several drugs and several doctors or hospitals against the same ACA Marketplace
+        plans in one call: which plans cover everything a household needs, and which is
+        cheapest. Takes up to ten `drugs` (a name with its strength such as "Eliquis 2.5 mg", or
+        an RxCUI) and up to ten `providers` (a name near the ZIP, or an NPI), with the same ZIP,
+        income and ages as `searchPlans`. Returns one row per plan, cheapest first, with the
+        plan itself, a verdict for each drug and each provider, and `coversAll`;
+        `cheapestCoveringAll` is the cheapest plan in this answer with a yes on every one, or
+        null. `limit` plans are checked at a time (20, up to 100); pass `coverage.nextCursor`
+        back as `after` with the same household for the next ones, until it is null.
+        `genericOnly` means the plan covers the generic instead, and `unknown` means the insurer
+        published no list, which is not a no. Pass `planIds` to check named plans, without
+        prices. For one drug with its generic named, or one provider with its in-network
+        addresses, use `checkDrugCoverage` or `checkProviderCoverage`.
+        """
 
     # UNTYPED, DELIBERATELY OMITTED — `searchDentalPlans` declares no types for its
     # argument, so there is no honest signature to emit.
@@ -168428,6 +168896,26 @@ class Prv_kohls(Protocol):
 
     async def listWishlist(self, opts: ConnectionOption | None = None, /) -> Prv_kohls_KohlsWishlist_Out:
         """Lists the items in the signed-in shopper's Kohl's saved-for-later list, up to 100."""
+
+    async def addToWishlist(self, args: Prv_kohls_addToWishlist_args_In, opts: ConnectionOption | None = None, /) -> Prv_kohls_KohlsWishlist_Out:
+        """Saves one SKU to the signed-in shopper's Kohl's saved-for-later list and returns the
+        list. skuId is the `sku` of a getProduct offer.
+        """
+
+    async def listOrders(self, args: Prv_kohls_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_kohls_KohlsOrderList_Out:
+        """Lists the signed-in shopper's online Kohl's orders, 10 a page: order id, date, Kohl's
+        own status words and total.
+        """
+
+    async def getOrder(self, args: Prv_kohls_getOrder_args_In, opts: ConnectionOption | None = None, /) -> Prv_kohls_KohlsOrder_Out:
+        """Reads one of the signed-in shopper's Kohl's orders (orderId from listOrders): status,
+        items and tracking links.
+        """
+
+    async def updateProfile(self, args: Prv_kohls_updateProfile_args_In, opts: ConnectionOption | None = None, /) -> Prv_kohls_KohlsProfile_Out:
+        """Changes the first or last name on the signed-in shopper's Kohl's account. Does not
+        change email or password.
+        """
 
 class Prv_kompan(Protocol):
     """KOMPAN's own spare-parts / TÜV-certificate / maintenance-manual lookup (KOMPAN Master) —
