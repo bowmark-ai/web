@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c5a9534128f40773220f9fb47e3d46fe4bd1ad3588712ef20ee11f98b7283002
+// Manifest version: bd1cd5678ab0f6baa14591534182192f4cccf48af71a04329b87c6dcb50c55a2
 // 104 capabilities, 1313 providers, 8342 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 46,728 sites under bowmark.sites, 623,810 functions, sharing 6,951 interface(s).
@@ -71474,7 +71474,8 @@ interface fordOffers {
   postalCode: string; // The ZIP that was searched — incentives are regional.
   region: string | null; // Ford's own dealer-region code for that ZIP (e.g. "F48B"), when it sends
     // one. Opaque outside Ford.
-  trims: fordTrimOffers[];
+  trims: fordTrimOffers[]; // One entry per trim Ford prices apart, plus one whose trim is "All trims"
+    // for the programs it publishes for the whole model. Empty = none now.
 }
 
 interface fordVehicleImage {
