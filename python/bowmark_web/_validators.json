@@ -1,5 +1,5 @@
 {
-  "version": "75bc07760aa593528cbeb9c25b6205d5c2b83123ec588cc9ee581ea6fc807a39",
+  "version": "b7c180e11fe8457aa142ad8ba47ba6a51868740c81357197625d526483f70356",
   "units": {
     "address_validation": {
       "defs": {
@@ -15146,30 +15146,30 @@
         ]
       },
       "digests": {
-        "getHostProfile": "adee2309a888052a",
-        "getListingDetails": "81136e49f3d2c242",
-        "getListingReviews": "fe4f3845a50b4e51",
-        "getPriceQuote": "2f6cbb979f0295fe",
-        "bookListing": "ee6902ddcb476c91",
-        "autocompleteLocation": "9242dddebb208c60",
-        "getExperience": "cc2f497828ad5bf5",
-        "getExperienceReviews": "54d3498ee082e6a1",
-        "searchExperiences": "c01898d8fe64729d",
-        "search": "57afeb5efe0d13d9",
-        "getListing": "58968893a0c3e14e",
-        "getListingCalendar": "ac2f76433b3b612e",
-        "getTrip": "94da3cc4743cc2e6",
-        "getProfile": "6db87da7870cbbcd",
-        "listMessageThreads": "d0775e73383cc2c1",
-        "getMessageThread": "9c0e87d2fb7f7194",
-        "messageHost": "50858a97f501da56",
-        "updateProfile": "a44d08f411ffa08b",
-        "listWishlists": "5c2d492f1d5b3ed2",
-        "getWishlist": "1f61d03482f9a7bd",
-        "createWishlist": "d07c7e40a99a4542",
-        "saveToWishlist": "32582461fb110458",
-        "removeFromWishlist": "ac90e82de4dd6e56",
-        "listTrips": "bd59a43ee15adfe5"
+        "getHostProfile": "e87b702f29bb356c",
+        "getListingDetails": "d05fd3342e931d6c",
+        "getListingReviews": "4a2fe99775148159",
+        "getPriceQuote": "d2f7fac7bfae6a55",
+        "bookListing": "5813f86b77f0993d",
+        "autocompleteLocation": "d97ae5c945f1b7a5",
+        "getExperience": "515727e7b8b24b32",
+        "getExperienceReviews": "65d50a604ff28419",
+        "searchExperiences": "e2502bb14865e750",
+        "search": "3fef4a28139a2689",
+        "getListing": "9b03cb41cf4acbeb",
+        "getListingCalendar": "ad81e4b3657a1522",
+        "getTrip": "090a3747fa9dd676",
+        "getProfile": "81449446c80ee86d",
+        "listMessageThreads": "241a8f0ca4110bc0",
+        "getMessageThread": "7f678283f46e5cc6",
+        "messageHost": "9d58edbc394aaf1e",
+        "updateProfile": "d09eea1b1a5fc148",
+        "listWishlists": "f47e0d0f82896cfa",
+        "getWishlist": "3686de2df7cbb776",
+        "createWishlist": "a51330f304c55456",
+        "saveToWishlist": "978f0d8ff6ebce6d",
+        "removeFromWishlist": "ada5983aa797ed2c",
+        "listTrips": "e41d4fdce647a1c0"
       }
     },
     "providers.airchina": {
@@ -18453,26 +18453,26 @@
         ]
       },
       "digests": {
-        "searchProducts": "a06ce4baad760dd8",
-        "searchWholeFoods": "ff880ef9d8125d3f",
-        "listCategoryProducts": "f9ac9eb187079bc3",
-        "suggestKeywords": "178ad557342a2137",
-        "listBestSellerCategories": "722e4cdb05dc2a97",
-        "getProduct": "f0698018bfaa8af7",
-        "listVariations": "b71c3016632dd0ca",
-        "listReviews": "e8b2463473615d4b",
-        "getReviewSummary": "1198245286074065",
-        "listRelatedProducts": "62baa7b5694758a9",
-        "listBestSellers": "118efac472747774",
-        "listNewReleases": "118efac472747774",
-        "listMostWishedFor": "fe1f2ccbe3027716",
-        "listDeals": "d54d66c3213150d3",
-        "getSeller": "86ad60c5a5a47388",
-        "getDeliveryEstimate": "f189e31e79d70b81",
-        "listSellerOffers": "9fc04cc477eb17bc",
-        "getCart": "145a82c3e2801f31",
-        "addToCart": "a6fa81508a0d5f1c",
-        "listOrders": "7cfe9b6df1191421"
+        "searchProducts": "b9e9f95aa0f69f3c",
+        "searchWholeFoods": "ddf7d0c01810aa08",
+        "listCategoryProducts": "920ed9c59b01dba4",
+        "suggestKeywords": "78941ed064d75985",
+        "listBestSellerCategories": "4073eaa872ce036b",
+        "getProduct": "fa4e3db9b9c6b196",
+        "listVariations": "bcf8d422864d5e36",
+        "listReviews": "589a3ca7fd26c7ba",
+        "getReviewSummary": "5626b5fbf1034c2c",
+        "listRelatedProducts": "8b1eec44c13a23fe",
+        "listBestSellers": "a252b6cf50cdef30",
+        "listNewReleases": "a252b6cf50cdef30",
+        "listMostWishedFor": "2aec47681d306938",
+        "listDeals": "f783a46a2f11745c",
+        "getSeller": "fa7ea47e17c3fd8b",
+        "getDeliveryEstimate": "2fad17207a76df3a",
+        "listSellerOffers": "c2bcd56745e8c609",
+        "getCart": "6cf9b547fe6da231",
+        "addToCart": "c1d0475dda233eff",
+        "listOrders": "e9dc6da38aef5772"
       }
     },
     "providers.amazon_br": {
@@ -18609,9 +18609,9 @@
         ]
       },
       "digests": {
-        "findTheatres": "cdf4a61c2c51deb9",
-        "listShowtimes": "a6e2998f522cc04a",
-        "getSeatMap": "8f94f616714c6dca"
+        "findTheatres": "14e9fc4b093fc8dd",
+        "listShowtimes": "68ec8c8dccf0538c",
+        "getSeatMap": "a97234af32b5f226"
       }
     },
     "providers.americandreamvacations": {
@@ -44409,6 +44409,25 @@
             }
           ]
         },
+        "CapterraListReviewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "CapterraNewListingsArgs": {
           "k": "object",
           "props": [
@@ -44478,12 +44497,23 @@
             },
             "optional": false
           }
+        ],
+        "listReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CapterraListReviewsArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "newListings": "3f294a8f956d7cc9",
-        "categoryVendors": "a2b0eab469157b46",
-        "profile": "86e3e5b5d4e2f0ae"
+        "newListings": "c717d2ba5fc7d3e5",
+        "categoryVendors": "9779479da3001949",
+        "profile": "56826309629552e6",
+        "listReviews": "ea23594a96b44379"
       }
     },
     "providers.caraway": {
@@ -69282,10 +69312,10 @@
         ]
       },
       "digests": {
-        "searchDatasets": "6c47c6839aef58e2",
-        "getDataset": "cd9389e5e6c8e255",
-        "queryDataset": "ed4b862ef708e5ac",
-        "newLiquorApplications": "35f59c91483bdade"
+        "searchDatasets": "f58c856c0a2ffe57",
+        "getDataset": "a1cd7cc3dcab2b73",
+        "queryDataset": "780683f8a9a3f7c9",
+        "newLiquorApplications": "74dc3c1f005ab6e3"
       }
     },
     "providers.datalix": {
@@ -87286,6 +87316,48 @@
             "optional": false
           }
         ],
+        "listOrganizerEvents": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "organizerIdOrUrl",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "when",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "upcoming"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "past"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getSavedEvents": [
           {
             "name": "opts",
@@ -88052,30 +88124,31 @@
         ]
       },
       "digests": {
-        "searchEvents": "9cdf372d89448669",
-        "getEvent": "c40af9f37089a4fd",
-        "getVenue": "baeeedb2765a7131",
-        "getOrganizer": "d31c84b07450e871",
-        "getSavedEvents": "1559dfc51e366ba0",
-        "saveEvent": "8dedc70f3063c3fc",
-        "unsaveEvent": "9134decb6543c90c",
-        "followOrganizer": "65b48a04069d8635",
-        "unfollowOrganizer": "61da60d939c8e10d",
-        "listMyOrganizedEvents": "831d7ff85c5a02c8",
-        "getEventAttendees": "c90bd000ef6157bf",
-        "getFollowedOrganizers": "ba4229ed56e2aeb7",
-        "getOrderHistory": "7c77ccca5fc8183a",
-        "getOwnProfile": "47f60ddbadd2a8da",
-        "registerForEvent": "71d06584001069ab",
-        "cancelRegistration": "0d8dcfd84d48e618",
-        "createEvent": "658e89b8b7aae412",
-        "contactOrganizer": "dbeebed5424723d7",
-        "joinWaitlist": "a9c1772b2d03c361",
-        "listTicketClasses": "f7ca1743129c551f",
-        "listNearbyCities": "0b9b55e9f219455d",
-        "login": "daff6a1cf3111dfd",
-        "signup": "de41caffba8358e4",
-        "confirmSignup": "1a0d4231dd0b4039"
+        "searchEvents": "48846fe7cf30d3c4",
+        "getEvent": "51756e9d82b237a0",
+        "getVenue": "ed144a421bd7d2d0",
+        "getOrganizer": "1f50c3f73ba9405e",
+        "listOrganizerEvents": "4a97fb0d1297cf0d",
+        "getSavedEvents": "2f4192ba826b6187",
+        "saveEvent": "73ccb5490fdc5b05",
+        "unsaveEvent": "67a550e02378db99",
+        "followOrganizer": "41b8a0fb42ff0958",
+        "unfollowOrganizer": "befeb18c263ac7bd",
+        "listMyOrganizedEvents": "7d4d623b960cb280",
+        "getEventAttendees": "21e1813e6e4d4905",
+        "getFollowedOrganizers": "937dee18ad34d5ec",
+        "getOrderHistory": "91f416891ba42b13",
+        "getOwnProfile": "c0a80e3611463fb9",
+        "registerForEvent": "3e4c347c762f82c6",
+        "cancelRegistration": "c2133d2f1bb3d073",
+        "createEvent": "486939305ea7939c",
+        "contactOrganizer": "7e771e0213d02ad9",
+        "joinWaitlist": "55d001b446b93065",
+        "listTicketClasses": "7ea537275fdd7f2d",
+        "listNearbyCities": "608d283cbab65609",
+        "login": "7bef8703dd50b86b",
+        "signup": "93350a604ae146ed",
+        "confirmSignup": "a5fd2815493c0a5f"
       }
     },
     "providers.eventim": {
@@ -91541,10 +91614,10 @@
         ]
       },
       "digests": {
-        "getSeatMap": "6b6426922379e5f9",
-        "getShowtimes": "99f3c91705f8e277",
-        "listMoviesInTheaters": "996428e2fc9e6965",
-        "searchMovies": "09ba4f38d4abf62a"
+        "getSeatMap": "4cd445a1d8f3e827",
+        "getShowtimes": "188d12a810c968ba",
+        "listMoviesInTheaters": "6b6e301b665c941b",
+        "searchMovies": "b5849e42f6af4767"
       }
     },
     "providers.fandom": {
@@ -91665,10 +91738,17 @@
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "wiki",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
               "schema": {
                 "k": "string"
               },
@@ -91741,10 +91821,17 @@
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "wiki",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
               "schema": {
                 "k": "string"
               },
@@ -91779,10 +91866,17 @@
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "wiki",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
               "schema": {
                 "k": "string"
               },
@@ -91805,10 +91899,17 @@
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "wiki",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
               "schema": {
                 "k": "string"
               },
@@ -91824,10 +91925,17 @@
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "wiki",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
               "schema": {
                 "k": "string"
               },
@@ -91862,10 +91970,17 @@
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "wiki",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
               "schema": {
                 "k": "string"
               },
@@ -91881,10 +91996,17 @@
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "wiki",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
               "schema": {
                 "k": "string"
               },
@@ -91907,10 +92029,17 @@
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "wiki",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
               "schema": {
                 "k": "string"
               },
@@ -91978,10 +92107,17 @@
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "wiki",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
               "schema": {
                 "k": "string"
               },
@@ -92004,10 +92140,17 @@
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "wiki",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
               "schema": {
                 "k": "string"
               },
@@ -92030,10 +92173,17 @@
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "wiki",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
               "schema": {
                 "k": "string"
               },
@@ -92075,10 +92225,17 @@
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "wiki",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
               "schema": {
                 "k": "string"
               },
@@ -92768,39 +92925,39 @@
         ]
       },
       "digests": {
-        "getWikiInfo": "a01d15fe1314ca02",
-        "search": "3876fb6e8469e643",
-        "suggestTitles": "6220532bb90df9be",
-        "getArticle": "258cf0e8a57f6055",
-        "getSummary": "7cb0af0a8d20fc6a",
-        "getSections": "c234b6de7a39d773",
-        "getSection": "fcecb1662d2e3d2c",
-        "getWikitext": "560f24fca306ee54",
-        "getInfobox": "3ae9a7aac51e806f",
-        "listLinks": "ebea3d27bfed652d",
-        "listBacklinks": "c41bcd38069af1e8",
-        "listExternalLinks": "e66f9fe1139dd638",
-        "listCategories": "b9011a8c50dd2134",
-        "listCategoryMembers": "d817b6daaf1d4a70",
-        "listImages": "8a2014e5879f432f",
-        "getImage": "d0dfc557312aac36",
-        "listRevisions": "cf94e376bcb40cc6",
-        "getRevision": "a12fc9f2196ae299",
-        "listRecentChanges": "4953f6efb4516592",
-        "findWiki": "8b3f6147bc0fde0d",
-        "getUser": "2031c7f46288a966",
-        "listUserContributions": "19416928b5b50846",
-        "listDiscussionPosts": "38695597454f2757",
-        "getDiscussionPost": "e51e60f152ed92a1",
-        "getDiscussionThread": "a8c688455e0244e4",
-        "getCurrentUser": "b9677d15942813c7",
-        "listWatchlist": "88f7eed66538cdec",
-        "watchPage": "dc0328ce8fb35574",
-        "unwatchPage": "dc0328ce8fb35574",
-        "editPage": "a05aeafa0529a0ec",
-        "createPage": "65587ce2af7135e3",
-        "postDiscussionPost": "a020a3838723f5e4",
-        "undoRevision": "1eb1dd58d01385d4"
+        "getWikiInfo": "b5bf1a6afec4645f",
+        "search": "ae66bb7d4275a8f7",
+        "suggestTitles": "b8bd4863e2ba784f",
+        "getArticle": "ee40e48869f8e63c",
+        "getSummary": "ca9e0be313df4c2b",
+        "getSections": "5161810ba64adcc5",
+        "getSection": "5c61914833b99266",
+        "getWikitext": "f2ae64437a43d29a",
+        "getInfobox": "0b6ca4a6b73b0291",
+        "listLinks": "a36b7914267744ad",
+        "listBacklinks": "fc11fd9cd42672b7",
+        "listExternalLinks": "1fe1943311ae5422",
+        "listCategories": "eb0f9a0bee068815",
+        "listCategoryMembers": "5406b5720d20312e",
+        "listImages": "a5947bf778e1165b",
+        "getImage": "b53cbe36d96eea4b",
+        "listRevisions": "fefd5e62a9a0c416",
+        "getRevision": "ce36d36ae9ffce1c",
+        "listRecentChanges": "391c958de83a1063",
+        "findWiki": "b85776b3fa4ae1f5",
+        "getUser": "7b5071a26c5a4026",
+        "listUserContributions": "62455ab3b44759ad",
+        "listDiscussionPosts": "ca8e6718b35b97e9",
+        "getDiscussionPost": "4e802f6df645beb1",
+        "getDiscussionThread": "cb3343328879bd1d",
+        "getCurrentUser": "5331511749f78594",
+        "listWatchlist": "88bb4b54d2f8a735",
+        "watchPage": "d50dbb2c1eaf1439",
+        "unwatchPage": "d50dbb2c1eaf1439",
+        "editPage": "1398eb7bdee91d20",
+        "createPage": "8714e13abc6524a0",
+        "postDiscussionPost": "966d02ee002cced1",
+        "undoRevision": "68ccfc0dcabc4f7f"
       }
     },
     "providers.fantasypros_com": {
@@ -102789,6 +102946,13 @@
                   "optional": true
                 },
                 {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
                   "name": "skills",
                   "schema": {
                     "k": "union",
@@ -103059,7 +103223,7 @@
         ]
       },
       "digests": {
-        "searchProjects": "c5da50e258ecf62f",
+        "searchProjects": "e9eacb2842434ed3",
         "getProject": "210d73c0a808d910",
         "searchFreelancers": "e8f175207613ecb6",
         "getFreelancer": "024ceaf192ca7cce",
@@ -142155,18 +142319,62 @@
     "providers.job_posting": {
       "defs": {},
       "functions": {
+        "getPosting": [
+          {
+            "name": "posting",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "readPay": [
           {
             "name": "posting",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
             },
             "optional": false
           }
         ]
       },
       "digests": {
-        "readPay": "b4b7e9e9c6bc200a"
+        "getPosting": "a1db4946da0d5746",
+        "readPay": "e67e8e74d9fed434"
       }
     },
     "providers.jobvite": {
@@ -143318,6 +143526,207 @@
       "digests": {
         "checkTastingAvailability": "a515a909a70d4901",
         "listClubTiers": "46a54f4e24891ef9"
+      }
+    },
+    "providers.justwatch": {
+      "defs": {},
+      "functions": {
+        "getServices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "country",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listServiceTitles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "service",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "country",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "type",
+                      "schema": {
+                        "k": "union",
+                        "of": [
+                          {
+                            "k": "literal",
+                            "v": "movie"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "show"
+                          }
+                        ]
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "sort",
+                      "schema": {
+                        "k": "union",
+                        "of": [
+                          {
+                            "k": "literal",
+                            "v": "popular"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "newest"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "imdbScore"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "title"
+                          }
+                        ]
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchTitles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "country",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "type",
+                      "schema": {
+                        "k": "union",
+                        "of": [
+                          {
+                            "k": "literal",
+                            "v": "movie"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "show"
+                          }
+                        ]
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getTitle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "country",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getServices": "382f747bf6b9b464",
+        "listServiceTitles": "ec608952992a6b0b",
+        "searchTitles": "13821bf1309399a7",
+        "getTitle": "e7c8caf5fc14b783"
       }
     },
     "providers.jw_org": {
@@ -179919,8 +180328,8 @@
       },
       "digests": {
         "getForums": "b4968b9989c8ece7",
-        "listThreads": "ff4e79800c0dca6f",
-        "getThread": "7915a380f262cc17",
+        "listThreads": "e661f6d5805760e1",
+        "getThread": "731240aef232a23d",
         "getRecentThreads": "8927e7d4cac3893b"
       }
     },
@@ -184671,15 +185080,15 @@
         ]
       },
       "digests": {
-        "getProduct": "e7c41fffbb4fc146",
-        "listCategories": "36d154f0c7ef0311",
-        "searchProducts": "f4de723919ab56e4",
-        "browseCategory": "2c6f8484d0109fc4",
-        "listDeals": "3330cebc13e129b5",
-        "searchSupport": "873d126930b6f7f9",
-        "getSupportArticle": "9876c2337ccf332c",
-        "listNews": "878c0898f61f4b0f",
-        "getMyNintendoRewardsBalance": "9aa65a09debb20e4"
+        "getProduct": "e5086e3ccf7a5356",
+        "listCategories": "a2ff58f199e8dc19",
+        "searchProducts": "2f3a5fdc31a9c896",
+        "browseCategory": "d51515d59be03836",
+        "listDeals": "8e3afae556f17544",
+        "searchSupport": "a7294d35b376b192",
+        "getSupportArticle": "125631371ce7ee46",
+        "listNews": "096e8c37f98e377c",
+        "getMyNintendoRewardsBalance": "1bbb85faaba595dc"
       }
     },
     "providers.noaa_gov": {
@@ -194213,6 +194622,15 @@
             "optional": false
           }
         ],
+        "listSellerOffers": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "search": [
           {
             "name": "query",
@@ -194225,8 +194643,9 @@
         ]
       },
       "digests": {
-        "getProduct": "c4a18b665453d92f",
-        "search": "b838b2be987317eb"
+        "getProduct": "21a21b35fcbc01b0",
+        "listSellerOffers": "dd6e580a84967729",
+        "search": "8a2aa32a91779219"
       }
     },
     "providers.outdoorresearch": {
@@ -199270,6 +199689,13 @@
               "optional": true
             },
             {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "category",
               "schema": {
                 "k": "union",
@@ -199446,11 +199872,11 @@
         ]
       },
       "digests": {
-        "searchProjects": "ebfaffa89098b323",
-        "searchOffers": "d6f18659aba8dc39",
-        "searchFreelancers": "c51aa02f6e8d59f7",
-        "getProject": "3a95b1c1fda36e31",
-        "getOffer": "9eed1fe5403e7efd"
+        "searchProjects": "a4ca05a1f79c80b8",
+        "searchOffers": "493f7ab5aa09c6c2",
+        "searchFreelancers": "58f23c6530ec07b0",
+        "getProject": "4163cf7d487e44ef",
+        "getOffer": "890f026779bc32ad"
       }
     },
     "providers.perennialsandsutherland": {
@@ -210805,7 +211231,7 @@
         ]
       },
       "digests": {
-        "getProject": "8e07ef1cedc26e83"
+        "getProject": "fc50eebb50ec0c82"
       }
     },
     "providers.quickbooks": {
@@ -221889,6 +222315,114 @@
     },
     "providers.rottentomatoes": {
       "defs": {
+        "RtBrowseArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "list",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "movies_in_theaters"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "movies_at_home"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "movies_coming_soon"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "tv_series_browse"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "genre",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "service",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "certifiedFresh",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "popular"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "top_box_office"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "RtCelebrityOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "movie"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "tv"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "RtReviewOptions": {
           "k": "object",
           "props": [
@@ -222019,6 +222553,51 @@
             "optional": false
           }
         ],
+        "browseTitles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RtBrowseArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getTvSeason": [
+          {
+            "name": "path",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getTvEpisode": [
+          {
+            "name": "path",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getCelebrity": [
+          {
+            "name": "path",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "RtCelebrityOptions"
+            },
+            "optional": true
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -222039,13 +222618,17 @@
         ]
       },
       "digests": {
-        "search": "82381469f39e2a4a",
-        "getTitle": "646dc6fe834cd304",
-        "getCriticReviews": "e6596ab028ca7362",
-        "getAudienceReviews": "4691284850b1f35b",
-        "getWhereToWatch": "1b42ded764537b5f",
-        "signup": "03860a453b67604d",
-        "confirmSignup": "410f8adee3612eac"
+        "search": "3cecb867954de552",
+        "getTitle": "d833aca437704c8d",
+        "getCriticReviews": "c677f395060ea3c1",
+        "getAudienceReviews": "c72e0c867dda32ce",
+        "getWhereToWatch": "28c77598e4c14f64",
+        "browseTitles": "e1bb9b2dfaba845a",
+        "getTvSeason": "6e0fe2200ef8543d",
+        "getTvEpisode": "f7ccc53740ccfcea",
+        "getCelebrity": "46bbd12ec99507ab",
+        "signup": "c5c58dbce5d4aedb",
+        "confirmSignup": "5f3b4a53da068cbc"
       }
     },
     "providers.rover": {
@@ -227612,7 +228195,15 @@
             {
               "name": "page",
               "schema": {
-                "k": "string"
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
               },
               "optional": true
             }
@@ -227918,24 +228509,24 @@
         ]
       },
       "digests": {
-        "findBusiness": "e371c457f66c40c3",
-        "getBusiness": "08c61da1ce18e41f",
-        "listServices": "d3ef9259b53d9dd4",
-        "listStaff": "f2e3bca71e068dfb",
-        "getAvailability": "7e8e462beed58a81",
-        "bookAppointment": "93651908d787f2b4",
-        "bookClass": "c572296e310cce0f",
-        "listClasses": "14ab179e572efdd0",
-        "getClassSession": "b70aa00a34b0e18a",
-        "getBooking": "cde052c74dfad6c6",
-        "cancelAppointment": "7374843e3d5a5645",
-        "rescheduleAppointment": "b9f4c41941822257",
-        "getMyBookings": "36178e1f6b02a2e4",
-        "updateMyDetails": "a61bc5c558ae783e",
-        "getBookingForm": "51f96c141be883ba",
-        "getReviews": "34c210e645992370",
-        "listGalleryImages": "93a98de500427412",
-        "checkPromoCode": "cd87099954240d15"
+        "findBusiness": "7080d8bd4fd87a95",
+        "getBusiness": "60299f8d78a3a658",
+        "listServices": "3e5ea67e8f037b7d",
+        "listStaff": "d58a4086ca83459e",
+        "getAvailability": "eb7cf0d57bd96c87",
+        "bookAppointment": "614bbef2cf9c93e8",
+        "bookClass": "058cb32dbd100a2a",
+        "listClasses": "025bb2f4eff37a3f",
+        "getClassSession": "94ef7dd662398fa5",
+        "getBooking": "91697efd80da622b",
+        "cancelAppointment": "909ce844f0865611",
+        "rescheduleAppointment": "20b8b0bd67d9ad05",
+        "getMyBookings": "3202a659cffeb9c7",
+        "updateMyDetails": "f9abbff32539bb0e",
+        "getBookingForm": "f03f7b1796009b8a",
+        "getReviews": "04d21d72592322d6",
+        "listGalleryImages": "20bff4e7d729b139",
+        "checkPromoCode": "ecb4b6531b85d997"
       }
     },
     "providers.sevenrooms": {
@@ -234528,7 +235119,7 @@
         ]
       },
       "digests": {
-        "getBusiness": "c62d78e4af7eff86"
+        "getBusiness": "bf9e889f275be503"
       }
     },
     "providers.soulcycle": {
@@ -252467,33 +253058,33 @@
         "followTopic": "fda6f4f6455e5535",
         "setCommentUsername": "61fd74ce1cf2cb2e",
         "unfollowTopic": "41418c935f184225",
-        "searchArticles": "a1690f222ba3a16d",
+        "searchArticles": "0627b7ce1f1ecfd9",
         "getArticle": "2d2f68a2b80574d0",
         "getNewsletterIssue": "54f1f848e0fe376f",
-        "listNarratedArticles": "a132d0f3ad665e54",
-        "listPhotoStories": "a132d0f3ad665e54",
+        "listNarratedArticles": "a64b2f44a64162fc",
+        "listPhotoStories": "a64b2f44a64162fc",
         "listGames": "50893d58e6ae3ed5",
         "getBracketCity": "42df4afbde75c6d6",
         "getCrossword": "a927cc9b96ecbb3a",
         "listComments": "b684c2cec137c395",
         "listEvents": "3ae646038bb5cc0f",
         "getRabbithole": "6d4a6cc55cc3a8ba",
-        "getProject": "c806a731c406abbd",
-        "listProjects": "0ecf193366cfa366",
+        "getProject": "3fc19b77d78d839c",
+        "listProjects": "2593db3b2ddb6f6d",
         "listHeadlines": "603500a836eddcb6",
-        "listLatestArticles": "a132d0f3ad665e54",
+        "listLatestArticles": "a64b2f44a64162fc",
         "listSections": "a8694f7e7196bcaf",
-        "browseSection": "5042c632bb02cc55",
+        "browseSection": "ac8d84a5787290f8",
         "searchAuthors": "02663efdf8d5222b",
-        "getAuthor": "60e77cc0a93d2f14",
-        "listMostPopular": "a132d0f3ad665e54",
-        "browseTopic": "4d66fb432fa2a212",
-        "browseCategory": "c4557d32cbd7a4bc",
+        "getAuthor": "20f89f4ac2c76e20",
+        "listMostPopular": "a64b2f44a64162fc",
+        "browseTopic": "9069e6279d22e256",
+        "browseCategory": "80a6ad86e549a29b",
         "getRelatedArticles": "ab5ff0c9419b3c54",
-        "listMagazineIssues": "45bd2bd08e2ee2ae",
+        "listMagazineIssues": "421b8d43caa0f7ae",
         "getMagazineIssue": "8b0c257d3a820c65",
         "listNewsletters": "8626cad4d2b853f4",
-        "getNewsletter": "6a70c3997bdfa869",
+        "getNewsletter": "81e15eca4eb6c651",
         "subscribeToNewsletter": "b85a0f35564ed219",
         "getAccount": "4075d90134636cf4",
         "listMyNewsletters": "b6039ae7317e83ca",
@@ -252501,7 +253092,7 @@
         "changePassword": "7abfae7fb8b62787",
         "followAuthor": "43d871b5a3dafc42",
         "listPodcasts": "821e308d09deeeca",
-        "getPodcast": "2359c6e17a1aaa1c",
+        "getPodcast": "444d859c41abc4ef",
         "signup": "853afec9aa9b1ce4",
         "confirmSignup": "1133be0714ce7767"
       }
@@ -256469,6 +257060,24 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -256483,7 +257092,9 @@
         "getVenue": "3a8cef17a42b5b70",
         "listClassifications": "1ea7127fe4c7cb09",
         "getEvent": "01849d8d7e58dcdb",
-        "listEventOffers": "1345ff583ac92c4d"
+        "listEventOffers": "1345ff583ac92c4d",
+        "signup": "edb8322fed4d4ce9",
+        "confirmSignup": "d05add494d9942d7"
       }
     },
     "providers.ticketmaster_mx": {
@@ -260945,8 +261556,8 @@
         ]
       },
       "digests": {
-        "listLatest": "f62eb7145b2ea892",
-        "search": "7c43c9b875fa5bd3"
+        "listLatest": "fb3790dd51557857",
+        "search": "9761eefa1dc25886"
       }
     },
     "providers.topcashback": {
@@ -270634,22 +271245,22 @@
         ]
       },
       "digests": {
-        "listSections": "3501565f542c3184",
-        "browseSection": "ea4bc6f8ec532953",
-        "searchNews": "46540165aa72bb18",
-        "listHomepageHeadlines": "403968c6df06dfbd",
-        "getArticle": "fd166c62cb15c7d1",
-        "getScores": "c5a8d96bb9e550b2",
-        "getCrossword": "bb77a42ac48a6243",
-        "getElectionResults": "fcc7e4a54d6bc7b0",
-        "getStandings": "c798534fec08087c",
-        "listNewsletters": "432f4e22e3083e7c",
-        "listPuzzles": "252ee035d8848998",
-        "getPuzzle": "dc43248204419f0d",
-        "listVideos": "1c8e3af16ff6af37",
-        "getVideo": "a832d88b7339e226",
-        "signup": "2adf3a74749c51b1",
-        "confirmSignup": "12dc0f390f4e49da"
+        "listSections": "508d667e9b453f4d",
+        "browseSection": "20e18aa5b4fc1251",
+        "searchNews": "af2188cc68bd3447",
+        "listHomepageHeadlines": "4be450b4c1245eae",
+        "getArticle": "e5c5b819718f1dc9",
+        "getScores": "7e6cd92f257c720a",
+        "getCrossword": "851468d3ba7209e6",
+        "getElectionResults": "b4a6fd5f8446c120",
+        "getStandings": "6f751a1230a9053a",
+        "listNewsletters": "5ccc9d68b22efe31",
+        "listPuzzles": "67bf6e77293c44ef",
+        "getPuzzle": "71c904a0701d64b0",
+        "listVideos": "7428726613cf2539",
+        "getVideo": "7f8cd0ddcaac2481",
+        "signup": "ebaf139ac441b65d",
+        "confirmSignup": "e481575b382cf26c"
       }
     },
     "providers.usbank": {
@@ -276150,38 +276761,38 @@
         ]
       },
       "digests": {
-        "search": "257c05af87ac241f",
-        "getWeeklyAd": "b2340d7ef6e21b5f",
-        "findStores": "d0f2b02ff46ded44",
-        "listDepartments": "89151c7875a12483",
-        "browseCategory": "e8a03bf951a1c5ac",
-        "findBrand": "9704fa5b62bbeb04",
-        "browseBrand": "750bda6a70cc09a6",
-        "listDeals": "cf9063d01bfab069",
-        "suggestSearches": "67db4d0c090dbe80",
-        "listReviews": "ee2f9050bc57657a",
-        "listSellerOffers": "b8059e0a5ff7b936",
-        "getProduct": "9ce942b43048cd46",
-        "getSeller": "c57447bbd137ddb0",
-        "getStore": "0c56a9aaaae3a51d",
-        "getAccountProfile": "0a0ab03ce7bcf0bd",
-        "listOrders": "0a0ab03ce7bcf0bd",
-        "getOrder": "e2cd85429cf7d579",
-        "listPurchasedItems": "0a0ab03ce7bcf0bd",
-        "listLists": "0a0ab03ce7bcf0bd",
-        "getList": "098bb12ebf1627d5",
-        "createList": "46ef6433d43777c1",
-        "addToList": "90d8bf7c9e593b8f",
-        "removeFromList": "90d8bf7c9e593b8f",
-        "getCart": "0a0ab03ce7bcf0bd",
-        "addToCart": "fb84fe84d5a15e2f",
-        "updateCartItem": "5214ff913d22434d",
-        "removeFromCart": "c5564c3cb74328ad",
-        "setPreferredStore": "7a0f7e8ac0dd93ae",
-        "getPickupDeliverySlots": "241b9b00d2a392f6",
-        "updateProfile": "58e131681ec15716",
-        "listAddresses": "0a0ab03ce7bcf0bd",
-        "addAddress": "501bcca5e529ffe0"
+        "search": "6533bd61226cdf2a",
+        "getWeeklyAd": "ced4c1cd434c16db",
+        "findStores": "209e1814e5256904",
+        "listDepartments": "45dd5d082caca461",
+        "browseCategory": "1e2643a028b627ee",
+        "findBrand": "aff0703b6b30e33c",
+        "browseBrand": "2fc4d78e6c73cb2c",
+        "listDeals": "be8d13abdad9b0f8",
+        "suggestSearches": "c677fc44aca8b0d3",
+        "listReviews": "25faf466f92946d5",
+        "listSellerOffers": "9e4a46a774bae326",
+        "getProduct": "6ce6398eacd69a12",
+        "getSeller": "431701f62dfd4c38",
+        "getStore": "50dc945368654c37",
+        "getAccountProfile": "d4c10df297dd04bc",
+        "listOrders": "d4c10df297dd04bc",
+        "getOrder": "5f4ec11c547360a3",
+        "listPurchasedItems": "d4c10df297dd04bc",
+        "listLists": "d4c10df297dd04bc",
+        "getList": "e5eb4d8f7cfabb85",
+        "createList": "e2b7e52e8fe0931c",
+        "addToList": "f0bdeddc9e96fe45",
+        "removeFromList": "f0bdeddc9e96fe45",
+        "getCart": "d4c10df297dd04bc",
+        "addToCart": "7fc3db29c684b868",
+        "updateCartItem": "6344ce2652fe5906",
+        "removeFromCart": "b41132be11786611",
+        "setPreferredStore": "74b13961513538e7",
+        "getPickupDeliverySlots": "6cc79f069b1e0abe",
+        "updateProfile": "a0b9b33534af9fb6",
+        "listAddresses": "d4c10df297dd04bc",
+        "addAddress": "067e3645f43d75e7"
       }
     },
     "providers.walmart_ca": {
@@ -282471,27 +283082,58 @@
         ]
       },
       "digests": {
-        "search": "bf299b28d83e49cf"
+        "search": "1c9b680dd21a7b46"
       }
     },
     "providers.wikidata": {
       "defs": {
         "WikidataEntityArgs": {
-          "k": "object",
-          "props": [
+          "k": "union",
+          "of": [
             {
-              "name": "id",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "language",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
             },
             {
-              "name": "language",
-              "schema": {
-                "k": "string"
-              },
-              "optional": true
+              "k": "object",
+              "props": [
+                {
+                  "name": "title",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "site",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "language",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
             }
           ]
         },
@@ -282595,9 +283237,9 @@
         ]
       },
       "digests": {
-        "search": "89edeb5114733575",
-        "getEntity": "ab7976214de3beee",
-        "sparql": "7715a46282d270f8"
+        "search": "d29463ba6e88d46f",
+        "getEntity": "2af3627e145956aa",
+        "sparql": "4420c8709aee7125"
       }
     },
     "providers.wikipedia": {
@@ -287935,36 +288577,36 @@
         ]
       },
       "digests": {
-        "userTimeline": "fb6debc49093268d",
-        "profile": "2be21a45bdbfcec0",
-        "post": "d98da8b089022874",
-        "getPlayback": "ddb3e4a1a062a69f",
-        "getPostReplies": "45bfc63e79441465",
-        "search": "638a1505947fcf50",
-        "listHomeFeed": "1cb6a2c9b3fee610",
-        "listBookmarks": "1cb6a2c9b3fee610",
-        "getListPosts": "1808c713b9d38e2e",
-        "listLists": "19a8d4ce125770f0",
-        "listNotifications": "4709b5847dbe3fa9",
-        "sendDirectMessage": "de0b3f424f966fb0",
-        "listFollowers": "953e31acad44bce4",
-        "listFollowing": "953e31acad44bce4",
-        "listConversations": "b161c8ccafab83cd",
-        "getConversation": "cd25c480a944cc01",
-        "createPost": "a0c3b115b728bac4",
-        "replyToPost": "523d03fc52ec4363",
-        "likePost": "c4bc7c19594ece42",
-        "repost": "2a4256334d2a9dfe",
-        "bookmarkPost": "fd3aed138dbbe6d4",
-        "followUser": "d2be39d6806764c5",
-        "blockUser": "4540a82d804a82e3",
-        "muteUser": "68c30e6205977595",
-        "listTrending": "b54b8fa54c81af6e",
-        "quotePost": "bcbe1462fe5e7675",
-        "deletePost": "578020980f59cd76",
-        "updateProfile": "c78d945d7c639c47",
-        "uploadProfilePicture": "15c9430f5b47d8bc",
-        "login": "10df7659703d1aaa"
+        "userTimeline": "8ddf94637ebcdeac",
+        "profile": "60b82fa0d95aa141",
+        "post": "ae7344fc6c8cc832",
+        "getPlayback": "3c13e2bbf1ce0b42",
+        "getPostReplies": "ffe12fd0c52fe71d",
+        "search": "bd566182663b3882",
+        "listHomeFeed": "223878ec98e0f7c0",
+        "listBookmarks": "223878ec98e0f7c0",
+        "getListPosts": "4d0d6dcab1a827f7",
+        "listLists": "03c5779a6d989c5b",
+        "listNotifications": "3149899375e1be9e",
+        "sendDirectMessage": "2a856eda3d5c7abd",
+        "listFollowers": "3e28eb6827568a9e",
+        "listFollowing": "3e28eb6827568a9e",
+        "listConversations": "8b3d1381bfc25cf5",
+        "getConversation": "53d9512d74d59b2b",
+        "createPost": "a1deefd12d4f6814",
+        "replyToPost": "39d2f5c591677a33",
+        "likePost": "30da71146674c0da",
+        "repost": "1d54aa4ecd269057",
+        "bookmarkPost": "09ae64cb2198704e",
+        "followUser": "6a5862bfc953ad74",
+        "blockUser": "73f3de7309a4ef45",
+        "muteUser": "fbe526463d4f9aac",
+        "listTrending": "73ddb0551b435a53",
+        "quotePost": "6839a637961abb62",
+        "deletePost": "160d3b16ca13c90f",
+        "updateProfile": "a07c393e4e7dbe62",
+        "uploadProfilePicture": "144be00ca7ca4250",
+        "login": "8942c689bb1c478d"
       }
     },
     "providers.x_ai": {
@@ -288732,7 +289374,7 @@
         "getQuote": "64d30a8b4cba6a11",
         "getTrendingTickers": "b59cfeca93169701",
         "getMarketSummary": "107dff0637494be6",
-        "getHistoricalPrices": "209fded2cf3879cb",
+        "getHistoricalPrices": "191799dfd375ffda",
         "getAnalystEstimates": "fce0367713c64711",
         "getNews": "728b9d35851d6bf6",
         "getHolders": "ffccb6858dc417bc",
@@ -292409,6 +293051,13 @@
                     "k": "string"
                   },
                   "optional": false
+                },
+                {
+                  "name": "withLicense",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -294212,57 +294861,57 @@
         ]
       },
       "digests": {
-        "search": "eb0fe89586ccea70",
-        "suggestSearches": "2fa53615e507d9a2",
-        "getDislikes": "64bd61a7dd1bbc13",
-        "embeddable": "2f223d08bc2d1704",
-        "getTranscript": "016ca01e512f13f3",
-        "findChannel": "dccd01c8d1c639b0",
-        "getVideo": "70c7d1ae8f349d7b",
-        "listComments": "9ec36df323d7e7e6",
-        "listCommentReplies": "b330f7aaa01cf3a0",
-        "commentsPage": "fceb4a64b3ae0d1f",
-        "listRelatedVideos": "7ce5d6ec6bc1dc93",
-        "listChapters": "d41b31e44e04529a",
-        "getLiveChat": "f6ce0c51e60dceba",
-        "listCaptionTracks": "3e2285a7fb237877",
-        "listStreamFormats": "96b1428874b8054f",
-        "getPlayableStream": "171d98dd642ba7df",
-        "getPlayback": "4b590863d8538e86",
-        "listHashtagVideos": "f3846ac4adc6a2bb",
-        "getChannel": "4d36f4164b5cbd08",
-        "listChannelVideos": "7403d6905c69e55f",
-        "listChannelShorts": "c35ef9dbc30565a6",
-        "listChannelLiveStreams": "9a1cd4522ffeb58b",
-        "listChannelPlaylists": "548d7da094419377",
-        "listChannelPosts": "7b95370cb0850ac2",
-        "searchWithinChannel": "486d79ab8b5db275",
-        "getPlaylist": "99eb2b84f33e855b",
-        "listPlaylistVideos": "254137dc248c2b7f",
-        "listHomeFeed": "432ce18cf59e397c",
-        "homeFeedPage": "a0624c8805e34b39",
-        "listWatchLater": "fc0b6d2467f0c6c8",
-        "listLikedVideos": "fc0b6d2467f0c6c8",
-        "listWatchHistory": "fc0b6d2467f0c6c8",
-        "createPlaylist": "ef35eb52690d6f40",
-        "createChannel": "f7347b5c12104640",
-        "addToPlaylist": "614fcd795e2915e9",
-        "removeFromPlaylist": "614fcd795e2915e9",
-        "updatePlaylist": "a3f1c1b92a611c21",
-        "deletePlaylist": "5ad9ccb8041a8e36",
-        "listSubscriptions": "57e9444181664017",
-        "subscribeToChannel": "800bd15b98d2143f",
-        "likeVideo": "7cf4269193576761",
-        "markWatched": "88c5b2dee675d29e",
-        "postComment": "bd2d746e091093e4",
-        "replyToComment": "79a835b958856dae",
-        "deleteComment": "433e525fabcd6b5d",
-        "listMyVideos": "124ce13686ff2baf",
-        "uploadVideo": "59327840f5497736",
-        "updateVideo": "5cf6f25b3f02fd10",
-        "setThumbnail": "75a09b0641b62444",
-        "deleteVideo": "c6ea4374f62def95",
-        "login": "6e280aa603dc0fa3"
+        "search": "3958119310174588",
+        "suggestSearches": "9d17aa2a62692294",
+        "getDislikes": "21d2d462ad804a67",
+        "embeddable": "830695d2a9600f99",
+        "getTranscript": "fa20d65c4dbe7554",
+        "findChannel": "ee71663eee3625ee",
+        "getVideo": "8a83d55504f83377",
+        "listComments": "6c54c1d58ddac305",
+        "listCommentReplies": "c4e077fe5d004731",
+        "commentsPage": "3d5d76d0ff4d0487",
+        "listRelatedVideos": "dfee457a93b5af11",
+        "listChapters": "6ca081f8d2dfefa1",
+        "getLiveChat": "a321f086da9ff34b",
+        "listCaptionTracks": "5c639d4ef5e1bad3",
+        "listStreamFormats": "ed0061afa293c021",
+        "getPlayableStream": "04598e72bb5aa8b2",
+        "getPlayback": "79f1b90595627bc2",
+        "listHashtagVideos": "ca51889b55d50b2f",
+        "getChannel": "20ae405ce6cbf953",
+        "listChannelVideos": "dd2d6eac6522c680",
+        "listChannelShorts": "a24029441cef426a",
+        "listChannelLiveStreams": "73dd0c9fa4112b20",
+        "listChannelPlaylists": "031d08c153d11936",
+        "listChannelPosts": "8dca918644d05928",
+        "searchWithinChannel": "1cd4f9e401ddacae",
+        "getPlaylist": "af6cb2fa2ab3368b",
+        "listPlaylistVideos": "00198fa8bf389ce0",
+        "listHomeFeed": "a656998570e49db9",
+        "homeFeedPage": "98910f441552e603",
+        "listWatchLater": "9f9e033983ee51da",
+        "listLikedVideos": "9f9e033983ee51da",
+        "listWatchHistory": "9f9e033983ee51da",
+        "createPlaylist": "b0d5b0f062b5ba57",
+        "createChannel": "1f53701d0ec56c6a",
+        "addToPlaylist": "75f9a03e80b21852",
+        "removeFromPlaylist": "75f9a03e80b21852",
+        "updatePlaylist": "db6322479e0518b6",
+        "deletePlaylist": "6c034611b95bce96",
+        "listSubscriptions": "96363e78ac411f08",
+        "subscribeToChannel": "df5ec9d8308094a6",
+        "likeVideo": "35e9fca21a62ca88",
+        "markWatched": "58064db3f81ef1b6",
+        "postComment": "3de8c47a1b117959",
+        "replyToComment": "ae1db65e892745b2",
+        "deleteComment": "478065bfc56562e4",
+        "listMyVideos": "c09999204b29db0f",
+        "uploadVideo": "2ee0628b745259f3",
+        "updateVideo": "9a54a5b1db648710",
+        "setThumbnail": "f78602b5dd512452",
+        "deleteVideo": "4fe5b23f4129d43e",
+        "login": "2b1be4e44d8da619"
       }
     },
     "providers.zen_planner": {

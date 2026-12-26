@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 75bc07760aa593528cbeb9c25b6205d5c2b83123ec588cc9ee581ea6fc807a39
-// 103 capabilities, 1329 providers, 8469 typed functions, 20 refused.
+// Manifest version: b7c180e11fe8457aa142ad8ba47ba6a51868740c81357197625d526483f70356
+// 103 capabilities, 1330 providers, 8483 typed functions, 20 refused.
 // 171,214 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,945 sites under bowmark.sites, 670,931 functions, sharing 6,939 interface(s).
 //
@@ -427,7 +427,7 @@ interface BrandResult {
      * address like gmail.com is refused). Lists are empty, never absent, when the homepage names
      * nothing of that kind. Colors are what the page declares (theme-color, tile color, mask-icon,
      * brand/primary/accent CSS variables); when it declares none, the most-used non-grey colours
-     * in its inline styles and SVG, marked `source: "page"`. Never sampled from images. Also:
+     * in its SVG logo or its own styles, marked `source: "page"`. Never sampled from images. Also:
      * `slogan` (the title's tagline half), `backdrops` (large share images), `stock` and
      * `employees` (from the Organization's JSON-LD), `isNsfw`, `industries.eic` (pairs from
      * context.dev's Industry/Subindustry enums, by keyword rules over what the page says about
@@ -11648,6 +11648,7 @@ interface AirbnbExperienceDetail {
   isTicketed: boolean;
   highlights: { type: string | null; title: string | null; description: string | null }[];
   agenda: string[];
+  agendaItems: { title: string; description: string | null }[]; // the same steps with the host's words on each (the page's What you'll do)
   thingsToKnow: { title: string | null; text: string | null }[];
   photoUrls: string[];
   reviews: AirbnbExperienceReview[];
@@ -11794,8 +11795,9 @@ interface AirbnbProfileUpdate {
     /**
      * One Airbnb Experience's page (airbnb.com/experiences/<id>): title, tagline, host and
      * about-host text, location, meeting point and coordinates, rating and review counts, the
-     * starting price label, highlights, agenda, things to know (guest requirements, cancellation)
-     * and photos. Pass `id` or the experience `url`; searchExperiences returns both.
+     * starting price label, highlights, agenda with what the host says of each step, things to
+     * know (guest requirements, what to bring, cancellation) and photos. Pass `id` or the
+     * experience `url`; searchExperiences returns both.
      */
     getExperience(args: {id?: string, url?: string}): Promise<AirbnbExperienceDetail>;
 
@@ -13563,6 +13565,13 @@ interface AmazonMarketOptions {
 
 type AmazonProductReference = string | { asin: string } | { product: string | { asin: string } } | { productUrl: string } | { url: string }; // a bare ASIN or product URL, `{ asin }`, or an ASIN-bearing search result — pass a row directly from `searchProducts().products`
 
+interface AmazonCoupon {
+  text: string; // Amazon's own line, e.g. "You pay $165.99 with coupon", "Extra 35% off when you subscribe"
+  discount: string | null; // what it takes off: "$31.00", "35%"
+  priceWithCoupon: number | null; // what one costs with it, when Amazon prints that (search rows do, product pages do not)
+  subscription: boolean; // true: only for a Subscribe & Save order, a one-time buyer pays `price`
+}
+
 interface AmazonProduct {
   asin: string;
   title: string;
@@ -13574,6 +13583,7 @@ interface AmazonProduct {
   ratingCount: number | null;
   sponsored: boolean;
   image: string | null; // the card's thumbnail URL
+  coupon: AmazonCoupon | null; // a coupon the buyer ticks; `price` does not include it. Null when none is shown
 }
 
 interface AmazonSearchResult {
@@ -13654,6 +13664,7 @@ interface AmazonProductDetail {
   breadcrumbs: string[];
   bestSellersRank: AmazonBestSellerRankEntry[];
   images: string[];
+  coupon: AmazonCoupon | null; // a coupon the buyer ticks; `price` does not include it. Null when none is shown
   soldBy: string | null;
   sellerId: string | null;
 }
@@ -13833,17 +13844,17 @@ interface SignedInOrderPage {
      * knows how many results exist and can keep paging. Pass page 2 to get rows 49-96, page 3 for
      * rows 97-144, etc. Returns `{ products, totalResultCount }` — the array is `products`, NOT
      * `results` — and each row is `{ asin, title, url, price, listPrice, rating, ratingCount,
-     * sponsored, image }`: `rating` is the 0-5 star average and `ratingCount` how many ratings it
-     * is over (there is no `reviewCount` or `starRating`), so rank the top-rated on those two and
-     * skip `sponsored` rows. Search Amazon's catalogue for what a person would type — "cast iron
-     * skillet", "usb c hub" — and get back the result cards as the site ranks them. The page
-     * parameter is fully supported: page 2 returns rows 49-96 (a genuinely different set, not page
-     * one repeated), page 3 returns rows 97-144, and you can continue paging to reach all 6000+
-     * results. The totalResultCount field tells you how many total rows exist so you can page
-     * efficiently. Optionally narrowed to a department, a brand, a price range (in the store's own
-     * currency), a sort order. A department, a sort or a price window Amazon would ignore is
-     * refused, naming what it takes. THE provider's door: every function below that takes an ASIN
-     * is fed by this one.
+     * sponsored, image, coupon }`: `rating` is the 0-5 star average and `ratingCount` how many
+     * ratings it is over (there is no `reviewCount` or `starRating`), so rank the top-rated on
+     * those two and skip `sponsored` rows. Search Amazon's catalogue for what a person would type
+     * — "cast iron skillet", "usb c hub" — and get back the result cards as the site ranks them.
+     * The page parameter is fully supported: page 2 returns rows 49-96 (a genuinely different set,
+     * not page one repeated), page 3 returns rows 97-144, and you can continue paging to reach all
+     * 6000+ results. The totalResultCount field tells you how many total rows exist so you can
+     * page efficiently. Optionally narrowed to a department, a brand, a price range (in the
+     * store's own currency), a sort order. A department, a sort or a price window Amazon would
+     * ignore is refused, naming what it takes. THE provider's door: every function below that
+     * takes an ASIN is fed by this one.
      */
     searchProducts(args: SearchProductsArgs): Promise<AmazonSearchResult>;
 
@@ -13852,7 +13863,7 @@ interface SignedInOrderPage {
      * storefront: "organic bananas", "sourdough bread" — and get the product cards with their
      * current price and list price. Same return shape as searchProducts: `{ products,
      * totalResultCount }`, each row `{ asin, title, url, price, listPrice, rating, ratingCount,
-     * sponsored, image }`; feed an `asin` to getProduct for detail. Optional `sort` (e.g.
+     * sponsored, image, coupon }`; feed an `asin` to getProduct for detail. Optional `sort` (e.g.
      * "price-asc-rank") and `page`. Prices are Amazon's national Whole Foods prices, not one
      * store's: picking a store needs a signed-in Prime address. When Amazon answers no results to
      * a session with no location (some exits), it sets guest ZIP 10001 and asks once more, and the
@@ -13889,13 +13900,13 @@ interface SignedInOrderPage {
 
     /**
      * Read one product page the way a shopper reads it: title, brand, ASIN, current price and list
-     * price, whether it is in stock, the star rating and how many ratings it has, the bullet-point
-     * features, the specification table, the images, its category breadcrumb, its Best Sellers
-     * Rank, and who it is sold by. Pass the search row itself, `{ asin: row.asin }`, or its
-     * ASIN/URL, a share link (a.co, amzn.to, amzn.eu) included. The URL selects the market: an
-     * amazon.co.za URL, or an ASIN with `{ market: "co.za" }`, answers from amazon.co.za in ZAR.
-     * Take the URL or ASIN from searchProducts; never guess one. The single most-wanted read on
-     * the whole site.
+     * price, the coupon a shopper can tick, whether it is in stock, the star rating and how many
+     * ratings it has, the bullet-point features, the specification table, the images, its category
+     * breadcrumb, its Best Sellers Rank, and who it is sold by. Pass the search row itself, `{
+     * asin: row.asin }`, or its ASIN/URL, a share link (a.co, amzn.to, amzn.eu) included. The URL
+     * selects the market: an amazon.co.za URL, or an ASIN with `{ market: "co.za" }`, answers from
+     * amazon.co.za in ZAR. Take the URL or ASIN from searchProducts; never guess one. The single
+     * most-wanted read on the whole site.
      */
     getProduct(asinOrUrl: AmazonProductReference, options?: AmazonMarketOptions): Promise<AmazonProductDetail>;
 
@@ -14152,7 +14163,7 @@ interface amctheatresSeatMap {
   url: string;
   free: number;
   taken: number;
-  rows: { row: string; seats: { seat: string; kind: string; free: boolean }[]; freeTogether: string[][] /* runs of 2+ free ordinary seats side by side; wheelchair and companion places are left out */ }[];
+  rows: { row: string; seats: { seat: string; kind: string; free: boolean; offCenter: number /* 0 = the middle of the room, 1 = its outermost seat */ }[]; freeTogether: string[][] /* runs of 2+ free ordinary seats side by side; wheelchair and companion places are left out */ }[];
 }
 
   /**
@@ -19432,7 +19443,8 @@ interface AshbyBoard {
      * posting as `description`, for reading requirements, tools named or visa lines across a whole
      * board in one call; it is left out by default because the text of a large board runs to
      * megabytes. Throws, caller-fixable, when Ashby has no board by that name — the company may
-     * use a different ATS (`bowmark.job_search.atCompany` finds which).
+     * use a different ATS (`bowmark.job_search.atCompany` finds which). One posting by its link
+     * (every location, full text, pay): `bowmark.providers.job_posting.getPosting`.
      */
     listJobs(company: string, options?: {descriptions?: boolean}): Promise<AshbyBoard>;
   }
@@ -34403,6 +34415,32 @@ interface CapterraCategoryVendor {
   reviewCount: number | null;
 }
 
+interface CapterraReview {
+  id: string;
+  source: string | null; // The site the review was written on; Capterra lists its sister sites' too
+  title: string | null;
+  comments: string | null; // The reviewer's overall comments.
+  pros: string | null;
+  cons: string | null;
+  summary: string | null; // What the page shows in place of the text for a G2 review.
+  overallRating: number | null; // 1-5 stars.
+  easeOfUseRating: number | null;
+  customerSupportRating: number | null;
+  valueForMoneyRating: number | null;
+  functionalityRating: number | null;
+  likelihoodToRecommend: number | null; // 0-10.
+  reviewerName: string | null; // As the page shows it.
+  reviewerJobTitle: string | null;
+  reviewerIndustry: string | null;
+  usedFor: string | null;
+  incentive: string | null;
+  alternativesConsidered: string[];
+  switchedFrom: string[];
+  switchReasons: string | null;
+  writtenOn: string | null; // ISO timestamp.
+  vendorReply: { text: string; writtenOn: string | null /* As the page shows it */ } | null;
+}
+
 interface CapterraNewListingsArgs {
   sinceId?: number; // Only listings with a higher id than this.
   limit?: number; // Default 25, at most 200.
@@ -34454,10 +34492,30 @@ interface CapterraProfileResult {
   website: null; // Not exposed on the page in a machine-readable place.
 }
 
+interface CapterraListReviewsArgs {
+  url: string; // The product's page or its reviews page
+  page?: number; // From 1, 25 reviews each; default the page the url names
+}
+
+interface CapterraListReviewsResult {
+  id: number;
+  url: string; // The reviews page that was read.
+  rating: number | null; // The product's average, 0 to 5.
+  easeOfUseRating: number | null;
+  customerSupportRating: number | null;
+  results: CapterraReview[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
   /**
    * Capterra's public software directory. newListings returns the newest product listings from
    * the sitemap; categoryVendors returns a category page's ranked vendors with rating and review
-   * count; profile returns one product's category, description and review count.
+   * count; profile returns one product's category, description and review count; listReviews
+   * returns its reviews, page by page.
    */
   interface Unit {
     /**
@@ -34480,6 +34538,15 @@ interface CapterraProfileResult {
      * the page does not expose the vendor site in a machine-readable place.
      */
     profile(args: CapterraProfileArgs): Promise<CapterraProfileResult>;
+
+    /**
+     * The reviews of one Capterra product, 25 per page in the site's order: title, comments, pros,
+     * cons, star ratings, reviewer as shown (name, job title, industry, how long used), what they
+     * considered or switched from, vendor reply and date. url is the product's page or its reviews
+     * page (https://www.capterra.com/p/<id>/<name>/reviews/?page=3 reads page 3); page overrides
+     * it. total is the site's review count, rating its average.
+     */
+    listReviews(args: CapterraListReviewsArgs): Promise<CapterraListReviewsResult>;
   }
 }
 
@@ -51636,6 +51703,7 @@ interface NewLiquorApplicationsArgs {
 
 interface WaLcbApplicationsResult {
   applications: WaLcbApplication[];
+  count: number;
   datasetId: string;
   soql: Record<string, string>;
   coverage: ListCoverage; // more applications past `limit`: pass `coverage.nextCursor` back as `after` with the same filters
@@ -64025,10 +64093,31 @@ interface EventbriteOrganizerRef {
   url: string | null;
 }
 
+interface EventbriteLineupRow {
+  name: string;
+  tagline: string | null;
+  bio: string | null;
+  headliner: boolean;
+  imageUrl: string | null;
+  links: string[]; // their own site and social pages, as the event page links them
+}
+
+interface EventbriteAgendaRow {
+  tab: string | null; // the day or track the page files it under
+  title: string;
+  startTime: string | null; // event-local
+  endTime: string | null;
+  description: string | null;
+  hosts: string[];
+}
+
 interface EventbriteEventDetail {
   id: string;
   title: string;
-  description: string | null;
+  description: string | null; // the short summary under the title
+  overview: string | null; // the page's whole Overview, as text
+  lineup: EventbriteLineupRow[]; // speakers, guests or performers the page shows; [] when it shows none
+  agenda: EventbriteAgendaRow[];
   url: string;
   startDate: string | null;
   startTime: string | null;
@@ -64063,6 +64152,15 @@ interface EventbriteOrganizerDetail {
   hasMoreUpcoming: boolean;
 }
 
+interface EventbriteOrganizerEvents {
+  organizerId: string;
+  when: "upcoming" | "past";
+  events: EventbriteEventRow[];
+  page: number;
+  total: number;
+  hasMore: boolean;
+}
+
 interface EventbriteListNearbyCitiesArgs {
   placeCode: string; // The place: a city with its state ("Boise, ID"), a location slug ("id--boise") or eventbrite.com/d/<slug>/ link, or Eventbrite's own numeric place id ("85917479"). E.g. "85917479".
 }
@@ -64089,9 +64187,10 @@ interface EventbriteListNearbyCitiesResult {
     searchEvents(args: EventbriteSearchArgs): Promise<EventbriteSearchResult>;
 
     /**
-     * Returns one event in full: title, description, start/end time, venue (name, address,
-     * lat/long), organizer (id, name, url), category tags, sales status and ticket price range —
-     * taking an Eventbrite event url or its numeric id.
+     * Returns one event in full: title, short description, the page's whole Overview text
+     * (`overview`), its speakers, guests or performers (`lineup`, with bio and links), its agenda,
+     * start/end time, venue (name, address, lat/long), organizer (id, name, url), category tags,
+     * sales status and ticket price range — taking an Eventbrite event url or its numeric id.
      */
     getEvent(args: {eventIdOrUrl: string}): Promise<EventbriteEventDetail>;
 
@@ -64105,11 +64204,19 @@ interface EventbriteListNearbyCitiesResult {
 
     /**
      * Reads an organizer's public page — name, bio, verification status, website,
-     * follower/hosting-tenure/total-events/attendees-hosted stats, and their upcoming events —
-     * taking an organizer url, the numeric organizer id found on any of their events, or an event
-     * url (its organizer).
+     * follower/hosting-tenure/total-events/attendees-hosted stats, and their first 12 upcoming
+     * events (listOrganizerEvents reads the rest, and the past ones) — taking an organizer url,
+     * the numeric organizer id found on any of their events, or an event url (its organizer).
      */
     getOrganizer(args: {organizerIdOrUrl: string}): Promise<EventbriteOrganizerDetail>;
+
+    /**
+     * Lists an organizer's own events, 50 a page: every upcoming one, soonest first, or with when:
+     * "past" the ones already held, latest first — each with id, title, url, start and venue, plus
+     * the total. Call again with "page" incremented while hasMore is true. Takes what getOrganizer
+     * takes: an organizer url, its numeric id, or an event url (its organizer).
+     */
+    listOrganizerEvents(args: {organizerIdOrUrl: string, when?: "upcoming" | "past" /* default upcoming */, page?: number}): Promise<EventbriteOrganizerEvents>;
 
     /**
      * Reads the signed-in caller's saved ('liked') events — needs the caller signed in to
@@ -66715,7 +66822,7 @@ interface FandangoSeatMap {
   reserved: boolean; // false: sold without seat numbers, so no rows and every other field null
   free: number | null;
   taken: number | null;
-  rows: { row: string; seats: { seat: string; kind: "seat" | "wheelchair space" | "companion seat"; free: boolean }[]; freeTogether: string[][] /* runs of 2+ free ordinary seats side by side */ }[];
+  rows: { row: string; seats: { seat: string; kind: "seat" | "wheelchair space" | "companion seat"; free: boolean; offCenter: number /* 0 = the middle of the room, 1 = its outermost seat */ }[]; freeTogether: string[][] /* runs of 2+ free ordinary seats side by side */ }[];
 }
 
   /**
@@ -66800,8 +66907,9 @@ interface SuggestTitle {
 }
 
 interface GetArticleArgs {
-  title: string;
-  wiki?: string;
+  title?: string; // The article's title, or its full link; needed unless url is given
+  wiki?: string; // Not needed with a full link
+  url?: string; // The article's full link
 }
 
 interface Article {
@@ -66813,13 +66921,15 @@ interface Article {
 }
 
 interface GetSummaryArgs {
-  title: string;
+  title?: string;
   wiki?: string;
+  url?: string; // The article's full link, instead of the title
 }
 
 interface GetSectionsArgs {
-  title: string;
+  title?: string;
   wiki?: string;
+  url?: string; // The article's full link, instead of the title
 }
 
 interface Section {
@@ -66831,14 +66941,16 @@ interface Section {
 }
 
 interface GetSectionArgs {
-  title: string;
+  title?: string;
   wiki?: string;
+  url?: string; // The article's full link, instead of the title
   section: string;
 }
 
 interface GetWikitextArgs {
-  title: string;
+  title?: string;
   wiki?: string;
+  url?: string; // The article's full link, instead of the title
 }
 
 interface Wikitext {
@@ -66848,8 +66960,9 @@ interface Wikitext {
 }
 
 interface GetInfoboxArgs {
-  title: string;
+  title?: string;
   wiki?: string;
+  url?: string; // The article's full link, instead of the title
 }
 
 interface Infobox {
@@ -66859,8 +66972,9 @@ interface Infobox {
 }
 
 interface ListLinksArgs {
-  title: string;
+  title?: string;
   wiki?: string;
+  url?: string; // The article's full link, instead of the title
   limit?: number; // How many rows to return (default 50, at most 5000). Paging stops there.
 }
 
@@ -66870,8 +66984,9 @@ interface LinkedPage {
 }
 
 interface ListBacklinksArgs {
-  title: string;
+  title?: string;
   wiki?: string;
+  url?: string; // The article's full link, instead of the title
   limit?: number; // How many rows to return (default 50, at most 5000). Paging stops there.
 }
 
@@ -66882,8 +66997,9 @@ interface Backlink {
 }
 
 interface ListExternalLinksArgs {
-  title: string;
+  title?: string;
   wiki?: string;
+  url?: string; // The article's full link, instead of the title
   limit?: number; // How many rows to return (default 50, at most 5000). Paging stops there.
 }
 
@@ -66892,8 +67008,9 @@ interface ExternalLink {
 }
 
 interface ListCategoriesArgs {
-  title: string;
+  title?: string;
   wiki?: string;
+  url?: string; // The article's full link, instead of the title
   limit?: number; // How many rows to return (default 50, at most 5000). Paging stops there.
 }
 
@@ -66914,8 +67031,9 @@ interface CategoryMember {
 }
 
 interface ListImagesArgs {
-  title: string;
+  title?: string;
   wiki?: string;
+  url?: string; // The article's full link, instead of the title
   limit?: number; // How many rows to return (default 50, at most 5000). Paging stops there.
 }
 
@@ -66938,8 +67056,9 @@ interface ImageInfo {
 }
 
 interface ListRevisionsArgs {
-  title: string;
+  title?: string;
   wiki?: string;
+  url?: string; // The article's full link, instead of the title
   limit?: number; // How many rows to return (default 50, at most 5000). Paging stops there.
 }
 
@@ -74104,10 +74223,13 @@ interface FreelancerSkillPage {
   interface Unit {
     /**
      * Searches the OPEN projects (freelance jobs) on freelancer.com by `query`, `skills` (names,
-     * see listSkills) and `type` ("fixed" or "hourly"); with no argument, the newest ones. Each
-     * row has budget, bid count, average bid, skills and description.
+     * see listSkills) and `type` ("fixed" or "hourly"); with no argument, the newest ones. Takes
+     * the address of a project list too (https://www.freelancer.com/jobs/php/,
+     * /job-search/quote-calculator/), with its price filters (`?fixed_min=500`, `hourly_max=40`:
+     * average budget, in US dollars). Each row has budget, bid count, average bid, skills and
+     * description.
      */
-    searchProjects(args: {query?: string, skills?: string | string[], type?: "fixed" | "hourly", page?: number, limit?: number}): Promise<FreelancerProjectPage>;
+    searchProjects(args: {query?: string, url?: string /* A project list page, read in place of query and skills */, skills?: string | string[], type?: "fixed" | "hourly", page?: number, limit?: number}): Promise<FreelancerProjectPage>;
 
     /** Reads one freelancer.com project by id or URL: description, budget, bids, skills and status. */
     getProject(args: string | number): Promise<FreelancerProject>;
@@ -100882,18 +101004,48 @@ interface jobPostingPay {
   warnings: string[];
 }
 
+interface jobPosting {
+  url: string;
+  via: "workday" | "workable" | "smartrecruiters" | "greenhouse" | "page";
+  open: boolean; // false when the employer took the posting down
+  title: string | null;
+  company: string | null; // As the site writes it; on Workable the account name in the link
+  locations: string[]; // Every location the posting names
+  remote: boolean | null; // null when the site has no remote field for it
+  workplace: string | null; // The site's own word
+  employmentType: string | null;
+  department: string | null;
+  posted: string | null; // Date posted, yyyy-mm-dd
+  postedText: string | null; // Workday's own words
+  requisitionId: string | null;
+  description: string | null; // The full text, one line per paragraph or list item
+  pay: postedPay | null; // The best-labelled pay; null when none is stated
+  payRanges: postedPay[]; // Every range stated, e.g. one per level or region
+  warnings: string[];
+}
+
   /**
-   * The pay an employer wrote on a job posting's own page: structured salary data when present,
-   * else the pay range in the description. Takes the posting's link.
+   * One job posting's own page, whole or only its pay: title, every location, remote or not,
+   * date, description, and the pay an employer wrote (structured salary data when present, else
+   * the ranges in the description). Takes the posting's link.
    */
   interface Unit {
+    /**
+     * One job posting read from its own page, live: title, company, every location, remote or not,
+     * employment type, date posted, requisition id, the full description and every pay range it
+     * states. `url` is the posting's link: a myworkdayjobs.com, apply.workable.com,
+     * jobs.ashbyhq.com, jobs.smartrecruiters.com, Greenhouse, Lever or personio.de job page, or a
+     * company's own careers page. `open: false` when the employer took it down.
+     */
+    getPosting(posting: string | {url: string}): Promise<jobPosting>;
+
     /**
      * The pay stated on one job posting's own page, live. `url` is the posting's link (a Workday,
      * Greenhouse, Lever, iCIMS, SmartRecruiters or any careers page). Returns `{ pay }` with min,
      * max, period (as the page states it, never converted) and where on the page it was read, or
      * `pay: null` when the page states none.
      */
-    readPay(posting: string): Promise<jobPostingPay>;
+    readPay(posting: string | {url: string}): Promise<jobPostingPay>;
   }
 }
 
@@ -101491,6 +101643,68 @@ interface JustinwineTastingAvailability {
      * "Isosceles Only") to filter to one tier.
      */
     listClubTiers(category?: string): Promise<JustinwineClubTier[]>;
+  }
+}
+
+declare namespace BowmarkProvider_justwatch {
+  // ── JustWatch — the unit's own declarations, verbatim ──
+interface JustWatchOffer {
+  service: string;
+  serviceCode: string;
+  type: string; // flatrate (subscription), ads, free, rent or buy
+  price: number | null; // rent and buy only
+  currency: string | null;
+  qualities: string[];
+  url: string | null; // where to watch it
+}
+
+interface JustWatchTitle {
+  id: string;
+  type: "movie" | "show";
+  title: string;
+  year: number | null;
+  releaseDate: string | null;
+  runtimeMinutes: number | null;
+  ageRating: string | null;
+  genres: string[];
+  description: string | null;
+  imdbId: string | null;
+  tmdbId: string | null;
+  imdbScore: number | null;
+  imdbVotes: number | null;
+  tmdbScore: number | null;
+  tomatoMeter: number | null; // Rotten Tomatoes percent
+  url: string; // its JustWatch page; pass to getTitle
+  posterUrl: string | null;
+  offers: JustWatchOffer[];
+}
+
+interface JustWatchService {
+  service: string; // pass to listServiceTitles
+  name: string;
+  code: string;
+  monetization: string[];
+}
+
+  /**
+   * JustWatch streaming guide: the movies and shows on Netflix, Prime Video, Disney+ and other
+   * services by country, and where to stream, rent or buy a title.
+   */
+  interface Unit {
+    /** The streaming services JustWatch covers in a country, with the id each is called by. */
+    getServices(args: {country?: string}): Promise<{ country: string; services: JustWatchService[] }>;
+
+    /**
+     * Movies and TV shows on one streaming service (Netflix, Amazon Prime Video, Disney+) in a
+     * country, 40 a page, with ratings and watch links.
+     */
+    listServiceTitles(args: string | {service: string, country?: string, type?: "movie" | "show", sort?: "popular" | "newest" | "imdbScore" | "title", page?: number}): Promise<{ results: JustWatchTitle[]; total: number | null /* the site's count; it serves the first 1,999 */; page: number; pageCount: number | null; returned: number; warnings: string[]; country: string; service: string }>;
+
+    /** Search JustWatch for a movie or show and see where to watch it. */
+    searchTitles(args: string | {query: string, country?: string, type?: "movie" | "show", page?: number}): Promise<{ results: JustWatchTitle[]; total: number | null /* the site's count; it serves the first 1,999 */; page: number; pageCount: number | null; returned: number; warnings: string[]; country: string; query: string }>;
+
+    /** One movie or show: details and every way to stream, rent or buy it. */
+    getTitle(args: string | {url: string, country?: string}): Promise<JustWatchTitle>;
   }
 }
 
@@ -123969,11 +124183,17 @@ interface RecentThread {
     /** Every forum on NamePros with its id, name and url. */
     getForums(): Promise<{ forums: Forum[] }>;
 
-    /** One page of a forum's threads; forum is a name, id or url from getForums(). */
-    listThreads(args: {forum: string, page?: number /* from 1 */}): Promise<ThreadPage>;
+    /**
+     * One page of a forum's threads, the ones the forum's page lists; forum is a name, id or url
+     * from getForums() (a url ending in /page-3 reads page 3).
+     */
+    listThreads(args: {forum: string, page?: number /* from 1; default the page the url names */}): Promise<ThreadPage>;
 
-    /** One page of a thread's posts; thread is its url or id. */
-    getThread(args: {thread: string, page?: number}): Promise<Thread>;
+    /**
+     * One page of a thread's posts; thread is its url or id (a url ending in /page-23 reads page
+     * 23).
+     */
+    getThread(args: {thread: string, page?: number /* from 1; default the page the url names */}): Promise<Thread>;
 
     /** The threads with the newest activity across all of NamePros. */
     getRecentThreads(): Promise<{ threads: RecentThread[] }>;
@@ -127376,6 +127596,7 @@ interface NintendoProduct {
   regularPrice: number | null;
   finalPrice: number | null;
   discounted: boolean | null;
+  saleEndsAt: string | null; // when the sale price ends, ISO 8601 UTC; null when not on sale
   imageUrl: string | null;
   availability: string[]; // the site's own labels — read the values off a result, never guess one from prose
   features: string[]; // the site's own labels — read the values off a result, never guess one from prose
@@ -127401,6 +127622,7 @@ interface NintendoProductSummary {
   regularPrice: number | null;
   finalPrice: number | null;
   discounted: boolean | null;
+  saleEndsAt: string | null; // when the sale price ends, ISO 8601 UTC; null when not on sale
   stockStatus: string | null; // the site's own label — read the value off a result, never guess one from prose
   availability: string[]; // the site's own labels — read the values off a result, never guess one from prose
   categoryIds: string[]; // matches listCategories' id, so a result's own category can feed browseCategory
@@ -127457,8 +127679,8 @@ interface NintendoRewardsBalance {
   interface Unit {
     /**
      * Reads one Nintendo store product page the way a shopper would: name, platform, current and
-     * list price, in-stock flag, description, box art, genre/feature tags and compatibility note.
-     * Takes a urlKey or a nintendo.com product url, or a urlKey off
+     * list price, when a sale ends, in-stock flag, description, box art, genre/feature tags and
+     * compatibility note. Takes a urlKey or a nintendo.com product url, or a urlKey off
      * searchProducts/browseCategory/listCategories.
      */
     getProduct(ref: string): Promise<NintendoProduct>;
@@ -127486,7 +127708,8 @@ interface NintendoRewardsBalance {
 
     /**
      * Lists what is on sale on the Nintendo store right now — the site's own Sales and deals
-     * listing — each product with its regular and sale price. `limit` defaults to 20.
+     * listing — each product with its regular and sale price and when the sale ends. `limit`
+     * defaults to 20.
      */
     listDeals(options?: {limit?: number}): Promise<NintendoSearchResult>;
 
@@ -133632,8 +133855,9 @@ interface ophanimus_comPage {
 
     /**
      * Reads one ophanimus.com page by url or path (e.g. "/" for what the product is, "/lore/") and
-     * returns its title, meta description and visible text. THROWS if the page does not exist
-     * (404) or names another host.
+     * returns its title, meta description and visible text. A page with a language switch reads in
+     * Chinese with `?lang=zh-Hans` in its url. THROWS if the page does not exist (404) or names
+     * another host.
      */
     getPage(url: string): Promise<ophanimus_comPage>;
   }
@@ -134136,6 +134360,26 @@ interface ottoProduct {
   colors: { label: string; selected: boolean; available: boolean; image: string | null }[];
 }
 
+interface ottoSellerOffer {
+  seller: string; // "OTTO" when OTTO sells it itself
+  soldByOtto: boolean;
+  price: number; // without shipping, and without an OTTO UP member discount
+  originalPrice: number | null; // the UVP or earlier price it is cut from
+  currency: "EUR";
+  shippingCost: number | null; // 0 when free
+  soldOut: boolean;
+  delivery: string | null; // the site's own words, e.g. "bis Do., 31. Dez. bei dir"; null when sold out
+  variationId: string;
+}
+
+interface ottoSellerOffers {
+  name: string;
+  variant: string | null; // the colour or size these offers are for
+  variationId: string;
+  url: string;
+  offers: ottoSellerOffer[]; // in OTTO's own order, not by price
+}
+
 interface ottoSearchPrice {
   currentAmount: number;
   currentDisplay: string;
@@ -134171,12 +134415,23 @@ interface ottoSearchQuery {
   interface Unit {
     /**
      * Reads one OTTO product page — price (current + UVP/discount when on sale), availability,
-     * delivery-time estimate, images, brand, rating and size/color variant options. `url` is the
-     * product's own `/p/<slug>-<id>/` URL or path, with whatever id the site put on it
-     * (`-C1991039245`, `-CS06JH0ZO`, `-S040O0KR`, `-2035356882`), typically a `search` row's
-     * `url`. THROWS when the page does not carry a product (bad slug, retired listing).
+     * delivery-time estimate, images, brand, rating and size/color variant options. For the seller
+     * and every other seller's price call `listSellerOffers`. `url` is the product's own
+     * `/p/<slug>-<id>/` URL or path, with whatever id the site put on it (`-C1991039245`,
+     * `-CS06JH0ZO`, `-S040O0KR`, `-2035356882`), typically a `search` row's `url`. THROWS when the
+     * page does not carry a product (bad slug, retired listing).
      */
     getProduct(url: string): Promise<ottoProduct>;
+
+    /**
+     * Every seller of one OTTO article with that seller's price, shipping cost, delivery estimate
+     * and stock, the cheapest way to see who else sells it: OTTO is a marketplace, and
+     * `getProduct` reads only the offer OTTO puts first and does not name its seller. `url` is a
+     * `search` row's `url` or a product URL; the offers are for the colour or size its
+     * `?variationId=` names, or for the one the page opens on without it (that takes a browser
+     * read first, about 15 s). Prices are EUR with VAT, shipping not included.
+     */
+    listSellerOffers(url: string): Promise<ottoSellerOffers>;
 
     /**
      * Searches OTTO's catalog for a free-text keyword the way the site's own search bar does,
@@ -137654,6 +137909,7 @@ interface PphFreelancerPage {
 
 interface PphProjectSearch {
   query?: string;
+  url?: string; // A project list page, read in place of query and category
   category?: "artificial-intelligence" | "business" | "design" | "digital-marketing" | "marketing-branding-sales" | "music-audio" | "social-media" | "technology-programming" | "video-photography" | "writing-translation";
   sort?: "relevance" | "popularity" | "latest" | "ending" | "budget";
   priceType?: "fixed_price" | "hourly";
@@ -137682,7 +137938,8 @@ interface PphFreelancerSearch {
   interface Unit {
     /**
      * Searches PeoplePerHour's open freelance jobs and projects: title, budget, fixed or hourly,
-     * category, proposals and client, 20 per page.
+     * category, proposals and client, 20 per page. Takes keywords or the address of a project
+     * list, e.g. https://www.peopleperhour.com/freelance-calculator-jobs?page=2.
      */
     searchProjects(args?: PphProjectSearch): Promise<PphProjectPage>;
 
@@ -137857,7 +138114,8 @@ interface PersonioBoard {
      * Every open position on one company's Personio job page, live. `company` is the Personio
      * subdomain ("ottonova"), a {company}.jobs.personio.de URL, or the company name. Throws,
      * caller-fixable, when Personio has no such job page — the company may use a different ATS
-     * (`bowmark.job_search.atCompany` finds which).
+     * (`bowmark.job_search.atCompany` finds which). One posting by its link (every location, full
+     * text, pay): `bowmark.providers.job_posting.getPosting`.
      */
     listJobs(company: string): Promise<PersonioBoard>;
   }
@@ -144727,6 +144985,21 @@ interface PushpressMyInvoices {
 
 declare namespace BowmarkProvider_pypi {
   // ── PyPI — the unit's own declarations, verbatim ──
+interface PypiFile {
+  filename: string;
+  url: string;
+  sizeBytes: number | null;
+  uploadedAt: string | null;
+  yanked: boolean;
+}
+
+interface PypiRelease {
+  version: string;
+  uploadedAt: string | null; // its first file's upload, ISO 8601 UTC
+  prerelease: boolean; // an alpha, beta, rc or dev version
+  yanked: boolean;
+}
+
 interface PypiProject {
   name: string;
   version: string;
@@ -144738,6 +145011,14 @@ interface PypiProject {
   homePage: string | null;
   projectUrls: Record<string, string>; // "Homepage", "Source", "Documentation" …
   url: string; // the project's pypi.org page
+  requiresPython: string | null; // e.g. ">=3.10"
+  license: string | null;
+  requiresDist: string[]; // dependencies as published, e.g. "idna<4,>=2.5"
+  yanked: boolean; // the current version was withdrawn by its owner
+  yankedReason: string | null;
+  files: PypiFile[]; // the current version's files
+  releases: PypiRelease[]; // every version, newest upload first, at most 100
+  releaseCount: number;
 }
 
   /**
@@ -144748,8 +145029,9 @@ interface PypiProject {
     /**
      * One PyPI project's current metadata off PyPI's documented JSON API
      * (https://pypi.org/pypi/<name>/json): version, summary, author and maintainer with the emails
-     * they published, homepage and project links. Null when PyPI has no project of that name (its
-     * 404).
+     * they published, homepage and project links, the Python it requires, dependencies, license,
+     * the current version's files with upload times, and the last 100 releases with date,
+     * pre-release and yanked flags. Null when PyPI has no project of that name (its 404).
      */
     getProject(name: string): Promise<PypiProject | null>;
   }
@@ -151393,6 +151675,105 @@ interface RtAudienceReviews {
   coverage: ListCoverage;
 }
 
+interface RtBrowseArgs {
+  list?: "movies_in_theaters" | "movies_at_home" | "movies_coming_soon" | "tv_series_browse"; // Default "movies_in_theaters".
+  genre?: string; // Genre slug, e.g. "horror".
+  service?: string; // Streaming service slug, e.g. "netflix".
+  certifiedFresh?: boolean;
+  sort?: "popular" | "newest" | "top_box_office";
+  after?: string; // coverage.nextCursor of an earlier answer.
+}
+
+interface RtBrowseRow {
+  kind: "movie" | "tv";
+  title: string;
+  path: string; // Pass to getTitle.
+  url: string;
+  tomatometer: number | null;
+  certifiedFresh: boolean;
+  audienceScore: number | null;
+  releaseText: string | null; // As worded, e.g. "Opened Dec 22, 2026".
+}
+
+interface RtBrowseResponse {
+  list: string;
+  heading: string | null;
+  results: RtBrowseRow[];
+  coverage: ListCoverage;
+}
+
+interface RtSeriesRef {
+  title: string;
+  path: string;
+}
+
+interface RtEpisodeRow {
+  number: number | null;
+  path: string; // Pass to getTvEpisode.
+  title: string;
+  airDate: string | null; // As worded, e.g. "Jun 22, 2022".
+  description: string | null;
+}
+
+interface RtTvSeason {
+  path: string;
+  url: string;
+  series: RtSeriesRef;
+  season: number | null;
+  releaseDate: string | null; // ISO date.
+  synopsis: string | null;
+  genres: string[];
+  tomatometer: RtTomatometer | null;
+  popcornmeter: RtPopcornmeter | null;
+  episodeCount: number | null;
+  episodes: RtEpisodeRow[];
+}
+
+interface RtTvEpisode {
+  path: string;
+  url: string;
+  title: string;
+  series: RtSeriesRef;
+  season: number | null;
+  episode: number | null;
+  airDate: string | null; // ISO date.
+  synopsis: string | null;
+  genres: string[];
+  directors: string[];
+  cast: string[];
+  tomatometer: RtTomatometer | null;
+  popcornmeter: RtPopcornmeter | null;
+}
+
+interface RtCelebrityOptions {
+  kind?: "movie" | "tv"; // Default "movie".
+  after?: string; // coverage.nextCursor of an earlier answer.
+}
+
+interface RtCredit {
+  title: string;
+  path: string; // Pass to getTitle.
+  url: string;
+  year: string | null; // Year, or a TV run like "2026 - Present".
+  credits: string | null;
+  character: string | null;
+  tomatometer: number | null;
+  certifiedFresh: boolean;
+  audienceScore: number | null;
+}
+
+interface RtCelebrity {
+  name: string;
+  path: string;
+  url: string;
+  birthDate: string | null;
+  birthplace: string | null;
+  biography: string | null;
+  kind: "movie" | "tv";
+  filmography: RtCredit[];
+  coverage: ListCoverage;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -151467,6 +151848,34 @@ interface RtWatchOption {
      * "/tv/<slug>/s01".
      */
     getWhereToWatch(path: string): Promise<RtWhereToWatch>;
+
+    /**
+     * List titles from Rotten Tomatoes' browse pages (in theaters, at home, coming soon, TV
+     * series) with Tomatometer and audience score, filtered by genre slug, streaming service or
+     * Certified Fresh and sorted. 30 rows a page; pass coverage.nextCursor back as after for the
+     * next rows.
+     */
+    browseTitles(args?: RtBrowseArgs): Promise<RtBrowseResponse>;
+
+    /**
+     * Read one TV season on Rotten Tomatoes: Tomatometer, Popcornmeter, synopsis, genres and the
+     * episode list with air dates and descriptions. Takes "/tv/<slug>/s01".
+     */
+    getTvSeason(path: string): Promise<RtTvSeason>;
+
+    /**
+     * Read one TV episode on Rotten Tomatoes: scores, air date, synopsis, directors and cast.
+     * Takes "/tv/<slug>/s01/e01" (getTvSeason lists the paths).
+     */
+    getTvEpisode(path: string): Promise<RtTvEpisode>;
+
+    /**
+     * Read an actor or director on Rotten Tomatoes: biography, birth date and place, and their
+     * filmography with each title's Tomatometer and audience score, newest first. Takes
+     * "/celebrity/<slug>"; kind "movie" or "tv". 25 rows a page; pass coverage.nextCursor back as
+     * after.
+     */
+    getCelebrity(path: string, options?: RtCelebrityOptions): Promise<RtCelebrity>;
 
     /**
      * Makes a NEW Rotten Tomatoes account with the person's own email and password, in a session.
@@ -156101,7 +156510,7 @@ interface SetmoreBookingForm {
 
 interface SetmoreReviewsArgs {
   business: string;
-  page?: string; // a page number as a string, e.g. "2" — the site's own paging
+  page?: number | string; // from 1, 10 reviews a page
 }
 
 interface SetmoreReview {
@@ -156279,8 +156688,8 @@ interface SetmorePromoCode {
 
     /**
      * Returns a business's customer reviews — author, date, star rating, text and where it came
-     * from (Setmore or Google) — with the average rating and review count. Pass page (the site's
-     * own paging, as a string) to walk past the first page.
+     * from (Setmore or Google) — with the average rating and review count. 10 a page; pass page
+     * (from 1) for the later ones.
      */
     getReviews(args: SetmoreReviewsArgs): Promise<SetmoreReviews>;
 
@@ -159436,7 +159845,8 @@ interface SmartRecruitersListOptions {
      * 500). `company` is the SmartRecruiters identifier ("ServiceNow"), a jobs.smartrecruiters.com
      * URL, or the company name. `query` is SmartRecruiters' own server-side keyword filter.
      * SmartRecruiters answers an unknown identifier exactly like a company with nothing open
-     * (`totalFound: 0`), so an empty board does not prove the company is a customer.
+     * (`totalFound: 0`), so an empty board does not prove the company is a customer. One posting
+     * by its link (every location, full text, pay): `bowmark.providers.job_posting.getPosting`.
      */
     listJobs(company: string, options?: SmartRecruitersListOptions): Promise<SmartRecruitersBoard>;
   }
@@ -160970,9 +161380,10 @@ interface WaBusiness {
      * Reads one Washington corporation's or LLC's filing by UBI: legal name, type, status,
      * formation date, nature of business, registered agent, principal office address with the
      * phone and email the filer gave the state, and its governors (plus who executed the formation
-     * filing).
+     * filing). Answers null when the register has no business with that UBI (a sole proprietor's
+     * is not filed there).
      */
-    getBusiness(args: WaGetBusinessArgs): Promise<WaBusiness>;
+    getBusiness(args: WaGetBusinessArgs): Promise<WaBusiness | null>;
   }
 }
 
@@ -165247,7 +165658,7 @@ interface StackOverflowSearchArgs {
 
     /**
      * Read one Stack Overflow question by id or stackoverflow.com/questions/<id> url — its
-     * plain-text body plus up to 10 answers, top-voted first, each flagged isAccepted. THROWS when
+     * plain-text body plus up to 30 answers, top-voted first, each flagged isAccepted. THROWS when
      * the question does not exist or was deleted. Example: getQuestion(11227809).
      */
     getQuestion(id: number | string): Promise<StackOverflowQuestion>;
@@ -173045,7 +173456,7 @@ interface AtlanticComment {
      * Searches The Atlantic's stories by free text. Returns story rows with the site's total hit
      * count and a nextCursor for the next page; feed a row's id to getArticle.
      */
-    searchArticles(query: string | {query: string, limit?: number, cursor?: string, page?: number}): Promise<AtlanticArticlePage>;
+    searchArticles(query: string | {query: string, limit?: number, cursor?: string /* the last answer's nextCursor */, page?: number /* a label only: page 2 needs its cursor */}): Promise<AtlanticArticlePage>;
 
     /**
      * Reads one Atlantic story in full (html, plain text, word count, tags, sections), archive
@@ -173064,13 +173475,13 @@ interface AtlanticComment {
      * Lists stories that have a narrated audio version, newest first. Paged; feed a row's id to
      * getArticle.
      */
-    listNarratedArticles(args: {limit?: number, cursor?: string, page?: number}): Promise<AtlanticArticlePage>;
+    listNarratedArticles(args: {limit?: number, cursor?: string /* the last answer's nextCursor */, page?: number /* a label only: page 2 needs its cursor */}): Promise<AtlanticArticlePage>;
 
     /**
      * Lists the photography section's galleries, newest first. Paged; feed a row's id to
      * getArticle.
      */
-    listPhotoStories(args: {limit?: number, cursor?: string, page?: number}): Promise<AtlanticArticlePage>;
+    listPhotoStories(args: {limit?: number, cursor?: string /* the last answer's nextCursor */, page?: number /* a label only: page 2 needs its cursor */}): Promise<AtlanticArticlePage>;
 
     /** Lists The Atlantic's daily games (crossword, Bracket City, Rabbithole) with their links. */
     listGames(): Promise<{ results: AtlanticGame[]; returned: number }>;
@@ -173106,10 +173517,10 @@ interface AtlanticComment {
      * Reads one editorial project by slug (from listProjects) with its description and its
      * stories, paged.
      */
-    getProject(project: string | {slug: string, limit?: number, cursor?: string, page?: number}): Promise<AtlanticProjectDetail>;
+    getProject(project: string | {slug: string, limit?: number, cursor?: string /* the last answer's nextCursor */, page?: number /* a label only: page 2 needs its cursor */}): Promise<AtlanticProjectDetail>;
 
     /** Lists the site's editorial projects and series with their links. Paged. */
-    listProjects(args: {limit?: number, cursor?: string, page?: number}): Promise<{ results: AtlanticProject[]; returned: number; nextCursor: string | null; coverage: ListCoverage }>;
+    listProjects(args: {limit?: number, cursor?: string /* the last answer's nextCursor */, page?: number /* a label only: page 2 needs its cursor */}): Promise<{ results: AtlanticProject[]; returned: number; nextCursor: string | null; coverage: ListCoverage }>;
 
     /**
      * Reads the home page's story modules: the lead story and each module's headlines with dek,
@@ -173121,7 +173532,7 @@ interface AtlanticComment {
      * The newest stories across The Atlantic, newest first. Returns story rows plus a nextCursor
      * for the next page.
      */
-    listLatestArticles(args: {limit?: number, cursor?: string, page?: number}): Promise<AtlanticArticlePage>;
+    listLatestArticles(args: {limit?: number, cursor?: string /* the last answer's nextCursor */, page?: number /* a label only: page 2 needs its cursor */}): Promise<AtlanticArticlePage>;
 
     /**
      * Lists the site's sections (Politics, Ideas, Culture, Technology, Science, Health, Books and
@@ -173130,7 +173541,7 @@ interface AtlanticComment {
     listSections(): Promise<{ sections: AtlanticSection[] }>;
 
     /** Lists the newest stories in one section, such as politics or ideas, with paging. */
-    browseSection(section: string | {section: string, limit?: number, cursor?: string, page?: number}): Promise<AtlanticArticlePage>;
+    browseSection(section: string | {section: string, limit?: number, cursor?: string /* the last answer's nextCursor */, page?: number /* a label only: page 2 needs its cursor */}): Promise<AtlanticArticlePage>;
 
     /** Finds writers by name, the door for getAuthor. Paged by cursor. */
     searchAuthors(query: string | {query: string, limit?: number, cursor?: string}): Promise<AtlanticAuthorSearch>;
@@ -173139,22 +173550,22 @@ interface AtlanticComment {
      * Reads one writer's page: name, biography, headshot, social links, linked newsletter and
      * their stories with paging.
      */
-    getAuthor(author: string | {slug: string, limit?: number, cursor?: string, page?: number}): Promise<AtlanticAuthorProfile>;
+    getAuthor(author: string | {slug: string, limit?: number, cursor?: string /* the last answer's nextCursor */, page?: number /* a label only: page 2 needs its cursor */}): Promise<AtlanticAuthorProfile>;
 
     /** The stories readers are opening most right now across The Atlantic, with paging. */
-    listMostPopular(args: {limit?: number, cursor?: string, page?: number}): Promise<AtlanticArticlePage>;
+    listMostPopular(args: {limit?: number, cursor?: string /* the last answer's nextCursor */, page?: number /* a label only: page 2 needs its cursor */}): Promise<AtlanticArticlePage>;
 
     /**
      * Lists the newest stories under one topic tag, such as donald-trump; slugs come from a
      * story's tags (getArticle).
      */
-    browseTopic(topic: string | {slug: string, limit?: number, cursor?: string, page?: number}): Promise<{ results: AtlanticArticleRow[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; nextCursor: string | null; coverage: ListCoverage; topic: { name: string; slug: string } }>;
+    browseTopic(topic: string | {slug: string, limit?: number, cursor?: string /* the last answer's nextCursor */, page?: number /* a label only: page 2 needs its cursor */}): Promise<{ results: AtlanticArticleRow[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; nextCursor: string | null; coverage: ListCoverage; topic: { name: string; slug: string } }>;
 
     /**
      * Lists the stories in one category or series, such as fiction or features; take a category
      * slug from listSections. Paged.
      */
-    browseCategory(category: string | {category: string, limit?: number, cursor?: string, page?: number}): Promise<AtlanticArticlePage>;
+    browseCategory(category: string | {category: string, limit?: number, cursor?: string /* the last answer's nextCursor */, page?: number /* a label only: page 2 needs its cursor */}): Promise<AtlanticArticlePage>;
 
     /** Lists the stories The Atlantic recommends alongside one story. Takes an article id or URL. */
     getRelatedArticles(article: string | {id: string, limit?: number}): Promise<{ heading: string | null; results: AtlanticArticleRow[] }>;
@@ -173163,7 +173574,7 @@ interface AtlanticComment {
      * Lists the print magazine's issues, newest first, optionally by decade (such as 1990), the
      * door for getMagazineIssue.
      */
-    listMagazineIssues(args: {limit?: number, cursor?: string, page?: number, decade?: number}): Promise<{ results: AtlanticMagazineIssue[]; returned: number; nextCursor: string | null; coverage: ListCoverage }>;
+    listMagazineIssues(args: {limit?: number, cursor?: string /* the last answer's nextCursor */, page?: number /* a label only: page 2 needs its cursor */, decade?: number}): Promise<{ results: AtlanticMagazineIssue[]; returned: number; nextCursor: string | null; coverage: ListCoverage }>;
 
     /**
      * Reads one magazine issue and its table of contents by section. Takes an issue slug like
@@ -173181,7 +173592,7 @@ interface AtlanticComment {
      * Reads one newsletter and its latest editions (title, hook, date). Takes a slug like
      * atlantic-daily from listNewsletters. Paged.
      */
-    getNewsletter(newsletter: string | {slug: string, limit?: number, cursor?: string, page?: number}): Promise<AtlanticNewsletterDetail>;
+    getNewsletter(newsletter: string | {slug: string, limit?: number, cursor?: string /* the last answer's nextCursor */, page?: number /* a label only: page 2 needs its cursor */}): Promise<AtlanticNewsletterDetail>;
 
     /**
      * Signs an email address up for one or more Atlantic newsletters by slug (from
@@ -173220,7 +173631,7 @@ interface AtlanticComment {
      * Reads one podcast series and its latest episodes. Takes a slug like radio-atlantic from
      * listPodcasts. Paged.
      */
-    getPodcast(podcast: string | {slug: string, limit?: number, cursor?: string, page?: number}): Promise<AtlanticPodcastDetail>;
+    getPodcast(podcast: string | {slug: string, limit?: number, cursor?: string /* the last answer's nextCursor */, page?: number /* a label only: page 2 needs its cursor */}): Promise<AtlanticPodcastDetail>;
 
     /**
      * Makes a NEW The Atlantic account with the person's own email and password, in a session.
@@ -176024,6 +176435,20 @@ interface ListCoverage {
      * It never buys.
      */
     listEventOffers(args: ListEventOffersArgs): Promise<TicketmasterOffers>;
+
+    /**
+     * Makes a NEW Ticketmaster account with the person's own email and password, in a session.
+     * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person
+     * has; continue with `confirmSignup` in the same session. Ends `signed_up` with the login
+     * saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -179126,7 +179551,7 @@ interface TomsHardwareArticle {
 interface SearchArgs {
   query: string; // required article topic, e.g. "best ssd", "rtx 5090 review"
   page?: number; // 1-based, default 1
-  limit?: number; // default 20 (a page holds ~20)
+  limit?: number; // default 20; a page holds up to 30, coverage.nextCursor reaches the rest
   after?: string; // coverage.nextCursor of the previous answer, passed back unchanged
 }
 
@@ -181290,14 +181715,14 @@ interface ListCoverage {
   interface Unit {
     /**
      * Trustpilot reviews and rating for a company, by its website domain (`{ domain: "acadium.com"
-     * }` — a full website url or a trustpilot.com/review/<domain> url also works). Returns the
-     * TrustScore (out of 5), star rating, total review count, reviews in the last 12 months, the
-     * 1-5 star breakdown, category, whether the profile is claimed, and one page of reviews (~20,
-     * newest first), each with its own Trustpilot review id and url and the company's reply. For
-     * more, pass `coverage.nextCursor` back as `after` (`{ domain, after }`): trustpilot.com
-     * serves pages 1-10 (~200 reviews) without a login. `warnings` says how many came back of the
-     * total, and `coverage` says the same as fields (returned, available, partial, stopReason,
-     * nextCursor).
+     * }` — a full website url or a trustpilot.com/review/<domain> url also works, its ?page=N
+     * included). Returns the TrustScore (out of 5), star rating, total review count, reviews in
+     * the last 12 months, the 1-5 star breakdown, category, whether the profile is claimed, and
+     * one page of reviews (~20, newest first), each with its own Trustpilot review id and url and
+     * the company's reply. For more, pass `coverage.nextCursor` back as `after` (`{ domain, after
+     * }`): trustpilot.com serves pages 1-10 (~200 reviews) without a login. `warnings` says how
+     * many came back of the total, and `coverage` says the same as fields (returned, available,
+     * partial, stopReason, nextCursor).
      */
     getCompany(args: TrustpilotGetCompanyArgs | string): Promise<TrustpilotCompany>;
   }
@@ -184882,13 +185307,13 @@ interface usatodayArticle {
 interface BrowseSectionArgs {
   sectionId: string;
   limit?: number;
-  page?: number;
+  page?: number; // a section front is one page; 2 is empty
 }
 
 interface SearchNewsArgs {
   query: string;
   limit?: number;
-  page?: number;
+  page?: number; // the site's own page, up to about 17 stories
 }
 
 interface usatodayFullArticle {
@@ -188926,7 +189351,8 @@ interface walmartProduct {
   url: string;
   price: number | null;
   wasPrice: number | null;
-  availability: string | null; // the site's own labels — read the values off a result, never guess one from prose
+  availability: string | null; // the site's own label, e.g. "IN_STOCK" or "OUT_OF_STOCK"
+  sellerName: string | null; // who sells the offer `price` belongs to: "Walmart.com" or a Marketplace seller; listSellerOffers has the rest
   rating: number | null;
   reviewCount: number;
   images: string[];
@@ -189074,8 +189500,8 @@ interface walmartSeller {
     listSellerOffers(args: {itemId: string}): Promise<walmartSellerOffer[]>;
 
     /**
-     * Reads one product's full page — price, availability summary, images, brand, full
-     * spec/description text and aggregate rating — for an item id or URL a search already
+     * Reads one product's full page — price, who sells it, availability summary, images, brand,
+     * full spec/description text and aggregate rating — for an item id or URL a search already
      * returned. The identity and detail a search row cannot carry.
      */
     getProduct(args: {itemId: string}): Promise<walmartProduct>;
@@ -193047,6 +193473,13 @@ interface whistleblower_govAlertListArgs {
 
 declare namespace BowmarkProvider_wholefoodsmarket {
   // ── Whole Foods — the unit's own declarations, verbatim ──
+interface Nutrition {
+  calories?: number; // per serving
+  servingSize?: string; // e.g. "1/2 cup (130g)"
+  servingsPerContainer?: number;
+  nutrients: Record<string, string>; // amount per serving by the label's own name, e.g. { "Sodium": "10mg", "Protein": "6g", "Iron": "1.3mg" }
+}
+
 interface Product {
   id: string; // the item's ASIN
   name: string;
@@ -193056,6 +193489,8 @@ interface Product {
   brand?: string;
   unitPrice?: number; // USD per `unit`; with `pricePer` "lb" and `unit` "each" it is the site's estimate for one piece
   available?: boolean;
+  ingredients?: string;
+  nutrition?: Nutrition; // absent when the store lists no label, as for most fresh meat and loose produce
 }
 
 interface SearchResults {
@@ -193075,7 +193510,10 @@ interface SearchResults {
      * QUERY. You MUST have a product name from the caller before calling this. If caller only said
      * 'Whole Foods' with no product: STOP. Ask the caller FIRST: 'What specific product would you
      * like me to search for at Whole Foods?' Wait for their answer. ONLY THEN call this function
-     * with the product name they give you. Calling without a product query will fail.
+     * with the product name they give you. Calling without a product query will fail. One item:
+     * pass its product URL or its `id`, and only that item comes back. Each row carries the
+     * package's `nutrition` label (calories, serving size, sodium and the rest) and `ingredients`
+     * where the store lists them.
      */
     search(query: string): Promise<SearchResults>;
   }
@@ -193132,10 +193570,7 @@ interface WikidataSearchArgs {
   after?: string; // coverage.nextCursor of an earlier answer to the same search: the next hits, none repeated
 }
 
-interface WikidataEntityArgs {
-  id: string;
-  language?: string; // default "en"
-}
+type WikidataEntityArgs = { id: string; language?: string /* default "en" */ } | { title: string /* a Wikipedia article's title */; site?: string /* the wiki that title is on, as a sitelinks key: "enwiki" (default), "dewiki" … */; language?: string /* default "en" */ };
 
 interface WikidataSparqlArgs {
   query: string; // a SPARQL SELECT/ASK query
@@ -193164,9 +193599,9 @@ interface ListCoverage {
     search(args: WikidataSearchArgs): Promise<WikidataSearchPage>;
 
     /**
-     * Reads one Wikidata entity (Q… item or P… property) via wbgetentities: label, description,
-     * aliases, simplified claims by property id, and sitelinks. Null for an id Wikidata has no
-     * entity for.
+     * Reads one Wikidata entity by id (Q… item or P… property) or by its Wikipedia article's
+     * title: label, description, aliases, simplified claims by property id, and sitelinks. Null
+     * for an id or a title Wikidata has no entity for.
      */
     getEntity(args: WikidataEntityArgs): Promise<WikidataEntity | null>;
 
@@ -194662,7 +195097,8 @@ interface WorkableAccount {
      * Every published job on one company's Workable careers page, live. `company` is the Workable
      * account ("huggingface"), an apply.workable.com URL, or the company name ("Hugging Face").
      * Throws, caller-fixable, when Workable has no account by that name — the company may use a
-     * different ATS (`bowmark.job_search.atCompany` finds which).
+     * different ATS (`bowmark.job_search.atCompany` finds which). One posting by its link (every
+     * location, full text, pay): `bowmark.providers.job_posting.getPosting`.
      */
     listJobs(company: string): Promise<WorkableAccount>;
   }
@@ -194707,7 +195143,8 @@ interface WorkdayListOptions {
      * ("NVIDIA"); a name is resolved by asking every Workday pod for that tenant and trying the
      * site names Workday customers commonly use, so a company with an unusual site name needs its
      * URL. `query` is Workday's own keyword search. Workday's list carries no department or exact
-     * date — `postedOn` is its own relative text.
+     * date — `postedOn` is its own relative text. One posting by its link (every location, full
+     * text, pay): `bowmark.providers.job_posting.getPosting`.
      */
     listJobs(company: string, options?: WorkdayListOptions): Promise<WorkdayBoard>;
   }
@@ -196052,6 +196489,16 @@ interface XPostMedia {
   durationMs: number | null;
 }
 
+interface XArticle {
+  id: string;
+  url: string; // X opens this page only for a signed-in reader
+  title: string;
+  text: string | null; // the whole article as markdown, its links and pictures included
+  coverImageUrl: string | null;
+  createdAt: string | null;
+  modifiedAt: string | null;
+}
+
 interface XPost {
   id: string;
   url: string;
@@ -196067,6 +196514,7 @@ interface XPost {
   lang: string | null;
   replyingTo: string | null;
   media: XPostMedia[];
+  article: XArticle | null; // the article this post shares; the post's `text` is then only a link to it
 }
 
 interface XPlaybackFile {
@@ -196153,7 +196601,8 @@ interface XUploadProfilePictureResult {
 
     /**
      * Reads one X (Twitter) post / tweet by URL or id: views, likes, reposts, replies, quotes,
-     * bookmarks and media (type, width, height, duration, video url) — browserless.
+     * bookmarks, media (type, width, height, duration, video url) and, when the post shares an X
+     * article, the article's title and whole text — browserless.
      */
     post(args: {url: string} | {id: string}): Promise<XPost>;
 
@@ -197309,7 +197758,7 @@ interface YahooFinanceWatchlists {
      * OHLCV (open, high, low, close, volume) data, plus adjusted close; the last bar runs up to
      * now. An unknown or empty ticker throws before any request is sent.
      */
-    getHistoricalPrices(symbol: string, options?: {range?: string /* how far back: "5d" (default), "1mo", "6mo", "1y", "5y", "ytd", "max" */, interval?: "1d" | "1wk" | "1mo" | "3mo" /* one row per day (default "1d"), week, month or quarter */}): Promise<YahooFinanceHistoricalPrices>;
+    getHistoricalPrices(symbol: string, options?: {range?: string /* how far back: "5d" (default), "1mo", "6mo", "1y", "5y", "ytd", "max" */, interval?: "1d" | "1wk" | "1mo" | "3mo" /* one row per day (default "1d"), week, month or quarter; Yahoo keeps month and quarter bars from 1985 on, day and week bars from the first trade */}): Promise<YahooFinanceHistoricalPrices>;
 
     /**
      * Reads Wall Street's consensus numbers for a ticker the way the site's own Analysis tab
@@ -199638,6 +200087,7 @@ interface YoutubeVideo {
   isLiveNow: boolean; // live RIGHT NOW
   isLiveContent: boolean; // live now, or ever was (stays true for a finished stream's VOD)
   isUnlisted: boolean;
+  license?: string | null; // only with withLicense: as the watch page words it; null = it names none, which is YouTube's standard licence
   thumbnails: { url: string; width: number; height: number }[];
 }
 
@@ -200128,10 +200578,12 @@ interface YoutubePlayback {
      * Everything the watch page says about one video without playing it: title, channel name and
      * id, full description, view count, like count, length in seconds, publish and upload dates,
      * category, the uploader's own keywords, every thumbnail size, and whether it is live now, was
-     * ever live, or is unlisted. `video` is a bare 11-character video id or any
-     * watch/shorts/embed/live/youtu.be URL, exactly as `getTranscript` takes it.
+     * ever live, or is unlisted. `withLicense: true` also says whether it is under a Creative
+     * Commons licence (`search` with `features: ["creativeCommons"]` finds only those). `video` is
+     * a bare 11-character video id or any watch/shorts/embed/live/youtu.be URL, exactly as
+     * `getTranscript` takes it.
      */
-    getVideo(input: {video: string}): Promise<YoutubeVideo>;
+    getVideo(input: {video: string, withLicense?: boolean /* also read `license`, a second request; default false */}): Promise<YoutubeVideo>;
 
     /**
      * What people said under a video — each comment's author, text, like count (YouTube's own
@@ -1249286,6 +1249738,7 @@ interface BowmarkProviders {
   juicebox: BowmarkProvider_juicebox.Unit;
   junkluggers: BowmarkProvider_junkluggers.Unit;
   justinwine: BowmarkProvider_justinwine.Unit;
+  justwatch: BowmarkProvider_justwatch.Unit;
   jw_org: BowmarkProvider_jw_org.Unit;
   kaggle_com: BowmarkProvider_kaggle_com.Unit;
   kaiser_directory: BowmarkProvider_kaiser_directory.Unit;

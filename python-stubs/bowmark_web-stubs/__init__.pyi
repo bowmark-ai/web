@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 75bc07760aa593528cbeb9c25b6205d5c2b83123ec588cc9ee581ea6fc807a39
-# 103 capabilities, 1329 providers, 8441 typed functions, 20 refused.
+# Manifest version: b7c180e11fe8457aa142ad8ba47ba6a51868740c81357197625d526483f70356
+# 103 capabilities, 1330 providers, 8455 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -7240,6 +7240,7 @@ class Prv_airbnb_AirbnbExperienceDetail_Out(TypedDict):
     isTicketed: bool
     highlights: list[Prv_airbnb_AirbnbExperienceDetail_Out_highlights_item_Out]
     agenda: list[str]
+    agendaItems: list[Prv_airbnb_AirbnbExperienceDetail_Out_agendaItems_item_Out]
     thingsToKnow: list[Prv_airbnb_AirbnbExperienceDetail_Out_thingsToKnow_item_Out]
     photoUrls: list[str]
     reviews: list[Prv_airbnb_AirbnbExperienceReview_Out]
@@ -7247,6 +7248,10 @@ class Prv_airbnb_AirbnbExperienceDetail_Out(TypedDict):
 class Prv_airbnb_AirbnbExperienceDetail_Out_highlights_item_Out(TypedDict):
     type: str | None
     title: str | None
+    description: str | None
+
+class Prv_airbnb_AirbnbExperienceDetail_Out_agendaItems_item_Out(TypedDict):
+    title: str
     description: str | None
 
 class Prv_airbnb_AirbnbExperienceDetail_Out_thingsToKnow_item_Out(TypedDict):
@@ -8987,6 +8992,13 @@ class Prv_amazon_AmazonProduct_Out(TypedDict):
     ratingCount: float | None
     sponsored: bool
     image: str | None
+    coupon: Prv_amazon_AmazonCoupon_Out | None
+
+class Prv_amazon_AmazonCoupon_Out(TypedDict):
+    text: str
+    discount: str | None
+    priceWithCoupon: float | None
+    subscription: bool
 
 class Prv_amazon_SearchWholeFoodsArgs_In(TypedDict):
     keywords: str
@@ -9046,6 +9058,7 @@ class Prv_amazon_AmazonProductDetail_Out(TypedDict):
     breadcrumbs: list[str]
     bestSellersRank: list[Prv_amazon_AmazonBestSellerRankEntry_Out]
     images: list[str]
+    coupon: Prv_amazon_AmazonCoupon_Out | None
     soldBy: str | None
     sellerId: str | None
 
@@ -9349,6 +9362,7 @@ class Prv_amctheatres_amctheatresSeatMap_Out_rows_item_Out_seats_item_Out(TypedD
     seat: str
     kind: str
     free: bool
+    offCenter: float
 
 class Prv_americandreamvacations_AdvLocation_Out(TypedDict):
     storeId: str
@@ -22765,6 +22779,52 @@ class Prv_capterra_CapterraProfileResult_Out(TypedDict):
     reviewCount: float | None
     website: None
 
+class Prv_capterra_CapterraListReviewsArgs_In(TypedDict):
+    url: str
+    page: NotRequired[float]
+
+class Prv_capterra_CapterraListReviewsResult_Out(TypedDict):
+    id: float
+    url: str
+    rating: float | None
+    easeOfUseRating: float | None
+    customerSupportRating: float | None
+    results: list[Prv_capterra_CapterraReview_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_capterra_CapterraReview_Out(TypedDict):
+    id: str
+    source: str | None
+    title: str | None
+    comments: str | None
+    pros: str | None
+    cons: str | None
+    summary: str | None
+    overallRating: float | None
+    easeOfUseRating: float | None
+    customerSupportRating: float | None
+    valueForMoneyRating: float | None
+    functionalityRating: float | None
+    likelihoodToRecommend: float | None
+    reviewerName: str | None
+    reviewerJobTitle: str | None
+    reviewerIndustry: str | None
+    usedFor: str | None
+    incentive: str | None
+    alternativesConsidered: list[str]
+    switchedFrom: list[str]
+    switchReasons: str | None
+    writtenOn: str | None
+    vendorReply: Prv_capterra_CapterraReview_Out_vendorReply_u0_Out | None
+
+class Prv_capterra_CapterraReview_Out_vendorReply_u0_Out(TypedDict):
+    text: str
+    writtenOn: str | None
+
 class Prv_caraway_listCarawayProducts_opts_In(TypedDict):
     limit: NotRequired[float]
 
@@ -34385,6 +34445,7 @@ class Prv_data_wa_gov_NewLiquorApplicationsArgs_In(TypedDict):
 
 class Prv_data_wa_gov_WaLcbApplicationsResult_Out(TypedDict):
     applications: list[Prv_data_wa_gov_WaLcbApplication_Out]
+    count: float
     datasetId: str
     soql: Mapping[str, str]
     coverage: Prv_data_wa_gov_ListCoverage_Out
@@ -43050,6 +43111,9 @@ class Prv_eventbrite_EventbriteEventDetail_Out(TypedDict):
     id: str
     title: str
     description: str | None
+    overview: str | None
+    lineup: list[Prv_eventbrite_EventbriteLineupRow_Out]
+    agenda: list[Prv_eventbrite_EventbriteAgendaRow_Out]
     url: str
     startDate: str | None
     startTime: str | None
@@ -43065,6 +43129,22 @@ class Prv_eventbrite_EventbriteEventDetail_Out(TypedDict):
     maxTicketPrice: float | None
     currency: str | None
     isFree: bool
+
+class Prv_eventbrite_EventbriteLineupRow_Out(TypedDict):
+    name: str
+    tagline: str | None
+    bio: str | None
+    headliner: bool
+    imageUrl: str | None
+    links: list[str]
+
+class Prv_eventbrite_EventbriteAgendaRow_Out(TypedDict):
+    tab: str | None
+    title: str
+    startTime: str | None
+    endTime: str | None
+    description: str | None
+    hosts: list[str]
 
 class Prv_eventbrite_EventbriteOrganizerRef_Out(TypedDict):
     id: str | None
@@ -43092,6 +43172,19 @@ class Prv_eventbrite_EventbriteOrganizerDetail_Out(TypedDict):
     upcomingEvents: list[Prv_eventbrite_EventbriteEventRow_Out]
     upcomingEventsTotal: float
     hasMoreUpcoming: bool
+
+class Prv_eventbrite_listOrganizerEvents_args_In(TypedDict):
+    organizerIdOrUrl: str
+    when: NotRequired[Literal["upcoming"] | Literal["past"]]
+    page: NotRequired[float]
+
+class Prv_eventbrite_EventbriteOrganizerEvents_Out(TypedDict):
+    organizerId: str
+    when: Literal["upcoming"] | Literal["past"]
+    events: list[Prv_eventbrite_EventbriteEventRow_Out]
+    page: float
+    total: float
+    hasMore: bool
 
 class Prv_eventbrite_getSavedEvents_return_Out(TypedDict):
     events: list[Prv_eventbrite_EventbriteEventRow_Out]
@@ -44962,6 +45055,7 @@ class Prv_fandango_FandangoSeatMap_Out_rows_item_Out_seats_item_Out(TypedDict):
     seat: str
     kind: Literal["seat"] | Literal["wheelchair space"] | Literal["companion seat"]
     free: bool
+    offCenter: float
 
 class Prv_fandango_FandangoShowtimesArgs_In(TypedDict):
     zip: str
@@ -45051,8 +45145,9 @@ class Prv_fandom_SuggestTitle_Out(TypedDict):
     url: str
 
 class Prv_fandom_GetArticleArgs_In(TypedDict):
-    title: str
+    title: NotRequired[str]
     wiki: NotRequired[str]
+    url: NotRequired[str]
 
 class Prv_fandom_Article_Out(TypedDict):
     title: str
@@ -45062,12 +45157,14 @@ class Prv_fandom_Article_Out(TypedDict):
     revision: str
 
 class Prv_fandom_GetSummaryArgs_In(TypedDict):
-    title: str
+    title: NotRequired[str]
     wiki: NotRequired[str]
+    url: NotRequired[str]
 
 class Prv_fandom_GetSectionsArgs_In(TypedDict):
-    title: str
+    title: NotRequired[str]
     wiki: NotRequired[str]
+    url: NotRequired[str]
 
 class Prv_fandom_Section_Out(TypedDict):
     index: str
@@ -45077,13 +45174,15 @@ class Prv_fandom_Section_Out(TypedDict):
     anchor: str
 
 class Prv_fandom_GetSectionArgs_In(TypedDict):
-    title: str
+    title: NotRequired[str]
     wiki: NotRequired[str]
+    url: NotRequired[str]
     section: str
 
 class Prv_fandom_GetWikitextArgs_In(TypedDict):
-    title: str
+    title: NotRequired[str]
     wiki: NotRequired[str]
+    url: NotRequired[str]
 
 class Prv_fandom_Wikitext_Out(TypedDict):
     title: str
@@ -45091,8 +45190,9 @@ class Prv_fandom_Wikitext_Out(TypedDict):
     revision: str
 
 class Prv_fandom_GetInfoboxArgs_In(TypedDict):
-    title: str
+    title: NotRequired[str]
     wiki: NotRequired[str]
+    url: NotRequired[str]
 
 class Prv_fandom_Infobox_Out(TypedDict):
     title: str
@@ -45100,8 +45200,9 @@ class Prv_fandom_Infobox_Out(TypedDict):
     fields: Mapping[str, str]
 
 class Prv_fandom_ListLinksArgs_In(TypedDict):
-    title: str
+    title: NotRequired[str]
     wiki: NotRequired[str]
+    url: NotRequired[str]
     limit: NotRequired[float]
 
 class Prv_fandom_LinkedPage_Out(TypedDict):
@@ -45109,8 +45210,9 @@ class Prv_fandom_LinkedPage_Out(TypedDict):
     url: str
 
 class Prv_fandom_ListBacklinksArgs_In(TypedDict):
-    title: str
+    title: NotRequired[str]
     wiki: NotRequired[str]
+    url: NotRequired[str]
     limit: NotRequired[float]
 
 class Prv_fandom_Backlink_Out(TypedDict):
@@ -45119,16 +45221,18 @@ class Prv_fandom_Backlink_Out(TypedDict):
     url: str
 
 class Prv_fandom_ListExternalLinksArgs_In(TypedDict):
-    title: str
+    title: NotRequired[str]
     wiki: NotRequired[str]
+    url: NotRequired[str]
     limit: NotRequired[float]
 
 class Prv_fandom_ExternalLink_Out(TypedDict):
     url: str
 
 class Prv_fandom_ListCategoriesArgs_In(TypedDict):
-    title: str
+    title: NotRequired[str]
     wiki: NotRequired[str]
+    url: NotRequired[str]
     limit: NotRequired[float]
 
 class Prv_fandom_WikiCategory_Out(TypedDict):
@@ -45145,8 +45249,9 @@ class Prv_fandom_CategoryMember_Out(TypedDict):
     type: Literal["page"] | Literal["subcategory"] | Literal["file"]
 
 class Prv_fandom_ListImagesArgs_In(TypedDict):
-    title: str
+    title: NotRequired[str]
     wiki: NotRequired[str]
+    url: NotRequired[str]
     limit: NotRequired[float]
 
 class Prv_fandom_WikiImage_Out(TypedDict):
@@ -45165,8 +45270,9 @@ class Prv_fandom_ImageInfo_Out(TypedDict):
     extmetadata: NotRequired[Mapping[str, str]]
 
 class Prv_fandom_ListRevisionsArgs_In(TypedDict):
-    title: str
+    title: NotRequired[str]
     wiki: NotRequired[str]
+    url: NotRequired[str]
     limit: NotRequired[float]
 
 class Prv_fandom_Revision_Out(TypedDict):
@@ -49819,6 +49925,7 @@ class Prv_fred_searchSeries_args_u1_In(TypedDict):
 
 class Prv_freelancer_searchProjects_args_In(TypedDict):
     query: NotRequired[str]
+    url: NotRequired[str]
     skills: NotRequired[str | Sequence[str]]
     type: NotRequired[Literal["fixed"] | Literal["hourly"]]
     page: NotRequired[float]
@@ -68502,10 +68609,26 @@ class Prv_jlcpcb_jlcpcbPriceTier_Out(TypedDict):
 class Prv_jlcpcb_jlcpcbGetPartArgs_In(TypedDict):
     query: str
 
-class Prv_job_posting_jobPostingPay_Out(TypedDict):
+class Prv_job_posting_getPosting_posting_u1_In(TypedDict):
     url: str
-    via: Literal["workday"] | Literal["page"]
+
+class Prv_job_posting_jobPosting_Out(TypedDict):
+    url: str
+    via: Literal["workday"] | Literal["workable"] | Literal["smartrecruiters"] | Literal["greenhouse"] | Literal["page"]
+    open: bool
+    title: str | None
+    company: str | None
+    locations: list[str]
+    remote: bool | None
+    workplace: str | None
+    employmentType: str | None
+    department: str | None
+    posted: str | None
+    postedText: str | None
+    requisitionId: str | None
+    description: str | None
     pay: Prv_job_posting_postedPay_Out | None
+    payRanges: list[Prv_job_posting_postedPay_Out]
     warnings: list[str]
 
 class Prv_job_posting_postedPay_Out(TypedDict):
@@ -68515,6 +68638,15 @@ class Prv_job_posting_postedPay_Out(TypedDict):
     currency: str
     basis: Literal["structured"] | Literal["text"]
     evidence: str | None
+
+class Prv_job_posting_readPay_posting_u1_In(TypedDict):
+    url: str
+
+class Prv_job_posting_jobPostingPay_Out(TypedDict):
+    url: str
+    via: Literal["workday"] | Literal["page"]
+    pay: Prv_job_posting_postedPay_Out | None
+    warnings: list[str]
 
 class Prv_jobvite_JobviteListOptions_In(TypedDict):
     query: NotRequired[str]
@@ -68871,6 +69003,85 @@ class Prv_justinwine_JustinwineClubPriceRange_Out(TypedDict):
     min: float
     max: float
     checkoutUrl: str
+
+class Prv_justwatch_getServices_args_In(TypedDict):
+    country: NotRequired[str]
+
+class Prv_justwatch_getServices_return_Out(TypedDict):
+    country: str
+    services: list[Prv_justwatch_JustWatchService_Out]
+
+class Prv_justwatch_JustWatchService_Out(TypedDict):
+    service: str
+    name: str
+    code: str
+    monetization: list[str]
+
+class Prv_justwatch_listServiceTitles_args_u1_In(TypedDict):
+    service: str
+    country: NotRequired[str]
+    type: NotRequired[Literal["movie"] | Literal["show"]]
+    sort: NotRequired[Literal["popular"] | Literal["newest"] | Literal["imdbScore"] | Literal["title"]]
+    page: NotRequired[float]
+
+class Prv_justwatch_listServiceTitles_return_Out(TypedDict):
+    results: list[Prv_justwatch_JustWatchTitle_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    country: str
+    service: str
+
+class Prv_justwatch_JustWatchTitle_Out(TypedDict):
+    id: str
+    type: Literal["movie"] | Literal["show"]
+    title: str
+    year: float | None
+    releaseDate: str | None
+    runtimeMinutes: float | None
+    ageRating: str | None
+    genres: list[str]
+    description: str | None
+    imdbId: str | None
+    tmdbId: str | None
+    imdbScore: float | None
+    imdbVotes: float | None
+    tmdbScore: float | None
+    tomatoMeter: float | None
+    url: str
+    posterUrl: str | None
+    offers: list[Prv_justwatch_JustWatchOffer_Out]
+
+class Prv_justwatch_JustWatchOffer_Out(TypedDict):
+    service: str
+    serviceCode: str
+    type: str
+    price: float | None
+    currency: str | None
+    qualities: list[str]
+    url: str | None
+
+class Prv_justwatch_searchTitles_args_u1_In(TypedDict):
+    query: str
+    country: NotRequired[str]
+    type: NotRequired[Literal["movie"] | Literal["show"]]
+    page: NotRequired[float]
+
+class Prv_justwatch_searchTitles_return_Out(TypedDict):
+    results: list[Prv_justwatch_JustWatchTitle_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    country: str
+    query: str
+
+class Prv_justwatch_getTitle_args_u1_In(TypedDict):
+    url: str
+    country: NotRequired[str]
 
 class Prv_jw_org_JwNewsArgs_In(TypedDict):
     region: NotRequired[str]
@@ -86816,6 +87027,7 @@ class Prv_nintendo_NintendoProduct_Out(TypedDict):
     regularPrice: float | None
     finalPrice: float | None
     discounted: bool | None
+    saleEndsAt: str | None
     imageUrl: str | None
     availability: list[str]
     features: list[str]
@@ -86846,6 +87058,7 @@ class Prv_nintendo_NintendoProductSummary_Out(TypedDict):
     regularPrice: float | None
     finalPrice: float | None
     discounted: bool | None
+    saleEndsAt: str | None
     stockStatus: str | None
     availability: list[str]
     categoryIds: list[str]
@@ -91329,6 +91542,24 @@ class Prv_otto_ottoProduct_Out_colors_item_Out(TypedDict):
     available: bool
     image: str | None
 
+class Prv_otto_ottoSellerOffers_Out(TypedDict):
+    name: str
+    variant: str | None
+    variationId: str
+    url: str
+    offers: list[Prv_otto_ottoSellerOffer_Out]
+
+class Prv_otto_ottoSellerOffer_Out(TypedDict):
+    seller: str
+    soldByOtto: bool
+    price: float
+    originalPrice: float | None
+    currency: Literal["EUR"]
+    shippingCost: float | None
+    soldOut: bool
+    delivery: str | None
+    variationId: str
+
 class Prv_otto_ottoSearchQuery_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -93642,6 +93873,7 @@ class Prv_people_confirmSignup_return_u3_Out(TypedDict):
 
 class Prv_peopleperhour_PphProjectSearch_In(TypedDict):
     query: NotRequired[str]
+    url: NotRequired[str]
     category: NotRequired[Literal["artificial-intelligence"] | Literal["business"] | Literal["design"] | Literal["digital-marketing"] | Literal["marketing-branding-sales"] | Literal["music-audio"] | Literal["social-media"] | Literal["technology-programming"] | Literal["video-photography"] | Literal["writing-translation"]]
     sort: NotRequired[Literal["relevance"] | Literal["popularity"] | Literal["latest"] | Literal["ending"] | Literal["budget"]]
     priceType: NotRequired[Literal["fixed_price"] | Literal["hourly"]]
@@ -98428,6 +98660,27 @@ class Prv_pypi_PypiProject_Out(TypedDict):
     homePage: str | None
     projectUrls: Mapping[str, str]
     url: str
+    requiresPython: str | None
+    license: str | None
+    requiresDist: list[str]
+    yanked: bool
+    yankedReason: str | None
+    files: list[Prv_pypi_PypiFile_Out]
+    releases: list[Prv_pypi_PypiRelease_Out]
+    releaseCount: float
+
+class Prv_pypi_PypiFile_Out(TypedDict):
+    filename: str
+    url: str
+    sizeBytes: float | None
+    uploadedAt: str | None
+    yanked: bool
+
+class Prv_pypi_PypiRelease_Out(TypedDict):
+    version: str
+    uploadedAt: str | None
+    prerelease: bool
+    yanked: bool
 
 class Prv_quickbooks_QuickbooksSiteReadInput_u0_In(TypedDict):
     thing: Literal["searchAccountantListings"]
@@ -103265,6 +103518,95 @@ class Prv_rottentomatoes_RtWatchOption_Out(TypedDict):
     url: str
     sponsored: bool
 
+class Prv_rottentomatoes_RtBrowseArgs_In(TypedDict):
+    list: NotRequired[Literal["movies_in_theaters"] | Literal["movies_at_home"] | Literal["movies_coming_soon"] | Literal["tv_series_browse"]]
+    genre: NotRequired[str]
+    service: NotRequired[str]
+    certifiedFresh: NotRequired[bool]
+    sort: NotRequired[Literal["popular"] | Literal["newest"] | Literal["top_box_office"]]
+    after: NotRequired[str]
+
+class Prv_rottentomatoes_RtBrowseResponse_Out(TypedDict):
+    list: str
+    heading: str | None
+    results: list[Prv_rottentomatoes_RtBrowseRow_Out]
+    coverage: Prv_rottentomatoes_ListCoverage_Out
+
+class Prv_rottentomatoes_RtBrowseRow_Out(TypedDict):
+    kind: Literal["movie"] | Literal["tv"]
+    title: str
+    path: str
+    url: str
+    tomatometer: float | None
+    certifiedFresh: bool
+    audienceScore: float | None
+    releaseText: str | None
+
+class Prv_rottentomatoes_RtTvSeason_Out(TypedDict):
+    path: str
+    url: str
+    series: Prv_rottentomatoes_RtSeriesRef_Out
+    season: float | None
+    releaseDate: str | None
+    synopsis: str | None
+    genres: list[str]
+    tomatometer: Prv_rottentomatoes_RtTomatometer_Out | None
+    popcornmeter: Prv_rottentomatoes_RtPopcornmeter_Out | None
+    episodeCount: float | None
+    episodes: list[Prv_rottentomatoes_RtEpisodeRow_Out]
+
+class Prv_rottentomatoes_RtSeriesRef_Out(TypedDict):
+    title: str
+    path: str
+
+class Prv_rottentomatoes_RtEpisodeRow_Out(TypedDict):
+    number: float | None
+    path: str
+    title: str
+    airDate: str | None
+    description: str | None
+
+class Prv_rottentomatoes_RtTvEpisode_Out(TypedDict):
+    path: str
+    url: str
+    title: str
+    series: Prv_rottentomatoes_RtSeriesRef_Out
+    season: float | None
+    episode: float | None
+    airDate: str | None
+    synopsis: str | None
+    genres: list[str]
+    directors: list[str]
+    cast: list[str]
+    tomatometer: Prv_rottentomatoes_RtTomatometer_Out | None
+    popcornmeter: Prv_rottentomatoes_RtPopcornmeter_Out | None
+
+class Prv_rottentomatoes_RtCelebrityOptions_In(TypedDict):
+    kind: NotRequired[Literal["movie"] | Literal["tv"]]
+    after: NotRequired[str]
+
+class Prv_rottentomatoes_RtCelebrity_Out(TypedDict):
+    name: str
+    path: str
+    url: str
+    birthDate: str | None
+    birthplace: str | None
+    biography: str | None
+    kind: Literal["movie"] | Literal["tv"]
+    filmography: list[Prv_rottentomatoes_RtCredit_Out]
+    coverage: Prv_rottentomatoes_ListCoverage_Out
+
+class Prv_rottentomatoes_RtCredit_Out(TypedDict):
+    title: str
+    path: str
+    url: str
+    year: str | None
+    credits: str | None
+    character: str | None
+    tomatometer: float | None
+    certifiedFresh: bool
+    audienceScore: float | None
+
 class Prv_rottentomatoes_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -106443,7 +106785,7 @@ class Prv_setmore_SetmoreFormField_Out(TypedDict):
 
 class Prv_setmore_SetmoreReviewsArgs_In(TypedDict):
     business: str
-    page: NotRequired[str]
+    page: NotRequired[float | str]
 
 class Prv_setmore_SetmoreReviews_Out(TypedDict):
     reviews: list[Prv_setmore_SetmoreReview_Out]
@@ -120208,6 +120550,46 @@ class Prv_ticketmaster_TicketmasterOffer_Out_fees_item_Out(TypedDict):
     type: str | None
     amount: float | None
 
+class Prv_ticketmaster_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_ticketmaster_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_ticketmaster_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_ticketmaster_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_ticketmaster_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_ticketmaster_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_ticketmaster_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_ticketmaster_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_ticketmaster_mx_EventLink_Out(TypedDict):
     url: str
     title: str
@@ -129660,6 +130042,7 @@ class Prv_walmart_walmartProduct_Out(TypedDict):
     price: float | None
     wasPrice: float | None
     availability: str | None
+    sellerName: str | None
     rating: float | None
     reviewCount: float
     images: list[str]
@@ -131998,6 +132381,14 @@ class Prv_wholefoodsmarket_Product_Out(TypedDict):
     brand: NotRequired[str]
     unitPrice: NotRequired[float]
     available: NotRequired[bool]
+    ingredients: NotRequired[str]
+    nutrition: NotRequired[Prv_wholefoodsmarket_Nutrition_Out]
+
+class Prv_wholefoodsmarket_Nutrition_Out(TypedDict):
+    calories: NotRequired[float]
+    servingSize: NotRequired[str]
+    servingsPerContainer: NotRequired[float]
+    nutrients: Mapping[str, str]
 
 class Prv_wikidata_WikidataSearchArgs_In(TypedDict):
     query: str
@@ -132030,8 +132421,13 @@ class Prv_wikidata_ListCoverage_Out(TypedDict):
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
 
-class Prv_wikidata_WikidataEntityArgs_In(TypedDict):
+class Prv_wikidata_WikidataEntityArgs_u0_In(TypedDict):
     id: str
+    language: NotRequired[str]
+
+class Prv_wikidata_WikidataEntityArgs_u1_In(TypedDict):
+    title: str
+    site: NotRequired[str]
     language: NotRequired[str]
 
 class Prv_wikidata_WikidataEntity_Out(TypedDict):
@@ -134287,6 +134683,7 @@ class Prv_x_XPost_Out(TypedDict):
     lang: str | None
     replyingTo: str | None
     media: list[Prv_x_XPostMedia_Out]
+    article: Prv_x_XArticle_Out | None
 
 class Prv_x_XPost_Out_author_Out(TypedDict):
     handle: str
@@ -134300,6 +134697,15 @@ class Prv_x_XPostMedia_Out(TypedDict):
     width: float | None
     height: float | None
     durationMs: float | None
+
+class Prv_x_XArticle_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    text: str | None
+    coverImageUrl: str | None
+    createdAt: str | None
+    modifiedAt: str | None
 
 class Prv_x_getPlayback_input_In(TypedDict):
     video: str
@@ -136706,6 +137112,7 @@ class Prv_youtube_YoutubeChannelRef_Out(TypedDict):
 
 class Prv_youtube_getVideo_input_In(TypedDict):
     video: str
+    withLicense: NotRequired[bool]
 
 class Prv_youtube_YoutubeVideo_Out(TypedDict):
     videoId: str
@@ -136723,6 +137130,7 @@ class Prv_youtube_YoutubeVideo_Out(TypedDict):
     isLiveNow: bool
     isLiveContent: bool
     isUnlisted: bool
+    license: NotRequired[str | None]
     thumbnails: list[Prv_youtube_YoutubeVideo_Out_thumbnails_item_Out]
 
 class Prv_youtube_YoutubeVideo_Out_thumbnails_item_Out(TypedDict):
@@ -138529,9 +138937,9 @@ class Cap_brand(Protocol):
         free-mail address like gmail.com is refused). Lists are empty, never absent, when the
         homepage names nothing of that kind. Colors are what the page declares (theme-color,
         tile color, mask-icon, brand/primary/accent CSS variables); when it declares none, the
-        most-used non-grey colours in its inline styles and SVG, marked `source: "page"`. Never
-        sampled from images. Also: `slogan` (the title's tagline half), `backdrops` (large share
-        images), `stock` and `employees` (from the Organization's JSON-LD), `isNsfw`,
+        most-used non-grey colours in its SVG logo or its own styles, marked `source: "page"`.
+        Never sampled from images. Also: `slogan` (the title's tagline half), `backdrops` (large
+        share images), `stock` and `employees` (from the Organization's JSON-LD), `isNsfw`,
         `industries.eic` (pairs from context.dev's Industry/Subindustry enums, by keyword rules
         over what the page says about itself; `[]` when nothing matched, never a guess), `links`
         (careers, privacy, terms, contact, blog, pricing — the homepage's own anchors on the
@@ -142336,9 +142744,9 @@ class Prv_airbnb(Protocol):
     async def getExperience(self, args: Prv_airbnb_getExperience_args_In, /) -> Prv_airbnb_AirbnbExperienceDetail_Out:
         """One Airbnb Experience's page (airbnb.com/experiences/<id>): title, tagline, host and
         about-host text, location, meeting point and coordinates, rating and review counts, the
-        starting price label, highlights, agenda, things to know (guest requirements,
-        cancellation) and photos. Pass `id` or the experience `url`; searchExperiences returns
-        both.
+        starting price label, highlights, agenda with what the host says of each step, things to
+        know (guest requirements, what to bring, cancellation) and photos. Pass `id` or the
+        experience `url`; searchExperiences returns both.
         """
 
     async def getExperienceReviews(self, args: Prv_airbnb_getExperienceReviews_args_In, /) -> Prv_airbnb_AirbnbExperienceReviews_Out:
@@ -142930,8 +143338,8 @@ class Prv_amazon(Protocol):
         total results") so a caller knows how many results exist and can keep paging. Pass page
         2 to get rows 49-96, page 3 for rows 97-144, etc. Returns `{ products, totalResultCount
         }` — the array is `products`, NOT `results` — and each row is `{ asin, title, url,
-        price, listPrice, rating, ratingCount, sponsored, image }`: `rating` is the 0-5 star
-        average and `ratingCount` how many ratings it is over (there is no `reviewCount` or
+        price, listPrice, rating, ratingCount, sponsored, image, coupon }`: `rating` is the 0-5
+        star average and `ratingCount` how many ratings it is over (there is no `reviewCount` or
         `starRating`), so rank the top-rated on those two and skip `sponsored` rows. Search
         Amazon's catalogue for what a person would type — "cast iron skillet", "usb c hub" — and
         get back the result cards as the site ranks them. The page parameter is fully supported:
@@ -142949,12 +143357,13 @@ class Prv_amazon(Protocol):
         Amazon storefront: "organic bananas", "sourdough bread" — and get the product cards with
         their current price and list price. Same return shape as searchProducts: `{ products,
         totalResultCount }`, each row `{ asin, title, url, price, listPrice, rating,
-        ratingCount, sponsored, image }`; feed an `asin` to getProduct for detail. Optional
-        `sort` (e.g. "price-asc-rank") and `page`. Prices are Amazon's national Whole Foods
-        prices, not one store's: picking a store needs a signed-in Prime address. When Amazon
-        answers no results to a session with no location (some exits), it sets guest ZIP 10001
-        and asks once more, and the run notes say the rows are for that ZIP. `warnings` appears
-        only when an empty answer could not be confirmed that way. Never places an order.
+        ratingCount, sponsored, image, coupon }`; feed an `asin` to getProduct for detail.
+        Optional `sort` (e.g. "price-asc-rank") and `page`. Prices are Amazon's national Whole
+        Foods prices, not one store's: picking a store needs a signed-in Prime address. When
+        Amazon answers no results to a session with no location (some exits), it sets guest ZIP
+        10001 and asks once more, and the run notes say the rows are for that ZIP. `warnings`
+        appears only when an empty answer could not be confirmed that way. Never places an
+        order.
         """
 
     async def listCategoryProducts(self, args: Prv_amazon_ListCategoryProductsArgs_In, /) -> Prv_amazon_AmazonCategoryListing_Out:
@@ -142982,13 +143391,13 @@ class Prv_amazon(Protocol):
 
     async def getProduct(self, asinOrUrl: str | Prv_amazon_AmazonProductReference_u1_In | Prv_amazon_AmazonProductReference_u2_In | Prv_amazon_AmazonProductReference_u3_In | Prv_amazon_AmazonProductReference_u4_In, options: Prv_amazon_AmazonMarketOptions_In | None = None, /) -> Prv_amazon_AmazonProductDetail_Out:
         """Read one product page the way a shopper reads it: title, brand, ASIN, current price and
-        list price, whether it is in stock, the star rating and how many ratings it has, the
-        bullet-point features, the specification table, the images, its category breadcrumb, its
-        Best Sellers Rank, and who it is sold by. Pass the search row itself, `{ asin: row.asin
-        }`, or its ASIN/URL, a share link (a.co, amzn.to, amzn.eu) included. The URL selects the
-        market: an amazon.co.za URL, or an ASIN with `{ market: "co.za" }`, answers from
-        amazon.co.za in ZAR. Take the URL or ASIN from searchProducts; never guess one. The
-        single most-wanted read on the whole site.
+        list price, the coupon a shopper can tick, whether it is in stock, the star rating and
+        how many ratings it has, the bullet-point features, the specification table, the images,
+        its category breadcrumb, its Best Sellers Rank, and who it is sold by. Pass the search
+        row itself, `{ asin: row.asin }`, or its ASIN/URL, a share link (a.co, amzn.to, amzn.eu)
+        included. The URL selects the market: an amazon.co.za URL, or an ASIN with `{ market:
+        "co.za" }`, answers from amazon.co.za in ZAR. Take the URL or ASIN from searchProducts;
+        never guess one. The single most-wanted read on the whole site.
         """
 
     async def listVariations(self, asinOrUrl: str | Prv_amazon_AmazonProductReference_u1_In | Prv_amazon_AmazonProductReference_u2_In | Prv_amazon_AmazonProductReference_u3_In | Prv_amazon_AmazonProductReference_u4_In, options: Prv_amazon_AmazonMarketOptions_In | None = None, /) -> list[Prv_amazon_AmazonVariation_Out]:
@@ -144780,7 +145189,9 @@ class Prv_ashby(Protocol):
         each posting as `description`, for reading requirements, tools named or visa lines
         across a whole board in one call; it is left out by default because the text of a large
         board runs to megabytes. Throws, caller-fixable, when Ashby has no board by that name —
-        the company may use a different ATS (`bowmark.job_search.atCompany` finds which).
+        the company may use a different ATS (`bowmark.job_search.atCompany` finds which). One
+        posting by its link (every location, full text, pay):
+        `bowmark.providers.job_posting.getPosting`.
         """
 
 class Prv_ashleyfurniture(Protocol):
@@ -149531,7 +149942,8 @@ class Prv_capitaloneshopping(Protocol):
 class Prv_capterra(Protocol):
     """Capterra's public software directory. newListings returns the newest product listings
     from the sitemap; categoryVendors returns a category page's ranked vendors with rating
-    and review count; profile returns one product's category, description and review count.
+    and review count; profile returns one product's category, description and review count;
+    listReviews returns its reviews, page by page.
     """
 
     async def newListings(self, args: Prv_capterra_CapterraNewListingsArgs_In, /) -> Prv_capterra_CapterraNewListingsResult_Out:
@@ -149550,6 +149962,14 @@ class Prv_capterra(Protocol):
     async def profile(self, args: Prv_capterra_CapterraProfileArgs_In, /) -> Prv_capterra_CapterraProfileResult_Out:
         """One Capterra product page: name, description, category and review count. website is
         null: the page does not expose the vendor site in a machine-readable place.
+        """
+
+    async def listReviews(self, args: Prv_capterra_CapterraListReviewsArgs_In, /) -> Prv_capterra_CapterraListReviewsResult_Out:
+        """The reviews of one Capterra product, 25 per page in the site's order: title, comments,
+        pros, cons, star ratings, reviewer as shown (name, job title, industry, how long used),
+        what they considered or switched from, vendor reply and date. url is the product's page
+        or its reviews page (https://www.capterra.com/p/<id>/<name>/reviews/?page=3 reads page
+        3); page overrides it. total is the site's review count, rating its average.
         """
 
 class Prv_caraway(Protocol):
@@ -158900,9 +159320,11 @@ class Prv_eventbrite(Protocol):
         """
 
     async def getEvent(self, args: Prv_eventbrite_getEvent_args_In, /) -> Prv_eventbrite_EventbriteEventDetail_Out:
-        """Returns one event in full: title, description, start/end time, venue (name, address,
-        lat/long), organizer (id, name, url), category tags, sales status and ticket price range
-        — taking an Eventbrite event url or its numeric id.
+        """Returns one event in full: title, short description, the page's whole Overview text
+        (`overview`), its speakers, guests or performers (`lineup`, with bio and links), its
+        agenda, start/end time, venue (name, address, lat/long), organizer (id, name, url),
+        category tags, sales status and ticket price range — taking an Eventbrite event url or
+        its numeric id.
         """
 
     async def getVenue(self, args: Prv_eventbrite_getVenue_args_In, /) -> Prv_eventbrite_EventbriteVenueRow_Out:
@@ -158914,9 +159336,18 @@ class Prv_eventbrite(Protocol):
 
     async def getOrganizer(self, args: Prv_eventbrite_getOrganizer_args_In, /) -> Prv_eventbrite_EventbriteOrganizerDetail_Out:
         """Reads an organizer's public page — name, bio, verification status, website,
-        follower/hosting-tenure/total-events/attendees-hosted stats, and their upcoming events —
-        taking an organizer url, the numeric organizer id found on any of their events, or an
-        event url (its organizer).
+        follower/hosting-tenure/total-events/attendees-hosted stats, and their first 12 upcoming
+        events (listOrganizerEvents reads the rest, and the past ones) — taking an organizer
+        url, the numeric organizer id found on any of their events, or an event url (its
+        organizer).
+        """
+
+    async def listOrganizerEvents(self, args: Prv_eventbrite_listOrganizerEvents_args_In, /) -> Prv_eventbrite_EventbriteOrganizerEvents_Out:
+        """Lists an organizer's own events, 50 a page: every upcoming one, soonest first, or with
+        when: "past" the ones already held, latest first — each with id, title, url, start and
+        venue, plus the total. Call again with "page" incremented while hasMore is true. Takes
+        what getOrganizer takes: an organizer url, its numeric id, or an event url (its
+        organizer).
         """
 
     async def getSavedEvents(self, opts: ConnectionOption | None = None, /) -> Prv_eventbrite_getSavedEvents_return_Out:
@@ -162022,7 +162453,10 @@ class Prv_freelancer(Protocol):
     async def searchProjects(self, args: Prv_freelancer_searchProjects_args_In, /) -> Prv_freelancer_FreelancerProjectPage_Out:
         """Searches the OPEN projects (freelance jobs) on freelancer.com by `query`, `skills`
         (names, see listSkills) and `type` ("fixed" or "hourly"); with no argument, the newest
-        ones. Each row has budget, bid count, average bid, skills and description.
+        ones. Takes the address of a project list too (https://www.freelancer.com/jobs/php/,
+        /job-search/quote-calculator/), with its price filters (`?fixed_min=500`,
+        `hourly_max=40`: average budget, in US dollars). Each row has budget, bid count, average
+        bid, skills and description.
         """
 
     async def getProject(self, args: str | float, /) -> Prv_freelancer_FreelancerProject_Out:
@@ -170517,11 +170951,20 @@ class Prv_jlcpcb(Protocol):
         """
 
 class Prv_job_posting(Protocol):
-    """The pay an employer wrote on a job posting's own page: structured salary data when
-    present, else the pay range in the description. Takes the posting's link.
+    """One job posting's own page, whole or only its pay: title, every location, remote or not,
+    date, description, and the pay an employer wrote (structured salary data when present,
+    else the ranges in the description). Takes the posting's link.
     """
 
-    async def readPay(self, posting: str, /) -> Prv_job_posting_jobPostingPay_Out:
+    async def getPosting(self, posting: str | Prv_job_posting_getPosting_posting_u1_In, /) -> Prv_job_posting_jobPosting_Out:
+        """One job posting read from its own page, live: title, company, every location, remote or
+        not, employment type, date posted, requisition id, the full description and every pay
+        range it states. `url` is the posting's link: a myworkdayjobs.com, apply.workable.com,
+        jobs.ashbyhq.com, jobs.smartrecruiters.com, Greenhouse, Lever or personio.de job page,
+        or a company's own careers page. `open: false` when the employer took it down.
+        """
+
+    async def readPay(self, posting: str | Prv_job_posting_readPay_posting_u1_In, /) -> Prv_job_posting_jobPostingPay_Out:
         """The pay stated on one job posting's own page, live. `url` is the posting's link (a
         Workday, Greenhouse, Lever, iCIMS, SmartRecruiters or any careers page). Returns `{ pay
         }` with min, max, period (as the page states it, never converted) and where on the page
@@ -170676,6 +171119,25 @@ class Prv_justinwine(Protocol):
         4/6/12 bottles and the exact join/checkout URL for that tier+quantity. Pass a category
         (e.g. "Isosceles Only") to filter to one tier.
         """
+
+class Prv_justwatch(Protocol):
+    """JustWatch streaming guide: the movies and shows on Netflix, Prime Video, Disney+ and
+    other services by country, and where to stream, rent or buy a title.
+    """
+
+    async def getServices(self, args: Prv_justwatch_getServices_args_In, /) -> Prv_justwatch_getServices_return_Out:
+        """The streaming services JustWatch covers in a country, with the id each is called by."""
+
+    async def listServiceTitles(self, args: str | Prv_justwatch_listServiceTitles_args_u1_In, /) -> Prv_justwatch_listServiceTitles_return_Out:
+        """Movies and TV shows on one streaming service (Netflix, Amazon Prime Video, Disney+) in a
+        country, 40 a page, with ratings and watch links.
+        """
+
+    async def searchTitles(self, args: str | Prv_justwatch_searchTitles_args_u1_In, /) -> Prv_justwatch_searchTitles_return_Out:
+        """Search JustWatch for a movie or show and see where to watch it."""
+
+    async def getTitle(self, args: str | Prv_justwatch_getTitle_args_u1_In, /) -> Prv_justwatch_JustWatchTitle_Out:
+        """One movie or show: details and every way to stream, rent or buy it."""
 
 class Prv_jw_org(Protocol):
     """JW.ORG, the Jehovah's Witnesses site, read logged out: search, Bible verses and study
@@ -177939,10 +178401,14 @@ class Prv_namepros(Protocol):
         """Every forum on NamePros with its id, name and url."""
 
     async def listThreads(self, args: Prv_namepros_listThreads_args_In, /) -> Prv_namepros_ThreadPage_Out:
-        """One page of a forum's threads; forum is a name, id or url from getForums()."""
+        """One page of a forum's threads, the ones the forum's page lists; forum is a name, id or
+        url from getForums() (a url ending in /page-3 reads page 3).
+        """
 
     async def getThread(self, args: Prv_namepros_getThread_args_In, /) -> Prv_namepros_Thread_Out:
-        """One page of a thread's posts; thread is its url or id."""
+        """One page of a thread's posts; thread is its url or id (a url ending in /page-23 reads
+        page 23).
+        """
 
     async def getRecentThreads(self, /) -> Prv_namepros_getRecentThreads_return_Out:
         """The threads with the newest activity across all of NamePros."""
@@ -178977,9 +179443,9 @@ class Prv_nintendo(Protocol):
 
     async def getProduct(self, ref: str, /) -> Prv_nintendo_NintendoProduct_Out:
         """Reads one Nintendo store product page the way a shopper would: name, platform, current
-        and list price, in-stock flag, description, box art, genre/feature tags and
-        compatibility note. Takes a urlKey or a nintendo.com product url, or a urlKey off
-        searchProducts/browseCategory/listCategories.
+        and list price, when a sale ends, in-stock flag, description, box art, genre/feature
+        tags and compatibility note. Takes a urlKey or a nintendo.com product url, or a urlKey
+        off searchProducts/browseCategory/listCategories.
         """
 
     async def listCategories(self, /) -> list[Prv_nintendo_NintendoCategory_Out]:
@@ -179002,7 +179468,8 @@ class Prv_nintendo(Protocol):
 
     async def listDeals(self, options: Prv_nintendo_listDeals_options_In | None = None, /) -> Prv_nintendo_NintendoSearchResult_Out:
         """Lists what is on sale on the Nintendo store right now — the site's own Sales and deals
-        listing — each product with its regular and sale price. `limit` defaults to 20.
+        listing — each product with its regular and sale price and when the sale ends. `limit`
+        defaults to 20.
         """
 
     async def searchSupport(self, query: str, /) -> list[Prv_nintendo_NintendoSupportSearchResult_Out]:
@@ -180746,8 +181213,9 @@ class Prv_ophanimus_com(Protocol):
 
     async def getPage(self, url: str, /) -> Prv_ophanimus_com_ophanimus_comPage_Out:
         """Reads one ophanimus.com page by url or path (e.g. "/" for what the product is, "/lore/")
-        and returns its title, meta description and visible text. THROWS if the page does not
-        exist (404) or names another host.
+        and returns its title, meta description and visible text. A page with a language switch
+        reads in Chinese with `?lang=zh-Hans` in its url. THROWS if the page does not exist
+        (404) or names another host.
         """
 
 class Prv_oracle_recruiting(Protocol):
@@ -180863,10 +181331,20 @@ class Prv_otto(Protocol):
 
     async def getProduct(self, url: str, /) -> Prv_otto_ottoProduct_Out:
         """Reads one OTTO product page — price (current + UVP/discount when on sale), availability,
-        delivery-time estimate, images, brand, rating and size/color variant options. `url` is
-        the product's own `/p/<slug>-<id>/` URL or path, with whatever id the site put on it
-        (`-C1991039245`, `-CS06JH0ZO`, `-S040O0KR`, `-2035356882`), typically a `search` row's
-        `url`. THROWS when the page does not carry a product (bad slug, retired listing).
+        delivery-time estimate, images, brand, rating and size/color variant options. For the
+        seller and every other seller's price call `listSellerOffers`. `url` is the product's
+        own `/p/<slug>-<id>/` URL or path, with whatever id the site put on it (`-C1991039245`,
+        `-CS06JH0ZO`, `-S040O0KR`, `-2035356882`), typically a `search` row's `url`. THROWS when
+        the page does not carry a product (bad slug, retired listing).
+        """
+
+    async def listSellerOffers(self, url: str, /) -> Prv_otto_ottoSellerOffers_Out:
+        """Every seller of one OTTO article with that seller's price, shipping cost, delivery
+        estimate and stock, the cheapest way to see who else sells it: OTTO is a marketplace,
+        and `getProduct` reads only the offer OTTO puts first and does not name its seller.
+        `url` is a `search` row's `url` or a product URL; the offers are for the colour or size
+        its `?variationId=` names, or for the one the page opens on without it (that takes a
+        browser read first, about 15 s). Prices are EUR with VAT, shipping not included.
         """
 
     async def search(self, query: Prv_otto_ottoSearchQuery_In, /) -> list[Prv_otto_ottoSearchResult_Out]:
@@ -181842,7 +182320,8 @@ class Prv_peopleperhour(Protocol):
 
     async def searchProjects(self, args: Prv_peopleperhour_PphProjectSearch_In | None = None, /) -> Prv_peopleperhour_PphProjectPage_Out:
         """Searches PeoplePerHour's open freelance jobs and projects: title, budget, fixed or
-        hourly, category, proposals and client, 20 per page.
+        hourly, category, proposals and client, 20 per page. Takes keywords or the address of a
+        project list, e.g. https://www.peopleperhour.com/freelance-calculator-jobs?page=2.
         """
 
     async def searchOffers(self, args: Prv_peopleperhour_PphOfferSearch_In | None = None, /) -> Prv_peopleperhour_PphOfferPage_Out:
@@ -181915,7 +182394,8 @@ class Prv_personio(Protocol):
         """Every open position on one company's Personio job page, live. `company` is the Personio
         subdomain ("ottonova"), a {company}.jobs.personio.de URL, or the company name. Throws,
         caller-fixable, when Personio has no such job page — the company may use a different ATS
-        (`bowmark.job_search.atCompany` finds which).
+        (`bowmark.job_search.atCompany` finds which). One posting by its link (every location,
+        full text, pay): `bowmark.providers.job_posting.getPosting`.
         """
 
 class Prv_petco(Protocol):
@@ -184402,8 +184882,10 @@ class Prv_pypi(Protocol):
     async def getProject(self, name: str, /) -> Prv_pypi_PypiProject_Out | None:
         """One PyPI project's current metadata off PyPI's documented JSON API
         (https://pypi.org/pypi/<name>/json): version, summary, author and maintainer with the
-        emails they published, homepage and project links. Null when PyPI has no project of that
-        name (its 404).
+        emails they published, homepage and project links, the Python it requires, dependencies,
+        license, the current version's files with upload times, and the last 100 releases with
+        date, pre-release and yanked flags. Null when PyPI has no project of that name (its
+        404).
         """
 
 class Prv_quickbooks(Protocol):
@@ -186526,6 +187008,30 @@ class Prv_rottentomatoes(Protocol):
         or "/tv/<slug>/s01".
         """
 
+    async def browseTitles(self, args: Prv_rottentomatoes_RtBrowseArgs_In | None = None, /) -> Prv_rottentomatoes_RtBrowseResponse_Out:
+        """List titles from Rotten Tomatoes' browse pages (in theaters, at home, coming soon, TV
+        series) with Tomatometer and audience score, filtered by genre slug, streaming service
+        or Certified Fresh and sorted. 30 rows a page; pass coverage.nextCursor back as after
+        for the next rows.
+        """
+
+    async def getTvSeason(self, path: str, /) -> Prv_rottentomatoes_RtTvSeason_Out:
+        """Read one TV season on Rotten Tomatoes: Tomatometer, Popcornmeter, synopsis, genres and
+        the episode list with air dates and descriptions. Takes "/tv/<slug>/s01".
+        """
+
+    async def getTvEpisode(self, path: str, /) -> Prv_rottentomatoes_RtTvEpisode_Out:
+        """Read one TV episode on Rotten Tomatoes: scores, air date, synopsis, directors and cast.
+        Takes "/tv/<slug>/s01/e01" (getTvSeason lists the paths).
+        """
+
+    async def getCelebrity(self, path: str, options: Prv_rottentomatoes_RtCelebrityOptions_In | None = None, /) -> Prv_rottentomatoes_RtCelebrity_Out:
+        """Read an actor or director on Rotten Tomatoes: biography, birth date and place, and their
+        filmography with each title's Tomatometer and audience score, newest first. Takes
+        "/celebrity/<slug>"; kind "movie" or "tv". 25 rows a page; pass coverage.nextCursor back
+        as after.
+        """
+
     async def signup(self, args: Any, /) -> Prv_rottentomatoes_signup_return_u0_Out | Prv_rottentomatoes_signup_return_u1_Out | Prv_rottentomatoes_signup_return_u2_Out | Prv_rottentomatoes_signup_return_u3_Out:
         """Makes a NEW Rotten Tomatoes account with the person's own email and password, in a
         session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
@@ -188008,8 +188514,8 @@ class Prv_setmore(Protocol):
 
     async def getReviews(self, args: Prv_setmore_SetmoreReviewsArgs_In, /) -> Prv_setmore_SetmoreReviews_Out:
         """Returns a business's customer reviews — author, date, star rating, text and where it
-        came from (Setmore or Google) — with the average rating and review count. Pass page (the
-        site's own paging, as a string) to walk past the first page.
+        came from (Setmore or Google) — with the average rating and review count. 10 a page;
+        pass page (from 1) for the later ones.
         """
 
     async def listGalleryImages(self, business: str, /) -> Prv_setmore_SetmoreGallery_Out:
@@ -188931,7 +189437,8 @@ class Prv_smartrecruiters(Protocol):
         jobs.smartrecruiters.com URL, or the company name. `query` is SmartRecruiters' own
         server-side keyword filter. SmartRecruiters answers an unknown identifier exactly like a
         company with nothing open (`totalFound: 0`), so an empty board does not prove the
-        company is a customer.
+        company is a customer. One posting by its link (every location, full text, pay):
+        `bowmark.providers.job_posting.getPosting`.
         """
 
 class Prv_smartsign(Protocol):
@@ -189375,11 +189882,12 @@ class Prv_sos_wa_gov(Protocol):
     principal office phone and email, and its governors.
     """
 
-    async def getBusiness(self, args: Prv_sos_wa_gov_WaGetBusinessArgs_In, /) -> Prv_sos_wa_gov_WaBusiness_Out:
+    async def getBusiness(self, args: Prv_sos_wa_gov_WaGetBusinessArgs_In, /) -> Prv_sos_wa_gov_WaBusiness_Out | None:
         """Reads one Washington corporation's or LLC's filing by UBI: legal name, type, status,
         formation date, nature of business, registered agent, principal office address with the
         phone and email the filer gave the state, and its governors (plus who executed the
-        formation filing).
+        formation filing). Answers null when the register has no business with that UBI (a sole
+        proprietor's is not filed there).
         """
 
 class Prv_soulcycle(Protocol):
@@ -190661,7 +191169,7 @@ class Prv_stackoverflow(Protocol):
 
     async def getQuestion(self, id: float | str, /) -> Prv_stackoverflow_StackOverflowQuestion_Out:
         """Read one Stack Overflow question by id or stackoverflow.com/questions/<id> url — its
-        plain-text body plus up to 10 answers, top-voted first, each flagged isAccepted. THROWS
+        plain-text body plus up to 30 answers, top-voted first, each flagged isAccepted. THROWS
         when the question does not exist or was deleted. Example: getQuestion(11227809).
         """
 
@@ -193893,6 +194401,18 @@ class Prv_ticketmaster(Protocol):
         seconds. It never buys.
         """
 
+    async def signup(self, args: Any, /) -> Prv_ticketmaster_signup_return_u0_Out | Prv_ticketmaster_signup_return_u1_Out | Prv_ticketmaster_signup_return_u2_Out | Prv_ticketmaster_signup_return_u3_Out:
+        """Makes a NEW Ticketmaster account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_ticketmaster_confirmSignup_return_u0_Out | Prv_ticketmaster_confirmSignup_return_u1_Out | Prv_ticketmaster_confirmSignup_return_u2_Out | Prv_ticketmaster_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_ticketmaster_mx(Protocol):
     """Event details, availability, and pricing on Ticketmaster México."""
 
@@ -195503,13 +196023,14 @@ class Prv_trustpilot(Protocol):
     async def getCompany(self, args: Prv_trustpilot_TrustpilotGetCompanyArgs_In | str, /) -> Prv_trustpilot_TrustpilotCompany_Out:
         """Trustpilot reviews and rating for a company, by its website domain (`{ domain:
         "acadium.com" }` — a full website url or a trustpilot.com/review/<domain> url also
-        works). Returns the TrustScore (out of 5), star rating, total review count, reviews in
-        the last 12 months, the 1-5 star breakdown, category, whether the profile is claimed,
-        and one page of reviews (~20, newest first), each with its own Trustpilot review id and
-        url and the company's reply. For more, pass `coverage.nextCursor` back as `after` (`{
-        domain, after }`): trustpilot.com serves pages 1-10 (~200 reviews) without a login.
-        `warnings` says how many came back of the total, and `coverage` says the same as fields
-        (returned, available, partial, stopReason, nextCursor).
+        works, its ?page=N included). Returns the TrustScore (out of 5), star rating, total
+        review count, reviews in the last 12 months, the 1-5 star breakdown, category, whether
+        the profile is claimed, and one page of reviews (~20, newest first), each with its own
+        Trustpilot review id and url and the company's reply. For more, pass
+        `coverage.nextCursor` back as `after` (`{ domain, after }`): trustpilot.com serves pages
+        1-10 (~200 reviews) without a login. `warnings` says how many came back of the total,
+        and `coverage` says the same as fields (returned, available, partial, stopReason,
+        nextCursor).
         """
 
 class Prv_tryalma_com(Protocol):
@@ -197911,9 +198432,9 @@ class Prv_walmart(Protocol):
         """
 
     async def getProduct(self, args: Prv_walmart_getProduct_args_In, /) -> Prv_walmart_walmartProduct_Out:
-        """Reads one product's full page — price, availability summary, images, brand, full
-        spec/description text and aggregate rating — for an item id or URL a search already
-        returned. The identity and detail a search row cannot carry.
+        """Reads one product's full page — price, who sells it, availability summary, images,
+        brand, full spec/description text and aggregate rating — for an item id or URL a search
+        already returned. The identity and detail a search row cannot carry.
         """
 
     async def getSeller(self, args: Prv_walmart_getSeller_args_In, /) -> Prv_walmart_walmartSeller_Out:
@@ -199361,7 +199882,9 @@ class Prv_wholefoodsmarket(Protocol):
         only said 'Whole Foods' with no product: STOP. Ask the caller FIRST: 'What specific
         product would you like me to search for at Whole Foods?' Wait for their answer. ONLY
         THEN call this function with the product name they give you. Calling without a product
-        query will fail.
+        query will fail. One item: pass its product URL or its `id`, and only that item comes
+        back. Each row carries the package's `nutrition` label (calories, serving size, sodium
+        and the rest) and `ingredients` where the store lists them.
         """
 
 class Prv_wikidata(Protocol):
@@ -199377,10 +199900,10 @@ class Prv_wikidata(Protocol):
         none repeated; null at the end.
         """
 
-    async def getEntity(self, args: Prv_wikidata_WikidataEntityArgs_In, /) -> Prv_wikidata_WikidataEntity_Out | None:
-        """Reads one Wikidata entity (Q… item or P… property) via wbgetentities: label,
-        description, aliases, simplified claims by property id, and sitelinks. Null for an id
-        Wikidata has no entity for.
+    async def getEntity(self, args: Prv_wikidata_WikidataEntityArgs_u0_In | Prv_wikidata_WikidataEntityArgs_u1_In, /) -> Prv_wikidata_WikidataEntity_Out | None:
+        """Reads one Wikidata entity by id (Q… item or P… property) or by its Wikipedia article's
+        title: label, description, aliases, simplified claims by property id, and sitelinks.
+        Null for an id or a title Wikidata has no entity for.
         """
 
     async def sparql(self, args: Prv_wikidata_WikidataSparqlArgs_In, /) -> Prv_wikidata_WikidataSparqlResult_Out:
@@ -199962,7 +200485,9 @@ class Prv_workable(Protocol):
         """Every published job on one company's Workable careers page, live. `company` is the
         Workable account ("huggingface"), an apply.workable.com URL, or the company name
         ("Hugging Face"). Throws, caller-fixable, when Workable has no account by that name —
-        the company may use a different ATS (`bowmark.job_search.atCompany` finds which).
+        the company may use a different ATS (`bowmark.job_search.atCompany` finds which). One
+        posting by its link (every location, full text, pay):
+        `bowmark.providers.job_posting.getPosting`.
         """
 
 class Prv_workday(Protocol):
@@ -199979,7 +200504,8 @@ class Prv_workday(Protocol):
         ("NVIDIA"); a name is resolved by asking every Workday pod for that tenant and trying
         the site names Workday customers commonly use, so a company with an unusual site name
         needs its URL. `query` is Workday's own keyword search. Workday's list carries no
-        department or exact date — `postedOn` is its own relative text.
+        department or exact date — `postedOn` is its own relative text. One posting by its link
+        (every location, full text, pay): `bowmark.providers.job_posting.getPosting`.
         """
 
 class Prv_wps(Protocol):
@@ -200396,7 +200922,8 @@ class Prv_x(Protocol):
 
     async def post(self, args: Prv_x_post_args_u0_In | Prv_x_post_args_u1_In, /) -> Prv_x_XPost_Out:
         """Reads one X (Twitter) post / tweet by URL or id: views, likes, reposts, replies, quotes,
-        bookmarks and media (type, width, height, duration, video url) — browserless.
+        bookmarks, media (type, width, height, duration, video url) and, when the post shares an
+        X article, the article's title and whole text — browserless.
         """
 
     async def getPlayback(self, input: Prv_x_getPlayback_input_In, /) -> Prv_x_XPlayback_Out:
@@ -201670,7 +202197,9 @@ class Prv_youtube(Protocol):
         """Everything the watch page says about one video without playing it: title, channel name
         and id, full description, view count, like count, length in seconds, publish and upload
         dates, category, the uploader's own keywords, every thumbnail size, and whether it is
-        live now, was ever live, or is unlisted. `video` is a bare 11-character video id or any
+        live now, was ever live, or is unlisted. `withLicense: true` also says whether it is
+        under a Creative Commons licence (`search` with `features: ["creativeCommons"]` finds
+        only those). `video` is a bare 11-character video id or any
         watch/shorts/embed/live/youtu.be URL, exactly as `getTranscript` takes it.
         """
 
@@ -203292,6 +203821,7 @@ class BowmarkProviders(Protocol):
     juicebox: Prv_juicebox
     junkluggers: Prv_junkluggers
     justinwine: Prv_justinwine
+    justwatch: Prv_justwatch
     jw_org: Prv_jw_org
     kaggle_com: Prv_kaggle_com
     kaiser_directory: Prv_kaiser_directory
