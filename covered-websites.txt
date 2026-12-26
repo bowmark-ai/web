@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 185,716 sites, generated 2026-12-26.
+# Every website Bowmark covers: 185,718 sites, generated 2026-12-26.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -52863,7 +52863,7 @@ aurelia-wardrobe.myshopify.com	Aurelia Atelier	10
 aureliawien.com	Aurelia Wien	22
 aurelie-declercq-veterinaire.myshopify.com	Vétérinaire Aurélie Declercq	10
 aurelie-jewelry.myshopify.com	Aurélie Jewelry	10
-aurelien-online.com	Aurélien	9
+aurelien-online.com	Aurélien	22
 aurelinne.com	aurelinne.com	14
 aurelis-library-of-light.myshopify.com	Aureli's Library of Light	10
 aurellethelabel.myshopify.com	Aurélle	10
@@ -57451,7 +57451,7 @@ beyond-research.com	BEYOND RESEARCH	6
 beyond-the-bell-at-air.myshopify.com	AIR Products and Services	10
 beyond-the-bit.myshopify.com	Beyond the Bit	10
 beyond123-store.myshopify.com	Beyond123 Store	10
-beyondappliances.in	BYONDNXT SMART HOME PRIVATE LIMITED	9
+beyondappliances.in	BYONDNXT SMART HOME PRIVATE LIMITED	22
 beyondatc.net	beyondatc.net	10
 beyondbeautyevents.com	Beyond Beauty Events	6
 beyondbrewing.co.za	Beyond Brewing	6
@@ -57524,6 +57524,7 @@ bfnionizers.com	BFN Ionizers AC ESD Ionizers	6
 bfoneils.myshopify.com	B.F. O'Neill's Vacuum Centre	10
 bfrb.org	bfrb.org	10
 bfreeaustralia.com.au	bfreeaustralia.com.au	14
+bfreeusa.com	bfreeusa.com	14
 bfskinner.org	Bfskinner	4
 bg-cornhole.myshopify.com	BG Cornhole	10
 bg0paw-3z.myshopify.com	Boutique de l'abbaye	10
@@ -73862,7 +73863,7 @@ dangerfield.com.au	dangerfield.com.au	14
 dangermuffin.myshopify.com	Official Dangermuffin Merchandise	10
 dangerous-man-9359.myshopify.com	Dangerous Man	10
 dangerous-robot.myshopify.com	dangerous robot	10
-dangerousthings.com	dangerousthings.com	16
+dangerousthings.com	dangerousthings.com	1
 dangjewelry.myshopify.com	Dang Jewelry	10
 dangle-supply.myshopify.com	Dangle Supply	10
 dangoproducts.com	Dango Products	22
@@ -94128,7 +94129,7 @@ goose-decoys.com	Lokganzen	6
 goose-island.co.uk	Goose Island	24
 gooseandganderltd.com	Goose & Gander	24
 gooseberry-fool.myshopify.com	Gooseberry Fool	10
-gooseberryintimates.com	Gooseberry Intimates	22
+gooseberryintimates.com	Gooseberry Intimates	9
 goosecreek.com	Goose Creek Candle	22
 goosecreekcandle.com	goosecreekcandle.com	14
 gootk.com	Gootk	6
@@ -97339,7 +97340,7 @@ havnstore.com	HAVN	24
 havoc.mx	havoc.mx	16
 havocracingco.com	Havoc	22
 havohravo.com	havohravo.com	6
-hawa.co	hawa.co	17
+hawa.co	hawa.co	16
 hawaabeauty.com	hawaabeauty.com	14
 hawaii-guide.com	hawaii-guide.com	10
 hawaii-magazine.myshopify.com	HAWAII Magazine	10
@@ -103824,7 +103825,7 @@ intercomsystem.co.za	Intercom Systems	6
 interconti-tokyo.myshopify.com	ザ・ショップ ニューヨーク ラウンジブティック	10
 intercontinental.com	InterContinental Genève	6
 intercountyappliance.com	Intercountyappliance	4
-intercyprus.com	InterCyprus Trading Ltd	22
+intercyprus.com	InterCyprus Trading Ltd	9
 interestpod.co	interestpod.co	14
 interfashion.co.il	Inter Fashion il	22
 interferencearchive.org	Interferencearchive	4
@@ -111253,7 +111254,7 @@ korendy.com.tr	Korendy	9
 korenpub.com	Koren Publishers	24
 korestorera.myshopify.com	korestorera	10
 koreway.com	KoreWay	6
-koriderm.com	Koriderm	22
+koriderm.com	Koriderm	9
 korikart.net	KorikartThailand	6
 korilindos.com	Kori Lindos	6
 korina-university.myshopify.com	Korina's University	10
@@ -127834,7 +127835,7 @@ mygreenmattress.com	Mygreenmattress	4
 myhackertech.com	MyHackerTech	22
 myhaima.com	Haima	24
 myhairmail.com	myhairmail.com	14
-myhaldirams.uk	Haldiram Restaurant	9
+myhaldirams.uk	Haldiram Restaurant	22
 myhandb.bb	myhandb.bb	8
 myhandfan.com	myhandfan.com	10
 myhandymans.com	Bryan Watkins & Son Ltd	6
@@ -143686,7 +143687,7 @@ qcq6n0-y1.myshopify.com	Sean Spicer	10
 qcr9w0-1n.myshopify.com	Unelmamuijan verkkokauppa	10
 qcrew-grab-go.myshopify.com	Qcrew To Go	10
 qcshake.myshopify.com	QCshake Store	10
-qcsupply.com	qcsupply.com	14
+qcsupply.com	qcsupply.com	1
 qcutsalon.myshopify.com	Q Cut	10
 qcy.com	QCY Official	22
 qcy.com.br	qcy.com.br	14
@@ -146890,7 +146891,7 @@ revanche.com.br	Revanche Jeans	22
 revancherecords.myshopify.com	Revanche Records store	10
 revankarvaibhav.in	Revankar Vaibhav Jewellers	6
 revantaethnic.com	Revanta Ethnic	22
-revantoptics.com	Revant Optics	9
+revantoptics.com	Revant Optics	22
 revco.ca	Revco	22
 revcook.com	Revolution Cooking	22
 reve-en-vert.com	Reveenvert	6
@@ -151025,7 +151026,7 @@ sarah-weber-silversmith.myshopify.com	Sarah Weber Silversmith	10
 sarah8.myshopify.com	The Cajun Turkey Company	10
 sarahalexanderjewellery.co.uk	Sarahalexanderjewellery	4
 sarahandersencomics.myshopify.com	Sarah Andersen	10
-sarahandsebastian.com	SARAH & SEBASTIAN	24
+sarahandsebastian.com	SARAH & SEBASTIAN	9
 sarahbeth-taite.myshopify.com	Sarahbeth Taite	10
 sarahboynton.net	SarahBoynton.net	10
 sarahburnspatterns.com	Sarah Burns Patterns	6
@@ -154074,6 +154075,7 @@ shoegaazi.com	Shoegaazi	4
 shoegamemanila.myshopify.com	shoegamemanila	10
 shoehq.com.au	Shoe HQ	22
 shoeidogakki.myshopify.com	松栄堂楽器ネットストア	10
+shoekeens.in	shoekeens.in	14
 shoekid.ca	ShoeKid.ca	10
 shoelocker.in	Shoe Locker	6
 shoelosophy.it	shoelosophy.it	1
@@ -154569,7 +154571,7 @@ shopcupcakecreations.com	shopcupcakecreations.com	10
 shopcurls.com	shopcurls.com	14
 shopcurves.myshopify.com	ShopCurves	10
 shopcwo.com	CWO	22
-shopdailydrills.com	shopdailydrills	22
+shopdailydrills.com	shopdailydrills	9
 shopdamselfly.myshopify.com	Damselfly Clothing Co.	10
 shopdancephreakz.myshopify.com	DancePhreakz	10
 shopdap.com	ShopDAP	22
@@ -159206,7 +159208,7 @@ spartanlover.com	Spartan Lover	22
 spartanmosquito.myshopify.com	SpartanMosquito	10
 spartanschoolsupplies.myshopify.com	Spartan School World	10
 spartanunderwear.myshopify.com	HAVN	10
-spartina449.com	Spartina 449	24
+spartina449.com	Spartina 449	9
 spartoo.com	spartoo.com	3
 spartoo.com.hr	spartoo.com.hr	3
 spartoo.dk	spartoo.dk	3
@@ -165780,6 +165782,7 @@ teststoreshipdate.myshopify.com	First Commerce	10
 testsvarupart.myshopify.com	testsvarupart	8
 testthemeocean.myshopify.com	Testthemeocean	8
 tesvx.com	Tesvx	4
+tetatet-club.ru	tetatet-club.ru	1
 tete-teshigoto.myshopify.com	tete	10
 tethertools.com	Tethertools	4
 tethrd.com	Tethrd	24
@@ -173147,7 +173150,7 @@ trout-fly-fishing.com	Trout Fly Fishing	6
 trout-unlimited-canada.myshopify.com	Freshwater Conservation Canada	10
 troutflyfishingflieskenya.com	Fly fishing Flies Suppliers	6
 trouva.com	Trouva	22
-trouver-tech.com	Trouver Global	9
+trouver-tech.com	Trouver Global	22
 trouvesolutions.com	Trouve Solutions	6
 trovemarket.com	trovemarket.com	16
 troy-alders.myshopify.com	Troy Alders	10
@@ -182313,7 +182316,6 @@ wonderpetcare.myshopify.com	Wonderpetcare	10
 wonderprintshop.com	Wonder Print Shop	22
 wonderrex-online.com	WonderREX Online	22
 wonders-journey.myshopify.com	Wonder's Journey	10
-wonderschool.com	wonderschool.com	25
 wonderskin.com	WONDERSKIN	22
 wondertivity.com	wondertivity.com	14
 wondertivity.com.au	wondertivity.com.au	14

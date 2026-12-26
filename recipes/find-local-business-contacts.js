@@ -313,10 +313,10 @@ let email = null;
 const others = [];
 // A phone the owner gave a city office (license, permit) outranks a map listing's, which may be a
 // chain's or an old tenant's. But a permit filer's
-// line (on 3 or more addresses under other names) loses to the listing at this address. When two disagree the winner is kept but flagged and capped at medium.
+// line (on 3 or more addresses under other names), or a chain's office line, loses to the listing at this address. When two disagree the winner is kept but flagged and capped at medium.
 const fromMap = (p) => /^Map listing/.test(p.source ?? "");
 const pickPhone = (p) => {
-  const better = !phone || ((phone.flags ?? []).includes("permit-filer-phone") && p.confidence !== "low") || (fromMap(phone) && !fromMap(p) && p.confidence !== "low") || (fromMap(phone) === fromMap(p) && p.confidence === "high" && phone.confidence !== "high");
+  const better = !phone || (/permit-filer-phone|shared-phone/.test((phone.flags ?? []).join()) && phone.confidence === "low" && p.confidence !== "low") || ((phone.flags ?? []).includes("permit-filer-phone") && p.confidence !== "low") || (fromMap(phone) && !fromMap(p) && p.confidence !== "low") || (fromMap(phone) === fromMap(p) && p.confidence === "high" && phone.confidence !== "high");
   const [win, lose] = better ? [p, phone] : [phone, p];
   if (lose) {
     others.push({ kind: "phone", ...lose });
@@ -1001,6 +1001,16 @@ const MO_LIQUOR = "https://data.mo.gov/resource/yyhn-562y";
 const MO_FIELDS = "distinct primary_license,licensee,dbaname,street_number,street,zipcode,phone_number,assoc,name";
 const TX_FIELDS = "license_number,business_name,business_address_line1,business_city_state_zip,business_telephone,owner_name,license_expiration_date_mmddccyy";
 const dueDate = (mdy) => Date.parse(String(mdy ?? "").replace(/^(\d\d)\/(\d\d)\/(\d{4})$/, "$3-$1-$2")) || 0;
+const NY_FOOD = "https://data.ny.gov/resource/d6dy-3h7r";
+const NY_FOOD_FIELDS = "distinct owner_name,trade_name,street,zipcode,inspection_date";
+const MD_FOOD = "https://data.montgomerycountymd.gov/resource/dkrp-gr48";
+const MD_FOOD_FIELDS = "distinct registration_number,business_name,owner,address,zip,status,inspection_start_date";
+const NORFOLK = "https://data.norfolk.gov/resource/dpi6-sct5";
+const NORFOLK_FIELDS = "trading_as_name,primary_owner,location_address,business_opened_date";
+const VENTURA = "https://services.arcgis.com/dBVj4EXO3IdRPOqb/arcgis/rest/services/OpenData_PSI_BusinessLicenses/FeatureServer/0";
+const VENTURA_FIELDS = "ACCTNO,STATUSDESC,COMPNAME,DBA,ADDRESS,ZIPCODE,BUSPHONE,MAINEMAIL,DATESTART";
+const CHESAPEAKE = "https://services1.arcgis.com/OAphVRUvJVpBRovs/arcgis/rest/services/Business_Licenses/FeatureServer/1";
+const CHESAPEAKE_FIELDS = "ACCOUNTNUMBER,TRADENAME,ADDRESS,ZIPCODE,PHONE,OUTDATE,STARTDATE";
 const isChildCare = /\b(child\w*|kids?|kiddie\w*|day\s?care|montessori|pre-?school|nursery|early|learning|head start|tots?|toddlers?|infants?|kinder\w*|academy|school|tiny|little)\b/i.test(company);
 const TX_CARE = "https://data.texas.gov/resource/bc5r-88dy";
 const TX_CARE_FIELDS = "operation_number,operation_name,address_line,zipcode,phone_number,email_address,administrator_director_name,issuance_date";
@@ -1163,6 +1173,57 @@ const CITY_FEEDS = [
     row: (a) => ({ trade: a.Business_Name, legal: a.Principal_Owner_First_name ? "" : a.Principal_Owner_Last_Name, address: [a.Location_Street_Number, a.Location_Direction, a.Location_Street_Name, a.Location_Street_Type].filter(Boolean).join(" "), zip: a.Location_Zip_code, phone: a.Primary_Phone_number, open: /active|current|issued|pending/i.test(a.Current_License_Status ?? "") && !/inactive/i.test(a.Current_License_Status ?? ""), person: a.Principal_Owner_First_name ? flipName(`${text(a.Principal_Owner_First_name)} ${text(a.Principal_Owner_Last_Name)}`) : "", holder: `${text(a.Principal_Owner_First_name)}|${text(a.Principal_Owner_Last_Name)}`, title: "Principal owner on the business tax account", strong: true, id: a.Account_Number, since: a.Business_Start_Date }),
     sharing: (column, value) => arcQuery(SAC, column === "phone" ? phoneLike("Primary_Phone_number", value) : `Principal_Owner_First_name='${sql(value.split("|")[0])}' AND Principal_Owner_Last_Name='${sql(value.split("|")[1] ?? "")}'`, SAC_FIELDS),
   },
+  {
+    // New York State's food store licenses, the city included: the company behind the sign ("1235 FOODS LLC"),
+    // which the state's company list then resolves. A sole owner is a person here.
+    here: state === "NY",
+    city: "New York food store",
+    label: "New York food store license",
+    request: (num, street) => sodaQuery(NY_FOOD, `upper(street) like '${num} %${street}%'`, NY_FOOD_FIELDS),
+    records: sodaList,
+    row: (a) => ({ trade: a.trade_name, legal: a.owner_name, address: a.street, zip: a.zipcode, phone: "", open: true, person: flipName(a.owner_name), title: "Owner on the food store license", strong: true, id: a.owner_name, since: a.inspection_date }),
+    sharing: (column, value) => column === "person" && sodaQuery(NY_FOOD, `upper(owner_name)='${sql(value.toUpperCase())}'`, NY_FOOD_FIELDS),
+  },
+  {
+    // Montgomery County, Maryland (Silver Spring, Rockville, Bethesda): the company or person licensed for food.
+    here: state === "MD" && /^(208|209)/.test(zip),
+    city: "Montgomery County",
+    county: true,
+    label: "Montgomery County food license",
+    request: (num, street) => sodaQuery(MD_FOOD, `upper(address) like '${num} %${street}%'`, MD_FOOD_FIELDS),
+    records: sodaList,
+    row: (a) => ({ trade: a.business_name, legal: a.owner, address: a.address, zip: a.zip, phone: "", open: !/closed|out of business/i.test(a.status ?? ""), person: flipName(a.owner), title: "Owner on the food license", strong: true, id: a.registration_number, since: a.inspection_start_date }),
+    sharing: (column, value) => column === "person" && sodaQuery(MD_FOOD, `upper(owner)='${sql(value.toUpperCase())}'`, MD_FOOD_FIELDS),
+  },
+  {
+    // Norfolk business licenses, every trade: "ADAMS, AMBER M" is a sole owner, anything else the company.
+    here: state === "VA" && town === "norfolk",
+    city: "Norfolk",
+    request: (num, street) => sodaQuery(NORFOLK, `upper(location_address) like '${num} %${street}%'`, NORFOLK_FIELDS),
+    records: sodaList,
+    row: (a) => ({ trade: a.trading_as_name, legal: a.primary_owner, address: a.location_address, zip: text(a.location_address).match(/(\d{5})$/)?.[1] ?? "", phone: "", open: true, person: text(a.primary_owner).includes(",") ? flipName(a.primary_owner) : "", title: "Sole owner on the business license", strong: true, id: "", since: a.business_opened_date }),
+    sharing: (column, value) => column === "person" && sodaQuery(NORFOLK, `upper(primary_owner)='${sql(value.toUpperCase())}'`, NORFOLK_FIELDS),
+  },
+  {
+    // Ventura business licenses, every trade: phone and email.
+    here: state === "CA" && town === "ventura",
+    city: "Ventura",
+    url: VENTURA,
+    where: (num, street) => `UPPER(ADDRESS) LIKE '${num} %${street}%'`,
+    fields: VENTURA_FIELDS,
+    row: (a) => ({ trade: a.DBA, legal: a.COMPNAME, address: a.ADDRESS, zip: a.ZIPCODE, phone: a.BUSPHONE, email: a.MAINEMAIL, open: /licensed|active|pending/i.test(a.STATUSDESC ?? ""), person: text(a.COMPNAME).includes(",") ? flipName(a.COMPNAME) : "", title: "Sole owner on the business license", strong: true, id: a.ACCTNO, since: a.DATESTART }),
+    sharing: (column, value) => arcQuery(VENTURA, { phone: phoneLike("BUSPHONE", value), email: `UPPER(MAINEMAIL)='${sql(value.toUpperCase())}'`, person: `UPPER(COMPNAME)='${sql(value.toUpperCase())}'` }[column], VENTURA_FIELDS),
+  },
+  {
+    // Chesapeake, Virginia business licenses, every trade: the phone.
+    here: state === "VA" && town === "chesapeake",
+    city: "Chesapeake",
+    url: CHESAPEAKE,
+    where: (num, street) => `UPPER(ADDRESS) LIKE '${num} %${street}%'`,
+    fields: CHESAPEAKE_FIELDS,
+    row: (a) => ({ trade: a.TRADENAME, legal: "", address: a.ADDRESS, zip: a.ZIPCODE, phone: a.PHONE, open: /^0001/.test(a.OUTDATE ?? "0001"), person: "", title: "", strong: false, id: a.ACCOUNTNUMBER, since: a.STARTDATE }),
+    sharing: (column, value) => column === "phone" && arcQuery(CHESAPEAKE, phoneLike("PHONE", value), CHESAPEAKE_FIELDS),
+  },
   // State child care licenses: the center's phone, its email in Texas and Pennsylvania, its director in Texas.
   // Asked only for a name that reads like a child care center's.
   {
@@ -1248,6 +1309,7 @@ for (const cityFeed of houseNumber && streetWord ? cityFeeds : []) {
       if (entity && !sameName(entity, company)) {
         addEntityEdge({ dba: mine[0].trade, legalName: entity, source: src });
         others.push({ kind: "entity", name: entity, title: "License holder", source: src });
+        if (state === "NY" && legalKey(entity)) nyLegalHere.push(entity);
       }
       const [top, ...rest] = people;
       if (top) {
@@ -1272,7 +1334,7 @@ for (const cityFeed of houseNumber && streetWord ? cityFeeds : []) {
         mailNote = filer ? "; the email filed belongs to a filer for others" : "; email filed";
         if (!filer) {
           const free = /@(gmail|yahoo|hotmail|outlook|icloud|aol|live|msn|comcast|me|ymail|att|sbcglobal|cox)\./.test(mailbox);
-          email = { address: mailbox, confidence: "medium", contactType: free ? "personal" : "business", source: `${src}: the email the owner gave the county`, flags: free ? ["free-mailbox"] : [] };
+          email = { address: mailbox, confidence: "medium", contactType: free ? "personal" : "business", source: `${src}: the email filed with it`, flags: free ? ["free-mailbox"] : [] };
         }
       }
       step("city-license-feed", "ok", `${mine.length} license row(s) under this name; ${people.length} named person(s)${filed ? "; phone filed" : ""}${mailNote}${unchecked ? "; could not check who else files with it" : ""}`);

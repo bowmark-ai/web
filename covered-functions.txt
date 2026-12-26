@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 185,716 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 185,718 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2400,7 +2400,6 @@
 = 652cbf48 searchUsedEquipment
 = 652e5e86 agent.activity.v1#86930ca2 agent.allowance.v1#fc4ff621 agent.execute.v1#a4e56760 agent.revoke.v1#fc4ff621 agent.setCap.v1#9dd276e2 bridge.execute.v1#68d5b701 bridge.quote.v1#a077f91c bridge.status.v1#20f336fb defi.approveRouter.v1#01447bcb defi.limitOrder.cancel.v1#ff8dc968 defi.limitOrder.create.v1#c1736de6 defi.limitOrder.get.v1#2292584e defi.limitOrder.list.v1#fa27dd65 defi.revokeRouter.v1#e014cc3f dns.records.v1#ee9af123 dns.setRecords.v1#bd9c7ae5 domains.check.v1#0dfb196f domains.lookup.v1#0e11bb29 domains.nameservers.v1#7481add3 domains.pricing.v1#b84a66c9 domains.search.v1#09ce0f61 domains.setNameservers.v1#42687933 market.context.v1#3c3a2bf5 marketplace.buy.v1#ea1832a9 marketplace.listings.v1#36e6ae94 marketplace.offers.v1#43dab31b marketplace.quote.v1#c3ef80a3 server.ping.v1#c8e562a3 strategy.close.v1#448cbe0a strategy.create.v1#6465c492 strategy.get.v1#448cbe0a strategy.list.v1#3d3538e3 strategy.pause.v1#448cbe0a strategy.resume.v1#448cbe0a strategy.update.v1#b4bf8672 strategy.validate.v1#9f381670 tokens.candles.v1#8fc11c24 tokens.fractional.v1#0f49add8 tokens.info.v1#02116340 tokens.price.v1#4ed49137 tokens.quote.v1#053d7ea4 tokens.swap.v1#6b650f58 wallet.balances.v1#0b7641a4
 = 652ec504 getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#edb50186 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#ad88f21a resolveUrl#2ae161e6 searchProducts#5ac04471
-= 65303110 getAll#36bfe66c getAssessment#5966bae8 getCurrentNetwork#5966bae8 getDesiredWeeklySchedule#84853d23 getDirectorProgramStartGoal#5966bae8 getEnrollmentDocSpec#db0b6e24 getFamily#52e177a9 getFeatureFlagEnabled#fcaef562 getIpLocation#5966bae8 getMediaUpload#5966bae8 getQuestionnaire#ebf4f654 getSchool#52e177a9 getSchoolListings#2bed95d1 listActors#aab4a497 listAttendances#8814be19 listClaims#5966bae8 listEnrollmentDocSpecs#36bfe66c listEnrollments#15fee31b listEntities#aab4a497 listFeatureFlagsList#5966bae8 listLatestPublishedArticles#9e96f478 listManifests#fcaef562 listSchoolsImportFiles#5966bae8 read#1e7dfb6b searchRankingFactorWeights#5966bae8
 = 6533b37a close_home_promo#a6449078 close_home_promo_backdrop#a6449078 dismiss_home_promo#a6449078 search_products_hero#03389c8f search_products_mobile#3c517634
 = 65362587 getFlightStatus searchFlightStatus
 = 653a09e5 getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#c1c14fc6 resolveUrl#2ae161e6 searchProducts#5ac04471
@@ -63584,6 +63583,7 @@ bfnionizers.com	bb34c1bd
 bfoneils.myshopify.com	a9af6443
 bfrb.org	d4328d3f
 bfreeaustralia.com.au	8b50d914
+bfreeusa.com	da39a3ee
 bfskinner.org	05a9bb9e
 bg-cornhole.myshopify.com	a9af6443
 bg0paw-3z.myshopify.com	a9af6443
@@ -160134,6 +160134,7 @@ shoegaazi.com	05a9bb9e
 shoegamemanila.myshopify.com	a9af6443
 shoehq.com.au	bbc58b40
 shoeidogakki.myshopify.com	a9af6443
+shoekeens.in	da39a3ee
 shoekid.ca	a9af6443
 shoelocker.in	bb34c1bd
 shoelosophy.it	8b50d914
@@ -171840,6 +171841,7 @@ teststoreshipdate.myshopify.com	a9af6443
 testsvarupart.myshopify.com	61e64875
 testthemeocean.myshopify.com	61e64875
 tesvx.com	05a9bb9e
+tetatet-club.ru	da39a3ee
 tete-teshigoto.myshopify.com	a9af6443
 tethertools.com	05a9bb9e
 tethrd.com	a8234137
@@ -188373,7 +188375,6 @@ wonderpetcare.myshopify.com	a9af6443
 wonderprintshop.com	bbc58b40
 wonderrex-online.com	bbc58b40
 wonders-journey.myshopify.com	a9af6443
-wonderschool.com	65303110
 wonderskin.com	bbc58b40
 wondertivity.com	da39a3ee
 wondertivity.com.au	97e5c747
