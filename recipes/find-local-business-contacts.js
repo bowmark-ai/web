@@ -1997,7 +1997,8 @@ if (!email && site) {
   if (!host || NOT_OWN_SITE.test(host)) step("website-email", "skipped", `${site.by} links ${host || "no site"}, not the business's own site`);
   else {
     try {
-      const r = await bowmark.business.resolve({ domain: host });
+      // A record links this site and the caller never named it: parked or silent is not a shortfall.
+      const r = await bowmark.business.resolve({ domain: host, domainIsGuess: true });
       const found = r?.basics?.email ?? null;
       step("website-email", found ? "ok" : "no-match", found ? `${host} homepage` : `${host} homepage names no email on its own domain`);
       if (found) {
@@ -2084,7 +2085,9 @@ if (!email && !listingOwnSite && !personalName) {
         const knownPhone = phone && phone.confidence !== "low" ? phoneDigits(phone.number) : "";
         for (const host of hosts.slice(0, 3)) {
           if (Date.now() - runStartedMs > 45000) break; // a dead site can take 20 s to say so
-          const r = await bowmark.business.resolve({ domain: host, checkAddress }).catch(() => null);
+          // Nobody gave this address: it came from the name, so one that is parked or silent is not a shortfall.
+          const r = await bowmark.business.resolve({ domain: host, checkAddress, domainIsGuess: true }).catch(() => null);
+          if (houseNumber && r && r.basics?.addressOnSite == null) legalLeads = legalLeads.filter(([h]) => h !== host); // no page came back
           if (r?.basics?.addressOnSite) { confirmed = { host, basics: r.basics, by: "address" }; break; }
           if (knownPhone && phoneDigits(r?.basics?.phone) === knownPhone) { confirmed = { host, basics: r.basics, by: "phone" }; break; }
           elsewhere.push(host);

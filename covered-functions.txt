@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,051 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 186,054 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1620,7 +1620,6 @@
 = 42d98bcd waitTimes
 = 42df9eed getQuote
 = 42e3221a filtruj_oferty_aukcji_usa#8bf26f5e szukaj_w_nextcar#b8419311
-= 42f0b422 book_golf_lesson#a29b4e5e get_golf_coach_availability#7a64cea7 search_golf_coaches#3fcedb83 search_golf_programs#8c897f2b
 = 43065f91 enroll_link#b9e861de get_course#8fd1260f membership_info#de53acb1 search_courses#8e12ecf6
 = 43228217 find_parcel_points#e397ac98 get_holiday_deadlines#33c50593 get_pickup_dates#65eeae9f get_quotes#8dbb2b07 list_services#34511861 lookup_place#a67fc4cc prepare_order#99ef7a21
 = 4335128e get_access_request#ba6a4de7 request_access#9e896858
@@ -1802,7 +1801,6 @@
 = 4a175f12 query_docs_filesystem_sendcloud_api_developer_portal#1c279d62 search_sendcloud_api_developer_portal#58af85d0 submit_feedback#7fd329e5
 = 4a17cc3e createCart#50771620 getAnnouncementBar#36bfe66c getBuyBanner#326040e7 getCatalogFilters#9ba0b4ff getConcesionario#671677a2 getHomeContent#5966bae8 getHomeVenderBanner#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAsofixEnabledCredits#85371549 listAsofixLacajaEquivalencias#1e5dc95f listCarroceriaAnios#f9ff7a4b listCarroceriaAseguradoras#f9ff7a4b listCategories#36bfe66c listCategoryProducts#f692c99c listCmsPages#2b0a424b listConcesionarioMarcas#5966bae8 listConcesionarioServicios#5966bae8 listConcesionarioVisibilidades#5966bae8 listConcesionarios#f4b2934e listGenesysCatalogSearch#7a9fbda9 listPickupLocations#c8bb71b4 read#939aa553 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 4a1ff336 getNode#f25cfcc3 listAuthors#2ae9aadc listCategories#b62a4dd8 listContentNodes#2ae9aadc listContentTypes#53901ac2 listDistributors#d4d83afd listEntitlementRestrictions#36bfe66c listFeatures#d4d83afd listLocations#b62a4dd8 listMediaItems#b62a4dd8 listMenuItems#b62a4dd8 listMenus#b62a4dd8 listObituaries#d4d83afd listPages#d4d83afd listPlugins#d4d83afd listPostFormats#d4d83afd listPosts#d4d83afd listPrintSections#d4d83afd listPrintStati#d4d83afd listProductReviews#d4d83afd listPushSites#3a2b0eb2 listQueues#d4d83afd listRegisteredScripts#1b6b05a9 listRegisteredStylesheets#1b6b05a9 read#dbc15343
-= 4a2d8027 get_rule_documentation#89e78d6f list_rules#824c0ca3 list_rulesets#b5a37053
 = 4a30e85b browse_papers#5ddc1f2a get_paper_details#dc32c4b0 list_biology_taxonomy#a6449078 search_biology_papers#85565657
 = 4a35fb32 createCart#50771620 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#9e51dd24 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 4a3d0394 compare_versions#1afbb240 get_book_overview#fe420c86 get_church_fathers#93eb75e9 get_commentary_section#cf976782 get_cross_references#12a00bb3 get_matthew_henry#5ffdfc2f get_person#9626be2e get_site_help#a4dc9e7e get_strongs_detail#192181a5 get_strongs_for_verse#5aaae398 get_strongs_occurrences#fedfd474 get_verse_text#0051c1cb get_word_origin#192181a5 keyword_search#0855db91 search_fathers#79711bab search_topic_verses#83ab1b5d
@@ -4837,7 +4835,6 @@
 = ca4b3fdc getPost listPosts
 = ca50fc51 find_dealers#0f048d80 get_product_details#7e303017 search_bilstein_parts#1170231f search_universal_parts#de949d52
 = ca538af8 getSong#29f0541b listNews#dc485131 listNicovideoSongs#3e8935c9 listSelectedSongs#f12c9f58 listSongs#3e8935c9 read#daf1c619
-= ca589b57 check_compatibility#b153157b get_store_info#daea6ffc search_products#5ea7a233
 = ca5ed27a getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#0a1da716 resolveUrl#2ae161e6 searchProducts#61ce7625
 = ca6103b6 getAiDataProcessing#5966bae8 getCommentedObjects#e28ec02f getMagazinesCount#66828240 getPlanBoosterBlueprint#fcaef562 listAiTransactions#360c7524 listAlugha2goProLangs#36bfe66c listArticles#7e9246e8 listAssetTags#36bfe66c listBlacklistedTerms#714c13b1 listCollaborations#96964522 listComments#dab567b7 listIdentityProviders#5966bae8 listJobTypes#5966bae8 listMagazineSectionVideos#9bf214c4 listMagazineSections#00d6a3d2 listMagazines#00d6a3d2 listPlanBoosterBlueprints#5966bae8 listPlans#5966bae8 listProjectFolders#5966bae8 listPublicPlans#5966bae8 listRecentArticles#00d6a3d2 listRecentJobs#d95e78b2 read#becf99f4 searchArticleContents#853ca8b4 searchAssets#a61a2285
 = ca639803 getDocPage listDocPages
@@ -4906,7 +4903,6 @@
 = cd285226 siemens_assets#d513d567 siemens_developer_search#bb539005 siemens_get_web_content#7e7a18cf siemens_maps_create_tour#50741a52 siemens_maps_embed_url#3a0824be siemens_maps_find_partner#dc4213bd siemens_maps_geocode#22fdfa0d siemens_maps_partners_near#c370649a siemens_maps_route#1c1703a1 siemens_maps_search_places#5ec586ed siemens_maps_static_map#bf543b33 siemens_product_datasheet#ffed967a siemens_search#2aaee76c
 = cd2d2676 build_job_search_action#f69b91a3 calculate_take_home_salary#79b0e3e5 compare_city_purchasing_power#77d11b3b compare_cost_of_living_and_pay#1ba17576 compare_countries_salary_power#9817d9df find_local_service_action#1198999b get_ats_resume_readiness_guide#2311b000 get_career_transition_roadmap#f19bfe76 get_country_labor_hub#a43839fc get_in_demand_skills_by_country#f8bdf6df get_industry_hiring_snapshot#07ccb6be get_salary_benchmark#2f4564db get_skill_salary_premium#29cc1938 search_direct_jobs#ac297204
 = cd356d15 request_callback#b51291ef
-= cd3f9b8d check_brand_usage#0260addb get_brand_asset#ccbec3ac get_brand_guideline#19b771b4 get_brand_recommendation#ca343aba list_brand_categories#a6449078 search_brandbook#f4971ae7
 = cd496f27 mmorpg_compare#cd5d446c mmorpg_get_game#8f1988c2 mmorpg_hub#ecc8506d mmorpg_recommend#f5643db4 mmorpg_search#74e9e6db
 = cd5c7cec search_directory#26fbeb50
 = cd744453 compare_products#22ddde9d get_brands#897a5b3d get_categories#48f60ccf get_product#2485c224 get_promotions#bfd45f56 get_similar_products#231bac3f get_store_info#99a82ecf search_products#0044e4e9
@@ -66640,7 +66636,7 @@ boozedirect.com.au	bb34c1bd
 boozinforboobs.myshopify.com	a9af6443
 boozy.co.uk	bbc58b40
 boozyshop.be	97e5c747
-boozyshop.com	97e5c747
+boozyshop.com	8b50d914
 boozyshop.de	97e5c747
 boozyshop.fr	bbc58b40
 boozyshop.it	97e5c747
@@ -82020,6 +82016,7 @@ detailstore.com.au	bbc58b40
 detallesarmonia.es	bbc58b40
 detalleshop.es	05a9bb9e
 detamoov.com	d4328d3f
+detectorhero.com	da39a3ee
 detectors-shop.com	bb34c1bd
 detectorspro.com	bbc58b40
 detectorwarehouse.com	bbc58b40
@@ -89756,7 +89753,6 @@ etoiletsales.co.uk	bb34c1bd
 etola.net	05a9bb9e
 etomei.com	05a9bb9e
 etoncorp.com	fc552df4
-etoner.lt	ca589b57
 etor-collections.myshopify.com	a9af6443
 etq-amsterdam.com	bbc58b40
 etrains.com.au	bb34c1bd
@@ -102332,7 +102328,6 @@ hacknite.myshopify.com	a9af6443
 hacksmith.store	a8234137
 hacksslackshealthcare.com	bb34c1bd
 hacku.com	002790d7
-hacoupian.net	cd3f9b8d
 hadakamugi.myshopify.com	a9af6443
 hadara.biz	fc552df4
 hadasity.myshopify.com	a9af6443
@@ -106692,6 +106687,7 @@ hotelify.com	fc552df4
 hotelovia.com	6710dae2
 hotelprint.eu	bb34c1bd
 hotelproductsdirect.com.au	bbc58b40
+hotelroost.com	da39a3ee
 hotelsousei-kurume.myshopify.com	a9af6443
 hotelsuppliesdepot.myshopify.com	a9af6443
 hotelsupplyfurniture.com	bb34c1bd
@@ -120350,6 +120346,7 @@ lehighsafetyshoes.com	bbc58b40
 lehladakhindia.com	05a9bb9e
 lehmann-sa.com	05a9bb9e
 lehmanns.co.uk	bbc58b40
+lehmans.com	da39a3ee
 lehmbruckmuseum.de	05a9bb9e
 lehollandaisvelo.fr	05a9bb9e
 lehrkraftlounge.myshopify.com	a9af6443
@@ -131878,6 +131875,7 @@ monte-lupo.myshopify.com	a9af6443
 monteazulpr.myshopify.com	a9af6443
 montecarlo.com.br	80787a25
 montecarlo.in	bbc58b40
+montecarlosbm.com	da39a3ee
 montechng.com	bb34c1bd
 montecristomagazine.com	05a9bb9e
 monteida.com	05a9bb9e
@@ -136115,6 +136113,7 @@ nespresso.si	2bed89e3
 ness-watson-pottery.myshopify.com	a9af6443
 nessabarrettmerch.store	bb34c1bd
 nessu-fb.myshopify.com	a9af6443
+nessycar.fr	da39a3ee
 nest-pretty-things.myshopify.com	a9af6443
 nestasia.in	97e5c747
 nestbedding.com	bbc58b40
@@ -145076,7 +145075,6 @@ pfwlabels.com	bb34c1bd
 pg-nola.myshopify.com	a9af6443
 pg-toto.org	05a9bb9e
 pga-village-golf-club.myshopify.com	a9af6443
-pga.com	42f0b422
 pgadesivos.com.br	97e5c747
 pganabolics.is	bb34c1bd
 pgatour.com	f9b176f2
@@ -164831,6 +164829,7 @@ songle.jp	ca538af8
 songlinesaustralia.com	bb34c1bd
 songlinks.io	ae6747c7
 songmics.com	bbc58b40
+songmics.de	da39a3ee
 songmics.es	97e5c747
 songmics.fr	97e5c747
 songmics.it	97e5c747
@@ -167863,6 +167862,7 @@ strawanza.de	bbc58b40
 strawbalegardens.com	a9af6443
 strawbarbie.com.au	bb34c1bd
 strawberry-fields-farm-shop.myshopify.com	a9af6443
+strawberry-fieldsofficial.com	da39a3ee
 strawberry-hill-inkc.myshopify.com	a9af6443
 strawberrymilkmob.com	bbc58b40
 strawdermangear.myshopify.com	a9af6443
@@ -177303,7 +177303,6 @@ tinytags.com	bbc58b40
 tinytedd.de	97e5c747
 tinyupwardrockets.myshopify.com	a9af6443
 tio-berto-foods.myshopify.com	a9af6443
-tiobe.com	4a2d8027
 tiomusa.com.ar	a8234137
 tiosk.myshopify.com	a9af6443
 tiotito.cl	61e64875
@@ -187553,7 +187552,7 @@ whl-trust-storefront.myshopify.com	a9af6443
 who-cherry-lou.myshopify.com	a9af6443
 who-holds-the-cards-now.myshopify.com	a9af6443
 whoaparts.myshopify.com	a9af6443
-whogivesacrap.org	2e2c1a57
+whogivesacrap.org	a9af6443
 whoisconwaythemachine.myshopify.com	a9af6443
 whoisdomino.myshopify.com	a9af6443
 whoisfreaks.com	f9f98f0b
