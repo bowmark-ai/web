@@ -718,7 +718,18 @@ async function profile(row, known) {
   let spent = 0;
   const blocksRun = [];
 
-  let resolved = known?.basics ? { basics: known.basics, missing: known.missing ?? [], trace: [], warnings: [] } : null;
+  // A previous result's parked verdict still holds for the same domain, never for a different one.
+  const hostOf = (d) => {
+    try {
+      return new URL(/^https?:/i.test(text(d)) ? text(d) : `https://${text(d)}`).hostname.replace(/^www\./, "");
+    } catch {
+      return text(d).toLowerCase();
+    }
+  };
+  const parkedBefore = (Array.isArray(known?.warnings) ? known.warnings : []).filter(
+    (w) => String(w).includes("is parked or for sale") && (!domain || hostOf(String(w).split(" ")[0]) === hostOf(domain)),
+  );
+  let resolved = known?.basics ? { basics: known.basics, missing: known.missing ?? [], trace: [], warnings: parkedBefore } : null;
   if (!resolved) {
     if (!company && !domain && !address) {
       throw new Error('Give at least one of company, domain or address, e.g. { "domain": "hubspot.com" }');

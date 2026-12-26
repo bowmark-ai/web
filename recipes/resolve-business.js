@@ -29,7 +29,7 @@ if (known?.basics && typeof known.basics === "object") {
     basics,
     missing,
     trace: [],
-    warnings: [],
+    warnings: Array.isArray(known.warnings) ? known.warnings : [],
   };
 }
 

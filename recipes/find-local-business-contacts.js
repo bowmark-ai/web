@@ -131,6 +131,13 @@ const fold = (s) =>
     .toLowerCase()
     .replace(/[\u0111\u00f0\u00f8\u0142\u0131\u00df\u00e6\u0153\u00fe]/g, (c) => PLAIN_LETTER[c])
     .replace(/['\u2018\u2019\u02bc`]/g, "");
+// Texas writes one farm or ranch road many ways ("RM 620", "Ranch Road 620", "Farm to Market 1960"): all
+// read as "fm 620", only right after the house number. "Morton Ranch Rd" is a street, "Dr Rm 4" a room,
+// and outside Texas "RR 2" is a rural route.
+const farmRoads = (s) =>
+  state !== "TX"
+    ? fold(s)
+    : fold(s).replace(/((?:^|,)\s*\d[\w-]*\s+(?:(?:n|s|e|w|ne|nw|se|sw|north|south|east|west)\b\.?\s+)?)(?:(?:r\.?\s?[mr]|f\.?\s?m)(?![a-z])\.?(?:[\s-]+(?:road|rd)\b)?|(?:farm|ranch)[\s-]+(?:to|2)[\s-]+market(?:[\s-]+(?:road|rd)\b)?|(?:farm|ranch)[\s-]+(?:road|rd)\b)\.?[\s-]*(?=\d)/g, "$1fm ");
 const words = (s) =>
   fold(s)
     .replace(/&/g, " and ")
@@ -231,7 +238,7 @@ const PREFIX = new Set(["avenue", "ave", "st", "saint", "mount", "mt", "fort", "
 // "560 Fourth Ave" is the state's "560 4TH AVE".
 const ORDINAL_WORDS = { first: "1", second: "2", third: "3", fourth: "4", fifth: "5", sixth: "6", seventh: "7", eighth: "8", ninth: "9", tenth: "10", eleventh: "11", twelfth: "12" };
 const addrParts = (a) => {
-  const t = fold(a).replace(/[.,#]/g, " ").replace(/\b(suite|ste|unit|apt|bldg|building|fl|floor|rm|room)\s+\S+/g, " ").split(/\s+/).filter(Boolean);
+  const t = farmRoads(a).replace(/[.,#]/g, " ").replace(/\b(suite|ste|unit|apt|bldg|building|fl|floor|rm|room)\s+\S+/g, " ").split(/\s+/).filter(Boolean);
   const i = t.findIndex((x) => /^\d+/.test(x));
   if (i < 0) return null;
   const range = t[i].match(/^(\d+)(?:-(\d+))?/);
@@ -317,8 +324,11 @@ const others = [];
 const fromMap = (p) => /^Map listing/.test(p.source ?? "");
 // A state license's contact number is sometimes a corporate or agent line: a map listing's number keeps the place.
 const stateLine = (p) => (p.flags ?? []).includes("state-contact-number");
+// The same holds for a filed number from outside the list's own area codes (a chain's head office),
+// when the listing's number is a local one.
+const outbid = (filed, map) => stateLine(filed) || ((filed.flags ?? []).includes("out-of-area-number") && cityFeeds.some((f) => f.local?.test(phoneDigits(map.number))));
 const pickPhone = (p) => {
-  const better = !phone || (stateLine(phone) && fromMap(p) && p.confidence !== "low") || (/permit-filer-phone|shared-phone/.test((phone.flags ?? []).join()) && phone.confidence === "low" && p.confidence !== "low") || ((phone.flags ?? []).includes("permit-filer-phone") && p.confidence !== "low") || (fromMap(phone) && !fromMap(p) && !stateLine(p) && p.confidence !== "low") || (fromMap(phone) === fromMap(p) && p.confidence === "high" && phone.confidence !== "high");
+  const better = !phone || (fromMap(p) && outbid(phone, p) && p.confidence !== "low") || (/permit-filer-phone|shared-phone/.test((phone.flags ?? []).join()) && phone.confidence === "low" && p.confidence !== "low") || ((phone.flags ?? []).includes("permit-filer-phone") && p.confidence !== "low") || (fromMap(phone) && !fromMap(p) && !outbid(p, phone) && p.confidence !== "low") || (fromMap(phone) === fromMap(p) && p.confidence === "high" && phone.confidence !== "high");
   const [win, lose] = better ? [p, phone] : [phone, p];
   if (lose) {
     others.push({ kind: "phone", ...lose });
@@ -578,7 +588,7 @@ if (isLaCity && houseNumber) {
       // ONE open registration and it is this new, it is this business's: against the health department's
       // owners of record, 21 of 23 such registrants were the owner (2026-12-25). Never for a unit address,
       // where the neighbours may simply not be registered.
-      else if (atAddress.length === 1 && rows.length < 200 && fresh(atAddress[0]) && !/\b(suite|ste|unit|space|apt|rm|room|fl|floor)\b|#/i.test(address) && !text(atAddress[0].dba_name)) {
+      else if (atAddress.length === 1 && rows.length < 200 && fresh(atAddress[0]) && !/\b(suite|ste|unit|space|apt|rm|room|fl|floor)\b|#/i.test(farmRoads(address)) && !text(atAddress[0].dba_name)) {
         mine = atAddress;
         laOnlyOne = true;
       }
@@ -1048,6 +1058,7 @@ const CITY_FEEDS = [
     // City of Las Vegas business licenses: one row per person, "DUMITRU, RADU GABRIEL - Member".
     here: state === "NV" && /^(las vegas|north las vegas|henderson)$/.test(town),
     city: "Las Vegas",
+    local: /^(702|725)/,
     url: `${ARC}/F1v0ufATbBQScMtY/arcgis/rest/services/Business_Licenses_OpenData/FeatureServer/0`,
     where: (num, street) => `UPPER(Address) LIKE '${num} %${street}%'`,
     fields: "Business_Name,Address,Zip_Code,Phone,License__,Status,Owner_and_Owner_Title",
@@ -1061,6 +1072,7 @@ const CITY_FEEDS = [
     // Virginia Beach business licenses: Owner_Name is "CHLAN, KEVIN A" for a sole owner, else the company.
     here: state === "VA" && town === "virginia beach",
     city: "Virginia Beach",
+    local: /^(757|948)/,
     url: "https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Business_Licenses_view/FeatureServer/0",
     where: (num, street) => `UPPER(Business_Address) LIKE '${num} %${street}%'`,
     fields: "Trade_Name,Owner_Name,Business_Address,Business_ZipCode,Telephone",
@@ -1074,6 +1086,7 @@ const CITY_FEEDS = [
     // Baltimore liquor licenses: the natural person(s) holding the license. No phone.
     here: state === "MD" && town === "baltimore",
     city: "Baltimore",
+    local: /^(410|443|667)/,
     url: `${ARC}/UWYHeuuJISiGmgXx/arcgis/rest/services/LIquor_Licenses/FeatureServer/0`,
     where: (num, street) => `AddrStreet LIKE '${num}%${street}%' AND LicenseYear >= ${new Date().getFullYear() - 1}`,
     fields: "TradeName,CorpName,AddrStreet,AddrZip,LicenseNumber,LicenseStatus,LicenseeFirstName,LicenseeLastName",
@@ -1083,6 +1096,7 @@ const CITY_FEEDS = [
     // Nashville beer permits: the permit holder's name. No phone.
     here: state === "TN" && town === "nashville",
     city: "Nashville",
+    local: /^(615|629)/,
     url: "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Beer_Permit_Locations_Feature_Layer_view/FeatureServer/0",
     where: (num, street) => `UPPER(Address) LIKE '${num}%${street}%'`,
     fields: "Permit__,Status,Business_Name,Business_Owner,Address,ZIP",
@@ -1092,6 +1106,7 @@ const CITY_FEEDS = [
     // Milwaukee liquor licenses (CKAN): "ALPESH B PATEL, Agt" is the company's appointed agent. No phone.
     here: state === "WI" && town === "milwaukee",
     city: "Milwaukee",
+    local: /^(414)/,
     request: (num) => `https://data.milwaukee.gov/api/3/action/datastore_search?${new URLSearchParams({ resource_id: "45c027b5-fa66-4de2-aa7e-d9314292093d", filters: JSON.stringify({ HOUSE_NR: num }), limit: "200" })}`,
     records: (body) => body?.result?.records,
     row: (a) => ({ trade: a.TRADE_NAME, legal: a.CORP_NAME, address: [a.HOUSE_NR, a.SDIR, a.STREET, a.STTYPE].filter(Boolean).join(" "), zip: "", phone: "", open: String(a.EXP_DATE ?? "") >= new Date().toISOString().slice(0, 10), person: flipName(String(a.LICENSEE ?? "").replace(/,\s*agt\.?\s*$/i, "")), title: /agt/i.test(a.LICENSEE ?? "") ? "Agent on the liquor license" : "Liquor licensee", strong: true, id: "" }),
@@ -1101,6 +1116,7 @@ const CITY_FEEDS = [
     // they gave the county (96% of open permits carry an email, 2026-12-25).
     here: state === "CA" && (/^(919|920|921)/.test(zip) || (!zip && /^(san diego|chula vista|oceanside|escondido|carlsbad|el cajon|vista|san marcos|encinitas|la mesa|national city|santee|poway|imperial beach|coronado|del mar|solana beach|lemon grove)$/.test(town))),
     city: "San Diego County",
+    local: /^(619|858|760|442)/,
     county: true, // its ZIPs are sometimes a neighbour's; the number, street and name still agree
     label: "San Diego County food permit",
     request: (num, street) => sodaQuery(SD_FOOD, `active_permit=true AND upper(address) like '${num} %${street}%'`, SD_FIELDS),
@@ -1112,6 +1128,7 @@ const CITY_FEEDS = [
     // Santa Clara County food businesses (San Jose and its neighbours): the phone the business gave the county.
     here: state === "CA" && /^(san jose|santa clara|sunnyvale|mountain view|milpitas|palo alto|cupertino|campbell|gilroy|morgan hill|los gatos|los altos|los altos hills|saratoga|monte sereno|san martin|stanford|alviso)$/.test(town),
     city: "Santa Clara County",
+    local: /^(408|669|650)/,
     county: true,
     label: "Santa Clara County food business record",
     request: (num, street) => sodaQuery("https://data.sccgov.org/resource/vuw7-jmjk", `upper(address) like '${num} %${street}%'`, "business_id,name,address,postal_code,phone_number"),
@@ -1124,6 +1141,7 @@ const CITY_FEEDS = [
     // the retired FSO/RFE ones still read as licensed years after the shop closed.
     here: state === "OH" && town === "cincinnati",
     city: "Cincinnati",
+    local: /^(513|283)/,
     label: "Cincinnati food license",
     request: (num, street) => sodaQuery("https://data.cincinnati-oh.gov/resource/rg6p-b3h3", `upper(address) like '${num} %${street}%' AND ${CIN_CURRENT}`, CIN_FIELDS),
     records: sodaList,
@@ -1156,6 +1174,7 @@ const CITY_FEEDS = [
     // Broward County local business tax (Fort Lauderdale, Hollywood, Pompano Beach...): owner, phone, email.
     here: isBroward,
     city: "Broward County",
+    local: /^(954|754)/,
     label: "Broward County business tax account",
     url: BROWARD,
     where: (num, street) => `Business_Address_Line_1 LIKE '${num} %${street}%'`,
@@ -1169,6 +1188,7 @@ const CITY_FEEDS = [
     here: isMiamiDade && !isBroward,
     city: "Miami-Dade County",
     label: "Miami-Dade business tax account",
+    local: /^(305|786|645)/,
     url: MIAMI_TAX,
     where: (num, street) => `UPPER(BUSADDR) LIKE '${num} %${street}%' AND ACCSTATUS='Active'`,
     fields: MIAMI_TAX_FIELDS,
@@ -1181,6 +1201,7 @@ const CITY_FEEDS = [
     // accountant, so it is not read.
     here: state === "FL" && town === "tampa",
     city: "Tampa",
+    local: /^(813|656|727)/,
     label: "Tampa alcohol sales permit",
     url: TAMPA,
     where: (num, street) => `UPPER(PERMIT_ADDR) LIKE '${num} %${street}%' AND HISTORY_ACTION='Active'`,
@@ -1197,6 +1218,7 @@ const CITY_FEEDS = [
     // Columbus Public Health's inspected restaurants and markets: the phone on the food license.
     here: state === "OH" && town === "columbus",
     city: "Columbus",
+    local: /^(614|380|740)/,
     label: "Columbus food license",
     url: COLUMBUS,
     where: (num, street) => `UPPER(SITE_ADDRESS) LIKE '${num} %${street}%'`,
@@ -1210,6 +1232,7 @@ const CITY_FEEDS = [
     here: state === "FL" && !isBroward && /^(331|3301|3303|3305)/.test(zip),
     city: "Miami-Dade County",
     label: "Miami-Dade certificate of use",
+    local: /^(305|786|645)/,
     url: MIAMI_USE(list),
     where: (num, street) => `BUSINESS_ADDRESS LIKE '${num} %${street}%'`,
     fields: MIAMI_USE_FIELDS,
@@ -1223,6 +1246,7 @@ const CITY_FEEDS = [
     // Sacramento business operation tax: the principal owner and the phone on the account.
     here: state === "CA" && town === "sacramento",
     city: "Sacramento",
+    local: /^(916|279)/,
     label: "Sacramento business tax account",
     url: SAC,
     where: (num, street) => `Location_Street_Number='${num}' AND UPPER(Location_Street_Name) LIKE '%${street}%'`,
@@ -1245,6 +1269,7 @@ const CITY_FEEDS = [
     // Montgomery County, Maryland (Silver Spring, Rockville, Bethesda): the company or person licensed for food.
     here: state === "MD" && /^(208|209)/.test(zip),
     city: "Montgomery County",
+    local: /^(301|240|227)/,
     county: true,
     label: "Montgomery County food license",
     request: (num, street) => sodaQuery(MD_FOOD, `upper(address) like '${num} %${street}%'`, MD_FOOD_FIELDS),
@@ -1256,6 +1281,7 @@ const CITY_FEEDS = [
     // Norfolk business licenses, every trade: "ADAMS, AMBER M" is a sole owner, anything else the company.
     here: state === "VA" && town === "norfolk",
     city: "Norfolk",
+    local: /^(757|948)/,
     request: (num, street) => sodaQuery(NORFOLK, `upper(location_address) like '${num} %${street}%'`, NORFOLK_FIELDS),
     records: sodaList,
     row: (a) => ({ trade: a.trading_as_name, legal: a.primary_owner, address: a.location_address, zip: text(a.location_address).match(/(\d{5})$/)?.[1] ?? "", phone: "", open: true, person: text(a.primary_owner).includes(",") ? flipName(a.primary_owner) : "", title: "Sole owner on the business license", strong: true, id: "", since: a.business_opened_date }),
@@ -1265,6 +1291,7 @@ const CITY_FEEDS = [
     // Ventura business licenses, every trade: phone and email.
     here: state === "CA" && town === "ventura",
     city: "Ventura",
+    local: /^(805|820|818|747)/,
     url: VENTURA,
     where: (num, street) => `UPPER(ADDRESS) LIKE '${num} %${street}%'`,
     fields: VENTURA_FIELDS,
@@ -1275,6 +1302,7 @@ const CITY_FEEDS = [
     // Chesapeake, Virginia business licenses, every trade: the phone.
     here: state === "VA" && town === "chesapeake",
     city: "Chesapeake",
+    local: /^(757|948)/,
     url: CHESAPEAKE,
     where: (num, street) => `UPPER(ADDRESS) LIKE '${num} %${street}%'`,
     fields: CHESAPEAKE_FIELDS,
@@ -1410,7 +1438,8 @@ for (const cityFeed of houseNumber && streetWord ? cityFeeds : []) {
       if (filed) {
         const shared = await sharedBy("phone", filed);
         const away = !!cityFeed.facility && !cityFeed.facility.areaCodes.test(filed);
-        pickPhone({ number: filed, confidence: shared || filedForThem || away ? "low" : "medium", contactType: "business", source: src, flags: [...(cityFeed.phoneFlags ?? []), ...(away ? ["out-of-state-number"] : []), ...(shared ? ["shared-phone"] : filedForThem ? ["permit-filer-phone"] : [])] });
+        const far = !!cityFeed.local && !cityFeed.local.test(filed);
+        pickPhone({ number: filed, confidence: shared || filedForThem || away ? "low" : "medium", contactType: "business", source: src, flags: [...(cityFeed.phoneFlags ?? []), ...(away ? ["out-of-state-number"] : []), ...(far ? ["out-of-area-number"] : []), ...(shared ? ["shared-phone"] : filedForThem ? ["permit-filer-phone"] : [])] });
       }
       let mailNote = "";
       if (mailbox && !email) {
@@ -1507,7 +1536,7 @@ const TX_AGENT = /\b(registered|agents?|corporate|service|filings?|legalzoom|llc
 // sameAddress ignores suites and reads "FM 1960" and "FM 2920" as one street ("fm"): an airport
 // concourse or a highway needs both to agree before a permit is this storefront's.
 const suiteOf = (s) => (/(?:\b(?:suite|ste|unit|spc|space|apt)\b\.?\s*#?|#)\s*([a-z0-9-]+)/i.exec(String(s ?? ""))?.[1] ?? "").replace(/-/g, "").toLowerCase();
-const roadOf = (s) => /\b(?:fm|rm|rr|sh|us|ih|cr|county road|state highway|highway|hwy|loop|spur|interstate)\s*(\d+)/i.exec(String(s ?? ""))?.[1] ?? "";
+const roadOf = (s) => /\b(?:fm|sh|us|ih|cr|county road|state highway|highway|hwy|loop|spur|interstate)\s*(\d+)/.exec(farmRoads(s))?.[1] ?? "";
 const samePremises = (other) => [suiteOf, roadOf].every((of) => !of(address) || !of(other) || of(address) === of(other));
 const titled = (s) => String(s ?? "").replace(/\s+/g, " ").trim().toLowerCase().replace(/(^|[\s-]|\bo')([a-z])/g, (_, a, b) => a + b.toUpperCase());
 if (isTexas && houseNumber && streetWord && (/^\d{5}$/.test(zip) || town)) {
@@ -1664,7 +1693,7 @@ const DEAD_PERMIT = /cancel|revok|expired|suspend|withdraw|denied|disapprov|refu
 // Permit vocabulary and place words never count as a business's own name ("Interior Define", "Pacific Place").
 const PERMIT_WORDS = /^(interior|exterior|retail|tenant|space|suite|floor|level|building|construct\w*|install\w*|provide|existing|proposed|alteration|renovation|remodel|revision|define|place|plaza|center|centre|tower|square|mall|market|first|second|ground|commercial|office|structural|plans?|permit|street|avenue|boulevard|north|south|east|west|new|future|pop|up|e-?plan|self|cert|spr|stfi|typ|occupancy|non-structural|nonstructural|build|buildout|work|works|change|conversion|story|storey|mixed|portion|partial|accessory|existing)$/;
 const unitOf = (s) => {
-  const f = fold(s);
+  const f = farmRoads(s);
   const kw = f.match(/\b(?:suite|ste|unit|space|apt|rm|room)\s*#?\s*([a-z]?-?\d+[a-z]?)\b/);
   const hash = kw ? null : f.match(/(?<!permit\s*|no\.?\s*|number\s*|application\s*|violation\s*)#\s*([a-z]?-?\d+[a-z]?)\b/);
   const m = kw ?? hash;
@@ -2859,7 +2888,7 @@ const ROAD_KINDS = new Set([...Object.values(ROAD_TYPE), "way", "pike"]);
 const MAIN_ROADS = new Set(["st", "ave", "blvd", "rd"]);
 const UNIT = /(?:\b(?:suite|ste|unit|apt|room)\b\.?\s*#?|#)\s*([a-z0-9-]+)/;
 const fbUnit = (a) => fold(a).match(UNIT)?.[1] ?? "";
-const fbLine = (a) => fold(a).split(",")[0].replace(/\./g, "").replace(new RegExp(UNIT.source, "g"), " ").split(/\s+/).filter(Boolean);
+const fbLine = (a) => farmRoads(a).split(",")[0].replace(/\./g, "").replace(new RegExp(UNIT.source, "g"), " ").split(/\s+/).filter(Boolean);
 const fbDirs = (a) => new Set(fbLine(a).map((x) => DIR[x]).filter(Boolean));
 // "14th St NW" is not "14th St SE"; a side that prints fewer directions still matches.
 const dirsAgree = (a, b) => {
@@ -2898,7 +2927,7 @@ if (!email && fbNamed && address && Date.now() - runStartedMs < 40000) {
     const places = town === "new york city" ? ["new york", "brooklyn", "queens", "bronx", "staten island", "manhattan"] : town ? [fold(town)] : [];
     const local = (r) => {
       const t = ` ${fold(`${r.title ?? ""} ${r.snippet ?? ""}`).replace(/[^a-z0-9]+/g, " ")} `;
-      return places.some((x) => t.includes(` ${x} `)) || (!!houseNumber && !!parts?.street && new RegExp(` ${houseNumber} (\\w+ ){0,2}${parts.street.split(" ")[0].replace(/[^a-z0-9]/g, "")} `).test(t)) ||
+      return places.some((x) => t.includes(` ${x} `)) || (!!houseNumber && !!parts?.street && new RegExp(` ${houseNumber} (\\w+ ){0,${parts.street.startsWith("hwy ") ? 4 : 2}}${parts.street.replace(/^hwy /, "").split(" ")[0].replace(/[^a-z0-9]/g, "")} `).test(t)) ||
         (!!phone && t.replace(/\D/g, "").includes(phoneDigits(phone.number)));
     };
     const pages = new Map(); // handle -> the name matched without the looser at-this-address test
