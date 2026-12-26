@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,041 sites, generated 2026-12-26.
+# Every website Bowmark covers: 186,042 sites, generated 2026-12-26.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -68037,6 +68037,7 @@ cinemastercard.az	cinemastercard.az	5
 cinemasvalledeatriz.com	Cinemasvalledeatriz	4
 cinematek.myshopify.com	CINEMATEK	10
 cinemuseum.myshopify.com	Cinemuseum	10
+cineplex.com	Cineplex (Canada)	7
 cineplex.com.ec	Cineplex	4
 cineploit-records-discs.myshopify.com	Cineploit Records & Discs	10
 cinerecup.myshopify.com	Ciné Récup'	10

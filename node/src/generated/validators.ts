@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 70a1a3ea478b0a6fd031030de67e6c04c26d1d21d2e408cd64454c519faaf9ae
-// 8434 checked, 20 unchecked.
+// Manifest version: 75bc07760aa593528cbeb9c25b6205d5c2b83123ec588cc9ee581ea6fc807a39
+// 8441 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "70a1a3ea478b0a6fd031030de67e6c04c26d1d21d2e408cd64454c519faaf9ae",
+  "version": "75bc07760aa593528cbeb9c25b6205d5c2b83123ec588cc9ee581ea6fc807a39",
   "units": {
     "address_validation": {
       "defs": {
@@ -52455,6 +52455,308 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "findTheatres": "220331cb2b0db643",
         "getShowtimes": "78988bb34d0fbae2"
+      }
+    },
+    "providers.cineplex_canada": {
+      "defs": {
+        "cineplexDatesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "theatre",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "movie",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "cineplexEventSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "genre",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "cineplexMovieArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "movie",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "cineplexMovieSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "status",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "now_playing"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "coming_soon"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "all"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "genre",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "language",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "cineplexShowtimesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "theatre",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "movie",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "cineplexTheatreArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "theatre",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "cineplexTheatreSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "province",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "latitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "longitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getShowtimes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "cineplexShowtimesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "findTheatres": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "cineplexTheatreSearch"
+            },
+            "optional": true
+          }
+        ],
+        "getTheatre": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "cineplexTheatreArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getBookableDates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "cineplexDatesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listMovies": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "cineplexMovieSearch"
+            },
+            "optional": true
+          }
+        ],
+        "getMovie": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "cineplexMovieArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listEvents": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "cineplexEventSearch"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "getShowtimes": "5c3a516bf07221a5",
+        "findTheatres": "ffbf6bb0195a8d8b",
+        "getTheatre": "979d0bfff8ab0a73",
+        "getBookableDates": "9a20a7c470510509",
+        "listMovies": "b941a962421c7505",
+        "getMovie": "576d718b820c60ef",
+        "listEvents": "8b1cc4f0279c2ef2"
       }
     },
     "providers.circl": {

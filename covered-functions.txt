@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,041 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 186,042 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3987,6 +3987,7 @@
 = a8043bd3 getEasyTab#392b4144 getEasyslider#47b61c3c getHighlightProducts#43e24c63 getNavproMenu#202ba209 getPage#2281b221 getProduct#edb50186 getSoldTogetherProducts#55131c2b getStoreInfo#36bfe66c getTestimonials#39f50630 listCategories#36bfe66c listCategoryProducts#f692c99c listContentListLayoutBlocks#1758fd07 listContentListLayoutFields#1c481cc5 listContentListLayoutGroups#1758fd07 listContentLists#d3d40be5 listContentTypeLayoutBlocks#1c481cc5 listContentTypeLayoutFields#1c481cc5 listContentTypeLayoutGroups#1758fd07 listContentTypes#d3d40be5 listContents#d3d40be5 listCustomFieldSets#1758fd07 listCustomFields#1758fd07 read#1263ab28 resolveUrl#2ae161e6 searchProducts#5ac04471
 = a806cb8c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#3a9b4f64 resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = a8091984 get_event#175e30f5 list_categories#a6449078 list_cities#cc58e1ed search_events#f5b4259a
+= a80ca6cf findTheatres getBookableDates getMovie getShowtimes getTheatre listEvents listMovies
 = a814b860 getCategoryList#2cfedd56 getClientAttributes#2cfedd56 getClientCategory#bbe812a2 getClientCountries#2cfedd56 getClientLanguages#2cfedd56 getClientManufacturers#2cfedd56 getClientPermissionMatrix#5966bae8 getClientPing#5966bae8 getClientProductTypes#2cfedd56 getClientVendors#2cfedd56 listActions#d82eb8db listAttributes#d82eb8db listBanners#36bfe66c listCategories#375cb448 listClientProductCrossSellingGroups#5966bae8 listClientProductLabels#5966bae8 listClientRedirectCategories#5966bae8 listClientWorkshopLocations#5966bae8 listContents#5bc3affc read#3d3b178f searchClientContents#4899f47d searchClientEvents#38fb9773 searchClientProducts#3bea3273 searchClientRedirectExport#d3f3ea78 searchClientRedirects#9cb40c29
 = a820bdc8 searchFlights
 = a8234137 ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getCollection getProduct getProducts getSetEvidence get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listCollections listProducts lookup_catalog#1b7541e7 lookup_locations#bcfc1803 resolveProductUrl search search_catalog#00f04bbe search_locations#461c84b1 update_cart#e19c1555 update_checkout#b07b0bbe
@@ -74124,6 +74125,7 @@ cinemastercard.az	050d8d24
 cinemasvalledeatriz.com	05a9bb9e
 cinematek.myshopify.com	a9af6443
 cinemuseum.myshopify.com	a9af6443
+cineplex.com	a80ca6cf
 cineplex.com.ec	05a9bb9e
 cineploit-records-discs.myshopify.com	a9af6443
 cinerecup.myshopify.com	a9af6443

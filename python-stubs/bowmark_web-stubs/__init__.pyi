@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 70a1a3ea478b0a6fd031030de67e6c04c26d1d21d2e408cd64454c519faaf9ae
-# 103 capabilities, 1328 providers, 8434 typed functions, 20 refused.
+# Manifest version: 75bc07760aa593528cbeb9c25b6205d5c2b83123ec588cc9ee581ea6fc807a39
+# 103 capabilities, 1329 providers, 8441 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -26761,6 +26761,177 @@ class Prv_cinemark_CinemarkShowtime_Out(TypedDict):
     seatsAvailable: float | None
     totalSeats: float | None
     soldOut: bool
+
+class Prv_cineplex_canada_cineplexShowtimesArgs_In(TypedDict):
+    theatre: NotRequired[str]
+    date: NotRequired[str]
+    movie: NotRequired[str]
+    city: NotRequired[str]
+
+class Prv_cineplex_canada_cineplexShowtimes_Out(TypedDict):
+    date: str
+    theatres: list[Prv_cineplex_canada_cineplexTheatreShowings_Out]
+    bookableDates: NotRequired[list[str]]
+    warnings: list[str]
+
+class Prv_cineplex_canada_cineplexTheatreShowings_Out(TypedDict):
+    theatreId: float
+    theatre: str
+    movies: list[Prv_cineplex_canada_cineplexFilmShowings_Out]
+
+class Prv_cineplex_canada_cineplexFilmShowings_Out(TypedDict):
+    id: float
+    title: str
+    slug: str | None
+    url: str | None
+    runtimeMinutes: float | None
+    rating: str | None
+    language: str | None
+    subtitles: str | None
+    isEvent: bool
+    showtimes: list[Prv_cineplex_canada_cineplexShowing_Out]
+
+class Prv_cineplex_canada_cineplexShowing_Out(TypedDict):
+    sessionId: float
+    startLocal: str
+    startUtc: str | None
+    formats: list[str]
+    auditorium: str | None
+    seatsRemaining: float | None
+    soldOut: bool
+    reservedSeating: bool
+    onlineSales: bool
+    past: bool
+    closedCaptions: bool
+    describedVideo: bool
+    ticketUrl: str | None
+    dboxTicketUrl: str | None
+
+class Prv_cineplex_canada_cineplexTheatreSearch_In(TypedDict):
+    query: NotRequired[str]
+    province: NotRequired[str]
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_cineplex_canada_cineplexTheatreList_Out(TypedDict):
+    results: list[Prv_cineplex_canada_cineplexTheatre_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_cineplex_canada_cineplexTheatre_Out(TypedDict):
+    id: float
+    name: str
+    shortName: str | None
+    slug: str
+    url: str
+    address: str | None
+    city: str | None
+    province: str | None
+    postalCode: str | None
+    latitude: float | None
+    longitude: float | None
+    freeParking: bool
+    distanceKm: float | None
+
+class Prv_cineplex_canada_cineplexTheatreArgs_In(TypedDict):
+    theatre: str
+
+class Prv_cineplex_canada_cineplexTheatreDetail_Out(TypedDict):
+    id: float
+    name: str
+    shortName: str | None
+    slug: str
+    url: str
+    address: str | None
+    city: str | None
+    province: str | None
+    postalCode: str | None
+    latitude: float | None
+    longitude: float | None
+    freeParking: bool
+    distanceKm: float | None
+    phone: str | None
+    screens: float | None
+    parking: str | None
+    experiences: list[str]
+    accessibility: list[str]
+    amenities: list[str]
+    food: list[str]
+    onlineTicketing: bool
+    alerts: list[str]
+
+class Prv_cineplex_canada_cineplexDatesArgs_In(TypedDict):
+    theatre: NotRequired[str]
+    movie: NotRequired[str]
+
+class Prv_cineplex_canada_cineplexDates_Out(TypedDict):
+    dates: list[str]
+
+class Prv_cineplex_canada_cineplexMovieSearch_In(TypedDict):
+    status: NotRequired[Literal["now_playing"] | Literal["coming_soon"] | Literal["all"]]
+    query: NotRequired[str]
+    genre: NotRequired[str]
+    language: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_cineplex_canada_cineplexMovieList_Out(TypedDict):
+    results: list[Prv_cineplex_canada_cineplexMovie_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_cineplex_canada_cineplexMovie_Out(TypedDict):
+    id: float
+    title: str
+    slug: str
+    url: str
+    releaseDate: str | None
+    runtimeMinutes: float | None
+    language: str | None
+    subtitles: str | None
+    genres: list[str]
+    ratings: Mapping[str, str]
+    distributor: str | None
+    nowPlaying: bool
+    comingSoon: bool
+    hasShowtimes: bool
+    isEvent: bool
+    posterUrl: str | None
+
+class Prv_cineplex_canada_cineplexMovieArgs_In(TypedDict):
+    movie: str
+
+class Prv_cineplex_canada_cineplexMovieDetail_Out(TypedDict):
+    id: float
+    title: str
+    slug: str
+    url: str
+    synopsis: str | None
+    starring: list[str]
+    director: str | None
+    writers: str | None
+    producers: str | None
+    releaseDate: str | None
+    runtimeMinutes: float | None
+    genres: list[str]
+    ratings: Mapping[str, str]
+    nowPlaying: bool
+    hasShowtimes: bool
+    posterUrl: str | None
+
+class Prv_cineplex_canada_cineplexEventSearch_In(TypedDict):
+    query: NotRequired[str]
+    genre: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
 
 class Prv_circl_circlCve_Out(TypedDict):
     id: str
@@ -151271,6 +151442,36 @@ class Prv_cinemark(Protocol):
         available and sold-out flag. Also lists the dates the theatre has showtimes for.
         """
 
+class Prv_cineplex_canada(Protocol):
+    """Cineplex cinemas in Canada (cineplex.com): showtimes by theatre and date with format,
+    seats left and ticket link; theatres, movies now playing or coming soon, and events
+    """
+
+    async def getShowtimes(self, args: Prv_cineplex_canada_cineplexShowtimesArgs_In, /) -> Prv_cineplex_canada_cineplexShowtimes_Out:
+        """Showtimes at a Cineplex theatre on a date, or one movie across a city: start time,
+        format, seats left, sold-out flag, ticket link
+        """
+
+    async def findTheatres(self, args: Prv_cineplex_canada_cineplexTheatreSearch_In | None = None, /) -> Prv_cineplex_canada_cineplexTheatreList_Out:
+        """Cineplex theatres in Canada by name, city, province, postal code or nearest to a point"""
+
+    async def getTheatre(self, args: Prv_cineplex_canada_cineplexTheatreArgs_In, /) -> Prv_cineplex_canada_cineplexTheatreDetail_Out:
+        """One theatre's phone, parking, screens, experiences (IMAX, VIP, D-BOX), accessibility and
+        food
+        """
+
+    async def getBookableDates(self, args: Prv_cineplex_canada_cineplexDatesArgs_In, /) -> Prv_cineplex_canada_cineplexDates_Out:
+        """The dates with tickets on sale for a theatre, a movie, or both"""
+
+    async def listMovies(self, args: Prv_cineplex_canada_cineplexMovieSearch_In | None = None, /) -> Prv_cineplex_canada_cineplexMovieList_Out:
+        """Movies now playing or coming soon at Cineplex, by title, genre or language"""
+
+    async def getMovie(self, args: Prv_cineplex_canada_cineplexMovieArgs_In, /) -> Prv_cineplex_canada_cineplexMovieDetail_Out:
+        """One movie's synopsis, cast, director, runtime and rating in each province"""
+
+    async def listEvents(self, args: Prv_cineplex_canada_cineplexEventSearch_In | None = None, /) -> Prv_cineplex_canada_cineplexMovieList_Out:
+        """Cineplex event screenings: Metropolitan Opera, concerts, anime, stage and sport"""
+
 class Prv_circl(Protocol):
     """Look up a CVE (description, CVSS score and severity, affected products, references) or
     search CVEs by keyword, from CIRCL Vulnerability-Lookup
@@ -202708,6 +202909,7 @@ class BowmarkProviders(Protocol):
     cifar_ca: Prv_cifar_ca
     cigna_directory: Prv_cigna_directory
     cinemark: Prv_cinemark
+    cineplex_canada: Prv_cineplex_canada
     circl: Prv_circl
     citi: Prv_citi
     classichome: Prv_classichome

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 70a1a3ea478b0a6fd031030de67e6c04c26d1d21d2e408cd64454c519faaf9ae
-// 103 capabilities, 1328 providers, 8462 typed functions, 20 refused.
+// Manifest version: 75bc07760aa593528cbeb9c25b6205d5c2b83123ec588cc9ee581ea6fc807a39
+// 103 capabilities, 1329 providers, 8469 typed functions, 20 refused.
 // 171,214 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,923 sites under bowmark.sites, 671,525 functions, sharing 6,930 interface(s).
 //
@@ -40462,6 +40462,231 @@ interface CinemarkGetShowtimesResult {
      * and sold-out flag. Also lists the dates the theatre has showtimes for.
      */
     getShowtimes(args: CinemarkGetShowtimesArgs): Promise<CinemarkGetShowtimesResult>;
+  }
+}
+
+declare namespace BowmarkProvider_cineplex_canada {
+  // ── Cineplex (Canada) — the unit's own declarations, verbatim ──
+interface cineplexShowtimesArgs {
+  theatre?: string; // name, id, slug or cineplex.com theatre URL
+  date?: string; // YYYY-MM-DD, default today at the theatre
+  movie?: string; // only this movie; required with city
+  city?: string; // instead of theatre: every theatre in this city
+}
+
+interface cineplexShowtimes {
+  date: string;
+  theatres: cineplexTheatreShowings[];
+  bookableDates?: string[]; // only when nothing is on that date
+  warnings: string[];
+}
+
+interface cineplexTheatreShowings {
+  theatreId: number;
+  theatre: string;
+  movies: cineplexFilmShowings[];
+}
+
+interface cineplexFilmShowings {
+  id: number;
+  title: string;
+  slug: string | null;
+  url: string | null;
+  runtimeMinutes: number | null;
+  rating: string | null; // in the theatre's province
+  language: string | null;
+  subtitles: string | null;
+  isEvent: boolean;
+  showtimes: cineplexShowing[];
+}
+
+interface cineplexShowing {
+  sessionId: number;
+  startLocal: string; // the theatre's own clock
+  startUtc: string | null;
+  formats: string[]; // e.g. ["UltraAVX", "3D"], ["Regular"]
+  auditorium: string | null;
+  seatsRemaining: number | null;
+  soldOut: boolean;
+  reservedSeating: boolean;
+  onlineSales: boolean;
+  past: boolean; // already started
+  closedCaptions: boolean;
+  describedVideo: boolean;
+  ticketUrl: string | null; // a person opens it to buy
+  dboxTicketUrl: string | null; // the D-BOX seats of the same showing
+}
+
+interface cineplexTheatreSearch {
+  query?: string; // name, street, city or postal code
+  province?: string;
+  latitude?: number; // with longitude: nearest first
+  longitude?: number;
+  page?: number; // default 1
+  limit?: number; // rows a page, 1-200, default 25
+}
+
+interface cineplexTheatreList {
+  results: cineplexTheatre[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface cineplexTheatre {
+  id: number; // pass as theatre
+  name: string;
+  shortName: string | null;
+  slug: string;
+  url: string;
+  address: string | null;
+  city: string | null;
+  province: string | null;
+  postalCode: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  freeParking: boolean;
+  distanceKm: number | null; // from the latitude/longitude you passed, else null
+}
+
+interface cineplexTheatreArgs {
+  theatre: string; // name, id, slug or cineplex.com theatre URL
+}
+
+interface cineplexTheatreDetail {
+  id: number; // pass as theatre
+  name: string;
+  shortName: string | null;
+  slug: string;
+  url: string;
+  address: string | null;
+  city: string | null;
+  province: string | null;
+  postalCode: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  freeParking: boolean;
+  distanceKm: number | null; // from the latitude/longitude you passed, else null
+  phone: string | null;
+  screens: number | null;
+  parking: string | null;
+  experiences: string[]; // e.g. "IMAX", "UltraAVX", "D-BOX"
+  accessibility: string[];
+  amenities: string[];
+  food: string[];
+  onlineTicketing: boolean;
+  alerts: string[];
+}
+
+interface cineplexDatesArgs {
+  theatre?: string; // name, id, slug or cineplex.com theatre URL
+  movie?: string; // title, id, slug or cineplex.com movie URL
+}
+
+interface cineplexDates {
+  dates: string[];
+}
+
+interface cineplexMovieSearch {
+  status?: "now_playing" | "coming_soon" | "all"; // default "now_playing", or "all" with a query
+  query?: string; // words of the title
+  genre?: string;
+  language?: string;
+  page?: number; // default 1
+  limit?: number; // rows a page, 1-200, default 25
+}
+
+interface cineplexMovieList {
+  results: cineplexMovie[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface cineplexMovie {
+  id: number; // pass as movie
+  title: string;
+  slug: string;
+  url: string;
+  releaseDate: string | null;
+  runtimeMinutes: number | null; // null until the site knows it
+  language: string | null;
+  subtitles: string | null;
+  genres: string[];
+  ratings: Record<string, string>; // rating by province, e.g. { ON: "PG" }
+  distributor: string | null;
+  nowPlaying: boolean;
+  comingSoon: boolean;
+  hasShowtimes: boolean; // tickets are on sale
+  isEvent: boolean;
+  posterUrl: string | null;
+}
+
+interface cineplexMovieArgs {
+  movie: string; // title, id, slug or cineplex.com movie URL
+}
+
+interface cineplexMovieDetail {
+  id: number;
+  title: string;
+  slug: string;
+  url: string;
+  synopsis: string | null;
+  starring: string[];
+  director: string | null;
+  writers: string | null;
+  producers: string | null;
+  releaseDate: string | null;
+  runtimeMinutes: number | null;
+  genres: string[];
+  ratings: Record<string, string>; // rating by province, e.g. { ON: "PG" }
+  nowPlaying: boolean;
+  hasShowtimes: boolean;
+  posterUrl: string | null;
+}
+
+interface cineplexEventSearch {
+  query?: string;
+  genre?: string;
+  page?: number; // default 1
+  limit?: number; // rows a page, 1-200, default 25
+}
+
+  /**
+   * Cineplex cinemas in Canada (cineplex.com): showtimes by theatre and date with format, seats
+   * left and ticket link; theatres, movies now playing or coming soon, and events
+   */
+  interface Unit {
+    /**
+     * Showtimes at a Cineplex theatre on a date, or one movie across a city: start time, format,
+     * seats left, sold-out flag, ticket link
+     */
+    getShowtimes(args: cineplexShowtimesArgs): Promise<cineplexShowtimes>;
+
+    /** Cineplex theatres in Canada by name, city, province, postal code or nearest to a point */
+    findTheatres(args?: cineplexTheatreSearch): Promise<cineplexTheatreList>;
+
+    /**
+     * One theatre's phone, parking, screens, experiences (IMAX, VIP, D-BOX), accessibility and
+     * food
+     */
+    getTheatre(args: cineplexTheatreArgs): Promise<cineplexTheatreDetail>;
+
+    /** The dates with tickets on sale for a theatre, a movie, or both */
+    getBookableDates(args: cineplexDatesArgs): Promise<cineplexDates>;
+
+    /** Movies now playing or coming soon at Cineplex, by title, genre or language */
+    listMovies(args?: cineplexMovieSearch): Promise<cineplexMovieList>;
+
+    /** One movie's synopsis, cast, director, runtime and rating in each province */
+    getMovie(args: cineplexMovieArgs): Promise<cineplexMovieDetail>;
+
+    /** Cineplex event screenings: Metropolitan Opera, concerts, anime, stage and sport */
+    listEvents(args?: cineplexEventSearch): Promise<cineplexMovieList>;
   }
 }
 
@@ -1250372,6 +1250597,7 @@ interface BowmarkProviders {
   cifar_ca: BowmarkProvider_cifar_ca.Unit;
   cigna_directory: BowmarkProvider_cigna_directory.Unit;
   cinemark: BowmarkProvider_cinemark.Unit;
+  cineplex_canada: BowmarkProvider_cineplex_canada.Unit;
   circl: BowmarkProvider_circl.Unit;
   citi: BowmarkProvider_citi.Unit;
   classichome: BowmarkProvider_classichome.Unit;
