@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d7155ac1e469eb084cf8560bebb04f57ebbccf93bea3f2d94ad35b9fa40b27dc
-# 104 capabilities, 1324 providers, 8410 typed functions, 20 refused.
+# Manifest version: ab90cf7064a8164bc8908d235edbbc0baee73d63c525a17483a893f2444acb1a
+# 104 capabilities, 1325 providers, 8415 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -99263,6 +99263,48 @@ class Prv_rawstory_com_RawStoryLatestArgs_In(TypedDict):
     limit: NotRequired[float]
     page: NotRequired[float]
 
+class Prv_realestate_com_au_RealEstateSearch_In(TypedDict):
+    location: str
+    channel: NotRequired[Literal["buy"] | Literal["rent"] | Literal["sold"]]
+    propertyType: NotRequired[Literal["house"] | Literal["apartment"] | Literal["townhouse"] | Literal["villa"] | Literal["land"] | Literal["acreage"] | Literal["rural"]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    minBedrooms: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_realestate_com_au_RealEstateResults_Out(TypedDict):
+    results: list[Prv_realestate_com_au_RealEstateListing_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    channel: str
+    matchedLocations: list[str]
+    searchUrl: str
+
+class Prv_realestate_com_au_RealEstateListing_Out(TypedDict):
+    id: str
+    url: str | None
+    address: str
+    street: str | None
+    suburb: str | None
+    state: str | None
+    postcode: str | None
+    price: str | None
+    propertyType: str | None
+    bedrooms: float | None
+    bathrooms: float | None
+    parkingSpaces: float | None
+    landSize: str | None
+    buildingSize: str | None
+    agency: str | None
+    agents: list[str]
+    soldDate: str | None
+    availableFrom: str | None
+    imageUrl: str | None
+    description: str | None
+
 class Prv_recreation_gov_SearchCampgroundsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -117076,6 +117118,26 @@ class Prv_tesla_teslaOption_Out(TypedDict):
     name: str
     price: float | None
 
+class Prv_texas_gov_texasGovAgency_Out(TypedDict):
+    name: str
+    acronym: NotRequired[str]
+    pageUrl: str
+    url: str
+    categories: list[Prv_texas_gov_texasGovCategoryRef_Out]
+    description: str
+    phone: NotRequired[str]
+    addresses: list[str]
+    contactUrl: NotRequired[str]
+    social: list[Prv_texas_gov_texasGovAgency_Out_social_item_Out]
+
+class Prv_texas_gov_texasGovCategoryRef_Out(TypedDict):
+    id: str
+    name: str
+
+class Prv_texas_gov_texasGovAgency_Out_social_item_Out(TypedDict):
+    network: str
+    url: str
+
 class Prv_texas_gov_texasGovService_Out(TypedDict):
     name: str
     pageUrl: str
@@ -117084,9 +117146,25 @@ class Prv_texas_gov_texasGovService_Out(TypedDict):
     description: str
     agency: NotRequired[str]
 
-class Prv_texas_gov_texasGovCategoryRef_Out(TypedDict):
-    id: str
-    name: str
+class Prv_texas_gov_texasGovTopic_Out(TypedDict):
+    title: str
+    url: str
+    tabs: list[Prv_texas_gov_texasGovTopic_Out_tabs_item_Out]
+
+class Prv_texas_gov_texasGovTopic_Out_tabs_item_Out(TypedDict):
+    id: NotRequired[str]
+    label: NotRequired[str]
+    blocks: list[Prv_texas_gov_texasGovTopicBlock_Out]
+
+class Prv_texas_gov_texasGovTopicBlock_Out(TypedDict):
+    heading: NotRequired[str]
+    step: NotRequired[float]
+    text: str
+    links: list[Prv_texas_gov_texasGovTopicBlock_Out_links_item_Out]
+
+class Prv_texas_gov_texasGovTopicBlock_Out_links_item_Out(TypedDict):
+    text: str
+    url: str
 
 class Prv_texas_gov_listAgencies_args_In(TypedDict):
     categoryId: NotRequired[str]
@@ -117122,6 +117200,15 @@ class Prv_texas_gov_listServices_args_In(TypedDict):
     categoryId: str
     page: NotRequired[float]
     perPage: NotRequired[float]
+
+class Prv_texas_gov_listTopics_args_In(TypedDict):
+    section: NotRequired[str]
+
+class Prv_texas_gov_texasGovTopicRef_Out(TypedDict):
+    section: str
+    title: str
+    url: str
+    description: str
 
 class Prv_texas_gov_searchDirectory_args_In(TypedDict):
     query: str
@@ -134223,10 +134310,15 @@ class Prv_yahoo_finance_yahooFinanceSearchMatch_Out(TypedDict):
 
 class Prv_yahoo_finance_YahooFinanceQuote_Out(TypedDict):
     symbol: str
+    name: str | None
+    exchange: str | None
+    currency: str | None
+    asOf: str | None
     price: float | None
     change: float | None
     changePercent: float | None
     marketCap: str | None
+    marketCapCurrency: str | None
     trailingPE: float | None
     fiftyTwoWeekRange: str | None
     volume: float | None
@@ -134266,6 +134358,7 @@ class Prv_yahoo_finance_YahooFinanceMover_Out(TypedDict):
 
 class Prv_yahoo_finance_YahooFinanceHistoricalPrices_Out(TypedDict):
     symbol: str
+    currency: str | None
     prices: list[Prv_yahoo_finance_YahooFinancePriceBar_Out]
 
 class Prv_yahoo_finance_YahooFinancePriceBar_Out(TypedDict):
@@ -184044,6 +184137,19 @@ class Prv_rawstory_com(Protocol):
     async def listLatestArticles(self, args: Prv_rawstory_com_RawStoryLatestArgs_In | None = None, /) -> Prv_rawstory_com_RawStoryList_Out:
         """The newest Raw Story headlines, from the site's RSS feed."""
 
+class Prv_realestate_com_au(Protocol):
+    """Australian property listings from realestate.com.au: homes for sale, for rent and
+    recently sold by suburb or postcode, with price, bedrooms, agency and listing url.
+    """
+
+    async def searchProperties(self, search: Prv_realestate_com_au_RealEstateSearch_In, /) -> Prv_realestate_com_au_RealEstateResults_Out:
+        """Search realestate.com.au (Australia) for properties to buy, rent or already sold in one
+        suburb or postcode (`{ location: "Melbourne VIC 3000", channel?: "buy" | "rent" |
+        "sold", propertyType?, minPrice?, maxPrice?, minBedrooms?, page? }`): 25 listings a page
+        with address, price, property type, bedrooms, bathrooms, parking, size, agency, agents,
+        sold or available date, photo, description and listing url.
+        """
+
 class Prv_recreation_gov(Protocol):
     """Find federal campgrounds (national parks, forests, Army Corps lakes) on recreation.gov
     and check which campsites are bookable on given nights.
@@ -191856,11 +191962,23 @@ class Prv_texas_gov(Protocol):
     (public pages only).
     """
 
+    async def getAgency(self, urlOrSlug: str, /) -> Prv_texas_gov_texasGovAgency_Out:
+        """Returns one Texas state agency: description, categories, website, phone, addresses,
+        contact page and social accounts. Takes a www.texas.gov agency page URL or its slug.
+        Public page, no account.
+        """
+
     async def getService(self, urlOrSlug: str, /) -> Prv_texas_gov_texasGovService_Out:
         """Returns one Texas.gov service: its name, categories, description, the agency that runs
         it and the link where the service is actually done (an agency site or TxT). Takes a
         www.texas.gov service page URL (searchSite returns them) or its slug. Public page, no
         account.
+        """
+
+    async def getTopic(self, urlOrPath: str, /) -> Prv_texas_gov_texasGovTopic_Out:
+        """Returns one Texas.gov topic guide as its tabs, each a list of headed blocks (how-to
+        steps numbered) with their text and links. Takes a URL from listTopics or its path.
+        Public page, no account.
         """
 
     async def listAgencies(self, args: Prv_texas_gov_listAgencies_args_In | None = None, /) -> Prv_texas_gov_texasGovDirectoryPage_Out:
@@ -191874,6 +191992,11 @@ class Prv_texas_gov(Protocol):
         and how many agencies it holds. Public page, no account.
         """
 
+    async def listFaqCategories(self, /) -> list[Prv_texas_gov_texasGovCategory_Out]:
+        """Lists the Texas.gov FAQ categories with their ids and question counts. Public page, no
+        account.
+        """
+
     async def listServices(self, args: Prv_texas_gov_listServices_args_In, /) -> Prv_texas_gov_texasGovDirectoryPage_Out:
         """Lists the online state services in one services-directory category (`categoryId` from
         listServiceCategories), with each service's name, description, owning agency and the
@@ -191884,6 +192007,12 @@ class Prv_texas_gov(Protocol):
         """Lists the categories Texas.gov files its state services under (Driver Licenses, IDs &
         Records; Vehicle Registration; Housing...), each with its id and how many services it
         holds. Public page, no account.
+        """
+
+    async def listTopics(self, args: Prv_texas_gov_listTopics_args_In | None = None, /) -> list[Prv_texas_gov_texasGovTopicRef_Out]:
+        """Lists Texas.gov's topic guides with title, URL and description, all of them or one
+        `section` (licenses-ids-vehicles, business-taxes, family-support-services,
+        recreation-travel, government-information). Public pages, no account.
         """
 
     async def searchDirectory(self, args: Prv_texas_gov_searchDirectory_args_In, /) -> Prv_texas_gov_texasGovDirectoryPage_Out:
@@ -199896,10 +200025,10 @@ class Prv_yahoo_finance(Protocol):
 
     async def getQuote(self, symbol: str, /) -> Prv_yahoo_finance_YahooFinanceQuote_Out:
         """Reads the live quote header for one ticker ("AAPL") the way the site's own quote page
-        does — price, day's change and change percent, market cap, trailing P/E, 52-week range,
-        volume, average volume, and analyst target mean price — everything shown in the quote
-        strip and the right-rail statistics panel. An unknown or empty ticker throws before any
-        request is sent.
+        does — name, exchange, price with its currency and time, day's change and change
+        percent, market cap, trailing P/E, 52-week range, volume, average volume, and analyst
+        target mean price — everything shown in the quote strip and the right-rail statistics
+        panel. An unknown or empty ticker throws before any request is sent.
         """
 
     async def getTrendingTickers(self, /) -> list[Prv_yahoo_finance_YahooFinanceTrendingTicker_Out]:
@@ -199921,9 +200050,9 @@ class Prv_yahoo_finance(Protocol):
     async def getHistoricalPrices(self, symbol: str, /) -> Prv_yahoo_finance_YahooFinanceHistoricalPrices_Out:
         """Reads a ticker's daily open/high/low/close/volume history over a requested range
         (default: last 5 days), the way the site's own History tab does — the raw table an agent
-        would otherwise have to read off a chart. Returns one row per date with OHLCV (open,
-        high, low, close, volume) data, plus adjusted close. An unknown or empty ticker throws
-        before any request is sent.
+        would otherwise have to read off a chart. Returns the currency and one row per trading
+        day (the exchange's own date) with OHLCV (open, high, low, close, volume) data, plus
+        adjusted close. An unknown or empty ticker throws before any request is sent.
         """
 
     async def getAnalystEstimates(self, symbol: str, /) -> Prv_yahoo_finance_YahooFinanceAnalystEstimates_Out:
@@ -202699,6 +202828,7 @@ class BowmarkProviders(Protocol):
     raisingcanes: Prv_raisingcanes
     rakuten: Prv_rakuten
     rawstory_com: Prv_rawstory_com
+    realestate_com_au: Prv_realestate_com_au
     recreation_gov: Prv_recreation_gov
     recruitee: Prv_recruitee
     redbull: Prv_redbull

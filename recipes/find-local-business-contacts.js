@@ -264,7 +264,8 @@ const sameAddress = (a, b) => {
   return x.lo <= y.hi && y.lo <= x.hi;
 };
 const phoneDigits = (s) => String(s ?? "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
-const validPhone = (s) => /^[2-9]\d{2}[2-9]\d{6}$/.test(phoneDigits(s));
+// No area code is N11 or has a 9 in the middle (kept for future expansion): "296-..." is a typo.
+const validPhone = (s) => /^(?![2-9]11)[2-9][0-8]\d[2-9]\d{6}$/.test(phoneDigits(s));
 const sql = (s) => String(s).replace(/'/g, "''");
 const parts = addrParts(address);
 const houseNumber = parts ? String(parts.lo) : "";
@@ -306,11 +307,14 @@ const filedPeople = (e) => {
 
 const ENTITY_WORDS = /\b(llc|l\.l\.c|inc|incorporated|corp|corporation|company|co|ltd|lp|llp|pc|apc|pllc|plc|trust|holdings|group|partners|enterprises?|foundation|association|ventures|capital|industries|entertainment|studios|systems|technologies|brands|hospitality|restaurants?|church|ministries|clinic|dds|dmd|md)\b/i;
 const BUSINESS_WORDS = /\b(filings?|compliance|petroleum|oil|fuels?|lounge|pub|tavern|pizzeria|taqueria|slice|noodles?|ramen|burgers?|chicken|wine|spirits|tax|retail|vending|services?|care|studio|shop|store|market|cafe|caf[eé]|restaurant|grill|kitchen|bar|center|centre|salon|spa|tackle|trees?|laundr\w*|home|homes|auto|repair|cleaning|construction|design|consulting|realty|properties|investments?|food|foods|bakery|deli|pizza|tacos?|thai|sushi|wellness|beauty|grocery|groceries|mart|supply|liquor|coffee|tea|nails?|barber\w*|express|international|global|solutions|management|productions?|media|music|art|arts|fitness|gym|transport\w*|trucking|logistics|the|and|of|&)\b/i;
+// A professional credential after the name is whoever filed it (a lawyer), not who runs the shop.
+const lawyerSigned = (n) => String(n ?? "").trim().split(/\s+/).slice(1).some((x) => /^(j\.?d|esq|esquire|attorney|atty)\.?$/i.test(x));
 const personShape = (n) => {
   const t = String(n ?? "").trim();
   if (!t || ENTITY_WORDS.test(t) || BUSINESS_WORDS.test(t) || /\d/.test(t)) return false;
   const w = t.split(/\s+/);
   if (w.some((x) => /['\u2019]s$/i.test(x))) return false;
+  if (lawyerSigned(t)) return false;
   return w.length >= 2 && w.length <= 4 && w.every((x) => /^[A-Za-z][A-Za-z'\u2019.-]*$/.test(x));
 };
 const hasInitialOrSuffix = (n) => String(n ?? "").trim().split(/\s+/).slice(1).some((x) => /^[A-Za-z]\.?$/.test(x) || /^(jr|sr|ii|iii|iv)\.?$/i.test(x));
@@ -327,7 +331,13 @@ const stateLine = (p) => (p.flags ?? []).includes("state-contact-number");
 // The same holds for a filed number from outside the list's own area codes (a chain's head office),
 // when the listing's number is a local one.
 const outbid = (filed, map) => stateLine(filed) || ((filed.flags ?? []).includes("out-of-area-number") && cityFeeds.some((f) => f.local?.test(phoneDigits(map.number))));
-const pickPhone = (p) => {
+// A number one source found on 3 or more addresses is a chain's line whoever else prints it.
+const sharedLines = new Set();
+const pickPhone = (found) => {
+  let p = found;
+  const flagged = (p.flags ?? []).includes("shared-phone");
+  if (flagged) sharedLines.add(phoneDigits(p.number));
+  else if (sharedLines.has(phoneDigits(p.number))) p = { ...p, confidence: "low", flags: [...(p.flags ?? []), "shared-phone"] };
   const better = !phone || (fromMap(p) && outbid(phone, p) && p.confidence !== "low") || (/permit-filer-phone|shared-phone/.test((phone.flags ?? []).join()) && phone.confidence === "low" && p.confidence !== "low") || ((phone.flags ?? []).includes("permit-filer-phone") && p.confidence !== "low") || (fromMap(phone) && !fromMap(p) && !outbid(p, phone) && p.confidence !== "low") || (fromMap(phone) === fromMap(p) && p.confidence === "high" && phone.confidence !== "high");
   const [win, lose] = better ? [p, phone] : [phone, p];
   if (lose) {
@@ -1637,7 +1647,7 @@ if (waEntity && !owner) {
     const b = await bowmark.providers.sos_wa_gov.getBusiness({ ubi: waEntity.ubi });
     const src = `Washington Secretary of State, UBI ${b.ubi} (${b.name})`;
     const PRO = /\b(llc|l\.?l\.?c|inc|corp|corporation|company|co|ltd|lp|llp|pllc|ps|pc|plc|group|law|legal|attorneys?|cpa|services?|agents?|registered|trust|holdings|partners)\b/i;
-    const people = (b.people ?? []).filter((p) => p.kind === "individual" && !PRO.test(p.name));
+    const people = (b.people ?? []).filter((p) => p.kind === "individual" && !PRO.test(p.name) && !lawyerSigned(p.name));
     const governors = people.filter((p) => p.role === "governor");
     const entityGovernors = (b.people ?? []).filter((p) => p.role === "governor" && (p.kind === "entity" || PRO.test(p.name)));
     const agent = b.registeredAgent;
@@ -1853,7 +1863,8 @@ try {
     if (state.length === 2 && m[1] !== state) return false;
     return !zip || m[2].slice(0, 3) === zip.slice(0, 3);
   };
-  const here = list.filter((p) => sameAddress(p.address, address) && inPlace(p.address));
+  // A listing Google marks permanently closed is an earlier business, its number included.
+  const here = list.filter((p) => p.businessStatus !== "closed" && sameAddress(p.address, address) && inPlace(p.address));
   // A loose name counts only when exactly one listing at the address passes it: two means a shared building.
   const loose = here.filter((p) => sameNameHere(p.name, company, address, town));
   const mine = here.find((p) => sameName(p.name, company)) ?? (new Set(loose.map((p) => fold(p.name))).size === 1 ? loose[0] : undefined);
@@ -1871,7 +1882,7 @@ try {
     if (validPhone(p.phone)) others.push({ kind: "phone", number: phoneDigits(p.phone), confidence: "low", contactType: "business", source: `Map listing "${p.name}"`, flags: ["previous-tenant"] });
   } else {
     step("map-listing", "no-match", `${list.length} listings, none at this address`);
-    for (const p of list.filter((x) => sameName(x.name, company) && validPhone(x.phone)).slice(0, 2))
+    for (const p of list.filter((x) => x.businessStatus !== "closed" && sameName(x.name, company) && validPhone(x.phone)).slice(0, 2))
       others.push({ kind: "phone", number: phoneDigits(p.phone), confidence: "low", contactType: "business", source: `Map listing "${p.name}" at ${p.address}`, flags: ["same-name-elsewhere"] });
   }
 } catch (e) {

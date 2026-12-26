@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: d7155ac1e469eb084cf8560bebb04f57ebbccf93bea3f2d94ad35b9fa40b27dc
-// 104 capabilities, 1324 providers, 8438 typed functions, 20 refused.
+// Manifest version: ab90cf7064a8164bc8908d235edbbc0baee73d63c525a17483a893f2444acb1a
+// 104 capabilities, 1325 providers, 8443 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,901 sites under bowmark.sites, 669,347 functions, sharing 6,921 interface(s).
 //
@@ -146165,6 +146165,69 @@ interface RawStoryLatestArgs {
   }
 }
 
+declare namespace BowmarkProvider_realestate_com_au {
+  // ── realestate.com.au — the unit's own declarations, verbatim ──
+interface RealEstateListing {
+  id: string;
+  url: string | null;
+  address: string; // "Address available on request, ..." when the lister hides the street
+  street: string | null;
+  suburb: string | null;
+  state: string | null;
+  postcode: string | null;
+  price: string | null; // the lister's own text: "$750,000", "$950 per week", "Auction", "Contact Agent"
+  propertyType: string | null;
+  bedrooms: number | null;
+  bathrooms: number | null;
+  parkingSpaces: number | null;
+  landSize: string | null;
+  buildingSize: string | null;
+  agency: string | null;
+  agents: string[];
+  soldDate: string | null; // sold listings only
+  availableFrom: string | null; // rentals only
+  imageUrl: string | null;
+  description: string | null;
+}
+
+interface RealEstateSearch {
+  location: string;
+  channel?: "buy" | "rent" | "sold"; // default "buy"
+  propertyType?: "house" | "apartment" | "townhouse" | "villa" | "land" | "acreage" | "rural";
+  minPrice?: number; // weekly rent on the rent channel
+  maxPrice?: number;
+  minBedrooms?: number;
+  page?: number; // 1-80, 25 listings each
+}
+
+interface RealEstateResults {
+  results: RealEstateListing[];
+  total: number | null; // all matches in the place asked for
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  channel: string;
+  matchedLocations: string[]; // how the site read the location, e.g. "Melbourne, VIC 3000"
+  searchUrl: string;
+}
+
+  /**
+   * Australian property listings from realestate.com.au: homes for sale, for rent and recently
+   * sold by suburb or postcode, with price, bedrooms, agency and listing url.
+   */
+  interface Unit {
+    /**
+     * Search realestate.com.au (Australia) for properties to buy, rent or already sold in one
+     * suburb or postcode (`{ location: "Melbourne VIC 3000", channel?: "buy" | "rent" | "sold",
+     * propertyType?, minPrice?, maxPrice?, minBedrooms?, page? }`): 25 listings a page with
+     * address, price, property type, bedrooms, bathrooms, parking, size, agency, agents, sold or
+     * available date, photo, description and listing url.
+     */
+    searchProperties(search: RealEstateSearch): Promise<RealEstateResults>;
+  }
+}
+
 declare namespace BowmarkProvider_recreation_gov {
   // ── Recreation.gov — the unit's own declarations, verbatim ──
 interface recreation_govCampground {
@@ -171871,11 +171934,51 @@ interface texasGovService {
   agency?: string; // the agency that runs it
 }
 
+interface texasGovAgency {
+  name: string;
+  acronym?: string;
+  pageUrl: string; // the Texas.gov page read
+  url: string; // the agency's own website
+  categories: texasGovCategoryRef[];
+  description: string;
+  phone?: string;
+  addresses: string[];
+  contactUrl?: string;
+  social: { network: string; url: string }[];
+}
+
+interface texasGovTopicRef {
+  section: string;
+  title: string;
+  url: string; // pass to getTopic
+  description: string;
+}
+
+interface texasGovTopicBlock {
+  heading?: string;
+  step?: number; // the number of a how-to step
+  text: string;
+  links: { text: string; url: string }[];
+}
+
+interface texasGovTopic {
+  title: string;
+  url: string;
+  tabs: { id?: string /* the #tabs-<id> anchor; absent with no tabs */; label?: string; blocks: texasGovTopicBlock[] }[];
+}
+
   /**
    * Texas.gov, the State of Texas portal: search the site, its services and agencies directory,
    * FAQs, topic guides, county property-tax links and the open data portal (public pages only).
    */
   interface Unit {
+    /**
+     * Returns one Texas state agency: description, categories, website, phone, addresses, contact
+     * page and social accounts. Takes a www.texas.gov agency page URL or its slug. Public page, no
+     * account.
+     */
+    getAgency(urlOrSlug: string): Promise<texasGovAgency>;
+
     /**
      * Returns one Texas.gov service: its name, categories, description, the agency that runs it
      * and the link where the service is actually done (an agency site or TxT). Takes a
@@ -171883,6 +171986,13 @@ interface texasGovService {
      * account.
      */
     getService(urlOrSlug: string): Promise<texasGovService>;
+
+    /**
+     * Returns one Texas.gov topic guide as its tabs, each a list of headed blocks (how-to steps
+     * numbered) with their text and links. Takes a URL from listTopics or its path. Public page,
+     * no account.
+     */
+    getTopic(urlOrPath: string): Promise<texasGovTopic>;
 
     /**
      * Lists Texas state agencies and departments, all of them or those in one category
@@ -171898,6 +172008,12 @@ interface texasGovService {
     listAgencyCategories(): Promise<texasGovCategory[]>;
 
     /**
+     * Lists the Texas.gov FAQ categories with their ids and question counts. Public page, no
+     * account.
+     */
+    listFaqCategories(): Promise<texasGovCategory[]>;
+
+    /**
      * Lists the online state services in one services-directory category (`categoryId` from
      * listServiceCategories), with each service's name, description, owning agency and the link
      * where it is done. `perPage` 10-100; `page` is 1-based. Public pages, no account.
@@ -171910,6 +172026,13 @@ interface texasGovService {
      * Public page, no account.
      */
     listServiceCategories(): Promise<texasGovCategory[]>;
+
+    /**
+     * Lists Texas.gov's topic guides with title, URL and description, all of them or one `section`
+     * (licenses-ids-vehicles, business-taxes, family-support-services, recreation-travel,
+     * government-information). Public pages, no account.
+     */
+    listTopics(args?: {section?: string}): Promise<texasGovTopicRef[]>;
 
     /**
      * Searches the Texas.gov Services and Agencies Directory by name or keyword and returns
@@ -196268,10 +196391,15 @@ declare namespace BowmarkProvider_yahoo_finance {
   // ── Yahoo Finance — the unit's own declarations, verbatim ──
 interface YahooFinanceQuote {
   symbol: string;
+  name: string | null;
+  exchange: string | null; // "NasdaqGS", "LSE", "ASX"
+  currency: string | null; // of price, change, range and target; "GBp", "ZAc", "ILA" are hundredths (pence, cents, agorot)
+  asOf: string | null; // ISO time of the price
   price: number | null;
   change: number | null;
   changePercent: number | null;
   marketCap: string | null;
+  marketCapCurrency: string | null; // whole units: "GBP" where the price is in pence
   trailingPE: number | null;
   fiftyTwoWeekRange: string | null;
   volume: number | null;
@@ -196340,6 +196468,7 @@ interface YahooFinancePriceBar {
 
 interface YahooFinanceHistoricalPrices {
   symbol: string;
+  currency: string | null; // as on getQuote; "GBp" is pence
   prices: YahooFinancePriceBar[];
 }
 
@@ -196530,9 +196659,10 @@ interface YahooFinanceWatchlists {
 
     /**
      * Reads the live quote header for one ticker ("AAPL") the way the site's own quote page does —
-     * price, day's change and change percent, market cap, trailing P/E, 52-week range, volume,
-     * average volume, and analyst target mean price — everything shown in the quote strip and the
-     * right-rail statistics panel. An unknown or empty ticker throws before any request is sent.
+     * name, exchange, price with its currency and time, day's change and change percent, market
+     * cap, trailing P/E, 52-week range, volume, average volume, and analyst target mean price —
+     * everything shown in the quote strip and the right-rail statistics panel. An unknown or empty
+     * ticker throws before any request is sent.
      */
     getQuote(symbol: string): Promise<YahooFinanceQuote>;
 
@@ -196557,9 +196687,9 @@ interface YahooFinanceWatchlists {
     /**
      * Reads a ticker's daily open/high/low/close/volume history over a requested range (default:
      * last 5 days), the way the site's own History tab does — the raw table an agent would
-     * otherwise have to read off a chart. Returns one row per date with OHLCV (open, high, low,
-     * close, volume) data, plus adjusted close. An unknown or empty ticker throws before any
-     * request is sent.
+     * otherwise have to read off a chart. Returns the currency and one row per trading day (the
+     * exchange's own date) with OHLCV (open, high, low, close, volume) data, plus adjusted close.
+     * An unknown or empty ticker throws before any request is sent.
      */
     getHistoricalPrices(symbol: string): Promise<YahooFinanceHistoricalPrices>;
 
@@ -1250848,6 +1250978,7 @@ interface BowmarkProviders {
   raisingcanes: BowmarkProvider_raisingcanes.Unit;
   rakuten: BowmarkProvider_rakuten.Unit;
   rawstory_com: BowmarkProvider_rawstory_com.Unit;
+  realestate_com_au: BowmarkProvider_realestate_com_au.Unit;
   recreation_gov: BowmarkProvider_recreation_gov.Unit;
   recruitee: BowmarkProvider_recruitee.Unit;
   redbull: BowmarkProvider_redbull.Unit;

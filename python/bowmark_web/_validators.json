@@ -1,5 +1,5 @@
 {
-  "version": "d7155ac1e469eb084cf8560bebb04f57ebbccf93bea3f2d94ad35b9fa40b27dc",
+  "version": "ab90cf7064a8164bc8908d235edbbc0baee73d63c525a17483a893f2444acb1a",
   "units": {
     "address_validation": {
       "defs": {
@@ -212401,6 +212401,123 @@
         "listLatestArticles": "8b0fab29bb1a2ced"
       }
     },
+    "providers.realestate_com_au": {
+      "defs": {
+        "RealEstateSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "location",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "channel",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "buy"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "rent"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "sold"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "propertyType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "house"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "apartment"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "townhouse"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "villa"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "land"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "acreage"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "rural"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "minPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "minBedrooms",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProperties": [
+          {
+            "name": "search",
+            "schema": {
+              "k": "ref",
+              "name": "RealEstateSearch"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProperties": "e77dee625cf05ddd"
+      }
+    },
     "providers.recreation_gov": {
       "defs": {
         "CampgroundAvailabilityArgs": {
@@ -249656,9 +249773,27 @@
     "providers.texas_gov": {
       "defs": {},
       "functions": {
+        "getAgency": [
+          {
+            "name": "urlOrSlug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "getService": [
           {
             "name": "urlOrSlug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getTopic": [
+          {
+            "name": "urlOrPath",
             "schema": {
               "k": "string"
             },
@@ -249698,6 +249833,7 @@
           }
         ],
         "listAgencyCategories": [],
+        "listFaqCategories": [],
         "listServices": [
           {
             "name": "args",
@@ -249731,6 +249867,24 @@
           }
         ],
         "listServiceCategories": [],
+        "listTopics": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "section",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "searchDirectory": [
           {
             "name": "args",
@@ -249807,13 +249961,17 @@
         ]
       },
       "digests": {
-        "getService": "10ce25f85eecd4f0",
-        "listAgencies": "a0df2e1347a087bb",
-        "listAgencyCategories": "a640958a9b61716f",
-        "listServices": "e9a54a1f49ad3ef8",
-        "listServiceCategories": "a640958a9b61716f",
-        "searchDirectory": "3a17bff72ee22307",
-        "searchSite": "20978caa9342369e"
+        "getAgency": "8e5421f50d8c2ff6",
+        "getService": "f09a9a24ca56f7ad",
+        "getTopic": "e540bafd5fa2e594",
+        "listAgencies": "7bfbeef8da2530f8",
+        "listAgencyCategories": "a743bcfc3a823149",
+        "listFaqCategories": "a743bcfc3a823149",
+        "listServices": "34a4dc8d7431eec7",
+        "listServiceCategories": "a743bcfc3a823149",
+        "listTopics": "607a010c13a38071",
+        "searchDirectory": "e909e2bca50d915a",
+        "searchSite": "ee931c17632a2165"
       }
     },
     "providers.texas_lottery": {
@@ -287645,22 +287803,22 @@
         ]
       },
       "digests": {
-        "searchSymbols": "422c22f725689962",
-        "getQuote": "1ba03173a0ff2efb",
-        "getTrendingTickers": "e16e2f63be6bce46",
-        "getMarketSummary": "2d6da8d041d6d5a4",
-        "getHistoricalPrices": "7f53f0513b8938be",
-        "getAnalystEstimates": "753c1d2164d99467",
-        "getNews": "d34f0d022320ccb0",
-        "getHolders": "9fafdb4ff9a38518",
-        "getFinancials": "2002a40ae7f5c2d9",
-        "listCryptoPrices": "30c8ecde390f4877",
-        "getOptionsChain": "4e6ff16935bcafcc",
-        "getCompanyProfile": "631227573c320693",
-        "getKeyStatistics": "ec35ac0037d0cc62",
-        "getEarningsDates": "528e32ce947878e7",
-        "listWatchlists": "84b4bf762915a341",
-        "addToWatchlist": "8fb2ccc75ef39a43"
+        "searchSymbols": "680dc16fd627bad0",
+        "getQuote": "964e75e33f42b3b4",
+        "getTrendingTickers": "9b62b2008dd15324",
+        "getMarketSummary": "3e80f6b7bbbca8ad",
+        "getHistoricalPrices": "8df658ab504f6d93",
+        "getAnalystEstimates": "6f96cd5f96863694",
+        "getNews": "890985e8907fa51a",
+        "getHolders": "d6ecc4f505437b2a",
+        "getFinancials": "61aea1b19eeccbf5",
+        "listCryptoPrices": "9a97558a6fc0f984",
+        "getOptionsChain": "85dc6b26564681dd",
+        "getCompanyProfile": "d6d6bee101b31ebe",
+        "getKeyStatistics": "4ee74bd5faf46000",
+        "getEarningsDates": "85590b8470e0b178",
+        "listWatchlists": "a34372decd6bb26f",
+        "addToWatchlist": "3e3cf7094ef1987f"
       }
     },
     "providers.yahoo_mail": {
