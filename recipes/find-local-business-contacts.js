@@ -2010,7 +2010,12 @@ const SITE_NAME_SKIP = new Set(["the", "and", "llc", "inc", "corp", "co", "ltd",
 const DIRECTORY_SITE = /(^|\.)(yelp|mapquest|yellowpages|bbb|tripadvisor|trip|wanderlog|city-data|chispections|cleanplatechicago|gutcheckchicago|pourwire|bizapedia|opencorporates|linkedin|indeed|reddit|waze|apple|yahoo|birdeye|nyctourism|theinfatuation|postmates|ezcater|dishdiner|scrapetable|chicagobusinessinfo|snapchat|menupages|allmenus|zmenu|restaurantji|foursquare|nextdoor|groupon|manta|dnb|zoominfo|buzzfile|whitepages|openpayrolls|unicourt|nyc|lacounty|cityofchicago|gov)\.(com|org|net|gov|us|biz|io)$/i;
 const listingHost = listingSite ? String(listingSite.url).replace(/^https?:\/\//i, "").split(/[/?#]/)[0].replace(/^www\./i, "").toLowerCase() : "";
 const listingOwnSite = !!listingHost && !NOT_OWN_SITE.test(listingHost);
-if (!email && !listingOwnSite && !personShape(company)) {
+// "WINDY CITY GYROS" and "PAPER RICE" have a person's shape too, so shape alone never skips the search:
+// only a middle initial or suffix, or a record naming that same person, says the name is a person's.
+const ownerIsName = !!owner && sameName(owner.name, company) && !(owner.flags ?? []).includes("name-may-be-business");
+const personalName = personShape(company) && (hasInitialOrSuffix(company) || ownerIsName);
+let siteLeads = []; // like-named sites that did not print this address: the owner's name may still tie one
+if (!email && !listingOwnSite && !personalName) {
   const nameKeys = [...new Set(fold(company).replace(/&/g, " ").split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !SITE_NAME_SKIP.has(w)))];
   const keyLetters = nameKeys.join("").length;
   if (!nameKeys.length || keyLetters < 5) step("own-site-search", "skipped", "the name has too few distinctive letters to tell its own site from another's");
@@ -2047,6 +2052,7 @@ if (!email && !listingOwnSite && !personShape(company)) {
           if (r?.basics?.addressOnSite) { confirmed = { host, basics: r.basics, by: "address" }; break; }
           if (knownPhone && phoneDigits(r?.basics?.phone) === knownPhone) { confirmed = { host, basics: r.basics, by: "phone" }; break; }
           elsewhere.push(host);
+          if (r?.basics?.addressOnSite === false) siteLeads.push(host); // read, and another address or none printed
         }
         if (!confirmed) step("own-site-search", "unconfirmed", `${elsewhere.join(", ")} does not print ${address} on its homepage: possibly a same-name business elsewhere, not credited`);
         else {
@@ -3041,6 +3047,90 @@ if (!email && fbNamed && address && Date.now() - runStartedMs < 40000) {
     step("facebook-page", "failed", String(e?.message ?? e).slice(0, 160));
   }
 } else if (!email) step("facebook-page", "skipped", !address ? "no street address to tie a page to" : !fbNamed ? "the name has too few letters to tell its own page from another's" : "not enough time left in this run");
+
+// ---- Every city: a like-named site that names the recorded owner ------------------------------
+// A company opening a second shop often has not put the new street on its site yet (SeoulSpice's own
+// site, 2026-12-26: no Wacker Dr, but "Chef Eric Shin", whom the city's license names as president).
+// A site is that company's when its domain IS the business's name and it speaks of a recorded owner
+// as its founder, owner or chef. A bare mention is not enough: reviews, photo credits and staff pages
+// name people too. Its general mailbox is the company's, not this shop's, so it says so; its phone and
+// address belong to another branch and are never taken.
+const PERSON_TRAPS = new Set(["previous-tenant", "possible-previous-owner", "same-name-elsewhere", "address-not-this-business", "name-may-be-business", "files-for-many", "matched-by-name-only", "conflicting-owners", "role-unclear"]);
+const ROLE = "(?:co-?founders?|founders?|owners?|co-?owners?|proprietors?|chefs?|presidents?|ceo)";
+const ROLE_BEFORE = new RegExp(`(?:^|[^a-z-])${ROLE}(?: (?:and|&) ${ROLE})?[,:]? $`);
+const ROLE_AFTER = new RegExp(`^(?:,| is| -| \\u2013| \\u2014|:)? (?:(?:the|our|its|executive|head) )*${ROLE}(?![a-z-])(?: (?:and|&) ${ROLE}(?![a-z-]))?(.{0,40})`);
+const MADE_BY = /(?:founded|owned|opened|started|created)(?: (?:and|&) [a-z]+)? by (?:chef |owner )?$/;
+// Someone else's words, someone else's business, or an owner who has left.
+const NOT_THEIR_ROLE = /\b(reviews?|reviewer|reviewed|photos?|photograph\w*|credits?|broker|for sale|agent|site by|website|design\w*|testimonials?|article|written|former|formerly|previous|previously|late|affiliated)\b/;
+const COMPANY_DESK = /^(info|hello|hi|hey|hola|aloha|contact|contactus|contact-us|mail|email|office|team|sales|orders?|catering|events|inquiries|enquiries|general|admin|ask)$/;
+const nameSites = siteLeads.filter((h) => ownHandle(squash(h.split(".")[0])) && h.split(".").length <= 3);
+if (!email && nameSites.length && owner && owner.confidence !== "low" && Date.now() - runStartedMs < 50000) {
+  const people = [owner, ...others.filter((o) => o.kind === "owner" && o.source === owner.source && o.confidence !== "low" && /\b(owner|member|manager|president|proprietor|principal|partner|ceo|governor)\b/i.test(o.title ?? ""))]
+    .filter((o) => personShape(o.name) && !sameName(o.name, company) && !(o.flags ?? []).some((f) => PERSON_TRAPS.has(f)))
+    .map((o) => ({ name: o.name, mid: fold(o.name).match(/ ([a-z])\.? /)?.[1], w: fold(o.name).replace(/[^a-z -]+/g, " ").split(/\s+/).filter((x) => x.length > 1 && !/^(jr|sr|ii|iii|iv)$/.test(x)) }))
+    .filter((o) => o.w.length >= 2)
+    // Every word of the recorded name in order, side by side; the page may add a middle initial.
+    .map((o) => ({ ...o, re: new RegExp(`(?<![a-z-])${o.w.join(" (?:([a-z])\\.? )?")}(?![a-z-])`, "g") }));
+  const open = async (url) => {
+    // A page that has not answered by second 70 is left: the run is killed near 82 with nothing returned.
+    const left = 70000 - (Date.now() - runStartedMs);
+    if (left < 4000) return null;
+    const p = await readPage(url, { timeoutMs: Math.min(10000, left) }).catch(() => null);
+    return p && p.ok !== false && !p.wall ? { url: String(p.url ?? url), text: String(p.content ?? "").slice(0, 200000) } : null;
+  };
+  const saysWho = (p) => {
+    if (!p) return null;
+    // One line per block, so two names in a list never read as one person's.
+    const lines = p.text.replace(/!?\[([^\]]{0,300})\]\([^)]{0,2000}\)/g, "$1").replace(/https?:\/\/\S+/g, " ").split(/\n+/).map((l) => fold(l.replace(/[*_#>]+/g, " ")).replace(/\s+/g, " ").trim());
+    return people.find((o) => lines.some((l) => [...l.matchAll(o.re)].some((m) => {
+      if (o.mid && m.slice(1).some((x) => x && x !== o.mid)) return false; // David J is not David L
+      const before = l.slice(0, m.index), after = l.slice(m.index + m[0].length);
+      if (NOT_THEIR_ROLE.test(`${before.slice(-60)} ${after.slice(0, 60)}`)) return false;
+      if (ROLE_BEFORE.test(before)) return true;
+      const made = before.match(MADE_BY);
+      if (made) {
+        // "Our kimchi comes from Kim Farms, founded by David Kim" is about Kim Farms.
+        const subject = before.slice(0, made.index).split(/[.!?|"“”]/).pop().trim();
+        return !subject || squash(subject).includes(fbName) || /^(we|it|this|our (restaurant|shop|store|company|business|cafe))( (was|is|were))?( (first|family|locally|proudly))?$/.test(subject);
+      }
+      // "David Kim, CEO of Acme" and "David Kim, Owner, Kim's Auto Body" run another business.
+      const role = after.match(ROLE_AFTER);
+      const whose = role?.[1].match(/^(?:,| of| at| -| \|| –| —)(?: the)? (.+)/)?.[1];
+      return !!role && (!whose || squash(whose).startsWith(fbName));
+    }))) ?? null;
+  };
+  try {
+    let tie = null;
+    for (const lead of people.length ? nameSites.slice(0, 2) : []) {
+      const home = await open(`https://${lead}/`);
+      if (!home || hostOf(home.url) !== lead || /\b(domain|\.com) (name )?is for sale\b|buy this domain/i.test(home.text)) continue;
+      const root = `https://${home.url.replace(/^https?:\/\//i, "").split("/")[0]}`;
+      const links = [...home.text.matchAll(/\]\(([^)\s]{1,300})/g)].map((m) => (m[1].startsWith("/") && !m[1].startsWith("//") ? root + m[1] : m[1]))
+        .filter((h) => hostOf(h) === lead && /^https?:/i.test(h) && !/\.(jpe?g|png|svg|webp|gif|avif|pdf)\b/i.test(h));
+      const next = (re) => links.find((h) => re.test(h.replace(/^https?:\/\/[^/]+/i, "")));
+      const mailOn = (p) => (p ? (p.text.toLowerCase().match(/(?<![a-z0-9._%+-])[a-z0-9._+-]{1,40}@[a-z0-9.-]{1,80}\.[a-z]{2,}/g) ?? []) : [])
+        .find((e) => e.endsWith(`@${lead}`) && (COMPANY_DESK.test(e.split("@")[0]) || squash(e.split("@")[0]) === fbName)) ?? null;
+      let who = saysWho(home), found = mailOn(home);
+      if (!who) {
+        const about = next(/\/[^/]*(about|story|founder)[^/]*\/?$/i);
+        const page = about ? await open(about) : null;
+        who = saysWho(page);
+        found ??= mailOn(page);
+      }
+      if (!who) continue;
+      for (const re of [/\/contact[^/]*\/?$/i, /\/[^/]*privacy[^/]*\/?$/i]) {
+        const url = found ? null : next(re);
+        if (url) found = mailOn(await open(url));
+      }
+      tie = { host: lead, found, who: who.name };
+      break;
+    }
+    step("own-site-owner", tie ? "ok" : "no-match", tie ? `${tie.host} speaks of ${tie.who}, an owner on record, as running it${tie.found ? ", and prints a general email" : "; no general email on it"}` : `${nameSites.slice(0, 2).join(", ")} does not name an owner on record as running it`);
+    if (tie?.found) email = { address: tie.found, confidence: "medium", contactType: "business", source: `${tie.host} (the site names ${tie.who}, an owner on record)`, flags: ["company-wide-mailbox", "own-site-search"] };
+  } catch (e) {
+    step("own-site-owner", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+}
 
 // ---- phone revalidation: what the number itself, and where it came from, say ------------------
 // Offline checks only (no lookup is made, nothing is spent). A carrier line-type, an "is it still in

@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 185,770 sites, generated 2026-12-26.
+# Every website Bowmark covers: 185,769 sites, generated 2026-12-26.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -52992,7 +52992,7 @@ austinmahjongsocial.myshopify.com	Austin Mahjong Social	10
 austinmahonemerch.myshopify.com	Austin Mahone Merch	10
 austinnaturalmattress.com	Austin Natural Mattress	6
 austins-shoes.myshopify.com	Austin's Shoes	10
-austinsdiving.com	austinsdiving.com	11
+austinsdiving.com	austinsdiving.com	9
 austinselectronics.com	Austin’s Electronics Store	22
 austinsfurnitureoutlet.com	Austin's Furniture Outlet	24
 austinsnell.myshopify.com	Austin Snell	10
@@ -54364,7 +54364,6 @@ baenetworks.com	baenetworks.com	10
 baer-schuhe.de	baer-schuhe.de	16
 baer-shoes.com	BÄR GmbH	24
 baerenwerke.de	Bärenwerke	9
-baerskintactical.com	baerskintactical.com	8
 baersmattressden.com	Baer's Mattress Den	6
 baespray.myshopify.com	Think Tank Scholar	10
 baethelabel.com	BAE The Label Australia	24
@@ -56157,7 +56156,7 @@ bebe.am	Bebe	4
 bebe.com	bebe.com	14
 bebeautycostarica.com	bebeautycostarica.com	14
 bebeconcept.pl	bebeconcept.pl	16
-bebee.com	bebee.com	13
+bebee.com	bebee.com	14
 bebeetbambin.fr	bebeetbambin.fr	14
 bebeez.eu	Bebeez	4
 bebefilou.com	Bébé Filou	22
@@ -74911,6 +74910,7 @@ decodamira.ro	Decodamira	22
 decode.rs	Decode	6
 decodeage.com	Decode Age	22
 decodeonlineshop.com	Decodeonlineshop	4
+decodo.com	decodo.com	3
 decoestil.com	decoestil.com	10
 decoexchange.com	DecoExchange®	22
 decofrogart.com	Decofrog - Art Materials	6
@@ -77483,6 +77483,7 @@ doctorsonar.myshopify.com	Doctor Sonar	10
 doctorsonlinee.com	Doctorsonlinee	4
 doctortowels.com	Doctor Towels	22
 doctorty.myshopify.com	Dr. Ty's Wellness Wears	10
+doctoruldedinti.info	doctoruldedinti.info	1
 doctorwho-2.myshopify.com	Real Merch	10
 doctosan.com	doctosan.com	4
 document.no	Document	4
@@ -98696,7 +98697,6 @@ hibaricoffee.myshopify.com	ひばりこーひー	10
 hibascollection.com	Hiba's Collection	22
 hibasketballshoes.com	Hibasketballshoes	4
 hibba-nyc.myshopify.com	Hibba NYC	10
-hiberio.com	hiberio.com	23
 hibernation-textiles.myshopify.com	Hibernation Textiles	10
 hibiscus-stitch.myshopify.com	Hibiscus Stitch	10
 hiblends.myshopify.com	My Store	10
@@ -101814,7 +101814,6 @@ ichirodesign.myshopify.com	伊千呂オリジナル家具ショップ	10
 ichiyanagi-seimen.myshopify.com	一柳製麺公式オンラインショップ	10
 ichnossoap.com	ICHNOS SOAP	6
 ichoiceaccessories.com	Ichoiceaccessories	4
-ichorsystems.com	ichorsystems.com	13
 icicleboutique.co.uk	icicleboutique.co.uk	14
 icicletv.myshopify.com	Icicle TV	10
 icietlacreations.com	Ici et là creations	6
@@ -131785,7 +131784,7 @@ notgiganticfiretruck.myshopify.com	Yama the Fire Truck	10
 notgreymade.myshopify.com	notgreymade	10
 nothing-and-company.myshopify.com	Nothing And Company	10
 nothing-for-granite-3.myshopify.com	Nothing for Granite	10
-nothing.tech	Nothing	26
+nothing.tech	Nothing	11
 nothingbutcanna.net	nothingbutcanna.net	14
 nothingbuthemp.net	nothingbuthemp.net	14
 nothingbutstyle.com	Nothingbutstyle	22
@@ -151038,7 +151037,7 @@ sarabackmo.se	Sarabackmo	4
 sarabara.com	Sarabara	4
 sarabisfinerugs.com.au	Sarabi's Fine Rugs	6
 saracakisleasing.gr	Saracakisleasing	4
-saracen.co.uk	saracen bikes	22
+saracen.co.uk	saracen bikes	9
 saracino1925.com	SARACINO1925	11
 saraclothes.com	Sara Clothes	24
 saracollection.store	saracollection.store	14
@@ -182011,7 +182010,7 @@ wisetrackcorp.com	wisetrack	22
 wish-boutique-stationery.myshopify.com	Wish Boutique Stationery	10
 wish-knots.myshopify.com	Wish Knots	10
 wish-rock-relaxation.myshopify.com	Wish Rock Relaxation	10
-wish.com	wish.com	14
+wish.com	wish.com	1
 wish.lk	Wish.lk	6
 wish.shop	wish.shop	14
 wishbar.myshopify.com	Wishbar	10
@@ -182830,7 +182829,7 @@ wowelo.com	Wowelo	4
 wowielife.com	Wowie	22
 wowinstitute.edu.au	WOW Institute	6
 wowmart.ly	Wowmart	4
-wownippon.com	WowNippon	22
+wownippon.com	WowNippon	9
 wowowfaucet.com	WOWOW Faucets	6
 wowsole.com	Wowsole	4
 wowstampa.com	WOWstampa	22

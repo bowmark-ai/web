@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 185,770 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 185,769 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1027,7 +1027,6 @@
 = 2b45592d get_augment#c0e5cc14 get_champion_build#79eef659 get_patch_notes#760c4fee get_site_links#7c0daffe get_tier_list#1d01443f get_top_combos#d3080550 search#cbeb993d
 = 2b4c029e load_resource#9e2c7d4b search#2b0b14ce
 = 2b503d1d get_page#3363918f get_section#2eaf63c4 list_pages#0c345041 list_sections#e9e8fab2 list_versions#2bce7168 search_docs#9ec90cbd
-= 2b5343a0 addToCart#e0bbdb92 createCart#50771620 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#809c29e8 removeFromCart#f614f8bb resolveUrl#2ae161e6 searchProducts#5ac04471
 = 2b576010 download_file#a6d12a40 get_company#9038bb8a get_company_jobs#1b97e84d get_document#4504062d get_job#83962fbf get_workspace_profile#6579a11e list_applications#c407c532 list_archived_jobs#07f2842a list_documents#c407c532 list_experience#c407c532 list_saved_jobs#c407c532 save_application#faf06c7a save_experience#266489d2 save_job#e151678b search_companies#38d21761 search_jobs#70c6fe48 update_workspace_profile#99dc895f upload_file#a0df2f6e
 = 2b5953df query_docs_filesystem_viggle_api#1c279d62 search_viggle_api#c9c7e4de submit_feedback#7fd329e5
 = 2b6644df account_connect#4682525a describe_tools#43651432 document_access_options#9af93903 document_create#63d70b7f document_delete#3f333e6c document_download_url#25a65bf5 document_editor_url#25a65bf5 document_fill#2b29dc6a document_get_design#25a65bf5 document_list#68283ddb document_remove_photo#3f333e6c document_remove_signature#3f333e6c document_render_preview#25a65bf5 document_set_design#021b0a30 document_set_locale#a81c3d72 document_set_photo#d9daf889 document_set_signature#d9daf889 document_set_template#debf23bd document_set_title#4963ddef record_add#2d89dea9 record_delete#2649145a record_move#c193f6cb record_update_field#a892982a section_add#d6509e4f section_add_field#ee19cf4f section_clear#c413f901 section_get#c603dda0 section_list#25a65bf5 section_move#2ec78b9e section_remove#c413f901 section_remove_field#5d024509 section_rename#95dabf4c section_rename_field#ce68ee25 section_schema#c603dda0 section_set_layout#2a5c3a63 start_session#d40a3078 template_list#25a65bf5
@@ -1501,7 +1500,6 @@
 = 3e8c9523 getEntry#da75e72f getImpersonator#5966bae8 getItem#eebb93b9 listDiscountCodes#5966bae8 listEntries#36bfe66c read#d67763f3 searchConsignorSearch#14fb610a searchConsignors#751d7d97 searchItems#0cd6433b searchListingSearch#01ec2862 searchListings#4a49a2a8 searchOffers#afbaed5c
 = 3eaa6e85 ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e findNearbyDealers get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 search_catalog#00f04bbe update_cart#e19c1555 update_checkout#b07b0bbe
 = 3eb4a5ec get_card_value#1572e723 get_set#42d9a2e4 search_cards#c0c58f96 search_sets#48885741
-= 3ec35a46 cancel_checkout#97c550ed complete_checkout#c8930431 create_checkout#f48ed8ab get_checkout#97c550ed get_product#b7c9c6ee list_products_in_channel#aacbdd8d search_products#43cc62de update_checkout#80fe571c
 = 3ecf0b50 checkStock findStores getProduct search
 = 3ed7813b getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#5966bae8 getInstallmentPlans#5966bae8 getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#02c58bfd resolveUrl#2ae161e6 searchProducts#5ac04471
 = 3ed950b3 translate
@@ -2680,7 +2678,6 @@
 = 70dcb786 getReport listReports
 = 70ef43f5 bulk_price#3eba682c delivery_estimate#3eba682c request_quote_link#b00b8bcb search_books#7ab2ec49
 = 70f02354 get_article#df67fc03 get_article_excerpt#df67fc03 get_news#f71965df get_usage_guide#a6449078 list_categories#a6449078
-= 70f45536 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#5966bae8 getInstallmentPlans#5966bae8 getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c read#3afbeaec resolveUrl#2ae161e6 searchProducts#5d26e577
 = 70f4c325 cancel_cart#7c7d9e6c cancel_checkout#7c7d9e6c cancel_order#9bb475e7 catalog_lookup#519590a1 catalog_search#c056953b complete_checkout#3a6014c4 create_cart#746cdc29 create_checkout#c1d5375b get_cart#7c7d9e6c get_checkout#7c7d9e6c get_order#7c7d9e6c get_product#419bb8f4 lookup_catalog#d2a30eba search_catalog#30587ae4 search_locations#3b6e718c update_cart#c05a71b0 update_checkout#6736f7a9
 = 70fc3206 browseCategory getMyNintendoRewardsBalance getProduct getSupportArticle listCategories listDeals listNews searchProducts searchSupport
 = 70fe30cf cheapest_dates#a644d564 find_meeting_point#b064994a flight_details#136c22aa popular_routes#96fb78fe search_esim#95655098 search_flights#927b70ec search_hotels#31f934aa
@@ -60456,7 +60453,6 @@ baenetworks.com	d4328d3f
 baer-schuhe.de	e6c30c75
 baer-shoes.com	a8234137
 baerenwerke.de	fc552df4
-baerskintactical.com	3ec35a46
 baersmattressden.com	bb34c1bd
 baespray.myshopify.com	a9af6443
 baethelabel.com	a8234137
@@ -81003,6 +80999,7 @@ decodamira.ro	bbc58b40
 decode.rs	bb34c1bd
 decodeage.com	bbc58b40
 decodeonlineshop.com	05a9bb9e
+decodo.com	da39a3ee
 decoestil.com	a9af6443
 decoexchange.com	bbc58b40
 decofrogart.com	bb34c1bd
@@ -83575,6 +83572,7 @@ doctorsonar.myshopify.com	a9af6443
 doctorsonlinee.com	05a9bb9e
 doctortowels.com	bbc58b40
 doctorty.myshopify.com	a9af6443
+doctoruldedinti.info	da39a3ee
 doctorwho-2.myshopify.com	a9af6443
 doctosan.com	b2e2c221
 document.no	05a9bb9e
@@ -104788,7 +104786,6 @@ hibaricoffee.myshopify.com	a9af6443
 hibascollection.com	bbc58b40
 hibasketballshoes.com	05a9bb9e
 hibba-nyc.myshopify.com	a9af6443
-hiberio.com	70f45536
 hibernation-textiles.myshopify.com	a9af6443
 hibiscus-stitch.myshopify.com	a9af6443
 hiblends.myshopify.com	a9af6443
@@ -107906,7 +107903,6 @@ ichirodesign.myshopify.com	a9af6443
 ichiyanagi-seimen.myshopify.com	a9af6443
 ichnossoap.com	bb34c1bd
 ichoiceaccessories.com	05a9bb9e
-ichorsystems.com	2b5343a0
 icicleboutique.co.uk	97e5c747
 icicletv.myshopify.com	a9af6443
 icietlacreations.com	bb34c1bd
