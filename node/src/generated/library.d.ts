@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 58967de6e64235b19eec0e2f959c627912039d8452131555ae23dcb0e9a35802
-// 104 capabilities, 1317 providers, 8388 typed functions, 20 refused.
+// Manifest version: 35a2397c91874a0b1f38d6fc69d282792da078b71ae5eac0d2ecaeced0acb0d4
+// 104 capabilities, 1317 providers, 8392 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,880 sites under bowmark.sites, 669,210 functions, sharing 6,922 interface(s).
 //
@@ -573,6 +573,7 @@ interface BrowserAction {
 interface OpenBrowserResult {
   id: string; // act/stop/watchLink take it
   watchUrl: string; // private live view — show it to your user only
+  next: string; // the `finish` call to end with, id filled in
   page: BrowserPageView;
   want?: string; // the `want` you passed, echoed back
   warnings: string[];
@@ -107459,6 +107460,27 @@ interface ChallengePlayerArgs {
   variant?: string;
 }
 
+interface JoinTournamentArgs {
+  tournamentId: string;
+  password?: string;
+  team?: string;
+}
+
+interface TournamentRefArgs {
+  tournamentId: string;
+}
+
+interface CreateStudyArgs {
+  name: string;
+  visibility?: "public" | "unlisted" | "private";
+}
+
+interface ImportPgnToStudyArgs {
+  studyId: string;
+  pgn: string;
+  name?: string;
+}
+
 interface ChallengeAiArgs {
   level?: number;
   clockLimit?: number;
@@ -107707,6 +107729,32 @@ interface ResignGameArgs {
      * Needs the caller's sign-in.
      */
     challengePlayer(args: ChallengePlayerArgs, opts?: ConnectionOption): Promise<{ id: string; url: string; username: string; ok: true }>;
+
+    /**
+     * Joins an arena tournament by id (from listTournaments), with a password or team when the
+     * tournament asks for one. Needs the caller's sign-in.
+     */
+    joinTournament(args: JoinTournamentArgs, opts?: ConnectionOption): Promise<{ tournamentId: string; ok: true }>;
+
+    /**
+     * Leaves an upcoming arena tournament, or pauses in a running one, by tournament id. Needs the
+     * caller's sign-in.
+     */
+    withdrawFromTournament(args: TournamentRefArgs, opts?: ConnectionOption): Promise<{ tournamentId: string; ok: true }>;
+
+    /**
+     * Creates a study on the signed-in caller's account by name (2-100 characters), private unless
+     * visibility says unlisted or public. Returns the study id and URL. Needs the caller's
+     * sign-in.
+     */
+    createStudy(args: CreateStudyArgs, opts?: ConnectionOption): Promise<{ studyId: string; url: string; name: string; visibility: "public" | "unlisted" | "private" }>;
+
+    /**
+     * Adds the games in a PGN as new chapters of one of the signed-in caller's studies, by study
+     * id. Returns the chapters created and any import error Lichess reports. Needs the caller's
+     * sign-in.
+     */
+    importPgnToStudy(args: ImportPgnToStudyArgs, opts?: ConnectionOption): Promise<{ studyId: string; chapters: { id: string; name: string }[]; error: string | null }>;
 
     /**
      * Starts a game against the Lichess computer (Stockfish level 1-8, default 1) with a clock in

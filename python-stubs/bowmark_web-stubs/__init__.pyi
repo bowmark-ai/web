@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 58967de6e64235b19eec0e2f959c627912039d8452131555ae23dcb0e9a35802
-# 104 capabilities, 1317 providers, 8360 typed functions, 20 refused.
+# Manifest version: 35a2397c91874a0b1f38d6fc69d282792da078b71ae5eac0d2ecaeced0acb0d4
+# 104 capabilities, 1317 providers, 8364 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -617,6 +617,7 @@ class Cap_browser_agent_OpenBrowserOptions_In(TypedDict):
 class Cap_browser_agent_OpenBrowserResult_Out(TypedDict):
     id: str
     watchUrl: str
+    next: str
     page: Cap_browser_agent_BrowserPageView_Out
     want: NotRequired[str]
     warnings: list[str]
@@ -72944,6 +72945,46 @@ class Prv_lichess_challengePlayer_return_Out(TypedDict):
     url: str
     username: str
     ok: Literal[True]
+
+class Prv_lichess_JoinTournamentArgs_In(TypedDict):
+    tournamentId: str
+    password: NotRequired[str]
+    team: NotRequired[str]
+
+class Prv_lichess_joinTournament_return_Out(TypedDict):
+    tournamentId: str
+    ok: Literal[True]
+
+class Prv_lichess_TournamentRefArgs_In(TypedDict):
+    tournamentId: str
+
+class Prv_lichess_withdrawFromTournament_return_Out(TypedDict):
+    tournamentId: str
+    ok: Literal[True]
+
+class Prv_lichess_CreateStudyArgs_In(TypedDict):
+    name: str
+    visibility: NotRequired[Literal["public"] | Literal["unlisted"] | Literal["private"]]
+
+class Prv_lichess_createStudy_return_Out(TypedDict):
+    studyId: str
+    url: str
+    name: str
+    visibility: Literal["public"] | Literal["unlisted"] | Literal["private"]
+
+class Prv_lichess_ImportPgnToStudyArgs_In(TypedDict):
+    studyId: str
+    pgn: str
+    name: NotRequired[str]
+
+class Prv_lichess_importPgnToStudy_return_Out(TypedDict):
+    studyId: str
+    chapters: list[Prv_lichess_importPgnToStudy_return_Out_chapters_item_Out]
+    error: str | None
+
+class Prv_lichess_importPgnToStudy_return_Out_chapters_item_Out(TypedDict):
+    id: str
+    name: str
 
 class Prv_lichess_ChallengeAiArgs_In(TypedDict):
     level: NotRequired[float]
@@ -170753,6 +170794,28 @@ class Prv_lichess(Protocol):
         """Challenges a Lichess player by username to a game with a clock in seconds (or days for
         correspondence), a rated flag, a colour and a variant. Returns the challenge id and URL.
         Needs the caller's sign-in.
+        """
+
+    async def joinTournament(self, args: Prv_lichess_JoinTournamentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_joinTournament_return_Out:
+        """Joins an arena tournament by id (from listTournaments), with a password or team when the
+        tournament asks for one. Needs the caller's sign-in.
+        """
+
+    async def withdrawFromTournament(self, args: Prv_lichess_TournamentRefArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_withdrawFromTournament_return_Out:
+        """Leaves an upcoming arena tournament, or pauses in a running one, by tournament id. Needs
+        the caller's sign-in.
+        """
+
+    async def createStudy(self, args: Prv_lichess_CreateStudyArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_createStudy_return_Out:
+        """Creates a study on the signed-in caller's account by name (2-100 characters), private
+        unless visibility says unlisted or public. Returns the study id and URL. Needs the
+        caller's sign-in.
+        """
+
+    async def importPgnToStudy(self, args: Prv_lichess_ImportPgnToStudyArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_importPgnToStudy_return_Out:
+        """Adds the games in a PGN as new chapters of one of the signed-in caller's studies, by
+        study id. Returns the chapters created and any import error Lichess reports. Needs the
+        caller's sign-in.
         """
 
     async def challengeAi(self, args: Prv_lichess_ChallengeAiArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_challengeAi_return_Out:
