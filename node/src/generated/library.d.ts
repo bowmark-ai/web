@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a9cc3d6278ee56d7745fb279639d7117c455fe4c93caa416ad864ed0f57c93e8
-// 104 capabilities, 1320 providers, 8420 typed functions, 20 refused.
+// Manifest version: 159ac3eab09e0efdbb88742b8495065821a8d52889a432803c6eaa3ed904a763
+// 104 capabilities, 1321 providers, 8426 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,898 sites under bowmark.sites, 668,490 functions, sharing 6,928 interface(s).
 //
@@ -883,9 +883,9 @@ interface businessTechSignalsResult {
   domain: string;
   platform: string | null;
   tech: string[];
-  api: { docsUrl: string | null; hasPublicApi: boolean };
-  integrations: { pageUrl: string | null; zapier: boolean };
-  aiFeature: boolean;
+  api: { docsUrl: string | null; hasPublicApi: boolean | null };
+  integrations: { pageUrl: string | null; zapier: boolean | null };
+  aiFeature: boolean | null;
   web: { domainRegisteredAt: string | null; domainAgeYears: number | null; firstArchivedAt: string | null };
   missing: string[];
   trace: { key: string; cached: boolean; ms: number }[];
@@ -42924,6 +42924,195 @@ interface ClinikoListBlogArgs {
      * getBlogPost("https://www.cliniko.com/blog/how-to/using-recalls-in-cliniko/").
      */
     getBlogPost(url: string): Promise<ClinikoBlogPost>;
+  }
+}
+
+declare namespace BowmarkProvider_cloud_google_com {
+  // ── Google Cloud — the unit's own declarations, verbatim ──
+interface GcpVmPrice {
+  machineType: string;
+  region: string;
+  vCpu: number | null;
+  memoryGib: number | null;
+  localSsdGib: number | null;
+  gpu: string | null;
+  gpuCount: number | null;
+  hourlyUsd: number | null;
+  spotHourlyUsd: number | null;
+  flexCud1YearHourlyUsd: number | null;
+  flexCud3YearHourlyUsd: number | null;
+  resourceCud1YearHourlyUsd: number | null;
+  resourceCud3YearHourlyUsd: number | null;
+  dwsFlexStartHourlyUsd: number | null;
+  dwsCalendarHourlyUsd: number | null;
+}
+
+interface GcpPriceRow {
+  section: string;
+  group: string | null;
+  region: string | null;
+  period: "hour" | "month" | null;
+  cells: Record<string, string>;
+}
+
+interface GcpPriceNote {
+  section: string;
+  text: string;
+}
+
+interface GcpProduct {
+  name: string;
+  summary: string | null;
+  category: string | null;
+  pricingUrl: string;
+}
+
+interface GcpDocHit {
+  title: string;
+  url: string;
+  snippet: string | null;
+}
+
+interface GcpDocPage {
+  url: string;
+  markdown: string;
+}
+
+interface GcpReleaseNote {
+  date: string;
+  product: string;
+  type: string;
+  text: string;
+  url: string;
+}
+
+interface GcpVmPricePage {
+  results: GcpVmPrice[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  sourceUrl: string;
+}
+
+interface GcpPricing {
+  results: GcpPriceRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  product: string | null;
+  sourceUrl: string;
+  notes: GcpPriceNote[];
+}
+
+interface GcpProductPage {
+  results: GcpProduct[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface GcpDocHitPage {
+  results: GcpDocHit[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface GcpReleaseNotePage {
+  results: GcpReleaseNote[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface GcpVmSearch {
+  machineType?: string;
+  region?: string;
+  family?: "general-purpose" | "compute-optimized" | "memory-optimized" | "accelerator-optimized" | "storage-optimized" | "network-optimized";
+  gpu?: string;
+  minVcpu?: number;
+  minMemoryGib?: number;
+  maxHourlyUsd?: number;
+  page?: number;
+  limit?: number;
+}
+
+interface GcpPricingRequest {
+  product: string;
+  region?: string;
+  period?: "hour" | "month";
+  query?: string;
+  page?: number;
+  limit?: number;
+}
+
+interface GcpListFilter {
+  query?: string;
+  page?: number;
+  limit?: number;
+}
+
+interface GcpDocSearch {
+  query: string;
+  page?: number;
+}
+
+interface GcpDocRequest {
+  url: string;
+}
+
+interface GcpReleaseNoteSearch {
+  query?: string;
+  product?: string;
+  type?: string;
+  page?: number;
+  limit?: number;
+}
+
+  /**
+   * Google Cloud (cloud.google.com) public data, no account: VM prices by region, price tables
+   * for Cloud Run, Cloud Storage, BigQuery, Gemini and other products, documentation search and
+   * pages, and release notes.
+   */
+  interface Unit {
+    /**
+     * Compute Engine VM prices per hour in one region, cheapest first: on-demand, 1- and 3-year
+     * commitments, and GPU machines' spot price. Filter by machine type or series, GPU, vCPU,
+     * memory or top price.
+     */
+    searchVmPrices(args?: GcpVmSearch): Promise<GcpVmPricePage>;
+
+    /**
+     * The price tables on one Google Cloud product's pricing page (Cloud Run, Cloud Storage,
+     * BigQuery, Cloud SQL, GKE, Gemini…) for one region. For VMs use searchVmPrices; for spot
+     * prices ask for the product Spot VMs.
+     */
+    getPricing(args: GcpPricingRequest): Promise<GcpPricing>;
+
+    /** Lists the products on Google Cloud's price list with their pricing pages. */
+    listPricedProducts(args?: GcpListFilter): Promise<GcpProductPage>;
+
+    /** Searches Google Cloud's documentation: title, url and snippet, 10 per page. */
+    searchDocs(args: GcpDocSearch): Promise<GcpDocHitPage>;
+
+    /** Reads one docs.cloud.google.com page as Markdown, by the url searchDocs returns. */
+    getDocPage(args: GcpDocRequest): Promise<GcpDocPage>;
+
+    /**
+     * Google Cloud release notes from about the last 30 days, newest first, by words, product or
+     * type (Feature, Security, Deprecated…).
+     */
+    searchReleaseNotes(args?: GcpReleaseNoteSearch): Promise<GcpReleaseNotePage>;
   }
 }
 
@@ -105661,14 +105850,15 @@ type LcscProductArgs = string | { code: string };
      * Searches LCSC's electronic-components catalog the way its own search page does. Pass a
      * manufacturer part number ("STM32F103C8T6") or a phrase ("10k resistor 0603"): the exact
      * part-number matches come first, then every part in each category the site matched, in its
-     * own category order (or, when only some words matched, its own ranked list). Each part has
-     * its LCSC code (C…), model, brand, package, stock, minimum order, USD price breaks and
-     * datasheet URL. The array also carries `coverage` (how many came back, LCSC's own match count
-     * as `available`, and why it stopped): pass `rows.coverage?.nextCursor` back as `after`, with
-     * the same `query`, for the next rows; null once every match was read. LCSC serves at most
-     * 5,000 rows of one category (or of a partial-match list): past that `stopReason` is
-     * `source-cap` with no cursor, so narrow the query. `coverage` does not survive
-     * `JSON.stringify(rows)`, so read it before returning the rows.
+     * own category order (or, when only some words matched, its own ranked list). A brand name
+     * ("Knowles") lists every part of that brand. Each part has its LCSC code (C…), model, brand,
+     * package, stock, minimum order, USD price breaks and datasheet URL. The array also carries
+     * `coverage` (how many came back, LCSC's own match count as `available`, and why it stopped):
+     * pass `rows.coverage?.nextCursor` back as `after`, with the same `query`, for the next rows;
+     * null once every match was read. LCSC serves at most 5,000 rows of one category (or of a
+     * partial-match list): past that `stopReason` is `source-cap` with no cursor, so narrow the
+     * query. `coverage` does not survive `JSON.stringify(rows)`, so read it before returning the
+     * rows.
      */
     search(args: LcscSearchArgs): Promise<LcscPart[]>;
 
@@ -1248575,6 +1248765,7 @@ interface BowmarkProviders {
   cleartrip: BowmarkProvider_cleartrip.Unit;
   cleveland_clinic: BowmarkProvider_cleveland_clinic.Unit;
   cliniko: BowmarkProvider_cliniko.Unit;
+  cloud_google_com: BowmarkProvider_cloud_google_com.Unit;
   cloudbeds: BowmarkProvider_cloudbeds.Unit;
   cloudflare: BowmarkProvider_cloudflare.Unit;
   clubchampion: BowmarkProvider_clubchampion.Unit;

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a9cc3d6278ee56d7745fb279639d7117c455fe4c93caa416ad864ed0f57c93e8
-# 104 capabilities, 1320 providers, 8392 typed functions, 20 refused.
+# Manifest version: 159ac3eab09e0efdbb88742b8495065821a8d52889a432803c6eaa3ed904a763
+# 104 capabilities, 1321 providers, 8398 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -766,7 +766,7 @@ class Cap_business_businessTechSignalsResult_Out(TypedDict):
     tech: list[str]
     api: Cap_business_businessTechSignalsResult_Out_api_Out
     integrations: Cap_business_businessTechSignalsResult_Out_integrations_Out
-    aiFeature: bool
+    aiFeature: bool | None
     web: Cap_business_businessTechSignalsResult_Out_web_Out
     missing: list[str]
     trace: list[Cap_business_businessTechSignalsResult_Out_trace_item_Out]
@@ -774,11 +774,11 @@ class Cap_business_businessTechSignalsResult_Out(TypedDict):
 
 class Cap_business_businessTechSignalsResult_Out_api_Out(TypedDict):
     docsUrl: str | None
-    hasPublicApi: bool
+    hasPublicApi: bool | None
 
 class Cap_business_businessTechSignalsResult_Out_integrations_Out(TypedDict):
     pageUrl: str | None
-    zapier: bool
+    zapier: bool | None
 
 class Cap_business_businessTechSignalsResult_Out_web_Out(TypedDict):
     domainRegisteredAt: str | None
@@ -28049,6 +28049,138 @@ class Prv_cliniko_ClinikoBlogPost_Out(TypedDict):
     publishedAt: str | None
     modifiedAt: str | None
     body: str
+
+class Prv_cloud_google_com_GcpVmSearch_In(TypedDict):
+    machineType: NotRequired[str]
+    region: NotRequired[str]
+    family: NotRequired[Literal["general-purpose"] | Literal["compute-optimized"] | Literal["memory-optimized"] | Literal["accelerator-optimized"] | Literal["storage-optimized"] | Literal["network-optimized"]]
+    gpu: NotRequired[str]
+    minVcpu: NotRequired[float]
+    minMemoryGib: NotRequired[float]
+    maxHourlyUsd: NotRequired[float]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_cloud_google_com_GcpVmPricePage_Out(TypedDict):
+    results: list[Prv_cloud_google_com_GcpVmPrice_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    sourceUrl: str
+
+class Prv_cloud_google_com_GcpVmPrice_Out(TypedDict):
+    machineType: str
+    region: str
+    vCpu: float | None
+    memoryGib: float | None
+    localSsdGib: float | None
+    gpu: str | None
+    gpuCount: float | None
+    hourlyUsd: float | None
+    spotHourlyUsd: float | None
+    flexCud1YearHourlyUsd: float | None
+    flexCud3YearHourlyUsd: float | None
+    resourceCud1YearHourlyUsd: float | None
+    resourceCud3YearHourlyUsd: float | None
+    dwsFlexStartHourlyUsd: float | None
+    dwsCalendarHourlyUsd: float | None
+
+class Prv_cloud_google_com_GcpPricingRequest_In(TypedDict):
+    product: str
+    region: NotRequired[str]
+    period: NotRequired[Literal["hour"] | Literal["month"]]
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_cloud_google_com_GcpPricing_Out(TypedDict):
+    results: list[Prv_cloud_google_com_GcpPriceRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    product: str | None
+    sourceUrl: str
+    notes: list[Prv_cloud_google_com_GcpPriceNote_Out]
+
+class Prv_cloud_google_com_GcpPriceRow_Out(TypedDict):
+    section: str
+    group: str | None
+    region: str | None
+    period: Literal["hour"] | Literal["month"] | None
+    cells: Mapping[str, str]
+
+class Prv_cloud_google_com_GcpPriceNote_Out(TypedDict):
+    section: str
+    text: str
+
+class Prv_cloud_google_com_GcpListFilter_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_cloud_google_com_GcpProductPage_Out(TypedDict):
+    results: list[Prv_cloud_google_com_GcpProduct_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_cloud_google_com_GcpProduct_Out(TypedDict):
+    name: str
+    summary: str | None
+    category: str | None
+    pricingUrl: str
+
+class Prv_cloud_google_com_GcpDocSearch_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_cloud_google_com_GcpDocHitPage_Out(TypedDict):
+    results: list[Prv_cloud_google_com_GcpDocHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_cloud_google_com_GcpDocHit_Out(TypedDict):
+    title: str
+    url: str
+    snippet: str | None
+
+class Prv_cloud_google_com_GcpDocRequest_In(TypedDict):
+    url: str
+
+class Prv_cloud_google_com_GcpDocPage_Out(TypedDict):
+    url: str
+    markdown: str
+
+class Prv_cloud_google_com_GcpReleaseNoteSearch_In(TypedDict):
+    query: NotRequired[str]
+    product: NotRequired[str]
+    type: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_cloud_google_com_GcpReleaseNotePage_Out(TypedDict):
+    results: list[Prv_cloud_google_com_GcpReleaseNote_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_cloud_google_com_GcpReleaseNote_Out(TypedDict):
+    date: str
+    product: str
+    type: str
+    text: str
+    url: str
 
 class Prv_cloudbeds_CloudbedsFoundProperty_Out(TypedDict):
     code: str
@@ -151068,6 +151200,38 @@ class Prv_cliniko(Protocol):
         getBlogPost("https://www.cliniko.com/blog/how-to/using-recalls-in-cliniko/").
         """
 
+class Prv_cloud_google_com(Protocol):
+    """Google Cloud (cloud.google.com) public data, no account: VM prices by region, price
+    tables for Cloud Run, Cloud Storage, BigQuery, Gemini and other products, documentation
+    search and pages, and release notes.
+    """
+
+    async def searchVmPrices(self, args: Prv_cloud_google_com_GcpVmSearch_In | None = None, /) -> Prv_cloud_google_com_GcpVmPricePage_Out:
+        """Compute Engine VM prices per hour in one region, cheapest first: on-demand, 1- and
+        3-year commitments, and GPU machines' spot price. Filter by machine type or series, GPU,
+        vCPU, memory or top price.
+        """
+
+    async def getPricing(self, args: Prv_cloud_google_com_GcpPricingRequest_In, /) -> Prv_cloud_google_com_GcpPricing_Out:
+        """The price tables on one Google Cloud product's pricing page (Cloud Run, Cloud Storage,
+        BigQuery, Cloud SQL, GKE, Gemini…) for one region. For VMs use searchVmPrices; for spot
+        prices ask for the product Spot VMs.
+        """
+
+    async def listPricedProducts(self, args: Prv_cloud_google_com_GcpListFilter_In | None = None, /) -> Prv_cloud_google_com_GcpProductPage_Out:
+        """Lists the products on Google Cloud's price list with their pricing pages."""
+
+    async def searchDocs(self, args: Prv_cloud_google_com_GcpDocSearch_In, /) -> Prv_cloud_google_com_GcpDocHitPage_Out:
+        """Searches Google Cloud's documentation: title, url and snippet, 10 per page."""
+
+    async def getDocPage(self, args: Prv_cloud_google_com_GcpDocRequest_In, /) -> Prv_cloud_google_com_GcpDocPage_Out:
+        """Reads one docs.cloud.google.com page as Markdown, by the url searchDocs returns."""
+
+    async def searchReleaseNotes(self, args: Prv_cloud_google_com_GcpReleaseNoteSearch_In | None = None, /) -> Prv_cloud_google_com_GcpReleaseNotePage_Out:
+        """Google Cloud release notes from about the last 30 days, newest first, by words, product
+        or type (Feature, Security, Deprecated…).
+        """
+
 class Prv_cloudbeds(Protocol):
     """Cloudbeds booking engine used by independent hotels, hostels and inns: find a property's
     booking page, its details and policies, which rooms are free on given dates and at what
@@ -170727,14 +170891,15 @@ class Prv_lcsc(Protocol):
         """Searches LCSC's electronic-components catalog the way its own search page does. Pass a
         manufacturer part number ("STM32F103C8T6") or a phrase ("10k resistor 0603"): the exact
         part-number matches come first, then every part in each category the site matched, in
-        its own category order (or, when only some words matched, its own ranked list). Each
-        part has its LCSC code (C…), model, brand, package, stock, minimum order, USD price
-        breaks and datasheet URL. The array also carries `coverage` (how many came back, LCSC's
-        own match count as `available`, and why it stopped): pass `rows.coverage?.nextCursor`
-        back as `after`, with the same `query`, for the next rows; null once every match was
-        read. LCSC serves at most 5,000 rows of one category (or of a partial-match list): past
-        that `stopReason` is `source-cap` with no cursor, so narrow the query. `coverage` does
-        not survive `JSON.stringify(rows)`, so read it before returning the rows.
+        its own category order (or, when only some words matched, its own ranked list). A brand
+        name ("Knowles") lists every part of that brand. Each part has its LCSC code (C…),
+        model, brand, package, stock, minimum order, USD price breaks and datasheet URL. The
+        array also carries `coverage` (how many came back, LCSC's own match count as
+        `available`, and why it stopped): pass `rows.coverage?.nextCursor` back as `after`, with
+        the same `query`, for the next rows; null once every match was read. LCSC serves at most
+        5,000 rows of one category (or of a partial-match list): past that `stopReason` is
+        `source-cap` with no cursor, so narrow the query. `coverage` does not survive
+        `JSON.stringify(rows)`, so read it before returning the rows.
         """
 
     async def product(self, args: str | Prv_lcsc_LcscProductArgs_u1_In, /) -> Prv_lcsc_LcscProduct_Out:
@@ -201411,6 +201576,7 @@ class BowmarkProviders(Protocol):
     cleartrip: Prv_cleartrip
     cleveland_clinic: Prv_cleveland_clinic
     cliniko: Prv_cliniko
+    cloud_google_com: Prv_cloud_google_com
     cloudbeds: Prv_cloudbeds
     cloudflare: Prv_cloudflare
     clubchampion: Prv_clubchampion

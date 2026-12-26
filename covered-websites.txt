@@ -58009,7 +58009,6 @@ bilalfabrics.pk	Bilal Fabrics	6
 bilalmarth7.pk	Bilal Marth 7	22
 bilanfragrancestore.co.za	Bilan Fragrance Store	6
 bilbagroup.com.au	Bilba Group	6
-bileier.app	bileier.app	2
 biletyna.pl	biletyna.pl	4
 biletyplus.ru	biletyplus.ru	6
 bilgola-slc.myshopify.com	Bilgola SLSC	10
@@ -65063,6 +65062,7 @@ carregados.com.br	carregados.com.br	60
 carreiradesign.myshopify.com	Carreira Design	10
 carrel.ir	Carrel	4
 carrellodigitale.it	carrellodigitale.it	10
+carrement-plancha.com	carrement-plancha.com	14
 carrera-toys.com	Carrera	22
 carrera.pk	carrera.pk	22
 carreraworld.com	carreraworld.com	14
@@ -77304,6 +77304,7 @@ dluxca.com	dluxca.com	14
 dm-reid-jewellers-ltd.myshopify.com	DM Reid Jewellers Ltd	10
 dmac-solutions.net	dmac-solutions.net	10
 dmanc.org	Dmanc	4
+dmarket.com	dmarket.com	5
 dmarket.pk	Dmarket	4
 dmaromacollection.au	Dmaromacollection	7
 dmax-shop.de	DMAX Shop	22
@@ -81366,7 +81367,7 @@ elevenandjane.myshopify.com	Larry’s Waffle Shop	10
 elevenbooks.sk	Eleven Books & Books	6
 eleveneleven.com	Eleven Eleven	24
 elevenlabs.io	ElevenLabs	3
-elevenmark.com	Mark's Magic Store	22
+elevenmark.com	Mark's Magic Store	9
 elevenms.myshopify.com	Eleven Motorsports	10
 elevenoasis.com	elevenoasis.com	1
 elevenparis.com	Elevenparis	24
@@ -94095,7 +94096,7 @@ googeniuscartoons.myshopify.com	GooGeniusCartoons	10
 googlabusa.com	Googlab Scientific	6
 google-reviews-fsl.myshopify.com	Google Reviews - FSL	8
 google-translate-magecurious.myshopify.com	Google Translate Magecurious	8
-google.com	Google Ads	106
+google.com	Google Ads	112
 googlereviewshowcase.myshopify.com	GoogleReviewShowcase	8
 googlesource.com	Chromium Git (chromium.googlesource.com)	3
 googlyfood.com	Googly Food	6
@@ -98032,7 +98033,7 @@ helloaxel.com	helloaxel.com	9
 hellobatch.com	BATCH	24
 helloboho.com.au	Hello Boho Handcrafted Lampshades, Homewares & Home D&eacute;cor	6
 helloboku.com	BOKU	22
-hellobonafide.com	Bonafide	22
+hellobonafide.com	Bonafide	9
 hellobubble.com	Bubble Skincare	22
 hellocanola.myshopify.com	Hello Canola	10
 hellocarepod.com	Carepod	22
@@ -114819,7 +114820,6 @@ libertine-burger.myshopify.com	Libertine Burger	10
 libertineparfumerie.com.au	Libertine Parfumerie	22
 liberty-heritage-nursery-farm.myshopify.com	Liberty Heritage Nursery Farm	10
 liberty-ridge-farm-and-gardens.myshopify.com	Liberty Ridge Farm and Gardens	10
-liberty-woman.com	liberty-woman.com	10
 liberty33rd.com	LIBERTY & 33RD	6
 libertybooks.com	Liberty Books	22
 libertybuy365.com	libertybuy365.com	1
@@ -123971,7 +123971,7 @@ minimallatex.com	Minimal Latex	22
 minimalstep.pl	Minimalstep	4
 minimartkobe.com	Kobe Mini Mart	24
 minimaru.com	MINIMARU	24
-minimax.com.au	minimax.com.au	1
+minimax.com.au	minimax.com.au	14
 minimax.io	MiniMax	1
 minimaxifashion.com	Minimaxifashion	4
 minimeal.com	SUN MINIMEAL	22
@@ -130204,7 +130204,7 @@ newquayfishingtrips.co.uk	Newquay Fishing Trips	6
 newquayholidaylettings.co.uk	Newquay Holiday Lettings	6
 newrealmgames.com	New Realm Games	24
 newremotes.com.au	New Remotes	6
-newrepublic.com	newrepublic.com	15
+newrepublic.com	newrepublic.com	13
 newriver.myshopify.com	New River Equipment	10
 newrock.com	New Rock Boots & Shoes	22
 newrvparts.com	New RV Parts	22

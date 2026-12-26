@@ -1,5 +1,5 @@
 {
-  "version": "a9cc3d6278ee56d7745fb279639d7117c455fe4c93caa416ad864ed0f57c93e8",
+  "version": "159ac3eab09e0efdbb88742b8495065821a8d52889a432803c6eaa3ed904a763",
   "units": {
     "address_validation": {
       "defs": {
@@ -1294,11 +1294,11 @@
         ]
       },
       "digests": {
-        "resolve": "b8cdad98905765d9",
-        "findSocials": "fd3ecc84d39bc57f",
-        "techSignals": "867f6bf913063589",
-        "news": "7d14b8bdb267d4d5",
-        "checkEmailReach": "47e8a1f69bc45db4"
+        "resolve": "f2a036b926458acf",
+        "findSocials": "b818805e97701c75",
+        "techSignals": "7fec3655953dd915",
+        "news": "6d25f43ba08121e7",
+        "checkEmailReach": "e301246ade620374"
       }
     },
     "business_electricity_quote": {
@@ -56179,6 +56179,328 @@
         "getPricing": "8c0864aaccfb6777",
         "listBlogPosts": "2f6b803e7b56b2f9",
         "getBlogPost": "464b2c71d216ea72"
+      }
+    },
+    "providers.cloud_google_com": {
+      "defs": {
+        "GcpDocRequest": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "GcpDocSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GcpListFilter": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GcpPricingRequest": {
+          "k": "object",
+          "props": [
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "region",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "period",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "hour"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "month"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GcpReleaseNoteSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GcpVmSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "machineType",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "region",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "family",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "general-purpose"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "compute-optimized"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "memory-optimized"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "accelerator-optimized"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "storage-optimized"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "network-optimized"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "gpu",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "minVcpu",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "minMemoryGib",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxHourlyUsd",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchVmPrices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GcpVmSearch"
+            },
+            "optional": true
+          }
+        ],
+        "getPricing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GcpPricingRequest"
+            },
+            "optional": false
+          }
+        ],
+        "listPricedProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GcpListFilter"
+            },
+            "optional": true
+          }
+        ],
+        "searchDocs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GcpDocSearch"
+            },
+            "optional": false
+          }
+        ],
+        "getDocPage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GcpDocRequest"
+            },
+            "optional": false
+          }
+        ],
+        "searchReleaseNotes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GcpReleaseNoteSearch"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "searchVmPrices": "d8e9a2025f86b8a3",
+        "getPricing": "93721eb53b0b0756",
+        "listPricedProducts": "40b8f842d0df2196",
+        "searchDocs": "9a6ba9639eebcb6d",
+        "getDocPage": "4424031118ffe2e9",
+        "searchReleaseNotes": "eb8a52427211d3cd"
       }
     },
     "providers.cloudbeds": {
