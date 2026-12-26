@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 185,753 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 185,764 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -56945,6 +56945,7 @@ arfashiononline.com	bb34c1bd
 arfashionpk.com	bbc58b40
 arfmart.myshopify.com	a9af6443
 arfragrances.pk	bbc58b40
+argaam.com	da39a3ee
 argama.sk	05a9bb9e
 argamahobby.com	a8234137
 arganaladin.com	bb34c1bd
@@ -57078,7 +57079,7 @@ arjayeng.com	bb34c1bd
 arjewellers.co.za	bb34c1bd
 arjun-ayurveda.myshopify.com	a9af6443
 ark-of-grace-ministries.myshopify.com	a9af6443
-arka.com	bbc58b40
+arka.com	61e64875
 arkaan.sa	70f4c325
 arkanco.sa	70f4c325
 arkansas-fly-fishers.myshopify.com	a9af6443
@@ -68600,6 +68601,7 @@ bullocks-clothing-collectibles.myshopify.com	a9af6443
 bullpadelargentina.com.ar	06f08d57
 bullringfabrics.co.uk	97e5c747
 bullrockfitness.com	05a9bb9e
+bulls.nl	da39a3ee
 bullsbandsandbarrels.myshopify.com	a9af6443
 bullseye-golf.myshopify.com	a9af6443
 bullseyeindustrialsales.com	a8234137
@@ -97870,6 +97872,7 @@ geomantica.com	bb34c1bd
 geomar.com.cy	bb34c1bd
 geometry.house	a8234137
 geon.com.my	bb34c1bd
+geonode.com	da39a3ee
 geoplanete.fr	bbc58b40
 geopolitical.myshopify.com	a9af6443
 geopoliticalfutures.com	05a9bb9e
@@ -98044,6 +98047,7 @@ getbevel.com	a9af6443
 getbinks.com	bbc58b40
 getbionny.com	bbc58b40
 getbizsavvy.com	bb34c1bd
+getblock.io	da39a3ee
 getbodylovin.com	97e5c747
 getboomba.com	bbc58b40
 getbooster.myshopify.com	a9af6443
@@ -104528,6 +104532,7 @@ heroclothing.cz	bbc58b40
 heroclothing.eu	97e5c747
 herocosmetics.us	bbc58b40
 herocycles.com	bbc58b40
+herode-et-bo.com	da39a3ee
 herodrops.myshopify.com	a9af6443
 heroes-comrades.myshopify.com	a9af6443
 heroesofliberty.myshopify.com	a9af6443
@@ -108857,6 +108862,7 @@ inaya-derma.myshopify.com	a9af6443
 inazuma-onlinefes.myshopify.com	a9af6443
 inbetweencomic.myshopify.com	a9af6443
 inbiovinoveritas.at	05a9bb9e
+inbloomstickers.com	da39a3ee
 inbody-europe-b-v-nied-deutschland.myshopify.com	a9af6443
 inbody-uk.myshopify.com	a9af6443
 inbodyeurope.myshopify.com	a9af6443
@@ -124807,6 +124813,7 @@ madeforherjewellery.myshopify.com	a9af6443
 madeforhers.in	bbc58b40
 madeformermaids.com	bb34c1bd
 madeforyounz.co.nz	bb34c1bd
+madegooddesigns.com	da39a3ee
 madeinafricabrand.myshopify.com	a9af6443
 madeinarizonamarket.myshopify.com	a9af6443
 madeincookware.com	a9af6443
@@ -142619,6 +142626,7 @@ papercraft-3d.com	05a9bb9e
 papercuts-studio-art.myshopify.com	a9af6443
 papercutz-vintage.myshopify.com	a9af6443
 paperfields.myshopify.com	a9af6443
+paperfly.io	da39a3ee
 papergangsubscription.myshopify.com	a9af6443
 paperheartjewelry.com	05a9bb9e
 paperhouseprintshop.com	bbc58b40
@@ -151433,6 +151441,7 @@ readershub4u.myshopify.com	a9af6443
 readershubbookstore.com	bb34c1bd
 readersmagnet.com	05a9bb9e
 readersparadise.co	97e5c747
+readerswarehouse.co.za	da39a3ee
 readerswarehouse.us	97e5c747
 readertees.com	bb34c1bd
 readhub.cn	d5bf78a3
@@ -167873,6 +167882,7 @@ studiocitysports.myshopify.com	a9af6443
 studiockc.in	bbc58b40
 studiocomo.com	bb34c1bd
 studiocomposite.myshopify.com	a9af6443
+studioctrl.ch	da39a3ee
 studiocult.co	bbc58b40
 studiodermal.com	bbc58b40
 studiodotter.nl	05a9bb9e
@@ -190718,6 +190728,7 @@ yvex.de	bbc58b40
 yvh1ka-yj.myshopify.com	a9af6443
 yvhb7y-m3.myshopify.com	a9af6443
 yviedesign.myshopify.com	a9af6443
+yvision.kz	da39a3ee
 yvolve.shop	a8234137
 yvon-lambert.com	bbc58b40
 yvonne-lauren-boutique.myshopify.com	a9af6443

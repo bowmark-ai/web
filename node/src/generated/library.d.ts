@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 23f6db2004da905722f803e772247a9e31fda62ea04ac806932324e844b68f1b
+// Manifest version: 947f1beefb8e155dc3cbc1ad63746feb634d2211b29ffb921d6a9df5126d6ea9
 // 103 capabilities, 1326 providers, 8447 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,923 sites under bowmark.sites, 671,525 functions, sharing 6,930 interface(s).
@@ -200680,7 +200680,7 @@ interface SearchHomesArgs {
   maxPrice?: number;
   minBeds?: number;
   minBaths?: number;
-  homeType?: string; // One of SINGLE_FAMILY, CONDO, TOWNHOUSE, MULTI_FAMILY, LOT, MANUFACTURED.
+  homeType?: string; // One of SINGLE_FAMILY, CONDO, TOWNHOUSE, MULTI_FAMILY, LOT, MANUFACTURED. On rentals Zillow only tells SINGLE_FAMILY and TOWNHOUSE apart.
   page?: number; // One-based results page, 41 homes per page. Default 1. Pass a result's nextPage here as it is: after `limit` cut a page it is a fraction (1.1 is page 1 after its 10th row).
   limit?: number; // 1-41, default 41. Larger values are clamped to 41.
 }
@@ -200717,16 +200717,16 @@ interface ZillowHome {
 
 interface ZillowHomeSearch {
   homes: ZillowHome[];
-  totalInRegion: number; // Homes matching the region on Zillow, before this call's filters.
+  totalInRegion: number; // Homes on Zillow in the region that match the filters, over all pages.
   page: number;
   totalPages: number;
   hasMore: boolean; // Whether there are more homes after these, on this page or a later one.
   nextPage: number | null; // What to pass back as `page` to go on where these homes stopped, or null after the last.
-  nextPageUrl: string | null; // Zillow's own URL of the page the next homes are on, or null after the last.
+  nextPageUrl: string | null; // Zillow URL of the page the next homes are on, or null after the last.
   region: string;
   appliedLimit: number;
   source: string;
-  notes: string[]; // What was done beyond the plain page, e.g. filters applied to the page's rows.
+  notes: string[]; // What to know about these rows, e.g. a filter Zillow did not apply itself.
 }
 
 interface GetHomeArgs {
@@ -201100,7 +201100,8 @@ interface ListSavedHomesResult {
      * maxPrice: 600000, minBeds: 3 }. Each home has zpid, address, price, status, beds, baths,
      * living area, lot size, Zestimate, Rent Zestimate, broker, days on Zillow and the listing
      * url. 41 homes a page; pass the result's nextPage back as page to go on where the rows
-     * stopped, also when limit cut the page. Price and bed filters apply to the page's rows.
+     * stopped, also when limit cut the page. Price, bed, bath and homeType filters apply to the
+     * whole region, and totalInRegion counts the matches.
      */
     searchHomes(args: SearchHomesArgs): Promise<ZillowHomeSearch>;
 

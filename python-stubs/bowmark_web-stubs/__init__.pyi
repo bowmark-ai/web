@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 23f6db2004da905722f803e772247a9e31fda62ea04ac806932324e844b68f1b
+# Manifest version: 947f1beefb8e155dc3cbc1ad63746feb634d2211b29ffb921d6a9df5126d6ea9
 # 103 capabilities, 1326 providers, 8419 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -201718,8 +201718,8 @@ class Prv_zillow(Protocol):
         listingType: 'sale', maxPrice: 600000, minBeds: 3 }. Each home has zpid, address, price,
         status, beds, baths, living area, lot size, Zestimate, Rent Zestimate, broker, days on
         Zillow and the listing url. 41 homes a page; pass the result's nextPage back as page to
-        go on where the rows stopped, also when limit cut the page. Price and bed filters apply
-        to the page's rows.
+        go on where the rows stopped, also when limit cut the page. Price, bed, bath and
+        homeType filters apply to the whole region, and totalInRegion counts the matches.
         """
 
     async def getHome(self, args: Prv_zillow_GetHomeArgs_In, /) -> Prv_zillow_ZillowHomeDetail_Out:

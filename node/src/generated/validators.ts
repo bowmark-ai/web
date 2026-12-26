@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 23f6db2004da905722f803e772247a9e31fda62ea04ac806932324e844b68f1b
+// Manifest version: 947f1beefb8e155dc3cbc1ad63746feb634d2211b29ffb921d6a9df5126d6ea9
 // 8419 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "23f6db2004da905722f803e772247a9e31fda62ea04ac806932324e844b68f1b",
+  "version": "947f1beefb8e155dc3cbc1ad63746feb634d2211b29ffb921d6a9df5126d6ea9",
   "units": {
     "address_validation": {
       "defs": {
@@ -295680,28 +295680,28 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "saveHome": "431790c2bb33d226",
-        "unsaveHome": "431790c2bb33d226",
-        "hideHome": "431790c2bb33d226",
-        "updateProfile": "9645a94389039c2c",
-        "listSavedHomes": "482b062e445c0fdf",
-        "getAccount": "482b062e445c0fdf",
-        "listSavedSearches": "482b062e445c0fdf",
-        "listConversations": "482b062e445c0fdf",
-        "searchLocations": "e27dd2d028572d6d",
-        "searchHomes": "0c6997e54a435904",
-        "getHome": "249daf64b1480c68",
-        "getZestimate": "d88ecb0b3ad09c71",
-        "getMarketOverview": "b2a65eeaa5e219e9",
-        "searchAgents": "1ae143ad4106fd85",
-        "getAgent": "4805f1ce6ce3c9c0",
-        "getBuilding": "044a632eac6dd080",
-        "getNewConstructionCommunity": "82b7e0e8ec1c07b2",
-        "getMortgageRates": "61b32e0b984f45b8",
-        "calculateMortgagePayment": "ec9b3ca53315330b",
-        "calculateAffordability": "cb8e56a214507998",
-        "signup": "6f0bee13a3e24b09",
-        "confirmSignup": "a7b0bb14debdb98d"
+        "saveHome": "f4f442a26a06a498",
+        "unsaveHome": "f4f442a26a06a498",
+        "hideHome": "f4f442a26a06a498",
+        "updateProfile": "8f5d57aff956dc46",
+        "listSavedHomes": "d527cbbd68942262",
+        "getAccount": "d527cbbd68942262",
+        "listSavedSearches": "d527cbbd68942262",
+        "listConversations": "d527cbbd68942262",
+        "searchLocations": "3da27beb5e232216",
+        "searchHomes": "7431ed236cdae49c",
+        "getHome": "68342b6a4f65f26b",
+        "getZestimate": "2b07785ae5253df3",
+        "getMarketOverview": "4eae43bb9990d552",
+        "searchAgents": "abb94b7ca104d8ce",
+        "getAgent": "947092ff6c39204e",
+        "getBuilding": "ab248a3864bc4af8",
+        "getNewConstructionCommunity": "4b8e6ea12f7d0ffa",
+        "getMortgageRates": "78bdb6584ccd64a4",
+        "calculateMortgagePayment": "e17ae310141fcf34",
+        "calculateAffordability": "bc1b1e4261678caf",
+        "signup": "76a0637aa6cebb25",
+        "confirmSignup": "d4459b6f8d16effc"
       }
     },
     "providers.zoom": {
