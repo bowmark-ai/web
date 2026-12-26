@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 649410136cbc64ee51cc99a3bbbac31e57d8daa5b7fe5452bbb794919c2f6a85
-// 8311 checked, 20 unchecked.
+// Manifest version: c5a9534128f40773220f9fb47e3d46fe4bd1ad3588712ef20ee11f98b7283002
+// 8314 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "649410136cbc64ee51cc99a3bbbac31e57d8daa5b7fe5452bbb794919c2f6a85",
+  "version": "c5a9534128f40773220f9fb47e3d46fe4bd1ad3588712ef20ee11f98b7283002",
   "units": {
     "address_validation": {
       "defs": {
@@ -218588,6 +218588,44 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.rumble": {
       "defs": {
+        "RumbleCategoryListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "RumbleCategoryVideosArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "RumbleChannelArgs": {
           "k": "object",
           "props": [
@@ -218673,6 +218711,36 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "relatedVideos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RumbleVideoArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listCategories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RumbleCategoryListArgs"
+            },
+            "optional": true
+          }
+        ],
+        "categoryVideos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RumbleCategoryVideosArgs"
+            },
+            "optional": false
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -218734,13 +218802,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "42173ee5c6df3273",
-        "channelVideos": "eaa475d08998d606",
-        "liveStreams": "7e9a0d04cb61d59a",
-        "getChannel": "714728f089885227",
-        "video": "6e9440146dc3367e",
-        "signup": "4f6fafeaf9de61d5",
-        "confirmSignup": "85453c251f3905a5"
+        "relatedVideos": "5f95aa7219be3eca",
+        "listCategories": "f5af302d3ca234e4",
+        "categoryVideos": "176ae02c993a9162",
+        "search": "874c4a4658be6c16",
+        "channelVideos": "b8cb83d6dba3ecdb",
+        "liveStreams": "3411ceb5175ebbfb",
+        "getChannel": "2a425754ebb63e9f",
+        "video": "5bf375cdbb88824b",
+        "signup": "cd0b353dbc296f75",
+        "confirmSignup": "62c8b016ad40cb65"
       }
     },
     "providers.runsignup": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 649410136cbc64ee51cc99a3bbbac31e57d8daa5b7fe5452bbb794919c2f6a85
-// 104 capabilities, 1313 providers, 8339 typed functions, 20 refused.
+// Manifest version: c5a9534128f40773220f9fb47e3d46fe4bd1ad3588712ef20ee11f98b7283002
+// 104 capabilities, 1313 providers, 8342 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 46,728 sites under bowmark.sites, 623,810 functions, sharing 6,951 interface(s).
 //
@@ -149555,6 +149555,14 @@ interface RumbleVideo {
   embedUrl: string | null;
   embedId: string | null;
   url: string;
+  description: string | null;
+  uploadDate: string | null;
+  views: number | null;
+  likes: number | null;
+  dislikes: number | null;
+  categories: string[] | null;
+  commentCount: number | null;
+  warnings: string[];
 }
 
 interface RumbleVideoArgs {
@@ -149600,11 +149608,46 @@ interface RumbleChannelArgs {
   channel: string;
 }
 
+interface RumbleCategory {
+  name: string;
+  slug: string;
+  url: string;
+  viewers: number | null;
+}
+
+interface RumbleCategoryListArgs {
+  query?: string;
+  page?: number;
+}
+
+interface RumbleCategoryVideosArgs {
+  category: string;
+  page?: number;
+}
+
   /**
    * Search Rumble videos, list a channel's uploads or the live streams on air, and look up a
    * Rumble video by URL: title, channel, duration, thumbnail and embed player URL.
    */
   interface Unit {
+    /**
+     * Lists the videos Rumble recommends beside a video, given its watch URL: title, watch URL,
+     * channel, duration, views, publish time and thumbnail.
+     */
+    relatedVideos(args: RumbleVideoArgs): Promise<RumbleListedVideo[]>;
+
+    /**
+     * Lists Rumble's video categories with name, slug, URL and current viewers, 100 per page with
+     * page; query filters by whole words of the name.
+     */
+    listCategories(args?: RumbleCategoryListArgs): Promise<{ results: RumbleCategory[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+
+    /**
+     * Lists the videos in one Rumble category, with title, watch URL, channel, duration, views,
+     * publish time and thumbnail; paged with page.
+     */
+    categoryVideos(args: RumbleCategoryVideosArgs): Promise<RumbleListedVideo[]>;
+
     /**
      * Searches Rumble videos by keyword and returns title, watch URL, channel, duration, views,
      * publish time and thumbnail; paged with page.
@@ -149631,8 +149674,9 @@ interface RumbleChannelArgs {
     getChannel(args: RumbleChannelArgs): Promise<RumbleChannel>;
 
     /**
-     * Looks up a Rumble video by its watch or embed URL through Rumble's oEmbed endpoint and
-     * returns its title, channel, duration, size, thumbnail and embed URL.
+     * Looks up a Rumble video by its watch or embed URL and returns its title, channel, duration,
+     * thumbnail and embed URL, plus (watch URL only) description, upload date, views, likes,
+     * dislikes and category tags, and the comment count.
      */
     video(args: RumbleVideoArgs): Promise<RumbleVideo>;
 

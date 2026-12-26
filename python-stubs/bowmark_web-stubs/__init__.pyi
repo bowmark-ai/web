@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 649410136cbc64ee51cc99a3bbbac31e57d8daa5b7fe5452bbb794919c2f6a85
-# 104 capabilities, 1313 providers, 8311 typed functions, 20 refused.
+# Manifest version: c5a9534128f40773220f9fb47e3d46fe4bd1ad3588712ef20ee11f98b7283002
+# 104 capabilities, 1313 providers, 8314 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -101430,6 +101430,41 @@ class Prv_rules_nebraska_gov_NeFilingDocument_Out(TypedDict):
     blobName: str
     uploadedOn: str
 
+class Prv_rumble_RumbleVideoArgs_In(TypedDict):
+    url: str
+
+class Prv_rumble_RumbleListedVideo_Out(TypedDict):
+    title: str
+    url: str
+    channel: str | None
+    channelUrl: str | None
+    duration: str | None
+    views: float | None
+    publishedAt: str | None
+    thumbnailUrl: str | None
+
+class Prv_rumble_RumbleCategoryListArgs_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_rumble_listCategories_return_Out(TypedDict):
+    results: list[Prv_rumble_RumbleCategory_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_rumble_RumbleCategory_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+    viewers: float | None
+
+class Prv_rumble_RumbleCategoryVideosArgs_In(TypedDict):
+    category: str
+    page: NotRequired[float]
+
 class Prv_rumble_RumbleSearchArgs_In(TypedDict):
     query: str
     page: NotRequired[float]
@@ -101441,16 +101476,6 @@ class Prv_rumble_search_return_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
-
-class Prv_rumble_RumbleListedVideo_Out(TypedDict):
-    title: str
-    url: str
-    channel: str | None
-    channelUrl: str | None
-    duration: str | None
-    views: float | None
-    publishedAt: str | None
-    thumbnailUrl: str | None
 
 class Prv_rumble_RumbleChannelVideosArgs_In(TypedDict):
     channel: str
@@ -101472,9 +101497,6 @@ class Prv_rumble_RumbleChannel_Out(TypedDict):
     avatarUrl: str | None
     socialLinks: list[str]
 
-class Prv_rumble_RumbleVideoArgs_In(TypedDict):
-    url: str
-
 class Prv_rumble_RumbleVideo_Out(TypedDict):
     title: str
     channel: str | None
@@ -101486,6 +101508,14 @@ class Prv_rumble_RumbleVideo_Out(TypedDict):
     embedUrl: str | None
     embedId: str | None
     url: str
+    description: str | None
+    uploadDate: str | None
+    views: float | None
+    likes: float | None
+    dislikes: float | None
+    categories: list[str] | None
+    commentCount: float | None
+    warnings: list[str]
 
 class Prv_rumble_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -183305,6 +183335,21 @@ class Prv_rumble(Protocol):
     Rumble video by URL: title, channel, duration, thumbnail and embed player URL.
     """
 
+    async def relatedVideos(self, args: Prv_rumble_RumbleVideoArgs_In, /) -> list[Prv_rumble_RumbleListedVideo_Out]:
+        """Lists the videos Rumble recommends beside a video, given its watch URL: title, watch
+        URL, channel, duration, views, publish time and thumbnail.
+        """
+
+    async def listCategories(self, args: Prv_rumble_RumbleCategoryListArgs_In | None = None, /) -> Prv_rumble_listCategories_return_Out:
+        """Lists Rumble's video categories with name, slug, URL and current viewers, 100 per page
+        with page; query filters by whole words of the name.
+        """
+
+    async def categoryVideos(self, args: Prv_rumble_RumbleCategoryVideosArgs_In, /) -> list[Prv_rumble_RumbleListedVideo_Out]:
+        """Lists the videos in one Rumble category, with title, watch URL, channel, duration,
+        views, publish time and thumbnail; paged with page.
+        """
+
     async def search(self, args: Prv_rumble_RumbleSearchArgs_In, /) -> Prv_rumble_search_return_Out:
         """Searches Rumble videos by keyword and returns title, watch URL, channel, duration,
         views, publish time and thumbnail; paged with page.
@@ -183327,8 +183372,9 @@ class Prv_rumble(Protocol):
         """
 
     async def video(self, args: Prv_rumble_RumbleVideoArgs_In, /) -> Prv_rumble_RumbleVideo_Out:
-        """Looks up a Rumble video by its watch or embed URL through Rumble's oEmbed endpoint and
-        returns its title, channel, duration, size, thumbnail and embed URL.
+        """Looks up a Rumble video by its watch or embed URL and returns its title, channel,
+        duration, thumbnail and embed URL, plus (watch URL only) description, upload date,
+        views, likes, dislikes and category tags, and the comment count.
         """
 
     async def signup(self, args: Any, /) -> Prv_rumble_signup_return_u0_Out | Prv_rumble_signup_return_u1_Out | Prv_rumble_signup_return_u2_Out | Prv_rumble_signup_return_u3_Out:

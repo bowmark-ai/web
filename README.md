@@ -48,7 +48,7 @@ async with session(api_key="bmk_…") as bm:  # or set BOWMARK_API_KEY and omit 
 
 ## Using an AI agent instead?
 
-Point it at the hosted MCP server, `https://api.bowmark.ai/mcp/r/pkg-bowmark-web`, or install the
+Point it at the hosted MCP server, `https://api.bowmark.ai/mcp/claude-connector/r/pkg-bowmark-web` (it opens a sign-in page; with an API key, send `Authorization: Bearer <key>` instead), or install the
 [Bowmark plugin](https://github.com/bowmark-ai/plugin). Docs: https://bowmark.ai/docs
 
 ## In this repository
