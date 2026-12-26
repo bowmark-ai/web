@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 185,727 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 185,729 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -618,6 +618,7 @@
 = 1b300f54 get_feature_support#63c0a1f1 get_setup#40ac8114 list_integrations#61ff38aa read_docs#6334ca14 search_docs#1b968e4b
 = 1b4ce9cb check_compatibility#2edf663c create_job#328c4d57 generate_fxmanifest#f223329e get_download_url#18341f18 get_product#2ce03981 list_categories#71ee193f list_purchases#63ceca12 lookup_server#9af4555d search_docs#be3c1540 search_products#8437518e validate_resource#827dd489 validate_server_cfg#c6b41f52
 = 1b6184fa get_section#8f064c99 get_skill#1d3c7304 list_endpoints#68af5597 search_docs#d89b3281
+= 1b6fcff6 getProduct getStores searchProducts
 = 1b71eca2 checkCoverage getPhone getPlans listDeals searchPhones
 = 1b73e208 createCart#50771620 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#fc794628 resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = 1b7bdfff ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getHairRecommendation get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 search_catalog#00f04bbe update_cart#e19c1555 update_checkout#b07b0bbe
@@ -1937,7 +1938,6 @@
 = 507ed38a assess_offer#da84085e compare_offers#688363d3 fetch#e2a5eb25 get_bookmarks#6974ee81 get_deals#4c832bd4 get_filter_options#c6137fe2 get_price_history#bd6a6c34 save_bookmark#4992292d search#206b7cbe search_leasing_offers#ecb17ead
 = 5082290a executar_consulta_fonte_dados#fa1d0a6a listar_fontes_dados#e894c6f2 listar_valores_coluna#adcb0217 obter_schema_fonte_dados#5ad83fe5 verificar_disponibilidade_api#ceaa0a7e
 = 50932ac8 check_availability#9078ec24 create_reservation#ec51cb42 create_reservation_request#994ad87d get_cancellation_policies#64081f83 get_reservation_request_status#9783e9f5 get_reservation_status#b2e1b555 get_restaurant_details#175a481e get_restaurant_menu#175a481e search_available_restaurants#f02bbc1f search_restaurants#75454bc5
-= 50a1ff90 getApCourse getCollege getMajor listApCourses listApExamDates listMajors listSatScoreReleaseDates listSatTestDates searchColleges searchMajors suggestColleges
 = 50a62164 get_port_details#e2bc9fd0 get_ratings#30eb4190 open_rating_page#30eb4190 prepare_port_submission#50207dd2 prepare_ports_batch#85a6f46b search_catalog#6a858ba2 submit_port#cec5602e submit_ports_batch#40cc2836
 = 50a963f4 bookAppointment cancelBooking getLocationInfo getServiceDetails joinWaitlist listAvailableSlots listLocations listMembershipTiers listMyBookings listMyMemberships listServices listWaitlistedSlots modifyBooking
 = 50b07668 createCart#50771620 getCachedCurrency#36bfe66c getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#630e7c0c resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
@@ -3596,6 +3596,7 @@
 = 9811d845 abort_multipart_upload#0a676330 accept_extension#bd15a981 accept_request#14b2dd70 add_document#6b720520 add_widget_domain#ac444813 archive_live_event#21b4f824 book_dj#fc6d1d32 bulk_update_tasks#4d3ab20e cancel_extension#2ecf27a2 cancel_live_event#21b4f824 cancel_paylink#76fed4e6 change_handle#0876b425 check_dj_link#0bea6fd9 check_handle#cdcab5e6 choose_integration_calendar#da298002 claim_dj_link#45c6b07b claim_invitation#5cd43699 complete_multipart_upload#78c59c91 complete_task#21b4f824 convert_document#4ca54f4d create_busy_block#c07846a1 create_calendar_feed#fecd4e9f create_gear_category#bb3c56d4 create_gear_item#ebd7d7f2 create_live_event#af116f66 create_mix#af116f66 create_paylink#0557a8a6 create_post#17742249 create_sourced_booking#cef35a43 create_task#918c0e0b create_task_category#4e8e9b33 create_task_view#779a50b0 decline_extension#2ecf27a2 decline_request#31c2596c delete_busy_block#21b4f824 delete_file#0a676330 delete_gear_category#21b4f824 delete_gear_item#21b4f824 delete_live_event#21b4f824 delete_mix#21b4f824 delete_post#21b4f824 delete_task#21b4f824 delete_task_category#21b4f824 delete_task_view#a81bf580 disconnect_integration#1adf435f edit_document#5e26e844 edit_offer#700b9257 export_calendar#a95f5222 export_gear#a95f5222 get_account#a95f5222 get_account_billing#a95f5222 get_analytics#e2b652eb get_availability#9f092507 get_booking_client#2cb03665 get_booking_event#dc4984aa get_booking_invitation#2d8c96e6 get_booking_overview#a95f5222 get_booking_proposal#2aeb9af3 get_calendar_block#ebb395fb get_calendar_days#7493a602 get_calendar_feed#a95f5222 get_cancel_link#2aeb9af3 get_checkout_link#2aeb9af3 get_conversation#3c2329a7 get_dj#8d8ce2dc get_dj_content#2b658e6a get_file#d1cbfb18 get_file_view_link#d1cbfb18 get_gear_item#ebb395fb get_gear_qr#ebb395fb get_gear_summary#a95f5222 get_link#ae567213 get_live_event#ebb395fb get_location#5af066a0 get_me#a95f5222 get_mix#ebb395fb get_offer_defaults#a95f5222 get_pay_link#82a32129 get_paylink#b0cf79c0 get_payment#82a32129 get_payout_setup#a95f5222 get_payout_summary#a95f5222 get_post#ebb395fb get_profile#a95f5222 get_received_payment#82a32129 get_reference#6196bc6b get_refund_link#9fbd50c6 get_review_summary#a95f5222 get_task#ebb395fb get_task_summary#a95f5222 get_transfer#a750b2cd get_travel_estimate#60aa3e8e get_upload_link#24e8a5bc import_file#44a93201 import_soundcloud#a4dd1018 list_booking_clients#0b6439a5 list_booking_events#c7ce08bf list_booking_proposals#d26f8080 list_booking_reviews#7c79fd9f list_calendar_blocks#d59adf29 list_calendar_events#2533deaa list_conversations#bd0d3d0d list_document_templates#a95f5222 list_gear#ad91a5ba list_gear_categories#a95f5222 list_integration_calendars#bbd8a464 list_integrations#a95f5222 list_live_events#a95f5222 list_locations#daea6ffc list_messages#b57a281f list_mixes#a95f5222 list_paylinks#7283fed4 list_payments#7283fed4 list_pending_reviews#7283fed4 list_posts#a95f5222 list_received_payments#7283fed4 list_reference#c82098f6 list_soundcloud_tracks#5445ae69 list_task_categories#a95f5222 list_task_views#a95f5222 list_tasks#99a18cf5 list_transfers#7283fed4 list_widget_domains#a95f5222 mark_conversation_read#98cb752c move_task#69bcb943 pin_post#25c5dedd preview_booking_request#efa662a8 preview_live_event#a81bf580 publish_live_event#21b4f824 reject_offer#31c2596c release_dj_link#17742249 remove_document#eeba8f67 remove_widget_domain#a81bf580 reopen_task#21b4f824 reorder_gear_categories#5bf76e4c reorder_mixes#4d3ab20e reorder_task_categories#62daa565 reorder_task_views#4fb9526f request_booking#5f75cfa9 request_extension#f055600a resolve_gear_code#adb4e40f restore_busy_block#a81bf580 restore_gear_item#a81bf580 restore_post#a81bf580 restore_task#a81bf580 review_booking#09734005 revoke_link#beff4b9e rotate_calendar_feed#fecd4e9f search#8fc3a181 search_djs#90296985 send_message#055a7efc send_offer#14b2dd70 send_paylink#76fed4e6 set_avatar#24207bb3 set_cover#24207bb3 set_import_busy#189fae9d set_offer_defaults#17742249 set_profile_tags#622c43bd set_service_areas#34965544 set_task_reminders#95e5dee7 set_vocabulary#7156a56b skip_busy_occurrence#90bc34a4 start_conversation#db1ceb34 start_multipart_upload#60f2c776 sync_integration#1adf435f unpublish_live_event#21b4f824 update_busy_block#21b4f824 update_gear_category#e4e41a04 update_gear_item#a91021be update_live_event#21b4f824 update_mix#21b4f824 update_post#21b4f824 update_profile#17742249 update_task#2262a465 update_task_category#ad8914a1 update_task_view#9d50f59a whats_next#aa007c6f withdraw_booking#31c2596c
 = 9811fd52 configureRing getProduct searchProducts
 = 98148845 afs_delete#e146df61 afs_exec#28ea2c61 afs_explain#83e463d9 afs_list#8e297921 afs_read#feba7b03 afs_search#84f408f8 afs_stat#9556b30e afs_write#4ab361f1 get_content#306067db list_content#d0085adf search_content#b06a668d
+= 9814f70e getDigitalProduct getRestaurant listAreas listDigitalCategories listRestaurants searchDigitalProducts searchRestaurants
 = 981708b7 get_car_details#a9935583 get_filters#88c4f1d1 get_rental_terms#bc8180f6 search_cars#3879424f search_locations#0038876c
 = 9817c8ef get_event#990eff0c list_cities#daea6ffc list_events#966338ce
 = 981920c3 calculate_roi_savings#49ce70e6 calculate_zeitstrom_tco#0b00206f check_germany_compliance#eeddd07b compare_zeitstrom_plans#97b25e5c create_zeitstrom_quote_link#0feef77d list_terminals_and_availability#b7aba42c recommend_zeitstrom_terminal#b6f324ad search_zeitstrom_docs#5ccde849
@@ -4556,6 +4557,7 @@
 = beefd499 add_curated_games#b02c37f4 create_collection#ce27a52f create_plan#b1eaab93 delete_collection#02b3181f explore_opening#54cd6181 find_collection#ce27a52f get_annotations#e4ab340d get_game_library_state#a01977cb get_game_pgn#a01977cb get_imported_game#a01977cb get_master_game#b2ebb051 get_player_bio#18c66733 get_player_stats#94195a69 get_progress#3d704e2a get_puzzle#6b8be51c get_puzzle_history#2b4825b7 get_puzzle_summary#a95f5222 import_game#6e11be07 list_annotated_books#a95f5222 list_collection_games#01908bfb list_collections#a95f5222 list_imported_games#f300370b list_site_updates#2b4825b7 list_themes#a95f5222 mark_studied#976048f9 next_puzzle#f63fdf95 probe_tablebase#7e2f61ca record_puzzle_result#151561c1 remove_collection_game#fcd2d5d7 resolve_game_link#22d2c311 resolve_players#487b5258 search_book_games#a6fcb50a search_events#db6cff7e search_games#723ce5c6 search_master_games#9004b775 search_players#8878798b search_site#754f6c3d update_plan#1ed68ec4
 = bef18b99 discover_destinations#43a2ccb6 get_route_destination_airports_analytics#7cab9443 get_route_monthly_prices#90f528d3 get_route_origin_airports_analytics#a51cd6bd render_destinations#0b1dde43 render_route_prices#62456598 resolve_city_iata_code#0142f7f2 search_route_prices#1fcdc3db
 = befac8b2 add_basket_item#a990df30 check_availability#fd0108a9 create_basket#ec169d4a get_basket#0738adc8 get_checkout_link#0738adc8 get_product#e301725c get_shop#ec169d4a get_storefront_guide#fc4ff621 list_categories#ec169d4a list_product_tags#289136a2 search_products#6bdf212f
+= bf0501f7 findSatTestCenters getApCourse getCollege getMajor getScholarship listApCourses listApExamDates listMajors listSatScoreReleaseDates listSatTestDates searchApCreditPolicies searchColleges searchMajors searchScholarships suggestColleges
 = bf0bd970 calculate_dialoga_quote#70059dfa get_dialoga_number_rates#28fe1b14 get_dialoga_product_prices#79d9aaa8
 = bf132808 start_free_trial#0d2f3388
 = bf13800d get_screenshot#9dddcd65 get_usage#d9873742 take_screenshot#0eb7ba4e
@@ -60757,6 +60759,7 @@ baltzersens.myshopify.com	a9af6443
 balumusik.com	bb34c1bd
 balvi.com	bbc58b40
 balwin.co.za	a712e9c1
+baly.iq	9814f70e
 bam-body-nutrition.myshopify.com	a9af6443
 bamaoverstock.com	e6c30c75
 bambaswim.com.au	97e5c747
@@ -75677,7 +75680,7 @@ colleenrothschild.com	bbc58b40
 college-rifles-shop.myshopify.com	a9af6443
 college-savers.myshopify.com	a9af6443
 college-wall-art.myshopify.com	a9af6443
-collegeboard.org	50a1ff90
+collegeboard.org	bf0501f7
 collegecareersconsulting.com	bb34c1bd
 collegegrad.com	a8b93213
 collegelogostuff.com	bbc58b40
@@ -186432,6 +186435,7 @@ wefulfil.com	bb34c1bd
 wegets.com	bb34c1bd
 wegielsklep.pl	05a9bb9e
 weglotapptest.myshopify.com	a9af6443
+wegmans.com	1b6fcff6
 wego.com	81ed5ad4
 wego.jp	bbc58b40
 wegold.de	05a9bb9e

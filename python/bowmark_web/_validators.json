@@ -1,5 +1,5 @@
 {
-  "version": "8cf82a1c5da4a581be7327e128438baa63cc2208c47109730925bb7eca155808",
+  "version": "fa99baa8c7705d1a0b6a6c04685cb775f5f6b18b2c1e2f6b98604ae832cb3640",
   "units": {
     "address_validation": {
       "defs": {
@@ -27667,6 +27667,122 @@
         "getRestaurant": "484a6a634899c16e",
         "listMenus": "f69a18185b900934",
         "getMenu": "93608a7e70a37653"
+      }
+    },
+    "providers.baly_iq": {
+      "defs": {},
+      "functions": {
+        "listRestaurants": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "area",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchRestaurants": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getRestaurant": [
+          {
+            "name": "restaurant",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listAreas": [],
+        "listDigitalCategories": [],
+        "searchDigitalProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getDigitalProduct": [
+          {
+            "name": "product",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listRestaurants": "f36de49aa7a6fa6e",
+        "searchRestaurants": "3a92b820f8904368",
+        "getRestaurant": "4f367954e1c2ec28",
+        "listAreas": "e3fd263c5bdda7ed",
+        "listDigitalCategories": "cf444ac3a4a8ad9b",
+        "searchDigitalProducts": "f7e76cfcbbf55c9a",
+        "getDigitalProduct": "b641d68fb10e17c4"
       }
     },
     "providers.bamboohr": {
@@ -59076,6 +59192,169 @@
     "providers.collegeboard": {
       "defs": {},
       "functions": {
+        "findSatTestCenters": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "zip",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "country",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "date",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "radiusMiles",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "seatsOnly",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchApCreditPolicies": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "course",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "state",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "college",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchScholarships": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "keyword",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "state",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "needBased",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "meritBased",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "gpa",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getScholarship": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "scholarship",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listMajors": [],
         "searchMajors": [
           {
@@ -59253,19 +59532,23 @@
         ]
       },
       "digests": {
-        "listMajors": "1378693dba949768",
-        "searchMajors": "b4f9ad0f757dc0e4",
-        "getMajor": "17d88135cb303e01",
-        "suggestColleges": "a1d8fd43b9ffd653",
-        "searchColleges": "4a359c207d29b54c",
-        "getCollege": "b9c460c9da02def4",
-        "listSatTestDates": "9c4f39828fb8042f",
-        "listSatScoreReleaseDates": "491c35505259777d",
-        "listApCourses": "8e6b40dc0f2ae19d",
-        "getApCourse": "9e69cf41f0bccb74",
-        "listApExamDates": "bc857bca7d674365",
-        "signup": "2d190c37ddb7fcf5",
-        "confirmSignup": "5df5e504b794ca11"
+        "findSatTestCenters": "54379bc2a1862747",
+        "searchApCreditPolicies": "4078eef77ed6ecb0",
+        "searchScholarships": "8a9fe747ffb52f40",
+        "getScholarship": "1a830a15338a3589",
+        "listMajors": "9cc78c34ca30c2b9",
+        "searchMajors": "6db89211045430c4",
+        "getMajor": "c0666797d69fb5bd",
+        "suggestColleges": "0141c5c6b2778222",
+        "searchColleges": "412ea309fd36ec44",
+        "getCollege": "df3997ec4ea1bc36",
+        "listSatTestDates": "3721683fa492fbf0",
+        "listSatScoreReleaseDates": "aba08e304d65f80a",
+        "listApCourses": "e8db498440dd4e79",
+        "getApCourse": "3d3ff96a26cf4975",
+        "listApExamDates": "76336234808bbe9c",
+        "signup": "ec97d53c65bedc0a",
+        "confirmSignup": "41368cfca2f4bae9"
       }
     },
     "providers.comeet": {
@@ -275741,6 +276024,167 @@
         "search": "3a1ec28bfb34751c",
         "getSeries": "4ba218686e58896c",
         "listEpisodes": "e9c67ff5e6b8985d"
+      }
+    },
+    "providers.wegmans": {
+      "defs": {
+        "WegmansProductArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "store",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "shoppingMethod",
+              "schema": {
+                "k": "ref",
+                "name": "WegmansShoppingMethod"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "WegmansSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "store",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "shoppingMethod",
+              "schema": {
+                "k": "ref",
+                "name": "WegmansShoppingMethod"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "WegmansShoppingMethod": {
+          "k": "union",
+          "of": [
+            {
+              "k": "literal",
+              "v": "instore"
+            },
+            {
+              "k": "literal",
+              "v": "pickup"
+            },
+            {
+              "k": "literal",
+              "v": "delivery"
+            }
+          ]
+        },
+        "WegmansStoresArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "WegmansSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "WegmansProductArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "WegmansStoresArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "83f5a060bcbde028",
+        "getProduct": "444c7ab23612192e",
+        "getStores": "167d613df2a87851"
       }
     },
     "providers.wellfound": {

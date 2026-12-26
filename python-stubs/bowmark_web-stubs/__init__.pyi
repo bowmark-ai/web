@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8cf82a1c5da4a581be7327e128438baa63cc2208c47109730925bb7eca155808
-# 104 capabilities, 1317 providers, 8373 typed functions, 20 refused.
+# Manifest version: fa99baa8c7705d1a0b6a6c04685cb775f5f6b18b2c1e2f6b98604ae832cb3640
+# 104 capabilities, 1319 providers, 8387 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -14004,6 +14004,128 @@ class Prv_balthazarlondon_BalthazarMenu_Out(TypedDict):
 class Prv_balthazarlondon_BalthazarMenu_Out_pages_item_Out(TypedDict):
     page: float
     lines: list[str]
+
+class Prv_baly_iq_listRestaurants_args_In(TypedDict):
+    area: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_baly_iq_BalyRestaurantPage_Out(TypedDict):
+    results: list[Prv_baly_iq_BalyRestaurantRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_baly_iq_BalyRestaurantRow_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    imageUrl: str | None
+    cuisine: str | None
+    rating: float | None
+    ratingCountText: str | None
+    deliveryTimeText: str | None
+    deliveryFeeIqd: float | None
+    discountPercent: float | None
+    isOpen: bool | None
+
+class Prv_baly_iq_searchRestaurants_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_baly_iq_BalyRestaurant_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    cuisines: list[str]
+    address: str | None
+    city: str | None
+    latitude: float | None
+    longitude: float | None
+    priceRange: str | None
+    openingHours: list[Prv_baly_iq_BalyRestaurant_Out_openingHours_item_Out]
+    menu: list[Prv_baly_iq_BalyRestaurant_Out_menu_item_Out]
+
+class Prv_baly_iq_BalyRestaurant_Out_openingHours_item_Out(TypedDict):
+    day: str
+    opens: str
+    closes: str
+
+class Prv_baly_iq_BalyRestaurant_Out_menu_item_Out(TypedDict):
+    section: str
+    items: list[Prv_baly_iq_BalyMenuItem_Out]
+
+class Prv_baly_iq_BalyMenuItem_Out(TypedDict):
+    name: str
+    description: str | None
+    priceIqd: float | None
+    available: bool
+    imageUrl: str | None
+
+class Prv_baly_iq_BalyArea_Out(TypedDict):
+    area: str
+    city: str
+    district: str | None
+    url: str
+
+class Prv_baly_iq_BalyDigitalCategory_Out(TypedDict):
+    category: str
+    cardCount: float
+    url: str
+
+class Prv_baly_iq_searchDigitalProducts_args_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_baly_iq_BalyDigitalCardPage_Out(TypedDict):
+    results: list[Prv_baly_iq_BalyDigitalCard_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_baly_iq_BalyDigitalCard_Out(TypedDict):
+    product: str
+    name: str
+    arabicName: str | None
+    category: str
+    startingPriceIqd: float | None
+    url: str
+    imageUrl: str | None
+
+class Prv_baly_iq_BalyDigitalProduct_Out(TypedDict):
+    product: str
+    name: str
+    url: str
+    brand: str | None
+    description: str | None
+    lowPriceIqd: float | None
+    highPriceIqd: float | None
+    denominations: list[Prv_baly_iq_BalyDigitalProduct_Out_denominations_item_Out]
+    stores: list[Prv_baly_iq_BalyDigitalProduct_Out_stores_item_Out]
+    reviews: list[Prv_baly_iq_BalyDigitalProduct_Out_reviews_item_Out]
+
+class Prv_baly_iq_BalyDigitalProduct_Out_denominations_item_Out(TypedDict):
+    sku: str | None
+    name: str
+    priceIqd: float | None
+    inStock: bool
+
+class Prv_baly_iq_BalyDigitalProduct_Out_stores_item_Out(TypedDict):
+    store: str
+    denominations: list[Prv_baly_iq_BalyDigitalProduct_Out_stores_item_Out_denominations_item_Out]
+
+class Prv_baly_iq_BalyDigitalProduct_Out_stores_item_Out_denominations_item_Out(TypedDict):
+    label: str
+    priceIqd: float | None
+
+class Prv_baly_iq_BalyDigitalProduct_Out_reviews_item_Out(TypedDict):
+    author: str
+    date: str | None
+    text: str
 
 class Prv_bamboohr_BamboohrBoard_Out(TypedDict):
     company: str
@@ -29413,6 +29535,107 @@ class Prv_coinmarketcap_coinmarketcapCoin_Out(TypedDict):
     dateLaunched: str | None
     websites: list[str]
     url: str
+
+class Prv_collegeboard_findSatTestCenters_args_In(TypedDict):
+    zip: NotRequired[str]
+    country: NotRequired[str]
+    date: NotRequired[str]
+    radiusMiles: NotRequired[float]
+    seatsOnly: NotRequired[bool]
+    page: NotRequired[float]
+
+class Prv_collegeboard_collegeboardSatTestCentersResult_Out(TypedDict):
+    date: str
+    totalHits: float
+    page: float
+    hasMore: bool
+    centers: list[Prv_collegeboard_collegeboardSatTestCenter_Out]
+
+class Prv_collegeboard_collegeboardSatTestCenter_Out(TypedDict):
+    code: str
+    name: str
+    address: str
+    city: str | None
+    state: str | None
+    region: str | None
+    zip: str | None
+    country: str | None
+    distanceMiles: float | None
+    seatAvailable: bool | None
+
+class Prv_collegeboard_searchApCreditPolicies_args_In(TypedDict):
+    course: str
+    state: NotRequired[str]
+    college: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_collegeboard_collegeboardApCreditResult_Out(TypedDict):
+    course: Prv_collegeboard_collegeboardApCreditResult_Out_course_Out
+    totalHits: float
+    page: float
+    hasMore: bool
+    colleges: list[Prv_collegeboard_collegeboardApCreditCollege_Out]
+
+class Prv_collegeboard_collegeboardApCreditResult_Out_course_Out(TypedDict):
+    code: str
+    name: str
+
+class Prv_collegeboard_collegeboardApCreditCollege_Out(TypedDict):
+    orgId: str
+    name: str
+    city: str | None
+    state: str | None
+    minScore: float | None
+
+class Prv_collegeboard_searchScholarships_args_In(TypedDict):
+    keyword: NotRequired[str]
+    state: NotRequired[str]
+    needBased: NotRequired[bool]
+    meritBased: NotRequired[bool]
+    gpa: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_collegeboard_collegeboardScholarshipSearchResult_Out(TypedDict):
+    totalHits: float
+    page: float
+    hasMore: bool
+    scholarships: list[Prv_collegeboard_collegeboardScholarshipRow_Out]
+
+class Prv_collegeboard_collegeboardScholarshipRow_Out(TypedDict):
+    id: str
+    slug: str
+    name: str
+    sponsor: str | None
+    minimumAward: float | None
+    maximumAward: float | None
+    opens: str | None
+    closes: str | None
+    meritBased: bool | None
+    needBased: bool | None
+    summary: str | None
+    url: str
+
+class Prv_collegeboard_getScholarship_args_In(TypedDict):
+    scholarship: str
+
+class Prv_collegeboard_collegeboardScholarship_Out(TypedDict):
+    id: str
+    slug: str
+    name: str
+    sponsor: str | None
+    minimumAward: float | None
+    maximumAward: float | None
+    opens: str | None
+    closes: str | None
+    meritBased: bool | None
+    needBased: bool | None
+    summary: str | None
+    url: str
+    description: str | None
+    eligibility: str | None
+    applicationRequirements: str | None
+    applicationUrl: str | None
+    programUrl: str | None
 
 class Prv_collegeboard_collegeboardMajorDirectory_Out(TypedDict):
     areas: list[Prv_collegeboard_collegeboardMajorDirectory_Out_areas_item_Out]
@@ -129330,6 +129553,111 @@ class Prv_webtoons_WebtoonsEpisode_Out(TypedDict):
     likes: float | None
     url: str
 
+class Prv_wegmans_WegmansSearchArgs_In(TypedDict):
+    query: str
+    store: float | str
+    shoppingMethod: NotRequired[Literal["instore"] | Literal["pickup"] | Literal["delivery"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_wegmans_WegmansSearchResults_Out(TypedDict):
+    query: str
+    store: Prv_wegmans_WegmansSearchResults_Out_store_Out
+    shoppingMethod: Literal["instore"] | Literal["pickup"] | Literal["delivery"]
+    results: list[Prv_wegmans_WegmansProduct_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_wegmans_WegmansSearchResults_Out_store_Out(TypedDict):
+    storeNumber: float
+    name: str
+    city: str
+    state: str
+
+class Prv_wegmans_WegmansProduct_Out(TypedDict):
+    productId: str
+    name: str
+    brand: str | None
+    packSize: str | None
+    url: str | None
+    imageUrl: str | None
+    price: Prv_wegmans_WegmansPrice_Out | None
+    loyaltyPrice: Prv_wegmans_WegmansPrice_Out | None
+    available: bool
+    soldAtStore: bool
+    aisle: str | None
+    categories: list[str]
+    rating: float | None
+    reviewCount: float | None
+
+class Prv_wegmans_WegmansPrice_Out(TypedDict):
+    amount: float
+    unitPrice: str | None
+
+class Prv_wegmans_WegmansProductArgs_In(TypedDict):
+    product: str
+    store: float | str
+    shoppingMethod: NotRequired[Literal["instore"] | Literal["pickup"] | Literal["delivery"]]
+
+class Prv_wegmans_WegmansProductDetail_Out(TypedDict):
+    productId: str
+    name: str
+    brand: str | None
+    packSize: str | None
+    url: str | None
+    imageUrl: str | None
+    price: Prv_wegmans_WegmansPrice_Out | None
+    loyaltyPrice: Prv_wegmans_WegmansPrice_Out | None
+    available: bool
+    soldAtStore: bool
+    aisle: str | None
+    categories: list[str]
+    rating: float | None
+    reviewCount: float | None
+    storeNumber: float
+    shoppingMethod: Literal["instore"] | Literal["pickup"] | Literal["delivery"]
+    description: str | None
+    ingredients: str | None
+    allergens: str | None
+    servingSize: str | None
+    nutrients: list[Prv_wegmans_WegmansNutrient_Out]
+    upc: list[str]
+    ebtEligible: bool
+
+class Prv_wegmans_WegmansNutrient_Out(TypedDict):
+    name: str
+    quantity: float | None
+    unit: str | None
+    percentDaily: float | None
+
+class Prv_wegmans_WegmansStoresArgs_In(TypedDict):
+    query: NotRequired[str]
+    state: NotRequired[str]
+
+class Prv_wegmans_WegmansStores_Out(TypedDict):
+    total: float
+    stores: list[Prv_wegmans_WegmansStore_Out]
+
+class Prv_wegmans_WegmansStore_Out(TypedDict):
+    storeNumber: float
+    name: str
+    city: str
+    state: str
+    zip: str
+    streetAddress: str
+    phone: str | None
+    latitude: float | None
+    longitude: float | None
+    hasPickup: bool
+    hasDelivery: bool
+    hasPharmacy: bool
+    sellsAlcohol: bool
+    openState: str | None
+    url: str | None
+
 class Prv_wellfound_WellfoundSearchJobsArgs_In(TypedDict):
     role: NotRequired[str]
     location: NotRequired[str]
@@ -143857,6 +144185,35 @@ class Prv_balthazarlondon(Protocol):
         "brunch".
         """
 
+class Prv_baly_iq(Protocol):
+    """Baly (Iraq): find restaurants on Baly Food and read their menus with IQD prices, and
+    browse Baly Digital's mobile-credit and gift cards with denomination prices.
+    """
+
+    async def listRestaurants(self, args: Prv_baly_iq_listRestaurants_args_In, /) -> Prv_baly_iq_BalyRestaurantPage_Out:
+        """DEFAULT for a bare "baly.iq": call listRestaurants({}) at once. Restaurants on Baly
+        Food, one page at a time; pass area (from listAreas) for delivery fee, time and open
+        status there.
+        """
+
+    async def searchRestaurants(self, args: Prv_baly_iq_searchRestaurants_args_In, /) -> Prv_baly_iq_BalyRestaurantPage_Out:
+        """Search Baly Food restaurants by name, in Arabic or English."""
+
+    async def getRestaurant(self, restaurant: str, /) -> Prv_baly_iq_BalyRestaurant_Out:
+        """One restaurant's address, opening hours and full menu with IQD prices."""
+
+    async def listAreas(self, /) -> list[Prv_baly_iq_BalyArea_Out]:
+        """The Iraqi cities and districts Baly Food has pages for."""
+
+    async def listDigitalCategories(self, /) -> list[Prv_baly_iq_BalyDigitalCategory_Out]:
+        """Baly Digital's card categories with how many cards each holds."""
+
+    async def searchDigitalProducts(self, args: Prv_baly_iq_searchDigitalProducts_args_In, /) -> Prv_baly_iq_BalyDigitalCardPage_Out:
+        """Search or list Baly Digital's mobile credit, internet, game and gift cards."""
+
+    async def getDigitalProduct(self, product: str, /) -> Prv_baly_iq_BalyDigitalProduct_Out:
+        """One card's denominations and IQD prices, stock, store regions and reviews."""
+
 class Prv_bamboohr(Protocol):
     """Every open job on a company's BambooHR careers page — title, location, department,
     employment status, on-site/remote/hybrid and link — live off the careers page's own job
@@ -151349,6 +151706,27 @@ class Prv_collegeboard(Protocol):
     """College Board: SAT test dates and test centers, AP courses and exam dates, and BigFuture
     college, major, career and scholarship search.
     """
+
+    async def findSatTestCenters(self, args: Prv_collegeboard_findSatTestCenters_args_In, /) -> Prv_collegeboard_collegeboardSatTestCentersResult_Out:
+        """SAT test centers near a US ZIP (within radiusMiles, default 25) or in a country, for a
+        test date (default: the next one): code, name, address, distance and seat availability,
+        25 per page.
+        """
+
+    async def searchApCreditPolicies(self, args: Prv_collegeboard_searchApCreditPolicies_args_In, /) -> Prv_collegeboard_collegeboardApCreditResult_Out:
+        """Which colleges give credit or placement for an AP exam, with the minimum score each
+        asks, filtered by state or college name; 50 per page.
+        """
+
+    async def searchScholarships(self, args: Prv_collegeboard_searchScholarships_args_In, /) -> Prv_collegeboard_collegeboardScholarshipSearchResult_Out:
+        """Search BigFuture Scholarship Search by keyword, state, need or merit basis and GPA:
+        sponsor, award amounts, open and close dates, 20 per page.
+        """
+
+    async def getScholarship(self, args: Prv_collegeboard_getScholarship_args_In, /) -> Prv_collegeboard_collegeboardScholarship_Out:
+        """Read one BigFuture scholarship by slug or URL: award, dates, eligibility, what to submit
+        and the application link.
+        """
 
     async def listMajors(self, /) -> Prv_collegeboard_collegeboardMajorDirectory_Out:
         """List every major in BigFuture's Majors Directory, grouped by area of study, with each
@@ -196581,6 +196959,28 @@ class Prv_webtoons(Protocol):
     async def listEpisodes(self, args: Prv_webtoons_listEpisodes_args_In, /) -> Prv_webtoons_WebtoonsEpisodePage_Out:
         """Lists a WEBTOON series' episodes, newest first, with date, likes and reader URL."""
 
+class Prv_wegmans(Protocol):
+    """Wegmans (wegmans.com) grocery — search products with prices, aisle and availability at a
+    chosen store (in-store, pickup or delivery), read a product's ingredients and nutrition,
+    and list stores.
+    """
+
+    async def searchProducts(self, args: Prv_wegmans_WegmansSearchArgs_In, /) -> Prv_wegmans_WegmansSearchResults_Out:
+        """Searches Wegmans groceries at one store (number, name, town or ZIP) and returns a page
+        of products with price, unit price, pack size, aisle, availability and rating, for
+        in-store, pickup or delivery. Read-only.
+        """
+
+    async def getProduct(self, args: Prv_wegmans_WegmansProductArgs_In, /) -> Prv_wegmans_WegmansProductDetail_Out:
+        """One Wegmans product at one store: price, availability, aisle, ingredients, allergens and
+        nutrition facts.
+        """
+
+    async def getStores(self, args: Prv_wegmans_WegmansStoresArgs_In | None = None, /) -> Prv_wegmans_WegmansStores_Out:
+        """Lists Wegmans stores with storeNumber, address, phone and whether each offers pickup,
+        delivery and pharmacy; filter by ZIP, town or state.
+        """
+
 class Prv_wellfound(Protocol):
     """Wellfound (formerly AngelList Talent) — startup job search with salary and equity bands,
     startup profiles and their open roles.
@@ -200729,6 +201129,7 @@ class BowmarkProviders(Protocol):
     azure: Prv_azure
     bahn: Prv_bahn
     balthazarlondon: Prv_balthazarlondon
+    baly_iq: Prv_baly_iq
     bamboohr: Prv_bamboohr
     banana_republic: Prv_banana_republic
     bankmycell: Prv_bankmycell
@@ -201874,6 +202275,7 @@ class BowmarkProviders(Protocol):
     webpt: Prv_webpt
     webshare: Prv_webshare
     webtoons: Prv_webtoons
+    wegmans: Prv_wegmans
     wellfound: Prv_wellfound
     wellnessliving: Prv_wellnessliving
     wellsfargo: Prv_wellsfargo

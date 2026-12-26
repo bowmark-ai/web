@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8cf82a1c5da4a581be7327e128438baa63cc2208c47109730925bb7eca155808
-// 104 capabilities, 1317 providers, 8401 typed functions, 20 refused.
+// Manifest version: fa99baa8c7705d1a0b6a6c04685cb775f5f6b18b2c1e2f6b98604ae832cb3640
+// 104 capabilities, 1319 providers, 8415 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,896 sites under bowmark.sites, 667,968 functions, sharing 6,929 interface(s).
 //
@@ -21647,6 +21647,129 @@ interface BalthazarMenu {
      * "brunch".
      */
     getMenu(input: BalthazarMenuInput): Promise<BalthazarMenu>;
+  }
+}
+
+declare namespace BowmarkProvider_baly_iq {
+  // ── Baly — the unit's own declarations, verbatim ──
+interface BalyRestaurantRow {
+  slug: string;
+  name: string;
+  url: string;
+  imageUrl: string | null;
+  cuisine: string | null;
+  rating: number | null;
+  ratingCountText: string | null;
+  deliveryTimeText: string | null;
+  deliveryFeeIqd: number | null;
+  discountPercent: number | null;
+  isOpen: boolean | null;
+}
+
+interface BalyRestaurantPage {
+  results: BalyRestaurantRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface BalyMenuItem {
+  name: string;
+  description: string | null;
+  priceIqd: number | null;
+  available: boolean;
+  imageUrl: string | null;
+}
+
+interface BalyRestaurant {
+  slug: string;
+  name: string;
+  url: string;
+  cuisines: string[];
+  address: string | null;
+  city: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  priceRange: string | null;
+  openingHours: { day: string; opens: string; closes: string }[];
+  menu: { section: string; items: BalyMenuItem[] }[];
+}
+
+interface BalyArea {
+  area: string;
+  city: string;
+  district: string | null;
+  url: string;
+}
+
+interface BalyDigitalCategory {
+  category: string;
+  cardCount: number;
+  url: string;
+}
+
+interface BalyDigitalCard {
+  product: string;
+  name: string;
+  arabicName: string | null;
+  category: string;
+  startingPriceIqd: number | null;
+  url: string;
+  imageUrl: string | null;
+}
+
+interface BalyDigitalCardPage {
+  results: BalyDigitalCard[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface BalyDigitalProduct {
+  product: string;
+  name: string;
+  url: string;
+  brand: string | null;
+  description: string | null;
+  lowPriceIqd: number | null;
+  highPriceIqd: number | null;
+  denominations: { sku: string | null; name: string; priceIqd: number | null; inStock: boolean }[];
+  stores: { store: string; denominations: { label: string; priceIqd: number | null }[] }[];
+  reviews: { author: string; date: string | null; text: string }[];
+}
+
+  /**
+   * Baly (Iraq): find restaurants on Baly Food and read their menus with IQD prices, and browse
+   * Baly Digital's mobile-credit and gift cards with denomination prices.
+   */
+  interface Unit {
+    /**
+     * DEFAULT for a bare "baly.iq": call listRestaurants({}) at once. Restaurants on Baly Food,
+     * one page at a time; pass area (from listAreas) for delivery fee, time and open status there.
+     */
+    listRestaurants(args: {area?: string, page?: number /* from 1 */}): Promise<BalyRestaurantPage>;
+
+    /** Search Baly Food restaurants by name, in Arabic or English. */
+    searchRestaurants(args: {query: string, page?: number /* from 1 */}): Promise<BalyRestaurantPage>;
+
+    /** One restaurant's address, opening hours and full menu with IQD prices. */
+    getRestaurant(restaurant: string): Promise<BalyRestaurant>;
+
+    /** The Iraqi cities and districts Baly Food has pages for. */
+    listAreas(): Promise<BalyArea[]>;
+
+    /** Baly Digital's card categories with how many cards each holds. */
+    listDigitalCategories(): Promise<BalyDigitalCategory[]>;
+
+    /** Search or list Baly Digital's mobile credit, internet, game and gift cards. */
+    searchDigitalProducts(args: {query?: string, category?: string, page?: number /* from 1 */}): Promise<BalyDigitalCardPage>;
+
+    /** One card's denominations and IQD prices, stock, store regions and reviews. */
+    getDigitalProduct(product: string): Promise<BalyDigitalProduct>;
   }
 }
 
@@ -44798,6 +44921,85 @@ interface coinmarketcapCoinPage {
 
 declare namespace BowmarkProvider_collegeboard {
   // ── College Board — SAT, AP and BigFuture college, major, career and scholarship search — the unit's own declarations, verbatim ──
+interface collegeboardSatTestCenter {
+  code: string;
+  name: string;
+  address: string;
+  city: string | null;
+  state: string | null;
+  region: string | null;
+  zip: string | null;
+  country: string | null;
+  distanceMiles: number | null; // US searches only
+  seatAvailable: boolean | null;
+}
+
+interface collegeboardSatTestCentersResult {
+  date: string;
+  totalHits: number;
+  page: number;
+  hasMore: boolean;
+  centers: collegeboardSatTestCenter[];
+}
+
+interface collegeboardApCreditCollege {
+  orgId: string;
+  name: string;
+  city: string | null;
+  state: string | null;
+  minScore: number | null; // lowest AP score that earns credit or placement
+}
+
+interface collegeboardApCreditResult {
+  course: { code: string; name: string };
+  totalHits: number;
+  page: number;
+  hasMore: boolean;
+  colleges: collegeboardApCreditCollege[];
+}
+
+interface collegeboardScholarshipRow {
+  id: string;
+  slug: string; // pass to getScholarship
+  name: string;
+  sponsor: string | null;
+  minimumAward: number | null;
+  maximumAward: number | null;
+  opens: string | null;
+  closes: string | null;
+  meritBased: boolean | null;
+  needBased: boolean | null;
+  summary: string | null;
+  url: string;
+}
+
+interface collegeboardScholarshipSearchResult {
+  totalHits: number;
+  page: number;
+  hasMore: boolean;
+  scholarships: collegeboardScholarshipRow[];
+}
+
+interface collegeboardScholarship {
+  id: string;
+  slug: string; // pass to getScholarship
+  name: string;
+  sponsor: string | null;
+  minimumAward: number | null;
+  maximumAward: number | null;
+  opens: string | null;
+  closes: string | null;
+  meritBased: boolean | null;
+  needBased: boolean | null;
+  summary: string | null;
+  url: string;
+  description: string | null;
+  eligibility: string | null;
+  applicationRequirements: string | null;
+  applicationUrl: string | null;
+  programUrl: string | null;
+}
+
 interface collegeboardCollegeRef {
   orgId: string;
   name: string;
@@ -44995,6 +45197,31 @@ interface ListCoverage {
    * college, major, career and scholarship search.
    */
   interface Unit {
+    /**
+     * SAT test centers near a US ZIP (within radiusMiles, default 25) or in a country, for a test
+     * date (default: the next one): code, name, address, distance and seat availability, 25 per
+     * page.
+     */
+    findSatTestCenters(args: {zip?: string, country?: string, date?: string, radiusMiles?: number, seatsOnly?: boolean, page?: number}): Promise<collegeboardSatTestCentersResult>;
+
+    /**
+     * Which colleges give credit or placement for an AP exam, with the minimum score each asks,
+     * filtered by state or college name; 50 per page.
+     */
+    searchApCreditPolicies(args: {course: string, state?: string, college?: string, page?: number}): Promise<collegeboardApCreditResult>;
+
+    /**
+     * Search BigFuture Scholarship Search by keyword, state, need or merit basis and GPA: sponsor,
+     * award amounts, open and close dates, 20 per page.
+     */
+    searchScholarships(args: {keyword?: string, state?: string, needBased?: boolean, meritBased?: boolean, gpa?: number, page?: number}): Promise<collegeboardScholarshipSearchResult>;
+
+    /**
+     * Read one BigFuture scholarship by slug or URL: award, dates, eligibility, what to submit and
+     * the application link.
+     */
+    getScholarship(args: {scholarship: string}): Promise<collegeboardScholarship>;
+
     /**
      * List every major in BigFuture's Majors Directory, grouped by area of study, with each
      * major's slug for getMajor.
@@ -189305,6 +189532,146 @@ interface WebtoonsEpisodePage {
 
     /** Lists a WEBTOON series' episodes, newest first, with date, likes and reader URL. */
     listEpisodes(args: {url: string, page?: number}): Promise<WebtoonsEpisodePage>;
+  }
+}
+
+declare namespace BowmarkProvider_wegmans {
+  // ── Wegmans — the unit's own declarations, verbatim ──
+type WegmansShoppingMethod = "instore" | "pickup" | "delivery";
+
+interface WegmansSearchArgs {
+  query: string;
+  store: number | string; // A storeNumber, store name, town or ZIP. Required: prices and stock differ by store. getStores lists them.
+  shoppingMethod?: WegmansShoppingMethod; // Default "instore".
+  page?: number;
+  limit?: number; // Rows per page, default 20, at most 100.
+}
+
+interface WegmansProductArgs {
+  product: string; // A productId or a wegmans.com product URL.
+  store: number | string; // A storeNumber, store name, town or ZIP. Required: prices and stock differ by store. getStores lists them.
+  shoppingMethod?: WegmansShoppingMethod;
+}
+
+interface WegmansStoresArgs {
+  query?: string; // A ZIP, town, street or store name.
+  state?: string; // Two letters, e.g. "NY".
+}
+
+interface WegmansPrice {
+  amount: number;
+  unitPrice: string | null;
+}
+
+interface WegmansProduct {
+  productId: string;
+  name: string;
+  brand: string | null;
+  packSize: string | null;
+  url: string | null;
+  imageUrl: string | null;
+  price: WegmansPrice | null; // USD for the shopping method asked.
+  loyaltyPrice: WegmansPrice | null; // Shoppers Club price when there is one.
+  available: boolean;
+  soldAtStore: boolean;
+  aisle: string | null;
+  categories: string[];
+  rating: number | null;
+  reviewCount: number | null;
+}
+
+interface WegmansSearchResults {
+  query: string;
+  store: { storeNumber: number; name: string; city: string; state: string };
+  shoppingMethod: WegmansShoppingMethod;
+  results: WegmansProduct[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface WegmansNutrient {
+  name: string;
+  quantity: number | null;
+  unit: string | null;
+  percentDaily: number | null;
+}
+
+interface WegmansProductDetail {
+  productId: string;
+  name: string;
+  brand: string | null;
+  packSize: string | null;
+  url: string | null;
+  imageUrl: string | null;
+  price: WegmansPrice | null; // USD for the shopping method asked.
+  loyaltyPrice: WegmansPrice | null; // Shoppers Club price when there is one.
+  available: boolean;
+  soldAtStore: boolean;
+  aisle: string | null;
+  categories: string[];
+  rating: number | null;
+  reviewCount: number | null;
+  storeNumber: number;
+  shoppingMethod: WegmansShoppingMethod;
+  description: string | null;
+  ingredients: string | null;
+  allergens: string | null;
+  servingSize: string | null;
+  nutrients: WegmansNutrient[];
+  upc: string[];
+  ebtEligible: boolean;
+}
+
+interface WegmansStore {
+  storeNumber: number;
+  name: string;
+  city: string;
+  state: string;
+  zip: string;
+  streetAddress: string;
+  phone: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  hasPickup: boolean;
+  hasDelivery: boolean;
+  hasPharmacy: boolean;
+  sellsAlcohol: boolean;
+  openState: string | null;
+  url: string | null;
+}
+
+interface WegmansStores {
+  total: number;
+  stores: WegmansStore[];
+}
+
+  /**
+   * Wegmans (wegmans.com) grocery — search products with prices, aisle and availability at a
+   * chosen store (in-store, pickup or delivery), read a product's ingredients and nutrition, and
+   * list stores.
+   */
+  interface Unit {
+    /**
+     * Searches Wegmans groceries at one store (number, name, town or ZIP) and returns a page of
+     * products with price, unit price, pack size, aisle, availability and rating, for in-store,
+     * pickup or delivery. Read-only.
+     */
+    searchProducts(args: WegmansSearchArgs): Promise<WegmansSearchResults>;
+
+    /**
+     * One Wegmans product at one store: price, availability, aisle, ingredients, allergens and
+     * nutrition facts.
+     */
+    getProduct(args: WegmansProductArgs): Promise<WegmansProductDetail>;
+
+    /**
+     * Lists Wegmans stores with storeNumber, address, phone and whether each offers pickup,
+     * delivery and pharmacy; filter by ZIP, town or state.
+     */
+    getStores(args?: WegmansStoresArgs): Promise<WegmansStores>;
   }
 }
 
@@ -1248635,6 +1249002,7 @@ interface BowmarkProviders {
   azure: BowmarkProvider_azure.Unit;
   bahn: BowmarkProvider_bahn.Unit;
   balthazarlondon: BowmarkProvider_balthazarlondon.Unit;
+  baly_iq: BowmarkProvider_baly_iq.Unit;
   bamboohr: BowmarkProvider_bamboohr.Unit;
   banana_republic: BowmarkProvider_banana_republic.Unit;
   bankmycell: BowmarkProvider_bankmycell.Unit;
@@ -1249780,6 +1250148,7 @@ interface BowmarkProviders {
   webpt: BowmarkProvider_webpt.Unit;
   webshare: BowmarkProvider_webshare.Unit;
   webtoons: BowmarkProvider_webtoons.Unit;
+  wegmans: BowmarkProvider_wegmans.Unit;
   wellfound: BowmarkProvider_wellfound.Unit;
   wellnessliving: BowmarkProvider_wellnessliving.Unit;
   wellsfargo: BowmarkProvider_wellsfargo.Unit;
