@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: cf17b058a9c16996dc016b5ad61715aaf9316623774e5e3eff506ad486bb8161
-# 104 capabilities, 1325 providers, 8419 typed functions, 20 refused.
+# Manifest version: 23f6db2004da905722f803e772247a9e31fda62ea04ac806932324e844b68f1b
+# 103 capabilities, 1326 providers, 8419 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -528,88 +528,6 @@ class Cap_brand_BrandResult_Out_links_Out(TypedDict):
     blog: str | None
     pricing: str | None
 
-class Cap_browser_agent_StartBrowserAgentOptions_In(TypedDict):
-    task: str
-    backend: NotRequired[str]
-    model: NotRequired[str]
-    maxCostUsd: NotRequired[float]
-    proxyCountry: NotRequired[str]
-    timeoutMs: NotRequired[float]
-    outputSchema: NotRequired[Mapping[str, Any]]
-
-class Cap_browser_agent_StartBrowserAgentResult_Out(TypedDict):
-    id: str
-    status: Literal["running"] | Literal["needs_input"] | Literal["idle"] | Literal["failed"] | Literal["stopped"] | Literal["closed"]
-    watchUrl: str
-    backend: str
-    model: str
-    warnings: list[str]
-
-class Cap_browser_agent_BrowserAgentStatusOptions_In(TypedDict):
-    cursor: NotRequired[str]
-    waitMs: NotRequired[float]
-    timeoutMs: NotRequired[float]
-
-class Cap_browser_agent_BrowserAgentStatusResult_Out(TypedDict):
-    id: str
-    status: Literal["running"] | Literal["needs_input"] | Literal["idle"] | Literal["failed"] | Literal["stopped"] | Literal["closed"]
-    question: Cap_browser_agent_BrowserAgentQuestion_Out | None
-    result: str | None
-    error: str | None
-    steps: list[Cap_browser_agent_BrowserAgentStep_Out]
-    cursor: str
-    task: str
-    backend: str
-    model: str
-    closed: bool
-    warnings: list[str]
-
-class Cap_browser_agent_BrowserAgentQuestion_Out(TypedDict):
-    kind: Literal["question"] | Literal["takeover"]
-    question: str
-
-class Cap_browser_agent_BrowserAgentStep_Out(TypedDict):
-    at: str
-    kind: Literal["thinking"] | Literal["action"] | Literal["message"]
-    text: str
-
-class Cap_browser_agent_SendBrowserAgentOptions_In(TypedDict):
-    interrupt: NotRequired[bool]
-    timeoutMs: NotRequired[float]
-
-class Cap_browser_agent_SendBrowserAgentResult_Out(TypedDict):
-    id: str
-    status: Literal["running"] | Literal["needs_input"] | Literal["idle"] | Literal["failed"] | Literal["stopped"] | Literal["closed"]
-    warnings: list[str]
-
-class Cap_browser_agent_StopBrowserAgentResult_Out(TypedDict):
-    id: str
-    status: Literal["running"] | Literal["needs_input"] | Literal["idle"] | Literal["failed"] | Literal["stopped"] | Literal["closed"]
-    warnings: list[str]
-
-class Cap_browser_agent_ListBrowserAgentsOptions_In(TypedDict):
-    open: NotRequired[bool]
-
-class Cap_browser_agent_ListBrowserAgentsResult_Out(TypedDict):
-    sessions: list[Cap_browser_agent_BrowserAgentSummary_Out]
-    warnings: list[str]
-
-class Cap_browser_agent_BrowserAgentSummary_Out(TypedDict):
-    id: str
-    status: Literal["running"] | Literal["needs_input"] | Literal["idle"] | Literal["failed"] | Literal["stopped"] | Literal["closed"]
-    task: str
-    backend: str
-    model: str
-    question: Cap_browser_agent_BrowserAgentQuestion_Out | None
-    createdAt: str
-    closedAt: str | None
-    holdsSlot: bool
-
-class Cap_browser_agent_WatchLinkResult_Out(TypedDict):
-    id: str
-    watchUrl: str
-    warnings: list[str]
-
 class Cap_browser_agent_OpenBrowserOptions_In(TypedDict):
     runId: NotRequired[str]
     want: NotRequired[str]
@@ -650,6 +568,60 @@ class Cap_browser_agent_FinishBrowserResult_Out(TypedDict):
     found: bool
     result: Any
     warnings: list[str]
+
+class Cap_browser_agent_StopBrowserAgentResult_Out(TypedDict):
+    id: str
+    status: Literal["running"] | Literal["needs_input"] | Literal["idle"] | Literal["failed"] | Literal["stopped"] | Literal["closed"]
+    warnings: list[str]
+
+class Cap_browser_agent_ListBrowserAgentsOptions_In(TypedDict):
+    open: NotRequired[bool]
+
+class Cap_browser_agent_ListBrowserAgentsResult_Out(TypedDict):
+    sessions: list[Cap_browser_agent_BrowserAgentSummary_Out]
+    warnings: list[str]
+
+class Cap_browser_agent_BrowserAgentSummary_Out(TypedDict):
+    id: str
+    status: Literal["running"] | Literal["needs_input"] | Literal["idle"] | Literal["failed"] | Literal["stopped"] | Literal["closed"]
+    task: str
+    backend: str
+    model: str
+    question: Cap_browser_agent_BrowserAgentQuestion_Out | None
+    createdAt: str
+    closedAt: str | None
+    holdsSlot: bool
+
+class Cap_browser_agent_BrowserAgentQuestion_Out(TypedDict):
+    kind: Literal["question"] | Literal["takeover"]
+    question: str
+
+class Cap_browser_agent_WatchLinkResult_Out(TypedDict):
+    id: str
+    watchUrl: str
+    warnings: list[str]
+
+class Cap_browser_agent_BrowserAgentStatusOptions_In(TypedDict):
+    cursor: NotRequired[str]
+
+class Cap_browser_agent_BrowserAgentStatusResult_Out(TypedDict):
+    id: str
+    status: Literal["running"] | Literal["needs_input"] | Literal["idle"] | Literal["failed"] | Literal["stopped"] | Literal["closed"]
+    question: Cap_browser_agent_BrowserAgentQuestion_Out | None
+    result: str | None
+    error: str | None
+    steps: list[Cap_browser_agent_BrowserAgentStep_Out]
+    cursor: str
+    task: str
+    backend: str
+    model: str
+    closed: bool
+    warnings: list[str]
+
+class Cap_browser_agent_BrowserAgentStep_Out(TypedDict):
+    at: str
+    kind: Literal["thinking"] | Literal["action"] | Literal["message"]
+    text: str
 
 class Cap_bundles_checkAvailability_items_item_In(TypedDict):
     url: str
@@ -4030,38 +4002,6 @@ class Cap_vacation_rental_VacationRentalQuote_Out(TypedDict):
 class Cap_vacation_rental_VacationRentalQuote_Out_lines_item_Out(TypedDict):
     description: str
     price: str | None
-
-class Cap_video_editing_EditFootageOptions_In(TypedDict):
-    video: str
-    trim: NotRequired[Cap_video_editing_EditFootageOptions_In_trim_In]
-    cuts: NotRequired[Sequence[Cap_video_editing_TimeRange_In]]
-    blurFaces: NotRequired[bool]
-    blur: NotRequired[Sequence[Cap_video_editing_BlurRegion_In]]
-    instructions: NotRequired[str]
-    maxCostUsd: NotRequired[float]
-    timeoutMs: NotRequired[float]
-
-class Cap_video_editing_EditFootageOptions_In_trim_In(TypedDict):
-    start: NotRequired[float | str]
-    end: NotRequired[float | str]
-
-class Cap_video_editing_TimeRange_In(TypedDict):
-    start: float | str
-    end: float | str
-
-class Cap_video_editing_BlurRegion_In(TypedDict):
-    start: float | str
-    end: float | str
-    what: str
-
-class Cap_video_editing_FootageEditStarted_Out(TypedDict):
-    id: str
-    status: Literal["running"]
-    watchUrl: str
-    videoId: str
-    studioUrl: str
-    edits: list[str]
-    warnings: list[str]
 
 class Cap_video_library_homeFeed_options_In(TypedDict):
     limit: NotRequired[float]
@@ -11188,6 +11128,7 @@ class Prv_app_store_ListReviewsResult_Out(TypedDict):
     app: str
     page: float
     pagesRead: float
+    source: Literal["rss"] | Literal["web"]
     limit: float
     sortBy: Literal["mostRecent"] | Literal["mostHelpful"]
     country: str
@@ -11204,6 +11145,11 @@ class Prv_app_store_AppStoreReview_Out(TypedDict):
     helpfulVotes: float
     totalVotes: float
     updated: str
+    developerResponse: Prv_app_store_AppStoreReview_Out_developerResponse_u0_Out | None
+
+class Prv_app_store_AppStoreReview_Out_developerResponse_u0_Out(TypedDict):
+    body: str
+    modified: str
 
 class Prv_app_store_ListTodayStoriesArgs_In(TypedDict):
     device: NotRequired[Literal["iphone"] | Literal["ipad"] | Literal["mac"]]
@@ -18889,6 +18835,7 @@ class Prv_booking_com_SearchPropertyListing_Out(TypedDict):
     url: str
     pricePerNight: float | None
     totalPrice: float | None
+    taxesAndFees: float | None
     rating: float | None
     reviewCount: float | None
 
@@ -18931,6 +18878,7 @@ class Prv_booking_com_AvailableUnit_Out(TypedDict):
     freeCancellation: bool
     pricePerNight: float | None
     totalPrice: float | None
+    taxesAndFees: float | None
     originalTotalPrice: float | None
 
 class Prv_booking_com_CheckPriceArgs_In(TypedDict):
@@ -18952,6 +18900,7 @@ class Prv_booking_com_RoomRate_Out(TypedDict):
     sleeps: float | None
     pricePerNight: float | None
     totalPrice: float | None
+    taxesAndFees: float | None
     roomsLeft: float | None
     cancellationPolicy: Literal["free_cancellation"] | Literal["non_refundable"] | Literal["cancellation_fee"] | None
     cancellationDetail: str | None
@@ -63427,18 +63376,15 @@ class Prv_ihg_ihgRow_Out(TypedDict):
     id: str
     brandCode: str
     availabilityStatus: str
-    lowestCashOnlyCost: Prv_ihg_ihgRow_Out_lowestCashOnlyCost_u0_Out | None
-    highestCashOnlyCost: Prv_ihg_ihgRow_Out_highestCashOnlyCost_u0_Out | None
+    lowestCashOnlyCost: Prv_ihg_ihgCost_Out | None
+    highestCashOnlyCost: Prv_ihg_ihgCost_Out | None
     propertyCurrency: str | None
     distance: float | None
     distanceKm: float | None
 
-class Prv_ihg_ihgRow_Out_lowestCashOnlyCost_u0_Out(TypedDict):
+class Prv_ihg_ihgCost_Out(TypedDict):
     baseAmount: str
-    ratePlanType: str | None
-
-class Prv_ihg_ihgRow_Out_highestCashOnlyCost_u0_Out(TypedDict):
-    baseAmount: str
+    amountAfterTax: str | None
     ratePlanType: str | None
 
 class Prv_ihg_searchDestinations_args_In(TypedDict):
@@ -75920,6 +75866,7 @@ class Prv_lululemon_PublishedProductAttributes_Out(TypedDict):
     sleeveLength: str | None
     rise: str | None
     waistband: str | None
+    garmentLength: str | None
     inseam: str | None
     legShape: str | None
     fit: str | None
@@ -104008,6 +103955,68 @@ class Prv_sam_gov_SamOpportunityRow_Out(TypedDict):
     publishDate: str | None
     responseDate: str | None
     url: str
+
+class Prv_sameday_costco_searchProducts_args_In(TypedDict):
+    query: str
+    postalCode: str
+    page: NotRequired[float]
+    pageSize: NotRequired[float]
+
+class Prv_sameday_costco_SamedayCostcoSearch_Out(TypedDict):
+    results: list[Prv_sameday_costco_SamedayCostcoProductRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    postalCode: str
+
+class Prv_sameday_costco_SamedayCostcoProductRow_Out(TypedDict):
+    productId: str
+    name: str
+    size: str | None
+    brand: str | None
+    price: str | None
+    fullPrice: str | None
+    pricePerUnit: str | None
+    available: bool | None
+    stockLevel: str | None
+    imageUrl: str | None
+    url: str
+
+class Prv_sameday_costco_getProduct_args_In(TypedDict):
+    product: str
+    postalCode: str
+
+class Prv_sameday_costco_SamedayCostcoProduct_Out(TypedDict):
+    productId: str
+    name: str
+    size: str | None
+    brand: str | None
+    price: str | None
+    fullPrice: str | None
+    pricePerUnit: str | None
+    available: bool | None
+    stockLevel: str | None
+    imageUrl: str | None
+    url: str
+    postalCode: str
+    category: str | None
+    description: str | None
+    sections: list[Prv_sameday_costco_SamedayCostcoProduct_Out_sections_item_Out]
+
+class Prv_sameday_costco_SamedayCostcoProduct_Out_sections_item_Out(TypedDict):
+    heading: str
+    text: str
+
+class Prv_sameday_costco_getStore_args_In(TypedDict):
+    postalCode: str
+
+class Prv_sameday_costco_SamedayCostcoStore_Out(TypedDict):
+    postalCode: str
+    delivers: bool
+    shopId: str | None
+    serviceTypes: list[str]
 
 class Prv_samsclub_SamsclubCategoryItem_Out(TypedDict):
     id: str
@@ -135618,6 +135627,7 @@ class Prv_yelp_YelpCollection_Out(TypedDict):
     followerCount: float | None
     placeCount: float | None
     businesses: list[Prv_yelp_YelpCollectionBusiness_Out]
+    coverage: Prv_yelp_ListCoverage_Out
 
 class Prv_yelp_YelpCollectionBusiness_Out(TypedDict):
     alias: str | None
@@ -137952,165 +137962,37 @@ class Cap_brand(Protocol):
         """
 
 class Cap_browser_agent(Protocol):
-    """**WHAT IT IS: a one-shot live browser for ONE task on a site nothing in the library
-    covers** — it reads or operates a page in a few minutes and then it is done. It does not
-    watch or poll by itself. On a public page with no login or CAPTCHA it runs to completion
-    unattended, so a script can start and poll it over a list or on a schedule; a login
-    inside it needs your user present every session unless the task itself spells out a
-    username and password, which are then typed with no pause and echoed back by
-    `status(id).task`, so only for throwaway or demo accounts (but you can send new
-    instructions to the same session with `send()` and the login persists). A standing watch
-    or a daily job on a SIGNED-IN site is NOT a fit for this agent — say so and point at
-    what is. Signed-in: MCP `add_connection` with domain, or POST /v1/connections/link
-    `{"provider":"site:<domain>"}`; save login; `bowmark.read.page(url, { connection })` 7
-    days. An action on a signed-in site, rather than a read, needs a typed provider with
-    stored secrets. **NOT FOR MOVING MONEY.** A trade or buy/sell order on a brokerage, a
-    withdrawal, or a transfer between accounts is out of scope, even on a login the user
-    holds. A direct call here is not code-blocked, so the refusal is the caller's to act on:
-    tell the user it is out of scope and stop. **WHEN it fits** (a lookup came back with
-    nothing, or a function failed on the site): it is billed per turn to your user's account
-    — a typical 20-step task costs roughly $2–$6 all in (budget $0.10–$0.30 per model turn;
-    worked example on the docs site's Pricing page, under 'Hosted browser agents'). That is
-    a short task, and it is `start`'s price: `open`, which you drive yourself with no
-    Bowmark model, costs only browser time, a few US cents for a short session. A checkout,
-    any flow past 20 steps, or a run that retries or corrects a step costs more than that
-    figure. If your user asked you to get the thing done, `start({ task })` and in the same
-    reply tell them it is running, that it costs money, and give them the `watchUrl`. A
-    login only they hold does not stop it — they sign in themselves on the live browser
-    through that link, no saved credentials needed. **That sign-in is the real site, under
-    their real account — never a copy inside Bowmark's own browser.** Anything it adds to a
-    cart, saves to a wishlist or submits there is on their account on the real site, exactly
-    as if they had clicked it themselves, so it is there when they check out or return to
-    the site later in their own browser. Running in Bowmark's browser is about WHERE the
-    clicking happens, not where the result lives. **Either way, never leave it
-    unmentioned:** if you hold off for any reason, your reply must name this option — what
-    it would do, that it is billed, and that they can sign in on the live page — rather than
-    ending on a manual workaround alone. After `start` in one run, call `status(id)` from
-    LATER runs — the 90s wall-clock cap is on each `run()`, NOT on the agent, which keeps
-    working between them. **A normal task takes 1-3 minutes; give it up to 5 before your own
-    code gives up** — any client deadline shorter than that cuts off runs that were about to
-    finish. When `status` returns `needs_input`, relay `question` to your user and `send`
-    their answer. When it returns `idle`, read `result` and `stop(id)`. Always `stop` a
-    session when done — an idle browser keeps costing money. **A turn that runs too long is
-    cancelled automatically:** Bowmark itself cuts off any turn stuck past a few minutes
-    with no result and reports status `failed` (see `error` for what it was last doing)
-    rather than leaving you polling forever — the session stays open, so `send` a narrower
-    instruction or `stop` it. **One task = one independent goal. Do not bundle multiple date
-    ranges, SKUs, or queries into one task — the agent may silently reuse a single search
-    result across all of them with no warning. Start separate sessions for each.** Reading
-    every row of ONE list under ONE filter (one date range on one orders page, paged) is one
-    goal, not a bundle; a few pages is ordinary, and how many one session gets through is
-    not measured, so test it on the target before relying on hundreds of rows. RUN-ONLY: a
-    typed session cannot call it — start in one run and poll status from later runs, never
-    in a loop.
+    """**WHAT IT IS: a live Bowmark browser that YOU drive, step by step, for ONE task after a
+    site's own function failed.** `open(url)` returns the page as indexed elements and text;
+    `act(id, action)` takes one step (click, type, select, key, scroll, goto, back, wait)
+    and returns the page again; `finish(id, result)` closes it with what you got. No Bowmark
+    agent runs: your own reasoning picks every step. Billed only for the browser's time
+    open, a few US cents for a short session and more the longer it stays open. Holds one of
+    the account's 3 session slots until `finish` or `stop`. The browser clears most bot
+    challenges by itself: never click or type on one. A login or CAPTCHA only your user can
+    pass: give them the `watchUrl` that `open` returns, and they act in the live browser.
+    Each `act` is its own run call (a run stops at 90 s), so a long task is many short runs.
+    **NOT FOR MOVING MONEY.** A trade or buy/sell order, a withdrawal or a transfer between
+    accounts is out of scope. Bowmark's own browser agent (`start`, `send`) was removed on
+    2026-12-24; `status(id)` still reads what an old session stored.
     """
 
-    async def start(self, options: Cap_browser_agent_StartBrowserAgentOptions_In, /) -> Cap_browser_agent_StartBrowserAgentResult_Out:
-        """A one-shot live browser for ONE task on a site nothing in the library covers; returns
-        `id` and `watchUrl`. Never for moving money: a trade, an order, a withdrawal or a
-        transfer between accounts is out of scope. When the task names the site (a URL or a host
-        like example.com), Bowmark may first try a fast agent INSIDE `start` (usually 5-20 s, at
-        most ~40 s): if it finishes, `start` returns `status: "idle"` and the answer is already
-        in `status(id).result`; otherwise Bowmark's own browser agent (backend `"kernel"`) runs
-        the session and `start` returns `running`. Handle both. A fast-agent turn that ran no
-        steps and was asked to search or look something up is never used as the answer: it falls
-        through to the Kernel agent the same way. `backend` (default `"auto"`) decides this:
-        pass `backend: "kernel"` to skip the fast agent entirely (`"browser_use"` is retired and
-        runs on `"kernel"`), and read the `backend` field of the returned object to see which
-        one ran. Not a watcher — it does not poll by itself; on a public page with no login or
-        CAPTCHA a script can start and poll it unattended, while a login needs your user present
-        every run. Signed-in: MCP `add_connection` with domain, or POST /v1/connections/link
-        `{"provider":"site:<domain>"}`; save login; `bowmark.read.page(url, { connection })` 7
-        days. Billed per turn: if your user already asked you to get the thing done, start it
-        and in the same reply tell them it is running, that it costs money, and give them
-        `watchUrl` — a login only they hold is signed in there, on the live page, as their real
-        account on the real site, so anything the agent then adds to a cart or saves is really
-        on their account rather than lost inside Bowmark's own browser. Otherwise tell them what
-        it costs and get a yes before you start it. Either way, never end on a manual workaround
-        without mentioning this option and its cost. **Same question, same answer:** for a
-        lookup your app repeats, put the exact search page's URL in `task`, not just the site —
-        a site with two ways to search can otherwise be entered differently each run and give
-        two different answers. **One session = one independent goal** — never bundle multiple
-        date ranges, SKUs or queries into one session; the agent silently reuses results across
-        them. Start a separate session for each distinct query. One list read in full under one
-        filter, across its pages, is ONE goal. Then `status(id)` from later runs (each `run()`
-        is capped at 90s; the agent is not — a task normally takes 1-3 minutes, so do not give
-        up on it before 5); on `needs_input` relay `question` and `send` the answer; on `idle`
-        read `result` and `stop(id)`. A login persists for the life of the session, so later
-        `send()` calls into the same session do not need re-authentication. Always stop sessions
-        when done — idle browsers keep costing money. Account limit: 3 open sessions, counting
-        ones still starting — start 9 at once and 3 run while 6 are refused with the limit
-        error, so start at most 3 and `stop()` one before starting the next.
-        """
-
-    async def status(self, id: str, options: Cap_browser_agent_BrowserAgentStatusOptions_In | None = None, /) -> Cap_browser_agent_BrowserAgentStatusResult_Out:
-        """Reads a session: `running`, `needs_input` (relay `question` to your user, answer with
-        `send`), `idle` (done — read `result`), `failed`, `stopped` or `closed`. A turn stuck
-        too long with no result is cancelled automatically and reads `failed` — see `error` for
-        what it was last doing. A site that blocks the browser outright (a bot wall, not a login
-        or captcha) also reads `failed`, quickly, with `error` starting `blocked: ` — nobody can
-        take over and clear that, so treat it as a hard failure for that site rather than
-        retrying. `error` starting `merchant_verification_failed: ` is a DIFFERENT failure, from
-        BOWMARK's own side rather than the site: a safety check could not confirm the page the
-        agent reached matches the merchant the task named, which can fire on an ordinary
-        non-merchant page (a government portal, a reference site) as well as on a real mismatch
-        — it is not a bot wall and not evidence the site refused anything. `error` starting
-        `connection_failed: ` is also BOWMARK's own side: the browser's network path never
-        reached the site at all (a proxy/tunnel error), so it is not the site answering and a
-        fresh `start` may simply succeed. `error` starting `site_unreachable: ` is the opposite
-        case: the address the browser was loading does not exist in DNS, so the site is gone
-        from that address and no retry will help. `error` starting `site_certificate_invalid: `
-        is the site's own TLS certificate being expired or invalid — the site's fault, not
-        Bowmark's, and no retry will help. Pass the previous `cursor` for only new steps, and
-        `waitMs` (≤ 45000 — kept under the ~60s at which most chat clients kill a tool call) to
-        wait for a change instead of polling tightly.
-        """
-
-    async def send(self, id: str, message: str, options: Cap_browser_agent_SendBrowserAgentOptions_In | None = None, /) -> Cap_browser_agent_SendBrowserAgentResult_Out:
-        """Sends the agent a follow-up in the same session: an answer to its question, the go-ahead
-        after your user took over, or a new instruction for a different task. The login
-        persists, so you do not need to re-authenticate. Runs when its current turn ends, or at
-        once with `interrupt: true`. Each turn is billed.
-        """
-
-    async def stop(self, id: str, /) -> Cap_browser_agent_StopBrowserAgentResult_Out:
-        """Stops the agent and shuts its browser; the watch link stops working. Always `stop()` a
-        session when you are done with it — an open browser keeps costing money until Bowmark
-        closes it after 20 idle minutes, and the session counts against your 3-session
-        concurrent limit until it is stopped, whether it is idle, waiting on a question, or
-        `failed`.
-        """
-
-    async def list(self, options: Cap_browser_agent_ListBrowserAgentsOptions_In | None = None, /) -> Cap_browser_agent_ListBrowserAgentsResult_Out:
-        """Lists this account's browser agent sessions (open ones by default) — check how many
-        you're holding before starting a new one, especially when looping. Every session it
-        lists — idle, needs_input or `failed` alike — counts against the 3-session concurrent
-        limit until you `stop(id)` it; each row's `holdsSlot` says whether it still occupies
-        that limit.
-        """
-
-    async def watchLink(self, id: str, /) -> Cap_browser_agent_WatchLinkResult_Out:
-        """Makes a NEW watch link for an open session, for when the one from `start` was lost. The
-        previous link stops working.
-        """
-
     async def open(self, url: str, options: Cap_browser_agent_OpenBrowserOptions_In | None = None, /) -> Cap_browser_agent_OpenBrowserResult_Out:
-        """LAST RESORT, only after a site's own function failed and the run's next step points here
-        (a retry the failure calls 'later' need not come first): continues that run in a live
-        Bowmark browser at `url` that YOU drive, step by step, with your own reasoning (no
-        Bowmark agent runs). Pass the failed run's `runId` (from its result) and `want` (what
-        you still need, in a sentence) as options, so the session is recorded against that run.
-        Returns the page as indexed elements and text; call `act(id, action)` for each step,
-        then `finish(id, result)` with what you got (or `null`), which closes the browser;
-        `stop(id)` also closes it. Billed only for its time open, a few US cents for a short
-        session (no Bowmark model runs, so the per-turn agent price of `start` does not apply).
-        When a failed run's next step points here, it is part of the request your user already
-        made: open it without stopping to ask again, and say in one line of your answer that
-        this part came from a billed Bowmark browser. Holds one of the 3 session slots until
-        closed. The browser clears most bot challenges (CAPTCHAs, Cloudflare checks) by itself:
-        never click or type on one; when `page.challenge` is set, `act(id, { action: "wait",
-        seconds: 15 })` and look again, up to 4 times, then carry on, or stop and report the
-        site and challenge.
+        """LAST RESORT, only after a site's own function failed (never for moving money: no trade,
+        order, withdrawal or transfer) and the run's next step points here (a retry the failure
+        calls 'later' need not come first): continues that run in a live Bowmark browser at
+        `url` that YOU drive, step by step, with your own reasoning (no Bowmark agent runs).
+        Pass the failed run's `runId` (from its result) and `want` (what you still need, in a
+        sentence) as options, so the session is recorded against that run. Returns the page as
+        indexed elements and text; call `act(id, action)` for each step, then `finish(id,
+        result)` with what you got (or `null`), which closes the browser; `stop(id)` also closes
+        it. Billed only for its time open, a few US cents for a short session. When a failed
+        run's next step points here, it is part of the request your user already made: open it
+        without stopping to ask again, and say in one line of your answer that this part came
+        from a billed Bowmark browser. Holds one of the 3 session slots until closed. The
+        browser clears most bot challenges (CAPTCHAs, Cloudflare checks) by itself: never click
+        or type on one; when `page.challenge` is set, `act(id, { action: "wait", seconds: 15 })`
+        and look again, up to 4 times, then carry on, or stop and report the site and challenge.
         """
 
     async def act(self, id: str, action: Cap_browser_agent_BrowserAction_In | None = None, /) -> Cap_browser_agent_ActBrowserResult_Out:
@@ -138125,6 +138007,31 @@ class Cap_browser_agent(Protocol):
         any non-empty `result`; pass `null` when it did not). The failed run itself still reads
         as it did: present `result` as what the Bowmark browser found after the function fell
         short, never as the function's own answer. Returns `result` unchanged.
+        """
+
+    async def stop(self, id: str, /) -> Cap_browser_agent_StopBrowserAgentResult_Out:
+        """Closes a browser session; the watch link stops working. Always close a session when you
+        are done with it (`finish` or `stop`): an open browser keeps costing money until Bowmark
+        closes it after 20 idle minutes, and it counts against your 3-session concurrent limit
+        until it is closed.
+        """
+
+    async def list(self, options: Cap_browser_agent_ListBrowserAgentsOptions_In | None = None, /) -> Cap_browser_agent_ListBrowserAgentsResult_Out:
+        """Lists this account's browser sessions (open ones by default). Check how many you hold
+        before opening another: each row's `holdsSlot` says whether it still occupies one of the
+        3 slots.
+        """
+
+    async def watchLink(self, id: str, /) -> Cap_browser_agent_WatchLinkResult_Out:
+        """Makes a NEW watch link for an open session, for when the one from `open` was lost. The
+        previous link stops working.
+        """
+
+    async def status(self, id: str, options: Cap_browser_agent_BrowserAgentStatusOptions_In | None = None, /) -> Cap_browser_agent_BrowserAgentStatusResult_Out:
+        """Reads what a session stored: its `status`, `task`, `steps` and, for an old session
+        Bowmark's own agent ran before it was removed on 2026-12-24, its stored `result` (or
+        `error`). It asks no vendor and waits for nothing. For a browser you drive, `act(id)`
+        with no action is how you read the page.
         """
 
 class Cap_bundles(Protocol):
@@ -140236,27 +140143,6 @@ class Cap_vacation_rental(Protocol):
         nights, nightly rate and line items, or the reason the dates cannot be booked.
         """
 
-class Cap_video_editing(Protocol):
-    """Changes the FOOTAGE of a video on the caller's own YouTube channel — trim it, cut parts
-    out, blur faces or specific things — by handing exact instructions for YouTube Studio's
-    editor to a hosted browser agent. Billed per turn like bowmark.browser_agent, and the
-    account holder signs in to YouTube on the live browser when asked. For the title,
-    description, tags or privacy use bowmark.video_library.updateVideo instead — that needs
-    no browser agent.
-    """
-
-    async def editFootage(self, options: Cap_video_editing_EditFootageOptions_In, /) -> Cap_video_editing_FootageEditStarted_Out:
-        """Trims, cuts or blurs one of the caller's own YouTube videos by starting a hosted browser
-        agent in YouTube Studio's editor with exact instructions, and returns the session at
-        once. It is a browser agent session like any other: BILLED per turn to your user's
-        account, one of their 3 open sessions, and followed from LATER runs with
-        bowmark.browser_agent.status(id) → send(id, …) → stop(id). Tell your user it is running,
-        that it costs money, and give them `watchUrl` — the agent will ask them to sign in to
-        YouTube there, because it does not carry Bowmark's saved sign-in. Only the edits you
-        pass are made; the title, privacy and everything else are left alone. YouTube keeps
-        processing a saved edit for a while afterwards. RUN-ONLY.
-        """
-
 class Cap_video_library(Protocol):
     """Reads and writes the caller's OWN YouTube account: Watch Later, likes, playlists,
     channel videos — uploading a video file, changing its title, description, tags,
@@ -140349,9 +140235,8 @@ class Cap_video_library(Protocol):
         for it, because it is live to everyone at once under their name. Returns once YouTube
         has the file, with `status: "processing"` — encoding takes a few minutes, and `myVideos`
         shows when it is done. The whole upload must finish inside the run's deadline (measured
-        ~12s for a small file), so very large files will not fit. To trim, cut or blur the
-        footage afterwards, use `bowmark.video_editing.editFootage`. Needs a YouTube sign-in,
-        and a YouTube channel on the account (`createChannel`).
+        ~12s for a small file), so very large files will not fit. Needs a YouTube sign-in, and a
+        YouTube channel on the account (`createChannel`).
         """
 
     async def updateVideo(self, options: Cap_video_library_UpdateVideoOptions_In, /) -> Cap_video_library_VideoEdit_Out:
@@ -140359,8 +140244,7 @@ class Cap_video_library(Protocol):
         (replaces the whole list), category or privacy (e.g. make a private upload public). Send
         only what should change; the answer lists what YouTube confirmed and the video as it now
         reads. If YouTube takes some fields and refuses others, it throws and names which ones
-        ARE live. This edits details, not footage — to trim, cut or blur the video itself use
-        `bowmark.video_editing.editFootage`. Needs a YouTube sign-in.
+        ARE live. This edits details, not footage. Needs a YouTube sign-in.
         """
 
     async def setThumbnail(self, options: Cap_video_library_SetThumbnailOptions_In, /) -> Cap_video_library_ThumbnailSet_Out:
@@ -140852,8 +140736,8 @@ class Prv_abercrombie(Protocol):
 
     async def getProduct(self, query: Prv_abercrombie_abercrombieProductQuery_In, /) -> Prv_abercrombie_abercrombieProduct_Out:
         """Reads one Abercrombie & Fitch product in full, the way its own product page does — pass
-        the product `url` or the bare `id` from the end of one. Returns the name, the site's
-        fabric label and fit copy, the long description, the current price RANGE across that
+        the product `url` or the bare `id` from the end of one. Returns the name, what it is
+        made of and fit copy, the long description, the current price RANGE across that
         colourway's size SKUs with the pre-markdown `listPrice` range and an `onSale` flag
         derived from the split, the schema.org availability, star rating and review count, the
         full image set, the product's breadcrumb trail, EVERY colourway of the same style (each
@@ -143481,10 +143365,10 @@ class Prv_app_store(Protocol):
         """Read one app the way its store listing reads: name, developer and seller, price, average
         rating and rating count (overall and for the current version), category and genres, the
         full description, what's new in this version, version, size, minimum iOS, languages, age
-        rating, release and last-update dates, the icon, and every iPhone, iPad and Apple TV
-        screenshot URL — from a numeric app id, its bundle id, or an apps.apple.com URL a person
-        pasted, whose country picks the storefront. The core read of the provider, and the
-        cheapest call in it: one request.
+        rating, release and last-update dates, the icon, and every iPhone and iPad screenshot
+        URL (Apple TV ones only for an app made just for Apple TV) — from a numeric app id, its
+        bundle id, or an apps.apple.com URL a person pasted, whose country picks the storefront.
+        The core read of the provider, and the cheapest call in it: one request.
         """
 
     async def getApps(self, args: Prv_app_store_GetAppsArgs_In, /) -> Prv_app_store_GetAppsResult_Out:
@@ -147490,8 +147374,9 @@ class Prv_booking_com(Protocol):
         """Check a specific property's own room rate table for given dates — every room offered,
         its price in USD, how many are left, cancellation policy and whether breakfast is
         included. `rates[].totalPrice` and `rates[].pricePerNight` are USD in Bowmark's
-        production route. Each rate is ONE room for the whole stay, whatever `rooms` is: for
-        several rooms add up the ones you pick, by `sleeps`.
+        production route and usually leave taxes out: the guest pays `totalPrice` plus
+        `rates[].taxesAndFees`. Each rate is ONE room for the whole stay, whatever `rooms` is:
+        for several rooms add up the ones you pick, by `sleeps`.
         """
 
     async def listPropertyReviews(self, args: Prv_booking_com_GetPropertyArgs_In, /) -> Prv_booking_com_listPropertyReviews_return_Out:
@@ -158393,11 +158278,13 @@ class Prv_eventbrite(Protocol):
 
     async def searchEvents(self, args: Prv_eventbrite_EventbriteSearchArgs_In, /) -> Prv_eventbrite_EventbriteSearchResult_Out:
         """Searches live events by location (a city/region like "New York, NY", or the literal
-        string "online"), with an optional category or free-text keyword, an optional free: true
-        (free events only) and an optional date range ("startDate", "endDate" or both,
-        YYYY-MM-DD; one alone leaves the other end open), and returns each match's id, title,
-        url, start time, timezone and venue. Paged (20/page); call again with "page"
-        incremented. Ticket price is NOT on this result — call getEvent for it.
+        string "online"), with an optional category (one of Eventbrite's own, such as
+        "business", "science-and-tech", "music" or "food-and-drink", which filters; any other
+        word is a keyword, whose matches come first), an optional free: true (free events only)
+        and an optional date range ("startDate", "endDate" or both, YYYY-MM-DD; one alone leaves
+        the other end open), and returns each match's id, title, url, start time, timezone and
+        venue. Paged (20/page); call again with "page" incremented. Ticket price is NOT on this
+        result — call getEvent for it.
         """
 
     async def getEvent(self, args: Prv_eventbrite_getEvent_args_In, /) -> Prv_eventbrite_EventbriteEventDetail_Out:
@@ -167819,8 +167706,10 @@ class Prv_ihg(Protocol):
     async def search(self, args: Prv_ihg_search_args_In, /) -> list[Prv_ihg_ihgRow_Out]:
         """Searches IHG's live cash availability for a destination and increasing ISO
         check-in/check-out dates. Returns IHG's hotel mnemonic, brand code, availability status,
-        cash-price range, currency and distance; IHG's availability endpoint does not include
-        display names. An empty list means IHG has no hotel in the radius.
+        cash-price range per room and night (`amountAfterTax` is what the guest pays,
+        `baseAmount` leaves fees and taxes out), currency and distance; IHG's availability
+        endpoint does not include display names. An empty list means IHG has no hotel in the
+        radius.
         """
 
     async def searchDestinations(self, args: Prv_ihg_searchDestinations_args_In, /) -> list[Prv_ihg_ihgDestination_Out]:
@@ -186415,6 +186304,24 @@ class Prv_sam_gov(Protocol):
         includeInactive is true.
         """
 
+class Prv_sameday_costco(Protocol):
+    """Costco's Same-Day delivery storefront: search products and read one product's price and
+    stock for a US ZIP code, no sign-in.
+    """
+
+    async def searchProducts(self, args: Prv_sameday_costco_searchProducts_args_In, /) -> Prv_sameday_costco_SamedayCostcoSearch_Out:
+        """Searches Costco Same-Day for the warehouse that delivers to a US ZIP, returning Same-Day
+        prices and stock (not costco.com shipping prices).
+        """
+
+    async def getProduct(self, args: Prv_sameday_costco_getProduct_args_In, /) -> Prv_sameday_costco_SamedayCostcoProduct_Out:
+        """One Same-Day product's price, unit price, stock, ingredients and details for a US ZIP,
+        by productId or sameday.costco.com product url.
+        """
+
+    async def getStore(self, args: Prv_sameday_costco_getStore_args_In, /) -> Prv_sameday_costco_SamedayCostcoStore_Out:
+        """Whether Costco Same-Day delivers to a US ZIP code."""
+
 class Prv_samsclub(Protocol):
     """Sam's Club (samsclub.com) — club-priced product search, product detail, club-level
     stock, club locator, membership plans and more. search reads the site's own live catalog
@@ -200736,12 +200643,14 @@ class Prv_yelp(Protocol):
         Read-only.
         """
 
-    async def getCollection(self, ref: str, /) -> Prv_yelp_YelpCollection_Out:
+    async def getCollection(self, ref: str, after: str, /) -> Prv_yelp_YelpCollection_Out:
         """Reads a public Yelp collection (a member's named list of places) from its
         /collection/<id> url: title, description, owner (id for getUser, name), follower count,
         how many places it holds, and the first page of up to 30 businesses (alias for
-        getBusiness, name, rating, review count, city, photo). Takes the share url or the bare
-        id. Read-only.
+        getBusiness, name, rating, review count, city, photo), 30 at a time: pass
+        `coverage.nextCursor` back as the second argument `after` to read the next page
+        (`coverage.available` is the list's own count; the cursor is null on the last page).
+        Takes the share url or the bare id. Read-only.
         """
 
     async def getReservationAvailability(self, args: Prv_yelp_YelpReservationAvailabilityArgs_In, /) -> Prv_yelp_YelpReservationAvailability_Out:
@@ -201478,10 +201387,8 @@ class Prv_youtube(Protocol):
         `status: "processing"` — encoding takes minutes. Resumes a dropped transfer from where
         it stopped. Measured 2026-09-24: a small file took ~12s end to end, most of it opening
         YouTube Studio once to get the upload token. The whole upload has to finish inside the
-        run's deadline, so very large files will not fit. To trim, cut or blur the footage
-        afterwards, `bowmark.video_editing.editFootage` hands YouTube Studio's editor to a
-        browser agent. NEEDS A SIGN-IN — call `bowmark.video_library.uploadVideo` rather than
-        this directly.
+        run's deadline, so very large files will not fit. NEEDS A SIGN-IN — call
+        `bowmark.video_library.uploadVideo` rather than this directly.
         """
 
     async def updateVideo(self, input: Prv_youtube_updateVideo_input_In, opts: ConnectionOption | None = None, /) -> Prv_youtube_YoutubeVideoEdit_Out:
@@ -203057,6 +202964,7 @@ class BowmarkProviders(Protocol):
     safeway: Prv_safeway
     saltandstone: Prv_saltandstone
     sam_gov: Prv_sam_gov
+    sameday_costco: Prv_sameday_costco
     samsclub: Prv_samsclub
     samsung: Prv_samsung
     scaletowin: Prv_scaletowin
@@ -203472,7 +203380,6 @@ class Bowmark(Protocol):
     uk_postcode_geocoding: Cap_uk_postcode_geocoding
     used_car_search: Cap_used_car_search
     vacation_rental: Cap_vacation_rental
-    video_editing: Cap_video_editing
     video_library: Cap_video_library
     vision: Cap_vision
     vpn_dedicated_ip: Cap_vpn_dedicated_ip
