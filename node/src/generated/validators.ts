@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 35a2397c91874a0b1f38d6fc69d282792da078b71ae5eac0d2ecaeced0acb0d4
+// Manifest version: 8624f113f71372b7a3a42a2f9a2cba9eb404d8330cdeffecee773bc6fadc8b2c
 // 8364 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "35a2397c91874a0b1f38d6fc69d282792da078b71ae5eac0d2ecaeced0acb0d4",
+  "version": "8624f113f71372b7a3a42a2f9a2cba9eb404d8330cdeffecee773bc6fadc8b2c",
   "units": {
     "address_validation": {
       "defs": {
@@ -18721,9 +18721,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findTheatres": "1427265f34f2a06f",
-        "listShowtimes": "db10bf11b8769cb3",
-        "getSeatMap": "20185e552a330387"
+        "findTheatres": "12195d30e84b80d2",
+        "listShowtimes": "4dfd918428e6ff7f",
+        "getSeatMap": "9cc098ee71f18f2e"
       }
     },
     "providers.americandreamvacations": {

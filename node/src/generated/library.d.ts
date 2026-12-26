@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 35a2397c91874a0b1f38d6fc69d282792da078b71ae5eac0d2ecaeced0acb0d4
+// Manifest version: 8624f113f71372b7a3a42a2f9a2cba9eb404d8330cdeffecee773bc6fadc8b2c
 // 104 capabilities, 1317 providers, 8392 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,880 sites under bowmark.sites, 669,210 functions, sharing 6,922 interface(s).
@@ -14207,7 +14207,7 @@ interface amctheatresMarket {
 interface amctheatresShowtime {
   showtimeId: number;
   movie: string;
-  format: string; // Laser at AMC, IMAX, Dolby Cinema, RealD 3D…
+  format: string; // Laser at AMC, IMAX, Dolby Cinema, RealD 3D…; "" when AMC names none
   features: string[];
   time: string; // theatre-local
   startsAtUtc: string | null;
@@ -14233,7 +14233,7 @@ interface amctheatresSeatMap {
   url: string;
   free: number;
   taken: number;
-  rows: { row: string; seats: { seat: string; kind: string; free: boolean }[]; freeTogether: string[][] /* runs of 2+ free seats side by side */ }[];
+  rows: { row: string; seats: { seat: string; kind: string; free: boolean }[]; freeTogether: string[][] /* runs of 2+ free ordinary seats side by side; wheelchair and companion places are left out */ }[];
 }
 
   /**
@@ -14261,9 +14261,9 @@ interface amctheatresSeatMap {
 
     /**
      * Reads the seat map of one AMC showing: every seat by row with its kind (recliner, wheelchair
-     * space, companion) and whether it is free, the counts, and the runs of free seats side by
-     * side (`freeTogether`). Takes the showtimeId listShowtimes returns. Reads only: it holds and
-     * buys nothing.
+     * space, companion) and whether it is free, the counts, and the runs of free ordinary seats
+     * side by side (`freeTogether`). Takes the showtimeId listShowtimes returns. Reads only: it
+     * holds and buys nothing.
      */
     getSeatMap(showtimeId: number | string): Promise<amctheatresSeatMap>;
   }

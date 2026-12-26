@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 35a2397c91874a0b1f38d6fc69d282792da078b71ae5eac0d2ecaeced0acb0d4
+# Manifest version: 8624f113f71372b7a3a42a2f9a2cba9eb404d8330cdeffecee773bc6fadc8b2c
 # 104 capabilities, 1317 providers, 8364 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -141442,8 +141442,8 @@ class Prv_amctheatres(Protocol):
     async def getSeatMap(self, showtimeId: float | str, /) -> Prv_amctheatres_amctheatresSeatMap_Out:
         """Reads the seat map of one AMC showing: every seat by row with its kind (recliner,
         wheelchair space, companion) and whether it is free, the counts, and the runs of free
-        seats side by side (`freeTogether`). Takes the showtimeId listShowtimes returns. Reads
-        only: it holds and buys nothing.
+        ordinary seats side by side (`freeTogether`). Takes the showtimeId listShowtimes
+        returns. Reads only: it holds and buys nothing.
         """
 
 class Prv_americandreamvacations(Protocol):
