@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 185,724 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 185,723 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2076,7 +2076,6 @@
 = 56cf81c8 getActorByHrc#994ab78b getActorById#fcaef562 getAdverts#5e4c7b24 getComments#d590d914 getPlans#943c3ccc getRandomVideos#b0049fab getSimilarActorsByHrc#e61bbc99 getSpecialOffer#36bfe66c getVideoByHrc#5d730d7a getVideoById#fcaef562 read#5b97bd9f searchActors#01f92fbf searchLatestViewedVideos#69a3b181 searchPurchasedVideos#69a3b181 searchSimilarVideosByHrc#20b293d7 searchSimilarVideosById#a0aa60f5 searchUpcomingVideos#30b7f80e searchVideoTags#2fbad540 searchVideos#69a3b181 searchVideosByActorHrc#46df95b8 searchVideosByActorId#a574ced1
 = 56d3d9af addToCart#19c9e028 createCart#50771620 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#42b46266 getCarousel#947edb2c getCategoryMetadataMasks#36bfe66c getGeoIpLocation#5966bae8 getPage#2281b221 getProduct#1f2df331 getProductMetadataMasks#5966bae8 getSecretboxEstablishment#e4ae0026 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listFaqCategories#5966bae8 listFaqQuestions#5966bae8 listSecretboxFeaturedEstablishments#5966bae8 read#691eed91 resolveUrl#2ae161e6 searchProducts#5ac04471 searchSecretboxEstablishmentPins#8d74bb3b
 = 56dead50 check_lender_licensing#bf6bad07 compare_lenders#02d14863 estimate_loan_payment#2a03ea42 find_lender_alternatives#0d22fb4d find_state_alternatives#c47e7e2c get_borrowing_demand#c856cc7b get_county_economy#daa90357 get_loan_application_fields#99a82ecf get_state_loan_rules#508821dc list_lenders_by_kind#41d1d79f list_podcast_episodes#73c36b1c lookup_lender#9e09532c search_incrediblefi_knowledge#d1a03643
-= 56f47758 getAwHelpdesk2TicketByExternalLink#d2ecb732 getAwHelpdesk2TicketById#7e519a27 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAwHelpdesk2AvailableDepartmentsForCreateTicket#ec302bf7 listAwHelpdesk2TicketList#865ef83b listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#5574235e resolveUrl#2ae161e6 searchProducts#5ac04471
 = 56f5bf66 inspect_image_c2pa#4b9b055b read scan_images_c2pa#946a9cf4 searchProducts
 = 56fcaf30 assistance_overview#b95fee20 assistance_programs#86838a7b assistance_recipient#980ff8df compare_places#236f8694 congress_bill#fd897041 congress_district#b942d1cb congress_find#9f0da6ee congress_member#4d22483b congress_vote#265df6ac congress_votes_on#4eec57b0 contracts_agency#45b6a2ad contracts_aggregate#c1169446 contracts_award#d7d111cb contracts_awards#3332089c contracts_competitors#2a64f573 contracts_exclusions#e56426bf contracts_flows#143c9fc6 contracts_influence#144b2d21 contracts_overview#80313243 contracts_rankings#cb55e9bd contracts_recipient#b033ea1f contracts_relationship#2a88c54b contracts_search#ae9e2015 contracts_signals#81721df7 contracts_subawards#6726e0aa elections_race#d7f461ac elections_races#3496d5bf find_indicators#5cb50fed find_places#a7ffd66d indicator_history#6804ec8e place_indicators#55b211cb place_schools#455eef7a rank_places#26dbef94 school_district#eb127235 school_profile#93702907 schools_search#585791b4 where_to_live#b1255306
 = 570007ee addToCart#688e742d createCart#89f67694 getAmGiftCardPreview#a49b062d getAmGiftCardSetting#5966bae8 getInstallmentPlans#36bfe66c getMenubanner#1b0fef99 getPage#2281b221 getProduct#1f2df331 getProductWarranty#0c498dd3 getRequiresAction#5966bae8 getStoreInfo#36bfe66c getTaxExemptionDetails#a49b062d listCategories#5966bae8 listCategoryProducts#f692c99c listItemCommentData#a49b062d listQuotationItem#5966bae8 listTrendingsearch#77897392 read#b493d058 removeFromCart#bf25f6cb resolveUrl#2ae161e6 searchProducts#5ac04471
@@ -5750,7 +5749,6 @@
 = f2b58b91 getAttraction getDestination getHotel getHotelPrices getNearby getPhotos getQuestions getRestaurant getReview getReviews search searchAttractions searchHotels searchRestaurants
 = f2b6179b search#11d83c4c top_headlines#dd0855f3
 = f2ba5f90 fetchPage#b23f4c83 searchDocs#72f8b1e8
-= f2c3152f check_compatibility#1085fc68 check_light_support#cb6d1d34 get_product_info#1cc3e832 recommend_holster#6623d402 search_guides#11bb0046 validate_dropdown#65cdfe8e
 = f2c63a70 compare_products#58cda3e7 get_product#f7042ad9 search_products#6cda1c24
 = f2cac474 browseCategory browseSection browseTopic changePassword followAuthor followTopic getAccount getArticle getAuthor getBracketCity getCrossword getMagazineIssue getNewsletter getNewsletterIssue getPodcast getProject getRabbithole getRelatedArticles listComments listEvents listFollowedTopics listGames listHeadlines listLatestArticles listMagazineIssues listMostPopular listMyNewsletters listNarratedArticles listNewsletters listPhotoStories listPodcasts listProjects listSavedArticles listSections saveArticle searchArticles searchAuthors setCommentUsername subscribeToNewsletter unfollowTopic unsaveArticle updateAccount
 = f2d775e6 cmb#16d8cb35
@@ -6021,7 +6019,6 @@
 = fe1233e9 get_class_skills#41c612cb get_hero#31cbda95 get_item#37129090 get_season_theme#80ce90b1 list_heroes#26674600 search_items#1505560c
 = fe2070a8 book_call#b0174a4a get_plans#a6449078 list_event_types#6dcc2511 list_open_times#9ebec567 request_demo#3bea6de2
 = fe20aef0 get_blog_post#a54478a5 get_platform_overview#a95f5222 get_pricing_plans#688f2e8f list_changelog_entries#26fbfc76 search_site_content#0bf8fc1a
-= fe35bd7f search_results#b4ff8d04
 = fe383507 asteroid_named_for_place#52d0cfb7 aurora_cameras#69086b3e aurora_from_space#88e00cbd aurora_sightings_near#257b311f calculate_formula#57ae4d68 call_api#1e9b0a0b clouds_above#6670fc0a cme_arrival_forecasts#daea6ffc cme_forecast_track_record#6e2aff66 convert_time#89399c54 day_and_night#0ab69142 earth_events#239be1bb eclipse_landmarks#9b943e6a eclipse_photo_settings#12358a89 find_formulas#3ebf0865 find_nasa_visualization#a4d4755a find_observatories#1ce5baf5 find_satellite_streaks#c2623fca find_us_parks#15c3c172 follow_up_alert#a65117f4 get_analemma#33f83516 get_asteroid_close_approaches#1c2e418e get_aurora#257b311f get_balcony_solar#1e81366d get_calendar_dates#61638382 get_camping#8b0a0041 get_comets_tonight#2e0ba9c0 get_crescent#d29bbdef get_custom_almanac#2016fdb6 get_daily_ephemeris#8fa0af57 get_daily_geek#b86d7254 get_dark_nights#d76d0faf get_daylight_year#70eef9c4 get_deep_sky#e903bca4 get_earliest_sunset#e03ec6c1 get_earth_pictures#daea6ffc get_eclipse#789d430a get_eclipses#a892cc5e get_eclipses_from_place#267af36d get_element_origins#274bd0bd get_exoplanets_tonight#25b52242 get_fireballs#01101940 get_fishing#188a93b5 get_full_moon_heights#b53ce36c get_full_moons#265a66c1 get_geomagnetic_storm#daea6ffc get_golden_hour#0f80601c get_ham_satellite_passes#aec68a67 get_haze_forecast#6670fc0a get_holidays#70eef9c4 get_horizon_calendar#a73f3064 get_hunting#6c903dfe get_learn_questions#a4f46aff get_length_of_day#7f8c8180 get_look_up_events#654af479 get_mars_rover#f05eab06 get_meteors_last_night#7512c82d get_milky_way#45884878 get_mission#e892285c get_month_sky#ccf5f394 get_moon_analemma#d8fdfbf2 get_moon_phases#8befc157 get_nature_calendar#982c6e98 get_nautical_almanac#71fb07b8 get_new_asteroid#eb727f59 get_new_asteroids#2fb8b061 get_ocean_tide#f275949c get_offgrid_solar#677a39d9 get_outdoors_report#2b7530ff get_ozone_layer#88b771ec get_park_light#d9424e2e get_plane_transits#257b311f get_planets_tonight#2f17dd75 get_prayer_times#c084a3be get_qibla#61638382 get_recent_alerts#daea6ffc get_recent_reentries#cf0f0e2b get_relativity_clock#2268c407 get_retrograde#ba88184f get_retrograde_loop#53a37ed2 get_rocket_launches#40f3985f get_rubin_transients#257b311f get_satellite_radio#333f560f get_satellite_transits#62b05772 get_shadow_year#2c31ecd4 get_sky_crossword#6219ff9c get_sky_events#265a66c1 get_sky_log_collections#daea6ffc get_sky_reports_near#e43ccafb get_sky_tonight#803c62eb get_sky_transparency#6670fc0a get_solar_forecast#e31f1ebe get_solar_potential#e31f1ebe get_speeds#1c7122ae get_star_overhead#740b1d8c get_sun_and_moon#fc24efd0 get_sun_and_moon_month#cb8c832e get_sun_constellation#61b67243 get_sun_from_planets#da16e13d get_sun_life#97838ffd get_sun_moon_position#9ace11ab get_sunbathing#257b311f get_sunlight#257b311f get_survival_sheet#e59179ac get_tides#d8b143a9 get_today#fe1ad743 get_tonight#8f21f354 get_view_count#daea6ffc get_visitor_flags#daea6ffc get_zero_shadow_days#002da39f list_api_endpoints#86697ab0 listen_to_the_sky#3f76d3c6 look_up_math_table#92d61f2a mars_rovers#daea6ffc mars_today#daea6ffc match_fireball_sighting#1b456ddc missions_now#daea6ffc moon_events#8b8eda07 moon_feature#75d3635c moon_features_tonight#2f17dd75 moon_geology#ea280c20 moon_temperature#a96af991 plan_exposure#bc716e2a plan_night#eff73926 plan_star_trails#9ad790c0 reduce_sight#6abcda1d search_places#c7e99b3c search_site#2920a50e signal_times#daea6ffc sky_in_other_light#5c9a8217 small_bodies_in_field#7f71090f small_bodies_tonight#c947cae2 spacecraft#60874488 sun_on_date#f3442102 sun_to_earth#daea6ffc webb_now#c0e0451a webb_schedule#ce1a25c4 where_am_i#d4003480 work_sunrise_by_hand#6d11a562 world_feature#64e47f68 world_now#9e50e591
 = fe3a5b37 search_vacation_rentals#5e524cc2
 = fe3b07fb get_collection#e5105ed7 get_collection_program#4d3c6f2c get_movie#f0644321 get_performance#21a3addf get_program#88a7e964 get_program_filters#2e89df5e list_cinemas#f1f5a80f list_collections#49abdf15 list_movies#e6ea69c4 list_specials#0b770373 search#5231dd1f
@@ -58468,7 +58465,7 @@ ativodrive.com.br	05a9bb9e
 atiyaherbs.com	bbc58b40
 atiyehdesign.com	05a9bb9e
 atk-ministry.myshopify.com	a9af6443
-atk.store	bbc58b40
+atk.store	fc552df4
 atkbrasil.com.br	97e5c747
 atkgear.com	97e5c747
 atkinandthyme.co.uk	97e5c747
@@ -83875,7 +83872,7 @@ doodledashlb.com	05a9bb9e
 doodledoods.com	05a9bb9e
 doodyenterprises.net	d4328d3f
 doogee.cc	97e5c747
-doogee.com	2e2c1a57
+doogee.com	134ddf07
 dookan.com	a8234137
 doolhof.co.uk	bb34c1bd
 doomberg.myshopify.com	a9af6443
@@ -92263,7 +92260,6 @@ felina.com	bbc58b40
 feline-guitars.myshopify.com	a9af6443
 felinediabetes.com	05a9bb9e
 felinutri.myshopify.com	a9af6443
-feliubadalo.com	56f47758
 feliway.de	97e5c747
 feliway.it	bbc58b40
 feliwayus.myshopify.com	a9af6443
@@ -142284,6 +142280,7 @@ palmheartpress.myshopify.com	a9af6443
 palmiravintage.myshopify.com	a9af6443
 palmleaf.com.au	bbc58b40
 palmpals.com	2e2c1a57
+palmspringskia.com	da39a3ee
 palmstrading.com	bb34c1bd
 palmtreefashionbeach.com	bbc58b40
 palmundomgmt.myshopify.com	a9af6443
@@ -145011,7 +145008,6 @@ phlegmcomic.myshopify.com	a9af6443
 phlexx60.myshopify.com	a9af6443
 phlf.org	bb34c1bd
 phloxuae.com	bb34c1bd
-phlsterholsters.com	f2c3152f
 phlur.com	2e2c1a57
 phoebephilo.com	a8234137
 phoenix-and-peacock-crafts.myshopify.com	a9af6443
@@ -145351,6 +145347,7 @@ pietronix.myshopify.com	a9af6443
 piex.pa	a8234137
 piezo-winery.myshopify.com	a9af6443
 piezowave.myshopify.com	a9af6443
+pifyapp.com	da39a3ee
 pifyappdemo.myshopify.com	a9af6443
 pigcasso.myshopify.com	a9af6443
 pigging.com	bb34c1bd
@@ -157309,7 +157306,6 @@ satoshokai-110.myshopify.com	a9af6443
 satratraders.co.in	bbc58b40
 satronics.bm	bb34c1bd
 satstar.com	bb34c1bd
-sattamatkastar.com	fe35bd7f
 sattaq.myshopify.com	a9af6443
 satterfield-pottery-ms.myshopify.com	a9af6443
 sattrade.rs	05a9bb9e
@@ -168683,6 +168679,7 @@ superfoodstore.nl	bbc58b40
 superfoot-superstore.myshopify.com	a9af6443
 superfront.com	34f11db7
 superfun-games.myshopify.com	a9af6443
+superga.co.za	da39a3ee
 superga.com	bbc58b40
 supergadgetstore2.myshopify.com	a9af6443
 supergal-s-r-l.myshopify.com	a9af6443
@@ -177409,7 +177406,6 @@ tokyo-yamagawa-dmc.myshopify.com	a9af6443
 tokyo.shop	a9af6443
 tokyoanaloglab.myshopify.com	a9af6443
 tokyocamera.vn	05a9bb9e
-tokyocanvas.com	e029e283
 tokyocrafts.jp	bbc58b40
 tokyoexperiences.myshopify.com	a9af6443
 tokyofinemarket.com	bbc58b40
@@ -181056,7 +181052,7 @@ unikatko.si	a9af6443
 unikavaev.com	05a9bb9e
 unikbdi.com	bb34c1bd
 unikclothing.co.uk	97e5c747
-unikclothing.com	bbc58b40
+unikclothing.com	fc552df4
 unikeyboards.com	bbc58b40
 unikitout.com	bbc58b40
 unikpackaging.com	bb34c1bd

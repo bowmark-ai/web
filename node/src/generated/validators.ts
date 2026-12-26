@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 443be506296435557535ed78b96cbff0e677af0ded55d612a609e823b3072255
+// Manifest version: f063f865ea1339a5c2f32b0b7e8d6dab96c67fd077fbfc614baa8dac8d174d67
 // 8388 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "443be506296435557535ed78b96cbff0e677af0ded55d612a609e823b3072255",
+  "version": "f063f865ea1339a5c2f32b0b7e8d6dab96c67fd077fbfc614baa8dac8d174d67",
   "units": {
     "address_validation": {
       "defs": {
@@ -6727,10 +6727,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "page": "e1b986b7be5e73a1",
-        "pages": "31e12c8852744e6d",
-        "contacts": "a2b0bfa53830ea30",
-        "urls": "805c30553a747e63"
+        "page": "433b4220fa585a30",
+        "pages": "21b44fda56c7bb76",
+        "contacts": "66ac383fd61a61b0",
+        "urls": "ee6f6fc9feb42004"
       }
     },
     "real_estate_listings": {

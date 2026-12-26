@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 443be506296435557535ed78b96cbff0e677af0ded55d612a609e823b3072255
+// Manifest version: f063f865ea1339a5c2f32b0b7e8d6dab96c67fd077fbfc614baa8dac8d174d67
 // 104 capabilities, 1319 providers, 8416 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,898 sites under bowmark.sites, 668,490 functions, sharing 6,928 interface(s).
@@ -5322,14 +5322,14 @@ interface ContactsOptions {
 
 interface ContactEmail {
   email: string; // lowercased
-  sources: ("mailto" | "cloudflare" | "text")[];
+  sources: ("mailto" | "cloudflare" | "text" | "structured-data" | "script")[]; // "structured-data" = stated for search engines, maybe not shown; "script" = found only in a script
 }
 
 interface ContactPhone {
   phone: string; // E.164, e.g. "+14155550123"
   raw: string; // as the page wrote it
   country?: string; // ISO-2, when the number's own code says
-  sources: ("tel" | "text")[];
+  sources: ("tel" | "text" | "structured-data")[];
 }
 
 interface ContactLink {
@@ -5432,14 +5432,15 @@ interface ContactsResult {
     /**
      * The email addresses, phone numbers and links ONE page publishes — a company's contact page,
      * a store locator, a footer. Emails come from `mailto:` links, Cloudflare-obfuscated addresses
-     * (decoded) and the visible text; phone numbers from `tel:` links and the visible text,
-     * validated and normalised to E.164 (a number with no country code is read for `country`, else
-     * the site's country-code TLD, else the US); links are every unique absolute http(s) link with
-     * its text (falling back to aria-label, an image's alt or title, else null). Reads the page's
-     * served HTML, and loads the page fully only when that HTML is a bot wall or a page a script
-     * fills in (`via` says which). A page that publishes none of the three is `ok: true` with
-     * empty arrays. One url per call — for a whole site, list its pages with `read.urls` and pick
-     * the contact ones. RUN-ONLY, same as `page`.
+     * (decoded), the visible text (`info [at] shop [dot] com` included) and the page's schema.org
+     * data, else from a script's own `mailto:`; phone numbers from `tel:` links, the visible text
+     * and schema.org data, validated and normalised to E.164 (a number with no country code is
+     * read for `country`, else the site's country-code TLD, else the US); links are every unique
+     * absolute http(s) link with its text (falling back to aria-label, an image's alt or title,
+     * else null). Reads the page's served HTML, and loads the page fully only when that HTML is a
+     * bot wall or a page a script fills in (`via` says which). A page that publishes none of the
+     * three is `ok: true` with empty arrays. One url per call — for a whole site, list its pages
+     * with `read.urls` and pick the contact ones. RUN-ONLY, same as `page`.
      */
     contacts(url: string, options?: ContactsOptions): Promise<ContactsResult>;
 
