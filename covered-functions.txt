@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 185,729 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 185,731 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -551,7 +551,6 @@
 = 17e7d757 create_design#81ad35f1 get_design_options#0b925f12 inspiration_board#e10b06d7 list_categories#84b4bcb4 search_products#6e5eef32 shop_info#9680edd8
 = 17ed909f addToWishlist autocompleteDestination checkPrice getAccountProfile getBooking getProperty getReviewBreakdown listAvailability listBookings listFilterOptions listPropertyPhotos listPropertyReviews listWishlist removeFromWishlist search
 = 17f9899b get_entity#94b17883 get_schema#8aa01db9 search_entities#7cc895d4 search_events#7afadefc sparql_query#7c35fc32
-= 181fb91d explain_job_match#d8f51a2e get_job_details#2140ca1b get_search_history#99a82ecf search_jobs_manual#aa4205b2 search_jobs_with_cv#d33ab92e search_jobs_with_profile#99a82ecf
 = 18281ed2 getNewsletter#90a13bd8 getNewslettersCount#36bfe66c getPollResultsCount#36bfe66c getReadingHistoriesCount#36bfe66c listAds#36bfe66c listCategories#36bfe66c listHomepagePicks#36bfe66c listNewsletters#e74fa873 listSections#36bfe66c listTags#36bfe66c listTopics#36bfe66c read#70b4b78b
 = 182f8872 getNode#eebb93b9 getPartnerByCoordinates#1611c258 getPartnerByRegion#267bba24 getShop#36bfe66c getShopSetting#5a3500ed listBrands#8dcbc4fa listCategories#cbee5036 listContents#1a854877 listDocumentsSearch#38e7f481 listEventListType#5966bae8 listEventLists#18de0845 listInformationGroupFields#59d4fbf1 listNodes#3e8935c9 listPartners#0c934110 listScripts#936ea569 listSellers#a2c668f7 read#9e021b8c
 = 18304efc getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#36a4c14e listAmbrandslider#8d121501 listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c read#857e9521 resolveUrl#2ae161e6 searchProducts#5ac04471
@@ -1182,6 +1181,7 @@
 = 31e42b13 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#6eb8c047 resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = 31ef174a getCachedCurrency#36bfe66c getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#cd2e2cf8 resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = 31fb21f9 getProduct get_content#ebb77e94 listCategories listProducts list_content#124fc537 search#969fa738 searchProducts
+= 3203b3ff getSearchSuggestions listCategories searchProducts
 = 32222638 ab_test_significance#bd9cbb12 calculate_arr#bacc8287 calculate_arr_bridge#d46302ae calculate_churn#b4e8d337 calculate_nps#d10b34ed calculate_nrr#f54ea193 check_backlink#d0060996 check_launch_readiness#7f4e019d find_alternatives#c3627198 find_launch_directories#224acc4b get_launch_directory#b0550192 get_launch_weeks#a6449078 get_leaderboard#26044184 get_listing#72bcb90f get_offers#a6449078 get_submission_status#6c124662 markup_margin#b9f64573 recommend_launch_directories#3a41efc2 rule_of_40#4596ea03 search_listings#7439911f submit_project#5337c386 uptime_downtime#860d8907
 = 3225ac03 buscarLicitacionesEstatales#03d9fa74 buscarLicitacionesInstitucionales#ce96cf82 buscarProcedimientos#de465846 buscarProveedores#84c75e43 cambiosLicitacionesEstatales#977fc65e coberturaEstatal#c1f72b67 coberturaInstitucional#c1f72b67 estadisticasContratacion#128dd842 facetasInstitucionales#13c561b4 historialProveedor#7a3949f6 listarAdjudicacionesProveedor#f6f2558b obtenerLicitacionEstatal#693e2d9d obtenerLicitacionInstitucional#af61fadd obtenerProcedimiento#1e2f01b0 perfilDependencia#e2fa617f preciosPorClaveCucop#c55d6417
 = 322a4c4a getBulkUploadTemplateGuide getZipFileGuide
@@ -2606,6 +2606,7 @@
 = 6de45f9a get_product#2f47ab1e get_store_info#a6449078 list_categories#a6449078 search_products#3a6da1ef
 = 6dfaac78 createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listCustomQuote#3a5f4630 listCustomQuoteSellers#550e42d2 listCustomQuoteShippingMethods#3a5f4630 listCustomQuoteStores#c00a341a listCustomQuotes#a05e1aa9 listPickupLocations#c8bb71b4 listPostcodeAutocomplete#15b2aca5 read#5aee7019 resolveUrl#2ae161e6 searchProducts#3dfc6f8b
 = 6dfaf527 build_custom_pipeline_url#cfdb74f3 catalog_stats#82f76ad9 find_free_alternative#b7150e88 get_ai_tool_details#df16a7e9 get_mcp_details#853f3aaf get_mcp_install_config#b78e5267 get_my_saved_tools#f6c8fd5e get_my_stack_health#b4e9262f get_pipeline_details#cfc3b6d2 get_popular_pipelines#a7df7b02 get_tutorial_details#8539e2db list_ai_tool_categories#9a8d4b7e list_mcp_categories#25a76229 search_ai_tools#d4b0e77a search_mcp_servers#cddb2ccd search_mcp_tutorials#26d9119e search_pipelines#2f5ec060 search_prompts#ae7769ac search_qa_cases#19320cfb
+= 6e135349 compareProducts getProduct searchProducts
 = 6e15c119 findNearbyRetailers getProduct listProducts
 = 6e1ada0e asyncapi_json#198f010f changelog#ec2c783b chart#c83d4f89 contracts#e7cdb5bf coverage#0e6c70ff expirations#278ffd7f export#622c473c export_file#1020af5c export_manifest#ff0a0e41 flow#85a2d97c flow_baseline#01f2aa5c flow_breadth#daf352b7 flow_history#558b170f flow_leaders#79d67e55 flow_sectors#e1ed1f40 flow_unusual#dcea0a78 futures#fae4c613 health#4a465741 heatmap#943853c8 history_chain#d6e3311d history_flow#6e3a5885 history_heatmap#e530ac78 history_iv#4ad03268 history_levels#e4014f36 history_oi#d5390421 history_replay#b2294d4b intraday#41a77ed5 levels#7929a06d me#77f4989c me_settings#e50df407 me_terms#fa686e96 plans#eb7b8453 reference#3535f459 replay_at#fa19603d session_names#f1b9a659 session_summary#ac1e5340 sessions#65ccf673 sign_in#5eea7650 spec_stream_family#afbbacb1 spec_tool#228d8a6f spot#e480f001 status#89359842 strikes#300daf04 sweeps#8d316b7a symbol_reference#44060517 symbols#f16db7d9 tape#62cb4f25 terms#ab2a7d74 trades#4c3ae7c5 trades_stats#58eaf9c6 vol#9f5d6bd0
 = 6e1d7923 getArchive#f583a48b getArticleProcessor#1f7a5d29 getAwardContestStatus#080159e4 getCommunityFeedCount#36bfe66c getCommunityFeedItem#eebb93b9 getCommunityFeedNewsComment#46e8eb7f getCommunityFeedTopContributors#ccc44fb0 getCommunityFeedTrendingTopics#6544a3fd getCommunityFeedUpdates#e369a1af getFilterAggs#4f55431a getGenericItemBySection#79b7ec90 getItem#eebb93b9 getSection#1f816196 listCommunityFeed#dfcb0c90 listCommunityFeedPage#3a209ff5 listCommunityFeedVotes#e13a5533 listComponent#eebb93b9 listComponentByItemAndLocation#3e15b4b1 listItemBreadcrumbs#cff7e7b0 listItems#7a38d7f3 listVariants#7a38d7f3 listVideoShorts#3ac3eb74 read#62d22b0f searchGenericItemByKeyword#7f21dcc2 searchGenericItemProductByKeyword#20a73203
@@ -4584,7 +4585,6 @@
 = bff22524 addToCart#641dff95 createCart#50771620 getCurrentCompareUid#5966bae8 getInstallmentPlans#5966bae8 getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listAccordions#0e417e02 listAccordionsConnection#97497c42 listAlerts#e316996f listAlertsConnection#7257ca70 listCategories#36bfe66c listCategoryProducts#f692c99c listCompanyPermissions#5966bae8 listCompanyTeamInvites#5966bae8 listContentEntries#28fb3683 listContentEntriesConnection#acd90581 listDealerQuotation#99200349 listDealerQuotations#568db13e listDynamicRows#74507f93 listDynamicRowsConnection#74507f93 listFilters#6d9f38bf listFiltersConnection#6d9f38bf read#02952d9c removeFromCart#2532ae32 resolveUrl#2ae161e6 searchProducts#5ac04471
 = c009b6ec getMpGTMCode#9ba0b4ff getMpGTMCodeHome#36bfe66c getMpGTMHead#599bdbd9 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listFaqGroups#f80872ca listFaqs#df1812fa listPickupLocations#c8bb71b4 read#126901bf resolveUrl#2ae161e6 searchProducts#5ac04471
 = c00ff721 getAlerts#36bfe66c getArchived#36bfe66c getBoard#36bfe66c getContent#36bfe66c getItem#fb50ab43 getMassAudubon#36bfe66c getMedia#36bfe66c getNode#51fc9958 getProductCategoriesTaxonomy#36bfe66c getSetup#36bfe66c getTagsTaxonomy#36bfe66c read#77e030a0
-= c01b0ef2 getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#71cbd7f5 resolveUrl#2ae161e6 searchProducts#5ac04471
 = c01de5da qie_get_balances#19283933 qie_get_network_info#4455f39c qie_get_tx_status#e6b38782 qie_list_tokens#eff6e946 qie_resolve_name#247159e7 qie_reverse_lookup#c4622edc
 = c02590e0 book_table#5f36d6a9 cancel_booking#5a9c148b checkout_options#0b866c7d club_and_box#0b866c7d community_top_games#cf54e554 fetch#1a7ee719 game_comments#cfaba699 get_game#3be52fbc list_events#1e2142d8 list_stores#0b866c7d ludoteca_slots#f53fed82 mark_game#134832d3 my_account#0b866c7d my_bookings#0b866c7d my_box#0b866c7d my_club#0b866c7d my_collection#cb0ebcc2 my_fichas#0b866c7d my_orders#ae8fd9a2 prepare_order#f9123b0b prepared_order_status#6e77e02f search#92d36e83 search_games#949fa2a5 store_stock#200c1581
 = c02f8e81 check_robots_txt#84afb66d domain_report#bea4a05d full_report#06fa89e3 pricing#fc4ff621 scan_site#bea4a05d
@@ -80799,6 +80799,7 @@ dealsworld.au	bb34c1bd
 dealteora.co.il	bbc58b40
 dealus.com	bbc58b40
 dealzmart.ca	a9af6443
+deamoneta.com	da39a3ee
 dean-accessories.myshopify.com	a9af6443
 dean-carroll-ocean-art.myshopify.com	a9af6443
 dean-friedman-music.myshopify.com	a9af6443
@@ -85834,7 +85835,6 @@ easternhall.com	bb34c1bd
 easternhifi.com	05a9bb9e
 easternlittleleague.myshopify.com	a9af6443
 easternmarble.com	bb34c1bd
-easternmarine.com	c01b0ef2
 easternperformance.com	a8234137
 eastessence.com	bbc58b40
 eastfork.com	a8234137
@@ -97221,6 +97221,7 @@ gartenhaus-testorf.myshopify.com	a9af6443
 gartenmoebelgigant.de	83ef3a10
 gartenort.de	bbc58b40
 gartenshop24.at	bbc58b40
+gartner.com	6e135349
 gartsideboats.myshopify.com	a9af6443
 garudeya.com	bb34c1bd
 garvee.es	bbc58b40
@@ -105419,6 +105420,7 @@ hltv.org	6aa97c8c
 hlvd.ph	bbc58b40
 hlvfineguns.com	bb34c1bd
 hm-hodgson.myshopify.com	a9af6443
+hm.com	3203b3ff
 hmaac-culture-shoppe.myshopify.com	a9af6443
 hmak.myshopify.com	a9af6443
 hmalltraders.store	bbc58b40
@@ -112798,7 +112800,6 @@ jobily.gr	f4703625
 jobless.dev	e315838d
 jobright.ai	e88d87bb
 jobrona.com	3399e4df
-jobs.co.uk	181fb91d
 jobs24.co.uk	d1d6a3fc
 jobsbylevel.com	a0967658
 jobseeker.com	2b6644df
@@ -120316,6 +120317,7 @@ lemona-electronics.eu	92de0021
 lemona.lv	22fed7cf
 lemonadah.myshopify.com	a9af6443
 lemonadamedia.com	05a9bb9e
+lemonade.com	da39a3ee
 lemonadedolls.com	bbc58b40
 lemondedubain.com	bbc58b40
 lemongrass-aubergine.myshopify.com	a9af6443
@@ -175705,7 +175707,7 @@ thetallowedtruth.com	2e2c1a57
 thetanlab.co.za	bb34c1bd
 thetaram.com	97e5c747
 thetarotship.myshopify.com	a9af6443
-thetartanweavingmill.co.uk	bbc58b40
+thetartanweavingmill.co.uk	fc552df4
 thetartanweavingmill.com	97e5c747
 thetastytravelers.myshopify.com	a9af6443
 thetaxidermystore.com	c44fbb86
@@ -179160,7 +179162,7 @@ troispilier-shop.myshopify.com	a9af6443
 trojanstorage.com	e099b2f7
 trollaustralia.com.au	97e5c747
 trollbeads.ca	e6c30c75
-trollbeads.com	a8234137
+trollbeads.com	fc552df4
 trollbeads.it	97e5c747
 trollcoclothing-com.myshopify.com	a9af6443
 trollcoclothing.ca	97e5c747

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8aaf0de81a821adbeb21f88aacc00402d110777aca361e6a8a86793c9020229a
-// 104 capabilities, 1321 providers, 8428 typed functions, 20 refused.
+// Manifest version: 66ce755753a60b440dcad942566bae57067689c33bcc5afecb5800d63a6642d6
+// 104 capabilities, 1323 providers, 8434 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,901 sites under bowmark.sites, 669,347 functions, sharing 6,921 interface(s).
 //
@@ -907,9 +907,10 @@ interface businessNewsResult {
    */
   interface Unit {
     /**
-     * A business's canonical basics from its own homepage: name, phone, LinkedIn page and social
-     * links. Every lookup goes through one per-run memo, so a later business.* call in the same
-     * run reuses the homepage this read.
+     * A business's canonical basics from its own homepage (and its contact page when the email or
+     * address is not on it): name, phone, LinkedIn page and social links. Every lookup goes
+     * through one per-run memo, so a later business.* call in the same run reuses the homepage
+     * this read.
      */
     resolve(business: {domain?: string, company?: string, address?: string, checkAddress?: string}): Promise<businessResolveResult>;
 
@@ -75484,6 +75485,135 @@ interface ListCoverage {
   }
 }
 
+declare namespace BowmarkProvider_gartner {
+  // ── Gartner Peer Insights — the unit's own declarations, verbatim ──
+interface GartnerSearchArgs {
+  query: string; // product or category words
+  page?: number; // 1 by default
+}
+
+interface GartnerProductHit {
+  product: string;
+  name: string;
+  vendor: string | null;
+  reviewCount: number | null;
+  url: string;
+}
+
+interface GartnerMarket {
+  name: string;
+  market: string;
+  reviewCount: number | null;
+}
+
+interface GartnerSearchPage {
+  results: GartnerProductHit[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  markets: GartnerMarket[];
+}
+
+interface GartnerProductArgs {
+  product: string; // slug, product page url or name
+}
+
+interface GartnerReview {
+  id: string;
+  headline: string;
+  summary: string | null;
+  rating: number | null;
+  date: string | null;
+  jobTitle: string | null;
+  industry: string | null;
+  companySize: string | null;
+}
+
+interface GartnerAlternative {
+  product: string;
+  name: string;
+  rating: number | null;
+  reviewCount: number | null;
+  url: string;
+  compareUrl: string | null;
+}
+
+interface GartnerProduct {
+  product: string;
+  name: string;
+  url: string;
+  vendor: string | null;
+  rating: number | null;
+  reviewCount: number | null;
+  ratingDistribution: Record<string, number>;
+  markets: GartnerMarket[];
+  description: string | null;
+  pricing: string | null;
+  likes: string[];
+  dislikes: string[];
+  reviews: GartnerReview[];
+  alternatives: GartnerAlternative[];
+}
+
+interface GartnerCompareArgs {
+  products?: string[]; // two slugs, urls or names
+  url?: string; // a compare page url, instead of products
+}
+
+interface GartnerComparedProduct {
+  product: string;
+  name: string;
+  vendor: string | null;
+  rating: number | null;
+  reviewCount: number | null;
+  ratingDistribution: Record<string, number>;
+  scores: { capabilities: number | null; serviceAndSupport: number | null; integrationAndDeployment: number | null; evaluationAndContracting: number | null };
+  likes: string[];
+  dislikes: string[];
+  mostFavorableReview: GartnerReview | null;
+  mostCriticalReview: GartnerReview | null;
+}
+
+interface GartnerComparison {
+  url: string;
+  market: string | null;
+  products: GartnerComparedProduct[];
+}
+
+  /**
+   * Gartner Peer Insights (gartner.com/reviews) — searchProducts({ query }) finds software
+   * products, getProduct({ product }) reads one product's rating, reviews and alternatives,
+   * compareProducts({ products }) sets two vendors side by side.
+   */
+  interface Unit {
+    /**
+     * Searches Gartner Peer Insights for software and service products by name or category words
+     * (`{ query: "core banking", page?: 2 }`). Returns each product's slug, name, vendor, review
+     * count and url, plus the matching categories in `markets`. Gartner's search box answers a
+     * short list (about 25 at most), 10 a page.
+     */
+    searchProducts(args: GartnerSearchArgs): Promise<GartnerSearchPage>;
+
+    /**
+     * Reads one Gartner Peer Insights product (`{ product: "temenos-core-banking" }`, a slug,
+     * product page url or name): overall rating, review count, star distribution, vendor,
+     * categories, Gartner's description and pricing model, what reviewers like and dislike, the
+     * review the page shows, and the alternatives with their ratings and compare links.
+     */
+    getProduct(args: GartnerProductArgs): Promise<GartnerProduct>;
+
+    /**
+     * Compares two products on Gartner Peer Insights (`{ products: ["temenos-core-banking",
+     * "tcs-bancs"] }`, or `{ url }` of a compare page): each one's rating, review count, star
+     * distribution, scores for capabilities, support, deployment and contracting, likes, dislikes,
+     * and its most favorable and most critical review.
+     */
+    compareProducts(args: GartnerCompareArgs): Promise<GartnerComparison>;
+  }
+}
+
 declare namespace BowmarkProvider_gasbuddy {
   // ── GasBuddy — the unit's own declarations, verbatim ──
 interface GasbuddyFindCheapestNearbyArgs {
@@ -88979,6 +89109,98 @@ interface HltvTransfer {
   }
 }
 
+declare namespace BowmarkProvider_hm {
+  // ── H&M — the unit's own declarations, verbatim ──
+interface HmSearchArgs {
+  query: string;
+  page?: number; // from 1
+  after?: string; // a `coverage.nextCursor`
+  limit?: number; // rows per page, 1-72, default 36
+  sort?: "relevance" | "newest" | "price_asc" | "price_desc";
+  department?: string; // an id from `departments`, e.g. "men_all"
+  facets?: string[]; // "<facetId>:<valueId>" from `facets`, e.g. "colorWithNames:black_000000"
+}
+
+interface HmProduct {
+  id: string;
+  name: string;
+  brand: string | null;
+  color: string | null;
+  price: number | null; // what a shopper pays now
+  regularPrice: number | null;
+  priceType: string | null; // "whitePrice" regular, "redPrice" reduced
+  currency: string;
+  stockState: string | null;
+  sizes: { size: string; inStock: boolean }[];
+  colors: { id: string | null; name: string | null; url: string }[];
+  image: string | null;
+  url: string;
+}
+
+interface HmSearchResult {
+  query: string;
+  total: number;
+  page: number;
+  totalPages: number;
+  coverage: ListCoverage;
+  items: HmProduct[];
+  departments: { id: string | null; label: string | null; count: number | null }[];
+  facets: { id: string | null; name: string | null; values: { id: string | null; count: number | null }[] }[];
+}
+
+interface HmSuggestions {
+  query: string;
+  suggestions: string[];
+  pages: { title: string | null; url: string }[];
+}
+
+interface HmCategory {
+  id: string;
+  name: string;
+  path: string | null;
+  url: string | null;
+  children: HmCategory[];
+}
+
+interface HmCategories {
+  categories: HmCategory[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * H&M US store: search clothing and get prices, colors and sizes in stock, plus search
+   * suggestions.
+   */
+  interface Unit {
+    /**
+     * Searches H&M's US store by words, 36 products per page (`limit` up to 72), with `sort`,
+     * `department` and `facets` filters; returns price, color variants, sizes with online stock,
+     * and the facet ids to filter by.
+     */
+    searchProducts(args: HmSearchArgs | string): Promise<HmSearchResult>;
+
+    /**
+     * Returns H&M's search box suggestions for a partial query: phrases to search and the themed
+     * pages it offers.
+     */
+    getSearchSuggestions(args: {query: string} | string): Promise<HmSuggestions>;
+
+    /**
+     * Lists H&M US's category menu (Women, Men, Kids, Home, Beauty) two levels deep, each with its
+     * page path; pass a department name for its whole branch.
+     */
+    listCategories(args: {department?: string} | string): Promise<HmCategories>;
+  }
+}
+
 declare namespace BowmarkProvider_hobbylobby {
   // ── Hobby Lobby — the unit's own declarations, verbatim ──
 interface HobbyLobbySearchArgs {
@@ -89351,6 +89573,9 @@ interface HomeDepotProduct {
   images: string[];
   price: number | null; // Current price in USD.
   regularPrice: number | null;
+  priceUnit: string | null; // What `price` buys one of: "each", "case", "roll".
+  unitPrice: number | null; // Price of one unitPriceUnit, where the site also prices that way (flooring per sq. ft.).
+  unitPriceUnit: string | null;
   currency: string | null;
   availability: string | null; // Schema.org value, e.g. "InStock".
   rating: number | null;
@@ -89448,7 +89673,8 @@ interface ListCoverage {
 
     /**
      * Reads one Home Depot product by item id or product URL: name, brand, model, current and
-     * regular price, availability, images and rating.
+     * regular price, availability, images and rating. Price and availability are those of store
+     * #121 where stores differ; getStoreAvailability reads another store.
      */
     getProduct(args: HomeDepotGetProductArgs): Promise<HomeDepotProduct>;
 
@@ -1250043,6 +1250269,7 @@ interface BowmarkProviders {
   gamespot: BowmarkProvider_gamespot.Unit;
   gap: BowmarkProvider_gap.Unit;
   gap_factory: BowmarkProvider_gap_factory.Unit;
+  gartner: BowmarkProvider_gartner.Unit;
   gasbuddy: BowmarkProvider_gasbuddy.Unit;
   gazelle: BowmarkProvider_gazelle.Unit;
   geico: BowmarkProvider_geico.Unit;
@@ -1250118,6 +1250345,7 @@ interface BowmarkProviders {
   historymaker: BowmarkProvider_historymaker.Unit;
   hkexpress: BowmarkProvider_hkexpress.Unit;
   hltv: BowmarkProvider_hltv.Unit;
+  hm: BowmarkProvider_hm.Unit;
   hobbylobby: BowmarkProvider_hobbylobby.Unit;
   hobie: BowmarkProvider_hobie.Unit;
   hodjapasha: BowmarkProvider_hodjapasha.Unit;

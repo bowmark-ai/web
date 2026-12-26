@@ -1,5 +1,5 @@
 {
-  "version": "8aaf0de81a821adbeb21f88aacc00402d110777aca361e6a8a86793c9020229a",
+  "version": "66ce755753a60b440dcad942566bae57067689c33bcc5afecb5800d63a6642d6",
   "units": {
     "address_validation": {
       "defs": {
@@ -105080,6 +105080,100 @@
         "getProduct": "3d99383bcbe78fa7"
       }
     },
+    "providers.gartner": {
+      "defs": {
+        "GartnerCompareArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "products",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GartnerProductArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "GartnerSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GartnerSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GartnerProductArgs"
+            },
+            "optional": false
+          }
+        ],
+        "compareProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GartnerCompareArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "e4722ae318a1792d",
+        "getProduct": "e2e61d3ff0b34c5e",
+        "compareProducts": "a6b27bc45f028909"
+      }
+    },
     "providers.gasbuddy": {
       "defs": {
         "GasbuddyFindCheapestNearbyArgs": {
@@ -124195,6 +124289,162 @@
         "confirmSignup": "d7052a906df0fd6b"
       }
     },
+    "providers.hm": {
+      "defs": {
+        "HmSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_asc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_desc"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "department",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "facets",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "ref",
+                  "name": "HmSearchArgs"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getSearchSuggestions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listCategories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "department",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "8f1867e6b444ee16",
+        "getSearchSuggestions": "b07e989a394805e5",
+        "listCategories": "47ea38cd4d3dfec7"
+      }
+    },
     "providers.hobbylobby": {
       "defs": {
         "HobbyLobbySearchArgs": {
@@ -124590,11 +124840,11 @@
         ]
       },
       "digests": {
-        "addToCart": "b32ac738c368115c",
-        "getCart": "bf723eab98f90e43",
-        "getProduct": "017c7a779456da83",
-        "getStoreAvailability": "7392e947fa58a40a",
-        "searchProducts": "f4313808fbff946f"
+        "addToCart": "b9a266454402e68b",
+        "getCart": "de7b45cbd15b9490",
+        "getProduct": "048cc9b13208249a",
+        "getStoreAvailability": "fcd7a3fc5ccb5cc2",
+        "searchProducts": "eac78d90d0b2d762"
       }
     },
     "providers.homele": {

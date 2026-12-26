@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8aaf0de81a821adbeb21f88aacc00402d110777aca361e6a8a86793c9020229a
-# 104 capabilities, 1321 providers, 8400 typed functions, 20 refused.
+# Manifest version: 66ce755753a60b440dcad942566bae57067689c33bcc5afecb5800d63a6642d6
+# 104 capabilities, 1323 providers, 8406 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -50977,6 +50977,96 @@ class Prv_gap_factory_GapFactorySku_Out(TypedDict):
     lowStock: bool
     status: str | None
 
+class Prv_gartner_GartnerSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_gartner_GartnerSearchPage_Out(TypedDict):
+    results: list[Prv_gartner_GartnerProductHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    markets: list[Prv_gartner_GartnerMarket_Out]
+
+class Prv_gartner_GartnerProductHit_Out(TypedDict):
+    product: str
+    name: str
+    vendor: str | None
+    reviewCount: float | None
+    url: str
+
+class Prv_gartner_GartnerMarket_Out(TypedDict):
+    name: str
+    market: str
+    reviewCount: float | None
+
+class Prv_gartner_GartnerProductArgs_In(TypedDict):
+    product: str
+
+class Prv_gartner_GartnerProduct_Out(TypedDict):
+    product: str
+    name: str
+    url: str
+    vendor: str | None
+    rating: float | None
+    reviewCount: float | None
+    ratingDistribution: Mapping[str, float]
+    markets: list[Prv_gartner_GartnerMarket_Out]
+    description: str | None
+    pricing: str | None
+    likes: list[str]
+    dislikes: list[str]
+    reviews: list[Prv_gartner_GartnerReview_Out]
+    alternatives: list[Prv_gartner_GartnerAlternative_Out]
+
+class Prv_gartner_GartnerReview_Out(TypedDict):
+    id: str
+    headline: str
+    summary: str | None
+    rating: float | None
+    date: str | None
+    jobTitle: str | None
+    industry: str | None
+    companySize: str | None
+
+class Prv_gartner_GartnerAlternative_Out(TypedDict):
+    product: str
+    name: str
+    rating: float | None
+    reviewCount: float | None
+    url: str
+    compareUrl: str | None
+
+class Prv_gartner_GartnerCompareArgs_In(TypedDict):
+    products: NotRequired[Sequence[str]]
+    url: NotRequired[str]
+
+class Prv_gartner_GartnerComparison_Out(TypedDict):
+    url: str
+    market: str | None
+    products: list[Prv_gartner_GartnerComparedProduct_Out]
+
+class Prv_gartner_GartnerComparedProduct_Out(TypedDict):
+    product: str
+    name: str
+    vendor: str | None
+    rating: float | None
+    reviewCount: float | None
+    ratingDistribution: Mapping[str, float]
+    scores: Prv_gartner_GartnerComparedProduct_Out_scores_Out
+    likes: list[str]
+    dislikes: list[str]
+    mostFavorableReview: Prv_gartner_GartnerReview_Out | None
+    mostCriticalReview: Prv_gartner_GartnerReview_Out | None
+
+class Prv_gartner_GartnerComparedProduct_Out_scores_Out(TypedDict):
+    capabilities: float | None
+    serviceAndSupport: float | None
+    integrationAndDeployment: float | None
+    evaluationAndContracting: float | None
+
 class Prv_gasbuddy_GasbuddyFindCheapestNearbyArgs_In(TypedDict):
     zip: str
     limit: NotRequired[float]
@@ -60046,6 +60136,96 @@ class Prv_hltv_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_hm_HmSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    after: NotRequired[str]
+    limit: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["newest"] | Literal["price_asc"] | Literal["price_desc"]]
+    department: NotRequired[str]
+    facets: NotRequired[Sequence[str]]
+
+class Prv_hm_HmSearchResult_Out(TypedDict):
+    query: str
+    total: float
+    page: float
+    totalPages: float
+    coverage: Prv_hm_ListCoverage_Out
+    items: list[Prv_hm_HmProduct_Out]
+    departments: list[Prv_hm_HmSearchResult_Out_departments_item_Out]
+    facets: list[Prv_hm_HmSearchResult_Out_facets_item_Out]
+
+class Prv_hm_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_hm_HmProduct_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    color: str | None
+    price: float | None
+    regularPrice: float | None
+    priceType: str | None
+    currency: str
+    stockState: str | None
+    sizes: list[Prv_hm_HmProduct_Out_sizes_item_Out]
+    colors: list[Prv_hm_HmProduct_Out_colors_item_Out]
+    image: str | None
+    url: str
+
+class Prv_hm_HmProduct_Out_sizes_item_Out(TypedDict):
+    size: str
+    inStock: bool
+
+class Prv_hm_HmProduct_Out_colors_item_Out(TypedDict):
+    id: str | None
+    name: str | None
+    url: str
+
+class Prv_hm_HmSearchResult_Out_departments_item_Out(TypedDict):
+    id: str | None
+    label: str | None
+    count: float | None
+
+class Prv_hm_HmSearchResult_Out_facets_item_Out(TypedDict):
+    id: str | None
+    name: str | None
+    values: list[Prv_hm_HmSearchResult_Out_facets_item_Out_values_item_Out]
+
+class Prv_hm_HmSearchResult_Out_facets_item_Out_values_item_Out(TypedDict):
+    id: str | None
+    count: float | None
+
+class Prv_hm_getSearchSuggestions_args_u0_In(TypedDict):
+    query: str
+
+class Prv_hm_HmSuggestions_Out(TypedDict):
+    query: str
+    suggestions: list[str]
+    pages: list[Prv_hm_HmSuggestions_Out_pages_item_Out]
+
+class Prv_hm_HmSuggestions_Out_pages_item_Out(TypedDict):
+    title: str | None
+    url: str
+
+class Prv_hm_listCategories_args_u0_In(TypedDict):
+    department: NotRequired[str]
+
+class Prv_hm_HmCategories_Out(TypedDict):
+    categories: list[Prv_hm_HmCategory_Out]
+
+class Prv_hm_HmCategory_Out(TypedDict):
+    id: str
+    name: str
+    path: str | None
+    url: str | None
+    children: list[Prv_hm_HmCategory_Out]
+
 class Prv_hobbylobby_HobbyLobbyProduct_Out(TypedDict):
     sku: str | None
     name: str
@@ -60266,6 +60446,9 @@ class Prv_homedepot_HomeDepotProduct_Out(TypedDict):
     images: list[str]
     price: float | None
     regularPrice: float | None
+    priceUnit: str | None
+    unitPrice: float | None
+    unitPriceUnit: str | None
     currency: str | None
     availability: str | None
     rating: float | None
@@ -137634,9 +137817,10 @@ class Cap_business(Protocol):
     """
 
     async def resolve(self, business: Cap_business_resolve_business_In, /) -> Cap_business_businessResolveResult_Out:
-        """A business's canonical basics from its own homepage: name, phone, LinkedIn page and
-        social links. Every lookup goes through one per-run memo, so a later business.* call in
-        the same run reuses the homepage this read.
+        """A business's canonical basics from its own homepage (and its contact page when the email
+        or address is not on it): name, phone, LinkedIn page and social links. Every lookup goes
+        through one per-run memo, so a later business.* call in the same run reuses the homepage
+        this read.
         """
 
     async def findSocials(self, target: Cap_business_findSocials_target_In, /) -> Cap_business_businessFindSocialsResult_Out:
@@ -161433,6 +161617,33 @@ class Prv_gap_factory(Protocol):
         returns; a Canadian ccId needs country: "ca" (a hit or url carries it).
         """
 
+class Prv_gartner(Protocol):
+    """Gartner Peer Insights (gartner.com/reviews) — searchProducts({ query }) finds software
+    products, getProduct({ product }) reads one product's rating, reviews and alternatives,
+    compareProducts({ products }) sets two vendors side by side.
+    """
+
+    async def searchProducts(self, args: Prv_gartner_GartnerSearchArgs_In, /) -> Prv_gartner_GartnerSearchPage_Out:
+        """Searches Gartner Peer Insights for software and service products by name or category
+        words (`{ query: "core banking", page?: 2 }`). Returns each product's slug, name,
+        vendor, review count and url, plus the matching categories in `markets`. Gartner's
+        search box answers a short list (about 25 at most), 10 a page.
+        """
+
+    async def getProduct(self, args: Prv_gartner_GartnerProductArgs_In, /) -> Prv_gartner_GartnerProduct_Out:
+        """Reads one Gartner Peer Insights product (`{ product: "temenos-core-banking" }`, a slug,
+        product page url or name): overall rating, review count, star distribution, vendor,
+        categories, Gartner's description and pricing model, what reviewers like and dislike,
+        the review the page shows, and the alternatives with their ratings and compare links.
+        """
+
+    async def compareProducts(self, args: Prv_gartner_GartnerCompareArgs_In, /) -> Prv_gartner_GartnerComparison_Out:
+        """Compares two products on Gartner Peer Insights (`{ products: ["temenos-core-banking",
+        "tcs-bancs"] }`, or `{ url }` of a compare page): each one's rating, review count, star
+        distribution, scores for capabilities, support, deployment and contracting, likes,
+        dislikes, and its most favorable and most critical review.
+        """
+
 class Prv_gasbuddy(Protocol):
     """GasBuddy's real, crowdsourced per-station gas prices — runs the site's own ZIP-radius
     search and returns currently-reported stations (brand, address, fuel price, how long ago
@@ -165974,6 +166185,27 @@ class Prv_hltv(Protocol):
         `code`, the email's verification `link`, or the person's `phone`.
         """
 
+class Prv_hm(Protocol):
+    """H&M US store: search clothing and get prices, colors and sizes in stock, plus search
+    suggestions.
+    """
+
+    async def searchProducts(self, args: Prv_hm_HmSearchArgs_In | str, /) -> Prv_hm_HmSearchResult_Out:
+        """Searches H&M's US store by words, 36 products per page (`limit` up to 72), with `sort`,
+        `department` and `facets` filters; returns price, color variants, sizes with online
+        stock, and the facet ids to filter by.
+        """
+
+    async def getSearchSuggestions(self, args: Prv_hm_getSearchSuggestions_args_u0_In | str, /) -> Prv_hm_HmSuggestions_Out:
+        """Returns H&M's search box suggestions for a partial query: phrases to search and the
+        themed pages it offers.
+        """
+
+    async def listCategories(self, args: Prv_hm_listCategories_args_u0_In | str, /) -> Prv_hm_HmCategories_Out:
+        """Lists H&M US's category menu (Women, Men, Kids, Home, Beauty) two levels deep, each with
+        its page path; pass a department name for its whole branch.
+        """
+
 class Prv_hobbylobby(Protocol):
     """The arts-and-crafts retailer. Search hobbylobby.com for craft supplies, yarn, fabric,
     frames, home decor, seasonal and party goods with live prices, sale prices, stock and
@@ -166104,7 +166336,8 @@ class Prv_homedepot(Protocol):
 
     async def getProduct(self, args: Prv_homedepot_HomeDepotGetProductArgs_In, /) -> Prv_homedepot_HomeDepotProduct_Out:
         """Reads one Home Depot product by item id or product URL: name, brand, model, current and
-        regular price, availability, images and rating.
+        regular price, availability, images and rating. Price and availability are those of
+        store #121 where stores differ; getStoreAvailability reads another store.
         """
 
     async def getStoreAvailability(self, args: Prv_homedepot_HomeDepotStoreAvailabilityArgs_In, /) -> Prv_homedepot_HomeDepotStoreAvailability_Out:
@@ -201871,6 +202104,7 @@ class BowmarkProviders(Protocol):
     gamespot: Prv_gamespot
     gap: Prv_gap
     gap_factory: Prv_gap_factory
+    gartner: Prv_gartner
     gasbuddy: Prv_gasbuddy
     gazelle: Prv_gazelle
     geico: Prv_geico
@@ -201946,6 +202180,7 @@ class BowmarkProviders(Protocol):
     historymaker: Prv_historymaker
     hkexpress: Prv_hkexpress
     hltv: Prv_hltv
+    hm: Prv_hm
     hobbylobby: Prv_hobbylobby
     hobie: Prv_hobie
     hodjapasha: Prv_hodjapasha
