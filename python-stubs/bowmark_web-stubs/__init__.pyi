@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 66ce755753a60b440dcad942566bae57067689c33bcc5afecb5800d63a6642d6
-# 104 capabilities, 1323 providers, 8406 typed functions, 20 refused.
+# Manifest version: d7155ac1e469eb084cf8560bebb04f57ebbccf93bea3f2d94ad35b9fa40b27dc
+# 104 capabilities, 1324 providers, 8410 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4765,6 +4765,68 @@ class Prv_aarp_AarpArticle_Out(TypedDict):
     keywords: list[str]
     image: str | None
 
+class Prv_aarp_listSections_return_Out(TypedDict):
+    sections: list[Prv_aarp_AarpSection_Out]
+
+class Prv_aarp_AarpSection_Out(TypedDict):
+    path: str
+    name: str
+    url: str
+    subsections: list[Prv_aarp_AarpSection_Out_subsections_item_Out]
+
+class Prv_aarp_AarpSection_Out_subsections_item_Out(TypedDict):
+    path: str
+    name: str
+    url: str
+
+class Prv_aarp_listSectionArticles_args_In(TypedDict):
+    section: str
+    page: NotRequired[float]
+    pageSize: NotRequired[float]
+
+class Prv_aarp_AarpSectionArticles_Out(TypedDict):
+    section: str
+    total: float
+    page: float
+    pageSize: float
+    pageCount: float
+    articles: list[Prv_aarp_AarpSectionArticle_Out]
+
+class Prv_aarp_AarpSectionArticle_Out(TypedDict):
+    title: str
+    url: str
+    description: str | None
+    published: str | None
+    image: str | None
+
+class Prv_aarp_searchOffers_args_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    page: NotRequired[float]
+    pageSize: NotRequired[float]
+
+class Prv_aarp_AarpOfferResults_Out(TypedDict):
+    query: str
+    category: str | None
+    total: float
+    page: float
+    pageSize: float
+    pageCount: float
+    offers: list[Prv_aarp_AarpOffer_Out]
+    categories: list[Prv_aarp_AarpOfferResults_Out_categories_item_Out]
+
+class Prv_aarp_AarpOffer_Out(TypedDict):
+    name: str
+    title: str
+    url: str
+    description: str | None
+    categories: list[str]
+    image: str | None
+
+class Prv_aarp_AarpOfferResults_Out_categories_item_Out(TypedDict):
+    name: str
+    count: float
+
 class Prv_aarp_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -5833,6 +5895,49 @@ class Prv_acqualinaresort_AcqualinaRate_Out(TypedDict):
     pricePerNight: float | None
     originalPricePerNight: float | None
     currency: Literal["USD"]
+
+class Prv_acres99_searchFlats_args_In(TypedDict):
+    city: NotRequired[str]
+    locality: NotRequired[str]
+    bedrooms: NotRequired[float]
+    purpose: NotRequired[Literal["buy"] | Literal["rent"]]
+    page: NotRequired[float]
+    url: NotRequired[str]
+
+class Prv_acres99_acres99Search_Out(TypedDict):
+    results: list[Prv_acres99_acres99Listing_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    searchUrl: str
+
+class Prv_acres99_acres99Listing_Out(TypedDict):
+    id: str
+    kind: Literal["listing"] | Literal["project"]
+    title: str | None
+    url: str
+    priceLabel: str | None
+    priceMinInr: float | None
+    priceMaxInr: float | None
+    bedrooms: float | None
+    bathrooms: float | None
+    areaSqft: float | None
+    pricePerSqftInr: float | None
+    projectName: str | None
+    locality: str | None
+    city: str | None
+    builderName: str | None
+    postedBy: str | None
+    postedOn: str | None
+    possession: str | None
+    furnishing: str | None
+    floor: str | None
+    totalFloors: float | None
+    latitude: float | None
+    longitude: float | None
+    description: str | None
 
 class Prv_actblue_actblueSearchArgs_In(TypedDict):
     query: NotRequired[str]
@@ -60447,6 +60552,7 @@ class Prv_homedepot_HomeDepotProduct_Out(TypedDict):
     price: float | None
     regularPrice: float | None
     priceUnit: str | None
+    priceNote: str | None
     unitPrice: float | None
     unitPriceUnit: str | None
     currency: str | None
@@ -60487,6 +60593,10 @@ class Prv_homedepot_HomeDepotSearchItem_Out(TypedDict):
     url: str
     imageUrl: str | None
     price: float | None
+    priceUnit: str | None
+    priceNote: str | None
+    unitPrice: float | None
+    unitPriceUnit: str | None
     rating: float | None
     reviewCount: float | None
 
@@ -140375,6 +140485,21 @@ class Prv_aarp(Protocol):
         authors, publish date, keywords and the full article text.
         """
 
+    async def listSections(self, /) -> Prv_aarp_listSections_return_Out:
+        """Lists aarp.org's topic sections and their subsections (health, money, medicare,
+        caregiving, travel, …) with links.
+        """
+
+    async def listSectionArticles(self, args: Prv_aarp_listSectionArticles_args_In, /) -> Prv_aarp_AarpSectionArticles_Out:
+        """Lists every article under one aarp.org section, newest first, e.g. /money/scams-fraud/,
+        with title, link, description and publish date.
+        """
+
+    async def searchOffers(self, args: Prv_aarp_searchOffers_args_In | None = None, /) -> Prv_aarp_AarpOfferResults_Out:
+        """Finds AARP member discounts and benefits by keyword or category (hotels, restaurants,
+        insurance, …), with the count per category.
+        """
+
     async def signup(self, args: Any, /) -> Prv_aarp_signup_return_u0_Out | Prv_aarp_signup_return_u1_Out | Prv_aarp_signup_return_u2_Out | Prv_aarp_signup_return_u3_Out:
         """Makes a NEW AARP account with the person's own email and password, in a session. Pauses
         with `needs_code` / `needs_phone` whenever the site wants something only the person has;
@@ -140854,6 +140979,16 @@ class Prv_acqualinaresort(Protocol):
     async def searchAvailability(self, arrive: str, depart: str, adults: float, children: float | None = None, /) -> list[Prv_acqualinaresort_AcqualinaRoomAvailability_Out]:
         """Runs Acqualina's own reservation engine for one stay and returns real room-type
         availability with per-night pricing for every rate plan on offer.
+        """
+
+class Prv_acres99(Protocol):
+    """Flats for sale or rent in India on 99acres: search by city, locality and BHK, with
+    prices, areas, project and posting details.
+    """
+
+    async def searchFlats(self, args: Prv_acres99_searchFlats_args_In, /) -> Prv_acres99_acres99Search_Out:
+        """Search 99acres for flats (2 BHK etc.) for sale or rent in an Indian locality, e.g. Wakad
+        or Baner, Pune, with price, area and project.
         """
 
 class Prv_actblue(Protocol):
@@ -201613,6 +201748,7 @@ class BowmarkProviders(Protocol):
     acerentacar: Prv_acerentacar
     achosahw: Prv_achosahw
     acqualinaresort: Prv_acqualinaresort
+    acres99: Prv_acres99
     actblue: Prv_actblue
     acuityscheduling: Prv_acuityscheduling
     adminrules_utah_gov: Prv_adminrules_utah_gov

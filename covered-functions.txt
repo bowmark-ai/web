@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 185,732 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 185,734 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3077,6 +3077,7 @@
 = 83849339 listSections#a6449078 search#c036ef55 viewCategoriesForSection#e68cf208
 = 838bec7f get_article#66e3a969 get_wire_today#29df1f5a list_latest#709f4a8a list_sections#a6449078 list_wire_clusters#0eaaf029 search_news#cc18e3ae
 = 83984f03 accuracy#d39abc47 aerosols#6602c8b3 agriculture#6602c8b3 air-quality#6602c8b3 astronomy#e3e501b9 aviation#6602c8b3 conditions#6602c8b3 cyclones#01e1bd39 forecast#ea438972 history#fa60fcf3 indices#6602c8b3 lightning#2b300f78 marine#6602c8b3 nowcast#6602c8b3 outlook#6602c8b3 pollen#6602c8b3 probabilities#dad23d86 radar#6602c8b3 rain#6602c8b3 severe#6602c8b3 snow#6602c8b3 solar#6602c8b3 sounding#6602c8b3 space-weather#96040426 summary#fbc7d51d tides#a86cce37 weather#6602c8b3
+= 83a4a057 getArticle listSectionArticles listSections search searchOffers
 = 83af44a8 getAdoptABreedSeoCrossLinks#b94afe59 getApplicantMeeting#eebb93b9 getApplicantSurvey#2c2a203f getAwo#095d921f getBreed#fcaef562 getCity#52f96b4d getPet#50033a96 getPetOwner#fcaef562 getPetPhotoTransformations#5966bae8 getPrettySearchSentence#599bdbd9 getRehomePet#fcaef562 getStaffDashboard#5966bae8 getState#52f96b4d listAdoptionFees#36bfe66c listAwoNearbyAwos#69c81b8d listBreeds#36bfe66c listNearbyPetsmartLocations#ec8ffcc1 listPersonalityTraits#36bfe66c listPetColors#36bfe66c listPetSizes#36bfe66c listPets listRehomeApplication#fcaef562 listShelterPlusShelters#5966bae8 listStates#5966bae8 read#70fbb77c searchActivePetEditorsForShelter#b19a36f3
 = 83b7dc73 open_room_booking#a6449078 orchid_rewards_sign_in#f0cef4aa send_hotel_enquiry#ae7ccf3b send_quick_enquiry#b94f1514 subscribe_newsletter#d1ddb902
 = 83c7ec8a createCart#50771620 getAllStores#5966bae8 getCachedCurrency#36bfe66c getClickAndCollectStores#5966bae8 getDiscounts#7a408e32 getItemAvailability#2a885d15 getPage#2281b221 getProduct#1f2df331 getReturnPolicy#eee72443 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#d8d65565 resolveUrl#2ae161e6 searchProducts#5ac04471
@@ -5627,6 +5628,7 @@
 = ed21c1e6 get_job#cb520704 search_jobs#cff3c0fc
 = ed246836 city_activity#a2ba16e6 coverage#0eeb3282 get_company#63c5a619 get_project#5bc21eca property_lookup#a937caa9 search_assessments#b0441d5f search_companies#26726436 search_contractors#b0441d5f search_development#b0441d5f search_heritage#b0441d5f search_inspections#b0441d5f search_licences#b0441d5f search_major_projects#b0441d5f search_openings#b0441d5f search_planning#b0441d5f search_projects#9eb759d9 search_zoning#b0441d5f
 = ed261d88 getCompany getJob searchCompanies searchJobs
+= ed6177ff searchFlats
 = ed6874d2 getWork search
 = ed82744a get_irish_civil_parish#d0de99d6 get_irish_county#f9e8fc67 get_irish_land_parcel#82fbb9bb get_irish_parcel_at_point#bdb6991e get_irish_street#6dfc1fc8 get_irish_townland#113644f5 search_irish_places#99ee63df
 = ed9bd6f2 getDocs
@@ -49819,6 +49821,7 @@
 999ae6-c6.myshopify.com	a9af6443
 99a414-75.myshopify.com	a9af6443
 99a69d-4.myshopify.com	a9af6443
+99acres.com	ed6177ff
 99andmain.myshopify.com	a9af6443
 99based.com	bbc58b40
 99bikes.co.nz	bbc58b40
@@ -50299,7 +50302,7 @@ aaronnhall.myshopify.com	a9af6443
 aarons-specialty.myshopify.com	a9af6443
 aaronshust.myshopify.com	a9af6443
 aarorentalcenter.com	d4328d3f
-aarp.org	ee78ce6a
+aarp.org	83a4a057
 aarqualityfiberglass.com	bb34c1bd
 aarsunwoods.com	bb34c1bd
 aartzy.com	bbc58b40
@@ -103156,6 +103159,7 @@ harry-hine-studio.myshopify.com	a9af6443
 harry-moon.myshopify.com	a9af6443
 harry-potter-template.myshopify.com	a9af6443
 harrybooster.myshopify.com	a9af6443
+harrycorry.com	da39a3ee
 harryepstein.com	a8234137
 harryhartog.com.au	fc552df4
 harryhillmerch.myshopify.com	a9af6443
@@ -179341,7 +179345,7 @@ truecorset.com	bbc58b40
 truecorsetworld.com	bbc58b40
 truedata.in	defa7559
 truediamond.in	bbc58b40
-truedirection.de	a8234137
+truedirection.de	61e64875
 trueecom.myshopify.com	a9af6443
 truefabrics.de	05a9bb9e
 truefittandhill.az	a9af6443

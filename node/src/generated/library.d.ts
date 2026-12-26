@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 66ce755753a60b440dcad942566bae57067689c33bcc5afecb5800d63a6642d6
-// 104 capabilities, 1323 providers, 8434 typed functions, 20 refused.
+// Manifest version: d7155ac1e469eb084cf8560bebb04f57ebbccf93bea3f2d94ad35b9fa40b27dc
+// 104 capabilities, 1324 providers, 8438 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,901 sites under bowmark.sites, 669,347 functions, sharing 6,921 interface(s).
 //
@@ -8121,6 +8121,50 @@ interface AarpArticle {
   image: string | null;
 }
 
+interface AarpSection {
+  path: string;
+  name: string;
+  url: string;
+  subsections: { path: string; name: string; url: string }[];
+}
+
+interface AarpSectionArticle {
+  title: string;
+  url: string; // pass to getArticle
+  description: string | null;
+  published: string | null; // YYYY-MM-DD
+  image: string | null;
+}
+
+interface AarpSectionArticles {
+  section: string;
+  total: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
+  articles: AarpSectionArticle[];
+}
+
+interface AarpOffer {
+  name: string; // the provider or benefit
+  title: string;
+  url: string;
+  description: string | null;
+  categories: string[];
+  image: string | null;
+}
+
+interface AarpOfferResults {
+  query: string;
+  category: string | null;
+  total: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
+  offers: AarpOffer[];
+  categories: { name: string; count: number }[]; // pass a name back as category
+}
+
   /**
    * AARP (aarp.org) — search its articles, guides, events and member offers on Medicare, Social
    * Security, retirement, scams and caregiving, and read one article's full text, author and
@@ -8140,6 +8184,24 @@ interface AarpArticle {
      * authors, publish date, keywords and the full article text.
      */
     getArticle(args: {url: string}): Promise<AarpArticle>;
+
+    /**
+     * Lists aarp.org's topic sections and their subsections (health, money, medicare, caregiving,
+     * travel, …) with links.
+     */
+    listSections(): Promise<{ sections: AarpSection[] }>;
+
+    /**
+     * Lists every article under one aarp.org section, newest first, e.g. /money/scams-fraud/, with
+     * title, link, description and publish date.
+     */
+    listSectionArticles(args: {section: string, page?: number, pageSize?: number}): Promise<AarpSectionArticles>;
+
+    /**
+     * Finds AARP member discounts and benefits by keyword or category (hotels, restaurants,
+     * insurance, …), with the count per category.
+     */
+    searchOffers(args?: {query?: string, category?: string, page?: number, pageSize?: number}): Promise<AarpOfferResults>;
 
     /**
      * Makes a NEW AARP account with the person's own email and password, in a session. Pauses with
@@ -9734,6 +9796,58 @@ interface AcqualinaRoomAvailability {
      * with per-night pricing for every rate plan on offer.
      */
     searchAvailability(arrive: string, depart: string, adults: number, children?: number): Promise<AcqualinaRoomAvailability[]>;
+  }
+}
+
+declare namespace BowmarkProvider_acres99 {
+  // ── 99acres — the unit's own declarations, verbatim ──
+interface acres99Listing {
+  id: string;
+  kind: "listing" | "project";
+  title: string | null;
+  url: string;
+  priceLabel: string | null;
+  priceMinInr: number | null;
+  priceMaxInr: number | null;
+  bedrooms: number | null;
+  bathrooms: number | null;
+  areaSqft: number | null;
+  pricePerSqftInr: number | null;
+  projectName: string | null;
+  locality: string | null;
+  city: string | null;
+  builderName: string | null;
+  postedBy: string | null;
+  postedOn: string | null;
+  possession: string | null;
+  furnishing: string | null;
+  floor: string | null;
+  totalFloors: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  description: string | null;
+}
+
+interface acres99Search {
+  results: acres99Listing[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  searchUrl: string;
+}
+
+  /**
+   * Flats for sale or rent in India on 99acres: search by city, locality and BHK, with prices,
+   * areas, project and posting details.
+   */
+  interface Unit {
+    /**
+     * Search 99acres for flats (2 BHK etc.) for sale or rent in an Indian locality, e.g. Wakad or
+     * Baner, Pune, with price, area and project.
+     */
+    searchFlats(args: {city?: string, locality?: string, bedrooms?: number, purpose?: "buy" | "rent", page?: number, url?: string}): Promise<acres99Search>;
   }
 }
 
@@ -81998,7 +82112,7 @@ interface GetPlaceResult {
   featureId: string;
   name: string;
   url: string;
-  address: string;
+  address: string; // Without the name; "" when the business shows none.
   coordinates: { lat: number; lng: number } | null;
   categories: string[];
   neighborhood?: string;
@@ -89574,6 +89688,7 @@ interface HomeDepotProduct {
   price: number | null; // Current price in USD.
   regularPrice: number | null;
   priceUnit: string | null; // What `price` buys one of: "each", "case", "roll".
+  priceNote: string | null; // Set where price is not final: "see final price in cart" (may be lower there), "Starting at".
   unitPrice: number | null; // Price of one unitPriceUnit, where the site also prices that way (flooring per sq. ft.).
   unitPriceUnit: string | null;
   currency: string | null;
@@ -89593,7 +89708,11 @@ interface HomeDepotSearchItem {
   name: string;
   url: string;
   imageUrl: string | null;
-  price: number | null;
+  price: number | null; // USD for one priceUnit: a whole case of flooring, not a square foot.
+  priceUnit: string | null; // "each", "case", "square yard".
+  priceNote: string | null; // Set where price is not final: "see final price in cart" (may be lower there), "Starting at".
+  unitPrice: number | null; // Price of one unitPriceUnit, where the site also prices that way.
+  unitPriceUnit: string | null; // e.g. "sq. ft."
   rating: number | null;
   reviewCount: number | null;
 }
@@ -1249778,6 +1249897,7 @@ interface BowmarkProviders {
   acerentacar: BowmarkProvider_acerentacar.Unit;
   achosahw: BowmarkProvider_achosahw.Unit;
   acqualinaresort: BowmarkProvider_acqualinaresort.Unit;
+  acres99: BowmarkProvider_acres99.Unit;
   actblue: BowmarkProvider_actblue.Unit;
   acuityscheduling: BowmarkProvider_acuityscheduling.Unit;
   adminrules_utah_gov: BowmarkProvider_adminrules_utah_gov.Unit;

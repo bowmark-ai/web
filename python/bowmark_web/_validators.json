@@ -1,5 +1,5 @@
 {
-  "version": "66ce755753a60b440dcad942566bae57067689c33bcc5afecb5800d63a6642d6",
+  "version": "d7155ac1e469eb084cf8560bebb04f57ebbccf93bea3f2d94ad35b9fa40b27dc",
   "units": {
     "address_validation": {
       "defs": {
@@ -10227,6 +10227,78 @@
             "optional": false
           }
         ],
+        "listSections": [],
+        "listSectionArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "section",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "pageSize",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchOffers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "pageSize",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -10247,10 +10319,13 @@
         ]
       },
       "digests": {
-        "search": "8ed5ff683f95fd66",
-        "getArticle": "4da69b9f2455240c",
-        "signup": "96d7400c995705c0",
-        "confirmSignup": "744b45073bb93a95"
+        "search": "9e4c8efe3c0ec8ae",
+        "getArticle": "142d555c5ed81027",
+        "listSections": "ae0c9bd4656b0f40",
+        "listSectionArticles": "fd1f609492bb080b",
+        "searchOffers": "e81be6431a9c9df6",
+        "signup": "c750f1bbb8551800",
+        "confirmSignup": "dba35a71bfeabe32"
       }
     },
     "providers.aauto": {
@@ -12047,6 +12122,77 @@
       },
       "digests": {
         "searchAvailability": "c7deaf754b2fb17d"
+      }
+    },
+    "providers.acres99": {
+      "defs": {},
+      "functions": {
+        "searchFlats": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "locality",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "bedrooms",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "purpose",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "buy"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "rent"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchFlats": "4a2e0f6ffa41f776"
       }
     },
     "providers.actblue": {
@@ -115783,24 +115929,24 @@
         ]
       },
       "digests": {
-        "suggestPlaces": "d4f138fadb429203",
-        "searchPlaces": "1d2bf40345907880",
-        "searchNearby": "0698799a54a65e75",
-        "geocodeAddress": "40e3c3f0d268ff94",
-        "reverseGeocode": "da578c9b56076b73",
-        "getPlace": "82ba2c6c1f3d1763",
-        "listReviews": "38471474f7779fd6",
-        "listRelatedPlaces": "fa6a923f7722df9d",
-        "getDirections": "d857561808589a05",
-        "resolvePlaceUrl": "7a6864d61c7de47c",
-        "listPhotos": "91200a5eb53d1076",
-        "getPopularTimes": "45dca4cab4c11ddd",
-        "listSavedPlaces": "cbb9ba28c0a8baab",
-        "listMyContributions": "4f6c916a158a9c66",
-        "savePlace": "451745a8b387db00",
-        "writeReview": "816b954692330f07",
-        "suggestPlaceEdit": "3bdf6eed94142342",
-        "addMissingPlace": "c628365880616b59"
+        "suggestPlaces": "ecc5c4e7ad1dabf8",
+        "searchPlaces": "bf564170b52be819",
+        "searchNearby": "fae52a68492fcd30",
+        "geocodeAddress": "00373b6891694d29",
+        "reverseGeocode": "cdc7b6ea68d39256",
+        "getPlace": "1a831581e51025ed",
+        "listReviews": "f45611dddac04458",
+        "listRelatedPlaces": "a7c884d1e8401b01",
+        "getDirections": "218ccf872c1e621d",
+        "resolvePlaceUrl": "3fc7292b30e08bb6",
+        "listPhotos": "fc6aa4af6b31a3d6",
+        "getPopularTimes": "1c56feb6702e05d7",
+        "listSavedPlaces": "53b1657d31605abe",
+        "listMyContributions": "ad3ebce7fdd9db7f",
+        "savePlace": "341ed84d8b7a04b2",
+        "writeReview": "ca9bc8b43b128448",
+        "suggestPlaceEdit": "f91300b1a77a6b4c",
+        "addMissingPlace": "bcb9ca6123abd6ab"
       }
     },
     "providers.google_news": {
@@ -124840,11 +124986,11 @@
         ]
       },
       "digests": {
-        "addToCart": "b9a266454402e68b",
-        "getCart": "de7b45cbd15b9490",
-        "getProduct": "048cc9b13208249a",
-        "getStoreAvailability": "fcd7a3fc5ccb5cc2",
-        "searchProducts": "eac78d90d0b2d762"
+        "addToCart": "74b483407882acd0",
+        "getCart": "8a12fa6f76bbb74c",
+        "getProduct": "5044e4f93066f0e0",
+        "getStoreAvailability": "c9f25868607901bd",
+        "searchProducts": "bf291f12726e498b"
       }
     },
     "providers.homele": {
