@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e3eb22bac33cefeeac1a5b9cf66ca3892115468a28c84188744dbfd8b1de5118
-# 104 capabilities, 1317 providers, 8364 typed functions, 20 refused.
+# Manifest version: 8cf82a1c5da4a581be7327e128438baa63cc2208c47109730925bb7eca155808
+# 104 capabilities, 1317 providers, 8373 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -60922,8 +60922,14 @@ class Prv_huggingface_HuggingFaceDiscussionEvent_Out(TypedDict):
     commit: str | None
     hidden: bool
 
-class Prv_huggingface_HuggingFaceProfileArgs_In(TypedDict):
-    name: str
+class Prv_huggingface_HuggingFaceProfileUpdateArgs_In(TypedDict):
+    fullname: NotRequired[str]
+    homepage: NotRequired[str]
+    details: NotRequired[str]
+    github: NotRequired[str]
+    twitter: NotRequired[str]
+    linkedin: NotRequired[str]
+    bluesky: NotRequired[str]
 
 class Prv_huggingface_HuggingFaceProfile_Out(TypedDict):
     name: str
@@ -61159,6 +61165,28 @@ class Prv_huggingface_HuggingFaceFollowSet_Out(TypedDict):
     following: bool
     url: str
 
+class Prv_huggingface_HuggingFaceUpvoteArgs_In(TypedDict):
+    id: str
+    remove: NotRequired[bool]
+
+class Prv_huggingface_HuggingFaceUpvoteSet_Out(TypedDict):
+    id: str
+    upvoted: bool
+    url: str
+
+class Prv_huggingface_HuggingFaceProfileUpdated_Out(TypedDict):
+    updated: Mapping[str, str]
+    url: str
+
+class Prv_huggingface_HuggingFaceTokenArgs_In(TypedDict):
+    name: str
+
+class Prv_huggingface_HuggingFaceAccessToken_Out(TypedDict):
+    name: str
+    role: str
+    token: str | None
+    url: str
+
 class Prv_huggingface_HuggingFaceRunSpaceArgs_In(TypedDict):
     space: str
     endpoint: str
@@ -61349,6 +61377,46 @@ class Prv_huggingface_HuggingFaceAccessRequested_Out(TypedDict):
     type: str
     requested: bool
     url: str
+
+class Prv_huggingface_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_huggingface_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_huggingface_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_huggingface_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_huggingface_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_huggingface_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_huggingface_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_huggingface_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_hulu_huluProfiles_Out(TypedDict):
     profiles: list[Mapping[str, Any]]
@@ -62742,6 +62810,22 @@ class Prv_ihg_getHotelRates_args_In(TypedDict):
     checkOut: str
     adults: NotRequired[float]
 
+class Prv_ihg_findReservation_args_In(TypedDict):
+    confirmationNumber: str
+    lastName: str
+
+class Prv_ihg_ihgReservation_Out(TypedDict):
+    confirmationNumber: str
+    status: str | None
+    hotel: str
+    firstName: str | None
+    lastName: str | None
+    checkInDate: str | None
+    checkOutDate: str | None
+    adults: float | None
+    children: float | None
+    rooms: float | None
+
 class Prv_ihg_ihgLoyaltyAccount_Out(TypedDict):
     programName: str
     memberNumber: str | None
@@ -62757,6 +62841,34 @@ class Prv_ihg_ihgLoyaltyAccount_Out_progressToNextTier_u0_Out(TypedDict):
     unit: str | None
     current: float | None
     required: float | None
+
+class Prv_ihg_ihgStay_Out(TypedDict):
+    confirmationNumber: str
+    hotel: str
+    checkInDate: str
+    checkOutDate: str | None
+    when: Literal["upcoming"] | Literal["past"]
+
+class Prv_ihg_ihgPointsActivity_Out(TypedDict):
+    datePosted: str
+    description: str | None
+    points: float | None
+
+class Prv_ihg_ihgProfile_Out(TypedDict):
+    memberNumber: str
+    firstName: str | None
+    lastName: str | None
+    email: str | None
+    phone: str | None
+    address: Prv_ihg_ihgProfile_Out_address_u0_Out | None
+
+class Prv_ihg_ihgProfile_Out_address_u0_Out(TypedDict):
+    line1: str | None
+    line2: str | None
+    city: str | None
+    region: str | None
+    postalCode: str | None
+    countryCode: str | None
 
 class Prv_ihg_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -165662,13 +165774,13 @@ class Prv_huggingface(Protocol):
         "openai-community/gpt2", num: 1 }).
         """
 
-    async def getUser(self, args: str | Prv_huggingface_HuggingFaceProfileArgs_In, /) -> Prv_huggingface_HuggingFaceProfile_Out:
+    async def getUser(self, args: str | Prv_huggingface_HuggingFaceProfileUpdateArgs_In, /) -> Prv_huggingface_HuggingFaceProfile_Out:
         """A Hugging Face user profile: name, bio, followers, following, counts of models,
         datasets, Spaces, papers, likes and discussions, and the organisations they belong to.
         Example: getUser("julien-c").
         """
 
-    async def getOrganization(self, args: str | Prv_huggingface_HuggingFaceProfileArgs_In, /) -> Prv_huggingface_HuggingFaceProfile_Out:
+    async def getOrganization(self, args: str | Prv_huggingface_HuggingFaceProfileUpdateArgs_In, /) -> Prv_huggingface_HuggingFaceProfile_Out:
         """A Hugging Face organisation profile: name, description, verified flag, plan, member and
         follower counts, and counts of its models, datasets, Spaces and papers. Example:
         getOrganization("huggingface").
@@ -165749,6 +165861,23 @@ class Prv_huggingface(Protocol):
     async def unfollowUser(self, args: Prv_huggingface_HuggingFaceFollowArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceFollowSet_Out:
         """Stops following a user or organisation (`user`) as the signed-in caller. Example:
         unfollowUser({ user: "some-user" }).
+        """
+
+    async def upvotePaper(self, args: Prv_huggingface_HuggingFaceUpvoteArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceUpvoteSet_Out:
+        """Upvotes a paper on Hugging Face Papers as the signed-in caller; `remove: true` takes the
+        upvote back. Example: upvotePaper({ id: "1706.03762" }).
+        """
+
+    async def updateProfile(self, args: Prv_huggingface_HuggingFaceProfileUpdateArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceProfileUpdated_Out:
+        """Changes the signed-in caller's public profile (fullname, homepage, details, github,
+        twitter, linkedin, bluesky) and keeps the fields not passed. Example: updateProfile({
+        homepage: "https://example.org" }).
+        """
+
+    async def createAccessToken(self, args: Prv_huggingface_HuggingFaceTokenArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceAccessToken_Out:
+        """Creates a read-only access token on the signed-in caller's account and returns its value
+        once (null if a re-run already created it); treat it as a password. Example:
+        createAccessToken({ name: "laptop-read" }).
         """
 
     async def runSpace(self, args: Prv_huggingface_HuggingFaceRunSpaceArgs_In, /) -> Prv_huggingface_HuggingFaceSpaceRun_Out:
@@ -165843,6 +165972,18 @@ class Prv_huggingface(Protocol):
         access as the signed-in caller; it notifies the owners. `fields` carries the answers to
         the repo's access form, when it asks any. Example: requestRepoAccess({ id:
         "owner/gated-model", fields: { affiliation: "Acme" } }).
+        """
+
+    async def signup(self, args: Any, /) -> Prv_huggingface_signup_return_u0_Out | Prv_huggingface_signup_return_u1_Out | Prv_huggingface_signup_return_u2_Out | Prv_huggingface_signup_return_u3_Out:
+        """Makes a NEW Hugging Face account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_huggingface_confirmSignup_return_u0_Out | Prv_huggingface_confirmSignup_return_u1_Out | Prv_huggingface_confirmSignup_return_u2_Out | Prv_huggingface_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_hulu(Protocol):
@@ -166415,11 +166556,29 @@ class Prv_ihg(Protocol):
         checkIn, checkOut, adults?), the single-hotel form of search().
         """
 
+    async def findReservation(self, args: Prv_ihg_findReservation_args_In, /) -> Prv_ihg_ihgReservation_Out:
+        """Looks up one IHG reservation by confirmation number and the guest's last name (status,
+        hotel mnemonic, dates, party size), without signing in.
+        """
+
     async def getLoyaltyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_ihg_ihgLoyaltyAccount_Out:
         """Reads the signed-in caller's own IHG One Rewards account: points balance, elite tier,
         next tier and progress toward it. The caller signs in through the relay or a persona
         signup.
         """
+
+    async def listStays(self, opts: ConnectionOption | None = None, /) -> list[Prv_ihg_ihgStay_Out]:
+        """Lists the signed-in caller's upcoming IHG reservations and past stays: confirmation
+        number, hotel mnemonic and dates.
+        """
+
+    async def getPointsActivity(self, opts: ConnectionOption | None = None, /) -> list[Prv_ihg_ihgPointsActivity_Out]:
+        """Reads the signed-in caller's IHG One Rewards points activity: date posted, description
+        and points.
+        """
+
+    async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_ihg_ihgProfile_Out:
+        """Reads the signed-in caller's IHG profile: member number, name, email, phone and address."""
 
     async def signup(self, args: Any, /) -> Prv_ihg_signup_return_u0_Out | Prv_ihg_signup_return_u1_Out | Prv_ihg_signup_return_u2_Out | Prv_ihg_signup_return_u3_Out:
         """Makes a NEW IHG Hotels & Resorts account with the person's own email and password, in a
@@ -172951,13 +173110,13 @@ class Prv_mapquest(Protocol):
     caller's saved maps, places and routes.
     """
 
-    async def geocodeAddress(self, args: Prv_mapquest_MapquestGeocodeArgs_In, opts: ConnectionOption | None = None, /) -> Prv_mapquest_MapquestGeocode_Out:
+    async def geocodeAddress(self, args: Prv_mapquest_MapquestGeocodeArgs_In, /) -> Prv_mapquest_MapquestGeocode_Out:
         """Turn a street address into coordinates, a formatted address and a MapQuest address id. {
         street, city?, state?, zip?, country? } (city or zip is required; country defaults to
         "US"). `address` is null when MapQuest has no match.
         """
 
-    async def getDirections(self, args: Prv_mapquest_MapquestDirectionsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_mapquest_MapquestDirections_Out:
+    async def getDirections(self, args: Prv_mapquest_MapquestDirectionsArgs_In, /) -> Prv_mapquest_MapquestDirections_Out:
         """Get a route between two places (with optional waypoints) by car, truck, walking, bicycle
         or transit: distance, time, traffic delay, turn-by-turn steps and transit lines, with
         roads to avoid and up to 3 route choices. { origin, destination, mode?, waypoints?,
@@ -172965,7 +173124,7 @@ class Prv_mapquest(Protocol):
         MA", avoid: ["toll_road"] }. A place may also be { latitude, longitude }.
         """
 
-    async def suggestPlaces(self, args: Prv_mapquest_MapquestSuggestArgs_In, opts: ConnectionOption | None = None, /) -> Prv_mapquest_MapquestSuggestions_Out:
+    async def suggestPlaces(self, args: Prv_mapquest_MapquestSuggestArgs_In, /) -> Prv_mapquest_MapquestSuggestions_Out:
         """Turn partial words into places, brands, categories and addresses near a point, the way
         MapQuest's search box suggests them. { query, near?: { latitude, longitude },
         categories? (default true) }.

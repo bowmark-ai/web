@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: e3eb22bac33cefeeac1a5b9cf66ca3892115468a28c84188744dbfd8b1de5118
-// 104 capabilities, 1317 providers, 8392 typed functions, 20 refused.
+// Manifest version: 8cf82a1c5da4a581be7327e128438baa63cc2208c47109730925bb7eca155808
+// 104 capabilities, 1317 providers, 8401 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,896 sites under bowmark.sites, 667,968 functions, sharing 6,929 interface(s).
 //
@@ -90166,8 +90166,14 @@ interface HuggingFaceDiscussion {
   url: string;
 }
 
-interface HuggingFaceProfileArgs {
-  name: string;
+interface HuggingFaceProfileUpdateArgs {
+  fullname?: string;
+  homepage?: string;
+  details?: string;
+  github?: string;
+  twitter?: string;
+  linkedin?: string;
+  bluesky?: string;
 }
 
 interface HuggingFaceProfile {
@@ -90625,6 +90631,33 @@ interface HuggingFaceFollowSet {
   url: string;
 }
 
+interface HuggingFaceUpvoteArgs {
+  id: string;
+  remove?: boolean;
+}
+
+interface HuggingFaceUpvoteSet {
+  id: string;
+  upvoted: boolean;
+  url: string;
+}
+
+interface HuggingFaceProfileUpdated {
+  updated: Record<string, string>;
+  url: string;
+}
+
+interface HuggingFaceTokenArgs {
+  name: string;
+}
+
+interface HuggingFaceAccessToken {
+  name: string;
+  role: string;
+  token: string | null;
+  url: string;
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -90812,14 +90845,14 @@ interface HuggingFaceFollowSet {
      * Spaces, papers, likes and discussions, and the organisations they belong to. Example:
      * getUser("julien-c").
      */
-    getUser(args: string | HuggingFaceProfileArgs): Promise<HuggingFaceProfile>;
+    getUser(args: string | HuggingFaceProfileUpdateArgs): Promise<HuggingFaceProfile>;
 
     /**
      * A Hugging Face organisation profile: name, description, verified flag, plan, member and
      * follower counts, and counts of its models, datasets, Spaces and papers. Example:
      * getOrganization("huggingface").
      */
-    getOrganization(args: string | HuggingFaceProfileArgs): Promise<HuggingFaceProfile>;
+    getOrganization(args: string | HuggingFaceProfileUpdateArgs): Promise<HuggingFaceProfile>;
 
     /**
      * The users who liked a model, dataset or Space (`limit` up to 5000, default 500). `total` is
@@ -90909,6 +90942,26 @@ interface HuggingFaceFollowSet {
      * unfollowUser({ user: "some-user" }).
      */
     unfollowUser(args: HuggingFaceFollowArgs, opts?: ConnectionOption): Promise<HuggingFaceFollowSet>;
+
+    /**
+     * Upvotes a paper on Hugging Face Papers as the signed-in caller; `remove: true` takes the
+     * upvote back. Example: upvotePaper({ id: "1706.03762" }).
+     */
+    upvotePaper(args: HuggingFaceUpvoteArgs, opts?: ConnectionOption): Promise<HuggingFaceUpvoteSet>;
+
+    /**
+     * Changes the signed-in caller's public profile (fullname, homepage, details, github, twitter,
+     * linkedin, bluesky) and keeps the fields not passed. Example: updateProfile({ homepage:
+     * "https://example.org" }).
+     */
+    updateProfile(args: HuggingFaceProfileUpdateArgs, opts?: ConnectionOption): Promise<HuggingFaceProfileUpdated>;
+
+    /**
+     * Creates a read-only access token on the signed-in caller's account and returns its value
+     * once (null if a re-run already created it); treat it as a password. Example:
+     * createAccessToken({ name: "laptop-read" }).
+     */
+    createAccessToken(args: HuggingFaceTokenArgs, opts?: ConnectionOption): Promise<HuggingFaceAccessToken>;
 
     /**
      * Calls a running public Gradio Space's own API the way its Submit button does and returns the
@@ -91019,6 +91072,20 @@ interface HuggingFaceFollowSet {
      * fields: { affiliation: "Acme" } }).
      */
     requestRepoAccess(args: HuggingFaceRequestAccessArgs, opts?: ConnectionOption): Promise<HuggingFaceAccessRequested>;
+
+    /**
+     * Makes a NEW Hugging Face account with the person's own email and password, in a session.
+     * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person
+     * has; continue with `confirmSignup` in the same session. Ends `signed_up` with the login
+     * saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -92916,6 +92983,19 @@ interface ihgReview {
   ratings: { label: string; value: number }[];
 }
 
+interface ihgReservation {
+  confirmationNumber: string;
+  status: string | null;
+  hotel: string;
+  firstName: string | null;
+  lastName: string | null;
+  checkInDate: string | null;
+  checkOutDate: string | null;
+  adults: number | null;
+  children: number | null;
+  rooms: number | null;
+}
+
 interface ihgLoyaltyAccount {
   programName: string;
   memberNumber: string | null;
@@ -92926,6 +93006,29 @@ interface ihgLoyaltyAccount {
   eliteStatus: string | null;
   nextTier: string | null;
   progressToNextTier: { unit: string | null; current: number | null; required: number | null } | null;
+}
+
+interface ihgStay {
+  confirmationNumber: string;
+  hotel: string;
+  checkInDate: string;
+  checkOutDate: string | null;
+  when: "upcoming" | "past";
+}
+
+interface ihgPointsActivity {
+  datePosted: string;
+  description: string | null;
+  points: number | null;
+}
+
+interface ihgProfile {
+  memberNumber: string;
+  firstName: string | null;
+  lastName: string | null;
+  email: string | null;
+  phone: string | null;
+  address: { line1: string | null; line2: string | null; city: string | null; region: string | null; postalCode: string | null; countryCode: string | null } | null;
 }
 
 interface ihgBrand {
@@ -92988,10 +93091,31 @@ interface ihgOffer {
     getHotelRates(args: {hotel: string, checkIn: string, checkOut: string, adults?: number}): Promise<ihgRow>;
 
     /**
+     * Looks up one IHG reservation by confirmation number and the guest's last name (status, hotel
+     * mnemonic, dates, party size), without signing in.
+     */
+    findReservation(args: {confirmationNumber: string, lastName: string}): Promise<ihgReservation>;
+
+    /**
      * Reads the signed-in caller's own IHG One Rewards account: points balance, elite tier, next
      * tier and progress toward it. The caller signs in through the relay or a persona signup.
      */
     getLoyaltyAccount(opts?: ConnectionOption): Promise<ihgLoyaltyAccount>;
+
+    /**
+     * Lists the signed-in caller's upcoming IHG reservations and past stays: confirmation number,
+     * hotel mnemonic and dates.
+     */
+    listStays(opts?: ConnectionOption): Promise<ihgStay[]>;
+
+    /**
+     * Reads the signed-in caller's IHG One Rewards points activity: date posted, description and
+     * points.
+     */
+    getPointsActivity(opts?: ConnectionOption): Promise<ihgPointsActivity[]>;
+
+    /** Reads the signed-in caller's IHG profile: member number, name, email, phone and address. */
+    getProfile(opts?: ConnectionOption): Promise<ihgProfile>;
 
     /**
      * Makes a NEW IHG Hotels & Resorts account with the person's own email and password, in a
@@ -112761,7 +112885,7 @@ interface MapquestGeocode {
      * street, city?, state?, zip?, country? } (city or zip is required; country defaults to "US").
      * `address` is null when MapQuest has no match.
      */
-    geocodeAddress(args: MapquestGeocodeArgs, opts?: ConnectionOption): Promise<MapquestGeocode>;
+    geocodeAddress(args: MapquestGeocodeArgs): Promise<MapquestGeocode>;
 
     /**
      * Get a route between two places (with optional waypoints) by car, truck, walking, bicycle or
@@ -112770,14 +112894,14 @@ interface MapquestGeocode {
      * alternatives? }, e.g. { origin: "New York, NY", destination: "Boston, MA", avoid:
      * ["toll_road"] }. A place may also be { latitude, longitude }.
      */
-    getDirections(args: MapquestDirectionsArgs, opts?: ConnectionOption): Promise<MapquestDirections>;
+    getDirections(args: MapquestDirectionsArgs): Promise<MapquestDirections>;
 
     /**
      * Turn partial words into places, brands, categories and addresses near a point, the way
      * MapQuest's search box suggests them. { query, near?: { latitude, longitude }, categories?
      * (default true) }.
      */
-    suggestPlaces(args: MapquestSuggestArgs, opts?: ConnectionOption): Promise<MapquestSuggestions>;
+    suggestPlaces(args: MapquestSuggestArgs): Promise<MapquestSuggestions>;
 
     /**
      * Makes a NEW MapQuest account with the person's own email and password, in a session. Pauses

@@ -1,5 +1,5 @@
 {
-  "version": "e3eb22bac33cefeeac1a5b9cf66ca3892115468a28c84188744dbfd8b1de5118",
+  "version": "8cf82a1c5da4a581be7327e128438baa63cc2208c47109730925bb7eca155808",
   "units": {
     "address_validation": {
       "defs": {
@@ -125856,15 +125856,57 @@
             }
           ]
         },
-        "HuggingFaceProfileArgs": {
+        "HuggingFaceProfileUpdateArgs": {
           "k": "object",
           "props": [
             {
-              "name": "name",
+              "name": "fullname",
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
+            },
+            {
+              "name": "homepage",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "details",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "github",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "twitter",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "linkedin",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "bluesky",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -126418,6 +126460,18 @@
             }
           ]
         },
+        "HuggingFaceTokenArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HuggingFaceTrendingArgs": {
           "k": "object",
           "props": [
@@ -126568,6 +126622,25 @@
               "name": "revision",
               "schema": {
                 "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HuggingFaceUpvoteArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "remove",
+              "schema": {
+                "k": "boolean"
               },
               "optional": true
             }
@@ -126877,7 +126950,7 @@
                 },
                 {
                   "k": "ref",
-                  "name": "HuggingFaceProfileArgs"
+                  "name": "HuggingFaceProfileUpdateArgs"
                 }
               ]
             },
@@ -126895,7 +126968,7 @@
                 },
                 {
                   "k": "ref",
-                  "name": "HuggingFaceProfileArgs"
+                  "name": "HuggingFaceProfileUpdateArgs"
                 }
               ]
             },
@@ -127111,6 +127184,93 @@
             "schema": {
               "k": "ref",
               "name": "HuggingFaceFollowArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "upvotePaper": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceUpvoteArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "updateProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceProfileUpdateArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "createAccessToken": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceTokenArgs"
             },
             "optional": false
           },
@@ -127551,59 +127711,82 @@
             },
             "optional": true
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listTrendingModels": "5a91532a83dad4e8",
-        "searchModels": "6a4394c04dc9089e",
-        "getModel": "362d45f906218f23",
-        "searchDatasets": "9d7128ef91f6d8a8",
-        "listTrendingDatasets": "43b84527e89e7055",
-        "getDataset": "2487e32c92c976d6",
-        "listDatasetSplits": "0f350d0b20b220de",
-        "previewDatasetRows": "2d02aca03170e9fe",
-        "searchDatasetRows": "8e9ad9ddb1963266",
-        "searchSpaces": "17d863c170dc3ac8",
-        "listTrendingSpaces": "d1c4e3998d846612",
-        "getSpace": "324b9af7b98f422b",
-        "quickSearch": "dc1b9a282725e898",
-        "listTasks": "8cb5c22b24352aeb",
-        "listRepoFiles": "5655a95f488264ad",
-        "getRepoFile": "1e3886fa06ec8542",
-        "listRepoCommits": "c7fa0890798f7e09",
-        "listDiscussions": "7fc26ef0483848e3",
-        "getDiscussion": "473f5e17ae0e83cb",
-        "getUser": "5674a2f5b23b8a2a",
-        "getOrganization": "5674a2f5b23b8a2a",
-        "listRepoLikers": "90a7303c337b644b",
-        "listOrganizationMembers": "c9b52ed124535448",
-        "listUserFollowers": "c9b52ed124535448",
-        "listUserFollowing": "c9b52ed124535448",
-        "searchCollections": "85543eee825df83e",
-        "getCollection": "0744c62a2e1f194f",
-        "listUserActivity": "fd60d51b56fff3e5",
-        "listDailyPapers": "33724c79593d3a00",
-        "searchPapers": "7b745f9d65a51afc",
-        "getPaper": "fd32188f0993d864",
-        "listPosts": "2eec4892a76647dc",
-        "followUser": "31036e6995774292",
-        "unfollowUser": "31036e6995774292",
-        "runSpace": "f5934dabe30e3844",
-        "listBlogPosts": "03b5a202024c4769",
-        "getMyAccount": "d9c2e07ca47c5f2a",
-        "listNotifications": "ba3c99c19c04158b",
-        "likeRepo": "a733851f903709e5",
-        "unlikeRepo": "a733851f903709e5",
-        "createCollection": "09932d85ee631973",
-        "addToCollection": "aa8a92eeb060fa7b",
-        "deleteCollection": "c2a8f31d1604d7dd",
-        "createRepo": "e994cbf322bf2585",
-        "deleteRepo": "115fa6d86d128436",
-        "uploadFile": "b6de8dd6ad57e770",
-        "updateRepoSettings": "7c28e2434219a070",
-        "createDiscussion": "b7abb3a08673c87a",
-        "commentOnDiscussion": "b8cb57e195484fbd",
-        "requestRepoAccess": "ecb9f4f7d108c19a"
+        "listTrendingModels": "f1ea1e9cb334810e",
+        "searchModels": "de214eead8507c9a",
+        "getModel": "0d5e81d78e885676",
+        "searchDatasets": "b1bc3bd27e149585",
+        "listTrendingDatasets": "92bfbb71133bcff6",
+        "getDataset": "764b8e9d782f762e",
+        "listDatasetSplits": "047d0edd48292a1c",
+        "previewDatasetRows": "a038c3afe21739ad",
+        "searchDatasetRows": "e8f5c2f7137874f3",
+        "searchSpaces": "ce0ecf3010fd6598",
+        "listTrendingSpaces": "239b9be81b5d852b",
+        "getSpace": "3917265ae6f6eea4",
+        "quickSearch": "3c22f6dbf9a4d459",
+        "listTasks": "473d4b17d344e898",
+        "listRepoFiles": "2b2bcdba0b580ae9",
+        "getRepoFile": "a0d9709779550dec",
+        "listRepoCommits": "6256268a7d011987",
+        "listDiscussions": "85f5c7cd3d2d4f08",
+        "getDiscussion": "e39554c437e0eee9",
+        "getUser": "09e496e32ad16907",
+        "getOrganization": "09e496e32ad16907",
+        "listRepoLikers": "07ed485fb45f8c3c",
+        "listOrganizationMembers": "70fd8e919515896b",
+        "listUserFollowers": "70fd8e919515896b",
+        "listUserFollowing": "70fd8e919515896b",
+        "searchCollections": "2c87ee83c3c5ce1c",
+        "getCollection": "ce3e38a45d5e549c",
+        "listUserActivity": "3c5d134e79bc9ee0",
+        "listDailyPapers": "4132a4401a5b2964",
+        "searchPapers": "9457f55f2799812f",
+        "getPaper": "0815e22aa14ff51d",
+        "listPosts": "1ebcebcb7dd86ee7",
+        "followUser": "5cac41d04f7eb2d4",
+        "unfollowUser": "5cac41d04f7eb2d4",
+        "upvotePaper": "7da7a04992e14394",
+        "updateProfile": "fecb68e0a666e7b4",
+        "createAccessToken": "48ddca70ea7a9394",
+        "runSpace": "c33ff4a4d1ad079a",
+        "listBlogPosts": "df078d848c57990a",
+        "getMyAccount": "b13df11c197f67d3",
+        "listNotifications": "a94541e1ac636f82",
+        "likeRepo": "af3c719804b058ae",
+        "unlikeRepo": "af3c719804b058ae",
+        "createCollection": "bee045722a06337c",
+        "addToCollection": "956e0b54a21b67e1",
+        "deleteCollection": "0afdb77fcbd55842",
+        "createRepo": "2a60fb895c466940",
+        "deleteRepo": "86675feedf707460",
+        "uploadFile": "350cbacf08286d29",
+        "updateRepoSettings": "441f0ad40648d6bd",
+        "createDiscussion": "576ed5014a7e100b",
+        "commentOnDiscussion": "3ee76601de782486",
+        "requestRepoAccess": "2748833e57ceb418",
+        "signup": "848807317f4479d6",
+        "confirmSignup": "8f83c50118c4d624"
       }
     },
     "providers.hulu": {
@@ -129672,7 +129855,95 @@
             "optional": false
           }
         ],
+        "findReservation": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "confirmationNumber",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "lastName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getLoyaltyAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listStays": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getPointsActivity": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getProfile": [
           {
             "name": "opts",
             "schema": {
@@ -129713,16 +129984,20 @@
         ]
       },
       "digests": {
-        "search": "26202ae69f78cc68",
-        "searchDestinations": "4278891285704694",
-        "listBrands": "18807dbe6cdd061e",
-        "listOffers": "bef6cefb6e480ac6",
-        "getHotel": "e0d0dd736b378447",
-        "getHotelReviews": "0a71d00a2c48f2f5",
-        "getHotelRates": "f76076afab4ca33e",
-        "getLoyaltyAccount": "7c915b4e1ad91e16",
-        "signup": "de8976f0902d04ae",
-        "confirmSignup": "036bd8f3fa0a713c"
+        "search": "34ccf3e9a179956c",
+        "searchDestinations": "1542e84f19190e4f",
+        "listBrands": "189d9bd988673d0b",
+        "listOffers": "520cbf41cb3a98f8",
+        "getHotel": "a1d6068ab4491fb2",
+        "getHotelReviews": "39fe0953cb8f2e25",
+        "getHotelRates": "6bfee0e5a6cdb77c",
+        "findReservation": "d8d315e27fb87fb8",
+        "getLoyaltyAccount": "618bff202e84a77d",
+        "listStays": "c9fc0dc0cb7ad444",
+        "getPointsActivity": "e0aef644a4d4672f",
+        "getProfile": "f43e6690bbe572e1",
+        "signup": "589d4e705beb024e",
+        "confirmSignup": "c784866bed2b6773"
       }
     },
     "providers.ikea": {
@@ -162150,25 +162425,6 @@
               "name": "MapquestGeocodeArgs"
             },
             "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
           }
         ],
         "getDirections": [
@@ -162179,25 +162435,6 @@
               "name": "MapquestDirectionsArgs"
             },
             "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
           }
         ],
         "suggestPlaces": [
@@ -162208,25 +162445,6 @@
               "name": "MapquestSuggestArgs"
             },
             "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
           }
         ],
         "signup": [
@@ -162249,9 +162467,9 @@
         ]
       },
       "digests": {
-        "geocodeAddress": "68292784387c295f",
-        "getDirections": "dc8f27b7814a0af3",
-        "suggestPlaces": "55cc4fafc0d4a57d",
+        "geocodeAddress": "e6e265fafd8e1ac6",
+        "getDirections": "634ea811a2a5d8b3",
+        "suggestPlaces": "52f95445038fd2fe",
         "signup": "39f957c1d6044797",
         "confirmSignup": "e5fc8c374a8879ec"
       }
