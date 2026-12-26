@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 185,725 sites, generated 2026-12-26.
+# Every website Bowmark covers: 185,726 sites, generated 2026-12-26.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -48079,7 +48079,7 @@ altongoods.com	Alton	24
 altoque.com	altoque.com	3
 altorancho.com	altorancho.com	8
 altrades.co.uk	Altrades Packaging	6
-altrafootwear.jp	ALTRA Japan	9
+altrafootwear.jp	ALTRA Japan	22
 altrarunning.com	Altra Running	24
 altreconomia.it	Altreconomia	4
 altrimenti-4.myshopify.com	Altrimenti	10
@@ -57797,7 +57797,7 @@ bigenergybrand.myshopify.com	Bigenergybrand	8
 bigens.com.br	Bigens	22
 bigfatphids.myshopify.com	BigFATPhids	10
 bigfestival.in	bigfestival.in	24
-bigfigmattress.com	Big Fig Mattress	9
+bigfigmattress.com	Big Fig Mattress	22
 bigfishideas-com.myshopify.com	Bigfishideascom	8
 bigflamengo.com	bigflamengo.com	14
 bigfloetoli.com	Bigflo&Oli	22
@@ -65063,6 +65063,7 @@ carreiradesign.myshopify.com	Carreira Design	10
 carrel.ir	Carrel	4
 carrellodigitale.it	carrellodigitale.it	10
 carrement-plancha.com	carrement-plancha.com	14
+carrement-premium.com	carrement-premium.com	14
 carrera-toys.com	Carrera	22
 carrera.pk	carrera.pk	22
 carreraworld.com	carreraworld.com	14
@@ -67062,7 +67063,7 @@ chemistryindia.com	Chemistry	22
 chemistwarehouse.ae	Chemist Warehouse UAE	22
 chemkart.com	Chemkart	6
 chemmarkhouston.com	ChemMark of Houston	6
-chemmarkt.de	ChemMarkt.de	22
+chemmarkt.de	ChemMarkt.de	9
 chemmartug.com	Chemmart Uganda	6
 chemoil.com	chemoil.com	10
 chemquiz.net	Chemquiz	4
@@ -72630,7 +72631,7 @@ cubix.co	cubix.co	25
 cuborex.myshopify.com	CuboRex	10
 cubos2.myshopify.com	Bronze Decor	10
 cubot.mx	Cubot.mx	22
-cubrodesign.com	CUBRO	9
+cubrodesign.com	CUBRO	22
 cucctv.co.uk	Dahua UK Authorised Partner CCTV & Alarm Distributors Manchester	6
 cuchillosdecampo.com.ar	cuchillosdecampo.com.ar	8
 cucinamodernafl.com	cucinamodernafl.com	7
@@ -82291,7 +82292,7 @@ enchanted-forest-fibers.myshopify.com	Enchanted Forest Fibers	10
 enchanted-inkwell.myshopify.com	The Enchanted Inkwell	10
 enchantedatelierflorals.myshopify.com	Enchanted Atelier Florals	10
 enchantedbeauty.institute	Enchanted Beauty Institute	6
-enchantedfinejewelry.com	enchantedfinejewelry.com	1
+enchantedfinejewelry.com	enchantedfinejewelry.com	14
 enchantedfire13creations.myshopify.com	Fire & Ember	10
 enchantedforest.org.uk	Enchantedforest	4
 enchantingcrownco.myshopify.com	Enchanting Crown Co.	10
@@ -86696,7 +86697,7 @@ filia.design	FILIA	6
 filieforme.eu	Fili e Forme	22
 filigreejewelers.com	Filigree Jewelers	24
 filimin.com	filimin.com	14
-filimprimante3d.fr	Filimprimante3D	22
+filimprimante3d.fr	Filimprimante3D	9
 filindra.com	Filindra	22
 filipiknow.net	Filipiknow	4
 filippoloretiwatches.com	Filippo Loreti Watches	24
@@ -94965,7 +94966,7 @@ greengirlbakeshop.myshopify.com	Green Girl Bakeshop	10
 greengokauppa.fi	Greengokauppa	4
 greengourmet.myshopify.com	Green Gourmet	10
 greengridiron.com	Green Gridiron	22
-greenguardia.de	Green Guardia - Ihr Experte für	9
+greenguardia.de	Green Guardia - Ihr Experte für	22
 greenhavennursery.com	Greenhavennursery	4
 greenhawk.com	Greenhawk Equestrian Sport	22
 greenheal.net	Greenheal	4
@@ -103383,7 +103384,7 @@ inmyheartbyjanet.myshopify.com	In My Heart	10
 inmyjammers.com	In My Jammers	22
 inmyownkitchen.com	In My Own Kitchen	6
 inmyparentsbasement.com	inmyparentsbasement.com	14
-inn-out-shop.com	inn-out-shop	22
+inn-out-shop.com	inn-out-shop	9
 innaskincare.com	Innaskincare	4
 innatgreenpastures.myshopify.com	NOAH MARION AT GREEN PASTURES	10
 innaturetea.myshopify.com	In Nature Teas	10
@@ -112056,7 +112057,7 @@ l-lab-club.myshopify.com	L LAB CLUB	10
 l-m-engines.myshopify.com	L&M Engines	10
 l-objet.com	L'OBJET	24
 l-r-g.com	LRG Clothing	22
-l-t.de	L&T	22
+l-t.de	L&T	9
 l-tomlinson-us.myshopify.com	Louis Tomlinson US Store	10
 l-v-lumber.myshopify.com	LV Lumber	10
 l-ve-1498.myshopify.com	L;VE	10
@@ -113920,7 +113921,7 @@ ledlenserusa.com	ledlenserusa.com	14
 ledlightco.com.au	LED Light Co	6
 ledlightingsupply.com	Ledlightingsupply	4
 ledlightmirrors.myshopify.com	TACOVICI Home Decor	10
-ledlights.io	LED Lights For Sale : Affordable	9
+ledlights.io	LED Lights For Sale : Affordable	22
 ledlightscanada.com	LED Lights Canada	6
 ledlightsdublin.ie	Led Lights	6
 ledlightsworld.com	LEDLightsWorld	22
@@ -115692,7 +115693,7 @@ liquisol.myshopify.com	liquisol	10
 liquitex.com	Liquitex	22
 liquix-react.myshopify.com	Linnea & Co.	10
 liquor-bar-delivery.myshopify.com	Liquor Bar Delivery	10
-liquor.co.za	Liquor.co.za	24
+liquor.co.za	Liquor.co.za	9
 liquorboutique.com	liquorboutique.com	14
 liquorgeeks.com	Liquor Geeks	22
 liquorlibrary.co.uk	Liquorlibrary	4
@@ -116839,7 +116840,7 @@ lookslikefilm.com	Lookslikefilm	4
 looksthatkill.myshopify.com	Allure Tackle	10
 lookup24.pl	Lookup24	4
 lookyboutique-com.myshopify.com	Looky Boutique	10
-lookycosmetics.com	lookycosmetics.com	1
+lookycosmetics.com	lookycosmetics.com	16
 loolia-closet.myshopify.com	Loolia Closet	10
 loom.fr	Loom	24
 loomandneedles.com	Loom&Needles	22
@@ -116931,7 +116932,7 @@ lorenzia.co	Lorenzia	22
 lorenzo.world	Lorenzo	22
 lorenzodipontti.cl	Lorenzo di Pontti	22
 lorenzomilito.myshopify.com	Lorenzo Milito Store	10
-lorenzone.fr	LorenZone	9
+lorenzone.fr	LorenZone	22
 lorenzouomo.com	Lorenzo Uomo	22
 loreperfumery.com.au	Lore Perfumery	6
 lores-chocolates.myshopify.com	Lore's Chocolates	10
@@ -124022,7 +124023,7 @@ minky-by-margios.myshopify.com	Minky by Margios	10
 minmaxify-demo.myshopify.com	Minmaxify Demos	10
 minmaxst.com	Minmax Textile	6
 minminshoop.ir	Minminshoop	4
-minnelea.com	Azienda Agricola Minnelea	9
+minnelea.com	Azienda Agricola Minnelea	22
 minnesota-sno-flakes.myshopify.com	Minnesota Sno Flakes	10
 minnesotapawwear.myshopify.com	Minnesota Paw Wear	10
 minnieintiruchulu.com	Minnieintiruchulu	4
@@ -137805,7 +137806,7 @@ peekaboo-security-cameras.myshopify.com	Peekaboo Security Cameras	10
 peekaboostores.com	Peekaboostores	4
 peeker.de	PEEKER	22
 peeklabs.com	peeklabs.com	6
-peeko.co.uk	Peeko	9
+peeko.co.uk	Peeko	22
 peelandstickdiy.com	Peel and Stick DIY	4
 peelidori.com	peelidori.com	8
 peelorange.com	PeelOrange.com	22
@@ -150557,7 +150558,7 @@ samawa.ae	samawa perfumes	24
 samaya-delights.myshopify.com	Samaya Delights	10
 sambarsky.myshopify.com	Sam Barsky's T-Shirt Store	10
 sambatech.com.br	sambatech.com.br	10
-sambazon.com	SAMBAZON	22
+sambazon.com	SAMBAZON	9
 sambellina-sale.myshopify.com	Sambellina Studio	10
 samchimes.myshopify.com	Shop Chimes	10
 samcoengineeringinc.com	Samco Engineering	6
@@ -156513,7 +156514,7 @@ skaperverket-oslo.myshopify.com	Skaperverket Oslo	10
 skapetze.com	Skapetze Licht-Design	22
 skappeloslo.com	skappeloslo.com	14
 skaquatic.com	Just a moment...	6
-skarlettblue.com	skarlettblue.com	1
+skarlettblue.com	skarlettblue.com	14
 skatcastpodcast.myshopify.com	SKATCAST Official Merch Store	10
 skate-aid.myshopify.com	skate-aid	10
 skate-surf-jiu-jitsu.myshopify.com	Skate Surf Jiu-Jitsu	10
@@ -169830,7 +169831,7 @@ thewavestoreccsj.myshopify.com	The Wave Store	10
 thewaybookstore.myshopify.com	The Way Bookstore	10
 thewayhomebook.myshopify.com	The Way Home	10
 thewaysbeyond.fr	TheWaysBeyond - Activités Culturelles Paris	4
-thewcsupply.com	Wholesale Cabinet Supply	22
+thewcsupply.com	Wholesale Cabinet Supply	9
 theweathernetwork.com	The Weather Network	1
 theweaver.co.in	The Weaver	6
 thewebdesign.nl	The WebDesign	6
@@ -185481,7 +185482,7 @@ zonicpc.com	Zonicpc	4
 zoninusa.myshopify.com	Zonin Sparkling Wines	10
 zonwering-fabriek.nl	Zonwering-fabriek	4
 zoo.ch	zoo.ch	25
-zoo24.de	zoo24.de	14
+zoo24.de	zoo24.de	1
 zoocoffeestore.myshopify.com	zwoo kaffeeröster	10
 zoodbezood.com	Zoodbezood	4
 zoodealio.ai	zoodealio.ai	4

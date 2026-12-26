@@ -2844,6 +2844,112 @@ if (owner) {
   }
 }
 
+// ---- Every city: the business's own Facebook page, for a public email ------------------------
+// Many new shops run a Facebook page before any website. One web search, at most two pages read. A
+// page counts only when its title or handle carries the business's name AND it prints this street
+// address in this town and state, or (printing no other street address) the phone this run already
+// holds from a record or listing here. Only a page's own home link is read: a food hall's post about
+// a tenant prints the hall's email at the tenant's address (prod, 2026-12-25). Measured 2026-12-25 on
+// 82 benchmark rows with no email: 38 had a like-named page with an email, and nearly all of those
+// were namesakes in another city or state.
+const FB_PAGE = /^https?:\/\/(?:www\.|m\.)?facebook\.com\/(?:p\/)?([\w.%-]+)\/?(?:(?:about|photos|info)\/?)?(?:[?#].*)?$/i;
+const FB_NOT_A_PAGE = /^(groups|events|watch|reel|reels|marketplace|public|pages|people|sharer|share|login|photo|hashtag|videos|posts|search|[\w-]+\.php)$/i;
+const ROAD_TYPE = { street: "st", avenue: "ave", av: "ave", boulevard: "blvd", road: "rd", drive: "dr", lane: "ln", place: "pl", court: "ct", circle: "cir", parkway: "pkwy", highway: "hwy", terrace: "ter", square: "sq", trail: "trl", plaza: "plz", turnpike: "tpke", expressway: "expy" };
+const ROAD_KINDS = new Set([...Object.values(ROAD_TYPE), "way", "pike"]);
+const MAIN_ROADS = new Set(["st", "ave", "blvd", "rd"]);
+const UNIT = /(?:\b(?:suite|ste|unit|apt|room)\b\.?\s*#?|#)\s*([a-z0-9-]+)/;
+const fbUnit = (a) => fold(a).match(UNIT)?.[1] ?? "";
+const fbLine = (a) => fold(a).split(",")[0].replace(/\./g, "").replace(new RegExp(UNIT.source, "g"), " ").split(/\s+/).filter(Boolean);
+const fbDirs = (a) => new Set(fbLine(a).map((x) => DIR[x]).filter(Boolean));
+// "14th St NW" is not "14th St SE"; a side that prints fewer directions still matches.
+const dirsAgree = (a, b) => {
+  const [s, l] = [fbDirs(a), fbDirs(b)].sort((x, y) => x.size - y.size);
+  return [...s].every((d) => l.has(d));
+};
+// The whole street name, word for word: "Park Ave" is not "Park Pl", nor "El Camino" "El Cajon".
+const roadWords = (a) => {
+  const t = fbLine(a);
+  return t.slice(t.findIndex((x) => /^\d/.test(x)) + 1).filter((x) => !DIR[x]).map((x) => ROAD_TYPE[x] ?? (ORDINAL_WORDS[x] ?? x).replace(/^(\d+)(st|nd|rd|th)$/, "$1"));
+};
+const sameRoad = (a, b) => {
+  const [s, l] = [roadWords(a), roadWords(b)].sort((x, y) => x.length - y.length);
+  // A side that leaves the road type off matches only a main road: "Alvarado" is not "Alvarado Ct".
+  return s.length > 0 && s.every((w, i) => l[i] === w) && (s.length === l.length || ROAD_KINDS.has(s.at(-1)) || MAIN_ROADS.has(l[s.length]));
+};
+const stateNames = [state, ...Object.keys(STATES).filter((k) => STATES[k] === state)].filter((n) => /^[\w ]+$/.test(n));
+const inState = (a) => stateNames.some((n) => new RegExp(`(^|,)\\s*${n}\\b`, "i").test(a));
+// The ZIP a page prints after its street line; a five-digit house number is not one.
+const fbZip = (a) => String(a).split(",").slice(1).join(",").match(/\b\d{5}(?=(-\d{4})?\b)/)?.[0] ?? String(a).match(/\s[a-z]{2}\s+(\d{5})(-\d{4})?\s*$/i)?.[1] ?? "";
+const pageHere = (a) => sameAddress(a, address) && sameRoad(a, address) && dirsAgree(a, address) &&
+  !(zip && fbZip(a) && fbZip(a) !== zip) && !(fbUnit(a) && fbUnit(address) && fbUnit(a) !== fbUnit(address)) &&
+  ((!!zip && fbZip(a) === zip) || (!!town && fold(a).includes(`, ${fold(town)},`) && inState(a)));
+const FAKE_EMAIL = /^(example|test|email|name|user|your\.?(name|email))@|@(example|domain|yourdomain|yoursite|test|sentry|wixpress)\./;
+const squash = (x) => fold(x).replace(/[^a-z0-9]+/g, "");
+const fbName = squash(words(company).join(""));
+const fbNamed = /[a-z]{3}/.test(fbName);
+// A longer handle is this business's only when what follows its own name is a place or a company form.
+const fbTail = new RegExp(`^(${["official", "llc", "inc", "co", "restaurant", squash(town), ...stateNames.map(squash)].filter(Boolean).join("|")}|\\d)+$`);
+const ownHandle = (own) => own === fbName || (ownName(company) && fbName.length >= 5 && own.startsWith(fbName) && fbTail.test(own.slice(fbName.length)));
+if (!email && fbNamed && address && Date.now() - runStartedMs < 40000) {
+  try {
+    const res = await spend("search", "google.serper.dev", () => bowmark.providers.serper.search(`${company} ${address} ${town} facebook`, { num: 10 }));
+    // Only a result that already names this town, street number or phone is read: a namesake across the
+    // country is not worth a page load, and Facebook serves many such loads its login page.
+    const places = town === "new york city" ? ["new york", "brooklyn", "queens", "bronx", "staten island", "manhattan"] : town ? [fold(town)] : [];
+    const local = (r) => {
+      const t = ` ${fold(`${r.title ?? ""} ${r.snippet ?? ""}`).replace(/[^a-z0-9]+/g, " ")} `;
+      return places.some((x) => t.includes(` ${x} `)) || (!!houseNumber && !!parts?.street && new RegExp(` ${houseNumber} (\\w+ ){0,2}${parts.street.split(" ")[0].replace(/[^a-z0-9]/g, "")} `).test(t)) ||
+        (!!phone && t.replace(/\D/g, "").includes(phoneDigits(phone.number)));
+    };
+    const pages = new Map(); // handle -> the name matched without the looser at-this-address test
+    for (const r of res?.results ?? []) {
+      const handle = String(r.link ?? r.url ?? "").match(FB_PAGE)?.[1];
+      if (!handle || FB_NOT_A_PAGE.test(handle) || !local(r)) continue;
+      const title = String(r.title ?? "").split("|")[0].replace(/\(@[^)]*\)/, "").trim();
+      // A short name inside a longer handle is another business ("Ace" / "PalaceNails").
+      const own = squash(handle).replace(/\d{6,}$/, "");
+      // "Sunrise Dental - Austin, TX" is still the exact name; "Sunrise Dental Lab" is not.
+      const strict = [title, title.split(/\s+[-\u2013\u2014]\s+/)[0]].some((t) => words(t).join(" ") === words(company).join(" ") || sameSpelling(t, company)) || ownHandle(own);
+      if (strict || sameNameHere(title, company, address, town)) pages.set(handle, strict);
+      if (pages.size === 2) break;
+    }
+    const unread = [];
+    const read = await Promise.all([...pages].map(([handle, strict]) =>
+      spend("page", `https://www.facebook.com/${handle}`, () => bowmark.providers.facebook.getBusinessDetails({ handle })).then((d) => ({ ...d, handle, strict })).catch((e) => { unread.push(String(e?.message ?? e).slice(0, 100)); return null; })));
+    // A permit filer's or a chain's shared line is on other businesses' pages too.
+    const ourPhone = phone && !(phone.flags ?? []).some((f) => /shared-phone|permit-filer-phone/.test(f)) && (phone.confidence !== "low" || fromMap(phone)) ? phoneDigits(phone.number) : "";
+    const ties = [];
+    for (const d of read.filter(Boolean)) {
+      const at = String(d.address ?? "").trim();
+      // Our suite missing from the page leaves a like-named neighbour possible: the name has to be exact.
+      const here = pageHere(at) && (d.strict || !fbUnit(address) || !!fbUnit(at));
+      // A page printing another street address is another branch, whatever number it gives.
+      const noStreet = !addrParts(at.replace(/\b\d{5}(-\d{4})?\b/g, ""));
+      const byPhone = !!ourPhone && phoneDigits(d.phone) === ourPhone && (!at || (noStreet && inState(at) && (!places.length || places.some((x) => fold(at).includes(x)))));
+      if (here || byPhone) ties.push({ ...d, by: here ? "street address" : "phone number" });
+    }
+    // The page at this address outranks one that only shares the number (a head office's).
+    const best = ties.some((d) => d.by === "street address") ? ties.filter((d) => d.by === "street address") : ties;
+    const tied = best.find((d) => d.email) ?? best[0];
+    const failed = unread.length ? `${unread.length} of ${pages.size} page(s) not readable (${unread[0]}); ` : "";
+    if (!tied) step("facebook-page", unread.length && unread.length === pages.size ? "failed" : "no-match", `${failed}${read.filter(Boolean).length} of ${pages.size} like-named local page(s) read, none prints this address or phone`);
+    else {
+      const found = String(tied.email ?? "").trim().toLowerCase();
+      const usable = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(found) && !FAKE_EMAIL.test(found);
+      step("facebook-page", "ok", `facebook.com/${tied.handle} prints this ${tied.by}${usable ? " and an email" : ", no email on the page"}`);
+      if (usable) {
+        const free = /@(gmail|yahoo|hotmail|outlook|aol|icloud)\./.test(found);
+        email = { address: found, confidence: "medium", contactType: "business", source: `facebook.com/${tied.handle} (the page prints this ${tied.by})`, flags: free ? ["free-mailbox", "facebook-page"] : ["facebook-page"] };
+      }
+      // A page's number fills a gap only; it never outranks a record or a listing.
+      if (tied.by === "street address" && !phone && validPhone(tied.phone))
+        pickPhone({ number: phoneDigits(tied.phone), confidence: "medium", contactType: "business", source: `facebook.com/${tied.handle} (the page prints this street address)`, flags: ["facebook-page"] });
+    }
+  } catch (e) {
+    step("facebook-page", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else if (!email) step("facebook-page", "skipped", !address ? "no street address to tie a page to" : !fbNamed ? "the name has too few letters to tell its own page from another's" : "not enough time left in this run");
+
 // ---- phone revalidation: what the number itself, and where it came from, say ------------------
 // Offline checks only (no lookup is made, nothing is spent). A carrier line-type, an "is it still in
 // service" ping and a recycled-number check need a paid lookup this recipe does not make, so those
