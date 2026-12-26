@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: fa99baa8c7705d1a0b6a6c04685cb775f5f6b18b2c1e2f6b98604ae832cb3640
-# 104 capabilities, 1319 providers, 8387 typed functions, 20 refused.
+# Manifest version: 443be506296435557535ed78b96cbff0e677af0ded55d612a609e823b3072255
+# 104 capabilities, 1319 providers, 8388 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -59741,6 +59741,18 @@ class Prv_hltv_HltvUpvoteResult_Out(TypedDict):
     upvoted: bool
     alreadyUpvoted: bool
     commentId: str
+
+class Prv_hltv_HltvCreateFantasyTeamArgs_In(TypedDict):
+    fantasyId: float
+    leagueId: float
+    teamName: str
+    playerIds: NotRequired[Sequence[float]]
+    leagueSecret: NotRequired[str]
+    isTeamPrivate: NotRequired[bool]
+
+class Prv_hltv_HltvFantasyTeamResult_Out(TypedDict):
+    created: bool
+    teamId: str
 
 class Prv_hltv_HltvUpdateProfileSettingsArgs_In(TypedDict):
     timezone: NotRequired[str]
@@ -165608,6 +165620,11 @@ class Prv_hltv(Protocol):
 
     async def upvoteComment(self, args: Prv_hltv_HltvUpvoteCommentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hltv_HltvUpvoteResult_Out:
         """Upvote one comment on HLTV as the signed-in caller; never removes an existing upvote."""
+
+    async def createFantasyTeam(self, args: Prv_hltv_HltvCreateFantasyTeamArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hltv_HltvFantasyTeamResult_Out:
+        """Create a free HLTV fantasy team by joining a league with a name and lineup as the
+        signed-in caller.
+        """
 
     async def updateProfileSettings(self, args: Prv_hltv_HltvUpdateProfileSettingsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hltv_HltvSettingsResult_Out:
         """Change the signed-in caller's HLTV timezone or colour theme."""

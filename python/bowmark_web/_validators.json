@@ -1,5 +1,5 @@
 {
-  "version": "fa99baa8c7705d1a0b6a6c04685cb775f5f6b18b2c1e2f6b98604ae832cb3640",
+  "version": "443be506296435557535ed78b96cbff0e677af0ded55d612a609e823b3072255",
   "units": {
     "address_validation": {
       "defs": {
@@ -122635,6 +122635,56 @@
     },
     "providers.hltv": {
       "defs": {
+        "HltvCreateFantasyTeamArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "fantasyId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "leagueId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "teamName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "playerIds",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "number"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "leagueSecret",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "isTeamPrivate",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HltvGetEventArgs": {
           "k": "object",
           "props": [
@@ -123641,6 +123691,35 @@
             "optional": true
           }
         ],
+        "createFantasyTeam": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvCreateFantasyTeamArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "updateProfileSettings": [
           {
             "name": "args",
@@ -123761,36 +123840,37 @@
         ]
       },
       "digests": {
-        "listTopPlayerStats": "209c5df3e1f2d32b",
-        "listTopTeamStats": "703c82d33e6d568b",
-        "getPlayerStats": "0fff0957bc4a143b",
-        "getMapStats": "7f7900d2ae35f1fb",
-        "getMapPoolStats": "2ea04e3ca707547d",
-        "getMatch": "e109f51c1ed5ce82",
-        "getEvent": "b311c368f4775462",
-        "getPlayer": "6b266a701c608789",
-        "getTeam": "210507e8e1575d5e",
-        "listEvents": "da4a1b9b14ec4b5b",
-        "listMatches": "f93ff2b58bf7fe44",
-        "getNewsArticle": "ffaccc4800f59007",
-        "listForumThreads": "926cdd60ce39d3fa",
-        "listComments": "db089a2eadddafe7",
-        "listTransfers": "5ec1fe4ad5c64bb6",
-        "listNews": "fee206aea71de803",
-        "listResults": "2001d30ccca377ee",
-        "listTop20Players": "0ee0ace8dc0e8097",
-        "postComment": "07c9158f95a09e44",
-        "replyToComment": "ac6674ce08eefa41",
-        "upvoteComment": "3cfce637f2dfc2cc",
-        "updateProfileSettings": "51065c47951e724b",
-        "getMyProfile": "99c0c9ee9a65b3aa",
-        "getUserProfile": "0fc0ecbd98f4a6c6",
-        "listMvpAwards": "4b841822e8c212bd",
-        "getValveRanking": "97aa8be12157fc68",
-        "getTeamRanking": "c4e65314ffbf4680",
-        "search": "7cc28dc26f578bbb",
-        "signup": "ba78a1bde7bf46b0",
-        "confirmSignup": "49371fa36bf52757"
+        "listTopPlayerStats": "dcd26621aaeadabe",
+        "listTopTeamStats": "2c71a2faeb651936",
+        "getPlayerStats": "f51e14275bf752e9",
+        "getMapStats": "531982370dd9589b",
+        "getMapPoolStats": "6a1a598025ae265f",
+        "getMatch": "a314a1845eb1fd30",
+        "getEvent": "c59c2d1b5e458ff7",
+        "getPlayer": "7235a8a4db6698d3",
+        "getTeam": "c02f805ac8a5a1ac",
+        "listEvents": "05038b1883508826",
+        "listMatches": "2cfc76619e2aee69",
+        "getNewsArticle": "a349968730c7f4ca",
+        "listForumThreads": "7afa3028f9c6f73d",
+        "listComments": "792f4e80b3bab1b4",
+        "listTransfers": "03c65d353b840850",
+        "listNews": "e739c5280ee78de3",
+        "listResults": "5b1794c793ddc6f7",
+        "listTop20Players": "78a48d8df2dc7d7f",
+        "postComment": "74605605afe2277d",
+        "replyToComment": "6736a162cff04940",
+        "upvoteComment": "d6080bce7858f6cb",
+        "createFantasyTeam": "e1bc7e58b58356c4",
+        "updateProfileSettings": "18c4800bdd671372",
+        "getMyProfile": "c21ac20951e7ef72",
+        "getUserProfile": "836c080549534e96",
+        "listMvpAwards": "451716ed27e0fc0c",
+        "getValveRanking": "1882ad623706b231",
+        "getTeamRanking": "d2b696e131995fd7",
+        "search": "84bbe19575bcaa0b",
+        "signup": "df10f25fcfb8887a",
+        "confirmSignup": "d7052a906df0fd6b"
       }
     },
     "providers.hobbylobby": {
