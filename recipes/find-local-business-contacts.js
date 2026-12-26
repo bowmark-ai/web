@@ -322,6 +322,7 @@ const hasInitialOrSuffix = (n) => String(n ?? "").trim().split(/\s+/).slice(1).s
 let owner = null, phone = null;
 let email = null;
 const others = [];
+const registrantsHere = []; // people a city record registers at this exact address in their own name
 // A phone the owner gave a city office (license, permit) outranks a map listing's, which may be a
 // chain's or an old tenant's. But a permit filer's
 // line (on 3 or more addresses under other names), or a chain's office line, loses to the listing at this address. When two disagree the winner is kept but flagged and capped at medium.
@@ -582,6 +583,8 @@ if (isLaCity && houseNumber) {
     // the city, has to agree.
     const inTown = (r) => (zip ? String(r.zip_code ?? "").slice(0, 5) === zip : fold(r.city ?? "") === town);
     const atAddress = rows.filter((r) => sameAddress(r.street_address, address) && inTown(r));
+    for (const r of atAddress)
+      if (personShape(r.business_name)) registrantsHere.push({ name: String(r.business_name).trim(), source: `City of Los Angeles business tax registration ${r.location_account}` });
     let mine = atAddress.filter((r) => sameName(r.dba_name ?? "", company) || sameName(r.business_name ?? "", company));
     // The full legal name was given: a sister company at the address ("3981 Meier Ground Owner LP") is not it.
     if (mine.some((r) => sameLegal(r.business_name, company))) mine = mine.filter((r) => sameLegal(r.business_name, company));
@@ -2881,6 +2884,55 @@ if (owner) {
     others.push({ kind: "owner", ...owner, flags: [...new Set([...(owner.flags ?? []), "franchisor-entity"])] });
     step("franchise-graph", "ambiguous", `the entity "${(entityName ?? owner.name).slice(0, 80)}" is the brand's franchisor, not this location's operator; refusing it as owner`);
     owner = null;
+  }
+}
+
+// ---- a filing's person, confirmed by a second record -----------------------------------------
+// A filing under this business's name that gives no street here is refused above. It is this
+// business's after all when something that is not a copy of the filing ties the same person to it:
+// a city record registers this address in that person's own name, or a web page names the person,
+// the business and the town together and speaks of an owner or founder. Two confirmed people, or
+// any other reason to doubt the filing, and nobody is named.
+const FILING_COPY = /(bizapedia|opencorporates|corporationwiki|bizprofile|buzzfile|dnb|zoominfo|opengov|corpft|bisprofiles|companieslist|b2bhint|spokeo|whitepages|beenverified|peoplesearch|peoplefinder|rocketreach)/i;
+if (!owner && !franchiseGraph && !trace.some((t) => t.source === "identity-graph" && t.status === "ambiguous")) {
+  const nameWords = (n) => fold(n).replace(/[^a-z ]+/g, " ").split(/\s+/).filter((w) => w.length > 1 && !/^(jr|sr|ii|iii|iv)$/.test(w));
+  const samePerson = (a, b) => {
+    const x = nameWords(a), y = nameWords(b);
+    return x.length >= 2 && y.length >= 2 && [...x].sort().join(" ") === [...y].sort().join(" ");
+  };
+  const refusedForAddress = others.filter((o) => o.kind === "owner" && /filing/i.test(o.source ?? "") && personShape(o.name) && (o.flags ?? []).includes("address-not-this-business") && o.flags.every((f) => f === "address-not-this-business" || f === "several-owners"));
+  const confirmed = [];
+  for (const c of refusedForAddress) {
+    const record = registrantsHere.find((r) => samePerson(r.name, c.name));
+    if (record) confirmed.push({ c, by: record.source, flag: "confirmed-by-city-record" });
+  }
+  const keys = [...new Set(fold(company).replace(/&/g, " ").split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !SITE_NAME_SKIP.has(w)))];
+  const lead = refusedForAddress[0];
+  if (!confirmed.length && lead && town && keys.join("").length >= 5 && Date.now() - runStartedMs < 70000) { // the run is killed near 82 s; this search takes about 2
+    try {
+      const res = await spend("search", "google.serper.dev", () => bowmark.providers.serper.search(`"${company}" "${titled(lead.name)}" ${town}`, { num: 10 }));
+      const spaced = (v) => ` ${fold(v).replace(/[^a-z0-9]+/g, " ").trim()} `;
+      const parts = nameWords(lead.name);
+      const person = new RegExp(` ${parts[0]} (?:[a-z]+ )?${parts[parts.length - 1]} `);
+      const page = (res?.results ?? []).find((r) => {
+        const url = String(r.link ?? r.url ?? "");
+        const host = url.replace(/^https?:\/\//i, "").split(/[/?#]/)[0];
+        const said = spaced(`${r.title ?? ""} ${r.snippet ?? ""}`);
+        return url && !FILING_COPY.test(host) && person.test(said) && keys.every((w) => said.includes(` ${w} `)) && said.includes(spaced(town)) && / (co ?)?(owner|owners|founder|founders|founded|proprietor|ceo) /.test(said);
+      });
+      if (page) confirmed.push({ c: lead, by: String(page.link ?? page.url), flag: "confirmed-by-web-page" });
+      step("second-record", page ? "ok" : "no-match", page ? `${String(page.link ?? page.url).slice(0, 120)} names the filing's person with this business in ${town}` : "no page besides copies of the filing names that person with this business");
+    } catch (e) {
+      step("second-record", "failed", String(e?.message ?? e).slice(0, 160));
+    }
+  }
+  const people = new Set(confirmed.map((x) => nameWords(x.c.name).sort().join(" ")));
+  if (people.size === 1) {
+    const { c, by, flag } = confirmed[0];
+    const { kind, ...rest } = c;
+    owner = { ...rest, confidence: "medium", contactType: "personal", flags: [...c.flags.filter((f) => f !== "address-not-this-business"), flag], alsoNamedBy: [by] };
+    others.splice(others.indexOf(c), 1);
+    if (flag === "confirmed-by-city-record") step("second-record", "ok", `${by} registers this address in the filing's person's own name`);
   }
 }
 

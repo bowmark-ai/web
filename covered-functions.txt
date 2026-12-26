@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 185,749 sites, generated 2026-12-26.
+# Every website Bowmark covers and the functions it has: 185,753 sites, generated 2026-12-26.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -219,7 +219,6 @@
 = 0a469a08 cheet_ask#5b742a53 doc_compress#f6c576b8 doc_decompress#2fc85992 doc_ingest_manifest#ec085879 doc_manybody#ec085879 doc_search#7a969c2d doc_tree#60c948fe mem8_anchor#87738833 mem8_recall#d74bbbb7 mem8_tree#3c580d94 pad_checkpoint#aa192786 pad_edit#b4d0b5e3 pad_history#46c3ea6c pad_hook_register#dfa65878 pad_list#a6449078 pad_presence#7723849a pad_read#3c70671a pad_watch#10cf68b6 repo_ingest#b38a3167 studio_status#ac059f29
 = 0a4e51b2 get_booking_deep_link#56f41786 get_ship_details#72e19e15 search_cruise_lines#988e5220 search_cruises#0be68b93 search_departure_ports#f5a32b0e search_destinations#df9000be search_ships#13d8b387 send_feedback#e78d2553 show_sailings#c005184f
 = 0a624de5 getAvailability getBookingQuote getProfessional getProfessionalReviews getSearchSuggestions getVenue getVenuePhotos getVenueReviews listBusinessTypes listVenueOffers searchProfessionals searchVenues
-= 0a6c90fe addToCart ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getCart getCollection getProduct getProducts getSetEvidence getStyleDetails get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listCollections listProducts lookup_catalog#1b7541e7 lookup_locations#bcfc1803 resolveProductUrl search searchProducts search_catalog#00f04bbe search_locations#461c84b1 update_cart#e19c1555 update_checkout#b07b0bbe
 = 0a790c2f fetch#a9ff3257 search#0657bfd9
 = 0a83a20e getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#13d76de8 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 0a8bc9eb search_products#eeb83f11
@@ -4170,6 +4169,7 @@
 = b0040fcd track_package#b5ce3c21
 = b0060e23 getAmGiftCardPreview#50771620 getAmGiftCardSetting#36bfe66c getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listPromoProducts#dc97b874 read#a57ba1ca resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
 = b0097dde get_full_esim#9bfc28e3 get_phone_numbers#787a11ba search_esim_plans#34a23444 search_phone_number_countries#2a295f75 search_phone_number_plans#ff67b56a search_region_plans#f2f7299e
+= b014ca49 addToCart getCart getCollection getProduct getProducts getSetEvidence getStyleDetails listCollections listProducts resolveProductUrl search searchProducts search_shop_policies_and_faqs#42db55b0
 = b016a9ce getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#c8d3e3a3 resolveUrl#2ae161e6 searchHooviCompanies#81744075 searchProducts#5ac04471
 = b021962d ask_business#5e355e59 create_piercing_booking#19da2708 getProduct get_aftercare#e7b201fd get_ai_discovery_pack#75b19155 get_business_info#75b19155 get_context#75b19155 get_knowledge_base#75b19155 get_opening_hours#75b19155 get_piercing_availability#c7f0bcbe get_piercing_booking_services#a95f5222 get_piercing_price#5fae1f49 get_piercing_prices#7be40d4d get_promotions#75b19155 get_service_catalog#75b19155 get_tattoo_estimate_info#75b19155 listCategories listProducts recommend_service#684cdcb2 recommend_tattoo_style#684cdcb2 searchProducts search_aftercare#684cdcb2 search_faq#684cdcb2 semantic_search#684cdcb2 submit_2ndface_appointment_request#80874f69
 = b021df4a get_time#a6449078 search#a263e5e4
@@ -53908,7 +53908,7 @@ aloveofteaching.com	bb34c1bd
 alovey.com	bb34c1bd
 aloyayri.sa	fde950fe
 aloyoga.co.id	97e5c747
-aloyoga.com	0a6c90fe
+aloyoga.com	b014ca49
 aloyoga.tr	e6c30c75
 alpa-arte-manualidades.myshopify.com	a9af6443
 alpa.fi	a8234137
@@ -75341,6 +75341,7 @@ cocomelody.com	bbc58b40
 cocomelouie.myshopify.com	a9af6443
 cocomic.co	05a9bb9e
 cocomora.com	05a9bb9e
+coconala.com	da39a3ee
 coconania.com	bb34c1bd
 coconut-lane.com	bbc58b40
 coconutcases.com	bbc58b40
@@ -119762,6 +119763,7 @@ leabharbreac.com	bb34c1bd
 leachco-2.myshopify.com	a9af6443
 leaclothingco.com	8b50d914
 lead-academy.org	05a9bb9e
+lead411.com	da39a3ee
 leadapparel.com	bbc58b40
 leadbellyshop.myshopify.com	a9af6443
 leadbygoddesignsmerch-store.myshopify.com	a9af6443
@@ -154459,6 +154461,7 @@ rokthreadz.myshopify.com	61e64875
 rolacase.myshopify.com	a9af6443
 roland-faunte-gift-shop.myshopify.com	a9af6443
 roland-martin-s-marina-resort.myshopify.com	a9af6443
+roland.com.br	da39a3ee
 rolandap.com	bb34c1bd
 rolandmouret.com	bbc58b40
 rolandsands.com	bbc58b40
@@ -168064,6 +168067,7 @@ sub-shop.com	bbc58b40
 sub-zero-store.myshopify.com	a9af6443
 subaru-sia.com	d4328d3f
 subaru-vlad.ru	05a9bb9e
+subarupacific.com	da39a3ee
 subboxy.com	05a9bb9e
 subearthancottage.com	bb34c1bd
 subenet.myshopify.com	a9af6443
