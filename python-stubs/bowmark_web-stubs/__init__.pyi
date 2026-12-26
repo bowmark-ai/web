@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ffe76d3e5625e8e4c25e3c40cf2f9302411440e27443858e0d0bec2491ce73a5
-# 104 capabilities, 1317 providers, 8348 typed functions, 20 refused.
+# Manifest version: 58967de6e64235b19eec0e2f959c627912039d8452131555ae23dcb0e9a35802
+# 104 capabilities, 1317 providers, 8360 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -9278,6 +9278,24 @@ class Prv_amctheatres_amctheatresShowtime_Out(TypedDict):
     startsAtUtc: str | None
     status: str | None
     url: str
+
+class Prv_amctheatres_amctheatresSeatMap_Out(TypedDict):
+    showtimeId: float
+    showing: str
+    url: str
+    free: float
+    taken: float
+    rows: list[Prv_amctheatres_amctheatresSeatMap_Out_rows_item_Out]
+
+class Prv_amctheatres_amctheatresSeatMap_Out_rows_item_Out(TypedDict):
+    row: str
+    seats: list[Prv_amctheatres_amctheatresSeatMap_Out_rows_item_Out_seats_item_Out]
+    freeTogether: list[list[str]]
+
+class Prv_amctheatres_amctheatresSeatMap_Out_rows_item_Out_seats_item_Out(TypedDict):
+    seat: str
+    kind: str
+    free: bool
 
 class Prv_americandreamvacations_AdvLocation_Out(TypedDict):
     storeId: str
@@ -30979,6 +30997,9 @@ class Prv_costco_CostcoProduct_Out(TypedDict):
     ratingValue: float | None
     ratingCount: float | None
     url: str
+    soldOnline: bool | None
+    inWarehouse: bool | None
+    note: str | None
 
 class Prv_costco_CostcoCategory_Out(TypedDict):
     name: str
@@ -45701,6 +45722,46 @@ class Prv_fedex_fedexProofOfDelivery_Out(TypedDict):
     image: str | None
     message: str | None
 
+class Prv_fedex_trackByReference_args_In(TypedDict):
+    reference: str
+    shipDate: str
+    postalCode: str
+    countryCode: NotRequired[str]
+    accountNumber: NotRequired[str]
+
+class Prv_fedex_fedexReferenceSearch_Out(TypedDict):
+    reference: str
+    found: bool
+    message: str | None
+    shipments: list[Prv_fedex_fedexTracking_Out]
+
+class Prv_fedex_subscribeTrackingNotifications_args_In(TypedDict):
+    trackingNumber: str
+    email: str
+
+class Prv_fedex_fedexNotificationSubscription_Out(TypedDict):
+    trackingNumber: str
+    email: str
+    subscribed: Literal[True]
+
+class Prv_fedex_getTransitTime_args_In(TypedDict):
+    fromZip: str
+    toZip: str
+    shipDate: NotRequired[str]
+    weightLb: NotRequired[float]
+
+class Prv_fedex_fedexTransitTimes_Out(TypedDict):
+    shipDate: str
+    services: list[Prv_fedex_fedexTransitTimes_Out_services_item_Out]
+    warnings: list[str]
+
+class Prv_fedex_fedexTransitTimes_Out_services_item_Out(TypedDict):
+    serviceType: str
+    serviceName: str
+    deliveryDate: str
+    deliveryDay: str | None
+    businessDays: float | None
+
 class Prv_fedex_getRate_args_In(TypedDict):
     fromZip: str
     toZip: str
@@ -50218,6 +50279,105 @@ class Prv_gamespot_GamespotReview_Out_games_item_Out(TypedDict):
     id: str
     title: str
     url: str
+
+class Prv_gamespot_GamespotGetGameArgs_In(TypedDict):
+    id: NotRequired[str]
+    slug: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_gamespot_GamespotGameDetail_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    description: str
+    releaseDate: str | None
+    releaseDateText: str | None
+    platforms: list[str]
+    genres: list[str]
+    franchises: list[str]
+    ratings: list[str]
+    ratingDescriptors: list[str]
+    reviews: list[Prv_gamespot_GamespotReviewRow_Out]
+
+class Prv_gamespot_GamespotListNewsArgs_In(TypedDict):
+    category: NotRequired[str]
+    topic: NotRequired[str]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_gamespot_GamespotListNewsResult_Out(TypedDict):
+    page: float
+    articles: list[Prv_gamespot_GamespotListNewsResult_Out_articles_item_Out]
+    coverage: Prv_gamespot_ListCoverage_Out
+
+class Prv_gamespot_GamespotListNewsResult_Out_articles_item_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    date: str
+    excerpt: str
+
+class Prv_gamespot_GamespotGetArticleArgs_In(TypedDict):
+    id: NotRequired[str]
+    slug: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_gamespot_GamespotArticle_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    date: str
+    authors: list[str]
+    categories: list[str]
+    topics: list[str]
+    games: list[Prv_gamespot_GamespotArticle_Out_games_item_Out]
+    text: str
+
+class Prv_gamespot_GamespotArticle_Out_games_item_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+
+class Prv_gamespot_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_gamespot_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_gamespot_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_gamespot_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_gamespot_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_gamespot_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_gamespot_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_gamespot_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_gap_GapSearchArgs_In(TypedDict):
     query: str
@@ -74585,6 +74745,44 @@ class Prv_lowes_LowesCategory_Out(TypedDict):
     name: str
     slug: str
     url: str
+
+class Prv_lowes_LowesCategoryProductsArgs_In(TypedDict):
+    category: str
+    offset: NotRequired[float]
+
+class Prv_lowes_LowesCategoryProductsResult_Out(TypedDict):
+    category: str
+    totalResults: float | None
+    nextOffset: float | None
+    products: list[Prv_lowes_LowesProduct_Out]
+    brands: list[Prv_lowes_LowesLink_Out]
+    subcategories: list[Prv_lowes_LowesLink_Out]
+
+class Prv_lowes_LowesLink_Out(TypedDict):
+    name: str
+    category: str
+    count: float | None
+
+class Prv_lowes_LowesQuestionsArgs_In(TypedDict):
+    productId: str
+
+class Prv_lowes_LowesQuestionsResult_Out(TypedDict):
+    productId: str
+    totalQuestions: float | None
+    questions: list[Prv_lowes_LowesQuestion_Out]
+
+class Prv_lowes_LowesQuestion_Out(TypedDict):
+    id: str
+    question: str
+    author: str | None
+    submittedAt: str | None
+    answerCount: float
+    helpfulVotes: float
+
+class Prv_lowes_LowesDealsResult_Out(TypedDict):
+    url: str
+    totalResults: float | None
+    deals: list[Prv_lowes_LowesProduct_Out]
 
 class Prv_lufthansa_LufthansaFlightStatus_Out(TypedDict):
     airline: str
@@ -141181,7 +141379,8 @@ class Prv_amazon_br(Protocol):
 
 class Prv_amctheatres(Protocol):
     """Find AMC Theatres cinemas in a US city or metro area, and list one theatre's movie
-    showtimes for a day, with format (IMAX, Dolby Cinema, RealD 3D…) and seating features.
+    showtimes for a day, with format (IMAX, Dolby Cinema, RealD 3D…) and seating features,
+    and read a showing's seat map: which seats are free and which are side by side.
     """
 
     async def findTheatres(self, location: str, /) -> Prv_amctheatres_amctheatresMarket_Out:
@@ -141197,6 +141396,13 @@ class Prv_amctheatres(Protocol):
         page shows them: movie, format, features, local time, UTC start, sale status and the
         showtime id. Takes the theatre ref findTheatres returns (call findTheatres(city) first
         when you only have a city); omit date for today in the theatre's own time zone.
+        """
+
+    async def getSeatMap(self, showtimeId: float | str, /) -> Prv_amctheatres_amctheatresSeatMap_Out:
+        """Reads the seat map of one AMC showing: every seat by row with its kind (recliner,
+        wheelchair space, companion) and whether it is free, the counts, and the runs of free
+        seats side by side (`freeTogether`). Takes the showtimeId listShowtimes returns. Reads
+        only: it holds and buys nothing.
         """
 
 class Prv_americandreamvacations(Protocol):
@@ -151560,8 +151766,11 @@ class Prv_costco(Protocol):
         """
 
     async def getProduct(self, itemNumberOrUrl: str, /) -> Prv_costco_CostcoProduct_Out:
-        """One Costco product page, by item number or product URL: name, brand, price, currency,
-        stock status and image, read from the page's own schema.org Product markup.
+        """One Costco product, by item number (a receipt's or shelf tag's, or the page id
+        findProducts returns) or product URL: name, brand, price, currency, stock status and
+        image, read from the product page's schema.org markup. An item number costco.com has no
+        page for (warehouse-only or retired) answers from Costco's product catalogue with
+        soldOnline false, stock null and a note saying so.
         """
 
     async def listCategories(self, /) -> list[Prv_costco_CostcoCategory_Out]:
@@ -158126,6 +158335,28 @@ class Prv_fedex(Protocol):
         needed; runs in a hosted browser, so expect 5-15 seconds.
         """
 
+    async def trackByReference(self, args: Prv_fedex_trackByReference_args_In, /) -> Prv_fedex_fedexReferenceSearch_Out:
+        """Finds FedEx shipments when you have no tracking number: by a reference (PO, invoice,
+        customer reference), the ship date (YYYY-MM-DD) and the destination postal code;
+        `countryCode` defaults to US and `accountNumber` is optional. No match comes back
+        found:false with FedEx's message. No account or key needed; runs in a hosted browser, so
+        expect 15-25 seconds.
+        """
+
+    async def subscribeTrackingNotifications(self, args: Prv_fedex_subscribeTrackingNotifications_args_In, /) -> Prv_fedex_fedexNotificationSubscription_Out:
+        """Signs an email address up for FedEx status emails (current status, exceptions, delivery,
+        estimate changes) on one tracking number. It sends email to that address. Throws with
+        FedEx's reason when it refuses (unknown or too old number). No account or key needed;
+        runs in a hosted browser, so expect 15-25 seconds.
+        """
+
+    async def getTransitTime(self, args: Prv_fedex_getTransitTime_args_In, /) -> Prv_fedex_fedexTransitTimes_Out:
+        """Estimates when each FedEx service would deliver a package between two US ZIP Codes: the
+        committed delivery date and time, weekday, and business days in transit where FedEx
+        states them (Ground). `shipDate` (YYYY-MM-DD) defaults to tomorrow, `weightLb` to 1. No
+        account or key needed.
+        """
+
     async def getRate(self, args: Prv_fedex_getRate_args_In, /) -> list[Prv_fedex_fedexRatedShipment_Out]:
         """**Needs your own FedEx developer API key, and US 5-digit ZIP Codes only** — this is
         FedEx's keyed Rating API, not its public rate calculator. Prices a domestic shipment
@@ -160279,6 +160510,33 @@ class Prv_gamespot(Protocol):
     async def getReview(self, args: Prv_gamespot_GetReviewArgs_In, /) -> Prv_gamespot_GamespotReview_Out:
         """Reads one review by `id` or `slug` from listReviews: title, authors, date, score,
         verdict, the game reviewed and the full text.
+        """
+
+    async def getGame(self, args: Prv_gamespot_GamespotGetGameArgs_In, /) -> Prv_gamespot_GamespotGameDetail_Out:
+        """Reads one game by `id`, `slug` or page `url`: description, release date, platforms,
+        genres, franchises, age ratings and GameSpot's reviews of it with scores.
+        """
+
+    async def listNews(self, args: Prv_gamespot_GamespotListNewsArgs_In, /) -> Prv_gamespot_GamespotListNewsResult_Out:
+        """Lists GameSpot news and feature articles newest first, filterable by `category` and
+        `topic` slug, paged with `limit` and `page`.
+        """
+
+    async def getArticle(self, args: Prv_gamespot_GamespotGetArticleArgs_In, /) -> Prv_gamespot_GamespotArticle_Out:
+        """Reads one news or feature article by `id`, `slug` or page `url`: title, authors, date,
+        categories, topics, the games tagged and the full text.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_gamespot_signup_return_u0_Out | Prv_gamespot_signup_return_u1_Out | Prv_gamespot_signup_return_u2_Out | Prv_gamespot_signup_return_u3_Out:
+        """Makes a NEW GameSpot account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_gamespot_confirmSignup_return_u0_Out | Prv_gamespot_confirmSignup_return_u1_Out | Prv_gamespot_confirmSignup_return_u2_Out | Prv_gamespot_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_gap(Protocol):
@@ -172110,6 +172368,22 @@ class Prv_lowes(Protocol):
     async def listCategories(self, /) -> Prv_lowes_LowesCategoriesResult_Out:
         """Lists Lowe's departments from the home page (Appliances, Tools, Lawn & Garden …) with
         the slug and /c/ link each department page uses. A real browser load, so expect 15-40 s.
+        """
+
+    async def listCategoryProducts(self, args: Prv_lowes_LowesCategoryProductsArgs_In, /) -> Prv_lowes_LowesCategoryProductsResult_Out:
+        """Lists the products on one Lowe's /pl/ category page (24 a page, `offset` for more) with
+        price, was-price, rating and link, plus each brand's filtered category path. Given a /c/
+        department path it lists the subcategories instead. Takes 10-40 s.
+        """
+
+    async def getProductQuestions(self, args: Prv_lowes_LowesQuestionsArgs_In, /) -> Prv_lowes_LowesQuestionsResult_Out:
+        """Reads the first page (20) of a product's community questions: text, author, date and how
+        many answers each has. Answer text is not returned. Takes 10-40 s.
+        """
+
+    async def listDeals(self, /) -> Prv_lowes_LowesDealsResult_Out:
+        """Lists the first page of Lowe's online-only Deals of the Day with sale price and
+        was-price. Takes 20-60 s.
         """
 
 class Prv_lufthansa(Protocol):

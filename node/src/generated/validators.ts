@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: ffe76d3e5625e8e4c25e3c40cf2f9302411440e27443858e0d0bec2491ce73a5
-// 8348 checked, 20 unchecked.
+// Manifest version: 58967de6e64235b19eec0e2f959c627912039d8452131555ae23dcb0e9a35802
+// 8360 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "ffe76d3e5625e8e4c25e3c40cf2f9302411440e27443858e0d0bec2491ce73a5",
+  "version": "58967de6e64235b19eec0e2f959c627912039d8452131555ae23dcb0e9a35802",
   "units": {
     "address_validation": {
       "defs": {
@@ -18701,11 +18701,29 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getSeatMap": [
+          {
+            "name": "showtimeId",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "findTheatres": "163b163c9b4b5768",
-        "listShowtimes": "21f7a3249e74bd6b"
+        "findTheatres": "1427265f34f2a06f",
+        "listShowtimes": "db10bf11b8769cb3",
+        "getSeatMap": "20185e552a330387"
       }
     },
     "providers.americandreamvacations": {
@@ -61959,24 +61977,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listShoppingLists": "4832ade344a022b7",
-        "addToList": "e040e4e3df0cd538",
-        "addToCart": "2c913ceba1782e71",
-        "listAddresses": "227d271f904528f7",
-        "listWarehouseReceipts": "78778781663c3894",
-        "getOrder": "06fd10b1bf279eeb",
-        "getMembership": "c564829011929402",
-        "listOrders": "dcbd0bb97b191b14",
-        "search": "0d2c4ad3f5b8dd17",
-        "findProducts": "eb48f000f81f35f9",
-        "getProduct": "88da60b2448dc442",
-        "listCategories": "16587892ae2d1e4f",
-        "listGiftCards": "1c2812c0414847bc",
-        "findWarehouses": "af51354c58b417ac",
-        "getGasPrices": "6419c3f51767e8bf",
-        "getMembershipPlans": "5732872b46161b93",
-        "signup": "4acc855e13c5ce21",
-        "confirmSignup": "0b8d77cdf558f9b4"
+        "listShoppingLists": "f7beafb5e3089c8a",
+        "addToList": "6de0df9882a4635f",
+        "addToCart": "50ace9da6e6d40c5",
+        "listAddresses": "e145439c1cf5feac",
+        "listWarehouseReceipts": "944627b62fd465b1",
+        "getOrder": "cfb29f84e976a0fd",
+        "getMembership": "eda7b4b1cfdcb435",
+        "listOrders": "3349a578f67bdf2e",
+        "search": "f4ecb65e7ace234d",
+        "findProducts": "85798d0f28a6a415",
+        "getProduct": "f0136d965ad8594c",
+        "listCategories": "2005e1bf0900d886",
+        "listGiftCards": "ad4869ec7d69e9e5",
+        "findWarehouses": "f47414fb87cacd9d",
+        "getGasPrices": "49050923049e9a86",
+        "getMembershipPlans": "03184b4ad06a5d15",
+        "signup": "df5ca7c1cd798cb8",
+        "confirmSignup": "55bb338d52025446"
       }
     },
     "providers.costco_ca": {
@@ -94613,6 +94631,116 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "trackByReference": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "reference",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "shipDate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "postalCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "countryCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "accountNumber",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "subscribeTrackingNotifications": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "trackingNumber",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "email",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getTransitTime": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "fromZip",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "toZip",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "shipDate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "weightLb",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getRate": [
           {
             "name": "args",
@@ -94672,17 +94800,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findLocations": "7f85d6f5282284fa",
-        "getLocation": "615b3d615537e20b",
-        "getRetailRateQuote": "994e78aeacf8fd72",
-        "getServiceAlerts": "84acb3b36a7bc954",
-        "searchHelp": "f88629576159917f",
-        "trackShipment": "131ca7ba84793edb",
-        "trackMultipleShipments": "850edf36f3d1ff1e",
-        "getProofOfDelivery": "e9101c5c653e859f",
-        "getRate": "2ec0bbc40fde6eb4",
-        "signup": "c1bb707e20cc3843",
-        "confirmSignup": "c0db7db3ca13210f"
+        "findLocations": "07fecf89c81b491c",
+        "getLocation": "734cccb5f99f8eee",
+        "getRetailRateQuote": "0a163df429109453",
+        "getServiceAlerts": "72d6fdeb98c3dd78",
+        "searchHelp": "3d51bde64b7e3fff",
+        "trackShipment": "ef892c6ce43db5e7",
+        "trackMultipleShipments": "49e7f3e8ce1688f8",
+        "getProofOfDelivery": "ebf48e73e402aa11",
+        "trackByReference": "396726532faa8e6a",
+        "subscribeTrackingNotifications": "e188219c1a4905d5",
+        "getTransitTime": "7737c3e22ae1525d",
+        "getRate": "53199e1432c5fdeb",
+        "signup": "8db693f75a009e29",
+        "confirmSignup": "cf269cc09ba6d572"
       }
     },
     "providers.ferguson": {
@@ -103354,6 +103485,98 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.gamespot": {
       "defs": {
+        "GamespotGetArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GamespotGetGameArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GamespotListNewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "topic",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GetReviewArgs": {
           "k": "object",
           "props": [
@@ -103442,12 +103665,65 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getGame": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GamespotGetGameArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GamespotListNewsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GamespotGetArticleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchGames": "8394fc20321826ab",
-        "listReviews": "aa07cd49c814849d",
-        "getReview": "b9ad9f1241d12b9d"
+        "searchGames": "473d600516819078",
+        "listReviews": "b8958e8f41db4c70",
+        "getReview": "59a34c34352f8863",
+        "getGame": "4a3aaeaef8aa0cf7",
+        "listNews": "d4c5c76eb7db9bc3",
+        "getArticle": "dc4e25993c73677f",
+        "signup": "342a6b3f39298ed9",
+        "confirmSignup": "1ab9f1e122526bc6"
       }
     },
     "providers.gap": {
@@ -158111,6 +158387,25 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.lowes": {
       "defs": {
+        "LowesCategoryProductsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "LowesFindStoresArgs": {
           "k": "object",
           "props": [
@@ -158154,6 +158449,18 @@ export const VALIDATORS: ValidatorTable = {
           "props": [
             {
               "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "LowesQuestionsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "productId",
               "schema": {
                 "k": "string"
               },
@@ -158254,16 +158561,40 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
-        "listCategories": []
+        "listCategories": [],
+        "listCategoryProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LowesCategoryProductsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getProductQuestions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LowesQuestionsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listDeals": []
       },
       "digests": {
-        "search": "e9571b0d21c39790",
-        "getProduct": "0a838c7f6f9344e4",
-        "getProductReviews": "3265866ab2219e3e",
-        "checkStoreInventory": "68b37ce363b7f8e0",
-        "findStores": "b8787250cce26731",
-        "getStore": "0d9725c70a41857c",
-        "listCategories": "76de93338e5e7a71"
+        "search": "c249ac092fba3689",
+        "getProduct": "e65c33d307209f71",
+        "getProductReviews": "3651f65a53b596f3",
+        "checkStoreInventory": "3db547e82bab163f",
+        "findStores": "663f8db9434b14c9",
+        "getStore": "945a807dd8b394bb",
+        "listCategories": "52065e93b73d3979",
+        "listCategoryProducts": "a3b9846a10425467",
+        "getProductQuestions": "428b307d8bf5ce08",
+        "listDeals": "8ffa6d0d47ecdf35"
       }
     },
     "providers.lufthansa": {

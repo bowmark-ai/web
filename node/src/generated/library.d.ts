@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ffe76d3e5625e8e4c25e3c40cf2f9302411440e27443858e0d0bec2491ce73a5
-// 104 capabilities, 1317 providers, 8376 typed functions, 20 refused.
+// Manifest version: 58967de6e64235b19eec0e2f959c627912039d8452131555ae23dcb0e9a35802
+// 104 capabilities, 1317 providers, 8388 typed functions, 20 refused.
 // 168,500 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 48,936 sites under bowmark.sites, 653,681 functions, sharing 6,951 interface(s).
 //
@@ -14179,7 +14179,7 @@ interface AmazonBrProductDetail {
 }
 
 declare namespace BowmarkProvider_amctheatres {
-  // ── AMC Theatres — movie showtimes — the unit's own declarations, verbatim ──
+  // ── AMC Theatres — movie showtimes and seat maps — the unit's own declarations, verbatim ──
 interface amctheatresTheatre {
   ref: string; // pass to listShowtimes
   theatreId: number;
@@ -14226,9 +14226,19 @@ interface amctheatresShowtimes {
   showtimes: amctheatresShowtime[];
 }
 
+interface amctheatresSeatMap {
+  showtimeId: number;
+  showing: string; // film, cinema, day and time in AMC's words
+  url: string;
+  free: number;
+  taken: number;
+  rows: { row: string; seats: { seat: string; kind: string; free: boolean }[]; freeTogether: string[][] /* runs of 2+ free seats side by side */ }[];
+}
+
   /**
    * Find AMC Theatres cinemas in a US city or metro area, and list one theatre's movie showtimes
-   * for a day, with format (IMAX, Dolby Cinema, RealD 3D…) and seating features.
+   * for a day, with format (IMAX, Dolby Cinema, RealD 3D…) and seating features, and read a
+   * showing's seat map: which seats are free and which are side by side.
    */
   interface Unit {
     /**
@@ -14247,6 +14257,14 @@ interface amctheatresShowtimes {
      * you only have a city); omit date for today in the theatre's own time zone.
      */
     listShowtimes(args: amctheatresShowtimesArgs): Promise<amctheatresShowtimes>;
+
+    /**
+     * Reads the seat map of one AMC showing: every seat by row with its kind (recliner, wheelchair
+     * space, companion) and whether it is free, the counts, and the runs of free seats side by
+     * side (`freeTogether`). Takes the showtimeId listShowtimes returns. Reads only: it holds and
+     * buys nothing.
+     */
+    getSeatMap(showtimeId: number | string): Promise<amctheatresSeatMap>;
   }
 }
 
@@ -46729,6 +46747,9 @@ interface CostcoProduct {
   ratingValue: number | null;
   ratingCount: number | null;
   url: string;
+  soldOnline: boolean | null; // false when Costco's catalogue lists the item but costco.com sells it with no page (warehouse-only, retired or unreleased)
+  inWarehouse: boolean | null; // true when Costco's catalogue says warehouses carry it; null when unknown
+  note: string | null; // Why the reading came from Costco's catalogue instead of the product page (no page for the item, or the page refused); null when read from the page
 }
 
 interface CostcoCategory {
@@ -46928,8 +46949,11 @@ interface ListCoverage {
     findProducts(query: string, options?: {limit?: number /* 1-100, default 20. */, after?: string /* coverage.nextCursor from an earlier answer to the same query: reads the next page */}): Promise<{ results: CostcoProductLink[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: ListCoverage /* How much of the whole match list this answer is (available is the number of matches); pass coverage.nextCursor back as after, with the same query, for the next page; null at the end */ }>;
 
     /**
-     * One Costco product page, by item number or product URL: name, brand, price, currency, stock
-     * status and image, read from the page's own schema.org Product markup.
+     * One Costco product, by item number (a receipt's or shelf tag's, or the page id findProducts
+     * returns) or product URL: name, brand, price, currency, stock status and image, read from the
+     * product page's schema.org markup. An item number costco.com has no page for (warehouse-only
+     * or retired) answers from Costco's product catalogue with soldOnline false, stock null and a
+     * note saying so.
      */
     getProduct(itemNumberOrUrl: string): Promise<CostcoProduct>;
 
@@ -67909,6 +67933,25 @@ interface fedexServiceAlerts {
   sourceUrl: string;
 }
 
+interface fedexReferenceSearch {
+  reference: string;
+  found: boolean;
+  message: string | null;
+  shipments: fedexTracking[];
+}
+
+interface fedexNotificationSubscription {
+  trackingNumber: string;
+  email: string;
+  subscribed: true;
+}
+
+interface fedexTransitTimes {
+  shipDate: string;
+  services: { serviceType: string; serviceName: string; deliveryDate: string; deliveryDay: string | null; businessDays: number | null }[];
+  warnings: string[];
+}
+
 interface fedexTracking {
   trackingNumber: string;
   found: boolean;
@@ -68017,6 +68060,31 @@ interface fedexProofOfDelivery {
      * needed; runs in a hosted browser, so expect 5-15 seconds.
      */
     getProofOfDelivery(args: {trackingNumber: string}): Promise<fedexProofOfDelivery>;
+
+    /**
+     * Finds FedEx shipments when you have no tracking number: by a reference (PO, invoice,
+     * customer reference), the ship date (YYYY-MM-DD) and the destination postal code;
+     * `countryCode` defaults to US and `accountNumber` is optional. No match comes back
+     * found:false with FedEx's message. No account or key needed; runs in a hosted browser, so
+     * expect 15-25 seconds.
+     */
+    trackByReference(args: {reference: string, shipDate: string, postalCode: string, countryCode?: string, accountNumber?: string}): Promise<fedexReferenceSearch>;
+
+    /**
+     * Signs an email address up for FedEx status emails (current status, exceptions, delivery,
+     * estimate changes) on one tracking number. It sends email to that address. Throws with
+     * FedEx's reason when it refuses (unknown or too old number). No account or key needed; runs
+     * in a hosted browser, so expect 15-25 seconds.
+     */
+    subscribeTrackingNotifications(args: {trackingNumber: string, email: string}): Promise<fedexNotificationSubscription>;
+
+    /**
+     * Estimates when each FedEx service would deliver a package between two US ZIP Codes: the
+     * committed delivery date and time, weekday, and business days in transit where FedEx states
+     * them (Ground). `shipDate` (YYYY-MM-DD) defaults to tomorrow, `weightLb` to 1. No account or
+     * key needed.
+     */
+    getTransitTime(args: {fromZip: string, toZip: string, shipDate?: string, weightLb?: number}): Promise<fedexTransitTimes>;
 
     /**
      * **Needs your own FedEx developer API key, and US 5-digit ZIP Codes only** — this is FedEx's
@@ -74613,6 +74681,59 @@ interface GamespotReview {
   text: string;
 }
 
+interface GamespotGetGameArgs {
+  id?: string; // The post id from a list or search row.
+  slug?: string; // The page URL's segment after /games/ or /articles/.
+  url?: string; // The page URL.
+}
+
+interface GamespotGameDetail {
+  id: string;
+  title: string;
+  url: string;
+  description: string;
+  releaseDate: string | null; // YYYY-MM-DD.
+  releaseDateText: string | null;
+  platforms: string[];
+  genres: string[];
+  franchises: string[];
+  ratings: string[];
+  ratingDescriptors: string[];
+  reviews: GamespotReviewRow[]; // Up to 20, the base game and its expansions.
+}
+
+interface GamespotListNewsArgs {
+  category?: string; // Category slug.
+  topic?: string; // Topic slug.
+  limit?: number; // 1-50, default 10.
+  page?: number; // From 1.
+  after?: string; // coverage.nextCursor of an earlier answer.
+}
+
+interface GamespotListNewsResult {
+  page: number;
+  articles: { id: string; title: string; url: string; date: string; excerpt: string }[];
+  coverage: ListCoverage;
+}
+
+interface GamespotGetArticleArgs {
+  id?: string; // The post id from a list or search row.
+  slug?: string; // The page URL's segment after /games/ or /articles/.
+  url?: string; // The page URL.
+}
+
+interface GamespotArticle {
+  id: string;
+  title: string;
+  url: string;
+  date: string;
+  authors: string[];
+  categories: string[];
+  topics: string[];
+  games: { id: string; title: string; url: string }[];
+  text: string;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -74645,6 +74766,38 @@ interface ListCoverage {
      * the game reviewed and the full text.
      */
     getReview(args: GetReviewArgs): Promise<GamespotReview>;
+
+    /**
+     * Reads one game by `id`, `slug` or page `url`: description, release date, platforms, genres,
+     * franchises, age ratings and GameSpot's reviews of it with scores.
+     */
+    getGame(args: GamespotGetGameArgs): Promise<GamespotGameDetail>;
+
+    /**
+     * Lists GameSpot news and feature articles newest first, filterable by `category` and `topic`
+     * slug, paged with `limit` and `page`.
+     */
+    listNews(args: GamespotListNewsArgs): Promise<GamespotListNewsResult>;
+
+    /**
+     * Reads one news or feature article by `id`, `slug` or page `url`: title, authors, date,
+     * categories, topics, the games tagged and the full text.
+     */
+    getArticle(args: GamespotGetArticleArgs): Promise<GamespotArticle>;
+
+    /**
+     * Makes a NEW GameSpot account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -110455,6 +110608,51 @@ interface LowesCategoriesResult {
   categories: LowesCategory[];
 }
 
+interface LowesLink {
+  name: string;
+  category: string; // pass to listCategoryProducts
+  count: number | null;
+}
+
+interface LowesCategoryProductsArgs {
+  category: string; // a /pl/<name>/<id> or /c/<name> path, e.g. "/pl/ice-makers/4294796261"
+  offset?: number; // from a result's nextOffset
+}
+
+interface LowesCategoryProductsResult {
+  category: string;
+  totalResults: number | null;
+  nextOffset: number | null;
+  products: LowesProduct[];
+  brands: LowesLink[]; // brand filters on this category
+  subcategories: LowesLink[]; // filled for a /c/ department path
+}
+
+interface LowesDealsResult {
+  url: string;
+  totalResults: number | null;
+  deals: LowesProduct[];
+}
+
+interface LowesQuestionsArgs {
+  productId: string; // e.g. "5014148635"
+}
+
+interface LowesQuestion {
+  id: string;
+  question: string;
+  author: string | null;
+  submittedAt: string | null;
+  answerCount: number;
+  helpfulVotes: number;
+}
+
+interface LowesQuestionsResult {
+  productId: string;
+  totalQuestions: number | null;
+  questions: LowesQuestion[];
+}
+
   /**
    * Search Lowe's (lowes.com) product catalog — tools, hardware, appliances, home improvement —
    * and get each listing's price, brand, model, item number, rating and link.
@@ -110508,6 +110706,25 @@ interface LowesCategoriesResult {
      * slug and /c/ link each department page uses. A real browser load, so expect 15-40 s.
      */
     listCategories(): Promise<LowesCategoriesResult>;
+
+    /**
+     * Lists the products on one Lowe's /pl/ category page (24 a page, `offset` for more) with
+     * price, was-price, rating and link, plus each brand's filtered category path. Given a /c/
+     * department path it lists the subcategories instead. Takes 10-40 s.
+     */
+    listCategoryProducts(args: LowesCategoryProductsArgs): Promise<LowesCategoryProductsResult>;
+
+    /**
+     * Reads the first page (20) of a product's community questions: text, author, date and how
+     * many answers each has. Answer text is not returned. Takes 10-40 s.
+     */
+    getProductQuestions(args: LowesQuestionsArgs): Promise<LowesQuestionsResult>;
+
+    /**
+     * Lists the first page of Lowe's online-only Deals of the Day with sale price and was-price.
+     * Takes 20-60 s.
+     */
+    listDeals(): Promise<LowesDealsResult>;
   }
 }
 
