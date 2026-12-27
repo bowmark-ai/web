@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 49bfffff25dcd8753dd69fc06e0801107f1fda2514a319e5680f114ec812d28c
+# Manifest version: 60e4198342a194d1f3b129883b7c5d52d9763942a1d18e8a2490619e70651052
 # 103 capabilities, 1334 providers, 8488 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -186759,7 +186759,7 @@ class Prv_redfin(Protocol):
         price and list price, sale price per square foot, sale-to-list percent, year-over-year
         sale price change, homes sold, homes on market, average days on market, months of supply
         and the period they cover. Takes a redfin.com city URL
-        ("https://www.redfin.com/city/16163/WA/Seattle").
+        ("https://www.redfin.com/city/16163/WA/Seattle") or "City, ST".
         """
 
     async def searchSold(self, query: str | Prv_redfin_searchSold_query_u1_In, /) -> Prv_redfin_RedfinSoldSearch_Out:
@@ -186782,8 +186782,8 @@ class Prv_redfin(Protocol):
         county URL ("https://www.redfin.com/city/16163/WA/Seattle") or { regionId, regionType }
         (6 city, 1 neighborhood, 5 county). Filters (minPrice, maxPrice, minBeds, propertyType)
         run on the whole region (up to 5,000 homes); returns every match, at most 350 (`total`
-        counts them all), or the first `limit`. A ZIP or free-text place is refused: pass the
-        `url` findPlace answers for the city, neighborhood or county.
+        counts them all), or the first `limit`. A US city as "Austin, TX" works too. A ZIP or
+        other text is refused: pass the `url` findPlace answers for the neighborhood or county.
         """
 
     async def signup(self, args: Any, /) -> Prv_redfin_signup_return_u0_Out | Prv_redfin_signup_return_u1_Out | Prv_redfin_signup_return_u2_Out | Prv_redfin_signup_return_u3_Out:

@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 49bfffff25dcd8753dd69fc06e0801107f1fda2514a319e5680f114ec812d28c
+// Manifest version: 60e4198342a194d1f3b129883b7c5d52d9763942a1d18e8a2490619e70651052
 // 103 capabilities, 1334 providers, 8516 typed functions, 20 refused.
 // 171,214 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,923 sites under bowmark.sites, 672,390 functions, sharing 6,898 interface(s).
@@ -148884,7 +148884,8 @@ interface RedfinAgentReview {
      * A city's housing-market figures from its redfin.com housing-market page: median sale price
      * and list price, sale price per square foot, sale-to-list percent, year-over-year sale price
      * change, homes sold, homes on market, average days on market, months of supply and the period
-     * they cover. Takes a redfin.com city URL ("https://www.redfin.com/city/16163/WA/Seattle").
+     * they cover. Takes a redfin.com city URL ("https://www.redfin.com/city/16163/WA/Seattle") or
+     * "City, ST".
      */
     getMarketData(query: string | {url?: string}): Promise<RedfinMarket>;
 
@@ -148909,8 +148910,8 @@ interface RedfinAgentReview {
      * URL ("https://www.redfin.com/city/16163/WA/Seattle") or { regionId, regionType } (6 city, 1
      * neighborhood, 5 county). Filters (minPrice, maxPrice, minBeds, propertyType) run on the
      * whole region (up to 5,000 homes); returns every match, at most 350 (`total` counts them
-     * all), or the first `limit`. A ZIP or free-text place is refused: pass the `url` findPlace
-     * answers for the city, neighborhood or county.
+     * all), or the first `limit`. A US city as "Austin, TX" works too. A ZIP or other text is
+     * refused: pass the `url` findPlace answers for the neighborhood or county.
      */
     search(query: string | {url?: string, regionId?: number, regionType?: number, minPrice?: number, maxPrice?: number, minBeds?: number, propertyType?: string, limit?: number}): Promise<RedfinSearch>;
 

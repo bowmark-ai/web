@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,037 sites, generated 2026-12-27.
+# Every website Bowmark covers: 186,039 sites, generated 2026-12-27.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -119083,7 +119083,7 @@ magickalmystic.com	Magickal Mystic	6
 magickcbd.com	Magick CBD	6
 magickingdomboutique.myshopify.com	MK Boutique, Inc	10
 magiclinen.com	MagicLinen	22
-magicmadhouse.co.uk	Magic Madhouse product price and stock lookup	4
+magicmadhouse.co.uk	Magic Madhouse product price and stock lookup	2
 magicmassagetherapy.com	Magic Massage Therapy	6
 magicmegltd.myshopify.com	Magic Meg	10
 magicmemories.com	magicmemories.com	10
@@ -146761,6 +146761,7 @@ replacementlenses.net	Replacementlenses	4
 replacementlensexpress.com	Replacement Lens Express	6
 replay-golf.co.uk	replay-golf.co.uk	16
 replayjeans.co.il	Replay Jeans	22
+replayjeans.rs	replayjeans.rs	15
 repleader.net	repleader.net	38
 replenishonline.com.au	Replenish Online	6
 repletemobilemassage.com	repletemobilemassage	6
@@ -172565,6 +172566,7 @@ traction-optional.myshopify.com	Traction Optional	10
 tractorbreakers.ie	Dillon Tractor Dismantlers	6
 tractorcorner.com	Agricultural and Construction Machinery for Sale	6
 tractormat.myshopify.com	TractorMat	10
+tractorpartsasap.com	tractorpartsasap.com	28
 tractors.co.tz	Tractors for Sale in Tanzania	6
 tractors.co.ug	Tractors for Sale in Uganda	6
 tractors.co.zm	Farm Tractors for Sale in Zambia	6
