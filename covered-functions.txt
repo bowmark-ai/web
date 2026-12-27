@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,040 sites, generated 2026-12-27.
+# Every website Bowmark covers and the functions it has: 186,041 sites, generated 2026-12-27.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1785,7 +1785,6 @@
 = 498b71ed getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#5a21958b resolveUrl#2ae161e6 searchProducts#dce19661
 = 498c05bb get_category#17799a8e get_entity#b5242c86 get_site#6c039973 list_sites#d703bf1c search#de46fe77
 = 499dcc7a yamm_find_draft#6ec421ea yamm_get_account#6579a11e yamm_get_help_links#6579a11e yamm_get_mail_merge#2f0fce5f yamm_send_gmail_mail_merge#0dddb409 yamm_send_test_email#3900694a
-= 49ae9a30 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#a03a732a read#34564118 resolveUrl#2ae161e6 search#5e152c22 searchProducts#3b199d32
 = 49b0dcac compare-energy#65aca36b compare-health-insurance-policies#d8381be8 refresh-health-insurance-premiums#d8381be8
 = 49b6d549 getNode#f25cfcc3 listAuthors#2ae9aadc listCategories#b62a4dd8 listContentNodes#d4d83afd listContentTypes#52947741 listDistributors#d4d83afd listEntitlementRestrictions#5966bae8 listFeatures#d4d83afd listLocations#d4d83afd listMediaItems#d4d83afd listMenuItems#d4d83afd listMenus#d4d83afd listObituaries#d4d83afd listPages#d4d83afd listPlugins#d4d83afd listPostFormats#d4d83afd listPosts#d4d83afd listPrintSections#d4d83afd listPrintStati#d4d83afd listProductReviews#d4d83afd listPushSites#3a2b0eb2 listQueues#d4d83afd listRegisteredScripts#1b6b05a9 listRegisteredStylesheets#1b6b05a9 read#ce20596e
 = 49be39d3 get_product#cb5d5ef8 search_products#3c38d44d
@@ -2201,7 +2200,6 @@
 = 5afe5272 searchBoarding
 = 5b01ce92 browseCategory checkVariantStock findStores getCategory getProduct getProducts listCategories listProductReviews listSearchRefinements listSortOptions searchProducts suggestSearchTerms
 = 5b04f84c adjust_customer_credit#9a612396 analyze_channel_schedule#3b82744f apply_epg_shift_fix#51e35061 apply_moloko_fast_epg_ids#f45b521a archive_email_design_block#996e8223 archive_email_template#dcc4f0aa archive_segment#a43065dc archive_segment_automation#f7c2ac0f build_message_campaign_audience#9ed57778 calibrate_fast_epg#2cde7d0a cancel_message_campaign#9ed57778 clone_email_template#dcc4f0aa clone_segment_automation#f7c2ac0f create_email_design_block#202e2a16 create_email_template#ea4621de create_message_campaign#d16e0666 create_segment#6ec7f879 create_segment_automation#d2470dc9 delete_email_template#a6135a20 delete_segment#56bd8193 delete_segment_automation#753f1547 detect_epg_schedule_shifts#5c2fb441 diagnose_acquisition_conversion#fd4b9029 diagnose_customer_issue#ee24ed1d diagnose_epg_import_health#24e1e94b duplicate_email_design_block#996e8223 enroll_segment_automation_members#8837d829 find_epg_duplicates#1477061f find_epg_missing_metadata#65b1c943 find_falsely_canceled_promo_subs#e174aac0 find_payment#c6aff7be get_acquisition_funnel_data_health#a6449078 get_acquisition_funnel_summary#f5e2f0e4 get_acquisition_funnel_trend#f5e2f0e4 get_automation_analytics_overview#a8003c41 get_campaign_funnel#fd4b9029 get_channel_schedule#33ff7080 get_customer_billing_history#ddff380f get_customer_devices#ee24ed1d get_customer_profile#ee24ed1d get_customer_subscription_summary#ee24ed1d get_customer_support_history#a218a7a5 get_customer_timeline#fff753a6 get_email_design_block#996e8223 get_email_template#dcc4f0aa get_epg_summary#a6449078 get_epg_top_titles#ec49b6c5 get_fast_channel#a764ee62 get_fast_channel_now#a764ee62 get_fast_channel_schedule#c06e4aa2 get_fast_publish_comparison#a764ee62 get_growth_funnel#501f8dfd get_growth_funnel_conversion_trends#8772d8ca get_latest_segment_membership_job#a43065dc get_lifecycle_distribution#ae9b93c9 get_message_campaign#fe281ef3 get_movies_missing_metadata#30e955a7 get_package_subscription_analytics#1f439a90 get_platform_overview#a6449078 get_recent_vod_imports#a6449078 get_revenue_summary#a6449078 get_sales_summary#a6449078 get_segment#a43065dc get_segment_audience_stats#3cd42d29 get_segment_automation#f7c2ac0f get_segment_automation_analytics#fbfc1404 get_segment_automation_step_funnel#f7c2ac0f get_segment_automations_overview#a6449078 get_segment_membership_job#982f4268 get_segment_rule_catalog#a6449078 get_sms_provider_status#a6449078 get_stripe_billing_status#99a82ecf get_stripe_subscription#2f70b8f5 get_subscription_breakdown#a6449078 get_vod_catalog_summary#a6449078 health_check#a6449078 list_acquisition_campaigns#294e2da6 list_available_scopes#a6449078 list_email_block_types#a6449078 list_email_design_blocks#431bef32 list_email_templates#5a6f10b1 list_epg_channels#3bd8c3b9 list_fast_channels#a6449078 list_fast_playlist_items#a764ee62 list_message_campaign_recipients#471e1cac list_message_campaigns#caecc0c3 list_segment_automation_deliveries#7c093beb list_segment_automation_executions#f3371a9a list_segment_automations#412d7387 list_segment_memberships#8dfe1269 list_segments#a8ab508b list_stripe_customer_subscriptions#2a181729 pause_message_campaign#9ed57778 preview_black_friday_2026_audience#320dc795 preview_combined_segment_audience#22ec1413 preview_email_template#03809875 preview_message_campaign#9ed57778 preview_render_email_template#4d98855f preview_segment#569126c4 propose_epg_shift_fixes#27297f73 publish_fast_playlist#932d140e recompute_segment#73dfeca3 reset_fast_channel_cycle#b6cf440a resume_message_campaign#9ed57778 run_message_campaign_preflight#9ed57778 search_customers#99db50ff search_epg_movies#acba2fc3 search_epg_programs#801a15df search_fast_catalog_movies#36eb6638 send_test_email_template#7a397c62 simulate_epg_shift_fix#f8f45a67 snapshot_email_design_block_from_template#a8223e59 start_message_campaign#6614ed59 sync_fast_playlist#18423c00 update_email_design_block#7327adac update_email_template#1a57485e update_fast_playlist_item#dfa6cce6 update_message_campaign#daf1f4fd update_segment#a9bcc394 update_segment_automation#059b13a6 update_stripe_subscription#ea27058f update_subscription#ef6692e7
-= 5b118239 addToDate calculateDuration countWorkdays findPlace getCalendar getDstChanges getExtendedForecast getHoliday getHourlyForecast getLocalTime getMoonPhases getMoonTimes getOnThisDay getPastWeather getSunTimes getTimeZone getWeather listEclipses listHolidays planMeeting search
 = 5b1f0f89 getPage#2281b221 getProduct#12f366a0 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#03f34c01 resolveUrl#2ae161e6 searchProducts#d19d5862
 = 5b292892 getNode#f25cfcc3 getSeo#5966bae8 getThemeOptions#5966bae8 listCategories#b62a4dd8 listContentNodes#2ae9aadc listContentTypes#1b6b05a9 listMediaItems#b62a4dd8 listMenuItems#b62a4dd8 listMenus#b62a4dd8 listNewsbreakVideos#b62a4dd8 listPages#b62a4dd8 listPlugins#d4d83afd listPostFormats#b62a4dd8 listPosts#d4d83afd listRegisteredScripts#d4d83afd listRegisteredStylesheets#d4d83afd listRevisions#d4d83afd listTags#d4d83afd listTaxonomies#1b6b05a9 listTerms#d4d83afd listThemes#1b6b05a9 listTrendingTags#9e96f478 listVideoCategories#d4d83afd listVideos#d4d83afd read#3ba4e737
 = 5b3419f4 cheapest_weekends#e9b46bba list_origins#daea6ffc weekend_prices#7c4a87da
@@ -2628,6 +2626,7 @@
 = 6ddb69f8 analyze_shopee_market#7db653f4 compare_shopee_products#d3f427c1 find_affiliate_products#e74af422 find_affiliate_shops#65829469 get_shop_affiliate_products#d06cd664 get_shopee_commission_history#02093e54 get_shopee_price_history#09fed3ad get_shopee_product#72f3cb5b list_shopee_campaigns#84154512
 = 6ddc3dce ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getFragranceQuizIntro get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 lookup_locations#bcfc1803 search_catalog#00f04bbe search_locations#461c84b1 update_cart#e19c1555 update_checkout#b07b0bbe
 = 6dfaf527 build_custom_pipeline_url#cfdb74f3 catalog_stats#82f76ad9 find_free_alternative#b7150e88 get_ai_tool_details#df16a7e9 get_mcp_details#853f3aaf get_mcp_install_config#b78e5267 get_my_saved_tools#f6c8fd5e get_my_stack_health#b4e9262f get_pipeline_details#cfc3b6d2 get_popular_pipelines#a7df7b02 get_tutorial_details#8539e2db list_ai_tool_categories#9a8d4b7e list_mcp_categories#25a76229 search_ai_tools#d4b0e77a search_mcp_servers#cddb2ccd search_mcp_tutorials#26d9119e search_pipelines#2f5ec060 search_prompts#ae7769ac search_qa_cases#19320cfb
+= 6dfcdaf0 addToDate calculateDuration convertTime countWorkdays findPlace getCalendar getDstChanges getEclipse getEclipsesForPlace getExtendedForecast getHoliday getHourlyForecast getLocalTime getMoonPhases getMoonTimes getOnThisDay getPastWeather getSunTimes getTimeZone getWeather listEclipses listHolidays listWorldClock planMeeting search
 = 6e135349 compareProducts getProduct searchProducts
 = 6e15c119 findNearbyRetailers getProduct listProducts
 = 6e1ada0e asyncapi_json#198f010f changelog#ec2c783b chart#c83d4f89 contracts#e7cdb5bf coverage#0e6c70ff expirations#278ffd7f export#622c473c export_file#1020af5c export_manifest#ff0a0e41 flow#85a2d97c flow_baseline#01f2aa5c flow_breadth#daf352b7 flow_history#558b170f flow_leaders#79d67e55 flow_sectors#e1ed1f40 flow_unusual#dcea0a78 futures#fae4c613 health#4a465741 heatmap#943853c8 history_chain#d6e3311d history_flow#6e3a5885 history_heatmap#e530ac78 history_iv#4ad03268 history_levels#e4014f36 history_oi#d5390421 history_replay#b2294d4b intraday#41a77ed5 levels#7929a06d me#77f4989c me_settings#e50df407 me_terms#fa686e96 plans#eb7b8453 reference#3535f459 replay_at#fa19603d session_names#f1b9a659 session_summary#ac1e5340 sessions#65ccf673 sign_in#5eea7650 spec_stream_family#afbbacb1 spec_tool#228d8a6f spot#e480f001 status#89359842 strikes#300daf04 sweeps#8d316b7a symbol_reference#44060517 symbols#f16db7d9 tape#62cb4f25 terms#ab2a7d74 trades#4c3ae7c5 trades_stats#58eaf9c6 vol#9f5d6bd0
@@ -4713,7 +4712,6 @@
 = c54ce3ba getEntry searchEntries
 = c55ce48e getEasyTab#392b4144 getMpStoreLocatorGetLocationId#5966bae8 getMpStoreLocatorMapTemplate#de3cb60d getMpStoreLocatorPickupData#176d29eb getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listEstimationForProduct#5ce772e3 listMpStoreLocatorLocations#58fbe2d6 listPickupLocations#c8bb71b4 read#2ab3f780 resolveUrl#2ae161e6 searchProducts#316aefe3
 = c5679eb4 ask_fasi_assistant#6d815cc1 get_fasi_document#7f2d32cf get_fasi_documents#e744056c
-= c56ab045 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#8252bba8 resolveUrl#2ae161e6 searchProducts#5ac04471
 = c56ec42c getCachedCurrency#36bfe66c getDeliveryTime#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c getWebHomeContent#59bd3a5e listAreas#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listDeliveryTimes#36bfe66c listDiscoveryList#d9946b96 listPickupLocations#c8bb71b4 listSections#1729a73e read#13a697cf resolveUrl#2ae161e6 searchProducts#18f5140f searchViewMoreFilter#b5c6d43a
 = c574c10f getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#0d535472 resolveUrl#2ae161e6 searchProducts#5ac04471
 = c578401b connect_gut_log#99a82ecf find_products#8c6b6c88 get_condition#67b4d367 get_microbe#c28e2559 get_product#fc19a172 search#d3cd48f7
@@ -88142,7 +88140,7 @@ emias-colloidalsilver.co.uk	bb34c1bd
 emichi.myshopify.com	a9af6443
 emier.com.au	bbc58b40
 emijay.com	bbc58b40
-emikanorden.com	bbc58b40
+emikanorden.com	61e64875
 emilcotoni.it	bb34c1bd
 emile-wines.myshopify.com	a9af6443
 emileetida.com	bbc58b40
@@ -93169,6 +93167,7 @@ fireandwatercooking.myshopify.com	a9af6443
 fireandwaterdesigns.myshopify.com	a9af6443
 fireangel.co.uk	05a9bb9e
 firearmspartshop.com	05a9bb9e
+firearmsstoreonline.com	da39a3ee
 fireballtool.com	bbc58b40
 firebase.digital	05a9bb9e
 firebear-portfolio01.myshopify.com	61e64875
@@ -115690,7 +115689,6 @@ kettleheroes.com	bb34c1bd
 kettlehillfarm.myshopify.com	a9af6443
 kettlewellcolours.co.uk	e6c30c75
 kettlewellcolours.com	a8234137
-kettner.com	49ae9a30
 kety8e-fb.myshopify.com	a9af6443
 keuda.fi	05a9bb9e
 keunepakistan.com	bbc58b40
@@ -144721,7 +144719,6 @@ peruvianhosting.net	05a9bb9e
 pes-jump-shop.myshopify.com	a9af6443
 pesado585.com	bbc58b40
 pesca-sete.myshopify.com	a9af6443
-pescaboutique.com	c56ab045
 pescaembarcacion.com	05a9bb9e
 pescaenvalencia.com	05a9bb9e
 pescafacil.mx	06f08d57
@@ -159576,6 +159573,7 @@ sfjgoldcovering.com	05a9bb9e
 sfk70a-cf.myshopify.com	a9af6443
 sfl-production.com	bb34c1bd
 sfli.org	bb34c1bd
+sflowers.com	da39a3ee
 sflteam.myshopify.com	a9af6443
 sfmp.myshopify.com	a9af6443
 sfpanda.com.ar	b170dae2
@@ -177072,7 +177070,7 @@ time2padel.com	bbc58b40
 time4learning.com	bbc58b40
 time4sleep.co.uk	2e2c1a57
 timeaccess-store.com	a8234137
-timeanddate.com	5b118239
+timeanddate.com	6dfcdaf0
 timebaggtllc.com	bb34c1bd
 timebandits.myshopify.com	a9af6443
 timebanks.org	d4328d3f
@@ -182553,6 +182551,7 @@ valentonys-shop.myshopify.com	a9af6443
 valentynjamboapp.myshopify.com	a9af6443
 valenzzo.com	bbc58b40
 valeriacustomjewelry.com	bb34c1bd
+valeriane.net	da39a3ee
 valeriemctavish.com	bb34c1bd
 valetmag.com	05a9bb9e
 valeton.net	05a9bb9e

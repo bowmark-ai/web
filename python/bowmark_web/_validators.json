@@ -1,5 +1,5 @@
 {
-  "version": "4700f0dea882ce52a5691d6e3ed1787805bb0f8d9d7c70267c9ac6f8938269fe",
+  "version": "dfa6afffbab71e2d0b68ebde55ff3cf4dbf77d20bb58e8af91c5036ebb5c5716",
   "units": {
     "address_validation": {
       "defs": {
@@ -2046,8 +2046,8 @@
         ]
       },
       "digests": {
-        "lookup": "b4f3976cba629066",
-        "search": "ac8577c65b5ad872"
+        "lookup": "e3bc51771e8955f7",
+        "search": "0a8908cec4321f37"
       }
     },
     "db": {
@@ -39437,8 +39437,8 @@
         ]
       },
       "digests": {
-        "search": "20f6112b8c38dc90",
-        "getProduct": "be2a8b2436ea5ed9"
+        "search": "92a3ac3ad189af58",
+        "getProduct": "0d6b929f01cc0fb1"
       }
     },
     "providers.borsheims": {
@@ -51367,6 +51367,13 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -51394,8 +51401,8 @@
         ]
       },
       "digests": {
-        "location": "030263033978de6e",
-        "searchLocations": "d64323dedef6ff89"
+        "location": "e26eb63841639a86",
+        "searchLocations": "3058dc2ecce63adf"
       }
     },
     "providers.chipotle": {
@@ -52829,8 +52836,8 @@
         ]
       },
       "digests": {
-        "getCve": "2e9e7612680defa4",
-        "search": "cce226ef350c6bb4"
+        "getCve": "74d5f31075170f44",
+        "search": "65a69a5b4ecbd638"
       }
     },
     "providers.citi": {
@@ -59010,6 +59017,13 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -59036,8 +59050,8 @@
         ]
       },
       "digests": {
-        "getCompany": "b834575cd2f4318d",
-        "search": "cf690d4676b8a602"
+        "getCompany": "2a4d701ec7e637c9",
+        "search": "7455b9c5c86921fb"
       }
     },
     "providers.cmxcinemas": {
@@ -59790,6 +59804,13 @@
               "optional": true
             },
             {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "sort",
               "schema": {
                 "k": "union",
@@ -59976,20 +59997,20 @@
         ]
       },
       "digests": {
-        "searchArticles": "413967af74c73b5c",
-        "listHeadlines": "c31b9584ca0c8103",
-        "listCategories": "1cce45614aadecbd",
-        "listSectionHeadlines": "025e4e5d2a24f576",
-        "getArticle": "959e0cd769943ba3",
-        "listVideos": "3d68983581498166",
-        "getVideo": "3bd170eca31af22f",
-        "listTrendingTopics": "33bb845589070630",
-        "getMarketsData": "aa668bbc7c492b87",
-        "listNewsletters": "586c382d35525f4b",
-        "followTopic": "ded99fc7e1d30fef",
-        "unfollowTopic": "2b8bf07de4eeeeb5",
-        "listMyNews": "ef0dd0712cfef405",
-        "subscribeToNewsletter": "f71e61a2eeb76dee"
+        "searchArticles": "a611eee6496c7053",
+        "listHeadlines": "63e763de4159b5f4",
+        "listCategories": "344a01ffb61d260a",
+        "listSectionHeadlines": "ffe7b27c59a808d2",
+        "getArticle": "8c246781074d732b",
+        "listVideos": "b885de17fe5eb785",
+        "getVideo": "9a3d71f5ef4ad994",
+        "listTrendingTopics": "7a5dc755dcb05a73",
+        "getMarketsData": "7d61e5302eacbe45",
+        "listNewsletters": "00721fdd35fb4d67",
+        "followTopic": "2c782b2b0836906f",
+        "unfollowTopic": "f21e32541318b6a6",
+        "listMyNews": "812082dee1ec1175",
+        "subscribeToNewsletter": "df42e65a709eb4f6"
       }
     },
     "providers.coast": {
@@ -65514,6 +65535,13 @@
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -65531,7 +65559,7 @@
         ]
       },
       "digests": {
-        "search": "63099ede28627649"
+        "search": "2372bd7f8eb3930e"
       }
     },
     "providers.culturefly": {
@@ -66190,6 +66218,13 @@
               "optional": true
             },
             {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "sort",
               "schema": {
                 "k": "union",
@@ -66542,28 +66577,28 @@
         ]
       },
       "digests": {
-        "listSections": "a98ac3628050d762",
-        "browseSection": "de5d7a82ad8f572a",
-        "listLatest": "bac45f2d734f3511",
-        "getArticle": "286c1c6b7dc696e2",
-        "getArticleComments": "2c89415fae38b944",
-        "getCommentReplies": "e63edc7284d09280",
-        "searchArticles": "91091bda9368caac",
-        "listVideos": "b56715e72c6ecf4b",
-        "getVideo": "a628721882b7c4ed",
-        "getAuthor": "c8dfa5acc4c2adad",
-        "listTopics": "5726ae5eecbb3999",
-        "browseTopic": "095bfecc8182867f",
-        "getHoroscope": "cdd4abe5d9851123",
-        "listGames": "81a26d00cedec877",
-        "getCurrentUser": "a557009c77e84bfb",
-        "listMyComments": "d7d7be6d8a6f67d9",
-        "listColumnists": "b02ab5f624aeb7d0",
-        "listPodcasts": "2c269911618b3ff4",
-        "listNewsletters": "e8ca8ab0c120200a",
-        "postComment": "a81f4dbf3ea42ad4",
-        "replyToComment": "fd2fc6a780cb3f69",
-        "voteOnComment": "17dccd7112a48c9d"
+        "listSections": "43888ddd3629c5df",
+        "browseSection": "2da3fb7b0969ebcd",
+        "listLatest": "b02d0d57202398e8",
+        "getArticle": "ab24a7baee238e5b",
+        "getArticleComments": "1c115dec41507f64",
+        "getCommentReplies": "1a1abcad947a68a0",
+        "searchArticles": "77826714649d81a5",
+        "listVideos": "270cfb4219d0f0d1",
+        "getVideo": "3477fd9d81da3352",
+        "getAuthor": "f361d2fc5eb8165c",
+        "listTopics": "8efdb5630c45a8f8",
+        "browseTopic": "0829b45bf7c456c0",
+        "getHoroscope": "19d81ee9e6dae8d3",
+        "listGames": "addfa2daa5d7e3f1",
+        "getCurrentUser": "6d0350248967a9ea",
+        "listMyComments": "80d3a0ae25fdac46",
+        "listColumnists": "4a2fa827056cd720",
+        "listPodcasts": "14d5f8479901783b",
+        "listNewsletters": "c6fc8829d073f914",
+        "postComment": "35b53fa9a5e5931d",
+        "replyToComment": "be0c7e72df4aa821",
+        "voteOnComment": "5dece9204bc3122a"
       }
     },
     "providers.dailymotion": {
@@ -68498,9 +68533,9 @@
         ]
       },
       "digests": {
-        "searchDatasets": "c61560a017607221",
-        "getDataset": "95b5af002e6e1efb",
-        "queryDataset": "62586564559057ee"
+        "searchDatasets": "dd5032a3132f0deb",
+        "getDataset": "a9add8487bbbe9bc",
+        "queryDataset": "9a38478b8db94c07"
       }
     },
     "providers.data_cms": {
@@ -68786,9 +68821,9 @@
         ]
       },
       "digests": {
-        "searchDatasets": "ce60565b46e766a9",
-        "getDataset": "d43a7d82aafe55dd",
-        "queryDataset": "295ecf80251a487e"
+        "searchDatasets": "7238ba2979c7be36",
+        "getDataset": "4887f82908725888",
+        "queryDataset": "8895b1074122a75c"
       }
     },
     "providers.data_medicaid": {
@@ -69172,9 +69207,9 @@
         ]
       },
       "digests": {
-        "searchDatasets": "90b01656d075fa0b",
-        "getDataset": "61ab5e99cc50f4ff",
-        "queryDataset": "4943bfd3d974c4f6"
+        "searchDatasets": "d1a8b1619a9d1aa6",
+        "getDataset": "9f7326b593546850",
+        "queryDataset": "ba02413f67b9eaf6"
       }
     },
     "providers.data_pa_gov": {
@@ -69360,9 +69395,9 @@
         ]
       },
       "digests": {
-        "searchDatasets": "bdaf4fafa7f5e203",
-        "getDataset": "177f267f5481b736",
-        "queryDataset": "808d1e6311c8235d"
+        "searchDatasets": "fce453c99217f5fb",
+        "getDataset": "33e8b62ebc5e40d8",
+        "queryDataset": "9d12f4b7c469f3c5"
       }
     },
     "providers.data_wa_gov": {
@@ -69591,10 +69626,10 @@
         ]
       },
       "digests": {
-        "searchDatasets": "f58c856c0a2ffe57",
-        "getDataset": "a1cd7cc3dcab2b73",
-        "queryDataset": "780683f8a9a3f7c9",
-        "newLiquorApplications": "74dc3c1f005ab6e3"
+        "searchDatasets": "34d116f7ceee494d",
+        "getDataset": "13ca4e7b7e7ba528",
+        "queryDataset": "67f91a7bde443f56",
+        "newLiquorApplications": "30751de23c71f067"
       }
     },
     "providers.datalix": {
@@ -71163,6 +71198,13 @@
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -71175,6 +71217,13 @@
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -71405,22 +71454,22 @@
         ]
       },
       "digests": {
-        "searchProducts": "12d485386f3078de",
-        "listProductCategories": "a542603b1b4c2c10",
-        "getProduct": "2b9c7b2645b4182d",
-        "listDealProducts": "de3ecebd3c021d35",
-        "searchSupport": "77c2f121662b341f",
-        "getForumThread": "dea652c1e7baa30e",
-        "getSupportArticle": "478ada95c0c9b8ce",
-        "listSupportCategories": "106120df11277b39",
-        "searchForumThreads": "847958a9ec3217d7",
-        "listMyOrders": "eb830ff28e10be6e",
-        "getOrderDetails": "a5187760dd96e349",
-        "listMySavedCarts": "c33e3ed884e0a7d8",
-        "getSavedCartDetails": "2e506d0a915a6239",
-        "listMyRegisteredProducts": "a410b90e9c28ff04",
-        "getRegisteredProductDetails": "b2ea606474bc3fdc",
-        "getProductDrivers": "7029cc1e109a51bb"
+        "searchProducts": "5f2905219dc1344b",
+        "listProductCategories": "df37b774d287487b",
+        "getProduct": "4f47cccb25d2f4c1",
+        "listDealProducts": "613006c1e0fa6e41",
+        "searchSupport": "4f920bc0ebc912a6",
+        "getForumThread": "1ea8278476b2cd38",
+        "getSupportArticle": "9b241a1818ccc79c",
+        "listSupportCategories": "ba2b7d4cbbcab253",
+        "searchForumThreads": "e7280da23f1cb094",
+        "listMyOrders": "9c2677679c66ffdd",
+        "getOrderDetails": "8d7856c5e6143c0e",
+        "listMySavedCarts": "3e723a5e17b8fc12",
+        "getSavedCartDetails": "b9c5ec065e84e14e",
+        "listMyRegisteredProducts": "0d9b95bca20f38ea",
+        "getRegisteredProductDetails": "7875abfa5a9e9b40",
+        "getProductDrivers": "5143f2e1b3d90418"
       }
     },
     "providers.deltaairlines": {
@@ -110706,7 +110755,8 @@
           {
             "name": "company",
             "schema": {
-              "k": "string"
+              "k": "ref",
+              "name": "GlassdoorEmployerArg"
             },
             "optional": false
           }
@@ -110715,7 +110765,8 @@
           {
             "name": "company",
             "schema": {
-              "k": "string"
+              "k": "ref",
+              "name": "GlassdoorEmployerArg"
             },
             "optional": false
           }
@@ -110816,8 +110867,8 @@
         "listBestPlacesToWork": "39d358f8dfe10964",
         "getCompanyBenefits": "9838941a77cf66d8",
         "getCompanyRatings": "cbbe85f138a727a7",
-        "listCompanyReviews": "ad6429f6f372ffe9",
-        "listCompanySalaries": "d013ad65bc1eb74e",
+        "listCompanyReviews": "8a8ba873a105dd8c",
+        "listCompanySalaries": "d172d2db9f89c426",
         "getEmployerReviews": "9a6c69114fc7d70f",
         "searchCompanies": "55b4e5718f89103d",
         "signup": "5a163580027cfaaa",
@@ -168040,7 +168091,55 @@
           {
             "name": "query",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "state",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "sport",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "gender",
+                      "schema": {
+                        "k": "union",
+                        "of": [
+                          {
+                            "k": "literal",
+                            "v": "boys"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "girls"
+                          }
+                        ]
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
             },
             "optional": false
           }
@@ -168057,7 +168156,7 @@
       },
       "digests": {
         "getSchool": "f42c1eecdefb74cf",
-        "searchAthletes": "b13bb9abd8c98a5c",
+        "searchAthletes": "849bc0ec2a59d69d",
         "searchSchools": "73ed81ae1035cade"
       }
     },
@@ -168794,6 +168893,13 @@
                         "k": "number"
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -168807,11 +168913,18 @@
               "k": "number"
             },
             "optional": true
+          },
+          {
+            "name": "after",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
           }
         ]
       },
       "digests": {
-        "search": "97a12d8983773d93"
+        "search": "1fd1eae975b6e864"
       }
     },
     "providers.mcp_registry": {
@@ -168932,6 +169045,13 @@
                     "k": "number"
                   },
                   "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -168955,6 +169075,13 @@
                   "name": "limit",
                   "schema": {
                     "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
                   },
                   "optional": true
                 }
@@ -168983,8 +169110,8 @@
         ]
       },
       "digests": {
-        "list": "4b9d7b9ea1b7eb63",
-        "search": "d17029225bef095d",
+        "list": "f5c770f9ccb4a154",
+        "search": "5ff5b8e683396b55",
         "server": "7689bffc284d8522"
       }
     },
@@ -169091,17 +169218,31 @@
                         "k": "string"
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
                     }
                   ]
                 }
               ]
             },
             "optional": true
+          },
+          {
+            "name": "after",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
           }
         ]
       },
       "digests": {
-        "search": "bbabaa4fbb8f55d8"
+        "search": "ec5f43eebea5e773"
       }
     },
     "providers.mcpservers_org": {
@@ -174201,6 +174342,20 @@
               "k": "string"
             },
             "optional": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          },
+          {
+            "name": "after",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
           }
         ],
         "getProductPrice": [
@@ -174263,7 +174418,7 @@
         "getActivePromotion": []
       },
       "digests": {
-        "searchPhotoBookThemes": "74c5a81b777b45b3",
+        "searchPhotoBookThemes": "e21933ca89bfee7a",
         "getProductPrice": "e42930f4019b27b9",
         "getPhotoBookPriceTable": "d3a910e87fdfafff",
         "priceCustomBook": "34e32bfa50d25607",
@@ -182393,6 +182548,13 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -182410,6 +182572,13 @@
               "name": "limit",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -182449,9 +182618,9 @@
         ]
       },
       "digests": {
-        "search": "92b997713480a4cf",
-        "listSection": "e99216be2ae3369e",
-        "getArticle": "57ea49c716303131"
+        "search": "419c23d58e0e35bf",
+        "listSection": "2f59eb9610b525f4",
+        "getArticle": "3d97c44ae56bb717"
       }
     },
     "providers.ncgmovies": {
@@ -183856,6 +184025,13 @@
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
             }
           ]
         }
@@ -184048,23 +184224,23 @@
         ]
       },
       "digests": {
-        "getMyProfile": "bc65b753427eb95d",
-        "listMyNewsletters": "59908bd323d6f1bf",
-        "setNewsletterSubscription": "cc9101f273ca5b1d",
-        "updateMyProfile": "39a847adbc052e9c",
-        "listHeadlines": "dab4cf600c653566",
-        "getArticle": "2d95c59959addbf0",
-        "searchArticles": "39f578dfadc76912",
-        "listSectionArticles": "9aaab794e8c2ae30",
-        "listSections": "1930867e91a24ff1",
-        "listLatestArticles": "a85e4f360f628af5",
-        "getAuthor": "cf04070e4fcaeec8",
-        "listVideos": "cef1e97f8bc35f05",
-        "listPodcasts": "be7162c338024e8d",
-        "listGames": "e515c4a752fad046",
-        "getCrossword": "45396669fc1d775b",
-        "getArticleComments": "38e7b78cb07fee09",
-        "getHoroscope": "ce7e919c4c9f1e37"
+        "getMyProfile": "91dfb72dabe65431",
+        "listMyNewsletters": "a7e44120d8b8cf7a",
+        "setNewsletterSubscription": "4220e0c0e4ae2182",
+        "updateMyProfile": "b5853df0890b40d5",
+        "listHeadlines": "763ed58fc19b103c",
+        "getArticle": "d95fecf87ac9bf87",
+        "searchArticles": "d955e7cf6dadd89c",
+        "listSectionArticles": "bcee15cf15ab0286",
+        "listSections": "b81b85506dcb94c4",
+        "listLatestArticles": "bebf663776914c46",
+        "getAuthor": "b39a4b11738f5612",
+        "listVideos": "de2bcc68b0bc1a7a",
+        "listPodcasts": "aa1025199416e915",
+        "listGames": "0f0986df0c5db67d",
+        "getCrossword": "d98963213bce1311",
+        "getArticleComments": "33124b263e24e5a9",
+        "getHoroscope": "704628b014ae4766"
       }
     },
     "providers.nextdoor": {
@@ -185989,6 +186165,13 @@
               "k": "string"
             },
             "optional": false
+          },
+          {
+            "name": "after",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
           }
         ],
         "getSupportArticle": [
@@ -186029,7 +186212,7 @@
         "searchProducts": "2f3a5fdc31a9c896",
         "browseCategory": "d51515d59be03836",
         "listDeals": "8e3afae556f17544",
-        "searchSupport": "a7294d35b376b192",
+        "searchSupport": "121c86dab4877070",
         "getSupportArticle": "125631371ce7ee46",
         "listNews": "096e8c37f98e377c",
         "getMyNintendoRewardsBalance": "1bbb85faaba595dc"
@@ -191265,6 +191448,13 @@
               "k": "number"
             },
             "optional": true
+          },
+          {
+            "name": "after",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
           }
         ],
         "getWriter": [
@@ -191663,7 +191853,7 @@
         "getArticleComments": "711eabcd7479466d",
         "listTrending": "247d57370834726f",
         "getTrending": "f4d456f91e206656",
-        "searchWriters": "76163e7f49b5c8c3",
+        "searchWriters": "fe422ea17ab155c9",
         "getWriter": "d5a19fbe34f52e16",
         "listWriterArticles": "2544d1dd524c9d32",
         "listTopics": "51a9891f0418efe3",
@@ -200830,7 +201020,46 @@
           {
             "name": "query",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "limit",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "union",
+                        "of": [
+                          {
+                            "k": "number"
+                          },
+                          {
+                            "k": "string"
+                          }
+                        ]
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
             },
             "optional": false
           }
@@ -200874,9 +201103,9 @@
         ]
       },
       "digests": {
-        "searchRugs": "ad6d421d775338f6",
-        "getRugVariant": "919ac0b5cfcbca30",
-        "getTearsheetUrl": "cd4f885b17ca395b"
+        "searchRugs": "4a9c27e1ade00824",
+        "getRugVariant": "d1d27f37fc95ab6d",
+        "getTearsheetUrl": "a88b2d740a519247"
       }
     },
     "providers.perfumesclub": {
@@ -230636,6 +230865,28 @@
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -230679,6 +230930,28 @@
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -231245,34 +231518,34 @@
         ]
       },
       "digests": {
-        "listCategories": "c20a3cec9beb990d",
-        "search": "89aaaeff0edfc49c",
-        "listProductsByCategory": "a865d7e0128ea3f9",
-        "getProduct": "338b4eb71473638d",
-        "getSizeGuide": "4296e62efbb6cdae",
-        "getStore": "4236c6ac4b4e075a",
-        "listStoreProducts": "f490a81421cf2474",
-        "listTrendingSearches": "f4da57d0852a3221",
-        "listNewArrivals": "6060b70c1efd7fc8",
-        "listFlashSale": "6060b70c1efd7fc8",
-        "listOrders": "d98b51d716448011",
-        "getPoints": "f4130867d2e583a9",
-        "listMyCoupons": "5573baaa29496c21",
-        "getProfile": "2ccc8af73494d1a3",
-        "addToCart": "7989fc65e67e8bc8",
-        "updateCartItem": "2e07a066632e95f1",
-        "removeFromCart": "27a2d095140455be",
-        "addToWishlist": "ec153b4fa5679932",
-        "removeFromWishlist": "ea56b45854ac6f9a",
-        "followStore": "617c4110919be32c",
-        "getCheckoutSummary": "3ab8828a04b00935",
-        "getCart": "3ab8828a04b00935",
-        "listWishlist": "3ab8828a04b00935",
-        "listFollowedStores": "3ab8828a04b00935",
-        "updateProfile": "3fac574a3ba9cc55",
-        "addAddress": "96dbb99eb22dd916",
-        "listAddresses": "3ab8828a04b00935",
-        "getOrder": "fcc7f896ff6847f4"
+        "listCategories": "e048af1c72132ca9",
+        "search": "ab510e82f6c09f4d",
+        "listProductsByCategory": "1bfefb8debeb32ec",
+        "getProduct": "b2dfec6e14979f83",
+        "getSizeGuide": "2bc77fcb554f767a",
+        "getStore": "6f450820127f409e",
+        "listStoreProducts": "e58fdc6cb9575ba0",
+        "listTrendingSearches": "eff95e79f46775f0",
+        "listNewArrivals": "807545e465fbf252",
+        "listFlashSale": "807545e465fbf252",
+        "listOrders": "ebb73f1b9a66ef45",
+        "getPoints": "253444413f73d22c",
+        "listMyCoupons": "cb93d9b60cc33a98",
+        "getProfile": "2f14280151c993d5",
+        "addToCart": "b029676a6e73d24f",
+        "updateCartItem": "604b813dd4d13681",
+        "removeFromCart": "fea0dc348d4c8463",
+        "addToWishlist": "9ae4c7764faa01de",
+        "removeFromWishlist": "1b3b70e4416bfb70",
+        "followStore": "dc42b4fb66724514",
+        "getCheckoutSummary": "405561cd070402fe",
+        "getCart": "405561cd070402fe",
+        "listWishlist": "405561cd070402fe",
+        "listFollowedStores": "405561cd070402fe",
+        "updateProfile": "011faa67cbcdae9e",
+        "addAddress": "e6be80b6e8d1a2d1",
+        "listAddresses": "405561cd070402fe",
+        "getOrder": "b8a4ce246a4d6adf"
       }
     },
     "providers.shop_app": {
@@ -238019,6 +238292,21 @@
                     "k": "number"
                   },
                   "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "string"
+                      }
+                    ]
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -238045,8 +238333,8 @@
         ]
       },
       "digests": {
-        "search": "5bb048a04c083d1d",
-        "getProduct": "1dcca9424816d582"
+        "search": "355968f77f9b363b",
+        "getProduct": "c30e9a223c6f2b7e"
       }
     },
     "providers.sports247": {
@@ -260055,6 +260343,43 @@
             }
           ]
         },
+        "TimeanddateConvertTimeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "time",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "from",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "to",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": false
+            }
+          ]
+        },
         "TimeanddateDstChangesArgs": {
           "k": "object",
           "props": [
@@ -260086,6 +260411,18 @@
             },
             {
               "name": "to",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "TimeanddateGetEclipseArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
               "schema": {
                 "k": "string"
               },
@@ -260249,6 +260586,18 @@
             }
           ]
         },
+        "TimeanddatePlaceArg": {
+          "k": "object",
+          "props": [
+            {
+              "name": "place",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "TimeanddatePlaceArgs": {
           "k": "object",
           "props": [
@@ -260354,6 +260703,28 @@
               "name": "includeHolidays",
               "schema": {
                 "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TimeanddateWorldClockArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "set",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "popular"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "capitals"
+                  }
+                ]
               },
               "optional": true
             }
@@ -260521,6 +260892,46 @@
             "optional": false
           }
         ],
+        "convertTime": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateConvertTimeArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getEclipse": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateGetEclipseArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getEclipsesForPlace": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddatePlaceArg"
+            },
+            "optional": false
+          }
+        ],
+        "listWorldClock": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateWorldClockArgs"
+            },
+            "optional": false
+          }
+        ],
         "getOnThisDay": [
           {
             "name": "args",
@@ -260570,30 +260981,54 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "search": "5214e63c5db83161",
-        "findPlace": "f451e1c5431b2e2f",
-        "getLocalTime": "c06b92e9f62cdbfb",
-        "getTimeZone": "389a2b2525c8dbc9",
-        "getSunTimes": "87734da4efc8db34",
-        "getDstChanges": "8325559ae8ffb7c9",
-        "getWeather": "c8b68c6f2c3630a6",
-        "planMeeting": "381024c6ea833f34",
-        "getHourlyForecast": "1a342c7c739707af",
-        "getExtendedForecast": "f7c6f18aa5a6a7df",
-        "getPastWeather": "6732fff604b24e01",
-        "getMoonTimes": "509d7e52b96af572",
-        "getMoonPhases": "eb8b25cbc1a0bd9f",
-        "listHolidays": "210df616e56beeb7",
-        "getCalendar": "c12aa574669d3d76",
-        "listEclipses": "0fbb609b4ea6867d",
-        "getOnThisDay": "3796e573d668f844",
-        "getHoliday": "f27a59939eabb44a",
-        "addToDate": "7a3af4445ea8a5be",
-        "calculateDuration": "0acc20b69afb90df",
-        "countWorkdays": "0b98110990ba5c02"
+        "search": "897a251b6647b926",
+        "findPlace": "aa0c5c0577f51223",
+        "getLocalTime": "7330ad26a4507bef",
+        "getTimeZone": "e074160174d0f87a",
+        "getSunTimes": "95d9e7e73c50fb3d",
+        "getDstChanges": "c0642dda987f0964",
+        "getWeather": "6cb651deaa86e716",
+        "planMeeting": "44d21d8b158477af",
+        "getHourlyForecast": "cc02e29d0bcb99c5",
+        "getExtendedForecast": "da304e64023ba80a",
+        "getPastWeather": "2f21e3c74ff0e24a",
+        "getMoonTimes": "85d39839e12b7cb8",
+        "getMoonPhases": "102838d8e345cffe",
+        "listHolidays": "1aaafcce2105cb5e",
+        "getCalendar": "fce2d2a17b5b365e",
+        "listEclipses": "68cbb2f169752cec",
+        "convertTime": "508d9d186beb50b8",
+        "getEclipse": "a762e7e1bc3a3cc1",
+        "getEclipsesForPlace": "82f17c99236f41d2",
+        "listWorldClock": "a9d7f0e417448670",
+        "getOnThisDay": "105fdd2060977b61",
+        "getHoliday": "7fd0f90ee087dd45",
+        "addToDate": "aa6267cf153bbf75",
+        "calculateDuration": "234241d1ee22a651",
+        "countWorkdays": "8333b0acacf2cfcb",
+        "signup": "c486b85779d828e6",
+        "confirmSignup": "5590679295936a44"
       }
     },
     "providers.titlenine": {
@@ -274865,14 +275300,14 @@
         ]
       },
       "digests": {
-        "searchPhones": "429c5cad377f725f",
-        "searchDevices": "52dd79581ab30140",
-        "listDeals": "5177c9679b7b6481",
-        "listPlanPerks": "7f175897205bd5b1",
-        "getDevice": "77d9fc03ad4d348b",
-        "searchAccessories": "436c44c33317e54d",
-        "getAccessory": "fb1917f6f0102d00",
-        "getSupportArticle": "2fdab47ff1f57f6c"
+        "searchPhones": "ec43b633a1be5f5d",
+        "searchDevices": "5dd5773789aad4c7",
+        "listDeals": "1ccde37187b56a6f",
+        "listPlanPerks": "e127dce9f3329ece",
+        "getDevice": "e428e6b81ee92302",
+        "searchAccessories": "1bcde542ddf1afc9",
+        "getAccessory": "f1dc4a6e9c6e7ac1",
+        "getSupportArticle": "a100482cc8ba88ac"
       }
     },
     "providers.vervecoffee": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 4700f0dea882ce52a5691d6e3ed1787805bb0f8d9d7c70267c9ac6f8938269fe
-// 103 capabilities, 1334 providers, 8518 typed functions, 20 refused.
+// Manifest version: dfa6afffbab71e2d0b68ebde55ff3cf4dbf77d20bb58e8af91c5036ebb5c5716
+// 103 capabilities, 1334 providers, 8524 typed functions, 20 refused.
 // 171,214 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,934 sites under bowmark.sites, 673,381 functions, sharing 6,905 interface(s).
 //
@@ -1565,7 +1565,7 @@ interface cve_lookupSearchArgs {
 
 interface cve_lookupSearchResult {
   results: Cve[];
-  total: number;
+  total: number; // records carrying ANY of the words, counted up to 10,000; put a phrase in double quotes for it alone
   warnings: string[];
 }
 
@@ -23562,7 +23562,11 @@ interface bcbsriApplicationPageArgs {
     /** Reads BCBSRI's public dental shopping page. */
     getDentalShopPage(year: number): Promise<bcbsriPage>;
 
-    /** Reads the public application shell without starting an application. */
+    /**
+     * Reads an individual application page, for a visit that has one open. BCBSRI answers every
+     * other visit "Application not found", and that is thrown; getQuotePage and listDentalPlans
+     * read the public shopping pages.
+     */
     getApplicationPage(args: bcbsriApplicationPageArgs): Promise<bcbsriPage>;
 
     /** Reads the public individual-plan quote page. */
@@ -29998,6 +30002,7 @@ interface BootbarnProduct {
 interface BootbarnSearchResult {
   query: string;
   products: BootbarnProduct[];
+  total: number | null; // The site's own count of matches; products holds its first page, 24 at most.
 }
 
 interface BootbarnProductDetail {
@@ -39606,20 +39611,27 @@ interface ChickFilASearchArgs {
   query: string;
   limit?: number;
   page?: number;
+  after?: string; // coverage.nextCursor of the last answer
 }
 
 interface ChickFilALocationRow {
-  id: number;
+  id: number | null; // the site's page id; null when only the finder gave the row
   name: string;
   slug: string;
   state: string | null;
   url: string;
+  address: string | null; // null, like the next three, when found by name
+  city: string | null;
+  postalCode: string | null;
+  distanceMiles: number | null; // from the place asked for
 }
 
 interface ChickFilASearchResponse {
   locations: ChickFilALocationRow[];
   query: string;
   page: number;
+  place: string | null; // the place `query` was read as; null when it is no place
+  coverage: ListCoverage;
 }
 
 interface ChickFilALocationArgs {
@@ -39647,6 +39659,15 @@ interface ChickFilALocation {
   hours: ChickFilAHours[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Chick-fil-A restaurant finder (chick-fil-a.com) — search locations by city or name, then one
    * restaurant's address, phone, coordinates and opening hours.
@@ -39661,10 +39682,11 @@ interface ChickFilALocation {
     location(args: ChickFilALocationArgs): Promise<ChickFilALocation>;
 
     /**
-     * Searches Chick-fil-A restaurant locations by a word in the location's name — a city, street,
-     * mall, airport or campus (e.g. "Austin", "Peachtree"). Up to `limit` rows (default 20, max
-     * 100) with id, name, slug, two-letter state and the location URL `location` takes. It is a
-     * NAME search, not a radius search; zero rows is an empty list, not an error.
+     * Finds Chick-fil-A restaurants by place or by name: a city, ZIP code or address gives those
+     * within 25 miles, nearest first with street address and distance; a street, mall, airport or
+     * campus name (e.g. "Peachtree") also gives the ones named so, first when they are in that
+     * place. Up to `limit` rows (default 20, max 100), `page` or `after` for the next. Zero rows
+     * is an empty list, not an error.
      */
     searchLocations(args: ChickFilASearchArgs): Promise<ChickFilASearchResponse>;
   }
@@ -40810,7 +40832,7 @@ interface circlSearchArgs {
 }
 
 interface circlSearchResult {
-  total: number;
+  total: number; // records carrying ANY of the words, counted up to 10,000; put a phrase in double quotes for it alone
   results: circlCve[];
 }
 
@@ -44638,9 +44660,10 @@ interface clutchCompany {
 }
 
 interface clutchSearchArgs {
-  category: string;
-  location?: string;
-  limit?: number;
+  category: string; // in plain words: "SEO", "logo design", "accounting"
+  location?: string; // a two-letter country code, such as "us"
+  limit?: number; // at most 25 (default 10)
+  after?: string; // coverage.nextCursor of an earlier answer to the same request: the next rows
 }
 
 interface clutchCompanyProfile extends clutchCompany {
@@ -44649,8 +44672,8 @@ interface clutchCompanyProfile extends clutchCompany {
 }
 
   /**
-   * Search Clutch's public software and web-development agency rankings, or read an agency's
-   * public profile and reviews.
+   * Search Clutch's public agency rankings (software, web, SEO, marketing, IT, HR and more), or
+   * read an agency's public profile and reviews.
    */
   interface Unit {
     /**
@@ -44660,9 +44683,12 @@ interface clutchCompanyProfile extends clutchCompany {
     getCompany(profile: string): Promise<clutchCompanyProfile>;
 
     /**
-     * Searches Clutch's public ranked agency directory for software or web-development companies,
-     * optionally in one country, returning identity, rating, review count, location, services and
-     * whether the row is a sponsored placement.
+     * Reads one of Clutch's public ranked agency directories, about 90 of them: software, web,
+     * SEO, digital marketing, branding, IT, accounting, logistics, law and more, named in plain
+     * words (a name Clutch lacks is refused with the list), optionally in one country. Returns
+     * identity, rating, review count, location, services and whether the row is a sponsored
+     * placement; 10 rows unless `limit` says otherwise (25 at most). The answer carries `coverage`
+     * with Clutch's count, and `coverage.nextCursor` passed back as `after` reads on.
      */
     search(args: clutchSearchArgs): Promise<clutchCompany[]>;
   }
@@ -45183,7 +45209,8 @@ interface cnnMarketsData {
 interface SearchArticlesArgs {
   query: string;
   limit?: number; // Results per call, 1-50. Default 10.
-  offset?: number; // How many results to skip, for the next page. Default 0.
+  offset?: number; // How many results to skip. Default 0. For the next page use after.
+  after?: string; // The coverage.nextCursor of the page before, for the next one.
   sort?: "newest" | "relevance"; // Order. Default "newest", as on cnn.com.
 }
 
@@ -45230,8 +45257,9 @@ interface cnnNewsletterSubscription {
      * and returns matching articles and videos, newest first (pass `sort: "relevance"` when the
      * words are a name or a subject: the newest list also carries stories that only share one
      * word), with headline, snippet, content type (`NewsArticle`, `VideoObject`), thumbnail, URL
-     * and last-modified time. Up to 50 per call (`limit`, default 10); pass `offset` for the next
-     * page.
+     * and last-modified time. Up to 50 per call (`limit`, default 10); `rows.coverage` carries the
+     * site count of matches, and its `nextCursor` goes back as `after` for the next page (CNN
+     * lists the first 1,000 of a search).
      */
     searchArticles(args: SearchArticlesArgs): Promise<cnnSearchResult[]>;
 
@@ -45451,7 +45479,8 @@ interface codex_ioSearchHit {
 
     /**
      * Searches docs.codex.io with its own agent search endpoint and returns ranked sections
-     * (title, url, score, snippet). Use it to find which GraphQL query answers a question.
+     * (title, url, score, snippet), 10 at most (the site's own limit; listDocPages lists every
+     * page). Use it to find which GraphQL query answers a question.
      */
     searchDocs(query: string): Promise<codex_ioSearchHit[]>;
   }
@@ -45484,7 +45513,10 @@ interface coingeckoPriceRow {
      */
     getPrice(coin: string, vsCurrency: string): Promise<coingeckoPriceRow>;
 
-    /** Find cryptocurrencies by name or ticker symbol */
+    /**
+     * Find cryptocurrencies by name or ticker symbol, best match first, 25 at most (CoinGecko's
+     * own limit)
+     */
     searchCoins(query: string): Promise<coingeckoCoin[]>;
   }
 }
@@ -49367,13 +49399,15 @@ interface crutchfieldProduct {
 
 interface SearchArgs {
   query: string;
+  after?: string; // The coverage.nextCursor of the page before, for the next one.
 }
 
   /** Car audio and electronics retailer with searchable catalog. */
   interface Unit {
     /**
      * Searches Crutchfield's catalog for car audio products — items found, price, brand, URL — the
-     * way the site's search bar does.
+     * way the site's search bar does. Twenty a call: `rows.coverage` carries the site's own count
+     * and the `nextCursor` to pass as `after` for the next twenty.
      */
     search(args: SearchArgs): Promise<crutchfieldProduct[]>;
   }
@@ -49855,6 +49889,7 @@ interface ListLatestArgs {
 interface SearchArticlesArgs {
   query: string;
   page?: number;
+  after?: string; // The coverage.nextCursor of the page before, for the next one.
   sort?: "relevance" | "mostRecent" | "oldest";
 }
 
@@ -50118,7 +50153,9 @@ interface DailymailWriteResult {
     /**
      * Searches Daily Mail articles by phrase, with optional page (1–20) and sort (relevance,
      * mostRecent, oldest), returning article id, headline, url, summary, image, date and credit.
-     * Takes a browser: the site's search page renders client-side.
+     * Ten a page; `rows.coverage` carries the site's count and the `nextCursor` to pass as `after`
+     * for the next one (the site lists 200 at most). Takes a browser: the site's search page
+     * renders client-side.
      */
     searchArticles(args: SearchArticlesArgs): Promise<DailymailSearchResult[]>;
 
@@ -51275,7 +51312,7 @@ interface QueryDatasetArgs {
   select?: string; // SoQL $select, e.g. "results, count(*) as n"
   where?: string; // SoQL $where, e.g. "results = 'Fail'"
   group?: string; // SoQL $group
-  q?: string; // SoQL $q, full-text search across the rows
+  q?: string; // words to find in the text columns; a year or date finds the rows of that date
   order?: string; // SoQL $order, e.g. "inspection_date DESC"
   filters?: Record<string, string | number>; // exact-match filters on column fieldNames, e.g. { zip: "60614" }
   limit?: number; // default 25, max 5000
@@ -51445,7 +51482,7 @@ interface QueryDatasetArgs {
   select?: string; // SoQL $select, e.g. "results, count(*) as n"
   where?: string; // SoQL $where, e.g. "results = 'Fail'"
   group?: string; // SoQL $group
-  q?: string; // SoQL $q, full-text search across the rows
+  q?: string; // words to find in the text columns; a year or date finds the rows of that date
   order?: string; // SoQL $order, e.g. "initial_dos_filing_date DESC"
   filters?: Record<string, string | number>; // exact-match filters on column fieldNames, e.g. { zip: "60614" }
   limit?: number; // default 25, max 5000
@@ -51652,7 +51689,7 @@ interface QueryDatasetArgs {
   select?: string; // SoQL $select, e.g. "results, count(*) as n"
   where?: string; // SoQL $where, e.g. "results = 'Fail'"
   group?: string; // SoQL $group
-  q?: string; // SoQL $q, full-text search across the rows
+  q?: string; // words to find in the text columns; a year or date finds the rows of that date
   order?: string; // SoQL $order, e.g. "initial_dos_filing_date DESC"
   filters?: Record<string, string | number>; // exact-match filters on column fieldNames, e.g. { zip: "60614" }
   limit?: number; // default 25, max 5000
@@ -51762,7 +51799,7 @@ interface QueryDatasetArgs {
   select?: string; // SoQL $select, e.g. "results, count(*) as n"
   where?: string; // SoQL $where, e.g. "results = 'Fail'"
   group?: string; // SoQL $group
-  q?: string; // SoQL $q, full-text search across the rows
+  q?: string; // words to find in the text columns; a year or date finds the rows of that date
   order?: string; // SoQL $order, e.g. "initial_dos_filing_date DESC"
   filters?: Record<string, string | number>; // exact-match filters on column fieldNames, e.g. { zip: "60614" }
   limit?: number; // default 25, max 5000
@@ -51872,7 +51909,7 @@ interface WaQueryDatasetArgs {
   select?: string; // SoQL $select, e.g. "tradename, dayphone"
   where?: string; // SoQL $where
   group?: string; // SoQL $group
-  q?: string; // SoQL $q, full-text search across the rows
+  q?: string; // words to find in the text columns; a year or date finds the rows of that date
   order?: string; // SoQL $order, e.g. "la_posted_date DESC"
   filters?: Record<string, string | number>; // exact-match filters on column fieldNames
   limit?: number; // default 25, max 5000
@@ -53308,6 +53345,7 @@ interface DellSupportArticleDetail {
 
 interface SearchProductsArgs {
   query: string;
+  after?: string; // The coverage.nextCursor of the page before, for the next one.
 }
 
 interface DellSearchResult {
@@ -53346,6 +53384,7 @@ interface DellProduct {
 
 interface SearchSupportArgs {
   query: string;
+  after?: string; // The coverage.nextCursor of the page before, for the next one.
 }
 
 interface DellSupportArticle {
@@ -53454,7 +53493,9 @@ interface DellDriver {
   interface Unit {
     /**
      * Search Dell's storefront for products by keyword — returns product names, prices, and
-     * availability. Results are sorted as the storefront displays them.
+     * availability. Results are sorted as the storefront displays them, twelve a call:
+     * `rows.coverage` carries Dell's own count and the `nextCursor` to pass as `after` for the
+     * next twelve.
      */
     searchProducts(args: SearchProductsArgs): Promise<DellSearchResult[]>;
 
@@ -53478,7 +53519,8 @@ interface DellDriver {
 
     /**
      * Searches Dell's support knowledge base for articles, drivers, and troubleshooting guides
-     * matching a query — returns article titles, URLs, and summaries.
+     * matching a query — returns article titles, URLs, and summaries, ten a call: `rows.coverage`
+     * carries Dell's own count and the `nextCursor` to pass as `after` for the next ten.
      */
     searchSupport(args: SearchSupportArgs): Promise<DellSupportArticle[]>;
 
@@ -58910,7 +58952,8 @@ interface DpdListCountriesResult {
   interface Unit {
     /**
      * Looks up a UK postcode or partial address on DPD's Send portal (its address autocomplete)
-     * and returns the matching delivery addresses, each with a `key` for getAddress.
+     * and returns the matching delivery addresses, each with a `key` for getAddress: all of them
+     * for a full postcode, the first 5 for anything else (DPD's own limit).
      */
     searchAddresses(args: DpdSearchAddressesArgs): Promise<DpdSearchAddressesResult>;
 
@@ -79402,18 +79445,18 @@ interface GlassdoorBowlSearch {
     getCompanyRatings(company: GlassdoorEmployerArg): Promise<GlassdoorCompanyRatings>;
 
     /**
-     * Lists an employer's employee reviews by company URL (reviewsUrl or overviewUrl from
-     * searchCompanies): title, rating, date, job title, tags, pros and cons, plus the total review
-     * count. Signed out, Glassdoor shows only the first 3.
+     * Lists an employer's employee reviews, by company URL (reviewsUrl or overviewUrl from
+     * searchCompanies) or { employerId, name }: title, rating, date, job title, tags, pros and
+     * cons, plus the total review count. Signed out, Glassdoor shows only the first 3.
      */
-    listCompanyReviews(company: string): Promise<GlassdoorReviewList>;
+    listCompanyReviews(company: GlassdoorEmployerArg): Promise<GlassdoorReviewList>;
 
     /**
      * Lists pay at an employer by job title, by company URL (reviewsUrl or overviewUrl from
-     * searchCompanies): pay range, period and number of reports, plus the total number of job
-     * titles. Signed out, only the first 10.
+     * searchCompanies) or { employerId, name }: pay range, period and number of reports, plus the
+     * total number of job titles. Signed out, only the first 10.
      */
-    listCompanySalaries(company: string): Promise<GlassdoorSalaryList>;
+    listCompanySalaries(company: GlassdoorEmployerArg): Promise<GlassdoorSalaryList>;
 
     /**
      * An employer's Glassdoor rating and review counts, with the rating scale and the employer's
@@ -116501,9 +116544,10 @@ interface MaxprepsAthletePage {
 
     /**
      * Find high-school athletes on MaxPreps by name ("Bryce Underwood"); returns each athlete's
-     * sports, graduating class, school and profile url.
+     * sports, graduating class, school and profile url. MaxPreps shows at most 200 athletes for a
+     * search: pass { query, state, sport, gender } to narrow a common name.
      */
-    searchAthletes(query: string): Promise<MaxprepsAthletePage>;
+    searchAthletes(query: string | {query: string, state?: string /* Two letters, e.g. "CA". */, sport?: string /* e.g. "football" or "basketball". */, gender?: "boys" | "girls" /* Only together with a sport. */}): Promise<MaxprepsAthletePage>;
 
     /**
      * Find US high schools on MaxPreps by name ("Mater Dei", "De La Salle"); returns each school's
@@ -117002,9 +117046,11 @@ interface McpDirectoryServer {
     /**
      * Searches MCP.Directory's public MCP-server catalogue by keyword, or browses current listings
      * when called with no argument. Each result includes the site's name, slug, description,
-     * classification, transports, popularity figures, publisher and detail-page URL.
+     * classification, transports, popularity figures, publisher and detail-page URL. The array
+     * carries `coverage`: `available` is how many servers the site counts for the search, and
+     * `coverage.nextCursor` passed back as `after` gives the next ones.
      */
-    search(query?: string | {query?: string, limit?: number}, limit?: number): Promise<McpDirectoryServer[]>;
+    search(query?: string | {query?: string, limit?: number, after?: string}, limit?: number, after?: string): Promise<McpDirectoryServer[]>;
   }
 }
 
@@ -117109,15 +117155,17 @@ interface McpCollectionServer {
   interface Unit {
     /**
      * Lists MCP Collection's newest directory entries; use this zero-input browse door when a
-     * caller only names the site.
+     * caller only names the site. The array carries `coverage`: `available` is how many servers
+     * there are, and `coverage.nextCursor` passed back as `after` gives the next ones.
      */
-    list(args?: {limit?: number}): Promise<McpCollectionServer[]>;
+    list(args?: {limit?: number, after?: string}): Promise<McpCollectionServer[]>;
 
     /**
      * Searches MCP Collection's public MCP-server directory across server names, descriptions and
-     * categories.
+     * categories. The array carries `coverage`: `available` is how many servers match, and
+     * `coverage.nextCursor` passed back as `after` gives the next ones.
      */
-    search(args: {query: string, limit?: number}): Promise<McpCollectionServer[]>;
+    search(args: {query: string, limit?: number, after?: string}): Promise<McpCollectionServer[]>;
 
     /** Reads one MCP Collection server listing by the slug returned from list() or search(). */
     server(args: {slug: string}): Promise<McpCollectionServer>;
@@ -117187,9 +117235,11 @@ interface McpServerHubServer {
     /**
      * Searches MCP Server Hub's public MCP-server directory by keyword, or browses current
      * listings when called with no argument. Each result has the server's name, short description,
-     * tags, publish date and detail-page URL.
+     * tags, publish date and detail-page URL. The site shows 24 a page: the array carries
+     * `coverage`, whose `available` is the site's own count and whose `nextCursor` passed back as
+     * `after` gives the next page.
      */
-    search(query?: string | {query?: string}): Promise<McpServerHubServer[]>;
+    search(query?: string | {query?: string, after?: string}, after?: string): Promise<McpServerHubServer[]>;
   }
 }
 
@@ -120220,9 +120270,11 @@ interface MixbookPromotion {
     /**
      * Searches Mixbook's real 750+ photo-book theme catalog (Mixbook's own public Algolia index,
      * not a scrape) and returns real theme names, descriptions, page counts, and the real
-     * product-page path to price each one. THROWS if the query cannot be sent.
+     * product-page path to price each one. Gives 20 unless `limit` (1 to 100) asks for more; the
+     * array carries `coverage`: `available` is how many themes match, and `coverage.nextCursor`
+     * passed back as `after` gives the next ones. THROWS if the query cannot be sent.
      */
-    searchPhotoBookThemes(query: string): Promise<MixbookThemeResult[]>;
+    searchPhotoBookThemes(query: string, limit?: number, after?: string): Promise<MixbookThemeResult[]>;
 
     /**
      * Reads ONE theme's real product page and returns Mixbook's own server-computed price for its
@@ -122482,7 +122534,7 @@ interface MoviewebArticle {
   interface Unit {
     /**
      * Search movieweb.com articles by keyword: title, URL, author, relative or dated publish text
-     * and image for each hit.
+     * and image for each hit. The site shows its 20 best matches and has no second page.
      */
     search(args: MoviewebSearchArgs): Promise<MoviewebSearchResult>;
 
@@ -125417,6 +125469,15 @@ interface NbcSportsCard {
   summary?: string;
 }
 
+interface NbcSportsCoverage {
+  returned: number;
+  found: number;
+  available: number | null;
+  partial: boolean | null;
+  stopReason: string;
+  nextCursor: string | null;
+}
+
 interface NbcSportsCardList {
   total: number;
   items: NbcSportsCard[];
@@ -125425,23 +125486,27 @@ interface NbcSportsCardList {
 interface NbcSportsSearchArgs {
   query: string;
   limit?: number; // at most this many rows (default 20, max 100)
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same query
 }
 
 interface NbcSportsSearchResult {
   query: string;
-  total: number;
+  total: number | null;
   items: NbcSportsCard[];
+  coverage: NbcSportsCoverage;
 }
 
 interface NbcSportsListSectionArgs {
   section: string; // a section path: "nfl", "nba", "college-football", "soccer/premier-league"
   limit?: number; // at most this many articles (default 30, max 100)
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same section
 }
 
 interface NbcSportsSectionResult {
   section: string;
   total: number;
   items: NbcSportsCard[];
+  coverage: NbcSportsCoverage;
 }
 
 interface NbcSportsGetArticleArgs {
@@ -125464,10 +125529,18 @@ interface NbcSportsArticle {
    * and read an article in full.
    */
   interface Unit {
-    /** Search NBC Sports for teams, players and stories. */
+    /**
+     * Search NBC Sports for teams, players and stories. Gives 20 unless `limit` (1 to 100) asks
+     * for more; `coverage.nextCursor` passed back as `after` gives the next ones. The site gives
+     * no total, so `total` is null until the list has been read to its end.
+     */
     search(args: NbcSportsSearchArgs): Promise<NbcSportsSearchResult>;
 
-    /** List the latest articles on one NBC Sports section page (nfl, nba, college-football...). */
+    /**
+     * List the latest articles on one NBC Sports section page (nfl, nba, college-football...).
+     * `total` is how many the page shows; `coverage.nextCursor` passed back as `after` gives the
+     * rest of them.
+     */
     listSection(args: NbcSportsListSectionArgs): Promise<NbcSportsSectionResult>;
 
     /** Read one NBC Sports article in full: headline, authors, publish time, section and body text. */
@@ -126753,6 +126826,9 @@ interface NypostArticle {
 
 interface NypostSearch {
   articles: NypostStory[];
+  page: number;
+  total: number | null; // Every matching article the site counts.
+  hasNextPage: boolean;
   warnings: string[];
 }
 
@@ -126762,6 +126838,7 @@ interface GetArticleArgs {
 
 interface SearchArticlesArgs {
   query: string; // The search text, e.g. "election".
+  page?: number; // Page number from 1 to 5. Default 1.
 }
 
 interface NypostSection {
@@ -126946,8 +127023,9 @@ interface ListVideosArgs {
     getArticle(args: GetArticleArgs): Promise<NypostArticle>;
 
     /**
-     * Search nypost.com for a query and return the first page of matching articles, with title,
-     * URL, byline and time.
+     * Search nypost.com for a query and return 20 matching articles a page, with title, URL,
+     * byline and time, and the site's own total. The site serves the first five pages (100
+     * articles) of a search.
      */
     searchArticles(args: SearchArticlesArgs): Promise<NypostSearch>;
 
@@ -128350,9 +128428,10 @@ interface NintendoRewardsBalance {
     /**
      * Searches Nintendo's own support knowledge base by keyword — "switch won't charge", "error
      * code 2002-0070" — the way the support site's own search box does. Each result's `id` feeds
-     * getSupportArticle.
+     * getSupportArticle. The site shows 10 a page: the array carries `coverage`, whose `available`
+     * is the site's own count and whose `nextCursor` passed back as `after` gives the next page.
      */
-    searchSupport(query: string): Promise<NintendoSupportSearchResult[]>;
+    searchSupport(query: string, after?: string): Promise<NintendoSupportSearchResult[]>;
 
     /**
      * Reads one support article in full — title, which products it applies to, and its body text.
@@ -132029,11 +132108,13 @@ interface NytimesRecommendCommentResult {
     getTrending(list?: "trending" | "recipes" | "videos" | "mostViewed" | "mostFacebooked" | "mostEmailed", limit?: number, offset?: number): Promise<NytimesPopularItem[]>;
 
     /**
-     * Searches NYT's own writers by name off its collections sitemap (the site publishes no writer
-     * search or directory). name is formatted from the slug, not read off the site — matched
-     * writers' pages were modified sometime in the last 24 months.
+     * Searches NYT's own writers by name, or part of one, over every writer page in its
+     * collections sitemap (the site publishes no writer search or directory), the page changed
+     * last first. name is formatted from the slug, not read off the site; getWriter reads the real
+     * one. The array carries `coverage`: `available` is how many writers match, and
+     * `coverage.nextCursor` passed back as `after` gives the next ones.
      */
-    searchWriters(query: string, limit?: number, offset?: number): Promise<NytimesWriter[]>;
+    searchWriters(query: string, limit?: number, offset?: number, after?: string): Promise<NytimesWriter[]>;
 
     /**
      * Gets a writer's own profile off their /by/<slug> page — the site's real name and short
@@ -138606,10 +138687,13 @@ interface PphFreelancerSearch {
 declare namespace BowmarkProvider_perennialsandsutherland {
   // ── Perennials & Sutherland — the unit's own declarations, verbatim ──
 interface RugSearchResult {
-  sku: string;
-  id: string;
+  sku: string; // the design's number; each colorway's sku starts with it
+  id: string; // the shop's product number; getTearsheetUrl takes the older one
   name: string;
-  colorway: string;
+  colorways: string[];
+  sizes: string[];
+  construction: string | null;
+  designer: string | null;
   url: string;
 }
 
@@ -138644,10 +138728,14 @@ interface TearsheetUrl {
    */
   interface Unit {
     /**
-     * Searches Perennials & Sutherland's live public rug catalog and returns each match's product
-     * URL, sku, id and name.
+     * Searches Perennials & Sutherland's public rug catalog (now sold at perennialsfabrics.com) by
+     * design name, sku, colour, designer or construction, and returns each design's name, sku,
+     * colorways, sizes and product URL; no price, which the site shows only to signed-in trade
+     * accounts. 40 designs unless `limit` says otherwise (200 at most); the answer carries
+     * `coverage` with how many match, and `coverage.nextCursor` passed back as `after` reads the
+     * next ones.
      */
-    searchRugs(query: string): Promise<RugSearchResult[]>;
+    searchRugs(query: string | {query: string, limit?: number, after?: number | string /* coverage.nextCursor of the last answer */}): Promise<RugSearchResult[]>;
 
     /**
      * Reads one rug product-page variant (design + colorway + size) — the real trade price, sku,
@@ -158085,10 +158173,14 @@ interface sheinProduct {
 
 interface SheinSearchArgs {
   query: string;
+  limit?: number | string; // how many products, 1 to 120 (default 40)
+  after?: string; // coverage.nextCursor of an earlier answer to the same request: the next products
 }
 
 interface SheinListCategoryArgs {
   categoryId: string;
+  limit?: number | string; // how many products, 1 to 120 (default 40)
+  after?: string; // coverage.nextCursor of an earlier answer to the same request: the next products
 }
 
 interface sheinProductVariant {
@@ -158249,10 +158341,18 @@ interface sheinSizeGuide {
     /** The top-level category tree read off the homepage — id, name and url for each. */
     listCategories(): Promise<sheinCategory[]>;
 
-    /** Searches products by keyword and returns title, price, image and product page URL. */
+    /**
+     * Searches products by keyword and returns title, price, image and product page URL. 40 at a
+     * time unless `limit` says otherwise (120 at most); the answer carries `coverage` with how
+     * many the site holds, and `coverage.nextCursor` passed back as `after` reads the next ones.
+     */
     search(args: SheinSearchArgs): Promise<sheinProduct[]>;
 
-    /** Lists products in a category, returning title, price, image and product page URL. */
+    /**
+     * Lists products in a category, returning title, price, image and product page URL. 40 at a
+     * time unless `limit` says otherwise (120 at most); the answer carries `coverage` with how
+     * many the site holds, and `coverage.nextCursor` passed back as `after` reads the next ones.
+     */
     listProductsByCategory(args: SheinListCategoryArgs): Promise<sheinProduct[]>;
 
     /**
@@ -163420,9 +163520,9 @@ interface SpiritHalloweenSearchResult {
 
 interface SpiritHalloweenSearchResults {
   query: string;
-  category: string;
   results: SpiritHalloweenSearchResult[];
   totalMatches: number | null;
+  coverage: ListCoverage;
 }
 
 interface SpiritHalloweenSizeVariant {
@@ -163441,19 +163541,28 @@ interface SpiritHalloweenProduct {
   sizes: SpiritHalloweenSizeVariant[]; // every real color/size combination, each with its own live stock
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
-   * The licensed Halloween costume specialist — category browse and per-size, per-color live
-   * stock for the lines it carries (today: KPop Demon Hunters).
+   * The Halloween costume and decoration specialist — search its whole shop, and read a
+   * product's live stock per size and color.
    */
   interface Unit {
     /**
-     * Browses Spirit Halloween's category listing for a query resolved against a small internal
-     * directory of mapped categories (today: "KPop Demon Hunters" and its characters — rumi, mira,
-     * zoey, saja) — NOT a general free-text site search, which was probed 2026-09-01 and does not
-     * render results server-side. Each result row carries only its OWN listed size's stock; call
-     * getProduct for the full per-size breakdown.
+     * Searches Spirit Halloween's whole shop by words, with the site's own search: name, price,
+     * product URL, image, and the ONE size that row is listed under with that size's stock
+     * (getProduct has the full per-size breakdown). 20 products a page unless `limit` says
+     * otherwise (48 at most); `totalMatches` is the site's own count, and `coverage.nextCursor`
+     * passed back as `after` with the same query and limit reads the next ones.
      */
-    search(args: {query: string, limit?: number}): Promise<SpiritHalloweenSearchResults>;
+    search(args: {query: string, limit?: number, after?: number | string /* coverage.nextCursor of the last answer */}): Promise<SpiritHalloweenSearchResults>;
 
     /**
      * Reads one product page's full live size/color matrix — every real variant this product sells
@@ -178807,6 +178916,88 @@ interface TimeanddateEclipseRow {
   url: string;
 }
 
+interface TimeanddateConvertTimeArgs {
+  time: string;
+  from: string;
+  to: string | string[];
+}
+
+interface TimeanddateConversion {
+  utc: string;
+  from: TimeanddateConvertedPlace;
+  to: TimeanddateConvertedPlace[];
+  source: string;
+}
+
+interface TimeanddateConvertedPlace {
+  place: string;
+  country: string | null;
+  time: string;
+  abbreviation: string;
+  utcOffsetHours: number;
+  differenceHours: number;
+  dst: boolean;
+}
+
+interface TimeanddateGetEclipseArgs {
+  id: string;
+}
+
+interface TimeanddateEclipse {
+  id: string;
+  title: string;
+  stages: TimeanddateEclipseStage[];
+  facts: Record<string, string>;
+  countries: TimeanddateEclipseCountry[];
+  source: string;
+}
+
+interface TimeanddateEclipseStage {
+  stage: string;
+  utc: string;
+}
+
+interface TimeanddateEclipseCountry {
+  country: string;
+  type: string;
+  start: string;
+  end: string;
+}
+
+interface TimeanddatePlaceArg {
+  place: string;
+}
+
+interface TimeanddatePlaceEclipses {
+  place: string;
+  eclipses: TimeanddatePlaceEclipse[];
+  source: string;
+}
+
+interface TimeanddatePlaceEclipse {
+  date: string;
+  seenHere: string;
+  worldwide: string | null;
+  id: string | null;
+}
+
+interface TimeanddateWorldClockArgs {
+  set?: "popular" | "capitals";
+}
+
+interface TimeanddateWorldClock {
+  set: string;
+  cities: TimeanddateWorldClockCity[];
+  source: string;
+}
+
+interface TimeanddateWorldClockCity {
+  city: string;
+  path: string;
+  localTime: string;
+  dst: boolean;
+}
+
 interface TimeanddateOnThisDayArgs {
   month?: number | string;
   day?: number;
@@ -178948,6 +179139,33 @@ interface TimeanddateOnThisDayEntry {
     listEclipses(args: TimeanddateListEclipsesArgs): Promise<TimeanddateEclipseList>;
 
     /**
+     * Converts a date and time in one place to the local time in up to 8 others — the Time Zone
+     * Converter — e.g. `convertTime({ time: "2027-01-15T15:00", from: "New York", to: ["London",
+     * "Sydney"] })`: each place's time, offset, hour difference and whether DST applies.
+     */
+    convertTime(args: TimeanddateConvertTimeArgs): Promise<TimeanddateConversion>;
+
+    /**
+     * One eclipse — /eclipse/<solar|lunar>/<date> — e.g. `getEclipse({ id: "solar/2027-august-2"
+     * })`: the UTC time of each stage, magnitude and duration facts, and for solar eclipses the
+     * countries that see it. Use listEclipses for the id.
+     */
+    getEclipse(args: TimeanddateGetEclipseArgs): Promise<TimeanddateEclipse>;
+
+    /**
+     * The upcoming eclipses for a place — /eclipse/in/<country>/<city> — e.g.
+     * `getEclipsesForPlace({ place: "New York" })`: each date, what is seen there, what happens
+     * worldwide and the id for getEclipse.
+     */
+    getEclipsesForPlace(args: TimeanddatePlaceArg): Promise<TimeanddatePlaceEclipses>;
+
+    /**
+     * The World Clock — /worldclock/ — e.g. `listWorldClock({ set: "capitals" })`: the current
+     * local time and DST flag in about 140 popular cities, or about 215 capitals.
+     */
+    listWorldClock(args: TimeanddateWorldClockArgs): Promise<TimeanddateWorldClock>;
+
+    /**
      * Historical events, births and deaths on a calendar day — /on-this-day/<month>/<day> — e.g.
      * `getOnThisDay({ month: "december", day: 18 })` (defaults to today): each with its year,
      * title and a short description.
@@ -178982,6 +179200,20 @@ interface TimeanddateOnThisDayEntry {
      * the server's default country (listed in `holidays`).
      */
     countWorkdays(args: TimeanddateWorkdaysArgs): Promise<TimeanddateWorkdays>;
+
+    /**
+     * Makes a NEW timeanddate.com account with the person's own email and password, in a session.
+     * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person
+     * has; continue with `confirmSignup` in the same session. Ends `signed_up` with the login
+     * saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -188464,7 +188696,7 @@ interface VerizonAccessory {
 
 interface VerizonAccessorySearch {
   accessories: VerizonAccessory[];
-  total: number | null; // size of the whole category; only its first page is read
+  total: number | null; // size of the whole category, before query, brand and maxPrice
   coverage: ListCoverage;
 }
 
@@ -188560,8 +188792,8 @@ interface ListCoverage {
 
     /**
      * Search Verizon's accessories by category (chargers, headphones, cases and so on), with
-     * keyword, brand and price filters. Reads the category's first page of products and reports
-     * the category's full size.
+     * keyword, brand and price filters. Reads on through the category until `limit` fit;
+     * `coverage.nextCursor` carries on from there.
      */
     searchAccessories(options?: VerizonAccessoryQuery): Promise<VerizonAccessorySearch>;
 
