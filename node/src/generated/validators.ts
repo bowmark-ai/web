@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 3fd1a4be05f32d73318a15d568413e465ce210f0f43fc7d97e71b57d788fe0bf
-// 8526 checked, 20 unchecked.
+// Manifest version: 7b3323e857e98e9be10a14ec32f3ef6b4781469c3abe666bbcf8c080805b10f4
+// 8530 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "3fd1a4be05f32d73318a15d568413e465ce210f0f43fc7d97e71b57d788fe0bf",
+  "version": "7b3323e857e98e9be10a14ec32f3ef6b4781469c3abe666bbcf8c080805b10f4",
   "units": {
     "address_validation": {
       "defs": {
@@ -40978,6 +40978,53 @@ export const VALIDATORS: ValidatorTable = {
         "listBrixtonProducts": "5821d912eb2dc3d7",
         "getBrixtonProduct": "c9f02330162b7463",
         "getBrixtonCheckoutLink": "32d545f2051b1405"
+      }
+    },
+    "providers.browsergateway": {
+      "defs": {},
+      "functions": {
+        "getPricing": [],
+        "listProviders": [],
+        "searchDocs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getDocPage": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getPricing": "312b1c1d1d73f774",
+        "listProviders": "9c9cd3d8e5ad6db9",
+        "searchDocs": "4f0e001f87d4086f",
+        "getDocPage": "5d33faa2f10d4e25"
       }
     },
     "providers.builder_strucsure_com": {
@@ -207596,9 +207643,9 @@ export const VALIDATORS: ValidatorTable = {
         "getJackpot": []
       },
       "digests": {
-        "getDraw": "7dbe19af338e59d5",
-        "listDraws": "a7f4e73d01047042",
-        "getJackpot": "52a977ae97c637c0"
+        "getDraw": "d90496aa36c2e5fe",
+        "listDraws": "268841b1e017887c",
+        "getJackpot": "d1254f58c09de63a"
       }
     },
     "providers.premierbuildings": {
@@ -259473,37 +259520,37 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getMe": "61cfd5c878fd46ec",
-        "getHomeFeed": "002979059bf8e28a",
-        "createPost": "ecf210a2d224b456",
-        "replyToPost": "95437d0333655c1c",
-        "quotePost": "95437d0333655c1c",
-        "likePost": "428446804642e26f",
-        "unlikePost": "428446804642e26f",
-        "repostPost": "428446804642e26f",
-        "unrepostPost": "428446804642e26f",
-        "deletePost": "428446804642e26f",
-        "followUser": "caee2ae229ce6b8f",
-        "unfollowUser": "caee2ae229ce6b8f",
-        "blockUser": "caee2ae229ce6b8f",
-        "unblockUser": "caee2ae229ce6b8f",
-        "muteUser": "caee2ae229ce6b8f",
-        "unmuteUser": "caee2ae229ce6b8f",
-        "updateProfile": "5b6e4b7b81d19978",
-        "getSavedPosts": "1ac5eccd975baf06",
-        "listCustomFeeds": "50ef43fc56030712",
-        "getCustomFeed": "4ad1d882cd4b7419",
-        "getActivity": "d0a2a4d077bd033d",
-        "searchAccounts": "e50569e56f54b4d2",
-        "getProfile": "4ebc8d990fbe1bf2",
-        "getProfilePosts": "36a82e2486a65c52",
-        "getProfileReplies": "36a82e2486a65c52",
-        "getProfileMedia": "36a82e2486a65c52",
-        "getProfileReposts": "36a82e2486a65c52",
-        "searchPosts": "cd93a7444fb850cb",
-        "searchTopics": "82e940d7db7008b8",
-        "getPost": "6bc818d6154444f8",
-        "getRelatedPosts": "77d9cc389e88dea3"
+        "getMe": "a44fed304300172d",
+        "getHomeFeed": "d262d6f2ca07fa41",
+        "createPost": "43f93e9fdd2c79c7",
+        "replyToPost": "93caa0de73e9c5c2",
+        "quotePost": "93caa0de73e9c5c2",
+        "likePost": "909585f4c8dc45b1",
+        "unlikePost": "909585f4c8dc45b1",
+        "repostPost": "909585f4c8dc45b1",
+        "unrepostPost": "909585f4c8dc45b1",
+        "deletePost": "909585f4c8dc45b1",
+        "followUser": "5de0a5cd291ae7a8",
+        "unfollowUser": "5de0a5cd291ae7a8",
+        "blockUser": "5de0a5cd291ae7a8",
+        "unblockUser": "5de0a5cd291ae7a8",
+        "muteUser": "5de0a5cd291ae7a8",
+        "unmuteUser": "5de0a5cd291ae7a8",
+        "updateProfile": "b3c6238366e74dcd",
+        "getSavedPosts": "6cbbdf3bfe30ee23",
+        "listCustomFeeds": "295a1e8e6d95bdde",
+        "getCustomFeed": "3a98022c0a8ed6b4",
+        "getActivity": "c4f99e82d6ffe0d2",
+        "searchAccounts": "76348ba8d78c2d4f",
+        "getProfile": "a82b6ed3c3b3d074",
+        "getProfilePosts": "999a92af2972201d",
+        "getProfileReplies": "999a92af2972201d",
+        "getProfileMedia": "999a92af2972201d",
+        "getProfileReposts": "999a92af2972201d",
+        "searchPosts": "42a60915bbb26fcc",
+        "searchTopics": "961e610fa885a98e",
+        "getPost": "d5103e97f18cad94",
+        "getRelatedPosts": "9f2113909e8bfb33"
       }
     },
     "providers.three_m": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3fd1a4be05f32d73318a15d568413e465ce210f0f43fc7d97e71b57d788fe0bf
-# 103 capabilities, 1338 providers, 8526 typed functions, 20 refused.
+# Manifest version: 7b3323e857e98e9be10a14ec32f3ef6b4781469c3abe666bbcf8c080805b10f4
+# 103 capabilities, 1339 providers, 8530 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -20434,6 +20434,53 @@ class Prv_brixton_BrixtonCheckoutLink_Out(TypedDict):
     url: str
     variant: Prv_brixton_BrixtonVariant_Out
     product: Prv_brixton_BrixtonProduct_Out
+
+class Prv_browsergateway_browsergatewayPricing_Out(TypedDict):
+    url: str
+    plans: list[Prv_browsergateway_browsergatewayPlan_Out]
+    rates: list[Prv_browsergateway_browsergatewayPricing_Out_rates_item_Out]
+
+class Prv_browsergateway_browsergatewayPlan_Out(TypedDict):
+    name: str
+    price: str
+    priceNote: str | None
+    tagline: str | None
+    features: list[str]
+
+class Prv_browsergateway_browsergatewayPricing_Out_rates_item_Out(TypedDict):
+    item: str
+    price: str
+
+class Prv_browsergateway_browsergatewayProviders_Out(TypedDict):
+    providers: list[Prv_browsergateway_browsergatewayProviders_Out_providers_item_Out]
+    anyCdpEndpoint: bool
+    docsUrl: str
+
+class Prv_browsergateway_browsergatewayProviders_Out_providers_item_Out(TypedDict):
+    name: str
+
+class Prv_browsergateway_searchDocs_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_browsergateway_browsergatewayDocResults_Out(TypedDict):
+    results: list[Prv_browsergateway_browsergatewayDocLink_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_browsergateway_browsergatewayDocLink_Out(TypedDict):
+    title: str
+    url: str
+    description: str | None
+
+class Prv_browsergateway_browsergatewayDoc_Out(TypedDict):
+    url: str
+    title: str
+    description: str | None
+    body: str
 
 class Prv_builder_strucsure_com_StrucsureRegistrationState_Out(TypedDict):
     id: float
@@ -121719,6 +121766,7 @@ class Prv_threads_ThreadsProfilePosts_Out(TypedDict):
     username: str
     posts: list[Prv_threads_ThreadsPost_Out]
     hasMore: bool
+    warnings: list[str]
 
 class Prv_threads_ThreadsSearchPostsArgs_In(TypedDict):
     query: str
@@ -144259,8 +144307,8 @@ class Prv_agoda(Protocol):
         with the cityId searchHotels takes and a hotel count. Agoda lists at most 6 for one
         query: `coverage` says how much of that list an answer is (pass `coverage.nextCursor`
         back as `after`, same query, when `limit` cut it), and `stopReason` `source-cap` with a
-        warning means Agoda's cap ended it and a narrower query (add a region or country)
-        reaches other places.
+        warning means Agoda's cap ended it before the place you named was told from others: ask
+        for one place by its own name with its region or country.
         """
 
     async def searchHotels(self, args: Prv_agoda_SearchHotelsArgs_In, /) -> Prv_agoda_searchHotels_return_Out:
@@ -150589,6 +150637,31 @@ class Prv_brixton(Protocol):
         storefront. THROWS if the handle is unknown, if no variant matches, if the match is
         ambiguous (matches more than one variant), or if the matched variant is not currently
         available — the error names the candidate or in-stock options so the caller can retry.
+        """
+
+class Prv_browsergateway(Protocol):
+    """Browser Gateway (browsergateway.io / .com), the open router for cloud browsers: its
+    pricing, the browser providers it routes to, and its docs.
+    """
+
+    async def getPricing(self, /) -> Prv_browsergateway_browsergatewayPricing_Out:
+        """Browser Gateway's pricing: each plan with its price and features, and the per-unit rates
+        (sessions, bandwidth, recording, observability).
+        """
+
+    async def listProviders(self, /) -> Prv_browsergateway_browsergatewayProviders_Out:
+        """The cloud browser providers Browser Gateway says it routes to. For setup details read
+        getDocPage("providers").
+        """
+
+    async def searchDocs(self, args: Prv_browsergateway_searchDocs_args_In | None = None, /) -> Prv_browsergateway_browsergatewayDocResults_Out:
+        """Docs pages whose title, url or description hold every word of `query`, 20 a page; with
+        no query, every docs page.
+        """
+
+    async def getDocPage(self, url: str, /) -> Prv_browsergateway_browsergatewayDoc_Out:
+        """One docs.browsergateway.com page as markdown, by url or path (e.g. "quickstart",
+        "rest-api/scrape").
         """
 
 class Prv_builder_strucsure_com(Protocol):
@@ -205549,6 +205622,7 @@ class BowmarkProviders(Protocol):
     britannica: Prv_britannica
     brius: Prv_brius
     brixton: Prv_brixton
+    browsergateway: Prv_browsergateway
     builder_strucsure_com: Prv_builder_strucsure_com
     buildingengines: Prv_buildingengines
     bulletproof: Prv_bulletproof
