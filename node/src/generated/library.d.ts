@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b7c180e11fe8457aa142ad8ba47ba6a51868740c81357197625d526483f70356
-// 103 capabilities, 1330 providers, 8483 typed functions, 20 refused.
+// Manifest version: 0834d8728957374d9699826d33638dd1a59ed441420a9ba70a4bfa946665f7ed
+// 103 capabilities, 1332 providers, 8495 typed functions, 20 refused.
 // 171,214 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,945 sites under bowmark.sites, 670,931 functions, sharing 6,939 interface(s).
 //
@@ -22153,8 +22153,9 @@ interface BankofamericaCreditCardDetail {
 }
 
 interface BankofamericaLocationsArgs {
-  state: string;
-  city: string; // City name as the directory spells it, e.g. "Alameda" or "San Francisco".
+  near?: string; // US ZIP code or street address: the 50 nearest within 100 miles. Give this, or state and city.
+  state?: string; // Two-letter US state code, with city.
+  city?: string; // City name as the directory spells it, e.g. "San Francisco".
 }
 
 interface BankofamericaLocationRow {
@@ -22166,6 +22167,8 @@ interface BankofamericaLocationRow {
   latitude: number | null;
   longitude: number | null;
   url: string; // Pass to getLocation.
+  distanceMiles: number | null; // Miles from `near`; null when listed by state and city.
+  phone: string | null; // Given by the `near` search only.
 }
 
 interface BankofamericaLocationArgs {
@@ -22355,8 +22358,9 @@ interface ListCoverage {
     listDepositAccounts(args: BankofamericaDepositAccountsArgs): Promise<BankofamericaDepositAccount[]>;
 
     /**
-     * Lists Bank of America financial centers and ATMs in a US city (state + city): name, type,
-     * address, coordinates and a page URL for getLocation.
+     * Lists Bank of America financial centers and ATMs nearest a ZIP code or street address ({
+     * near }), or in a city ({ state, city }): name, type, address, coordinates and a page URL for
+     * getLocation.
      */
     findLocations(args: BankofamericaLocationsArgs): Promise<BankofamericaLocationRow[]>;
 
@@ -36889,7 +36893,7 @@ interface CensusTableInstance {
 
 interface CensusTableHit {
   tableId: string | null;
-  title: string | null;
+  title: string | null; // the newest yearly version's name; two names joined by " / " when datasets of that year use the id for different tables
   program: string | null;
   instances: CensusTableInstance[];
 }
@@ -44557,6 +44561,102 @@ interface clutchCompanyProfile extends clutchCompany {
      * whether the row is a sponsored placement.
      */
     search(args: clutchSearchArgs): Promise<clutchCompany[]>;
+  }
+}
+
+declare namespace BowmarkProvider_cmxcinemas {
+  // ── CMX Cinemas — the unit's own declarations, verbatim ──
+interface cmxcinemasTheater {
+  theater: string;
+  name: string;
+  state: string;
+  city: string | null;
+  address: string | null;
+  url: string;
+}
+
+interface cmxcinemasTheaters {
+  results: cmxcinemasTheater[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface cmxcinemasShowing {
+  showtimeId: string | null;
+  time: string;
+  status: "on_sale" | "sold_out" | "expired" | "unavailable";
+  formats: string[];
+  url: string | null;
+}
+
+interface cmxcinemasMovie {
+  title: string;
+  movieId: string | null;
+  rating: string | null;
+  runtime: string | null;
+  showings: cmxcinemasShowing[];
+}
+
+interface cmxcinemasShowtimes {
+  theater: string;
+  date: string;
+  url: string;
+  movies: cmxcinemasMovie[];
+  warnings: string[];
+}
+
+interface cmxcinemasSeat {
+  seat: string;
+  column: number;
+  available: boolean;
+  type: "standard" | "wheelchair" | "companion";
+}
+
+interface cmxcinemasSeatRow {
+  row: string;
+  rowNumber: number;
+  seats: cmxcinemasSeat[];
+  openRuns: { from: string; to: string; length: number }[];
+}
+
+interface cmxcinemasTicketType {
+  name: string;
+  priceUsd: number;
+  feeUsd: number;
+  taxUsd: number;
+}
+
+interface cmxcinemasSeatMap {
+  theater: string;
+  showtimeId: string;
+  movie: string | null;
+  when: string | null;
+  url: string;
+  rows: cmxcinemasSeatRow[];
+  totalSeats: number;
+  availableSeats: number;
+  ticketTypes: cmxcinemasTicketType[];
+}
+
+  /**
+   * CMX Cinemas movie theaters (Florida and more): showtimes by date and each showing's seat map
+   * with taken seats.
+   */
+  interface Unit {
+    /** List CMX Cinemas theaters with their city and address, by state or city. */
+    listTheaters(args: {state?: string, city?: string, query?: string, page?: number}): Promise<cmxcinemasTheaters>;
+
+    /** Movie showtimes at one CMX theater on a date, with the showtime id of each. */
+    getShowtimes(args: {theater: string, date?: string}): Promise<cmxcinemasShowtimes>;
+
+    /**
+     * Seat map for a CMX showing: which seats are open or taken, runs of adjacent open seats per
+     * row, and ticket prices.
+     */
+    getSeatMap(args: {url?: string, theater?: string, showtimeId?: string}): Promise<cmxcinemasSeatMap>;
   }
 }
 
@@ -80723,8 +80823,8 @@ interface JobDetails extends JobListing {
 
 interface SearchJobsArgs {
   keyword?: string;
-  location?: string;
-  workType?: string;
+  location?: string; // any part of the place as the job spells it, e.g. "Auburn Hills"
+  workType?: string; // "Contract" or "Full-time"
 }
 
 interface GetJobDetailsArgs {
@@ -88286,9 +88386,10 @@ interface HiltonReservation {
     getHotel(args: HiltonGetHotelArgs): Promise<HiltonHotel>;
 
     /**
-     * Reads one Hilton-family property from its public pages (no browser): name, address,
-     * coordinates, phone, fax, description, image and the Hotel Info amenity labels, for a
-     * hilton.com property slug. Policies (check-in/out, pets) are not returned.
+     * Reads one Hilton-family property from its public pages (browserless; read inside a browser
+     * Hilton trusts only when Hilton refuses them): name, address, coordinates, phone, fax,
+     * description, image and the Hotel Info amenity labels, for a hilton.com property slug.
+     * Policies (check-in/out, pets) are not returned.
      */
     getHotelDetails(args: HiltonHotelDetailsArgs): Promise<HiltonHotelDetails>;
 
@@ -88302,7 +88403,8 @@ interface HiltonReservation {
 
     /**
      * Reads a Hilton-family property's TripAdvisor guest score, total review count and the latest
-     * reviews its page embeds (no browser), for a hilton.com property slug.
+     * reviews its page embeds (browserless; read inside a browser Hilton trusts only when Hilton
+     * refuses it), for a hilton.com property slug.
      */
     getHotelReviews(args: HiltonHotelDetailsArgs): Promise<HiltonHotelReviews>;
 
@@ -89991,6 +90093,63 @@ interface HomeDepotStoreAvailability {
   fulfillmentText: string; // What Home Depot says of this item at this store, one line each: pickup and count, ship to store, delivery, aisle.
 }
 
+interface HomeDepotCategory {
+  id: string;
+  name: string;
+  url: string;
+}
+
+interface HomeDepotListCategoriesArgs {
+  category?: string; // A category id or URL from this function: lists its sub-categories
+}
+
+interface HomeDepotCategoryList {
+  parent: string | null;
+  categories: HomeDepotCategory[];
+}
+
+interface HomeDepotBrowseCategoryArgs {
+  category: string; // An id such as "N-5yc1vZc1xy" or a /b/ URL, from listCategories.
+  page?: number; // 1 is first; 12 or 24 products a page.
+}
+
+interface HomeDepotCategoryPage {
+  category: { id: string; url: string };
+  page: number;
+  totalProducts: number;
+  hasMore: boolean;
+  products: HomeDepotSearchItem[];
+}
+
+interface HomeDepotReviewsArgs {
+  itemId?: string; // The numeric item id, e.g. "204279858".
+  url?: string; // Or a homedepot.com product URL.
+  page?: number;
+  sort?: "newest" | "most_helpful" | "highest_rating" | "lowest_rating" | "photos";
+}
+
+interface HomeDepotReviewPage {
+  itemId: string;
+  page: number;
+  hasMore: boolean;
+  totalReviews: number;
+  reviews: { id: string; rating: number | null; title: string | null; text: string; author: string | null; date: string | null; recommended: boolean | null; helpfulVotes: number; unhelpfulVotes: number }[];
+}
+
+interface HomeDepotQuestionsArgs {
+  itemId?: string; // The numeric item id, e.g. "204279858".
+  url?: string; // Or a homedepot.com product URL.
+  page?: number;
+}
+
+interface HomeDepotQuestionPage {
+  itemId: string;
+  page: number;
+  hasMore: boolean;
+  totalQuestions: number;
+  questions: { id: string; question: string; details: string | null; author: string | null; date: string | null; answerCount: number; answers: { id: string; text: string; author: string | null; fromBrand: boolean; helpfulVotes: number }[] }[];
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -90005,6 +90164,27 @@ interface ListCoverage {
    * guest cart, and the signed-in account's orders and lists.
    */
   interface Unit {
+    /**
+     * Lists Home Depot's departments, or with `category` the sub-categories of one, each with the
+     * id and URL browseCategory takes.
+     */
+    listCategories(args?: HomeDepotListCategoriesArgs): Promise<HomeDepotCategoryList>;
+
+    /**
+     * Lists the products of one Home Depot category (id or /b/ URL), a page at a time, with price,
+     * rating and the category's product count.
+     */
+    browseCategory(args: HomeDepotBrowseCategoryArgs): Promise<HomeDepotCategoryPage>;
+
+    /**
+     * Reads a product's customer reviews, 10 a page, sorted newest, most helpful, highest, lowest
+     * or with photos. getProduct gives the average rating.
+     */
+    getProductReviews(args: HomeDepotReviewsArgs): Promise<HomeDepotReviewPage>;
+
+    /** Reads a product's customer questions and their answers, 10 a page, newest first. */
+    getProductQuestions(args: HomeDepotQuestionsArgs): Promise<HomeDepotQuestionPage>;
+
     /**
      * Adds one item to a fresh guest cart in a Kernel browser and returns the cart it then reads:
      * brand, name, item count, subtotal and total. Never opens checkout.
@@ -101803,7 +101983,7 @@ interface JwSearchArgs {
   filter?: "all" | "publications" | "videos" | "audio" | "bible"; // which results to search; default all
   sort?: "rel" | "newest" | "oldest"; // default rel
   offset?: number; // default 0; pass nextOffset for the next page
-  limit?: number; // default 12, at most 50
+  limit?: number; // default 12, at most 50; the groups jw.org shows above them come on top
 }
 
 interface JwSearchHit {
@@ -124967,6 +125147,135 @@ interface NbcSportsArticle {
 
     /** Read one NBC Sports article in full: headline, authors, publish time, section and body text. */
     getArticle(args: NbcSportsGetArticleArgs): Promise<NbcSportsArticle>;
+  }
+}
+
+declare namespace BowmarkProvider_ncgmovies {
+  // ── NCG Cinemas — the unit's own declarations, verbatim ──
+interface ncgmoviesTheater {
+  theater: string;
+  name: string;
+  street: string;
+  city: string;
+  state: string;
+  url: string;
+}
+
+interface ncgmoviesTheaters {
+  results: ncgmoviesTheater[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface ncgmoviesFilm {
+  movie: string;
+  title: string;
+  rating: string | null;
+  runtimeMinutes: number | null;
+  url: string;
+}
+
+interface ncgmoviesFilms {
+  results: ncgmoviesFilm[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface ncgmoviesShowing {
+  time: string;
+  status: "on_sale" | "sold_out" | "past" | "unavailable";
+  formats: string[];
+  url: string | null;
+}
+
+interface ncgmoviesFilmShowings {
+  movie: string;
+  title: string;
+  rating: string | null;
+  runtimeMinutes: number | null;
+  url: string;
+  showings: ncgmoviesShowing[];
+}
+
+interface ncgmoviesShowtimes {
+  theater: ncgmoviesTheater;
+  date: string;
+  datesWithShowings: string[];
+  url: string;
+  movies: ncgmoviesFilmShowings[];
+  warnings: string[];
+}
+
+interface ncgmoviesTheaterShowings {
+  theater: string;
+  name: string;
+  street: string;
+  city: string;
+  state: string;
+  url: string;
+  showings: ncgmoviesShowing[];
+}
+
+interface ncgmoviesMovieShowtimes {
+  movie: ncgmoviesFilm;
+  date: string | null;
+  datesWithShowings: string[];
+  theaters: ncgmoviesTheaterShowings[];
+  warnings: string[];
+}
+
+interface ncgmoviesSeat {
+  seat: string;
+  column: number;
+  available: boolean;
+  type: "standard" | "wheelchair" | "companion";
+}
+
+interface ncgmoviesSeatRow {
+  row: string;
+  rowNumber: number;
+  seats: ncgmoviesSeat[];
+  openRuns: { from: string; to: string; length: number }[];
+}
+
+interface ncgmoviesSeatMap {
+  movie: string | null;
+  when: string | null;
+  auditorium: string | null;
+  url: string;
+  rows: ncgmoviesSeatRow[];
+  totalSeats: number;
+  availableSeats: number;
+}
+
+  /**
+   * NCG Cinemas movie theaters (Florida, Georgia, Michigan and more): showtimes by theater or
+   * film, and each showing's seat map with sold seats.
+   */
+  interface Unit {
+    /** List NCG Cinemas theaters by state, city or name. */
+    listTheaters(args: {state?: string, city?: string, query?: string, page?: number}): Promise<ncgmoviesTheaters>;
+
+    /** List films now playing and coming soon at NCG, with rating and runtime. */
+    listMovies(args: {query?: string, status?: "now_playing" | "coming_soon", page?: number}): Promise<ncgmoviesFilms>;
+
+    /** All movie showtimes at one NCG theater on a date, with each showing's seat page. */
+    getShowtimes(args: {theater: string, date?: string, movie?: string}): Promise<ncgmoviesShowtimes>;
+
+    /** One film's showtimes at every NCG theater on a date, or by state or city. */
+    getMovieShowtimes(args: {movie: string, date?: string, theater?: string, state?: string, city?: string}): Promise<ncgmoviesMovieShowtimes>;
+
+    /**
+     * Seat map for an NCG showing: which seats are open or sold, and runs of adjacent open seats
+     * per row.
+     */
+    getSeatMap(args: {url: string}): Promise<ncgmoviesSeatMap>;
   }
 }
 
@@ -177090,8 +177399,9 @@ interface tiktokPlaybackFile {
      * Find TikTok videos on a topic. Returns up to 20 of the top posts on TikTok's topic page for
      * that keyword, in TikTok's ranking, with id, caption, author (id, handle, nickname) and
      * rounded stats (plays, likes, comments, shares). When TikTok has no topic page for the exact
-     * query, the nearest phrase its search suggestions name is used and a note says which. Not
-     * TikTok's own signed-in search ranking. No browser.
+     * query, the nearest phrase it does have one for (its search suggestions, then the query with
+     * fewer words) is used and a note says which. Not TikTok's own signed-in search ranking. No
+     * browser.
      */
     searchVideos(args: SearchVideosArgs): Promise<tiktokSearchResult[]>;
 
@@ -200066,7 +200376,7 @@ interface YoutubeChannelRef {
   channelId: string;
   url: string;
   handle: string | null; // only set when the source we found it through carries one
-  title: string | null; // only set coming off search; resolve_url gives no title
+  title: string | null; // null, with a note, when a handle or URL resolves but YouTube's search does not list the channel
   subscriberCountText: string | null;
   thumbnail: string | null;
 }
@@ -200566,11 +200876,11 @@ interface YoutubePlayback {
     /**
      * Resolves a channel `@handle`, a channel/handle URL, or a plain channel name to its canonical
      * id — the door every other channel function here takes a channelId through. An `@handle` or
-     * URL goes through YouTube's own `navigation/resolve_url` and returns just the id and
-     * canonical URL (no title — that costs a second call, which `getChannel` makes). A plain name
-     * runs a channel-filtered search and returns the first, best-matching channel with its title,
-     * subscriber count and thumbnail. Returns null when nothing resolves — not a real answer to
-     * build a `getChannel` call on.
+     * URL goes through YouTube's own `navigation/resolve_url` for the id, and the channel search
+     * for its title, subscriber count and thumbnail (null, with a note, when that search does not
+     * list it). A plain name runs a channel-filtered search and returns the first, best-matching
+     * channel with its title, subscriber count and thumbnail. Returns null when nothing resolves —
+     * not a real answer to build a `getChannel` call on.
      */
     findChannel(input: {query: string}): Promise<YoutubeChannelRef | null>;
 
@@ -1249377,6 +1249687,7 @@ interface BowmarkProviders {
   clubpilates: BowmarkProvider_clubpilates.Unit;
   clubready: BowmarkProvider_clubready.Unit;
   clutch: BowmarkProvider_clutch.Unit;
+  cmxcinemas: BowmarkProvider_cmxcinemas.Unit;
   cnbc_com: BowmarkProvider_cnbc_com.Unit;
   cnn: BowmarkProvider_cnn.Unit;
   coast: BowmarkProvider_coast.Unit;
@@ -1249897,6 +1250208,7 @@ interface BowmarkProviders {
   nationalbusinessfurniture: BowmarkProvider_nationalbusinessfurniture.Unit;
   nbcnews: BowmarkProvider_nbcnews.Unit;
   nbcsports: BowmarkProvider_nbcsports.Unit;
+  ncgmovies: BowmarkProvider_ncgmovies.Unit;
   ncl: BowmarkProvider_ncl.Unit;
   nclottery: BowmarkProvider_nclottery.Unit;
   nebius_com: BowmarkProvider_nebius_com.Unit;

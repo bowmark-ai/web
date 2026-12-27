@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b7c180e11fe8457aa142ad8ba47ba6a51868740c81357197625d526483f70356
-# 103 capabilities, 1330 providers, 8455 typed functions, 20 refused.
+# Manifest version: 0834d8728957374d9699826d33638dd1a59ed441420a9ba70a4bfa946665f7ed
+# 103 capabilities, 1332 providers, 8467 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -14559,8 +14559,9 @@ class Prv_bankofamerica_BankofamericaDepositAccount_Out(TypedDict):
     asOf: str | None
 
 class Prv_bankofamerica_BankofamericaLocationsArgs_In(TypedDict):
-    state: str
-    city: str
+    near: NotRequired[str]
+    state: NotRequired[str]
+    city: NotRequired[str]
 
 class Prv_bankofamerica_BankofamericaLocationRow_Out(TypedDict):
     id: str
@@ -14571,6 +14572,8 @@ class Prv_bankofamerica_BankofamericaLocationRow_Out(TypedDict):
     latitude: float | None
     longitude: float | None
     url: str
+    distanceMiles: float | None
+    phone: str | None
 
 class Prv_bankofamerica_BankofamericaLocationArgs_In(TypedDict):
     url: str
@@ -29519,6 +29522,96 @@ class Prv_clutch_clutchCompany_Out(TypedDict):
     location: str | None
     services: list[str]
     sponsored: NotRequired[bool]
+
+class Prv_cmxcinemas_listTheaters_args_In(TypedDict):
+    state: NotRequired[str]
+    city: NotRequired[str]
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_cmxcinemas_cmxcinemasTheaters_Out(TypedDict):
+    results: list[Prv_cmxcinemas_cmxcinemasTheater_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_cmxcinemas_cmxcinemasTheater_Out(TypedDict):
+    theater: str
+    name: str
+    state: str
+    city: str | None
+    address: str | None
+    url: str
+
+class Prv_cmxcinemas_getShowtimes_args_In(TypedDict):
+    theater: str
+    date: NotRequired[str]
+
+class Prv_cmxcinemas_cmxcinemasShowtimes_Out(TypedDict):
+    theater: str
+    date: str
+    url: str
+    movies: list[Prv_cmxcinemas_cmxcinemasMovie_Out]
+    warnings: list[str]
+
+class Prv_cmxcinemas_cmxcinemasMovie_Out(TypedDict):
+    title: str
+    movieId: str | None
+    rating: str | None
+    runtime: str | None
+    showings: list[Prv_cmxcinemas_cmxcinemasShowing_Out]
+
+class Prv_cmxcinemas_cmxcinemasShowing_Out(TypedDict):
+    showtimeId: str | None
+    time: str
+    status: Literal["on_sale"] | Literal["sold_out"] | Literal["expired"] | Literal["unavailable"]
+    formats: list[str]
+    url: str | None
+
+class Prv_cmxcinemas_getSeatMap_args_In(TypedDict):
+    url: NotRequired[str]
+    theater: NotRequired[str]
+    showtimeId: NotRequired[str]
+
+class Prv_cmxcinemas_cmxcinemasSeatMap_Out(TypedDict):
+    theater: str
+    showtimeId: str
+    movie: str | None
+    when: str | None
+    url: str
+    rows: list[Prv_cmxcinemas_cmxcinemasSeatRow_Out]
+    totalSeats: float
+    availableSeats: float
+    ticketTypes: list[Prv_cmxcinemas_cmxcinemasTicketType_Out]
+
+class Prv_cmxcinemas_cmxcinemasSeatRow_Out(TypedDict):
+    row: str
+    rowNumber: float
+    seats: list[Prv_cmxcinemas_cmxcinemasSeat_Out]
+    openRuns: list[Prv_cmxcinemas_cmxcinemasSeatRow_Out_openRuns_item_Out]
+
+class Prv_cmxcinemas_cmxcinemasSeat_Out(TypedDict):
+    seat: str
+    column: float
+    available: bool
+    type: Literal["standard"] | Literal["wheelchair"] | Literal["companion"]
+
+Prv_cmxcinemas_cmxcinemasSeatRow_Out_openRuns_item_Out = TypedDict(
+    "Prv_cmxcinemas_cmxcinemasSeatRow_Out_openRuns_item_Out",
+    {
+    "from": str,
+    "to": str,
+    "length": float,
+    },
+)
+
+class Prv_cmxcinemas_cmxcinemasTicketType_Out(TypedDict):
+    name: str
+    priceUsd: float
+    feeUsd: float
+    taxUsd: float
 
 class Prv_cnbc_com_getWatchlist_return_Out(TypedDict):
     watchlists: list[Prv_cnbc_com_cnbc_comWatchlist_Out]
@@ -60860,6 +60953,98 @@ class Prv_homebay_HomebayProjectDetail_Out(TypedDict):
     url: str
     apartmentsUrl: str
 
+class Prv_homedepot_HomeDepotListCategoriesArgs_In(TypedDict):
+    category: NotRequired[str]
+
+class Prv_homedepot_HomeDepotCategoryList_Out(TypedDict):
+    parent: str | None
+    categories: list[Prv_homedepot_HomeDepotCategory_Out]
+
+class Prv_homedepot_HomeDepotCategory_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+
+class Prv_homedepot_HomeDepotBrowseCategoryArgs_In(TypedDict):
+    category: str
+    page: NotRequired[float]
+
+class Prv_homedepot_HomeDepotCategoryPage_Out(TypedDict):
+    category: Prv_homedepot_HomeDepotCategoryPage_Out_category_Out
+    page: float
+    totalProducts: float
+    hasMore: bool
+    products: list[Prv_homedepot_HomeDepotSearchItem_Out]
+
+class Prv_homedepot_HomeDepotCategoryPage_Out_category_Out(TypedDict):
+    id: str
+    url: str
+
+class Prv_homedepot_HomeDepotSearchItem_Out(TypedDict):
+    itemId: str
+    name: str
+    url: str
+    imageUrl: str | None
+    price: float | None
+    priceUnit: str | None
+    priceNote: str | None
+    unitPrice: float | None
+    unitPriceUnit: str | None
+    rating: float | None
+    reviewCount: float | None
+
+class Prv_homedepot_HomeDepotReviewsArgs_In(TypedDict):
+    itemId: NotRequired[str]
+    url: NotRequired[str]
+    page: NotRequired[float]
+    sort: NotRequired[Literal["newest"] | Literal["most_helpful"] | Literal["highest_rating"] | Literal["lowest_rating"] | Literal["photos"]]
+
+class Prv_homedepot_HomeDepotReviewPage_Out(TypedDict):
+    itemId: str
+    page: float
+    hasMore: bool
+    totalReviews: float
+    reviews: list[Prv_homedepot_HomeDepotReviewPage_Out_reviews_item_Out]
+
+class Prv_homedepot_HomeDepotReviewPage_Out_reviews_item_Out(TypedDict):
+    id: str
+    rating: float | None
+    title: str | None
+    text: str
+    author: str | None
+    date: str | None
+    recommended: bool | None
+    helpfulVotes: float
+    unhelpfulVotes: float
+
+class Prv_homedepot_HomeDepotQuestionsArgs_In(TypedDict):
+    itemId: NotRequired[str]
+    url: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_homedepot_HomeDepotQuestionPage_Out(TypedDict):
+    itemId: str
+    page: float
+    hasMore: bool
+    totalQuestions: float
+    questions: list[Prv_homedepot_HomeDepotQuestionPage_Out_questions_item_Out]
+
+class Prv_homedepot_HomeDepotQuestionPage_Out_questions_item_Out(TypedDict):
+    id: str
+    question: str
+    details: str | None
+    author: str | None
+    date: str | None
+    answerCount: float
+    answers: list[Prv_homedepot_HomeDepotQuestionPage_Out_questions_item_Out_answers_item_Out]
+
+class Prv_homedepot_HomeDepotQuestionPage_Out_questions_item_Out_answers_item_Out(TypedDict):
+    id: str
+    text: str
+    author: str | None
+    fromBrand: bool
+    helpfulVotes: float
+
 class Prv_homedepot_HomeDepotAddToCartArgs_In(TypedDict):
     itemId: str
 
@@ -60933,19 +61118,6 @@ class Prv_homedepot_HomeDepotSearchResult_Out(TypedDict):
     products: list[Prv_homedepot_HomeDepotSearchItem_Out]
     coverage: Prv_homedepot_ListCoverage_Out
     warnings: list[str]
-
-class Prv_homedepot_HomeDepotSearchItem_Out(TypedDict):
-    itemId: str
-    name: str
-    url: str
-    imageUrl: str | None
-    price: float | None
-    priceUnit: str | None
-    priceNote: str | None
-    unitPrice: float | None
-    unitPriceUnit: str | None
-    rating: float | None
-    reviewCount: float | None
 
 class Prv_homedepot_ListCoverage_Out(TypedDict):
     returned: float
@@ -85206,6 +85378,131 @@ class Prv_nbcsports_NbcSportsArticle_Out(TypedDict):
     authors: list[str]
     paragraphs: list[str]
     text: str
+
+class Prv_ncgmovies_listTheaters_args_In(TypedDict):
+    state: NotRequired[str]
+    city: NotRequired[str]
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_ncgmovies_ncgmoviesTheaters_Out(TypedDict):
+    results: list[Prv_ncgmovies_ncgmoviesTheater_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_ncgmovies_ncgmoviesTheater_Out(TypedDict):
+    theater: str
+    name: str
+    street: str
+    city: str
+    state: str
+    url: str
+
+class Prv_ncgmovies_listMovies_args_In(TypedDict):
+    query: NotRequired[str]
+    status: NotRequired[Literal["now_playing"] | Literal["coming_soon"]]
+    page: NotRequired[float]
+
+class Prv_ncgmovies_ncgmoviesFilms_Out(TypedDict):
+    results: list[Prv_ncgmovies_ncgmoviesFilm_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_ncgmovies_ncgmoviesFilm_Out(TypedDict):
+    movie: str
+    title: str
+    rating: str | None
+    runtimeMinutes: float | None
+    url: str
+
+class Prv_ncgmovies_getShowtimes_args_In(TypedDict):
+    theater: str
+    date: NotRequired[str]
+    movie: NotRequired[str]
+
+class Prv_ncgmovies_ncgmoviesShowtimes_Out(TypedDict):
+    theater: Prv_ncgmovies_ncgmoviesTheater_Out
+    date: str
+    datesWithShowings: list[str]
+    url: str
+    movies: list[Prv_ncgmovies_ncgmoviesFilmShowings_Out]
+    warnings: list[str]
+
+class Prv_ncgmovies_ncgmoviesFilmShowings_Out(TypedDict):
+    movie: str
+    title: str
+    rating: str | None
+    runtimeMinutes: float | None
+    url: str
+    showings: list[Prv_ncgmovies_ncgmoviesShowing_Out]
+
+class Prv_ncgmovies_ncgmoviesShowing_Out(TypedDict):
+    time: str
+    status: Literal["on_sale"] | Literal["sold_out"] | Literal["past"] | Literal["unavailable"]
+    formats: list[str]
+    url: str | None
+
+class Prv_ncgmovies_getMovieShowtimes_args_In(TypedDict):
+    movie: str
+    date: NotRequired[str]
+    theater: NotRequired[str]
+    state: NotRequired[str]
+    city: NotRequired[str]
+
+class Prv_ncgmovies_ncgmoviesMovieShowtimes_Out(TypedDict):
+    movie: Prv_ncgmovies_ncgmoviesFilm_Out
+    date: str | None
+    datesWithShowings: list[str]
+    theaters: list[Prv_ncgmovies_ncgmoviesTheaterShowings_Out]
+    warnings: list[str]
+
+class Prv_ncgmovies_ncgmoviesTheaterShowings_Out(TypedDict):
+    theater: str
+    name: str
+    street: str
+    city: str
+    state: str
+    url: str
+    showings: list[Prv_ncgmovies_ncgmoviesShowing_Out]
+
+class Prv_ncgmovies_getSeatMap_args_In(TypedDict):
+    url: str
+
+class Prv_ncgmovies_ncgmoviesSeatMap_Out(TypedDict):
+    movie: str | None
+    when: str | None
+    auditorium: str | None
+    url: str
+    rows: list[Prv_ncgmovies_ncgmoviesSeatRow_Out]
+    totalSeats: float
+    availableSeats: float
+
+class Prv_ncgmovies_ncgmoviesSeatRow_Out(TypedDict):
+    row: str
+    rowNumber: float
+    seats: list[Prv_ncgmovies_ncgmoviesSeat_Out]
+    openRuns: list[Prv_ncgmovies_ncgmoviesSeatRow_Out_openRuns_item_Out]
+
+class Prv_ncgmovies_ncgmoviesSeat_Out(TypedDict):
+    seat: str
+    column: float
+    available: bool
+    type: Literal["standard"] | Literal["wheelchair"] | Literal["companion"]
+
+Prv_ncgmovies_ncgmoviesSeatRow_Out_openRuns_item_Out = TypedDict(
+    "Prv_ncgmovies_ncgmoviesSeatRow_Out_openRuns_item_Out",
+    {
+    "from": str,
+    "to": str,
+    "length": float,
+    },
+)
 
 class Prv_ncl_nclShipLink_Out(TypedDict):
     slug: str
@@ -146037,8 +146334,9 @@ class Prv_bankofamerica(Protocol):
         """
 
     async def findLocations(self, args: Prv_bankofamerica_BankofamericaLocationsArgs_In, /) -> list[Prv_bankofamerica_BankofamericaLocationRow_Out]:
-        """Lists Bank of America financial centers and ATMs in a US city (state + city): name,
-        type, address, coordinates and a page URL for getLocation.
+        """Lists Bank of America financial centers and ATMs nearest a ZIP code or street address ({
+        near }), or in a city ({ state, city }): name, type, address, coordinates and a page URL
+        for getLocation.
         """
 
     async def getLocation(self, args: Prv_bankofamerica_BankofamericaLocationArgs_In, /) -> Prv_bankofamerica_BankofamericaLocation_Out:
@@ -153179,6 +153477,22 @@ class Prv_clutch(Protocol):
         """Searches Clutch's public ranked agency directory for software or web-development
         companies, optionally in one country, returning identity, rating, review count,
         location, services and whether the row is a sponsored placement.
+        """
+
+class Prv_cmxcinemas(Protocol):
+    """CMX Cinemas movie theaters (Florida and more): showtimes by date and each showing's seat
+    map with taken seats.
+    """
+
+    async def listTheaters(self, args: Prv_cmxcinemas_listTheaters_args_In, /) -> Prv_cmxcinemas_cmxcinemasTheaters_Out:
+        """List CMX Cinemas theaters with their city and address, by state or city."""
+
+    async def getShowtimes(self, args: Prv_cmxcinemas_getShowtimes_args_In, /) -> Prv_cmxcinemas_cmxcinemasShowtimes_Out:
+        """Movie showtimes at one CMX theater on a date, with the showtime id of each."""
+
+    async def getSeatMap(self, args: Prv_cmxcinemas_getSeatMap_args_In, /) -> Prv_cmxcinemas_cmxcinemasSeatMap_Out:
+        """Seat map for a CMX showing: which seats are open or taken, runs of adjacent open seats
+        per row, and ticket prices.
         """
 
 class Prv_cnbc_com(Protocol):
@@ -167120,9 +167434,10 @@ class Prv_hilton(Protocol):
         """
 
     async def getHotelDetails(self, args: Prv_hilton_HiltonHotelDetailsArgs_In, /) -> Prv_hilton_HiltonHotelDetails_Out:
-        """Reads one Hilton-family property from its public pages (no browser): name, address,
-        coordinates, phone, fax, description, image and the Hotel Info amenity labels, for a
-        hilton.com property slug. Policies (check-in/out, pets) are not returned.
+        """Reads one Hilton-family property from its public pages (browserless; read inside a
+        browser Hilton trusts only when Hilton refuses them): name, address, coordinates, phone,
+        fax, description, image and the Hotel Info amenity labels, for a hilton.com property
+        slug. Policies (check-in/out, pets) are not returned.
         """
 
     async def findHotels(self, args: Prv_hilton_HiltonFindHotelsArgs_In, /) -> Prv_hilton_HiltonHotelSearch_Out:
@@ -167134,7 +167449,8 @@ class Prv_hilton(Protocol):
 
     async def getHotelReviews(self, args: Prv_hilton_HiltonHotelDetailsArgs_In, /) -> Prv_hilton_HiltonHotelReviews_Out:
         """Reads a Hilton-family property's TripAdvisor guest score, total review count and the
-        latest reviews its page embeds (no browser), for a hilton.com property slug.
+        latest reviews its page embeds (browserless; read inside a browser Hilton trusts only
+        when Hilton refuses it), for a hilton.com property slug.
         """
 
     async def getReservation(self, args: Prv_hilton_HiltonReservationArgs_In, /) -> Prv_hilton_HiltonReservation_Out:
@@ -167638,6 +167954,24 @@ class Prv_homedepot(Protocol):
     """The Home Depot: product search, product details and reviews, store stock and
     fulfillment, guest cart, and the signed-in account's orders and lists.
     """
+
+    async def listCategories(self, args: Prv_homedepot_HomeDepotListCategoriesArgs_In | None = None, /) -> Prv_homedepot_HomeDepotCategoryList_Out:
+        """Lists Home Depot's departments, or with `category` the sub-categories of one, each with
+        the id and URL browseCategory takes.
+        """
+
+    async def browseCategory(self, args: Prv_homedepot_HomeDepotBrowseCategoryArgs_In, /) -> Prv_homedepot_HomeDepotCategoryPage_Out:
+        """Lists the products of one Home Depot category (id or /b/ URL), a page at a time, with
+        price, rating and the category's product count.
+        """
+
+    async def getProductReviews(self, args: Prv_homedepot_HomeDepotReviewsArgs_In, /) -> Prv_homedepot_HomeDepotReviewPage_Out:
+        """Reads a product's customer reviews, 10 a page, sorted newest, most helpful, highest,
+        lowest or with photos. getProduct gives the average rating.
+        """
+
+    async def getProductQuestions(self, args: Prv_homedepot_HomeDepotQuestionsArgs_In, /) -> Prv_homedepot_HomeDepotQuestionPage_Out:
+        """Reads a product's customer questions and their answers, 10 a page, newest first."""
 
     async def addToCart(self, args: Prv_homedepot_HomeDepotAddToCartArgs_In, /) -> Prv_homedepot_HomeDepotAddedCart_Out:
         """Adds one item to a fresh guest cart in a Kernel browser and returns the cart it then
@@ -178611,6 +178945,28 @@ class Prv_nbcsports(Protocol):
     async def getArticle(self, args: Prv_nbcsports_NbcSportsGetArticleArgs_In, /) -> Prv_nbcsports_NbcSportsArticle_Out:
         """Read one NBC Sports article in full: headline, authors, publish time, section and body
         text.
+        """
+
+class Prv_ncgmovies(Protocol):
+    """NCG Cinemas movie theaters (Florida, Georgia, Michigan and more): showtimes by theater
+    or film, and each showing's seat map with sold seats.
+    """
+
+    async def listTheaters(self, args: Prv_ncgmovies_listTheaters_args_In, /) -> Prv_ncgmovies_ncgmoviesTheaters_Out:
+        """List NCG Cinemas theaters by state, city or name."""
+
+    async def listMovies(self, args: Prv_ncgmovies_listMovies_args_In, /) -> Prv_ncgmovies_ncgmoviesFilms_Out:
+        """List films now playing and coming soon at NCG, with rating and runtime."""
+
+    async def getShowtimes(self, args: Prv_ncgmovies_getShowtimes_args_In, /) -> Prv_ncgmovies_ncgmoviesShowtimes_Out:
+        """All movie showtimes at one NCG theater on a date, with each showing's seat page."""
+
+    async def getMovieShowtimes(self, args: Prv_ncgmovies_getMovieShowtimes_args_In, /) -> Prv_ncgmovies_ncgmoviesMovieShowtimes_Out:
+        """One film's showtimes at every NCG theater on a date, or by state or city."""
+
+    async def getSeatMap(self, args: Prv_ncgmovies_getSeatMap_args_In, /) -> Prv_ncgmovies_ncgmoviesSeatMap_Out:
+        """Seat map for an NCG showing: which seats are open or sold, and runs of adjacent open
+        seats per row.
         """
 
 class Prv_ncl(Protocol):
@@ -194567,8 +194923,9 @@ class Prv_tiktok(Protocol):
         """Find TikTok videos on a topic. Returns up to 20 of the top posts on TikTok's topic page
         for that keyword, in TikTok's ranking, with id, caption, author (id, handle, nickname)
         and rounded stats (plays, likes, comments, shares). When TikTok has no topic page for
-        the exact query, the nearest phrase its search suggestions name is used and a note says
-        which. Not TikTok's own signed-in search ranking. No browser.
+        the exact query, the nearest phrase it does have one for (its search suggestions, then
+        the query with fewer words) is used and a note says which. Not TikTok's own signed-in
+        search ranking. No browser.
         """
 
     async def searchUsers(self, args: Prv_tiktok_SearchUsersArgs_In, /) -> list[Prv_tiktok_tiktokUserSearchResult_Out]:
@@ -202186,11 +202543,11 @@ class Prv_youtube(Protocol):
     async def findChannel(self, input: Prv_youtube_findChannel_input_In, /) -> Prv_youtube_YoutubeChannelRef_Out | None:
         """Resolves a channel `@handle`, a channel/handle URL, or a plain channel name to its
         canonical id — the door every other channel function here takes a channelId through. An
-        `@handle` or URL goes through YouTube's own `navigation/resolve_url` and returns just
-        the id and canonical URL (no title — that costs a second call, which `getChannel`
-        makes). A plain name runs a channel-filtered search and returns the first, best-matching
-        channel with its title, subscriber count and thumbnail. Returns null when nothing
-        resolves — not a real answer to build a `getChannel` call on.
+        `@handle` or URL goes through YouTube's own `navigation/resolve_url` for the id, and the
+        channel search for its title, subscriber count and thumbnail (null, with a note, when
+        that search does not list it). A plain name runs a channel-filtered search and returns
+        the first, best-matching channel with its title, subscriber count and thumbnail. Returns
+        null when nothing resolves — not a real answer to build a `getChannel` call on.
         """
 
     async def getVideo(self, input: Prv_youtube_getVideo_input_In, /) -> Prv_youtube_YoutubeVideo_Out:
@@ -203460,6 +203817,7 @@ class BowmarkProviders(Protocol):
     clubpilates: Prv_clubpilates
     clubready: Prv_clubready
     clutch: Prv_clutch
+    cmxcinemas: Prv_cmxcinemas
     cnbc_com: Prv_cnbc_com
     cnn: Prv_cnn
     coast: Prv_coast
@@ -203980,6 +204338,7 @@ class BowmarkProviders(Protocol):
     nationalbusinessfurniture: Prv_nationalbusinessfurniture
     nbcnews: Prv_nbcnews
     nbcsports: Prv_nbcsports
+    ncgmovies: Prv_ncgmovies
     ncl: Prv_ncl
     nclottery: Prv_nclottery
     nebius_com: Prv_nebius_com
