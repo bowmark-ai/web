@@ -7,6 +7,962 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.145.0 (2026-12-27)
+
+**Websites**
+
+- +42 websites, +6,964 functions, -56 websites, -5,586 functions. 186,037 websites and 2,107,001 functions in all.
+
+Added:
+
+- 13 websites, functions not listed yet:
+  - authorized.by
+  - crockettspublichouse.com
+  - frankiesdinerct.com
+  - geoboundaries.org
+  - guaposrestaurant.com
+  - juansflyingburrito.com
+  - kitjobau.com
+  - locallyirish.ie
+  - myupchar.com
+  - proxies.sx
+  - specstream.ai
+  - tendaexclusive.com.tr
+  - verticalshorts.ai
+- 11 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - devaastha.com
+  - devoguestore.com
+  - devoreperfumes.com
+  - home-appliances.philips
+  - hydraulicsstores.co.za
+  - kitchenrestock.com
+  - magimix.fr
+  - metalife.co.nz
+  - salaamatmotors.co.za
+  - stretta-music.be
+  - violins.com.au
+- geliver.io: `accept-offer`, `auth-status`, `cancel-shipment`, `clone-shipment`, `create-provider-account`, `create-recipient-address`, `create-return-shipment`, `create-return-transaction`, `create-sender-address`, `create-shipment`, `create-test-shipment`, `create-transaction`, `create-webhook`, `delete-address`, `delete-provider-account`, `delete-webhook`, `get-organization-balance`, `get-shipment`, `list-addresses`, `list-cities`, `list-districts`, `list-prices`, `list-provider-accounts`, `list-shipments`, `list-webhooks`, `print-label`, `status-labels`, `test-webhook`, `update-package`, `wait-for-offers`, `wait-for-tracking-number`
+- templeandwebster.com.au: `add_to_cart`, `apply_gift_card`, `apply_gift_promo`, `apply_promo_code`, `apply_store_credit`, `browse_category`, `cancel_cart`, `change_line_quantity`, `get_cart`, `get_content_footer`, `get_content_navigation`, `get_product`, `get_product_reviews`, `get_save_for_later`, `move_saved_line_to_cart`, `proceed_to_checkout`, `remove_gift_card`, `remove_line_item`, `remove_promo_code`, `remove_saved_line`, `remove_store_credit`, `save_line_for_later`, `search_products`, `search_suggestions`, `set_purchase_protection`, `set_shipping_destination`
+- belisol.nl: `belisol_budget_estimate`
+- kari.com: `check_availability`, `find_city`, `find_stores`, `get_product`, `search_products`
+- kontekst.io: `check_orthography`, `check_pairing`, `check_text`, `explain_rule`, `find_expression`, `get_forms`, `lookup_word`, `normalize_text`, `suggest_replacements`
+- grapesjs.com: `check_project_status`, `delete_assets`, `get_project_file`, `get_project_files`, `get_projects`, `initiate_project`, `load_project`, `prepare_asset_uploads`, `save_project`
+- citefactor.org: `citefactor_stats`, `get_article`, `get_journal`, `list_journal_articles`, `search_articles`, `search_journals`
+- amulex.ru: `create_consultation_request`, `get_service`, `list_services`
+- wappalyzer.com: `create_guest_order`, `get_audience_result`, `get_guest_order`, `preview_audience`, `quote_operation`
+- waxpeer.com: `find_similar`, `get_case_contents`, `get_item`, `get_market_price`, `get_price_history`, `search_items`
+- charityjob.co.uk: `get_job`, `get_organisation`, `list_filter_values`, `search_jobs`, `suggest_locations`
+- equinenow.com: `get_listing`, `list_filters`, `search_listings`
+- infoclimat.fr: `get_point_forecast`, `get_pressure_centres`, `grib_link`, `list_models`, `list_runs`, `map_link`
+- dramadizilerim1.com: `get_popular_series`, `search_series`
+- finememovie.name.ng: `get_title`, `search_titles`
+- flightstats.com: `getFlightStatus`
+- sunraycinema.com: `getSeatMap`, `getShowtimes`, `listMovies`
+- kenect.com: `ping`
+
+Changed:
+
+- 312 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 1219avenue.com
+  - aashirs.com
+  - adapthealth.com
+  - aimnsportswear.de
+  - akusztikuspanel.com
+  - allsaints.mx
+  - alpenkalk.de
+  - ambreenclothing.com
+  - ameparis.fr
+  - ampdapparel.shop
+  - anabel-lee.com
+  - annke.com
+  - armyandoutdoors.co.nz
+  - artfire.com
+  - artistika.fr
+  - arubaaloe.com
+  - asiahorse.store
+  - assaf.ae
+  - ausomstore.eu
+  - autocubo.pt
+  - autopartsandstuff.com
+  - ava-may.de
+  - azjasklep.com
+  - azoproducts.com
+  - backdropsource.com
+  - bamtoo.de
+  - bargainballoons.com
+  - batabd.com
+  - beaumont-tiles.com.au
+  - beerhunter.co.uk
+  - berrydenmark.com
+  - berwickjapan.co.jp
+  - besttuning.ch
+  - beyondthevines.co.id
+  - bhootiya.com
+  - bkconnection.com
+  - blackhawkjapan.sg
+  - blushvibe.com
+  - bombaymusk.com
+  - boozyshop.com
+  - breadandbutterexpress.com
+  - brotures.com
+  - bruno1956.com.au
+  - bubblesplastics.co.za
+  - buffy.co
+  - bvshop.us
+  - cactusforyou.com
+  - canadalightshop.ca
+  - candystore.com
+  - caramels.com
+  - carsandpartshub.com
+  - caudabe.com
+  - cduniverse.com
+  - cellbell.in
+  - cherry-lane.co.uk
+  - chichicherry.com
+  - chicme.com
+  - claraboston.com
+  - cleanyard.shop
+  - clearstem.com
+  - cliaraessentialoils.com
+  - clovedale.com
+  - color-box.eu
+  - colorwaveskw.com
+  - craft-folk.com
+  - cuoieriashop.com
+  - curvecozy.com
+  - danpostboots.com
+  - dciron.co.uk
+  - dealdroop.co.in
+  - deijistudios.com
+  - designpublic.com
+  - diezxdiez.es
+  - discountstore.pk
+  - divinechocolate.com
+  - diyfixtool.com
+  - drcomfort.com
+  - drinkcirkul.com
+  - driveto.cz
+  - drlivingood.com
+  - edikted.com
+  - electroniksindia.com
+  - eliquid.com
+  - elnougarden.com
+  - escentric.com
+  - estrid.com
+  - et-parts.com
+  - ezgains.co.uk
+  - famme.com
+  - faunusplant.ro
+  - feit.com
+  - fitwinkel.nl
+  - flawluxe.co
+  - flourishundergarments.pk
+  - fobya.com
+  - forteseries.com
+  - freemantporter.com
+  - freshline.gr
+  - fruchtwelt.de
+  - furnitureandbeyond.com
+  - gamegear.net
+  - gebotools.hu
+  - getpuroair.com
+  - gowesty.com
+  - gracerosefarm.com
+  - graylinemedical.com
+  - gund.com
+  - gustavklimt.art
+  - hakro.com
+  - hapins-online.com
+  - harrisoncameras.co.uk
+  - healthwave.ie
+  - henryarcher.com
+  - heron-shop.com.mx
+  - hiawathahobbies.com
+  - hideoutcg.com
+  - homeeleganceusa.com
+  - hylashop.com
+  - icancycling.com
+  - icasque.com
+  - incipio.com
+  - insigneart.com
+  - istudio.store
+  - itisaaj.in
+  - itsokay.nl
+  - jaipurkurti.com
+  - jdsports.co.th
+  - jeanswest.com.au
+  - jelenew.com
+  - jousfit.com
+  - joyeriapaco.com
+  - julke.pk
+  - justwines.com.au
+  - kaiweets.com
+  - karenkane.com
+  - keysouq.com
+  - kicksmachine.com
+  - kilwins.com
+  - kosmos.de
+  - kpaulmotors.com
+  - kuba.audio
+  - kuddi.net
+  - larosee-cosmetiques.com
+  - lblyxir.com
+  - leaclothingco.com
+  - lenanora.com
+  - lesrazpoukets.com
+  - lgcracing.com
+  - lisarobertson.com
+  - lockeddownbrand.com
+  - lovisajewellery.eu
+  - mackbooks.co.uk
+  - maison-berger.de
+  - manga-imperial.fr
+  - maqio.com
+  - margovil.com
+  - maseratistore.com
+  - matthewfsheehan.com
+  - messoanuovo.it
+  - metroboutique.ch
+  - miabellegirls.com
+  - micro-beers.co.uk
+  - mightymeeple.com
+  - mimikoko.es
+  - mishmashnaturals.com
+  - mohanlalsons.com
+  - mollyandmy.de
+  - monstermaul.com
+  - monsterscooterparts.com
+  - motofever.com
+  - muji.ca
+  - mycustomgolfball.com
+  - mylky.it
+  - myshieldsystem.com
+  - mysportsanalysis.com
+  - mytvs.com
+  - nailsglowandgo.com
+  - nativeunion.com
+  - nayajaisa.com
+  - nefsfinds.com
+  - nellapima.com
+  - netthanos.com
+  - neuederma.com
+  - neuracare.in
+  - newera.mx
+  - nuviorecovery.com
+  - nvmos.com
+  - obag.it
+  - oldworldchristmas.com
+  - ombrapro.it
+  - onlineliquor.com
+  - orbitalclothingbrand.com
+  - ourhome.ph
+  - ownkoti.com
+  - panacheapparels.com
+  - paragonfitwear.com
+  - periodically.de
+  - periodpaper.com
+  - petstreetmall.com
+  - plateful.co
+  - platinumshop.it
+  - polishpotteryonline.com
+  - prettiq.in
+  - puremetics.de
+  - rafagamer.com
+  - rapidradios.com
+  - ravperformance.com
+  - realtechniques.com
+  - rebeyabeauty.com
+  - reeley.co.uk
+  - refreshoes.com
+  - rif.la
+  - rippedupnutrition.com
+  - riz.shop
+  - roandzo.com
+  - rodiffymoissanite.com
+  - rowecasaorganics.com
+  - rpstrength.com
+  - rugaddiction.com.au
+  - runwayscout.com
+  - rydersarena.in
+  - sacai.jp
+  - sanas.pk
+  - sarazcollection.pk
+  - saree.com
+  - saryna.be
+  - schesir.com
+  - scoutshop.ca
+  - shankedright.com
+  - shop-nishikino7.com
+  - siopaella.com
+  - skinbeat.co.za
+  - skinjoy.pk
+  - skinovera.co
+  - sklz.com
+  - sneakerz.gr
+  - sny-maluszka.pl
+  - sofini.pl
+  - soni.fashion
+  - soukalras.ae
+  - spadaroma.com
+  - spanner.store
+  - sparkcolours.in
+  - sparrowslockpicks.com
+  - specialistadaily.com
+  - stalgast.com
+  - starlet.pk
+  - statelymen.com
+  - statewideapp.com.au
+  - steelpro.mx
+  - storenet.com.mx
+  - straightupsouthern.com
+  - strongsoul.in
+  - styledbyalx.com
+  - sumeetcookware.in
+  - sundayhabit.com
+  - supremebeauty.com
+  - supremecbd.uk
+  - svpsports.ca
+  - taghouse.in
+  - tastesalud.com
+  - taylorusa.com
+  - tech21.com
+  - texasbelting.com
+  - thedairy.com
+  - thefreshmarketdubai.com
+  - themespride.com
+  - therippleco.com
+  - theshopezzy.com
+  - thesleepstore.co.nz
+  - thetelecomspot.com
+  - thetoe.store
+  - thewoodveneerhub.co.uk
+  - thezfoldcase.com
+  - thilakawardhana.com
+  - thinkjinx.com
+  - thisa.in
+  - tophatters.co
+  - truniagen.com
+  - tryautobrush.com
+  - trybwear.com
+  - turbosmart.com
+  - tyr.eu
+  - udpwr.com
+  - ultracarmats.com
+  - unique-diamond.de
+  - urapra.com
+  - utsarees.in
+  - utwgn.com
+  - varonefragances.com
+  - vector-painter.com
+  - vedhascents.com
+  - vetopia.com.hk
+  - vibrantbd.com
+  - vinlighting.com
+  - vitalitylab.co.za
+  - voltas.com
+  - vorwerk.com.tr
+  - wander-plus.com
+  - wasundari.com
+  - waterdropfilter.eu
+  - wearthepeace.com
+  - whey-protein.ch
+  - wholesaleshopping.co.uk
+  - wollplatz.de
+  - wrestlingfiguredatabase.com
+  - yeahyeahyeahs.com
+  - yellowshop.es
+  - yepoda.fr
+  - zebrata.in
+  - zofax.co.uk
+  - zoushbeauty.com
+- 221 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 4endurance.es
+  - 5hourenergy.com
+  - aayuracreation.com
+  - achate.com
+  - adornthenorm.com
+  - africanpride.co
+  - afrikanizm.com
+  - agshop.com.mx
+  - airbrushes.com
+  - akuwoodpanel.com
+  - akvaari.com
+  - aldoshoes.com.my
+  - alpsgoodness.com
+  - americadecali.com
+  - americanadecolchones.com
+  - americantourister.com.eg
+  - amerivintage.co.jp
+  - amigofoods.com
+  - anker.ph
+  - anti.com
+  - anycubicofficial.com.br
+  - arrowfootwear.com
+  - artin-athletics.com
+  - arvi.ch
+  - ases.in
+  - autoglam.in
+  - aym-studio.com
+  - backyardbrains.com
+  - balloonclothing.in
+  - beglarianfabrics.com
+  - bestherm.fr
+  - bestic.in
+  - bigidesign.com
+  - biketech24.de
+  - bilthardusa.com
+  - bimossa.com.tr
+  - blessedcbd.co.uk
+  - blocskincare.com
+  - bodybuilding.com
+  - breyerhorses.com
+  - bricoandpool.com
+  - buyrawaha.com
+  - cacaoandcardamom.com
+  - camiseriaeuropea.com
+  - canalesfurniture.com
+  - castellanocalzado.com
+  - catfatindia.com
+  - charmepraiano.com
+  - charmslab.mx
+  - chinmaycreations.com
+  - chunks.shop
+  - claridrive.shop
+  - clothiva.shop
+  - cottona.com
+  - dallaswind.com
+  - darkroom.com
+  - deadishstudios.com
+  - decathlon.qa
+  - deltaroam.com
+  - descente.com
+  - deshgsm.com
+  - eeboo.com
+  - effeuno.biz
+  - effie.store
+  - elitsasofia.com
+  - elysewalker.com
+  - emilyspillow.com
+  - emmastuttgart.com
+  - enamor.co.in
+  - enbrightenme.com
+  - eparkville.com
+  - evobike.com.mx
+  - f-minami.com
+  - fabiennechapot.com
+  - fandom.tokyo
+  - fathersonsclothing.com
+  - figuredart.es
+  - firelabel.co.uk
+  - foliagedreams.com
+  - footdistrict.pt
+  - fredericsgermany.com
+  - frg.com.eg
+  - furnituretogosi.com
+  - g-form.com
+  - ganzitos.com
+  - gentlegiantspetproducts.com
+  - george-gina-lucy.com
+  - geurwolkje.nl
+  - gingerray.co.uk
+  - gravel.mx
+  - gsmnet.no
+  - hampmed.com
+  - hangloose.com.br
+  - hauck.de
+  - heevis.nl
+  - heritageofficial.com
+  - hiby.com
+  - homducts.pk
+  - housedoctor.com
+  - iguanasell.com
+  - jadedldn.com
+  - jujubit.ai
+  - juliettoys.com
+  - kamuklife.com
+  - karchershop.com.mx
+  - kewlioo.com
+  - khadlaj-perfumes.com
+  - kitchensupplywholesale.com
+  - kontrolfreek.com
+  - latrinitaine.com
+  - lebenskompass.eu
+  - lecomptoirdugeek.com
+  - liberfashion.com
+  - lieblingsstueck.com
+  - lights4fun.de
+  - lilienthal.berlin
+  - littleadventures.com
+  - llnbeauty.com
+  - loveleefabric.com.au
+  - lucybalu.com
+  - luminaid.com
+  - luviay.com
+  - lux-case.ie
+  - luxurytime.co.za
+  - madmia.com
+  - marklawrencegallery.com
+  - martclothing.com
+  - medishop.pk
+  - memoi.com
+  - metrowine.com.hk
+  - meyer-hosen.com
+  - mi-da.ro
+  - miamisample.com
+  - minisforum.uk
+  - moen.com
+  - moirabeauty.com
+  - mouvair.cl
+  - mrwonderful.com
+  - naklik.store
+  - nanamall.com
+  - nealandwolf.com
+  - nood.co.nz
+  - olivemypickle.com
+  - only.in
+  - openfarmpet.com
+  - outlet-pc.fr
+  - parienhouse.com
+  - pashafabrics.pk
+  - pasteleriasanjose.com
+  - pet-printed.com
+  - pikastore.hu
+  - pikastore.ro
+  - pinewood.eu
+  - pixibeauty.com
+  - plantingtree.com
+  - poundfabrics.co.uk
+  - pranarom.fr
+  - prospectors.com.au
+  - punekarcotton.com
+  - puresilks.us
+  - purvival.com
+  - regenbogenkreis.de
+  - renuebyscience.com
+  - riarmart.com
+  - righteousbabe.com
+  - rislone.tr
+  - rizenwatches.com
+  - roheenaz.com
+  - rosadababy.com
+  - rosiecottage.uk
+  - roxynailsparis.com
+  - runninglabstore.com
+  - ruskovilla.fi
+  - ruufe.com
+  - sakeenalondon.co.uk
+  - sanskritivintage.com
+  - sarahraven.com
+  - sebago.co.za
+  - serentimoda.com
+  - shamtam.com
+  - shenzhenaudio.com
+  - shopbentley.com
+  - shopdori.in
+  - shopjbr.com
+  - shopkara.store
+  - shopmontigo.com
+  - simpleskincare.in
+  - simucube.com
+  - skinfactor.pk
+  - slsfashionworld.com
+  - snapsmx.com
+  - snowears.com
+  - southeasternfurniture.com
+  - spacelifestore.in
+  - spinecure.co.in
+  - sport-drink.com
+  - sprattfireplaces.ie
+  - stilacosmetics.com
+  - superstreusel.de
+  - switch.com.my
+  - swtantra.com
+  - sydneyrugsonline.com.au
+  - temporalis.tattoo
+  - thewatersportscentre.com
+  - topfloor.jp
+  - toscablu.com
+  - totalgymdirect.com
+  - tprlive.co
+  - trulybeauty.com
+  - usor.co
+  - vacayswimwear.com.au
+  - vgrofficial.in
+  - vianney.mx
+  - vintagechampions.com
+  - volcom.com.br
+  - wallpics.com
+  - watsons.ae
+  - yourshopguide.com
+  - yunnansourcing.us
+  - zagbijoux.fr
+  - zahnheld.de
+- 107 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - aarimaterials.com
+  - aarogyanutrimix.in
+  - accessmodels.co.uk
+  - acecards.com
+  - actawear.com
+  - airmedscrubs.com.au
+  - ajsports.co.uk
+  - awolvision.com
+  - beautyperfumes.cl
+  - bellota.cl
+  - beringer.com
+  - bestpricenutrition.com
+  - blackbirdcoop.com
+  - blackwellswines.com
+  - bulkmart.ca
+  - chromagbikes.com
+  - citybags.com
+  - cochetica.com
+  - cognitive-surplus.com
+  - collectiblesandgames.com
+  - combatarena.net
+  - cpapsupply.co.uk
+  - crafterscompanion.co.uk
+  - dixxon.com
+  - easyusa.com
+  - edie-parker.com
+  - elietahari.com
+  - eliteofficefurniture.com.au
+  - ellerebel.com
+  - emiliawickstead.com
+  - essentia.com.pk
+  - evolt.eu
+  - facetofacegames.com
+  - factoryflooringliquidators.com
+  - fivethelabel.com
+  - foundrae.com
+  - fredasalvador.com
+  - gagliottacalzature.com
+  - garrettleight.com
+  - getoutsideshoes.com
+  - gewurzhaus.com.au
+  - goldenhourgiftco.com
+  - iperbimbo.it
+  - isseykmakeup.com
+  - joyascitlali.com
+  - joyeriacuoredior.com
+  - keenfootwear.co.uk
+  - korendy.com.tr
+  - kptll.com
+  - ledbury.com
+  - lisasaysgah.com
+  - lizzardonline.com
+  - lovesofas.co.uk
+  - luxlexicon.com
+  - maisonbalzac.com
+  - marcoshoes.com
+  - marionvillemodels.com
+  - marsupialgear.com
+  - monicarichkosann.com
+  - munthe.com
+  - mystylebags.it
+  - mywayup.com
+  - naturium.com
+  - nelissahilman.com
+  - nerigestory.com
+  - nobullproject.com
+  - nothingnaughty.kiwi.nz
+  - oceaniaappliances.com.au
+  - oliviakate.nl
+  - onedilemma.com
+  - optorium.in
+  - outdoorsoriented.com
+  - paddletek.com
+  - parfumscaron.com
+  - party-expert.com
+  - passiondiecast.com
+  - patagoniaburlington.com
+  - patronsaintmedals.com
+  - peggsandson.com
+  - precisionflyandtackle.com
+  - primalwear.com
+  - redmond.life
+  - rrfurnituregallery.com
+  - sagaconcepts.com
+  - sccbold.com
+  - shopdonni.com
+  - shopwithleatherandlace.com
+  - skinners.cz
+  - slamgoods.com
+  - springbokretail.com
+  - stabraq.com
+  - storiesflooring.co.uk
+  - tennisexpress.com
+  - thanviboutique.com
+  - thatleisureshop.com
+  - tibi.com
+  - tiendadelarosa.com
+  - unitednude.eu
+  - untag.com
+  - urbansales.co.nz
+  - vanschiestoffen.nl
+  - varietypaints.com.au
+  - velodrom.cc
+  - waltersdiscount.com
+  - wildandwoollyyarns.co.nz
+  - wildhunter.ie
+  - yorkartist.com
+- 63 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - 4chef.co.il
+  - akubra.com.au
+  - amorossa.com
+  - armerialaparra.com
+  - aromeworld.com
+  - atlantacycling.com
+  - ballerette.com
+  - bems-home.de
+  - boutique-losc.fr
+  - brooklyncandlestudio.com
+  - cardculture.com
+  - citizensofhumanity.com
+  - classygrande.com
+  - cosbar.com
+  - covercompany.com.uy
+  - deesse.ee
+  - dubai-aroma.co.za
+  - dubarry.com
+  - emmyundpepe.com
+  - fillingpieces.com
+  - furniturecitimi.com
+  - gflock.lk
+  - globalpetfoods.com
+  - hardybrothers.com.au
+  - hexclad.co.uk
+  - hwbt.shop
+  - indiquehair.com
+  - istyle.ro
+  - kingzeurope.com
+  - knowherecomics.com
+  - maisondeladetection.com
+  - makemylemonade.com
+  - massivemusicstore.com
+  - mcmhouse.com
+  - monisqui.com
+  - motoscoot.net
+  - mutimer.co
+  - naturalshopcol.com
+  - otiumberg.com
+  - playtrisarasota.com
+  - r13.com
+  - robertorossi.ro
+  - salaishop.com
+  - saneshoppe.com
+  - shopdoen.com
+  - sinnerup.dk
+  - smartkoshk.com
+  - solong.cl
+  - strange-ways.com
+  - suburban.com.hk
+  - surprise-paris.com
+  - tascon.es
+  - theacaciatree.com.au
+  - theirnibs.com
+  - tobros.gr
+  - totemshop.com
+  - traskawatch.com
+  - tudnfanshop.com
+  - vanitysklep.pl
+  - watchdirect.com.au
+  - westernranchandpetsupply.com
+  - wildwestbootstore.com
+  - xn--gewrzkontor-vhb.de
+- 36 websites, each changed `addToCart`, `removeFromCart`:
+  - altom.pl
+  - bathotileo.com
+  - beltile.com
+  - blacksheep.io
+  - bluecollection.gifts
+  - buyvapo.eu
+  - dozapotek.se
+  - drzeta.com.ar
+  - eijerkamp.nl
+  - ezlivingfurniture.ie
+  - febest.com.au
+  - flashrouters.com
+  - gabrielny.com
+  - gigaparts.com
+  - glassblocksdirect.co.uk
+  - itech.info
+  - kamaayurveda.com
+  - klockia.se
+  - monumentmetals.com
+  - motoabbigliamento.it
+  - mrsushi.sk
+  - muscatdutyfree.com
+  - opti-wohnwelt.de
+  - polette.com
+  - reallycheapfloors.com
+  - repsol.es
+  - scosarg.ie
+  - shop-traub.de
+  - sturm-miltec.com
+  - temashop.se
+  - tonystrains.com
+  - travelbags.nl
+  - trikart.com
+  - ublockout.com
+  - uttermost.com
+  - yamaha-motor.com.au
+- 5 websites, each added `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`; removed `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - khalidhalabi.com
+  - lebonheurperfumes.com
+  - matchperfumes.com
+  - orkidastore.com
+  - swisscorner.co
+- 3 websites, each changed `addToCart`:
+  - abais.co.uk
+  - gluesticksuk.com
+  - gsm55.de
+- 2 websites, each added `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`:
+  - alborgdx.com
+  - duniaalosra.com
+- 2 websites, each added `cancel_cart`, `create_cart`, `get_cart`, `lookup_catalog`, `search_catalog`, `update_cart`; changed `get_product`; removed `get_category`, `get_store_info`, `list_categories`, `list_products`, `search_policies`, `search_products`:
+  - meibo.cl
+  - micosmetiquero.cl
+- 2 websites, each added `get_category`, `get_store_info`, `list_categories`, `list_products`, `search_policies`, `search_products`; changed `get_product`; removed `cancel_cart`, `create_cart`, `get_cart`, `lookup_catalog`, `search_catalog`, `update_cart`:
+  - joyascoray.cl
+  - multimarcasmayorista.cl
+- 2 websites, each changed `addToCart`, `listBlogTags`:
+  - gsm55.com
+  - gsm55.it
+- 2 websites, each changed `getProduct`:
+  - montero.ec
+  - shopperalati.rs
+- 2 websites, each changed `listFaqGroups`, `listFaqs`:
+  - modernshoe.com
+  - ossineshoes.com
+- 2 websites, each changed `read`:
+  - jetourksa.com
+  - nextdaylocks.co.uk
+- vitax.ro: added `add_to_cart_10630490161490`, `add_to_cart_10632269136210`; removed `add_to_cart_10632290730322`, `add_to_cart_11004542091602`
+- mondoconv.es: added `addToCart`, `createCart`, `listMcSearchWarehouse`, `removeFromCart`; changed `getTrackingOrdini`, `listMcShopsRegions`, `listMenuItems`, `listStoreList`, `read`; removed `getSuccessPageLinks`
+- wilsonatacado.com.br: added `addToCart`, `createCart`, `removeFromCart`
+- partsinmotion.co.uk: added `addToCart`, `removeFromCart`; changed `getProduct`
+- satorisan.com: added `ask_business`, `browse_store`, `cancel_cart`, `create_cart`, `get_cart`, `get_product`, `get_ucp_profile`, `manage_orders`, `proceed_to_checkout`, `search_catalog`, `show_variant`, `update_cart`; removed `read`
+- goodstoneinc.com: added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `goodstone_book_consultation`, `goodstone_build_ring`, `goodstone_check_compatibility`, `goodstone_compare_diamonds`, `goodstone_email_ring`, `goodstone_find_showroom`, `goodstone_get_diamond`, `goodstone_get_guidance`, `goodstone_get_setting`, `goodstone_plan_budget`, `goodstone_search_diamonds`, `goodstone_search_settings`, `goodstone_start_custom_inquiry`
+- opper.ai: added `assemble_video`, `create_upload_link`, `generate_music`, `list_media_jobs`, `list_media_models`, `list_voices`, `transcribe_audio`; changed `generate_image`, `generate_speech`, `generate_video`, `get_media_job`; removed `call_model`, `call_model_with_org_key`, `check_model_access`, `create_api_key`, `create_dynamic_route`, `create_dynamic_route_deployment`, `create_organization_personal_key`, `create_project`, `create_rule`, `delete_api_key`, `delete_dynamic_route`, `delete_organization_personal_key`, `delete_project`, `delete_rule`, `deploy_dynamic_route`, `get_allowed_models`, `get_context`, `get_dynamic_route`, `get_dynamic_route_deployment`, `get_dynamic_route_version`, `get_guide`, `get_project`, `get_rule_vocabulary`, `get_span`, `get_span_with_org_key`, `get_trace`, `get_trace_with_org_key`, `get_usage`, `list_api_keys`, `list_dynamic_route_versions`, `list_dynamic_routes`, `list_models`, `list_organization_personal_keys`, `list_projects`, `list_rules`, `list_traces`, `restore_dynamic_route_version`, `rollback_dynamic_route`, `send_feedback`, `simulate_dynamic_route`, `undeploy_dynamic_route`, `update_api_key`, `update_dynamic_route_draft`, `update_dynamic_route_metadata`, `update_project`, `update_rule`
+- reland.com.br: added `check_risks`, `create_area_report`, `create_search_alert`, `get_agronomic_profile`, `get_area_report`, `get_land_use_history`, `get_my_account`, `list_favorites`, `list_my_listings`, `list_my_offers`, `list_my_reports`, `list_my_visits`, `list_search_alerts`, `make_offer`, `remove_favorite`, `request_visit`, `resolve_area`, `save_favorite`, `set_search_alert`, `unlock_area_report`
+- steeltruck.com.ua: added `complete_checkout`, `get_constructor`, `get_my_price`, `preview_order`
+- ign.com: added `deleteList`, `deleteUserReview`, `followGame`, `writeUserReview`
+- sunandmoon.com: added `find_sky_sights`, `identify_peaks`, `on_this_day`; changed `asteroid_named_for_place`, `aurora_cameras`, `aurora_from_space`, `aurora_sightings_near`, `clouds_above`, `convert_time`, `day_and_night`, `earth_events`, `find_observatories`, `find_us_parks`, `get_analemma`, `get_aurora`, `get_balcony_solar`, `get_calendar_dates`, `get_camping`, `get_comets_tonight`, `get_crescent`, `get_custom_almanac`, `get_daily_ephemeris`, `get_daily_geek`, `get_dark_nights`, `get_daylight_year`, `get_deep_sky`, `get_earliest_sunset`, `get_eclipse`, `get_eclipses_from_place`, `get_exoplanets_tonight`, `get_fireballs`, `get_fishing`, `get_full_moon_heights`, `get_full_moons`, `get_golden_hour`, `get_ham_satellite_passes`, `get_haze_forecast`, `get_holidays`, `get_horizon_calendar`, `get_hunting`, `get_look_up_events`, `get_milky_way`, `get_month_sky`, `get_moon_analemma`, `get_new_asteroids`, `get_ocean_tide`, `get_offgrid_solar`, `get_outdoors_report`, `get_ozone_layer`, `get_plane_transits`, `get_planets_tonight`, `get_prayer_times`, `get_qibla`, `get_rocket_launches`, `get_rubin_transients`, `get_satellite_radio`, `get_satellite_transits`, `get_shadow_year`, `get_sky_events`, `get_sky_tonight`, `get_sky_transparency`, `get_solar_forecast`, `get_solar_potential`, `get_speeds`, `get_star_overhead`, `get_sun_and_moon`, `get_sun_and_moon_month`, `get_sun_moon_position`, `get_sunbathing`, `get_sunlight`, `get_tides`, `get_today`, `get_tonight`, `get_zero_shadow_days`, `listen_to_the_sky`, `match_fireball_sighting`, `moon_events`, `moon_features_tonight`, `plan_exposure`, `plan_star_trails`, `reduce_sight`, `small_bodies_in_field`, `small_bodies_tonight`, `webb_now`, `work_sunrise_by_hand`, `world_now`; removed `get_sky_reports_near`
+- planningportal.im: added `find_work_examples`, `list_firm_examples`, `list_professional_services`; changed `search_firms`
+- telnyx.com: added `get_api_endpoint_schema`, `invoke_api_endpoint`, `list_api_endpoints`, `open_number_intelligence`, `open_usage_cost_explorer`, `open_voice_monitor`; removed `billing_auto_recharge_setup`, `billing_create_billing_group`, `billing_create_stored_payment_transaction`, `billing_get_auto_recharge_preferences`, `billing_get_balance`, `billing_get_billing_group`, `billing_list_billing_groups`, `billing_overview`, `billing_preview_auto_recharge_update`, `billing_preview_billing_group_update`, `billing_preview_stored_payment_transaction`, `billing_query_usage`, `billing_stored_payment_top_up`, `billing_update_auto_recharge_preferences`, `billing_update_billing_group`, `billing_usage_report_options`
+- thehill.com: added `getAuthor`, `getGallery`, `getPlayback`, `getVideo`, `listGalleries`, `listNewsletters`, `listVideos`
+- clevelandclinic.org: added `getHealthEssentialsArticle`, `listOpenSchedulingSlots`, `listPodcastEpisodes`, `searchHealthEssentials`
+- btcintel.io: added `list_concepts`, `screen_subjects`; changed `check_dossier`, `search_sightings`, `send_feedback`
+- hwkwatch.com: added `lookup_locations`, `search_locations`
+- hubitat.com: added `read`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- plcprotech.com: added `searchProductCatalog`, `searchProductCatalogMobile`, `setMobileStoreLanguage`, `setStoreLanguage`, `subscribeNewsletter`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- digicenter.ir: added `seo_gsc_hourly`, `seo_matomo_realtime`; changed `get_ga4_realtime`
+- logtail.com: changed `add_chart_to_dashboard`, `edit_chart`
+- almasrypharmacy.com: changed `addToCart`, `getAmReviewSetting`, `getBackendSetting`, `getBrandInSlider`, `getBrands`, `listAmbrandlist`, `removeFromCart`
+- schottmusiclondon.com: changed `addToCart`, `listAwBlogAuthors`, `listCategories`, `listPickupLocations`, `removeFromCart`
+- fitandfix.com: changed `addToCart`, `listFaqCategories`, `listFaqCodes`
+- cisoclub.ru: changed `cisoclub_events`, `cisoclub_get_publication`, `cisoclub_latest_news`, `cisoclub_search`
+- autoverzekering.nl: changed `compare-car-insurance`
+- creaticode.com: changed `create_demo_project`, `remix_project`, `update_demo_project`
+- tennisdatabaseapi.com: changed `doubles_on_day`
+- qeepl.com: changed `find_places`
+- assetra.co: changed `get_auction_events`, `get_market_pulse`, `get_news_and_releases`, `get_set`, `get_slab_stories`, `search_live_listings`, `search_sales`
+- zoodealio.ai: changed `get_section`, `list_endpoints`
+- ekonomikosesi.com: changed `get_stock_financials`
+- equibles.com: changed `GetAnalystEstimates`, `GetExecutiveChanges`, `ShowScreenerResults`
+- beyerdynamic.com: changed `getBdvods`, `getBdyns`, `getCms`, `listBDProductsXml`
+- mcaps-inc.com: changed `getCachedCurrency`, `getStoreInfo`, `listCategories`, `listXsearchBestsellerProducts`, `read`, `searchProducts`
+- tibiona.it: changed `getCachedCurrency`, `listBlogCategories`, `listBlogTags`, `searchBlogPosts`
+- alouette.fr: changed `getDefaultZoneType`, `getHoroscopes`, `getInfos`, `getRadio`, `listFooterRadiosInfo`, `listRadiosHosts`
+- savvy.com: changed `getListingsListAllActive`
+- braunshop.co.uk: changed `getSiteProperties`, `listSocialLoginProviders`
+- fivesenseseducation.com.au: changed `getTrackingData`
+- waves.tech: changed `listBlock`
+- solva.kz: changed `listBusinessTags`, `listCategories`, `listContentNodes`
+- iu.edu.sa: changed `listCollege`
+- savemaxauto.com: changed `listContributorTypes`, `listContributors`, `listCtas`, `listDatasetCellEntities`
+- aarong.com: changed `listFAQGroups`
+- courant.com: changed `listMenuItems`, `listMenus`
+- sandiegouniontribune.com: changed `listMenus`
+- trillboards.com: changed `optimize_sight_creative`, `predict_sight_score`, `purchase_credits`
+- zecblock.com: changed `pool_activity`
+- shopsavvy.com: changed `product_lookup_batch`, `product_search`
+- naxelis-surveys.com: changed `read`; removed `getGamificationArm`
+- flickdirect.com: changed `search_flickdirect_content`
+- gathern.co: changed `search`
+- halaxia.com: changed `searchJobs`
+- unionen.se: changed `searchWorkplaceSearch`
+- thesouthseapearl.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+
+Removed:
+
+- 4 websites, each with `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`:
+  - axelaccessories.gr
+  - geobezdan.com
+  - laciclomoto.it
+  - scandiworkwear.co.uk
+- 2 websites, each with `addToCart`, `createCart`, `getGarage`, `getPage`, `getProduct`, `getSitemapProducts`, `getStoreInfo`, `listAttributeList`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `listProductsVin`, `listSpecTableAttributes`, `listVehicleApplications`, `listVehicleEngine`, `listVehicleList`, `listVehicleMake`, `listVehicleModel`, `listVehicleProducts`, `listVehicleProductsPn`, `listVehicleType`, `listVehicleYear`, `read`, `removeFromCart`, `resolveUrl`, `searchGarageSearch`, `searchProducts`, `searchProductsNoCache`:
+  - mann-filter.com
+  - purolatornow.com
+- 2 websites, each with `createCart`, `getAmGetGdprPolicyText`, `getCustomform`, `getDataServicesMagentoExtensionContext`, `getDataServicesStoreConfigurationContext`, `getDataServicesStorefrontInstanceContext`, `getInstallmentPlans`, `getPage`, `getProduct`, `getRequiresAction`, `getStoreInfo`, `getStoreLocationsGeoJson`, `listAmGetGdprConsents`, `listAmStoreLocatorAttributesToFilter`, `listCategories`, `listCategoryProducts`, `listCustomforms`, `listPickupLocations`, `listXsearchBestsellerProducts`, `read`, `resolveUrl`, `searchAmStoreLocations`, `searchProducts`, `searchTerm`, `searchXsearchBlogs`, `searchXsearchBrands`:
+  - bioderma.fr
+  - bioderma.mx
+- 2 websites, each with `createCart`, `getCachedCurrency`, `getCheckRedirect`, `getPage`, `getProcessCCResult`, `getProcessHCResult`, `getProcessRPResult`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`, `searchViewMoreFilter`:
+  - catslove.com
+  - dogslove.com
+- 2 websites, each with `createCart`, `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`:
+  - dabpumps.com
+  - sunstargum.com
+- 2 websites, each with `createCart`, `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `read`, `resolveUrl`, `searchProducts`:
+  - mauiandsons.com.pe
+  - strikkia.no
+- 2 websites, each with `getCachedCurrency`, `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`:
+  - restilo.pl
+  - rugsville.in
+- 2 websites, each with `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `read`, `resolveUrl`, `searchProducts`:
+  - agripetgarden.it
+  - kenssewingcenter.com
+- constant-k.com: `account_status`, `buy_plan`, `claim_account`, `list_plans`, `open_account`, `pay_order`, `read_doc`, `search_docs`, `send_transaction`, `solana_rpc`, `swap_to_usdc`
+- kaiusa.com: `addToCart`, `createCart`, `getBaStore`, `getCommerceOptimizer`, `getPage`, `getProduct`, `getStoreInfo`, `listAmfeaturedWidget`, `listBaStores`, `listCategories`, `listCategoryProducts`, `listDefaultSorting`, `read`, `removeFromCart`, `resolveUrl`, `searchProducts`
+- hydrotekdev.site: `addToCart`, `createCart`, `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `removeFromCart`, `resolveUrl`, `search`, `searchProducts`
+- pentoleprofessionali.it: `addToCart`, `createCart`, `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `removeFromCart`, `resolveUrl`, `searchProducts`
+- routescan.io: `analyze_address`, `analyze_blockchain_statistics`, `analyze_blockchain_tokens`, `analyze_contract`, `analyze_cross_chain_activity`, `analyze_token_details`, `analyze_token_holders`, `analyze_transaction_by_hash`, `analyze_validators`, `blockchain_gas_token`, `call_public_endpoint`, `call_rpc`, `find_relevant_public_endpoints`, `get_cross_chain_transfer_details`, `get_routescan_plans`, `get_validator_details`, `list_blockchains`, `review_token_approvals`, `search_resource`, `search_token`, `trace_funds`, `wei_converter`
+- ultros.app: `analyze_leves`, `analyze_recipes`, `analyze_scrips`, `analyze_vendor_resale`, `analyze_ventures`, `find_flips`, `get_item_market`, `get_market_trends`, `list_worlds`, `plan_craft`, `search_items`
+- noclegowo.pl: `check_availability`, `get_offer_details`, `searchAccommodations`, `search_accommodations`
+- coredump.ws: `create_api_key`, `create_api_key_eu_west_1`, `create_api_key_us_east_1`, `download_backup`, `download_backup_eu_west_1`, `download_backup_us_east_1`, `export_customers`, `export_customers_eu_west_1`, `export_customers_us_east_1`, `fetch_url`, `get_env`, `get_env_eu_west_1`, `get_env_us_east_1`, `get_secret`, `get_secret_eu_west_1`, `get_secret_us_east_1`, `git_clone_private`, `git_clone_private_eu_west_1`, `git_clone_private_us_east_1`, `k8s_exec`, `k8s_exec_eu_west_1`, `k8s_exec_us_east_1`, `list_backups`, `list_backups_eu_west_1`, `list_backups_us_east_1`, `list_directory`, `list_secrets`, `list_secrets_eu_west_1`, `list_secrets_us_east_1`, `list_users`, `list_users_eu_west_1`, `list_users_staging`, `list_users_us_east_1`, `query_database`, `query_database_eu_west_1`, `query_database_staging`, `query_database_us_east_1`, `read_file`, `rotate_credentials`, `rotate_credentials_eu_west_1`, `rotate_credentials_us_east_1`, `run_command`, `s3_get_object`, `s3_get_object_eu_west_1`, `s3_get_object_us_east_1`, `s3_list_objects`, `s3_list_objects_eu_west_1`, `s3_list_objects_us_east_1`, `send_email`, `send_email_eu_west_1`, `send_email_us_east_1`, `ssh_exec`, `ssh_exec_eu_west_1`, `ssh_exec_us_east_1`
+- mondesi.de: `createCart`, `findSeoParams`, `getPage`, `getProduct`, `getStoreInfo`, `listAmBrandGetMoreFromThisBrandBlock`, `listAmbrandlist`, `listAmbrandslider`, `listCategories`, `listCategoryProducts`, `read`, `resolveUrl`, `searchProducts`
+- eeworkwear.com: `createCart`, `getAllStores`, `getCachedCurrency`, `getClickAndCollectStores`, `getDiscounts`, `getItemAvailability`, `getPage`, `getProduct`, `getReturnPolicy`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+- nailsup.ro: `createCart`, `getAmRmaPolicy`, `getAmRmaReturnById`, `getAmRmaReturnInstruction`, `getCachedCurrency`, `getPage`, `getProduct`, `getStoreInfo`, `listAmStoreLocatorAttributesToFilter`, `listCategories`, `listCategoryProducts`, `read`, `resolveUrl`, `searchAmFaqCategories`, `searchAmFaqQuestions`, `searchAmStoreLocations`, `searchProducts`
+- parfumonline.ch: `createCart`, `getCachedCurrency`, `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listMfAlternateHreflang`, `listPickupLocations`, `read`, `resolveUrl`, `search`, `searchProducts`
+- erhardt-leimer.com: `createCart`, `getCountryPopupComplete`, `getCountryPopupData`, `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`, `searchTerm`, `searchViewMoreFilter`
+- catalunya.com: `createCart`, `getDataServicesMagentoExtensionContext`, `getDataServicesStoreConfigurationContext`, `getDataServicesStorefrontInstanceContext`, `getExperiencesDatesByProductSku`, `getExperiencesDatesByProductSkuOld`, `getExperiencesDatesByProductSkuPerformance`, `getExperiencesProductSlotsByDate`, `getPage`, `getProduct`, `getProvider`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+- kingsyard.com: `createCart`, `getExpiringData`, `getPage`, `getProduct`, `getStoreInfo`, `listBestSellerProducts`, `listCategories`, `listCategories2`, `listCategoryProducts`, `listCmsAnnouncements`, `listCmsBanners`, `listCmsCategories`, `listFaqs`, `listFeaturedSearchProducts`, `listFlashSaleProducts`, `listLevels`, `listPickupLocations`, `listReviews`, `listTDKTemplates`, `listXsearchBestsellerProducts`, `read`, `resolveUrl`, `searchProducts`, `searchXsearchBlogs`, `searchXsearchBrands`, `searchXsearchCategories`
+- magecurious.com: `createCart`, `getInstallmentPlans`, `getPage`, `getProduct`, `getRequiresAction`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+- psilocybin-research.com: `fetch`, `get_annual_statistics`, `get_citation`, `get_citation_relationships`, `get_dataset_downloads`, `get_study_relationships`, `search`, `search_publications`, `search_trials`
+- thekindreds.com: `findSeoParams`, `getAmCustomStockStatus`, `getDefaultIpData`, `getPage`, `getProduct`, `getStoreInfo`, `listAmBrandGetMoreFromThisBrandBlock`, `listAmbrandlist`, `listAmbrandslider`, `listAmfeaturedWidget`, `listCategories`, `listCategoryProducts`, `listDefaultSorting`, `read`, `resolveUrl`, `searchProducts`
+- myvink.be: `get_doc_page`, `search_docs`
+- eqn.news: `get_news`, `list_news`
+- unitedrugby.com: `getAchievementsData`, `getAchievementsFilters`, `getAd`, `getAdLocations`, `getAdLocationsMarketing`, `getAppSettingsOptions`, `getArticleBySlug`, `getClubSyncSummary`, `listAchievementTypes`, `listAchievements`, `listAdLocationByName`, `listAds`, `listAdsByPosition`, `listAvailableSeasons`, `listAwardTypes`, `listCategories`, `listClubs`, `listContentNodes`, `listContentTypes`, `listEpcrChallengeStandings`, `listEpcrChampionsStandings`, `listEpcrMatches`, `listFixturesSyncData`, `listFixturesSyncGrouped`, `read`
+- truevalue.com: `getAdfsLoginUrl`, `getDataServicesMagentoExtensionContext`, `getDataServicesStoreConfigurationContext`, `getDataServicesStorefrontInstanceContext`, `getFulfillmentEstimates`, `getPage`, `getProduct`, `getStoreInfo`, `getStoreLocator`, `getVendor`, `getVendorDashboard`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `listPopularSearchTerms`, `listStoreSelector`, `listTopCategories`, `listVendorCreditmemos`, `listVendorProducts`, `listVendorReportBestSelling`, `read`, `resolveUrl`, `searchAutocompleteSuggestions`, `searchProducts`, `searchTerm`
+- ricordidivita.it: `getAgency`, `getArticle`, `getArticleSlugById`, `getBlogPage`, `getObituary`, `getServiceInformations`, `listComments`, `listPlacesLinks`, `listServicesLinks`, `listWpMagazineArticles`, `read`, `search`, `searchAgencies`, `searchArticles`, `searchBlogPages`, `searchContextualPlaces`, `searchObituaries`, `searchPages`
+- indriya.com: `getAllstores`, `getBonus`, `getEkycLinkFromVerifyDigital`, `getEkycResponseFromVerifyDigital`, `getEsignRecords`, `getInstagramPost`, `getMandateDetails`, `getMetalRateData`, `getPage`, `getProduct`, `getStoreInfo`, `getStoreRelatedData`, `getStoresList`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `listPincodeList`, `listRecentSearchedTerms`, `listRecentViewedProducts`, `read`, `resolveUrl`, `searchProducts`, `searchStoreData`
+- bioderma.es: `getAmGetGdprPolicyText`, `getCustomform`, `getDataServicesMagentoExtensionContext`, `getDataServicesStoreConfigurationContext`, `getDataServicesStorefrontInstanceContext`, `getInstallmentPlans`, `getPage`, `getProduct`, `getRequiresAction`, `getStoreInfo`, `getStoreLocationsGeoJson`, `listAmGetGdprConsents`, `listAmStoreLocatorAttributesToFilter`, `listCategories`, `listCategoryProducts`, `listCustomforms`, `listPickupLocations`, `listXsearchBestsellerProducts`, `read`, `resolveUrl`, `searchAmStoreLocations`, `searchProducts`, `searchTerm`, `searchXsearchBlogs`, `searchXsearchBrands`
+- nemira.ro: `getAmGiftCardPreview`, `getAmGiftCardSetting`, `getCachedCurrency`, `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `listPromoProducts`, `read`, `resolveUrl`, `searchProducts`
+- bascousa.com: `getCachedCurrency`, `getPage`, `getProduct`, `getStoreInfo`, `listAmMostviewedBundlePacks`, `listAmMostviewedGroups`, `listCategories`, `listCategoryProducts`, `listCategoryprice`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`, `searchViewMoreFilter`
+- bw-online-shop.com: `getCachedCurrency`, `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `read`, `resolveUrl`, `searchProducts`
+- arena.pl: `getCategoriesAggregate`, `getCategoryById`, `getCategoryBySlug`, `getCategoryByTemporaryId`, `getCategoryByUUID`, `getLaunches`, `listCategories`, `listCategoriesConnection`, `read`
+- barkleyokrp.com: `getCategory`, `getComment`, `getContentNode`, `getContentType`, `getMediaItem`, `getNode`, `getSeo`, `listCategories`, `listContentNodes`, `listContentTypes`, `listMediaItems`, `listMenuItems`, `listMenus`, `listPages`, `listPlugins`, `listPostFormats`, `listPosts`, `listRegisteredScripts`, `listRegisteredStylesheets`, `listRevisions`, `listTags`, `listTaxonomies`, `listTerms`, `listThemes`, `read`
+- aglasiangranito.com: `getChatData`, `getPage`, `getProduct`, `getStoreInfo`, `getTrackingData`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+- fevicreate.com: `getContest`, `getIdealab`, `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listContests`, `listIdealabs`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+- tampawholesaleflooring.com: `getMegaMenuById`, `getPage`, `getPrimaryMegaMenu`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+- cherrybox.gr: `getPage`, `getProduct`, `getStoreInfo`, `listCatalogRules`, `listCategories`, `listCategoryProducts`, `read`, `resolveUrl`, `searchProducts`
+- directvacuums.co.uk: `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `read`, `resolveUrl`, `search`, `searchProducts`
+- evenemangsbiljetter.se: `getTaxrule`, `listCmsHierarchies`, `listCmsPages`, `read`, `searchCategories`, `searchProducts`, `searchReviews`
+- vedlist.com: `search_directory`
+- cofetarulistet.ro: `search_products`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.144.0 (2026-12-27)
 
 **Websites**

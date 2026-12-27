@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 0834d8728957374d9699826d33638dd1a59ed441420a9ba70a4bfa946665f7ed
-# 103 capabilities, 1332 providers, 8467 typed functions, 20 refused.
+# Manifest version: 49bfffff25dcd8753dd69fc06e0801107f1fda2514a319e5680f114ec812d28c
+# 103 capabilities, 1334 providers, 8488 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -962,6 +962,7 @@ class Cap_concert_setlist_Concert_Out(TypedDict):
     city: NotRequired[str]
     date: str
     songs: list[Cap_concert_setlist_Song_Out]
+    url: str
 
 class Cap_concert_setlist_Song_Out(TypedDict):
     name: str
@@ -1195,7 +1196,7 @@ class Cap_custom_sofa_configurator_CustomSofa_Out(TypedDict):
     brand: str
     name: str
     url: str
-    basePrice: float
+    basePrice: float | None
     basePriceNote: str
 
 class Cap_custom_sofa_configurator_CustomSofaConfigurator_Out(TypedDict):
@@ -1204,7 +1205,7 @@ class Cap_custom_sofa_configurator_CustomSofaConfigurator_Out(TypedDict):
     brand: str
     name: str
     url: str
-    basePrice: float
+    basePrice: float | None
     basePriceNote: str
     options: list[Cap_custom_sofa_configurator_CustomSofaOption_Out]
     warnings: list[str]
@@ -1224,7 +1225,7 @@ class Cap_custom_sofa_configurator_CustomSofaPriceResult_Out(TypedDict):
     id: str
     source: str
     brand: str
-    total: float
+    total: float | None
     breakdown: list[Cap_custom_sofa_configurator_CustomSofaPriceLine_Out]
     missingRequired: list[str]
     unmatched: list[str]
@@ -1791,8 +1792,8 @@ class Cap_fuel_card_fees_fuel_card_feesResult_Out(TypedDict):
 
 class Cap_fuel_card_fees_FuelCardQuote_Out(TypedDict):
     issuer: str
-    perCardMonthlyUsd: float
-    monthlyTotalUsd: float
+    perCardMonthlyUsd: float | None
+    monthlyTotalUsd: float | None
     feeDisplay: str
     feesNotCharged: list[str]
     gallonRebateRange: str
@@ -2187,7 +2188,7 @@ class Cap_istanbul_schedules_AttractionHoursResult_Out(TypedDict):
 class Cap_job_search_JobSearchArgs_In(TypedDict):
     query: str
     location: NotRequired[str]
-    country: NotRequired[Literal["US"] | Literal["CA"] | Literal["NL"]]
+    country: NotRequired[str]
 
 class Cap_job_search_job_searchResult_Out(TypedDict):
     query: str
@@ -4831,7 +4832,7 @@ class Prv_aauto_AautoProduct_Out(TypedDict):
     title: str
     brand: str
     category: str
-    price: float
+    price: float | None
     sku: str | None
     inStock: bool
     description: str
@@ -5820,7 +5821,7 @@ class Prv_achosahw_AchosahwQuote_Out(TypedDict):
     term: str
     propertyType: str
     planName: str | None
-    price: float
+    price: float | None
     isAvailable: bool
     configureUrl: str
 
@@ -5959,7 +5960,7 @@ class Prv_acuityscheduling_AcuityPack_Out(TypedDict):
     title: str
     description: str
     category: str
-    price: float
+    price: float | None
     formattedPrice: str
     isSubscription: bool
     subscriptionTermsText: str
@@ -6024,7 +6025,7 @@ class Prv_acuityscheduling_AcuityPrice_Out_packs_item_Out(TypedDict):
     title: str
     description: str
     category: str
-    price: float
+    price: float | None
     formattedPrice: str
     isSubscription: bool
     subscriptionTermsText: str
@@ -6946,8 +6947,8 @@ class Prv_aiper_AiperRecommendedProduct_Out(TypedDict):
     slug: str
     name: str
     sku: str
-    price: float
-    regularPrice: float
+    price: float | None
+    regularPrice: float | None
     url: str
     image: str | None
 
@@ -8204,10 +8205,31 @@ class Prv_alibaba_alibabaProfile_Out_company_Out(TypedDict):
     verified: bool | None
     url: str | None
 
-class Prv_alibaba_alibabaAccountPage_Out(TypedDict):
-    url: str
-    title: str | None
-    html: str
+class Prv_alibaba_alibabaListConversationsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    cursor: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_alibaba_alibabaConversationList_Out(TypedDict):
+    conversations: list[Prv_alibaba_alibabaConversation_Out]
+    nextCursor: float | None
+    warnings: list[str]
+    coverage: Prv_alibaba_ListCoverage_Out
+
+class Prv_alibaba_alibabaConversation_Out(TypedDict):
+    conversationId: str
+    counterpart: Prv_alibaba_alibabaConversation_Out_counterpart_Out
+    lastMessage: str | None
+    lastFrom: Literal["me"] | Literal["them"] | None
+    lastAt: str | None
+    unreadCount: float
+    createdAt: str | None
+
+class Prv_alibaba_alibabaConversation_Out_counterpart_Out(TypedDict):
+    uid: str
+    aliId: str
+    name: str | None
+    companyName: str | None
 
 class Prv_alibaba_alibabaOrderList_Out(TypedDict):
     url: str
@@ -8322,36 +8344,15 @@ class Prv_alibaba_alibabaOrderDetail_Out_history_item_Out(TypedDict):
     at: str | None
     action: str | None
 
+class Prv_alibaba_alibabaAccountPage_Out(TypedDict):
+    url: str
+    title: str | None
+    html: str
+
 class Prv_alibaba_alibabaCart_Out(TypedDict):
     itemCount: float | None
     totalProductPrice: str | None
     groups: list[Any]
-
-class Prv_alibaba_alibabaListConversationsArgs_In(TypedDict):
-    limit: NotRequired[float]
-    cursor: NotRequired[float]
-    after: NotRequired[str]
-
-class Prv_alibaba_alibabaConversationList_Out(TypedDict):
-    conversations: list[Prv_alibaba_alibabaConversation_Out]
-    nextCursor: float | None
-    warnings: list[str]
-    coverage: Prv_alibaba_ListCoverage_Out
-
-class Prv_alibaba_alibabaConversation_Out(TypedDict):
-    conversationId: str
-    counterpart: Prv_alibaba_alibabaConversation_Out_counterpart_Out
-    lastMessage: str | None
-    lastFrom: Literal["me"] | Literal["them"] | None
-    lastAt: str | None
-    unreadCount: float
-    createdAt: str | None
-
-class Prv_alibaba_alibabaConversation_Out_counterpart_Out(TypedDict):
-    uid: str
-    aliId: str
-    name: str | None
-    companyName: str | None
 
 class Prv_alibaba_alibabaGetThreadArgs_In(TypedDict):
     conversationId: str
@@ -9074,7 +9075,7 @@ class Prv_amazon_AmazonVariation_Out(TypedDict):
 class Prv_amazon_AmazonReview_Out(TypedDict):
     reviewId: str
     author: str
-    rating: float
+    rating: float | None
     title: str
     date: str
     variant: str | None
@@ -12712,7 +12713,7 @@ class Prv_ashleyfurniture_AshleyFurnitureSearchArgs_In(TypedDict):
 class Prv_ashleyfurniture_AshleyFurnitureSearchResult_Out(TypedDict):
     sku: str
     name: str
-    price: float
+    price: float | None
     thumbnailUrl: str | None
     orderable: bool
 
@@ -12753,7 +12754,7 @@ class Prv_ashleyfurniture_AshleyFurnitureProductResult_Out(TypedDict):
 class Prv_ashleyfurniture_AshleyFurnitureProductResult_Out_colorOptions_item_Out(TypedDict):
     sku: str
     color: str
-    price: float
+    price: float | None
     orderable: bool
 
 class Prv_ashleyfurniture_AshleyFurnitureProductResult_Out_dimensions_Out(TypedDict):
@@ -13719,6 +13720,7 @@ class Prv_avocatparis_org_AvocatParisListing_Out(TypedDict):
     emails: list[str]
     websites: list[str]
     address: str | None
+    officeAbroad: str | None
     practising: bool
     statusNote: str | None
     match: Literal["exact"] | Literal["contains"] | Literal["status"]
@@ -13928,7 +13930,7 @@ class Prv_azazie_AzazieBuildYourOwnConfig_Out(TypedDict):
     name: str
     subTitle: str
     category: str
-    price: float
+    price: float | None
     compareAtPrice: float | None
     selectedColor: str
     selectedFabric: str
@@ -14376,7 +14378,7 @@ class Prv_bankmycell_BankmycellQuoteResult_Out_selections_Out(TypedDict):
 
 class Prv_bankmycell_BankmycellOffer_Out(TypedDict):
     merchant: str
-    price: float
+    price: float | None
     paymentOptions: str
     shippingOptions: list[Prv_bankmycell_BankmycellOffer_Out_shippingOptions_item_Out]
     pricelockTimescale: str | None
@@ -14602,7 +14604,7 @@ class Prv_bankofamerica_BankofamericaMortgageRatesArgs_In(TypedDict):
 class Prv_bankofamerica_BankofamericaMortgageRates_Out(TypedDict):
     purpose: Literal["purchase"] | Literal["refinance"]
     zip: str
-    loanAmount: float
+    loanAmount: float | None
     ficoScore: float
     rates: list[Prv_bankofamerica_BankofamericaMortgageRate_Out]
 
@@ -14895,7 +14897,7 @@ class Prv_baublebar_BaublebarSearchHit_Out(TypedDict):
 class Prv_baublebar_BaublebarVariant_Out(TypedDict):
     id: str
     title: str
-    price: float
+    price: float | None
     available: bool
     options: list[str]
 
@@ -15074,6 +15076,7 @@ class Prv_bbc_BbcGetTeamResult_Out(TypedDict):
     recentResults: list[Prv_bbc_BbcTeamFixture_Out]
     upcomingFixtures: list[Prv_bbc_BbcTeamFixture_Out]
     stories: list[Prv_bbc_BbcTeamStory_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_bbc_BbcTeamFixture_Out(TypedDict):
     opponent: str
@@ -15700,6 +15703,8 @@ class Prv_bennington_BenningtonModel_Out(TypedDict):
     url: str
     lengthOverall: str | None
     beam: str | None
+    startingPriceUsd: float | None
+    availableLengths: str | None
     specText: str
 
 class Prv_bestbuy_getTradeInQuote_args_u2_In(TypedDict):
@@ -16856,8 +16861,8 @@ class Prv_blenderseyewear_BlendersEyewearStyle_Out(TypedDict):
     title: str
     collection: str
     frameShape: str | None
-    priceMin: float
-    priceMax: float
+    priceMin: float | None
+    priceMax: float | None
 
 class Prv_blenderseyewear_BlendersEyewearConfigurator_Out(TypedDict):
     handle: str
@@ -17733,15 +17738,15 @@ class Prv_bmwusa_BmwusaBuiltVehicle_Out(TypedDict):
     series: str
     bodyStyle: str
     year: float
-    basePrice: float
-    destinationAndHandling: float
+    basePrice: float | None
+    destinationAndHandling: float | None
     selectedOptions: list[Prv_bmwusa_BmwusaBuiltVehicleOption_Out]
-    totalPrice: float
+    totalPrice: float | None
 
 class Prv_bmwusa_BmwusaBuiltVehicleOption_Out(TypedDict):
     code: str
     name: str
-    price: float
+    price: float | None
 
 class Prv_bmwusa_searchCertifiedPreOwned_options_In(TypedDict):
     radius: NotRequired[float]
@@ -17762,7 +17767,7 @@ class Prv_bmwusa_BmwusaCpoVehicle_Out(TypedDict):
     exteriorColor: str
     interiorColor: str
     odometer: float
-    price: float
+    price: float | None
     drivetrain: str
     fuelType: str
     vdpUrl: str
@@ -17812,18 +17817,18 @@ class Prv_bmwusa_BmwusaOffer_Out(TypedDict):
     modelName: str
     series: str
     bodyStyle: str
-    msrp: float
+    msrp: float | None
     lease: Prv_bmwusa_BmwusaLeaseOffer_Out | None
     finance: Prv_bmwusa_BmwusaFinanceOffer_Out | None
 
 class Prv_bmwusa_BmwusaLeaseOffer_Out(TypedDict):
     code: str
     description: str
-    monthlyPayment: float
+    monthlyPayment: float | None
     term: float
-    msrp: float
-    downPayment: float
-    acquisitionFee: float
+    msrp: float | None
+    downPayment: float | None
+    acquisitionFee: float | None
     dueAtSigningExceptNy: float | None
     loyaltyCredit: float | None
     dealerContribution: str | None
@@ -17992,8 +17997,8 @@ class Prv_bollandbranch_BollAndBranchProduct_Out(TypedDict):
     hasAnyInStock: bool
 
 class Prv_bollandbranch_BollAndBranchProduct_Out_priceRange_Out(TypedDict):
-    min: float
-    max: float
+    min: float | None
+    max: float | None
 
 class Prv_bollandbranch_BollAndBranchOption_Out(TypedDict):
     value: str
@@ -21644,6 +21649,7 @@ class Prv_califloors_CaliCategory_Out(TypedDict):
 class Prv_califloors_searchProducts_return_Out(TypedDict):
     products: list[Prv_califloors_CaliProduct_Out]
     totalItems: float | None
+    warnings: list[str]
 
 class Prv_califloors_CaliProduct_Out(TypedDict):
     sku: str
@@ -23793,7 +23799,7 @@ class Prv_cbhhomes_CbhListing_Out(TypedDict):
     baths: float | None
     garageCapacity: float | None
     sqft: float | None
-    price: float
+    price: float | None
     priceMonthly: float | None
     amenities: list[str]
     salesCenter: str | None
@@ -24824,7 +24830,7 @@ class Prv_chappellet_ChappelletVariant_Out(TypedDict):
     title: str
     sku: str | None
     volumeInML: float | None
-    price: float
+    price: float | None
     inventory: list[Prv_chappellet_ChappelletVariantInventory_Out]
     totalAvailable: float
 
@@ -26631,8 +26637,8 @@ class Prv_christianbrothersauto_ChristianBrothersAutoShop_Out(TypedDict):
     street: str
     zip: str
     phone: str
-    openingTime: str
-    closingTime: str
+    openingTime: str | None
+    closingTime: str | None
     schedulerLive: bool
     isAfterHoursDropoff: bool
     services: list[Prv_christianbrothersauto_ChristianBrothersAutoService_Out]
@@ -28137,6 +28143,90 @@ class Prv_cleveland_clinic_SiteHit_Out(TypedDict):
     description: str | None
     url: str | None
 
+class Prv_cleveland_clinic_SearchHealthEssentialsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+    query: str
+
+class Prv_cleveland_clinic_EssentialsPage_Out(TypedDict):
+    total: float
+    items: list[Prv_cleveland_clinic_EssentialsRow_Out]
+    coverage: Prv_cleveland_clinic_ListCoverage_Out
+
+class Prv_cleveland_clinic_EssentialsRow_Out(TypedDict):
+    title: str
+    url: str
+    slug: str
+    summary: str | None
+    published: str | None
+    category: str | None
+    subcategory: str | None
+    image: str | None
+
+class Prv_cleveland_clinic_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_cleveland_clinic_GetHealthEssentialsArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_cleveland_clinic_EssentialsArticle_Out(TypedDict):
+    title: str
+    url: str
+    summary: str | None
+    published: str | None
+    tags: list[str]
+    sections: list[Prv_cleveland_clinic_EssentialsArticle_Out_sections_item_Out]
+
+class Prv_cleveland_clinic_EssentialsArticle_Out_sections_item_Out(TypedDict):
+    heading: str | None
+    text: str
+
+class Prv_cleveland_clinic_ListPodcastEpisodesArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+    podcast: NotRequired[str]
+
+class Prv_cleveland_clinic_PodcastEpisodePage_Out(TypedDict):
+    podcast: str
+    total: float
+    items: list[Prv_cleveland_clinic_PodcastEpisodePage_Out_items_item_Out]
+    coverage: Prv_cleveland_clinic_ListCoverage_Out
+
+class Prv_cleveland_clinic_PodcastEpisodePage_Out_items_item_Out(TypedDict):
+    title: str
+    url: str | None
+    airDate: str | None
+    description: str | None
+
+class Prv_cleveland_clinic_ListOpenSchedulingSlotsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_cleveland_clinic_OpenSlotPage_Out(TypedDict):
+    total: float
+    assumed: str
+    bookingUrl: str
+    items: list[Prv_cleveland_clinic_OpenSlotPage_Out_items_item_Out]
+    coverage: Prv_cleveland_clinic_ListCoverage_Out
+
+class Prv_cleveland_clinic_OpenSlotPage_Out_items_item_Out(TypedDict):
+    startsAt: str
+    date: str
+    time: str
+    timeZone: str | None
+    minutes: float | None
+    provider: str | None
+    location: str | None
+    address: str | None
+
 class Prv_cleveland_clinic_SearchDrugsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -28274,14 +28364,6 @@ class Prv_cleveland_clinic_DepartmentRow_Out(TypedDict):
     slug: str
     name: str
     url: str
-
-class Prv_cleveland_clinic_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_cleveland_clinic_GetDepartmentArgs_In(TypedDict):
     slug: str
@@ -28631,7 +28713,7 @@ class Prv_cloudbeds_CloudbedsRoomType_Out(TypedDict):
     beds: float | None
     private: bool
     roomsLeft: float
-    total: float
+    total: float | None
     nightlyRates: list[Prv_cloudbeds_CloudbedsRoomType_Out_nightlyRates_item_Out]
     minStay: float | None
     maxStay: float | None
@@ -28640,7 +28722,7 @@ class Prv_cloudbeds_CloudbedsRoomType_Out(TypedDict):
 
 class Prv_cloudbeds_CloudbedsRoomType_Out_nightlyRates_item_Out(TypedDict):
     date: str
-    rate: float
+    rate: float | None
 
 class Prv_cloudbeds_CloudbedsSearchRoomsResult_Out_unavailable_item_Out(TypedDict):
     roomTypeId: str
@@ -28656,7 +28738,7 @@ class Prv_cloudbeds_CloudbedsSearchRoomsResult_Out_channelPrices_item_Out(TypedD
 
 class Prv_cloudbeds_CloudbedsSearchRoomsResult_Out_channelPrices_item_Out_channels_item_Out(TypedDict):
     channel: str
-    price: float
+    price: float | None
 
 class Prv_cloudbeds_CloudbedsCalendarArgs_In(TypedDict):
     property: str
@@ -28677,7 +28759,7 @@ class Prv_cloudbeds_CloudbedsCalendarResult_Out_days_item_Out_open_item_Out(Type
     roomTypeId: str
     rateId: str
     packageId: str
-    rate: float
+    rate: float | None
     roomsLeft: float
     minStay: float | None
     maxStay: float | None
@@ -28724,7 +28806,7 @@ class Prv_cloudbeds_CloudbedsAddon_Out(TypedDict):
     addonId: str
     name: str
     description: str | None
-    price: float
+    price: float | None
     chargeType: str | None
 
 class Prv_cloudbeds_CloudbedsBookingQuoteArgs_In(TypedDict):
@@ -28747,11 +28829,11 @@ class Prv_cloudbeds_CloudbedsPricedStay_Out(TypedDict):
     checkOut: str
     currency: str
     rooms: list[Prv_cloudbeds_CloudbedsPricedStay_Out_rooms_item_Out]
-    taxes: float
-    fees: float
-    total: float
-    deposit: float
-    grandTotal: float
+    taxes: float | None
+    fees: float | None
+    total: float | None
+    deposit: float | None
+    grandTotal: float | None
     paymentSchedule: Any
     cancellationSchedule: Any
     cartToken: str | None
@@ -28764,7 +28846,7 @@ class Prv_cloudbeds_CloudbedsPricedStay_Out_rooms_item_Out(TypedDict):
     adults: float
     kids: float
     count: float
-    rateWithoutInclusiveTaxAndFees: float
+    rateWithoutInclusiveTaxAndFees: float | None
 
 class Prv_cloudbeds_CloudbedsPricedStay_Out_checkout_u0_Out(TypedDict):
     status: str
@@ -28900,7 +28982,7 @@ class Prv_cloudbeds_CloudbedsBooking_Out(TypedDict):
     status: Literal["payment_required"] | Literal["awaiting_confirmation"] | Literal["reserved"]
     propertyCode: str
     bookingUrl: str
-    amountDueNow: float
+    amountDueNow: float | None
     quote: Prv_cloudbeds_CloudbedsBookingQuote_Out
     reservationToken: str | None
     message: str
@@ -28912,11 +28994,11 @@ class Prv_cloudbeds_CloudbedsBookingQuote_Out(TypedDict):
     checkOut: str
     currency: str
     rooms: list[Prv_cloudbeds_CloudbedsBookingQuote_Out_rooms_item_Out]
-    taxes: float
-    fees: float
-    total: float
-    deposit: float
-    grandTotal: float
+    taxes: float | None
+    fees: float | None
+    total: float | None
+    deposit: float | None
+    grandTotal: float | None
     paymentSchedule: Any
     cancellationSchedule: Any
     cartToken: str | None
@@ -28927,7 +29009,7 @@ class Prv_cloudbeds_CloudbedsBookingQuote_Out_rooms_item_Out(TypedDict):
     adults: float
     kids: float
     count: float
-    rateWithoutInclusiveTaxAndFees: float
+    rateWithoutInclusiveTaxAndFees: float | None
 
 class Prv_cloudbeds_getReservation_args_In(TypedDict):
     reservationToken: str
@@ -29911,6 +29993,7 @@ class Prv_cnn_SearchArticlesArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
     offset: NotRequired[float]
+    sort: NotRequired[Literal["newest"] | Literal["relevance"]]
 
 class Prv_cnn_cnnSearchResult_Out(TypedDict):
     headline: str
@@ -30016,7 +30099,7 @@ class Prv_cnn_cnnNewsletterSubscription_Out(TypedDict):
     subscribed: bool
 
 class Prv_coast_CoastFleetCardPricing_Out(TypedDict):
-    monthlyFeePerUserUsd: float
+    monthlyFeePerUserUsd: float | None
     monthlyFeeDisplay: str
     feesNotCharged: list[str]
     gallonRebateRange: str
@@ -33950,7 +34033,7 @@ class Prv_dansons_dansonsRegisterableProduct_Out(TypedDict):
     productId: str
     title: str
     sku: str
-    price: float
+    price: float | None
     imageUrl: str | None
 
 class Prv_daraz_getProduct_args_In(TypedDict):
@@ -34938,7 +35021,7 @@ class Prv_deangroup_DeangroupAvailability_Out(TypedDict):
 class Prv_deangroup_DeangroupRatePlan_Out(TypedDict):
     code: str
     name: str
-    amount: float
+    amount: float | None
     currency: str
     cancellationPolicy: str | None
     description: str | None
@@ -35000,8 +35083,8 @@ class Prv_decksdirect_DdProductSummary_Out(TypedDict):
     name: str
     url: str
     stockStatus: str
-    basePrice: float
-    basePriceFormatted: str
+    basePrice: float | None
+    basePriceFormatted: str | None
 
 class Prv_decksdirect_DdProduct_Out(TypedDict):
     urlKey: str
@@ -37012,7 +37095,7 @@ class Prv_direct_book_DirectBookAvailableRoomType_Out(TypedDict):
     price: Prv_direct_book_DirectBookRoomPrice_Out
 
 class Prv_direct_book_DirectBookRoomPrice_Out(TypedDict):
-    amount: float
+    amount: float | None
     amountStr: str
     originalAmount: float | None
 
@@ -37075,14 +37158,14 @@ class Prv_direct_book_DirectBookRoomRate_Out_policies_item_Out(TypedDict):
     content: str | None
 
 class Prv_direct_book_DirectBookRoomRate_Out_price_Out(TypedDict):
-    amount: float
+    amount: float | None
     amountStr: str
     originalAmount: float | None
     taxStr: str | None
 
 class Prv_direct_book_DirectBookRoomRate_Out_nightly_item_Out(TypedDict):
     date: str
-    amount: float
+    amount: float | None
     amountStr: str
 
 class Prv_direct_book_CheckPromoCodeArgs_In(TypedDict):
@@ -39980,6 +40063,7 @@ class Prv_dropcatch_SearchAuctionsArgs_In(TypedDict):
     tld: NotRequired[str]
     withBids: NotRequired[bool]
     endingToday: NotRequired[bool]
+    includeEnded: NotRequired[bool]
     sortBy: NotRequired[str]
     descending: NotRequired[bool]
     page: NotRequired[float]
@@ -40001,6 +40085,7 @@ class Prv_dropcatch_DropcatchAuction_Out(TypedDict):
     numberOfBidders: float | None
     highBidderAlias: str | None
     expirationDate: str | None
+    ended: bool
     backorderOpensAt: str | None
 
 class Prv_dropcatch_GetDomainArgs_In(TypedDict):
@@ -41410,7 +41495,7 @@ class Prv_epicgames_FreeGame_Out(TypedDict):
     urlSlug: str
     keyImages: list[Prv_epicgames_FreeGame_Out_keyImages_item_Out]
     seller: Prv_epicgames_FreeGame_Out_seller_Out
-    originalPrice: float
+    originalPrice: float | None
     currencyCode: str
     promotions: Prv_epicgames_FreeGame_Out_promotions_Out
 
@@ -41523,7 +41608,7 @@ class Prv_epicgames_GameOffer_Out(TypedDict):
     offerId: str
     offerType: str
     title: str
-    basePrice: float
+    basePrice: float | None
     releaseDate: str | None
 
 class Prv_epicgames_browseGames_args_In(TypedDict):
@@ -41739,9 +41824,9 @@ class Prv_epicgames_ListFriendsResult_Out(TypedDict):
     friends: Any
 
 class Prv_epicgames_GetRewardsBalanceResult_Out(TypedDict):
-    balance: float
+    balance: float | None
     balanceCurrency: str
-    pendingBalance: float
+    pendingBalance: float | None
 
 class Prv_epicgames_SendFriendRequestResult_Out(TypedDict):
     sent: bool
@@ -45790,9 +45875,9 @@ class Prv_fareharbor_FareharborBookingQuote_Out(TypedDict):
     startAt: str | None
     currency: str | None
     lines: list[Prv_fareharbor_FareharborQuoteLine_Out]
-    priceCents: float
-    bookingFeeCents: float
-    taxCents: float
+    priceCents: float | None
+    bookingFeeCents: float | None
+    taxCents: float | None
     totalDueCents: float
     paymentMethods: list[str]
     checkoutUrl: str
@@ -45802,8 +45887,8 @@ class Prv_fareharbor_FareharborQuoteLine_Out(TypedDict):
     customerTypeRateId: float
     name: str
     count: float
-    unitPriceCents: float
-    totalCents: float
+    unitPriceCents: float | None
+    totalCents: float | None
 
 class Prv_fareharbor_FareharborBookingQuote_Out_checkout_u0_Out(TypedDict):
     status: str
@@ -46534,7 +46619,7 @@ class Prv_fedex_fedexRetailQuote_Out(TypedDict):
 class Prv_fedex_fedexRetailQuote_Out_surcharges_item_Out(TypedDict):
     type: str
     description: str
-    amount: float
+    amount: float | None
 
 class Prv_fedex_fedexServiceAlerts_Out(TypedDict):
     alerts: list[Prv_fedex_fedexServiceAlert_Out]
@@ -46659,7 +46744,7 @@ class Prv_fedex_getRate_args_In(TypedDict):
 class Prv_fedex_fedexRatedShipment_Out(TypedDict):
     serviceType: str
     serviceName: str
-    price: float
+    price: float | None
     currency: str
     deliveryDate: str | None
     transitTime: str | None
@@ -47723,7 +47808,7 @@ class Prv_fitdegree_FitdegreeEvent_Out(TypedDict):
     booked: float
     requiresPayment: bool
     payAtStudio: bool
-    priceCents: float
+    priceCents: float | None
     pricingOptionId: NotRequired[str]
     cancelled: bool
     waiverIds: list[str]
@@ -47735,7 +47820,7 @@ class Prv_fitdegree_FitdegreeIntroOffer_Out(TypedDict):
     title: str
     subtitle: NotRequired[str]
     description: NotRequired[str]
-    priceCents: float
+    priceCents: float | None
     pricingOptionId: NotRequired[str]
     expiresInDays: NotRequired[float]
     perkTemplateIds: list[str]
@@ -47770,7 +47855,7 @@ class Prv_fitdegree_FitdegreeSeriesSession_Out(TypedDict):
     locationName: NotRequired[str]
     capacity: NotRequired[float]
     booked: float
-    priceCents: float
+    priceCents: float | None
     past: bool
     cancelled: bool
 
@@ -47802,7 +47887,7 @@ class Prv_fitdegree_FitdegreePrivateSessionType_Out(TypedDict):
 class Prv_fitdegree_FitdegreePrivateSessionType_Out_durations_item_Out(TypedDict):
     durationId: str
     minutes: float
-    priceCents: float
+    priceCents: float | None
 
 class Prv_fitdegree_FitdegreeMyProfile_Out(TypedDict):
     userId: NotRequired[str]
@@ -48499,6 +48584,62 @@ class Prv_flightradar24_flightradar24AirportStatistics_Out_weather_u0_Out(TypedD
     temperatureC: float | None
     windDirection: float | None
     windSpeedKts: float | None
+
+class Prv_flightstats_flightstatsStatusArgs_In(TypedDict):
+    airline: NotRequired[str]
+    flightNumber: str
+    date: str
+    origin: NotRequired[str]
+    destination: NotRequired[str]
+
+class Prv_flightstats_flightstatsStatusResult_Out(TypedDict):
+    date: str
+    flightNumber: str
+    origin: str | None
+    destination: str | None
+    flights: list[Prv_flightstats_flightstatsLeg_Out]
+    warnings: list[str]
+
+class Prv_flightstats_flightstatsLeg_Out(TypedDict):
+    flightNumber: str
+    airlineCode: str
+    airlineName: str | None
+    flightStatus: str | None
+    flightStatusKey: str | None
+    flightStatusColor: str | None
+    canceled: bool
+    diverted: bool
+    inFlight: bool
+    landed: bool
+    departure: Prv_flightstats_flightstatsAirport_Out
+    arrival: Prv_flightstats_flightstatsAirport_Out
+    equipment: Prv_flightstats_flightstatsLeg_Out_equipment_Out
+    disruptionMessage: str | None
+    codeShare: bool
+    operatedBy: str | None
+    marketingCarrier: str | None
+    wifiAvailable: bool | None
+    powerPortAvailable: bool | None
+
+class Prv_flightstats_flightstatsAirport_Out(TypedDict):
+    airportCode: str
+    cityName: str | None
+    gate: str | None
+    terminal: str | None
+    state: str | None
+    country: str | None
+    baggageClaim: str | None
+    scheduledTime: str | None
+    estimatedTime: str | None
+    actualTime: str | None
+    scheduledBoardingTime: str | None
+    estimatedBoardingTime: str | None
+
+class Prv_flightstats_flightstatsLeg_Out_equipment_Out(TypedDict):
+    tailNumber: str | None
+    equipmentCode: str | None
+    iataName: str | None
+    displayName: str | None
 
 class Prv_flipkart_FlipkartSearchResult_Out(TypedDict):
     query: str
@@ -55352,11 +55493,11 @@ class Prv_goloadup_GoloadupQuoteItem_In(TypedDict):
 class Prv_goloadup_GoloadupQuote_Out(TypedDict):
     validServiceArea: bool
     validZip: bool
-    basePrice: float
-    total: float
-    totalFormatted: str
-    taxAmount: float
-    minimumPrice: float
+    basePrice: float | None
+    total: float | None
+    totalFormatted: str | None
+    taxAmount: float | None
+    minimumPrice: float | None
     minimumPriceApplied: bool
     sameDayAllowed: bool
     bookingUrl: str
@@ -55415,6 +55556,7 @@ class Prv_gomry_SponsorOfferArgs_In(TypedDict):
 class Prv_gomry_getSponsorOffer_return_Out(TypedDict):
     offer: Any
     offers: list[Any]
+    count: float
 
 class Prv_goodreads_GoodreadsSiteReadInput_u0_In(TypedDict):
     thing: Literal["getBook"]
@@ -56125,7 +56267,7 @@ class Prv_google_maps_ListReviewsResult_Out(TypedDict):
 class Prv_google_maps_Review_Out(TypedDict):
     author: str
     authorId: NotRequired[str]
-    rating: float
+    rating: float | None
     text: str
     relativeDate: NotRequired[str]
     id: NotRequired[str]
@@ -57547,11 +57689,11 @@ class Prv_grandwelcome_GrandwelcomeQuote_u0_Out(TypedDict):
     checkin: str
     checkout: str
     currency: Literal["USD"]
-    rentUsd: float
+    rentUsd: float | None
     fees: list[Prv_grandwelcome_GrandwelcomeQuoteFee_Out]
     feesTotalUsd: float
-    taxUsd: float
-    totalUsd: float
+    taxUsd: float | None
+    totalUsd: float | None
     bookNowUrl: str
 
 class Prv_grandwelcome_GrandwelcomeQuoteFee_Out(TypedDict):
@@ -57952,7 +58094,7 @@ class Prv_grubhub_GrubhubCart_Out(TypedDict):
     cartId: str | None
     items: list[Prv_grubhub_GrubhubCartLine_Out]
     itemCount: float
-    subtotalCents: float
+    subtotalCents: float | None
     currency: str
     restaurantIds: list[str]
     checkout: Prv_grubhub_GrubhubCheckoutHandoff_Out
@@ -57963,8 +58105,8 @@ class Prv_grubhub_GrubhubCartLine_Out(TypedDict):
     restaurantId: str
     name: str
     quantity: float
-    unitPriceCents: float
-    totalCents: float
+    unitPriceCents: float | None
+    totalCents: float | None
     specialInstructions: str
     optionIds: list[str]
 
@@ -58489,9 +58631,9 @@ class Prv_havenenergy_HavenPricingProgram_Out(TypedDict):
 class Prv_havenenergy_HavenPricingTier_Out(TypedDict):
     batteryModel: str
     quantity: float
-    baseMonthlyPayment: float
-    basePrepaidPayment: float
-    installationCost: float
+    baseMonthlyPayment: float | None
+    basePrepaidPayment: float | None
+    installationCost: float | None
     billSavings: str
 
 class Prv_havenenergy_HavenListPricingProgramsArgs_In(TypedDict):
@@ -58623,8 +58765,8 @@ class Prv_healthcare_gov_healthcare_govPlan_Out(TypedDict):
     metalLevel: str
     formularyUrl: str | None
     planType: str
-    premium: float
-    premiumWithCredit: float
+    premium: float | None
+    premiumWithCredit: float | None
     deductible: Prv_healthcare_gov_healthcare_govPlan_Out_deductible_Out
     outOfPocketMax: float | None
     hsaEligible: bool
@@ -59013,7 +59155,7 @@ class Prv_highlandhomes_HighlandHomesHome_Out(TypedDict):
     halfBaths: float
     garage: float
     sqft: float
-    price: float
+    price: float | None
     status: str
     moveInDate: str | None
     planName: str
@@ -63529,6 +63671,45 @@ class Prv_idme_IdmeOfferSearchRow_Out(TypedDict):
     cashBack: str | None
     url: str
 
+class Prv_ign_IgnFollowGameArgs_In(TypedDict):
+    gameSlug: str
+    follow: NotRequired[bool]
+
+class Prv_ign_IgnGameFollow_Out(TypedDict):
+    gameSlug: str
+    following: bool
+    followedCount: float
+
+class Prv_ign_IgnDeleteReviewArgs_In(TypedDict):
+    gameSlug: str
+
+class Prv_ign_IgnReviewDeleted_Out(TypedDict):
+    gameSlug: str
+    deleted: bool
+
+class Prv_ign_IgnDeleteListArgs_In(TypedDict):
+    listId: float
+
+class Prv_ign_IgnListDeleted_Out(TypedDict):
+    listId: float
+    deleted: bool
+
+class Prv_ign_IgnWriteReviewArgs_In(TypedDict):
+    gameSlug: str
+    liked: bool
+    score: NotRequired[float]
+    text: NotRequired[str]
+    isSpoiler: NotRequired[bool]
+    isPrivate: NotRequired[bool]
+
+class Prv_ign_IgnReviewWritten_Out(TypedDict):
+    gameSlug: str
+    reviewId: float
+    liked: bool
+    score: float | None
+    text: str | None
+    isPrivate: bool
+
 class Prv_ign_IgnAddToListArgs_In(TypedDict):
     listId: float
     gameSlug: str
@@ -64375,7 +64556,7 @@ class Prv_ikea_IkeaPlanningAppointment_Out_services_item_Out(TypedDict):
     serviceCode: str
     operation: str
     locationType: str
-    price: float
+    price: float | None
     external: bool
 
 class Prv_ikea_IkeaPlanningAppointment_Out_stores_item_Out(TypedDict):
@@ -64593,6 +64774,7 @@ class Prv_ikea_removeFromCart_return_Out(TypedDict):
     quantity: float
     updatedAt: str | None
     checkout: Prv_ikea_IkeaCheckoutHandoff_Out
+    removedItemNo: str | None
 
 class Prv_ikea_AddToFavoritesArgs_In(TypedDict):
     itemNo: str
@@ -64621,6 +64803,16 @@ class Prv_ikea_RemoveFromFavoritesArgs_In(TypedDict):
     itemNo: str
     favoritesToken: str
     listId: NotRequired[str]
+
+class Prv_ikea_removeFromFavorites_return_Out(TypedDict):
+    favoritesToken: str
+    listId: str
+    name: str | None
+    isSelected: bool
+    quantity: float
+    updatedAt: str | None
+    items: list[Prv_ikea_IkeaFavoritesItem_Out]
+    removedItemNo: str | None
 
 class Prv_ikea_IkeaGetAccessoryRecommendationsArgs_In(TypedDict):
     productNumber: str
@@ -66250,12 +66442,13 @@ class Prv_instacart_listOrders_args_In(TypedDict):
     limit: NotRequired[float]
     cursor: NotRequired[str]
 
-class Prv_instacart_SignedInOrderPage_Out(TypedDict):
-    orders: list[Prv_instacart_SignedInOrder_Out]
+class Prv_instacart_InstacartOrderPage_Out(TypedDict):
+    orders: list[Prv_instacart_InstacartOrderRow_Out]
     nextCursor: str | None
 
-class Prv_instacart_SignedInOrder_Out(TypedDict):
+class Prv_instacart_InstacartOrderRow_Out(TypedDict):
     id: str
+    orderDeliveryId: str | None
     placedAt: str | None
     status: str
     total: float | None
@@ -68998,8 +69191,8 @@ class Prv_joybird_JoybirdConfigurator_Out(TypedDict):
     type: str
     family: str
     url: str
-    finalPrice: float
-    originalPrice: float
+    finalPrice: float | None
+    originalPrice: float | None
     discountPercent: float
 
 class Prv_joybird_JoybirdCatalog_Out(TypedDict):
@@ -69010,8 +69203,8 @@ class Prv_joybird_JoybirdCatalog_Out(TypedDict):
     family: str
     url: str
     dimensions: str
-    finalPrice: float
-    originalPrice: float
+    finalPrice: float | None
+    originalPrice: float | None
     discountPercent: float
     promotionStart: str | None
     promotionEnd: str | None
@@ -69038,8 +69231,8 @@ class Prv_joybird_JoybirdOptionValue_Out(TypedDict):
 class Prv_joybird_JoybirdPriceResult_Out(TypedDict):
     slug: str
     sku: str
-    finalPrice: float
-    originalPrice: float
+    finalPrice: float | None
+    originalPrice: float | None
     discountPercent: float
     lines: list[Prv_joybird_JoybirdPriceLine_Out]
 
@@ -70173,6 +70366,7 @@ class Prv_kayak_KayakCar_Out_checkout_u0_Out_summary_Out_dates_Out(TypedDict):
 
 class Prv_kbb_KbbTrimPricing_Out(TypedDict):
     trimName: str
+    modelName: str | None
     trimId: float
     msrp: float
     fairPurchasePrice: float
@@ -71306,6 +71500,8 @@ class Prv_kohls_KohlsProductDetail_Out(TypedDict):
     reviewCount: float | None
     price: float | None
     offers: list[Prv_kohls_KohlsOffer_Out]
+    colors: list[str]
+    sizes: list[str]
     inStock: bool
     warnings: list[str]
 
@@ -71315,6 +71511,10 @@ class Prv_kohls_KohlsOffer_Out(TypedDict):
     priceCurrency: str | None
     availability: str | None
     url: str | None
+    color: str | None
+    size: str | None
+    sizeRange: str | None
+    regularPrice: float | None
 
 class Prv_kohls_KohlsCategory_Out(TypedDict):
     name: str
@@ -71950,9 +72150,9 @@ class Prv_landsend_LandsEndProduct_Out(TypedDict):
     id: str
     name: str
     url: str
-    price: float
-    maxPrice: float
-    fullPrice: float
+    price: float | None
+    maxPrice: float | None
+    fullPrice: float | None
     onSale: bool
     promoCode: str | None
     promoPrice: float | None
@@ -71978,8 +72178,8 @@ class Prv_landsend_LandsEndVariant_Out(TypedDict):
     sizeRange: str | None
     quantity: float
     inStock: bool
-    price: float
-    fullPrice: float
+    price: float | None
+    fullPrice: float | None
     sku: str | None
     url: str | None
 
@@ -75665,7 +75865,7 @@ class Prv_littlewordsproject_LittleWordsProjectOption_Out(TypedDict):
 class Prv_littlewordsproject_LittleWordsProjectVariant_Out(TypedDict):
     id: str
     title: str
-    price: float
+    price: float | None
     available: bool
     options: list[str]
 
@@ -76102,10 +76302,11 @@ class Prv_lowes_LowesProductDetail_Out(TypedDict):
     specs: list[Prv_lowes_LowesSpec_Out]
     imageUrls: list[str]
     breadcrumbs: list[str]
-    buyable: bool
+    buyable: bool | None
     inStock: bool | None
     parcelDeliveryDays: float | None
     store: Prv_lowes_LowesProductDetail_Out_store_u0_Out | None
+    note: str | None
     url: str
 
 class Prv_lowes_LowesSpec_Out(TypedDict):
@@ -78989,6 +79190,7 @@ class Prv_maurices_MauricesVariant_Out(TypedDict):
     size: str | None
     length: str | None
     price: float | None
+    salePrice: float | None
     orderable: bool
     inStock: float | None
 
@@ -82083,6 +82285,7 @@ class Prv_mlb_MlbGetStatLeadersArgs_In(TypedDict):
 
 class Prv_mlb_MlbLeaderBoard_Out(TypedDict):
     category: str
+    statGroup: NotRequired[str]
     season: str
     leaders: list[Prv_mlb_MlbLeader_Out]
     warning: NotRequired[str]
@@ -82363,6 +82566,7 @@ class Prv_mlb_MlbTeamLeaders_Out(TypedDict):
 
 class Prv_mlb_MlbTeamLeaders_Out_categories_item_Out(TypedDict):
     category: str
+    statGroup: NotRequired[str]
     leaders: list[Prv_mlb_MlbTeamLeader_Out]
 
 class Prv_mlb_MlbTeamLeader_Out(TypedDict):
@@ -82836,8 +83040,8 @@ class Prv_modularclosets_ModularClosetsKit_Out(TypedDict):
     handle: str
     title: str
     tags: list[str]
-    priceMin: float
-    priceMax: float
+    priceMin: float | None
+    priceMax: float | None
 
 class Prv_modularclosets_ModularClosetsConfigurator_Out(TypedDict):
     handle: str
@@ -83958,7 +84162,7 @@ class Prv_my_auroramedicalspa_com_AuroraLocationSearchFilters_In(TypedDict):
     city: NotRequired[str]
 
 class Prv_my_auroramedicalspa_com_AuroraLocation_Out(TypedDict):
-    locationId: float
+    locationId: str
     name: str
     fullName: str
     address: str
@@ -83977,20 +84181,20 @@ class Prv_my_auroramedicalspa_com_AuroraStoreHours_Out(TypedDict):
     close: str
 
 class Prv_my_auroramedicalspa_com_AuroraServiceCategory_Out(TypedDict):
-    categoryId: float
+    categoryId: str
     name: str
 
 class Prv_my_auroramedicalspa_com_AuroraService_Out(TypedDict):
-    serviceId: float
+    serviceId: str
     name: str
-    priceFrom: float
-    durationMinutes: float
+    priceFrom: float | None
+    durationMinutes: float | None
     description: str
 
 class Prv_my_auroramedicalspa_com_AuroraProvider_Out(TypedDict):
-    providerId: float
+    providerId: str
     name: str
-    title: str | None
+    price: float | None
 
 class Prv_my_best_studio_FindStudioArgs_In(TypedDict):
     url: str
@@ -85815,7 +86019,7 @@ class Prv_newageproducts_NewageproductsProduct_Out_priceRange_u0_Out(TypedDict):
 class Prv_newageproducts_NewageproductsSearchResult_Out(TypedDict):
     handle: str
     name: str
-    price: str
+    price: str | None
     priceCa: str | None
     active: bool
     imageUrl: str | None
@@ -87133,7 +87337,7 @@ class Prv_nike_NikeReviews_Out(TypedDict):
 
 class Prv_nike_NikeReview_Out(TypedDict):
     id: float
-    rating: float
+    rating: float | None
     title: str
     text: str
     date: str
@@ -90233,7 +90437,7 @@ class Prv_olo_OloLocationDetail_Out(TypedDict):
     isOpen: bool
     isAcceptingOrders: bool
     allowAdvanceOrders: bool
-    taxRate: float
+    taxRate: float | None
     supportedHandoffModes: list[str]
     attributes: list[str]
 
@@ -90313,9 +90517,9 @@ class Prv_olo_OloBasket_Out(TypedDict):
     vendorId: float
     handoffMode: str
     items: list[Prv_olo_OloBasketProduct_Out]
-    subTotal: float
-    salesTax: float
-    total: float
+    subTotal: float | None
+    salesTax: float | None
+    total: float | None
     unavailableItems: list[str]
     couponDiscount: float
     checkout: Prv_olo_OloCheckoutHandoff_Out
@@ -90325,8 +90529,8 @@ class Prv_olo_OloBasketProduct_Out(TypedDict):
     productId: float
     name: str
     quantity: float
-    unitCost: float
-    totalCost: float
+    unitCost: float | None
+    totalCost: float | None
 
 class Prv_olo_OloCheckoutHandoff_Out(TypedDict):
     status: Literal["ready_to_checkout"] | Literal["needs_login"] | Literal["unavailable"]
@@ -90406,9 +90610,9 @@ class Prv_olo_OloHandoffResult_Out(TypedDict):
     vendorId: float
     handoffMode: str
     items: list[Prv_olo_OloBasketProduct_Out]
-    subTotal: float
-    salesTax: float
-    total: float
+    subTotal: float | None
+    salesTax: float | None
+    total: float | None
     unavailableItems: list[str]
     couponDiscount: float
     checkout: Prv_olo_OloCheckoutHandoff_Out
@@ -90423,9 +90627,9 @@ class Prv_olo_OloCheckout_Out(TypedDict):
     vendorId: float
     handoffMode: str
     items: list[Prv_olo_OloBasketProduct_Out]
-    subTotal: float
-    salesTax: float
-    total: float
+    subTotal: float | None
+    salesTax: float | None
+    total: float | None
     unavailableItems: list[str]
     couponDiscount: float
     checkout: Prv_olo_OloCheckoutHandoff_Out
@@ -91262,7 +91466,7 @@ class Prv_openrent_OpenRentSearchListing_Out(TypedDict):
     url: str
     title: str | None
     imageUrl: str | None
-    rentPcm: float
+    rentPcm: float | None
     bedrooms: float
     bathrooms: float
     isStudio: bool
@@ -92736,7 +92940,7 @@ class Prv_patreon_patreonPostAccess_Out(TypedDict):
 class Prv_patreon_patreonPostAccess_Out_tiers_item_Out(TypedDict):
     id: str
     title: NotRequired[str]
-    amountCents: float
+    amountCents: float | None
     url: NotRequired[str]
 
 class Prv_patreon_ListPostCommentsArgs_In(TypedDict):
@@ -96039,7 +96243,7 @@ class Prv_pizzahut_PizzahutMenuListItem_Out(TypedDict):
 class Prv_pizzahut_PizzahutMenuVariant_Out(TypedDict):
     variantCode: str
     name: str | None
-    priceCents: float
+    priceCents: float | None
     attributes: list[str]
 
 class Prv_pizzahut_findStores_where_u1_In(TypedDict):
@@ -96126,11 +96330,11 @@ class Prv_pizzahut_PizzahutPricedOrder_Out(TypedDict):
     fulfillment: Literal["CARRYOUT"] | Literal["DELIVERY"]
     currency: str
     lineItems: list[Prv_pizzahut_PizzahutPricedLineItem_Out]
-    subtotalCents: float
-    originalSubtotalCents: float
+    subtotalCents: float | None
+    originalSubtotalCents: float | None
     taxes: list[Prv_pizzahut_PizzahutPricedOrder_Out_taxes_item_Out]
     fees: list[Prv_pizzahut_PizzahutPricedOrder_Out_fees_item_Out]
-    totalCents: float
+    totalCents: float | None
     promotions: list[Prv_pizzahut_PizzahutPricedOrder_Out_promotions_item_Out]
     deliveryProvider: str | None
     estimatedPromisedTime: str | None
@@ -96142,23 +96346,23 @@ class Prv_pizzahut_PizzahutPricedLineItem_Out(TypedDict):
     productCode: str | None
     variantCode: str | None
     quantity: float
-    priceCents: float
-    originalPriceCents: float
+    priceCents: float | None
+    originalPriceCents: float | None
     specialInstructions: str | None
 
 class Prv_pizzahut_PizzahutPricedOrder_Out_taxes_item_Out(TypedDict):
     name: str
-    amountCents: float
+    amountCents: float | None
 
 class Prv_pizzahut_PizzahutPricedOrder_Out_fees_item_Out(TypedDict):
     name: str
     type: str
-    amountCents: float
+    amountCents: float | None
 
 class Prv_pizzahut_PizzahutPricedOrder_Out_promotions_item_Out(TypedDict):
     name: str
     code: str | None
-    amountCents: float
+    amountCents: float | None
 
 class Prv_pizzahut_getMenuItem_args_In(TypedDict):
     storeNumber: str
@@ -96177,7 +96381,7 @@ class Prv_pizzahut_PizzahutMenuItem_Out(TypedDict):
 class Prv_pizzahut_PizzahutMenuItemVariant_Out(TypedDict):
     variantCode: str
     name: str | None
-    priceCents: float
+    priceCents: float | None
     attributes: list[str]
     slots: list[Prv_pizzahut_PizzahutMenuItemSlot_Out]
     servingSize: Prv_pizzahut_PizzahutMenuItemVariant_Out_servingSize_u0_Out | None
@@ -96198,7 +96402,7 @@ class Prv_pizzahut_PizzahutMenuItemModifier_Out(TypedDict):
 class Prv_pizzahut_PizzahutMenuItemWeight_Out(TypedDict):
     modifierWeightCode: str
     name: str | None
-    priceCents: float
+    priceCents: float | None
 
 class Prv_pizzahut_PizzahutMenuItemVariant_Out_servingSize_u0_Out(TypedDict):
     quantity: float
@@ -97601,7 +97805,7 @@ class Prv_progressive_ProgressiveRentersCoverage_Out(TypedDict):
 class Prv_progressive_ProgressiveRentersBillPlan_Out(TypedDict):
     code: str
     total: float
-    downPayment: float
+    downPayment: float | None
     monthlyRate: float | None
     futurePayments: float
     includesInstallmentFee: bool
@@ -97688,7 +97892,7 @@ class Prv_progressive_ProgressiveBillPlan_Out(TypedDict):
 class Prv_progressive_ProgressiveCoverageLine_Out(TypedDict):
     code: str
     description: str | None
-    premium: float
+    premium: float | None
 
 class Prv_progressive_ProgressiveAutoAssumption_Out(TypedDict):
     page: str
@@ -97961,8 +98165,8 @@ class Prv_prose_HairConsultationAnswers_In(TypedDict):
 
 class Prv_prose_HairPrescription_Out(TypedDict):
     items: list[Prv_prose_HairPrescriptionItem_Out]
-    coreRoutineTotal: float
-    coreRoutineSubscribedTotal: float
+    coreRoutineTotal: float | None
+    coreRoutineSubscribedTotal: float | None
     currency: str
 
 class Prv_prose_HairPrescriptionItem_Out(TypedDict):
@@ -98382,6 +98586,7 @@ class Prv_pullandbear_PullAndBearCategory_Out(TypedDict):
     id: str
     gender: Literal["men"] | Literal["women"]
     title: str
+    section: str
     keyword: str
 
 class Prv_pullandbear_PullAndBearSearchArgs_In(TypedDict):
@@ -98806,11 +99011,11 @@ class Prv_pushpress_PushpressPlan_Out(TypedDict):
     description: str | None
     active: bool
     allowClassBooking: bool
-    amount: float
+    amount: float | None
     amountRecurring: float | None
     interval: float
     intervalUnit: Literal["day"] | Literal["week"] | Literal["month"] | Literal["year"] | None
-    setupFee: float
+    setupFee: float | None
     sessions: float | None
     sessionsPer: str | None
     calendarItemTypes: list[str] | None
@@ -98822,16 +99027,16 @@ class Prv_pushpress_PushpressPlanDetail_Out(TypedDict):
     type: str
     description: str | None
     active: bool
-    amount: float
+    amount: float | None
     recurring: str | None
     interval: float
-    setupFee: float
+    setupFee: float | None
     category: str | None
     price: Prv_pushpress_PushpressPlanDetail_Out_price_Out
 
 class Prv_pushpress_PushpressPlanDetail_Out_price_Out(TypedDict):
-    total: float
-    subtotal: float
+    total: float | None
+    subtotal: float | None
     currency: str | None
     discountAmount: float | None
     taxAmount: float | None
@@ -99022,14 +99227,14 @@ class Prv_quickbooks_QuickbooksSalesTaxResult_Out(TypedDict):
     city: str
     state: str
     postalCode: str
-    totalRate: float
+    totalRate: float | None
     rates: list[Prv_quickbooks_QuickbooksSalesTaxRate_Out]
     taxAmount: float | None
 
 class Prv_quickbooks_QuickbooksSalesTaxRate_Out(TypedDict):
     name: str
     level: str
-    rate: float
+    rate: float | None
     agency: str | None
 
 class Prv_quickbooks_QuickbooksCalculatePaycheckArgs_In(TypedDict):
@@ -99051,12 +99256,12 @@ class Prv_quickbooks_QuickbooksCalculatePaycheckArgs_In(TypedDict):
 class Prv_quickbooks_QuickbooksPaycheckResult_Out(TypedDict):
     grossPay: float
     employeeTaxes: list[Prv_quickbooks_QuickbooksPaycheckTaxLine_Out]
-    netPay: float
+    netPay: float | None
 
 class Prv_quickbooks_QuickbooksPaycheckTaxLine_Out(TypedDict):
     code: str
     label: str
-    amount: float
+    amount: float | None
 
 class Prv_quickbooks_QuickbooksPayrollPlan_Out(TypedDict):
     id: str
@@ -99333,7 +99538,7 @@ class Prv_quickbooks_QuickbooksAppSummary_Out(TypedDict):
     shortName: str
     developer: str | None
     tagline: str | None
-    rating: float
+    rating: float | None
     reviewCount: float
     premium: bool
     logoUrl: str | None
@@ -99346,7 +99551,7 @@ class Prv_quickbooks_QuickbooksApp_Out(TypedDict):
     shortName: str
     developer: str | None
     tagline: str | None
-    rating: float
+    rating: float | None
     reviewCount: float
     premium: bool
     logoUrl: str | None
@@ -102541,7 +102746,7 @@ class Prv_reuters_GetMarketOverviewArgs_In(TypedDict):
 class Prv_reuters_ReutersMarketRow_Out(TypedDict):
     name: str
     lastPrice: float
-    change: float
+    change: float | None
     changePercent: float
 
 class Prv_reuters_GetCompanyProfileArgs_In(TypedDict):
@@ -103522,7 +103727,7 @@ class Prv_ritani_RitaniPriceResult_Out(TypedDict):
     sku: str
     price: float
     compareAtPrice: float
-    bandPrice: float
+    bandPrice: float | None
     selections: Prv_ritani_RitaniPriceResult_Out_selections_Out
 
 class Prv_ritani_RitaniPriceResult_Out_selections_Out(TypedDict):
@@ -103543,12 +103748,12 @@ class Prv_rivian_RivianLeaseEstimate_Out(TypedDict):
     model: Literal["R1T"]
     trim: Literal["premium"]
     vehiclePrice: float
-    destinationFee: float
-    acquisitionFee: float
+    destinationFee: float | None
+    acquisitionFee: float | None
     monthlyPayment: float
     downPayment: float
     amountDueAtSigning: float
-    residualValue: float
+    residualValue: float | None
     termMonths: float
     annualMileage: float
     isLeaseEligible: bool
@@ -104585,18 +104790,19 @@ class Prv_safetywing_safetywingQuote_Out(TypedDict):
     age: float
     startDate: str
     durationWeeks: Literal[4] | Literal[52]
-    priceDaily: Prv_safetywing_safetywingQuote_Out_priceDaily_Out
-    priceTotal: Prv_safetywing_safetywingQuote_Out_priceTotal_Out
+    priceDaily: Prv_safetywing_safetywingQuote_Out_priceDaily_u0_Out | None
+    priceTotal: Prv_safetywing_safetywingQuote_Out_priceTotal_u0_Out | None
     priceMonthly: Prv_safetywing_safetywingQuote_Out_priceMonthly_u0_Out | None
     priceYearly: Prv_safetywing_safetywingQuote_Out_priceYearly_u0_Out | None
     addonPrices: list[Prv_safetywing_safetywingQuote_Out_addonPrices_item_Out]
+    warnings: list[str]
     purchaseUrl: str
 
-class Prv_safetywing_safetywingQuote_Out_priceDaily_Out(TypedDict):
+class Prv_safetywing_safetywingQuote_Out_priceDaily_u0_Out(TypedDict):
     amount: float
     currency: str
 
-class Prv_safetywing_safetywingQuote_Out_priceTotal_Out(TypedDict):
+class Prv_safetywing_safetywingQuote_Out_priceTotal_u0_Out(TypedDict):
     amount: float
     currency: str
 
@@ -104611,13 +104817,13 @@ class Prv_safetywing_safetywingQuote_Out_priceYearly_u0_Out(TypedDict):
 class Prv_safetywing_safetywingQuote_Out_addonPrices_item_Out(TypedDict):
     addon: Literal["sportsCoverage"] | Literal["usaCoverage"] | Literal["itemInsurance"]
     priceDaily: Prv_safetywing_safetywingQuote_Out_addonPrices_item_Out_priceDaily_Out
-    priceTotal: Prv_safetywing_safetywingQuote_Out_addonPrices_item_Out_priceTotal_Out
+    priceTotal: Prv_safetywing_safetywingQuote_Out_addonPrices_item_Out_priceTotal_u0_Out | None
 
 class Prv_safetywing_safetywingQuote_Out_addonPrices_item_Out_priceDaily_Out(TypedDict):
     amount: float
     currency: str
 
-class Prv_safetywing_safetywingQuote_Out_addonPrices_item_Out_priceTotal_Out(TypedDict):
+class Prv_safetywing_safetywingQuote_Out_addonPrices_item_Out_priceTotal_u0_Out(TypedDict):
     amount: float
     currency: str
 
@@ -106487,8 +106693,8 @@ class Prv_selectblinds_SelectBlindsStyle_Out(TypedDict):
     handle: str
     title: str
     vendor: str
-    priceMin: float
-    priceMax: float
+    priceMin: float | None
+    priceMax: float | None
     colorCount: float
 
 class Prv_selectblinds_SelectBlindsConfigurator_Out(TypedDict):
@@ -106527,7 +106733,7 @@ class Prv_selectblinds_SelectBlindsPriceResult_Out(TypedDict):
     width: float
     drop: float
     featureOptionIds: list[float]
-    retailPrice: float
+    retailPrice: float | None
     warranties: list[Prv_selectblinds_SelectBlindsPriceResult_Out_warranties_item_Out]
 
 class Prv_selectblinds_SelectBlindsPriceResult_Out_warranties_item_Out(TypedDict):
@@ -106711,9 +106917,15 @@ class Prv_serper_SerperShoppingResult_Out(TypedDict):
     ratingCount: float | None
     productId: str | None
 
+class Prv_sessionize_searchSpeakers_query_u1_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
 class Prv_sessionize_SessionizeSpeakerSearch_Out(TypedDict):
     speakers: list[Prv_sessionize_SessionizeSpeakerSearch_Out_speakers_item_Out]
     count: float
+    total: float | None
+    nextPage: float | None
 
 class Prv_sessionize_SessionizeSpeakerSearch_Out_speakers_item_Out(TypedDict):
     slug: str
@@ -106925,7 +107137,7 @@ class Prv_setmore_SetmoreBooking_Out(TypedDict):
 class Prv_setmore_SetmorePaymentRequired_Out(TypedDict):
     requiresPayment: Literal[True]
     companyId: str
-    amountDue: float
+    amountDue: float | None
     currency: str | None
     message: str
 
@@ -108680,9 +108892,9 @@ Prv_skiplagged_SkiplaggedFlight_Out = TypedDict(
     "hiddenCity": bool,
     "attributes": list[str],
     "id": str,
-    "price": float,
+    "price": float | None,
     "currency": str,
-    "priceUsd": float,
+    "priceUsd": float | None,
     "bookingUrl": str,
     "returnFlight": Prv_skiplagged_SkiplaggedLeg_Out | None,
     },
@@ -108727,7 +108939,7 @@ class Prv_skiplagged_SkiplaggedDestinationDeal_Out(TypedDict):
     city: str
     region: str
     airport: str
-    price: float
+    price: float | None
     currency: str
     hiddenCity: bool
     searchUrl: str
@@ -109193,15 +109405,15 @@ class Prv_slice_SliceCartPrice_Out(TypedDict):
     issues: list[Prv_slice_SliceCartValidationIssue_Out]
 
 class Prv_slice_SliceCartReceipt_Out(TypedDict):
-    subtotal: float
-    tax: float
-    deliveryFee: float
-    serviceFeeAmount: float
+    subtotal: float | None
+    tax: float | None
+    deliveryFee: float | None
+    serviceFeeAmount: float | None
     serviceFeePercent: float | None
     shopDiscount: float
     couponDiscount: float
     promoCodeDiscount: float
-    tipAmount: float
+    tipAmount: float | None
     total: float
 
 class Prv_slice_SliceCartValidationIssue_Out(TypedDict):
@@ -109327,7 +109539,7 @@ class Prv_smartsign_SmartsignTemplate_Out(TypedDict):
 class Prv_smartsign_SmartsignMaterialPricing_Out(TypedDict):
     name: str
     sizeCode: str
-    unitPrice: float
+    unitPrice: float | None
     pricingTiers: list[Prv_smartsign_SmartsignMaterialPricing_Out_pricingTiers_item_Out]
 
 class Prv_smartsign_SmartsignMaterialPricing_Out_pricingTiers_item_Out(TypedDict):
@@ -109369,17 +109581,13 @@ class Prv_smithery_search_query_u1_In(TypedDict):
     query: str
     page: NotRequired[float]
     pageSize: NotRequired[float]
-    verified: NotRequired[bool]
-    remote: NotRequired[bool]
-    isDeployed: NotRequired[bool]
+    verified: NotRequired[Literal[True]]
     namespace: NotRequired[str]
 
 class Prv_smithery_SmitherySearchOptions_In(TypedDict):
     page: NotRequired[float]
     pageSize: NotRequired[float]
-    verified: NotRequired[bool]
-    remote: NotRequired[bool]
-    isDeployed: NotRequired[bool]
+    verified: NotRequired[Literal[True]]
     namespace: NotRequired[str]
 
 class Prv_smithery_SmitherySearchResult_Out(TypedDict):
@@ -109388,22 +109596,12 @@ class Prv_smithery_SmitherySearchResult_Out(TypedDict):
     warnings: list[str]
 
 class Prv_smithery_SmitheryServer_Out(TypedDict):
-    id: str
     qualifiedName: str
     namespace: str | None
-    slug: str | None
+    slug: str
     displayName: str
     description: str
-    iconUrl: str | None
-    verified: bool
-    useCount: float
-    remote: bool | None
-    isDeployed: bool
-    createdAt: str
     homepage: str
-    bySmithery: bool
-    owner: str | None
-    score: float | None
 
 class Prv_smithery_SmitherySearchResult_Out_pagination_Out(TypedDict):
     currentPage: float
@@ -110162,7 +110360,7 @@ class Prv_solostove_SolostoveBundleCheck_Out(TypedDict):
 class Prv_solostove_SolostoveBundleComponent_Out(TypedDict):
     sku: str
     name: str
-    price: float
+    price: float | None
     quantity: float
     orderable: bool
     availableToSell: float
@@ -110478,15 +110676,15 @@ class Prv_soulcycle_SoulcycleShopProduct_Out(TypedDict):
     tags: list[str]
     description: NotRequired[str]
     imageUrl: NotRequired[str]
-    priceMin: float
-    priceMax: float
+    priceMin: float | None
+    priceMax: float | None
     available: bool
     variants: list[Prv_soulcycle_SoulcycleShopProduct_Out_variants_item_Out]
 
 class Prv_soulcycle_SoulcycleShopProduct_Out_variants_item_Out(TypedDict):
     id: float
     title: str
-    price: float
+    price: float | None
     available: bool
     sku: NotRequired[str]
 
@@ -111317,7 +111515,7 @@ class Prv_spirithalloween_SpiritHalloweenProduct_Out(TypedDict):
 class Prv_spirithalloween_SpiritHalloweenSizeVariant_Out(TypedDict):
     color: str
     size: str
-    price: float
+    price: float | None
     inStock: bool
     shipStockQuantity: float
     variantId: str
@@ -114011,7 +114209,7 @@ class Prv_statefarm_StatefarmBusinessQuote_Out(TypedDict):
 class Prv_statefarm_StatefarmBusinessAdjustment_Out(TypedDict):
     description: str
     category: str
-    amount: float
+    amount: float | None
 
 class Prv_statefarm_StatefarmBusinessCoverage_Out(TypedDict):
     name: str
@@ -114294,6 +114492,7 @@ class Prv_steam_SearchNewsArgs_In(TypedDict):
 
 class Prv_steam_SearchNewsResponse_Out(TypedDict):
     items: list[Prv_steam_SteamSearchNewsItem_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_steam_SteamSearchNewsItem_Out(TypedDict):
     id: str
@@ -114691,7 +114890,7 @@ class Prv_stickergiant_StickergiantPriceResult_Out_selections_Out(TypedDict):
 class Prv_stickergiant_StickergiantQuantityPrice_Out(TypedDict):
     quantity: float
     price: float
-    pricePerUnit: float
+    pricePerUnit: float | None
 
 class Prv_stripe_StripeSearchDocsArgs_In(TypedDict):
     query: str
@@ -115960,7 +116159,7 @@ class Prv_summerfridaysquiz_SkincareRoutine_Out(TypedDict):
 class Prv_summerfridaysquiz_SkincareRoutineProduct_Out(TypedDict):
     category: str
     name: str
-    price: float
+    price: float | None
     available: bool
     url: str
     image: str | None
@@ -116049,9 +116248,110 @@ class Prv_sunlighten_getModelPricing_input_In(TypedDict):
 class Prv_sunlighten_SunlightenPriceListing_Out(TypedDict):
     handle: str
     title: str
+    productType: str | None
     price: str | None
     available: bool
     url: str
+
+class Prv_sunraycinema_listMovies_args_In(TypedDict):
+    query: NotRequired[str]
+    status: NotRequired[Literal["now_playing"] | Literal["coming_soon"]]
+    page: NotRequired[float]
+
+class Prv_sunraycinema_sunraycinemaFilms_Out(TypedDict):
+    results: list[Prv_sunraycinema_sunraycinemaFilm_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_sunraycinema_sunraycinemaFilm_Out(TypedDict):
+    movie: str
+    title: str
+    rating: str | None
+    runtimeMinutes: float | None
+    firstShowing: str | None
+    url: str
+
+class Prv_sunraycinema_getShowtimes_args_In(TypedDict):
+    date: NotRequired[str]
+    movie: NotRequired[str]
+
+class Prv_sunraycinema_sunraycinemaShowtimes_Out(TypedDict):
+    date: str
+    datesWithShowings: list[str]
+    movies: list[Prv_sunraycinema_sunraycinemaFilmShowings_Out]
+    warnings: list[str]
+
+class Prv_sunraycinema_sunraycinemaFilmShowings_Out(TypedDict):
+    movie: str
+    title: str
+    rating: str | None
+    runtimeMinutes: float | None
+    firstShowing: str | None
+    url: str
+    showings: list[Prv_sunraycinema_sunraycinemaShowing_Out]
+
+class Prv_sunraycinema_sunraycinemaShowing_Out(TypedDict):
+    showingId: str
+    date: str
+    time: str
+    startsAt: str
+    status: Literal["on_sale"] | Literal["sold_out"] | Literal["past"] | Literal["not_on_sale_yet"]
+    auditorium: str | None
+    formats: list[str]
+    seatsRemaining: float | None
+    url: str
+
+class Prv_sunraycinema_getSeatMap_args_In(TypedDict):
+    showingId: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_sunraycinema_sunraycinemaSeatMap_Out(TypedDict):
+    movie: str
+    showingId: str
+    date: str
+    time: str
+    startsAt: str
+    status: Literal["on_sale"] | Literal["sold_out"] | Literal["past"] | Literal["not_on_sale_yet"]
+    auditorium: str | None
+    formats: list[str]
+    seatsRemaining: float | None
+    url: str
+    rows: list[Prv_sunraycinema_sunraycinemaSeatRow_Out]
+    totalSeats: float
+    availableSeats: float
+    ticketTypes: list[Prv_sunraycinema_sunraycinemaTicketType_Out]
+    pricesIncludeTax: bool | None
+    feeNote: str | None
+    warnings: list[str]
+
+class Prv_sunraycinema_sunraycinemaSeatRow_Out(TypedDict):
+    row: str
+    rowNumber: float
+    seats: list[Prv_sunraycinema_sunraycinemaSeat_Out]
+    openRuns: list[Prv_sunraycinema_sunraycinemaSeatRow_Out_openRuns_item_Out]
+
+class Prv_sunraycinema_sunraycinemaSeat_Out(TypedDict):
+    seat: str
+    column: float
+    available: bool
+    type: Literal["standard"] | Literal["wheelchair"] | Literal["companion"]
+
+Prv_sunraycinema_sunraycinemaSeatRow_Out_openRuns_item_Out = TypedDict(
+    "Prv_sunraycinema_sunraycinemaSeatRow_Out_openRuns_item_Out",
+    {
+    "from": str,
+    "to": str,
+    "length": float,
+    },
+)
+
+class Prv_sunraycinema_sunraycinemaTicketType_Out(TypedDict):
+    name: str
+    priceUsd: float
+    membersOnly: bool
 
 class Prv_supabase_com_supabase_comDocSearchPage_Out(TypedDict):
     results: list[Prv_supabase_com_supabase_comDocLink_Out]
@@ -119604,11 +119904,91 @@ class Prv_thehartford_HartfordQuote_Out_assumed_item_Out(TypedDict):
     question: str
     answer: str
 
-class Prv_thehill_SearchArticlesArgs_In(TypedDict):
-    query: str
+class Prv_thehill_PageArgs_In(TypedDict):
     limit: NotRequired[float]
     page: NotRequired[float]
     after: NotRequired[str]
+
+class Prv_thehill_GalleryPage_Out(TypedDict):
+    total: float | None
+    items: list[Prv_thehill_GalleryRow_Out]
+    coverage: Prv_thehill_ListCoverage_Out
+
+class Prv_thehill_GalleryRow_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    publishedAt: str | None
+    photoCount: float
+
+class Prv_thehill_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_thehill_GetGalleryArgs_In(TypedDict):
+    gallery: str
+
+class Prv_thehill_Gallery_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    publishedAt: str | None
+    photoCount: float
+    photos: list[Prv_thehill_Gallery_Out_photos_item_Out]
+
+class Prv_thehill_Gallery_Out_photos_item_Out(TypedDict):
+    id: str
+    url: str
+    caption: str
+    alt: str
+    width: float | None
+    height: float | None
+
+class Prv_thehill_VideoArgs_In(TypedDict):
+    video: str
+
+class Prv_thehill_Video_Out(TypedDict):
+    videoId: str
+    title: str
+    description: str
+    durationMs: float | None
+    publishedAt: str | None
+    width: float | None
+    height: float | None
+    thumbnailUrl: str | None
+    categories: list[str]
+    captions: list[Prv_thehill_Caption_Out]
+
+class Prv_thehill_Caption_Out(TypedDict):
+    language: str
+    url: str
+
+class Prv_thehill_Playback_Out(TypedDict):
+    videoId: str
+    title: str | None
+    durationMs: float | None
+    live: bool
+    embed: None
+    files: Prv_thehill_Playback_Out_files_Out
+    hls: Prv_thehill_Playback_Out_hls_Out
+    captions: list[Prv_thehill_Caption_Out]
+    expiresAt: str | None
+    referrer: str
+    warnings: list[str]
+
+class Prv_thehill_Playback_Out_files_Out(TypedDict):
+    muxed: list[Any]
+    videoOnly: list[Any]
+    audioOnly: list[Any]
+
+class Prv_thehill_Playback_Out_hls_Out(TypedDict):
+    url: str
+    live: bool
+    hasAds: bool | Literal["unknown"]
 
 class Prv_thehill_ArticlePage_Out(TypedDict):
     total: float | None
@@ -119626,13 +120006,31 @@ class Prv_thehill_ArticleRow_Out(TypedDict):
     authorIds: list[float]
     premium: bool
 
-class Prv_thehill_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
+class Prv_thehill_NewsletterList_Out(TypedDict):
+    items: list[Prv_thehill_Newsletter_Out]
+
+class Prv_thehill_Newsletter_Out(TypedDict):
+    id: str
+    name: str
+    description: str
+    premium: bool
+
+class Prv_thehill_GetAuthorArgs_In(TypedDict):
+    author: str | float
+
+class Prv_thehill_AuthorPage_Out(TypedDict):
+    id: float
+    name: str
+    slug: str
+    url: str
+    title: str | None
+    articles: list[Prv_thehill_ArticleRow_Out]
+
+class Prv_thehill_SearchArticlesArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_thehill_GetArticleArgs_In(TypedDict):
     article: str
@@ -119655,11 +120053,6 @@ class Prv_thehill_Author_Out(TypedDict):
     id: float
     name: str
     url: str | None
-
-class Prv_thehill_PageArgs_In(TypedDict):
-    limit: NotRequired[float]
-    page: NotRequired[float]
-    after: NotRequired[str]
 
 class Prv_thehill_ListSectionsArgs_In(TypedDict):
     parentId: NotRequired[float]
@@ -119709,6 +120102,46 @@ class Prv_thehill_TopicArticlesArgs_In(TypedDict):
     after: NotRequired[str]
     kind: NotRequired[str]
     id: float
+
+class Prv_thehill_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_thehill_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_thehill_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_thehill_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_thehill_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_thehill_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_thehill_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_thehill_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_thepioneerwoman_PioneerWomanSearchArgs_In(TypedDict):
     query: str
@@ -122245,14 +122678,14 @@ class Prv_tmobile_TmobileUpgradeOffer_Out(TypedDict):
 
 class Prv_tmobile_TmobileSku_Out(TypedDict):
     id: str
-    listPriceUsd: float
+    listPriceUsd: float | None
     monthlyPaymentUsd: float | None
     contractTermMonths: float | None
 
 class Prv_tmobile_TmobilePromotion_Out(TypedDict):
     promoId: str
     displayName: str
-    headlineCreditUsd: float
+    headlineCreditUsd: float | None
     tradeInCredits: list[Prv_tmobile_TmobileTradeInCredit_Out]
 
 class Prv_tmobile_TmobileTradeInCredit_Out(TypedDict):
@@ -122684,7 +123117,7 @@ class Prv_toast_ToastModifier_Out(TypedDict):
     guid: str
     itemGroupGuid: str | None
     name: str
-    price: float
+    price: float | None
     isDefault: bool
     outOfStock: bool
     allowsDuplicates: bool
@@ -123994,7 +124427,7 @@ class Prv_trawickinternational_TrawickPremium_Out(TypedDict):
     productId: str
     ok: bool
     message: str | None
-    totalPrice: float
+    totalPrice: float | None
     quoteNumber: str
     buyNowLink: str
     dayCount: str | None
@@ -125456,10 +125889,10 @@ class Prv_twiddy_TwiddyQuote_u0_Out(TypedDict):
     checkin: str
     nights: float
     currency: Literal["USD"]
-    rentalFeeUsd: float
-    discountUsd: float
-    taxUsd: float
-    totalUsd: float
+    rentalFeeUsd: float | None
+    discountUsd: float | None
+    taxUsd: float | None
+    totalUsd: float | None
     checkoutUrl: str
 
 class Prv_twiddy_TwiddyQuote_u1_Out(TypedDict):
@@ -126068,7 +126501,7 @@ class Prv_ubereats_addToCart_return_Out(TypedDict):
     subsectionUuid: str
     uuid: str
     title: str
-    price: float
+    price: float | None
     quantity: float
     imageURL: str
     specialInstructions: str
@@ -126090,7 +126523,7 @@ class Prv_ubereats_UbereatsCartItemRef_In(TypedDict):
     subsectionUuid: str
     uuid: str
     title: str
-    price: float
+    price: float | None
     quantity: float
     imageURL: str
     specialInstructions: str
@@ -126138,7 +126571,7 @@ class Prv_ubereats_updateCartItem_return_Out(TypedDict):
     subsectionUuid: str
     uuid: str
     title: str
-    price: float
+    price: float | None
     quantity: float
     imageURL: str
     specialInstructions: str
@@ -128320,7 +128753,9 @@ class Prv_vagaro_VagaroSearchResults_Out(TypedDict):
     category: str
     city: str
     state: str
+    total: float | None
     businesses: list[Prv_vagaro_VagaroSearchResult_Out]
+    warnings: list[str]
 
 class Prv_vagaro_VagaroSearchResult_Out(TypedDict):
     name: str
@@ -130861,8 +131296,8 @@ class Prv_wealthbox_store_ProductSummary_Out(TypedDict):
     slug: str
     title: str
     url: str
-    price: float
-    priceMax: float
+    price: float | None
+    priceMax: float | None
     available: bool
     image: str | None
 
@@ -130875,8 +131310,8 @@ class Prv_wealthbox_store_Product_Out(TypedDict):
     title: str
     url: str
     description: str | None
-    price: float
-    priceMax: float
+    price: float | None
+    priceMax: float | None
     compareAtPrice: float | None
     currency: str
     available: bool
@@ -130888,7 +131323,7 @@ class Prv_wealthbox_store_Variant_Out(TypedDict):
     id: str
     title: str
     sku: str | None
-    price: float
+    price: float | None
     currency: str
     available: bool
     options: Mapping[str, str]
@@ -131607,6 +132042,7 @@ class Prv_wegmans_WegmansStoresArgs_In(TypedDict):
 class Prv_wegmans_WegmansStores_Out(TypedDict):
     total: float
     stores: list[Prv_wegmans_WegmansStore_Out]
+    note: NotRequired[str]
 
 class Prv_wegmans_WegmansStore_Out(TypedDict):
     storeNumber: float
@@ -135627,7 +136063,7 @@ class Prv_xola_XolaQuoteLine_Out(TypedDict):
     name: str
     quantity: float | None
     unitPrice: float | None
-    amount: float
+    amount: float | None
 
 class Prv_xola_XolaListWaiversArgs_In(TypedDict):
     experienceId: str
@@ -138166,8 +138602,8 @@ class Prv_zennioptical_ZenniFrameSummary_Out(TypedDict):
     sku: str
     name: str
     color: str
-    price: float
-    salePrice: float
+    price: float | None
+    salePrice: float | None
     inStock: bool
     shape: str | None
     material: str | None
@@ -138662,6 +139098,7 @@ class Prv_zillow_ZillowAgentSearch_Out(TypedDict):
     location: str
     totalFound: float | None
     page: float
+    pageCount: float | None
     agents: list[Prv_zillow_ZillowAgent_Out]
     url: str
 
@@ -139777,8 +140214,8 @@ class Cap_essen_roadworks(Protocol):
 
     async def list(self, opts: Cap_essen_roadworks_list_opts_In | None = None, /) -> Cap_essen_roadworks_essen_roadworksResult_Out:
         """Roadworks in Essen. Defaults to status ["new","ongoing"] (active now); pass "finished"
-        for recently completed ones. `street` is a case-insensitive substring match on the
-        street or its cross streets.
+        for recently completed ones. `street` keeps the works whose street or cross streets name
+        every word of it.
         """
 
 class Cap_event_space_quote(Protocol):
@@ -139884,23 +140321,22 @@ class Cap_flights(Protocol):
         """
 
     async def getFlightStatus(self, query: Cap_flights_FlightStatusQuery_In, options: Cap_flights_CallOptions_In | None = None, /) -> Cap_flights_FlightStatusResult_Out:
-        """A flight's live status, checked directly with the airline that flies it. Pass `airline`
-        (an IATA carrier code, e.g. "AA", or the carrier name a `search` row carries in
-        `airlines`, e.g. "American" — so `airline: row.airlines[0], date: row.date` plus the
-        searched route works; omit it when `flightNumber` is a full one like "AA2005") plus
-        `date` (the flight's ORIGIN date, ISO "2026-08-04") and EITHER `flightNumber` OR both
-        `origin` and `destination` (IATA airport codes) to get every nonstop that airline flies
-        on that route that day. Each returned leg carries the airline's own status wording and a
-        stable status key to branch on, the canceled/diverted/inFlight/landed booleans,
+        """A flight's live status, for any airline with an IATA code. Pass `airline` (an IATA
+        carrier code, e.g. "AA", or the carrier name a `search` row carries in `airlines`, e.g.
+        "American" — so `airline: row.airlines[0], date: row.date` plus the searched route
+        works; omit it when `flightNumber` is a full one like "AA2005") plus `date` (the
+        flight's ORIGIN date, ISO "2026-08-04") and EITHER `flightNumber` OR both `origin` and
+        `destination` (IATA airport codes) to get every nonstop that airline flies on that route
+        that day. Each returned leg carries the airline's own status wording and a stable status
+        key to branch on, the canceled/diverted/inFlight/landed booleans,
         scheduled/estimated/actual times at both ends as ISO strings with each airport's own UTC
         offset, gate, terminal and baggage claim, the aircraft, codeshare and operating carrier,
-        and the airline's passenger-facing disruption message. THROWS for an `airline` no
-        provider behind this capability implements, naming which ones can answer — there is no
-        default carrier to guess, unlike `search`, which has no caller-supplied identity to
-        route on in the first place. An empty `flights` array is a real answer: that airline
-        flies no such flight that day, not a failure. `warnings` is always present, same
-        contract as every other function here, though today it can only ever report a clamped
-        `timeoutMs` — a single-carrier route has no fan-out to go thin.
+        and the airline's passenger-facing disruption message. American is read from American
+        itself; every other code (e.g. "8P", "BA") from FlightStats, which needs `flightNumber`
+        and only publishes about three days either side of today. THROWS for an airline NAME
+        other than American: pass its code. An empty `flights` array is a real answer: no such
+        flight was found that day (read `warnings`). `warnings` is always present, same contract
+        as every other function here, and here it says why a list is empty or cut.
         """
 
 class Cap_fuel_card_fees(Protocol):
@@ -141886,7 +142322,7 @@ class Prv_aarp(Protocol):
 
     async def searchOffers(self, args: Prv_aarp_searchOffers_args_In | None = None, /) -> Prv_aarp_AarpOfferResults_Out:
         """Finds AARP member discounts and benefits by keyword or category (hotels, restaurants,
-        insurance, …), with the count per category.
+        cruises, …), with the count per category.
         """
 
     async def signup(self, args: Any, /) -> Prv_aarp_signup_return_u0_Out | Prv_aarp_signup_return_u1_Out | Prv_aarp_signup_return_u2_Out | Prv_aarp_signup_return_u3_Out:
@@ -142353,10 +142789,9 @@ class Prv_achosahw(Protocol):
         endpoint the site's own configurator calls. `state` is required (call listStates() for
         the current list); `coverageLevel`, `term` and `propertyType` default to Core / Monthly
         / Single Family Home. A combination the state does not sell (e.g. a coverage tier not
-        offered in that state's price region) returns `isAvailable: false` and `price: 0` rather
-        than throwing, matching the site's own "Not Available For Sale" state. THROWS on an
-        unknown state or an unrecognized coverageLevel/term/propertyType value, naming the
-        accepted set.
+        offered in that state's price region) returns `isAvailable: false` and `price: null`
+        with a note naming what the plan page offers, rather than throwing. THROWS on an unknown
+        state or an unrecognized coverageLevel/term/propertyType value, naming the accepted set.
         """
 
 class Prv_acqualinaresort(Protocol):
@@ -142772,11 +143207,11 @@ class Prv_agakhanhospitals(Protocol):
     """
 
     async def getHospitalInfo(self, location: str | Prv_agakhanhospitals_getHospitalInfo_location_u1_In, /) -> Prv_agakhanhospitals_AgakhanhospitalsHospitalInfo_Out:
-        """Aga Khan Hospital, Kisumu's contact info (address, hours, phone), emergency-services
-        blurb, department leadership, named patient-care facilities and top-level specialty
-        highlights — read straight off the hospital's own landing page. Takes a location name
-        (must be 'Kisumu'). For the full specialty-clinic catalog with per-clinic hours, contact
-        and service lists, call listSpecialties().
+        """One Aga Khan hospital's contact info (address, hours, phone), emergency-services blurb,
+        department leadership, named patient-care facilities and top-level specialty highlights,
+        read off the hospital's own page. Takes a location: 'Kisumu', 'Mombasa', 'Kisii', 'Dar
+        es Salaam', 'Mwanza' or 'Khorog'. For Kisumu's full specialty-clinic catalog with
+        per-clinic hours, contact and service lists, call listSpecialties().
         """
 
     async def listSpecialties(self, /) -> list[Prv_agakhanhospitals_AgakhanhospitalsSpecialty_Out]:
@@ -143294,8 +143729,8 @@ class Prv_alaskaair(Protocol):
 
     async def listAirports(self, args: Prv_alaskaair_AlaskaListAirportsArgs_In | None = None, /) -> list[Prv_alaskaair_AlaskaAirport_Out]:
         """Every airport bookable on alaskaair.com (~1,400, partners included); isAlaska marks the
-        ones Alaska Airlines flies itself. Filter by query (code or name substring), alaskaOnly,
-        or country.
+        ones Alaska Airlines flies itself. Filter by query (code, part of a name, or a US
+        state), alaskaOnly, or country.
         """
 
     async def searchCities(self, args: Prv_alaskaair_AlaskaSearchCitiesArgs_In, /) -> list[Prv_alaskaair_AlaskaCity_Out]:
@@ -143413,10 +143848,11 @@ class Prv_alibaba(Protocol):
         activity counts. Pauses for sign-in when the caller has none.
         """
 
-    async def listMessages(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaAccountPage_Out:
-        """The signed-in caller's Alibaba.com message centre page (raw HTML, an empty frame: it
-        holds no conversations). To read supplier messages use listConversations, then
-        getThread. Pauses for sign-in when needed.
+    async def listMessages(self, args: Prv_alibaba_alibabaListConversationsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaConversationList_Out:
+        """The signed-in buyer's supplier messages, newest conversation first: the same rows as
+        listConversations (conversationId, supplier, last message, `lastFrom`, time, unread
+        count). To read all the messages of one, pass its conversationId to getThread. Pauses
+        for sign-in when needed.
         """
 
     async def listOrders(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaOrderList_Out:
@@ -145096,12 +145532,12 @@ class Prv_aquaphoenixsci(Protocol):
     product's real price, stock status and add-to-cart/checkout URL.
     """
 
-    async def browseCategory(self, category: str, /) -> list[Prv_aquaphoenixsci_AquaphoenixsciListing_Out]:
+    async def browseCategory(self, category: str, page: float | None = None, /) -> list[Prv_aquaphoenixsci_AquaphoenixsciListing_Out]:
         """Lists real products in one of AquaPhoenix's catalog categories, e.g.
         "testing-supplies/test-kits" or "feed-and-control-equipment/pumps-accessories" — real
         SKU, name, product path, and either a real anonymous price or a note that the SKU
-        requires a business account. THROWS naming the closed set of real category paths on an
-        unknown one.
+        requires a business account, 100 products to a page. THROWS naming the closed set of
+        real category paths on an unknown one.
         """
 
     async def getProduct(self, path: str, /) -> Prv_aquaphoenixsci_AquaphoenixsciProduct_Out:
@@ -145390,11 +145826,16 @@ class Prv_article_com(Protocol):
         """
 
 class Prv_artificialanalysis_ai(Protocol):
-    """Read Artificial Analysis's public AutomationBench-AA model leaderboard."""
+    """Read Artificial Analysis's AI model rankings, evaluation by evaluation
+    (AutomationBench-AA, GPQA Diamond, Humanity's Last Exam and more).
+    """
 
     async def getEvaluation(self, evaluation: str | None = None, /) -> list[Prv_artificialanalysis_ai_ArtificialAnalysisEvaluationRow_Out]:
-        """Returns the public AutomationBench-AA leaderboard. Call without an argument for
-        AutomationBench-AA, or pass its evaluation slug or URL.
+        """Ranks AI models on one Artificial Analysis evaluation, best first: score, maker, token
+        prices and output speed for the models the site's leaderboard lists or the evaluation's
+        own page features. No argument reads AutomationBench-AA; or pass an evaluation slug or
+        URL, such as gpqa-diamond or humanitys-last-exam. Scores are on the evaluation's own
+        scale, mostly 0 to 1.
         """
 
 class Prv_artpix3d(Protocol):
@@ -145626,7 +146067,7 @@ class Prv_atlasoceanvoyages(Protocol):
 
     async def searchVoyages(self, args: Prv_atlasoceanvoyages_searchVoyages_args_In | None = None, /) -> Prv_atlasoceanvoyages_AtlasVoyageSearchResult_Out:
         """Runs the /search voyage finder over all 180 currently-published itineraries, filtered by
-        destination (substring, e.g. "Antarctica"), ship (substring, e.g. "World Voyager"),
+        destination (its words, e.g. "Antarctica"), ship (its words, e.g. "World Voyager"),
         duration bounds, departure-date bounds and a free-text title match, sorted by departure
         date. Takes no argument for the full unfiltered list (capped at `limit`, default 20, max
         50). `totalMatched` is the count BEFORE the cap, so a caller can tell "20 of 20" from
@@ -146430,9 +146871,9 @@ class Prv_barletta(Protocol):
 
     async def searchModels(self, query: str | None = None, /) -> list[Prv_barletta_BarlettaModelSummary_Out]:
         """Lists every current Barletta floorplan from the public "Build Your Pontoon Boat" gallery
-        — model id, name and its builder URL. `query` (optional) narrows the list by a
-        case-insensitive substring match on the name, e.g. "aria". The `modelId` on each row is
-        what getConfigurator and priceConfiguration take.
+        — model id, name and its builder URL. `query` (optional) narrows the list by the words
+        of the name, e.g. "aria". The `modelId` on each row is what getConfigurator and
+        priceConfiguration take.
         """
 
     async def getConfigurator(self, modelId: str, /) -> Prv_barletta_BarlettaConfigurator_Out:
@@ -146736,8 +147177,8 @@ class Prv_bcparkscamping(Protocol):
     """
 
     async def searchCampgrounds(self, query: str, /) -> list[Prv_bcparkscamping_BcParksCampground_Out]:
-        """Given a free-text substring, returns every BC Parks campground whose short or full name
-        matches, with its resourceLocationId for checkAvailability.
+        """Given words of a campground's name, returns every BC Parks campground whose short or
+        full name matches, with its resourceLocationId for checkAvailability.
         """
 
     async def checkAvailability(self, arg: Prv_bcparkscamping_checkAvailability_arg_In, /) -> Prv_bcparkscamping_BcParksAvailabilityResult_Out:
@@ -146897,14 +147338,15 @@ class Prv_benelliusa(Protocol):
         """
 
 class Prv_bennington(Protocol):
-    """Bennington's pontoon/tritoon model catalog — length, beam and standard-feature specs
-    read off each model's own page (S, SX today).
+    """Bennington's pontoon/tritoon model catalog — every line's starting price and lengths,
+    with overall length, beam and features for S and SX.
     """
 
     async def search(self, args: Prv_bennington_search_args_In | None = None, /) -> Prv_bennington_search_return_Out:
-        """Lists Bennington's pontoon/tritoon model series with their published length overall,
-        beam and feature specs, read off each model's own page. Pass { model: "sx" } for one
-        model, or omit args for every known model.
+        """Lists Bennington's pontoon/tritoon lines (S-One, S, SX, LX Sport, L Bowrider, M, RX
+        Sport, R Bowrider, R, QX, Q) with the starting US price and available lengths, plus
+        overall length, beam and feature text for S and SX. Pass { model: "Q" } for one line, or
+        omit args for all.
         """
 
 class Prv_bestbuy(Protocol):
@@ -147032,10 +147474,10 @@ class Prv_bestmcp_dev(Protocol):
 
     async def search(self, query: str | None = None, /) -> Prv_bestmcp_dev_search_return_Out:
         """Searches bestmcp.dev's top-ranked MCP-server listing by keyword against name,
-        description and category, or returns the full top-ranked listing with no argument.
-        bestmcp.dev's own `?q=` parameter does not filter (measured 2026-11-09), so this filters
-        locally over the site's visible top 24 of its 143 indexed servers — `warnings` says when
-        the real catalogue is larger than what was searched.
+        description, category and language, or returns the full top-ranked listing with no
+        argument. bestmcp.dev's own `?q=` parameter does not filter (measured 2026-11-09), so
+        this filters locally over the site's visible top 24 of its 143 indexed servers —
+        `warnings` says when the real catalogue is larger than what was searched.
         """
 
 class Prv_bhphoto(Protocol):
@@ -147469,9 +147911,9 @@ class Prv_bishops(Protocol):
         """
 
     async def findLocation(self, query: str, /) -> list[Prv_bishops_BishopsLocation_Out]:
-        """Resolves a slug/neighborhood query (e.g. "lowry") to the matching real Bishops
-        location(s) — name, address, phone, hours, and the Zenoti centerId listServices and
-        checkAvailability need. Call listLocations() first for the real slugs.
+        """Finds the Bishops locations a neighborhood, town or state names ("lowry", "Portland",
+        "Texas"), with name, address, phone, hours and the Zenoti centerId listServices and
+        checkAvailability need.
         """
 
     async def listServices(self, centerId: str, query: str | None = None, /) -> list[Prv_bishops_BishopsService_Out]:
@@ -147655,10 +148097,10 @@ class Prv_bluesignal(Protocol):
 
     async def searchJobs(self, args: Prv_bluesignal_BlueSignalSearchJobsArgs_In | None = None, /) -> list[Prv_bluesignal_BlueSignalJobSummary_Out]:
         """Searches Blue Signal's 270+ live job openings (bluesignal.com/search-jobs, backed by
-        Loxo). Filters honestly by `keywords` (title substring), `location` (substring) and
-        `remote` (boolean) — the same combined filter the site's own widget offers only as
-        manual UI controls it will not run for an agent. `limit` caps rows returned (default 25,
-        max 100). Call with no args to browse the current board.
+        Loxo). Filters honestly by `keywords` (words of the title), `location` (words of the
+        location) and `remote` (boolean) — the same combined filter the site's own widget offers
+        only as manual UI controls it will not run for an agent. `limit` caps rows returned
+        (default 25, max 100). Call with no args to browse the current board.
         """
 
     async def getJob(self, args: Prv_bluesignal_BlueSignalGetJobArgs_In, /) -> Prv_bluesignal_BlueSignalJobDetail_Out:
@@ -148323,8 +148765,8 @@ class Prv_bodyrok(Protocol):
 
     async def listStudios(self, args: Prv_bodyrok_ListStudiosArgs_In | None = None, /) -> list[Prv_bodyrok_BodyrokStudio_Out]:
         """Lists BODYROK studios (slug, name, state/region, open or coming soon, page URL),
-        optionally filtered by state or name, or by a city/ZIP/postcode (nearest first, with
-        distanceMiles). The entry point.
+        optionally filtered by state or name, or by city; a US ZIP with no studio of its own
+        gives the nearest, with distanceMiles. The entry point.
         """
 
 class Prv_boglewinery(Protocol):
@@ -149295,15 +149737,16 @@ class Prv_businessinsider_com(Protocol):
         """
 
     async def getMarketQuote(self, args: Prv_businessinsider_com_GetMarketQuoteArgs_In, /) -> Prv_businessinsider_com_BusinessInsiderMarketSnapshot_Out:
-        """Reads a live quote snapshot (current value, previous close, change, bid/ask, volume,
-        market cap, day and 52-week range) off a markets.businessinsider.com page, given a stock
-        symbol or the page URL of an index, currency pair, commodity or bond.
+        """Reads a live quote snapshot (current value, previous close, change, and what the page
+        prints of market cap, volume, open, day and 52-week range) off Business Insider's quote
+        page, given a stock symbol or the page URL of a stock, index, currency pair, crypto
+        currency or commodity.
         """
 
     async def findTicker(self, args: Prv_businessinsider_com_FindTickerArgs_In, /) -> list[Prv_businessinsider_com_BusinessInsiderTickerMatch_Out]:
-        """Resolves a company name to matching stock listings on markets.businessinsider.com (name,
-        ticker, ISIN, quote page URL), best match first, e.g. "Apple" -> AAPL. Feed a match's
-        symbol or url to getMarketQuote.
+        """Resolves a ticker symbol ("AAPL"), or a currency, commodity, bitcoin or ethereum name,
+        to its Business Insider listing (name, symbol, quote page URL). The site retired its
+        company-name search: find a symbol by company name with yahoo_finance.searchSymbols.
         """
 
     async def getArticle(self, args: Prv_businessinsider_com_GetArticleArgs_In, /) -> Prv_businessinsider_com_BusinessInsiderArticleRecord_Out:
@@ -149456,9 +149899,10 @@ class Prv_byltbasics(Protocol):
         """Lists BYLT Basics' 'Custom N Pack' bundle kits — each its own product with a single
         variant priced at the real, already-discounted bundle price (e.g. $74 vs a $105
         compare-at for a 3-pack). Called bare it returns every kit across the catalog;
-        `category` narrows by a substring of the title (e.g. 'Signature', 'LUX', 'Socks'). Each
-        row carries `itemsRequired` (3 or 5, parsed from the kit's own title) — the number of
-        colors a shopper must pick — and the numeric `variantId` `buildPackHandoff` needs.
+        `category` keeps the kits whose name holds every word given, singular or plural (e.g.
+        'Signature', 'polos', 'socks'). Each row carries `itemsRequired` (3 or 5, parsed from
+        the kit's own title) — the number of colors a shopper must pick — and the numeric
+        `variantId` `buildPackHandoff` needs.
         """
 
     async def getPackOptions(self, handle: str, /) -> Prv_byltbasics_byltbasicsPackOptions_Out:
@@ -152028,9 +152472,10 @@ class Prv_chriscraft(Protocol):
     async def searchModels(self, query: str | None = None, /) -> list[Prv_chriscraft_ChriscraftModelSummary_Out]:
         """Lists every current Chris-Craft model+boat-type combination from the public "Build Your
         Own" gallery — model id, boat type (STERNDRIVE/OUTBOARD/SURF), name and its
-        build.chriscraft.com builder URL. `query` (optional) narrows the list by a
-        case-insensitive substring match on the name, e.g. "sportster". The `modelId`/`boatType`
-        pair on each row is what getConfigurator and priceConfiguration take.
+        build.chriscraft.com builder URL. `query` (optional) narrows the list to the models
+        whose name and boat type hold every word of it, e.g. "sportster". The
+        `modelId`/`boatType` pair on each row is what getConfigurator and priceConfiguration
+        take.
         """
 
     async def getConfigurator(self, modelId: str, boatType: Literal["STERNDRIVE"] | Literal["OUTBOARD"] | Literal["SURF"], /) -> Prv_chriscraft_ChriscraftConfigurator_Out:
@@ -152065,9 +152510,8 @@ class Prv_christianbrothersauto(Protocol):
     async def getShopDetails(self, args: Prv_christianbrothersauto_GetShopDetailsArgs_In, /) -> Prv_christianbrothersauto_ChristianBrothersAutoShop_Out:
         """Resolves a Christian Brothers Automotive shop — by its scheduler slug ("liberty-lake"),
         a plain city/franchise name ("Liberty Lake"), or a scheduler.cbac.com/cbac.com shop URL
-        — to that shop's real public details: address, hours, phone, whether its online
-        scheduler is live, and its own list of bookable services with the site's own service
-        ids.
+        — to that shop's real public details: address, phone, whether its online scheduler is
+        live, and its own list of bookable services with the site's own service ids.
         """
 
     async def checkAppointmentAvailability(self, args: Prv_christianbrothersauto_CheckAppointmentAvailabilityArgs_In, /) -> Prv_christianbrothersauto_ChristianBrothersAutoAvailability_Out:
@@ -152295,8 +152739,8 @@ class Prv_classicrockfab(Protocol):
     """
 
     async def listAppointmentTypes(self, locationQuery: str | None = None, /) -> list[Prv_classicrockfab_ClassicRockAppointmentType_Out]:
-        """Lists Classic Rock's public design-center appointment types, optionally filtered by a
-        location substring (e.g. "Mechanicsburg", "Pittsburgh").
+        """Lists Classic Rock's public design-center appointment types, optionally filtered by the
+        words of a place (e.g. "Mechanicsburg", "Pittsburgh").
         """
 
     async def checkAvailability(self, arg: Prv_classicrockfab_checkAvailability_arg_In, /) -> Prv_classicrockfab_ClassicRockAvailability_Out:
@@ -152929,9 +153373,29 @@ class Prv_cleveland_clinic(Protocol):
         locations and departments, each with its url.
         """
 
+    async def searchHealthEssentials(self, args: Prv_cleveland_clinic_SearchHealthEssentialsArgs_In, /) -> Prv_cleveland_clinic_EssentialsPage_Out:
+        """Search the Health Essentials blog by words; each row's url goes to
+        getHealthEssentialsArticle.
+        """
+
+    async def getHealthEssentialsArticle(self, args: Prv_cleveland_clinic_GetHealthEssentialsArticleArgs_In, /) -> Prv_cleveland_clinic_EssentialsArticle_Out:
+        """Read one Health Essentials blog article by url or slug: title, date, tags and the full
+        text by section.
+        """
+
+    async def listPodcastEpisodes(self, args: Prv_cleveland_clinic_ListPodcastEpisodesArgs_In, /) -> Prv_cleveland_clinic_PodcastEpisodePage_Out:
+        """List the episodes of one Cleveland Clinic podcast, newest first, with air date,
+        description and url.
+        """
+
+    async def listOpenSchedulingSlots(self, args: Prv_cleveland_clinic_ListOpenSchedulingSlotsArgs_In, /) -> Prv_cleveland_clinic_OpenSlotPage_Out:
+        """List open new-patient adult primary care appointment times from MyChart open scheduling,
+        without booking.
+        """
+
     async def searchDrugs(self, args: Prv_cleveland_clinic_SearchDrugsArgs_In, /) -> Prv_cleveland_clinic_HealthTopicPage_Out:
-        """Find drugs and supplements in the Cleveland Clinic drug library by name; each row's url
-        goes to getDrug.
+        """Find drugs and supplements in the Cleveland Clinic drug library by generic name
+        (acetaminophen, not Tylenol); each row's url goes to getDrug.
         """
 
     async def getDrug(self, args: Prv_cleveland_clinic_GetDrugArgs_In, /) -> Prv_cleveland_clinic_HealthArticle_Out:
@@ -153630,9 +154094,11 @@ class Prv_cnn(Protocol):
 
     async def searchArticles(self, args: Prv_cnn_SearchArticlesArgs_In, /) -> list[Prv_cnn_cnnSearchResult_Out]:
         """Search CNN — takes what a person would say ("breaking news", "inflation", "2024
-        election") and returns matching articles and videos, newest first, with headline,
-        snippet, content type (`NewsArticle`, `VideoObject`), thumbnail, URL and last-modified
-        time. Up to 50 per call (`limit`, default 10); pass `offset` for the next page.
+        election") and returns matching articles and videos, newest first (pass `sort:
+        "relevance"` when the words are a name or a subject: the newest list also carries
+        stories that only share one word), with headline, snippet, content type (`NewsArticle`,
+        `VideoObject`), thumbnail, URL and last-modified time. Up to 50 per call (`limit`,
+        default 10); pass `offset` for the next page.
         """
 
     async def listHeadlines(self, section: str | None = None, /) -> list[Prv_cnn_cnnHeadline_Out]:
@@ -154038,9 +154504,10 @@ class Prv_consultnet(Protocol):
         """Searches ConsultNet's live job board and returns real, current openings — title,
         ConsultNet's own posting id, client location and the full description. `keywords`
         filters ConsultNet's own index server-side; `zip`+`miles` filters by radius. Omit the
-        argument, or pass {}, to list every open posting. An empty array is ConsultNet's own
-        answer (a real search matching nothing), never invented here — a block page or a moved
-        endpoint THROWS instead.
+        argument, or pass {}, to list the first 50 open postings; a search gives up to 200. An
+        empty array is ConsultNet's own answer (a real search matching nothing), never invented
+        here — a block page or a moved endpoint THROWS instead. `coverage.partial` on the answer
+        array is true when there may be more.
         """
 
 class Prv_context_dev(Protocol):
@@ -154201,9 +154668,8 @@ class Prv_corepoweryoga(Protocol):
 
     async def getWorkshop(self, args: Prv_corepoweryoga_getWorkshop_args_In, /) -> Prv_corepoweryoga_CorePowerYogaWorkshop_Out:
         """Gets one scheduled workshop at a studio — everything listWorkshops returns for it. Takes
-        the `id` a listWorkshops() row returns, or a case-insensitive substring of its `title`.
-        No login needed. Throws if no workshop in the date range (default: the next 30 days)
-        matches.
+        the `id` a listWorkshops() row returns, or words of its `title`. No login needed. Throws
+        if no workshop in the date range (default: the next 30 days) matches.
         """
 
     async def listOnDemandVideos(self, args: Prv_corepoweryoga_ListOnDemandVideosArgs_In | None = None, /) -> list[Prv_corepoweryoga_CorePowerYogaOnDemandVideo_Out]:
@@ -154232,8 +154698,8 @@ class Prv_corepoweryoga(Protocol):
     async def getChallenge(self, challenge: str, /) -> Prv_corepoweryoga_CorePowerYogaChallengeDetail_Out:
         """Gets one challenge's full detail — everything listChallenges returns for it plus its
         description, sign-up copy and success-page copy. Takes the `id` a listChallenges() row
-        returns, or a case-insensitive substring of its `title` or `adminTitle`. No login
-        needed. Throws if no challenge matches.
+        returns, or words of its `title` or `adminTitle`. No login needed. Throws if no
+        challenge matches.
         """
 
     async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_corepoweryoga_CorePowerYogaProfile_Out:
@@ -154407,6 +154873,7 @@ class Prv_costco(Protocol):
         """Costco's discounted gift cards and eGift cards (restaurants, movies, games, travel) —
         each card's brand, face value, the member price, and the savings. Optional `query`
         filters by brand or kind ("restaurant", "fandango"); `limit` defaults to 20.
+        `coverage.partial` on the answer array is true when there may be more.
         """
 
     async def findWarehouses(self, location: Prv_costco_findWarehouses_location_In, /) -> list[Prv_costco_CostcoWarehouse_Out]:
@@ -154787,7 +155254,7 @@ class Prv_cruiselakegeneva(Protocol):
     async def listTours(self, args: Prv_cruiselakegeneva_listTours_args_In | None = None, /) -> list[Prv_cruiselakegeneva_CruiseLakeGenevaTour_Out]:
         """Lists Cruise Lake Geneva's current tour lineup — real pricing, duration, ages and live
         availability for every narrated/dining/seasonal boat tour — filterable by tour-category
-        slug (e.g. "narrated-cruises"), availability, and a name substring. Default limit 20,
+        slug (e.g. "narrated-cruises"), availability, and words of its name. Default limit 20,
         max 50; the site carries 27 tours today.
         """
 
@@ -155026,7 +155493,8 @@ class Prv_customs_go_jp(Protocol):
         """Reads one chapter (1-97, or a full schedule chapter url) of Japan's import tariff
         schedule: every row's statistical code, HS code, description, base duty rates
         (General/Temporary/WTO/GSP/LDC), EPA rates by partner, units and law. Optional second
-        argument filters rows by code prefix or description text.
+        argument filters rows by code prefix or description text, with the lines under a
+        matching heading.
         """
 
 class Prv_cvs(Protocol):
@@ -155151,9 +155619,9 @@ class Prv_dailymail(Protocol):
 
     async def listTopics(self, args: Prv_dailymail_ListTopicsArgs_In | None = None, /) -> list[Prv_dailymail_DailymailTopic_Out]:
         """Daily Mail topic pages (people, places, teams, events) from its A–Z topics index: id
-        (the value browseTopic takes), name and url. Optional query keeps topics whose name
-        contains it ("apple"); optional limit, 1–2000, default 50. Throws when no topic matches
-        the query.
+        (the value browseTopic takes), name and url. Optional query keeps topics whose name has
+        every word of it ("apple"); optional limit, 1–2000, default 50. Throws when no topic
+        matches the query.
         """
 
     async def browseTopic(self, args: Prv_dailymail_BrowseTopicArgs_In, /) -> list[Prv_dailymail_DailymailArticle_Out]:
@@ -155189,8 +155657,9 @@ class Prv_dailymail(Protocol):
         """Daily Mail columnists from the columnists front, most columns first: name, how many
         current columns carry it, and the newest column's headline, article id, url and publish
         date. The page links no profile, so the names come from the capitalised headline prefix
-        ("DAN HODGES: …"); read a column with getArticle. Optional query keeps names containing
-        it, optional limit, 1–200, default 50. Throws when no columnist matches the query.
+        ("DAN HODGES: …"); read a column with getArticle. Optional query keeps names that hold
+        its words, optional limit, 1–200, default 50. Throws when no columnist matches the
+        query.
         """
 
     async def listPodcasts(self, args: Prv_dailymail_ListPodcastsArgs_In | None = None, /) -> list[Prv_dailymail_DailymailPodcast_Out]:
@@ -155489,9 +155958,9 @@ class Prv_dansons(Protocol):
         """Identifies which Pit Boss product(s) a free-text description matches — the same
         normalized substring match the registration page's own typeahead performs when a shopper
         types e.g. 'PB1230' or 'PB600HY'. Returns every registerable product whose title, SKU or
-        product id contains the (normalized) query; empty when nothing matches. Use this before
-        registering a product to confirm the exact model, without needing the shopper's serial
-        number or purchase info.
+        product id contains the (normalized) query, or failing that every word of it; empty when
+        nothing matches. Use this before registering a product to confirm the exact model,
+        without needing the shopper's serial number or purchase info.
         """
 
 class Prv_daraz(Protocol):
@@ -155821,13 +156290,15 @@ class Prv_dblp(Protocol):
         """Searches dblp's computer-science bibliography for papers whose TITLE contains every word
         of the query ("attention is all you need", "graph neural network survey"), closest title
         first. Each record carries authors in order, venue, year, type, DOI and its dblp url.
-        Slow — a query takes 5-30 s.
+        Slow — a query takes 5-30 s. `coverage.partial` on the answer array is true when there
+        may be more.
         """
 
     async def searchAuthors(self, query: str, opts: Prv_dblp_dblpSearchOptions_In | None = None, /) -> list[Prv_dblp_dblpAuthor_Out]:
         """Finds computer-science researchers on dblp whose name contains every word of the query
         ("knuth", "yann lecun"), most-published first, with their dblp person id, publication
-        count and profile url.
+        count and profile url. `coverage.partial` on the answer array is true when there may be
+        more.
         """
 
 class Prv_dc_medicaid(Protocol):
@@ -155838,11 +156309,11 @@ class Prv_dc_medicaid(Protocol):
     """
 
     async def searchProviders(self, args: Prv_dc_medicaid_DcMedicaidSearchArgs_In, /) -> Prv_dc_medicaid_DcMedicaidProviderSearch_Out:
-        """Search the DC Medicaid provider directory for enrolled providers by name ("LAST, FIRST"
-        or a clinic name), npi, city or zip (at least one). Returns each provider's Medicaid
-        provider ID, NPI, name, type, specialty, address, ZIP, phone, fax, languages and whether
-        they take new patients, paged (`page`, `pageSize` up to 100; the site caps a search at
-        500 matches).
+        """Search the DC Medicaid provider directory for enrolled providers by name (the whole name
+        as listed: "LAST, FIRST" or a clinic's full name), npi, city or zip (at least one).
+        Returns each provider's Medicaid provider ID, NPI, name, type, specialty, address, ZIP,
+        phone, fax, languages and whether they take new patients, paged (`page`, `pageSize` up
+        to 100; the site caps a search at 500 matches).
         """
 
 class Prv_dcregs(Protocol):
@@ -156002,8 +156473,9 @@ class Prv_deepmind(Protocol):
 
     async def listPublications(self, args: Prv_deepmind_ListPublicationsArgs_In | None = None, /) -> Prv_deepmind_DeepMindPublicationsPage_Out:
         """One page (30 rows, newest first) of DeepMind's research publications index at
-        deepmind.google/research — title, date, url. `query` filters that page's titles by
-        substring.
+        deepmind.google/research — title, date, url. `query` keeps the titles with its words:
+        from the whole index, or from one page when `page` is given too (`total` stays the count
+        of the whole index).
         """
 
     async def listBlogPosts(self, args: Prv_deepmind_ListBlogPostsArgs_In | None = None, /) -> list[Prv_deepmind_DeepMindBlogPost_Out]:
@@ -156205,6 +156677,7 @@ class Prv_deltadentalma(Protocol):
         """Searches Delta Dental of Massachusetts's live Find-a-Dentist directory near a ZIP,
         filtered by network, specialty, language and/or gender. Returns real in-network
         providers with address, phone, distance and accepts-new-patients status.
+        `coverage.partial` on the answer array is true when there may be more.
         """
 
     async def lastUpdated(self, /) -> Prv_deltadentalma_lastUpdated_return_Out:
@@ -156592,7 +157065,8 @@ class Prv_dexscreener(Protocol):
         needs no chain id, because it covers every chain at once. Results keep the site order
         and can include copycat tokens with inflated liquidity, so search the token contract
         address when you need exactly that token. Use getPair or getTokenPairs only when the
-        caller gives a chain together with a pair or token address.
+        caller gives a chain together with a pair or token address. `coverage.partial` on the
+        answer array is true when there may be more.
         """
 
 class Prv_dhl(Protocol):
@@ -158231,9 +158705,10 @@ class Prv_dropcatch(Protocol):
     """
 
     async def searchAuctions(self, args: Prv_dropcatch_SearchAuctionsArgs_In | None = None, /) -> Prv_dropcatch_searchAuctions_return_Out:
-        """Searches DropCatch's current auctions and pending-delete names by keyword, with filters
-        (record type, TLD, with bids, ending today), sort and paging. Each row has the high bid,
-        next valid bid (USD), bid counts, end time and record type. Pass a row's name and id to
+        """Searches DropCatch's running auctions and pending-delete names by keyword, with filters
+        (record type, TLD, with bids, ending today), sort and paging; `includeEnded: true` adds
+        auctions that are over. Each row has the high bid (null while nobody has bid), next
+        valid bid (USD), bid counts, end time and record type. Pass a row's name and id to
         getDomain or getBidHistory.
         """
 
@@ -158244,8 +158719,9 @@ class Prv_dropcatch(Protocol):
         """
 
     async def getBidHistory(self, args: Prv_dropcatch_GetBidHistoryArgs_In, /) -> Prv_dropcatch_getBidHistory_return_Out:
-        """The bids placed in one auction (auctionId from searchAuctions or getDomain), with bidder
-        alias, amount, proxy flag and time.
+        """The bids placed in one running auction (name and auctionId from one searchAuctions or
+        getDomain answer), with bidder alias, amount, proxy flag and time. DropCatch drops the
+        list when the auction ends.
         """
 
     async def listSearchFilters(self, /) -> Prv_dropcatch_listSearchFilters_return_Out:
@@ -158773,7 +159249,9 @@ class Prv_edmunds(Protocol):
         """Quick search of Edmunds forum posts (top matches, with author and thread id)."""
 
     async def searchForums(self, args: Prv_edmunds_EdmundsSearchArgs_In, /) -> list[Prv_edmunds_EdmundsForumResult_Out]:
-        """Full-text search of the Edmunds car forums, e.g. { query: "Honda Accord lease" }."""
+        """Full-text search of the Edmunds car forums, e.g. { query: "Honda Accord lease" }.
+        `coverage.partial` on the answer array is true when there may be more.
+        """
 
 class Prv_eightfold(Protocol):
     """Open jobs on a company's Eightfold careers site (apply.careers.microsoft.com,
@@ -158846,7 +159324,7 @@ class Prv_elevenlabs(Protocol):
     async def listVoices(self, args: Prv_elevenlabs_listVoices_args_In | None = None, /) -> list[Prv_elevenlabs_elevenlabsVoiceListing_Out]:
         """Lists the voices in the caller's ElevenLabs account (premade, cloned and library voices)
         via ElevenLabs' documented `GET /v1/voices` — or finds an existing voice by name: `name`
-        narrows to voices whose name contains it, case-insensitive, exact matches first. Returns
+        narrows to voices whose name has its words, in any order, exact matches first. Returns
         each voice's id, which `synthesize`'s `voiceId` accepts, so a caller who knows a voice's
         name never has to dig its id out of the ElevenLabs dashboard. Requires an ElevenLabs API
         key — see this provider's `auth`.
@@ -160468,8 +160946,7 @@ class Prv_fandango(Protocol):
     async def getShowtimes(self, args: Prv_fandango_FandangoShowtimesArgs_In, /) -> Prv_fandango_FandangoShowtimesResult_Out:
         """Theaters near a US ZIP code on one date, each with the movies it is showing and every
         showtime (format, sold-out flag, Fandango ticket link). Pass `movie` to keep only titles
-        containing that text. Ten theaters a page, nearest first; `totalPages` says how many
-        more.
+        with its words. Ten theaters a page, nearest first; `totalPages` says how many more.
         """
 
     async def listMoviesInTheaters(self, /) -> Prv_fandango_FandangoMoviePage_Out:
@@ -161668,6 +162145,22 @@ class Prv_flightradar24(Protocol):
         An unknown code throws a not-found error.
         """
 
+class Prv_flightstats(Protocol):
+    """Live flight status for any airline by flight number and date, including small regional
+    carriers: times, delays, cancellations, gates and aircraft, from FlightStats.
+    """
+
+    async def getFlightStatus(self, args: Prv_flightstats_flightstatsStatusArgs_In, /) -> Prv_flightstats_flightstatsStatusResult_Out:
+        """Live status of one flight on any airline with an IATA code (including small regional
+        carriers such as Pacific Coastal, "8P"), from FlightStats. Pass `airline` +
+        `flightNumber` (or "8P580") and the departure `date` ("YYYY-MM-DD"). Returns one row per
+        leg that number flies that day: status, delay wording, scheduled / estimated / actual
+        times with UTC offsets, airports, gate, terminal, baggage belt, aircraft and tail
+        number, and who operates a codeshare. FlightStats publishes only about three days either
+        side of today; a date outside that throws and names the window. An empty `flights` comes
+        with a warning saying why.
+        """
+
 class Prv_flipkart(Protocol):
     """Searches Flipkart (India's marketplace) and reads a product page by URL: title, price in
     INR, list price, stock, rating, images.
@@ -162477,7 +162970,7 @@ class Prv_foxnews(Protocol):
 
     async def searchArticles(self, args: Prv_foxnews_SearchArticlesArgs_In, /) -> Prv_foxnews_searchArticles_return_Out:
         """Searches Fox News stories matching free text, returning each hit's title, description,
-        url, section, authors, publication date and image, newest first with paging.
+        url, section, publication date and image, newest first, up to 100 matches with paging.
         """
 
     async def getArticle(self, args: Prv_foxnews_getArticle_args_In, /) -> Prv_foxnews_FoxnewsArticle_Out:
@@ -165020,8 +165513,8 @@ class Prv_gomry(Protocol):
         """
 
     async def getSponsorOffer(self, args: Prv_gomry_SponsorOfferArgs_In, /) -> Prv_gomry_getSponsorOffer_return_Out:
-        """Reads Gomry's current public sponsor offer for one event; an empty offers array means no
-        offer is available.
+        """Reads Gomry's current public sponsor offers for one event, with their count; count 0
+        means the event has none. An event id Gomry does not hold is refused.
         """
 
 class Prv_goodreads(Protocol):
@@ -167594,9 +168087,9 @@ class Prv_hipcamp(Protocol):
     """
 
     async def search(self, destination: str, /) -> Prv_hipcamp_HipcampSearchResult_Out:
-        """Given a destination name (a national park, region, or city), returns Hipcamp's curated
-        top campground listings there, with a warning when Hipcamp has more listings in the area
-        than its page shows.
+        """Given a destination name (a national park, region, city, state or county in the US, UK,
+        Canada, Australia or France), returns Hipcamp's curated top campground listings there,
+        with a warning when Hipcamp has more listings in the area than its page shows.
         """
 
 class Prv_historymaker(Protocol):
@@ -168992,6 +169485,20 @@ class Prv_ign(Protocol):
     the caller's Playlist library, lists and reviews.
     """
 
+    async def followGame(self, args: Prv_ign_IgnFollowGameArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnGameFollow_Out:
+        """Follows or unfollows a game on the caller's Playlist, keeping the other followed games."""
+
+    async def deleteUserReview(self, args: Prv_ign_IgnDeleteReviewArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnReviewDeleted_Out:
+        """Deletes the caller's Playlist review of a game."""
+
+    async def deleteList(self, args: Prv_ign_IgnDeleteListArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnListDeleted_Out:
+        """Deletes one of the caller's Playlist lists."""
+
+    async def writeUserReview(self, args: Prv_ign_IgnWriteReviewArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnReviewWritten_Out:
+        """Writes the caller's Playlist review of a game (recommend or not, score, text), replacing
+        any earlier one; private unless isPrivate is false.
+        """
+
     async def addToList(self, args: Prv_ign_IgnAddToListArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnListAddition_Out:
         """Adds a game to one of the caller's Playlist lists."""
 
@@ -169313,8 +169820,9 @@ class Prv_ikea(Protocol):
         """
 
     async def removeFromCart(self, args: Prv_ikea_RemoveFromCartArgs_In, /) -> Prv_ikea_removeFromCart_return_Out:
-        """Removes an item from a cart. Also returns `checkout`: the product-page handoff for what
-        is left, or a refusal when the cart is now empty.
+        """Removes an item from a cart; `removedItemNo` is that item, or null when the cart did not
+        hold it. Also returns `checkout`: the product-page handoff for what is left, or a
+        refusal when the cart is now empty.
         """
 
     async def addToFavorites(self, args: Prv_ikea_AddToFavoritesArgs_In, /) -> Prv_ikea_IkeaFavoritesList_Out:
@@ -169327,8 +169835,8 @@ class Prv_ikea(Protocol):
         omitted.
         """
 
-    async def removeFromFavorites(self, args: Prv_ikea_RemoveFromFavoritesArgs_In, /) -> Prv_ikea_IkeaFavoritesList_Out:
-        """Removes a product from a favorites list."""
+    async def removeFromFavorites(self, args: Prv_ikea_RemoveFromFavoritesArgs_In, /) -> Prv_ikea_removeFromFavorites_return_Out:
+        """Removes a product from a favorites list; an item that is not on it is refused."""
 
     async def getAccessoryRecommendations(self, args: Prv_ikea_IkeaGetAccessoryRecommendationsArgs_In, /) -> list[Prv_ikea_IkeaGetAccessoryRecommendationsResult_item_Out]:
         """Returns recommended accessories for a product, with each accessory’s product number,
@@ -169796,8 +170304,8 @@ class Prv_independent(Protocol):
         """
 
     async def listTopics(self, args: Prv_independent_ListTopicsArgs_In | None = None, /) -> Prv_independent_ListTopicsResult_Out:
-        """Lists Independent topic pages starting with one letter or digit, optionally filtered by
-        a name fragment.
+        """Lists or finds Independent topic pages (e.g. climate-change, brexit) by name or first
+        letter.
         """
 
     async def getTopicArticles(self, args: Prv_independent_GetTopicArticlesArgs_In, /) -> Prv_independent_GetTopicArticlesResult_Out:
@@ -169806,9 +170314,7 @@ class Prv_independent(Protocol):
         """
 
     async def listAuthors(self, args: Prv_independent_ListAuthorsArgs_In | None = None, /) -> Prv_independent_ListAuthorsResult_Out:
-        """Finds Independent writers whose profile slug starts with one letter, optionally filtered
-        by a name fragment. Feeds getAuthorArticles.
-        """
+        """Finds Independent writers by name; the door for getAuthorArticles."""
 
     async def getAuthorArticles(self, args: Prv_independent_GetAuthorArticlesArgs_In, /) -> Prv_independent_GetAuthorArticlesResult_Out:
         """Gets one writer's name and their latest articles from their profile page. Takes a
@@ -169852,7 +170358,7 @@ class Prv_infor_cloudsuite(Protocol):
 
     async def listJobs(self, company: str, options: Prv_infor_cloudsuite_InforCloudSuiteListOptions_In, /) -> Prv_infor_cloudsuite_InforCloudSuiteBoard_Out:
         """Open jobs on one Infor CloudSuite HCM job board, live, until `maxJobs` (default 200, at
-        most 1000), 20 a page. `company` is the board URL
+        most 1000). `company` is the board URL
         ("https://css-leememorial-prd.inforcloudsuite.com/hcm/Jobs/form/JobBoard(1000,EXTERNAL).JobSearchCompositeForm?csk.JobBoard=EXTERNAL&csk.HROrganization=1000");
         `query` is the board's fuzzy keyword filter (it also returns near titles). The board
         sends no count, so `total` is null unless the read reached its end. Throws,
@@ -169878,8 +170384,8 @@ class Prv_instacart(Protocol):
     """
 
     async def findLocation(self, query: str, /) -> Prv_instacart_InstacartLocation_Out:
-        """Turns a ZIP code or address text into the location every other Instacart function takes
-        — postal code plus latitude/longitude — with the city and state it resolved to.
+        """Turns a ZIP code, city or address text into the location every other Instacart function
+        takes — postal code plus latitude/longitude — with the city and state it resolved to.
         """
 
     async def listStores(self, args: Prv_instacart_InstacartListStoresArgs_In, /) -> list[Prv_instacart_InstacartStore_Out]:
@@ -169965,12 +170471,12 @@ class Prv_instacart(Protocol):
         their address, with each slot's price.
         """
 
-    async def listOrders(self, args: Prv_instacart_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_instacart_SignedInOrderPage_Out:
-        """The signed-in customer's own Instacart orders, newest first — order id, when, the store,
-        Instacart's own status, total, item count and the order's page. Pages with `nextCursor`.
-        Reads the site's own CurrentUser and OrderDeliveriesConnection through the caller's own
-        browser via Bowmark Buddy; a guest (which Instacart answers with an empty list) pauses
-        the run for sign-in, never answers [].
+    async def listOrders(self, args: Prv_instacart_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_instacart_InstacartOrderPage_Out:
+        """The signed-in customer's own Instacart orders, newest first — order id, delivery id,
+        when, the store, Instacart's own status, total, item count and the order's page. Pages
+        with `nextCursor`. Reads the site's own Order history through the caller's own browser
+        via Bowmark Buddy; a guest (which Instacart answers with an empty list) pauses the run
+        for sign-in, never answers [].
         """
 
     async def listMyAddresses(self, opts: ConnectionOption | None = None, /) -> list[Prv_instacart_InstacartAddress_Out]:
@@ -171873,8 +172379,10 @@ class Prv_kbb(Protocol):
     async def getTrimPricing(self, make: str, model: str, year: float | None = None, /) -> list[Prv_kbb_KbbTrimPricing_Out]:
         """Reads kbb.com's own per-trim MSRP and Fair Purchase Price for a make and model, e.g.
         "Tesla", "Model 3" — kbb.com's own URL slugging, so a caller's ordinary make/model words
-        work directly. Optional model year defaults to kbb.com's current year. THROWS on a
-        make/model kbb.com has no page for, rather than returning an empty array.
+        work directly. A truck sold in several cabs answers every cab's trims, each named in
+        modelName. Optional model year defaults to kbb.com's current year; for a past year msrp
+        is the price when new. THROWS on a make/model kbb.com has no page for, rather than
+        returning an empty array.
         """
 
 class Prv_keepa(Protocol):
@@ -172359,8 +172867,8 @@ class Prv_kohls(Protocol):
 
     async def getProduct(self, url: str, /) -> Prv_kohls_KohlsProductDetail_Out:
         """Reads one Kohl's product page from the product url search returns: title, brand,
-        description, rating and review count, price, and each SKU's offer with availability.
-        Sizes and colours are not included yet.
+        description, rating and review count, and every colour and size with its price, regular
+        price and stock (sold out ones included).
         """
 
     async def listCategories(self, /) -> list[Prv_kohls_KohlsCategory_Out]:
@@ -175463,8 +175971,9 @@ class Prv_lyreco(Protocol):
     """Lyreco's Swedish B2B office supplies webshop — search and per-product guest pricing."""
 
     async def search(self, query: str, /) -> list[Prv_lyreco_LyrecoSearchResult_Out]:
-        """Runs Lyreco's Swedish webshop search for office supplies and returns matching product
-        rows (product name, product URL, thumbnail image), dedup by URL.
+        """Runs Lyreco's Swedish webshop search for office supplies and returns the first 12
+        matching product rows (product name, product URL, thumbnail image), dedup by URL. The
+        array's `coverage.available` is how many products the search found.
         """
 
     async def getProduct(self, url: str, /) -> Prv_lyreco_LyrecoProduct_Out:
@@ -176197,9 +176706,9 @@ class Prv_marriott(Protocol):
         """Lists Marriott-family properties published on the site's own hotel-sitemap directory for
         one US state or country (`place`, e.g. "Maryland", "France" — never a bare city or
         landmark, which this directory does not index per property). `query` (optional) narrows
-        the list by a case-insensitive substring match against each property's own display name,
-        which often but not always carries a city. Returns each property's marsha id, name,
-        brand and overview URL.
+        the list to the properties whose own display name holds every word of it, which often
+        but not always carries a city. Returns each property's marsha id, name, brand and
+        overview URL.
         """
 
     async def getLoyaltyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_marriott_MarriottLoyaltyAccount_Out:
@@ -176492,14 +177001,14 @@ class Prv_mcp_registry(Protocol):
         """
 
 class Prv_mcp_so(Protocol):
-    """The mcp.so directory of published MCP servers — substring-search listings by slug/name
-    and get each match's title, description, category, publisher and page url.
+    """The mcp.so directory of published MCP servers — search listings by the words of their
+    slug/name and get each match's title, description, category, publisher and page url.
     """
 
     async def search(self, query: str | Prv_mcp_so_search_query_u1_In, limit: float | None = None, /) -> Prv_mcp_so_McpSoSearchResult_Out:
         """Searches the mcp.so directory of published MCP servers. Pass `query` directly or in `{
-        query, limit }`; it is matched as a case-insensitive substring against each listing's
-        mcp.so SLUG (e.g. "firecrawl" matches `mcp.so/servers/firecrawl-firecrawl` and
+        query, limit }`; each of its words is looked for, in any order, in each listing's mcp.so
+        SLUG (e.g. "firecrawl" matches `mcp.so/servers/firecrawl-firecrawl` and
         `mcp.so/servers/firecrawl`) — not a full-text search of descriptions. `limit` caps how
         many matches are fetched and returned (default 10, max 25 — each one costs a separate
         request to that listing's own page). Returns `{ results, warnings }`: each result
@@ -176938,8 +177447,9 @@ class Prv_merriam_webster(Protocol):
         """Reads one grammar, usage or wordplay article by its link: title, date and body text."""
 
     async def searchArticles(self, args: Prv_merriam_webster_MerriamWebsterArticleSearchArgs_In | None = None, /) -> Prv_merriam_webster_MerriamWebsterArticleSearch_Out:
-        """Finds Merriam-Webster's grammar, usage and wordplay articles by topic, returning each
-        article's title and link.
+        """Finds Merriam-Webster's grammar, usage and wordplay articles by topic among the newest
+        ones on its two article pages (about 65, not the archive), returning each article's
+        title and link.
         """
 
     async def listGames(self, args: Prv_merriam_webster_MerriamWebsterNoArgs_In | None = None, /) -> Prv_merriam_webster_MerriamWebsterGames_Out:
@@ -177281,9 +177791,9 @@ class Prv_millisaraylar(Protocol):
         """
 
     async def getVisitingHours(self, query: str, /) -> Prv_millisaraylar_MillisaraylarVisitingHours_Out:
-        """Matches `query` against `getPalaces()`'s own listing (a substring match on the site's
-        own display name, e.g. "Topkapi" or "Dolmabahce") and reads that site's closed day(s)
-        and ticket-office opening/closing hours off its detail page.
+        """Matches `query` against `getPalaces()`'s own listing (its words, in any order, in the
+        site's own display name, e.g. "Topkapi" or "Dolmabahce") and reads that site's closed
+        day(s) and ticket-office opening/closing hours off its detail page.
         """
 
     async def getTicketPrices(self, query: str, /) -> Prv_millisaraylar_MillisaraylarTicketPrices_Out:
@@ -178366,7 +178876,7 @@ class Prv_muze_gov_tr(Protocol):
     """
 
     async def getVisitingHours(self, query: str, /) -> Prv_muze_gov_tr_MuzeVisitingHours_Out:
-        """Matches `query` against muze.gov.tr's own museum-highlight listing (a substring match on
+        """Matches `query` against muze.gov.tr's own museum-highlight listing (every word of it, in
         the site's own display name, e.g. "Galata Tower" or "Hagia Sophia") and reads that
         museum's opening/closing hours, ticket-office closing time and closed days straight off
         its detail page.
@@ -178388,29 +178898,29 @@ class Prv_mvphealthcare(Protocol):
 class Prv_my_auroramedicalspa_com(Protocol):
     """Reads Aurora Medical Spa's own live booking options — its locations, the treatment
     categories and services each one offers online with starting price and duration, and
-    which providers can perform a given service — off the site's own Korvue booking-platform
-    REST API, the way its booking page reads the same data client-side.
+    which providers can perform a given service — off the Zenoti webstore its booking page
+    moved to in December 2026.
     """
 
     async def listLocations(self, filters: Prv_my_auroramedicalspa_com_AuroraLocationSearchFilters_In | None = None, /) -> list[Prv_my_auroramedicalspa_com_AuroraLocation_Out]:
         """Lists every Aurora Medical Spa location (9 today), optionally narrowed by US state or
         city. Each row carries the locationId getServiceCategories/getServices/getProviders
-        take, plus address, phone, email, lat/lng and store hours.
+        take, plus address, phone, email and opening hours.
         """
 
-    async def getServiceCategories(self, locationId: float, /) -> list[Prv_my_auroramedicalspa_com_AuroraServiceCategory_Out]:
-        """Lists the treatment categories one location offers online (Botox, Injectable Treatments,
-        HydraFacial, Kybella, …). Each row carries the categoryId getServices takes.
+    async def getServiceCategories(self, locationId: str, /) -> list[Prv_my_auroramedicalspa_com_AuroraServiceCategory_Out]:
+        """Lists the treatment categories one location offers online (Injectables, Aesthetic
+        Services, Light Therapies, Other). Each row carries the categoryId getServices takes.
         """
 
-    async def getServices(self, locationId: float, categoryId: float, /) -> list[Prv_my_auroramedicalspa_com_AuroraService_Out]:
-        """Reads the live bookable services in one category at one location — name, starting price,
-        duration and description. Each row carries the serviceId getProviders takes.
+    async def getServices(self, locationId: str, categoryId: str, /) -> list[Prv_my_auroramedicalspa_com_AuroraService_Out]:
+        """Reads the live bookable services in one category at one location: name, starting price
+        and duration. Each row carries the serviceId getProviders takes.
         """
 
-    async def getProviders(self, locationId: float, serviceId: float, /) -> list[Prv_my_auroramedicalspa_com_AuroraProvider_Out]:
-        """Lists the providers who can perform one service at one location, including the site's
-        own -1 'First Available' option.
+    async def getProviders(self, locationId: str, serviceId: str, /) -> list[Prv_my_auroramedicalspa_com_AuroraProvider_Out]:
+        """Lists the providers who can perform one service at one location, each with their own
+        price for it.
         """
 
 class Prv_my_best_studio(Protocol):
@@ -178795,8 +179305,9 @@ class Prv_nationalbusinessfurniture(Protocol):
 
     async def searchProducts(self, query: str, /) -> list[Prv_nationalbusinessfurniture_NbfProductSummary_Out]:
         """Searches National Business Furniture's office-furniture catalog by free text (e.g.
-        "desk", "conference chair") and returns every match's SKU, name, entry URL and starting
-        price. The `sku` on each row is what getProduct takes.
+        "desk", "conference chair") and returns the first 100 matches, best first: SKU, name,
+        entry URL and starting price. The array's `coverage.available` is how many the store
+        found. The `sku` on each row is what getProduct takes.
         """
 
     async def getProduct(self, sku: str, /) -> Prv_nationalbusinessfurniture_NbfProduct_Out:
@@ -183134,8 +183645,8 @@ class Prv_pinterest(Protocol):
     async def listRelatedPins(self, pin: str | Prv_pinterest_PinterestPin_In, options: Prv_pinterest_listRelatedPins_options_In | None = None, /) -> Prv_pinterest_listRelatedPins_return_Out:
         """The "More like this" rail under a pin: the pins Pinterest recommends next, same row
         shape as `searchPins`, with a `bookmark` for the next page. Takes what `getPin` takes: a
-        numeric pin id or a whole row. Pinterest often answers an empty list at first while it
-        computes the feed, so this asks again up to six times, 1.5 s apart, and THROWS if every
+        numeric pin id or a whole row. Pinterest answers some addresses an empty list for a pin
+        that has related ones, so this asks again from up to three others and THROWS if every
         answer was empty rather than report "no related pins". `GET
         /resource/RelatedPinFeedResource/get/` with `{ pin, page_size: 12 }`. THROWS
         `PinterestInputError` on an empty or non-string pin id.
@@ -184684,10 +185195,9 @@ class Prv_promofarma(Protocol):
         """
 
     async def search(self, args: Prv_promofarma_PromofarmaSearchArgs_In, /) -> Prv_promofarma_PromofarmaSearchPage_Out:
-        """Searches promofarma.com for a brand or category name (e.g. "nuxe"). Returns a page: up
-        to `limit` products with prices in `results`, the listing's own count in `total`, and a
-        warning when `limit` held rows back. Free-text queries that match no brand/category
-        throw.
+        """Searches promofarma.com for a product, brand or category (e.g. "nuxe", "crema solar").
+        Returns a page: up to `limit` products with prices in `results`, the listing's own count
+        in `total`, and a warning when `limit` held rows back.
         """
 
 class Prv_prose(Protocol):
@@ -185097,8 +185607,8 @@ class Prv_puregym(Protocol):
 
     async def listGyms(self, args: Prv_puregym_PuregymListGymsArgs_In | None = None, /) -> list[Prv_puregym_PuregymGymRow_Out]:
         """Every PureGym gym in the UK (about 500), A to Z, with address and starting price;
-        `query` keeps gyms whose name or address contains the text (a town, street or postcode).
-        Slugs feed getGym.
+        `query` keeps gyms whose name or address has every word of it (a town, street or
+        postcode). Slugs feed getGym.
         """
 
     async def getGym(self, args: Prv_puregym_PuregymGymArgs_In, /) -> Prv_puregym_PuregymGym_Out:
@@ -186272,8 +186782,8 @@ class Prv_redfin(Protocol):
         county URL ("https://www.redfin.com/city/16163/WA/Seattle") or { regionId, regionType }
         (6 city, 1 neighborhood, 5 county). Filters (minPrice, maxPrice, minBeds, propertyType)
         run on the whole region (up to 5,000 homes); returns every match, at most 350 (`total`
-        counts them all), or the first `limit`. A ZIP or free-text place is refused — Redfin
-        blocks its place lookup — so find the city URL first.
+        counts them all), or the first `limit`. A ZIP or free-text place is refused: pass the
+        `url` findPlace answers for the city, neighborhood or county.
         """
 
     async def signup(self, args: Any, /) -> Prv_redfin_signup_return_u0_Out | Prv_redfin_signup_return_u1_Out | Prv_redfin_signup_return_u2_Out | Prv_redfin_signup_return_u3_Out:
@@ -187674,7 +188184,9 @@ class Prv_safetywing(Protocol):
         """Runs SafetyWing's own Nomad Insurance quote calculator (safetywing.com/nomad-insurance)
         for a real plan, age, coverage start date, duration and add-on selection, and returns
         the live computed price with a per-addon breakdown, plus SafetyWing's own
-        signup/purchase handoff URL for the priced product.
+        signup/purchase handoff URL for the priced product. READ `warnings`: a child (under 10
+        on Essential, under 18 on Complete) is sold only on an adult's policy, and add-ons the
+        Complete calculator does not price are named there.
         """
 
 class Prv_safeway(Protocol):
@@ -188739,10 +189251,11 @@ class Prv_sessionize(Protocol):
     and events
     """
 
-    async def searchSpeakers(self, query: str, /) -> Prv_sessionize_SessionizeSpeakerSearch_Out:
+    async def searchSpeakers(self, query: str | Prv_sessionize_searchSpeakers_query_u1_In, /) -> Prv_sessionize_SessionizeSpeakerSearch_Out:
         """Searches the Sessionize speakers directory by a name or a topic and returns each
         speaker's slug, name, tagline and bio. Pass a row's `slug` to getSpeaker for their talks
-        and events. Nobody matching is `count: 0`.
+        and events. Answers 30 a page; pass `nextPage` back as `page` for more. Nobody matching
+        is `count: 0`.
         """
 
     async def getSpeaker(self, slug: str, /) -> Prv_sessionize_SessionizeSpeaker_Out:
@@ -189830,24 +190343,22 @@ class Prv_smartwool(Protocol):
         """
 
 class Prv_smithery(Protocol):
-    """Smithery's own registry REST API, keyless. Built: full-text/semantic search over listed
-    MCP servers, returning each server's qualified name, description, verification status,
-    deploy status and use count.
+    """Smithery's public directory of MCP servers, keyless. Built: search over every server it
+    lists today, returning each one's qualified name, title, description and Smithery page.
     """
 
     async def search(self, query: str | Prv_smithery_search_query_u1_In, options: Prv_smithery_SmitherySearchOptions_In | None = None, /) -> Prv_smithery_SmitherySearchResult_Out:
-        """Full-text/semantic search over Smithery's public MCP server registry. Pass a qualified
-        name (e.g. "lama/demo-mcp"), a slug, or a keyword as `query`, either directly or in one
-        `{ query, ...options }` object — a known qualified name resolves as the top hit. Each
-        returned server carries `verified` (Smithery's own verification badge), `isDeployed`,
-        `useCount`, `homepage` and `description`.
-        `options.verified`/`options.remote`/`options.isDeployed`/`options.namespace` filter the
-        search; `options.page`/`options.pageSize` page through results (Smithery's own default
-        10, max 100 per page). THROWS on a non-2xx response (e.g. rate limiting); an empty
-        `servers` array is a legitimate answer for a query that matches nothing, not a throw.
-        While Smithery's own search answers HTTP 500 (since 2026-11-02), results are matched
-        client-side against the ~500 most-used servers its unfiltered list still exposes, and
-        `warnings` says so.
+        """Searches Smithery's public directory of MCP servers (smithery.ai/servers). Pass a
+        qualified name ("upstash/context7-mcp"), a slug, or keywords as `query`, either directly
+        or in one `{ query, ...options }` object; every word must appear in the server's name,
+        title or description (the site's own box looks for the whole phrase, so this can find
+        more than it shows), and an exact name comes first. Each row carries `qualifiedName`,
+        `displayName`, `description` and `homepage`, the server's Smithery page with its tools
+        and its own MCP address. `options.namespace` keeps one owner's servers;
+        `options.page`/`options.pageSize` page through (default 10, max 100). Smithery closed
+        its registry API on 2026-10-31 and kept a curated list of about 200 verified servers, so
+        use counts, hosting and the old filters are gone, and an empty `servers` array means
+        nothing on that list matches or the page is past the end (`warnings` says which).
         """
 
 class Prv_smry_ai(Protocol):
@@ -190264,8 +190775,9 @@ class Prv_soulcycle(Protocol):
         """
 
     async def findStudio(self, args: Prv_soulcycle_FindStudioArgs_In, /) -> Prv_soulcycle_findStudio_return_Out:
-        """Finds studios from a name, a studio page URL or its slug; exact matches first, otherwise
-        every studio whose name or slug contains the query. Empty when nothing matches. Example:
+        """Finds studios from a name, a city, a ZIP, a studio page URL or its slug; exact matches
+        first, then every studio whose name or slug contains the query, then those with it in
+        their address. Empty when nothing matches. Example:
         `bowmark.providers.soulcycle.findStudio({ query: "Union Street" })`.
         """
 
@@ -190575,9 +191087,11 @@ class Prv_spectrum(Protocol):
         """
 
     async def getByTheGigPlan(self, /) -> Prv_spectrum_SpectrumByTheGigPlan_Out:
-        """Spectrum Mobile's pay-per-gig "By the Gig" plan (the one listMobilePlans leaves out),
-        read off the JSON-LD of spectrum.com/mobile/plans/data-by-the-gig — what the first GB
-        costs per month, the price of each GB after it and how many lines can share the data.
+        """Spectrum Mobile's pay-per-gig "By the Gig" plan — CLOSED to new customers since July 22,
+        2026, and Spectrum no longer publishes its price, so this THROWS saying so (seen
+        2026-12-24 and 12-26); customers who have it can keep it. listMobilePlans has the plans
+        on sale now. If Spectrum sells it again, it returns the first GB's monthly price, the
+        price of each GB after it and how many lines can share the data.
         """
 
     async def listMobileDeals(self, /) -> list[Prv_spectrum_SpectrumMobileDeal_Out]:
@@ -190751,7 +191265,7 @@ class Prv_sports247(Protocol):
         """Finds a football or basketball recruit on 247Sports by name: position, size, high
         school, class year, star rating, 247 and composite rating and national/position/state
         rank, commitment and offer count. Searches the last eight classes unless a year is
-        given.
+        given, and football first, then basketball, unless a sport is.
         """
 
     async def search(self, args: Prv_sports247_Sports247SearchArgs_In, /) -> Prv_sports247_Sports247Search_Out:
@@ -191663,8 +192177,9 @@ class Prv_state_gov(Protocol):
         """
 
     async def listReports(self, args: Prv_state_gov_listReports_args_In | None = None, /) -> list[Prv_state_gov_state_govReportRow_Out]:
-        """Lists published department reports (the first 1,000 on the site's report sitemap):
-        title, series and link. Pass { query, limit } to narrow by title or series.
+        """Lists published department reports: title, series and link. Pass { query, limit } to
+        find reports by title or series among all the site lists (8,110 on 2026-12-26); without
+        a query, the first 1,000.
         """
 
     async def getReport(self, url: str | Prv_state_gov_state_govUrlReference_u1_In, /) -> Prv_state_gov_state_govReport_Out:
@@ -191998,7 +192513,8 @@ class Prv_stepstone(Protocol):
         """One StepStone posting in full by the `id` a search row carries (or its URL): title,
         employer, location, employment type, industry, posting and expiry dates, whether it
         takes a direct application, and the complete HTML description. THROWS an input error
-        when the id names no live posting.
+        when the id names no live posting, or one StepStone shows only to applicants in its own
+        region.
         """
 
     async def search(self, args: Prv_stepstone_StepstoneSearchArgs_In, /) -> Prv_stepstone_StepstoneSearchResponse_Out:
@@ -192597,19 +193113,42 @@ class Prv_sunlighten(Protocol):
     async def matchSauna(self, input: Prv_sunlighten_matchSauna_input_In, /) -> list[Prv_sunlighten_SunlightenModel_Out]:
         """Runs Sunlighten's own 'Find My Sauna' quiz match — the same wellness-goal +
         room-capacity filter the site's quiz JS runs client-side after submit — against the
-        site's own build-time product data. wellnessGoals accepts the site's own labels ('Weight
-        Loss') or codenames ('weight_loss'), case-insensitive; capacity is the room size (1-5).
-        Returns [] when nothing matches — a real, correct answer for an unsold combination, not
-        a failure.
+        site's own build-time product data (read off its UK page since 2026-12-26: the US page
+        now runs a longer assessment behind an email form, which this does not reproduce).
+        wellnessGoals accepts the site's own labels ('Weight Loss') or codenames
+        ('weight_loss'), case-insensitive; capacity is the room size (1-5). Returns [] when
+        nothing matches — a real, correct answer for an unsold combination, not a failure.
         """
 
     async def getModelPricing(self, input: Prv_sunlighten_getModelPricing_input_In, /) -> list[Prv_sunlighten_SunlightenPriceListing_Out]:
         """Reads the real, currently-quoted price for a Sunlighten sauna model off the public
         Shopify storefront (shop-us.sunlighten.com) — the marketing site's own '/get-pricing'
-        page is a lead-gen form, not the real number. model matches by substring against the
-        storefront's own product titles (case-insensitive), e.g. matchSauna's returned name. A
-        model sells in more than one wood finish, so this returns every matching listing rather
-        than guessing a canonical one.
+        page is a lead-gen form, not the real number. model is a model's name as matchSauna
+        returns it ('Signature III', 'Amplify RED II', 'Portable Sauna'), case-insensitive;
+        'Signature 3' means Signature III. A model sells in more than one wood finish, so this
+        returns every matching listing rather than guessing a canonical one. Accessory packages
+        made for a model are left out unless the name says 'package'. Returns [] when the store
+        does not sell the model: it lists no mPulse cabin (2026-12-26), whose price is by quote
+        only.
+        """
+
+class Prv_sunraycinema(Protocol):
+    """Sun-Ray Cinema, the independent movie theater in Tampa, Florida: films, showtimes by
+    date, and each showing's seat map with open and reserved seats and ticket prices, no
+    guest checkout needed.
+    """
+
+    async def listMovies(self, args: Prv_sunraycinema_listMovies_args_In, /) -> Prv_sunraycinema_sunraycinemaFilms_Out:
+        """List films now playing and coming soon at Sun-Ray Cinema, with rating and runtime."""
+
+    async def getShowtimes(self, args: Prv_sunraycinema_getShowtimes_args_In, /) -> Prv_sunraycinema_sunraycinemaShowtimes_Out:
+        """Movie showtimes at Sun-Ray Cinema on a date, all films or one, with seats left and the
+        showing id of each.
+        """
+
+    async def getSeatMap(self, args: Prv_sunraycinema_getSeatMap_args_In, /) -> Prv_sunraycinema_sunraycinemaSeatMap_Out:
+        """Seat map for a Sun-Ray showing: which seats are open or reserved, runs of adjacent open
+        seats per row, and ticket prices.
         """
 
 class Prv_supabase_com(Protocol):
@@ -192788,8 +193327,8 @@ class Prv_sweathouz(Protocol):
 
     async def findStudio(self, args: Prv_sweathouz_SweathouzFindStudioArgs_In, /) -> list[Prv_sweathouz_SweathouzStudioMatch_Out]:
         """Fuzzy-searches SWTHZ studios by name, city, state, ZIP or keyword, tolerating typos and
-        partial names — unlike listStudios' exact-substring filter, this ranks every studio by
-        similarity and returns the closest matches with a 0-1 score. Anonymous; no sign-in
+        partial names — unlike listStudios' filter on every word typed, this ranks every studio
+        by similarity and returns the closest matches with a 0-1 score. Anonymous; no sign-in
         needed.
         """
 
@@ -193066,8 +193605,8 @@ class Prv_target(Protocol):
         named in the run notes and in `storeId`, and a ZIP or store Target does not know is
         refused. An unscoped call answers ship availability only. `inStock` is true when
         shipping alone works, so for "does this store have it" read `fulfillmentOptions.pickup`.
-        Returns null if the TCIN is not in the results for `keyword`; throws when Target's bot
-        wall refuses every try.
+        Returns null for a TCIN Target does not sell; throws when Target's bot wall refuses
+        every try.
         """
 
     async def findStore(self, args: Prv_target_findStore_args_In, /) -> Prv_target_TargetStoreSearch_Out:
@@ -193473,13 +194012,13 @@ class Prv_teneohg(Protocol):
 
     async def searchMemberHotels(self, args: Prv_teneohg_searchMemberHotels_args_In | None = None, /) -> Prv_teneohg_TeneohgSearchResult_Out:
         """Searches Teneo's own member-hotel directory (350+ hotels) by US state (2-letter code,
-        e.g. "AZ"), country, collection tag substring (e.g. "luxury", "resorts"), minimum total
-        meeting-space square footage, minimum sleeping-room count and a name/city substring.
-        Uses one of the site's own curated per-state directory pages when the requested state
-        has one (faster, pre-filtered), otherwise scans the base listing's pages (bounded by
-        `maxPagesToScan`, default 8) and filters client-side. `totalMatched` is the count before
-        `limit` (default 20, max 50) cuts the list; `totalScanned`/`pagesScanned` say how much
-        of the directory the call actually covered.
+        e.g. "AZ"), country, collection tag (e.g. "luxury", "resorts"), minimum total
+        meeting-space square footage, minimum sleeping-room count and words of a name, city or
+        state. Uses one of the site's own curated per-state directory pages when the requested
+        state has one (faster, pre-filtered), otherwise scans the base listing's pages (bounded
+        by `maxPagesToScan`, default 8) and filters client-side. `totalMatched` is the count
+        before `limit` (default 20, max 50) cuts the list; `totalScanned`/`pagesScanned` say how
+        much of the directory the call actually covered.
         """
 
     async def getMemberHotel(self, slug: str, /) -> Prv_teneohg_TeneohgHotelDetail_Out:
@@ -194082,6 +194621,33 @@ class Prv_thehill(Protocol):
     signed-in reader's newsletters, profile name and comments.
     """
 
+    async def listGalleries(self, args: Prv_thehill_PageArgs_In, /) -> Prv_thehill_GalleryPage_Out:
+        """The Hill's photo galleries, newest first, with paging."""
+
+    async def getGallery(self, args: Prv_thehill_GetGalleryArgs_In, /) -> Prv_thehill_Gallery_Out:
+        """One Hill photo gallery with every photo's image URL, caption and size."""
+
+    async def getVideo(self, args: Prv_thehill_VideoArgs_In, /) -> Prv_thehill_Video_Out:
+        """One Hill video's title, description, length, thumbnail and caption files, by video id or
+        the article that carries it.
+        """
+
+    async def getPlayback(self, args: Prv_thehill_VideoArgs_In, /) -> Prv_thehill_Playback_Out:
+        """The playable HLS stream (up to 1080p, no ads) and captions for a Hill video, by video id
+        or article URL.
+        """
+
+    async def listVideos(self, args: Prv_thehill_PageArgs_In, /) -> Prv_thehill_ArticlePage_Out:
+        """The Hill's newest posts that carry video, newest first, with paging."""
+
+    async def listNewsletters(self, /) -> Prv_thehill_NewsletterList_Out:
+        """Every newsletter The Hill offers, with which ones need Premium."""
+
+    async def getAuthor(self, args: Prv_thehill_GetAuthorArgs_In, /) -> Prv_thehill_AuthorPage_Out:
+        """A Hill author's name, job title and the articles their author page lists (first page
+        only), by slug, url, name or author id.
+        """
+
     async def searchArticles(self, args: Prv_thehill_SearchArticlesArgs_In, /) -> Prv_thehill_ArticlePage_Out:
         """Search The Hill's articles by keyword; rows carry headline, summary, url, dates, section
         ids and a Premium flag.
@@ -194101,7 +194667,9 @@ class Prv_thehill(Protocol):
         """
 
     async def listSectionArticles(self, args: Prv_thehill_SectionArticlesArgs_In, /) -> Prv_thehill_ArticlePage_Out:
-        """List the newest articles in one Hill section, by slug or id from listSections."""
+        """List the newest articles in one Hill section, by its name (senate, healthcare), slug or
+        id from listSections.
+        """
 
     async def searchTopics(self, args: Prv_thehill_SearchTopicsArgs_In, /) -> Prv_thehill_TopicList_Out:
         """Find Hill topic pages (people, organizations, places, tags) by name; rows carry the kind
@@ -194114,6 +194682,18 @@ class Prv_thehill(Protocol):
     async def listTopStories(self, /) -> Prv_thehill_ArticlePage_Out:
         """List the stories The Hill's editors have placed at the top of its homepage right now:
         the featured story, Top Stories and More Top Stories, in their order.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_thehill_signup_return_u0_Out | Prv_thehill_signup_return_u1_Out | Prv_thehill_signup_return_u2_Out | Prv_thehill_signup_return_u3_Out:
+        """Makes a NEW The Hill account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_thehill_confirmSignup_return_u0_Out | Prv_thehill_confirmSignup_return_u1_Out | Prv_thehill_confirmSignup_return_u2_Out | Prv_thehill_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_thepioneerwoman(Protocol):
@@ -196394,10 +196974,15 @@ class Prv_tryalma_com(Protocol):
     """Search Alma's immigration legal services content and site navigation."""
 
     async def search(self, query: str, /) -> Prv_tryalma_com_SearchResponse_Out:
-        """Search Alma's content, including pages, resources, and team member profiles."""
+        """Searches Alma's own site for words such as a visa name ("O-1", "green card") and returns
+        the up to 10 guides, blog posts and answers its search page shows, with title, URL and a
+        one-line summary.
+        """
 
     async def listPages(self, /) -> Prv_tryalma_com_ListPagesResponse_Out:
-        """List all pages and sections available on the Alma website by category."""
+        """Lists every page in Alma's sitemap (about 600: visa guides, answers, blog, case studies,
+        lawyers) with its URL, a title made from its address, and the section it is in.
+        """
 
 class Prv_tubitv(Protocol):
     """Tubi (tubitv.com), the free ad-supported streaming service: search its catalog of movies
@@ -198692,8 +199277,9 @@ class Prv_wallethub(Protocol):
 
     async def listCreditCards(self, args: Prv_wallethub_ListCreditCardsArgs_In, /) -> list[Prv_wallethub_WallethubCardSummary_Out]:
         """Lists the cards on one WalletHub list page (best-credit-cards, cash-back, rewards,
-        balance-transfer, zero-apr, no-annual-fee, secured, bad-credit, student) with name, id,
-        details URL and the page's badge (e.g. Best Overall); optional name filter. Read-only.
+        travel, airline, hotel, gas, business, student, secured, balance-transfer, zero-apr,
+        no-annual-fee, a credit level, or an issuer such as chase) with name, id, details URL
+        and the page's badge (e.g. Best Overall); optional name filter. Read-only.
         """
 
     async def getCreditCard(self, args: Prv_wallethub_GetCreditCardArgs_In, /) -> Prv_wallethub_WallethubCard_Out:
@@ -201005,14 +201591,15 @@ class Prv_wsj(Protocol):
         """
 
     async def getQuote(self, args: Prv_wsj_GetQuoteArgs_In, /) -> Prv_wsj_WsjQuote_Out:
-        """Gets one US-listed symbol's current quote — price, open, high, low, net change and
-        percent change — off WSJ's own market-data JSON door.
+        """Gets one US-listed share's, ETF's, fund's or index's current quote (AAPL, BRK.B, SPY,
+        DJIA) — price, open, high, low, net change and percent change — off WSJ's own
+        market-data JSON door.
         """
 
     async def listQuotes(self, args: Prv_wsj_ListQuotesArgs_In, /) -> Prv_wsj_WsjQuotesResult_Out:
-        """Gets quotes for several US-listed symbols in one call — the same fields as getQuote for
-        each — and names any symbol the door answered with no instrument rather than dropping it
-        silently.
+        """Gets quotes for several US-listed shares, ETFs, funds or indexes in one call — the same
+        fields as getQuote for each — and names any symbol the door answered with no instrument
+        rather than dropping it silently.
         """
 
     async def listPodcasts(self, /) -> list[Prv_wsj_WsjPodcast_Out]:
@@ -201489,9 +202076,9 @@ class Prv_xfinity(Protocol):
         """
 
     async def searchDevices(self, arg: Prv_xfinity_searchDevices_arg_In, /) -> Prv_xfinity_XfinityDevices_Out:
-        """Searches the phones and devices Xfinity Mobile sells by name or brand (`query`,
-        `brand`): outright and monthly price, promo price, colors and the id getDevice takes.
-        Pass nothing for the whole catalog.
+        """Searches the phones, tablets and smartwatches Xfinity Mobile sells by name or brand
+        (`query`, `brand`): outright and monthly price, promo price, colors and the id getDevice
+        takes. Pass nothing for the whole catalog.
         """
 
     async def listDeals(self, /) -> Prv_xfinity_XfinityDeals_Out:
@@ -202253,7 +202840,7 @@ class Prv_yelp(Protocol):
         """Lists Yelp's business categories (about 1,600) from Yelp's own published category list:
         each one's alias (what search's category filter takes), title, parent alias, depth and
         the countries it is used in. Narrow with parent (direct children of one alias), query
-        (title or alias contains) or country. Read-only.
+        (words of the title or alias) or country. Read-only.
         """
 
     async def getOwnProfile(self, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpUser_Out:
@@ -204007,6 +204594,7 @@ class BowmarkProviders(Protocol):
     fivestarbathsolutions: Prv_fivestarbathsolutions
     flashscore: Prv_flashscore
     flightradar24: Prv_flightradar24
+    flightstats: Prv_flightstats
     flipkart: Prv_flipkart
     floathelm: Prv_floathelm
     fluencecorp: Prv_fluencecorp
@@ -204647,6 +205235,7 @@ class BowmarkProviders(Protocol):
     summerfridaysquiz: Prv_summerfridaysquiz
     sunhomesaunas: Prv_sunhomesaunas
     sunlighten: Prv_sunlighten
+    sunraycinema: Prv_sunraycinema
     supabase_com: Prv_supabase_com
     supporters_eff_org: Prv_supporters_eff_org
     surfshark: Prv_surfshark
