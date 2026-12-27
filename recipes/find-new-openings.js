@@ -203,32 +203,29 @@ if (find === "openings" && nearIllinois) {
     } while (cursor && licenses.length < 2000);
     if (cursor) warnings.push("More than 2000 new Illinois licenses in the dates asked; the rest were not read. Ask a shorter span.");
     const here = licenses.filter((l) => /^1A/i.test(l.licenseClass ?? "") && l.address && !/^chicago$/i.test(l.city ?? ""));
-    // The licenses carry no coordinates, so each address is geocoded.
-    const zips = new Map();
-    const zipCenter = async (zip) => {
-      const body = await read(`https://api.zippopotam.us/us/${zip}`).catch(() => null);
-      const p = body?.places?.[0];
-      return p ? miles(Number(p.latitude), Number(p.longitude)) : null;
-    };
-    const locate = async (q) => {
-      const hit = await bowmark.providers.census.geocodeAddress(q).catch(() => null);
-      return hit ? miles(hit.latitude, hit.longitude) : null;
-    };
-    // A ZIP code's center rules out the far ones cheaply; only the near ones are geocoded.
-    await each([...new Set(here.map((l) => l.zip).filter(Boolean))], 8, async (z) => zips.set(z, await zipCenter(z)));
-    const queue = here.filter((l) => !(zips.get(l.zip) > radiusMiles + 8));
+    // The licenses carry no coordinates. Their ZIP areas' centers come from one Census map query;
+    // only an address near the edge of the circle, or in a ZIP with no area, is geocoded.
+    const centers = new Map();
+    const codes = [...new Set(here.map((l) => l.zip).filter((z) => /^\d{5}$/.test(z ?? "")))];
+    for (let i = 0; i < codes.length; i += 200) {
+      const body = await read(`https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/PUMA_TAD_TAZ_UGA_ZCTA/MapServer/1/query?${new URLSearchParams({ where: `ZCTA5 IN (${quoted(codes.slice(i, i + 200))})`, outFields: "ZCTA5,INTPTLAT,INTPTLON", returnGeometry: "false", f: "json" })}`);
+      if (!Array.isArray(body?.features)) throw new Error(body?.error?.message ?? "ZIP areas could not be read");
+      for (const { attributes: z } of body.features) centers.set(z.ZCTA5, miles(Number(z.INTPTLAT), Number(z.INTPTLON)));
+    }
+    const EDGE = 1.5;
+    const near = here.map((l) => ({ l, d: centers.get(l.zip) ?? null })).filter((x) => x.d === null || x.d <= radiusMiles + EDGE);
+    const unsure = near.filter((x) => x.d === null || x.d > radiusMiles - EDGE);
+    await each(unsure.slice(0, 30), 3, async (x) => {
+      const hit = await bowmark.providers.census.geocodeAddress(`${x.l.address}, ${x.l.city}, IL ${x.l.zip ?? ""}`).catch(() => null);
+      if (hit) x.d = miles(hit.latitude, hit.longitude);
+    });
     let unplaced = 0;
-    await Promise.all(Array.from({ length: 8 }, async () => {
-      for (let l = queue.shift(); l; l = queue.shift()) {
-        // The geocoder misses some addresses; the ZIP code's center still says near or far.
-        const exact = await locate(`${l.address}, ${l.city}, IL ${l.zip ?? ""}`);
-        const d = exact ?? zips.get(l.zip) ?? null;
-        if (d === null) { unplaced++; continue; }
-        if (d > radiusMiles) continue;
-        const who = l.owners.find((o) => o.person && person(o.name));
-        add({ name: title(l.name), address: l.address, city: l.city, region: "IL", postalCode: l.zip ?? "", distanceMiles: Math.round(d * 10) / 10, event: `New liquor license: ${l.licenseType ?? l.licenseClass}`, date: l.issuedDate, owner: who ? title(who.name) : null, ownerTitle: who?.title ?? null, phone: l.phone, source: "Illinois Liquor Control Commission" });
-      }
-    }));
+    for (const { l, d } of near) {
+      if (d === null) { unplaced++; continue; }
+      if (d > radiusMiles) continue;
+      const who = l.owners.find((o) => o.person && person(o.name));
+      add({ name: title(l.name), address: l.address, city: l.city, region: "IL", postalCode: l.zip ?? "", distanceMiles: Math.round(d * 10) / 10, event: `New liquor license: ${l.licenseType ?? l.licenseClass}`, date: l.issuedDate, owner: who ? title(who.name) : null, ownerTitle: who?.title ?? null, phone: l.phone, source: "Illinois Liquor Control Commission" });
+    }
     if (unplaced) warnings.push(`${unplaced} new Illinois licenses could not be placed on the map and are left out.`);
   });
 }
