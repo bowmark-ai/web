@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5c7118cdedcd1199b855f8e15784782530ad10f9aba03244b38a8c97a75bd464
-# 103 capabilities, 1342 providers, 8553 typed functions, 20 refused.
+# Manifest version: 420fc22f9e67ca8da8e42311de3c57c442f4de4da0f215b53f0438ae33581667
+# 103 capabilities, 1342 providers, 8557 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -78751,15 +78751,107 @@ class Prv_maplestory_io_MapRow_Out(TypedDict):
     name: str
     streetName: str
 
-class Prv_mapquest_MapquestGeocodeArgs_In(TypedDict):
-    street: str
-    city: NotRequired[str]
-    state: NotRequired[str]
-    zip: NotRequired[str]
-    country: NotRequired[str]
+class Prv_mapquest_MapquestSearchArgs_In(TypedDict):
+    query: str
+    near: Prv_mapquest_MapquestSearchArgs_In_near_In
+    highlyRated: NotRequired[bool]
+    page: NotRequired[float]
 
-class Prv_mapquest_MapquestGeocode_Out(TypedDict):
+class Prv_mapquest_MapquestSearchArgs_In_near_In(TypedDict):
+    latitude: float
+    longitude: float
+
+class Prv_mapquest_MapquestSearchResults_Out(TypedDict):
+    results: list[Prv_mapquest_MapquestSearchResults_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_mapquest_MapquestSearchResults_Out_results_item_Out(TypedDict):
+    id: str
+    name: str
+    type: str
+    address: str | None
+    latitude: float | None
+    longitude: float | None
+    url: str | None
+    phone: str | None
+    website: str | None
+    price: str | None
+    closed: bool | None
+    rating: float | None
+    ratingSource: str | None
+    reviewCount: float | None
+    categories: list[str]
+    distanceMeters: float | None
+
+class Prv_mapquest_MapquestPlaceArgs_In(TypedDict):
+    id: str
+
+class Prv_mapquest_MapquestPlace_Out(TypedDict):
+    place: Prv_mapquest_MapquestPlace_Out_place_u0_Out | None
+
+class Prv_mapquest_MapquestPlace_Out_place_u0_Out(TypedDict):
+    id: str
+    name: str
+    type: str
+    address: str | None
+    latitude: float | None
+    longitude: float | None
+    url: str | None
+    phone: str | None
+    website: str | None
+    price: str | None
+    closed: bool | None
+    rating: float | None
+    ratingSource: str | None
+    reviewCount: float | None
+    categories: list[str]
+    description: str | None
+    photo: str | None
+    amenities: list[str]
+    openNow: bool | None
+    timeZone: str | None
+    hoursUtc: list[Prv_mapquest_MapquestPlace_Out_place_u0_Out_hoursUtc_item_Out]
+    links: list[Prv_mapquest_MapquestPlace_Out_place_u0_Out_links_item_Out]
+
+class Prv_mapquest_MapquestPlace_Out_place_u0_Out_hoursUtc_item_Out(TypedDict):
+    day: float
+    opens: str
+    closes: str
+
+class Prv_mapquest_MapquestPlace_Out_place_u0_Out_links_item_Out(TypedDict):
+    type: str
+    url: str
+
+class Prv_mapquest_MapquestPlaceReviews_Out(TypedDict):
+    place: Prv_mapquest_MapquestPlaceReviews_Out_place_u0_Out | None
+    reviews: list[Prv_mapquest_MapquestPlaceReviews_Out_reviews_item_Out]
+
+class Prv_mapquest_MapquestPlaceReviews_Out_place_u0_Out(TypedDict):
+    id: str
+    name: str
+    rating: float | None
+    ratingSource: str | None
+    reviewCount: float | None
+
+class Prv_mapquest_MapquestPlaceReviews_Out_reviews_item_Out(TypedDict):
+    author: str | None
+    rating: float | None
+    date: str | None
+    title: str | None
+    text: str | None
+    url: str | None
+
+class Prv_mapquest_MapquestCoordinates_In(TypedDict):
+    latitude: float
+    longitude: float
+
+class Prv_mapquest_MapquestReverse_Out(TypedDict):
     address: Prv_mapquest_MapquestAddress_Out | None
+    locality: Prv_mapquest_MapquestReverse_Out_locality_u0_Out | None
 
 class Prv_mapquest_MapquestAddress_Out(TypedDict):
     id: str
@@ -78774,6 +78866,24 @@ class Prv_mapquest_MapquestAddress_Out(TypedDict):
     latitude: float
     longitude: float
     url: str | None
+
+class Prv_mapquest_MapquestReverse_Out_locality_u0_Out(TypedDict):
+    id: str
+    name: str
+    state: str | None
+    county: str | None
+    country: str | None
+    url: str | None
+
+class Prv_mapquest_MapquestGeocodeArgs_In(TypedDict):
+    street: str
+    city: NotRequired[str]
+    state: NotRequired[str]
+    zip: NotRequired[str]
+    country: NotRequired[str]
+
+class Prv_mapquest_MapquestGeocode_Out(TypedDict):
+    address: Prv_mapquest_MapquestAddress_Out | None
 
 class Prv_mapquest_MapquestDirectionsArgs_In(TypedDict):
     origin: str | Prv_mapquest_MapquestDirectionsArgs_In_origin_u1_In
@@ -177965,6 +178075,30 @@ class Prv_mapquest(Protocol):
     reviews and details, driving, walking, bike and transit directions, geocoding, and the
     caller's saved maps, places and routes.
     """
+
+    async def searchPlaces(self, args: Prv_mapquest_MapquestSearchArgs_In, /) -> Prv_mapquest_MapquestSearchResults_Out:
+        """Search businesses and places by words near a point, ranked by relevance, 10 per page and
+        at most 40 in all. { query, near: { latitude, longitude }, highlyRated?, page? }, e.g. {
+        query: "pizza", near: { latitude: 40.71, longitude: -74.01 } }. Each row has an id for
+        getPlace, address, phone, website, price level, rating and distance in meters.
+        """
+
+    async def getPlace(self, args: Prv_mapquest_MapquestPlaceArgs_In, /) -> Prv_mapquest_MapquestPlace_Out:
+        """Read one business or place by its id from searchPlaces: address, phone, website, rating,
+        price level, description, categories, amenities, photo, weekly hours (UTC), open-now and
+        links (menu, reservation). { id }. `place` is null when the id is unknown.
+        """
+
+    async def getPlaceReviews(self, args: Prv_mapquest_MapquestPlaceArgs_In, /) -> Prv_mapquest_MapquestPlaceReviews_Out:
+        """Read the few most prominent reviews MapQuest shows for one business (about 5 of them,
+        not all), with rating out of 5, author and text, plus the overall rating and review
+        count. { id }.
+        """
+
+    async def reverseGeocode(self, args: Prv_mapquest_MapquestCoordinates_In, /) -> Prv_mapquest_MapquestReverse_Out:
+        """Turn coordinates into the street address and town at that point. { latitude, longitude
+        }. Both are null where MapQuest has nothing, such as open ocean.
+        """
 
     async def geocodeAddress(self, args: Prv_mapquest_MapquestGeocodeArgs_In, /) -> Prv_mapquest_MapquestGeocode_Out:
         """Turn a street address into coordinates, a formatted address and a MapQuest address id. {

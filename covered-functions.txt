@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,146 sites, generated 2026-12-27.
+# Every website Bowmark covers and the functions it has: 186,145 sites, generated 2026-12-27.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3171,7 +3171,6 @@
 = 86305adc get_site_content#27448929 list_sources#fc4ff621 search_site_content#b81e3620
 = 8631f443 getBooksById#5b95f246 getBooksByVersion#13a5ef5e getOrgcommitteeById#5b95f246 getOrgcommitteeByVersion#13a5ef5e getPartnersById#5b95f246 getPartnersByVersion#13a5ef5e getScientificcommitteeById#5b95f246 getSeedlings#e73f2401 read#03b2ee62 searchBooks#511d567c searchBooksAggregated#a54ebddb searchOrgcommittee#5d5118c8 searchOrgcommitteeAggregated#a54ebddb searchPartners#5d5118c8 searchPartnersAggregated#a54ebddb searchScientificcommittee#5d5118c8 searchScientificcommitteeAggregated#a54ebddb searchSpecies#5d5118c8 searchSpeciesAggregated#4aade8b6 searchSponsors#820c1ed3 searchSponsorsAggregated#4aade8b6 searchTerms#5d5118c8 searchTermsAggregated#a54ebddb searchVarieties#820c1ed3 searchVarietiesAggregated#4aade8b6
 = 865ca07d getAdmissionCalendar priceAdmission
-= 865ee26b geocodeAddress getDirections suggestPlaces
 = 8666aae8 getBlog#aa4221f9 getBlogs#c0da0cc7 getEvent#aa4221f9 getEventInstances#d1174cc1 getEvents#211d6749 getOrganization#aa4221f9 getOrganizations#8d83527b getPage#21587a1c getPages#99808db4 getPost#aa4221f9 getPosts#e69370ce getRedirects#78e7fa7c getRoutes#24438c8c getSeason#aa4221f9 getSeasons#e69370ce getSeriesItem#aa4221f9 getSeriesList#e69370ce getSite#5966bae8 getSmartCollections#78e7fa7c listCategories#36bfe66c listCustomObjectDefinitions#5966bae8 listForms#36bfe66c listNavigation#91f97b26 listSmartCollection#aa4221f9 read#a509e884
 = 866c21b1 search_experts#30c8aaca
 = 86762c55 compare_balance_transfer#c02ce736 get_application_link#fc0b3432 search_loan_offers#3185f0af
@@ -3207,6 +3206,7 @@
 = 878ebb5d createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a268ba0b resolveUrl#2ae161e6 searchProducts#00b2b516
 = 879089cb addToCart#d5a162b8 createCart#50771620 getAllImmersivePagesList#5966bae8 getDefaultRoutineoneProducts#5966bae8 getDoshaQuizQuestionAnswers#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c getThemesList#36bfe66c listAskkama#1213665c listCategories#36bfe66c listCategoryProducts#f692c99c listIngredients#33fcda67 listPickupLocations#c8bb71b4 read#64027c8f removeFromCart#876c9dbc resolveUrl#2ae161e6 searchProducts#5ac04471 searchStorelocator#16f2ae8f
 = 8794cdd1 ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getPersonalizedRitual getRitualQuizOptions get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 search_catalog#00f04bbe update_cart#e19c1555 update_checkout#b07b0bbe
+= 8797a461 geocodeAddress getDirections getPlace getPlaceReviews reverseGeocode searchPlaces suggestPlaces
 = 879f1fa5 get_hypermatic_product#338522f7 list_hypermatic_products#8b6cfc39
 = 87a93ea1 getBlogSitemap#27377541 getCheck#36bfe66c getDeliveryInfo#5966bae8 getEGiftSummary#78a7b2d6 getFooter#36bfe66c getForm#8baec2d0 getHeader#36bfe66c getRegions#36bfe66c getSiteProperties#9179f448 getSitemap#388761ac getVoucherCodes#2cfedd56 listBrands#5966bae8 listComponentWidgets#d662ca4f listFeatures#36bfe66c listForms#8baec2d0 listFranchises#5966bae8 listNearbyStores#4ed1970b listPopularProductRecommendations#7e46eef7 listSocialLoginProviders#36bfe66c listStores#4d2b486b listSupportedComponentWidgetNames#5966bae8 listSupportedCurrencies#5966bae8 listSupportedShippingDestinations#5966bae8 read#dcd71d77 searchInstantSearch#04a83d66
 = 87b4fbe7 listFeatured search
@@ -126309,7 +126309,7 @@ maponline.co.uk	bb34c1bd
 mappcaster.com	bbc58b40
 mappin.myshopify.com	a9af6443
 mappyitalia.com	bb34c1bd
-mapquest.com	865ee26b
+mapquest.com	8797a461
 mapr.org	05a9bb9e
 maprofi.ro	97e5c747
 maps-vintage.myshopify.com	a9af6443
@@ -165646,7 +165646,6 @@ spartoo.be	3fef4aaa
 spartoo.com	3fef4aaa
 spartoo.com.hr	3fef4aaa
 spartoo.dk	3fef4aaa
-spartoo.es	3fef4aaa
 spartoo.eu	3fef4aaa
 spartoo.fi	3fef4aaa
 spartoo.gr	3fef4aaa

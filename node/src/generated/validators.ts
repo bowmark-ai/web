@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 5c7118cdedcd1199b855f8e15784782530ad10f9aba03244b38a8c97a75bd464
-// 8553 checked, 20 unchecked.
+// Manifest version: 420fc22f9e67ca8da8e42311de3c57c442f4de4da0f215b53f0438ae33581667
+// 8557 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "5c7118cdedcd1199b855f8e15784782530ad10f9aba03244b38a8c97a75bd464",
+  "version": "420fc22f9e67ca8da8e42311de3c57c442f4de4da0f215b53f0438ae33581667",
   "units": {
     "address_validation": {
       "defs": {
@@ -166385,6 +166385,25 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.mapquest": {
       "defs": {
+        "MapquestCoordinates": {
+          "k": "object",
+          "props": [
+            {
+              "name": "latitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "longitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            }
+          ]
+        },
         "MapquestDirectionsArgs": {
           "k": "object",
           "props": [
@@ -166619,6 +166638,67 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "MapquestPlaceArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "MapquestSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "near",
+              "schema": {
+                "k": "object",
+                "props": [
+                  {
+                    "name": "latitude",
+                    "schema": {
+                      "k": "number"
+                    },
+                    "optional": false
+                  },
+                  {
+                    "name": "longitude",
+                    "schema": {
+                      "k": "number"
+                    },
+                    "optional": false
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "highlyRated",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "MapquestSuggestArgs": {
           "k": "object",
           "props": [
@@ -166663,6 +166743,46 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "searchPlaces": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MapquestSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPlace": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MapquestPlaceArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPlaceReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MapquestPlaceArgs"
+            },
+            "optional": false
+          }
+        ],
+        "reverseGeocode": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MapquestCoordinates"
+            },
+            "optional": false
+          }
+        ],
         "geocodeAddress": [
           {
             "name": "args",
@@ -166713,11 +166833,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "geocodeAddress": "e6e265fafd8e1ac6",
-        "getDirections": "634ea811a2a5d8b3",
-        "suggestPlaces": "52f95445038fd2fe",
-        "signup": "39f957c1d6044797",
-        "confirmSignup": "e5fc8c374a8879ec"
+        "searchPlaces": "00f5a578baaa2f94",
+        "getPlace": "e904cc14856c2ea9",
+        "getPlaceReviews": "6e6eb79eb1e7b2c1",
+        "reverseGeocode": "d811090685f21a8d",
+        "geocodeAddress": "655ec3904141d8c4",
+        "getDirections": "b479d4d3b3012926",
+        "suggestPlaces": "e0b0060ab99ca843",
+        "signup": "059002d93b6ad1f8",
+        "confirmSignup": "be58422add351dcb"
       }
     },
     "providers.marianatek": {

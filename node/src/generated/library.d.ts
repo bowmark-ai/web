@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5c7118cdedcd1199b855f8e15784782530ad10f9aba03244b38a8c97a75bd464
-// 103 capabilities, 1342 providers, 8581 typed functions, 20 refused.
+// Manifest version: 420fc22f9e67ca8da8e42311de3c57c442f4de4da0f215b53f0438ae33581667
+// 103 capabilities, 1342 providers, 8585 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,975 sites under bowmark.sites, 683,803 functions, sharing 6,907 interface(s).
 //
@@ -115675,12 +115675,97 @@ interface MapquestGeocode {
   address: MapquestAddress | null; // null when there is no match
 }
 
+interface MapquestPlaceSummary {
+  id: string;
+  name: string;
+  type: string; // "LocalBusiness", "Hotel", "Locality", "StreetAddress"
+  address: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  url: string | null;
+  phone: string | null;
+  website: string | null;
+  price: string | null; // "INEXPENSIVE", "MODERATE", "EXPENSIVE", …
+  closed: boolean | null; // permanently closed
+  rating: number | null; // out of 5
+  ratingSource: string | null; // "YELP", "TRIPADVISOR", …
+  reviewCount: number | null;
+  categories: string[];
+}
+
+interface MapquestSearchArgs {
+  query: string;
+  near: { latitude: number; longitude: number };
+  highlyRated?: boolean; // only highly rated and reviewed
+  page?: number; // from 1; 10 rows a page, 4 pages at most
+}
+
+interface MapquestSearchResults {
+  results: { id: string; name: string; type: string /* "LocalBusiness", "Hotel", "Locality", "StreetAddress" */; address: string | null; latitude: number | null; longitude: number | null; url: string | null; phone: string | null; website: string | null; price: string | null /* "INEXPENSIVE", "MODERATE", "EXPENSIVE", … */; closed: boolean | null /* permanently closed */; rating: number | null /* out of 5 */; ratingSource: string | null /* "YELP", "TRIPADVISOR", … */; reviewCount: number | null; categories: string[]; distanceMeters: number | null }[];
+  total: number | null; // null when the 40-row cap was reached
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface MapquestPlaceArgs {
+  id: string;
+}
+
+interface MapquestPlace {
+  place: { id: string; name: string; type: string /* "LocalBusiness", "Hotel", "Locality", "StreetAddress" */; address: string | null; latitude: number | null; longitude: number | null; url: string | null; phone: string | null; website: string | null; price: string | null /* "INEXPENSIVE", "MODERATE", "EXPENSIVE", … */; closed: boolean | null /* permanently closed */; rating: number | null /* out of 5 */; ratingSource: string | null /* "YELP", "TRIPADVISOR", … */; reviewCount: number | null; categories: string[]; description: string | null; photo: string | null; amenities: string[] /* e.g. ["hasTakeout", "hasWiFi"] */; openNow: boolean | null; timeZone: string | null; hoursUtc: { day: number; opens: string; closes: string }[] /* times are UTC; day 0 is Sunday */; links: { type: string; url: string }[] } | null;
+}
+
+interface MapquestPlaceReviews {
+  place: { id: string; name: string; rating: number | null; ratingSource: string | null; reviewCount: number | null } | null;
+  reviews: { author: string | null; rating: number | null /* out of 5 */; date: string | null; title: string | null; text: string | null; url: string | null }[];
+}
+
+interface MapquestCoordinates {
+  latitude: number;
+  longitude: number;
+}
+
+interface MapquestReverse {
+  address: MapquestAddress | null;
+  locality: { id: string; name: string; state: string | null; county: string | null; country: string | null; url: string | null } | null;
+}
+
   /**
    * MapQuest maps: search places and businesses near a point, read a business's hours, reviews
    * and details, driving, walking, bike and transit directions, geocoding, and the caller's
    * saved maps, places and routes.
    */
   interface Unit {
+    /**
+     * Search businesses and places by words near a point, ranked by relevance, 10 per page and at
+     * most 40 in all. { query, near: { latitude, longitude }, highlyRated?, page? }, e.g. { query:
+     * "pizza", near: { latitude: 40.71, longitude: -74.01 } }. Each row has an id for getPlace,
+     * address, phone, website, price level, rating and distance in meters.
+     */
+    searchPlaces(args: MapquestSearchArgs): Promise<MapquestSearchResults>;
+
+    /**
+     * Read one business or place by its id from searchPlaces: address, phone, website, rating,
+     * price level, description, categories, amenities, photo, weekly hours (UTC), open-now and
+     * links (menu, reservation). { id }. `place` is null when the id is unknown.
+     */
+    getPlace(args: MapquestPlaceArgs): Promise<MapquestPlace>;
+
+    /**
+     * Read the few most prominent reviews MapQuest shows for one business (about 5 of them, not
+     * all), with rating out of 5, author and text, plus the overall rating and review count. { id
+     * }.
+     */
+    getPlaceReviews(args: MapquestPlaceArgs): Promise<MapquestPlaceReviews>;
+
+    /**
+     * Turn coordinates into the street address and town at that point. { latitude, longitude }.
+     * Both are null where MapQuest has nothing, such as open ocean.
+     */
+    reverseGeocode(args: MapquestCoordinates): Promise<MapquestReverse>;
+
     /**
      * Turn a street address into coordinates, a formatted address and a MapQuest address id. {
      * street, city?, state?, zip?, country? } (city or zip is required; country defaults to "US").

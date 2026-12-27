@@ -1,0 +1,329 @@
+// Recipe: find-new-openings
+//
+// Which restaurants, bars and food shops are opening near a point? Read from public records:
+//   Chicago            new business licenses and pre-opening inspections (data.cityofchicago.org),
+//                      with the owners on the license account
+//   rest of Illinois   new liquor licenses (Illinois Liquor Control Commission), with owners and the
+//                      licensee's phone
+//   New York City      pre-permit health inspections (with the permit phone) and pending liquor
+//                      applications (NY State Liquor Authority), with the applicants
+// Anywhere else is refused with that list.
+//
+// With `find: "pest-citations"` it lists instead the open places inspectors cited for rats, mice,
+// roaches or flies (Chicago and New York City only).
+//
+// Input (the `input` global): `near` (an address) or `lat` + `lon`; optional `find` ("openings",
+// the default, or "pest-citations"), `radiusMiles` (default 5, at most 100), `since` and `until` ("YYYY-MM-DD", default the last 30 days), `limit` (default
+// 100, at most 500), `includeChains` (default false).
+//
+// Output: `places` (newest first), each { name, address, city, region, postalCode, event, date,
+// distanceMiles, owner, ownerTitle, phone, source, contactsInput } where `contactsInput` goes
+// straight into find-local-business-contacts or business-profile `rows`; `total`, `areas` (one row
+// per source with its status), `chainsLeftOut` and `warnings`.
+
+const text = (v) => (typeof v === "string" ? v.trim() : "");
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const iso = (t) => new Date(t).toISOString().slice(0, 10);
+const day = (key, fallback) => {
+  const v = text(input[key]);
+  if (!v) return fallback;
+  if (!DAY.test(v) || Number.isNaN(Date.parse(v))) throw new Error(`input.${key} is "${v}"; it takes "YYYY-MM-DD".`);
+  return v;
+};
+const number = (key, fallback, min, max) => {
+  if (input[key] === undefined || input[key] === null || input[key] === "") return fallback;
+  const n = Number(input[key]);
+  if (!Number.isFinite(n) || n < min || n > max) throw new Error(`input.${key} is ${JSON.stringify(input[key])}; it takes a number from ${min} to ${max}.`);
+  return n;
+};
+const radiusMiles = number("radiusMiles", 5, 0.1, 100);
+const limit = Math.floor(number("limit", 100, 1, 500));
+const until = day("until", iso(Date.now()));
+const since = day("since", iso(Date.parse(until) - 30 * 864e5));
+if (since > until) throw new Error(`input.since (${since}) is after input.until (${until}).`);
+const warnings = [], areas = [];
+const includeChains = input.includeChains === true;
+const find = text(input.find) || "openings";
+if (find !== "openings" && find !== "pest-citations") throw new Error(`input.find is "${find}"; it takes "openings" or "pest-citations".`);
+let lat = number("lat", null, -90, 90), lon = number("lon", null, -180, 180);
+if (lat === null || lon === null) {
+  const near = text(input.near);
+  if (!near) throw new Error('Say where: { "near": "7551 W 99th St, Bridgeview, IL" } or { "lat": 41.71, "lon": -87.81 }.');
+  let hit = await bowmark.providers.census.geocodeAddress(near);
+  if (!hit) {
+    // The geocoder lacks some blocks: the ZIP's center, or the town's, is close enough to search around.
+    const zip = /\b(\d{5})(-\d{4})?\s*$/.exec(near)?.[1];
+    const town = /([^,]+),\s*([A-Za-z]{2})\b[^,]*$/.exec(near);
+    const path = zip ? zip : town && `${town[2].toLowerCase()}/${encodeURIComponent(town[1].trim().toLowerCase())}`;
+    const page = path ? await bowmark.read.page(`https://api.zippopotam.us/us/${path}`).catch(() => null) : null;
+    const body = page && (page.json ?? JSON.parse(String(page.content ?? "").replace(/^```\w*\n?|```[\s\S]*$/g, "").trim() || "null"));
+    const at = body?.places?.[0];
+    if (at) {
+      hit = { latitude: Number(at.latitude), longitude: Number(at.longitude) };
+      warnings.push(`The address "${near}" was not found, so the search is around the center of ${zip ? `ZIP ${zip}` : town[1].trim()}.`);
+    }
+  }
+  if (!hit) throw new Error(`No place was found for "${near}". Give "street, city, ST ZIP", or lat and lon.`);
+  lat = hit.latitude;
+  lon = hit.longitude;
+}
+const miles = (a, b) => {
+  const r = Math.PI / 180, x = Math.sin(((a - lat) * r) / 2), y = Math.sin(((b - lon) * r) / 2);
+  return 7918 * Math.asin(Math.sqrt(x * x + Math.cos(lat * r) * Math.cos(a * r) * y * y));
+};
+const inChicago = miles(41.84, -87.68) <= radiusMiles + 14;
+const nearIllinois = lat > 36.9 && lat < 42.6 && lon > -91.6 && lon < -87.4;
+const inNyc = miles(40.71, -73.95) <= radiusMiles + 15;
+if (!inChicago && !nearIllinois && !inNyc) throw new Error("find-new-openings covers Chicago, the rest of Illinois (liquor licenses) and New York City today; this point is outside them.");
+const meters = Math.round(radiusMiles * 1609.34);
+
+const jsonBody = (page) => page?.json ?? JSON.parse(String(page?.content ?? "").replace(/^```\w*\n?|```[\s\S]*$/g, "").trim() || "null");
+const read = async (url) => jsonBody(await bowmark.read.page(url, { maxChars: 3000000 }));
+const title = (s) => text(s).replace(/\s+/g, " ").toLowerCase().replace(/(^|[\s('&/-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/'(S|T)\b/g, (_, a) => `'${a.toLowerCase()}`).replace(/\b(Llc|Inc|Bbq|Ii|Iii)\b/g, (x) => x.toUpperCase());
+const person = (n) => !!text(n) && !/\b(llc|inc|corp|corporation|company|co|ltd|lp|llp|lllp|trust|holdings|group|entity|enterprises?|management|hospitality|minor|owners|unknown|trus|investors?|investments?|fund|attached)\b|\d/i.test(n) && text(n).split(/\s+/).length >= 2;
+// Brands no independent would trade under, matched at the start of the name.
+const CHAIN = /^(mcdonald'?s|starbucks|dunkin'?|chipotle|wingstop|popeyes|domino'?s|pizza hut|kfc|taco bell|burger king|chick-fil-a|jimmy john'?s|jersey mike'?s|potbelly|panera|sweetgreen|culver'?s|portillo'?s|walgreens|cvs|7-?eleven|dollar (general|tree)|sam'?s club|applebee'?s|olive garden|buffalo wild wings|hooters)\b/i;
+// Brands that are also everyday words or names count only when they are the whole name.
+const BRAND_ONLY = /^(subway|wendy'?s|chili'?s|shell|bp|mobil|marathon|speedway|circle k|casey'?s( general store)?|jewel([- ]osco)?|target|walmart|costco|aldi|hampton inn|hilton|hyatt|marriott|holiday inn)( (gas|gas station|food ?mart|mart|store|supercenter|sandwiches))?( ?#? ?\d+)?$/i;
+const found = [];
+const add = (row) => found.push(row);
+const CAP = 20000;
+const capped = (what) => warnings.push(`More than ${CAP} ${what}; the rest were not read. Ask a shorter span or a smaller radius.`);
+// Runs `run` over the list, `width` at a time, keeping the list's order.
+const each = async (list, width, run) => {
+  const out = new Array(list.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(width, list.length) }, async () => {
+    while (next < list.length) {
+      const i = next++;
+      out[i] = await run(list[i]);
+    }
+  }));
+  return out;
+};
+const source = async (name, run) => {
+  const before = found.length;
+  try {
+    await run();
+    areas.push({ source: name, status: "ok", found: found.length - before });
+  } catch (e) {
+    areas.push({ source: name, status: "failed", error: String(e?.message ?? e).slice(0, 200) });
+    warnings.push(`${name} could not be read, so places only it lists are missing: ${String(e?.message ?? e).slice(0, 160)}`);
+  }
+};
+
+// ---- Chicago ------------------------------------------------------------------------
+const C = (args) => bowmark.providers.data_cityofchicago.queryDataset(args).then((r) => r.rows);
+// Every row of a query, a page at a time.
+const allRows = async (args, what) => {
+  const rows = [];
+  for (;;) {
+    const page = await C({ ...args, limit: 5000, offset: rows.length });
+    rows.push(...page);
+    if (page.length < 5000) return rows;
+    if (rows.length >= CAP) {
+      capped(what);
+      return rows;
+    }
+  }
+};
+// An `in(...)` lookup, in chunks that fit in one request.
+const lookup = async (values, run) => {
+  const chunks = [];
+  for (let i = 0; i < values.length; i += 300) chunks.push(values.slice(i, i + 300));
+  return (await each(chunks, 4, (chunk) => run(chunk))).flat();
+};
+const quoted = (accounts) => accounts.map((a) => `'${a}'`).join(",");
+const licenseNumbers = (rows) => [...new Set(rows.map((r) => r.license_).filter((n) => /^[1-9]\d*$/.test(n ?? "")))];
+const accountsByLicense = async (numbers) => new Map((await lookup(numbers, (chunk) => allRows({ datasetId: "r5kz-chrr", select: "license_number, account_number", where: `license_number in(${chunk.join(",")})`, order: ":id" }, "license records"))).map((l) => [String(l.license_number), l.account_number]));
+const street = (account, address) => `${account}|${text(address).split(/\s+/).slice(0, 3).join(" ")}`;
+// Accounts that held a license at the same address months before: a renewal, not an opening.
+const heldBefore = async (accounts) => new Set((await lookup(accounts, (chunk) => allRows({ datasetId: "r5kz-chrr", select: "account_number, address", where: `account_number in(${quoted(chunk)}) AND date_issued < '${iso(Date.parse(since) - 120 * 864e5)}'`, order: ":id" }, "earlier licenses"))).map((r) => street(r.account_number, r.address)));
+const circle = `within_circle(location, ${lat.toFixed(5)}, ${lon.toFixed(5)}, ${meters})`;
+const chicagoAt = (r) => ({ address: text(r.address).replace(/\s+/g, " "), city: "Chicago", region: "IL", postalCode: text(r.zip_code ?? r.zip).slice(0, 5), distanceMiles: r.latitude ? Math.round(miles(Number(r.latitude), Number(r.longitude)) * 10) / 10 : null });
+const FOOD_LICENSES = ["Retail Food Establishment", "Consumption on Premises - Incidental Activity", "Tavern", "Caterer's Liquor License", "Shared Kitchen User (Long Term)", "Wholesale Food Establishment"];
+const RANK = ["SOLE PROPRIETOR", "OWNER", "MANAGING MEMBER", "MEMBER", "PRESIDENT", "CEO", "SHAREHOLDER", "MANAGER", "PARTNER", "SECRETARY"];
+const rank = (t) => { const i = RANK.findIndex((x) => text(t).toUpperCase().includes(x)); return i < 0 ? 99 : i; };
+const ownerOf = (people, account) => people.filter((p) => p.account_number === account)
+  .map((p) => ({ name: [p.owner_first_name, p.owner_middle_initial, p.owner_last_name].filter(Boolean).join(" "), title: p.owner_title ?? "" }))
+  .filter((p) => person(p.name)).sort((a, b) => rank(a.title) - rank(b.title))[0];
+const PESTS = /\b(mouse|mice|rats?|rodents?|roach(es)?|cockroach(es)?|flies)\b/i;
+
+if (find === "pest-citations" && inChicago) {
+  await source("chicago-pest-citations", async () => {
+    const rows = await allRows({ datasetId: "4ijn-s7e5", select: "license_, dba_name, aka_name, address, zip, facility_type, inspection_date, results, violations, latitude, longitude", where: `inspection_date between '${since}' AND '${until}T23:59:59' AND upper(violations) like '%38. INSECTS, RODENTS%' AND ${circle}`, order: "inspection_date DESC, :id" }, "Chicago pest inspections");
+    // One inspection can carry several pest notes, each its own "38." entry.
+    const notes = (r) => String(r.violations ?? "").split("|").filter((v) => /^\s*38\./.test(v)).map((v) => v.split(/Comments:/i)[1]?.trim() ?? "").filter((v) => PESTS.test(v));
+    const cited = rows.filter((r) => notes(r).length);
+    const account = await accountsByLicense(licenseNumbers(cited));
+    for (const r of cited) {
+      add({ name: title(r.aka_name || r.dba_name), ...chicagoAt(r), event: `Cited for pests (${text(r.results).toLowerCase()}): ${notes(r).join(" ").slice(0, 200)}`, date: text(r.inspection_date).slice(0, 10), owner: null, ownerTitle: null, account: account.get(String(r.license_)), phone: null, source: "City of Chicago food inspections" });
+    }
+  });
+}
+if (find === "openings" && inChicago) {
+  await source("chicago-licenses", async () => {
+    const rows = await allRows({ datasetId: "r5kz-chrr", select: "account_number, legal_name, doing_business_as_name, address, zip_code, license_description, date_issued, site_number, latitude, longitude", where: `application_type in('ISSUE','C_LOC') AND date_issued between '${since}' AND '${until}T23:59:59' AND license_description in(${FOOD_LICENSES.map((d) => `'${d.replace(/'/g, "''")}'`).join(",")}) AND ${circle}`, order: "date_issued DESC, :id" }, "new Chicago licenses");
+    const had = await heldBefore([...new Set(rows.map((r) => r.account_number).filter(Boolean))]);
+    for (const r of rows) {
+      if (had.has(street(r.account_number, r.address))) continue;
+      add({ name: title(r.doing_business_as_name || r.legal_name), ...chicagoAt(r), event: `New license: ${r.license_description}`, date: text(r.date_issued).slice(0, 10), owner: null, ownerTitle: null, account: r.account_number, phone: null, chain: Number(r.site_number) >= 4, source: "City of Chicago business licenses" });
+    }
+  });
+  await source("chicago-inspections", async () => {
+    const rows = await allRows({ datasetId: "4ijn-s7e5", select: "license_, dba_name, aka_name, address, zip, facility_type, inspection_date, inspection_type, results, latitude, longitude", where: `inspection_type in('License','License Re-Inspection') AND inspection_date between '${since}' AND '${until}T23:59:59' AND ${circle}`, order: "inspection_date DESC, :id" }, "Chicago license inspections");
+    const food = rows.filter((r) => {
+      // A new place's inspection often has no facility type yet; only a named other kind drops it.
+      const kind = text(r.facility_type);
+      if (kind && (!/restaurant|bakery|grocery|liquor|bar|tavern|coffee|catering|kitchen|food|deli|wholesale/i.test(kind) || /mobile/i.test(kind))) return false;
+      return !/school|daycare|day care|child|hospital|nursing|long term care/i.test(`${kind} ${r.dba_name}`);
+    });
+    // A place with routine inspections from months before is already open (a license renewal).
+    const numbers = licenseNumbers(food);
+    const open = new Set((await lookup(numbers, (chunk) => allRows({ datasetId: "4ijn-s7e5", select: "license_", where: `license_ in(${chunk.join(",")}) AND inspection_type like 'Canvass%' AND inspection_date < '${iso(Date.parse(since) - 120 * 864e5)}'`, group: "license_", order: "license_" }, "earlier inspections"))).map((r) => String(r.license_)));
+    const account = await accountsByLicense(numbers);
+    const had = await heldBefore([...new Set(account.values())]);
+    for (const r of food) {
+      const owns = account.get(String(r.license_));
+      if (open.has(String(r.license_)) || had.has(street(owns, r.address))) continue;
+      add({ name: title(r.aka_name || r.dba_name), ...chicagoAt(r), event: `Pre-opening inspection: ${text(r.results).toLowerCase()}`, date: text(r.inspection_date).slice(0, 10), owner: null, ownerTitle: null, account: owns, phone: null, source: "City of Chicago food inspections" });
+    }
+  });
+}
+
+// ---- Illinois outside Chicago: new liquor licenses ----------------------------------
+if (find === "openings" && nearIllinois) {
+  await source("illinois-liquor-licenses", async () => {
+    const licenses = [];
+    let cursor;
+    do {
+      const page = await bowmark.providers.ilcc_illinois_gov.searchLicenses({ issuedSince: since, issuedUntil: until, newOnly: true, limit: 200, ...(cursor ? { cursor } : {}) });
+      licenses.push(...page.licenses);
+      cursor = page.coverage?.nextCursor;
+    } while (cursor && licenses.length < 2000);
+    if (cursor) warnings.push("More than 2000 new Illinois licenses in the dates asked; the rest were not read. Ask a shorter span.");
+    const here = licenses.filter((l) => /^1A/i.test(l.licenseClass ?? "") && l.address && !/^chicago$/i.test(l.city ?? ""));
+    // The licenses carry no coordinates, so each address is geocoded.
+    const zips = new Map();
+    const zipCenter = async (zip) => {
+      const body = await read(`https://api.zippopotam.us/us/${zip}`).catch(() => null);
+      const p = body?.places?.[0];
+      return p ? miles(Number(p.latitude), Number(p.longitude)) : null;
+    };
+    const locate = async (q) => {
+      const hit = await bowmark.providers.census.geocodeAddress(q).catch(() => null);
+      return hit ? miles(hit.latitude, hit.longitude) : null;
+    };
+    // A ZIP code's center rules out the far ones cheaply; only the near ones are geocoded.
+    await each([...new Set(here.map((l) => l.zip).filter(Boolean))], 8, async (z) => zips.set(z, await zipCenter(z)));
+    const queue = here.filter((l) => !(zips.get(l.zip) > radiusMiles + 8));
+    let unplaced = 0;
+    await Promise.all(Array.from({ length: 8 }, async () => {
+      for (let l = queue.shift(); l; l = queue.shift()) {
+        // The geocoder misses some addresses; the ZIP code's center still says near or far.
+        const exact = await locate(`${l.address}, ${l.city}, IL ${l.zip ?? ""}`);
+        const d = exact ?? zips.get(l.zip) ?? null;
+        if (d === null) { unplaced++; continue; }
+        if (d > radiusMiles) continue;
+        const who = l.owners.find((o) => o.person && person(o.name));
+        add({ name: title(l.name), address: l.address, city: l.city, region: "IL", postalCode: l.zip ?? "", distanceMiles: Math.round(d * 10) / 10, event: `New liquor license: ${l.licenseType ?? l.licenseClass}`, date: l.issuedDate, owner: who ? title(who.name) : null, ownerTitle: who?.title ?? null, phone: l.phone, source: "Illinois Liquor Control Commission" });
+      }
+    }));
+    if (unplaced) warnings.push(`${unplaced} new Illinois licenses could not be placed on the map and are left out.`);
+  });
+}
+
+// ---- New York City ------------------------------------------------------------------
+const nycRows = async (query, what) => {
+  const rows = [];
+  for (;;) {
+    const page = await read(`https://data.cityofnewyork.us/resource/43nn-pn8j.json?${new URLSearchParams({ ...query, $limit: "1000", $offset: String(rows.length) })}`);
+    if (!Array.isArray(page)) throw new Error("source did not return rows");
+    rows.push(...page);
+    if (page.length < 1000) return rows;
+    if (rows.length >= CAP) {
+      capped(what);
+      return rows;
+    }
+  }
+};
+const nycAt = (r) => ({ address: `${r.building} ${title(r.street)}`, city: "New York", region: "NY", postalCode: r.zipcode ?? "", distanceMiles: r.latitude ? Math.round(miles(Number(r.latitude), Number(r.longitude)) * 10) / 10 : null });
+if (find === "pest-citations" && inNyc) {
+  await source("nyc-pest-citations", async () => {
+    const where = `violation_code in('04K','04L','04M','04N') AND inspection_date between '${since}' AND '${until}T23:59:59' AND within_circle(location, ${lat.toFixed(5)}, ${lon.toFixed(5)}, ${meters})`;
+    const rows = await nycRows({ $select: "camis, dba, building, street, zipcode, phone, inspection_date, violation_code, violation_description, latitude, longitude", $where: where, $order: "inspection_date DESC, camis, violation_code" }, "New York City pest citations");
+    const seen = new Set();
+    for (const r of rows) {
+      if (seen.has(r.camis)) continue;
+      seen.add(r.camis);
+      add({ name: title(r.dba), ...nycAt(r), event: `Cited for pests: ${text(r.violation_description).slice(0, 200)}`, date: text(r.inspection_date).slice(0, 10), owner: null, ownerTitle: null, phone: /^\d{10}$/.test(r.phone ?? "") ? r.phone : null, source: "NYC Health restaurant inspections" });
+    }
+  });
+}
+if (find === "openings" && inNyc) {
+  await source("nyc-restaurant-permits", async () => {
+    const where = `inspection_type like 'Pre-permit%' AND inspection_date between '${since}' AND '${until}T23:59:59' AND within_circle(location, ${lat.toFixed(5)}, ${lon.toFixed(5)}, ${meters})`;
+    const rows = await nycRows({ $select: "camis, dba, building, street, boro, zipcode, phone, cuisine_description, max(inspection_date) as seen, latitude, longitude", $where: where, $group: "camis, dba, building, street, boro, zipcode, phone, cuisine_description, latitude, longitude", $order: "seen DESC, camis" }, "New York City restaurant permits");
+    for (const r of rows) add({ name: title(r.dba), ...nycAt(r), event: "Pre-opening health inspection", date: text(r.seen).slice(0, 10), owner: null, ownerTitle: null, phone: /^\d{10}$/.test(r.phone ?? "") ? r.phone : null, source: "NYC Health restaurant inspections" });
+  });
+  await source("ny-pending-liquor-applications", async () => {
+    let offset = 0;
+    for (;;) {
+      const body = await read(`https://services8.arcgis.com/kHNnQD79LvY0XnKy/arcgis/rest/services/PendingLicensesV3/FeatureServer/0/query?${new URLSearchParams({ where: `ReceivedDate BETWEEN DATE '${since}' AND DATE '${iso(Date.parse(until) + 864e5)}'`, geometry: `${lon},${lat}`, geometryType: "esriGeometryPoint", inSR: "4326", distance: String(meters), units: "esriSRUnit_Meter", outFields: "PremiseName,PremiseDBA,PremiseAddress1,PremiseCity,PremiseZIP,Principals,Description,ReceivedDate,Latitude,Longitude", returnGeometry: "false", f: "json", resultOffset: String(offset), resultRecordCount: "1000" })}`);
+      if (body?.error || !Array.isArray(body?.features)) throw new Error(body?.error?.message ?? "source did not return records");
+      for (const { attributes: r } of body.features) {
+        if (!/restaurant|tavern|bar|club|cafe|food|liquor|wine|beer|cater|brew/i.test(r.Description ?? "")) continue;
+        // "LAST, FIRST;..." with companies written "NAME, ENTITY".
+        const who = text(r.Principals).split(";").map((e) => e.split(",").map((x) => x.trim())).filter((p) => p.length === 2 && p[1]).map(([last, first]) => `${first} ${last}`).find(person);
+        add({ name: title(r.PremiseDBA || r.PremiseName), address: title(r.PremiseAddress1), city: title(r.PremiseCity) || "New York", region: "NY", postalCode: text(r.PremiseZIP).slice(0, 5), distanceMiles: r.Latitude ? Math.round(miles(Number(r.Latitude), Number(r.Longitude)) * 10) / 10 : null, event: `Applied for a liquor license: ${r.Description}`, date: r.ReceivedDate ? iso(r.ReceivedDate) : null, owner: who ? title(who) : null, ownerTitle: who ? "Applicant principal" : null, phone: null, source: "NY State Liquor Authority pending applications" });
+      }
+      if (!body.exceededTransferLimit || !body.features.length) break;
+      offset += body.features.length;
+    }
+  });
+}
+
+if (!areas.length) throw new Error(`find: "${find}" has no source at this point; pest citations cover Chicago and New York City only.`);
+if (areas.every((a) => a.status === "failed")) throw new Error(`Every source failed: ${areas.map((a) => `${a.source}: ${a.error}`).join("; ")}`);
+
+// ---- One row per place: the newest record leads, the others fill its blanks ----------
+// Pest citations are of places already open, chains included: the list is who to sell to.
+const key = (r) => {
+  const words = text(r.address).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w && !/^(n|s|e|w|north|south|east|west)$/.test(w));
+  return `${r.region}|${r.postalCode || r.city.toLowerCase()}|${words.slice(0, 2).join(" ").replace(/(\d+)(st|nd|rd|th)\b/g, "$1")}|${r.name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 5)}`;
+};
+const places = new Map();
+for (const row of found.sort((a, b) => text(b.date).localeCompare(text(a.date)))) {
+  const k = key(row);
+  const have = places.get(k);
+  if (!have) places.set(k, row);
+  else for (const f of ["owner", "ownerTitle", "phone", "postalCode", "distanceMiles", "account", "chain"]) have[f] ||= row[f];
+}
+let out = [...places.values()].filter((r) => r.name && !/^\d+$/.test(r.name));
+let chainsLeftOut = 0;
+if (!includeChains && find === "openings") {
+  const independent = out.filter((r) => !r.chain && !CHAIN.test(r.name) && !BRAND_ONLY.test(r.name));
+  chainsLeftOut = out.length - independent.length;
+  out = independent;
+}
+const total = out.length;
+out = out.slice(0, limit);
+// Chicago's owners sit on the license account; only the places returned are looked up.
+const accounts = [...new Set(out.filter((r) => !r.owner && r.account).map((r) => r.account))];
+if (accounts.length) {
+  try {
+    const people = await lookup(accounts, (chunk) => allRows({ datasetId: "ezma-pppn", where: `account_number in(${quoted(chunk)})`, order: ":id" }, "owner records"));
+    for (const r of out) {
+      const who = !r.owner && r.account && ownerOf(people, r.account);
+      if (who) Object.assign(r, { owner: title(who.name), ownerTitle: who.title || null });
+    }
+  } catch (e) {
+    warnings.push(`Chicago's owner records could not be read, so those owners are blank: ${String(e?.message ?? e).slice(0, 160)}`);
+  }
+}
+out = out.map(({ chain, account, ...r }) => ({ ...r, contactsInput: { company: r.name, address: r.address, town: r.city, region: r.region, postalCode: r.postalCode } }));
+if (total > out.length) warnings.push(`${total} places matched; the newest ${out.length} are returned. Raise input.limit (at most 500) or narrow the dates.`);
+// A point near a state line is only half covered, and an empty list must not read as none opening.
+const state = await (async () => bowmark.providers.census.geographiesAtPoint({ latitude: lat, longitude: lon }))().then((g) => g?.state?.name).catch(() => null);
+if (state && state !== "Illinois" && state !== "New York") warnings.push(`This point is in ${state}. Only records from Illinois and New York are read, so places in ${state} are not listed.`);
+return { places: out, total, chainsLeftOut, since, until, radiusMiles, areas, warnings };

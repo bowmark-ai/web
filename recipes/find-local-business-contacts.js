@@ -323,8 +323,8 @@ const filedPeople = (e) => {
   return [...list.filter((x) => key(x.name) === agent), ...list.filter((x) => key(x.name) !== agent)];
 };
 
-const ENTITY_WORDS = /\b(llc|l\.l\.c|inc|incorporated|corp|corporation|company|co|ltd|lp|llp|pc|apc|pllc|plc|trust|holdings|group|partners|enterprises?|foundation|association|ventures|capital|industries|entertainment|studios|systems|technologies|brands|hospitality|restaurants?|church|ministries|clinic|dds|dmd|md)\b/i;
-const BUSINESS_WORDS = /\b(filings?|compliance|petroleum|oil|fuels?|lounge|pub|tavern|pizzeria|taqueria|slice|noodles?|ramen|burgers?|chicken|wine|spirits|tax|retail|vending|services?|care|studio|shop|store|market|cafe|caf[eé]|restaurant|grill|kitchen|bar|center|centre|salon|spa|tackle|trees?|laundr\w*|home|homes|auto|repair|cleaning|construction|design|consulting|realty|properties|investments?|food|foods|bakery|deli|pizza|tacos?|thai|sushi|wellness|beauty|grocery|groceries|mart|supply|liquor|coffee|tea|nails?|barber\w*|express|international|global|solutions|management|productions?|media|music|art|arts|fitness|gym|transport\w*|trucking|logistics|the|and|of|&)\b/i;
+const ENTITY_WORDS = /\b(llc|l\.l\.c|inc|incorporated|corp|corporation|company|co|ltd|lp|llp|lllp|pc|apc|pllc|plc|trust|holdings|group|partners|enterprises?|foundation|association|ventures|capital|industries|entertainment|studios|systems|technologies|brands|hospitality|restaurants?|church|ministries|clinic|dds|dmd|md)\b/i;
+const BUSINESS_WORDS = /\b(filings?|compliance|petroleum|oil|fuels?|lounge|pub|tavern|pizzeria|taqueria|slice|noodles?|ramen|burgers?|chicken|wine|spirits|tax|retail|vending|services?|care|studio|shop|store|market|cafe|caf[eé]|restaurant|grill|kitchen|bar|center|centre|salon|spa|tackle|trees?|laundr\w*|home|homes|auto|repair|cleaning|construction|design|consulting|realty|properties|investments?|investors?|attached|fund|food|foods|bakery|deli|pizza|tacos?|thai|sushi|wellness|beauty|grocery|groceries|mart|supply|liquor|coffee|tea|nails?|barber\w*|express|international|global|solutions|management|productions?|media|music|art|arts|fitness|gym|transport\w*|trucking|logistics|the|and|of|&)\b/i;
 // A professional credential after the name is whoever filed it (a lawyer), not who runs the shop.
 const lawyerSigned = (n) => String(n ?? "").trim().split(/\s+/).slice(1).some((x) => /^(j\.?d|esq|esquire|attorney|atty)\.?$/i.test(x));
 const personShape = (n) => {
@@ -423,9 +423,9 @@ if (isChicago && houseNumber) {
       step("chicago-licenses", "ok", `legal name ${row.legal_name}`);
       addEntityEdge({ dba: row.doing_business_as_name || company, legalName: row.legal_name, source: `City of Chicago business license ${row.license_number}` });
       const own = await C.queryDataset({ datasetId: "ezma-pppn", filters: { account_number: row.account_number }, limit: 20 });
-      const RANK = ["SOLE PROPRIETOR", "OWNER", "MANAGING MEMBER", "MEMBER", "PRESIDENT", "CEO", "MANAGER", "PARTNER", "DIRECTOR", "SECRETARY", "TREASURER", "VICE PRESIDENT"];
+      const RANK = ["SOLE PROPRIETOR", "OWNER", "MANAGING MEMBER", "MEMBER", "PRESIDENT", "CEO", "SHAREHOLDER", "STOCKHOLDER", "MANAGER", "PARTNER", "DIRECTOR", "SECRETARY", "TREASURER", "VICE PRESIDENT"];
       const rank = (t) => { const i = RANK.findIndex((x) => String(t ?? "").toUpperCase().includes(x)); return i < 0 ? 99 : i; };
-      const ENTITY = /\b(llc|inc|corp|corporation|company|co|ltd|lp|llp|trust|holdings)\b/i;
+      const ENTITY = /\b(llc|inc|corp|corporation|company|co|ltd|lp|llp|lllp|trust|holdings|investments?|investors|fund)\b/i;
       const seen = new Set();
       const people = own.rows
         .map((r) => ({ name: [r.owner_first_name, r.owner_middle_initial, r.owner_last_name].filter(Boolean).join(" ").replace(/\s+/g, " ").trim(), title: r.owner_title ?? "" }))
@@ -2129,7 +2129,7 @@ if (state === "IL" && houseNumber && !(owner && phone)) {
     if (!mine) step("illinois-liquor-license", "no-match", "no Illinois liquor license under this name at this address");
     else {
       const source = `Illinois liquor license ${mine.licenseNumber} (${mine.legalName ?? mine.name})`;
-      const RANK = ["OWNER", "MANAGING MEMBER", "LLC MEMBER", "PRESIDENT", "CEO", "GENERAL PARTNER", "PARTNER", "LLC MANAGER", "MANAGER", "MEMBER", "OFFICER", "SECRETARY", "TREASURER", "VICE PRESIDENT", "DIRECTOR"];
+      const RANK = ["OWNER", "MANAGING MEMBER", "LLC MEMBER", "PRESIDENT", "CEO", "SHAREHOLDER", "STOCKHOLDER", "GENERAL PARTNER", "PARTNER", "LLC MANAGER", "MANAGER", "MEMBER", "OFFICER", "SECRETARY", "TREASURER", "VICE PRESIDENT", "DIRECTOR"];
       const rank = (t) => { const i = RANK.findIndex((x) => String(t ?? "").toUpperCase().includes(x)); return i < 0 ? 99 : i; };
       const people = mine.owners.filter((o) => o.person && personShape(o.name)).sort((a, b) => rank(a.title) - rank(b.title) || (b.percent ?? 0) - (a.percent ?? 0));
       if (mine.legalName) addEntityEdge({ dba: mine.name, legalName: mine.legalName, source });
