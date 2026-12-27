@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: dfa6afffbab71e2d0b68ebde55ff3cf4dbf77d20bb58e8af91c5036ebb5c5716
-// 103 capabilities, 1334 providers, 8524 typed functions, 20 refused.
+// Manifest version: 38000bcd3616f7377fcb9ad31956859486f2005d32195a19bb38728b2a357394
+// 103 capabilities, 1334 providers, 8525 typed functions, 20 refused.
 // 171,214 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,934 sites under bowmark.sites, 673,381 functions, sharing 6,905 interface(s).
 //
@@ -4083,7 +4083,7 @@ interface CallOptions {
 }
 
 declare namespace BowmarkCapability_movie_showtimes {
-  // ── Movie showtimes — the unit's own declarations, verbatim ──
+  // ── Movie showtimes and open seats at theaters — the unit's own declarations, verbatim ──
 interface Showtime {
   provider: string; // "drafthouse"
   film: string;
@@ -4115,10 +4115,80 @@ interface CallOptions {
     // NAMED in warnings — never silently absent
 }
 
+interface FindSeatsArgs {
+  zip: string | string[]; // 5-digit US ZIP, or up to 3
+  date: string | string[]; // YYYY-MM-DD, or up to 4
+  partySize: number; // seats needed side by side, 1-20
+  film?: string | string[]; // words of a title, or up to 5; omit for every film
+  section?: "any" | "back" | "front"; // half of the rows to sit in; default any
+  theater?: string; // words of the theater's name or address
+  radiusMiles?: number; // from each ZIP, 1-50, default 15
+  timeFrom?: string; // earliest start, "18:00"
+  timeTo?: string; // latest start, "21:30"
+  limit?: number; // showings to read seats for, 1-12, default 9
+  after?: string; // coverage.nextCursor of an answer to the same question
+}
+
+interface SeatGroup {
+  row: string;
+  rowFromFront: number; // 1 is nearest the screen
+  rowsInRoom: number;
+  openTogether: number; // open side by side here; can exceed the party
+  seats: string[]; // the party's seats, the most central
+  offCenter: number; // 0 = middle of the room, 1 = its outermost seat
+}
+
+interface SeatShowing {
+  provider: string; // "fandango"
+  film: string;
+  theater: string;
+  address: string;
+  distanceMiles: number | null;
+  date: string;
+  startLocal: string; // "2026-12-28T19:20:00", theater-local
+  format: string | null;
+  url: string; // where a person picks the seats and pays
+}
+
+interface ShowingWithSeats {
+  provider: string; // "fandango"
+  film: string;
+  theater: string;
+  address: string;
+  distanceMiles: number | null;
+  date: string;
+  startLocal: string; // "2026-12-28T19:20:00", theater-local
+  format: string | null;
+  url: string; // where a person picks the seats and pays
+  openSeats: number;
+  totalSeats: number;
+  groups: SeatGroup[]; // most central first; wheelchair places left out
+}
+
+interface FindSeatsResult {
+  showings: ShowingWithSeats[]; // have the seats; by start time
+  noGroup: SeatShowing[]; // read, no such group open
+  unreserved: SeatShowing[]; // sold without seat numbers
+  unread: SeatShowing[]; // seat map did not come back: not known
+  coverage: ListCoverage; // showings read of those asked for; sold-out and past ones are not counted
+  warnings: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Today's (or any date's) movie showtimes at a theater — by theater name or city, optionally
-   * one film — with each showing's local start time, format, sale status and ticket link. Covers
-   * Alamo Drafthouse Cinema today.
+   * one film — with each showing's local start time, format, sale status and ticket link (Alamo
+   * Drafthouse). And movie showings near a ZIP with N adjacent open seats together, by date,
+   * film, party size and part of the room, at AMC, Regal, CMX, NCG, Sun-Ray and other theaters
+   * on Fandango.
    */
   interface Unit {
     /**
@@ -4129,6 +4199,17 @@ interface CallOptions {
      * says when a theater is outside that.
      */
     search(args: string | MovieShowtimesArgs, options?: CallOptions): Promise<movie_showtimesResult>;
+
+    /**
+     * Finds movie showings near a US ZIP with enough adjacent open seats for a party —
+     * `findSeats({ zip: ["33602", "33710"], date: ["2027-10-26", "2027-10-27"], film: "Dune",
+     * partySize: 6, section: "back" })`. Reads the live seat map of each showing at the theaters
+     * Fandango lists (AMC, Regal, CMX, NCG, Sun-Ray and more) and names the seats. A map takes
+     * seconds, so one call reads 9 showings, earliest first (`limit` to 12); narrow with `film`,
+     * `timeFrom`, `theater`, and pass `coverage.nextCursor` back as `after` for the rest. Books
+     * nothing.
+     */
+    findSeats(args: FindSeatsArgs): Promise<FindSeatsResult>;
   }
 }
 

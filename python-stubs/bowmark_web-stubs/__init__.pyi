@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: dfa6afffbab71e2d0b68ebde55ff3cf4dbf77d20bb58e8af91c5036ebb5c5716
-# 103 capabilities, 1334 providers, 8496 typed functions, 20 refused.
+# Manifest version: 38000bcd3616f7377fcb9ad31956859486f2005d32195a19bb38728b2a357394
+# 103 capabilities, 1334 providers, 8497 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -2624,6 +2624,68 @@ class Cap_movie_showtimes_Showtime_Out(TypedDict):
     rating: str | None
     status: str
     url: str
+
+class Cap_movie_showtimes_FindSeatsArgs_In(TypedDict):
+    zip: str | Sequence[str]
+    date: str | Sequence[str]
+    partySize: float
+    film: NotRequired[str | Sequence[str]]
+    section: NotRequired[Literal["any"] | Literal["back"] | Literal["front"]]
+    theater: NotRequired[str]
+    radiusMiles: NotRequired[float]
+    timeFrom: NotRequired[str]
+    timeTo: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Cap_movie_showtimes_FindSeatsResult_Out(TypedDict):
+    showings: list[Cap_movie_showtimes_ShowingWithSeats_Out]
+    noGroup: list[Cap_movie_showtimes_SeatShowing_Out]
+    unreserved: list[Cap_movie_showtimes_SeatShowing_Out]
+    unread: list[Cap_movie_showtimes_SeatShowing_Out]
+    coverage: Cap_movie_showtimes_ListCoverage_Out
+    warnings: list[str]
+
+class Cap_movie_showtimes_ShowingWithSeats_Out(TypedDict):
+    provider: str
+    film: str
+    theater: str
+    address: str
+    distanceMiles: float | None
+    date: str
+    startLocal: str
+    format: str | None
+    url: str
+    openSeats: float
+    totalSeats: float
+    groups: list[Cap_movie_showtimes_SeatGroup_Out]
+
+class Cap_movie_showtimes_SeatGroup_Out(TypedDict):
+    row: str
+    rowFromFront: float
+    rowsInRoom: float
+    openTogether: float
+    seats: list[str]
+    offCenter: float
+
+class Cap_movie_showtimes_SeatShowing_Out(TypedDict):
+    provider: str
+    film: str
+    theater: str
+    address: str
+    distanceMiles: float | None
+    date: str
+    startLocal: str
+    format: str | None
+    url: str
+
+class Cap_movie_showtimes_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_municipal_recreation_fees_municipal_recreation_feesResult_Out(TypedDict):
     municipality: str
@@ -141147,7 +141209,9 @@ class Cap_mcp_registry(Protocol):
 class Cap_movie_showtimes(Protocol):
     """Today's (or any date's) movie showtimes at a theater — by theater name or city,
     optionally one film — with each showing's local start time, format, sale status and
-    ticket link. Covers Alamo Drafthouse Cinema today.
+    ticket link (Alamo Drafthouse). And movie showings near a ZIP with N adjacent open seats
+    together, by date, film, party size and part of the room, at AMC, Regal, CMX, NCG,
+    Sun-Ray and other theaters on Fandango.
     """
 
     async def search(self, args: str | Cap_movie_showtimes_MovieShowtimesArgs_In, options: Cap_movie_showtimes_CallOptions_In | None = None, /) -> Cap_movie_showtimes_movie_showtimesResult_Out:
@@ -141156,6 +141220,16 @@ class Cap_movie_showtimes(Protocol):
         Can See Everything", date: "2027-10-26" })`. Each showing carries its theater-local date
         and start time, format, sale status and ticket page. Covers Alamo Drafthouse Cinema;
         `warnings` says when a theater is outside that.
+        """
+
+    async def findSeats(self, args: Cap_movie_showtimes_FindSeatsArgs_In, /) -> Cap_movie_showtimes_FindSeatsResult_Out:
+        """Finds movie showings near a US ZIP with enough adjacent open seats for a party —
+        `findSeats({ zip: ["33602", "33710"], date: ["2027-10-26", "2027-10-27"], film: "Dune",
+        partySize: 6, section: "back" })`. Reads the live seat map of each showing at the
+        theaters Fandango lists (AMC, Regal, CMX, NCG, Sun-Ray and more) and names the seats. A
+        map takes seconds, so one call reads 9 showings, earliest first (`limit` to 12); narrow
+        with `film`, `timeFrom`, `theater`, and pass `coverage.nextCursor` back as `after` for
+        the rest. Books nothing.
         """
 
 class Cap_municipal_recreation_fees(Protocol):

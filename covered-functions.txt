@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,041 sites, generated 2026-12-27.
+# Every website Bowmark covers and the functions it has: 186,038 sites, generated 2026-12-27.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3777,7 +3777,6 @@
 = 9f8dde87 corpus_info#fc4ff621 find_venues#08ddbd52 get_venue#c102b694 list_archetypes#fc4ff621
 = 9f9f9d4e domain_availability_check#8ad84367
 = 9fa6bfcf ask_site#0157756c find_case_studies#c4a05ce5 get_service_details#155bf931 list_services#c4650a5a
-= 9fa74b1b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#772bd189 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 9fa95092 addNoteToDeal findForms findProfiles getBookingForm getDeal getFormDefinition searchDeals
 = 9fb6b1d8 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c read#f13a5fb8 resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = 9fc4adb6 get_provider#fb03e694 get_provider_plan#b2e51be1 get_yab#8226d985 list_provider_plans#b5e7f3b1 list_providers#6dbf6c92 list_yabs#e953442b
@@ -4851,7 +4850,6 @@
 = cb9001b9 cart_link_create#ae17efd0 delivery_info#b60a1fe6 inventory_check#d2dabe24 product_analogs#674d365b product_details#48c9b86b products_details_bulk#2cdcf1c6 products_discount#4619daa0 products_search#b5ce4ffb shops#862e0874
 = cb9e992a find_alternatives#9a0ff4a7 get_business_profile#b446a6a1 get_score_index#a6449078 scan_website#5ef41cf3 search_businesses#b21c7fe8
 = cbae7bbf getLiveMatches getMatch getMatches getPlayer getStandings getTeam search
-= cbb20cca essay#8dda2686 search#bf9efed0
 = cbd4d172 addToCart browseCategory getCart getProduct getProductQuestions getProductReviews getStoreAvailability listCategories searchProducts
 = cbd861f4 getAccount getArticle getCelebrity getGallery getVideo listLatestNews listScoopFeed listSectionArticles listSections searchArticles searchCelebrities subscribeToNewsletter updateAccountProfile
 = cbdbec6a get_model#e0d24a5b get_profile#5967698b get_user_profile#52a556c5 list_spaces#fb9dcc9e reason#97cfd876 record#8e1c0727 retrieve#307c7f46
@@ -91007,7 +91005,6 @@ fabfinches.co.uk	bb34c1bd
 fabfinds.co.uk	bbc58b40
 fabfoundry.co	a8234137
 fabfours.com	bbc58b40
-fabglassandmirror.com	009f2e2f
 fabheavyparts.com	bbc58b40
 fabia-2.myshopify.com	a9af6443
 fabian.fashion	bb34c1bd
@@ -101389,6 +101386,7 @@ grimshaw-military-antiques.myshopify.com	a9af6443
 grimshawsmobilecarservice.co.uk	05a9bb9e
 grimsmo-knives.myshopify.com	a9af6443
 grimworkshop.myshopify.com	a9af6443
+grin.com	da39a3ee
 grind-oral-care.myshopify.com	a9af6443
 grind-theory.myshopify.com	a9af6443
 grind.co.uk	2e2c1a57
@@ -105095,7 +105093,6 @@ hihva.myshopify.com	a9af6443
 hii-magazine-kiosk.myshopify.com	a9af6443
 hiiimag.myshopify.com	a9af6443
 hiiker.app	be78787a
-hiind.net	9fa74b1b
 hijabcurl.in	97e5c747
 hijabi.pk	a9af6443
 hijabians.com	bbc58b40
@@ -106596,7 +106593,6 @@ hoseafoodco.myshopify.com	a9af6443
 hoselink.com	97e5c747
 hoselink.com.au	a8234137
 hoseshop.net	bbc58b40
-hosewarehouse.com	97e5c747
 hoshi-hana.myshopify.com	a9af6443
 hoshiami.jp	fc552df4
 hoskinson-industries.myshopify.com	a9af6443
@@ -109796,7 +109792,7 @@ inspiredchaossc.com	05a9bb9e
 inspiredevolutionproject.com	bb34c1bd
 inspiredflight.myshopify.com	a9af6443
 inspiredfragrance.co.za	bb34c1bd
-inspiredgo.ca	97e5c747
+inspiredgo.ca	8b50d914
 inspiredgo.com	bbc58b40
 inspiredhandmadetoo.myshopify.com	a9af6443
 inspiredlbc.myshopify.com	a9af6443
@@ -150452,7 +150448,6 @@ quinstance.com	bbc58b40
 quinta-das-lavandas.myshopify.com	a9af6443
 quintadb.com	cb68d3f0
 quintanarootri.com	a8234137
-quintessay.com	cbb20cca
 quintessencefrance.com	bbc58b40
 quintoandar.com.br	7562d720
 quintonbobbitt.myshopify.com	a9af6443

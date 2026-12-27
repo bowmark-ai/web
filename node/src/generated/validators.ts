@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: dfa6afffbab71e2d0b68ebde55ff3cf4dbf77d20bb58e8af91c5036ebb5c5716
-// 8496 checked, 20 unchecked.
+// Manifest version: 38000bcd3616f7377fcb9ad31956859486f2005d32195a19bb38728b2a357394
+// 8497 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "dfa6afffbab71e2d0b68ebde55ff3cf4dbf77d20bb58e8af91c5036ebb5c5716",
+  "version": "38000bcd3616f7377fcb9ad31956859486f2005d32195a19bb38728b2a357394",
   "units": {
     "address_validation": {
       "defs": {
@@ -5209,6 +5209,135 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "FindSeatsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "zip",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "partySize",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "film",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "section",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "any"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "back"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "front"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "theater",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "radiusMiles",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "timeFrom",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "timeTo",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "MovieShowtimesArgs": {
           "k": "object",
           "props": [
@@ -5262,10 +5391,21 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "findSeats": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FindSeatsArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "search": "b3fba8d7bfdbb163"
+        "search": "2879ca617c46158d",
+        "findSeats": "3dd211088ad0e03e"
       }
     },
     "municipal_recreation_fees": {
