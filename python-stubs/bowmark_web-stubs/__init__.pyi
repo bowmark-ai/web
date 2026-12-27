@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 51ff47a3f3317ba83a3c7fe34746246c346ffc7a4ecdec7977e4d56cda8d7977
-# 103 capabilities, 1340 providers, 8541 typed functions, 20 refused.
+# Manifest version: a53438ba3154d2ae04d7d8896fac0a78fc1ec52eaf546aee9e6f33ce9a836c44
+# 103 capabilities, 1341 providers, 8543 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -27546,6 +27546,7 @@ class Prv_classichome_ClassicHomeSearchResult_Out(TypedDict):
     offset: float
     hasMore: bool
     nextOffset: float | None
+    warnings: NotRequired[list[str]]
 
 class Prv_classichome_ClassicHomeProduct_Out(TypedDict):
     handle: str
@@ -62349,6 +62350,46 @@ class Prv_hottopic_HottopicOffer_Out(TypedDict):
     availability: str | None
     url: str
 
+class Prv_houjin_bangou_nta_go_jp_houjinSearchArgs_In(TypedDict):
+    name: str
+    match: NotRequired[Literal["partial"] | Literal["prefix"]]
+    prefecture: NotRequired[str | float]
+    includeClosed: NotRequired[bool]
+    page: NotRequired[float]
+
+class Prv_houjin_bangou_nta_go_jp_houjinSearchPage_Out(TypedDict):
+    results: list[Prv_houjin_bangou_nta_go_jp_houjinCompanyHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_houjin_bangou_nta_go_jp_houjinCompanyHit_Out(TypedDict):
+    corporateNumber: str
+    name: str
+    kana: str
+    address: str
+    closed: bool
+
+class Prv_houjin_bangou_nta_go_jp_houjinCompany_Out(TypedDict):
+    corporateNumber: str
+    name: str
+    kana: str
+    address: str
+    englishName: str | None
+    englishAddress: str | None
+    closed: bool
+    status: str | None
+    lastUpdated: str
+    numberAssigned: str | None
+    history: list[Prv_houjin_bangou_nta_go_jp_houjinCompanyChange_Out]
+
+class Prv_houjin_bangou_nta_go_jp_houjinCompanyChange_Out(TypedDict):
+    date: str
+    reason: str
+    detail: str
+
 class Prv_hp_searchProducts_args_u1_In(TypedDict):
     query: str
     page: NotRequired[float]
@@ -87486,6 +87527,7 @@ class Prv_nextdoor_nextdoorRecommendations_Out(TypedDict):
     url: str
     question: str
     businesses: list[Prv_nextdoor_nextdoorRecommendations_Out_businesses_item_Out]
+    warnings: list[str]
     coverage: Prv_nextdoor_ListCoverage_Out
 
 class Prv_nextdoor_nextdoorRecommendations_Out_businesses_item_Out(TypedDict):
@@ -87499,6 +87541,7 @@ class Prv_nextdoor_nextdoorRecommendations_Out_businesses_item_Out(TypedDict):
 class Prv_nextdoor_nextdoorSearchArgs_In(TypedDict):
     query: str
     city: str
+    after: NotRequired[str]
 
 class Prv_nextdoor_nextdoorBusinessList_Out(TypedDict):
     query: str
@@ -153983,8 +154026,9 @@ class Prv_classichome(Protocol):
         product title. Returns real products with a real price range read off their own
         fabric/leather variants. hasMore is true when a collection was cut short (its page
         limit, or a page the site refused) and the list is incomplete; there is no offset to
-        page with and nextOffset is always null, so never loop on it; a list cut short by the
-        site's rate limit is complete again once that limit clears.
+        page with and nextOffset is always null, so never loop on it; warnings then says what
+        was not read; a list cut short by the site's rate limit is complete again once that
+        limit clears.
         """
 
     async def getProduct(self, handle: str, /) -> Prv_classichome_ClassicHomeProductDetail_Out:
@@ -169957,6 +170001,24 @@ class Prv_hottopic(Protocol):
         """Searches hottopic.com's own storefront for a keyword and returns the real, priced
         product results (name, image, per-SKU price/color/size/availability) exactly as the
         site's own search page carries them.
+        """
+
+class Prv_houjin_bangou_nta_go_jp(Protocol):
+    """Japan's National Tax Agency corporate number registry (法人番号公表サイト): search Japanese
+    companies by name, and look up a company's registered name, address, status and change
+    history by its 13-digit corporate number.
+    """
+
+    async def searchCompanies(self, args: Prv_houjin_bangou_nta_go_jp_houjinSearchArgs_In, /) -> Prv_houjin_bangou_nta_go_jp_houjinSearchPage_Out:
+        """Searches Japan's corporate number registry by company name (Japanese names match best),
+        optionally within one prefecture, and returns 50 per page: corporate number, name, kana
+        reading, address and whether the registration is closed.
+        """
+
+    async def getCompany(self, corporateNumber: str, /) -> Prv_houjin_bangou_nta_go_jp_houjinCompany_Out:
+        """Looks up one company by its 13-digit corporate number: registered name, kana, head
+        office address, English name and address when registered, closed status, last update and
+        change history.
         """
 
 class Prv_hp(Protocol):
@@ -206278,6 +206340,7 @@ class BowmarkProviders(Protocol):
     homedepot: Prv_homedepot
     homele: Prv_homele
     hottopic: Prv_hottopic
+    houjin_bangou_nta_go_jp: Prv_houjin_bangou_nta_go_jp
     hp: Prv_hp
     hub_docker_com: Prv_hub_docker_com
     hubspot: Prv_hubspot

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 51ff47a3f3317ba83a3c7fe34746246c346ffc7a4ecdec7977e4d56cda8d7977
-// 8541 checked, 20 unchecked.
+// Manifest version: a53438ba3154d2ae04d7d8896fac0a78fc1ec52eaf546aee9e6f33ce9a836c44
+// 8543 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "51ff47a3f3317ba83a3c7fe34746246c346ffc7a4ecdec7977e4d56cda8d7977",
+  "version": "a53438ba3154d2ae04d7d8896fac0a78fc1ec52eaf546aee9e6f33ce9a836c44",
   "units": {
     "address_validation": {
       "defs": {
@@ -53707,9 +53707,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "5b31ab00837cf943",
-        "getProduct": "3f5341f2240d3bd1",
-        "addToCart": "33ad8916dc509230"
+        "searchProducts": "25a598488826aa16",
+        "getProduct": "cee78fd67f1d8be3",
+        "addToCart": "220fef134c8f6939"
       }
     },
     "providers.classicrockfab": {
@@ -127652,6 +127652,93 @@ export const VALIDATORS: ValidatorTable = {
         "search": "29792c86fa9a2a36"
       }
     },
+    "providers.houjin_bangou_nta_go_jp": {
+      "defs": {
+        "houjinSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "match",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "partial"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "prefix"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "prefecture",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "includeClosed",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchCompanies": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "houjinSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCompany": [
+          {
+            "name": "corporateNumber",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchCompanies": "78ca5c8823813392",
+        "getCompany": "f906e683bcc05483"
+      }
+    },
     "providers.hp": {
       "defs": {},
       "functions": {
@@ -185624,6 +185711,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -185741,16 +185835,16 @@ export const VALIDATORS: ValidatorTable = {
         "listDirectories": []
       },
       "digests": {
-        "findCity": "534ae47cbf40346c",
-        "getCity": "092580529395a2b5",
-        "listNeighborhoods": "622f6def0fbbd04d",
-        "getNeighborhood": "97f900cc9c194c96",
-        "listRecommendationTopics": "57bb5d4ad2ed38b1",
-        "getLocalRecommendations": "4dccea122bb3046a",
-        "searchBusinesses": "96daaa06213a99b2",
-        "getBusinessPage": "b9cd081bebfea564",
-        "listEvents": "3943f9c0840ceeb1",
-        "listDirectories": "a5a7c1357ceac7a2"
+        "findCity": "f88c190de1417f46",
+        "getCity": "7775807e42686234",
+        "listNeighborhoods": "c85e6d9b71ab5c0e",
+        "getNeighborhood": "214985fe2acb3070",
+        "listRecommendationTopics": "13d6c156c69ac1af",
+        "getLocalRecommendations": "fa663800f7d47abf",
+        "searchBusinesses": "217b3eb2683207a5",
+        "getBusinessPage": "a198df1a3c9b0935",
+        "listEvents": "0774f3a8ce048752",
+        "listDirectories": "352f0cb082b29186"
       }
     },
     "providers.nfa_futures_org": {
