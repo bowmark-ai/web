@@ -1066,7 +1066,7 @@ async function profile(row, known) {
         trace.push({ key: `videos|${(nameForBlock || "signals").toLowerCase()}`, cached: false, ms: Date.now() - t0 });
         for (const [platform, why] of Object.entries(got.skipped.failedPlatforms)) warnings.push(`${platform} video search failed: ${why}`);
         const unjudged = got.trace.find((t) => t.step === "llm.judge" && t.error);
-        if (unjudged) warnings.push(`Videos were not checked for namesakes: ${unjudged.error}`);
+        if (unjudged) warnings.push("Videos were not checked for namesakes: the model call could not run, so every video found is kept.");
         out.videos = { videos: got.videos, skipped: got.skipped, ignoreToken: got.ignoreToken };
         spent += COST.videos;
         if (!got.videos.length) missing.push("videos");
