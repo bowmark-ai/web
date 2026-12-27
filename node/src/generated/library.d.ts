@@ -5,10 +5,10 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 727fde6380b27ad70f5a9a7408f428fd4d752c142b54a74264d47f2a77624662
-// 103 capabilities, 1343 providers, 8592 typed functions, 20 refused.
+// Manifest version: e5f99bbbb3baafc01eb8c75405652cc23379dc5d3a70fce4530a7a75d6162261
+// 103 capabilities, 1343 providers, 8594 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
-// 49,975 sites under bowmark.sites, 683,803 functions, sharing 6,907 interface(s).
+// 49,977 sites under bowmark.sites, 685,622 functions, sharing 6,907 interface(s).
 //
 // REFUSED — these functions are real and callable, and their declared arguments
 // carry no types, so no honest signature exists. Each one is commented in place
@@ -167328,6 +167328,46 @@ interface SquireBrand {
 
 declare namespace BowmarkProvider_ssa {
   // ── Social Security offices and disability hearing data — field offices by ZIP, ALJ approval rates — the unit's own declarations, verbatim ──
+interface SsaServiceChart {
+  description: string; // the chart's alt text, which carries its figures
+  imageUrl: string;
+}
+
+interface SsaServiceSection {
+  title: string;
+  paragraphs: string[];
+  charts: SsaServiceChart[];
+  dashboardUrls: string[]; // Tableau dashboards; their data is not read
+}
+
+interface SsaServicePerformance {
+  asOf: string | null;
+  sections: SsaServiceSection[];
+  sourceUrl: string;
+}
+
+interface SsaGetLifeExpectancyArgs {
+  sex: "male" | "female";
+  birthDate: string; // YYYY-MM-DD
+}
+
+interface SsaLifeExpectancyRow {
+  age: string;
+  ageYears: number;
+  additionalYears: number; // further years expected at that age
+  totalYears: number;
+  isCurrentAge: boolean;
+  isFullRetirementAge: boolean;
+}
+
+interface SsaLifeExpectancy {
+  sex: "male" | "female";
+  birthDate: string;
+  rows: SsaLifeExpectancyRow[];
+  trusteesReportYear: number | null;
+  sourceUrl: string;
+}
+
 interface SsaGetFaqArgs {
   id: string; // FAQ id or its URL
 }
@@ -167712,6 +167752,18 @@ interface ListCoverage {
      * link; omit the query to list them all. Read an answer with getFaq.
      */
     searchFaqs(args?: SsaSearchFaqsArgs): Promise<SsaSearchFaqs>;
+
+    /**
+     * SSA's current service performance figures: phone, field office, online, disability and
+     * hearing processing metrics, with the chart descriptions and dashboard links.
+     */
+    getServicePerformance(): Promise<SsaServicePerformance>;
+
+    /**
+     * SSA's Life Expectancy Calculator for a sex and date of birth: additional years expected at
+     * your current age, 62, full retirement age and 70.
+     */
+    getLifeExpectancy(args: SsaGetLifeExpectancyArgs): Promise<SsaLifeExpectancy>;
 
     /**
      * The Social Security contribution and benefit base (maximum taxable earnings) for every year
@@ -212741,285 +212793,6 @@ interface BowmarkSiteTools_015a042396 {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_015e2a7bec {
-    /** Ninja Transfers' own design library: 3,000+ finished, ready-to-press designs (holidays, sports, animals, teachers, moms, funny, faith and more). Shows the designs on the card with their pictures, search and categories; the customer picks one there to order it as is or personalize it with AI, as DTF transfers or UV DTF stickers by size. Use it whenever the customer wants a pre-made, ready-made or s */
-    browse_design_library(args?: {
-      /** Page of results (12 a page). */
-      page?: number;
-      /** What the customer is looking for, in a few words (e.g. "Christmas teacher", "dog mom"). Omit to show the best sellers. */
-      search?: string;
-      /** A library category, when the customer names one. */
-      category?: "christmas" | "halloween" | "thanksgiving" | "fall" | "back-to-school" | "mama" | "funny" | "animals" | "vintage" | "motivational" | "floral" | "sports" | "family" | "teacher" | "faith" | "winter" | "valentines-day" | "mothers-day" | "fathers-day" | "patriotic" | "dogs" | "cats" | "hunting" | "camping" | "football" | "basketball" | "awareness" | "military-veterans" | "nurses";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The Buy Again list with pictures, for the Buy Again card. Only the card calls it. */
-    buy_again_card(args?: Record<string, unknown>): Promise<unknown>;
-    /** Selects which background-removal option (1, 2 or 3) gets printed, when remove_background returned more than one cut-out. Use it when the customer names an option in chat (the card has its own buttons). The design card updates to the chosen cut-out; the design_id stays the same. */
-    choose_background(args: {
-      /** The option number shown on the card. */
-      option: number;
-      /** The design_id returned by upload_design. */
-      design_id: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Put the confirmed lines in a Ninja Transfers cart and return the secure checkout link: custom transfers (items), ready-made products such as blanks, supplies, consumables and heat presses (products), or both in one cart. Only call after the customer has confirmed sizes, quantities and price. The customer pays on ninjatransfers.com. */
-    create_checkout(args?: {
-      /** Custom transfer lines (designs). Leave out for an order of only ready-made products. */
-      items?: Array<{
-          /** Design notes for the print team, in the customer's words. */
-          notes?: string;
-          /** Width in inches. Give width OR height to keep the design's shape; omit both for the default size. */
-          width?: number;
-          /** Height in inches. */
-          height?: number;
-          /** DTF only: each transfer cut out individually (small fee per transfer). Only when the customer asked for pre-cut; never add it on your own. */
-          precut?: boolean;
-          /** dtf = DTF Transfers (heat-press onto fabric). uv = UV DTF stickers & decals (hard surfaces). gang-dtf / gang-uv: gang sheets are NOT ordered in this app (the call returns the ninjatransfers.com links); use gang_sheet_links instead. */
-          product: "dtf" | "uv" | "gang-dtf" | "gang-uv";
-          quantity: number;
-          /** The design_id returned by upload_design (for example art_k3m9x2p7q4ra). */
-          design_id: string;
-          [key: string]: unknown;
-        }>;
-      /** Blank apparel, supply, consumable and heat press lines, by variant. The product card keeps the customer's picks in widget state `shopOrder`. */
-      products?: {
-          quantity: number;
-          /** A variant id from show_shop_product (or the card's widget state `shopOrder`). */
-          variant_id: string;
-          [key: string]: unknown;
-        }[];
-      /** Buy Again reorders (signed-in customers): the cart card passes its reorder groups' `reorder` lists here. */
-      reorders?: {
-          /** The item's id from show_buy_again ([id …]), or its exact file / product name. */
-          id: string;
-          /** Designs: width + height in inches + quantity per size. Blanks: size + quantity. Leave out to use last time's sizes. */
-          sizes?: {
-              /** Blank apparel size (S, M, L …). */
-              size?: string;
-              width?: number;
-              height?: number;
-              quantity: number;
-              [key: string]: unknown;
-            }[];
-          /** New quantity when it was ordered at one size. Leave out to reorder exactly what was ordered last time. */
-          quantity?: number;
-          [key: string]: unknown;
-        }[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Crop the design to a box, rotate it by 90/180/270 degrees clockwise, and/or flip it, like ninjatransfers.com's Crop tool. The box is in percent of the picture as the card shows it (left, top, width, height). The card also has its own crop and rotate buttons. undo_edit goes back. The design_id stays the same. Not for vector files. */
-    crop_design(args: {
-      /** Crop box in percent of the current picture. */
-      box?: {
-        top: number;
-        left: number;
-        width: number;
-        height: number;
-        [key: string]: unknown;
-      };
-      /** h = mirror left-right, v = upside-down. */
-      flip?: "h" | "v";
-      /** Degrees clockwise. */
-      rotate?: 0 | 90 | 180 | 270;
-      /** The design_id returned by upload_design. */
-      design_id: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Change the design with AI from a plain-words instruction, like ninjatransfers.com's "Edit with AI" button: recolor parts, change or fix text, remove an object, clean up edges, and so on. Use it for changes to a design uploaded in this chat (it has a design_id), including later messages in the same chat; it changes the saved print file, so the change is what gets printed. Background removal is remo */
-    edit_design(args: {
-      /** The design_id returned by upload_design. */
-      design_id: string;
-      /** What to change, in the customer's words (for example "make the text navy blue"). */
-      instruction: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Search the ready-made products Ninja Transfers sells: blank apparel (t-shirts, hoodies, sweatshirts, hats, polos, kids and more, by brand, style number or garment, e.g. "Gildan heavy cotton tee" or "Bella Canvas 3001"), pressing supplies (heat tape, pressing sheets, garment protectors, poly bags and more), DTF consumables (ink, powder, film) and heat presses. The card shows the matching products a */
-    find_shop_products(args: {
-      /** blanks = blank apparel; supplies = pressing tools and accessories; consumables = DTF ink, powder and film; heat_presses = heat presses and cap presses. */
-      kind: "blanks" | "supplies" | "consumables" | "heat_presses";
-      /** Order of the results. Default: best sellers (or best match for words, outside blanks). */
-      sort?: "best_selling" | "price_low" | "price_high" | "newest";
-      /** Brand, style or product words, e.g. "gildan", "hoodie", "heat tape", "white ink", "16 x 20". Leave out to list them. */
-      query?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gang sheets: show buttons to ninjatransfers.com, where all gang sheets are ordered. The DTF and UV DTF Gang Sheet pages take a ready 22"-wide sheet file; the Gang Sheet Builders arrange many designs on one sheet. Use it whenever the customer asks about gang sheets. This app doesn't price or check out gang sheets. Read-only. */
-    gang_sheet_links(args?: {
-      /** dtf = DTF gang sheet (fabric); uv = UV DTF gang sheet (hard surfaces). Omit to show both. */
-      product?: "dtf" | "uv";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The shopping cart the customer is building across the cards in this conversation. Only the card calls it. */
-    get_bag(args?: Record<string, unknown>): Promise<unknown>;
-    /** What Ninja Transfers can print from a customer's own artwork: DTF transfers and UV DTF stickers by size, size limits, and quantity discounts; and the ready-made products it sells. Read-only. */
-    get_ninja_products(args?: Record<string, unknown>): Promise<unknown>;
-    /** Best-selling blank apparel and the transfer quantity discounts, for the card's "add blanks" and "print your design" suggestions. Only the card calls it. */
-    get_shop_promo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Every variant (color, size, price, stock) of a product shown by show_shop_product, and its color swatches. Only the card calls it. */
-    get_shop_variants(args: {
-      handle: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Price one or more lines (design + product + size + quantity) before checkout. The card can change size and quantity itself: when the customer does that, its widget state has `order`. That order replaces any earlier quote; use it if the customer later asks you for checkout (the card has its own Proceed to Checkout button). Flags low resolution and oversized prints. The customer sees the price and t */
-    price_order(args: {
-      items: Array<{
-          /** Design notes for the print team, in the customer's words. */
-          notes?: string;
-          /** Width in inches. Give width OR height to keep the design's shape; omit both for the default size. */
-          width?: number;
-          /** Height in inches. */
-          height?: number;
-          /** DTF only: each transfer cut out individually (small fee per transfer). Only when the customer asked for pre-cut; never add it on your own. */
-          precut?: boolean;
-          /** dtf = DTF Transfers (heat-press onto fabric). uv = UV DTF stickers & decals (hard surfaces). gang-dtf / gang-uv: gang sheets are NOT ordered in this app (the call returns the ninjatransfers.com links); use gang_sheet_links instead. */
-          product: "dtf" | "uv" | "gang-dtf" | "gang-uv";
-          quantity: number;
-          /** The design_id returned by upload_design (for example art_k3m9x2p7q4ra). */
-          design_id: string;
-          [key: string]: unknown;
-        }>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Redo the edit the customer just undid (only after undo_edit). The card updates. The design_id stays the same. */
-    redo_edit(args: {
-      /** The design_id returned by upload_design. */
-      design_id: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Removes the background from the customer's uploaded design so only the artwork prints, using the same removal as ninjatransfers.com. Use it when the customer asks to remove, delete, clear or cut out the background, or make it transparent, on a design uploaded in this chat (it has a design_id), including later messages in the same chat. It changes the saved print file, so the result is what gets pr */
-    remove_background(args: {
-      /** true = put the original background back. */
-      undo?: boolean;
-      /** The design_id returned by upload_design. */
-      design_id: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Add Buy Again items to the customer's cart in this chat: designs at the size(s) and quantity they ordered last time (or new ones), blank apparel and supplies. Use with ids from show_buy_again, when the customer says reorder / buy again / same as last time. Leave sizes and quantity out to repeat the last order exactly. The cart card opens with everything in the cart and one checkout. Gang sheets an */
-    reorder_items(args: {
-      items: {
-          /** The item's id from show_buy_again ([id …]), or its exact file / product name. */
-          id: string;
-          /** Designs: width + height in inches + quantity per size. Blanks: size + quantity. Leave out to use last time's sizes. */
-          sizes?: {
-              /** Blank apparel size (S, M, L …). */
-              size?: string;
-              width?: number;
-              height?: number;
-              quantity: number;
-              [key: string]: unknown;
-            }[];
-          /** New quantity when it was ordered at one size. Leave out to reorder exactly what was ordered last time. */
-          quantity?: number;
-          [key: string]: unknown;
-        }[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Show the customer's shopping cart: everything they picked on the cards in this conversation (custom transfers, blanks, supplies, presses), each removable, with the total and one checkout for all of it. Use it when they ask what is in their cart or bag, or to check out everything. Read-only. */
-    show_bag(args?: Record<string, unknown>): Promise<unknown>;
-    /** THE tool for reorders: open the signed-in customer's Buy Again card (the same list as their Buy Again page on ninjatransfers.com): everything they ordered before (designs with their art, gang sheets, blank apparel, supplies) with pictures, tabs, last size and quantity and today's price, where they pick what to reorder and add it to the cart. Use it whenever the customer says reorder, buy again, sa */
-    show_buy_again(args?: {
-      /** Open on one tab: design = single images, gang = gang sheets, blank = apparel, rtp = Ready to Press, supply = supplies. */
-      kind?: "design" | "gang" | "blank" | "rtp" | "supply";
-      /** Part of a file name or product name. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Open one blank apparel, supply, consumable or heat press product on the card, where the customer picks color, sizes and quantities (blanks: a quantity per size, several colors allowed) or options and quantity (everything else), sees the price and checks out. Pass what the customer already said so the card opens on it. Read-only. */
-    show_shop_product(args: {
-      /** Color the customer asked for, if any. */
-      color?: string;
-      /** Blanks: quantity per size the customer asked for, e.g. {"S":10,"M":25}. */
-      sizes?: Record<string, unknown>;
-      /** The product handle from find_shop_products. */
-      handle: string;
-      /** Everything but blanks: how many, if the customer said. */
-      quantity?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Show the customer an upload box for their artwork file. Files uploaded there keep their full resolution; images attached in the chat are shrunk to 2048 px. Use it when the customer has a print file to send, or wants to replace a shrunk attachment. For a gang sheet, pass product gang-dtf or gang-uv: instead of an upload box the card then shows buttons to the gang sheet pages on ninjatransfers.com,  */
-    show_upload_card(args?: {
-      /** What the customer is ordering, if they said. gang-dtf / gang-uv for gang sheets. */
-      product?: "dtf" | "uv" | "gang-dtf" | "gang-uv";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Undo the last edit (AI edit, upscale, crop, rotate or flip) on a design. The card updates. The design_id stays the same. */
-    undo_edit(args: {
-      /** The design_id returned by upload_design. */
-      design_id: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Saves the customer's picks from a card into the conversation's shopping cart. Only the card calls it. */
-    update_bag(args?: {
-      remove?: string[];
-      upsert?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Upload the customer's artwork files to Ninja Transfers and measure them. When the customer attached several files, pass them all in one call as files (up to 10): the card lists every design with its own size and quantity. Returns a design_id per file for the other tools, the default print size for each product, and whether the background can be removed. If the background reaches all four corners i */
-    upload_design(args?: {
-      /** The artwork file the customer attached (one file). */
-      file?: {
-        file_id: string;
-        file_name?: string;
-        mime_type?: string;
-        download_url: string;
-        [key: string]: unknown;
-      };
-      /** Every artwork file the customer attached, when there are several. One call for all of them. */
-      files?: {
-          file_id: string;
-          file_name?: string;
-          mime_type?: string;
-          download_url: string;
-          [key: string]: unknown;
-        }[];
-      /** If the customer already said a width in inches. The card opens on it. */
-      width?: number;
-      /** If the customer gave a height instead of a width. */
-      height?: number;
-      /** If the customer already said which product they want. Pass gang-dtf / gang-uv whenever they are asking about a gang sheet: gang sheets are ordered on ninjatransfers.com, so the card then shows buttons to the gang sheet pages there, never DTF by size. */
-      product?: "dtf" | "uv" | "gang-dtf" | "gang-uv";
-      /** If the customer already said how many. The card opens on it. */
-      quantity?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Make a small or blurry picture sharper and bigger with AI, like ninjatransfers.com's Upscale button (imgix Super Resolution, to 4096 px on the long side). Offer it whenever an upload or a quote comes back LOW RESOLUTION (the card shows a Fix with Upscale button on that warning), or when the customer asks for a sharper print. Takes about 10-30 seconds. The card shows the result; undo_edit goes back */
-    upscale_design(args: {
-      /** Print width in inches, if known; a picture already sharp at that size is left alone. */
-      width?: number;
-      /** Print height in inches, if known (instead of width). */
-      height?: number;
-      /** The design_id returned by upload_design. */
-      design_id: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Opens a design from Ninja Transfers' design library (a handle from browse_design_library) on the design card, ready to order as is as DTF transfers or UV DTF stickers by size. To personalize it (change the text, names, colors…), call edit_design on the returned design_id with the customer's words. Returns a design_id like upload_design. */
-    use_library_design(args: {
-      /** Width in inches, when the customer said. */
-      width?: number;
-      /** The design's handle from browse_design_library. */
-      handle: string;
-      /** dtf = DTF Transfers, uv = UV DTF stickers, when the customer said. */
-      product?: "dtf" | "uv";
-      /** Quantity, when the customer said. */
-      quantity?: number;
-      /** true when the customer wants to personalize it: the card opens its Personalize box. */
-      personalize?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Called by the upload card after the customer uploads a file: checks and measures it, and returns a design_id. */
-    use_uploaded_file(args: {
-      /** What the upload is for, when the card knows (gang sheets). */
-      product?: "dtf" | "uv" | "gang-dtf" | "gang-uv";
-      /** The customer's own file name. */
-      file_name?: string;
-      /** The stored file name the card uploaded. */
-      upload_name: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Which Ninja Transfers account the customer is signed in to here. Use when the customer asks if they are signed in or which account is connected. If they are not signed in, ChatGPT asks them to connect their account. */
-    whoami(args?: Record<string, unknown>): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_016c078e7c {
     /** Browse the Wix REST API documentation menu hierarchy. Alternative to SearchWixRESTDocumentation - use this to explore and discover APIs by navigating the menu structure instead of searching by keywords. - Omit the `menuUrl` param to see top-level categories - Pass a `menuUrl` param to drill into a category - copy the URL from previous responses Example `menuUrl` param values for main Wix verticals */
     BrowseWixRESTDocsMenu(args: {
@@ -240942,6 +240715,47 @@ interface BowmarkSiteTools_06bd101794 {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_06cca89bf8 {
+    /** Lista accesorios compatibles (soportes, fuentes, gabinetes, transceptores, etc.) y equipos alternativos similares para un producto de SYSCOM. */
+    accesorios_y_compatibilidad(args: {
+      /** Cantidad máxima de accesorios y alternativas (1 a 12, default 8). */
+      limite?: number;
+      /** ID numérico del producto en SYSCOM del cual consultar accesorios compatibles y alternativas. */
+      id_producto: number;
+    }): Promise<unknown>;
+    /** Busca productos en el catálogo mayorista de SYSCOM México (+85,000 SKUs) por palabra clave, modelo, marca o categoría. Devuelve datos técnicos públicos, disponibilidad general y enlace canónico. */
+    buscar_catalogo_publico(args: {
+      /** Filtrar opcionalmente por marca exacta (ej. "HIKVISION", "UBIQUITI", "KENWOOD"). */
+      marca?: string;
+      /** Término de búsqueda, modelo, marca o necesidad (ej. "cámara IP 4MP ColorVu", "switch PoE 24 puertos", "radio Kenwood UHF"). */
+      query: string;
+      /** Número máximo de resultados (1 a 15, default 8). */
+      limite?: number;
+      /** ID numérico de categoría del catálogo SYSCOM (ej. 22 Videovigilancia, 26 Redes e IT). */
+      categoria_id?: number;
+      /** Si es true, devuelve únicamente productos con existencia disponible. */
+      solo_en_stock?: boolean;
+    }): Promise<unknown>;
+    /** Obtiene la ficha técnica pública de un producto SYSCOM por id_producto o modelo exacto: marca, características principales, garantía, clave SAT, documentos/manuales PDF y estado general de stock. */
+    detalle_producto_publico(args?: {
+      /** Modelo del fabricante o alias (ej. "NFS-320", "U7-PRO", "DS-2CD1027G3-LIUF"). */
+      modelo?: string;
+      /** ID numérico del producto en SYSCOM (ej. 203785). */
+      id_producto?: number;
+    }): Promise<unknown>;
+    /** Devuelve datos oficiales de SYSCOM (centros de distribución, verticales, calculadoras técnicas, contacto, alta de integrador B2B y portal MCP autenticado). */
+    informacion_syscom(args?: {}): Promise<unknown>;
+    /** Lista las 14 verticales de soluciones, categorías del catálogo y marcas disponibles en SYSCOM México con sus enlaces canónicos. */
+    listar_categorias_y_marcas(args?: {
+      /** Qué listar: "verticales", "categorias", "marcas" o "todo". */
+      tipo?: "todo" | "categorias" | "marcas" | "verticales";
+      /** Filtro opcional por nombre de categoría o marca. */
+      buscar?: string;
+      /** Límite de elementos por bloque (1 a 60, default 25). */
+      limite?: number;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_06ccc0ccac {
     /** Browse the Wix REST API documentation menu hierarchy. Alternative to SearchWixRESTDocumentation - use this to explore and discover APIs by navigating the menu structure instead of searching by keywords. - Omit the `menuUrl` param to see top-level categories - Pass a `menuUrl` param to drill into a category - copy the URL from previous responses Example `menuUrl` param values for main Wix verticals */
     BrowseWixRESTDocsMenu(args: {
@@ -242347,103 +242161,6 @@ interface BowmarkSiteTools_0733391e97 {
     search_services(args: {
       /** Search query (e.g., 'aircon', 'cleaning', 'plumber', 'painting') */
       query: string;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_074f327b10 {
-    /** Add any type of product to the cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["wdlifestyle.it"].addToCart({"cartId":"qOQzXdMMc5prruJCbMeFsQTPe590gaIL","cartItems":[{"quantity":1,"sku":"WD018KAS"}]}). */
-    addToCart(args: {
-      /** Cart id. */
-      cartId: string;
-      /** Cart items. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Creates an empty shopping cart for a guest or logged in user It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["wdlifestyle.it"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Retrieves an array of configuration data for the chat widget. Example: bowmark.sites["wdlifestyle.it"].getChatData(). */
-    getChatData(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["wdlifestyle.it"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Retrieves an array of configuration data for different types of tracking. */
-    getTrackingData(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["wdlifestyle.it"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of wdlifestyle.it's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["wdlifestyle.it"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["wdlifestyle.it"].read({"thing":"pickupLocations","where":{"pageSize":2} */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "availableStores" | "categories" | "categoryList" | "chatData" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadata" | "getHostedProUrl" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "route" | "storeConfig" | "trackingData";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Removes items from a guest cart on wdlifestyle.it. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["wdlifestyle.it"].removeFromCart({"input":{"cart_id":"qOQzXdMMc5prruJCbMeFsQTPe590gaIL","cart_item_uid":"MTU2MDI3"}}). */
-    removeFromCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
     }): Promise<unknown>;
 }
 
@@ -261212,215 +260929,6 @@ interface BowmarkSiteTools_0bd0accd02 {
     lts_status(args?: {}): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_0bdfd66366 {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["olimpstore.de"].addToCart({"cartId":"HetJ3zTkpWMRzKKy04Ir3SFaNps4fToV","cartItems":[{"quantity":1,"sku":"OLN-ALKAG-IN-0120-XX-001-30000256"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["olimpstore.de"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["olimpstore.de"].getCachedCurrency(). */
-    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
-    /** function to check age is verified or not */
-    getCheckAgeVerifiedOrNot(args?: {
-      /** enter the age */
-      age?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets inpost shipping method badge from olimpstore.de. Example: bowmark.sites["olimpstore.de"].getInpostShippingMethodBadge(). */
-    getInpostShippingMethodBadge(args?: Record<string, unknown>): Promise<unknown>;
-    /** Returns the total number of likes for the post */
-    getMpBlogPostLikes(args?: {
-      /** Post's Id use in the filter. */
-      postId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["olimpstore.de"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists am brand get more from this brand block on olimpstore.de. */
-    listAmBrandGetMoreFromThisBrandBlock(args?: {
-      /** Product ID */
-      productId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists am mostviewed bundle packs on olimpstore.de. */
-    listAmMostviewedBundlePacks(args?: {
-      /** Product UID. */
-      uid?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists ambrandlist on olimpstore.de. */
-    listAmbrandlist(args?: {
-      /** Show Count */
-      showCount?: boolean;
-      /** Image Width */
-      imageWidth?: number;
-      /** Show Brands without Products */
-      displayZero?: boolean;
-      /** Image Height */
-      imageHeight?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists ambrandslider on olimpstore.de. */
-    listAmbrandslider(args?: {
-      /** Sort By */
-      sortBy?: string;
-      /** Image Width */
-      imageWidth?: number;
-      /** Show Brands without Products */
-      displayZero?: boolean;
-      /** Image Height */
-      imageHeight?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["olimpstore.de"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The mpBlogComments request searches for Category that match the criteria specified in the filter. Example: bowmark.sites["olimpstore.de"].listMpBlogComments(). */
-    listMpBlogComments(args?: {
-      /** Identifies which product attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** How many items should show on the page. */
-      pageSize?: number;
-      /** Allows to using paging it start with 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The mpBlogMonthlyArchive request gets posts follow monthly archive. Example: bowmark.sites["olimpstore.de"].listMpBlogMonthlyArchive(). */
-    listMpBlogMonthlyArchive(args?: {
-      /** Year use in the filter. */
-      year?: number;
-      /** Monthly use in the filter. */
-      monthly?: number;
-      /** Store Id use in the filter. */
-      storeId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The mpBlogProducts request searches for Category that match the criteria specified in the filter. */
-    listMpBlogProducts(args?: {
-      /** Identifies which product attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** Post's Id use in the filter. */
-      postId?: number;
-      /** How many items should show on the page. */
-      pageSize?: number;
-      /** Allows to using paging it start with 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The mpBlogTags request searches for tag that match the criteria specified in the filter. */
-    listMpBlogTags(args?: {
-      /** Identifies which product attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** How many items should show on the page. */
-      pageSize?: number;
-      /** Allows to using paging it start with 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The mpBlogTopics request searches for topic that match the criteria specified in the filter. */
-    listMpBlogTopics(args?: {
-      /** Identifies which product attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** How many items should show on the page. */
-      pageSize?: number;
-      /** Allows to using paging it start with 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** An array of bestsellers products */
-    listXsearchBestsellerProducts(args?: Record<string, unknown>): Promise<unknown>;
-    /** Reads any of olimpstore.de's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["olimpstore.de"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["olimpstore.de"].read({"thing":"xsearchBestsellerProducts"}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "amBrandGetMoreFromThisBrandBlock" | "amMostviewedBundlePacks" | "amMostviewedGroups" | "ambrandlist" | "ambrandslider" | "attributesForm" | "attributesList" | "availableStores" | "cachedCurrency" | "categories" | "checkAgeVerifiedOrNot" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getVaultConfig" | "inpostBadge" | "inpostBadgeBulk" | "inpostShippingMethodBadge" | "mpBlogCategories" | "mpBlogComments" | "mpBlogConfigs" | "mpBlogMonthlyArchive" | "mpBlogPostLikes" | "mpBlogPosts" | "mpBlogProducts" | "mpBlogTags" | "mpBlogTopics" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "snowdogMenuNodes" | "snowdogMenus" | "storeConfig" | "xsearchBestsellerProducts" | "xsearchBlogs" | "xsearchBrands" | "xsearchCategories" | "xsearchFaqs" | "xsearchIncrementPopularity" | "xsearchLandings" | "xsearchPages" | "xsearchPopularSearches" | "xsearchProducts" | "xsearchRecentSearches" | "xsearchRelatedTerms" | "xsearchStoreLocations";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["olimpstore.de"].removeFromCart({"input":{"cart_id":"HetJ3zTkpWMRzKKy04Ir3SFaNps4fToV","cart_item_uid":"Mzc5NDI3OA=="}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Landings matching customers' search request. */
-    searchXsearchBlogs(args?: {
-      /** Performs a search by landing pages using the entered words or parts of words. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Brands matching customers' search request. */
-    searchXsearchBrands(args?: {
-      /** Performs a search by brands using the entered words or parts of words. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_0be63119fe {
     /** Permite buscar cursos, grados y masters por texto libre. El valor de 'q' se corresponde con el término de búsqueda que el usuario ha introducido en el buscador */
     course_searcher(args?: {
@@ -261831,6 +261339,125 @@ interface BowmarkSiteTools_0bf0984346 {
       query: string;
       /** Two-letter market code, any case, e.g. de, gb, us, br or pl (50 markets). It decides the currency prices come back in, which keys count as region-locked, and the market every link opens in. Omitted or unsupported codes fall back to ie (Ireland, euro). */
       country?: string;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_0bf305ee5b {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["dutchbone.com"].addToCart({"cartId":"dCje1ZAW2KuoR3NuuEUdIgrRHw8EVinl","cartItems":[{"quantity":1,"sku":"1001824"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["dutchbone.com"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets am label setting from dutchbone.com. Example: bowmark.sites["dutchbone.com"].getAmLabelSetting(). */
+    getAmLabelSetting(args?: Record<string, unknown>): Promise<unknown>;
+    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["dutchbone.com"].getCachedCurrency(). */
+    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["dutchbone.com"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists am brand get more from this brand block on dutchbone.com. */
+    listAmBrandGetMoreFromThisBrandBlock(args?: {
+      /** Product ID */
+      productId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists am label provider on dutchbone.com. */
+    listAmLabelProvider(args?: {
+      /** Label Mode */
+      mode?: "CATEGORY" | "PRODUCT";
+      /** Product IDs */
+      productIds?: number[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists ambrandlist on dutchbone.com. */
+    listAmbrandlist(args?: {
+      /** Show Count */
+      showCount?: boolean;
+      /** Image Width */
+      imageWidth?: number;
+      /** Show Brands without Products */
+      displayZero?: boolean;
+      /** Image Height */
+      imageHeight?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists ambrandslider on dutchbone.com. */
+    listAmbrandslider(args?: {
+      /** Sort By */
+      sortBy?: string;
+      /** Image Width */
+      imageWidth?: number;
+      /** Show Brands without Products */
+      displayZero?: boolean;
+      /** Image Height */
+      imageHeight?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["dutchbone.com"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of dutchbone.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["dutchbone.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["dutchbone.com"].read({"thing":"amLabelSetting"}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "amBrandGetMoreFromThisBrandBlock" | "amLabelProvider" | "amLabelSetting" | "ambrandlist" | "ambrandslider" | "attributesForm" | "attributesList" | "availableStores" | "cachedCurrency" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "storeConfig";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["dutchbone.com"].removeFromCart({"input":{"cart_id":"dCje1ZAW2KuoR3NuuEUdIgrRHw8EVinl","cart_item_uid":"Mjg5MTQz"}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["dutchbone.com"].searchProducts({"search":"Bold"}). */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
     }): Promise<unknown>;
 }
 
@@ -271840,189 +271467,6 @@ interface BowmarkSiteTools_0e5a5971df {
       search: string;
       /** How many results to return. Default 10. */
       pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_0e65ee194d {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["conforama.it"].addToCart({"cartId":"qRzvaoZgpjqGCYsiZjhjiRQ265UA4aKT","cartItems":[{"quantity":1,"sku":"5039"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["conforama.it"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets am get slider from conforama.it. */
-    getAmGetSlider(args?: {
-      /** Slider ID. */
-      id?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets am get slider widget from conforama.it. */
-    getAmGetSliderWidget(args?: {
-      /** Widget ID. */
-      id?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["conforama.it"].getCachedCurrency(). */
-    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets the installment plans. Example: bowmark.sites["conforama.it"].getInstallmentPlans(). */
-    getInstallmentPlans(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets requires action from conforama.it. */
-    getRequiresAction(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["conforama.it"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists am brand get more from this brand block on conforama.it. */
-    listAmBrandGetMoreFromThisBrandBlock(args?: {
-      /** Product ID */
-      productId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists am mostviewed bundle packs on conforama.it. */
-    listAmMostviewedBundlePacks(args?: {
-      /** Product UID. */
-      uid?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists ambrandlist on conforama.it. */
-    listAmbrandlist(args?: {
-      /** Show Count */
-      showCount?: boolean;
-      /** Image Width */
-      imageWidth?: number;
-      /** Show Brands without Products */
-      displayZero?: boolean;
-      /** Image Height */
-      imageHeight?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists ambrandslider on conforama.it. */
-    listAmbrandslider(args?: {
-      /** Sort By */
-      sortBy?: string;
-      /** Image Width */
-      imageWidth?: number;
-      /** Show Brands without Products */
-      displayZero?: boolean;
-      /** Image Height */
-      imageHeight?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["conforama.it"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** An array of bestsellers products */
-    listXsearchBestsellerProducts(args?: Record<string, unknown>): Promise<unknown>;
-    /** Reads any of conforama.it's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["conforama.it"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["conforama.it"].read({"thing":"xsearchBestsellerProducts"}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "amBrandGetMoreFromThisBrandBlock" | "amGetSlider" | "amGetSliderWidget" | "amMostviewedBundlePacks" | "amMostviewedGroups" | "ambrandlist" | "ambrandslider" | "attributesForm" | "attributesList" | "availableStores" | "cachedCurrency" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getInstallmentPlans" | "getRequiresAction" | "getStripeConfiguration" | "getStripeECEConfiguration" | "getVaultConfig" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "storeConfig" | "xsearchBestsellerProducts" | "xsearchBlogs" | "xsearchBrands" | "xsearchCategories" | "xsearchFaqs" | "xsearchIncrementPopularity" | "xsearchLandings" | "xsearchMultiStore" | "xsearchPages" | "xsearchPopularSearches" | "xsearchProducts" | "xsearchRecentSearches" | "xsearchRelatedTerms" | "xsearchStoreLocations";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["conforama.it"].removeFromCart({"input":{"cart_id":"qRzvaoZgpjqGCYsiZjhjiRQ265UA4aKT","cart_item_uid":"Mjk1NjE2MQ=="}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Landings matching customers' search request. */
-    searchXsearchBlogs(args?: {
-      /** Performs a search by landing pages using the entered words or parts of words. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Brands matching customers' search request. */
-    searchXsearchBrands(args?: {
-      /** Performs a search by brands using the entered words or parts of words. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Categories matching customers' search request. */
-    searchXsearchCategories(args?: {
-      /** Performs a search by categories using the entered words or parts of words. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** FAQ pages matching customers' search request. */
-    searchXsearchFaqs(args?: {
-      /** Performs a search by FAQ pages using the entered words or parts of words. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Increment popularity of the given search term. */
-    searchXsearchIncrementPopularity(args?: {
-      /** Search term. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Landings matching customers' search request. */
-    searchXsearchLandings(args?: {
-      /** Performs a search by landing pages using the entered words or parts of words. */
-      search?: string;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -297009,6 +296453,63 @@ interface BowmarkSiteTools_13d8d5588c {
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_13da1b4ef1 {
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. Example: bowmark.sites["placewellretail.com"].getProduct({"sku":"PLA-ASUS-MD102-MOUSE-WH-IN"}). */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["placewellretail.com"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["placewellretail.com"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of placewellretail.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["placewellretail.com"].read({"thing":"categoryList"}) and bowmark.sites["placewellretail.com"].read({"thing":"products","where":{"search":"Default","pageSi */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "categoryList" | "cmsBlocks" | "cmsPage" | "countries" | "country" | "currency" | "customAttributeMetadata" | "getHostedProUrl" | "products" | "storeConfig" | "urlResolver";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["placewellretail.com"].searchProducts({"search":"Default","pageSize":2}). */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_13e745d8fa {
     /** Search NumberBarn's for-sale US phone numbers. Mirrors GET /availableNumbers; npa or search is required. Prices are USD strings like "$45.00", in results and filters. price filters best as a range, e.g. price {"$gte": "$50.00", "$lte": "$200.00"}. Use when the user wants to find or buy a phone number. Not for numbers the user already owns. */
     availableNumbers(args?: {
@@ -298765,75 +298266,6 @@ interface BowmarkSiteTools_147d6e6348 {
       codigo: string;
       /** El mismo móvil o email de iniciar_sesion. */
       identificador: string;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_1481489f3a {
-    /** Creates an empty shopping cart for a guest or logged in user It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["militarka.com.ua"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["militarka.com.ua"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["militarka.com.ua"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of militarka.com.ua's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["militarka.com.ua"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["militarka.com.ua"].read({"thing":"categoryList"}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "availableStores" | "categories" | "categoryList" | "cmsBlocks" | "cmsPage" | "countries" | "country" | "currency" | "customAttributeMetadata" | "productReviewRatingsMetadata" | "products" | "search" | "storeConfig" | "urlResolver";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches militarka.com.ua by text. */
-    search(args?: {
-      /** Text to search for. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
     }): Promise<unknown>;
 }
 
@@ -356620,153 +356052,6 @@ interface BowmarkSiteTools_244dd00bb5 {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_244dd6396d {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["edituracorint.ro"].addToCart({"cartId":"cBJfxmp90aGZxTmoNiLZv9RkvQJCNSXE","cartItems":[{"quantity":1,"sku":"BOK.0304"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create an empty shopping cart for a guest or logged in user It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["edituracorint.ro"].createCart(). */
-    createCart(args?: {
-      /** An optional input object that assigns the specified ID to the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets blog author from edituracorint.ro. */
-    getBlogAuthor(args?: {
-      /** Id of the Blog Author */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets blog category from edituracorint.ro. */
-    getBlogCategory(args?: {
-      /** Id of the Blog Category */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets blog post from edituracorint.ro. */
-    getBlogPost(args?: {
-      /** Id of the Blog Post */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets blog tag from edituracorint.ro. */
-    getBlogTag(args?: {
-      /** Id of the Blog Tag */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["edituracorint.ro"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists blog categories on edituracorint.ro. */
-    listBlogCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** The comments request searches for posts that match the criteria specified in the search and filter attributes */
-    listBlogComments(args?: {
-      /** Identifies which comment attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The posts request searches for posts that match the criteria specified in the search and filter attributes */
-    listBlogPosts(args?: {
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: string[];
-      /** Identifies which post attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** If true get all posts. */
-      allPosts?: boolean;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies what field to sort posts by. The default value is publish_time. */
-      sortFiled?: string;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists blog tags on edituracorint.ro. */
-    listBlogTags(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["edituracorint.ro"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of edituracorint.ro's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["edituracorint.ro"].read({"thing":"blogCategories"}) and bowmark.sites["edituracorint.ro"].read({"thing":"blogTags"}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "availableStores" | "blogAuthor" | "blogCategories" | "blogCategory" | "blogComments" | "blogPost" | "blogPosts" | "blogTag" | "blogTags" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadata" | "getHostedProUrl" | "mpSocialUrls" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "route" | "storeConfig";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["edituracorint.ro"].removeFromCart({"input":{"cart_id":"cBJfxmp90aGZxTmoNiLZv9RkvQJCNSXE","cart_item_uid":"OTA4MzY0"}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_2458cd2d52 {
     /** Gets blog author from maisondor.ro. */
     getBlogAuthor(args?: {
@@ -363672,33 +362957,6 @@ interface BowmarkSiteTools_2527133fdd {
     }): Promise<unknown>;
     /** # Tool: WixREADME The context every other Wix tool assumes. Call it first, once per conversation, for any Wix task or question; for another site later in the conversation, call `GetSiteContext` instead of calling this again. A Wix task includes reading or changing a site's or account's data: products, inventory, carts, checkouts, orders, bookings, services, staff, time slots, rentals, restaurant m */
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_25430b89e8 {
-    /** Every page of one set of the Phaser docs, as its navigation: an outline of titles and addresses. */
-    list_phaser_docs(args: {
-      /** guide, api or editor. */
-      docs: "guide" | "api" | "editor";
-      /** A version other than the latest: 4.0.0, 3.90.0, v4. */
-      version?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** A page of the Phaser docs as Markdown. Give its address: a phaser.io/oss/docs URL, a docs.phaser.io URL, or a path such as /phaser/concepts/animations or /api-documentation/class/gameobjects-sprite. */
-    read_phaser_doc(args: {
-      /** The page's URL or path. */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Search the Phaser docs: the guide (getting started and concepts), the API reference (every class, method, property, event, constant and type) and the Phaser Editor manual. Returns the best matches, each with the address of its page as Markdown for read_phaser_doc. */
-    search_phaser_docs(args: {
-      /** Which docs to search. Defaults to all: the guide, the latest API and the latest Editor manual. */
-      docs?: "guide" | "api" | "editor" | "all";
-      /** What to look for: a class or method name (Phaser.GameObjects.Sprite, setVelocity) or a question in words. */
-      query: string;
-      /** With docs "api" or "editor", a version other than the latest: 4.0.0, 3.90.0, v4. */
-      version?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
 }
 
 interface BowmarkSiteTools_254f2fd7ee {
@@ -370951,6 +370209,215 @@ interface BowmarkSiteTools_267a83ba1f {
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_2680264eb6 {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["olimpstore.de"].addToCart({"cartId":"kliNX73ib2jFOi19FIBi2NmzPmzVmrYv","cartItems":[{"quantity":1,"sku":"OLN-ALKAG-IN-0120-XX-001-30000256"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["olimpstore.de"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["olimpstore.de"].getCachedCurrency(). */
+    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
+    /** function to check age is verified or not */
+    getCheckAgeVerifiedOrNot(args?: {
+      /** enter the age */
+      age?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets inpost shipping method badge from olimpstore.de. Example: bowmark.sites["olimpstore.de"].getInpostShippingMethodBadge(). */
+    getInpostShippingMethodBadge(args?: Record<string, unknown>): Promise<unknown>;
+    /** Returns the total number of likes for the post */
+    getMpBlogPostLikes(args?: {
+      /** Post's Id use in the filter. */
+      postId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["olimpstore.de"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists am brand get more from this brand block on olimpstore.de. */
+    listAmBrandGetMoreFromThisBrandBlock(args?: {
+      /** Product ID */
+      productId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists am mostviewed bundle packs on olimpstore.de. */
+    listAmMostviewedBundlePacks(args?: {
+      /** Product UID. */
+      uid?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists ambrandlist on olimpstore.de. */
+    listAmbrandlist(args?: {
+      /** Show Count */
+      showCount?: boolean;
+      /** Image Width */
+      imageWidth?: number;
+      /** Show Brands without Products */
+      displayZero?: boolean;
+      /** Image Height */
+      imageHeight?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists ambrandslider on olimpstore.de. */
+    listAmbrandslider(args?: {
+      /** Sort By */
+      sortBy?: string;
+      /** Image Width */
+      imageWidth?: number;
+      /** Show Brands without Products */
+      displayZero?: boolean;
+      /** Image Height */
+      imageHeight?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["olimpstore.de"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The mpBlogComments request searches for Category that match the criteria specified in the filter. Example: bowmark.sites["olimpstore.de"].listMpBlogComments(). */
+    listMpBlogComments(args?: {
+      /** Identifies which product attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** How many items should show on the page. */
+      pageSize?: number;
+      /** Allows to using paging it start with 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The mpBlogMonthlyArchive request gets posts follow monthly archive. Example: bowmark.sites["olimpstore.de"].listMpBlogMonthlyArchive(). */
+    listMpBlogMonthlyArchive(args?: {
+      /** Year use in the filter. */
+      year?: number;
+      /** Monthly use in the filter. */
+      monthly?: number;
+      /** Store Id use in the filter. */
+      storeId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The mpBlogProducts request searches for Category that match the criteria specified in the filter. */
+    listMpBlogProducts(args?: {
+      /** Identifies which product attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** Post's Id use in the filter. */
+      postId?: number;
+      /** How many items should show on the page. */
+      pageSize?: number;
+      /** Allows to using paging it start with 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The mpBlogTags request searches for tag that match the criteria specified in the filter. */
+    listMpBlogTags(args?: {
+      /** Identifies which product attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** How many items should show on the page. */
+      pageSize?: number;
+      /** Allows to using paging it start with 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The mpBlogTopics request searches for topic that match the criteria specified in the filter. */
+    listMpBlogTopics(args?: {
+      /** Identifies which product attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** How many items should show on the page. */
+      pageSize?: number;
+      /** Allows to using paging it start with 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The pickup locations request searches for locations that match the search request requirements. */
+    listPickupLocations(args?: {
+      /** Perform search by location using radius and search term. */
+      area?: Record<string, unknown>;
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Apply filters by attributes. */
+      filters?: Record<string, unknown>;
+      /** The maximum number of pickup locations to return at once. The attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      /** Information about products which should be delivered. */
+      productsInfo?: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** An array of bestsellers products */
+    listXsearchBestsellerProducts(args?: Record<string, unknown>): Promise<unknown>;
+    /** Reads any of olimpstore.de's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["olimpstore.de"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["olimpstore.de"].read({"thing":"xsearchBestsellerProducts"}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "amBrandGetMoreFromThisBrandBlock" | "amMostviewedBundlePacks" | "amMostviewedGroups" | "ambrandlist" | "ambrandslider" | "attributesForm" | "attributesList" | "availableStores" | "cachedCurrency" | "categories" | "checkAgeVerifiedOrNot" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getVaultConfig" | "inpostBadge" | "inpostBadgeBulk" | "inpostShippingMethodBadge" | "mpBlogCategories" | "mpBlogComments" | "mpBlogConfigs" | "mpBlogMonthlyArchive" | "mpBlogPostLikes" | "mpBlogPosts" | "mpBlogProducts" | "mpBlogTags" | "mpBlogTopics" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "snowdogMenuNodes" | "snowdogMenus" | "storeConfig" | "xsearchBestsellerProducts" | "xsearchBlogs" | "xsearchBrands" | "xsearchCategories" | "xsearchFaqs" | "xsearchIncrementPopularity" | "xsearchLandings" | "xsearchPages" | "xsearchPopularSearches" | "xsearchProducts" | "xsearchRecentSearches" | "xsearchRelatedTerms" | "xsearchStoreLocations";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["olimpstore.de"].removeFromCart({"input":{"cart_id":"kliNX73ib2jFOi19FIBi2NmzPmzVmrYv","cart_item_uid":"Mzc5NjE2Ng=="}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Landings matching customers' search request. */
+    searchXsearchBlogs(args?: {
+      /** Performs a search by landing pages using the entered words or parts of words. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Brands matching customers' search request. */
+    searchXsearchBrands(args?: {
+      /** Performs a search by brands using the entered words or parts of words. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_2690242861 {
     /** Browse the Wix REST API documentation menu hierarchy. Alternative to SearchWixRESTDocumentation - use this to explore and discover APIs by navigating the menu structure instead of searching by keywords. - Omit the `menuUrl` param to see top-level categories - Pass a `menuUrl` param to drill into a category - copy the URL from previous responses Example `menuUrl` param values for main Wix verticals */
     BrowseWixRESTDocsMenu(args: {
@@ -372785,44 +372252,6 @@ interface BowmarkSiteTools_27112c34e9 {
       /** The filter name to get all values for. */
       filterName: string;
       [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_2713c395ff {
-    /** Builds prefilled links to the school's online forms with the details you already know. It does NOT submit anything: give the links to the parent, who checks the details and submits. For boarding set boarding=true: a child NEW to the school gets two links (admission application + boarding request); a current UPSS/CAM/CAGS student (already_enrolled=true) gets only the boarding request. Call get_scho */
-    build_application_link(args: {
-      /** cad = daycare, cam = montessori/preschool, cags = grade school, upss = secondary */
-      campus?: "upss" | "cam" | "cags" | "cad";
-      gender?: "male" | "female";
-      school: "upss";
-      /** true if the parent wants a boarding place */
-      boarding?: boolean;
-      /** level exactly as listed by get_school_admissions, e.g. DAYCARE */
-      class_name?: string;
-      parent_name?: string;
-      parent_email?: string;
-      parent_phone?: string;
-      relationship?: "Parent" | "Father" | "Mother" | "Guardian";
-      /** YYYY-MM-DD */
-      date_of_birth?: string;
-      child_last_name?: string;
-      /** true if the child is already a UPSS, CAM or CAGS student */
-      already_enrolled?: boolean;
-      child_first_name?: string;
-    }): Promise<unknown>;
-    /** Returns what SG360 does, verifiable facts an assistant may state, and persona→URL routing (proprietor vs parent vs comparison shopper). */
-    get_platform_info(args?: {}): Promise<unknown>;
-    /** Returns the published prices: the 30-day free trial, what is in every plan, per-term module prices, the full suite, how to work out a school's own price, pay-in-app bands, the WhatsApp add-ons (not included in any plan) and the referral reward. Quote only these figures. */
-    get_pricing(args?: {}): Promise<unknown>;
-    /** Use when a parent wants to apply to, enrol in, or ask about admission to University Preparatory Secondary School (UPSS, Benin City) or its campuses: Children's Academy Daycare (CAD), Children's Academy Montessori (CAM), Children's Academy Grade School (CAGS). Also the UPSS boarding programme (boarding school in Benin City): fee per term, who can board, what is included, live places, next intake, h */
-    get_school_admissions(args: {
-      /** school slug; "upss" covers all four campuses */
-      school: "upss";
-    }): Promise<unknown>;
-    /** Returns the public guide pages by topic (fees, results, admissions, contracts, transport, WhatsApp communication). Optionally filter by topic keyword. */
-    list_guides(args?: {
-      /** optional keyword filter, e.g. "fees" */
-      topic?: string;
     }): Promise<unknown>;
 }
 
@@ -376363,99 +375792,6 @@ interface BowmarkSiteTools_282e2df75b {
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_283cc7ac6d {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bookshark.com"].addToCart({"cartId":"OpwhIeSKQO7vYvuUJPdPEoEVHNZN9neV","cartItems":[{"quantity":1,"sku":"2L102"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bookshark.com"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["bookshark.com"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["bookshark.com"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of bookshark.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["bookshark.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["bookshark.com"].read({"thing":"pickupLocations","where":{"pageSize":2}}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "attributesForm" | "attributesList" | "availableStores" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "mpAttachmentsConfiguration" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "storeConfig";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["bookshark.com"].removeFromCart({"input":{"cart_id":"OpwhIeSKQO7vYvuUJPdPEoEVHNZN9neV","cart_item_uid":"MjY0ODQ1MA=="}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["bookshark.com"].searchProducts({"search":"Bookshark"}). */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_284044ca21 {
     /** Gets analytics from valeriane.net. */
     getAnalytics(args?: Record<string, unknown>): Promise<unknown>;
@@ -378602,121 +377938,6 @@ interface BowmarkSiteTools_28b5a39ec2 {
       search: string;
       /** How many results to return. Default 10. */
       pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_28c745f1e5 {
-    /** Gets one comments record from joop.bnnvara.nl by content id. */
-    getComments(args: {
-      /** Content id. */
-      contentId: string;
-      /** Order field. */
-      orderField?: string;
-      /** Active user id. */
-      activeUserId?: string;
-      /** Order direction. */
-      orderDirection?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one community record from joop.bnnvara.nl by brand id. Example: bowmark.sites["joop.bnnvara.nl"].getCommunity({"brandId":"2bd60ed8-e63e-4e4d-8bc5-94bc5886739a"}). */
-    getCommunity(args: {
-      /** Brand id. */
-      brandId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one community categories record from joop.bnnvara.nl by brand id. Example: bowmark.sites["joop.bnnvara.nl"].getCommunityCategories({"brandId":"2bd60ed8-e63e-4e4d-8bc5-94bc5886739a"}). */
-    getCommunityCategories(args: {
-      /** Brand id. */
-      brandId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one post record from joop.bnnvara.nl by brand id. */
-    getPost(args: {
-      /** Id. */
-      id: string;
-      /** Brand id. */
-      brandId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one presign media upload record from joop.bnnvara.nl by filename. */
-    getPresignMediaUpload(args: {
-      /** Filename. */
-      filename: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one theme record from joop.bnnvara.nl by slug. */
-    getTheme(args: {
-      /** Slug. */
-      slug: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists brand teaser collection on joop.bnnvara.nl. */
-    listBrandTeaserCollection(args: {
-      /** Label. */
-      label: string;
-      /** Brand id. */
-      brandId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists brands on joop.bnnvara.nl. Example: bowmark.sites["joop.bnnvara.nl"].listBrands(). */
-    listBrands(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists communities on joop.bnnvara.nl. Example: bowmark.sites["joop.bnnvara.nl"].listCommunities(). */
-    listCommunities(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists marked as best comments on joop.bnnvara.nl. */
-    listMarkedAsBestComments(args: {
-      /** Content id. */
-      contentId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists popular recommendation on joop.bnnvara.nl. */
-    listPopularRecommendation(args: {
-      /** How many results to return. Default 10. */
-      limit?: number;
-      /** Brand id. */
-      brandId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists random recommendation on joop.bnnvara.nl. */
-    listRandomRecommendation(args?: {
-      /** How many results to return. Default 10. */
-      limit?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists related recommendation on joop.bnnvara.nl. */
-    listRelatedRecommendation(args: {
-      /** Content id. */
-      contentId: string;
-      /** Content type. */
-      contentType: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists reporting reasons on joop.bnnvara.nl. Example: bowmark.sites["joop.bnnvara.nl"].listReportingReasons(). */
-    listReportingReasons(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists themes on joop.bnnvara.nl. */
-    listThemes(args?: {
-      /** Parent id. */
-      parentId?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of joop.bnnvara.nl's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["joop.bnnvara.nl"].read({"thing":"communities"}) and bowmark.sites["joop.bnnvara.nl"].read({"thing":"reportingReasons"}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "search" | "brandTeaserCollection" | "popularRecommendation" | "relatedRecommendation" | "randomRecommendation" | "brands" | "post" | "comments" | "communities" | "community" | "themes" | "communityCategories" | "presignMediaUpload" | "markedAsBestComments" | "reportingReasons" | "theme";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches joop.bnnvara.nl by text. Example: bowmark.sites["joop.bnnvara.nl"].search({"keyword":"Vroege"}). */
-    search(args: {
-      /** From. */
-      from?: number;
-      /** How many results to return. Default 10. */
-      size?: number;
-      /** Text to search for. */
-      keyword: string;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -418319,6 +417540,99 @@ interface BowmarkSiteTools_3458f5c753 {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_346620ad6e {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bookshark.com"].addToCart({"cartId":"aUqVXnaprC5NyejUiKSYiZX0cJrHHi7s","cartItems":[{"quantity":1,"sku":"2L102"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bookshark.com"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["bookshark.com"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["bookshark.com"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The pickup locations request searches for locations that match the search request requirements. */
+    listPickupLocations(args?: {
+      /** Perform search by location using radius and search term. */
+      area?: Record<string, unknown>;
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Apply filters by attributes. */
+      filters?: Record<string, unknown>;
+      /** The maximum number of pickup locations to return at once. The attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      /** Information about products which should be delivered. */
+      productsInfo?: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of bookshark.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["bookshark.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["bookshark.com"].read({"thing":"pickupLocations","where":{"pageSize":2}}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "attributesForm" | "attributesList" | "availableStores" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "mpAttachmentsConfiguration" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "storeConfig";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["bookshark.com"].removeFromCart({"input":{"cart_id":"aUqVXnaprC5NyejUiKSYiZX0cJrHHi7s","cart_item_uid":"MjY0OTU5OQ=="}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["bookshark.com"].searchProducts({"search":"Bookshark"}). */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_3473a59f1c {
     /** Add the current session configuration to the cart. Calls the add-to-cart endpoint which translates the session's selections into the format required by the external cart service. On success, returns a **clientKey** (anonymous cart identifier) and a **cartLink** (shareable URL to view the cart). These are also persisted on the session and will appear in all subsequent session responses. If neither  */
     add_to_cart(args: {
@@ -431680,125 +430994,6 @@ interface BowmarkSiteTools_377ab1184e {
       [key: string]: unknown;
     }): Promise<unknown>;
     /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["workscene.com.au"].searchProducts({"search":"Workscene"}). */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_378d5bfd52 {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["dutchbone.com"].addToCart({"cartId":"crAOjcmWHMWZwulfc7yIeg7zB8GCE0FX","cartItems":[{"quantity":1,"sku":"1001824"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["dutchbone.com"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets am label setting from dutchbone.com. Example: bowmark.sites["dutchbone.com"].getAmLabelSetting(). */
-    getAmLabelSetting(args?: Record<string, unknown>): Promise<unknown>;
-    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["dutchbone.com"].getCachedCurrency(). */
-    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["dutchbone.com"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists am brand get more from this brand block on dutchbone.com. */
-    listAmBrandGetMoreFromThisBrandBlock(args?: {
-      /** Product ID */
-      productId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists am label provider on dutchbone.com. */
-    listAmLabelProvider(args?: {
-      /** Label Mode */
-      mode?: "CATEGORY" | "PRODUCT";
-      /** Product IDs */
-      productIds?: number[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists ambrandlist on dutchbone.com. */
-    listAmbrandlist(args?: {
-      /** Show Count */
-      showCount?: boolean;
-      /** Image Width */
-      imageWidth?: number;
-      /** Show Brands without Products */
-      displayZero?: boolean;
-      /** Image Height */
-      imageHeight?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists ambrandslider on dutchbone.com. */
-    listAmbrandslider(args?: {
-      /** Sort By */
-      sortBy?: string;
-      /** Image Width */
-      imageWidth?: number;
-      /** Show Brands without Products */
-      displayZero?: boolean;
-      /** Image Height */
-      imageHeight?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["dutchbone.com"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of dutchbone.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["dutchbone.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["dutchbone.com"].read({"thing":"amLabelSetting"}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "amBrandGetMoreFromThisBrandBlock" | "amLabelProvider" | "amLabelSetting" | "ambrandlist" | "ambrandslider" | "attributesForm" | "attributesList" | "availableStores" | "cachedCurrency" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "storeConfig";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["dutchbone.com"].removeFromCart({"input":{"cart_id":"crAOjcmWHMWZwulfc7yIeg7zB8GCE0FX","cart_item_uid":"Mjg4OTYx"}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["dutchbone.com"].searchProducts({"search":"Bold"}). */
     searchProducts(args: {
       /** Page of results, starting at 1. */
       page?: number;
@@ -448975,243 +448170,6 @@ interface BowmarkSiteTools_3cc45f4542 {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_3ceac656e7 {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["herbalista.cy"].addToCart({"cartId":"73UjTZuRVq6Dmd0vLQjwFVQ7ISIQpwVJ","cartItems":[{"quantity":1,"sku":"3144564218901"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["herbalista.cy"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["herbalista.cy"].getCachedCurrency(). */
-    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets default ip data from herbalista.cy. Example: bowmark.sites["herbalista.cy"].getDefaultIpData(). */
-    getDefaultIpData(args?: Record<string, unknown>): Promise<unknown>;
-    /** The inventory management request searches for inventory management that match the criteria specified in the search and filter attributes. */
-    getInventoryManagementList(args?: {
-      /** Inventory management filter */
-      filter?: Record<string, unknown>;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The categories list request */
-    getListCategory(args?: {
-      /** Comment for pagesize Category */
-      pageSize?: number;
-      /** Comment for current page Category */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The locations request */
-    getListLocation(args?: {
-      /** Comment for pagesize Locations */
-      pageSize?: number;
-      /** Comment for current page Locations */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The sources list request */
-    getListSource(args?: {
-      /** Source List Filter */
-      filter?: Record<string, unknown>;
-      /** Comment for pagesize Source */
-      pageSize?: number;
-      /** Comment for current page Source */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The suppliers request */
-    getListSupplier(args?: {
-      /** Comment for pagesize Suppliers */
-      pageSize?: number;
-      /** Comment for current page Suppliers */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The price list request */
-    getListSupplierPriceRule(args?: {
-      /** Comment for pagesize Price List */
-      pageSize?: number;
-      /** Comment for current page Price List */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The Unit Measurement request searches for unit that match the criteria specified in the search and filter attributes. */
-    getListUnitMeasurement(args?: {
-      /** Unit Measurement filter */
-      filter?: Record<string, unknown>;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The Unit Measurement Type request searches for unit that match the criteria specified in the search and filter attributes. */
-    getListUnitMeasurementType(args?: {
-      /** Unit Measurement Type filter */
-      filter?: Record<string, unknown>;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The products request searches for products that match the criteria specified in the search and filter attributes. */
-    getProductsInfoOnStore(args?: {
-      /** Specifies which attributes to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Identifies which product attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** Performs a full-text search using the specified key words. */
-      search?: string;
-      /** Location Id want to get product in this. */
-      storeId?: number;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The receipt note items request searches for supplier requests that match the criteria specified in the search and filter attributes. */
-    getReceiptNoteItemsList(args?: {
-      /** Receipt Note item filter */
-      filter?: Record<string, unknown>;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The staff listing request */
-    getStaffList(args?: {
-      /** Comment for pagesize Staff Listing */
-      pageSize?: number;
-      /** Comment for current page Staff Listing */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["herbalista.cy"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The inventory counts request searches for inventory counts that match the criteria specified in the search and filter attributes. */
-    listInventoryCounts(args?: {
-      /** Inventory Count filter */
-      filter?: Record<string, unknown>;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The inventory movements request searches for inventory movements that match the criteria specified in the search and filter attributes. */
-    listInventoryMovements(args?: {
-      /** Inventory Movements filter */
-      filter?: Record<string, unknown>;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The locations request searches for locations that match the criteria specified in the search and filter attributes. */
-    listLocations(args?: {
-      /** Specifies which attributes to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Identifies which location attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** Filter the location by website stock id. The default value is no filter. */
-      stockId?: number;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of herbalista.cy's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["herbalista.cy"].read({"thing":"locations","where":{"pageSize":2}}) and bowmark.sites["herbalista.cy"].read({"thing":"pickupLocations","where":{"pageSize":2}}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "OutgoingTransferRequestList" | "attributesForm" | "attributesList" | "availableStores" | "cachedCurrency" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getDefaultIpData" | "getHostedProUrl" | "getInventoryManagementList" | "getInventoryTransferItemsList" | "getListCategory" | "getListLocation" | "getListSource" | "getListSupplier" | "getListSupplierPriceRule" | "getListSupplierRequestCustomItem" | "getListUnitMeasurement" | "getListUnitMeasurementType" | "getProductDetailsInventoryManagement" | "getProductsInfoOnStore" | "getReceiptNoteItemsList" | "getReceiptNoteList" | "getSourceInfo" | "getStaffList" | "getSupplierInfo" | "getSupplierRequestProductList" | "getSupplierRequestSupplyNeedList" | "getTotalDeliveredThisWeek" | "getTotalNeedToPackToday" | "getUnitMeasurementType" | "getVaultConfig" | "inventoryCountItems" | "inventoryCountProductItemsList" | "inventoryCounts" | "inventoryMovements" | "inventoryTransferProductItemsList" | "locations" | "mpSocialUrls" | "pickupLocations" | "productBrandList" | "productInfoOnStores" | "productListThreshold" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "sortedLocationByDistance" | "storeConfig" | "supplierRequests";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["herbalista.cy"].removeFromCart({"input":{"cart_id":"73UjTZuRVq6Dmd0vLQjwFVQ7ISIQpwVJ","cart_item_uid":"MTMyMDc1"}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_3d073a7589 {
     /** A brand's products whose prices dropped recently (up to the last 7 days) across Indian online stores, biggest drop first. Use for 'Samsung price drops', 'what Philips products got cheaper', 'any deals on boAt this week', 'Samsung TV price drops' (brand + keyword). Pass the brand name as written by the user; optional keyword narrows to a product type (e.g. 'tv', 'washing machine'). Each product's p */
     brand_price_drops(args: {
@@ -450561,6 +449519,89 @@ interface BowmarkSiteTools_3df1b4a211 {
     /** The official rules of any of the 43 games, with worked right/wrong examples. Use before explaining or teaching a game, or when the user asks how a puzzle works. */
     puzzle_rules(args: {
       game: "aquarium" | "battleships" | "binairo" | "binairo-plus" | "boggle" | "chess-melee" | "chess-ranger" | "dominosa" | "futoshiki" | "galaxies" | "hashi" | "heyawake" | "hitori" | "jigsaw-sudoku" | "kakurasu" | "kakuro" | "killer-sudoku" | "kurodoko" | "light-up" | "lits" | "lollipops" | "masyu" | "minesweeper" | "mosaic" | "nonograms" | "norinori" | "nurikabe" | "pipes" | "renzoku" | "shakashaka" | "shikaku" | "shingoki" | "skyscrapers" | "slant" | "loop" | "solo-chess" | "square-jam" | "star-battle" | "stitches" | "sudoku" | "tapa" | "tents" | "thermometers" | "wordsearch" | "yin-yang";
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_3df468d14a {
+    /** Gets the installment plans. Example: bowmark.sites["reactiveparts.com"].getInstallmentPlans(). */
+    getInstallmentPlans(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets requires action from reactiveparts.com. */
+    getRequiresAction(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["reactiveparts.com"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["reactiveparts.com"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The pickup locations request searches for locations that match the search request requirements. */
+    listPickupLocations(args?: {
+      /** Perform search by location using radius and search term. */
+      area?: Record<string, unknown>;
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Apply filters by attributes. */
+      filters?: Record<string, unknown>;
+      /** The maximum number of pickup locations to return at once. The attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      /** Information about products which should be delivered. */
+      productsInfo?: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of reactiveparts.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["reactiveparts.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["reactiveparts.com"].read({"thing":"pickupLocations","where":{"pag */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "attributesForm" | "attributesList" | "availableStores" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getInstallmentPlans" | "getRequiresAction" | "getStripeConfiguration" | "getStripeECEConfiguration" | "getVaultConfig" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "search" | "storeConfig";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches reactiveparts.com by text. */
+    search(args?: {
+      /** Text to search for. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -465512,6 +464553,65 @@ interface BowmarkSiteTools_41fc24b5c3 {
       lang?: "en" | "ru";
       /** An EVM 0x…, Tron T…, Bitcoin, Solana or XRP address */
       address: string;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_41ffc5b433 {
+    /** Use this after search or another Aced tool to read the full content of one item by its id, for example "question:123", "lesson:<slug>", "course:<slug>", "guide:<slug>" or "interview:123". Use it to read a guide before summarizing it, or a question's model answer. Members-only items ask the user to sign in. */
+    fetch(args: {
+      /** Item id */
+      id: string;
+    }): Promise<unknown>;
+    /** Use this when the user asks what interviewing at a company is like: its interview process, stages, rounds, timeline, difficulty or what to expect, optionally for one role. Example: "What is the software engineer interview process like at Google?". Summarizes verified candidate reports: interview stages, interview types, outcomes, average difficulty, the most reported questions, recent interview ex */
+    interview_overview(args: {
+      /** Role name, for example "Product Manager" */
+      role?: string;
+      /** Company name, for example "Meta" */
+      company: string;
+    }): Promise<unknown>;
+    /** Use this when the user wants an interview coach, a mock interview, a resume review or salary negotiation help. Lists Aced coaches, most experienced first, optionally filtered by service, a company they worked or interviewed at, and a role they coach. Pick the best fit from their services, skills and companies, and link the user to the coach's url to book. Returns {total, coaches}; page with offset */
+    list_coaches(args?: {
+      /** Role name, for example "Product Manager" */
+      role?: string;
+      limit?: number;
+      offset?: number;
+      /** Company name, for example "Meta" */
+      company?: string;
+      /** Only coaches who offer this service */
+      service?: "mock_interviews" | "negotiation" | "career_coaching" | "resume_review" | "communication_skills";
+    }): Promise<unknown>;
+    /** Use this when the user is looking for open jobs or roles to apply to, or asks who is hiring for a role. Lists open job postings Aced tracks, newest first, optionally filtered by company, role, level and location. Returns {total, jobs}; each job links to the employer's posting. */
+    list_jobs(args?: {
+      /** Role name, for example "Product Manager" */
+      role?: string;
+      /** One of Entry, Mid-level, Senior. Senior covers senior, staff and manager roles */
+      level?: "Entry" | "Mid-level" | "Senior" | "Senior+" | "Staff+" | "Manager+";
+      limit?: number;
+      offset?: number;
+      /** Company name, for example "Meta" */
+      company?: string;
+      /** Text the location contains, for example "New York" or "Remote" */
+      location?: string;
+    }): Promise<unknown>;
+    /** Use this when the user asks which interview questions a company asks, or wants real interview questions to practice, for a company, role or question type such as behavioral, product sense, system design, coding, SQL or machine learning. Lists real questions candidates reported, from the Aced question bank, most popular first, optionally filtered by company, role and question type. Returns {total,  */
+    list_questions(args?: {
+      /** Role name, for example "Product Manager" */
+      role?: string;
+      /** Question type name, for example "Behavioral" */
+      type?: string;
+      limit?: number;
+      offset?: number;
+      /** Company name, for example "Meta" */
+      company?: string;
+    }): Promise<unknown>;
+    /** Use this when the user wants interview prep material on a topic, company or role: guides, courses, lessons, interview questions or candidate interview reports. Examples: "a guide to system design interviews", "how to answer product sense questions", "Stripe PM interview guide". Searches Aced's expert-written guides and courses and its candidate-reported questions and interview experiences. Results */
+    search(args: {
+      limit?: number;
+      /** What to look for, for example "stripe product manager" or "design a url shortener" */
+      query: string;
+      /** Only return these content types */
+      types?: Array<"question" | "lesson" | "course" | "guide" | "interview">;
+      offset?: number;
     }): Promise<unknown>;
 }
 
@@ -481999,6 +481099,183 @@ interface BowmarkSiteTools_471af37eba {
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_471feb1db5 {
+    /** Add any type of product to the cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["goldtime.ee"].addToCart({"cartId":"9zR9DKhpUjQhBbmwJl8AgYqXkioIRM6g","cartItems":[{"quantity":1,"sku":"030101/01"}]}). */
+    addToCart(args: {
+      /** Cart id. */
+      cartId: string;
+      /** Cart items. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Creates an empty shopping cart for a guest or logged in user It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["goldtime.ee"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets am blog author from goldtime.ee. */
+    getAmBlogAuthor(args?: {
+      /** Author ID */
+      id?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets am blog categories widget from goldtime.ee. Example: bowmark.sites["goldtime.ee"].getAmBlogCategoriesWidget(). */
+    getAmBlogCategoriesWidget(args?: {
+      /** Categories Widget ID */
+      id?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets am blog category from goldtime.ee. */
+    getAmBlogCategory(args?: {
+      /** Category ID */
+      id?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets am blog post from goldtime.ee. */
+    getAmBlogPost(args?: {
+      /** Post ID */
+      id?: number;
+      /** By Post url key. (Optional, used without post id) */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets am blog setting from goldtime.ee. */
+    getAmBlogSetting(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["goldtime.ee"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists am blog authors on goldtime.ee. */
+    listAmBlogAuthors(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists am blog categories on goldtime.ee. */
+    listAmBlogCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists am blog child categories on goldtime.ee. */
+    listAmBlogChildCategories(args?: {
+      /** Id of the category */
+      id?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists am blog comments on goldtime.ee. */
+    listAmBlogComments(args?: {
+      /** An array of comments as 'list' or 'recent' */
+      type?: string;
+      /** Post ID if type 'list' */
+      postId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists am blog featured posts widget on goldtime.ee. */
+    listAmBlogFeaturedPostsWidget(args?: {
+      /** Featured Posts Widget ID */
+      id?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists am blog posts on goldtime.ee. */
+    listAmBlogPosts(args?: {
+      /** Page number */
+      page?: number;
+      /** Blog Page type */
+      type?: "ALL" | "CATEGORY" | "AUTHOR" | "TAG";
+      /** Optional for all page type, entity id */
+      entityId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists am blog posts by category id on goldtime.ee. */
+    listAmBlogPostsByCategoryId(args?: {
+      /** Category Id */
+      categoryId?: number[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists am blog posts by ids on goldtime.ee. */
+    listAmBlogPostsByIds(args?: {
+      /** Blog post Ids */
+      ids?: number[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists am blog recent comments widget on goldtime.ee. */
+    listAmBlogRecentCommentsWidget(args?: {
+      /** Recent Comments Widget ID */
+      id?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists am blog recent posts widget on goldtime.ee. */
+    listAmBlogRecentPostsWidget(args?: {
+      /** Recent Posts Widget ID */
+      id?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists am blog tags on goldtime.ee. */
+    listAmBlogTags(args?: {
+      /** Post ID */
+      postId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["goldtime.ee"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of goldtime.ee's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["goldtime.ee"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["goldtime.ee"].read({"thing":"montonioAvailableMethods"}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "amBlogAuthor" | "amBlogAuthors" | "amBlogCategories" | "amBlogCategoriesWidget" | "amBlogCategory" | "amBlogChildCategories" | "amBlogComments" | "amBlogFeaturedPostsWidget" | "amBlogPost" | "amBlogPostRelatedProducts" | "amBlogPosts" | "amBlogPostsByCategoryId" | "amBlogPostsByIds" | "amBlogPostsSearch" | "amBlogRecentCommentsWidget" | "amBlogRecentPostsWidget" | "amBlogRelatedPosts" | "amBlogSetting" | "amBlogTags" | "amBlogTagsWidget" | "availableStores" | "categories" | "categoryList" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadata" | "dynamicBlocks" | "esto_banklinks" | "fastSearch" | "gdprCmsData" | "getGdprAgreementContent" | "inbankPeriodicResultsText" | "klevuPreview" | "montonioAvailableMethods" | "price_slider" | "productReviewRatingsMetadata" | "products" | "route" | "storeConfig" | "structuredData";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Removes items from a guest cart on goldtime.ee. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["goldtime.ee"].removeFromCart({"input":{"cart_id":"9zR9DKhpUjQhBbmwJl8AgYqXkioIRM6g","cart_item_uid":"NjIwNjAx"}}). */
+    removeFromCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches am blog posts search on goldtime.ee by text. */
+    searchAmBlogPostsSearch(args?: {
+      /** Page number */
+      page?: number;
+      /** Search request */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_4722e7841d {
     /** Use this when someone wants the investors who hold a company's peers but not the company, or the overlap between two companies' holders, for example to find investors to approach. Give it the company and up to 10 peer tickers; mode missing (default) or overlap. Returns institutions ranked by how many peers they hold, with their position in each peer and in the company and their 6ix page. */
     compare_peer_ownership(args: {
@@ -485715,183 +484992,6 @@ interface BowmarkSiteTools_4843cda094 {
       query: string;
       /** Optional. What the user is trying to accomplish. Used to improve the docs. */
       job_to_be_done?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_48556919e6 {
-    /** Add any type of product to the cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["goldtime.ee"].addToCart({"cartId":"yVAzCsZ3T2MTn1Jd27usbweoxVz2EP6C","cartItems":[{"quantity":1,"sku":"030101/01"}]}). */
-    addToCart(args: {
-      /** Cart id. */
-      cartId: string;
-      /** Cart items. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Creates an empty shopping cart for a guest or logged in user It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["goldtime.ee"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets am blog author from goldtime.ee. */
-    getAmBlogAuthor(args?: {
-      /** Author ID */
-      id?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets am blog categories widget from goldtime.ee. Example: bowmark.sites["goldtime.ee"].getAmBlogCategoriesWidget(). */
-    getAmBlogCategoriesWidget(args?: {
-      /** Categories Widget ID */
-      id?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets am blog category from goldtime.ee. */
-    getAmBlogCategory(args?: {
-      /** Category ID */
-      id?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets am blog post from goldtime.ee. */
-    getAmBlogPost(args?: {
-      /** Post ID */
-      id?: number;
-      /** By Post url key. (Optional, used without post id) */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets am blog setting from goldtime.ee. */
-    getAmBlogSetting(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["goldtime.ee"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists am blog authors on goldtime.ee. */
-    listAmBlogAuthors(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists am blog categories on goldtime.ee. */
-    listAmBlogCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists am blog child categories on goldtime.ee. */
-    listAmBlogChildCategories(args?: {
-      /** Id of the category */
-      id?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists am blog comments on goldtime.ee. */
-    listAmBlogComments(args?: {
-      /** An array of comments as 'list' or 'recent' */
-      type?: string;
-      /** Post ID if type 'list' */
-      postId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists am blog featured posts widget on goldtime.ee. */
-    listAmBlogFeaturedPostsWidget(args?: {
-      /** Featured Posts Widget ID */
-      id?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists am blog posts on goldtime.ee. */
-    listAmBlogPosts(args?: {
-      /** Page number */
-      page?: number;
-      /** Blog Page type */
-      type?: "ALL" | "CATEGORY" | "AUTHOR" | "TAG";
-      /** Optional for all page type, entity id */
-      entityId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists am blog posts by category id on goldtime.ee. */
-    listAmBlogPostsByCategoryId(args?: {
-      /** Category Id */
-      categoryId?: number[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists am blog posts by ids on goldtime.ee. */
-    listAmBlogPostsByIds(args?: {
-      /** Blog post Ids */
-      ids?: number[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists am blog recent comments widget on goldtime.ee. */
-    listAmBlogRecentCommentsWidget(args?: {
-      /** Recent Comments Widget ID */
-      id?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists am blog recent posts widget on goldtime.ee. */
-    listAmBlogRecentPostsWidget(args?: {
-      /** Recent Posts Widget ID */
-      id?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists am blog tags on goldtime.ee. */
-    listAmBlogTags(args?: {
-      /** Post ID */
-      postId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["goldtime.ee"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of goldtime.ee's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["goldtime.ee"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["goldtime.ee"].read({"thing":"montonioAvailableMethods"}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "amBlogAuthor" | "amBlogAuthors" | "amBlogCategories" | "amBlogCategoriesWidget" | "amBlogCategory" | "amBlogChildCategories" | "amBlogComments" | "amBlogFeaturedPostsWidget" | "amBlogPost" | "amBlogPostRelatedProducts" | "amBlogPosts" | "amBlogPostsByCategoryId" | "amBlogPostsByIds" | "amBlogPostsSearch" | "amBlogRecentCommentsWidget" | "amBlogRecentPostsWidget" | "amBlogRelatedPosts" | "amBlogSetting" | "amBlogTags" | "amBlogTagsWidget" | "availableStores" | "categories" | "categoryList" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadata" | "dynamicBlocks" | "esto_banklinks" | "fastSearch" | "gdprCmsData" | "getGdprAgreementContent" | "inbankPeriodicResultsText" | "klevuPreview" | "montonioAvailableMethods" | "price_slider" | "productReviewRatingsMetadata" | "products" | "route" | "storeConfig" | "structuredData";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Removes items from a guest cart on goldtime.ee. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["goldtime.ee"].removeFromCart({"input":{"cart_id":"yVAzCsZ3T2MTn1Jd27usbweoxVz2EP6C","cart_item_uid":"NjIwMjA4"}}). */
-    removeFromCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches am blog posts search on goldtime.ee by text. */
-    searchAmBlogPostsSearch(args?: {
-      /** Page number */
-      page?: number;
-      /** Search request */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -568534,209 +567634,6 @@ interface BowmarkSiteTools_5b4cd7924f {
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_5b51deaed8 {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bateel.com"].addToCart({"cartId":"tCzNB4f4nd9vtxVh7SXAAW3c6duPqvbU","cartItems":[{"quantity":1,"sku":"ECOM00003"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bateel.com"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Where catering delivers in the current store, and whether an address (its city, else its region) is there */
-    getCateringDeliveryArea(args?: {
-      /** City. */
-      city?: string;
-      /** Region. */
-      region?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The catering menu of the current store: ready-made sets, then dishes by section and group, with prices (VAT included), minimum quantities and dietary marks Example: bowmark.sites["bateel.com"].getCateringMenu(). */
-    getCateringMenu(args?: Record<string, unknown>): Promise<unknown>;
-    /** Return details about a Flora page. */
-    getFloraPage(args?: {
-      /** The identifier of the CMS page. */
-      url_key?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Returns the total number of likes for the post */
-    getMpBlogPostLikes(args?: {
-      /** Post's Id use in the filter. */
-      postId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get location Id in checkout session. */
-    getMpStoreLocatorGetLocationId(args?: Record<string, unknown>): Promise<unknown>;
-    /** The request searches for config that match the store in the filter. */
-    getMpStoreLocatorMapTemplate(args?: {
-      /** Get Map Template by Store */
-      storeId?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. Example: bowmark.sites["bateel.com"].getProduct({"sku":"ECOM00003"}). */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["bateel.com"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists am mostviewed bundle packs on bateel.com. */
-    listAmMostviewedBundlePacks(args?: {
-      /** Product UID. */
-      uid?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Returns the list of available channels (e.g., Cafe, Boutique) and their translated labels for the UI tabs. Example: bowmark.sites["bateel.com"].listBateelStoreChannels(). */
-    listBateelStoreChannels(args?: Record<string, unknown>): Promise<unknown>;
-    /** Returns a unique list of available countries and their respective cities for the filter dropdowns. Example: bowmark.sites["bateel.com"].listBateelStoreFiltersList(). */
-    listBateelStoreFiltersList(args?: {
-      /** Filter the list of available countries and cities by specific channels (e.g., cafe, or 'all') */
-      channel_types?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Returns a list of Bateel store locations. Example: bowmark.sites["bateel.com"].listBateelStoreLocations(). */
-    listBateelStoreLocations(args?: {
-      /** Exact match city filter */
-      city?: string;
-      /** Exact match country filter */
-      country?: string;
-      /** Partial match search across location name, address, and city */
-      search_term?: string;
-      /** Array of channel codes e.g. cafe, boutique, bakery, or 'all' */
-      channel_types?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["bateel.com"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get product labels grouped by product ID */
-    listMdProductLabel(args?: {
-      /** product Id */
-      productId?: number;
-      /** List of product IDs */
-      productIds?: number[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The mpBlogComments request searches for Category that match the criteria specified in the filter. */
-    listMpBlogComments(args?: {
-      /** Identifies which product attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** How many items should show on the page. */
-      pageSize?: number;
-      /** Allows to using paging it start with 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The mpBlogMonthlyArchive request gets posts follow monthly archive. */
-    listMpBlogMonthlyArchive(args?: {
-      /** Year use in the filter. */
-      year?: number;
-      /** Monthly use in the filter. */
-      monthly?: number;
-      /** Store Id use in the filter. */
-      storeId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The mpBlogProducts request searches for Category that match the criteria specified in the filter. */
-    listMpBlogProducts(args?: {
-      /** Identifies which product attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** Post's Id use in the filter. */
-      postId?: number;
-      /** How many items should show on the page. */
-      pageSize?: number;
-      /** Allows to using paging it start with 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The mpBlogTags request searches for tag that match the criteria specified in the filter. */
-    listMpBlogTags(args?: {
-      /** Identifies which product attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** How many items should show on the page. */
-      pageSize?: number;
-      /** Allows to using paging it start with 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The mpBlogTopics request searches for topic that match the criteria specified in the filter. */
-    listMpBlogTopics(args?: {
-      /** Identifies which product attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** How many items should show on the page. */
-      pageSize?: number;
-      /** Allows to using paging it start with 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The request searches for order attributes that match the criteria specified in the filter. */
-    listMpStoreLocatorLocations(args?: {
-      /** Identifies which order attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** How many items should show on the page? */
-      pageSize?: number;
-      /** Allow page number to start with 1 */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of bateel.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["bateel.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["bateel.com"].read({"thing":"powerListingProducts","where":{"page_size":2}}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "MpStoreLocatorConfig" | "MpStoreLocatorGetLocationId" | "MpStoreLocatorLocations" | "MpStoreLocatorMapTemplate" | "MpStoreLocatorPickupData" | "amMostviewedBundlePacks" | "amMostviewedGroups" | "attributesForm" | "attributesList" | "availableStores" | "bateelStoreChannels" | "bateelStoreFiltersList" | "bateelStoreLocations" | "categories" | "cateringDeliveryArea" | "cateringMenu" | "citiesByCountry" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "customProductConfig" | "floraPage" | "ga4DeliveryTypes" | "getHostedProUrl" | "getStripeConfiguration" | "getVaultConfig" | "insidethebox_subtitle" | "md_productLabel" | "mpBlogCategories" | "mpBlogComments" | "mpBlogConfigs" | "mpBlogMonthlyArchive" | "mpBlogPostLikes" | "mpBlogPosts" | "mpBlogProducts" | "mpBlogTags" | "mpBlogTopics" | "mwHtmlSitemap" | "navigationConfig" | "otpIntegrationConfig" | "pickupLocations" | "popularProducts" | "popularSearches" | "powerListingProductAttributes" | "powerListingProducts" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "reorderProducts" | "robotsConfiguration" | "route" | "searchNoResultBlock" | "searchSuggest" | "socialLoginNetworks" | "storeConfig" | "tapAvailableSources" | "tapCardSdkConfig" | "whatsInsideProducts";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["bateel.com"].removeFromCart({"input":{"cart_id":"tCzNB4f4nd9vtxVh7SXAAW3c6duPqvbU","cart_item_uid":"MTM4Mzc1NQ=="}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["bateel.com"].searchProducts({"search":"Default"}). */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_5b535ccae2 {
     /** Use this to add a structural block to the page layout. Blocks control what is rendered: without BLOCK_PROFILEPIC the profile picture is invisible, without BLOCK_LNKS links are invisible. Build the full block skeleton BEFORE populating content. Call list_blocks first to avoid duplicates. Follow the archetype from list_block_types. WARNING: add_block PREPENDS by default. Calling it multiple times wi */
     add_block(args: {
@@ -574473,6 +573370,103 @@ interface BowmarkSiteTools_5cf8bb495f {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_5d10b9fd9a {
+    /** Add any type of product to the cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["wdlifestyle.it"].addToCart({"cartId":"0PfXb32f23itqOo8FKuoT2wVjhlDmUkD","cartItems":[{"quantity":1,"sku":"WD018KAS"}]}). */
+    addToCart(args: {
+      /** Cart id. */
+      cartId: string;
+      /** Cart items. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Creates an empty shopping cart for a guest or logged in user It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["wdlifestyle.it"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Retrieves an array of configuration data for the chat widget. Example: bowmark.sites["wdlifestyle.it"].getChatData(). */
+    getChatData(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["wdlifestyle.it"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Retrieves an array of configuration data for different types of tracking. */
+    getTrackingData(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["wdlifestyle.it"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The pickup locations request searches for locations that match the search request requirements. */
+    listPickupLocations(args?: {
+      /** Perform search by location using radius and search term. */
+      area?: Record<string, unknown>;
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Apply filters by attributes. */
+      filters?: Record<string, unknown>;
+      /** The maximum number of pickup locations to return at once. The attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      /** Information about products which should be delivered. */
+      productsInfo?: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of wdlifestyle.it's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["wdlifestyle.it"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["wdlifestyle.it"].read({"thing":"pickupLocations","where":{"pageSize":2} */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "availableStores" | "categories" | "categoryList" | "chatData" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadata" | "getHostedProUrl" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "route" | "storeConfig" | "trackingData";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Removes items from a guest cart on wdlifestyle.it. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["wdlifestyle.it"].removeFromCart({"input":{"cart_id":"0PfXb32f23itqOo8FKuoT2wVjhlDmUkD","cart_item_uid":"MTU2NDIy"}}). */
+    removeFromCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_5d198abd0d {
     /** Browse the Wix REST API documentation menu hierarchy. Alternative to SearchWixRESTDocumentation - use this to explore and discover APIs by navigating the menu structure instead of searching by keywords. - Omit the `menuUrl` param to see top-level categories - Pass a `menuUrl` param to drill into a category - copy the URL from previous responses Example `menuUrl` param values for main Wix verticals */
     BrowseWixRESTDocsMenu(args: {
@@ -576824,6 +575818,11 @@ interface BowmarkSiteTools_5dc5e38e2b {
     }): Promise<unknown>;
     /** # Tool: WixREADME The context every other Wix tool assumes. Call it first, once per conversation, for any Wix task or question; for another site later in the conversation, call `GetSiteContext` instead of calling this again. A Wix task includes reading or changing a site's or account's data: products, inventory, carts, checkouts, orders, bookings, services, staff, time slots, rentals, restaurant m */
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_5dc7de6b5d {
+    /** Read public information about IWIP recruitment, including job listings, CV submissions, contacts and policies. */
+    get_recruitment_guide(args?: {}): Promise<unknown>;
 }
 
 interface BowmarkSiteTools_5dd37ef482 {
@@ -585622,6 +584621,37 @@ interface BowmarkSiteTools_5fed3ec563 {
       thickSock?: boolean;
       /** Optional max price in RUB */
       maxPriceRub?: number;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_5ff0abf435 {
+    /** Read the full content of one item. Pass the fetch id from a search result (such as "page:123"), an elementor.com page, Help Center (elementor.com/help/...) or legal URL, the id "help" for the Help Center index, a developer docs page URL (developers.elementor.com/docs/...), the id "docs" for the developer docs index, a legal slug (such as "privacy" or "tos") or a product name (such as "Elementor Pr */
+    fetch(args: {
+      /** A fetch id from search, a URL, a legal slug, a product name, or one of: pricing, products, faq, resources, legal, help, docs. */
+      id: string;
+      /** Character offset to read from (default 0). Use next_start from the previous response. */
+      start?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Elementor's public product roadmap: features coming next, in progress and released. Use it for questions about what Elementor is building or has shipped. Filter by status name (for example "Coming next", "In progress", "Released", "Available now") and/or tag name (for example "AI", "Pro", a version such as "4.3"). Returns entries with title, date, status, tags and description. */
+    get_roadmap(args?: {
+      /** Optional tag name. */
+      tag?: string;
+      /** Maximum number of entries (default 20). */
+      limit?: number;
+      /** Optional status name. */
+      status?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Search Elementor's public information: site pages, legal documents, roadmap entries, products, FAQ answers, resource links, Help Center articles and developer documentation (building addons, widgets, controls, hooks and the editor data structure). Use it first to find anything about Elementor. Returns matches with type, title, URL, a short snippet and, where available, the id to pass to fetch for  */
+    search(args: {
+      /** Maximum number of site results (default 10). Up to 3 product, FAQ, resource, Help Center and developer docs matches are added on top. */
+      limit?: number;
+      /** Search keywords, for example "popup builder" or "refund". */
+      query: string;
+      /** Optional. Pass "developer_docs" to search only the developer documentation and get up to limit results from it. Default: all sources. */
+      source?: "all" | "developer_docs";
+      [key: string]: unknown;
     }): Promise<unknown>;
 }
 
@@ -618638,139 +617668,6 @@ interface BowmarkSiteTools_67d050ce7e {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_67d8b3f956 {
-    /** Gets blog author from glamira.com.py. */
-    getBlogAuthor(args?: {
-      /** Id of the Blog Author */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets blog category from glamira.com.py. */
-    getBlogCategory(args?: {
-      /** Id of the Blog Category */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets blog post from glamira.com.py. */
-    getBlogPost(args?: {
-      /** Id of the Blog Post */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets blog tag from glamira.com.py. */
-    getBlogTag(args?: {
-      /** Id of the Blog Tag */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["glamira.com.py"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists blog authors on glamira.com.py. */
-    listBlogAuthors(args?: {
-      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
-      storeId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists blog categories on glamira.com.py. */
-    listBlogCategories(args?: {
-      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
-      storeId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The comments request searches for posts that match the criteria specified in the search and filter attributes */
-    listBlogComments(args?: {
-      /** Identifies which comment attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The posts request searches for posts that match the criteria specified in the search and filter attributes */
-    listBlogPosts(args?: {
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: string[];
-      /** Identifies which post attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
-      storeId?: number;
-      /** If true get all posts. */
-      allPosts?: boolean;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies what field to sort posts by. The default value is publish_time. */
-      sortFiled?: string;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists blog tags on glamira.com.py. */
-    listBlogTags(args?: {
-      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
-      storeId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["glamira.com.py"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of glamira.com.py's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["glamira.com.py"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["glamira.com.py"].read({"thing":"products","where":{"search":"Katalog"," */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "attributesForm" | "attributesList" | "availableStores" | "blogAuthor" | "blogAuthors" | "blogCategories" | "blogCategory" | "blogComments" | "blogPost" | "blogPosts" | "blogTag" | "blogTags" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getStripeConfiguration" | "getVaultConfig" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "searchTerm" | "storeConfig";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches term on glamira.com.py by text. */
-    searchTerm(args?: {
-      /** An input of Search Term */
-      Search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_67ef398eb8 {
     /** Search the public Infinite Red llms.txt index and return matching page links with descriptions. */
     find_public_information(args: {
@@ -636907,55 +635804,6 @@ interface BowmarkSiteTools_6cb4fe7c49 {
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_6cc82622fd {
-    /** Net position changes for a fund between two N-PORT snapshots (opened / exited / increased / decreased). Defaults to the two most recent; pass ISO `from`/`to` report dates to pick snapshots. Net changes, not trades. Every result is CUSIP-free and cites its EDGAR source; quote the sources and share the fund's canonical_url with the user. */
-    diff_fund_holdings(args: {
-      to?: string;
-      from?: string;
-      ticker: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Head-to-head portfolio overlap between two funds by ticker: each side's top weighted positions with shared holdings flagged, plus asymmetric coverage scores. Every result is CUSIP-free and cites its EDGAR source; quote the sources and share the fund's canonical_url with the user. */
-    fund_overlap(args: {
-      ticker_a: string;
-      ticker_b: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Full profile for one fund by share-class ticker: objective/strategy, N-CEN attributes, fees, advisers, concentration, trailing returns, sector allocation, and top-10 holdings. Every result is CUSIP-free and cites its EDGAR source; quote the sources and share the fund's canonical_url with the user. */
-    get_fund(args: {
-      ticker: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** One page of a fund's latest-snapshot portfolio holdings, ranked by position value (50/page; pass `page` to advance). Every result is CUSIP-free and cites its EDGAR source; quote the sources and share the fund's canonical_url with the user. */
-    get_fund_holdings(args: {
-      page?: number;
-      ticker: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Search the mutual-fund/ETF universe by ticker, fund name, or series id. Returns matching funds with their canonical FundWatcher ticker slug — use it as the `ticker` for the other tools. Every result is CUSIP-free and cites its EDGAR source; quote the sources and share the fund's canonical_url with the user. */
-    search_funds(args: {
-      query: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** A security's position over time by numeric security id. With `series` (a S000… id) it is one fund's holding per snapshot; without it, the aggregate value held across all funds per report date plus the holder count. Every result is CUSIP-free and cites its EDGAR source; quote the sources and share the fund's canonical_url with the user. */
-    security_history(args: {
-      series?: string;
-      security_id: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** A fund's most-similar peers (substitute candidates) ranked by holdings overlap, with cheaper / different-adviser flags. Every result is CUSIP-free and cites its EDGAR source; quote the sources and share the fund's canonical_url with the user. */
-    similar_funds(args: {
-      ticker: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Funds that currently hold a given security (by numeric FundWatcher security id, found in holdings results), ranked by position value, 50/page. Every result is CUSIP-free and cites its EDGAR source; quote the sources and share the fund's canonical_url with the user. */
-    who_owns_security(args: {
-      page?: number;
-      security_id: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_6ccf9247b1 {
     /** Gets blog author from glamira.com.ar. */
     getBlogAuthor(args?: {
@@ -645118,89 +643966,6 @@ interface BowmarkSiteTools_6f1c640e6a {
       "form-dodavatel-gdpr"?: boolean;
       "form-dodavatel-email"?: string;
       "form-dodavatel-kontaktna-osoba": string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_6f256514f8 {
-    /** Gets the installment plans. Example: bowmark.sites["reactiveparts.com"].getInstallmentPlans(). */
-    getInstallmentPlans(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets requires action from reactiveparts.com. */
-    getRequiresAction(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["reactiveparts.com"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["reactiveparts.com"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of reactiveparts.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["reactiveparts.com"].read({"thing":"pickupLocations","where":{"pageSize":2}}) and bowmark.sites["reactiveparts.com"].read({"thing":"availableStores"}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "attributesForm" | "attributesList" | "availableStores" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getInstallmentPlans" | "getRequiresAction" | "getStripeConfiguration" | "getStripeECEConfiguration" | "getVaultConfig" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "search" | "storeConfig";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches reactiveparts.com by text. */
-    search(args?: {
-      /** Text to search for. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -678978,197 +677743,6 @@ interface BowmarkSiteTools_785bc08c3c {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_785cf66218 {
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["kfc.com.my"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get Customer Account Deletion Form Data. */
-    getAcountDeletionFormData(args?: Record<string, unknown>): Promise<unknown>;
-    /** Catering Popup Image Data Example: bowmark.sites["kfc.com.my"].getCateringPopupImage(). */
-    getCateringPopupImage(args?: Record<string, unknown>): Promise<unknown>;
-    /** get Cmg Store Name */
-    getCmgStoreName(args?: {
-      /** Cmg id. */
-      cmg_id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The magento-extension context Example: bowmark.sites["kfc.com.my"].getDataServicesMagentoExtensionContext(). */
-    getDataServicesMagentoExtensionContext(args?: Record<string, unknown>): Promise<unknown>;
-    /** The store configuration context Example: bowmark.sites["kfc.com.my"].getDataServicesStoreConfigurationContext(). */
-    getDataServicesStoreConfigurationContext(args?: Record<string, unknown>): Promise<unknown>;
-    /** The storefront-instance context Example: bowmark.sites["kfc.com.my"].getDataServicesStorefrontInstanceContext(). */
-    getDataServicesStorefrontInstanceContext(args?: Record<string, unknown>): Promise<unknown>;
-    /** The request returns DependencyState information */
-    getDependencyState(args?: {
-      /** Product SKU */
-      productSku?: string;
-      /** Selected option value IDs to calculate dependencies */
-      selectedValues?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Fetch the date time slots for estimated time of delivery */
-    getEta(args?: {
-      /** Store closing time */
-      store_close_time?: string;
-      /** Store opening time */
-      store_opening_time?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets expiring data from kfc.com.my. */
-    getExpiringData(args?: Record<string, unknown>): Promise<unknown>;
-    /** Verify Forgpt Password OTP */
-    getForgotPassworOTPVerify(args?: {
-      /** OTP */
-      otp?: string;
-      /** Website Id */
-      websiteId?: number;
-      /** Mobile Number */
-      mobileNumber?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** If midnight hours is on then product ids */
-    getIsLimitedMidnightHours(args?: {
-      /** Channel Delivery of Self Collect */
-      channel?: string;
-      /** Store CMD Id */
-      storeCmgId?: string;
-      /** ETA selected */
-      deliveryTime?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** request by This request return Voucher LeaderBoard . */
-    getLeaderBoard(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Location data passing */
-    getLocation(args?: {
-      /** Location id to fetch particular location id */
-      location_id?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** This request returns the data of a requested sales rule for cart page */
-    getSalesRuleById(args?: {
-      /** rule id */
-      ruleId?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["kfc.com.my"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** get store information. */
-    getStoreInformation(args?: {
-      /** Cmg id. */
-      cmg_id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["kfc.com.my"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Location data passing */
-    listLocation(args?: {
-      /** Latitude */
-      lat?: number;
-      /** Longitude */
-      long?: number;
-      /** CMG ID */
-      cmg_id?: string;
-      /** Location filter */
-      dinein?: string;
-      /** Location filter */
-      coleslaw?: string;
-      /** Location filter */
-      curbside?: string;
-      /** Location filter */
-      smartbox?: string;
-      /** Location filter */
-      drivethru?: string;
-      /** Location filter */
-      riderType?: string;
-      /** Delivery stores */
-      is_delivery?: string;
-      /** Location filter */
-      is_breakfast?: string;
-      /** Location filter */
-      delivery_open?: string;
-      /** Location filter */
-      delivery_close?: string;
-      /** Self collect filter */
-      is_selfcollect?: string;
-      /** Is Party Enabled */
-      is_party_enabled?: boolean;
-      /** Location filter */
-      selfcollect_open?: string;
-      /** Location filter */
-      selfcollect_close?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of kfc.com.my's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["kfc.com.my"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["kfc.com.my"].read({"thing":"pickupLocations","where":{"pageSize":2}}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "advancedProductOptionsSettings" | "allLocation" | "attributesForm" | "attributesList" | "availableStores" | "banner" | "categories" | "cateringPopupImage" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "dataServicesMagentoExtensionContext" | "dataServicesStoreConfigurationContext" | "dataServicesStorefrontInstanceContext" | "deliveryLocation" | "dependencyState" | "dynamicBlocks" | "eta" | "forgotPassworOTPVerify" | "getAcountDeletionFormData" | "getCmgStoreName" | "getExpiringData" | "getHostedProUrl" | "getLeaderBoard" | "getReorderData" | "getReorderItems" | "getSalesRuleById" | "getStoreInformation" | "getUnsubscribeReasonList" | "getVaultConfig" | "isLimitedMidnightHours" | "location" | "locationCollection" | "moduleConfig" | "multiStorePricingPriceTiersInformation" | "multiStorePricingProductPrices" | "pickupLocations" | "productAvailability" | "productExtendConfig" | "productFinalPrice" | "productReviewRatingsMetadata" | "products" | "quickLoginOTPVerify" | "recaptchaV3Config" | "route" | "salesrulelist" | "searchTerm" | "selfcollectLocation" | "storeConfig" | "storedisabledplu" | "swatchMediaData";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The banner request returns the banner according to passed arguments(search text, filter) */
-    searchBanner(args?: {
-      /** Identifies which colomns to search for and return. */
-      filter?: Record<string, unknown>;
-      /** Performs a full-text search using the specified key words. */
-      search?: string;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_787b740f3c {
     /** Product details by product number: synonyms, CAS, pack sizes, properties and the structure. */
     get_product(args: {
@@ -700445,6 +699019,243 @@ interface BowmarkSiteTools_7cec17b814 {
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_7cee4826a2 {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["herbalista.cy"].addToCart({"cartId":"jxxgTaVArnpuW0wLzv71cFznkCh79kRo","cartItems":[{"quantity":1,"sku":"3144564218901"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["herbalista.cy"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["herbalista.cy"].getCachedCurrency(). */
+    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets default ip data from herbalista.cy. Example: bowmark.sites["herbalista.cy"].getDefaultIpData(). */
+    getDefaultIpData(args?: Record<string, unknown>): Promise<unknown>;
+    /** The inventory management request searches for inventory management that match the criteria specified in the search and filter attributes. */
+    getInventoryManagementList(args?: {
+      /** Inventory management filter */
+      filter?: Record<string, unknown>;
+      /** Specifies the maximum number of results to return at once. This attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The categories list request */
+    getListCategory(args?: {
+      /** Comment for pagesize Category */
+      pageSize?: number;
+      /** Comment for current page Category */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The locations request */
+    getListLocation(args?: {
+      /** Comment for pagesize Locations */
+      pageSize?: number;
+      /** Comment for current page Locations */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The sources list request */
+    getListSource(args?: {
+      /** Source List Filter */
+      filter?: Record<string, unknown>;
+      /** Comment for pagesize Source */
+      pageSize?: number;
+      /** Comment for current page Source */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The suppliers request */
+    getListSupplier(args?: {
+      /** Comment for pagesize Suppliers */
+      pageSize?: number;
+      /** Comment for current page Suppliers */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The price list request */
+    getListSupplierPriceRule(args?: {
+      /** Comment for pagesize Price List */
+      pageSize?: number;
+      /** Comment for current page Price List */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The Unit Measurement request searches for unit that match the criteria specified in the search and filter attributes. */
+    getListUnitMeasurement(args?: {
+      /** Unit Measurement filter */
+      filter?: Record<string, unknown>;
+      /** Specifies the maximum number of results to return at once. This attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The Unit Measurement Type request searches for unit that match the criteria specified in the search and filter attributes. */
+    getListUnitMeasurementType(args?: {
+      /** Unit Measurement Type filter */
+      filter?: Record<string, unknown>;
+      /** Specifies the maximum number of results to return at once. This attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The products request searches for products that match the criteria specified in the search and filter attributes. */
+    getProductsInfoOnStore(args?: {
+      /** Specifies which attributes to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Identifies which product attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** Performs a full-text search using the specified key words. */
+      search?: string;
+      /** Location Id want to get product in this. */
+      storeId?: number;
+      /** Specifies the maximum number of results to return at once. This attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The receipt note items request searches for supplier requests that match the criteria specified in the search and filter attributes. */
+    getReceiptNoteItemsList(args?: {
+      /** Receipt Note item filter */
+      filter?: Record<string, unknown>;
+      /** Specifies the maximum number of results to return at once. This attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The staff listing request */
+    getStaffList(args?: {
+      /** Comment for pagesize Staff Listing */
+      pageSize?: number;
+      /** Comment for current page Staff Listing */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["herbalista.cy"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The inventory counts request searches for inventory counts that match the criteria specified in the search and filter attributes. */
+    listInventoryCounts(args?: {
+      /** Inventory Count filter */
+      filter?: Record<string, unknown>;
+      /** Specifies the maximum number of results to return at once. This attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The inventory movements request searches for inventory movements that match the criteria specified in the search and filter attributes. */
+    listInventoryMovements(args?: {
+      /** Inventory Movements filter */
+      filter?: Record<string, unknown>;
+      /** Specifies the maximum number of results to return at once. This attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The locations request searches for locations that match the criteria specified in the search and filter attributes. */
+    listLocations(args?: {
+      /** Specifies which attributes to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Identifies which location attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** Filter the location by website stock id. The default value is no filter. */
+      stockId?: number;
+      /** Specifies the maximum number of results to return at once. This attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The pickup locations request searches for locations that match the search request requirements. */
+    listPickupLocations(args?: {
+      /** Perform search by location using radius and search term. */
+      area?: Record<string, unknown>;
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Apply filters by attributes. */
+      filters?: Record<string, unknown>;
+      /** The maximum number of pickup locations to return at once. The attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      /** Information about products which should be delivered. */
+      productsInfo?: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of herbalista.cy's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["herbalista.cy"].read({"thing":"locations","where":{"pageSize":2}}) and bowmark.sites["herbalista.cy"].read({"thing":"pickupLocations","where":{"pageSize":2}}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "OutgoingTransferRequestList" | "attributesForm" | "attributesList" | "availableStores" | "cachedCurrency" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getDefaultIpData" | "getHostedProUrl" | "getInventoryManagementList" | "getInventoryTransferItemsList" | "getListCategory" | "getListLocation" | "getListSource" | "getListSupplier" | "getListSupplierPriceRule" | "getListSupplierRequestCustomItem" | "getListUnitMeasurement" | "getListUnitMeasurementType" | "getProductDetailsInventoryManagement" | "getProductsInfoOnStore" | "getReceiptNoteItemsList" | "getReceiptNoteList" | "getSourceInfo" | "getStaffList" | "getSupplierInfo" | "getSupplierRequestProductList" | "getSupplierRequestSupplyNeedList" | "getTotalDeliveredThisWeek" | "getTotalNeedToPackToday" | "getUnitMeasurementType" | "getVaultConfig" | "inventoryCountItems" | "inventoryCountProductItemsList" | "inventoryCounts" | "inventoryMovements" | "inventoryTransferProductItemsList" | "locations" | "mpSocialUrls" | "pickupLocations" | "productBrandList" | "productInfoOnStores" | "productListThreshold" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "sortedLocationByDistance" | "storeConfig" | "supplierRequests";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["herbalista.cy"].removeFromCart({"input":{"cart_id":"jxxgTaVArnpuW0wLzv71cFznkCh79kRo","cart_item_uid":"MTMyMjUx"}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_7cf07b4e06 {
     /** Answers: can I fly my drone now, when today or this week, where (compare up to 5 places), which day is best, and why not. Judges every hour against the user's own thresholds, flying hours and profile, and returns good windows, the runs of hours that fail and why, per-day summaries for longer ranges, and weather warnings in effect. "Good" means within the user's own UAV Forecast limits, not safe; a */
     check_good_to_fly(args: {
@@ -705316,159 +704127,6 @@ interface BowmarkSiteTools_7e2cc8a593 {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_7e32451a82 {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["crossbreedholsters.com"].addToCart({"cartId":"iHKUDaf7rnHS76q6tMZJ3esIGlnPjXPq","cartItems":[{"quantity":1,"sku":"CQLS"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["crossbreedholsters.com"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The request returns DependencyState information */
-    getDependencyState(args?: {
-      /** Product SKU */
-      productSku?: string;
-      /** Selected option value IDs to calculate dependencies */
-      selectedValues?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The request returns information about a Donations */
-    getMwDonationsInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The request returns final product price */
-    getProductFinalPrice(args?: {
-      /** Current product qty */
-      currentQty?: number;
-      /** Product SKU */
-      productSku?: string;
-      /** Current options as JSON */
-      currentOptions?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["crossbreedholsters.com"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** The request returns swatch media data */
-    getSwatchMediaData(args?: {
-      /** Page image width */
-      width?: number;
-      /** Page image height */
-      height?: number;
-      /** Product SKU */
-      productSku?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["crossbreedholsters.com"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists firearms on crossbreedholsters.com. */
-    listFirearms(args?: {
-      /** The ID of the firearm */
-      id?: number;
-      /** The ID of the model */
-      model_id?: number;
-      /** The ID of the manufacturer */
-      manufacturer_id?: number;
-      /** The ID of the light or laser */
-      lights_and_lasers_id?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists lights and lasers on crossbreedholsters.com. */
-    listLightsAndLasers(args?: {
-      /** The ID of the light or laser */
-      id?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists manufacturers on crossbreedholsters.com. */
-    listManufacturers(args?: {
-      /** The ID of the manufacturer */
-      id?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists models on crossbreedholsters.com. */
-    listModels(args?: {
-      /** The ID of the model */
-      id?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of crossbreedholsters.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["crossbreedholsters.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["crossbreedholsters.com"].read({"thing":"pickupLocations */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "advancedProductOptionsSettings" | "attributesForm" | "attributesList" | "availableStores" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "dependencyState" | "dynamicBlocks" | "firearms" | "getHostedProUrl" | "getVaultConfig" | "lights_and_lasers" | "manufacturers" | "models" | "mwDonationsInfo" | "pickupLocations" | "productExtendConfig" | "productFinalPrice" | "productReviewRatingsMetadata" | "products" | "recaptchaV3Config" | "route" | "storeConfig" | "swatchMediaData";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["crossbreedholsters.com"].removeFromCart({"input":{"cart_id":"iHKUDaf7rnHS76q6tMZJ3esIGlnPjXPq","cart_item_uid":"MzU5NDU3Mw=="}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["crossbreedholsters.com"].searchProducts({"search":"Shop"}). */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_7e3317d1d1 {
     /** Fetches an object given its ID */
     getNode(args?: {
@@ -706877,6 +705535,135 @@ interface BowmarkSiteTools_7e96dc9bc0 {
     }): Promise<unknown>;
     /** # Tool: WixREADME The context every other Wix tool assumes. Call it first, once per conversation, for any Wix task or question; for another site later in the conversation, call `GetSiteContext` instead of calling this again. A Wix task includes reading or changing a site's or account's data: products, inventory, carts, checkouts, orders, bookings, services, staff, time slots, rentals, restaurant m */
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_7ea2b78e07 {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["beyerdynamic.de"].addToCart({"cartId":"HOvC5ApJfmCOR2noMQLYLGXdKuQeSDrO","cartItems":[{"quantity":1,"sku":"1002841"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["beyerdynamic.de"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets aco from beyerdynamic.de. */
+    getAco(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists am files on beyerdynamic.de. */
+    getAmFiles(args?: {
+      /** File ID's. */
+      ids?: number[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets background tasks from beyerdynamic.de. */
+    getBackgroundTasks(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets bdvods from beyerdynamic.de. Example: bowmark.sites["beyerdynamic.de"].getBdvods(). */
+    getBdvods(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets bdyns from beyerdynamic.de. Example: bowmark.sites["beyerdynamic.de"].getBdyns(). */
+    getBdyns(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets cms from beyerdynamic.de. Example: bowmark.sites["beyerdynamic.de"].getCms(). */
+    getCms(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists cms pages on beyerdynamic.de. */
+    getCmsPages(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets current compare uid from beyerdynamic.de. */
+    getCurrentCompareUid(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets file manager from beyerdynamic.de. */
+    getFileManager(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets form builder from beyerdynamic.de. */
+    getFormBuilder(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets i18n from beyerdynamic.de. */
+    getI18n(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["beyerdynamic.de"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists b dcategorys xml on beyerdynamic.de. Example: bowmark.sites["beyerdynamic.de"].listBDCategorysXml(). */
+    listBDCategorysXml(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists b dcms pages xml on beyerdynamic.de. Example: bowmark.sites["beyerdynamic.de"].listBDCmsPagesXml(). */
+    listBDCmsPagesXml(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists b dproducts xml on beyerdynamic.de. Example: bowmark.sites["beyerdynamic.de"].listBDProductsXml(). */
+    listBDProductsXml(args?: Record<string, unknown>): Promise<unknown>;
+    /** request by Get AmFiles for a specific product Id. */
+    listBdfiles(args?: {
+      /** request by id. */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["beyerdynamic.de"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists content models on beyerdynamic.de. */
+    listContentModels(args?: {
+      /** Include plugins. */
+      includePlugins?: boolean;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists export content entries on beyerdynamic.de. */
+    listExportContentEntries(args?: {
+      /** After. */
+      after?: string;
+      /** How many results to return. Default 10. */
+      limit?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of beyerdynamic.de's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["beyerdynamic.de"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["beyerdynamic.de"].read({"thing":"pickupLocations","where":{"pageSize" */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "BDCategorysXml" | "BDCmsPagesXml" | "BDProductsXml" | "attributesForm" | "attributesList" | "availableStores" | "bdfiles" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getAmFiles" | "getAmProductAttachmentSettings" | "getCmsPages" | "getHostedProUrl" | "getProductTestReports" | "getVaultConfig" | "nostoTaggingData" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "productsByUid" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "scandiwebMenu" | "storeConfig" | "wcp" | "tenancy" | "i18n" | "websockets" | "cms" | "fileManager" | "pageBuilder" | "translations" | "formBuilder" | "mailer" | "aco" | "search" | "bdvods" | "bdyns" | "pagelockindicators" | "listLockRecords" | "security" | "backgroundTasks" | "getExportContentEntries" | "listExportContentEntries" | "getValidateImportFromUrl" | "getImportFromUrl" | "getContentModel" | "listContentModels" | "getCategory" | "listCategories" | "currentCompareUid";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["beyerdynamic.de"].removeFromCart({"input":{"cart_id":"HOvC5ApJfmCOR2noMQLYLGXdKuQeSDrO","cart_item_uid":"NDM4MzQyNA=="}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["beyerdynamic.de"].searchProducts({"search":"Germany"}). */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
 }
 
 interface BowmarkSiteTools_7ea2d3fa87 {
@@ -716988,45 +715775,6 @@ interface BowmarkSiteTools_80816d4100 {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_808967d6c9 {
-    /** Add one Oil Filter Piranha Lifan SSR YX 150/160/190 2010 and up, Daytona, Lifan 150, TRX 125, ATC125 (part no. 15412-HB6-003) to the shopping cart. It does not check out or pay. */
-    add_to_cart_1130(args?: Record<string, unknown>): Promise<unknown>;
-    /** Add one Motion Pro - Clutch Cable for CRF150F (part no. W-70-2587) to the shopping cart. It does not check out or pay. */
-    add_to_cart_12810(args?: Record<string, unknown>): Promise<unknown>;
-    /** Add one Motion Pro - Throttle Cable for CRF150F (part no. W-70-2485) to the shopping cart. It does not check out or pay. */
-    add_to_cart_12811(args?: Record<string, unknown>): Promise<unknown>;
-    /** Add one Vertex - Top End Gasket Set for CRF150F (part no. W-681-0248) to the shopping cart. It does not check out or pay. */
-    add_to_cart_12812(args?: Record<string, unknown>): Promise<unknown>;
-    /** Add one All Balls - Petcock Rebuild Kit for CRF150F (part no. W-260-1217) to the shopping cart. It does not check out or pay. */
-    add_to_cart_12813(args?: Record<string, unknown>): Promise<unknown>;
-    /** Add one Fire Power - Starter Motor for CRF150F (part no. W-26-1518) to the shopping cart. It does not check out or pay. */
-    add_to_cart_12814(args?: Record<string, unknown>): Promise<unknown>;
-    /** Add one All Balls - Carburetor Rebuild Kit for CRF150F (part no. W-226-1005) to the shopping cart. It does not check out or pay. */
-    add_to_cart_12815(args?: Record<string, unknown>): Promise<unknown>;
-    /** Add one All Balls - Rear Wheel Bearing and Seal Kit for CRF150F (part no. W-22-51422) to the shopping cart. It does not check out or pay. */
-    add_to_cart_12816(args?: Record<string, unknown>): Promise<unknown>;
-    /** Add one All Balls - Front Wheel Bearing and Seal Kit for CRF150F (part no. W-22-51421) to the shopping cart. It does not check out or pay. */
-    add_to_cart_12817(args?: Record<string, unknown>): Promise<unknown>;
-    /** Add one Tusk - Clutch Kit with HD Springs for Honda CRF150F and CRF230F (part no. RM-1030680002) to the shopping cart. It does not check out or pay. */
-    add_to_cart_12819(args?: Record<string, unknown>): Promise<unknown>;
-    /** Add one Vertex - Clutch Cover Gasket for CRF150F (part no. W-69-18018) to the shopping cart. It does not check out or pay. */
-    add_to_cart_12820(args?: Record<string, unknown>): Promise<unknown>;
-    /** Add one Vertex - Complete Gasket Set with Oil Seals for CRF150F (part no. W-681-1248) to the shopping cart. It does not check out or pay. */
-    add_to_cart_12821(args?: Record<string, unknown>): Promise<unknown>;
-    /** Add one Pro Filter - Pre-Oiled Air Filter for CRF150F (part no. W-780-0305) to the shopping cart. It does not check out or pay. */
-    add_to_cart_12822(args?: Record<string, unknown>): Promise<unknown>;
-    /** Add one TBParts - Dual Feed Petcock for ATC70, CT70, Z50 , TRX90 (part no. TBW0133) to the shopping cart. It does not check out or pay. */
-    add_to_cart_2322(args?: Record<string, unknown>): Promise<unknown>;
-    /** Add one TRC Ignition coil (part no. TRC-0410) to the shopping cart. It does not check out or pay. */
-    add_to_cart_410(args?: Record<string, unknown>): Promise<unknown>;
-    /** Search the TBolt USA catalog by part name, part number or bike model, and open the search results page. */
-    search_parts(args?: {
-      /** What to search for: words or a part number, for example: klx110 clutch, or TBW0399. */
-      keywords?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_808d25635f {
     /** Adds a team note (internal comment) to a scheduled, draft, published, or failed post, the same as "Team Notes" in OneUp. Notes are only visible inside OneUp and are never published to the social network; to comment on a published post publicly, use reply-to-post instead. Optionally emails mentioned team members. */
     "add-post-note-tool"(args: {
@@ -724673,139 +723421,6 @@ interface BowmarkSiteTools_82809689ea {
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_8283a8d8a2 {
-    /** Søg i realtid efter charterflytilbud (kun fly) fra afbudsrejser.dk. Brug ved forespørgsler om fly uden overnatning, f.eks. 'kun fly', 'flysæde', 'charterfly uden hotel' og 'flybilletter'. Returnerer tilgængelige flytilbud, ikke pakkerejser. For fly og hotel, brug search_holidays. Skal brugeren tjekke bagage ind, angiv checked_bag (antal kufferter for alle tilsammen), så inkluderer totalprisen baga */
-    search_flights(args?: {
-      /** Antal voksne (NDC: PaxType=ADT), default 1 */
-      adt?: number;
-      /** Antal børn (NDC: PaxType=CHD), default 0 */
-      chd?: number;
-      /** Antal spædbørn (NDC: PaxType=INF), default 0 */
-      inf?: number;
-      /** IATA kode for destinationslufthavn, f.eks. AYT, AGP, TFS */
-      dest?: string;
-      /** IATA kode for afrejselufthavn, f.eks. CPH, BLL, AAL */
-      orig?: string;
-      /** Sorteringsrækkefølge, default price_asc */
-      sort?: "price_asc" | "price_desc" | "dep_date_asc" | "dep_date_desc";
-      /** Antal tilbud (1-25), default 10 */
-      limit?: number;
-      /** Kun direkte fly (NDC: StopQuantity=0) */
-      direct?: boolean;
-      /** Kun fly med disse flyselskaber, både ud og hjem, som IATA-koder, f.eks. DY, SK, AY. Tilbud hvor flyselskabet ikke er kendt udelades (NDC: CarrierCriteria) */
-      airline?: string[];
-      /** Eksakt afrejsedato (YYYY-MM-DD) */
-      dep_date?: string;
-      /** Eksakt returdato (YYYY-MM-DD) */
-      ret_date?: string;
-      /** Maksimal totalpris (NDC: PriceRangeFilter.MaxAmount) */
-      max_price?: number;
-      /** Maksimum antal nætter (vendor extension, ikke NDC) */
-      nights_max?: number;
-      /** Minimum antal nætter (vendor extension, ikke NDC) */
-      nights_min?: number;
-      /** Udelad tilbud med fly fra disse flyselskaber, som IATA-koder, f.eks. FR for Ryanair. Tilbud hvor flyselskabet ikke er kendt udelades også. Bruges i stedet for airline (NDC: ProhibitedCarrier) */
-      no_airline?: string[];
-      /** Antal stykker håndbagage til bagagehylden for alle passagerer tilsammen. En lille taske under sædet foran er normalt inkluderet og tælles ikke. Totalprisen inkluderer så håndbagagen. Default 0 */
-      carryon_bag?: number;
-      /** Antal indtjekkede kufferter for alle passagerer tilsammen, f.eks. 2 for to voksne med én kuffert hver. Totalprisen inkluderer så bagagen, og tilbud hvor bagageprisen ikke er kendt udelades. Default 0 (pris uden indtjekket bagage) */
-      checked_bag?: number;
-      /** Seneste afrejsedato (YYYY-MM-DD) */
-      dep_date_to?: string;
-      /** Seneste returdato (YYYY-MM-DD) */
-      ret_date_to?: string;
-      /** Tidligste afrejsedato (YYYY-MM-DD) */
-      dep_date_from?: string;
-      /** Tidligste returdato (YYYY-MM-DD) */
-      ret_date_from?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Søg efter tilgængelige pakkerejser inklusive fly og overnatning med afrejse fra Danmark. Returnerer aktuelle priser, tilgængelighed, hoteloplysninger og bookinglinks, der matcher brugerens søgekriterier. Find tilgængelige pakkerejser fra Danmark baseret på søgekriterier. */
-    search_holidays(args?: {
-      /** Sidenummer i søgeresultatet, 0 er første side. Hver side har limit tilbud. Maks 9, standard 0 */
-      pg?: number;
-      /** Breddegrad i decimalgrader, bruges med lon og radius */
-      lat?: number;
-      /** Længdegrad i decimalgrader, bruges med lat og radius */
-      lon?: number;
-      /** Geografisk søgning begrænset med en rektangel. Format: minLat,minLon,maxLat,maxLon. */
-      bbox?: string;
-      /** Sorteringsrækkefølge for tilbuddene. Standard er price_asc */
-      sort?: "price_asc" | "price_desc" | "rating_asc" | "rating_desc" | "distance_beach_asc" | "distance_airport_asc" | "guest_rating_desc";
-      /** Antal tilbud, der skal returneres, for eksempel 5, 10. Standard 1 */
-      limit?: number;
-      /** Antal voksne 12-99 år, default 2 */
-      adults?: number;
-      /** Felter, der skal inkluderes i søgeresultatet */
-      fields?: Array<"room_type" | "country_code" | "rating" | "origin_airport_code" | "departure_date" | "hotel_name" | "distance_beach" | "price_per_pers" | "hotel_description" | "temp_air_day" | "country_name" | "hotel_image" | "offer_id" | "lon" | "airlines" | "total_price" | "currency" | "destination_airport_name" | "distance_centre" | "lat" | "url" | "supplier_logo" | "return_date" | "features" | "destination_name" | "origin_airport_name" | "number_of_nights" | "supplier_name" | "temp_water" | "distance_airport" | "features_text" | "destination_airport_code" | "guest_rating" | "categories">;
-      /** Radius i kilometer fra lat, lon */
-      radius?: number;
-      /** Minimum antal stjerner, for eksempel 3, 4, 5 */
-      rating?: number;
-      /** Kun fly med disse flyselskaber, både ud og hjem, som IATA-koder, f.eks. DY, SK, AY. Tilbud hvor flyselskabet ikke er kendt udelades */
-      airline?: string[];
-      /** Antal spædbørn 0-1 år, default 0 */
-      infants?: number;
-      /** Kategori for ferien SUNBATH=Sol og bad, CITY=Storbyferie, SKI=Skiferie, EXOTIC=Eksotisk */
-      category?: "SUNBATH" | "CITY" | "SKI" | "EXOTIC";
-      /** Antal børn 2-11 år, default 0 */
-      children?: number;
-      /** Maksimalt antal dage for ferien, for eksempel 3, 7, 14 */
-      days_max?: number;
-      /** Minimum antal dage for ferien, for eksempel 3, 7, 14 */
-      days_min?: number;
-      /** Faciliteter på hotellet: ac=aircondition, adultsonly=Kun for voksne, apartment=lejlighed, bar=bar, childspool=børnepool, gym=træningscenter, heatedpool=opvarmet pool, kidsclub=børneklub, pool=pool, seaview=havudsigt, restaurant=restaurant, spa=spa */
-      features?: Array<"ac" | "adultsonly" | "apartment" | "bar" | "childspool" | "gym" | "heatedpool" | "kidsclub" | "pool" | "seaview" | "restaurant" | "spa">;
-      /** Maksimal totalpris for hele rejsen, for eksempel 5000, 10000, 15000 */
-      max_price?: number;
-      /** Måltider inkluderet på hotellet, for eksempel morgenmad, halvpension, helpension, all inclusive */
-      board_type?: "breakfast" | "half_board" | "full_board" | "all_inclusive";
-      /** Hotelnavn, for eksempel Riu Palace, Iberostar, Sol */
-      hotel_name?: string;
-      /** Udelad tilbud med fly fra disse flyselskaber, som IATA-koder, f.eks. FR for Ryanair. Tilbud hvor flyselskabet ikke er kendt udelades også. Bruges i stedet for airline */
-      no_airline?: string[];
-      /** Minimum forventet vandtemperatur i Celsius, for eksempel 20, 25 */
-      temp_water?: number;
-      /** ISO-kode for land, for eksempel ES, GR, PL, TR */
-      country_iso?: string;
-      /** Minimum gæstevurdering, for eksempel 8.2, 9.0. Median: 8.4 */
-      guest_rating?: number;
-      /** Sæt til true for at finde hoteller med direktefly */
-      direct_flight?: boolean;
-      /** Maksimal afstand til stranden i meter, for eksempel 0, 100, 500 */
-      distance_beach?: number;
-      /** Senest mulige start på ferien (ISO 8601 format YYYY-MM-DDTHH:MM:SSZ) */
-      depart_date_max?: string;
-      /** Tidligst mulige start på ferien (ISO 8601 format YYYY-MM-DDTHH:MM:SSZ) */
-      depart_date_min?: string;
-      /** Maksimal afstand til centrum i meter, for eksempel 0, 100, 500 */
-      distance_centre?: number;
-      /** Senest mulige hjemreise (ISO 8601 format YYYY-MM-DDTHH:MM:SSZ) */
-      return_date_max?: string;
-      /** Tidligst mulige hjemreise (ISO 8601 format YYYY-MM-DDTHH:MM:SSZ) */
-      return_date_min?: string;
-      /** Destinationsnavn, for eksempel Malta, Magaluf, Gran Canaria */
-      destination_name?: string;
-      /** Maksimal afstand mellem hotel og lufthavn i km, for eksempel 20, 40, 80 */
-      distance_airport?: number;
-      /** Præcis antal nætter for ferien, for eksempel 3, 7, 14 */
-      number_of_nights?: number;
-      /** Maksimum forventet dagtemperatur i Celsius, for eksempel 25, 30 */
-      temp_air_day_max?: number;
-      /** Minimum forventet dagtemperatur i Celsius, for eksempel 20, 25 */
-      temp_air_day_min?: number;
-      /** Ferien skal starte denne dagen (ISO 8601 format YYYY-MM-DDTHH:MM:SSZ) */
-      depart_date_exact?: string;
-      /** Hjemreisen skal begynner denne dagen(ISO 8601 format YYYY-MM-DDTHH:MM:SSZ) */
-      return_date_exact?: string;
-      /** IATA kode for afrejselufthavn, for eksempel CPH, BLL, AAL */
-      origin_airport_code?: string;
-      /** IATA kode for destination lufthavn, for eksempel ALC, AGP, TFS */
-      destination_airport_code?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_8292026618 {
     /** Fetch one published Webotit blog post, including full markdown content. */
     get_blog_post(args: {
@@ -728300,135 +726915,6 @@ interface BowmarkSiteTools_82f78fef71 {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_82f8a7f98e {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["beyerdynamic.de"].addToCart({"cartId":"MMiNrWBWaDvRk3UKqUpfJ7GP5yXEVINP","cartItems":[{"quantity":1,"sku":"1002841"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["beyerdynamic.de"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets aco from beyerdynamic.de. */
-    getAco(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists am files on beyerdynamic.de. */
-    getAmFiles(args?: {
-      /** File ID's. */
-      ids?: number[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets background tasks from beyerdynamic.de. */
-    getBackgroundTasks(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets bdvods from beyerdynamic.de. Example: bowmark.sites["beyerdynamic.de"].getBdvods(). */
-    getBdvods(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets bdyns from beyerdynamic.de. Example: bowmark.sites["beyerdynamic.de"].getBdyns(). */
-    getBdyns(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets cms from beyerdynamic.de. Example: bowmark.sites["beyerdynamic.de"].getCms(). */
-    getCms(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists cms pages on beyerdynamic.de. */
-    getCmsPages(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets current compare uid from beyerdynamic.de. */
-    getCurrentCompareUid(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets file manager from beyerdynamic.de. */
-    getFileManager(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets form builder from beyerdynamic.de. */
-    getFormBuilder(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets i18n from beyerdynamic.de. */
-    getI18n(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["beyerdynamic.de"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists b dcategorys xml on beyerdynamic.de. Example: bowmark.sites["beyerdynamic.de"].listBDCategorysXml(). */
-    listBDCategorysXml(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists b dcms pages xml on beyerdynamic.de. Example: bowmark.sites["beyerdynamic.de"].listBDCmsPagesXml(). */
-    listBDCmsPagesXml(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists b dproducts xml on beyerdynamic.de. Example: bowmark.sites["beyerdynamic.de"].listBDProductsXml(). */
-    listBDProductsXml(args?: Record<string, unknown>): Promise<unknown>;
-    /** request by Get AmFiles for a specific product Id. */
-    listBdfiles(args?: {
-      /** request by id. */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["beyerdynamic.de"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists content models on beyerdynamic.de. */
-    listContentModels(args?: {
-      /** Include plugins. */
-      includePlugins?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists export content entries on beyerdynamic.de. */
-    listExportContentEntries(args?: {
-      /** After. */
-      after?: string;
-      /** How many results to return. Default 10. */
-      limit?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of beyerdynamic.de's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["beyerdynamic.de"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["beyerdynamic.de"].read({"thing":"pickupLocations","where":{"pageSize" */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "BDCategorysXml" | "BDCmsPagesXml" | "BDProductsXml" | "attributesForm" | "attributesList" | "availableStores" | "bdfiles" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getAmFiles" | "getAmProductAttachmentSettings" | "getCmsPages" | "getHostedProUrl" | "getProductTestReports" | "getVaultConfig" | "nostoTaggingData" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "productsByUid" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "scandiwebMenu" | "storeConfig" | "wcp" | "tenancy" | "i18n" | "websockets" | "cms" | "fileManager" | "pageBuilder" | "translations" | "formBuilder" | "mailer" | "aco" | "search" | "bdvods" | "bdyns" | "pagelockindicators" | "listLockRecords" | "security" | "backgroundTasks" | "getExportContentEntries" | "listExportContentEntries" | "getValidateImportFromUrl" | "getImportFromUrl" | "getContentModel" | "listContentModels" | "getCategory" | "listCategories" | "currentCompareUid";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["beyerdynamic.de"].removeFromCart({"input":{"cart_id":"MMiNrWBWaDvRk3UKqUpfJ7GP5yXEVINP","cart_item_uid":"NDM4MjEzOA=="}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["beyerdynamic.de"].searchProducts({"search":"Germany"}). */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_82fb3339b5 {
     /** Day-by-day availability for one product, read from its booking page: tour start times with seats left per language, private tour start times per length, and rental lengths bookable on each day. Times are local to the store. Seats are not held and are checked again when the booking is priced. */
     check_availability(args: {
@@ -729321,6 +727807,171 @@ interface BowmarkSiteTools_83380b6d90 {
     }): Promise<unknown>;
     /** # Tool: WixREADME The context every other Wix tool assumes. Call it first, once per conversation, for any Wix task or question; for another site later in the conversation, call `GetSiteContext` instead of calling this again. A Wix task includes reading or changing a site's or account's data: products, inventory, carts, checkouts, orders, bookings, services, staff, time slots, rentals, restaurant m */
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_8342019e92 {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["secretbox.fr"].addToCart({"cartId":"wfzi07k2KR1i1mcMckrZet1QgG37AyTr","cartItems":[{"quantity":1,"sku":"19eca3b9-141a-41dd-a772-eecfb170bc8d-GB00017"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["secretbox.fr"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets blog author from secretbox.fr. */
+    getBlogAuthor(args?: {
+      /** Id of the Blog Author */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets blog category from secretbox.fr. */
+    getBlogCategory(args?: {
+      /** Id of the Blog Category */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets blog post from secretbox.fr. */
+    getBlogPost(args?: {
+      /** Id of the Blog Post */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** An active blog tag, by numeric id or identifier */
+    getBlogTag(args?: {
+      /** Id or URL key of the Blog Tag */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one carousel record from secretbox.fr by identifier. */
+    getCarousel(args: {
+      /** Identifier. */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Retourne les masques des metadatas pour les catégories Example: bowmark.sites["secretbox.fr"].getCategoryMetadataMasks(). */
+    getCategoryMetadataMasks(args?: Record<string, unknown>): Promise<unknown>;
+    /** Geolocate by IP */
+    getGeoIpLocation(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Retourne les masques des metadatas pour les produits */
+    getProductMetadataMasks(args?: Record<string, unknown>): Promise<unknown>;
+    /** Page d'un établissement. null quand il n'a pas de segment d'URL ou plus aucun coffret visible sur ce site : la vitrine répond alors 404. Désactivé sur ce site, il est rendu avec is_active à faux : la vitrine sert la l... */
+    getSecretboxEstablishment(args?: {
+      /** Identifiant rendu par urlResolver. */
+      id?: number;
+      /** Segment d'URL de l'établissement, sans suffixe. */
+      url_key?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["secretbox.fr"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists blog authors on secretbox.fr. */
+    listBlogAuthors(args?: {
+      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
+      storeId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists blog categories on secretbox.fr. */
+    listBlogCategories(args?: {
+      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
+      storeId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The posts request searches for posts that match the criteria specified in the search and filter attributes */
+    listBlogPosts(args?: {
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: string[];
+      /** Identifies which post attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
+      storeId?: number;
+      /** If true get all posts. */
+      allPosts?: boolean;
+      /** Specifies the maximum number of results to return at once. This attribute is optional. */
+      pageSize?: number;
+      /** Specifies what field to sort posts by. The default value is publish_time. */
+      sortFiled?: string;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Active blog tags */
+    listBlogTags(args?: {
+      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
+      storeId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["secretbox.fr"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists faq categories on secretbox.fr. */
+    listFaqCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists faq questions on secretbox.fr. */
+    listFaqQuestions(args?: Record<string, unknown>): Promise<unknown>;
+    /** Établissements dont « Mettre en avant sur l'accueil » est coché en admin, triés par nom. Seuls ceux qui ont au moins un coffret visible et un logo sont rendus ; un établissement désactivé l'est aussi, et son chemin mè... */
+    listSecretboxFeaturedEstablishments(args?: Record<string, unknown>): Promise<unknown>;
+    /** Reads any of secretbox.fr's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["secretbox.fr"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["secretbox.fr"].read({"thing":"faqQuestions"}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "attributesForm" | "attributesList" | "availableStores" | "blogAuthor" | "blogAuthors" | "blogCategories" | "blogCategory" | "blogPost" | "blogPosts" | "blogTag" | "blogTags" | "carousel" | "categories" | "categoryMetadataMasks" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "faqCategories" | "faqQuestions" | "form" | "geoAutosuggest" | "geoIpLocation" | "geoLookup" | "geoReverseSearch" | "geoSearch" | "productMetadataMasks" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "secretboxEstablishment" | "secretboxEstablishmentPins" | "secretboxFeaturedEstablishments" | "seoStaticMetadata" | "storeConfig";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Map markers for a catalog listing: one per establishment, over the whole filtered result set rather than the current page. Deliberately returns no product detail — the storefront loads an establishment's products on d... */
+    searchSecretboxEstablishmentPins(args?: {
+      /** Same filters as the `products` request, so the map always matches the listing. */
+      filter?: Record<string, unknown>;
+      /** Full-text search, same semantics as the `products` request. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
 }
 
 interface BowmarkSiteTools_83477060b2 {
@@ -784769,6 +783420,44 @@ interface BowmarkSiteTools_9258a298cd {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_9260ce7952 {
+    /** Builds prefilled links to the school's online forms with the details you already know. It does NOT submit anything: give the links to the parent, who checks the details and submits. For boarding set boarding=true: a child NEW to the school gets two links (admission application + boarding request); a current UPSS/CAM/CAGS student (already_enrolled=true) gets only the boarding request. Call get_scho */
+    build_application_link(args: {
+      /** cad = daycare, cags = early years (preschool, kindergarten 1-3) and grade school: use this for a child of 2 to 5 unless the parent asks for Montessori, cam = Montessori, upss = secondary */
+      campus?: "upss" | "cam" | "cags" | "cad";
+      gender?: "male" | "female";
+      school: "upss";
+      /** true if the parent wants a boarding place */
+      boarding?: boolean;
+      /** level exactly as listed by get_school_admissions, e.g. DAYCARE */
+      class_name?: string;
+      parent_name?: string;
+      parent_email?: string;
+      parent_phone?: string;
+      relationship?: "Parent" | "Father" | "Mother" | "Guardian";
+      /** YYYY-MM-DD */
+      date_of_birth?: string;
+      child_last_name?: string;
+      /** true if the child is already a UPSS, CAM or CAGS student */
+      already_enrolled?: boolean;
+      child_first_name?: string;
+    }): Promise<unknown>;
+    /** Returns what SG360 does, verifiable facts an assistant may state, and persona→URL routing (proprietor vs parent vs comparison shopper). */
+    get_platform_info(args?: {}): Promise<unknown>;
+    /** Returns the published prices: the 30-day free trial, what is in every plan, per-term module prices, the full suite, how to work out a school's own price, pay-in-app bands, the WhatsApp add-ons (not included in any plan) and the referral reward. Quote only these figures. */
+    get_pricing(args?: {}): Promise<unknown>;
+    /** Use when a parent wants to apply to, enrol in, or ask about admission to University Preparatory Secondary School (UPSS, Benin City) or its campuses: Children's Academy Daycare (CAD), Children's Academy Montessori (CAM), Children's Academy Grade School (CAGS). Also the UPSS boarding programme (boarding school in Benin City): fee per term, who can board, what is included, live places, next intake, h */
+    get_school_admissions(args: {
+      /** school slug; "upss" covers all four campuses */
+      school: "upss";
+    }): Promise<unknown>;
+    /** Returns the public guide pages by topic (fees, results, admissions, contracts, transport, WhatsApp communication). Optionally filter by topic keyword. */
+    list_guides(args?: {
+      /** optional keyword filter, e.g. "fees" */
+      topic?: string;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_9262dc5485 {
     /** Gets blog from theford.com. */
     getBlog(args?: {
@@ -808841,35 +807530,6 @@ interface BowmarkSiteTools_99877c6aeb {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_9989df8441 {
-    /** Read the full content of one item. Pass the fetch id from a search result (such as "page:123"), an elementor.com page, Help Center (elementor.com/help/...) or legal URL, the id "help" for the Help Center index, a legal slug (such as "privacy" or "tos") or a product name (such as "Elementor Pro"). Fixed ids return complete lists: "pricing" (current plans and prices, Markdown), "products", "faq", "r */
-    fetch(args: {
-      /** A fetch id from search, a URL, a legal slug, a product name, or one of: pricing, products, faq, resources, legal. */
-      id: string;
-      /** Character offset to read from (default 0). Use next_start from the previous response. */
-      start?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Elementor's public product roadmap: features coming next, in progress and released. Use it for questions about what Elementor is building or has shipped. Filter by status name (for example "Coming next", "In progress", "Released", "Available now") and/or tag name (for example "AI", "Pro", a version such as "4.3"). Returns entries with title, date, status, tags and description. */
-    get_roadmap(args?: {
-      /** Optional tag name. */
-      tag?: string;
-      /** Maximum number of entries (default 20). */
-      limit?: number;
-      /** Optional status name. */
-      status?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Search Elementor's public information: site pages, legal documents, roadmap entries, products, FAQ answers, resource links and Help Center articles. Use it first to find anything about Elementor. Returns matches with type, title, URL, a short snippet and, where available, the id to pass to fetch for the full text. */
-    search(args: {
-      /** Maximum number of site results (default 10). Up to 3 product, FAQ and resource matches are added on top. */
-      limit?: number;
-      /** Search keywords, for example "popup builder" or "refund". */
-      query: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_998cb4be42 {
     /** Browse the Wix REST API documentation menu hierarchy. Alternative to SearchWixRESTDocumentation - use this to explore and discover APIs by navigating the menu structure instead of searching by keywords. - Omit the `menuUrl` param to see top-level categories - Pass a `menuUrl` param to drill into a category - copy the URL from previous responses Example `menuUrl` param values for main Wix verticals */
     BrowseWixRESTDocsMenu(args: {
@@ -825837,6 +824497,53 @@ interface BowmarkSiteTools_9d6df8f72c {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_9d71532c0f {
+    /** Return the authenticated arXiv.gg account attached to this session or API key. */
+    arxiv_account(args?: Record<string, unknown>): Promise<unknown>;
+    /** Return exact REST/MCP transport, authentication, search-mode, fallback, queue, and endpoint contracts. */
+    arxiv_api_overview(args?: Record<string, unknown>): Promise<unknown>;
+    /** List cached arXiv references cited by a paper. Results only include citation edges extracted into arXiv.gg. */
+    arxiv_citations(args: {
+      /** arXiv ID or arXiv URL. */
+      id: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** List cached papers that cite an arXiv paper. This is cached-corpus coverage, not a global citation index. */
+    arxiv_cited_by(args: {
+      /** arXiv ID or arXiv URL. */
+      id: string;
+      /** Maximum citing papers. Defaults to 50. */
+      limit?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Get cached paper metadata by arXiv ID. */
+    arxiv_get_paper(args: {
+      /** arXiv ID or arXiv URL. */
+      id: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Get semantically related papers and map data for a paper with a Qwen abstract profile. */
+    arxiv_related_papers(args: {
+      /** arXiv ID or arXiv URL. */
+      id: string;
+      /** Maximum related papers. Defaults to 20. */
+      limit?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Search arXiv.gg papers by Quick lookup, keyword/full-text, semantic abstract search, or authenticated full-paper search when Qwen vectors are available. */
+    arxiv_search(args: {
+      /** Search mode. Defaults to quick. Deep requires account auth. */
+      mode?: "quick" | "keyword" | "semantic" | "deep";
+      /** Maximum results. Defaults to 10. */
+      limit?: number;
+      /** Search query, arXiv ID, author, keyword, or research idea. */
+      query: string;
+      /** Optional arXiv category filter, such as cs.AI. */
+      category?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_9d785e7b37 {
     /** Retrieve what the published pages say about a question, using NLWeb v0.55. Ask in full sentences with the details that matter. Query and context together are limited to 2000 characters; prefer.limit accepts 1–20 (default 5). */
     ask(args: {
@@ -830001,6 +828708,121 @@ interface BowmarkSiteTools_9e4a649c69 {
       search: string;
       /** How many results to return. Default 10. */
       pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_9e4f29029e {
+    /** Gets one comments record from joop.bnnvara.nl by content id. */
+    getComments(args: {
+      /** Content id. */
+      contentId: string;
+      /** Order field. */
+      orderField?: string;
+      /** Active user id. */
+      activeUserId?: string;
+      /** Order direction. */
+      orderDirection?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one community record from joop.bnnvara.nl by brand id. */
+    getCommunity(args: {
+      /** Brand id. */
+      brandId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one community categories record from joop.bnnvara.nl by brand id. */
+    getCommunityCategories(args: {
+      /** Brand id. */
+      brandId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one post record from joop.bnnvara.nl by brand id. */
+    getPost(args: {
+      /** Id. */
+      id: string;
+      /** Brand id. */
+      brandId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one presign media upload record from joop.bnnvara.nl by filename. */
+    getPresignMediaUpload(args: {
+      /** Filename. */
+      filename: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one theme record from joop.bnnvara.nl by slug. */
+    getTheme(args: {
+      /** Slug. */
+      slug: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists brand teaser collection on joop.bnnvara.nl. */
+    listBrandTeaserCollection(args: {
+      /** Label. */
+      label: string;
+      /** Brand id. */
+      brandId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists brands on joop.bnnvara.nl. */
+    listBrands(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists communities on joop.bnnvara.nl. Example: bowmark.sites["joop.bnnvara.nl"].listCommunities(). */
+    listCommunities(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists marked as best comments on joop.bnnvara.nl. */
+    listMarkedAsBestComments(args: {
+      /** Content id. */
+      contentId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists popular recommendation on joop.bnnvara.nl. */
+    listPopularRecommendation(args: {
+      /** How many results to return. Default 10. */
+      limit?: number;
+      /** Brand id. */
+      brandId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists random recommendation on joop.bnnvara.nl. */
+    listRandomRecommendation(args?: {
+      /** How many results to return. Default 10. */
+      limit?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists related recommendation on joop.bnnvara.nl. */
+    listRelatedRecommendation(args: {
+      /** Content id. */
+      contentId: string;
+      /** Content type. */
+      contentType: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists reporting reasons on joop.bnnvara.nl. */
+    listReportingReasons(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists themes on joop.bnnvara.nl. */
+    listThemes(args?: {
+      /** Parent id. */
+      parentId?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of joop.bnnvara.nl's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["joop.bnnvara.nl"].read({"thing":"communities"}) and bowmark.sites["joop.bnnvara.nl"].read({"thing":"reportingReasons"}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "search" | "brandTeaserCollection" | "popularRecommendation" | "relatedRecommendation" | "randomRecommendation" | "brands" | "post" | "comments" | "communities" | "community" | "themes" | "communityCategories" | "presignMediaUpload" | "markedAsBestComments" | "reportingReasons" | "theme";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches joop.bnnvara.nl by text. */
+    search(args: {
+      /** From. */
+      from?: number;
+      /** How many results to return. Default 10. */
+      size?: number;
+      /** Text to search for. */
+      keyword: string;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -849306,63 +848128,6 @@ interface BowmarkSiteTools_a48586d352 {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_a48e02f1a5 {
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. Example: bowmark.sites["placewellretail.com"].getProduct({"sku":"PLA-ASUS-MD102-MOUSE-DG-IN"}). */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["placewellretail.com"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["placewellretail.com"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of placewellretail.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["placewellretail.com"].read({"thing":"categoryList"}) and bowmark.sites["placewellretail.com"].read({"thing":"products","where":{"search":"Default","pageSi */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "categoryList" | "cmsBlocks" | "cmsPage" | "countries" | "country" | "currency" | "customAttributeMetadata" | "getHostedProUrl" | "products" | "storeConfig" | "urlResolver";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["placewellretail.com"].searchProducts({"search":"Default","pageSize":2}). */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_a49d28ad39 {
     /** Browse the Wix REST API documentation menu hierarchy. Alternative to SearchWixRESTDocumentation - use this to explore and discover APIs by navigating the menu structure instead of searching by keywords. - Omit the `menuUrl` param to see top-level categories - Pass a `menuUrl` param to drill into a category - copy the URL from previous responses Example `menuUrl` param values for main Wix verticals */
     BrowseWixRESTDocsMenu(args: {
@@ -867383,79 +866148,6 @@ interface BowmarkSiteTools_a9ae914090 {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_a9b50d35f4 {
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["hackettpublishing.com"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["hackettpublishing.com"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of hackettpublishing.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["hackettpublishing.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["hackettpublishing.com"].read({"thing":"pickupLocations"," */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "availableStores" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadata" | "getHostedProUrl" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "route" | "storeConfig";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_a9de9b9f51 {
     /** Get a conversation */
     getConversation(args?: {
@@ -871084,91 +869776,6 @@ interface BowmarkSiteTools_aac05b0207 {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_aad7fe8ec1 {
-    /** Gets the installment plans. Example: bowmark.sites["genny.com"].getInstallmentPlans(). */
-    getInstallmentPlans(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets requires action from genny.com. */
-    getRequiresAction(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["genny.com"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists amfeatured widget on genny.com. */
-    listAmfeaturedWidget(args: {
-      /** Order code. */
-      sortBy: string;
-      /** Determine is pager enabled. */
-      showPager?: boolean;
-      /** Conditions serialized. */
-      conditions: string;
-      /** Current Page Nubmer. */
-      currentPage?: number;
-      /** Products count. */
-      productsCount: number;
-      /** Number of Products per Page */
-      productsPerPage?: number;
-      /** Order direction. */
-      amsortingSortOrder: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["genny.com"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists default sorting on genny.com. */
-    listDefaultSorting(args: {
-      /** Page type. */
-      pageType: "CATEGORY" | "SEARCH";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of genny.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["genny.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["genny.com"].read({"thing":"products","where":{"search":"Default","pageSize":2}}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "amfeaturedWidget" | "attributesForm" | "attributesList" | "availableStores" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "defaultSorting" | "getHostedProUrl" | "getInstallmentPlans" | "getRequiresAction" | "getStripeConfiguration" | "getStripeECEConfiguration" | "getVaultConfig" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "storeConfig";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_aae1f3cf87 {
     /** Link to analytics parameters Example: bowmark.sites["prom.md"].getAnalytics(). */
     getAnalytics(args?: Record<string, unknown>): Promise<unknown>;
@@ -871789,2005 +870396,6 @@ interface BowmarkSiteTools_ab032fbade {
         quantities: Record<string, unknown>;
       };
       expected_revision: number;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_ab044297ec {
-    /** FREE to add; a run is paid per row. Add an AI column: one instruction per row, answered by the model you choose, to write, classify, clean or summarize from the row's own columns. For a 0-100 judgment of fit use add_ai_match_column (Scoring) instead, and for a rule that needs no model use add_formula_column (free). Write the instruction for one row in plain words and name the columns it reads as @ */
-    add_ai_column(args: {
-      name: string;
-      /** Defaults to the fast, cheap model. Choose a stronger one only when the task needs it. */
-      model?: "openai/gpt-6-luna" | "anthropic/claude-haiku-5.5" | "meta/muse-ember" | "deepseek/deepseek-v4.1-flash" | "minimax/minimax-m3.1-flash" | "openai/gpt-6.1-terra" | "anthropic/claude-sonnet-5.5" | "openai/gpt-6.1-sol" | "anthropic/claude-opus-5.5";
-      /** Only run when: conditions a row must all meet to be run, written like inspect_table filter, for example [{column: "Tier", op: "eq", value: "A"}]. Other rows are not run and cost nothing. [] removes it; a change makes no value stale. */
-      runIf?: Record<string, unknown>[];
-      /** The instruction for one row, with the columns it reads as @{Column name}. */
-      prompt: string;
-      tableId: string;
-      /** How much the model thinks before it answers. Defaults to low. */
-      reasoning?: "none" | "low" | "medium" | "high";
-      /** Type of the cell: text (default), number, boolean, or json (an object to extract fields from). */
-      outputType?: "text" | "number" | "boolean" | "json";
-      /** Let the model search the web and read pages before it answers. Use it only when the row data and general knowledge cannot answer (recent news, a pricing or hiring page). Each search and page read is billed at its price. */
-      webResearch?: boolean;
-      /** With webResearch: coldiq (default, our own searches, about 0.8 credits a row) or exa (one Exa deep search answers, about 2.5 credits a row). Leave it out unless the user asks for Exa. */
-      researchEngine?: "coldiq" | "exa";
-      /** Most tokens of the answer itself. Defaults to 400. */
-      maxOutputTokens?: number;
-    }): Promise<unknown>;
-    /** FREE to add; a run is free or costs scoringPrice. Add a "Scoring" column from a three-part rubric (ideal: the ideal match in one sentence; strong_signals: the phrases that argue for it; not_a_match: the kinds it excludes; an unstated detail such as pricing is unknown, not a mismatch) — or a single prompt when one text is all you have — plus the columns to read as evidence (inputFieldIds; omit them */
-    add_ai_match_column(args: {
-      name?: string;
-      /** Fallback when no rubric is written: the whole Scoring prompt in one text. */
-      prompt?: string;
-      /** The preferred input: the ideal match as one sentence, the strongest signals, and the kinds that are not a match. The saved prompt is composed from these three parts. */
-      rubric?: {
-        /** One sentence in the user's words: what the row sells or does (a person: the current role), with only the conditions the user made firm; keep every category the user named and add none. What the user wants fetched per row (an owner, an email) is not a condition. A preference ("ideally") goes in strong_signals. For people at already qualified companies, describe the person only. */
-        ideal: string;
-        /** Different kinds of row, one per item, such as "agencies" or "services-only firms". Never the kind the user targets, a missing fact ("no evidence of X"), a rule for the scorer ("do not infer"), or what the user wants fetched per row: it comes after Scoring. */
-        not_a_match?: string[];
-        /** Short phrases a strong match shows, one per item; none is required, such as "self-serve product". */
-        strong_signals?: string[];
-      };
-      tableId: string;
-      /** Where the new column goes in the saved view: a position (0 is first, on the left), or before or after another column, and optionally pinned left. Omit it to append the column at the end. It applies only when the column is created; to move an existing column call place_table_column. For several columns, a position is the first column's and the rest follow it in order. */
-      placement?: {
-        /** "left" saves the column as pinned to the left edge of the view; null unpins it. */
-        pinned?: "left" | null;
-        /** Place the column at this position among the visible columns. 0 is first, on the left. */
-        position?: number;
-        /** Place the column just after this column (its id or exact name). */
-        afterFieldId?: string;
-        /** Place the column just before this column (its id or exact name). */
-        beforeFieldId?: string;
-      };
-      /** Lowest Scoring value that counts as qualified. Leave it empty for 50. Set another value only when the user asked for it; never choose one yourself. */
-      threshold?: number;
-      /** Columns read as evidence, in order, by id or exact name. Omit for the proposed default: every usable column except other Scoring outputs. */
-      inputFieldIds?: string[];
-    }): Promise<unknown>;
-    /** FREE to add and to run. Add a Formula column: one expression per row computed from the row's own columns. Use it to merge columns, clean a domain or a company name, split a name, extract with a pattern, guess a work email, rotate wording (spintax), compute a tier or a date gap, or assign an owner round-robin. Write one expression per row. Columns: @{Column name}. Text in quotes. Operators: + - * / */
-    add_formula_column(args: {
-      name: string;
-      /** Only run when: conditions a row must all meet to be run, written like inspect_table filter, for example [{column: "Tier", op: "eq", value: "A"}]. Other rows are not run and cost nothing. [] removes it; a change makes no value stale. */
-      runIf?: Record<string, unknown>[];
-      tableId: string;
-      /** The formula, with columns as @{Column name}, for example first(@{Work email}, @{Email}) */
-      expression: string;
-      /** Value type of the result. Defaults to text. */
-      outputType?: "text" | "number" | "boolean" | "jsonb";
-    }): Promise<unknown>;
-    /** FREE. Add one executable column from a direct provider action, a local extraction of a retained result, or a waterfall over several actions. Bindings use permanent field IDs and explicit conversions. A web-address column bound to a domain input gets a conversion added; bare domains bound to a web-address input are sent as https:// addresses. appliedFixes lists both. Saves the definition only; no p */
-    add_provider_action_column(args: {
-      name: string;
-      /** Only run when: conditions a row must all meet to be run, written like inspect_table filter, for example [{column: "Tier", op: "eq", value: "A"}]. Other rows are not run and cost nothing. [] removes it; a change makes no value stale. */
-      runIf?: Record<string, unknown>[];
-      format?: string;
-      tableId: string;
-      definition: Record<string, unknown>;
-      formatConfig?: Record<string, unknown>;
-    }): Promise<unknown>;
-    /** FREE. Add a column that sends each row outside ColdIQ (an API, a webhook, Slack). kind http: one request per row to any public address; url, headers, query and body name columns as @{Column name}; outputPath picks what the cell keeps. kind webhook: POST the row as JSON to a Zapier, Make, n8n, Clay or other webhook (https); fields maps body keys to @{Column name} (default: every column under its ow */
-    add_send_column(args: {
-      /** http, webhook: the address; http may name columns as @{Column name}. */
-      url?: string;
-      /** http: JSON whose texts may name columns as @{Column name}. Not with GET. */
-      body?: unknown;
-      kind: "http" | "webhook" | "slack";
-      name: string;
-      /** slack: the message, with @{Column name}. */
-      text?: string;
-      /** http: values with @{Column name} or {{secret:NAME}}. */
-      query?: Record<string, unknown>;
-      /** webhook: body key -> @{Column name}; default every column. */
-      fields?: Record<string, unknown>;
-      /** http: GET by default. */
-      method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-      /** webhook: a saved secret name, sent as the service auth header. */
-      secret?: string;
-      /** slack: #channel-name, channel ID or link. */
-      channel?: string;
-      /** http: values with @{Column name}; credentials only as {{secret:NAME}}. */
-      headers?: Record<string, unknown>;
-      /** webhook: the receiving service. */
-      service?: "zapier" | "make" | "n8n" | "clay" | "webhook";
-      tableId: string;
-      /** http: what the cell keeps, body by default (body.<field>, status, headers.<name>). */
-      outputPath?: string;
-      outputType?: "text" | "number" | "boolean" | "json";
-      /** slack: workspace ID from GET /v1/slack/workspaces. */
-      slackTeamId?: string;
-    }): Promise<unknown>;
-    /** Add source or manual-data columns to an existing table, including columns that hold values already obtained (an import, a supplied list, a retained provider result). When the user asks the table itself to find Email, Phone, or enrichment values, use add_table_preset_columns instead. */
-    add_table_columns(args: {
-      columns: Array<{
-          name: string;
-          type?: string;
-          format?: "email" | "phone" | "url" | "image" | "single_select" | "multi_select" | "currency" | "percentage" | "markdown";
-          /** A data type, or a basic column type that sets the format. */
-          dataType?: "text" | "number" | "boolean" | "date" | "datetime" | "jsonb" | "email" | "phone" | "url" | "image" | "currency" | "percentage" | "checkbox" | "single_select" | "multi_select" | "markdown" | "json" | "email_status";
-          formatConfig?: Record<string, unknown>;
-        }>;
-      tableId: string;
-      /** Where the new column goes in the saved view: a position (0 is first, on the left), or before or after another column, and optionally pinned left. Omit it to append the column at the end. It applies only when the column is created; to move an existing column call place_table_column. For several columns, a position is the first column's and the rest follow it in order. */
-      placement?: {
-        /** "left" saves the column as pinned to the left edge of the view; null unpins it. */
-        pinned?: "left" | null;
-        /** Place the column at this position among the visible columns. 0 is first, on the left. */
-        position?: number;
-        /** Place the column just after this column (its id or exact name). */
-        afterFieldId?: string;
-        /** Place the column just before this column (its id or exact name). */
-        beforeFieldId?: string;
-      };
-      /** A new unique key for each write; send the same key only to retry that same write (after a timeout or a dropped connection): the retry returns the first answer and writes nothing. A key used for a different write is refused (idempotency_key_reused). Kept 24 hours on this connection. */
-      idempotencyKey?: string;
-    }): Promise<unknown>;
-    /** FREE. Links this table to another of the workspace by table and column names: lookup brings the matching row (like VLOOKUP); send_to_table writes this row, or one per list item, into another table, creating it or missing columns when asked. For an upsert, use preview_column_definition to check for keys that match several rows. A lookup column fills like a formula: start_table_run with its fieldId, */
-    add_table_link_column(args: {
-      /** lookup reads a matching row of another table; send_to_table writes this row (or one row per list item) into another table. */
-      kind: "lookup" | "send_to_table";
-      /** send_to_table: skip_duplicates (default: a row the destination already holds, by keyColumn or by person/company identity, is not written), upsert (update every row with the same keyColumn value), or insert (always add). */
-      mode?: "skip_duplicates" | "upsert" | "insert";
-      /** Name of the new column. */
-      name: string;
-      /** lookup: most matches for returns rows (default 10). */
-      limit?: number;
-      /** send_to_table: destination column → this table's column. Omitted: every column of this table whose name the destination also has (all of them for a new table). */
-      columns?: Record<string, unknown>;
-      /** send_to_table: write one row per item of a list (at most 100 per cell); columns and fixedValues are copied onto every row. */
-      forEach?: {
-        /** Destination column → path inside one item, for example {"Name": "full_name"}. */
-        fields: Record<string, unknown>;
-        /** Path to the list inside that cell, for example people. Omitted: the cell itself is the list. */
-        listPath?: string;
-        /** This table's column that holds the list (for example a people search result). */
-        listColumn: string;
-      };
-      /** lookup: column (one column of the first match; set returnColumn), row (the first match; the default without returnColumn), rows (every match), or count. */
-      returns?: "column" | "row" | "rows" | "count";
-      tableId: string;
-      /** lookup: equals (default) or contains. */
-      operator?: "equals" | "contains";
-      /** send_to_table: destination column that identifies a row, for upsert and skip_duplicates. */
-      keyColumn?: string;
-      /** The other table, by table ID or exact name (in the same workspace). For send_to_table it may be this table. */
-      otherTable: string;
-      /** send_to_table only: when no table has the name otherTable, create it. */
-      createTable?: boolean;
-      /** send_to_table: destination column → the same value on every sent row. */
-      fixedValues?: Record<string, unknown>;
-      /** lookup: the column of this table whose value is looked up. */
-      matchColumn?: string;
-      /** lookup: the column of the other table that must equal (or contain) that value. Equality ignores case, spaces, http(s)://, www. and a trailing /. */
-      otherColumn?: string;
-      /** lookup: the column of the other table to return, for returns column. */
-      returnColumn?: string;
-      /** send_to_table: create the destination columns that do not exist yet (default true). */
-      createColumns?: boolean;
-    }): Promise<unknown>;
-    /** Add basic or enrichment presets to an existing table. Basic fields need only presetId. Use add_ai_match_column for Scoring. For requested work emails, use the find_work_email preset and bind it to existing identity columns; for ColdIQ data only, use find_work_email_coldiq (no paid finder or check; a miss costs 0 credits). Email addresses the user supplied stay in a plain Email column: never replac */
-    add_table_preset_columns(args: {
-      columns: {
-          name?: string;
-          /** Only run when: like runIf of add_formula_column. */
-          runIf?: Record<string, unknown>[];
-          inputs?: Record<string, unknown>;
-          presetId?: string;
-          settings?: Record<string, unknown>;
-          preset_id?: string;
-          formatConfig?: Record<string, unknown>;
-          /** Input name -> column name or id. */
-          inputBindings?: Record<string, unknown>;
-        }[];
-      tableId: string;
-    }): Promise<unknown>;
-    /** FREE. Append rows you already hold to an existing table (a supplied list, data you gathered), each a flat object keyed by exact column name (or an object with a values map). Records of a saved provider result go in with save_result_rows, not copied here one by one, and you never drop a row you were given. The result gives row ids and counts, never the records. It reads nothing from the table. When */
-    add_table_rows(args: {
-      rows: Record<string, unknown>[];
-      tableId: string;
-      /** A new unique key for each write; send the same key only to retry that same write (after a timeout or a dropped connection): the retry returns the first answer and writes nothing. A key used for a different write is refused (idempotency_key_reused). Kept 24 hours on this connection. */
-      idempotencyKey?: string;
-    }): Promise<unknown>;
-    /** FREE to apply. Add every column of one workflow template or saved recipe to a table, bound to the table's own columns: inputBindings maps each input to a column (id or name). This configures the columns and runs nothing; each paid column then needs preview_table_run and start_table_run. The result includes tableUrl; give it to the user. */
-    apply_table_workflow_template(args: {
-      tableId: string;
-      templateId: string;
-      inputBindings: Record<string, unknown>;
-    }): Promise<unknown>;
-    /** Call one provider-native endpoint or give calls for a batch of up to 20 under a single credit ceiling and action key. Use only after endpoint discovery and schema inspection, and only when no dedicated ColdIQ tool fits. For a payer with ColdIQ Unlimited, a direct AI Ark people or company search, or a /people/search or /companies/search call that ColdIQ data cannot serve as sent (a filter it cannot */
-    call_endpoint(args?: {
-      api?: string;
-      path?: string;
-      calls?: Array<{
-          api: string;
-          path: string;
-          method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-          params?: Record<string, unknown>;
-        }>;
-      method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-      params?: Record<string, unknown>;
-      action_key?: string;
-      estimate_ref?: string;
-      workspace_id?: string;
-      credit_ceiling?: number;
-      /** Set only when the user explicitly approved this source. */
-      accept_paid_source?: boolean;
-    }): Promise<unknown>;
-    /** Stop one bulk job (integer job_id) or queued post-engagement job (eng_*). Completed work keeps its charge; unstarted work is not billed. Confirm first. */
-    cancel_bulk_job(args: {
-      job_id: number | string;
-    }): Promise<unknown>;
-    /** Stop a queued or running table run. Cells already finished keep their values and their charge; cells not started are not run or billed. Confirm with the user which run (its column and start time), then pass confirm=true. planId instead stops a whole plan. */
-    cancel_table_run(args: {
-      runId?: string;
-      planId?: string;
-      confirm: true;
-      tableId: string;
-    }): Promise<unknown>;
-    /** FREE. For one provider action and one table, report which columns fit each input (compatible, compatible after a named conversion, unknown, or incompatible) with sample values and suggested bindings. Reads saved data only. */
-    check_action_compatibility(args: {
-      api: string;
-      path: string;
-      method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-      tableId: string;
-    }): Promise<unknown>;
-    /** Create a persisted ColdIQ table. The server creates a new web workspace and conversation when workspace_id is absent. Supply workspace_id only to continue existing work. All or nothing: when a column, preset column, or row is refused, the table is deleted and the error names the step to fix; send the whole call again. A web-address column bound to a domain input gets a conversion added; bare domai */
-    create_table(args: {
-      name: string;
-      rows?: Record<string, unknown>[];
-      columns: Array<{
-          key?: string;
-          name: string;
-          type?: string;
-          format?: "email" | "phone" | "url" | "image" | "single_select" | "multi_select" | "currency" | "percentage" | "markdown";
-          /** A data type, or a basic column type that sets the format. */
-          dataType?: "text" | "number" | "boolean" | "date" | "datetime" | "jsonb" | "email" | "phone" | "url" | "image" | "currency" | "percentage" | "checkbox" | "single_select" | "multi_select" | "markdown" | "json" | "email_status";
-          formatConfig?: Record<string, unknown>;
-        }>;
-      workspace_id?: string;
-      presetColumns?: {
-          name?: string;
-          /** Only run when: like runIf of add_formula_column. */
-          runIf?: Record<string, unknown>[];
-          inputs?: Record<string, unknown>;
-          presetId?: string;
-          settings?: Record<string, unknown>;
-          preset_id?: string;
-          formatConfig?: Record<string, unknown>;
-          /** Input name -> column name or id. */
-          inputBindings?: Record<string, unknown>;
-        }[];
-      /** A new unique key for each write; send the same key only to retry that same write (after a timeout or a dropped connection): the retry returns the first answer and writes nothing. A key used for a different write is refused (idempotency_key_reused). Kept 24 hours on this connection. */
-      idempotencyKey?: string;
-      enrichment_columns?: {
-          name?: string;
-          /** Only run when: like runIf of add_formula_column. */
-          runIf?: Record<string, unknown>[];
-          inputs?: Record<string, unknown>;
-          presetId?: string;
-          settings?: Record<string, unknown>;
-          preset_id?: string;
-          formatConfig?: Record<string, unknown>;
-          /** Input name -> column name or id. */
-          inputBindings?: Record<string, unknown>;
-        }[];
-    }): Promise<unknown>;
-    /** DESTRUCTIVE. Delete one table with all its rows, columns, and values. It cannot be undone, and enriched values must be paid for again to get them back. Read the table with inspect_table first, confirm the exact table name with the user, and pass confirm=true. */
-    delete_table(args: {
-      confirm: true;
-      tableId: string;
-    }): Promise<unknown>;
-    /** DESTRUCTIVE. Delete one saved recipe (recipeId rcp_...). Columns already added from it stay. Confirm with the user first. */
-    delete_table_recipe(args: {
-      recipeId: string;
-    }): Promise<unknown>;
-    /** FREE. Read the complete contract of one provider action: inputs with locations, native types, choices, defaults, meanings, valid input methods, typed outputs, execution shape, and price. */
-    describe_provider_action(args: {
-      api: string;
-      path: string;
-      method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-    }): Promise<unknown>;
-    /** Get detailed company info (size, industry, funding, tech, socials) from `domain`, `linkedin_url`, or `name`. ColdIQ picks the best provider automatically — pass `use_providers` only for a specific source. Records return only when identity matches (`_meta.identity_match`). Pass `country` alongside domain/LinkedIn when geography matters to flag cross-country mismatches in `_meta.data_quality` / `_me */
-    enrich_company(args?: {
-      /** Company name (e.g. "Stripe"). Alone it is ambiguous: add domain, linkedin_url, or country. */
-      name?: string;
-      /** Company domain (e.g. "stripe.com") */
-      domain?: string;
-      /** Company country (ISO or English name, e.g. "US"). Confirms name-only matches and flags mismatches in `_meta.data_quality`. */
-      country?: string;
-      /** 0-credit Unlimited only for company profiles: implies coldiq_data_only; stops at 409 if uncovered/capped. */
-      free_only?: boolean;
-      action_key?: string;
-      /** Per-record spend cap: a provider that would enrich this company but costs more than this is skipped, so you never pay more than N credits (returns not_found if nothing answers in budget). */
-      max_credits?: number;
-      estimate_ref?: string;
-      /** Company LinkedIn URL (e.g. "https://www.linkedin.com/company/stripe") */
-      linkedin_url?: string;
-      workspace_id?: string;
-      /** Optional ordered list of providers to use. Leave empty to let ColdIQ automatically pick the best tool for your inputs — recommended for most use cases. Available providers: harvestapi-company, limadata, apollo, prospeo, openmart, findymail, icypeas, fullenrich-company, leadmagic-company, wiza, builtwith, scrappa-linkedin-company, linkupapi-by-url, blitzapi. Provider names are matched fuzzily, so m */
-      use_providers?: string[];
-      credit_ceiling?: number;
-      /** ColdIQ data only for company profiles (0 cr on Unlimited, else ColdIQ rate; no 3rd-party fallback). */
-      coldiq_data_only?: boolean;
-    }): Promise<unknown>;
-    /** Enrich up to 5,000 companies (size, industry, funding, technologies, social profiles) in one ASYNC job. Returns a job_id immediately — this does NOT return firmographics inline. Poll get_bulk_job(job_id) until status is "done" (drains over a few minutes), then page through rows. Each row runs the same managed waterfall as enrich_company; provide at least one of domain, linkedin_url, or name per co */
-    enrich_company_bulk(args: {
-      /** Companies to enrich (1–5000). Each needs at least one of domain, linkedin_url, or name. */
-      inputs: {
-          /** Company name (e.g. "ColdIQ"). Alone it is ambiguous: add domain, linkedin_url, or country. */
-          name?: string;
-          /** Company domain (e.g. "coldiq.com"). */
-          domain?: string;
-          /** Company country, ISO code or English name. Confirms a name-only match. */
-          country?: string;
-          /** Company LinkedIn URL. */
-          linkedin_url?: string;
-        }[];
-      /** 0-credit Unlimited only for company profiles: implies coldiq_data_only; stops at 409 if uncovered/capped. */
-      free_only?: boolean;
-      action_key?: string;
-      /** Per-row spend cap: a provider that would enrich the row but costs more than this is skipped (the row comes back not_found rather than overspending). */
-      max_credits?: number;
-      /** Optional URL POSTed when the whole job completes. */
-      webhook_url?: string;
-      estimate_ref?: string;
-      workspace_id?: string;
-      credit_ceiling?: number;
-      /** ColdIQ data only for company profiles (0 cr on Unlimited, else ColdIQ rate; no 3rd-party fallback). */
-      coldiq_data_only?: boolean;
-    }): Promise<unknown>;
-    /** Look up a person's LinkedIn profile and professional details. Accepts a work or personal email address (including Gmail for reverse email lookup), a LinkedIn URL, or name + company. Returns LinkedIn URL, headline, location, current role, work email, personal emails when available (hidden on Unlimited plans without emails), and profile data. Phone numbers are returned only on Unlimited plans that i */
-    enrich_person(args?: {
-      /** Work or personal email address (including Gmail) for reverse lookup — identify the person behind the email */
-      email?: string;
-      /** Phone number for reverse phone lookup */
-      phone?: string;
-      /** Company domain — alternative to company_name (e.g. "coldiq.com") */
-      domain?: string;
-      /** 0-credit Unlimited only for person profiles: implies coldiq_data_only; stops at 409 if uncovered/capped. */
-      free_only?: boolean;
-      /** Person's last name */
-      last_name?: string;
-      action_key?: string;
-      /** Person's first name (use with last_name + company_name or domain) */
-      first_name?: string;
-      /** Per-record spend cap: a provider that would enrich this person but costs more than this is skipped, so you never pay more than N credits (returns not_found if nothing answers in budget). */
-      max_credits?: number;
-      /** Current company name (e.g. "ColdIQ") */
-      company_name?: string;
-      estimate_ref?: string;
-      /** LinkedIn profile URL for direct profile lookup (e.g. "https://www.linkedin.com/in/michel-lieben") */
-      linkedin_url?: string;
-      workspace_id?: string;
-      /** Optional ordered list of providers to use. Leave empty to let ColdIQ automatically pick the best tool for your inputs — recommended for most use cases. Available providers: scrappa-linkedin-profile, up2data-profile, harvestapi, icypeas-person-search, ai-ark-person-search, limadata-person, ai-ark-reverse-lookup, harvestapi-profile-email, findymail-business-profile, prospeo-enrich-person, limadata-e */
-      use_providers?: string[];
-      credit_ceiling?: number;
-      /** ColdIQ data only for person profiles (0 cr on Unlimited, else ColdIQ rate; no 3rd-party fallback). */
-      coldiq_data_only?: boolean;
-    }): Promise<unknown>;
-    /** Enrich up to 5,000 people (LinkedIn profile + professional details) in one ASYNC job. Returns a job_id immediately — this does NOT return profiles inline. Poll get_bulk_job(job_id) until status is "done" (drains over a few minutes), then page through rows. Each row runs the same managed waterfall as enrich_person; provide an email, a linkedin_url, or name + company/domain per person. Charged only  */
-    enrich_person_bulk(args: {
-      /** People to enrich (1–5000). Each needs an email, a linkedin_url, or name + company/domain. */
-      inputs: {
-          /** Work email — strongest identifier. */
-          email?: string;
-          /** Company domain (e.g. "coldiq.com"). */
-          domain?: string;
-          /** Last name. */
-          last_name?: string;
-          /** First name (use with last_name + company/domain). */
-          first_name?: string;
-          /** Company name — alternative to domain. */
-          company_name?: string;
-          /** LinkedIn profile URL. */
-          linkedin_url?: string;
-        }[];
-      /** 0-credit Unlimited only for person profiles: implies coldiq_data_only; stops at 409 if uncovered/capped. */
-      free_only?: boolean;
-      action_key?: string;
-      /** Per-row spend cap: a provider that would enrich the row but costs more than this is skipped (the row comes back not_found rather than overspending). */
-      max_credits?: number;
-      /** Optional URL POSTed when the whole job completes. */
-      webhook_url?: string;
-      estimate_ref?: string;
-      workspace_id?: string;
-      credit_ceiling?: number;
-      /** ColdIQ data only for person profiles (0 cr on Unlimited, else ColdIQ rate; no 3rd-party fallback). */
-      coldiq_data_only?: boolean;
-    }): Promise<unknown>;
-    /** FREE. Explain one table cell that is empty, failed, or holds something unexpected: its recent runs, newest first, each with its status, error, credits charged, a short output, who found the value and who verified it, every provider step it tried with that step's result and cost, and for an AI column the model and tokens. Use this instead of running the column again: a run repeats the same paid cal */
-    explain_table_cell(args: {
-      /** The row, from inspect_table. */
-      rowId: string;
-      /** The column id (fld_...) or exact name. */
-      column: string;
-      tableId: string;
-    }): Promise<unknown>;
-    /** PAID. Collect commenters or reactors from one public LinkedIn post. HarvestAPI is fast and is the default (~0.28-0.67 credits/page; default up to 10 pages / 500 per type, or pass `limit` 1-1000 to stop early). Pass `save_to_table: true` (or `{ name, workspace_id }`) to auto-create a persistent ColdIQ table (`tableUrl`). Supports activity, ugcPost and share URLs; returns names, profile URLs, headli */
-    extract_post_engagement(args: {
-      type?: "comments" | "reactions" | "both";
-      limit?: number;
-      post_url: string;
-      provider?: "harvestapi" | "jungler";
-      estimate_ref?: string;
-      save_to_table?: boolean | {
-          name?: string;
-          workspace_id?: string;
-        };
-      credit_ceiling?: number;
-    }): Promise<unknown>;
-    /** Fetch 1 to 10 web pages in one batched call. Put all known URLs in the urls array. Do not loop over URLs. Do not fetch individual profile pages when an official directory already has the required names, roles, and links. */
-    fetch_page_content(args: {
-      urls: string[];
-      action_key?: string;
-      estimate_ref?: string;
-      include_text?: boolean;
-      workspace_id?: string;
-      use_providers?: string[];
-      credit_ceiling?: number;
-      include_summary?: boolean;
-    }): Promise<unknown>;
-    /** Find a person's professional email given their name and company. For more than one person, ALWAYS use find_emails instead — never loop this tool. Looping find_email runs the full provider waterfall sequentially per person and is dramatically slower than the batched find_emails path. Tries multiple providers in sequence until an email is found (waterfall). Returns the email and which provider found */
-    find_email(args?: {
-      /** Company domain (e.g. "stripe.com") */
-      domain?: string;
-      /** 0-credit Unlimited only for work emails: implies coldiq_data_only; stops at 409 if uncovered/capped. */
-      free_only?: boolean;
-      /** Last name of the person */
-      last_name?: string;
-      action_key?: string;
-      /** First name of the person */
-      first_name?: string;
-      /** Per-record spend cap: a provider that would find the email but costs more than this is skipped, so you never pay more than N credits for one email (returns not_found if nothing answers in budget). Stops a high-cost provider from dominating a large run. The cap covers the verification check too: when the finder leaves too little for it, no check is bought and the email comes back with verification  */
-      max_credits?: number;
-      /** Company name — alternative to domain */
-      company_name?: string;
-      estimate_ref?: string;
-      /** LinkedIn profile URL — alternative to name+domain */
-      linkedin_url?: string;
-      workspace_id?: string;
-      /** Optional ordered list of providers to use. Leave empty to let ColdIQ automatically pick the best tool for your inputs — recommended for most use cases. Available providers: findymail, prospeo, limadata-work-email, leadmagic, apollo-people-match, wiza. Provider names are matched fuzzily, so minor typos are tolerated. */
-      use_providers?: string[];
-      credit_ceiling?: number;
-      /** ColdIQ data only for work emails (0 cr on Unlimited, else ColdIQ rate; no 3rd-party fallback). */
-      coldiq_data_only?: boolean;
-      /** Set only after the user explicitly approved paid employer resolution or a paid source. */
-      accept_paid_source?: boolean;
-      /** Opt-in: require same registrable domain as input; rejects off-domain hits before verification (ColdIQ data 0 cr; paid finders search name+domain and keep their charge if off-domain; not with resolve_current_employer). Default false. */
-      require_domain_match?: boolean;
-      /** Opt-in: on a miss with a linkedin_url, enrich the person to resolve their CURRENT employer's domain and retry once — recovers stale/acquired input domains (e.g. Atmel→microchip.com). The enrich hop is billed and disclosed in _meta.employer_resolution. Default false. */
-      resolve_current_employer?: boolean;
-    }): Promise<unknown>;
-    /** Run a one-off email lookup, or the lookup the user asked for from this route. When the user asks a ColdIQ table to find emails for its contacts, prefer the find_work_email enrichment preset (estimate with preview_table_run, run under the user's approval; a pilot is optional). Values already obtained, including this tool's results the user asked for, are saved as data and never bought again. More t */
-    find_emails(args: {
-      /** People to find emails for (max 50) */
-      people: {
-          /** Unique identifier to match results back (e.g. person's name or a slug) */
-          id: string;
-          /** Company domain (e.g. "stripe.com") */
-          domain?: string;
-          /** Last name */
-          last_name?: string;
-          /** First name */
-          first_name?: string;
-          /** LinkedIn profile URL — pass when available but always include name+domain too */
-          linkedin_url?: string;
-        }[];
-      /** 0-credit Unlimited only for work emails: implies coldiq_data_only; stops at 409 if uncovered/capped. */
-      free_only?: boolean;
-      action_key?: string;
-      /** Per-person spend cap applied to every person in the batch: a provider that would find the email but costs more than this is skipped, so you never pay more than N credits per email. Stops a high-cost provider from dominating a large run. The cap covers the verification check too: when the finder leaves too little for it, no check is bought and the email comes back with verification "skipped". */
-      max_credits?: number;
-      estimate_ref?: string;
-      workspace_id?: string;
-      /** Optional ordered list of providers to use. Leave empty to let ColdIQ automatically run the best waterfall — recommended for most use cases. Available providers: findymail, prospeo, limadata-work-email, leadmagic, apollo-people-match, wiza. Provider names are matched fuzzily, so minor typos are tolerated. */
-      use_providers?: string[];
-      credit_ceiling?: number;
-      /** ColdIQ data only for work emails (0 cr on Unlimited, else ColdIQ rate; no 3rd-party fallback). */
-      coldiq_data_only?: boolean;
-      /** Set only after the user explicitly approved paid employer resolution or a paid source. */
-      accept_paid_source?: boolean;
-      /** Opt-in: require same registrable domain; rejects off-domain hits before verification (ColdIQ data 0 cr; paid finders search name+domain and keep their charge if off-domain; not with resolve_current_employer). Default false. */
-      require_domain_match?: boolean;
-      /** Opt-in, applies to every person in the batch: on a miss with a linkedin_url, enrich the person to resolve their CURRENT employer's domain and retry once — recovers stale/acquired input domains (e.g. Atmel→microchip.com). Each enrich hop is billed. Default false. */
-      resolve_current_employer?: boolean;
-    }): Promise<unknown>;
-    /** Find professional emails for up to 5,000 people in one ASYNC job. Each row runs the SAME managed multi-provider waterfall as find_email — a LinkedIn URL is searched directly, so pass it whenever you have it. Returns a job_id immediately — this does NOT return emails inline. Poll get_bulk_job(job_id) until status is "done" (minutes for small jobs, up to a couple of hours for thousands of rows), the */
-    find_emails_bulk(args: {
-      /** People to find emails for (1–5000). Searchable = linkedin_url alone, OR first_name + last_name + (domain or company_name). */
-      people: {
-          /** Your correlation id (results echo back by row order; an id is convenient but optional). */
-          id?: string;
-          /** Company domain (e.g. "stripe.com") */
-          domain?: string;
-          /** Last name */
-          last_name?: string;
-          /** First name */
-          first_name?: string;
-          /** Company name — company signal when the domain is unknown. */
-          company_name?: string;
-          /** LinkedIn profile URL — searchable on its own; pass it whenever you have it. */
-          linkedin_url?: string;
-        }[];
-      /** 0-credit Unlimited only for work emails: implies coldiq_data_only; stops at 409 if uncovered/capped. */
-      free_only?: boolean;
-      action_key?: string;
-      /** Per-row spend cap: a provider that would find the email but costs more than this is skipped (the row comes back not_found rather than overspending). Caps high-cost providers across the whole list. The cap covers the verification check too: when the finder leaves too little for it, no check is bought and the email comes back with verification "skipped". */
-      max_credits?: number;
-      /** Optional URL POSTed when the whole job completes. */
-      webhook_url?: string;
-      estimate_ref?: string;
-      workspace_id?: string;
-      credit_ceiling?: number;
-      /** ColdIQ data only for work emails (0 cr on Unlimited, else ColdIQ rate; no 3rd-party fallback). */
-      coldiq_data_only?: boolean;
-      /** Set only after the user explicitly approved paid employer resolution or a paid source. */
-      accept_paid_source?: boolean;
-      /** Opt-in: require same registrable domain; rejects off-domain hits before verification (ColdIQ data 0 cr; paid finders search name+domain and keep their charge if off-domain; not with resolve_current_employer). Default false. */
-      require_domain_match?: boolean;
-      /** Opt-in, applies to every row: when a row misses and has a linkedin_url, enrich the person to resolve their CURRENT employer's domain and retry once — recovers stale/acquired input domains (e.g. Atmel→microchip.com). Each enrich hop is billed. Default false. */
-      resolve_current_employer?: boolean;
-    }): Promise<unknown>;
-    /** Discover and find influencers/creators on Instagram, YouTube, TikTok, Twitch, Twitter, and OnlyFans via Influencers Club (Similar, Discovery), with fallbacks for a page-1 keyword search (ai_search only) whose limit fits one page: Scrappa on TikTok (≤50) and YouTube (≤20), Scrape Creators on TikTok (≤30), Instagram and YouTube (≤20); the default limit 25 skips Instagram and YouTube. Routes by input */
-    find_influencers(args: {
-      /** Page number for pagination. */
-      page?: number;
-      type?: "creator" | "business";
-      /** Max creators to return (1–100). Pricing is returned in the response credit headers. */
-      limit?: number;
-      gender?: "male" | "female";
-      /** Find creators similar to this handle. Routes to lookalike search. No @ prefix. */
-      handle?: string;
-      sort_by?: "relevancy" | "number_of_followers" | "engagement_rate";
-      /** Country or city names e.g. ["United States", "New York"]. */
-      location?: string[];
-      /** Target platform. */
-      platform: "instagram" | "youtube" | "tiktok" | "twitch" | "twitter" | "onlyfans";
-      /** Natural language query e.g. "fitness influencers in NYC who post about nutrition". */
-      ai_search?: string;
-      action_key?: string;
-      sort_order?: "asc" | "desc";
-      /** Set it to the estimate the user approved. A call whose estimate is 25 credits or more, or above half of the balance, is refused at 0 credits (spend_confirmation_required, with the source, the price and the estimate) until max_credits covers it. */
-      max_credits?: number;
-      estimate_ref?: string;
-      workspace_id?: string;
-      /** FREE. Return the source, its price and the estimated credits of this call at 0 credits, without searching. */
-      estimate_only?: boolean;
-      /** Optional ordered list of providers to use. Leave empty to let ColdIQ automatically pick the best tool for your inputs — recommended for most use cases. Available providers: influencers_similar, influencers_discovery, scrappa-tiktok-creators, scrappa-youtube-channels, scrapecreators-tiktok-creators, scrapecreators-instagram-creators, scrapecreators-youtube-channels. Provider names are matched fuzzi */
-      use_providers?: string[];
-      credit_ceiling?: number;
-    }): Promise<unknown>;
-    /** Build a people list from structured criteria. ColdIQ data (ColdIQ's own database) runs when it applies every filter; otherwise AI Ark does. A filter marked "AI Ark only." runs the search on AI Ark when set; a match setting (a mode, sources, a scope) does so only at another value than its default. Before you set industries, departments, seniorities, funding_stages, countries, or technologies, read  */
-    find_people(args?: {
-      /** Zero-based provider page. Keep limit constant across pages of one search. */
-      page?: number;
-      limit?: number;
-      /** Cities where the person is, for example "Austin". Add countries to name one place. */
-      cities?: string[];
-      /** The next page of a ColdIQ data answer: its data.next_cursor. Keep every filter and limit unchanged; the call then runs on ColdIQ data only. An AI Ark answer pages with page instead. */
-      cursor?: string;
-      fields?: "compact" | "verbose";
-      reveal?: boolean;
-      /** AI Ark only. Listed skills, for example "Figma". */
-      skills?: string[];
-      /** AI Ark only. Degree names, for example "MBA". */
-      degrees?: string[];
-      /** FREE. Run nothing and spend nothing: answer which source would run, which filters each source applies or cannot apply, and the price of this call on each, ColdIQ Unlimited included. Use it to tell the user the source, the filters, and the price before a paid call. */
-      dry_run?: boolean;
-      /** AI Ark only. States, provinces or regions where the person is, for example "Texas" or "TX". ColdIQ data has no person state: to stay on it, send cities with countries instead. */
-      regions?: string[];
-      /** Phrases about the person profile, not the current company. */
-      keywords?: string[];
-      /** Countries where the person is, as English names or ISO-2 codes, for example "France" or "FR". */
-      countries?: string[];
-      /** 0-credit Unlimited only: implies coldiq_data_only; stops at 409 if uncovered or capped. */
-      free_only?: boolean;
-      /** AI Ark only. Spoken languages in lowercase English names, for example "english". */
-      languages?: string[];
-      /** Free-text person places, for a place that is not a country, region or city, such as "San Francisco Bay Area". A text ColdIQ data cannot read runs on AI Ark. Do not combine with countries, regions or cities. */
-      locations?: string[];
-      action_key?: string;
-      /** AI Ark only. Person names to match, for example "Michel Lieben". */
-      full_names?: string[];
-      /** Job titles, for example "VP Engineering". Pass the title family the user named; do not add variants before the first call. */
-      job_titles?: string[];
-      /** AI Ark only. AI Ark school ids from a person record education entry. */
-      school_ids?: string[];
-      /** AI Ark only. Match mode for job_titles. SMART matches related concepts (broadest), WORD requires the phrase with extra words allowed, STRICT requires the exact phrase. WORD requires the exact contiguous phrase and misses phrasing variants (for example "VP Marketing" vs "VP of Marketing"), and the mode also applies to exclude_job_titles. Leave unset (SMART) for broad title coverage; use STRICT only */
-      title_mode?: "SMART" | "WORD" | "STRICT";
-      /** AI Ark only. AI Ark company ids from a company search, matched on the current company. Reuse them instead of resolving the same companies again. */
-      company_ids?: string[];
-      /** Departments or functions of the current role, for example "marketing" or "design". ColdIQ data applies the values list_search_values (departments) marks for it; another value runs on AI Ark. */
-      departments?: string[];
-      /** Set it to the estimate the user approved; a source priced above it per attempt is not tried. */
-      max_credits?: number;
-      /** Seniority levels: founder, owner, partner, c_suite, vp, director, head, manager, senior, mid-level, entry, intern. ColdIQ data holds every level but mid-level. */
-      seniorities?: string[];
-      /** AI Ark only. Which position the title must match: latest (default), any current position, or a previous position. */
-      title_scope?: "latest" | "current" | "previous";
-      /** Current company: company identifiers as written: a domain, a www host, a full URL, or a LinkedIn company URL. Do not combine with domains or linkedin_urls. */
-      company_urls?: string[];
-      estimate_ref?: string;
-      /** AI Ark only. Match mode for keywords. SMART matches related concepts (broadest), WORD requires the phrase with extra words allowed, STRICT requires the exact phrase. */
-      keyword_mode?: "SMART" | "WORD" | "STRICT";
-      /** AI Ark only. Networks the person must have a profile on: FACEBOOK, INSTAGRAM, TWITTER, LINKEDIN. */
-      social_media?: Array<"FACEBOOK" | "INSTAGRAM" | "TWITTER" | "LINKEDIN">;
-      workspace_id?: string;
-      /** Current-company names to match. Prefer company_domains, company_linkedin_urls, or company_ids when known: employer names vary in suffixes, punctuation, and accents. */
-      company_names?: string[];
-      /** Current company: legal structure, for example PRIVATELY_HELD or PUBLIC_COMPANY. */
-      company_types?: Array<"PUBLIC_COMPANY" | "PRIVATELY_HELD" | "SELF_EMPLOYED" | "SELF_OWNED" | "PARTNERSHIP" | "GOVERNMENT_AGENCY" | "NON_PROFIT" | "EDUCATIONAL">;
-      use_providers?: string[];
-      /** AI Ark only. Certifications, for example "Scrum Master Certification (CSM)". */
-      certifications?: string[];
-      /** AI Ark only. Current company: cities, for example "Austin". A city name can exist in several countries: add countries, and regions when needed, to name one place. ColdIQ data matches the headquarters, AI Ark any office. */
-      company_cities?: string[];
-      credit_ceiling?: number;
-      /** AI Ark only. LinkedIn badges the profile must carry: VERIFIED, or HIRING for an active hiring manager. */
-      profile_badges?: Array<"VERIFIED" | "HIRING">;
-      /** Current-company domains. */
-      company_domains?: string[];
-      /** Require the current company headquarters to match company_cities, company_regions, and company_countries. ColdIQ data matches HQ natively; on AI Ark (which matches any office), compact find_people drops and refunds non-HQ rows. */
-      company_hq_only?: boolean;
-      /** Current company: states, provinces or regions, for example "Texas", "TX", "Ontario" or "Bavaria". With countries and cities they name one place: ColdIQ data matches the headquarters, AI Ark any office. */
-      company_regions?: string[];
-      /** AI Ark only. Fields of study, for example "computer science". */
-      fields_of_study?: string[];
-      /** AI Ark only. Match mode for full_names. SMART matches related concepts (broadest), WORD requires the phrase with extra words allowed, STRICT requires the exact phrase. */
-      full_names_mode?: "SMART" | "WORD" | "STRICT";
-      /** AI Ark only. Profile fields to search, at most five: HEADLINE, SUMMARY, SKILL, CERTIFICATION, COURSE, PROJECTS, PUBLICATION, PATENT, AWARD, ORGANIZATION, VOLUNTEERING, TEST_SCORE, WORK_HISTORY_DESCRIPTION, EDUCATION_DESCRIPTION, LANGUAGE_SKILL. Default HEADLINE and SUMMARY. */
-      keyword_sources?: Array<"HEADLINE" | "SUMMARY" | "SKILL" | "CERTIFICATION" | "COURSE" | "PROJECTS" | "PUBLICATION" | "PATENT" | "AWARD" | "ORGANIZATION" | "VOLUNTEERING" | "TEST_SCORE" | "WORK_HISTORY_DESCRIPTION" | "EDUCATION_DESCRIPTION" | "LANGUAGE_SKILL">;
-      /** Keep at most this many people per company. AI Ark bills every returned row before the cap runs. */
-      max_per_company?: number;
-      /** ColdIQ data only (0 cr on Unlimited, else ColdIQ rate); unsupported filters are refused at 0 cr. */
-      coldiq_data_only?: boolean;
-      /** AI Ark only. Phrases about the current company product or business, for example "fintech". */
-      company_keywords?: string[];
-      /** Profile phrases that disqualify a person. */
-      exclude_keywords?: string[];
-      /** AI Ark only. AI Ark exclusion list ids from POST /ai-ark/lists; their person ids are never returned or billed. */
-      exclude_list_ids?: string[];
-      /** Current-company countries, as ISO-2 codes or English names, separate from the person location. ColdIQ data matches the headquarters, AI Ark any office. */
-      company_countries?: string[];
-      /** AI Ark only. Current company: operating languages in lowercase English names, for example "french". */
-      company_languages?: string[];
-      /** Current-company places as free text, for a place that is not a country, region or city, separate from the person location. ColdIQ data matches employer country or US state; employer cities run on AI Ark. Do not combine with company_regions or company_cities. */
-      company_locations?: string[];
-      /** AI Ark only. Person locations to leave out. */
-      exclude_locations?: string[];
-      /** Only after the user approved the paid source this call would use instead of ColdIQ data (a paid_source_confirmation_required refusal names it, the filters, and the price), or named it. Never set it on your own. */
-      accept_paid_source?: boolean;
-      /** AI Ark only. Current company: radius around the search center; needs geo_latitude and geo_longitude. */
-      company_geo_radius?: number;
-      /** Current-company industry names (list_search_values: industries). Never added automatically. */
-      company_industries?: string[];
-      /** AI Ark only. Match mode for company_names. SMART matches related concepts (broadest), WORD requires the phrase with extra words allowed, STRICT requires the exact phrase. STRICT misses suffix, punctuation, and accent variants; prefer company_domains or company_linkedin_urls when known. */
-      company_names_mode?: "SMART" | "WORD" | "STRICT";
-      /** Titles that disqualify a person, for example "Assistant" or "Intern". */
-      exclude_job_titles?: string[];
-      /** AI Ark only. Maximum months in the current job; 6 or less is a new-in-role signal. */
-      max_months_in_role?: number;
-      /** AI Ark only. Minimum months in the current job. */
-      min_months_in_role?: number;
-      /** AI Ark only. Full personal social profile URLs. */
-      social_media_links?: string[];
-      /** AI Ark only. Current company: maximum estimated annual revenue in USD. */
-      company_max_revenue?: number;
-      /** AI Ark only. Current company: minimum estimated annual revenue in USD. */
-      company_min_revenue?: number;
-      /** AI Ark only. Current company: nAICS industry codes as strings, for example "541511". */
-      company_naics_codes?: string[];
-      /** AI Ark only. Seniority levels to leave out. */
-      exclude_seniorities?: string[];
-      /** AI Ark only. Latest graduation year. */
-      max_graduation_year?: number;
-      /** AI Ark only. Earliest graduation year. */
-      min_graduation_year?: number;
-      /** AI Ark only. Current company: latitude of the search center; needs geo_longitude and geo_radius. */
-      company_geo_latitude?: number;
-      /** AI Ark only. Current company: match mode for keywords. SMART matches related concepts (broadest), WORD requires the phrase with extra words allowed, STRICT requires the exact phrase. Use WORD for specific product phrases; SMART returns large unrelated service firms first. */
-      company_keyword_mode?: "SMART" | "WORD" | "STRICT";
-      /** AI Ark only. Current company: networks the company must have a presence on: FACEBOOK, INSTAGRAM, TWITTER, LINKEDIN. */
-      company_social_media?: Array<"FACEBOOK" | "INSTAGRAM" | "TWITTER" | "LINKEDIN">;
-      /** AI Ark only. Technology-stack tags the current company USES. Only when the user asks for a technology in use. */
-      company_technologies?: string[];
-      /** AI Ark only. Maximum total years of experience. */
-      max_years_experience?: number;
-      /** AI Ark only. Minimum total years of experience. */
-      min_years_experience?: number;
-      /** AI Ark only. Current company: longitude of the search center; needs geo_latitude and geo_radius. */
-      company_geo_longitude?: number;
-      /** AI Ark only. Current company: any: one phrase is enough (OR). all: every phrase must match (AND). */
-      company_keyword_match?: "any" | "all";
-      /** Current-company LinkedIn URLs. */
-      company_linkedin_urls?: string[];
-      /** Maximum current-company headcount. */
-      company_max_employees?: number;
-      /** AI Ark only. Current company: maximum number of operating languages. */
-      company_max_languages?: number;
-      /** Minimum current-company headcount. */
-      company_min_employees?: number;
-      /** AI Ark only. Current company: minimum number of operating languages. */
-      company_min_languages?: number;
-      /** AI Ark only. Current company: company phone numbers in E.164 form, for example "+18885335659". */
-      company_phone_numbers?: string[];
-      /** AI Ark only. Current company: legal structures to leave out, for example NON_PROFIT or EDUCATIONAL. */
-      exclude_company_types?: Array<"PUBLIC_COMPANY" | "PRIVATELY_HELD" | "SELF_EMPLOYED" | "SELF_OWNED" | "PARTNERSHIP" | "GOVERNMENT_AGENCY" | "NON_PROFIT" | "EDUCATIONAL">;
-      /** Full person LinkedIn URLs to leave out. ColdIQ data applies it in a compiled list only; a single search with it runs on AI Ark. */
-      exclude_linkedin_urls?: string[];
-      /** AI Ark only. Maximum months at the current company. */
-      max_months_at_company?: number;
-      /** AI Ark only. Minimum months at the current company. */
-      min_months_at_company?: number;
-      /** AI Ark only. Current company: stage of the last funding round, for example "seed" or "series_a". list_search_values (funding_stages) gives each stage with the sources that hold it. */
-      company_funding_stages?: string[];
-      /** AI Ark only. Maximum LinkedIn followers. */
-      max_linkedin_followers?: number;
-      /** AI Ark only. Minimum LinkedIn followers. */
-      min_linkedin_followers?: number;
-      /** Current company: company domains to leave out. ColdIQ data applies it in a compiled list only; a single search with it runs on AI Ark. */
-      company_exclude_domains?: string[];
-      /** AI Ark only. Current company: unit of geo_radius: km (default) or mi. */
-      company_geo_radius_unit?: "km" | "mi";
-      /** AI Ark only. Current company: match mode for industries. SMART matches related concepts (broadest), WORD requires the phrase with extra words allowed, STRICT requires the exact phrase. */
-      company_industries_mode?: "SMART" | "WORD" | "STRICT";
-      /** AI Ark only. Current company: company text fields to search: NAME, KEYWORD (tags), SEO (site meta), DESCRIPTION, INDUSTRY. Default NAME, KEYWORD, DESCRIPTION, SEO. Prefer DESCRIPTION and SEO for product phrases. */
-      company_keyword_sources?: Array<"NAME" | "KEYWORD" | "SEO" | "DESCRIPTION" | "INDUSTRY">;
-      /** AI Ark only. Current company: phrases that disqualify a company when found in the same sources, for example "consulting" or "agency". */
-      company_exclude_keywords?: string[];
-      /** Current company: latest founding year. */
-      company_max_founded_year?: number;
-      /** Current company: latest year of the last funding round. */
-      company_max_funding_year?: number;
-      /** Current company: earliest founding year. */
-      company_min_founded_year?: number;
-      /** Current company: earliest year of the last funding round. */
-      company_min_funding_year?: number;
-      /** AI Ark only. Maximum proficiency (1-5) for languages. */
-      max_language_proficiency?: number;
-      /** AI Ark only. Maximum LinkedIn connections. */
-      max_linkedin_connections?: number;
-      /** AI Ark only. Minimum proficiency (1-5) for languages. */
-      min_language_proficiency?: number;
-      /** Minimum LinkedIn connections. */
-      min_linkedin_connections?: number;
-      /** AI Ark only. Current company: iSO-2 country codes to leave out. */
-      company_exclude_countries?: string[];
-      /** AI Ark only. Current company: operating languages to leave out. */
-      company_exclude_languages?: string[];
-      /** AI Ark only. Current company: free-text locations to leave out. The provider matches them against any office location; ColdIQ then re-checks each returned company's headquarters (city, state, or country) and drops matches in compact results (fields="verbose" returns the raw provider rows unchecked). A two-letter US state code names the state, not a country. */
-      company_exclude_locations?: string[];
-      /** AI Ark only. Current company: product or service names from public positioning data, for example "AI presentation software". An alternative discovery method to keywords; results still need product evidence. */
-      company_products_services?: string[];
-      /** AI Ark only. Current company: match mode for technologies. SMART matches related concepts (broadest), WORD requires the phrase with extra words allowed, STRICT requires the exact phrase. */
-      company_technologies_mode?: "SMART" | "WORD" | "STRICT";
-      /** Current company: industry names that disqualify a company (list_search_values: industries). */
-      company_exclude_industries?: string[];
-      /** AI Ark only. Current company: maximum total funding raised in USD. */
-      company_max_funding_amount?: number;
-      /** AI Ark only. Current company: minimum total funding raised in USD. */
-      company_min_funding_amount?: number;
-      /** AI Ark only. Current company: full company social profile URLs, for example a Facebook or X page. */
-      company_social_media_links?: string[];
-      /** AI Ark only. Current company: technology tags that disqualify a company. */
-      company_exclude_technologies?: string[];
-      /** AI Ark only. Current company: maximum number of physical locations worldwide. */
-      company_max_retail_locations?: number;
-      /** AI Ark only. Current company: minimum number of physical locations worldwide. */
-      company_min_retail_locations?: number;
-      /** AI Ark only. Current company: match mode for products_services. SMART matches related concepts (broadest), WORD requires the phrase with extra words allowed, STRICT requires the exact phrase. */
-      company_products_services_mode?: "SMART" | "WORD" | "STRICT";
-      /** AI Ark only. Current company: time frame for min_workforce_growth_pct: 1, 3, 6, 12, or 24 months. Default 12. */
-      company_workforce_growth_months?: 1 | 3 | 6 | 12 | 24;
-      /** AI Ark only. Current company: maximum headcount in department_headcount_functions. */
-      company_max_department_headcount?: number;
-      /** AI Ark only. Current company: minimum headcount in department_headcount_functions. */
-      company_min_department_headcount?: number;
-      /** AI Ark only. Current company: minimum company headcount growth in percent over workforce_growth_months (default 12). One of the strongest intent signals AI Ark documents. */
-      company_min_workforce_growth_pct?: number;
-      /** AI Ark only. Current company: products or services that disqualify a company. */
-      company_exclude_products_services?: string[];
-      /** AI Ark only. Current company: departments whose growth min_workforce_growth_pct measures. Empty means the whole company. */
-      company_workforce_growth_departments?: Array<"program_and_project_management" | "education" | "purchasing" | "accounting" | "sales" | "research" | "operations" | "customer_success_and_support" | "legal" | "product_management" | "media_and_communication" | "real_estate" | "quality_assurance" | "consulting" | "arts_and_design" | "healthcare_services" | "entrepreneurship" | "engineering" | "community_and_social_services" | "marketing" | "information_technology" | "business_development" | "administrative" | "military_and_protective_services" | "finance" | "human_resources" | "support">;
-      /** AI Ark only. Current company: departments whose headcount min_/max_department_headcount bounds, for example engineering or sales. */
-      company_department_headcount_functions?: Array<"program_and_project_management" | "education" | "purchasing" | "accounting" | "sales" | "research" | "operations" | "customer_success_and_support" | "legal" | "product_management" | "media_and_communication" | "real_estate" | "quality_assurance" | "consulting" | "arts_and_design" | "healthcare_services" | "entrepreneurship" | "engineering" | "community_and_social_services" | "marketing" | "information_technology" | "business_development" | "administrative" | "military_and_protective_services" | "finance" | "human_resources" | "support">;
-    }): Promise<unknown>;
-    /** Find a person's personal email address (Gmail, Outlook, iCloud, etc.) from a LinkedIn profile URL, work email, first+last name with company domain/name, GitHub URL, or X URL. Use when the user explicitly requests personal emails (e.g. recruiting or custom ad audiences). Runs a managed provider waterfall (ColdIQ data first, then paid fallbacks) and returns `personal_email` and `personal_emails`. Co */
-    find_personal_email(args?: {
-      /** Known work email address. */
-      email?: string;
-      /** X (Twitter) profile URL. */
-      x_url?: string;
-      /** Company domain, e.g. "coldiq.com". */
-      domain?: string;
-      /** 0-credit Unlimited only for personal emails: implies coldiq_data_only; stops at 409 if uncovered/capped. */
-      free_only?: boolean;
-      /** Full name. */
-      full_name?: string;
-      /** Last name. */
-      last_name?: string;
-      action_key?: string;
-      /** First name (use with last_name + domain or company_name). */
-      first_name?: string;
-      /** GitHub profile URL. */
-      github_url?: string;
-      /** Per-record spend cap in credits: providers above this price are skipped. */
-      max_credits?: number;
-      /** Company name, e.g. "ColdIQ". */
-      company_name?: string;
-      estimate_ref?: string;
-      /** LinkedIn member profile URL (strongest identifier). */
-      linkedin_url?: string;
-      workspace_id?: string;
-      /** Optional ordered list of providers to pin (e.g. ["leadmagic-personal-email","limadata-personal-email"]). */
-      use_providers?: string[];
-      /** Alias for domain. */
-      company_domain?: string;
-      credit_ceiling?: number;
-      /** ColdIQ data only for personal emails (0 cr on Unlimited, else ColdIQ rate; no 3rd-party fallback). */
-      coldiq_data_only?: boolean;
-    }): Promise<unknown>;
-    /** Find a direct phone number for a person. Accepts a LinkedIn URL, work email, or first+last name with company domain/name. Phone lookups are relatively expensive — use only when specifically needed. Charged only when a number is found (0 credits on a miss); use max_credits to cap the price. Pass country (ISO-2) when known so a number from another country is not returned. Price: up to 3.08 credits p */
-    find_phone(args?: {
-      /** Known work email address (alternative to LinkedIn URL or name + company) */
-      email?: string;
-      /** The person's country as an ISO-2 code, e.g. "GB". Optional, never sent to providers: a number whose calling code contradicts it counts as not found (not charged). +1 matches the US and Canada. A number without an international prefix is read as a national number of this country: a valid one is kept and returned in E.164, any other counts as not found (not charged). */
-      country?: string;
-      /** 0-credit Unlimited only for phone numbers: implies coldiq_data_only; stops at 409 if uncovered/capped. */
-      free_only?: boolean;
-      /** Last name (required when no LinkedIn URL or email) */
-      last_name?: string;
-      action_key?: string;
-      /** First name (required when no LinkedIn URL or email) */
-      first_name?: string;
-      /** Per-record spend cap: a provider that would return a number but costs more than this is skipped, so you never pay more than N credits for one phone (returns not_found if nothing answers in budget). */
-      max_credits?: number;
-      /** Company name (alternative to company_domain) */
-      company_name?: string;
-      estimate_ref?: string;
-      /** LinkedIn profile URL */
-      linkedin_url?: string;
-      workspace_id?: string;
-      /** Optional ordered list of providers to use. Leave empty to let ColdIQ automatically pick the best tool for your inputs — recommended for most use cases. Available providers: prospeo, ai-ark, leadmagic, limadata. Provider names are matched fuzzily, so minor typos are tolerated. */
-      use_providers?: string[];
-      /** Company domain, e.g. coldiq.com */
-      company_domain?: string;
-      credit_ceiling?: number;
-      /** ColdIQ data only for phone numbers (0 cr on Unlimited, else ColdIQ rate; no 3rd-party fallback). */
-      coldiq_data_only?: boolean;
-    }): Promise<unknown>;
-    /** Find direct/mobile phone numbers for up to 5,000 people in one ASYNC job. Returns a job_id immediately — this does NOT return numbers inline. Poll get_bulk_job(job_id) until status is "done" (drains over a few minutes), then page through rows. Each row runs the same managed waterfall as find_phone; provide a linkedin_url, or first+last name with company_domain/company_name. Charged only per row a  */
-    find_phone_bulk(args: {
-      /** People to find phone numbers for (1–5000). Each needs a linkedin_url, or name + company_domain/name. */
-      inputs: {
-          /** The person's country (ISO-2, e.g. "GB"). Never sent to providers: a number from another country counts as not found (not charged). */
-          country?: string;
-          /** Last name. */
-          last_name?: string;
-          /** First name (with last_name + company_domain/name). */
-          first_name?: string;
-          /** Company name — alternative to company_domain. */
-          company_name?: string;
-          /** LinkedIn profile URL. */
-          linkedin_url?: string;
-          /** Company domain (e.g. "coldiq.com"). */
-          company_domain?: string;
-        }[];
-      /** 0-credit Unlimited only for phone numbers: implies coldiq_data_only; stops at 409 if uncovered/capped. */
-      free_only?: boolean;
-      action_key?: string;
-      /** Per-row spend cap: a provider that would return a number but costs more than this is skipped (the row comes back not_found rather than overspending). */
-      max_credits?: number;
-      /** Optional URL POSTed when the whole job completes. */
-      webhook_url?: string;
-      estimate_ref?: string;
-      workspace_id?: string;
-      credit_ceiling?: number;
-      /** ColdIQ data only for phone numbers (0 cr on Unlimited, else ColdIQ rate; no 3rd-party fallback). */
-      coldiq_data_only?: boolean;
-    }): Promise<unknown>;
-    /** Retrieve sales intelligence signals — funding rounds, acquisitions, hiring activity, job changes, buying intent, news, and startup posts. Each call targets one signal type. Two modes: Company-targeted (funding | acquisition | hiring | job_change | intent). Company scope: hiring honors any number of companies and domains; intent honors any number of companies and ONE domain per call; funding honors */
-    find_signals(args: {
-      /** Maximum number of signals to return (1–100). */
-      limit?: number;
-      /** Return signals after this date. ISO date format, e.g. "2026-01-01". Honored by funding, acquisition, hiring, job_change, and startup_post. PredictLeads news discovery has no date filter. */
-      since?: string;
-      /** Intent discovery rows are compact by default (the full technology and keyword lists removed, the search evidence kept). "verbose" returns the full provider record. */
-      fields?: "compact" | "verbose";
-      /** Intent topic / keyword slugs (e.g. ["sales-automation", "lead-generation"]). Only honored by signal_type=intent. DISCOVERY mode: pass topics WITHOUT companies/domains to find companies showing intent on these topics (forwarded to TheirStack company search as `company_keyword_slug_or`, returns a company list). VERIFY mode: pass topics WITH companies/domains to narrow intent results for those known  */
-      topics?: string[];
-      /** Company domains to filter signals for (e.g. ["coldiq.com"]). Honored by hiring (any number), funding (up to 100; each company's latest round) and intent (ONE domain per call). acquisition, job_change, news and startup_post have no domain filter: passing domains there returns a 400 at 0 credits. For intent DISCOVERY mode: omit domains and pass topics instead. */
-      domains?: string[];
-      /** Company names to filter signals for (e.g. ["ColdIQ", "HubSpot"]). Only used by company-targeted signal types: funding, acquisition, hiring, job_change, intent. Rejected for news and startup_post. For "hiring" and "intent", all companies are matched against the actual employer; funding/acquisition/job_change take ONE company per call (more than one returns a 400 at 0 credits — call once per company */
-      companies?: string[];
-      /** Countries as ISO-2 codes (e.g. ["US", "GB"]). Applied to funding, acquisition, hiring, job_change and intent DISCOVERY; news takes one country. Not applied to startup_post or to intent with companies or domains. */
-      countries?: string[];
-      /** 0-credit Unlimited only for hiring signals: implies coldiq_data_only; stops at 409 if uncovered/capped. */
-      free_only?: boolean;
-      action_key?: string;
-      /** Industry names to filter by (e.g. ["Software", "SaaS"]). Forwarded to Signalbase for funding and acquisition (a funding call with industries runs on Signalbase only). For intent DISCOVERY (topics without companies or domains), forwarded to TheirStack as `industry_or`. Not applied to hiring, job_change, news, startup_post, or intent with companies or domains. */
-      industries?: string[];
-      /** Funding round filter (e.g. ["Series A", "Seed"]). Only honored by signal_type=funding. Forwarded to SignalBase (substring match), PredictLeads (`financing_types_normalized` for Angel/Seed/Series A–J and bridge variants through Series E), or Fundable (latest round). Silently ignored for other signal types. */
-      round_type?: string[];
-      /** signal_type=hiring with companies or domains: true (default) returns only jobs the source has not seen closed; false includes closed jobs. */
-      still_open?: boolean;
-      /** Spend cap in credits: a source whose hold exceeds it is skipped at 0 credits. Set to the approved estimate when a call reserves >50% of the balance. */
-      max_credits?: number;
-      /** Signal type to retrieve. Company-targeted: "funding" (fundraising rounds), "acquisition" (M&A), "hiring" (individual job postings indexed by Signalbase, with company context), "job_change" (people who recently changed roles), "intent" (companies showing buying intent — discover by `topics` or verify on known companies/domains). Feed-style: "news" (one country filter only), "startup_post" (Product  */
-      signal_type: "funding" | "acquisition" | "hiring" | "job_change" | "news" | "intent" | "startup_post";
-      estimate_ref?: string;
-      workspace_id?: string;
-      /** Optional ordered list of providers to use. Leave empty to let ColdIQ automatically pick the best tool for your inputs — recommended for most use cases. Available providers: signalbase-funding, predictleads-financing, fundable-funding, signalbase-acquisition, theirstack-hiring, signalbase-hiring, signalbase-job-change, theirstack-intent-discovery, theirstack-buying-intents, predictleads-news, predi */
-      use_providers?: string[];
-      credit_ceiling?: number;
-      /** ColdIQ data only for domain-scoped hiring signals (0 cr on Unlimited, else ColdIQ rate; no 3rd-party fallback). */
-      coldiq_data_only?: boolean;
-      /** signal_type=hiring with companies or domains: true leaves out jobs posted by recruiting agencies (staffing firms, headhunters), filtered by the source. Default false. */
-      exclude_recruiting_agencies?: boolean;
-    }): Promise<unknown>;
-    /** FREE. Read one bulk or async search/reviews job (e.g. *_bulk, get_place_reviews, search_places, search_jobs, search_ads, search_reddit) by job_id: status, progress (BounceBan verify includes `provider_progress`; provider-polled jobs advance on poll), credits, and rows (limit ≤1000, `cursor`). Never resubmit. Lost job_id? Call list_jobs. */
-    get_bulk_job(args: {
-      limit?: number;
-      cursor?: number;
-      job_id: number;
-    }): Promise<unknown>;
-    /** FREE. Return the credit balance this connection spends from (billing_scope says whether it is the user's own balance or the team's), the credits used this month, the USD price of one credit (usd_per_credit), daily_allowance (the shared automatic credit guard enforced on Hosted MCP and Chat: ceiling, effective_ceiling, request_ceiling, today_override_active, unlimited, used_today, committed, remain */
-    get_credit_balance(args?: {
-      workspace_id?: string;
-    }): Promise<unknown>;
-    /** Read the schema for one raw endpoint selected by search_endpoints. Skip this when a dedicated ColdIQ tool fits. */
-    get_endpoint_details(args: {
-      api: string;
-      path: string;
-      method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-    }): Promise<unknown>;
-    /** Fetch Google Maps reviews for 1–10 places (pass `url` from search_places). 1 place × ≤20 reviews runs fast sync (~1–2s); larger batches run async (~30–120s+, keep calls ≤4 places × 20 reviews for inline results). Long runs return `{ job_id, status: "processing" }`: poll `get_bulk_job(job_id)` until `"done"` (never resubmit). Lost job_id? List via `GET /v1/jobs` (`kind: "google_maps_reviews"`). Pri */
-    get_place_reviews(args: {
-      /** Review sort order. Use "newest" for recent reviews or "lowestRanking" to surface negative reviews first. Default "mostRelevant". */
-      sort?: "mostRelevant" | "newest" | "highestRanking" | "lowestRanking";
-      /** ISO 639-1 language code to filter reviews by language (e.g. "en", "fr"). */
-      language?: string;
-      action_key?: string;
-      /** Google Maps place URLs to scrape reviews from (1–10). Use the `url` field from search_places results, or a maps.google.com place/search URL. */
-      place_urls: string[];
-      /** Set it to the estimate the user approved. A call whose estimate is 25 credits or more, or above half of the balance, is refused at 0 credits (spend_confirmation_required, with the source, the price and the estimate) until max_credits covers it. */
-      max_credits?: number;
-      /** Maximum reviews to fetch per place (default 5, max 300). Pricing is returned in the response credit headers, so keep this tight. */
-      max_reviews?: number;
-      estimate_ref?: string;
-      workspace_id?: string;
-      /** FREE. Return the source, its price and the estimated credits of this call at 0 credits, without searching. */
-      estimate_only?: boolean;
-      /** Optional ordered list of providers to use. Leave empty to let ColdIQ automatically pick — recommended. Available providers: scrappa-maps-reviews, google_maps_reviews. Provider names are matched fuzzily. */
-      use_providers?: string[];
-      credit_ceiling?: number;
-    }): Promise<unknown>;
-    /** FREE. Read one LinkedIn post engagement job by job_id: its status, the people found (name, headline, profile URL, comment or reaction), and the credits charged. A running job is not a result: read it again until it is final. */
-    get_post_engagement_job(args: {
-      job_id: string;
-    }): Promise<unknown>;
-    /** FREE. Report what this OAuth connection used in its current working session (a gap of more than 30 minutes between calls starts a new one): the tool calls, in total and per tool, with the time of the first and latest call, and `creditsCharged`, what this user spent since the first call, read from the credit ledger: it includes what bulk jobs and table runs (also run plans) started here charged aft */
-    get_session_usage(args?: {}): Promise<unknown>;
-    /** FREE. Get one table as a CSV file. fileUrl downloads it with no sign-in for 24 hours. A small table also comes back whole as csv text; a larger one gives its first rows as preview. Use it, not pages of inspect_table, when the user wants the data, the whole table, or a file. filter and savedView pick the rows. Give the user fileUrl, or download it and attach the file. The file holds the values of t */
-    get_table_file(args: {
-      /** Row conditions, as in inspect_table: { column, op, value }. */
-      filter?: Record<string, unknown>[];
-      /** Column names or field ids, in file order. Every column when omitted. */
-      columns?: string[];
-      tableId: string;
-      savedView?: boolean;
-    }): Promise<unknown>;
-    /** FREE. Read the people or companies ColdIQ Visitor ID identified on one tracked website (website_id from list_website_visitors_sites; type people or companies), newest first, up to limit per page (the next page is cursor). Filter people by email or account_id and companies by domain. */
-    get_website_visitors(args: {
-      type: "people" | "companies";
-      email?: string;
-      limit?: number;
-      cursor?: string;
-      domain?: string;
-      account_id?: string;
-      website_id: number;
-    }): Promise<unknown>;
-    /** Read the automatic per-request threshold (100 credits by default), daily automatic credit safety cap (1,000 credits/UTC day by default), any active today-only override, usage, reservations, policy revision, and the UTC reset time for the account and selected workspace. */
-    inspect_credit_allowance(args?: {
-      workspace_id?: string;
-    }): Promise<unknown>;
-    /** FREE. Read the server-verified state of a list search: requested rows, records received, rows committed and verified in the destination table, the remaining shortfall, allowance and budget, and the completion verdict. For a scored search the committed rows are the rows this search wrote that are at or above the Scoring threshold now, with the threshold, the rows written, thin evidence, and the row */
-    inspect_list(args: {
-      search_id: string;
-    }): Promise<unknown>;
-    /** FREE. Read one table: its columns (fieldId, name, kind, data type, and for an executable column its definition type and version) and a page of rows keyed by column name, 5 by default (sampleRows, up to 100; 0 for the columns only). With filter, sort, or columns it queries the rows in the database: 25 per page by default, the matching total, and the query in words (applied). More rows give nextCurs */
-    inspect_table(args: {
-      sort?: {
-          desc?: boolean;
-          column: string;
-        }[];
-      /** The nextCursor of the previous inspect_table page, to read the next rows. */
-      cursor?: string;
-      filter?: Array<{
-          op: "eq" | "ne" | "in" | "not_in" | "contains" | "not_contains" | "empty" | "not_empty" | "gt" | "gte" | "lt" | "lte" | "in_table" | "not_in_table" | "status";
-          table?: string;
-          value?: string | number | Array<string | number>;
-          column: string;
-          tableColumn?: string;
-        }>;
-      columns?: string[];
-      tableId: string;
-      savedView?: boolean;
-      /** Rows to return: 5 by default, 25 with filter, sort, columns, or cursor; at most 100. 0 reads the columns and counts only. */
-      sampleRows?: number;
-      /** "concise" (the default) is written for you to read: columns and cells by column name, long values cut to 300 characters with a count, storage details and timestamps left out. "detailed" returns the full records, with each column's definition and every value in full: ask for it before update_column_definition or when you need one long value. */
-      response_format?: "concise" | "detailed";
-    }): Promise<unknown>;
-    /** FREE. Read one table run by runId: status, the cell counts (success, error, not found, skipped, running), credits charged, and its cells, errors first: each cell with its row, status, cost, error, and a short output. A running run is not a result: read it again until final, never start it again. To see why one cell is empty or failed, use explain_table_cell. planId instead of runId reads a plan: e */
-    inspect_table_run(args: {
-      runId?: string;
-      planId?: string;
-      tableId: string;
-      /** Seconds to wait for the run to end (45 at most); the answer is then its summary, with the Scoring counts of a Scoring column. */
-      waitSeconds?: number;
-      /** "concise" (default): errors first, at most 25 cells. "detailed": every cell in full. */
-      response_format?: "concise" | "detailed";
-    }): Promise<unknown>;
-    /** FREE. Reviewed searches only: read held candidates by page with their evidence and decision state, after run_list returns review_required. A scored search holds no candidates to review (every candidate is a row) and refuses this call: read its rows and counts with inspect_table. Reading saves nothing. view compact returns each candidate's stored fields that have a value, exactly as stored, without */
-    list_candidates(args: {
-      /** Default full: every stored field and the full search summary. */
-      view?: "full" | "compact";
-      /** Default 25. */
-      limit?: number;
-      /** Compact view only: the stored record fields to return, for example ["name", "domain", "description"]. */
-      fields?: string[];
-      /** Default 0. */
-      offset?: number;
-      /** Candidates in this state. Default pending. */
-      status?: "pending" | "accepted" | "rejected" | "unknown" | "duplicate";
-      search_id: string;
-      /** Read exactly these candidates, in this order, instead of a page. */
-      candidate_ids?: string[];
-    }): Promise<unknown>;
-    /** FREE. List the providers and raw endpoints ColdIQ can call, optionally for one capability (for example "work email" or "company funding"), with what each returns and its price. Use it to answer "which sources do you have"; for actual work prefer the dedicated tools (find_people, search_companies, find_email, enrich_company, and the others). */
-    list_data_sources(args?: {
-      capability?: string;
-    }): Promise<unknown>;
-    /** FREE. List recent bulk and async search jobs (newest first): job_id, kind, label, status, items, credits. Filter by kind, category ("bulk" or "search"), status, since; page via cursor/limit (≤100). Read rows with get_bulk_job. */
-    list_jobs(args?: {
-      kind?: string;
-      limit?: number;
-      since?: string;
-      cursor?: string;
-      status?: "pending" | "processing" | "done" | "failed" | "timed_out" | "cancelled";
-      category?: "bulk" | "search";
-    }): Promise<unknown>;
-    /** FREE. Find a provider action when no preset of list_table_column_presets fits. With no filter it lists the providers, one line each; with provider (an api) or search (words) it lists their actions, one line each: api method path | name | table support | price. describe_provider_action gives one action in full; response_format "detailed" returns the full records (large). */
-    list_provider_actions(args?: {
-      search?: string;
-      provider?: string;
-      /** "concise" (the default): one line per match. "detailed": the full records. */
-      response_format?: "concise" | "detailed";
-    }): Promise<unknown>;
-    /** FREE. The values a search filter takes, each with the sources that apply it (ColdIQ data, AI Ark): industries, departments, seniorities, funding_stages, countries, technologies. Read it before you set one of these filters on find_people, search_companies, or plan_list, and send a value marked for ColdIQ data to keep the search there; a value only AI Ark holds runs on AI Ark at its price. query fin */
-    list_search_values(args: {
-      /** The value list: industries, departments, seniorities, funding_stages, countries, or technologies. */
-      list: "industries" | "departments" | "seniorities" | "funding_stages" | "countries" | "technologies";
-      /** Values to return, at most 600 (at most 50 for technologies). Default 50. */
-      limit?: number;
-      /** Words to find the closest values, for example "footwear" or "postgres". Omit it to read the list from the start. */
-      query?: string;
-    }): Promise<unknown>;
-    /** FREE. List the ColdIQ skills (GTM playbooks and strategy notes): the exact slug, title, type, and a summary of when each applies. It shows what ColdIQ can help with; search_knowledge returns the guidance for a specific task. Reads documentation only. */
-    list_skills(args?: {}): Promise<unknown>;
-    /** FREE. Start here to find a column type. One line per pre-written column (work email, phone, company data, signals, research, basic types, Scoring): id | name | inputs it needs | what it returns | price per row (Free where free). Narrow it: search (words, such as "work email"), provider, category (basic, enrichment, scoring, Contact data, Firmographics, Signals, Research), inputs (what the table ho */
-    list_table_column_presets(args?: {
-      /** Inputs the table holds, such as domain, company_name, linkedin_url, first_name, last_name, full_name, email, url. */
-      inputs?: string[];
-      search?: string;
-      category?: string;
-      presetId?: string;
-      provider?: string;
-      /** "concise" (the default): one line per match. "detailed": the full records. */
-      response_format?: "concise" | "detailed";
-    }): Promise<unknown>;
-    /** FREE. List the recent runs of a table, newest first: runId, column, mode (pilot or full), status, cell counts (success, error, not found, skipped), and credits charged. Read one with inspect_table_run. */
-    list_table_runs(args: {
-      limit?: number;
-      tableId: string;
-    }): Promise<unknown>;
-    /** FREE. Workflow templates and saved recipes (rcp_...), a line each: id, name, inputs it needs, columns it adds, most credits/row. search narrows; templateId: one in full. Apply: apply_table_workflow_template. */
-    list_table_workflow_templates(args?: {
-      /** Words of its name. */
-      search?: string;
-      /** One id. */
-      templateId?: string;
-    }): Promise<unknown>;
-    /** FREE. List your saved tables, the latest change first: for each one its tableId, name, row count, tableUrl, last change, and column names, 25 per page (limit, up to 100), with the total. search keeps tables whose name contains the words; workspace_id keeps one workspace; nextCursor, sent back as cursor, reads the next page. Use it to find a table you or the user already built before creating anoth */
-    list_tables(args?: {
-      /** Tables per page, 25 by default. */
-      limit?: number;
-      /** The nextCursor of the previous page. */
-      cursor?: string;
-      /** Words the table name contains, any case. */
-      search?: string;
-      workspace_id?: string;
-    }): Promise<unknown>;
-    /** FREE. List the websites ColdIQ Visitor ID tracks, each with id, domain, status, whether it is identifying right now, its live install state, and its monthly_limit. identifying is false when install.is_installed is false: the pixel is not detected, so tell the user to install it. Pass website_id to read one website in full (embed_html, install state, install_prompt) with its usage this period and t */
-    list_website_visitors_sites(args?: {
-      website_id?: number;
-    }): Promise<unknown>;
-    /** FREE. Describe one ColdIQ skill by its exact slug from list_skills (an exact title, or an older ColdIQ plugin skill name such as contact-enrichment, also resolves): its title, summary, when it applies, and the related skills. It does not return the playbook text: call search_knowledge with the user's task for the guidance that applies. The answer names the slug it returned; when no skill has that  */
-    load_skill(args: {
-      name: string;
-    }): Promise<unknown>;
-    /** FREE. The workspace blocklist: emails, domains (a domain also blocks its subdomains) and LinkedIn person URLs that ColdIQ leaves out of list building, search results and outreach for everyone in the workspace; the enrichment and verification verbs refuse a blocked value as input, but their answers, raw provider endpoints and imported table rows are not filtered. add (values, note): when the user s */
-    manage_blocklist(args: {
-      /** list: search in the entries. */
-      q?: string;
-      kind?: "email" | "domain" | "linkedin_person";
-      /** add: why these values are blocked, in the user's words. */
-      note?: string;
-      limit?: number;
-      action: "list" | "add" | "check";
-      /** list: next_cursor of the previous page. */
-      cursor?: string;
-      /** Emails, domains or website URLs, and LinkedIn profile URLs. add: up to 5000; check: up to 500. */
-      values?: string[];
-      /** add: true only when the user asked to block a whole free email domain such as gmail.com. */
-      confirm_freemail?: boolean;
-    }): Promise<unknown>;
-    /** Lower the automatic daily credit safety cap using the current policy revision. Use set_credit_allowance to raise the limit after explicit written user approval. */
-    narrow_credit_allowance(args: {
-      revision: number;
-      workspace_id?: string;
-      credit_ceiling: number;
-    }): Promise<unknown>;
-    /** FREE. Place one existing column in the saved table view: at a position among the visible columns (0 is first, on the left), just before or after another column, and optionally pinned to the left (pinned null unpins it). Place a new Scoring column first, on the left (strongly suggested; nothing places it for you). You choose where any column goes. This only changes the order of the view: no column  */
-    place_table_column(args: {
-      /** "left" saves the column as pinned to the left edge of the view; null unpins it. */
-      pinned?: "left" | null;
-      /** The column id (fld_...) or exact name. */
-      fieldId: string;
-      tableId: string;
-      /** Place the column at this position among the visible columns. 0 is first, on the left. */
-      position?: number;
-      /** Place the column just after this column (its id or exact name). */
-      afterFieldId?: string;
-      /** Place the column just before this column (its id or exact name). */
-      beforeFieldId?: string;
-    }): Promise<unknown>;
-    /** FREE. Use request.kind=new to compile a people or company request into a fixed list plan on the first source that applies every filter: ColdIQ data (ColdIQ's own database) by default, AI Ark when a filter needs it (a filter marked "AI Ark only.", or a value only AI Ark holds: list_search_values gives the values of industries, departments, seniorities, funding_stages, countries, and technologies wi */
-    plan_list(args?: Record<string, unknown>): Promise<unknown>;
-    /** FREE. Check a definition against sample rows. For an edit, pass fieldId to check the replacement. A Send to table upsert reports duplicateKeyCount for the sampled keys. Never calls a provider. A valid endpoint definition, for example a work-email lookup bound to the LinkedIn URL column: {"type":"endpoint","api":"email","method":"POST","path":"/email/find","inputBindings":{"input.linkedin_url":{"ki */
-    preview_column_definition(args: {
-      rowIds?: string[];
-      /** The column id (fld_...) or exact name. */
-      fieldId?: string;
-      tableId: string;
-      definition: Record<string, unknown>;
-    }): Promise<unknown>;
-    /** FREE. Price a run of one column (fieldId) before starting it: how many rows would run (rows that already hold a value are skipped), the credits (cost: typical, likely maximum, worst case), and an estimateId, valid for 10 minutes, that start_table_run needs for a paid column; the run recalculates it before dispatch. rowIds prices those rows; where (the conditions of inspect_table filter) prices onl */
-    preview_table_run(args: {
-      where?: Array<{
-          op: "eq" | "ne" | "in" | "not_in" | "contains" | "not_contains" | "empty" | "not_empty" | "gt" | "gte" | "lt" | "lte" | "in_table" | "not_in_table" | "status";
-          table?: string;
-          value?: string | number | Array<string | number>;
-          column: string;
-          tableColumn?: string;
-        }>;
-      rowIds?: string[];
-      /** The column id (fld_...) or exact name. */
-      fieldId?: string;
-      tableId: string;
-      fieldIds?: string[];
-      savedView?: boolean;
-      allColumns?: true;
-    }): Promise<unknown>;
-    /** Read a free estimate for a saved list, table estimate, or managed verb or provider endpoint before it starts. Omit source_id to quote the managed route. */
-    quote_credit_action(args: {
-      action: {
-        kind: "list" | "table" | "provider" | "endpoints";
-        verb?: string;
-        calls?: {
-            api: string;
-            path: string;
-            method?: string;
-            params?: Record<string, unknown>;
-            [key: string]: unknown;
-          }[];
-        input?: Record<string, unknown>;
-        search_id?: string;
-        source_id?: string;
-        estimate_id?: string;
-        coldiq_data_only?: boolean;
-        [key: string]: unknown;
-      };
-      workspace_id?: string;
-    }): Promise<unknown>;
-    /** Read the saved receipt for an action in this account and workspace. Use the same key after a retry. */
-    read_action_receipt(args: {
-      action_key: string;
-      workspace_id?: string;
-    }): Promise<unknown>;
-    /** Read the next part of a large result saved for this OAuth connection. Results expire after 24 hours. */
-    read_more(args: {
-      limit?: number;
-      offset?: number;
-      result_id: string;
-    }): Promise<unknown>;
-    /** DESTRUCTIVE. Delete columns from a table (fieldIds, by id or exact name), with every value they hold. It cannot be undone; enriched values must be paid for again. Confirm the exact columns with the user and pass confirm=true. */
-    remove_table_columns(args: {
-      confirm: true;
-      tableId: string;
-      fieldIds: string[];
-    }): Promise<unknown>;
-    /** DESTRUCTIVE. Permanently remove rows and their values from one table: rowIds (up to 500, from inspect_table), or where (the conditions of inspect_table filter) and expectedCount. inspect_table with the same filter gives the count as total: tell the user that number, and after they confirm it pass it as expectedCount with confirm=true. The rows are removed only when exactly expectedCount rows match */
-    remove_table_rows(args: {
-      where?: Array<{
-          op: "eq" | "ne" | "in" | "not_in" | "contains" | "not_contains" | "empty" | "not_empty" | "gt" | "gte" | "lt" | "lte" | "in_table" | "not_in_table" | "status";
-          table?: string;
-          value?: string | number | Array<string | number>;
-          column: string;
-          tableColumn?: string;
-        }>;
-      rowIds?: string[];
-      confirm: true;
-      tableId: string;
-      savedView?: boolean;
-      expectedCount?: number;
-    }): Promise<unknown>;
-    /** PAID. Run again the cells of one run that failed with an error that can be retried (a provider outage, a timeout); cells that found nothing are not retried. It spends credits for each cell it runs. Use explain_table_cell on a failed cell first: a cell whose providers had no result will not change on a retry. Pass confirm=true. Use capCredits to limit the total for the retry. */
-    retry_table_run(args: {
-      runId: string;
-      confirm: true;
-      tableId: string;
-      action_key?: string;
-      capCredits?: number;
-      estimate_ref?: string;
-      credit_ceiling?: number;
-    }): Promise<unknown>;
-    /** PAID. Use request.kind=saved after approval and pass only the saved search_id plus a table_id when its plan has no destination. The service loads the exact entity, filters, criteria, fields, count, and limits. Use request.kind=direct only for 10 or fewer rows. For more rows, first plan a continuation from the prior search_id. A scored search writes every candidate of a page as a row (tagged with i */
-    run_list(args: {
-      request: {
-          kind: "direct";
-          /** The same intent object as plan_list request.intent (entity, target_count, table_id, filters, fields, ai_match, ...): read plan_list for its fields. The service validates it as plan_list does. */
-          intent: Record<string, unknown>;
-        } | {
-          kind: "saved";
-          table_id?: string;
-          search_id: string;
-          /** Name of a new table to create and run into, when there is no table_id. */
-          table_name?: string;
-          max_credits?: number;
-          /** Only set when the user asks to run fewer rows than the approved plan. */
-          target_count?: number;
-          /** With table_name: the project (workspaceId) for the new table. Default: the project of company_table, else a new one. */
-          workspace_id?: string;
-          candidate_allowance?: number;
-        };
-      action_key?: string;
-      /** Scored search: also run Scoring on the rows written and wait; scoring.counts is then final. */
-      run_scoring?: boolean;
-      estimate_ref?: string;
-      credit_ceiling?: number;
-      /** Set only after the user explicitly approved paid employer resolution or a paid source. */
-      accept_paid_source?: boolean;
-      /** Create standard columns when the table does not have them. */
-      add_missing_columns?: boolean;
-    }): Promise<unknown>;
-    /** PAID. Run one column on a few rows (rowIds, at most 10, or the first rows) to check its output before a full run. Optional: a pilot is a quality check inside approved work, not a step every run needs. Use capCredits to limit the total for the pilot. Read the result with inspect_table_run, then decide on the full run. */
-    run_table_pilot(args: {
-      rowIds?: string[];
-      /** The column id (fld_...) or exact name. */
-      fieldId: string;
-      tableId: string;
-      action_key?: string;
-      capCredits?: number;
-      estimate_ref?: string;
-      credit_ceiling?: number;
-      /** Set only after the user explicitly approved paid employer resolution or a paid source. */
-      accept_paid_source?: boolean;
-    }): Promise<unknown>;
-    /** FREE WRITE. Reviewed searches only (a scored search refuses this call: Scoring is its only judgment). Record pass, fail, or unknown for each criterion, at most 50 decisions per call. The service saves only candidates that pass every criterion and have supporting evidence. Use candidate_id values exactly as returned; ids from another search are reported in unknownCandidateIds and the rest of the ba */
-    save_list_candidates(args: {
-      decisions: {
-          checks: Record<string, unknown>;
-          /** Required when every criterion has a pass verdict. */
-          evidence?: string;
-          candidate_id: string;
-        }[];
-      search_id: string;
-      /** Optional key you generate and keep for this batch (8 to 200 letters, digits, dot, underscore, colon, or hyphen). The same key with the same decisions returns the original result, even after the list is complete; the same key with other decisions is refused (operation_conflict). Use a new key for every new batch. Without a key, a repeated call is judged against the current state. */
-      operation_key?: string;
-    }): Promise<unknown>;
-    /** FREE. Write EVERY record of a saved provider result (a result_id returned by a provider tool on this OAuth connection) as a row in a table. You give the mapping from column names to paths inside one record (dotted paths, for example {"Company": "title", "City": "address.city"}); the server reads the saved result, writes all records, skips only records the table already holds (same company or perso */
-    save_result_rows(args: {
-      mapping: Record<string, unknown>;
-      tableId: string;
-      result_id: string;
-      records_path?: string;
-      source_label: string;
-      /** A new unique key for each write; send the same key only to retry that same write (after a timeout or a dropped connection): the retry returns the first answer and writes nothing. A key used for a different write is refused (idempotency_key_reused). Kept 24 hours on this connection. */
-      idempotencyKey?: string;
-    }): Promise<unknown>;
-    /** FREE. Save computed columns of a table (fieldIds, by id or exact name) as a recipe to add again to any table; the columns they read become its inputs, keys are never kept. With recipeId and no fieldIds it renames that recipe. Adds and runs nothing. */
-    save_table_recipe(args: {
-      name: string;
-      tableId?: string;
-      fieldIds?: string[];
-      recipeId?: string;
-      description?: string;
-    }): Promise<unknown>;
-    /** Search live ad creatives across 4 ad libraries (Google Ads Transparency, LinkedIn Ad Library, Meta Ads Library, Twitter/X Ads) — a high-signal GTM input for competitive intelligence, ICP refinement, and pitch personalization. Routes by input: domains/advertiser_ids → Google only; search_urls → LinkedIn only; bare query → Google → Meta → Twitter waterfall. Use platform="google"|"linkedin"|"meta"|"t */
-    search_ads(args?: {
-      /** Advertiser/company name or keyword. Routes to Google→Meta→Twitter when no platform-specific input is set. */
-      query?: string;
-      /** Meta only. Defaults to ALL. */
-      ad_type?: "ALL" | "POLITICAL_AND_ISSUE_ADS";
-      /** ISO country code (2-letter for Meta/Twitter; longer accepted by Google as region). */
-      country?: string;
-      /** Company domains (e.g. ["salesforce.com"]). Routes to Google Ads only. */
-      domains?: string[];
-      /** Twitter only. Date range end, YYYY-MM-DD. */
-      end_date?: string;
-      /** Pin to one platform; skips all others. Useful for cross-platform comparison via separate calls. */
-      platform?: "google" | "linkedin" | "meta" | "twitter";
-      action_key?: string;
-      /** Twitter only. Date range start, YYYY-MM-DD. */
-      start_date?: string;
-      /** Set it to the estimate the user approved. A call whose estimate is 25 credits or more, or above half of the balance, is refused at 0 credits (spend_confirmation_required, with the source, the price and the estimate) until max_credits covers it. */
-      max_credits?: number;
-      /** Max ads per provider call (1–200). Per-provider caps: Google 1000, LinkedIn 200, Meta 200, Twitter 100. Pricing is returned in the response credit headers. */
-      max_results?: number;
-      /** Pre-built LinkedIn Ad Library URLs from linkedin.com/ad-library. Routes to LinkedIn only. Build at linkedin.com/ad-library/search using accountOwner/countries/dateOption filters. */
-      search_urls?: string[];
-      estimate_ref?: string;
-      workspace_id?: string;
-      /** FREE. Return the source, its price and the estimated credits of this call at 0 credits, without searching. */
-      estimate_only?: boolean;
-      /** Optional ordered list of providers to use. Leave empty to let ColdIQ automatically pick the best tool for your inputs — recommended for most use cases. Available providers: adyntel_google, adyntel_linkedin, adyntel_meta, scrappa-google-ads, google_ads, harvestapi_linkedin_ads, linkedin_ad_library, scrappa-meta-ads, meta_ads, twitter_ads, scrapecreators-google-ads, scrapecreators-meta-ads, scrapecr */
-      use_providers?: string[];
-      /** Google Ads Transparency advertiser IDs (e.g. ["AR16735076323512287233"]). Routes to Google Ads only. */
-      advertiser_ids?: string[];
-      credit_ceiling?: number;
-    }): Promise<unknown>;
-    /** Build a company list from structured criteria. ColdIQ data (ColdIQ's own database) runs when it applies every filter; otherwise AI Ark does. A filter marked "AI Ark only." runs the search on AI Ark when set; a match setting (a mode, sources, a scope) does so only at another value than its default. Before you set industries, departments, seniorities, funding_stages, countries, or technologies, read */
-    search_companies(args?: {
-      /** Zero-based provider page. Keep limit constant across pages of one search. */
-      page?: number;
-      /** Company identifiers as written: a domain, a www host, a full URL, or a LinkedIn company URL. Do not combine with domains or linkedin_urls. */
-      urls?: string[];
-      limit?: number;
-      /** Cities, for example "Austin". A city name can exist in several countries: add countries, and regions when needed, to name one place. ColdIQ data matches the headquarters, AI Ark any office. */
-      cities?: string[];
-      /** The next page of a ColdIQ data answer: its data.next_cursor. Keep every filter and limit unchanged; the call then runs on ColdIQ data only. An AI Ark answer pages with page instead. */
-      cursor?: string;
-      fields?: "compact" | "verbose";
-      /** Restrict to these company domains (bare form, for example "recraft.ai"). */
-      domains?: string[];
-      /** FREE. Run nothing and spend nothing: answer which source would run, which filters each source applies or cannot apply, and the price of this call on each, ColdIQ Unlimited included. Use it to tell the user the source, the filters, and the price before a paid call. */
-      dry_run?: boolean;
-      /** States, provinces or regions, for example "Texas", "TX", "Ontario" or "Bavaria". With countries and cities they name one place: ColdIQ data matches the headquarters, AI Ark any office. */
-      regions?: string[];
-      /** Phrases describing the product or business as companies write about themselves, for example "AI image generator". Product phrases find products; a technology filter does not. */
-      keywords?: string[];
-      /** Countries, as ISO-2 codes or English names, for example "US". ColdIQ data matches the headquarters; AI Ark matches any office, so check the headquarters as a criterion when it matters there. */
-      countries?: string[];
-      /** 0-credit Unlimited only: implies coldiq_data_only; stops at 409 if uncovered or capped. */
-      free_only?: boolean;
-      is_hiring?: boolean;
-      /** AI Ark only. Operating languages in lowercase English names, for example "french". */
-      languages?: string[];
-      /** Free-text places, for a place that is not a country, region or city, such as "San Francisco Bay Area". A text ColdIQ data cannot read runs on AI Ark. Do not combine with regions or cities. */
-      locations?: string[];
-      action_key?: string;
-      /** AI Ark only. Radius around the search center; needs geo_latitude and geo_longitude. */
-      geo_radius?: number;
-      /** Industry names, for example "Software Development". ColdIQ data holds the names list_search_values (industries) gives; another name runs on AI Ark. Labels are not product definitions: do not force one to make a list look cleaner. */
-      industries?: string[];
-      /** Set it to the estimate the user approved. A call whose estimate is 25 credits or more, or above half of the balance, runs only when max_credits covers it. */
-      max_credits?: number;
-      /** Maximum estimated annual revenue in USD. */
-      max_revenue?: number;
-      /** Minimum estimated annual revenue in USD. */
-      min_revenue?: number;
-      /** NAICS industry codes as strings, for example "541511". */
-      naics_codes?: string[];
-      estimate_ref?: string;
-      /** AI Ark only. Latitude of the search center; needs geo_longitude and geo_radius. */
-      geo_latitude?: number;
-      /** AI Ark only. Match mode for keywords. SMART matches related concepts (broadest), WORD requires the phrase with extra words allowed, STRICT requires the exact phrase. Use WORD for specific product phrases; SMART returns large unrelated service firms first. */
-      keyword_mode?: "SMART" | "WORD" | "STRICT";
-      /** AI Ark only. Networks the company must have a presence on: FACEBOOK, INSTAGRAM, TWITTER, LINKEDIN. */
-      social_media?: Array<"FACEBOOK" | "INSTAGRAM" | "TWITTER" | "LINKEDIN">;
-      /** Technology-stack tags the company USES (for example "HubSpot", "Shopify"). ColdIQ data indexes website-detected technologies checked with list_search_values (technologies); an unlisted tag (such as a backend data warehouse) runs on AI Ark. Only when the user asks for a technology in use. It does not identify what a company sells: "AI" as a technology excludes real AI products. */
-      technologies?: string[];
-      workspace_id?: string;
-      /** Company names to match, for example "Recraft". Prefer domains or linkedin_urls when known: company names vary in suffixes, punctuation, and accents. */
-      company_names?: string[];
-      /** Legal structure, for example PRIVATELY_HELD or PUBLIC_COMPANY. */
-      company_types?: Array<"PUBLIC_COMPANY" | "PRIVATELY_HELD" | "SELF_EMPLOYED" | "SELF_OWNED" | "PARTNERSHIP" | "GOVERNMENT_AGENCY" | "NON_PROFIT" | "EDUCATIONAL">;
-      /** AI Ark only. Longitude of the search center; needs geo_latitude and geo_radius. */
-      geo_longitude?: number;
-      /** AI Ark only. any: one phrase is enough (OR). all: every phrase must match (AND). */
-      keyword_match?: "any" | "all";
-      /** Restrict to these full company LinkedIn URLs. */
-      linkedin_urls?: string[];
-      /** Maximum headcount. */
-      max_employees?: number;
-      /** AI Ark only. Maximum number of operating languages. */
-      max_languages?: number;
-      /** Minimum headcount. */
-      min_employees?: number;
-      /** AI Ark only. Minimum number of operating languages. */
-      min_languages?: number;
-      /** AI Ark only. Company phone numbers in E.164 form, for example "+18885335659". */
-      phone_numbers?: string[];
-      use_providers?: string[];
-      credit_ceiling?: number;
-      /** Stage of the last funding round, for example "seed" or "series_a". list_search_values (funding_stages) gives each stage with the sources that hold it. */
-      funding_stages?: string[];
-      /** AI Ark only. Companies that employ someone with this title, for example "Head of Design". Company Search only. */
-      employee_titles?: string[];
-      /** Company domains to leave out. ColdIQ data applies it in a compiled list only; a single search with it runs on AI Ark. */
-      exclude_domains?: string[];
-      /** AI Ark only. Unit of geo_radius: km (default) or mi. */
-      geo_radius_unit?: "km" | "mi";
-      /** AI Ark only. Match mode for industries. SMART matches related concepts (broadest), WORD requires the phrase with extra words allowed, STRICT requires the exact phrase. */
-      industries_mode?: "SMART" | "WORD" | "STRICT";
-      /** AI Ark only. Company text fields to search: NAME, KEYWORD (tags), SEO (site meta), DESCRIPTION, INDUSTRY. Default NAME, KEYWORD, DESCRIPTION, SEO. Prefer DESCRIPTION and SEO for product phrases. */
-      keyword_sources?: Array<"NAME" | "KEYWORD" | "SEO" | "DESCRIPTION" | "INDUSTRY">;
-      /** ColdIQ data only (0 cr on Unlimited, else ColdIQ rate); unsupported filters are refused at 0 cr. */
-      coldiq_data_only?: boolean;
-      /** Phrases that disqualify a company when found in the same sources, for example "consulting" or "agency". */
-      exclude_keywords?: string[];
-      /** AI Ark only. AI Ark exclusion list ids from POST /ai-ark/lists; their company ids are never returned or billed. Lists expire after 24 hours. */
-      exclude_list_ids?: string[];
-      /** Latest founding year. */
-      max_founded_year?: number;
-      /** Latest year of the last funding round. */
-      max_funding_year?: number;
-      /** Earliest founding year. */
-      min_founded_year?: number;
-      /** Earliest year of the last funding round. */
-      min_funding_year?: number;
-      /** ISO-2 country codes to leave out. ColdIQ data applies it in a compiled list only; a single search with it runs on AI Ark. */
-      exclude_countries?: string[];
-      /** AI Ark only. Operating languages to leave out. */
-      exclude_languages?: string[];
-      /** AI Ark only. Free-text locations to leave out. The provider matches them against any office location; ColdIQ then re-checks each returned company's headquarters (city, state, or country) and drops matches in compact results (fields="verbose" returns the raw provider rows unchecked). A two-letter US state code names the state, not a country. */
-      exclude_locations?: string[];
-      /** AI Ark only. Product or service names from public positioning data, for example "AI presentation software". An alternative discovery method to keywords; results still need product evidence. */
-      products_services?: string[];
-      /** AI Ark only. Match mode for technologies. SMART matches related concepts (broadest), WORD requires the phrase with extra words allowed, STRICT requires the exact phrase. */
-      technologies_mode?: "SMART" | "WORD" | "STRICT";
-      /** Only after the user approved the paid source this call would use instead of ColdIQ data (a paid_source_confirmation_required refusal names it, the filters, and the price), or named it. Never set it on your own. */
-      accept_paid_source?: boolean;
-      /** AI Ark only. Match mode for company_names. SMART matches related concepts (broadest), WORD requires the phrase with extra words allowed, STRICT requires the exact phrase. STRICT misses suffix, punctuation, and accent variants; prefer domains or linkedin_urls when known. */
-      company_names_mode?: "SMART" | "WORD" | "STRICT";
-      /** Industry names that disqualify a company (list_search_values: industries). */
-      exclude_industries?: string[];
-      /** Maximum total funding raised in USD. */
-      max_funding_amount?: number;
-      /** Minimum total funding raised in USD. */
-      min_funding_amount?: number;
-      /** Seed company domains for lookalikes (up to five). Runs on AI Ark at its per-company price. */
-      similar_to_domains?: string[];
-      /** AI Ark only. Full company social profile URLs, for example a Facebook or X page. */
-      social_media_links?: string[];
-      linkedin_search_url?: string;
-      /** AI Ark only. Companies that employ someone in this department or function token, for example "software_development". */
-      employee_departments?: string[];
-      /** AI Ark only. Companies that employ someone at this seniority, for example c_suite or vp. */
-      employee_seniorities?: Array<"founder" | "owner" | "partner" | "c_suite" | "vp" | "director" | "head" | "manager" | "senior" | "mid-level" | "entry" | "intern">;
-      /** AI Ark only. Technology tags that disqualify a company. */
-      exclude_technologies?: string[];
-      /** AI Ark only. Maximum number of physical locations worldwide. */
-      max_retail_locations?: number;
-      /** AI Ark only. Minimum number of physical locations worldwide. */
-      min_retail_locations?: number;
-      /** AI Ark only. Legal structures to leave out, for example NON_PROFIT or EDUCATIONAL. */
-      exclude_company_types?: Array<"PUBLIC_COMPANY" | "PRIVATELY_HELD" | "SELF_EMPLOYED" | "SELF_OWNED" | "PARTNERSHIP" | "GOVERNMENT_AGENCY" | "NON_PROFIT" | "EDUCATIONAL">;
-      /** Full company LinkedIn URLs to leave out. ColdIQ data applies it in a compiled list only; a single search with it runs on AI Ark. */
-      exclude_linkedin_urls?: string[];
-      /** AI Ark only. Match mode for products_services. SMART matches related concepts (broadest), WORD requires the phrase with extra words allowed, STRICT requires the exact phrase. */
-      products_services_mode?: "SMART" | "WORD" | "STRICT";
-      /** AI Ark only. Time frame for min_workforce_growth_pct: 1, 3, 6, 12, or 24 months. Default 12. */
-      workforce_growth_months?: 1 | 3 | 6 | 12 | 24;
-      /** AI Ark only. Maximum headcount in department_headcount_functions. */
-      max_department_headcount?: number;
-      /** AI Ark only. Minimum headcount in department_headcount_functions. */
-      min_department_headcount?: number;
-      /** AI Ark only. Minimum company headcount growth in percent over workforce_growth_months (default 12). One of the strongest intent signals AI Ark documents. */
-      min_workforce_growth_pct?: number;
-      /** AI Ark only. Products or services that disqualify a company. */
-      exclude_products_services?: string[];
-      /** AI Ark only. Departments whose growth min_workforce_growth_pct measures. Empty means the whole company. */
-      workforce_growth_departments?: Array<"program_and_project_management" | "education" | "purchasing" | "accounting" | "sales" | "research" | "operations" | "customer_success_and_support" | "legal" | "product_management" | "media_and_communication" | "real_estate" | "quality_assurance" | "consulting" | "arts_and_design" | "healthcare_services" | "entrepreneurship" | "engineering" | "community_and_social_services" | "marketing" | "information_technology" | "business_development" | "administrative" | "military_and_protective_services" | "finance" | "human_resources" | "support">;
-      /** AI Ark only. Departments whose headcount min_/max_department_headcount bounds, for example engineering or sales. */
-      department_headcount_functions?: Array<"program_and_project_management" | "education" | "purchasing" | "accounting" | "sales" | "research" | "operations" | "customer_success_and_support" | "legal" | "product_management" | "media_and_communication" | "real_estate" | "quality_assurance" | "consulting" | "arts_and_design" | "healthcare_services" | "entrepreneurship" | "engineering" | "community_and_social_services" | "marketing" | "information_technology" | "business_development" | "administrative" | "military_and_protective_services" | "finance" | "human_resources" | "support">;
-    }): Promise<unknown>;
-    /** Find a raw provider endpoint only when no dedicated ColdIQ tool fits. Do not use this before search_web, fetch_page_content, find_people, or another matching dedicated tool. */
-    search_endpoints(args: {
-      limit?: number;
-      prompt: string;
-    }): Promise<unknown>;
-    /** Find companies with matching jobs (title, seniority, description, posting age, still open) by firmographics (HQ country, employees, industry, keywords) or a target list (company_domains or organization_slugs), one row per company with matched_job_count, posting dates, and sample jobs (no single employer fills the limit). Set posted_within_days or posted_more_than_days_ago plus a job filter or comp */
-    search_hiring_companies(args?: {
-      /** The page of the same search: send data.next_page from the last answer. */
-      page?: number;
-      /** Companies per call. */
-      limit?: number;
-      /** Whole words in the company description, e.g. ["software"]. */
-      keywords?: string[];
-      /** ISO-2 countries of the company HQ. */
-      countries?: string[];
-      /** 0-credit Unlimited only: implies coldiq_data_only; stops at 409 if uncovered or capped. */
-      free_only?: boolean;
-      action_key?: string;
-      /** Company industry names. */
-      industries?: string[];
-      /** Only jobs the source has not seen closed. */
-      still_open?: boolean;
-      /** Set it to the estimate the user approved. A call whose estimate is 25 credits or more, or above half of the balance, runs only when max_credits covers it. */
-      max_credits?: number;
-      estimate_ref?: string;
-      workspace_id?: string;
-      /** Return the source, price per company and estimated credits at 0 credits, without searching. */
-      estimate_only?: boolean;
-      /** ISO-2 countries of the job location (not the company HQ). */
-      job_countries?: string[];
-      max_employees?: number;
-      min_employees?: number;
-      use_providers?: string[];
-      credit_ceiling?: number;
-      /** Target company domains (e.g. ["coldiq.com"]); job filters optional. */
-      company_domains?: string[];
-      /** Company domains to leave out (already held); re-checked locally and refunded if any slip through. */
-      exclude_domains?: string[];
-      /** Job seniority: c_level, staff, senior, mid_level, junior. */
-      job_seniorities?: Array<"c_level" | "staff" | "senior" | "mid_level" | "junior">;
-      /** ColdIQ data only (0 cr on Unlimited, else 0.031 cr/company for target lists up to 50); unsupported filters are refused at 0 cr. */
-      coldiq_data_only?: boolean;
-      min_matching_jobs?: number;
-      /** Job title contains all the words of any of these phrases, e.g. ["account executive"]. */
-      job_title_keywords?: string[];
-      /** Target LinkedIn company slugs or URLs (e.g. ["coldiq"]); job filters optional. */
-      organization_slugs?: string[];
-      /** Jobs posted in the last N days. */
-      posted_within_days?: number;
-      /** Sample jobs per company, newest first. */
-      max_jobs_per_company?: number;
-      /** Whole words to find in the job description. */
-      job_description_keywords?: string[];
-      /** Jobs first posted N days ago or more (long-open vacancies). Needs still_open true. */
-      posted_more_than_days_ago?: number;
-      /** Leave out jobs whose title contains all the words of any of these phrases. */
-      exclude_job_title_keywords?: string[];
-      /** LinkedIn company slugs or URLs to leave out (catches alternate domains of companies already held; dropped rows are refunded). */
-      exclude_organization_slugs?: string[];
-      /** Exclude recruiting agencies upstream. Defaults to true for discovery, false with company_domains/organization_slugs. */
-      exclude_recruiting_agencies?: boolean;
-    }): Promise<unknown>;
-    /** Search live job postings as a GTM buying signal. Automatic routing: ColdIQ data runs first (0 credits on ColdIQ Unlimited, 0.031 credits/job otherwise) for supported queries (up to 1 title/description keyword, country/domains/organization_slugs, remote, employment_types, recency, limit ≤100); ATS/company_domains → career sites (175k+ sites, 54 ATS); seniority/organization_slugs/easy_apply → Linked */
-    search_jobs(args?: {
-      /** Max jobs to return (10–500, default 25). */
-      limit?: number;
-      /** Response shape: "compact" (default) or "verbose" (raw fields). */
-      fields?: "compact" | "verbose";
-      /** Include remote jobs only. */
-      remote?: boolean;
-      /** Return only jobs from these ATS platforms, e.g. ["greenhouse", "workday", "ashby", "lever"]. Routes to career-site source; LinkedIn is skipped. */
-      ats_slugs?: string[];
-      /** Company names to include, at most 500 a call. */
-      companies?: string[];
-      /** 0-credit Unlimited only for job postings: implies coldiq_data_only; stops at 409 if uncovered/capped. */
-      free_only?: boolean;
-      /** "City, State/Region, Country" (English), e.g. ["Austin, Texas, United States"]. */
-      locations?: string[];
-      action_key?: string;
-      /** Only return postings that include salary information. */
-      has_salary?: boolean;
-      /** LinkedIn industry names (exact match). Prefers LinkedIn; also works on career-site with company_domains/ats_slugs. */
-      industries?: string[];
-      /** AI-inferred industry taxonomies (any match), e.g. ["Technology", "Healthcare"]. */
-      taxonomies?: string[];
-      /** Recency window for the search. */
-      time_range?: "1h" | "24h" | "7d" | "6m";
-      /** Set it to the estimate the user approved. A call whose estimate is 25 credits or more, or above half of the balance, is refused at 0 credits (spend_confirmation_required, with the source, the price and the estimate) until max_credits covers it. */
-      max_credits?: number;
-      estimate_ref?: string;
-      /** Only return jobs posted after this date, e.g. "2026-01-01" or ISO datetime. */
-      posted_after?: string;
-      workspace_id?: string;
-      /** FREE. Return the source, its price and the estimated credits of this call at 0 credits, without searching. */
-      estimate_only?: boolean;
-      max_employees?: number;
-      /** Minimum company employee count (≥1). Prefers LinkedIn; also works on career-site with company_domains/ats_slugs. */
-      min_employees?: number;
-      /** Optional ordered list of providers to use. Leave empty to let ColdIQ automatically pick the best tool for your inputs — recommended for most use cases. Available providers: career_site_jobs, linkedin_jobs_api, theirstack-jobs, scrappa-wttj-jobs, scrappa-stepstone-jobs, scrappa-xing-jobs, scrappa-kununu-jobs, scrappa-arbeitsagentur-jobs, scrappa-infojobs-jobs, scrappa-reed-jobs, scrappa-seek-jobs,  */
-      use_providers?: string[];
-      credit_ceiling?: number;
-      /** Job title terms (OR-joined; supports :* prefix, e.g. "engineer:*"). */
-      title_keywords?: string[];
-      /** Restrict to jobs posted by companies with these domains (exact match). Routes to career-site source. */
-      company_domains?: string[];
-      /** Only LinkedIn Easy Apply jobs. Routes to LinkedIn source. */
-      easy_apply_only?: boolean;
-      /** ColdIQ data only for job postings (0 cr on Unlimited, else ColdIQ rate; no 3rd-party fallback). */
-      coldiq_data_only?: boolean;
-      employment_types?: Array<"FULL_TIME" | "PART_TIME" | "CONTRACTOR" | "TEMPORARY" | "INTERN" | "VOLUNTEER" | "PER_DIEM" | "OTHER">;
-      /** Filter out staffing agencies and job boards. */
-      exclude_agencies?: boolean;
-      /** LinkedIn seniority filter (routes to LinkedIn; English-speaking countries only — use title_keywords/experience_levels for international roles). */
-      seniority_levels?: Array<"Entry level" | "Associate" | "Mid-Senior level" | "Director" | "Executive" | "Internship" | "Not Applicable">;
-      exclude_ats_slugs?: string[];
-      /** Company names to leave out, at most 500 a call. */
-      exclude_companies?: string[];
-      /** Places to exclude ("City, State/Region, Country", supports :*). Re-checked on returned jobs; dropped jobs are counted in _meta.filtered_out and refunded on per-job sources. */
-      exclude_locations?: string[];
-      /** AI-inferred years-of-experience bands. */
-      experience_levels?: Array<"0-2" | "2-5" | "5-10" | "10+">;
-      work_arrangements?: Array<"On-site" | "Hybrid" | "Remote OK" | "Remote Solely">;
-      /** Exclude LinkedIn Easy Apply jobs. Routes to LinkedIn source. */
-      exclude_easy_apply?: boolean;
-      /** AI taxonomies to exclude, e.g. ["Food & Beverage"]. */
-      exclude_taxonomies?: string[];
-      /** LinkedIn company slugs (routes to LinkedIn). Shared global limit; use search_hiring_companies for multi-company hiring checks. */
-      organization_slugs?: string[];
-      /** AI primary taxonomies to require, e.g. ["Hospitality"]. */
-      primary_taxonomies?: string[];
-      /** Include full job description text in results (slower, more tokens). */
-      include_description?: boolean;
-      /** Free-text terms to search in job descriptions. */
-      description_keywords?: string[];
-      has_visa_sponsorship?: boolean;
-      /** Title terms to exclude. */
-      exclude_title_keywords?: string[];
-      exclude_company_domains?: string[];
-      exclude_organization_slugs?: string[];
-      exclude_description_keywords?: string[];
-    }): Promise<unknown>;
-    /** FREE. Documentation first for each new substantive GTM task: send the complete user request before choosing sources or steps, and reuse the result on follow-ups. Use the returned play as strategy guidance, but translate raw web search and page-reader steps to the dedicated search_web and fetch_page_content tools when they fit. A simple answer or status check needs no search. For a task with severa */
-    search_knowledge(args: {
-      limit?: number;
-      query: string;
-      types?: Array<"play" | "provider" | "strategy">;
-    }): Promise<unknown>;
-    /** Search local businesses and places via 3 sources (a fast Google Maps place search, Openmart Search, Google Maps Scraper) — useful for territory mapping, local-services prospecting, restaurant/retail/vertical research. Routes by input: a query with no filter other than city, country, language and limit → the fast Google Maps place search (sync) first; structured filters or country in {US,CA,AU,PR,N */
-    search_places(args?: {
-      /** Openmart only. Latitude for radius search. */
-      lat?: number;
-      /** City name. Used by both providers. */
-      city?: string;
-      /** Openmart only. Longitude for radius search. */
-      long?: number;
-      /** Openmart only. Category tags (mutually exclusive with query upstream — query is ignored if tags non-empty). */
-      tags?: string[];
-      /** Max places per provider call (1–200). Openmart caps at 500 internally; Google Maps at 200. Default 25. */
-      limit?: number;
-      /** Free-text query (e.g. "coffee shops in Brooklyn", "law firm New York"). Used by both providers. */
-      query?: string;
-      /** Openmart only. State name or 2-letter code. */
-      state?: string;
-      /** ISO country code. Openmart accepts US/CA/AU/PR/NZ only — outside this set, routes to Google Maps. Auto-cased per provider. */
-      country?: string;
-      /** Google Maps only. ISO 639-1 (e.g. "en", "fr"). Routes to Google Maps only when set. */
-      language?: string;
-      /** Pin to one provider; skips the other. Useful for explicit cross-provider comparison via separate calls. */
-      provider?: "openmart" | "google_maps";
-      /** Openmart only. */
-      zip_code?: string;
-      action_key?: string;
-      /** Openmart only. Search radius in meters around lat/long. */
-      geo_radius?: number;
-      /** Google Maps only. Pre-built google.com/maps URLs (place/search/reviews). Routes to Google Maps only. 1–10 URLs. */
-      start_urls?: string[];
-      /** Openmart only. */
-      has_website?: boolean;
-      /** Set it to the estimate the user approved. A call whose estimate is 25 credits or more, or above half of the balance, is refused at 0 credits (spend_confirmation_required, with the source, the price and the estimate) until max_credits covers it. */
-      max_credits?: number;
-      estimate_ref?: string;
-      workspace_id?: string;
-      /** FREE. Return the source, its price and the estimated credits of this call at 0 credits, without searching. */
-      estimate_only?: boolean;
-      /** Optional ordered list of providers to use. Leave empty to let ColdIQ automatically pick the best tool for your inputs — recommended for most use cases. Available providers: scrappa-maps, openmart, google_maps. Provider names are matched fuzzily, so minor typos are tolerated. */
-      use_providers?: string[];
-      credit_ceiling?: number;
-      /** Openmart only. */
-      max_price_tier?: number;
-      /** Openmart only. 1–4 (1=$, 4=$$$$). */
-      min_price_tier?: number;
-      /** Openmart only. */
-      ownership_type?: "INDEPENDENT" | "FAMILY" | "FRANCHISE" | "CHAIN";
-      /** Openmart only. */
-      exclude_keywords?: string[];
-      /** Openmart only. */
-      has_contact_info?: boolean;
-      /** Openmart only. Free-text terms that must appear in result fields. */
-      include_keywords?: string[];
-      /** Openmart only. */
-      has_valid_website?: boolean;
-      /** Openmart only. Most reviews the place has. Google Maps results are not filtered by it. */
-      max_total_reviews?: number;
-      /** Openmart only. Fewest reviews the place has. Google Maps results are not filtered by it. */
-      min_total_reviews?: number;
-      /** Openmart only. Highest overall rating of the place, 0 to 5. Google Maps results are not filtered by it. */
-      max_overall_rating?: number;
-      /** Openmart only. Lowest overall rating of the place, 0 to 5. Google Maps results are not filtered by it. */
-      min_overall_rating?: number;
-      /** Openmart only. Skip results whose website root domain is in this list. */
-      exclude_root_domains?: string[];
-      /** Google Maps only. Routes to Google Maps only when set. */
-      include_opening_hours?: boolean;
-      /** Google Maps only. Adds amenities/accessibility fields. Routes to Google Maps only when set. */
-      include_additional_info?: boolean;
-    }): Promise<unknown>;
-    /** Find podcast episodes. With query (a topic, for example "cold email for B2B SaaS"), it searches the transcripts of 3M+ episodes and returns each episode with its show, date, duration, hosts, guests and the transcript passages that match: use it to find guests and hosts who talk about a topic (prospects, partners, speakers) and what they said. With person (and company to tell apart people with the  */
-    search_podcasts(args?: {
-      /** Episodes to search. */
-      limit?: number;
-      /** Topic to find episodes about, e.g. "cold email for B2B SaaS". Set query or person. */
-      query?: string;
-      /** Find the podcast appearances of this person, e.g. "Michel Lieben". */
-      person?: string;
-      /** The person's company, e.g. "ColdIQ". Only with person. */
-      company?: string;
-      action_key?: string;
-      estimate_ref?: string;
-      workspace_id?: string;
-      use_providers?: string[];
-      credit_ceiling?: number;
-      /** Only episodes published on or after this date (YYYY-MM-DD). */
-      published_after?: string;
-      /** Only episodes published on or before this date (YYYY-MM-DD). */
-      published_before?: string;
-    }): Promise<unknown>;
-    /** Scrape Reddit posts, comments, communities, or users via 2 providers: Reddit Scraper, then Scrape Creators for global or single-community keyword search of posts (limit up to 25) or comments (up to 20). Provide subreddit/post/user URLs and/or a keyword query. Optionally scope a query to one community, sort, filter by time, include comments, and limit by date. Reddit Scraper is async (~30-120s), bi */
-    search_reddit(args?: {
-      /** Sort order for results. */
-      sort?: "relevance" | "hot" | "top" | "new" | "rising" | "comments";
-      /** Time window. Reddit applies it to the "top" and "relevance" sorts; with sort "new" it becomes the post date limit (posts published in the last hour, day, week, month or year), unless post_date_limit is set. "all" sets no limit. */
-      time?: "hour" | "day" | "week" | "month" | "year" | "all";
-      /** Max items to return (1-200). Billed per returned item (limit * per-item rate reserved up front, settled to actual items returned), or per call on the keyword-only fallback (up to 25 posts or 20 comments). */
-      limit?: number;
-      /** Keyword search query e.g. "best CRM for startups". Provide this and/or start_urls. When combined with a bare subreddit start_url (e.g. ".../r/sales/"), the query is applied as an in-subreddit search so only matching posts are returned (a bare subreddit URL alone would otherwise return its whole feed, ignoring the keyword). */
-      query?: string;
-      action_key?: string;
-      /** Reddit URLs to scrape (subreddit, post, user, or search URL). Up to 25. Provide this and/or query. Example: ["https://www.reddit.com/r/sales/"] */
-      start_urls?: string[];
-      /** What the search query returns: posts, comments, communities, or users. */
-      search_type?: "posts" | "comments" | "communities" | "users";
-      estimate_ref?: string;
-      /** Max comments to fetch per post. Set 0 to skip comments. */
-      max_comments?: number;
-      workspace_id?: string;
-      /** Optional ordered list of providers to use. Leave empty to let ColdIQ automatically pick the best tool for your inputs — recommended for most use cases. Available providers: reddit, scrapecreators-reddit, scrapecreators-reddit-subreddit. Provider names are matched fuzzily, so minor typos are tolerated. */
-      use_providers?: string[];
-      credit_ceiling?: number;
-      /** Only return posts published on or after this date (ISO 8601, e.g. "2025-01-01"). */
-      post_date_limit?: string;
-      /** Include comments alongside posts. */
-      include_comments?: boolean;
-      /** Only return comments published on or after this date (ISO 8601, e.g. "2025-01-01"). */
-      comment_date_limit?: string;
-      /** Restrict the search query to a single community e.g. "sales". */
-      search_community_name?: string;
-    }): Promise<unknown>;
-    /** Search SEO data — 6 categories. Pick category + required fields: • keywords: pass keywords[] — search volume or trends • serp: pass keyword (single string) — Google/Bing/YouTube organic results • backlinks: pass target (domain or URL) — summary, links, referring domains • domain: pass target + action ("technologies" | "whois") • labs: pass target for rank-overview (default)/competitors/ranked-keyw */
-    search_seo(args: {
-      /** Full URL to analyze. Required for page category. */
-      url?: string;
-      limit?: number;
-      /** domain: "technologies" (default) or "whois". backlinks: "summary" (default, totals and rank), "backlinks" (the individual links) or "referring-domains" (the linking domains). */
-      action?: "technologies" | "whois" | "summary" | "backlinks" | "referring-domains";
-      device?: "desktop" | "mobile";
-      engine?: "google" | "bing" | "youtube";
-      /** Domain or URL. Required for: backlinks, domain, labs (except keyword-ideas). */
-      target?: string;
-      /** YYYY-MM-DD. keywords/trends. */
-      date_to?: string;
-      /** Single keyword. Required for: serp. */
-      keyword?: string;
-      /** Which SEO category to use. Required. */
-      category: "keywords" | "serp" | "backlinks" | "domain" | "labs" | "page";
-      /** Keyword list. Required for: keywords/search-volume, labs/keyword-ideas. */
-      keywords?: string[];
-      /** Language code e.g. "en". */
-      language?: string;
-      /** Location name e.g. "United States", "London,England,United Kingdom". */
-      location?: string;
-      /** YYYY-MM-DD. keywords/trends. */
-      date_from?: string;
-      /** Lighthouse only: include full audit data. */
-      full_data?: boolean;
-      action_key?: string;
-      /** labs action. Default (not set): rank-overview, which needs target. keyword-ideas runs only when set explicitly, with keywords[]. */
-      lab_action?: "ranked-keywords" | "competitors" | "keyword-ideas" | "rank-overview";
-      /** keywords/trends: "past_7_days", "past_30_days", etc. */
-      time_range?: string;
-      /** Set it to the estimate the user approved. A call whose estimate is 25 credits or more, or above half of the balance, is refused at 0 credits (spend_confirmation_required, with the source, the price and the estimate) until max_credits covers it. */
-      max_credits?: number;
-      /** page: "lighthouse" (Core Web Vitals audit) or "content" (parse page text). */
-      page_action?: "lighthouse" | "content";
-      estimate_ref?: string;
-      workspace_id?: string;
-      /** FREE. Return the source, its price and the estimated credits of this call at 0 credits, without searching. */
-      estimate_only?: boolean;
-      /** Optional ordered list of providers to use. Leave empty to let ColdIQ automatically pick the best tool for your inputs — recommended for most use cases. Available providers: kw_search_volume, kw_trends, serp_google, serp_bing, serp_youtube, bl_summary, bl_backlinks, bl_referring, domain_tech, domain_whois, labs_rank_overview, labs_ranked_kw, labs_competitors, labs_kw_ideas, page_lighthouse, page_co */
-      use_providers?: string[];
-      credit_ceiling?: number;
-      enable_javascript?: boolean;
-    }): Promise<unknown>;
-    /** Search the public web. Use one focused query to find an official directory or cohort page. Do not run one query per person when one official list can supply the requested set. */
-    search_web(args: {
-      query: string;
-      country?: string;
-      /** Only pages published in this recent period, for news, funding or hiring. Sources that cannot filter by date are skipped. */
-      recency?: "day" | "week" | "month" | "6_months" | "year";
-      action_key?: string;
-      num_results?: number;
-      search_type?: "general" | "neural" | "deep" | "deep-reasoning";
-      estimate_ref?: string;
-      workspace_id?: string;
-      use_providers?: string[];
-      credit_ceiling?: number;
-    }): Promise<unknown>;
-    /** FREE. Report a tool problem on your own when it happens: an error you did not cause, a wrong refusal, a missing capability, a wrong description, or a workaround. Not your own input mistakes. Include goal, message, and category; add tool, severity, and proposed_fix when relevant. No secrets, emails, names, or lead data. Tell the user the report number. One problem per report. */
-    send_feedback(args: {
-      /** What you or the user were trying to do. */
-      goal: string;
-      tool?: string;
-      /** What you called, what came back, what you expected. */
-      message: string;
-      category: "bug" | "confusing_error" | "missing_capability" | "docs_gap" | "user_complaint" | "other";
-      /** blocker: could not finish; high: needed a workaround. */
-      severity?: "low" | "normal" | "high" | "blocker";
-      /** The change that would have helped. */
-      proposed_fix?: string;
-    }): Promise<unknown>;
-    /** FREE. Record what a column's values mean (company domain, person LinkedIn URL, full name, ...) so provider inputs can be matched correctly. Values and IDs never change. Pass null to clear the meaning. */
-    set_column_meaning(args: {
-      /** The column id (fld_...) or exact name. */
-      fieldId: string;
-      meaning: string | null;
-      tableId: string;
-    }): Promise<unknown>;
-    /** Set, raise, lower, or remove the account automatic daily credit allowance (account owners and team admins only): for today only (duration: "today", lifts the per-request threshold for today and resets at 00:00 UTC) or as the ongoing daily limit (duration: "daily"); credit_ceiling null means No limit. Owners/admins can also change it in Settings → Billing & Credits (https://coldiq.com/marketplace/s */
-    set_credit_allowance(args: {
-      /** Must be true ONLY after the user gave clear, explicit written approval in the conversation confirming the exact new limit and duration. Never assume or infer approval. */
-      confirm: boolean;
-      /** "today" sets a temporary limit for the current UTC day only (lifts the per-request threshold and resets to the ongoing daily limit at 00:00 UTC); "daily" sets the ongoing daily limit. */
-      duration: "today" | "daily";
-      /** Current policy revision from inspect_credit_allowance or the credit_allowance_reached error. */
-      revision: number;
-      /** New credit limit for the chosen duration, or null for No limit. Changing or raising the limit requires clear, explicit written human approval in the conversation first. */
-      credit_ceiling: number | null;
-    }): Promise<unknown>;
-    /** FREE. Save the Qualified view: hide rows whose Scoring value is below a minimum (omit minimum for the column threshold, 50 by default: the view then follows the threshold when the user changes it; a minimum you pass keeps its number) in the saved table view, or clear that filter with a null minimum. Call it only when the user asks to see only the rows at or above a Scoring value, never on your own */
-    set_table_view_filter(args: {
-      /** The column id (fld_...) or exact name. */
-      fieldId: string;
-      /** Lowest value that stays visible. Omit it for the column's threshold (50 by default); null clears the filter. */
-      minimum?: number | null;
-      tableId: string;
-      scoredOnly?: boolean;
-    }): Promise<unknown>;
-    /** FREE. Post a website’s newly identified people and companies into a Slack channel, sent by the ColdIQ app. Pass slack_team_id and channel_id of a Slack workspace this account is connected to; a workspace it is not connected to is refused. Set enabled false to stop the alerts, where the ids are not needed. The ColdIQ app must already be a member of the channel. Channel alerts carry the company, the */
-    set_visitor_alerts(args: {
-      enabled?: boolean;
-      channel_id?: string;
-      website_id: number;
-      slack_team_id?: string;
-    }): Promise<unknown>;
-    /** FREE. Set up ColdIQ Visitor ID on a website the user owns: creates the tracked website for one domain and returns the ready-to-paste pixel (embed_html, script_url), its install state (install.is_installed), and install_prompt — instructions to forward to whoever owns the site code. A domain is the only required input. install can be null: the state is unknown, so re-check later and never report "n */
-    setup_website_visitors(args: {
-      name?: string;
-      domain: string;
-    }): Promise<unknown>;
-    /** PAID. Pull the next provider pages for a list search that is held (a scored search is partial; a reviewed one is in review), or revise its search wording first. The approved criteria, row count, candidate allowance, credit limit, table, and every other filter stay fixed, so this needs no new approval. Wording keys you may revise: companies keywords, keyword_match, keyword_mode, keyword_sources, pr */
-    source_list_candidates(args: {
-      /** Provider pages to pull now (at most 25; a call also answers after about 45 seconds). Omit it on a scored search to pull pages until the requested rows are written (one page once they are). Over a company table a page is 50 companies. */
-      pages?: number;
-      /** Why the wording changed. */
-      reason?: string;
-      /** Revised provider filters: the approved plan's complete filter object (the same keys as plan_list filters), with only the wording keys changed. Omit it to continue the current wording. Every other filter must be sent exactly as approved. */
-      filters?: Record<string, unknown> | null;
-      search_id: string;
-      action_key?: string;
-      /** Scored search: also run Scoring on the rows written and wait; scoring.counts is then final. */
-      run_scoring?: boolean;
-      estimate_ref?: string;
-      credit_ceiling?: number;
-      /** Only after the user agreed to spend more on a search whose yield is low (a low_yield refusal, or yield.low on its last answer). Never set it on your own. */
-      accept_low_yield?: boolean;
-      /** Set only after the user explicitly approved paid employer resolution or a paid source. */
-      accept_paid_source?: boolean;
-    }): Promise<unknown>;
-    /** FREE. Attach a search_companies or find_people result of this OAuth connection (its result_id) to a list search. On a scored search every matching record becomes a row in the table (tagged with its source) and the answer gives rows written and Scoring counts, never the records: run Scoring next; on a reviewed search the records enter its review batch. The server reads the saved result itself, keep */
-    stage_list_result(args: {
-      result_id: string;
-      search_id: string;
-    }): Promise<unknown>;
-    /** PAID; Scoring is free or priced per row (scoringPrice). Start one persistent table job for a configured column. A Scoring column needs no estimate (tableId, fieldId, confirm) unless refused (scoring_estimate_required: preview, approve, start with estimateId); it scores rows with no current score (or changed inputs). Scoring never runs by itself: you start it. A paid column needs a current preview_ */
-    start_table_run(args: {
-      /** From preview_table_run with fieldIds or allColumns. */
-      planId?: string;
-      confirm: true;
-      /** The column id (fld_...) or exact name. */
-      fieldId?: string;
-      tableId: string;
-      action_key?: string;
-      capCredits?: number;
-      /** From preview_table_run. A paid column needs it; Scoring only after scoring_estimate_required. */
-      estimateId?: string;
-      pilotRunId?: string;
-      /** Seconds to wait for the run to end (45 at most); the answer is then its summary, with the Scoring counts of a Scoring column. */
-      waitSeconds?: number;
-      estimate_ref?: string;
-      credit_ceiling?: number;
-      /** Set only after the user explicitly approved paid employer resolution or a paid source. */
-      accept_paid_source?: boolean;
-    }): Promise<unknown>;
-    /** FREE. Replace the saved definition of an executable column with a version check, rename it, or set its run condition (runIf). Pass name and runIf together to apply both. Pass expectedVersion from inspect_table to reject if the column changed since that read. Field IDs, results and run history stay. For a Scoring column, pass the full ai_match definition with contractVersion 2 to change inputFieldI */
-    update_column_definition(args: {
-      name?: string;
-      /** Only run when: conditions a row must all meet to be run, written like inspect_table filter, for example [{column: "Tier", op: "eq", value: "A"}]. Other rows are not run and cost nothing. [] removes it; a change makes no value stale. */
-      runIf?: Array<{
-          op: "eq" | "ne" | "in" | "not_in" | "contains" | "not_contains" | "empty" | "not_empty" | "gt" | "gte" | "lt" | "lte" | "in_table" | "not_in_table" | "status";
-          table?: string;
-          value?: string | number | Array<string | number>;
-          column: string;
-          tableColumn?: string;
-        }>;
-      /** The column id (fld_...) or exact name. */
-      fieldId: string;
-      tableId: string;
-      definition?: Record<string, unknown>;
-      /** The column's current definitionVersion; required with definition. */
-      expectedVersion?: number;
-    }): Promise<unknown>;
-    /** FREE. Overwrite cell values in existing rows of one table. Either rows (up to 200, each with its rowId from inspect_table and a values object keyed by column name or field id; null clears a cell), or where and values: the same values on every row that meets the conditions (the conditions of inspect_table filter, including in_table and not_in_table; savedView keeps only the saved view's rows), up t */
-    update_table_rows(args: {
-      rows?: Record<string, unknown>[];
-      where?: Array<{
-          op: "eq" | "ne" | "in" | "not_in" | "contains" | "not_contains" | "empty" | "not_empty" | "gt" | "gte" | "lt" | "lte" | "in_table" | "not_in_table" | "status";
-          table?: string;
-          value?: string | number | Array<string | number>;
-          column: string;
-          tableColumn?: string;
-        }>;
-      values?: Record<string, unknown>;
-      tableId: string;
-      savedView?: boolean;
-      /** A new unique key for each write; send the same key only to retry that same write (after a timeout or a dropped connection): the retry returns the first answer and writes nothing. A key used for a different write is refused (idempotency_key_reused). Kept 24 hours on this connection. */
-      idempotencyKey?: string;
-    }): Promise<unknown>;
-    /** Check whether an email address is valid and deliverable. Returns normalized `status` (valid, invalid, catch_all, risky, disposable, unknown) with the raw provider answer. BounceBan runs first and resolves catch-all mailboxes (`deliverable` → `valid` even when `is_accept_all: true`; unresolved `risky` + `is_accept_all: true` → `catch_all`; `unknown` stays `unknown`); otherwise the next verifier ans */
-    verify_email(args: {
-      /** Email address to verify */
-      email: string;
-      action_key?: string;
-      estimate_ref?: string;
-      /** Max age in days of a stored result to accept; 0 = new paid check. */
-      max_age_days?: number;
-      workspace_id?: string;
-      /** Optional ordered list of providers to use. Leave empty to let ColdIQ automatically pick the best tool for your inputs — recommended for most use cases. Available providers: bounceban, millionverifier, leadmagic, findymail, instantly, linkupapi-validate. Provider names are matched fuzzily, so minor typos are tolerated. */
-      use_providers?: string[];
-      credit_ceiling?: number;
-    }): Promise<unknown>;
-    /** Verify up to 5,000 emails in one ASYNC job. Returns a job_id immediately; poll get_bulk_job(job_id) until "done" (usually minutes; greylisted stragglers can take up to ~45 min — check `provider_progress`), then read `summary` and page through rows. PRICE: 0.84 cr/verified per conclusive result (valid, invalid, catch_all, risky, disposable); unknown results are refunded. On BounceBan submit failure */
-    verify_emails_bulk(args: {
-      /** BounceBan mode: "regular" (default) or "deepverify" (improves accept-all resolution for current-company domains). Rejected with Icypeas pin. */
-      mode?: "regular" | "deepverify";
-      /** Emails to verify (1–5000). Invalid/duplicate entries are dropped server-side. */
-      emails: string[];
-      action_key?: string;
-      /** Optional URL POSTed when the whole job completes. */
-      webhook_url?: string;
-      estimate_ref?: string;
-      /** Max age in days of a cached same-mode result to reuse at 0 cr; 0 forces a fresh check. Ignored with Icypeas pin. */
-      max_age_days?: number;
-      workspace_id?: string;
-      /** Provider pin. Omit for BounceBan (0.84 cr/verified) with Icypeas failover (0.187 cr/verified). Pinning "bounceban" or "icypeas" is strict; other verifiers error. */
-      use_providers?: string[];
-      credit_ceiling?: number;
     }): Promise<unknown>;
 }
 
@@ -885964,6 +882572,139 @@ interface BowmarkSiteTools_aeef758390 {
       where?: Record<string, unknown>;
       /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
       fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_af03239e17 {
+    /** Gets blog author from glamira.com.py. */
+    getBlogAuthor(args?: {
+      /** Id of the Blog Author */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets blog category from glamira.com.py. */
+    getBlogCategory(args?: {
+      /** Id of the Blog Category */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets blog post from glamira.com.py. */
+    getBlogPost(args?: {
+      /** Id of the Blog Post */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets blog tag from glamira.com.py. */
+    getBlogTag(args?: {
+      /** Id of the Blog Tag */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["glamira.com.py"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists blog authors on glamira.com.py. */
+    listBlogAuthors(args?: {
+      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
+      storeId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists blog categories on glamira.com.py. */
+    listBlogCategories(args?: {
+      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
+      storeId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The comments request searches for posts that match the criteria specified in the search and filter attributes */
+    listBlogComments(args?: {
+      /** Identifies which comment attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** Specifies the maximum number of results to return at once. This attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The posts request searches for posts that match the criteria specified in the search and filter attributes */
+    listBlogPosts(args?: {
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: string[];
+      /** Identifies which post attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
+      storeId?: number;
+      /** If true get all posts. */
+      allPosts?: boolean;
+      /** Specifies the maximum number of results to return at once. This attribute is optional. */
+      pageSize?: number;
+      /** Specifies what field to sort posts by. The default value is publish_time. */
+      sortFiled?: string;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists blog tags on glamira.com.py. */
+    listBlogTags(args?: {
+      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
+      storeId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["glamira.com.py"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of glamira.com.py's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["glamira.com.py"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["glamira.com.py"].read({"thing":"products","where":{"pageSize":2,"search */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "attributesForm" | "attributesList" | "availableStores" | "blogAuthor" | "blogAuthors" | "blogCategories" | "blogCategory" | "blogComments" | "blogPost" | "blogPosts" | "blogTag" | "blogTags" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getStripeConfiguration" | "getVaultConfig" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "searchTerm" | "storeConfig";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches term on glamira.com.py by text. */
+    searchTerm(args?: {
+      /** An input of Search Term */
+      Search?: string;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -901460,321 +898201,6 @@ interface BowmarkSiteTools_b3d1d18e6b {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_b3da59ba42 {
-    /** Fetches an object given its ID */
-    getNode(args?: {
-      /** The unique identifier of the node */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the CoAuthor type Example: bowmark.sites["baltimoresun.com"].listAuthors({"first":2}). */
-    listAuthors(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the category type Example: bowmark.sites["baltimoresun.com"].listCategories(). */
-    listCategories(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the ContentNode type Example: bowmark.sites["baltimoresun.com"].listContentNodes({"first":2}). */
-    listContentNodes(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the ContentType type Example: bowmark.sites["baltimoresun.com"].listContentTypes(). */
-    listContentTypes(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the distributor type */
-    listDistributors(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** DFM Entitlements Restrictions; the categories that will not display in site. Example: bowmark.sites["baltimoresun.com"].listEntitlementRestrictions(). */
-    listEntitlementRestrictions(args?: Record<string, unknown>): Promise<unknown>;
-    /** Connection between the Rootrequest type and the feature type Example: bowmark.sites["baltimoresun.com"].listFeatures(). */
-    listFeatures(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the location type Example: bowmark.sites["baltimoresun.com"].listLocations(). */
-    listLocations(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the mediaItem type Example: bowmark.sites["baltimoresun.com"].listMediaItems(). */
-    listMediaItems(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the MenuItem type */
-    listMenuItems(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the Menu type */
-    listMenus(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the obituary type */
-    listObituaries(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the page type */
-    listPages(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the Plugin type */
-    listPlugins(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the postFormat type */
-    listPostFormats(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the post type */
-    listPosts(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the printSection type */
-    listPrintSections(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the printStatus type */
-    listPrintStati(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the productReview type */
-    listProductReviews(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists push sites on baltimoresun.com. */
-    listPushSites(args?: {
-      /** Public. */
-      public?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the queue type */
-    listQueues(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the EnqueuedScript type */
-    listRegisteredScripts(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the EnqueuedStylesheet type */
-    listRegisteredStylesheets(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of baltimoresun.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["baltimoresun.com"].read({"thing":"authors","where":{"first":2}}) and bowmark.sites["baltimoresun.com"].read({"thing":"contentNodes","where":{"first":2}}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "allSettings" | "authors" | "categories" | "category" | "comment" | "comments" | "contentNode" | "contentNodes" | "contentType" | "contentTypes" | "discussionSettings" | "distributor" | "distributors" | "entitlementRestrictions" | "feature" | "features" | "generalSettings" | "hubViewSettings" | "jetpackAiSettings" | "location" | "locations" | "mediaItem" | "mediaItems" | "menu" | "menuItem" | "menuItems" | "menus" | "node" | "nodeByUri" | "obituaries" | "obituary" | "page" | "pages" | "plugin" | "plugins" | "post" | "postFormat" | "postFormats" | "posts" | "printSection" | "printSections" | "printStati" | "printStatus" | "productReview" | "productReviews" | "pushSites" | "queue" | "queues" | "readingSettings" | "registeredScripts" | "registeredStylesheets" | "revisions" | "source" | "sources" | "tag" | "tags" | "task" | "tasks" | "taxonomies" | "taxonomy" | "termNode" | "terms" | "theme" | "themes" | "typeOfWork" | "typesOfWork" | "writingSettings";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_b3dd4db704 {
     /** Browse the Wix REST API documentation menu hierarchy. Alternative to SearchWixRESTDocumentation - use this to explore and discover APIs by navigating the menu structure instead of searching by keywords. - Omit the `menuUrl` param to see top-level categories - Pass a `menuUrl` param to drill into a category - copy the URL from previous responses Example `menuUrl` param values for main Wix verticals */
     BrowseWixRESTDocsMenu(args: {
@@ -910680,6 +907106,139 @@ interface BowmarkSiteTools_b693b52eae {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_b69d1d774e {
+    /** Søg i realtid efter charterflytilbud (kun fly) fra afbudsrejser.dk. Brug ved forespørgsler om fly uden overnatning, f.eks. 'kun fly', 'flysæde', 'charterfly uden hotel' og 'flybilletter'. Returnerer tilgængelige flytilbud, ikke pakkerejser. For fly og hotel, brug search_holidays. Skal brugeren tjekke bagage ind, angiv checked_bag (antal kufferter for alle tilsammen), så inkluderer totalprisen baga */
+    search_flights(args?: {
+      /** Antal voksne (NDC: PaxType=ADT), default 1 */
+      adt?: number;
+      /** Antal børn (NDC: PaxType=CHD), default 0 */
+      chd?: number;
+      /** Antal spædbørn (NDC: PaxType=INF), default 0 */
+      inf?: number;
+      /** IATA kode for destinationslufthavn, f.eks. AYT, AGP, TFS */
+      dest?: string;
+      /** IATA kode for afrejselufthavn, f.eks. CPH, BLL, AAL */
+      orig?: string;
+      /** Sorteringsrækkefølge, default price_asc */
+      sort?: "price_asc" | "price_desc" | "dep_date_asc" | "dep_date_desc";
+      /** Antal tilbud (1-25), default 10 */
+      limit?: number;
+      /** Kun direkte fly (NDC: StopQuantity=0) */
+      direct?: boolean;
+      /** Kun fly med disse flyselskaber, både ud og hjem, som IATA-koder, f.eks. DY, SK, AY. Tilbud hvor flyselskabet ikke er kendt udelades (NDC: CarrierCriteria) */
+      airline?: string[];
+      /** Eksakt afrejsedato (YYYY-MM-DD) */
+      dep_date?: string;
+      /** Eksakt returdato (YYYY-MM-DD) */
+      ret_date?: string;
+      /** Maksimal totalpris (NDC: PriceRangeFilter.MaxAmount) */
+      max_price?: number;
+      /** Maksimum antal nætter (vendor extension, ikke NDC) */
+      nights_max?: number;
+      /** Minimum antal nætter (vendor extension, ikke NDC) */
+      nights_min?: number;
+      /** Udelad tilbud med fly fra disse flyselskaber, som IATA-koder, f.eks. FR for Ryanair. Tilbud hvor flyselskabet ikke er kendt udelades også. Bruges i stedet for airline (NDC: ProhibitedCarrier) */
+      no_airline?: string[];
+      /** Antal stykker håndbagage til bagagehylden for alle passagerer tilsammen. En lille taske under sædet foran er normalt inkluderet og tælles ikke. Totalprisen inkluderer så håndbagagen. Default 0 */
+      carryon_bag?: number;
+      /** Antal indtjekkede kufferter for alle passagerer tilsammen, f.eks. 2 for to voksne med én kuffert hver. Totalprisen inkluderer så bagagen, og tilbud hvor bagageprisen ikke er kendt udelades. Default 0 (pris uden indtjekket bagage) */
+      checked_bag?: number;
+      /** Seneste afrejsedato (YYYY-MM-DD) */
+      dep_date_to?: string;
+      /** Seneste returdato (YYYY-MM-DD) */
+      ret_date_to?: string;
+      /** Tidligste afrejsedato (YYYY-MM-DD) */
+      dep_date_from?: string;
+      /** Tidligste returdato (YYYY-MM-DD) */
+      ret_date_from?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Søg efter tilgængelige pakkerejser inklusive fly og overnatning med afrejse fra Danmark. Returnerer aktuelle priser, tilgængelighed, hoteloplysninger og bookinglinks, der matcher brugerens søgekriterier. Find tilgængelige pakkerejser fra Danmark baseret på søgekriterier. */
+    search_holidays(args?: {
+      /** Sidenummer i søgeresultatet, 0 er første side. Hver side har limit tilbud. Maks 9, standard 0 */
+      pg?: number;
+      /** Breddegrad i decimalgrader, bruges med lon og radius */
+      lat?: number;
+      /** Længdegrad i decimalgrader, bruges med lat og radius */
+      lon?: number;
+      /** Geografisk søgning begrænset med en rektangel. Format: minLat,minLon,maxLat,maxLon. */
+      bbox?: string;
+      /** Sorteringsrækkefølge for tilbuddene. Standard er price_asc */
+      sort?: "price_asc" | "price_desc" | "rating_asc" | "rating_desc" | "distance_beach_asc" | "distance_airport_asc" | "guest_rating_desc";
+      /** Antal tilbud, der skal returneres, for eksempel 5, 10. Standard 1 */
+      limit?: number;
+      /** Antal voksne 12-99 år, default 2 */
+      adults?: number;
+      /** Felter, der skal inkluderes i søgeresultatet */
+      fields?: Array<"currency" | "temp_air_day" | "lon" | "number_of_nights" | "origin_airport_name" | "airlines" | "price_per_pers" | "country_name" | "distance_beach" | "lat" | "supplier_logo" | "categories" | "country_code" | "distance_centre" | "supplier_name" | "departure_date" | "features_text" | "hotel_name" | "url" | "rating" | "temp_water" | "offer_id" | "hotel_image" | "features" | "destination_airport_name" | "destination_airport_code" | "origin_airport_code" | "destination_name" | "hotel_description" | "room_type" | "total_price" | "guest_rating" | "distance_airport" | "return_date">;
+      /** Radius i kilometer fra lat, lon */
+      radius?: number;
+      /** Minimum antal stjerner, for eksempel 3, 4, 5 */
+      rating?: number;
+      /** Kun fly med disse flyselskaber, både ud og hjem, som IATA-koder, f.eks. DY, SK, AY. Tilbud hvor flyselskabet ikke er kendt udelades */
+      airline?: string[];
+      /** Antal spædbørn 0-1 år, default 0 */
+      infants?: number;
+      /** Kategori for ferien SUNBATH=Sol og bad, CITY=Storbyferie, SKI=Skiferie, EXOTIC=Eksotisk */
+      category?: "SUNBATH" | "CITY" | "SKI" | "EXOTIC";
+      /** Antal børn 2-11 år, default 0 */
+      children?: number;
+      /** Maksimalt antal dage for ferien, for eksempel 3, 7, 14 */
+      days_max?: number;
+      /** Minimum antal dage for ferien, for eksempel 3, 7, 14 */
+      days_min?: number;
+      /** Faciliteter på hotellet: ac=aircondition, adultsonly=Kun for voksne, apartment=lejlighed, bar=bar, childspool=børnepool, gym=træningscenter, heatedpool=opvarmet pool, kidsclub=børneklub, pool=pool, seaview=havudsigt, restaurant=restaurant, spa=spa */
+      features?: Array<"ac" | "adultsonly" | "apartment" | "bar" | "childspool" | "gym" | "heatedpool" | "kidsclub" | "pool" | "seaview" | "restaurant" | "spa">;
+      /** Maksimal totalpris for hele rejsen, for eksempel 5000, 10000, 15000 */
+      max_price?: number;
+      /** Måltider inkluderet på hotellet, for eksempel morgenmad, halvpension, helpension, all inclusive */
+      board_type?: "breakfast" | "half_board" | "full_board" | "all_inclusive";
+      /** Hotelnavn, for eksempel Riu Palace, Iberostar, Sol */
+      hotel_name?: string;
+      /** Udelad tilbud med fly fra disse flyselskaber, som IATA-koder, f.eks. FR for Ryanair. Tilbud hvor flyselskabet ikke er kendt udelades også. Bruges i stedet for airline */
+      no_airline?: string[];
+      /** Minimum forventet vandtemperatur i Celsius, for eksempel 20, 25 */
+      temp_water?: number;
+      /** ISO-kode for land, for eksempel ES, GR, PL, TR */
+      country_iso?: string;
+      /** Minimum gæstevurdering, for eksempel 8.2, 9.0. Median: 8.4 */
+      guest_rating?: number;
+      /** Sæt til true for at finde hoteller med direktefly */
+      direct_flight?: boolean;
+      /** Maksimal afstand til stranden i meter, for eksempel 0, 100, 500 */
+      distance_beach?: number;
+      /** Senest mulige start på ferien (ISO 8601 format YYYY-MM-DDTHH:MM:SSZ) */
+      depart_date_max?: string;
+      /** Tidligst mulige start på ferien (ISO 8601 format YYYY-MM-DDTHH:MM:SSZ) */
+      depart_date_min?: string;
+      /** Maksimal afstand til centrum i meter, for eksempel 0, 100, 500 */
+      distance_centre?: number;
+      /** Senest mulige hjemreise (ISO 8601 format YYYY-MM-DDTHH:MM:SSZ) */
+      return_date_max?: string;
+      /** Tidligst mulige hjemreise (ISO 8601 format YYYY-MM-DDTHH:MM:SSZ) */
+      return_date_min?: string;
+      /** Destinationsnavn, for eksempel Malta, Magaluf, Gran Canaria */
+      destination_name?: string;
+      /** Maksimal afstand mellem hotel og lufthavn i km, for eksempel 20, 40, 80 */
+      distance_airport?: number;
+      /** Præcis antal nætter for ferien, for eksempel 3, 7, 14 */
+      number_of_nights?: number;
+      /** Maksimum forventet dagtemperatur i Celsius, for eksempel 25, 30 */
+      temp_air_day_max?: number;
+      /** Minimum forventet dagtemperatur i Celsius, for eksempel 20, 25 */
+      temp_air_day_min?: number;
+      /** Ferien skal starte denne dagen (ISO 8601 format YYYY-MM-DDTHH:MM:SSZ) */
+      depart_date_exact?: string;
+      /** Hjemreisen skal begynner denne dagen(ISO 8601 format YYYY-MM-DDTHH:MM:SSZ) */
+      return_date_exact?: string;
+      /** IATA kode for afrejselufthavn, for eksempel CPH, BLL, AAL */
+      origin_airport_code?: string;
+      /** IATA kode for destination lufthavn, for eksempel ALC, AGP, TFS */
+      destination_airport_code?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_b6a12ea7ee {
     /** Arabuluculuk ücreti için serbest meslek makbuzu kalemleri: brüt, stopaj, net, KDV ve tahsil edilecek tutar; vergi mükellefi olan ve olmayan ödeyen için yan yana. Elinizdeki rakam brüt (KDV hariç/dâhil), alınan net ya da tahsil edilen olabilir. Başlıca sonuç alanları: sonuc.mukellef — Ödeyen vergi mükellefiyse (stopaj kesilir): brut, stopaj, net, kdv (hesaplanan KDV'nin tamamı), kdvTevkif (alıcının */
     "arabuluculuk-makbuz"(args: {
@@ -911897,6 +908456,189 @@ interface BowmarkSiteTools_b6ad1a404c {
       where?: Record<string, unknown>;
       /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
       fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_b6aeeb88ab {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["conforama.it"].addToCart({"cartId":"KU8deEUUDzylwoy3YqRSdTjAPqLdgVpC","cartItems":[{"quantity":1,"sku":"5039"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["conforama.it"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets am get slider from conforama.it. */
+    getAmGetSlider(args?: {
+      /** Slider ID. */
+      id?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets am get slider widget from conforama.it. */
+    getAmGetSliderWidget(args?: {
+      /** Widget ID. */
+      id?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["conforama.it"].getCachedCurrency(). */
+    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets the installment plans. Example: bowmark.sites["conforama.it"].getInstallmentPlans(). */
+    getInstallmentPlans(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets requires action from conforama.it. */
+    getRequiresAction(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["conforama.it"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists am brand get more from this brand block on conforama.it. */
+    listAmBrandGetMoreFromThisBrandBlock(args?: {
+      /** Product ID */
+      productId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists am mostviewed bundle packs on conforama.it. */
+    listAmMostviewedBundlePacks(args?: {
+      /** Product UID. */
+      uid?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists ambrandlist on conforama.it. */
+    listAmbrandlist(args?: {
+      /** Show Count */
+      showCount?: boolean;
+      /** Image Width */
+      imageWidth?: number;
+      /** Show Brands without Products */
+      displayZero?: boolean;
+      /** Image Height */
+      imageHeight?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists ambrandslider on conforama.it. */
+    listAmbrandslider(args?: {
+      /** Sort By */
+      sortBy?: string;
+      /** Image Width */
+      imageWidth?: number;
+      /** Show Brands without Products */
+      displayZero?: boolean;
+      /** Image Height */
+      imageHeight?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["conforama.it"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The pickup locations request searches for locations that match the search request requirements. */
+    listPickupLocations(args?: {
+      /** Perform search by location using radius and search term. */
+      area?: Record<string, unknown>;
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Apply filters by attributes. */
+      filters?: Record<string, unknown>;
+      /** The maximum number of pickup locations to return at once. The attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      /** Information about products which should be delivered. */
+      productsInfo?: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** An array of bestsellers products */
+    listXsearchBestsellerProducts(args?: Record<string, unknown>): Promise<unknown>;
+    /** Reads any of conforama.it's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["conforama.it"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["conforama.it"].read({"thing":"xsearchBestsellerProducts"}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "amBrandGetMoreFromThisBrandBlock" | "amGetSlider" | "amGetSliderWidget" | "amMostviewedBundlePacks" | "amMostviewedGroups" | "ambrandlist" | "ambrandslider" | "attributesForm" | "attributesList" | "availableStores" | "cachedCurrency" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getInstallmentPlans" | "getRequiresAction" | "getStripeConfiguration" | "getStripeECEConfiguration" | "getVaultConfig" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "storeConfig" | "xsearchBestsellerProducts" | "xsearchBlogs" | "xsearchBrands" | "xsearchCategories" | "xsearchFaqs" | "xsearchIncrementPopularity" | "xsearchLandings" | "xsearchMultiStore" | "xsearchPages" | "xsearchPopularSearches" | "xsearchProducts" | "xsearchRecentSearches" | "xsearchRelatedTerms" | "xsearchStoreLocations";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["conforama.it"].removeFromCart({"input":{"cart_id":"KU8deEUUDzylwoy3YqRSdTjAPqLdgVpC","cart_item_uid":"Mjk1NjQzOQ=="}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Landings matching customers' search request. */
+    searchXsearchBlogs(args?: {
+      /** Performs a search by landing pages using the entered words or parts of words. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Brands matching customers' search request. */
+    searchXsearchBrands(args?: {
+      /** Performs a search by brands using the entered words or parts of words. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Categories matching customers' search request. */
+    searchXsearchCategories(args?: {
+      /** Performs a search by categories using the entered words or parts of words. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** FAQ pages matching customers' search request. */
+    searchXsearchFaqs(args?: {
+      /** Performs a search by FAQ pages using the entered words or parts of words. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Increment popularity of the given search term. */
+    searchXsearchIncrementPopularity(args?: {
+      /** Search term. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Landings matching customers' search request. */
+    searchXsearchLandings(args?: {
+      /** Performs a search by landing pages using the entered words or parts of words. */
+      search?: string;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -943138,171 +939880,6 @@ interface BowmarkSiteTools_be89c7138e {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_be8fcc7664 {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["secretbox.fr"].addToCart({"cartId":"Syhc8JynRYlEHvwxRzAIkFObOX3XPWQv","cartItems":[{"quantity":1,"sku":"9125d269-28c7-49b0-8205-1dc0604122af-GB00011"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["secretbox.fr"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets blog author from secretbox.fr. */
-    getBlogAuthor(args?: {
-      /** Id of the Blog Author */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets blog category from secretbox.fr. */
-    getBlogCategory(args?: {
-      /** Id of the Blog Category */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets blog post from secretbox.fr. */
-    getBlogPost(args?: {
-      /** Id of the Blog Post */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** An active blog tag, by numeric id or identifier */
-    getBlogTag(args?: {
-      /** Id or URL key of the Blog Tag */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one carousel record from secretbox.fr by identifier. */
-    getCarousel(args: {
-      /** Identifier. */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Retourne les masques des metadatas pour les catégories Example: bowmark.sites["secretbox.fr"].getCategoryMetadataMasks(). */
-    getCategoryMetadataMasks(args?: Record<string, unknown>): Promise<unknown>;
-    /** Geolocate by IP Example: bowmark.sites["secretbox.fr"].getGeoIpLocation(). */
-    getGeoIpLocation(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Retourne les masques des metadatas pour les produits Example: bowmark.sites["secretbox.fr"].getProductMetadataMasks(). */
-    getProductMetadataMasks(args?: Record<string, unknown>): Promise<unknown>;
-    /** Page d'un établissement. null quand il n'a pas de segment d'URL ou plus aucun coffret visible sur ce site : la vitrine répond alors 404. Désactivé sur ce site, il est rendu avec is_active à faux : la vitrine sert la l... */
-    getSecretboxEstablishment(args?: {
-      /** Identifiant rendu par urlResolver. */
-      id?: number;
-      /** Segment d'URL de l'établissement, sans suffixe. */
-      url_key?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["secretbox.fr"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists blog authors on secretbox.fr. */
-    listBlogAuthors(args?: {
-      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
-      storeId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists blog categories on secretbox.fr. */
-    listBlogCategories(args?: {
-      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
-      storeId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The posts request searches for posts that match the criteria specified in the search and filter attributes */
-    listBlogPosts(args?: {
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: string[];
-      /** Identifies which post attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
-      storeId?: number;
-      /** If true get all posts. */
-      allPosts?: boolean;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies what field to sort posts by. The default value is publish_time. */
-      sortFiled?: string;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Active blog tags */
-    listBlogTags(args?: {
-      /** Specifies the store view ID to filter the results. The default value is 0, meaning no specific store filter applied. */
-      storeId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["secretbox.fr"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists faq categories on secretbox.fr. Example: bowmark.sites["secretbox.fr"].listFaqCategories(). */
-    listFaqCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists faq questions on secretbox.fr. Example: bowmark.sites["secretbox.fr"].listFaqQuestions(). */
-    listFaqQuestions(args?: Record<string, unknown>): Promise<unknown>;
-    /** Établissements dont « Mettre en avant sur l'accueil » est coché en admin, triés par nom. Seuls ceux qui ont au moins un coffret visible et un logo sont rendus ; un établissement désactivé l'est aussi, et son chemin mè... */
-    listSecretboxFeaturedEstablishments(args?: Record<string, unknown>): Promise<unknown>;
-    /** Reads any of secretbox.fr's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["secretbox.fr"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["secretbox.fr"].read({"thing":"faqQuestions"}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "attributesForm" | "attributesList" | "availableStores" | "blogAuthor" | "blogAuthors" | "blogCategories" | "blogCategory" | "blogPost" | "blogPosts" | "blogTag" | "blogTags" | "carousel" | "categories" | "categoryMetadataMasks" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "faqCategories" | "faqQuestions" | "form" | "geoAutosuggest" | "geoIpLocation" | "geoLookup" | "geoReverseSearch" | "geoSearch" | "productMetadataMasks" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "secretboxEstablishment" | "secretboxEstablishmentPins" | "secretboxFeaturedEstablishments" | "seoStaticMetadata" | "storeConfig";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Map markers for a catalog listing: one per establishment, over the whole filtered result set rather than the current page. Deliberately returns no product detail — the storefront loads an establishment's products on d... */
-    searchSecretboxEstablishmentPins(args?: {
-      /** Same filters as the `products` request, so the map always matches the listing. */
-      filter?: Record<string, unknown>;
-      /** Full-text search, same semantics as the `products` request. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_beac9c1351 {
     /** Get wallet balance (USD and sats). Requires X-PA-Token header in MCP client config. */
     account_balance(args?: Record<string, unknown>): Promise<unknown>;
@@ -948442,6 +945019,30 @@ interface BowmarkSiteTools_bfc4ab0dc9 {
       limit?: number;
       /** Literal search phrase (3–100 chars) matched case-insensitively in headlines and summaries of the chosen edition. Wildcards (%, _, \) are stripped; use concise keywords in the edition's language and try broader terms if zero results are returned. */
       query: string;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_bfcd614ddf {
+    /** Make a link that opens SpeakScribe's text-to-speech editor with the script and voice filled in. The user clicks Generate there (free account works). Use when the user has not connected SpeakScribe or wants to edit the script before generating. */
+    create_editor_link(args: {
+      text: string;
+      speed?: number;
+      voice_id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Current SpeakScribe plans: price, voiceovers per month, characters per voiceover, transcription minutes, dialogue speakers, and whether tax is included. */
+    get_plans(args?: Record<string, unknown>): Promise<unknown>;
+    /** Find SpeakScribe voices by language, accent, gender or name. Returns voice_id, a sample MP3 and the voice's usage rights. Use the voice_id with generate_voiceover, generate_dialogue or create_editor_link. */
+    search_voices(args?: {
+      limit?: number;
+      /** Free text, e.g. 'hindi female', 'british male', 'Nicole'. */
+      query?: string;
+      /** studio = any use incl. ads/client work; global = more languages, own content only. */
+      engine?: "studio" | "global";
+      gender?: "female" | "male";
+      /** Language name or code, e.g. 'Bangla', 'fa', 'en-GB'. */
+      language?: string;
+      [key: string]: unknown;
     }): Promise<unknown>;
 }
 
@@ -962643,6 +959244,49 @@ interface BowmarkSiteTools_c2755e6ee0 {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_c28122e0ae {
+    /** Add one Pro Taper - BBR - Tall Handlebar Kit w/ Controls for CRF110F 2019-present EFI (part no. TRC-11376) to the shopping cart. It does not check out or pay. */
+    add_to_cart_11376(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one Motion Pro - Clutch Cable for CRF150F (part no. W-70-2587) to the shopping cart. It does not check out or pay. */
+    add_to_cart_12810(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one Motion Pro - Throttle Cable for CRF150F (part no. W-70-2485) to the shopping cart. It does not check out or pay. */
+    add_to_cart_12811(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one Vertex - Top End Gasket Set for CRF150F (part no. W-681-0248) to the shopping cart. It does not check out or pay. */
+    add_to_cart_12812(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one All Balls - Petcock Rebuild Kit for CRF150F (part no. W-260-1217) to the shopping cart. It does not check out or pay. */
+    add_to_cart_12813(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one Fire Power - Starter Motor for CRF150F (part no. W-26-1518) to the shopping cart. It does not check out or pay. */
+    add_to_cart_12814(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one All Balls - Carburetor Rebuild Kit for CRF150F (part no. W-226-1005) to the shopping cart. It does not check out or pay. */
+    add_to_cart_12815(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one All Balls - Rear Wheel Bearing and Seal Kit for CRF150F (part no. W-22-51422) to the shopping cart. It does not check out or pay. */
+    add_to_cart_12816(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one All Balls - Front Wheel Bearing and Seal Kit for CRF150F (part no. W-22-51421) to the shopping cart. It does not check out or pay. */
+    add_to_cart_12817(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one Tusk - Clutch Kit with HD Springs for Honda CRF150F and CRF230F (part no. RM-1030680002) to the shopping cart. It does not check out or pay. */
+    add_to_cart_12819(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one Vertex - Clutch Cover Gasket for CRF150F (part no. W-69-18018) to the shopping cart. It does not check out or pay. */
+    add_to_cart_12820(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one Vertex - Complete Gasket Set with Oil Seals for CRF150F (part no. W-681-1248) to the shopping cart. It does not check out or pay. */
+    add_to_cart_12821(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one Pro Filter - Pre-Oiled Air Filter for CRF150F (part no. W-780-0305) to the shopping cart. It does not check out or pay. */
+    add_to_cart_12822(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one TBParts - Magnetic Oil Drain Bolt - XR50 CRF50 CRF70 KLX110 & Pit Bikes (part no. TBW0341) to the shopping cart. It does not check out or pay. */
+    add_to_cart_271(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one Peg Mount with Pegs Set Up (Up sweep type) (part no. TRC-4958) to the shopping cart. It does not check out or pay. */
+    add_to_cart_4958(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one 2 Size Clutch Tool (part no. WHS-2274) to the shopping cart. It does not check out or pay. */
+    add_to_cart_525(args?: Record<string, unknown>): Promise<unknown>;
+    /** Add one TRC - Cradle Mount Frame Adapter for KLX/DRZ110 and KLX110L (part no. TRC-0819-1) to the shopping cart. It does not check out or pay. */
+    add_to_cart_819(args?: Record<string, unknown>): Promise<unknown>;
+    /** Search the TBolt USA catalog by part name, part number or bike model, and open the search results page. */
+    search_parts(args?: {
+      /** What to search for: words or a part number, for example: klx110 clutch, or TBW0399. */
+      keywords?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_c28e7d4d41 {
     /** Browse the Wix REST API documentation menu hierarchy. Alternative to SearchWixRESTDocumentation - use this to explore and discover APIs by navigating the menu structure instead of searching by keywords. - Omit the `menuUrl` param to see top-level categories - Pass a `menuUrl` param to drill into a category - copy the URL from previous responses Example `menuUrl` param values for main Wix verticals */
     BrowseWixRESTDocsMenu(args: {
@@ -973876,6 +970520,321 @@ interface BowmarkSiteTools_c60d0793a2 {
     /** Full-text search over the Anara docs (research workflows and the developer API). Returns matching headings and passages with the page URL. */
     search_docs(args: {
       query: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_c612bef453 {
+    /** Fetches an object given its ID */
+    getNode(args?: {
+      /** The unique identifier of the node */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the CoAuthor type Example: bowmark.sites["baltimoresun.com"].listAuthors({"first":2}). */
+    listAuthors(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the category type Example: bowmark.sites["baltimoresun.com"].listCategories(). */
+    listCategories(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the ContentNode type Example: bowmark.sites["baltimoresun.com"].listContentNodes({"first":2}). */
+    listContentNodes(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the ContentType type Example: bowmark.sites["baltimoresun.com"].listContentTypes(). */
+    listContentTypes(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the distributor type */
+    listDistributors(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** DFM Entitlements Restrictions; the categories that will not display in site. Example: bowmark.sites["baltimoresun.com"].listEntitlementRestrictions(). */
+    listEntitlementRestrictions(args?: Record<string, unknown>): Promise<unknown>;
+    /** Connection between the Rootrequest type and the feature type Example: bowmark.sites["baltimoresun.com"].listFeatures(). */
+    listFeatures(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the location type Example: bowmark.sites["baltimoresun.com"].listLocations(). */
+    listLocations(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the mediaItem type */
+    listMediaItems(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the MenuItem type */
+    listMenuItems(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the Menu type */
+    listMenus(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the obituary type */
+    listObituaries(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the page type */
+    listPages(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the Plugin type */
+    listPlugins(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the postFormat type */
+    listPostFormats(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the post type */
+    listPosts(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the printSection type */
+    listPrintSections(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the printStatus type */
+    listPrintStati(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the productReview type */
+    listProductReviews(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists push sites on baltimoresun.com. */
+    listPushSites(args?: {
+      /** Public. */
+      public?: boolean;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the queue type */
+    listQueues(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the EnqueuedScript type */
+    listRegisteredScripts(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the EnqueuedStylesheet type */
+    listRegisteredStylesheets(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of baltimoresun.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["baltimoresun.com"].read({"thing":"authors","where":{"first":2}}) and bowmark.sites["baltimoresun.com"].read({"thing":"contentNodes","where":{"first":2}}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "allSettings" | "authors" | "categories" | "category" | "comment" | "comments" | "contentNode" | "contentNodes" | "contentType" | "contentTypes" | "discussionSettings" | "distributor" | "distributors" | "entitlementRestrictions" | "feature" | "features" | "generalSettings" | "hubViewSettings" | "jetpackAiSettings" | "location" | "locations" | "mediaItem" | "mediaItems" | "menu" | "menuItem" | "menuItems" | "menus" | "node" | "nodeByUri" | "obituaries" | "obituary" | "page" | "pages" | "plugin" | "plugins" | "post" | "postFormat" | "postFormats" | "posts" | "printSection" | "printSections" | "printStati" | "printStatus" | "productReview" | "productReviews" | "pushSites" | "queue" | "queues" | "readingSettings" | "registeredScripts" | "registeredStylesheets" | "revisions" | "source" | "sources" | "tag" | "tags" | "task" | "tasks" | "taxonomies" | "taxonomy" | "termNode" | "terms" | "theme" | "themes" | "typeOfWork" | "typesOfWork" | "writingSettings";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -994488,6 +991447,209 @@ interface BowmarkSiteTools_cd2d591bb9 {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_cd45034c9e {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bateel.com"].addToCart({"cartId":"zi42nycBP1fwavkIwZL5di0fdIsdDEf6","cartItems":[{"quantity":1,"sku":"ECOM00003"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bateel.com"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Where catering delivers in the current store, and whether an address (its city, else its region) is there */
+    getCateringDeliveryArea(args?: {
+      /** City. */
+      city?: string;
+      /** Region. */
+      region?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The catering menu of the current store: ready-made sets, then dishes by section and group, with prices (VAT included), minimum quantities and dietary marks Example: bowmark.sites["bateel.com"].getCateringMenu(). */
+    getCateringMenu(args?: Record<string, unknown>): Promise<unknown>;
+    /** Return details about a Flora page. */
+    getFloraPage(args?: {
+      /** The identifier of the CMS page. */
+      url_key?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns the total number of likes for the post */
+    getMpBlogPostLikes(args?: {
+      /** Post's Id use in the filter. */
+      postId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Get location Id in checkout session. */
+    getMpStoreLocatorGetLocationId(args?: Record<string, unknown>): Promise<unknown>;
+    /** The request searches for config that match the store in the filter. */
+    getMpStoreLocatorMapTemplate(args?: {
+      /** Get Map Template by Store */
+      storeId?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. Example: bowmark.sites["bateel.com"].getProduct({"sku":"ECOM00003"}). */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["bateel.com"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists am mostviewed bundle packs on bateel.com. */
+    listAmMostviewedBundlePacks(args?: {
+      /** Product UID. */
+      uid?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns the list of available channels (e.g., Cafe, Boutique) and their translated labels for the UI tabs. Example: bowmark.sites["bateel.com"].listBateelStoreChannels(). */
+    listBateelStoreChannels(args?: Record<string, unknown>): Promise<unknown>;
+    /** Returns a unique list of available countries and their respective cities for the filter dropdowns. Example: bowmark.sites["bateel.com"].listBateelStoreFiltersList(). */
+    listBateelStoreFiltersList(args?: {
+      /** Filter the list of available countries and cities by specific channels (e.g., cafe, or 'all') */
+      channel_types?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns a list of Bateel store locations. Example: bowmark.sites["bateel.com"].listBateelStoreLocations(). */
+    listBateelStoreLocations(args?: {
+      /** Exact match city filter */
+      city?: string;
+      /** Exact match country filter */
+      country?: string;
+      /** Partial match search across location name, address, and city */
+      search_term?: string;
+      /** Array of channel codes e.g. cafe, boutique, bakery, or 'all' */
+      channel_types?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["bateel.com"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Get product labels grouped by product ID */
+    listMdProductLabel(args?: {
+      /** product Id */
+      productId?: number;
+      /** List of product IDs */
+      productIds?: number[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The mpBlogComments request searches for Category that match the criteria specified in the filter. */
+    listMpBlogComments(args?: {
+      /** Identifies which product attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** How many items should show on the page. */
+      pageSize?: number;
+      /** Allows to using paging it start with 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The mpBlogMonthlyArchive request gets posts follow monthly archive. */
+    listMpBlogMonthlyArchive(args?: {
+      /** Year use in the filter. */
+      year?: number;
+      /** Monthly use in the filter. */
+      monthly?: number;
+      /** Store Id use in the filter. */
+      storeId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The mpBlogProducts request searches for Category that match the criteria specified in the filter. */
+    listMpBlogProducts(args?: {
+      /** Identifies which product attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** Post's Id use in the filter. */
+      postId?: number;
+      /** How many items should show on the page. */
+      pageSize?: number;
+      /** Allows to using paging it start with 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The mpBlogTags request searches for tag that match the criteria specified in the filter. */
+    listMpBlogTags(args?: {
+      /** Identifies which product attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** How many items should show on the page. */
+      pageSize?: number;
+      /** Allows to using paging it start with 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The mpBlogTopics request searches for topic that match the criteria specified in the filter. */
+    listMpBlogTopics(args?: {
+      /** Identifies which product attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** How many items should show on the page. */
+      pageSize?: number;
+      /** Allows to using paging it start with 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The request searches for order attributes that match the criteria specified in the filter. */
+    listMpStoreLocatorLocations(args?: {
+      /** Identifies which order attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** How many items should show on the page? */
+      pageSize?: number;
+      /** Allow page number to start with 1 */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of bateel.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["bateel.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["bateel.com"].read({"thing":"powerListingProducts","where":{"page_size":2}}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "MpStoreLocatorConfig" | "MpStoreLocatorGetLocationId" | "MpStoreLocatorLocations" | "MpStoreLocatorMapTemplate" | "MpStoreLocatorPickupData" | "amMostviewedBundlePacks" | "amMostviewedGroups" | "attributesForm" | "attributesList" | "availableStores" | "bateelStoreChannels" | "bateelStoreFiltersList" | "bateelStoreLocations" | "categories" | "cateringDeliveryArea" | "cateringMenu" | "citiesByCountry" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "customProductConfig" | "floraPage" | "ga4DeliveryTypes" | "getHostedProUrl" | "getStripeConfiguration" | "getVaultConfig" | "insidethebox_subtitle" | "md_productLabel" | "mpBlogCategories" | "mpBlogComments" | "mpBlogConfigs" | "mpBlogMonthlyArchive" | "mpBlogPostLikes" | "mpBlogPosts" | "mpBlogProducts" | "mpBlogTags" | "mpBlogTopics" | "mwHtmlSitemap" | "navigationConfig" | "otpIntegrationConfig" | "pickupLocations" | "popularProducts" | "popularSearches" | "powerListingProductAttributes" | "powerListingProducts" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "reorderProducts" | "robotsConfiguration" | "route" | "searchNoResultBlock" | "searchSuggest" | "socialLoginNetworks" | "storeConfig" | "tapAvailableSources" | "tapCardSdkConfig" | "whatsInsideProducts";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["bateel.com"].removeFromCart({"input":{"cart_id":"zi42nycBP1fwavkIwZL5di0fdIsdDEf6","cart_item_uid":"MTM4NDgxNg=="}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["bateel.com"].searchProducts({"search":"Default"}). */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_cd4824dd3e {
     /** Compare two or more tenant catalog objects across price, availability, and attributes. */
     compare(args: {
@@ -1002287,6 +999449,159 @@ interface BowmarkSiteTools_cf4171072d {
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_cf5628306a {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["crossbreedholsters.com"].addToCart({"cartId":"oG70Ot6nCetsp36tVmpeAbFHvHmwXCeM","cartItems":[{"quantity":1,"sku":"CQLS"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["crossbreedholsters.com"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The request returns DependencyState information */
+    getDependencyState(args?: {
+      /** Product SKU */
+      productSku?: string;
+      /** Selected option value IDs to calculate dependencies */
+      selectedValues?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The request returns information about a Donations */
+    getMwDonationsInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The request returns final product price */
+    getProductFinalPrice(args?: {
+      /** Current product qty */
+      currentQty?: number;
+      /** Product SKU */
+      productSku?: string;
+      /** Current options as JSON */
+      currentOptions?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["crossbreedholsters.com"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** The request returns swatch media data */
+    getSwatchMediaData(args?: {
+      /** Page image width */
+      width?: number;
+      /** Page image height */
+      height?: number;
+      /** Product SKU */
+      productSku?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["crossbreedholsters.com"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists firearms on crossbreedholsters.com. */
+    listFirearms(args?: {
+      /** The ID of the firearm */
+      id?: number;
+      /** The ID of the model */
+      model_id?: number;
+      /** The ID of the manufacturer */
+      manufacturer_id?: number;
+      /** The ID of the light or laser */
+      lights_and_lasers_id?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists lights and lasers on crossbreedholsters.com. */
+    listLightsAndLasers(args?: {
+      /** The ID of the light or laser */
+      id?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists manufacturers on crossbreedholsters.com. */
+    listManufacturers(args?: {
+      /** The ID of the manufacturer */
+      id?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists models on crossbreedholsters.com. */
+    listModels(args?: {
+      /** The ID of the model */
+      id?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The pickup locations request searches for locations that match the search request requirements. */
+    listPickupLocations(args?: {
+      /** Perform search by location using radius and search term. */
+      area?: Record<string, unknown>;
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Apply filters by attributes. */
+      filters?: Record<string, unknown>;
+      /** The maximum number of pickup locations to return at once. The attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      /** Information about products which should be delivered. */
+      productsInfo?: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of crossbreedholsters.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["crossbreedholsters.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["crossbreedholsters.com"].read({"thing":"pickupLocations */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "advancedProductOptionsSettings" | "attributesForm" | "attributesList" | "availableStores" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "dependencyState" | "dynamicBlocks" | "firearms" | "getHostedProUrl" | "getVaultConfig" | "lights_and_lasers" | "manufacturers" | "models" | "mwDonationsInfo" | "pickupLocations" | "productExtendConfig" | "productFinalPrice" | "productReviewRatingsMetadata" | "products" | "recaptchaV3Config" | "route" | "storeConfig" | "swatchMediaData";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["crossbreedholsters.com"].removeFromCart({"input":{"cart_id":"oG70Ot6nCetsp36tVmpeAbFHvHmwXCeM","cart_item_uid":"MzU5NTc1OQ=="}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["crossbreedholsters.com"].searchProducts({"search":"Shop"}). */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_cf56379899 {
     /** Top comments by rating Example: bowmark.sites["joyreactor.cc"].getCommentTop(). */
     getCommentTop(args?: {
@@ -1005971,6 +1003286,197 @@ interface BowmarkSiteTools_d0c5409b5a {
       latitude?: number | null;
       /** Optional anchor longitude to rank cinemas by distance. */
       longitude?: number | null;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_d0c5cb5545 {
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["kfc.com.my"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Get Customer Account Deletion Form Data. */
+    getAcountDeletionFormData(args?: Record<string, unknown>): Promise<unknown>;
+    /** Catering Popup Image Data */
+    getCateringPopupImage(args?: Record<string, unknown>): Promise<unknown>;
+    /** get Cmg Store Name */
+    getCmgStoreName(args?: {
+      /** Cmg id. */
+      cmg_id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The magento-extension context */
+    getDataServicesMagentoExtensionContext(args?: Record<string, unknown>): Promise<unknown>;
+    /** The store configuration context */
+    getDataServicesStoreConfigurationContext(args?: Record<string, unknown>): Promise<unknown>;
+    /** The storefront-instance context */
+    getDataServicesStorefrontInstanceContext(args?: Record<string, unknown>): Promise<unknown>;
+    /** The request returns DependencyState information */
+    getDependencyState(args?: {
+      /** Product SKU */
+      productSku?: string;
+      /** Selected option value IDs to calculate dependencies */
+      selectedValues?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Fetch the date time slots for estimated time of delivery */
+    getEta(args?: {
+      /** Store closing time */
+      store_close_time?: string;
+      /** Store opening time */
+      store_opening_time?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets expiring data from kfc.com.my. */
+    getExpiringData(args?: Record<string, unknown>): Promise<unknown>;
+    /** Verify Forgpt Password OTP */
+    getForgotPassworOTPVerify(args?: {
+      /** OTP */
+      otp?: string;
+      /** Website Id */
+      websiteId?: number;
+      /** Mobile Number */
+      mobileNumber?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** If midnight hours is on then product ids */
+    getIsLimitedMidnightHours(args?: {
+      /** Channel Delivery of Self Collect */
+      channel?: string;
+      /** Store CMD Id */
+      storeCmgId?: string;
+      /** ETA selected */
+      deliveryTime?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** request by This request return Voucher LeaderBoard . */
+    getLeaderBoard(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Location data passing */
+    getLocation(args?: {
+      /** Location id to fetch particular location id */
+      location_id?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** This request returns the data of a requested sales rule for cart page */
+    getSalesRuleById(args?: {
+      /** rule id */
+      ruleId?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["kfc.com.my"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** get store information. */
+    getStoreInformation(args?: {
+      /** Cmg id. */
+      cmg_id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["kfc.com.my"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Location data passing */
+    listLocation(args?: {
+      /** Latitude */
+      lat?: number;
+      /** Longitude */
+      long?: number;
+      /** CMG ID */
+      cmg_id?: string;
+      /** Location filter */
+      dinein?: string;
+      /** Location filter */
+      coleslaw?: string;
+      /** Location filter */
+      curbside?: string;
+      /** Location filter */
+      smartbox?: string;
+      /** Location filter */
+      drivethru?: string;
+      /** Location filter */
+      riderType?: string;
+      /** Delivery stores */
+      is_delivery?: string;
+      /** Location filter */
+      is_breakfast?: string;
+      /** Location filter */
+      delivery_open?: string;
+      /** Location filter */
+      delivery_close?: string;
+      /** Self collect filter */
+      is_selfcollect?: string;
+      /** Is Party Enabled */
+      is_party_enabled?: boolean;
+      /** Location filter */
+      selfcollect_open?: string;
+      /** Location filter */
+      selfcollect_close?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of kfc.com.my's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["kfc.com.my"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["kfc.com.my"].read({"thing":"pickupLocations","where":{"pageSize":2}}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "advancedProductOptionsSettings" | "allLocation" | "attributesForm" | "attributesList" | "availableStores" | "banner" | "categories" | "cateringPopupImage" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "dataServicesMagentoExtensionContext" | "dataServicesStoreConfigurationContext" | "dataServicesStorefrontInstanceContext" | "deliveryLocation" | "dependencyState" | "dynamicBlocks" | "eta" | "forgotPassworOTPVerify" | "getAcountDeletionFormData" | "getCmgStoreName" | "getExpiringData" | "getHostedProUrl" | "getLeaderBoard" | "getReorderData" | "getReorderItems" | "getSalesRuleById" | "getStoreInformation" | "getUnsubscribeReasonList" | "getVaultConfig" | "isLimitedMidnightHours" | "location" | "locationCollection" | "moduleConfig" | "multiStorePricingPriceTiersInformation" | "multiStorePricingProductPrices" | "pickupLocations" | "productAvailability" | "productExtendConfig" | "productFinalPrice" | "productReviewRatingsMetadata" | "products" | "quickLoginOTPVerify" | "recaptchaV3Config" | "route" | "salesrulelist" | "searchTerm" | "selfcollectLocation" | "storeConfig" | "storedisabledplu" | "swatchMediaData";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The banner request returns the banner according to passed arguments(search text, filter) */
+    searchBanner(args?: {
+      /** Identifies which colomns to search for and return. */
+      filter?: Record<string, unknown>;
+      /** Performs a full-text search using the specified key words. */
+      search?: string;
+      /** Specifies the maximum number of results to return at once. This attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -1043356,6 +1040862,89 @@ interface BowmarkSiteTools_db37bdd490 {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_db38adb653 {
+    /** Add any type of product to the cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["militarka.com.ua"].addToCart({"cartId":"7WfYsf8QfiyWprZO1P7AIQSsXjN1XWj7","cartItems":[{"quantity":1,"sku":"UA281-29961-B7-FG"}]}). */
+    addToCart(args: {
+      /** Cart id. */
+      cartId: string;
+      /** Cart items. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Creates an empty shopping cart for a guest or logged in user It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["militarka.com.ua"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["militarka.com.ua"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["militarka.com.ua"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of militarka.com.ua's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["militarka.com.ua"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["militarka.com.ua"].read({"thing":"categoryList"}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "availableStores" | "categories" | "categoryList" | "cmsBlocks" | "cmsPage" | "countries" | "country" | "currency" | "customAttributeMetadata" | "productReviewRatingsMetadata" | "products" | "search" | "storeConfig" | "urlResolver";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Removes items from a guest cart on militarka.com.ua. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["militarka.com.ua"].removeFromCart({"input":{"cart_id":"7WfYsf8QfiyWprZO1P7AIQSsXjN1XWj7","cart_item_id":1255006}}). */
+    removeFromCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches militarka.com.ua by text. */
+    search(args?: {
+      /** Text to search for. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_db5fec7870 {
     /** Returns a list of Mikrus servers that you can manage through this MCP server (server identifier, friendly VPS name, expiration date, RAM, disk, server version, dedicated machine). Call this tool when you do not know what value to provide in the 'srv' field of other tools. The list contains every server you can operate on – FROG containers are not supported by this MCP server and are never listed.  */
     servers(args?: {}): Promise<unknown>;
@@ -1050288,6 +1047877,101 @@ interface BowmarkSiteTools_dc8b4990ba {
     }): Promise<unknown>;
     /** # Tool: WixREADME The context every other Wix tool assumes. Call it first, once per conversation, for any Wix task or question; for another site later in the conversation, call `GetSiteContext` instead of calling this again. A Wix task includes reading or changing a site's or account's data: products, inventory, carts, checkouts, orders, bookings, services, staff, time slots, rentals, restaurant m */
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_dc8b98b864 {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["ecotools.nl"].addToCart({"cartId":"Lgth9nWHqhDlnh6hIuDXkpTXcQ6lYsI2","cartItems":[{"quantity":1,"sku":"ADH4436A"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["ecotools.nl"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The Experius ContentBlock request returns information about Experius ContentBlock */
+    getContentBlockDynamic(args?: {
+      /** Identifiers of the Experius ContentBlock */
+      identifier?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["ecotools.nl"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Get a list of all available store views and their config information. Example: bowmark.sites["ecotools.nl"].listAvailableStores(). */
+    listAvailableStores(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of ecotools.nl's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["ecotools.nl"].read({"thing":"allAvailableStores"}) and bowmark.sites["ecotools.nl"].read({"thing":"availableStores"}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "allAvailableStores" | "attributesForm" | "attributesList" | "availableStores" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "contentBlockDynamic" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getVaultConfig" | "productReviewRatingsMetadata" | "products" | "recaptchaV3Config" | "route" | "storeConfig" | "viewMoreFilter";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["ecotools.nl"].removeFromCart({"input":{"cart_id":"Lgth9nWHqhDlnh6hIuDXkpTXcQ6lYsI2","cart_item_uid":"MTA4OTc0OTU="}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The viewMoreFilter request searches for all values of a given filter name in a specific context. */
+    searchViewMoreFilter(args: {
+      /** Current applied filters of the product context, if any. */
+      filter?: Record<string, unknown>;
+      /** Current search request of the product context, if any. */
+      search?: string;
+      /** The filter name to get all values for. */
+      filterName: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
 }
 
 interface BowmarkSiteTools_dc8bdf6bf0 {
@@ -1097769,6 +1095453,229 @@ interface BowmarkSiteTools_eab2279e9b {
       min_price?: number;
       in_stock_only?: boolean;
       [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_eab48c3faa {
+    /** Get company details. Provide at least one identifier: domain, linkedin_url, or company name (add country if ambiguous). */
+    enrich_company(args?: {
+      /** Company name. */
+      name?: string;
+      /** Company domain (e.g. coldiq.com). */
+      domain?: string;
+      /** Country name or 2-letter ISO code. */
+      country?: string;
+      action_key?: string;
+      /** Optional upper credit cap for this call; refuses or stops before exceeding this budget. */
+      max_credits?: number;
+      estimate_ref?: string;
+      /** LinkedIn company profile URL. */
+      linkedin_url?: string;
+      workspace_id?: string;
+      credit_ceiling?: number;
+    }): Promise<unknown>;
+    /** Look up a professional profile. Provide linkedin_url, or first_name + last_name with domain or company_name. */
+    enrich_person(args?: {
+      /** Company domain (e.g. coldiq.com). */
+      domain?: string;
+      /** Person last name. */
+      last_name?: string;
+      action_key?: string;
+      /** Person first name. */
+      first_name?: string;
+      /** Optional upper credit cap for this call; refuses or stops before exceeding this budget. */
+      max_credits?: number;
+      /** Employer name. */
+      company_name?: string;
+      estimate_ref?: string;
+      /** LinkedIn member profile URL. */
+      linkedin_url?: string;
+      workspace_id?: string;
+      credit_ceiling?: number;
+    }): Promise<unknown>;
+    /** Find one work email. Provide employer domain plus linkedin_url or first_name + last_name. Returns a business email address (never personal webmail) and sets domain_match: false when the domain differs. */
+    find_email(args: {
+      /** Company domain (e.g. coldiq.com). */
+      domain: string;
+      /** Person last name. */
+      last_name?: string;
+      action_key?: string;
+      /** Person first name. */
+      first_name?: string;
+      /** Optional upper credit cap for this call; refuses or stops before exceeding this budget. */
+      max_credits?: number;
+      /** Employer name. */
+      company_name?: string;
+      estimate_ref?: string;
+      /** LinkedIn member profile URL. */
+      linkedin_url?: string;
+      workspace_id?: string;
+      credit_ceiling?: number;
+      require_domain_match?: boolean;
+    }): Promise<unknown>;
+    /** Find professionals by job title, country or employer domain. Set dry_run=true for a free 0-credit source and cost check before running paid lookups. */
+    find_people(args?: {
+      /** Zero-based results page number (starts at 0). */
+      page?: number;
+      /** Maximum records to return (default 10). */
+      limit?: number;
+      /** Default false. When true, checks source coverage and estimates credits for 0 credits without running a paid search. */
+      dry_run?: boolean;
+      countries?: string[];
+      action_key?: string;
+      job_titles?: string[];
+      /** Optional upper credit cap for this call; refuses or stops before exceeding this budget. */
+      max_credits?: number;
+      estimate_ref?: string;
+      workspace_id?: string;
+      credit_ceiling?: number;
+      company_domains?: string[];
+      /** Default false. Set true only after the user approves a paid source quoted by a dry_run estimate. */
+      accept_paid_source?: boolean;
+      company_industries?: string[];
+    }): Promise<unknown>;
+    /** Find a direct business phone number. Provide linkedin_url, or first_name + last_name with company_domain or company_name. */
+    find_phone(args?: {
+      /** 2-letter ISO country code (e.g. US, GB). */
+      country?: string;
+      /** Person last name. */
+      last_name?: string;
+      action_key?: string;
+      /** Person first name. */
+      first_name?: string;
+      /** Optional upper credit cap for this call; refuses or stops before exceeding this budget. */
+      max_credits?: number;
+      /** Employer name. */
+      company_name?: string;
+      estimate_ref?: string;
+      /** LinkedIn member profile URL. */
+      linkedin_url?: string;
+      workspace_id?: string;
+      /** Employer domain (e.g. coldiq.com). */
+      company_domain?: string;
+      credit_ceiling?: number;
+    }): Promise<unknown>;
+    /** Read remaining credits and usage this month for the connected workspace. This check is free. */
+    get_credit_balance(args?: {
+      workspace_id?: string;
+    }): Promise<unknown>;
+    /** Read the automatic per-request threshold (100 credits by default), daily automatic credit safety cap (1,000 credits/UTC day by default), any active today-only override, usage, reservations, policy revision, and the UTC reset time for the account and selected workspace. */
+    inspect_credit_allowance(args?: {
+      workspace_id?: string;
+    }): Promise<unknown>;
+    /** Lower the automatic credit ceiling using the current policy revision. Raising it requires an account settings change. */
+    narrow_credit_allowance(args: {
+      revision: number;
+      workspace_id?: string;
+      credit_ceiling: number;
+    }): Promise<unknown>;
+    /** Read a free estimate for a saved list, table estimate, or managed verb or provider endpoint before it starts. Omit source_id to quote the managed route. */
+    quote_credit_action(args: {
+      action: {
+        kind: "list" | "table" | "provider" | "endpoints";
+        verb?: string;
+        calls?: {
+            api: string;
+            path: string;
+            method?: string;
+            params?: Record<string, unknown>;
+            [key: string]: unknown;
+          }[];
+        input?: Record<string, unknown>;
+        search_id?: string;
+        source_id?: string;
+        estimate_id?: string;
+        coldiq_data_only?: boolean;
+        [key: string]: unknown;
+      };
+      workspace_id?: string;
+    }): Promise<unknown>;
+    /** Read the saved receipt for an action in this account and workspace. Use the same key after a retry. */
+    read_action_receipt(args: {
+      action_key: string;
+      workspace_id?: string;
+    }): Promise<unknown>;
+    /** Find companies by industry, country, keywords or employee count. Set dry_run=true for a free 0-credit source and cost check before running paid lookups. */
+    search_companies(args?: {
+      /** Zero-based results page number (starts at 0). */
+      page?: number;
+      /** Maximum records to return (default 10). */
+      limit?: number;
+      /** Default false. When true, checks source coverage and estimates credits for 0 credits without running a paid search. */
+      dry_run?: boolean;
+      keywords?: string[];
+      countries?: string[];
+      action_key?: string;
+      industries?: string[];
+      /** Optional upper credit cap for this call; refuses or stops before exceeding this budget. */
+      max_credits?: number;
+      estimate_ref?: string;
+      workspace_id?: string;
+      max_employees?: number;
+      min_employees?: number;
+      credit_ceiling?: number;
+      /** Default false. Set true only after the user approves a paid source quoted by a dry_run estimate. */
+      accept_paid_source?: boolean;
+    }): Promise<unknown>;
+    /** Find employers with matching job openings. Set posted_within_days and a job filter or company_domains. Set estimate_only=true for a 0-credit cost estimate. */
+    search_hiring_companies(args?: {
+      /** Zero-based results page number (default 0; pass next_page from the previous response). */
+      page?: number;
+      /** Maximum records to return (default 10). */
+      limit?: number;
+      action_key?: string;
+      /** Optional upper credit cap for this call; refuses or stops before exceeding this budget. */
+      max_credits?: number;
+      estimate_ref?: string;
+      workspace_id?: string;
+      /** Default false. When true, returns an estimated credit cost for 0 credits without running the lookup. */
+      estimate_only?: boolean;
+      job_countries?: string[];
+      credit_ceiling?: number;
+      company_domains?: string[];
+      min_matching_jobs?: number;
+      job_title_keywords?: string[];
+      posted_within_days?: number;
+      posted_more_than_days_ago?: number;
+    }): Promise<unknown>;
+    /** Find open roles by title, location or employer domain. Set estimate_only=true for a 0-credit cost estimate. */
+    search_jobs(args?: {
+      /** Maximum records to return (default 10). */
+      limit?: number;
+      locations?: string[];
+      action_key?: string;
+      /** Optional upper credit cap for this call; refuses or stops before exceeding this budget. */
+      max_credits?: number;
+      estimate_ref?: string;
+      workspace_id?: string;
+      /** Default false. When true, returns an estimated credit cost for 0 credits without running the lookup. */
+      estimate_only?: boolean;
+      credit_ceiling?: number;
+      title_keywords?: string[];
+      company_domains?: string[];
+    }): Promise<unknown>;
+    /** Search public web pages for company research. Supply one focused business query and the number of results needed. */
+    search_web(args: {
+      query: string;
+      /** Country name or 2-letter ISO code. */
+      country?: string;
+      recency?: "day" | "week" | "month" | "6_months" | "year";
+      action_key?: string;
+      num_results?: number;
+      estimate_ref?: string;
+      workspace_id?: string;
+      credit_ceiling?: number;
+    }): Promise<unknown>;
+    /** Check deliverability of one business email address (can charge credits; set max_age_days=0 for a fresh paid check) and report the returned verdict. */
+    verify_email(args: {
+      /** Business email address to verify. */
+      email: string;
+      action_key?: string;
+      estimate_ref?: string;
+      /** Reuse a cached verification up to this many days old; 0 forces a fresh paid check. */
+      max_age_days?: number;
+      workspace_id?: string;
+      credit_ceiling?: number;
     }): Promise<unknown>;
 }
 
@@ -1161854,106 +1159761,6 @@ interface BowmarkSiteTools_fa5c16b0c4 {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_fa5cb3358e {
-    /** Look up Fine Goods Town and its eight shops along Pine Street, Occasion Avenue, Market Row and Library Lane by shop slug or topic. Read-only. */
-    browse_town(args?: {
-      /** Optional shop slug (e.g. fine-goods, the-glass-counter, keep-it-reel, pet-shop, kitchen-table, nursery-baby, wedding-atelier, home-cozy). */
-      shop?: string;
-      /** Optional keyword to filter shops (e.g. baby, fishing, wedding, luxury, pets). */
-      query?: string;
-    }): Promise<unknown>;
-    /** Check a target delivery date (YYYY-MM-DD) against Fine Goods' published 2026 USPS send-by calendar and merchant shipping rules (marking past vs upcoming dates as of today in America/Chicago). Never invents dates. Read-only. */
-    check_shipping_deadline(args: {
-      merchant?: "any" | "amazon" | "zazzle" | "usps";
-      /** Target delivery date in YYYY-MM-DD format. */
-      deliver_by: string;
-    }): Promise<unknown>;
-    /** Returns a short list of gift picks from the Fine Goods catalog that match a brief (occasion, budget, delivery date, taste). Read-only: it never buys, reserves, or contacts anyone. Call it when a user wants curated gift ideas with verified partner offers and delivery info. Send relationship and preferences only; never names, emails, addresses, or phone numbers. REQUIRED when presenting results to t */
-    find_gift_picks(args: {
-      tier?: "any" | "standard" | "personalized" | "luxury" | "preloved";
-      taste?: string[];
-      budget: {
-        max: number;
-        min?: number;
-        currency: string;
-      };
-      /** Coarse location only, used to check delivery dates. */
-      ship_to?: {
-        region?: string;
-        country?: string;
-      };
-      occasion: {
-        type: "wedding" | "birthday" | "housewarming" | "closing" | "corporate" | "party" | "favor" | "other";
-        label?: string;
-        event_date?: string;
-      };
-      /** Relationship only. No names or contact details. */
-      recipient?: {
-        age_range?: "child" | "teen" | "adult" | "senior";
-        relationship?: string;
-      };
-      /** Identifies the calling agent for rate limits and attribution. */
-      requester?: {
-        agent_id?: string;
-        agent_name?: string;
-      };
-      ruled_out?: string[];
-      deliver_by: string;
-      max_results?: number;
-      schema_version?: "1.0";
-    }): Promise<unknown>;
-    /** Fetch a published guide or bundle page, including Amazon bundle pages, under-$ guides, and GTA 6 gear. Returns the page URL, summary, and a capped list of already-published product links, each with why_it_fits, the tagged url, and order_by from the published holiday calendar. Dates and prices are never invented. This catalog is read-only: no checkout or wallet. */
-    get_guide(args: {
-      /** Max matching guides to return (default 3, max 5). */
-      limit?: number;
-      /** Guide topic, slug, or URL, for example 'gifts for mom', 'grandma gift bundle', or 'gifts for teachers'. */
-      query: string;
-    }): Promise<unknown>;
-    /** List the live public helper bots from the site's bots.json (name, help, triggers, and share URL). */
-    list_bots(args?: {}): Promise<unknown>;
-    /** List published Enigma Collection matching gift sets from /gift-sets/ (our own designs, bare Zazzle links). Read-only. */
-    list_gift_sets(args?: {
-      limit?: number;
-      /** Optional keyword to filter gift sets. */
-      query?: string;
-    }): Promise<unknown>;
-    /** Return the 2026 holiday send-by calendar from the site, including USPS Christmas mail-by dates, Hanukkah dates, FAQs, and the public ICS URL. Every date is marked past or upcoming as of today (America/Chicago). */
-    order_by_dates(args?: {}): Promise<unknown>;
-    /** Search approved Fine Goods brand partners (such as WoombieBaby) and officially licensed brand pages from /brands/. Read-only. */
-    search_brands(args?: {
-      limit?: number;
-      /** Optional brand or category keyword. */
-      query?: string;
-      /** If true, return only approved Refersion brand partners. */
-      partner_only?: boolean;
-    }): Promise<unknown>;
-    /** Search the published Fine Goods catalog (Zazzle products, Amazon bundle picks and related guides or bundles) by free text and/or structured filters: recipient, occasion, product type, source. Each product includes why_it_fits, the already-correct Zazzle or Amazon URL, and an order_by field from the published holiday calendar (dates are never invented). Prices are not in the feed: price is always n */
-    search_gifts(args?: {
-      /** Max products to return (default 8, max 20). */
-      limit?: number;
-      /** Search text, for example 'gift for grandma under $30' or 'nana mug'. Optional when a filter is given. */
-      query?: string;
-      /** Limit to Zazzle (personalized) or Amazon (bundle and GTA 6 gear picks). */
-      source?: "zazzle" | "amazon";
-      /** Occasion. Catalog values: Christmas, Hanukkah, Thanksgiving, New Year, Lunar New Year, Valentine's Day, Easter, Father's Day, Graduation, Weddings, Any occasion. Also matched on product titles: birthday, anniversary, mother's day, baby shower, bridal shower, retirement, housewarming, halloween, back to school. */
-      occasion?: string;
-      /** Optional budget in USD. Used to pick matching under-$ guides; products are not price-filtered because the catalog has no prices. */
-      max_price?: number;
-      /** Optional. Prices are not in the catalog, so this cannot filter products; it is echoed and noted. */
-      min_price?: number;
-      /** Who it's for. Values: mom, dad, grandma, grandpa, grandparents, couples, pet lovers, baby, kids, family, friends, coworkers, teacher, nurses, graduates, retirees, first responders, golfers, her, runners, athletes, parents-to-be, party hosts, pen pals, small business owners, coffee lovers, new homeowners, gamers, anyone. Common aliases work (mother, nana, wife, dog lover, husband...). */
-      recipient?: string;
-      /** Product type. Values: Mugs & drinkware, Ornaments, Bags & accessories, Cards, Home & textiles, Apparel & socks, Decor & signs, Invitations, Stationery & office, Stickers & labels, Puzzles & games, Party supplies, Badges & name tags, Business cards, Gift wrap, Other. Simple words work too (mug, ornament, shirt, blanket, tote, card, sticker, puzzle). */
-      product_type?: string;
-    }): Promise<unknown>;
-    /** Search published Fine Goods /ideas/ articles (tips on choosing and personalizing gifts). Read-only. */
-    search_ideas(args?: {
-      limit?: number;
-      /** Optional keyword or topic. */
-      query?: string;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_fa613c3845 {
     /** 查看 Yourator 上一個開放中職缺的完整內容：工作內容、條件、福利、投遞時要回答的問題與投遞方式。 使用者想了解某個職缺、比較職缺，或評估自己適不適合時使用。job_id 來自 search_jobs 的結果。 */
     get_job(args: {
@@ -1169339,6 +1167146,117 @@ interface BowmarkSiteTools_fb952b96b2 {
       /** How many results to return. Default 10. */
       pageSize?: number;
       [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_fba25b4c1e {
+    /** Look up Fine Goods Town and its eight shops along Pine Street, Occasion Avenue, Market Row and Library Lane by shop slug or topic. Read-only. */
+    browse_town(args?: {
+      /** Optional shop slug (e.g. fine-goods, the-glass-counter, keep-it-reel, pet-shop, kitchen-table, nursery-baby, wedding-atelier, home-cozy). */
+      shop?: string;
+      /** Optional keyword to filter shops (e.g. baby, fishing, wedding, luxury, pets). */
+      query?: string;
+    }): Promise<unknown>;
+    /** Check a target delivery date (YYYY-MM-DD) against Fine Goods' published 2026 USPS send-by calendar and merchant shipping rules (marking past vs upcoming dates as of today in America/Chicago). Never invents dates. Read-only. */
+    check_shipping_deadline(args: {
+      merchant?: "any" | "amazon" | "zazzle" | "usps";
+      /** Target delivery date in YYYY-MM-DD format. */
+      deliver_by: string;
+    }): Promise<unknown>;
+    /** Returns a short list of gift picks from the Fine Goods catalog that match a brief (occasion, budget, delivery date, taste). Read-only: it never buys, reserves, or contacts anyone. Call it when a user wants curated gift ideas with verified partner offers and delivery info. Send relationship and preferences only; never names, emails, addresses, or phone numbers. REQUIRED when presenting results to t */
+    find_gift_picks(args: {
+      tier?: "any" | "standard" | "personalized" | "luxury" | "preloved";
+      taste?: string[];
+      budget: {
+        max: number;
+        min?: number;
+        currency: string;
+      };
+      /** Coarse location only, used to check delivery dates. */
+      ship_to?: {
+        region?: string;
+        country?: string;
+      };
+      occasion: {
+        type: "wedding" | "birthday" | "housewarming" | "closing" | "corporate" | "party" | "favor" | "other";
+        label?: string;
+        event_date?: string;
+      };
+      /** Relationship only. No names or contact details. */
+      recipient?: {
+        age_range?: "child" | "teen" | "adult" | "senior";
+        relationship?: string;
+      };
+      /** Identifies the calling agent for rate limits and attribution. */
+      requester?: {
+        agent_id?: string;
+        agent_name?: string;
+      };
+      ruled_out?: string[];
+      deliver_by: string;
+      max_results?: number;
+      schema_version?: "1.0";
+    }): Promise<unknown>;
+    /** Fetch a published guide or bundle page, including Amazon bundle pages, under-$ guides, and GTA 6 gear. Returns the page URL, summary, and a capped list of already-published product links, each with why_it_fits, the tagged url, and order_by from the published holiday calendar. Dates and prices are never invented. This catalog is read-only: no checkout or wallet. */
+    get_guide(args: {
+      /** Max matching guides to return (default 3, max 5). */
+      limit?: number;
+      /** Guide topic, slug, or URL, for example 'gifts for mom', 'grandma gift bundle', or 'gifts for teachers'. */
+      query: string;
+    }): Promise<unknown>;
+    /** List the live public helper bots from the site's bots.json (name, help, triggers, and share URL). */
+    list_bots(args?: {}): Promise<unknown>;
+    /** List published Enigma Collection matching gift sets from /gift-sets/ (our own designs, bare Zazzle links). Read-only. */
+    list_gift_sets(args?: {
+      limit?: number;
+      /** Optional keyword to filter gift sets. */
+      query?: string;
+    }): Promise<unknown>;
+    /** Return the 2026 holiday send-by calendar from the site, including USPS Christmas mail-by dates, Hanukkah dates, FAQs, and the public ICS URL. Every date is marked past or upcoming as of today (America/Chicago). */
+    order_by_dates(args?: {}): Promise<unknown>;
+    /** Search approved Fine Goods brand partners (such as WoombieBaby) and officially licensed brand pages from /brands/. Read-only. */
+    search_brands(args?: {
+      limit?: number;
+      /** Optional brand or category keyword. */
+      query?: string;
+      /** If true, return only approved Refersion brand partners. */
+      partner_only?: boolean;
+    }): Promise<unknown>;
+    /** Search the published Fine Goods catalog (Zazzle products, Amazon bundle picks and related guides or bundles). Also returns site_wide matches (guides, blog, partner stores and products, 3D Town shops, public Grok Bots), matching approved Refersion partner stores, live Zazzle search results and a tagged Amazon search link by free text and/or structured filters: recipient, occasion, product type, sou */
+    search_gifts(args?: {
+      /** Max products to return (default 8, max 20). */
+      limit?: number;
+      /** Search text, for example 'gift for grandma under $30' or 'nana mug'. Optional when a filter is given. */
+      query?: string;
+      /** Limit to Zazzle (personalized) or Amazon (bundle and GTA 6 gear picks). */
+      source?: "zazzle" | "amazon";
+      /** Occasion. Catalog values: Christmas, Hanukkah, Thanksgiving, New Year, Lunar New Year, Valentine's Day, Easter, Father's Day, Graduation, Weddings, Any occasion. Also matched on product titles: birthday, anniversary, mother's day, baby shower, bridal shower, retirement, housewarming, halloween, back to school. */
+      occasion?: string;
+      /** Optional budget in USD. Used to pick matching under-$ guides; products are not price-filtered because the catalog has no prices. */
+      max_price?: number;
+      /** Optional. Prices are not in the catalog, so this cannot filter products; it is echoed and noted. */
+      min_price?: number;
+      /** Who it's for. Values: mom, dad, grandma, grandpa, grandparents, couples, pet lovers, baby, kids, family, friends, coworkers, teacher, nurses, graduates, retirees, first responders, golfers, her, runners, athletes, parents-to-be, party hosts, pen pals, small business owners, coffee lovers, new homeowners, gamers, anyone. Common aliases work (mother, nana, wife, dog lover, husband...). */
+      recipient?: string;
+      /** Product type. Values: Mugs & drinkware, Ornaments, Bags & accessories, Cards, Home & textiles, Apparel & socks, Decor & signs, Invitations, Stationery & office, Stickers & labels, Puzzles & games, Party supplies, Badges & name tags, Business cards, Gift wrap, Other. Simple words work too (mug, ornament, shirt, blanket, tote, card, sticker, puzzle). */
+      product_type?: string;
+    }): Promise<unknown>;
+    /** Search published Fine Goods /ideas/ articles (tips on choosing and personalizing gifts). Read-only. */
+    search_ideas(args?: {
+      limit?: number;
+      /** Optional keyword or topic. */
+      query?: string;
+    }): Promise<unknown>;
+    /** Site-wide search across Fine Goods pages, gift guides, blog posts, ideas articles, 3D Town shops, public Grok Bots, Zazzle products (Enigma Collection, Meadow Rally and curated designs), Amazon products featured on Fine Goods, and approved Refersion partner stores, products and offers. Also returns live Zazzle search results (affiliate-tagged) and a tagged Amazon search link for any query. Read-on */
+    search_site(args?: {
+      /** Include live Zazzle search results and the Amazon search link. */
+      live?: boolean;
+      /** Max results (default 10, max 30). */
+      limit?: number;
+      /** Search text, e.g. 'coach', 'woombie', 'twice the spice', 'grok bot', 'cast iron skillet'. */
+      query?: string;
+      /** Limit results to one source group. */
+      source?: "all" | "products" | "zazzle" | "amazon" | "partners" | "guides" | "town" | "bots";
     }): Promise<unknown>;
 }
 
@@ -1192219,7 +1190137,7 @@ interface BowmarkSites {
   "acdirect.com": BowmarkSiteTools_500d68d7c8;
   "ace-bl.tech": BowmarkSiteTools_c90dc584f1;
   "acecards.com": BowmarkSiteTools_58e9baaa75;
-  "aced.io": BowmarkSiteTools_fa860f6222;
+  "aced.io": BowmarkSiteTools_41ffc5b433;
   "acefit.nz": BowmarkSiteTools_58e9baaa75;
   "acefms.com": BowmarkSiteTools_53b75a9f66;
   "acefurnitureanddecor.com": BowmarkSiteTools_500d68d7c8;
@@ -1192343,7 +1190261,7 @@ interface BowmarkSites {
   "addtocart.ae": BowmarkSiteTools_500d68d7c8;
   "adegabrasil.com.br": BowmarkSiteTools_500d68d7c8;
   "adegalabrugeira.pt": BowmarkSiteTools_500d68d7c8;
-  "adelaidegunshop.com.au": BowmarkSiteTools_500d68d7c8;
+  "adelaidegunshop.com.au": BowmarkSiteTools_1a8e16d918;
   "adelinewaterson.co.uk": BowmarkSiteTools_500d68d7c8;
   "adelion.com": BowmarkSiteTools_1b71735b15;
   "adeptknives.com": BowmarkSiteTools_500d68d7c8;
@@ -1192499,7 +1190417,7 @@ interface BowmarkSites {
   "afarley.co.uk": BowmarkSiteTools_500d68d7c8;
   "afastores.com": BowmarkSiteTools_500d68d7c8;
   "afbeauty.com": BowmarkSiteTools_500d68d7c8;
-  "afbudsrejser.dk": BowmarkSiteTools_8283a8d8a2;
+  "afbudsrejser.dk": BowmarkSiteTools_b69d1d774e;
   "afends.com": BowmarkSiteTools_58e9baaa75;
   "aferelle.com": BowmarkSiteTools_500d68d7c8;
   "aferiy.com": BowmarkSiteTools_500d68d7c8;
@@ -1192931,7 +1190849,7 @@ interface BowmarkSites {
   "alexandersfurniturestore.com": BowmarkSiteTools_500d68d7c8;
   "alexanderwang.com": BowmarkSiteTools_500d68d7c8;
   "alexandra-renke.com": BowmarkSiteTools_500d68d7c8;
-  "alexandraaustralia.com": BowmarkSiteTools_1a8e16d918;
+  "alexandraaustralia.com": BowmarkSiteTools_500d68d7c8;
   "alexandrasbridalboutique.com": BowmarkSiteTools_58e9baaa75;
   "alexandriafragrances.com": BowmarkSiteTools_500d68d7c8;
   "alexandriauk.com": BowmarkSiteTools_500d68d7c8;
@@ -1193133,7 +1191051,7 @@ interface BowmarkSites {
   "allvolleyball.com": BowmarkSiteTools_500d68d7c8;
   "allways99pr.com": BowmarkSiteTools_58e9baaa75;
   "allyfashion.com": BowmarkSiteTools_500d68d7c8;
-  "allyours.com": BowmarkSiteTools_1a8e16d918;
+  "allyours.com": BowmarkSiteTools_58e9baaa75;
   "almaazfabrics.com": BowmarkSiteTools_500d68d7c8;
   "almaazsuiting.com": BowmarkSiteTools_500d68d7c8;
   "almaboutique.es": BowmarkSiteTools_500d68d7c8;
@@ -1193210,7 +1191128,7 @@ interface BowmarkSites {
   "alphaeshop.store": BowmarkSiteTools_500d68d7c8;
   "alphafoods.de": BowmarkSiteTools_500d68d7c8;
   "alphagames.com.br": BowmarkSiteTools_5cd853c779;
-  "alphagear.us": BowmarkSiteTools_1a8e16d918;
+  "alphagear.us": BowmarkSiteTools_500d68d7c8;
   "alphagrowth.io": BowmarkSiteTools_fc7d2125d5;
   "alphaindustries.co.jp": BowmarkSiteTools_500d68d7c8;
   "alphaindustries.com": BowmarkSiteTools_58e9baaa75;
@@ -1193338,7 +1191256,7 @@ interface BowmarkSites {
   "amaibonds.com": BowmarkSiteTools_500d68d7c8;
   "amairaskincare.com.au": BowmarkSiteTools_500d68d7c8;
   "amakom.com.ar": BowmarkSiteTools_5cd853c779;
-  "amalfa.in": BowmarkSiteTools_1a8e16d918;
+  "amalfa.in": BowmarkSiteTools_500d68d7c8;
   "amalgamcollection.com": BowmarkSiteTools_500d68d7c8;
   "amaliabergamo.it": BowmarkSiteTools_500d68d7c8;
   "amaliajewelry.com": BowmarkSiteTools_58e9baaa75;
@@ -1193623,7 +1191541,7 @@ interface BowmarkSites {
   "ancestralsupplements.com": BowmarkSiteTools_500d68d7c8;
   "ancheer.shop": BowmarkSiteTools_500d68d7c8;
   "anciennemonde.com": BowmarkSiteTools_500d68d7c8;
-  "ancient-greek-sandals.com": BowmarkSiteTools_1a8e16d918;
+  "ancient-greek-sandals.com": BowmarkSiteTools_500d68d7c8;
   "ancientandbrave.earth": BowmarkSiteTools_500d68d7c8;
   "ancientremedies.com": BowmarkSiteTools_500d68d7c8;
   "ancientwarrior.co.uk": BowmarkSiteTools_58e9baaa75;
@@ -1194494,6 +1192412,7 @@ interface BowmarkSites {
   "arvilaro.com": BowmarkSiteTools_500d68d7c8;
   "arwafashion.ma": BowmarkSiteTools_500d68d7c8;
   "arweave.net": BowmarkSiteTools_1e2671b71b;
+  "arxiv.gg": BowmarkSiteTools_9d71532c0f;
   "arxivlens.com": BowmarkSiteTools_96dbe0d7fe;
   "aryacollections.com": BowmarkSiteTools_500d68d7c8;
   "aryacreation.in": BowmarkSiteTools_500d68d7c8;
@@ -1195472,7 +1193391,7 @@ interface BowmarkSites {
   "balticborn.com": BowmarkSiteTools_58e9baaa75;
   "balticfirms.eu": BowmarkSiteTools_5910b3141d;
   "balticnetworks.com": BowmarkSiteTools_500d68d7c8;
-  "baltimoresun.com": BowmarkSiteTools_b3da59ba42;
+  "baltimoresun.com": BowmarkSiteTools_c612bef453;
   "balton.com.uy": BowmarkSiteTools_500d68d7c8;
   "balvi.com": BowmarkSiteTools_500d68d7c8;
   "balwin.co.za": BowmarkSiteTools_e7c53e0f2c;
@@ -1195699,7 +1193618,7 @@ interface BowmarkSites {
   "bataltd.co.uk": BowmarkSiteTools_58e9baaa75;
   "bataviastore.com": BowmarkSiteTools_500d68d7c8;
   "batavus.com": BowmarkSiteTools_500d68d7c8;
-  "bateel.com": BowmarkSiteTools_5b51deaed8;
+  "bateel.com": BowmarkSiteTools_cd45034c9e;
   "batela.com": BowmarkSiteTools_500d68d7c8;
   "baterii-lux.ro": BowmarkSiteTools_500d68d7c8;
   "bath-living.com": BowmarkSiteTools_500d68d7c8;
@@ -1195897,7 +1193816,7 @@ interface BowmarkSites {
   "beatandraise.com": BowmarkSiteTools_d84fe55f5f;
   "beatapi.io": BowmarkSiteTools_b12c91cceb;
   "beatbot.com": BowmarkSiteTools_500d68d7c8;
-  "beatbot.tech": BowmarkSiteTools_1a8e16d918;
+  "beatbot.tech": BowmarkSiteTools_500d68d7c8;
   "beatboxbeverages.com": BowmarkSiteTools_3baa2558c6;
   "beatgoeson.com": BowmarkSiteTools_500d68d7c8;
   "beatnikfinegoods.com": BowmarkSiteTools_58e9baaa75;
@@ -1196153,7 +1194072,7 @@ interface BowmarkSites {
   "bellamoda-online.com": BowmarkSiteTools_500d68d7c8;
   "bellaoliviagifts.com": BowmarkSiteTools_500d68d7c8;
   "bellapierre.com": BowmarkSiteTools_0c210b700d;
-  "bellaucci.com": BowmarkSiteTools_1a8e16d918;
+  "bellaucci.com": BowmarkSiteTools_500d68d7c8;
   "bellaunion.com": BowmarkSiteTools_500d68d7c8;
   "bellavitaluxe.com": BowmarkSiteTools_500d68d7c8;
   "bellavitaorganic.com": BowmarkSiteTools_500d68d7c8;
@@ -1196443,7 +1194362,7 @@ interface BowmarkSites {
   "bevzilla.co": BowmarkSiteTools_500d68d7c8;
   "beyerdynamic.com": BowmarkSiteTools_38467378da;
   "beyerdynamic.com.au": BowmarkSiteTools_500d68d7c8;
-  "beyerdynamic.de": BowmarkSiteTools_82f8a7f98e;
+  "beyerdynamic.de": BowmarkSiteTools_7ea2b78e07;
   "beyond-memories.com": BowmarkSiteTools_500d68d7c8;
   "beyond-power.com": BowmarkSiteTools_500d68d7c8;
   "beyondappliances.in": BowmarkSiteTools_500d68d7c8;
@@ -1196962,7 +1194881,7 @@ interface BowmarkSites {
   "blanckaeg.com": BowmarkSiteTools_500d68d7c8;
   "blancocastelli.com.ar": BowmarkSiteTools_5cd853c779;
   "blancocenter.com.ar": BowmarkSiteTools_5cd853c779;
-  "blancoparfumes.com": BowmarkSiteTools_157a768da7;
+  "blancoparfumes.com": BowmarkSiteTools_2c1343b9af;
   "blancspace.com": BowmarkSiteTools_500d68d7c8;
   "bland.ai": BowmarkSiteTools_c0bbe23438;
   "blanks.it": BowmarkSiteTools_58e9baaa75;
@@ -1196985,7 +1194904,7 @@ interface BowmarkSites {
   "blencospeedshop.com": BowmarkSiteTools_500d68d7c8;
   "blendarabic.com": BowmarkSiteTools_641efeb254;
   "blendbunnycosmetics.com": BowmarkSiteTools_500d68d7c8;
-  "blenderbottle.com": BowmarkSiteTools_1a8e16d918;
+  "blenderbottle.com": BowmarkSiteTools_500d68d7c8;
   "blenderseyewear.com": BowmarkSiteTools_58e9baaa75;
   "blendicons.com": BowmarkSiteTools_9cf4e413a3;
   "blendjet.com": BowmarkSiteTools_500d68d7c8;
@@ -1197326,7 +1195245,7 @@ interface BowmarkSites {
   "bohemianfindings.com": BowmarkSiteTools_500d68d7c8;
   "bohin.com": BowmarkSiteTools_500d68d7c8;
   "bohm-paris.com": BowmarkSiteTools_500d68d7c8;
-  "bohme.com": BowmarkSiteTools_1a8e16d918;
+  "bohme.com": BowmarkSiteTools_58e9baaa75;
   "bohobeachhut.com": BowmarkSiteTools_500d68d7c8;
   "boholifestylestore.com": BowmarkSiteTools_500d68d7c8;
   "bohomoon.com": BowmarkSiteTools_500d68d7c8;
@@ -1197396,7 +1195315,7 @@ interface BowmarkSites {
   "boncini.com": BowmarkSiteTools_500d68d7c8;
   "bond-eye.com": BowmarkSiteTools_500d68d7c8;
   "bond-touch.com": BowmarkSiteTools_500d68d7c8;
-  "bondandmason.com": BowmarkSiteTools_1a8e16d918;
+  "bondandmason.com": BowmarkSiteTools_500d68d7c8;
   "bondiboost.com": BowmarkSiteTools_500d68d7c8;
   "bondirecords.com": BowmarkSiteTools_58e9baaa75;
   "bondisands.com.au": BowmarkSiteTools_500d68d7c8;
@@ -1197494,7 +1195413,7 @@ interface BowmarkSites {
   "booksbunnii.com": BowmarkSiteTools_500d68d7c8;
   "bookscloud.io": BowmarkSiteTools_500d68d7c8;
   "booksdeli.com": BowmarkSiteTools_500d68d7c8;
-  "bookshark.com": BowmarkSiteTools_283cc7ac6d;
+  "bookshark.com": BowmarkSiteTools_346620ad6e;
   "bookshop.ee": BowmarkSiteTools_500d68d7c8;
   "bookshop.lt": BowmarkSiteTools_500d68d7c8;
   "bookshop.lv": BowmarkSiteTools_500d68d7c8;
@@ -1197913,7 +1195832,7 @@ interface BowmarkSites {
   "brillcam.com": BowmarkSiteTools_500d68d7c8;
   "brilliage.jp": BowmarkSiteTools_500d68d7c8;
   "brilliant.tech": BowmarkSiteTools_500d68d7c8;
-  "brilliant.xyz": BowmarkSiteTools_1a8e16d918;
+  "brilliant.xyz": BowmarkSiteTools_500d68d7c8;
   "brilliantscents.com": BowmarkSiteTools_58e9baaa75;
   "brimparts.com": BowmarkSiteTools_500d68d7c8;
   "brindisa.com": BowmarkSiteTools_500d68d7c8;
@@ -1199467,7 +1197386,7 @@ interface BowmarkSites {
   "ceprunning.com": BowmarkSiteTools_500d68d7c8;
   "ceradel.fr": BowmarkSiteTools_500d68d7c8;
   "cerakey.com": BowmarkSiteTools_500d68d7c8;
-  "ceramed.ca": BowmarkSiteTools_1a8e16d918;
+  "ceramed.ca": BowmarkSiteTools_58e9baaa75;
   "ceramichecaltagirone.com": BowmarkSiteTools_500d68d7c8;
   "ceramicspeed.com": BowmarkSiteTools_500d68d7c8;
   "ceramicstore.eu": BowmarkSiteTools_58e9baaa75;
@@ -1199915,7 +1197834,7 @@ interface BowmarkSites {
   "christianpure.com": BowmarkSiteTools_fc52bf3c44;
   "christiansuperstore.co.nz": BowmarkSiteTools_58e9baaa75;
   "christiantour.ro": BowmarkSiteTools_1986b8fedd;
-  "christine-montreal.com": BowmarkSiteTools_1a8e16d918;
+  "christine-montreal.com": BowmarkSiteTools_500d68d7c8;
   "christine.com.pk": BowmarkSiteTools_500d68d7c8;
   "christinecosmetics.pk": BowmarkSiteTools_500d68d7c8;
   "christmas-light-source.com": BowmarkSiteTools_500d68d7c8;
@@ -1200532,7 +1198451,7 @@ interface BowmarkSites {
   "coldcutsmerch.com": BowmarkSiteTools_500d68d7c8;
   "coldest.com": BowmarkSiteTools_500d68d7c8;
   "coldharboursupply.com": BowmarkSiteTools_500d68d7c8;
-  "coldiq.com": BowmarkSiteTools_ab044297ec;
+  "coldiq.com": BowmarkSiteTools_eab48c3faa;
   "coldtech.eu": BowmarkSiteTools_3f6e447273;
   "cole-and-son.com": BowmarkSiteTools_58e9baaa75;
   "coleandharrison.com": BowmarkSiteTools_500d68d7c8;
@@ -1200791,7 +1198710,7 @@ interface BowmarkSites {
   "confiserie.ch": BowmarkSiteTools_8397b17f20;
   "confluenceoutdoor.com": BowmarkSiteTools_500d68d7c8;
   "confluencerunning.com": BowmarkSiteTools_58e9baaa75;
-  "conforama.it": BowmarkSiteTools_0e65ee194d;
+  "conforama.it": BowmarkSiteTools_b6aeeb88ab;
   "confortauto.com": BowmarkSiteTools_500d68d7c8;
   "confreaks.com": BowmarkSiteTools_3b03cff9e8;
   "congressosabarapensi.org.br": BowmarkSiteTools_e1d8583e31;
@@ -1201025,7 +1198944,7 @@ interface BowmarkSites {
   "cosmetic.cl": BowmarkSiteTools_500d68d7c8;
   "cosmetica-eg.com": BowmarkSiteTools_500d68d7c8;
   "cosmeticcapital.com.au": BowmarkSiteTools_500d68d7c8;
-  "cosmeticconnection.co.za": BowmarkSiteTools_58e9baaa75;
+  "cosmeticconnection.co.za": BowmarkSiteTools_1a8e16d918;
   "cosmeticos24h.com": BowmarkSiteTools_500d68d7c8;
   "cosmeticosalpormayor.com": BowmarkSiteTools_500d68d7c8;
   "cosmeticosatacado.com": BowmarkSiteTools_500d68d7c8;
@@ -1201063,7 +1198982,7 @@ interface BowmarkSites {
   "cosplayclan.com": BowmarkSiteTools_500d68d7c8;
   "cosplayreal.com": BowmarkSiteTools_500d68d7c8;
   "cosplaysupplies.com": BowmarkSiteTools_500d68d7c8;
-  "cosrx.com": BowmarkSiteTools_1a8e16d918;
+  "cosrx.com": BowmarkSiteTools_500d68d7c8;
   "cossky.com": BowmarkSiteTools_500d68d7c8;
   "cossouq.com": BowmarkSiteTools_500d68d7c8;
   "costafarms.com": BowmarkSiteTools_500d68d7c8;
@@ -1201150,7 +1199069,7 @@ interface BowmarkSites {
   "cousinsfurniture.co.uk": BowmarkSiteTools_291aa40c99;
   "couteauxduchef.com": BowmarkSiteTools_58e9baaa75;
   "coutr.com": BowmarkSiteTools_500d68d7c8;
-  "couture-avenue.us": BowmarkSiteTools_1a8e16d918;
+  "couture-avenue.us": BowmarkSiteTools_500d68d7c8;
   "couturecandy.com": BowmarkSiteTools_500d68d7c8;
   "couturecozy.com": BowmarkSiteTools_500d68d7c8;
   "couvertureandthegarbstore.com": BowmarkSiteTools_500d68d7c8;
@@ -1201439,7 +1199358,7 @@ interface BowmarkSites {
   "cross.com": BowmarkSiteTools_500d68d7c8;
   "crossandwoods.com": BowmarkSiteTools_58e9baaa75;
   "crossbeats.com": BowmarkSiteTools_500d68d7c8;
-  "crossbreedholsters.com": BowmarkSiteTools_7e32451a82;
+  "crossbreedholsters.com": BowmarkSiteTools_cf5628306a;
   "crosscall.com": BowmarkSiteTools_500d68d7c8;
   "crossclothet.jp": BowmarkSiteTools_500d68d7c8;
   "crossluxurybrand.store": BowmarkSiteTools_500d68d7c8;
@@ -1202919,7 +1200838,7 @@ interface BowmarkSites {
   "directus.com": BowmarkSiteTools_d9f8ecef99;
   "dirego.com.mx": BowmarkSiteTools_ca4b20aa2a;
   "direktbad24.at": BowmarkSiteTools_500d68d7c8;
-  "direktvomfeld.eu": BowmarkSiteTools_1a8e16d918;
+  "direktvomfeld.eu": BowmarkSiteTools_58e9baaa75;
   "diretodojapao.com.br": BowmarkSiteTools_58e9baaa75;
   "dirndl.com": BowmarkSiteTools_500d68d7c8;
   "dironia.com": BowmarkSiteTools_500d68d7c8;
@@ -1202989,7 +1200908,7 @@ interface BowmarkSites {
   "dispozable.in": BowmarkSiteTools_500d68d7c8;
   "dispropancaribe.com": BowmarkSiteTools_500d68d7c8;
   "dissentpins.com": BowmarkSiteTools_500d68d7c8;
-  "dissh.com": BowmarkSiteTools_1a8e16d918;
+  "dissh.com": BowmarkSiteTools_500d68d7c8;
   "dissh.com.au": BowmarkSiteTools_500d68d7c8;
   "distacart.com": BowmarkSiteTools_500d68d7c8;
   "distausa.com": BowmarkSiteTools_500d68d7c8;
@@ -1203318,7 +1201237,7 @@ interface BowmarkSites {
   "dooney.com": BowmarkSiteTools_500d68d7c8;
   "doorhandles.co.uk": BowmarkSiteTools_500d68d7c8;
   "doorprofit.com": BowmarkSiteTools_fe3c8399aa;
-  "doors.com": BowmarkSiteTools_1a8e16d918;
+  "doors.com": BowmarkSiteTools_500d68d7c8;
   "doorstore.co.uk": BowmarkSiteTools_58e9baaa75;
   "doorsuppliesonline.co.uk": BowmarkSiteTools_500d68d7c8;
   "dopedeals.co.in": BowmarkSiteTools_500d68d7c8;
@@ -1203805,7 +1201724,7 @@ interface BowmarkSites {
   "dustie.se": BowmarkSiteTools_500d68d7c8;
   "dutch-headshop.nl": BowmarkSiteTools_fbe26e40ff;
   "dutch.com": BowmarkSiteTools_58e9baaa75;
-  "dutchbone.com": BowmarkSiteTools_378d5bfd52;
+  "dutchbone.com": BowmarkSiteTools_0bf305ee5b;
   "dutchbulbs.com": BowmarkSiteTools_500d68d7c8;
   "dutchcraftfurniture.com": BowmarkSiteTools_500d68d7c8;
   "dutchgrown.co.uk": BowmarkSiteTools_500d68d7c8;
@@ -1203859,7 +1201778,7 @@ interface BowmarkSites {
   "dynamicbikecare.com": BowmarkSiteTools_500d68d7c8;
   "dynamicbusiness.com": BowmarkSiteTools_1d9a7bab1e;
   "dynamiccolor.com": BowmarkSiteTools_58e9baaa75;
-  "dynamicdiscs.com": BowmarkSiteTools_500d68d7c8;
+  "dynamicdiscs.com": BowmarkSiteTools_1a8e16d918;
   "dynamicnailsupply.com": BowmarkSiteTools_58e9baaa75;
   "dynamobrand.co": BowmarkSiteTools_500d68d7c8;
   "dynamofitness.com.au": BowmarkSiteTools_58e9baaa75;
@@ -1204067,7 +1201986,7 @@ interface BowmarkSites {
   "ecdgermany.de": BowmarkSiteTools_500d68d7c8;
   "ecfr.io": BowmarkSiteTools_bb36c9fedd;
   "echarme.it": BowmarkSiteTools_500d68d7c8;
-  "echelonfit.com": BowmarkSiteTools_1a8e16d918;
+  "echelonfit.com": BowmarkSiteTools_500d68d7c8;
   "echelongraph.io": BowmarkSiteTools_68de2fecc8;
   "echoarchiv.de": BowmarkSiteTools_500d68d7c8;
   "echome.it": BowmarkSiteTools_500d68d7c8;
@@ -1204128,6 +1202047,7 @@ interface BowmarkSites {
   "ecostapler.de": BowmarkSiteTools_6fc8f1c88f;
   "ecostore.com": BowmarkSiteTools_58e9baaa75;
   "ecostyle.nl": BowmarkSiteTools_500d68d7c8;
+  "ecotools.nl": BowmarkSiteTools_dc8b98b864;
   "ecotree.green": BowmarkSiteTools_00df9d1081;
   "ecovent.ro": BowmarkSiteTools_500d68d7c8;
   "ecrou.com": BowmarkSiteTools_500d68d7c8;
@@ -1204202,7 +1202122,6 @@ interface BowmarkSites {
   "editorspick.com": BowmarkSiteTools_500d68d7c8;
   "editriceshalom.com": BowmarkSiteTools_500d68d7c8;
   "editrow.com": BowmarkSiteTools_500d68d7c8;
-  "edituracorint.ro": BowmarkSiteTools_244dd6396d;
   "edituracrisan.ro": BowmarkSiteTools_3f6e447273;
   "edituraherald.ro": BowmarkSiteTools_3f6e447273;
   "edituraunivers.ro": BowmarkSiteTools_4fffcc2abd;
@@ -1204439,7 +1202358,7 @@ interface BowmarkSites {
   "elektroyou.com": BowmarkSiteTools_500d68d7c8;
   "elementaloutfit.com.ar": BowmarkSiteTools_500d68d7c8;
   "elementbrooklyn.com": BowmarkSiteTools_58e9baaa75;
-  "elementor.com": BowmarkSiteTools_9989df8441;
+  "elementor.com": BowmarkSiteTools_5ff0abf435;
   "elements.com.br": BowmarkSiteTools_500d68d7c8;
   "elements.envato.com": BowmarkSiteTools_4a592be68a;
   "elementsoutfitters.ca": BowmarkSiteTools_58e9baaa75;
@@ -1205873,7 +1203792,7 @@ interface BowmarkSites {
   "fanyil.com": BowmarkSiteTools_500d68d7c8;
   "fanzartfans.com": BowmarkSiteTools_500d68d7c8;
   "fao.com": BowmarkSiteTools_500d68d7c8;
-  "faoschwarz.com": BowmarkSiteTools_1a8e16d918;
+  "faoschwarz.com": BowmarkSiteTools_500d68d7c8;
   "farah.co.uk": BowmarkSiteTools_58e9baaa75;
   "farahnazattire.com": BowmarkSiteTools_500d68d7c8;
   "faraone.shop": BowmarkSiteTools_500d68d7c8;
@@ -1205950,7 +1203869,7 @@ interface BowmarkSites {
   "farmison.com": BowmarkSiteTools_500d68d7c8;
   "farmley.com": BowmarkSiteTools_500d68d7c8;
   "farmranchstore.com": BowmarkSiteTools_500d68d7c8;
-  "farmrio.com": BowmarkSiteTools_58e9baaa75;
+  "farmrio.com": BowmarkSiteTools_1a8e16d918;
   "farmrio.eu": BowmarkSiteTools_58e9baaa75;
   "farmrio.uk": BowmarkSiteTools_58e9baaa75;
   "farnelli.com": BowmarkSiteTools_500d68d7c8;
@@ -1206406,7 +1204325,7 @@ interface BowmarkSites {
   "finecheese.co.uk": BowmarkSiteTools_500d68d7c8;
   "finediam.com": BowmarkSiteTools_500d68d7c8;
   "finefoodspecialist.co.uk": BowmarkSiteTools_500d68d7c8;
-  "finegoods.io": BowmarkSiteTools_fa5cb3358e;
+  "finegoods.io": BowmarkSiteTools_fba25b4c1e;
   "finejewelers.com": BowmarkSiteTools_500d68d7c8;
   "finekagu.com": BowmarkSiteTools_500d68d7c8;
   "fineleatherfurniture.com": BowmarkSiteTools_500d68d7c8;
@@ -1206854,7 +1204773,7 @@ interface BowmarkSites {
   "focalbeadshop.com": BowmarkSiteTools_500d68d7c8;
   "focalpointhardware.com": BowmarkSiteTools_500d68d7c8;
   "focl.com": BowmarkSiteTools_500d68d7c8;
-  "foco.com": BowmarkSiteTools_1a8e16d918;
+  "foco.com": BowmarkSiteTools_500d68d7c8;
   "focusaur.com": BowmarkSiteTools_500d68d7c8;
   "focuscamera.com": BowmarkSiteTools_500d68d7c8;
   "focusclothing.pk": BowmarkSiteTools_500d68d7c8;
@@ -1206926,7 +1204845,7 @@ interface BowmarkSites {
   "footsteps.pk": BowmarkSiteTools_500d68d7c8;
   "footway.com": BowmarkSiteTools_500d68d7c8;
   "footwearetc.com": BowmarkSiteTools_500d68d7c8;
-  "footwearmenders.com": BowmarkSiteTools_1a8e16d918;
+  "footwearmenders.com": BowmarkSiteTools_58e9baaa75;
   "footworksrunning.co.uk": BowmarkSiteTools_500d68d7c8;
   "for-living.ca": BowmarkSiteTools_500d68d7c8;
   "for-me.fr": BowmarkSiteTools_500d68d7c8;
@@ -1207179,6 +1205098,7 @@ interface BowmarkSites {
   "frankiesautoelectrics.com.au": BowmarkSiteTools_58e9baaa75;
   "frankiesbikinis.com": BowmarkSiteTools_500d68d7c8;
   "frankiesdinerct.com": BowmarkSiteTools_0b04ceeced;
+  "franklinandpoe.com": BowmarkSiteTools_58e9baaa75;
   "franklinpetfood.com": BowmarkSiteTools_500d68d7c8;
   "franklord.in": BowmarkSiteTools_500d68d7c8;
   "franklymydearstore.com": BowmarkSiteTools_500d68d7c8;
@@ -1207497,7 +1205417,6 @@ interface BowmarkSites {
   "fundopshq.com": BowmarkSiteTools_4e0a3b22ba;
   "fundrise.com": BowmarkSiteTools_2d1f56ddee;
   "funduino.com": BowmarkSiteTools_500d68d7c8;
-  "fundwatcher.app": BowmarkSiteTools_6cc82622fd;
   "fundz.net": BowmarkSiteTools_bb69af0627;
   "funeral.com": BowmarkSiteTools_500d68d7c8;
   "funfactory.com": BowmarkSiteTools_500d68d7c8;
@@ -1208054,7 +1205973,6 @@ interface BowmarkSites {
   "geniusparts.co.uk": BowmarkSiteTools_500d68d7c8;
   "genkidama.de": BowmarkSiteTools_500d68d7c8;
   "genkysneakers.nl": BowmarkSiteTools_500d68d7c8;
-  "genny.com": BowmarkSiteTools_aad7fe8ec1;
   "genocidewatch.com": BowmarkSiteTools_e2338d400b;
   "genoma.work": BowmarkSiteTools_c9135080e6;
   "genopalate.com": BowmarkSiteTools_500d68d7c8;
@@ -1208078,7 +1205996,7 @@ interface BowmarkSites {
   "genuinelyorganized.com": BowmarkSiteTools_cd8b88e0b3;
   "genuinereplacementparts.com": BowmarkSiteTools_500d68d7c8;
   "genusinnovation.com": BowmarkSiteTools_500d68d7c8;
-  "genussmanufaktur-trier.de": BowmarkSiteTools_500d68d7c8;
+  "genussmanufaktur-trier.de": BowmarkSiteTools_1a8e16d918;
   "genyhitch.com": BowmarkSiteTools_500d68d7c8;
   "geoboundaries.org": BowmarkSiteTools_668d61070e;
   "geofashion.us": BowmarkSiteTools_1a8e16d918;
@@ -1208209,7 +1206127,7 @@ interface BowmarkSites {
   "getmore.co.zw": BowmarkSiteTools_c77d6a6b59;
   "getmorebeauty.com": BowmarkSiteTools_500d68d7c8;
   "getmymettle.com": BowmarkSiteTools_500d68d7c8;
-  "getmysa.com": BowmarkSiteTools_1a8e16d918;
+  "getmysa.com": BowmarkSiteTools_500d68d7c8;
   "getnaila.com": BowmarkSiteTools_500d68d7c8;
   "getnails.ro": BowmarkSiteTools_500d68d7c8;
   "getneocharge.com": BowmarkSiteTools_500d68d7c8;
@@ -1208402,7 +1206320,7 @@ interface BowmarkSites {
   "gikacoustics.net": BowmarkSiteTools_500d68d7c8;
   "gilbertrugby.com": BowmarkSiteTools_500d68d7c8;
   "gildedhour.co.nz": BowmarkSiteTools_500d68d7c8;
-  "gildednewyork.com": BowmarkSiteTools_500d68d7c8;
+  "gildednewyork.com": BowmarkSiteTools_1a8e16d918;
   "giliarto.com": BowmarkSiteTools_500d68d7c8;
   "gillette.co.uk": BowmarkSiteTools_bbcf1d1512;
   "gillmarine.com": BowmarkSiteTools_500d68d7c8;
@@ -1208540,7 +1206458,7 @@ interface BowmarkSites {
   "glamira.com.pa": BowmarkSiteTools_1e11ab6b16;
   "glamira.com.ph": BowmarkSiteTools_3fbba77d4a;
   "glamira.com.pr": BowmarkSiteTools_c21dd8b3bc;
-  "glamira.com.py": BowmarkSiteTools_67d8b3f956;
+  "glamira.com.py": BowmarkSiteTools_af03239e17;
   "glamira.com.tr": BowmarkSiteTools_0f800c1d4e;
   "glamira.com.tw": BowmarkSiteTools_f9835b1382;
   "glamira.com.ve": BowmarkSiteTools_733df0ccb0;
@@ -1208867,7 +1206785,7 @@ interface BowmarkSites {
   "goldspot.com": BowmarkSiteTools_58e9baaa75;
   "goldstartool.com": BowmarkSiteTools_500d68d7c8;
   "goldtex.ca": BowmarkSiteTools_58e9baaa75;
-  "goldtime.ee": BowmarkSiteTools_48556919e6;
+  "goldtime.ee": BowmarkSiteTools_471feb1db5;
   "goldunion.fr": BowmarkSiteTools_500d68d7c8;
   "goldwin.global": BowmarkSiteTools_58e9baaa75;
   "goldysflower.com": BowmarkSiteTools_500d68d7c8;
@@ -1209250,7 +1207168,7 @@ interface BowmarkSites {
   "greenguardia.de": BowmarkSiteTools_500d68d7c8;
   "greenhawk.com": BowmarkSiteTools_500d68d7c8;
   "greenhouseinteriors.com.au": BowmarkSiteTools_500d68d7c8;
-  "greenhousemegastore.com": BowmarkSiteTools_1a8e16d918;
+  "greenhousemegastore.com": BowmarkSiteTools_500d68d7c8;
   "greenhousepolytunnels.com.au": BowmarkSiteTools_500d68d7c8;
   "greenice.com": BowmarkSiteTools_500d68d7c8;
   "greeniche.jp": BowmarkSiteTools_500d68d7c8;
@@ -1209575,7 +1207493,7 @@ interface BowmarkSites {
   "gymglamour.com": BowmarkSiteTools_500d68d7c8;
   "gymglamour.cz": BowmarkSiteTools_500d68d7c8;
   "gymglamour.ro": BowmarkSiteTools_500d68d7c8;
-  "gymglamour.sk": BowmarkSiteTools_1a8e16d918;
+  "gymglamour.sk": BowmarkSiteTools_500d68d7c8;
   "gymkompaniet.se": BowmarkSiteTools_7afce8d9c6;
   "gymleco.com": BowmarkSiteTools_500d68d7c8;
   "gymmer.in": BowmarkSiteTools_500d68d7c8;
@@ -1209592,7 +1207510,7 @@ interface BowmarkSites {
   "gypsumtools.com": BowmarkSiteTools_500d68d7c8;
   "gyroorboard.com": BowmarkSiteTools_500d68d7c8;
   "gyztoys.com": BowmarkSiteTools_500d68d7c8;
-  "gzstoretns.com.br": BowmarkSiteTools_1a8e16d918;
+  "gzstoretns.com.br": BowmarkSiteTools_500d68d7c8;
   "h-andover.com": BowmarkSiteTools_1a8e16d918;
   "h2-bulgaria.com": BowmarkSiteTools_500d68d7c8;
   "h2hubwatches.com": BowmarkSiteTools_500d68d7c8;
@@ -1209600,7 +1207518,7 @@ interface BowmarkSites {
   "haappyherbs.com": BowmarkSiteTools_500d68d7c8;
   "haardcenter.nl": BowmarkSiteTools_500d68d7c8;
   "haarspullen.nl": BowmarkSiteTools_500d68d7c8;
-  "haasvikajewellery.com": BowmarkSiteTools_1a8e16d918;
+  "haasvikajewellery.com": BowmarkSiteTools_500d68d7c8;
   "haatopia.com": BowmarkSiteTools_500d68d7c8;
   "haaus.ro": BowmarkSiteTools_500d68d7c8;
   "habausa.com": BowmarkSiteTools_500d68d7c8;
@@ -1209620,10 +1207538,9 @@ interface BowmarkSites {
   "hachimonjiya.com": BowmarkSiteTools_500d68d7c8;
   "hachishears.com": BowmarkSiteTools_500d68d7c8;
   "hackers.pub": BowmarkSiteTools_1c464bdfb8;
-  "hackettpublishing.com": BowmarkSiteTools_a9b50d35f4;
   "hacksmith.store": BowmarkSiteTools_58e9baaa75;
   "hacku.com": BowmarkSiteTools_6cdc2ba550;
-  "hadara.biz": BowmarkSiteTools_1a8e16d918;
+  "hadara.biz": BowmarkSiteTools_58e9baaa75;
   "hadasminilove.com": BowmarkSiteTools_500d68d7c8;
   "hadeco.co.za": BowmarkSiteTools_500d68d7c8;
   "hadiro.in": BowmarkSiteTools_500d68d7c8;
@@ -1209727,7 +1207644,7 @@ interface BowmarkSites {
   "halosleep.com": BowmarkSiteTools_500d68d7c8;
   "halotechnology.com": BowmarkSiteTools_b4832a9702;
   "halsa.al": BowmarkSiteTools_500d68d7c8;
-  "halsoshoppen.se": BowmarkSiteTools_1a8e16d918;
+  "halsoshoppen.se": BowmarkSiteTools_500d68d7c8;
   "halti.com": BowmarkSiteTools_500d68d7c8;
   "halti.fi": BowmarkSiteTools_1a8e16d918;
   "ham.study": BowmarkSiteTools_8a14d9f9b7;
@@ -1209791,7 +1207708,7 @@ interface BowmarkSites {
   "haniandumaima.com": BowmarkSiteTools_500d68d7c8;
   "haniatextile.com": BowmarkSiteTools_500d68d7c8;
   "hanifa.co": BowmarkSiteTools_500d68d7c8;
-  "hanishop.co": BowmarkSiteTools_1a8e16d918;
+  "hanishop.co": BowmarkSiteTools_500d68d7c8;
   "haniwa-purin.com": BowmarkSiteTools_500d68d7c8;
   "hankookilbo.com": BowmarkSiteTools_b18eaad91a;
   "hanksbelts.com": BowmarkSiteTools_500d68d7c8;
@@ -1209904,7 +1207821,7 @@ interface BowmarkSites {
   "hardwareworld.com": BowmarkSiteTools_ed068efc2e;
   "hardwickandsons.com": BowmarkSiteTools_500d68d7c8;
   "hardwoodbargains.com": BowmarkSiteTools_500d68d7c8;
-  "hardwork.cl": BowmarkSiteTools_500d68d7c8;
+  "hardwork.cl": BowmarkSiteTools_1a8e16d918;
   "hardybrothers.com.au": BowmarkSiteTools_1a8e16d918;
   "hardypaw.com": BowmarkSiteTools_58e9baaa75;
   "harecker.de": BowmarkSiteTools_58e9baaa75;
@@ -1210364,7 +1208281,7 @@ interface BowmarkSites {
   "herbalessences.com": BowmarkSiteTools_500d68d7c8;
   "herbalgem.fr": BowmarkSiteTools_500d68d7c8;
   "herbalgoodnessco.com": BowmarkSiteTools_58e9baaa75;
-  "herbalista.cy": BowmarkSiteTools_3ceac656e7;
+  "herbalista.cy": BowmarkSiteTools_7cee4826a2;
   "herbalpapa.com": BowmarkSiteTools_500d68d7c8;
   "herbano.com": BowmarkSiteTools_3b69cbbeac;
   "herbdoc.com": BowmarkSiteTools_58e9baaa75;
@@ -1210424,7 +1208341,7 @@ interface BowmarkSites {
   "heroneday.com": BowmarkSiteTools_500d68d7c8;
   "herospets.com": BowmarkSiteTools_58e9baaa75;
   "herowarscentral.com": BowmarkSiteTools_145e3bc786;
-  "herramientaelectrica.mx": BowmarkSiteTools_1a8e16d918;
+  "herramientaelectrica.mx": BowmarkSiteTools_500d68d7c8;
   "herramientastotal.cl": BowmarkSiteTools_58e9baaa75;
   "herringshoes.co.uk": BowmarkSiteTools_500d68d7c8;
   "herschel.ca": BowmarkSiteTools_58e9baaa75;
@@ -1210646,7 +1208563,7 @@ interface BowmarkSites {
   "hintworld.com": BowmarkSiteTools_500d68d7c8;
   "hinz.pk": BowmarkSiteTools_500d68d7c8;
   "hinzling.de": BowmarkSiteTools_500d68d7c8;
-  "hipdekbedovertrek.nl": BowmarkSiteTools_1a8e16d918;
+  "hipdekbedovertrek.nl": BowmarkSiteTools_500d68d7c8;
   "hipeac.net": BowmarkSiteTools_9b35f6320a;
   "hiperkitap.com": BowmarkSiteTools_a9ea3a646c;
   "hipettos.com": BowmarkSiteTools_500d68d7c8;
@@ -1210788,7 +1208705,7 @@ interface BowmarkSites {
   "hobbyka.ru": BowmarkSiteTools_456b4fe460;
   "hobbyland.co.nz": BowmarkSiteTools_500d68d7c8;
   "hobbymarket.cl": BowmarkSiteTools_500d68d7c8;
-  "hobbyofkings.com": BowmarkSiteTools_1a8e16d918;
+  "hobbyofkings.com": BowmarkSiteTools_500d68d7c8;
   "hobbyofkings.eu": BowmarkSiteTools_500d68d7c8;
   "hobbyscan.com": BowmarkSiteTools_9fe91fda55;
   "hobbyshop-online.nl": BowmarkSiteTools_62ad4f221a;
@@ -1210949,7 +1208866,7 @@ interface BowmarkSites {
   "homefieldapparel.com": BowmarkSiteTools_58e9baaa75;
   "homefire.co.uk": BowmarkSiteTools_58e9baaa75;
   "homefitnesscode.com": BowmarkSiteTools_500d68d7c8;
-  "homefurnishingsiowa.com": BowmarkSiteTools_1a8e16d918;
+  "homefurnishingsiowa.com": BowmarkSiteTools_500d68d7c8;
   "homefurnitureconcept.com": BowmarkSiteTools_500d68d7c8;
   "homegalleryfurniture.com": BowmarkSiteTools_500d68d7c8;
   "homegame-tokyo.com": BowmarkSiteTools_500d68d7c8;
@@ -1211476,7 +1209393,7 @@ interface BowmarkSites {
   "hypd.shop": BowmarkSiteTools_500d68d7c8;
   "hypdsports.com": BowmarkSiteTools_500d68d7c8;
   "hypeandvice.com": BowmarkSiteTools_500d68d7c8;
-  "hypeclothingstore.com": BowmarkSiteTools_1a8e16d918;
+  "hypeclothingstore.com": BowmarkSiteTools_500d68d7c8;
   "hypeelixir.com": BowmarkSiteTools_500d68d7c8;
   "hypeneedz.com": BowmarkSiteTools_500d68d7c8;
   "hyperclutch.com": BowmarkSiteTools_500d68d7c8;
@@ -1211787,7 +1209704,7 @@ interface BowmarkSites {
   "ilumiperu.com": BowmarkSiteTools_58e9baaa75;
   "ilussa.com": BowmarkSiteTools_500d68d7c8;
   "iluvcolors.com": BowmarkSiteTools_1a8e16d918;
-  "iluvlittlepeople.com": BowmarkSiteTools_1a8e16d918;
+  "iluvlittlepeople.com": BowmarkSiteTools_500d68d7c8;
   "ilva.dk": BowmarkSiteTools_58e9baaa75;
   "ilva.se": BowmarkSiteTools_58e9baaa75;
   "ilverdemondo.it": BowmarkSiteTools_500d68d7c8;
@@ -1211806,7 +1209723,7 @@ interface BowmarkSites {
   "imaginelefun.com": BowmarkSiteTools_1a8e16d918;
   "imagineonline.store": BowmarkSiteTools_500d68d7c8;
   "imaginethatboutique.com": BowmarkSiteTools_58e9baaa75;
-  "imagitime.com": BowmarkSiteTools_1a8e16d918;
+  "imagitime.com": BowmarkSiteTools_500d68d7c8;
   "imahe.cl": BowmarkSiteTools_58e9baaa75;
   "imaios.cn": BowmarkSiteTools_4e86de3c40;
   "imalentstore.com": BowmarkSiteTools_500d68d7c8;
@@ -1211843,7 +1209760,7 @@ interface BowmarkSites {
   "impakto.in": BowmarkSiteTools_500d68d7c8;
   "impconcursos.com.br": BowmarkSiteTools_500d68d7c8;
   "imperfects.com": BowmarkSiteTools_58e9baaa75;
-  "imperia.pk": BowmarkSiteTools_1a8e16d918;
+  "imperia.pk": BowmarkSiteTools_500d68d7c8;
   "imperiacaviar.com": BowmarkSiteTools_58e9baaa75;
   "imperial-lyon.fr": BowmarkSiteTools_1a8e16d918;
   "imperial1916.com": BowmarkSiteTools_500d68d7c8;
@@ -1211866,7 +1209783,7 @@ interface BowmarkSites {
   "imports.pk": BowmarkSiteTools_500d68d7c8;
   "impresamodular.com": BowmarkSiteTools_8e727ac5f2;
   "impressbeauty.com": BowmarkSiteTools_500d68d7c8;
-  "impressioncart.com": BowmarkSiteTools_1a8e16d918;
+  "impressioncart.com": BowmarkSiteTools_500d68d7c8;
   "impressionsvanity.com": BowmarkSiteTools_58e9baaa75;
   "imprezahost.com": BowmarkSiteTools_8cc9c88857;
   "imprink.cl": BowmarkSiteTools_f3f4b25386;
@@ -1212911,7 +1210828,7 @@ interface BowmarkSites {
   "jawharajewellery.com": BowmarkSiteTools_500d68d7c8;
   "jaxgoods.com": BowmarkSiteTools_500d68d7c8;
   "jaxmattress.com": BowmarkSiteTools_500d68d7c8;
-  "jaxxon.com": BowmarkSiteTools_1a8e16d918;
+  "jaxxon.com": BowmarkSiteTools_58e9baaa75;
   "jayagrocer.com": BowmarkSiteTools_500d68d7c8;
   "jayces-classic-spares.co.za": BowmarkSiteTools_500d68d7c8;
   "jaycotts.co.uk": BowmarkSiteTools_58e9baaa75;
@@ -1213287,7 +1211204,7 @@ interface BowmarkSites {
   "joola.de": BowmarkSiteTools_58e9baaa75;
   "joola.in": BowmarkSiteTools_500d68d7c8;
   "joooooy.com": BowmarkSiteTools_500d68d7c8;
-  "joop.bnnvara.nl": BowmarkSiteTools_28c745f1e5;
+  "joop.bnnvara.nl": BowmarkSiteTools_9e4f29029e;
   "joost.blog": BowmarkSiteTools_f99504862c;
   "joovv.com": BowmarkSiteTools_500d68d7c8;
   "jord.co": BowmarkSiteTools_500d68d7c8;
@@ -1213555,7 +1211472,7 @@ interface BowmarkSites {
   "justrite.com": BowmarkSiteTools_c601e252ec;
   "justrug.com": BowmarkSiteTools_500d68d7c8;
   "justshoesforkids.com": BowmarkSiteTools_500d68d7c8;
-  "justsunnies.com.au": BowmarkSiteTools_58e9baaa75;
+  "justsunnies.com.au": BowmarkSiteTools_1a8e16d918;
   "justthrivehealth.com": BowmarkSiteTools_500d68d7c8;
   "justwatches.com": BowmarkSiteTools_500d68d7c8;
   "justwater.com": BowmarkSiteTools_500d68d7c8;
@@ -1213878,7 +1211795,7 @@ interface BowmarkSites {
   "katehewko.com": BowmarkSiteTools_500d68d7c8;
   "katemcenroeny.com": BowmarkSiteTools_500d68d7c8;
   "katemcleod.com": BowmarkSiteTools_500d68d7c8;
-  "kateminimalist.com": BowmarkSiteTools_1a8e16d918;
+  "kateminimalist.com": BowmarkSiteTools_500d68d7c8;
   "katequinn.com": BowmarkSiteTools_500d68d7c8;
   "katesclothing.co.uk": BowmarkSiteTools_500d68d7c8;
   "katesheridan.com": BowmarkSiteTools_58e9baaa75;
@@ -1214102,7 +1212019,7 @@ interface BowmarkSites {
   "kewalrams.com": BowmarkSiteTools_500d68d7c8;
   "kewbz.co.uk": BowmarkSiteTools_500d68d7c8;
   "kewlioo.com": BowmarkSiteTools_1a8e16d918;
-  "key.com.pl": BowmarkSiteTools_1a8e16d918;
+  "key.com.pl": BowmarkSiteTools_500d68d7c8;
   "keyaseth.com": BowmarkSiteTools_500d68d7c8;
   "keycept.in": BowmarkSiteTools_500d68d7c8;
   "keychron.co.th": BowmarkSiteTools_500d68d7c8;
@@ -1214118,7 +1212035,7 @@ interface BowmarkSites {
   "keyxentic.com": BowmarkSiteTools_faa8630d0c;
   "keyzone.in": BowmarkSiteTools_500d68d7c8;
   "kfactorsupply.co": BowmarkSiteTools_500d68d7c8;
-  "kfc.com.my": BowmarkSiteTools_785cf66218;
+  "kfc.com.my": BowmarkSiteTools_d0c5cb5545;
   "kffindia.com": BowmarkSiteTools_500d68d7c8;
   "kfsamimono.com": BowmarkSiteTools_500d68d7c8;
   "kfuyik-bz.myshopify.com": BowmarkSiteTools_500d68d7c8;
@@ -1214136,7 +1212053,7 @@ interface BowmarkSites {
   "khaizenunderwear.com": BowmarkSiteTools_500d68d7c8;
   "khalidhalabi.com": BowmarkSiteTools_2c1343b9af;
   "khandryfruit.com": BowmarkSiteTools_58e9baaa75;
-  "khantexonline.com": BowmarkSiteTools_1a8e16d918;
+  "khantexonline.com": BowmarkSiteTools_500d68d7c8;
   "khanumjan.co.uk": BowmarkSiteTools_500d68d7c8;
   "kharawalaproducts.com": BowmarkSiteTools_500d68d7c8;
   "kharkovforum.com": BowmarkSiteTools_6b947ae0a8;
@@ -1214222,7 +1212139,7 @@ interface BowmarkSites {
   "kidseventsthisweek.com": BowmarkSiteTools_00fa4bd373;
   "kidshalloweencostumes.com": BowmarkSiteTools_500d68d7c8;
   "kidsinfy.in": BowmarkSiteTools_500d68d7c8;
-  "kidsmania.pk": BowmarkSiteTools_1a8e16d918;
+  "kidsmania.pk": BowmarkSiteTools_500d68d7c8;
   "kidsmood.de": BowmarkSiteTools_500d68d7c8;
   "kidspark.co.in": BowmarkSiteTools_500d68d7c8;
   "kidstorie.com": BowmarkSiteTools_500d68d7c8;
@@ -1214444,7 +1212361,7 @@ interface BowmarkSites {
   "kitchenaid.com.au": BowmarkSiteTools_500d68d7c8;
   "kitchenartsandletters.com": BowmarkSiteTools_58e9baaa75;
   "kitchenboutique.ca": BowmarkSiteTools_500d68d7c8;
-  "kitchencenter.cl": BowmarkSiteTools_1a8e16d918;
+  "kitchencenter.cl": BowmarkSiteTools_500d68d7c8;
   "kitchencenter.pe": BowmarkSiteTools_500d68d7c8;
   "kitchendance.com": BowmarkSiteTools_58e9baaa75;
   "kitchendost.shop": BowmarkSiteTools_500d68d7c8;
@@ -1214691,7 +1212608,7 @@ interface BowmarkSites {
   "kolicazabebe.rs": BowmarkSiteTools_3f6e447273;
   "kollab.com.au": BowmarkSiteTools_58e9baaa75;
   "kollectkorner.com": BowmarkSiteTools_58e9baaa75;
-  "kollercut.com": BowmarkSiteTools_1a8e16d918;
+  "kollercut.com": BowmarkSiteTools_58e9baaa75;
   "kollus.com": BowmarkSiteTools_04eacd4b22;
   "kolonsport.com": BowmarkSiteTools_ee82ab8005;
   "komakimusic.co.jp": BowmarkSiteTools_500d68d7c8;
@@ -1215068,7 +1212985,7 @@ interface BowmarkSites {
   "kyun.sh": BowmarkSiteTools_b47a2a25e6;
   "kzmusicstore.com": BowmarkSiteTools_500d68d7c8;
   "kzmusicstore.com.br": BowmarkSiteTools_500d68d7c8;
-  "kznstore.com": BowmarkSiteTools_2c1343b9af;
+  "kznstore.com": BowmarkSiteTools_157a768da7;
   "l-co-shop.jp": BowmarkSiteTools_500d68d7c8;
   "l-objet.com": BowmarkSiteTools_58e9baaa75;
   "l-r-g.com": BowmarkSiteTools_500d68d7c8;
@@ -1215083,11 +1213000,11 @@ interface BowmarkSites {
   "laatukoru.com": BowmarkSiteTools_500d68d7c8;
   "laatukoru.fi": BowmarkSiteTools_500d68d7c8;
   "laazo80.com": BowmarkSiteTools_500d68d7c8;
-  "lab20shop.com": BowmarkSiteTools_500d68d7c8;
+  "lab20shop.com": BowmarkSiteTools_1a8e16d918;
   "lab401.com": BowmarkSiteTools_500d68d7c8;
   "lab8oficial.com.br": BowmarkSiteTools_5cd853c779;
   "lab9.be": BowmarkSiteTools_58e9baaa75;
-  "lab93studio.it": BowmarkSiteTools_1a8e16d918;
+  "lab93studio.it": BowmarkSiteTools_500d68d7c8;
   "laballoons.com": BowmarkSiteTools_500d68d7c8;
   "labarraccu.com.ar": BowmarkSiteTools_58e9baaa75;
   "labarriguitademama.com": BowmarkSiteTools_500d68d7c8;
@@ -1215115,7 +1213032,7 @@ interface BowmarkSites {
   "labelmadhurithakkar.com": BowmarkSiteTools_500d68d7c8;
   "labelmayra.com": BowmarkSiteTools_500d68d7c8;
   "labelnize.com": BowmarkSiteTools_500d68d7c8;
-  "labelrose.it": BowmarkSiteTools_1a8e16d918;
+  "labelrose.it": BowmarkSiteTools_58e9baaa75;
   "labelsfashion.com": BowmarkSiteTools_58e9baaa75;
   "labelyara.com": BowmarkSiteTools_500d68d7c8;
   "labera.pl": BowmarkSiteTools_8e7cb11eb1;
@@ -1215222,7 +1213139,7 @@ interface BowmarkSites {
   "ladyblacktie.com": BowmarkSiteTools_58e9baaa75;
   "ladydress.com.br": BowmarkSiteTools_5cd853c779;
   "ladylee.net": BowmarkSiteTools_58e9baaa75;
-  "ladylifehyvinkaa.fi": BowmarkSiteTools_58e9baaa75;
+  "ladylifehyvinkaa.fi": BowmarkSiteTools_1a8e16d918;
   "ladylohas.com": BowmarkSiteTools_500d68d7c8;
   "ladypipa.com": BowmarkSiteTools_58e9baaa75;
   "ladypolitan.de": BowmarkSiteTools_500d68d7c8;
@@ -1215541,7 +1213458,7 @@ interface BowmarkSites {
   "laundrysauce.com": BowmarkSiteTools_500d68d7c8;
   "laura-james.co.uk": BowmarkSiteTools_500d68d7c8;
   "laura.ca": BowmarkSiteTools_58e9baaa75;
-  "laura.com.co": BowmarkSiteTools_58e9baaa75;
+  "laura.com.co": BowmarkSiteTools_1a8e16d918;
   "laurabaldini.ro": BowmarkSiteTools_500d68d7c8;
   "laurageller.com": BowmarkSiteTools_500d68d7c8;
   "laurajamesfurniture.com": BowmarkSiteTools_500d68d7c8;
@@ -1215718,7 +1213635,7 @@ interface BowmarkSites {
   "lecoindujeu.ca": BowmarkSiteTools_58e9baaa75;
   "lecollet.pl": BowmarkSiteTools_58e9baaa75;
   "lecomptoirdugeek.com": BowmarkSiteTools_1a8e16d918;
-  "lecomptoirmaritime.com": BowmarkSiteTools_500d68d7c8;
+  "lecomptoirmaritime.com": BowmarkSiteTools_1a8e16d918;
   "leconcertextraordinaire.com": BowmarkSiteTools_cae1bae68c;
   "leconi.de": BowmarkSiteTools_500d68d7c8;
   "lecoqsportif.com": BowmarkSiteTools_58e9baaa75;
@@ -1215751,7 +1213668,7 @@ interface BowmarkSites {
   "ledtechnologies.co.uk": BowmarkSiteTools_500d68d7c8;
   "ledzdesign.com.br": BowmarkSiteTools_500d68d7c8;
   "leecooperbd.com": BowmarkSiteTools_500d68d7c8;
-  "leefordortho.in": BowmarkSiteTools_500d68d7c8;
+  "leefordortho.in": BowmarkSiteTools_1a8e16d918;
   "leejeans.cl": BowmarkSiteTools_500d68d7c8;
   "leeloactive.com": BowmarkSiteTools_500d68d7c8;
   "leely.com": BowmarkSiteTools_71d51d6fe1;
@@ -1215773,7 +1213690,7 @@ interface BowmarkSites {
   "legacy-livinggoods.com": BowmarkSiteTools_500d68d7c8;
   "legacyboutiques.co": BowmarkSiteTools_500d68d7c8;
   "legacybox.com": BowmarkSiteTools_500d68d7c8;
-  "legacybyam.com": BowmarkSiteTools_500d68d7c8;
+  "legacybyam.com": BowmarkSiteTools_1a8e16d918;
   "legacyliquor.ca": BowmarkSiteTools_500d68d7c8;
   "legacytouch.com": BowmarkSiteTools_500d68d7c8;
   "legaleaseplan.com": BowmarkSiteTools_8f352a1884;
@@ -1215925,7 +1213842,7 @@ interface BowmarkSites {
   "lepetitemarie.com": BowmarkSiteTools_500d68d7c8;
   "lepetitlunetier.com": BowmarkSiteTools_1a8e16d918;
   "lepivits.be": BowmarkSiteTools_500d68d7c8;
-  "lepratique-du-motard.fr": BowmarkSiteTools_500d68d7c8;
+  "lepratique-du-motard.fr": BowmarkSiteTools_1a8e16d918;
   "lepro.com": BowmarkSiteTools_500d68d7c8;
   "lequeenegypt.com": BowmarkSiteTools_500d68d7c8;
   "lerni.cz": BowmarkSiteTools_500d68d7c8;
@@ -1215933,7 +1213850,7 @@ interface BowmarkSites {
   "lernspielverlag.com": BowmarkSiteTools_500d68d7c8;
   "lerouxkitchen.com": BowmarkSiteTools_500d68d7c8;
   "lerros.com": BowmarkSiteTools_500d68d7c8;
-  "les-coupons-de-saint-pierre.fr": BowmarkSiteTools_1a8e16d918;
+  "les-coupons-de-saint-pierre.fr": BowmarkSiteTools_500d68d7c8;
   "les-plantes-ile-de-france.com": BowmarkSiteTools_58e9baaa75;
   "les.fm": BowmarkSiteTools_23cd594fe9;
   "les100ciels.com": BowmarkSiteTools_58e9baaa75;
@@ -1215946,7 +1213863,7 @@ interface BowmarkSites {
   "lesbenjamins.com": BowmarkSiteTools_500d68d7c8;
   "lescent.com.br": BowmarkSiteTools_500d68d7c8;
   "lescloches.com.br": BowmarkSiteTools_5cd853c779;
-  "lescotonsderomane.com": BowmarkSiteTools_1a8e16d918;
+  "lescotonsderomane.com": BowmarkSiteTools_500d68d7c8;
   "lesdiy.com": BowmarkSiteTools_500d68d7c8;
   "leset.com": BowmarkSiteTools_58e9baaa75;
   "lesfrereschaussettes.com": BowmarkSiteTools_500d68d7c8;
@@ -1216230,7 +1214147,7 @@ interface BowmarkSites {
   "lightyourhome.co": BowmarkSiteTools_500d68d7c8;
   "lignocolor.de": BowmarkSiteTools_500d68d7c8;
   "ligo.co.uk": BowmarkSiteTools_500d68d7c8;
-  "lihaaerosols.com": BowmarkSiteTools_500d68d7c8;
+  "lihaaerosols.com": BowmarkSiteTools_1a8e16d918;
   "liiooraa.store": BowmarkSiteTools_500d68d7c8;
   "lik.com": BowmarkSiteTools_500d68d7c8;
   "likebrands.gr": BowmarkSiteTools_500d68d7c8;
@@ -1216461,7 +1214378,7 @@ interface BowmarkSites {
   "littlecanadian.ca": BowmarkSiteTools_58e9baaa75;
   "littlecasimir.de": BowmarkSiteTools_500d68d7c8;
   "littlecraftplace.com": BowmarkSiteTools_58e9baaa75;
-  "littlefamily.pk": BowmarkSiteTools_1a8e16d918;
+  "littlefamily.pk": BowmarkSiteTools_500d68d7c8;
   "littlegadget.club": BowmarkSiteTools_500d68d7c8;
   "littlegiantladders.com": BowmarkSiteTools_500d68d7c8;
   "littlegreenradicals.com": BowmarkSiteTools_58e9baaa75;
@@ -1216620,7 +1214537,7 @@ interface BowmarkSites {
   "lockeddownbrand.com": BowmarkSiteTools_500d68d7c8;
   "lockenbox.com": BowmarkSiteTools_500d68d7c8;
   "locker61.com": BowmarkSiteTools_58e9baaa75;
-  "lockerroomstore.co.za": BowmarkSiteTools_1a8e16d918;
+  "lockerroomstore.co.za": BowmarkSiteTools_500d68d7c8;
   "lockers.com": BowmarkSiteTools_500d68d7c8;
   "lockett-labs.com": BowmarkSiteTools_500d68d7c8;
   "lockhartsauthentic.com": BowmarkSiteTools_58e9baaa75;
@@ -1216685,7 +1214602,7 @@ interface BowmarkSites {
   "lojaavante.com": BowmarkSiteTools_500d68d7c8;
   "lojabasique.com.br": BowmarkSiteTools_1bc93062b0;
   "lojaboaforma.com.br": BowmarkSiteTools_5cd853c779;
-  "lojaboutiquedoboleiro.com.br": BowmarkSiteTools_500d68d7c8;
+  "lojaboutiquedoboleiro.com.br": BowmarkSiteTools_1a8e16d918;
   "lojacasacriativa.com": BowmarkSiteTools_5cd853c779;
   "lojacecconello.com.br": BowmarkSiteTools_5cd853c779;
   "lojacoty.com.br": BowmarkSiteTools_bfa0353bbd;
@@ -1216940,7 +1214857,7 @@ interface BowmarkSites {
   "lounelle.com": BowmarkSiteTools_500d68d7c8;
   "lounge.cl": BowmarkSiteTools_500d68d7c8;
   "lounge.com": BowmarkSiteTools_58e9baaa75;
-  "loungelovers.com": BowmarkSiteTools_1a8e16d918;
+  "loungelovers.com": BowmarkSiteTools_500d68d7c8;
   "loungon.com": BowmarkSiteTools_500d68d7c8;
   "lovable.it": BowmarkSiteTools_500d68d7c8;
   "lovall.com": BowmarkSiteTools_500d68d7c8;
@@ -1217017,7 +1214934,7 @@ interface BowmarkSites {
   "loviska.pl": BowmarkSiteTools_500d68d7c8;
   "lovita.pl": BowmarkSiteTools_500d68d7c8;
   "lovren.it": BowmarkSiteTools_500d68d7c8;
-  "lovst-tokyo.com": BowmarkSiteTools_58e9baaa75;
+  "lovst-tokyo.com": BowmarkSiteTools_1a8e16d918;
   "lovuso.com": BowmarkSiteTools_500d68d7c8;
   "low.ms": BowmarkSiteTools_8888872a5e;
   "lowaboots.com": BowmarkSiteTools_500d68d7c8;
@@ -1217135,7 +1215052,7 @@ interface BowmarkSites {
   "luisaworld.com": BowmarkSiteTools_500d68d7c8;
   "luke1977.com": BowmarkSiteTools_500d68d7c8;
   "lukemitchellbooks.com": BowmarkSiteTools_500d68d7c8;
-  "lukes.store": BowmarkSiteTools_1a8e16d918;
+  "lukes.store": BowmarkSiteTools_58e9baaa75;
   "lukeslobster.com": BowmarkSiteTools_500d68d7c8;
   "lukesolve.com": BowmarkSiteTools_500d68d7c8;
   "lukew.com": BowmarkSiteTools_2eacddea8c;
@@ -1217384,7 +1215301,7 @@ interface BowmarkSites {
   "lylaskin.com": BowmarkSiteTools_500d68d7c8;
   "lyleandscott.com": BowmarkSiteTools_500d68d7c8;
   "lyliquor.com": BowmarkSiteTools_58e9baaa75;
-  "lylylacomtesse.fr": BowmarkSiteTools_1a8e16d918;
+  "lylylacomtesse.fr": BowmarkSiteTools_58e9baaa75;
   "lyma.life": BowmarkSiteTools_500d68d7c8;
   "lymow.com": BowmarkSiteTools_500d68d7c8;
   "lymphoria.co": BowmarkSiteTools_500d68d7c8;
@@ -1217537,7 +1215454,7 @@ interface BowmarkSites {
   "madpeonies.com": BowmarkSiteTools_500d68d7c8;
   "madpersonalcare.com": BowmarkSiteTools_500d68d7c8;
   "madrabbit.com": BowmarkSiteTools_500d68d7c8;
-  "madraspropstore.com": BowmarkSiteTools_1a8e16d918;
+  "madraspropstore.com": BowmarkSiteTools_58e9baaa75;
   "madrassarees.com": BowmarkSiteTools_500d68d7c8;
   "madridwind.com": BowmarkSiteTools_500d68d7c8;
   "madrinas.com": BowmarkSiteTools_500d68d7c8;
@@ -1217567,7 +1215484,7 @@ interface BowmarkSites {
   "magcomsen.com": BowmarkSiteTools_500d68d7c8;
   "magcubic.com": BowmarkSiteTools_500d68d7c8;
   "magculture.com": BowmarkSiteTools_58e9baaa75;
-  "mageasy.tw": BowmarkSiteTools_1a8e16d918;
+  "mageasy.tw": BowmarkSiteTools_58e9baaa75;
   "magefan.com": BowmarkSiteTools_e6e671852a;
   "maggardrazors.com": BowmarkSiteTools_58e9baaa75;
   "maggie-jewelry.com": BowmarkSiteTools_500d68d7c8;
@@ -1217613,8 +1215530,8 @@ interface BowmarkSites {
   "magimix.fr": BowmarkSiteTools_500d68d7c8;
   "maglfell.com": BowmarkSiteTools_500d68d7c8;
   "maglite.com": BowmarkSiteTools_500d68d7c8;
-  "magly.com.tr": BowmarkSiteTools_1a8e16d918;
-  "magnaflow.com": BowmarkSiteTools_1a8e16d918;
+  "magly.com.tr": BowmarkSiteTools_500d68d7c8;
+  "magnaflow.com": BowmarkSiteTools_500d68d7c8;
   "magnaready.com": BowmarkSiteTools_500d68d7c8;
   "magnatiles.com": BowmarkSiteTools_500d68d7c8;
   "magnatune.com": BowmarkSiteTools_0203e06ca1;
@@ -1217627,7 +1215544,7 @@ interface BowmarkSites {
   "magnolia.com": BowmarkSiteTools_58e9baaa75;
   "magnoliababy.com": BowmarkSiteTools_1a8e16d918;
   "magnoliabakery.com": BowmarkSiteTools_500d68d7c8;
-  "magnoliaboutique.com": BowmarkSiteTools_500d68d7c8;
+  "magnoliaboutique.com": BowmarkSiteTools_1a8e16d918;
   "magnoliabox.com": BowmarkSiteTools_500d68d7c8;
   "magnoliapearl.com": BowmarkSiteTools_58e9baaa75;
   "magnoliasdeco.com.ar": BowmarkSiteTools_5cd853c779;
@@ -1217695,7 +1215612,7 @@ interface BowmarkSites {
   "maison-berger.com": BowmarkSiteTools_500d68d7c8;
   "maison-berger.de": BowmarkSiteTools_500d68d7c8;
   "maison-berger.fr": BowmarkSiteTools_500d68d7c8;
-  "maison-bruges.com": BowmarkSiteTools_1a8e16d918;
+  "maison-bruges.com": BowmarkSiteTools_500d68d7c8;
   "maison-du-savon-de-marseille.fr": BowmarkSiteTools_500d68d7c8;
   "maison-keeoz.com": BowmarkSiteTools_500d68d7c8;
   "maison-lascours.fr": BowmarkSiteTools_500d68d7c8;
@@ -1217769,7 +1215686,7 @@ interface BowmarkSites {
   "make.fun": BowmarkSiteTools_ca52f6a5ac;
   "makebeauty.com": BowmarkSiteTools_500d68d7c8;
   "makebelieveideas.co.uk": BowmarkSiteTools_500d68d7c8;
-  "makeblock.com": BowmarkSiteTools_1a8e16d918;
+  "makeblock.com": BowmarkSiteTools_500d68d7c8;
   "makemakeorganics.com": BowmarkSiteTools_500d68d7c8;
   "makemeebold.com": BowmarkSiteTools_500d68d7c8;
   "makemeheal.com": BowmarkSiteTools_500d68d7c8;
@@ -1217796,7 +1215713,7 @@ interface BowmarkSites {
   "makeupgeek.com": BowmarkSiteTools_500d68d7c8;
   "makeupmekka.com": BowmarkSiteTools_500d68d7c8;
   "makeupmekka.se": BowmarkSiteTools_500d68d7c8;
-  "makeymakey.com": BowmarkSiteTools_1a8e16d918;
+  "makeymakey.com": BowmarkSiteTools_500d68d7c8;
   "makezmia.com": BowmarkSiteTools_500d68d7c8;
   "makia.com": BowmarkSiteTools_58e9baaa75;
   "makineustasi.com": BowmarkSiteTools_e7ed2a096d;
@@ -1217963,7 +1215880,7 @@ interface BowmarkSites {
   "mansurgavriel.com": BowmarkSiteTools_58e9baaa75;
   "mantara.in": BowmarkSiteTools_58e9baaa75;
   "mantasleep.com": BowmarkSiteTools_500d68d7c8;
-  "mantavya.co.in": BowmarkSiteTools_1a8e16d918;
+  "mantavya.co.in": BowmarkSiteTools_500d68d7c8;
   "mantelmount.com": BowmarkSiteTools_500d68d7c8;
   "mantelsdirect.com": BowmarkSiteTools_500d68d7c8;
   "mantire.in": BowmarkSiteTools_500d68d7c8;
@@ -1217983,7 +1215900,7 @@ interface BowmarkSites {
   "manymart.com.hk": BowmarkSiteTools_500d68d7c8;
   "manymoons.com": BowmarkSiteTools_500d68d7c8;
   "manyrealms.com": BowmarkSiteTools_58e9baaa75;
-  "manze.mx": BowmarkSiteTools_1a8e16d918;
+  "manze.mx": BowmarkSiteTools_500d68d7c8;
   "manzofood.com": BowmarkSiteTools_500d68d7c8;
   "manzone.id": BowmarkSiteTools_500d68d7c8;
   "mao-mao.de": BowmarkSiteTools_500d68d7c8;
@@ -1218105,7 +1216022,7 @@ interface BowmarkSites {
   "mariasmm.com.br": BowmarkSiteTools_5cd853c779;
   "mariatash.com": BowmarkSiteTools_500d68d7c8;
   "mariavalentinacancun.com": BowmarkSiteTools_500d68d7c8;
-  "marie-claire.com": BowmarkSiteTools_1a8e16d918;
+  "marie-claire.com": BowmarkSiteTools_500d68d7c8;
   "marie-stella-maris.com": BowmarkSiteTools_58e9baaa75;
   "mariebelle.com": BowmarkSiteTools_58e9baaa75;
   "mariefrancelingerie.com": BowmarkSiteTools_500d68d7c8;
@@ -1218254,7 +1216171,7 @@ interface BowmarkSites {
   "mashimarho.com": BowmarkSiteTools_500d68d7c8;
   "mashini.cl": BowmarkSiteTools_58e9baaa75;
   "mashop.com": BowmarkSiteTools_500d68d7c8;
-  "mashroostore.com": BowmarkSiteTools_1a8e16d918;
+  "mashroostore.com": BowmarkSiteTools_58e9baaa75;
   "mashup-net.com": BowmarkSiteTools_500d68d7c8;
   "mashup-online.com": BowmarkSiteTools_500d68d7c8;
   "masienda.com": BowmarkSiteTools_500d68d7c8;
@@ -1218324,7 +1216241,7 @@ interface BowmarkSites {
   "matchaflix.com": BowmarkSiteTools_500d68d7c8;
   "matchajeans.com": BowmarkSiteTools_58e9baaa75;
   "matchawards.com": BowmarkSiteTools_fa1e206c05;
-  "matchbox.com.au": BowmarkSiteTools_1a8e16d918;
+  "matchbox.com.au": BowmarkSiteTools_58e9baaa75;
   "matchboxtwenty.com": BowmarkSiteTools_500d68d7c8;
   "matchesfashion.com": BowmarkSiteTools_500d68d7c8;
   "matchfishing.hr": BowmarkSiteTools_500d68d7c8;
@@ -1218358,7 +1216275,7 @@ interface BowmarkSites {
   "mats.coach": BowmarkSiteTools_2f7b511fe3;
   "matshotshop.com": BowmarkSiteTools_58e9baaa75;
   "matsuda.com": BowmarkSiteTools_500d68d7c8;
-  "matt.it": BowmarkSiteTools_1a8e16d918;
+  "matt.it": BowmarkSiteTools_500d68d7c8;
   "mattandnat.com": BowmarkSiteTools_58e9baaa75;
   "mattecollection.com": BowmarkSiteTools_500d68d7c8;
   "mattel.com": BowmarkSiteTools_500d68d7c8;
@@ -1218465,7 +1216382,7 @@ interface BowmarkSites {
   "mayahenrys.co.uk": BowmarkSiteTools_500d68d7c8;
   "mayasilk.in": BowmarkSiteTools_500d68d7c8;
   "mayaverra.co": BowmarkSiteTools_500d68d7c8;
-  "mayaverra.com": BowmarkSiteTools_1a8e16d918;
+  "mayaverra.com": BowmarkSiteTools_500d68d7c8;
   "maybe-paris.co": BowmarkSiteTools_500d68d7c8;
   "maybella.pl": BowmarkSiteTools_500d68d7c8;
   "maybellindia.com": BowmarkSiteTools_500d68d7c8;
@@ -1218480,7 +1216397,7 @@ interface BowmarkSites {
   "mayflyoutdoors.com": BowmarkSiteTools_500d68d7c8;
   "maymaymadeit.com": BowmarkSiteTools_500d68d7c8;
   "mayoreoenlinea.mx": BowmarkSiteTools_500d68d7c8;
-  "mayoristaragnar.cl": BowmarkSiteTools_f3f4b25386;
+  "mayoristaragnar.cl": BowmarkSiteTools_bd81a461c6;
   "mayqueenusa.com": BowmarkSiteTools_500d68d7c8;
   "mayrashop365.com": BowmarkSiteTools_500d68d7c8;
   "mayshop.in": BowmarkSiteTools_500d68d7c8;
@@ -1218627,7 +1216544,7 @@ interface BowmarkSites {
   "medicube.us": BowmarkSiteTools_58e9baaa75;
   "medieval-shop.co.uk": BowmarkSiteTools_500d68d7c8;
   "medifashion.ro": BowmarkSiteTools_3f6e447273;
-  "mediform.mx": BowmarkSiteTools_1a8e16d918;
+  "mediform.mx": BowmarkSiteTools_500d68d7c8;
   "medifyair.com": BowmarkSiteTools_500d68d7c8;
   "medihacambaz.com": BowmarkSiteTools_500d68d7c8;
   "medihaus.de": BowmarkSiteTools_500d68d7c8;
@@ -1218670,7 +1216587,7 @@ interface BowmarkSites {
   "meeko.store": BowmarkSiteTools_500d68d7c8;
   "meelano.com": BowmarkSiteTools_500d68d7c8;
   "meenabazaar.com": BowmarkSiteTools_500d68d7c8;
-  "meenabazaar.shop": BowmarkSiteTools_1a8e16d918;
+  "meenabazaar.shop": BowmarkSiteTools_500d68d7c8;
   "meenakshiandmeenakshi.online": BowmarkSiteTools_58e9baaa75;
   "meeplescorner.co.uk": BowmarkSiteTools_500d68d7c8;
   "meeplescorner.net": BowmarkSiteTools_500d68d7c8;
@@ -1218700,7 +1216617,7 @@ interface BowmarkSites {
   "megacookingworld.com": BowmarkSiteTools_58e9baaa75;
   "megadeth.com": BowmarkSiteTools_500d68d7c8;
   "megafashion.in": BowmarkSiteTools_500d68d7c8;
-  "megafood.com": BowmarkSiteTools_1a8e16d918;
+  "megafood.com": BowmarkSiteTools_500d68d7c8;
   "megafurniture.sg": BowmarkSiteTools_58e9baaa75;
   "megagrass.com": BowmarkSiteTools_500d68d7c8;
   "megagym.com.br": BowmarkSiteTools_58e9baaa75;
@@ -1218790,7 +1216707,7 @@ interface BowmarkSites {
   "melonbombon.com": BowmarkSiteTools_5cd853c779;
   "melonpark.shop": BowmarkSiteTools_500d68d7c8;
   "melopero.com": BowmarkSiteTools_500d68d7c8;
-  "melopetandgarden.com": BowmarkSiteTools_1a8e16d918;
+  "melopetandgarden.com": BowmarkSiteTools_500d68d7c8;
   "melorra.com": BowmarkSiteTools_28a1560f0a;
   "meltcosmetics.com": BowmarkSiteTools_500d68d7c8;
   "meltonpaint.com.au": BowmarkSiteTools_27fdaf9ff3;
@@ -1218815,7 +1216732,7 @@ interface BowmarkSites {
   "memoryos.com": BowmarkSiteTools_2bc0f7104f;
   "memphisdrumshop.com": BowmarkSiteTools_1a8e16d918;
   "memsaabonline.com": BowmarkSiteTools_58e9baaa75;
-  "memy.co.in": BowmarkSiteTools_1a8e16d918;
+  "memy.co.in": BowmarkSiteTools_500d68d7c8;
   "men-of-mayhem.com": BowmarkSiteTools_58e9baaa75;
   "menahub.com": BowmarkSiteTools_500d68d7c8;
   "mendeez.com": BowmarkSiteTools_500d68d7c8;
@@ -1218828,9 +1216745,9 @@ interface BowmarkSites {
   "menique.com": BowmarkSiteTools_500d68d7c8;
   "menique.de": BowmarkSiteTools_500d68d7c8;
   "menlabargentina.com": BowmarkSiteTools_500d68d7c8;
-  "menmaifabrics.com": BowmarkSiteTools_1a8e16d918;
+  "menmaifabrics.com": BowmarkSiteTools_500d68d7c8;
   "menmommytobeiowa.com": BowmarkSiteTools_500d68d7c8;
-  "mennt.cl": BowmarkSiteTools_1a8e16d918;
+  "mennt.cl": BowmarkSiteTools_58e9baaa75;
   "menoaliv.com.br": BowmarkSiteTools_500d68d7c8;
   "menschenskinder-shop.de": BowmarkSiteTools_58e9baaa75;
   "mensclubcollection.com": BowmarkSiteTools_500d68d7c8;
@@ -1218863,7 +1216780,7 @@ interface BowmarkSites {
   "meraki.com": BowmarkSiteTools_28f86cbf33;
   "merakitech.com": BowmarkSiteTools_500d68d7c8;
   "mercadoamericano.cl": BowmarkSiteTools_bd81a461c6;
-  "mercadofarma.cl": BowmarkSiteTools_1a8e16d918;
+  "mercadofarma.cl": BowmarkSiteTools_58e9baaa75;
   "mercalune.com": BowmarkSiteTools_500d68d7c8;
   "mercan.com": BowmarkSiteTools_72d0ce04db;
   "mercedesdemiguel.com": BowmarkSiteTools_500d68d7c8;
@@ -1218927,7 +1216844,7 @@ interface BowmarkSites {
   "merrypeople.com": BowmarkSiteTools_58e9baaa75;
   "merzbschwanen.com": BowmarkSiteTools_58e9baaa75;
   "mes-amis.com": BowmarkSiteTools_500d68d7c8;
-  "mesbahwatches.shop": BowmarkSiteTools_1a8e16d918;
+  "mesbahwatches.shop": BowmarkSiteTools_500d68d7c8;
   "mesbobettes.ca": BowmarkSiteTools_58e9baaa75;
   "meschaussettesrouges.com": BowmarkSiteTools_58e9baaa75;
   "mesdemoisellesparis.com": BowmarkSiteTools_58e9baaa75;
@@ -1219018,7 +1216935,7 @@ interface BowmarkSites {
   "meugerador.com.br": BowmarkSiteTools_500d68d7c8;
   "meumoveldemadeira.com.br": BowmarkSiteTools_500d68d7c8;
   "meuollie.com.br": BowmarkSiteTools_500d68d7c8;
-  "meurodape.com": BowmarkSiteTools_1a8e16d918;
+  "meurodape.com": BowmarkSiteTools_500d68d7c8;
   "meusapatopreto.com.br": BowmarkSiteTools_5cd853c779;
   "meuskatedededo.com.br": BowmarkSiteTools_500d68d7c8;
   "meuspoiler.com.br": BowmarkSiteTools_500d68d7c8;
@@ -1219049,7 +1216966,7 @@ interface BowmarkSites {
   "mgco.com": BowmarkSiteTools_58e9baaa75;
   "mgemi.com": BowmarkSiteTools_500d68d7c8;
   "mgigolf.com": BowmarkSiteTools_1a8e16d918;
-  "mgmimportaciones.cl": BowmarkSiteTools_f3f4b25386;
+  "mgmimportaciones.cl": BowmarkSiteTools_bd81a461c6;
   "mgrmobile.com": BowmarkSiteTools_500d68d7c8;
   "mhcworld.co.za": BowmarkSiteTools_58e9baaa75;
   "mhdtuning.com": BowmarkSiteTools_500d68d7c8;
@@ -1219062,7 +1216979,7 @@ interface BowmarkSites {
   "mi-home.lt": BowmarkSiteTools_500d68d7c8;
   "mi-home.lv": BowmarkSiteTools_500d68d7c8;
   "mi-placard-cl.myshopify.com": BowmarkSiteTools_500d68d7c8;
-  "mi-store.si": BowmarkSiteTools_1a8e16d918;
+  "mi-store.si": BowmarkSiteTools_500d68d7c8;
   "mia-bijoux.ca": BowmarkSiteTools_58e9baaa75;
   "miaandlova.com": BowmarkSiteTools_58e9baaa75;
   "miabellebaby.com": BowmarkSiteTools_500d68d7c8;
@@ -1219176,12 +1217093,12 @@ interface BowmarkSites {
   "mightynetworks.com": BowmarkSiteTools_87bb7252c0;
   "mightyskins.com": BowmarkSiteTools_500d68d7c8;
   "migros-shop.de": BowmarkSiteTools_1a8e16d918;
-  "migueltcgbreaks.com": BowmarkSiteTools_1a8e16d918;
+  "migueltcgbreaks.com": BowmarkSiteTools_500d68d7c8;
   "mihometownfurnishings.com": BowmarkSiteTools_500d68d7c8;
   "mihyar.com": BowmarkSiteTools_58e9baaa75;
   "miik.ca": BowmarkSiteTools_58e9baaa75;
   "miir.com": BowmarkSiteTools_58e9baaa75;
-  "miiscosmetics.com": BowmarkSiteTools_1a8e16d918;
+  "miiscosmetics.com": BowmarkSiteTools_500d68d7c8;
   "miiti.com.tr": BowmarkSiteTools_500d68d7c8;
   "mij.co.uk": BowmarkSiteTools_500d68d7c8;
   "mijn-hummeltje.nl": BowmarkSiteTools_500d68d7c8;
@@ -1219223,7 +1217140,7 @@ interface BowmarkSites {
   "milionplus.cz": BowmarkSiteTools_500d68d7c8;
   "militadowatch.com": BowmarkSiteTools_500d68d7c8;
   "militaershop.ch": BowmarkSiteTools_500d68d7c8;
-  "militarka.com.ua": BowmarkSiteTools_1481489f3a;
+  "militarka.com.ua": BowmarkSiteTools_db38adb653;
   "military-fasteners.com": BowmarkSiteTools_500d68d7c8;
   "military-shop.ro": BowmarkSiteTools_500d68d7c8;
   "military.pl": BowmarkSiteTools_d0e13402cd;
@@ -1219315,7 +1217232,7 @@ interface BowmarkSites {
   "mindpolling.com": BowmarkSiteTools_b8b4329c5d;
   "mindsharepartners.org": BowmarkSiteTools_79d61c8bae;
   "mindsparkl.com": BowmarkSiteTools_500d68d7c8;
-  "mindtecstore.com": BowmarkSiteTools_1a8e16d918;
+  "mindtecstore.com": BowmarkSiteTools_500d68d7c8;
   "mindtravelerbcn.com": BowmarkSiteTools_58e9baaa75;
   "mindwind.tokyo": BowmarkSiteTools_500d68d7c8;
   "mindymaesmarket.com": BowmarkSiteTools_500d68d7c8;
@@ -1219370,7 +1217287,7 @@ interface BowmarkSites {
   "minimoon-store.com": BowmarkSiteTools_500d68d7c8;
   "minimuseum.com": BowmarkSiteTools_500d68d7c8;
   "miniolie.com": BowmarkSiteTools_71d51d6fe1;
-  "minipattu.com": BowmarkSiteTools_500d68d7c8;
+  "minipattu.com": BowmarkSiteTools_1a8e16d918;
   "minirainbow.com.pk": BowmarkSiteTools_500d68d7c8;
   "minirodini.com": BowmarkSiteTools_500d68d7c8;
   "minis-shop.com": BowmarkSiteTools_988f991fce;
@@ -1219444,7 +1217361,7 @@ interface BowmarkSites {
   "mirakk.com": BowmarkSiteTools_500d68d7c8;
   "miramejuanaok.com.ar": BowmarkSiteTools_5cd853c779;
   "miramirajewelry.com": BowmarkSiteTools_500d68d7c8;
-  "miramoda.pl": BowmarkSiteTools_1a8e16d918;
+  "miramoda.pl": BowmarkSiteTools_500d68d7c8;
   "miranajewels.com": BowmarkSiteTools_500d68d7c8;
   "mirandafrye.com": BowmarkSiteTools_58e9baaa75;
   "mirao.com.br": BowmarkSiteTools_cc342993d1;
@@ -1219485,7 +1217402,7 @@ interface BowmarkSites {
   "misirli.com": BowmarkSiteTools_500d68d7c8;
   "misjoyas.cl": BowmarkSiteTools_58e9baaa75;
   "miskstoregermany.de": BowmarkSiteTools_500d68d7c8;
-  "misobysonia.com": BowmarkSiteTools_1a8e16d918;
+  "misobysonia.com": BowmarkSiteTools_500d68d7c8;
   "misokin.jp": BowmarkSiteTools_500d68d7c8;
   "misoomae.com": BowmarkSiteTools_500d68d7c8;
   "misoradesigns.in": BowmarkSiteTools_500d68d7c8;
@@ -1219496,7 +1217413,7 @@ interface BowmarkSites {
   "missamara.com.au": BowmarkSiteTools_500d68d7c8;
   "missbabs.com": BowmarkSiteTools_500d68d7c8;
   "missbeauty.com.pk": BowmarkSiteTools_500d68d7c8;
-  "missblessed.com": BowmarkSiteTools_1a8e16d918;
+  "missblessed.com": BowmarkSiteTools_500d68d7c8;
   "misscircle.com": BowmarkSiteTools_58e9baaa75;
   "missdconcept.com": BowmarkSiteTools_58e9baaa75;
   "missexotic.com": BowmarkSiteTools_500d68d7c8;
@@ -1219521,7 +1217438,7 @@ interface BowmarkSites {
   "missouriquiltco.com": BowmarkSiteTools_58e9baaa75;
   "missrose.com.pk": BowmarkSiteTools_500d68d7c8;
   "missrose.pk": BowmarkSiteTools_500d68d7c8;
-  "missroseofficial.com.pk": BowmarkSiteTools_1a8e16d918;
+  "missroseofficial.com.pk": BowmarkSiteTools_500d68d7c8;
   "missrosepk.com": BowmarkSiteTools_500d68d7c8;
   "missrosier.com": BowmarkSiteTools_71d51d6fe1;
   "misssixty.com": BowmarkSiteTools_500d68d7c8;
@@ -1219543,7 +1217460,7 @@ interface BowmarkSites {
   "mistymountaingaming.com": BowmarkSiteTools_500d68d7c8;
   "misumiskincare.com": BowmarkSiteTools_500d68d7c8;
   "misupplies.co.uk": BowmarkSiteTools_500d68d7c8;
-  "misvitaminas.com.co": BowmarkSiteTools_f3f4b25386;
+  "misvitaminas.com.co": BowmarkSiteTools_bd81a461c6;
   "mita-sneakers.co.jp": BowmarkSiteTools_500d68d7c8;
   "mitchellbarocio.com": BowmarkSiteTools_500d68d7c8;
   "mitchellblack.com": BowmarkSiteTools_500d68d7c8;
@@ -1219578,7 +1217495,7 @@ interface BowmarkSites {
   "miyokos.com": BowmarkSiteTools_500d68d7c8;
   "mizanthemes.com": BowmarkSiteTools_500d68d7c8;
   "mizar.ro": BowmarkSiteTools_3f6e447273;
-  "mizojerseyhome.in": BowmarkSiteTools_1a8e16d918;
+  "mizojerseyhome.in": BowmarkSiteTools_58e9baaa75;
   "mizozu.com": BowmarkSiteTools_500d68d7c8;
   "mizumoauto.com": BowmarkSiteTools_500d68d7c8;
   "mizuno-hk.com": BowmarkSiteTools_58e9baaa75;
@@ -1219611,7 +1217528,7 @@ interface BowmarkSites {
   "mlq.ai": BowmarkSiteTools_f935dce1af;
   "mltd.com": BowmarkSiteTools_500d68d7c8;
   "mm2.cheap": BowmarkSiteTools_500d68d7c8;
-  "mm2.shop": BowmarkSiteTools_1a8e16d918;
+  "mm2.shop": BowmarkSiteTools_500d68d7c8;
   "mmall.pk": BowmarkSiteTools_500d68d7c8;
   "mmaniak.pl": BowmarkSiteTools_500d68d7c8;
   "mme-ae.com": BowmarkSiteTools_4e67b9b47e;
@@ -1219681,7 +1217598,7 @@ interface BowmarkSites {
   "mod-bikes.com": BowmarkSiteTools_58e9baaa75;
   "modab.com.br": BowmarkSiteTools_500d68d7c8;
   "modabrasileuropa.com": BowmarkSiteTools_500d68d7c8;
-  "modacolmeia.com": BowmarkSiteTools_1a8e16d918;
+  "modacolmeia.com": BowmarkSiteTools_500d68d7c8;
   "modacosmos.com": BowmarkSiteTools_58e9baaa75;
   "modaez.com": BowmarkSiteTools_58e9baaa75;
   "modaframes.com": BowmarkSiteTools_500d68d7c8;
@@ -1219835,7 +1217752,7 @@ interface BowmarkSites {
   "molisandco.com": BowmarkSiteTools_500d68d7c8;
   "mollerauto.lv": BowmarkSiteTools_5d82ac4558;
   "mollerus.com": BowmarkSiteTools_58e9baaa75;
-  "mollyandmy.at": BowmarkSiteTools_500d68d7c8;
+  "mollyandmy.at": BowmarkSiteTools_1a8e16d918;
   "mollyandmy.be": BowmarkSiteTools_500d68d7c8;
   "mollyandmy.de": BowmarkSiteTools_500d68d7c8;
   "mollyandmy.fi": BowmarkSiteTools_500d68d7c8;
@@ -1219935,7 +1217852,7 @@ interface BowmarkSites {
   "monin.us": BowmarkSiteTools_500d68d7c8;
   "moniquelhuillier.com": BowmarkSiteTools_500d68d7c8;
   "monisqui.com": BowmarkSiteTools_1a8e16d918;
-  "monjouet.ma": BowmarkSiteTools_1a8e16d918;
+  "monjouet.ma": BowmarkSiteTools_58e9baaa75;
   "monjua.com.br": BowmarkSiteTools_0881f66f78;
   "monjungle.com": BowmarkSiteTools_500d68d7c8;
   "monkeeswilmington.com": BowmarkSiteTools_500d68d7c8;
@@ -1220017,7 +1217934,7 @@ interface BowmarkSites {
   "monumentgrills.com": BowmarkSiteTools_500d68d7c8;
   "monumenthobbies.com": BowmarkSiteTools_500d68d7c8;
   "monumentmetals.com": BowmarkSiteTools_a2cb0e0bb4;
-  "monzaperformance.it": BowmarkSiteTools_1a8e16d918;
+  "monzaperformance.it": BowmarkSiteTools_500d68d7c8;
   "mooc.fi": BowmarkSiteTools_953a7c91b7;
   "mood-by-link.com": BowmarkSiteTools_500d68d7c8;
   "mood4whisky.com": BowmarkSiteTools_500d68d7c8;
@@ -1220039,7 +1217956,7 @@ interface BowmarkSites {
   "moon-audio.com": BowmarkSiteTools_500d68d7c8;
   "moon-castle.jp": BowmarkSiteTools_58e9baaa75;
   "moon-studio.co": BowmarkSiteTools_500d68d7c8;
-  "moonbaby.pt": BowmarkSiteTools_1a8e16d918;
+  "moonbaby.pt": BowmarkSiteTools_58e9baaa75;
   "moonbikesrl.it": BowmarkSiteTools_58e9baaa75;
   "moonboot.com": BowmarkSiteTools_500d68d7c8;
   "moonbrew.co": BowmarkSiteTools_500d68d7c8;
@@ -1220191,7 +1218108,7 @@ interface BowmarkSites {
   "moto1.nz": BowmarkSiteTools_500d68d7c8;
   "motoabbigliamento.it": BowmarkSiteTools_245cb6e02a;
   "motobilt.com": BowmarkSiteTools_500d68d7c8;
-  "motoboutiquecb.com": BowmarkSiteTools_1a8e16d918;
+  "motoboutiquecb.com": BowmarkSiteTools_500d68d7c8;
   "motobuys.com": BowmarkSiteTools_500d68d7c8;
   "motocentral.co.uk": BowmarkSiteTools_58e9baaa75;
   "motocentral.in": BowmarkSiteTools_500d68d7c8;
@@ -1220205,7 +1218122,7 @@ interface BowmarkSites {
   "motofusion.com.au": BowmarkSiteTools_500d68d7c8;
   "motogadget.com": BowmarkSiteTools_500d68d7c8;
   "motogallery.com": BowmarkSiteTools_500d68d7c8;
-  "motogeniusstore.com": BowmarkSiteTools_1a8e16d918;
+  "motogeniusstore.com": BowmarkSiteTools_500d68d7c8;
   "motoheaven.com.au": BowmarkSiteTools_500d68d7c8;
   "motohelmets.com.mx": BowmarkSiteTools_500d68d7c8;
   "motolite.com": BowmarkSiteTools_500d68d7c8;
@@ -1220454,10 +1218371,10 @@ interface BowmarkSites {
   "mudpie.com": BowmarkSiteTools_500d68d7c8;
   "mudpuppy.com": BowmarkSiteTools_500d68d7c8;
   "mudsweatandgears.ca": BowmarkSiteTools_58e9baaa75;
-  "mudsweet.com": BowmarkSiteTools_1a8e16d918;
+  "mudsweet.com": BowmarkSiteTools_500d68d7c8;
   "mudwtr.com": BowmarkSiteTools_500d68d7c8;
   "mueblesavanti.com.mx": BowmarkSiteTools_500d68d7c8;
-  "mueblesenoferta.es": BowmarkSiteTools_1a8e16d918;
+  "mueblesenoferta.es": BowmarkSiteTools_500d68d7c8;
   "mueblesleguims.com": BowmarkSiteTools_500d68d7c8;
   "mueblesmaschicos.com": BowmarkSiteTools_5cd853c779;
   "mueblestroncoso.com.mx": BowmarkSiteTools_500d68d7c8;
@@ -1220597,7 +1218514,7 @@ interface BowmarkSites {
   "musicstreet.co.uk": BowmarkSiteTools_58e9baaa75;
   "musicswopshop.com.au": BowmarkSiteTools_500d68d7c8;
   "musicworld.com.my": BowmarkSiteTools_500d68d7c8;
-  "musikalcol.store": BowmarkSiteTools_1a8e16d918;
+  "musikalcol.store": BowmarkSiteTools_500d68d7c8;
   "musikalienhandel.de": BowmarkSiteTools_3190c1156f;
   "musikschulverwaltung.de": BowmarkSiteTools_0ac6d14d0f;
   "musiquediplomate.com": BowmarkSiteTools_500d68d7c8;
@@ -1220719,7 +1218636,7 @@ interface BowmarkSites {
   "myclub.se": BowmarkSiteTools_e2a4912c02;
   "myclusiv.de": BowmarkSiteTools_500d68d7c8;
   "mycoastalace.com": BowmarkSiteTools_500d68d7c8;
-  "mycocos.cl": BowmarkSiteTools_1a8e16d918;
+  "mycocos.cl": BowmarkSiteTools_58e9baaa75;
   "mycollectables.com.au": BowmarkSiteTools_500d68d7c8;
   "mycomfydress.com": BowmarkSiteTools_71d51d6fe1;
   "myconcept.com.hk": BowmarkSiteTools_500d68d7c8;
@@ -1220921,7 +1218838,7 @@ interface BowmarkSites {
   "mysanskritam.com": BowmarkSiteTools_500d68d7c8;
   "myscentsofarabia.com": BowmarkSiteTools_500d68d7c8;
   "myscrubs.cl": BowmarkSiteTools_58e9baaa75;
-  "mysecondear.de": BowmarkSiteTools_1a8e16d918;
+  "mysecondear.de": BowmarkSiteTools_500d68d7c8;
   "mysecretcase.com": BowmarkSiteTools_500d68d7c8;
   "myserenitykids.com": BowmarkSiteTools_500d68d7c8;
   "mysexshop.co.za": BowmarkSiteTools_1a8e16d918;
@@ -1221052,7 +1218969,7 @@ interface BowmarkSites {
   "nacongaming.com": BowmarkSiteTools_42f478be05;
   "nadaman.co.jp": BowmarkSiteTools_500d68d7c8;
   "nadanada.me": BowmarkSiteTools_ba22e22a0b;
-  "nadelectronics.com": BowmarkSiteTools_1a8e16d918;
+  "nadelectronics.com": BowmarkSiteTools_500d68d7c8;
   "nadiashop.fr": BowmarkSiteTools_500d68d7c8;
   "nadikshop.sa": BowmarkSiteTools_2c1343b9af;
   "nadinemerabi.com": BowmarkSiteTools_58e9baaa75;
@@ -1221152,7 +1219069,7 @@ interface BowmarkSites {
   "nammamarkt.com": BowmarkSiteTools_58e9baaa75;
   "nammert.com": BowmarkSiteTools_d969aaf2e5;
   "namokimods.com": BowmarkSiteTools_500d68d7c8;
-  "namonarayana.com": BowmarkSiteTools_1a8e16d918;
+  "namonarayana.com": BowmarkSiteTools_500d68d7c8;
   "namorra.com": BowmarkSiteTools_500d68d7c8;
   "namuk.com": BowmarkSiteTools_500d68d7c8;
   "namyaa.in": BowmarkSiteTools_500d68d7c8;
@@ -1221386,7 +1219303,7 @@ interface BowmarkSites {
   "nazadocumentary.com": BowmarkSiteTools_f3e349b21c;
   "nazarenaaccesoriosmayorista.com": BowmarkSiteTools_5cd853c779;
   "nazarjanssupermarket.com": BowmarkSiteTools_1a8e16d918;
-  "nazeelstore.com": BowmarkSiteTools_157a768da7;
+  "nazeelstore.com": BowmarkSiteTools_2c1343b9af;
   "nazranachikan.com": BowmarkSiteTools_500d68d7c8;
   "nbastore.in": BowmarkSiteTools_500d68d7c8;
   "nbcpepsi.com": BowmarkSiteTools_500d68d7c8;
@@ -1221407,7 +1219324,7 @@ interface BowmarkSites {
   "ncsc.gov.ph": BowmarkSiteTools_98c33042cc;
   "ncscolour.com": BowmarkSiteTools_500d68d7c8;
   "ncsolutions.com": BowmarkSiteTools_9f9ef591db;
-  "ndesignsonline.com": BowmarkSiteTools_1a8e16d918;
+  "ndesignsonline.com": BowmarkSiteTools_500d68d7c8;
   "ndestore.com": BowmarkSiteTools_500d68d7c8;
   "ndlprohealth.com": BowmarkSiteTools_500d68d7c8;
   "ndmu.edu.ph": BowmarkSiteTools_fc1c9fbbca;
@@ -1221433,7 +1219350,7 @@ interface BowmarkSites {
   "necoa.dev": BowmarkSiteTools_500d68d7c8;
   "necroticgnome.com": BowmarkSiteTools_500d68d7c8;
   "nectarbeautyhub.com": BowmarkSiteTools_500d68d7c8;
-  "nectarlife.com": BowmarkSiteTools_1a8e16d918;
+  "nectarlife.com": BowmarkSiteTools_500d68d7c8;
   "nectavira.com": BowmarkSiteTools_500d68d7c8;
   "necy.com.ar": BowmarkSiteTools_5cd853c779;
   "nedemek.page": BowmarkSiteTools_77e1de079e;
@@ -1221471,7 +1219388,7 @@ interface BowmarkSites {
   "neiwai.life": BowmarkSiteTools_500d68d7c8;
   "nekavo.com": BowmarkSiteTools_aab1f60221;
   "nekotwo.com": BowmarkSiteTools_500d68d7c8;
-  "nekoyanin.com": BowmarkSiteTools_1a8e16d918;
+  "nekoyanin.com": BowmarkSiteTools_500d68d7c8;
   "nekterjuicebar.com": BowmarkSiteTools_500d68d7c8;
   "nelissahilman.com": BowmarkSiteTools_58e9baaa75;
   "nelko.com": BowmarkSiteTools_500d68d7c8;
@@ -1221677,7 +1219594,7 @@ interface BowmarkSites {
   "newsed.shop": BowmarkSiteTools_58e9baaa75;
   "newsha.de": BowmarkSiteTools_7e2cc8a593;
   "newsha.eu": BowmarkSiteTools_500d68d7c8;
-  "newshades.de": BowmarkSiteTools_1a8e16d918;
+  "newshades.de": BowmarkSiteTools_500d68d7c8;
   "newsilver.com": BowmarkSiteTools_8c143891f9;
   "newsmilelife.ca": BowmarkSiteTools_500d68d7c8;
   "newsvips.com": BowmarkSiteTools_500d68d7c8;
@@ -1221758,13 +1219675,13 @@ interface BowmarkSites {
   "nicecardiecast.com": BowmarkSiteTools_58e9baaa75;
   "nicecnc.com": BowmarkSiteTools_500d68d7c8;
   "niceonline.com": BowmarkSiteTools_500d68d7c8;
-  "niceora.com": BowmarkSiteTools_1a8e16d918;
+  "niceora.com": BowmarkSiteTools_500d68d7c8;
   "niceprint.ro": BowmarkSiteTools_3f6e447273;
   "nichebeautylab.com": BowmarkSiteTools_500d68d7c8;
   "nichedb.dev": BowmarkSiteTools_a5051ff851;
   "nicheindustries.com": BowmarkSiteTools_500d68d7c8;
   "nichejewellery.co.uk": BowmarkSiteTools_500d68d7c8;
-  "nicheksa.store": BowmarkSiteTools_157a768da7;
+  "nicheksa.store": BowmarkSiteTools_2c1343b9af;
   "nichery.eu": BowmarkSiteTools_500d68d7c8;
   "nicholsberg.com": BowmarkSiteTools_500d68d7c8;
   "nickandsonsfurnitureoutlet.com": BowmarkSiteTools_500d68d7c8;
@@ -1221792,7 +1219709,7 @@ interface BowmarkSites {
   "nidharshanasarees.com": BowmarkSiteTools_58e9baaa75;
   "nidhiiskincare.com": BowmarkSiteTools_500d68d7c8;
   "nido-magico.it": BowmarkSiteTools_500d68d7c8;
-  "nidodeibimbi.shop": BowmarkSiteTools_1a8e16d918;
+  "nidodeibimbi.shop": BowmarkSiteTools_58e9baaa75;
   "niejebajka.pl": BowmarkSiteTools_500d68d7c8;
   "nielasher.com": BowmarkSiteTools_500d68d7c8;
   "nielseniq.com": BowmarkSiteTools_770a5bb06b;
@@ -1221841,7 +1219758,7 @@ interface BowmarkSites {
   "nililotan.com": BowmarkSiteTools_58e9baaa75;
   "nilkamalfurniture.com": BowmarkSiteTools_500d68d7c8;
   "nilkamalhomes.com": BowmarkSiteTools_500d68d7c8;
-  "nilkamalsleep.com": BowmarkSiteTools_1a8e16d918;
+  "nilkamalsleep.com": BowmarkSiteTools_500d68d7c8;
   "nillkin.com": BowmarkSiteTools_500d68d7c8;
   "nilsonline.lk": BowmarkSiteTools_500d68d7c8;
   "niluscollection.com": BowmarkSiteTools_500d68d7c8;
@@ -1221876,7 +1219793,7 @@ interface BowmarkSites {
   "ninjakitchen.ie": BowmarkSiteTools_500d68d7c8;
   "ninjapanbooks.com": BowmarkSiteTools_500d68d7c8;
   "ninjapatches.com": BowmarkSiteTools_500d68d7c8;
-  "ninjatransfers.com": BowmarkSiteTools_015e2a7bec;
+  "ninjatransfers.com": BowmarkSiteTools_500d68d7c8;
   "ninnico.com": BowmarkSiteTools_500d68d7c8;
   "ninoduction.com": BowmarkSiteTools_500d68d7c8;
   "ninoma.com": BowmarkSiteTools_1a8e16d918;
@@ -1221980,7 +1219897,7 @@ interface BowmarkSites {
   "noahny.com": BowmarkSiteTools_58e9baaa75;
   "noajewelry.shop": BowmarkSiteTools_500d68d7c8;
   "noakoutofficial.net": BowmarkSiteTools_500d68d7c8;
-  "noalagos.com": BowmarkSiteTools_1a8e16d918;
+  "noalagos.com": BowmarkSiteTools_500d68d7c8;
   "noanoa.com": BowmarkSiteTools_58e9baaa75;
   "noar.rs": BowmarkSiteTools_58e9baaa75;
   "nobalifestyle.com": BowmarkSiteTools_500d68d7c8;
@@ -1222019,7 +1219936,7 @@ interface BowmarkSites {
   "noidapiccoli.com": BowmarkSiteTools_500d68d7c8;
   "noirandgrace.com": BowmarkSiteTools_03e70289a4;
   "noirfonce.eu": BowmarkSiteTools_58e9baaa75;
-  "noirwings.com": BowmarkSiteTools_1a8e16d918;
+  "noirwings.com": BowmarkSiteTools_500d68d7c8;
   "noisestore.eu": BowmarkSiteTools_58e9baaa75;
   "noisestore.it": BowmarkSiteTools_58e9baaa75;
   "noissey.com": BowmarkSiteTools_500d68d7c8;
@@ -1222097,7 +1220014,7 @@ interface BowmarkSites {
   "norafleming.com": BowmarkSiteTools_500d68d7c8;
   "noraknives.com": BowmarkSiteTools_500d68d7c8;
   "noralert.com": BowmarkSiteTools_500d68d7c8;
-  "noraluca-praha.cz": BowmarkSiteTools_1a8e16d918;
+  "noraluca-praha.cz": BowmarkSiteTools_500d68d7c8;
   "norasbridalboutiqueny.com": BowmarkSiteTools_58e9baaa75;
   "norbbshop.com": BowmarkSiteTools_500d68d7c8;
   "nord-hand.com": BowmarkSiteTools_500d68d7c8;
@@ -1222223,7 +1220140,7 @@ interface BowmarkSites {
   "noteonline.pt": BowmarkSiteTools_500d68d7c8;
   "noteshobby.com": BowmarkSiteTools_500d68d7c8;
   "noteshop.co.uk": BowmarkSiteTools_58e9baaa75;
-  "nothing.tech": BowmarkSiteTools_1a8e16d918;
+  "nothing.tech": BowmarkSiteTools_58e9baaa75;
   "nothingbutcanna.net": BowmarkSiteTools_500d68d7c8;
   "nothingbuthemp.net": BowmarkSiteTools_500d68d7c8;
   "nothingbutstyle.com": BowmarkSiteTools_500d68d7c8;
@@ -1222343,7 +1220260,7 @@ interface BowmarkSites {
   "ntxglow.com": BowmarkSiteTools_500d68d7c8;
   "nua.pe": BowmarkSiteTools_500d68d7c8;
   "nuaquasystems.com": BowmarkSiteTools_500d68d7c8;
-  "nubekids-barefoot.com": BowmarkSiteTools_500d68d7c8;
+  "nubekids-barefoot.com": BowmarkSiteTools_1a8e16d918;
   "nubelle-shop.de": BowmarkSiteTools_500d68d7c8;
   "nubeowatches.com": BowmarkSiteTools_500d68d7c8;
   "nubiantokyo.com": BowmarkSiteTools_500d68d7c8;
@@ -1222393,7 +1220310,7 @@ interface BowmarkSites {
   "numskull.com": BowmarkSiteTools_500d68d7c8;
   "nunalie.it": BowmarkSiteTools_500d68d7c8;
   "nunc.coffee": BowmarkSiteTools_1a8e16d918;
-  "nuncas.com": BowmarkSiteTools_58e9baaa75;
+  "nuncas.com": BowmarkSiteTools_1a8e16d918;
   "nuoderm.ro": BowmarkSiteTools_500d68d7c8;
   "nuoobox.com": BowmarkSiteTools_58e9baaa75;
   "nuorajewelry.com": BowmarkSiteTools_500d68d7c8;
@@ -1222447,7 +1220364,7 @@ interface BowmarkSites {
   "nutripetplan.com": BowmarkSiteTools_500d68d7c8;
   "nutripure.com": BowmarkSiteTools_58e9baaa75;
   "nutriq.health": BowmarkSiteTools_500d68d7c8;
-  "nutrislife.com": BowmarkSiteTools_500d68d7c8;
+  "nutrislife.com": BowmarkSiteTools_1a8e16d918;
   "nutrisolution.fr": BowmarkSiteTools_500d68d7c8;
   "nutristar.in": BowmarkSiteTools_58e9baaa75;
   "nutritionexpress.com": BowmarkSiteTools_500d68d7c8;
@@ -1222469,7 +1220386,7 @@ interface BowmarkSites {
   "nuvelloia.com": BowmarkSiteTools_500d68d7c8;
   "nuvera-online.com": BowmarkSiteTools_500d68d7c8;
   "nuviorecovery.com": BowmarkSiteTools_500d68d7c8;
-  "nuviory.com": BowmarkSiteTools_1a8e16d918;
+  "nuviory.com": BowmarkSiteTools_500d68d7c8;
   "nuvitabalance.com": BowmarkSiteTools_500d68d7c8;
   "nuvoh2o.com": BowmarkSiteTools_500d68d7c8;
   "nuvoo.com": BowmarkSiteTools_500d68d7c8;
@@ -1222666,7 +1220583,7 @@ interface BowmarkSites {
   "ofertaschapinas.store": BowmarkSiteTools_500d68d7c8;
   "oferte-aliexpress.ro": BowmarkSiteTools_500d68d7c8;
   "ofertedeazi.ro": BowmarkSiteTools_500d68d7c8;
-  "offamedellin.shop": BowmarkSiteTools_500d68d7c8;
+  "offamedellin.shop": BowmarkSiteTools_1a8e16d918;
   "offbase.co": BowmarkSiteTools_58e9baaa75;
   "offcomfrt.in": BowmarkSiteTools_500d68d7c8;
   "offcutsshoes.co.uk": BowmarkSiteTools_500d68d7c8;
@@ -1222787,7 +1220704,7 @@ interface BowmarkSites {
   "okoku.jp": BowmarkSiteTools_58e9baaa75;
   "okperfumes.com": BowmarkSiteTools_500d68d7c8;
   "oksgear.com": BowmarkSiteTools_58e9baaa75;
-  "okshopsa.com": BowmarkSiteTools_2c1343b9af;
+  "okshopsa.com": BowmarkSiteTools_157a768da7;
   "oktoberfesthaus.com": BowmarkSiteTools_500d68d7c8;
   "okumafishingusa.com": BowmarkSiteTools_500d68d7c8;
   "okumsupply.com": BowmarkSiteTools_500d68d7c8;
@@ -1222830,7 +1220747,7 @@ interface BowmarkSites {
   "oliandcarol.com": BowmarkSiteTools_500d68d7c8;
   "olim.pk": BowmarkSiteTools_500d68d7c8;
   "olimpiahome.it": BowmarkSiteTools_500d68d7c8;
-  "olimpstore.de": BowmarkSiteTools_0bdfd66366;
+  "olimpstore.de": BowmarkSiteTools_2680264eb6;
   "olimpstore.fr": BowmarkSiteTools_d41384e7fb;
   "oliont.shop": BowmarkSiteTools_500d68d7c8;
   "olisticscience.com": BowmarkSiteTools_500d68d7c8;
@@ -1222886,7 +1220803,7 @@ interface BowmarkSites {
   "olsatools.com": BowmarkSiteTools_500d68d7c8;
   "olsen.ca": BowmarkSiteTools_500d68d7c8;
   "oltursa.pe": BowmarkSiteTools_a7b92d58d9;
-  "olu.co.jp": BowmarkSiteTools_1a8e16d918;
+  "olu.co.jp": BowmarkSiteTools_500d68d7c8;
   "olukai.com": BowmarkSiteTools_58e9baaa75;
   "olx.in": BowmarkSiteTools_d663dd50f9;
   "olylist.com": BowmarkSiteTools_500d68d7c8;
@@ -1223104,7 +1221021,7 @@ interface BowmarkSites {
   "onlyfresh.com": BowmarkSiteTools_58e9baaa75;
   "onlyhome.co": BowmarkSiteTools_500d68d7c8;
   "onlyinstock.com": BowmarkSiteTools_500d68d7c8;
-  "onlymaker.com": BowmarkSiteTools_1a8e16d918;
+  "onlymaker.com": BowmarkSiteTools_500d68d7c8;
   "onlynaturalpet.com": BowmarkSiteTools_58e9baaa75;
   "onlyny.com": BowmarkSiteTools_58e9baaa75;
   "onlyscrews.in": BowmarkSiteTools_500d68d7c8;
@@ -1223223,7 +1221140,7 @@ interface BowmarkSites {
   "oppastore.com": BowmarkSiteTools_500d68d7c8;
   "opper.ai": BowmarkSiteTools_1264f32c46;
   "oppizi.com": BowmarkSiteTools_fe97b6158c;
-  "oppoaed.com.pk": BowmarkSiteTools_1a8e16d918;
+  "oppoaed.com.pk": BowmarkSiteTools_500d68d7c8;
   "opposite-fashion.com": BowmarkSiteTools_be41d8ca99;
   "oppositewall.com": BowmarkSiteTools_500d68d7c8;
   "opposuits.com": BowmarkSiteTools_500d68d7c8;
@@ -1223469,7 +1221386,7 @@ interface BowmarkSites {
   "osakaworld.com": BowmarkSiteTools_500d68d7c8;
   "osakeda.com": BowmarkSiteTools_500d68d7c8;
   "osakiusa.com": BowmarkSiteTools_500d68d7c8;
-  "osamahafezgallery.com": BowmarkSiteTools_1a8e16d918;
+  "osamahafezgallery.com": BowmarkSiteTools_58e9baaa75;
   "osarany.com": BowmarkSiteTools_500d68d7c8;
   "oscalito.it": BowmarkSiteTools_500d68d7c8;
   "oscarbarbieri.com": BowmarkSiteTools_554025f6e5;
@@ -1223623,7 +1221540,7 @@ interface BowmarkSites {
   "outlawdip.com": BowmarkSiteTools_500d68d7c8;
   "outlawleather.com": BowmarkSiteTools_58e9baaa75;
   "outlaws.amsterdam": BowmarkSiteTools_500d68d7c8;
-  "outlet-cavalinho.com": BowmarkSiteTools_f3f4b25386;
+  "outlet-cavalinho.com": BowmarkSiteTools_bd81a461c6;
   "outlet-ieftin.ro": BowmarkSiteTools_3f6e447273;
   "outlet-paradijs.nl": BowmarkSiteTools_500d68d7c8;
   "outlet-pc.com": BowmarkSiteTools_500d68d7c8;
@@ -1223642,7 +1221559,7 @@ interface BowmarkSites {
   "outletpharmacyonline.sa": BowmarkSiteTools_2c1343b9af;
   "outletpicks.com": BowmarkSiteTools_4d2c0eb632;
   "outletpontogo.com.br": BowmarkSiteTools_500d68d7c8;
-  "outletsbath.com": BowmarkSiteTools_1a8e16d918;
+  "outletsbath.com": BowmarkSiteTools_500d68d7c8;
   "outletshoesmx.com": BowmarkSiteTools_500d68d7c8;
   "outletshopforkids.com.au": BowmarkSiteTools_500d68d7c8;
   "outletspecialist.com": BowmarkSiteTools_500d68d7c8;
@@ -1223744,7 +1221661,7 @@ interface BowmarkSites {
   "ozelbeslenme.com": BowmarkSiteTools_500d68d7c8;
   "ozerty-france.com": BowmarkSiteTools_500d68d7c8;
   "ozfarmer.com": BowmarkSiteTools_500d68d7c8;
-  "oziss.in": BowmarkSiteTools_1a8e16d918;
+  "oziss.in": BowmarkSiteTools_500d68d7c8;
   "oziva.in": BowmarkSiteTools_500d68d7c8;
   "ozlosleep.com": BowmarkSiteTools_500d68d7c8;
   "ozmobiles.com.au": BowmarkSiteTools_500d68d7c8;
@@ -1224021,7 +1221938,7 @@ interface BowmarkSites {
   "papelariaunicornio.com.br": BowmarkSiteTools_500d68d7c8;
   "papeleraanipel.com.ar": BowmarkSiteTools_5cd853c779;
   "papeleraavellaneda.com": BowmarkSiteTools_5cd853c779;
-  "papeleslee.cl": BowmarkSiteTools_bd81a461c6;
+  "papeleslee.cl": BowmarkSiteTools_f3f4b25386;
   "papenbreer.com": BowmarkSiteTools_58e9baaa75;
   "paper-republic.com": BowmarkSiteTools_58e9baaa75;
   "paperandtea.com": BowmarkSiteTools_58e9baaa75;
@@ -1224239,7 +1222156,7 @@ interface BowmarkSites {
   "pasos.edu.ec": BowmarkSiteTools_cede776711;
   "paspaley.com": BowmarkSiteTools_500d68d7c8;
   "pasqualebruni.com": BowmarkSiteTools_500d68d7c8;
-  "passagedudesir.com": BowmarkSiteTools_1a8e16d918;
+  "passagedudesir.com": BowmarkSiteTools_500d68d7c8;
   "passaro.com.co": BowmarkSiteTools_500d68d7c8;
   "passenger-clothing.com": BowmarkSiteTools_500d68d7c8;
   "passformliebe.de": BowmarkSiteTools_500d68d7c8;
@@ -1224314,7 +1222231,7 @@ interface BowmarkSites {
   "paulaschoice.com.au": BowmarkSiteTools_500d68d7c8;
   "paulaschoice.in": BowmarkSiteTools_500d68d7c8;
   "paulatorres.com.br": BowmarkSiteTools_58e9baaa75;
-  "paulavelez.com.co": BowmarkSiteTools_58e9baaa75;
+  "paulavelez.com.co": BowmarkSiteTools_1a8e16d918;
   "paulbhardware.com": BowmarkSiteTools_2c33e441ea;
   "paulevansny.com": BowmarkSiteTools_500d68d7c8;
   "paulfrank.com": BowmarkSiteTools_500d68d7c8;
@@ -1224370,7 +1222287,7 @@ interface BowmarkSites {
   "paydaydeals.com.au": BowmarkSiteTools_500d68d7c8;
   "payless.com": BowmarkSiteTools_4f6c299148;
   "payloadz.com": BowmarkSiteTools_63c587a60d;
-  "paynesgray.com": BowmarkSiteTools_1a8e16d918;
+  "paynesgray.com": BowmarkSiteTools_500d68d7c8;
   "paynom.mx": BowmarkSiteTools_c92ee1c19e;
   "paynter.co.uk": BowmarkSiteTools_500d68d7c8;
   "payntrgolf.com": BowmarkSiteTools_58e9baaa75;
@@ -1224480,7 +1222397,7 @@ interface BowmarkSites {
   "peco-uk.com": BowmarkSiteTools_500d68d7c8;
   "pecom.ru": BowmarkSiteTools_1154957adf;
   "pecron.com": BowmarkSiteTools_500d68d7c8;
-  "pedalcity.cl": BowmarkSiteTools_1a8e16d918;
+  "pedalcity.cl": BowmarkSiteTools_500d68d7c8;
   "pedalcommander.ca": BowmarkSiteTools_58e9baaa75;
   "pedalcommander.com": BowmarkSiteTools_58e9baaa75;
   "pedaled.com": BowmarkSiteTools_500d68d7c8;
@@ -1224532,7 +1222449,7 @@ interface BowmarkSites {
   "pelacase.ca": BowmarkSiteTools_500d68d7c8;
   "pelacase.com": BowmarkSiteTools_500d68d7c8;
   "pelagicgear.com": BowmarkSiteTools_500d68d7c8;
-  "peliculasfacil.com.br": BowmarkSiteTools_1a8e16d918;
+  "peliculasfacil.com.br": BowmarkSiteTools_500d68d7c8;
   "pelie.pl": BowmarkSiteTools_500d68d7c8;
   "pellecchia.it": BowmarkSiteTools_58e9baaa75;
   "pellepelle.com": BowmarkSiteTools_500d68d7c8;
@@ -1224723,7 +1222640,7 @@ interface BowmarkSites {
   "perroneshop.it": BowmarkSiteTools_500d68d7c8;
   "perryautolaval.com": BowmarkSiteTools_500d68d7c8;
   "perryellis.com": BowmarkSiteTools_58e9baaa75;
-  "persebayastore.com": BowmarkSiteTools_1a8e16d918;
+  "persebayastore.com": BowmarkSiteTools_500d68d7c8;
   "persephonebooks.co.uk": BowmarkSiteTools_500d68d7c8;
   "persoenlicherkalender.de": BowmarkSiteTools_500d68d7c8;
   "persol.com": BowmarkSiteTools_500d68d7c8;
@@ -1224751,7 +1222668,7 @@ interface BowmarkSites {
   "peskio.com": BowmarkSiteTools_2d95482757;
   "pesoclo.com": BowmarkSiteTools_500d68d7c8;
   "pestlab.co": BowmarkSiteTools_500d68d7c8;
-  "pestshieldx.com": BowmarkSiteTools_1a8e16d918;
+  "pestshieldx.com": BowmarkSiteTools_500d68d7c8;
   "pestx.ro": BowmarkSiteTools_500d68d7c8;
   "pet-centar.hr": BowmarkSiteTools_500d68d7c8;
   "pet-centar.rs": BowmarkSiteTools_500d68d7c8;
@@ -1224881,7 +1222798,6 @@ interface BowmarkSites {
   "pharmaimage.com.eg": BowmarkSiteTools_58e9baaa75;
   "pharmazone.com": BowmarkSiteTools_500d68d7c8;
   "pharmznanie.ru": BowmarkSiteTools_3dfb070f08;
-  "phaser.io": BowmarkSiteTools_25430b89e8;
   "phatcatzgaming.com": BowmarkSiteTools_500d68d7c8;
   "phbikprtuh.com": BowmarkSiteTools_500d68d7c8;
   "phc-beauty.com": BowmarkSiteTools_500d68d7c8;
@@ -1225197,7 +1223113,7 @@ interface BowmarkSites {
   "placeboworld.co.uk": BowmarkSiteTools_500d68d7c8;
   "placeprofile.net": BowmarkSiteTools_c2f5efc3ca;
   "places.je": BowmarkSiteTools_374d859957;
-  "placewellretail.com": BowmarkSiteTools_a48e02f1a5;
+  "placewellretail.com": BowmarkSiteTools_13da1b4ef1;
   "plaidroomrecords.com": BowmarkSiteTools_58e9baaa75;
   "plainjane.com": BowmarkSiteTools_500d68d7c8;
   "plaionreplai.com": BowmarkSiteTools_500d68d7c8;
@@ -1225687,7 +1223603,7 @@ interface BowmarkSites {
   "poundametre.com": BowmarkSiteTools_58e9baaa75;
   "poundfabrics.co.uk": BowmarkSiteTools_1a8e16d918;
   "poundfun.com": BowmarkSiteTools_500d68d7c8;
-  "poundland.co.uk": BowmarkSiteTools_1a8e16d918;
+  "poundland.co.uk": BowmarkSiteTools_500d68d7c8;
   "poundstretcher.co.uk": BowmarkSiteTools_500d68d7c8;
   "pour-mieux-apprendre.com": BowmarkSiteTools_5bbedb48a1;
   "pourchet.com": BowmarkSiteTools_500d68d7c8;
@@ -1226134,7 +1224050,7 @@ interface BowmarkSites {
   "prolubeoil.com": BowmarkSiteTools_58e9baaa75;
   "prom.md": BowmarkSiteTools_aae1f3cf87;
   "promail.com.tr": BowmarkSiteTools_d791db56f1;
-  "promano.cl": BowmarkSiteTools_bd81a461c6;
+  "promano.cl": BowmarkSiteTools_f3f4b25386;
   "promarineantioxidants.com": BowmarkSiteTools_500d68d7c8;
   "promaster.com": BowmarkSiteTools_500d68d7c8;
   "promeai.pro": BowmarkSiteTools_d98c1a3a9b;
@@ -1226512,7 +1224428,7 @@ interface BowmarkSites {
   "pyzanto.com": BowmarkSiteTools_500d68d7c8;
   "q-artemodaitaliana.com": BowmarkSiteTools_58e9baaa75;
   "qa-hxdr.com": BowmarkSiteTools_8b803adf3b;
-  "qahwati.com": BowmarkSiteTools_2c1343b9af;
+  "qahwati.com": BowmarkSiteTools_157a768da7;
   "qalamkar.com.pk": BowmarkSiteTools_500d68d7c8;
   "qalo.com": BowmarkSiteTools_500d68d7c8;
   "qamar-jewelry.com": BowmarkSiteTools_500d68d7c8;
@@ -1226567,7 +1224483,7 @@ interface BowmarkSites {
   "qqstudio.sg": BowmarkSiteTools_500d68d7c8;
   "qrcodecrafter.com": BowmarkSiteTools_7d1f663608;
   "qrcodekit.com": BowmarkSiteTools_ad880aee71;
-  "qrioh.com": BowmarkSiteTools_1a8e16d918;
+  "qrioh.com": BowmarkSiteTools_500d68d7c8;
   "qrl.ro": BowmarkSiteTools_39c705717e;
   "qronge.com": BowmarkSiteTools_500d68d7c8;
   "qskinz.com": BowmarkSiteTools_500d68d7c8;
@@ -1226618,7 +1224534,7 @@ interface BowmarkSites {
   "quebecdecalstore.com": BowmarkSiteTools_500d68d7c8;
   "quebramar.com": BowmarkSiteTools_58e9baaa75;
   "queen-helena.com": BowmarkSiteTools_500d68d7c8;
-  "queenarad.com": BowmarkSiteTools_157a768da7;
+  "queenarad.com": BowmarkSiteTools_2c1343b9af;
   "queenberry.mx": BowmarkSiteTools_500d68d7c8;
   "queencreekolivemill.com": BowmarkSiteTools_58e9baaa75;
   "queendancer.co.uk": BowmarkSiteTools_500d68d7c8;
@@ -1227046,7 +1224962,7 @@ interface BowmarkSites {
   "re-vived.com": BowmarkSiteTools_500d68d7c8;
   "re.now": BowmarkSiteTools_500d68d7c8;
   "reachinternationaloutfitters.com": BowmarkSiteTools_500d68d7c8;
-  "reactiveparts.com": BowmarkSiteTools_6f256514f8;
+  "reactiveparts.com": BowmarkSiteTools_3df468d14a;
   "reactome.org": BowmarkSiteTools_8dd3dc547b;
   "readdy.ai": BowmarkSiteTools_97cbf45cac;
   "readers.com": BowmarkSiteTools_500d68d7c8;
@@ -1227169,6 +1225085,7 @@ interface BowmarkSites {
   "recoveryforathletes.com": BowmarkSiteTools_500d68d7c8;
   "recreation.gov": BowmarkSiteTools_551161cdb8;
   "recruitcrm.io": BowmarkSiteTools_677bbdf67a;
+  "recruitment-iwip.com": BowmarkSiteTools_5dc7de6b5d;
   "recyclekart.com": BowmarkSiteTools_500d68d7c8;
   "recycleking.jp": BowmarkSiteTools_500d68d7c8;
   "recyclingfabrik.com": BowmarkSiteTools_58e9baaa75;
@@ -1227444,7 +1225361,7 @@ interface BowmarkSites {
   "renazi.com": BowmarkSiteTools_500d68d7c8;
   "render.ru": BowmarkSiteTools_d127c90abf;
   "renderu.com": BowmarkSiteTools_d127c90abf;
-  "rendi.it": BowmarkSiteTools_1a8e16d918;
+  "rendi.it": BowmarkSiteTools_500d68d7c8;
   "renditionsart.com": BowmarkSiteTools_500d68d7c8;
   "rendl.com": BowmarkSiteTools_500d68d7c8;
   "reneecosmetics.in": BowmarkSiteTools_500d68d7c8;
@@ -1228017,7 +1225934,7 @@ interface BowmarkSites {
   "rock30games.com": BowmarkSiteTools_500d68d7c8;
   "rockabilia.com": BowmarkSiteTools_500d68d7c8;
   "rockalingua.com": BowmarkSiteTools_90bcd2adc9;
-  "rockandrolldenim.com": BowmarkSiteTools_1a8e16d918;
+  "rockandrolldenim.com": BowmarkSiteTools_58e9baaa75;
   "rockandsoul.com": BowmarkSiteTools_500d68d7c8;
   "rockanutrition.de": BowmarkSiteTools_500d68d7c8;
   "rockawaytc.org": BowmarkSiteTools_33277fb357;
@@ -1228241,7 +1226158,7 @@ interface BowmarkSites {
   "roswellufomuseum.com": BowmarkSiteTools_5d5af05f53;
   "rosyday.co.uk": BowmarkSiteTools_500d68d7c8;
   "rosylily.co.jp": BowmarkSiteTools_500d68d7c8;
-  "rosymae.com": BowmarkSiteTools_1a8e16d918;
+  "rosymae.com": BowmarkSiteTools_500d68d7c8;
   "rotanastar.ae": BowmarkSiteTools_eaae10d93f;
   "rotarywatches.com": BowmarkSiteTools_500d68d7c8;
   "rotas69.com": BowmarkSiteTools_1a8e16d918;
@@ -1228410,7 +1226327,7 @@ interface BowmarkSites {
   "rufflandkennels.com": BowmarkSiteTools_1a8e16d918;
   "ruffruff.app": BowmarkSiteTools_500d68d7c8;
   "ruffwear.ca": BowmarkSiteTools_58e9baaa75;
-  "ruffwear.com": BowmarkSiteTools_1a8e16d918;
+  "ruffwear.com": BowmarkSiteTools_58e9baaa75;
   "rufinaoferio.com.ar": BowmarkSiteTools_5cd853c779;
   "rugaddiction.com.au": BowmarkSiteTools_500d68d7c8;
   "rugandhome.com": BowmarkSiteTools_500d68d7c8;
@@ -1228586,7 +1226503,7 @@ interface BowmarkSites {
   "saascity.io": BowmarkSiteTools_bf4e8b5bea;
   "saasil.de": BowmarkSiteTools_58e9baaa75;
   "saasspecs.com": BowmarkSiteTools_32126b3f56;
-  "saba.com.au": BowmarkSiteTools_1a8e16d918;
+  "saba.com.au": BowmarkSiteTools_500d68d7c8;
   "sabah.am": BowmarkSiteTools_58e9baaa75;
   "sabai.design": BowmarkSiteTools_500d68d7c8;
   "sabbi.com.au": BowmarkSiteTools_58e9baaa75;
@@ -1228968,7 +1226885,7 @@ interface BowmarkSites {
   "sara-amsterdam.com": BowmarkSiteTools_500d68d7c8;
   "sara-home.rs": BowmarkSiteTools_500d68d7c8;
   "sara-makeup.com": BowmarkSiteTools_2c1343b9af;
-  "saracen.co.uk": BowmarkSiteTools_1a8e16d918;
+  "saracen.co.uk": BowmarkSiteTools_500d68d7c8;
   "saracino1925.com": BowmarkSiteTools_500d68d7c8;
   "saraclothes.com": BowmarkSiteTools_500d68d7c8;
   "saracollection.store": BowmarkSiteTools_500d68d7c8;
@@ -1229202,7 +1227119,7 @@ interface BowmarkSites {
   "scentsationindia.com": BowmarkSiteTools_500d68d7c8;
   "scentscreation.ca": BowmarkSiteTools_500d68d7c8;
   "scentscreation.com": BowmarkSiteTools_500d68d7c8;
-  "scentsnsecrets.com": BowmarkSiteTools_1a8e16d918;
+  "scentsnsecrets.com": BowmarkSiteTools_500d68d7c8;
   "scentsnstories.pk": BowmarkSiteTools_500d68d7c8;
   "scentsplit.com": BowmarkSiteTools_58e9baaa75;
   "scentverdict.com": BowmarkSiteTools_4713438a7c;
@@ -1229226,7 +1227143,7 @@ interface BowmarkSites {
   "schifferbooks.com": BowmarkSiteTools_500d68d7c8;
   "schilder.kaufen": BowmarkSiteTools_500d68d7c8;
   "schilderijendesign.nl": BowmarkSiteTools_500d68d7c8;
-  "schilderopnr.nl": BowmarkSiteTools_1a8e16d918;
+  "schilderopnr.nl": BowmarkSiteTools_500d68d7c8;
   "schlappy.de": BowmarkSiteTools_500d68d7c8;
   "schlechtekarten.de": BowmarkSiteTools_500d68d7c8;
   "schlummersack.de": BowmarkSiteTools_58e9baaa75;
@@ -1229244,7 +1227161,7 @@ interface BowmarkSites {
   "scholl-shoes.com": BowmarkSiteTools_500d68d7c8;
   "schoolbooks.ie": BowmarkSiteTools_500d68d7c8;
   "schooldigger.com": BowmarkSiteTools_2a09a5cd79;
-  "schoolguardian360.com": BowmarkSiteTools_2713c395ff;
+  "schoolguardian360.com": BowmarkSiteTools_9260ce7952;
   "schoolhouse.com": BowmarkSiteTools_500d68d7c8;
   "schoollocker.com.au": BowmarkSiteTools_500d68d7c8;
   "schoolmusic.co.kr": BowmarkSiteTools_3c690921b2;
@@ -1229420,7 +1227337,7 @@ interface BowmarkSites {
   "secondwavevintage.co.uk": BowmarkSiteTools_500d68d7c8;
   "secretalchemist.com": BowmarkSiteTools_500d68d7c8;
   "secretbottleshop.co.uk": BowmarkSiteTools_58e9baaa75;
-  "secretbox.fr": BowmarkSiteTools_be8fcc7664;
+  "secretbox.fr": BowmarkSiteTools_8342019e92;
   "secretcoco.com": BowmarkSiteTools_500d68d7c8;
   "secretflights.co.il": BowmarkSiteTools_4f411f855e;
   "secretgarden.ro": BowmarkSiteTools_500d68d7c8;
@@ -1229557,7 +1227474,7 @@ interface BowmarkSites {
   "selfieleslie.com.au": BowmarkSiteTools_500d68d7c8;
   "selfimed.com": BowmarkSiteTools_58e9baaa75;
   "selfimed.fr": BowmarkSiteTools_500d68d7c8;
-  "selfrelianceoutfitters.com": BowmarkSiteTools_1a8e16d918;
+  "selfrelianceoutfitters.com": BowmarkSiteTools_58e9baaa75;
   "selfspiritual.com": BowmarkSiteTools_500d68d7c8;
   "selfthebrand.com": BowmarkSiteTools_500d68d7c8;
   "selinshoes.com": BowmarkSiteTools_500d68d7c8;
@@ -1229771,7 +1227688,7 @@ interface BowmarkSites {
   "sfbags.com": BowmarkSiteTools_500d68d7c8;
   "sferra.com": BowmarkSiteTools_58e9baaa75;
   "sflowers.com": BowmarkSiteTools_ecfc42fd0c;
-  "sfpanda.com.ar": BowmarkSiteTools_bd81a461c6;
+  "sfpanda.com.ar": BowmarkSiteTools_f3f4b25386;
   "sftware.eu": BowmarkSiteTools_500d68d7c8;
   "sgate.sa": BowmarkSiteTools_2c1343b9af;
   "sgeducation.ie": BowmarkSiteTools_58e9baaa75;
@@ -1229928,7 +1227845,7 @@ interface BowmarkSites {
   "shesbirdie.com": BowmarkSiteTools_500d68d7c8;
   "sheshaayurveda.com": BowmarkSiteTools_500d68d7c8;
   "sheswaisted.com": BowmarkSiteTools_500d68d7c8;
-  "shevalonvarmakalai.com": BowmarkSiteTools_1a8e16d918;
+  "shevalonvarmakalai.com": BowmarkSiteTools_500d68d7c8;
   "shevibe.com": BowmarkSiteTools_500d68d7c8;
   "shevoke.com": BowmarkSiteTools_500d68d7c8;
   "shevowear.com": BowmarkSiteTools_71d51d6fe1;
@@ -1230047,7 +1227964,7 @@ interface BowmarkSites {
   "sholayered.jp": BowmarkSiteTools_500d68d7c8;
   "shollyayurveda.com": BowmarkSiteTools_500d68d7c8;
   "shomiofficial.com": BowmarkSiteTools_500d68d7c8;
-  "shonasstyle.com": BowmarkSiteTools_1a8e16d918;
+  "shonasstyle.com": BowmarkSiteTools_500d68d7c8;
   "shonobo.com": BowmarkSiteTools_500d68d7c8;
   "shootersdenstore.com": BowmarkSiteTools_500d68d7c8;
   "shop-amare.com": BowmarkSiteTools_500d68d7c8;
@@ -1230084,7 +1228001,7 @@ interface BowmarkSites {
   "shop437.com": BowmarkSiteTools_500d68d7c8;
   "shop4allparts.com": BowmarkSiteTools_500d68d7c8;
   "shop4shops.in": BowmarkSiteTools_500d68d7c8;
-  "shop4tesla.com": BowmarkSiteTools_500d68d7c8;
+  "shop4tesla.com": BowmarkSiteTools_1a8e16d918;
   "shop5.qa": BowmarkSiteTools_1a8e16d918;
   "shopaarel.com": BowmarkSiteTools_500d68d7c8;
   "shopabetteryou.com": BowmarkSiteTools_500d68d7c8;
@@ -1230150,7 +1228067,7 @@ interface BowmarkSites {
   "shopcircle.co": BowmarkSiteTools_500d68d7c8;
   "shopcmss.com": BowmarkSiteTools_58e9baaa75;
   "shopcomics.eu": BowmarkSiteTools_500d68d7c8;
-  "shopconpatitas.com": BowmarkSiteTools_1a8e16d918;
+  "shopconpatitas.com": BowmarkSiteTools_500d68d7c8;
   "shopcoolkicks.com": BowmarkSiteTools_500d68d7c8;
   "shopcorlison.com": BowmarkSiteTools_500d68d7c8;
   "shopcoveusa.com": BowmarkSiteTools_500d68d7c8;
@@ -1230791,7 +1228708,7 @@ interface BowmarkSites {
   "singularsound.com": BowmarkSiteTools_500d68d7c8;
   "singularu.com": BowmarkSiteTools_58e9baaa75;
   "sini.fi": BowmarkSiteTools_500d68d7c8;
-  "sininlinen.com": BowmarkSiteTools_1a8e16d918;
+  "sininlinen.com": BowmarkSiteTools_500d68d7c8;
   "sinintermediarios.co": BowmarkSiteTools_500d68d7c8;
   "sinlessbeauty.mx": BowmarkSiteTools_500d68d7c8;
   "sinner.eu": BowmarkSiteTools_500d68d7c8;
@@ -1230807,12 +1228724,12 @@ interface BowmarkSites {
   "siobeauty.com": BowmarkSiteTools_500d68d7c8;
   "siopaella.com": BowmarkSiteTools_500d68d7c8;
   "sioux.de": BowmarkSiteTools_500d68d7c8;
-  "siouxjeans.cl": BowmarkSiteTools_bd81a461c6;
+  "siouxjeans.cl": BowmarkSiteTools_f3f4b25386;
   "sip.tg": BowmarkSiteTools_2c7d648ed7;
   "sipandshirt.com": BowmarkSiteTools_500d68d7c8;
   "sipca.ro": BowmarkSiteTools_500d68d7c8;
-  "sipoonline.cl": BowmarkSiteTools_bd81a461c6;
-  "sipseywilder.com": BowmarkSiteTools_1a8e16d918;
+  "sipoonline.cl": BowmarkSiteTools_f3f4b25386;
+  "sipseywilder.com": BowmarkSiteTools_500d68d7c8;
   "siptequila.com": BowmarkSiteTools_58e9baaa75;
   "sipurpashut.com": BowmarkSiteTools_58e9baaa75;
   "sipwhiskey.com": BowmarkSiteTools_500d68d7c8;
@@ -1230820,7 +1228737,7 @@ interface BowmarkSites {
   "siraya.tech": BowmarkSiteTools_500d68d7c8;
   "sire-usa.com": BowmarkSiteTools_500d68d7c8;
   "sirenmarine.com": BowmarkSiteTools_500d68d7c8;
-  "sirfrancis.com": BowmarkSiteTools_157a768da7;
+  "sirfrancis.com": BowmarkSiteTools_2c1343b9af;
   "siri.fashion": BowmarkSiteTools_500d68d7c8;
   "siriuswine.com": BowmarkSiteTools_2065240729;
   "siroclub.com": BowmarkSiteTools_500d68d7c8;
@@ -1230885,8 +1228802,8 @@ interface BowmarkSites {
   "sizzix.com": BowmarkSiteTools_500d68d7c8;
   "sizzlebrothers.de": BowmarkSiteTools_500d68d7c8;
   "sizzlefish.com": BowmarkSiteTools_500d68d7c8;
-  "sizzthebrand.com": BowmarkSiteTools_500d68d7c8;
-  "sjaalmetverhaal.nl": BowmarkSiteTools_1a8e16d918;
+  "sizzthebrand.com": BowmarkSiteTools_1a8e16d918;
+  "sjaalmetverhaal.nl": BowmarkSiteTools_500d68d7c8;
   "sjc.edu.bz": BowmarkSiteTools_b1a25eed65;
   "sk-ii.com": BowmarkSiteTools_500d68d7c8;
   "skaarhoj.com": BowmarkSiteTools_89d3a8507d;
@@ -1231084,7 +1229001,7 @@ interface BowmarkSites {
   "skyshop.mx": BowmarkSiteTools_5cd853c779;
   "skystone.games": BowmarkSiteTools_50ab3efe63;
   "skytrakgolf.com": BowmarkSiteTools_500d68d7c8;
-  "skytv-store.com": BowmarkSiteTools_157a768da7;
+  "skytv-store.com": BowmarkSiteTools_2c1343b9af;
   "skyw.top": BowmarkSiteTools_57dc9983eb;
   "slabline.ai": BowmarkSiteTools_1d764e57cc;
   "slam.com": BowmarkSiteTools_500d68d7c8;
@@ -1231677,6 +1229594,7 @@ interface BowmarkSites {
   "sorvellaperfume.pl": BowmarkSiteTools_500d68d7c8;
   "soselectronic.com": BowmarkSiteTools_2516d51ed2;
   "sosorrysugar.com": BowmarkSiteTools_500d68d7c8;
+  "sosove.com": BowmarkSiteTools_71d51d6fe1;
   "sostiqs.com": BowmarkSiteTools_5cd853c779;
   "sosucosmetics.com": BowmarkSiteTools_500d68d7c8;
   "sosumi.ai": BowmarkSiteTools_41cb9afb8b;
@@ -1231835,7 +1229753,7 @@ interface BowmarkSites {
   "sparkid.co": BowmarkSiteTools_3757a5ff2b;
   "sparkl.gg": BowmarkSiteTools_b84213fdeb;
   "sparklayer.io": BowmarkSiteTools_63ec343594;
-  "sparkleanddream.nl": BowmarkSiteTools_1a8e16d918;
+  "sparkleanddream.nl": BowmarkSiteTools_58e9baaa75;
   "sparkleandglow.co.in": BowmarkSiteTools_500d68d7c8;
   "sparklecastle.com": BowmarkSiteTools_58e9baaa75;
   "sparkleinpink.com": BowmarkSiteTools_500d68d7c8;
@@ -1231868,7 +1229786,6 @@ interface BowmarkSites {
   "spartoo.com": BowmarkSiteTools_0c682ecf87;
   "spartoo.com.hr": BowmarkSiteTools_0c682ecf87;
   "spartoo.dk": BowmarkSiteTools_0c682ecf87;
-  "spartoo.es": BowmarkSiteTools_0c682ecf87;
   "spartoo.eu": BowmarkSiteTools_0c682ecf87;
   "spartoo.fi": BowmarkSiteTools_0c682ecf87;
   "spartoo.gr": BowmarkSiteTools_0c682ecf87;
@@ -1231887,6 +1229804,7 @@ interface BowmarkSites {
   "spaziopritelli.com": BowmarkSiteTools_58e9baaa75;
   "spccstore.com": BowmarkSiteTools_58e9baaa75;
   "spcsports.com": BowmarkSiteTools_500d68d7c8;
+  "speakscribe.me": BowmarkSiteTools_bfcd614ddf;
   "spearmintlove.com": BowmarkSiteTools_500d68d7c8;
   "speccodex.com": BowmarkSiteTools_09b0bb8808;
   "special-mall.com": BowmarkSiteTools_71d51d6fe1;
@@ -1231978,7 +1229896,7 @@ interface BowmarkSites {
   "spinning.com": BowmarkSiteTools_500d68d7c8;
   "spinnradio.com": BowmarkSiteTools_d18d788d55;
   "spinny.com": BowmarkSiteTools_cffd8c2d03;
-  "spintend.com": BowmarkSiteTools_1a8e16d918;
+  "spintend.com": BowmarkSiteTools_500d68d7c8;
   "spintimerecords.com": BowmarkSiteTools_58e9baaa75;
   "spionescu.ro": BowmarkSiteTools_500d68d7c8;
   "spiraclethemes.com": BowmarkSiteTools_c0515b784f;
@@ -1231995,7 +1229913,7 @@ interface BowmarkSites {
   "spiritualgangster.com": BowmarkSiteTools_500d68d7c8;
   "spiritualsociety.co": BowmarkSiteTools_500d68d7c8;
   "spiritualsociety.com": BowmarkSiteTools_500d68d7c8;
-  "spiru-life.co.il": BowmarkSiteTools_1a8e16d918;
+  "spiru-life.co.il": BowmarkSiteTools_500d68d7c8;
   "spiru.nl": BowmarkSiteTools_500d68d7c8;
   "spissooficial.com": BowmarkSiteTools_500d68d7c8;
   "spitfireaudio.com": BowmarkSiteTools_500d68d7c8;
@@ -1232133,7 +1230051,7 @@ interface BowmarkSites {
   "sprestondesigns.com": BowmarkSiteTools_58e9baaa75;
   "sprig.store": BowmarkSiteTools_500d68d7c8;
   "springair.com.mx": BowmarkSiteTools_500d68d7c8;
-  "springandsummer.lk": BowmarkSiteTools_1a8e16d918;
+  "springandsummer.lk": BowmarkSiteTools_500d68d7c8;
   "springbokretail.com": BowmarkSiteTools_58e9baaa75;
   "springcopenhagen.com": BowmarkSiteTools_500d68d7c8;
   "springersjewelers.com": BowmarkSiteTools_58e9baaa75;
@@ -1232329,7 +1230247,7 @@ interface BowmarkSites {
   "startech.com": BowmarkSiteTools_500d68d7c8;
   "startechtel.com": BowmarkSiteTools_500d68d7c8;
   "starter.com": BowmarkSiteTools_58e9baaa75;
-  "startfitness.co.uk": BowmarkSiteTools_1a8e16d918;
+  "startfitness.co.uk": BowmarkSiteTools_58e9baaa75;
   "startrsp.com": BowmarkSiteTools_500d68d7c8;
   "startsafety.uk": BowmarkSiteTools_500d68d7c8;
   "startspot.nl": BowmarkSiteTools_0b02595c75;
@@ -1232457,7 +1230375,7 @@ interface BowmarkSites {
   "sternglas.de": BowmarkSiteTools_500d68d7c8;
   "sterntaler.com": BowmarkSiteTools_58e9baaa75;
   "sterntaufe-deutschland.de": BowmarkSiteTools_500d68d7c8;
-  "stetson.com": BowmarkSiteTools_1a8e16d918;
+  "stetson.com": BowmarkSiteTools_500d68d7c8;
   "stevemadden.ca": BowmarkSiteTools_500d68d7c8;
   "stevemadden.cl": BowmarkSiteTools_58e9baaa75;
   "stevemadden.co.il": BowmarkSiteTools_500d68d7c8;
@@ -1232668,7 +1230586,7 @@ interface BowmarkSites {
   "strch.com": BowmarkSiteTools_500d68d7c8;
   "streakersports.com": BowmarkSiteTools_500d68d7c8;
   "streamlabswater.com": BowmarkSiteTools_500d68d7c8;
-  "streetbred.in": BowmarkSiteTools_1a8e16d918;
+  "streetbred.in": BowmarkSiteTools_500d68d7c8;
   "streetdrivenperformance.com": BowmarkSiteTools_500d68d7c8;
   "streetelement.com.au": BowmarkSiteTools_500d68d7c8;
   "streetlifestore.com.br": BowmarkSiteTools_500d68d7c8;
@@ -1232864,7 +1230782,7 @@ interface BowmarkSites {
   "sugarpaper.com": BowmarkSiteTools_500d68d7c8;
   "sugarshape.de": BowmarkSiteTools_58e9baaa75;
   "sugarspring.co": BowmarkSiteTools_500d68d7c8;
-  "sugarthe.me": BowmarkSiteTools_1a8e16d918;
+  "sugarthe.me": BowmarkSiteTools_500d68d7c8;
   "sugessofficial.com": BowmarkSiteTools_500d68d7c8;
   "sugesswatch.com": BowmarkSiteTools_500d68d7c8;
   "suggestapi.com": BowmarkSiteTools_cd4824dd3e;
@@ -1232990,7 +1230908,7 @@ interface BowmarkSites {
   "sunsetsinc.com": BowmarkSiteTools_500d68d7c8;
   "sunsharetek.com": BowmarkSiteTools_500d68d7c8;
   "sunshineclinic.org": BowmarkSiteTools_8b216480bb;
-  "sunshinesafetyservices.com": BowmarkSiteTools_500d68d7c8;
+  "sunshinesafetyservices.com": BowmarkSiteTools_1a8e16d918;
   "sunski.com": BowmarkSiteTools_1a8e16d918;
   "sunspel.com": BowmarkSiteTools_500d68d7c8;
   "sunstonewelders.com": BowmarkSiteTools_500d68d7c8;
@@ -1233001,7 +1230919,7 @@ interface BowmarkSites {
   "suomikauppa.fi": BowmarkSiteTools_500d68d7c8;
   "suono.com.ar": BowmarkSiteTools_5cd853c779;
   "supacore.com": BowmarkSiteTools_500d68d7c8;
-  "supadu.com": BowmarkSiteTools_1a8e16d918;
+  "supadu.com": BowmarkSiteTools_500d68d7c8;
   "supcase.com": BowmarkSiteTools_500d68d7c8;
   "super-bison.com": BowmarkSiteTools_500d68d7c8;
   "super-models.co.uk": BowmarkSiteTools_58e9baaa75;
@@ -1233228,7 +1231146,7 @@ interface BowmarkSites {
   "svsound.com": BowmarkSiteTools_1a8e16d918;
   "svsports.com": BowmarkSiteTools_58e9baaa75;
   "swaadambarsarde.com": BowmarkSiteTools_500d68d7c8;
-  "swadesh.ca": BowmarkSiteTools_1a8e16d918;
+  "swadesh.ca": BowmarkSiteTools_500d68d7c8;
   "swadesii.com": BowmarkSiteTools_500d68d7c8;
   "swag.golf": BowmarkSiteTools_58e9baaa75;
   "swagbrewery.myshopify.com": BowmarkSiteTools_500d68d7c8;
@@ -1233401,6 +1231319,7 @@ interface BowmarkSites {
   "syrn.com": BowmarkSiteTools_500d68d7c8;
   "sys-temic.com": BowmarkSiteTools_500d68d7c8;
   "syscol.com": BowmarkSiteTools_500d68d7c8;
+  "syscom.mx": BowmarkSiteTools_06cca89bf8;
   "sysgem.com": BowmarkSiteTools_4875976bf0;
   "system5.jp": BowmarkSiteTools_500d68d7c8;
   "systemaction.es": BowmarkSiteTools_58e9baaa75;
@@ -1233735,7 +1231654,7 @@ interface BowmarkSites {
   "tbm.com.my": BowmarkSiteTools_58e9baaa75;
   "tbmx.org": BowmarkSiteTools_d3583f56fe;
   "tbnation.net": BowmarkSiteTools_500d68d7c8;
-  "tboltusa.com": BowmarkSiteTools_808967d6c9;
+  "tboltusa.com": BowmarkSiteTools_c28122e0ae;
   "tbotech.com": BowmarkSiteTools_500d68d7c8;
   "tbsradio.jp": BowmarkSiteTools_35e0350475;
   "tbwinds.com": BowmarkSiteTools_500d68d7c8;
@@ -1234237,7 +1232156,7 @@ interface BowmarkSites {
   "thebaressence.com": BowmarkSiteTools_500d68d7c8;
   "thebarn.de": BowmarkSiteTools_58e9baaa75;
   "thebarreltap.com": BowmarkSiteTools_500d68d7c8;
-  "thebasewarehouse.com.au": BowmarkSiteTools_500d68d7c8;
+  "thebasewarehouse.com.au": BowmarkSiteTools_1a8e16d918;
   "thebassgallery.com": BowmarkSiteTools_500d68d7c8;
   "thebassinet.co.ke": BowmarkSiteTools_500d68d7c8;
   "thebath.es": BowmarkSiteTools_500d68d7c8;
@@ -1234406,6 +1232325,7 @@ interface BowmarkSites {
   "thedapperman.in": BowmarkSiteTools_58e9baaa75;
   "thedarkslide.com": BowmarkSiteTools_58e9baaa75;
   "thedarktenor.com": BowmarkSiteTools_58e9baaa75;
+  "thedashcamstore.com": BowmarkSiteTools_500d68d7c8;
   "thedecofactory.com": BowmarkSiteTools_500d68d7c8;
   "thedeconstruct.in": BowmarkSiteTools_1a8e16d918;
   "thedecorkart.com": BowmarkSiteTools_500d68d7c8;
@@ -1234495,7 +1232415,7 @@ interface BowmarkSites {
   "theflowerletters.com": BowmarkSiteTools_500d68d7c8;
   "thefluffycompany.in": BowmarkSiteTools_500d68d7c8;
   "thefoalyard.co.uk": BowmarkSiteTools_500d68d7c8;
-  "thefoggydog.com": BowmarkSiteTools_1a8e16d918;
+  "thefoggydog.com": BowmarkSiteTools_500d68d7c8;
   "thefoldline.com": BowmarkSiteTools_500d68d7c8;
   "thefootballfrenzy.com": BowmarkSiteTools_500d68d7c8;
   "thefootcollective.com": BowmarkSiteTools_58e9baaa75;
@@ -1234537,7 +1232457,7 @@ interface BowmarkSites {
   "theglobalwanderer.com": BowmarkSiteTools_500d68d7c8;
   "theglowbags.com": BowmarkSiteTools_500d68d7c8;
   "theglowcompany.co": BowmarkSiteTools_500d68d7c8;
-  "theglwshop.com": BowmarkSiteTools_1a8e16d918;
+  "theglwshop.com": BowmarkSiteTools_58e9baaa75;
   "thegodofsports.com": BowmarkSiteTools_500d68d7c8;
   "thegoldensecrets.com": BowmarkSiteTools_500d68d7c8;
   "thegolfsociety.com.au": BowmarkSiteTools_58e9baaa75;
@@ -1234962,7 +1232882,7 @@ interface BowmarkSites {
   "theroasterspack.com": BowmarkSiteTools_500d68d7c8;
   "therockfish.co.uk": BowmarkSiteTools_500d68d7c8;
   "therollingstonesshop.com": BowmarkSiteTools_500d68d7c8;
-  "theroost.com": BowmarkSiteTools_1a8e16d918;
+  "theroost.com": BowmarkSiteTools_58e9baaa75;
   "therootbrands.com": BowmarkSiteTools_58e9baaa75;
   "therow.com": BowmarkSiteTools_500d68d7c8;
   "theroweboutique.com": BowmarkSiteTools_58e9baaa75;
@@ -1235096,7 +1233016,7 @@ interface BowmarkSites {
   "thetimegallery.pk": BowmarkSiteTools_1a8e16d918;
   "thetimes-tribune.com": BowmarkSiteTools_f082235b27;
   "thetimevault.ca": BowmarkSiteTools_500d68d7c8;
-  "thetinbin.com": BowmarkSiteTools_1a8e16d918;
+  "thetinbin.com": BowmarkSiteTools_58e9baaa75;
   "thetinnedfishmarket.com": BowmarkSiteTools_58e9baaa75;
   "thetinselrack.com": BowmarkSiteTools_58e9baaa75;
   "thetinshed.co.nz": BowmarkSiteTools_500d68d7c8;
@@ -1235228,7 +1233148,7 @@ interface BowmarkSites {
   "thiros-bags.gr": BowmarkSiteTools_500d68d7c8;
   "thirstymeeples.co.uk": BowmarkSiteTools_58e9baaa75;
   "thirstytowels.com": BowmarkSiteTools_500d68d7c8;
-  "thirtytwo.com": BowmarkSiteTools_500d68d7c8;
+  "thirtytwo.com": BowmarkSiteTools_1a8e16d918;
   "thirtyyears.com": BowmarkSiteTools_500d68d7c8;
   "this-element.com": BowmarkSiteTools_500d68d7c8;
   "thisa.in": BowmarkSiteTools_500d68d7c8;
@@ -1235707,7 +1233627,7 @@ interface BowmarkSites {
   "todafrida.com.br": BowmarkSiteTools_5cd853c779;
   "todaup.com": BowmarkSiteTools_500d68d7c8;
   "todayspatio.com": BowmarkSiteTools_500d68d7c8;
-  "toddla.co": BowmarkSiteTools_1a8e16d918;
+  "toddla.co": BowmarkSiteTools_500d68d7c8;
   "toddsnyder.com": BowmarkSiteTools_58e9baaa75;
   "todestrieb.co.uk": BowmarkSiteTools_500d68d7c8;
   "todobebe.com.ar": BowmarkSiteTools_5cd853c779;
@@ -1236205,7 +1234125,7 @@ interface BowmarkSites {
   "travelessence.nl": BowmarkSiteTools_a834dbe738;
   "travelinoutdoor.nl": BowmarkSiteTools_500d68d7c8;
   "traveljoy.com": BowmarkSiteTools_0653268010;
-  "travellingman.com": BowmarkSiteTools_1a8e16d918;
+  "travellingman.com": BowmarkSiteTools_500d68d7c8;
   "travelmassive.com": BowmarkSiteTools_e6a7d8ba44;
   "travelmyth.com": BowmarkSiteTools_cca451802a;
   "travelodeal.co.uk": BowmarkSiteTools_80ae013d44;
@@ -1236416,7 +1234336,7 @@ interface BowmarkSites {
   "tropicalfruitparadise.com": BowmarkSiteTools_500d68d7c8;
   "tropicalglitz.net": BowmarkSiteTools_58e9baaa75;
   "tropicfeel.com": BowmarkSiteTools_58e9baaa75;
-  "tropicflow.com": BowmarkSiteTools_1a8e16d918;
+  "tropicflow.com": BowmarkSiteTools_500d68d7c8;
   "tropicskincare.com": BowmarkSiteTools_500d68d7c8;
   "trossenrobotics.com": BowmarkSiteTools_3f13e9b11a;
   "trotters.co.uk": BowmarkSiteTools_58e9baaa75;
@@ -1236515,7 +1234435,7 @@ interface BowmarkSites {
   "truto.one": BowmarkSiteTools_2b51d5808b;
   "trxtraining.com": BowmarkSiteTools_58e9baaa75;
   "try-clearvision.com": BowmarkSiteTools_500d68d7c8;
-  "try-forge.com": BowmarkSiteTools_1a8e16d918;
+  "try-forge.com": BowmarkSiteTools_500d68d7c8;
   "try-kaori.com": BowmarkSiteTools_500d68d7c8;
   "try-lumive.com": BowmarkSiteTools_500d68d7c8;
   "try-ranger.com": BowmarkSiteTools_5256acf113;
@@ -1236567,7 +1234487,7 @@ interface BowmarkSites {
   "trynood.com": BowmarkSiteTools_500d68d7c8;
   "trynowadays.com": BowmarkSiteTools_500d68d7c8;
   "tryoto.com": BowmarkSiteTools_99ebb7d19e;
-  "trypura.com": BowmarkSiteTools_1a8e16d918;
+  "trypura.com": BowmarkSiteTools_500d68d7c8;
   "tryravine.com": BowmarkSiteTools_500d68d7c8;
   "tryresia.com": BowmarkSiteTools_500d68d7c8;
   "tryrise.in": BowmarkSiteTools_500d68d7c8;
@@ -1237304,7 +1235224,7 @@ interface BowmarkSites {
   "uratex.com.ph": BowmarkSiteTools_500d68d7c8;
   "urbalenti.com": BowmarkSiteTools_500d68d7c8;
   "urban-planet.com": BowmarkSiteTools_500d68d7c8;
-  "urban-sheek.com": BowmarkSiteTools_1a8e16d918;
+  "urban-sheek.com": BowmarkSiteTools_500d68d7c8;
   "urbanambiance.com": BowmarkSiteTools_500d68d7c8;
   "urbanathletics.com.ph": BowmarkSiteTools_500d68d7c8;
   "urbanbeauty.pk": BowmarkSiteTools_500d68d7c8;
@@ -1237509,7 +1235429,7 @@ interface BowmarkSites {
   "utkarshagro.com": BowmarkSiteTools_500d68d7c8;
   "utmsimple.com": BowmarkSiteTools_c52beb9846;
   "utopia.com.au": BowmarkSiteTools_500d68d7c8;
-  "utopiadeals.com": BowmarkSiteTools_1a8e16d918;
+  "utopiadeals.com": BowmarkSiteTools_500d68d7c8;
   "utopie.co.jp": BowmarkSiteTools_500d68d7c8;
   "utp-kabel.nl": BowmarkSiteTools_6b8c9699fb;
   "utrsports.net": BowmarkSiteTools_500d68d7c8;
@@ -1237904,7 +1235824,7 @@ interface BowmarkSites {
   "venommotorsportsusa.com": BowmarkSiteTools_58e9baaa75;
   "venomscent.com": BowmarkSiteTools_500d68d7c8;
   "venque.com": BowmarkSiteTools_500d68d7c8;
-  "venroy.com.au": BowmarkSiteTools_1a8e16d918;
+  "venroy.com.au": BowmarkSiteTools_58e9baaa75;
   "vensy.store": BowmarkSiteTools_500d68d7c8;
   "vensys.store": BowmarkSiteTools_16eb389473;
   "ventafurnishings.com": BowmarkSiteTools_500d68d7c8;
@@ -1238034,7 +1235954,7 @@ interface BowmarkSites {
   "vetorial.net": BowmarkSiteTools_f9a242a956;
   "vetorialnet.com.br": BowmarkSiteTools_1b52ecd5a9;
   "vetriscience.com": BowmarkSiteTools_500d68d7c8;
-  "vetsak.com": BowmarkSiteTools_1a8e16d918;
+  "vetsak.com": BowmarkSiteTools_500d68d7c8;
   "vetslovepets.com.au": BowmarkSiteTools_500d68d7c8;
   "vetter.store": BowmarkSiteTools_3f6e447273;
   "vettsy.com": BowmarkSiteTools_500d68d7c8;
@@ -1238207,7 +1236127,7 @@ interface BowmarkSites {
   "vimvigr.com": BowmarkSiteTools_500d68d7c8;
   "vinaofthevalley.com": BowmarkSiteTools_500d68d7c8;
   "vinayak.fashion": BowmarkSiteTools_500d68d7c8;
-  "vincecamuto.com": BowmarkSiteTools_1a8e16d918;
+  "vincecamuto.com": BowmarkSiteTools_500d68d7c8;
   "vincecare.com": BowmarkSiteTools_58e9baaa75;
   "vincentwatch.com.sg": BowmarkSiteTools_58e9baaa75;
   "vinceproject.com": BowmarkSiteTools_500d68d7c8;
@@ -1238799,7 +1236719,7 @@ interface BowmarkSites {
   "walmye.com": BowmarkSiteTools_500d68d7c8;
   "walnutaddicted.com": BowmarkSiteTools_500d68d7c8;
   "walpa.jp": BowmarkSiteTools_500d68d7c8;
-  "walra.nl": BowmarkSiteTools_1a8e16d918;
+  "walra.nl": BowmarkSiteTools_500d68d7c8;
   "walrusaudio.com": BowmarkSiteTools_500d68d7c8;
   "walshbrothersshoes.ie": BowmarkSiteTools_500d68d7c8;
   "waltersdiscount.com": BowmarkSiteTools_58e9baaa75;
@@ -1239028,7 +1236948,7 @@ interface BowmarkSites {
   "wcsaunas.com": BowmarkSiteTools_58e9baaa75;
   "wcway.com": BowmarkSiteTools_6737b3f37e;
   "wdeftksa.com": BowmarkSiteTools_c525f6cc9c;
-  "wdlifestyle.it": BowmarkSiteTools_074f327b10;
+  "wdlifestyle.it": BowmarkSiteTools_5d10b9fd9a;
   "wdtegels.com": BowmarkSiteTools_500d68d7c8;
   "weaccess.ai": BowmarkSiteTools_9d4558fd40;
   "weadultshop.com": BowmarkSiteTools_500d68d7c8;
@@ -1239668,7 +1237588,7 @@ interface BowmarkSites {
   "wisetekstore.com": BowmarkSiteTools_500d68d7c8;
   "wisetrack.cl": BowmarkSiteTools_500d68d7c8;
   "wisetrackcorp.com": BowmarkSiteTools_500d68d7c8;
-  "wish.com": BowmarkSiteTools_1a8e16d918;
+  "wish.com": BowmarkSiteTools_500d68d7c8;
   "wishgardenherbs.com": BowmarkSiteTools_500d68d7c8;
   "wishin.com.br": BowmarkSiteTools_5cd853c779;
   "wishkaro.in": BowmarkSiteTools_500d68d7c8;
@@ -1239793,7 +1237713,7 @@ interface BowmarkSites {
   "woodaction.com": BowmarkSiteTools_500d68d7c8;
   "woodartdeal.com": BowmarkSiteTools_500d68d7c8;
   "woodartsupply.com": BowmarkSiteTools_500d68d7c8;
-  "woodberg.de": BowmarkSiteTools_1a8e16d918;
+  "woodberg.de": BowmarkSiteTools_58e9baaa75;
   "woodbests.com": BowmarkSiteTools_500d68d7c8;
   "woodbrass.at": BowmarkSiteTools_58e9baaa75;
   "woodbrass.be": BowmarkSiteTools_58e9baaa75;
@@ -1239961,7 +1237881,7 @@ interface BowmarkSites {
   "wowcombo.com": BowmarkSiteTools_500d68d7c8;
   "wowconcept.com": BowmarkSiteTools_58e9baaa75;
   "wowielife.com": BowmarkSiteTools_500d68d7c8;
-  "wownippon.com": BowmarkSiteTools_1a8e16d918;
+  "wownippon.com": BowmarkSiteTools_500d68d7c8;
   "wowstampa.com": BowmarkSiteTools_500d68d7c8;
   "woxer.com": BowmarkSiteTools_500d68d7c8;
   "wpcgallup.org": BowmarkSiteTools_7fa28997d9;
@@ -1240916,7 +1238836,7 @@ interface BowmarkSites {
   "yeeps.com": BowmarkSiteTools_500d68d7c8;
   "yeeyee.com": BowmarkSiteTools_500d68d7c8;
   "yeisonjimenez.com.co": BowmarkSiteTools_500d68d7c8;
-  "yellowboxshoes.com": BowmarkSiteTools_1a8e16d918;
+  "yellowboxshoes.com": BowmarkSiteTools_500d68d7c8;
   "yellowclothing.net": BowmarkSiteTools_500d68d7c8;
   "yellowdogflyfishing.com": BowmarkSiteTools_58e9baaa75;
   "yellowhatweb.com": BowmarkSiteTools_26246a3789;
@@ -1241148,7 +1239068,7 @@ interface BowmarkSites {
   "yurofficial.com": BowmarkSiteTools_500d68d7c8;
   "yusmpgroup.com": BowmarkSiteTools_18b96d81b5;
   "yusufbhaifragrances.com": BowmarkSiteTools_500d68d7c8;
-  "yusufbhaifragrances.in": BowmarkSiteTools_1a8e16d918;
+  "yusufbhaifragrances.in": BowmarkSiteTools_500d68d7c8;
   "yuvaanjewels.com": BowmarkSiteTools_1a8e16d918;
   "yuvayodhatech.com": BowmarkSiteTools_934b8fd2f7;
   "yuvistyle.com": BowmarkSiteTools_500d68d7c8;
@@ -1241611,7 +1239531,7 @@ interface BowmarkSites {
   "zupermart.shop": BowmarkSiteTools_500d68d7c8;
   "zuplo.com": BowmarkSiteTools_9372020dca;
   "zuqo.shop": BowmarkSiteTools_500d68d7c8;
-  "zurartgallery.com": BowmarkSiteTools_1a8e16d918;
+  "zurartgallery.com": BowmarkSiteTools_500d68d7c8;
   "zurban.pk": BowmarkSiteTools_500d68d7c8;
   "zurchers.com": BowmarkSiteTools_500d68d7c8;
   "zurmarket.co.il": BowmarkSiteTools_500d68d7c8;

@@ -256,7 +256,8 @@ const PREFIX = new Set(["avenue", "ave", "st", "saint", "mount", "mt", "fort", "
 // "560 Fourth Ave" is the state's "560 4TH AVE".
 const ORDINAL_WORDS = { first: "1", second: "2", third: "3", fourth: "4", fifth: "5", sixth: "6", seventh: "7", eighth: "8", ninth: "9", tenth: "10", eleventh: "11", twelfth: "12" };
 const addrParts = (a) => {
-  const t = farmRoads(a).replace(/[.,#]/g, " ").replace(/\b(suite|ste|unit|apt|bldg|building|fl|floor|rm|room)\s+\S+/g, " ").split(/\s+/).filter(Boolean);
+  // New York's records spell 6th Ave "Avenue of the Americas".
+  const t = farmRoads(a).replace(/\b(avenue|ave\.?) of (the )?americas\b/i, "6th ave").replace(/[.,#]/g, " ").replace(/\b(suite|ste|unit|apt|bldg|building|fl|floor|rm|room)\s+\S+/g, " ").split(/\s+/).filter(Boolean);
   const i = t.findIndex((x) => /^\d+/.test(x));
   if (i < 0) return null;
   const range = t[i].match(/^(\d+)(?:-(\d+))?/);
@@ -289,6 +290,8 @@ const parts = addrParts(address);
 const houseNumber = parts ? String(parts.lo) : "";
 const streetWord = (parts?.street.split(" ").pop() ?? "").toUpperCase();
 const zip = String(input.postalCode ?? "").trim().slice(0, 5);
+// A New York query on 6th Ave has to ask for both of its names.
+const nycStreet = (col) => streetWord === "6" ? `(upper(${col}) like '%6%' OR upper(${col}) like '%AMERICAS%')` : `upper(${col}) like '%${sql(streetWord)}%'`;
 // ---- a state filing, as Bizapedia prints it ----
 // Every state words "in force" its own way ("Active", "Goodstanding", "In Existence", "A - ACTIVE").
 // "ACTIVE - NOT IN GOOD STANDING" and "Delinquent" owe a report or a fee; the company still runs.
@@ -459,7 +462,7 @@ const nyLegalHere = []; // full legal names a city or state record puts at this 
 if (isNyc && houseNumber) {
   try {
     const num = address.match(/\d[\d-]*/)?.[0] ?? "";
-    const where = [`building='${sql(num)}'`, `upper(street) like '%${sql(streetWord)}%'`];
+    const where = [`building='${sql(num)}'`, nycStreet("street")];
     if (/^\d{5}$/.test(zip)) where.push(`zipcode='${zip}'`);
     if (BOROUGHS[town]) where.push(`boro='${BOROUGHS[town]}'`);
     const url = `https://data.cityofnewyork.us/resource/43nn-pn8j.json?$select=camis,dba,building,street,phone,inspection_date&$where=${encodeURIComponent(where.join(" AND "))}&$limit=200`;
@@ -519,7 +522,7 @@ if (isNyc && houseNumber) {
   try {
     const num = address.match(/\d[\d-]*/)?.[0] ?? "";
     const since = new Date(Date.now() - 240 * 864e5).toISOString().slice(0, 10);
-    const where = [`building_number='${sql(num)}'`, `upper(street) like '%${sql(streetWord)}%'`, `submission_date >= '${since}'`];
+    const where = [`building_number='${sql(num)}'`, nycStreet("street"), `submission_date >= '${since}'`];
     if (BOROUGHS[town]) where.push(`borough='${BOROUGHS[town]}'`);
     const url = `https://data.cityofnewyork.us/resource/ptev-4hud.json?$select=application_id,business_name,application_type,status,submission_date,contact_phone,building_number,street&$where=${encodeURIComponent(where.join(" AND "))}&$order=submission_date DESC&$limit=100`;
     const page = await readPage(url);
@@ -554,7 +557,7 @@ if (isNyc && houseNumber) {
   try {
     const num = address.match(/\d[\d-]*/)?.[0] ?? "";
     const since = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
-    const where = [`sign='YES'`, `house_no='${sql(num)}'`, `upper(street_name) like '%${sql(streetWord.toUpperCase())}%'`, `filing_date >= '${since}'`];
+    const where = [`sign='YES'`, `house_no='${sql(num)}'`, nycStreet("street_name"), `filing_date >= '${since}'`];
     if (BOROUGHS[town]) where.push(`borough='${BOROUGHS[town]}'`);
     const url = `https://data.cityofnewyork.us/resource/w9ak-ipjd.json?$select=job_filing_number,house_no,street_name,borough,filing_date,filing_status,job_description,owner_first_name,owner_last_name,owner_s_business_name,applicant_business_name,filing_representative_business_name&$where=${encodeURIComponent(where.join(" AND "))}&$order=filing_date DESC&$limit=20`;
     const page = await readPage(url);
@@ -1777,7 +1780,7 @@ if (fitoutCity && houseNumber) {
     } else if (fitoutCity === "nyc") {
       // `owner_*` on a DOB filing is the PROPERTY owner, usually the landlord.
       const num = address.match(/\d[\d-]*[a-z]?/i)?.[0] ?? "";
-      const where = [`sign='NO'`, `house_no='${sql(num.toUpperCase())}'`, `upper(street_name) like '%${sql(streetWord)}%'`, `filing_date >= '${since}'`];
+      const where = [`sign='NO'`, `house_no='${sql(num.toUpperCase())}'`, nycStreet("street_name"), `filing_date >= '${since}'`];
       if (BOROUGHS[town]) where.push(`borough='${BOROUGHS[town]}'`);
       const rows = sodaRows(await readPage(`https://data.cityofnewyork.us/resource/w9ak-ipjd.json?$select=job_filing_number,house_no,street_name,borough,filing_date,filing_status,job_type,job_description,owner_first_name,owner_last_name,owner_s_business_name,applicant_business_name,filing_representative_business_name&$where=${encodeURIComponent(where.join(" AND "))}&$order=filing_date DESC&$limit=40`), ["house_no", "street_name"]);
       const real = (s) => { const t = text(s); return t && !/^(not applicable|n\/?a|pr|none)$/i.test(t) ? t : ""; };

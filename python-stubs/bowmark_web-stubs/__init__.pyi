@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 727fde6380b27ad70f5a9a7408f428fd4d752c142b54a74264d47f2a77624662
-# 103 capabilities, 1343 providers, 8564 typed functions, 20 refused.
+# Manifest version: e5f99bbbb3baafc01eb8c75405652cc23379dc5d3a70fce4530a7a75d6162261
+# 103 capabilities, 1343 providers, 8566 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -114820,6 +114820,40 @@ class Prv_ssa_SsaFaqRef_Out(TypedDict):
     topics: str
     url: str
 
+class Prv_ssa_SsaServicePerformance_Out(TypedDict):
+    asOf: str | None
+    sections: list[Prv_ssa_SsaServiceSection_Out]
+    sourceUrl: str
+
+class Prv_ssa_SsaServiceSection_Out(TypedDict):
+    title: str
+    paragraphs: list[str]
+    charts: list[Prv_ssa_SsaServiceChart_Out]
+    dashboardUrls: list[str]
+
+class Prv_ssa_SsaServiceChart_Out(TypedDict):
+    description: str
+    imageUrl: str
+
+class Prv_ssa_SsaGetLifeExpectancyArgs_In(TypedDict):
+    sex: Literal["male"] | Literal["female"]
+    birthDate: str
+
+class Prv_ssa_SsaLifeExpectancy_Out(TypedDict):
+    sex: Literal["male"] | Literal["female"]
+    birthDate: str
+    rows: list[Prv_ssa_SsaLifeExpectancyRow_Out]
+    trusteesReportYear: float | None
+    sourceUrl: str
+
+class Prv_ssa_SsaLifeExpectancyRow_Out(TypedDict):
+    age: str
+    ageYears: float
+    additionalYears: float
+    totalYears: float
+    isCurrentAge: bool
+    isFullRetirementAge: bool
+
 class Prv_ssa_SsaWageBaseHistory_Out(TypedDict):
     bases: list[Prv_ssa_SsaWageBase_Out]
     sourceUrl: str
@@ -194054,6 +194088,16 @@ class Prv_ssa(Protocol):
     async def searchFaqs(self, args: Prv_ssa_SsaSearchFaqsArgs_In | None = None, /) -> Prv_ssa_SsaSearchFaqs_Out:
         """Find SSA's frequently asked questions by words in the question or topic — id, question
         and link; omit the query to list them all. Read an answer with getFaq.
+        """
+
+    async def getServicePerformance(self, /) -> Prv_ssa_SsaServicePerformance_Out:
+        """SSA's current service performance figures: phone, field office, online, disability and
+        hearing processing metrics, with the chart descriptions and dashboard links.
+        """
+
+    async def getLifeExpectancy(self, args: Prv_ssa_SsaGetLifeExpectancyArgs_In, /) -> Prv_ssa_SsaLifeExpectancy_Out:
+        """SSA's Life Expectancy Calculator for a sex and date of birth: additional years expected
+        at your current age, 62, full retirement age and 70.
         """
 
     async def getWageBaseHistory(self, /) -> Prv_ssa_SsaWageBaseHistory_Out:

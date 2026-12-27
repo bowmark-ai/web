@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 727fde6380b27ad70f5a9a7408f428fd4d752c142b54a74264d47f2a77624662
-// 8564 checked, 20 unchecked.
+// Manifest version: e5f99bbbb3baafc01eb8c75405652cc23379dc5d3a70fce4530a7a75d6162261
+// 8566 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "727fde6380b27ad70f5a9a7408f428fd4d752c142b54a74264d47f2a77624662",
+  "version": "e5f99bbbb3baafc01eb8c75405652cc23379dc5d3a70fce4530a7a75d6162261",
   "units": {
     "address_validation": {
       "defs": {
@@ -244145,6 +244145,35 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "SsaGetLifeExpectancyArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "sex",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "male"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "female"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "birthDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "SsaGetPopularBabyNamesArgs": {
           "k": "object",
           "props": [
@@ -244298,6 +244327,17 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getServicePerformance": [],
+        "getLifeExpectancy": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SsaGetLifeExpectancyArgs"
+            },
+            "optional": false
+          }
+        ],
         "getWageBaseHistory": [],
         "getColaHistory": [],
         "estimateRetirementBenefit": [
@@ -244433,24 +244473,26 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getFaq": "ea2b9ff835a8dfc9",
-        "searchFaqs": "af7cc4ce55011edf",
-        "getWageBaseHistory": "ee97cc80e81ee0b2",
-        "getColaHistory": "d970e236a65ca027",
-        "estimateRetirementBenefit": "3dfd0335f6be7926",
-        "getPublication": "bcad97f949eda099",
-        "searchPublications": "dbf9653634608d48",
-        "getForm": "30050e7dda8ea63b",
-        "searchForms": "711e78f052915fa8",
-        "searchSite": "2c30b1ac8dc0079b",
-        "getBabyNamePopularity": "af576f69b0dcff2c",
-        "getPopularBabyNames": "6884c5bcbec68730",
-        "getAnnualFigures": "62f73707175cea00",
-        "getFullRetirementAge": "2fbeb833cdc088df",
-        "getFieldOffice": "8fe77a661e5a9521",
-        "listHearingOffices": "d0f622b4471ed6d4",
-        "offices": "8f4af2b4d3669527",
-        "aljStats": "93db22d4d26e2cc6"
+        "getFaq": "7a1319da95f764a6",
+        "searchFaqs": "182958ceab2915b3",
+        "getServicePerformance": "db781710b45ad80a",
+        "getLifeExpectancy": "11c220a2538d6cc5",
+        "getWageBaseHistory": "138ede79f73f5882",
+        "getColaHistory": "365ee0a169ecffc0",
+        "estimateRetirementBenefit": "31c2509f95e1b8cf",
+        "getPublication": "eaa9f41a88dd79da",
+        "searchPublications": "0f41c983be063923",
+        "getForm": "30dfbd6dd7ac95fc",
+        "searchForms": "37103808254bd2d1",
+        "searchSite": "c0fdf1fc6be6652b",
+        "getBabyNamePopularity": "767f1b39706cee2f",
+        "getPopularBabyNames": "904521190b8585c5",
+        "getAnnualFigures": "29dfc8598de94883",
+        "getFullRetirementAge": "bc5b24876eac9e37",
+        "getFieldOffice": "6b1132aacababb49",
+        "listHearingOffices": "9fde010f9462f1a5",
+        "offices": "f484fbb8fa2c6ea9",
+        "aljStats": "167884c10d66f14d"
       }
     },
     "providers.stackexchange": {
