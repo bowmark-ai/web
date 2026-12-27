@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,153 sites, generated 2026-12-27.
+# Every website Bowmark covers: 186,154 sites, generated 2026-12-27.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -11313,7 +11313,7 @@
 12b9e0-f1.myshopify.com	VOID Cycling	10
 12bagger.com	12Bagger Bowling	6
 12barguitars-addb.myshopify.com	12 bar guitar	10
-12baskets.com	12baskets.com	14
+12baskets.com	12baskets.com	1
 12bbbe-37.myshopify.com	Químicos para el Hogar	10
 12bc36-2.myshopify.com	Harlofia	10
 12bc4a-20.myshopify.com	Fonti	10
@@ -56779,7 +56779,7 @@ bemmetal.com.tr	Bemmetal	6
 bemon.fr	Bemon	22
 bemore-bailarinas.myshopify.com	BEMORE Bailarinas	10
 bempartner.myshopify.com	BEM PRODUCTS	10
-bems-home.de	Zoha	9
+bems-home.de	Zoha	24
 bemsoceanart.com	bemsoceanart.com	10
 bemybridesmaid.myshopify.com	Cutedressy	10
 bemyguest.co.nz	Be My Guest Design	6
@@ -63532,7 +63532,7 @@ cabralmotor.com.br	cabralmotor.com.br	17
 cabraloutdoors.com	Cabral Outdoors	24
 cabrinigreensuperfoods.myshopify.com	CabriniGreenSuperFoods	10
 cac82a.myshopify.com	California Great	10
-cacaoandcardamom.com	Cacao & Cardamom Chocolatier	9
+cacaoandcardamom.com	Cacao & Cardamom Chocolatier	22
 cacaoworks-ca.myshopify.com	Cacaoworks	10
 cacarmas.com.br	Cacarmas	4
 cacciamegastore.com	Caccia Megastore	22
@@ -72941,7 +72941,7 @@ curtain-call.co.uk	Curtain call	6
 curtaindream.co.za	Curtain Dream	6
 curtainmart.pk	Curtain Mart	6
 curtains-blinds-and-bath.myshopify.com	Greer Design Co.	10
-curtainsdirect2u.co.uk	curtainsdirect2u	22
+curtainsdirect2u.co.uk	curtainsdirect2u	9
 curtainsmadeforfree.co.uk	curtainsmadeforfree.co.uk	14
 curtarra.com	Curtarra	22
 curtiscabdirect.com	Curtis Cab	6
@@ -82134,7 +82134,7 @@ emilys-candles-bath.myshopify.com	Emily's Candles	10
 emilyscartoons.myshopify.com	emilyscartoons	10
 emilyschneiderlmft.com	Emily Schneider Therapy	6
 emilyshorebooks.myshopify.com	Shore Thing Books	10
-emilyspillow.com	Emily's Pillow	9
+emilyspillow.com	Emily's Pillow	22
 eminence-organics-2.myshopify.com	Éminence Organic Skin Care	10
 eminence.com	Eminence Speaker, LLC	22
 eminence.fr	eminence.fr	14
@@ -99723,6 +99723,7 @@ hokosport.com	hokosport.com	16
 hokulea.myshopify.com	Hōkūleʻa Store	10
 hokuroclothing.com	Hokuro	22
 hokuto-design.myshopify.com	Hokuto Design	10
+hol.org	hol.org	1
 holabirdsports.com	holabirdsports.com	14
 holacarrentals.com	holacarrentals.com	14
 holafly.com	Holafly Limited	10
@@ -111947,7 +111948,7 @@ kulanikinis.com.au	kulanikinis.com.au	16
 kularfashion.com	Kular Fashion	22
 kuleana-coral.myshopify.com	Kuleana Coral	10
 kuleana-rum-works.myshopify.com	Kuleana Rum Works	10
-kulfibeauty.com	Kulfi Beauty	9
+kulfibeauty.com	Kulfi Beauty	22
 kulindadecor.com	Kulinda	6
 kulkasal.com	kulkasal.com	17
 kull-cycles.myshopify.com	Kull Cycles	10
@@ -131336,7 +131337,7 @@ no3-gin.myshopify.com	No3 Gin	10
 no5-orange.myshopify.com	No5 Orange®	10
 no5ainteriors.co.uk	No5a Interiors	6
 no5theskinclinic.myshopify.com	No5 THE SKIN CLINIC	10
-no6store.com	No.6 Store	24
+no6store.com	No.6 Store	9
 no8hire.co.nz	No8 Hire	6
 no9creations.com	No9 Creations	6
 noa-e-store.myshopify.com	Body & Soul	10
@@ -139610,7 +139611,7 @@ pikastore.com	pikastore.com	14
 pikastore.cz	pikastore.cz	14
 pikastore.de	pikastore.de	14
 pikastore.eu	pikastore.eu	14
-pikastore.hu	pikastore.hu	1
+pikastore.hu	pikastore.hu	14
 pikastore.pl	pikastore.pl	14
 pikastore.ro	pikastore.cz	9
 pikastore.sk	pikastore.sk	14
@@ -141801,7 +141802,7 @@ predictstats.com	predictstats.com	8
 predision.myshopify.com	predision	8
 preducts.jp	PREDUCTS	22
 preeco.fi	Preeco.fi	22
-preen.co.nz	Preen	9
+preen.co.nz	Preen	24
 preethiwear.in	The Maternity Store by Preethiwear	22
 preetiskapoorofficial.com	PRITI MESHRAM KAPOOR	22
 preetizen.com	preetizen.com	10

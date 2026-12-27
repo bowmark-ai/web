@@ -213,9 +213,16 @@ const TRADE = new Set(("market marketplace cafe kitchen store shop grill deli ba
   "pet vet animal daycare learning academy school tutoring church restaurant cuisine eatery bistro lounge pub tavern brewery " +
   "hotel inn suite mall plaza galleria westfield hilton marriott hyatt sheraton square tower building one usa american international " +
   "los las el la le de del da di san santa st saint mr mrs").split(" "));
+// One trade word written two ways ("Pizzeria Naples" / "Naples Pizza"). An article INSIDE a name is what
+// a listing swaps ("Hacienda De Pena" / "Hacienda Los Peña"); a leading one is the name ("El Sol").
+const TRADE_FORM = new Map([["pizzeria", "pizza"], ["taqueria", "taco"]]);
+const ARTICLES = new Set(["el", "la", "los", "las", "de", "del"]);
+const beforeTagline = (s) => String(s ?? "").split(/\s+[-|\u2013\u2014]\s+/)[0];
 const looseWords = (s, drop) => {
-  const w = words(String(s ?? "").split(/\s+[-|\u2013\u2014]\s+/)[0]).map((x) => (x.length > 3 ? x.replace(/s$/, "") : x));
-  return [...new Set(w.filter((x) => !LOOSE_FILLER.has(x) && !drop.has(x)))];
+  const all = words(beforeTagline(s)).map((x) => (x.length > 3 ? x.replace(/s$/, "") : x)).map((x) => TRADE_FORM.get(x) ?? x);
+  const inner = (i) => i > 0 && i < all.length - 1 && ARTICLES.has(all[i]) && !ARTICLES.has(all[i - 1]);
+  const keep = (x) => !LOOSE_FILLER.has(x) && !drop.has(x);
+  return { all: new Set(all.filter(keep)), core: [...new Set(all.filter((x, i) => keep(x) && !inner(i)))] };
 };
 const distinct = (w) => w.filter((x) => x.length >= 3 && !TRADE.has(x) && !/^\d+$/.test(x));
 // The same name spelled a little differently: spaces moved ("GREENLAKE" / "Green Lake"), or a slip inside a
@@ -237,12 +244,15 @@ const sameSpelling = (a, b) => {
 };
 const sameNameHere = (listing, company, address, town) => {
   if (sameName(listing, company) || sameSpelling(listing, company)) return true;
+  // "FH JerkGOD | Austin" is "FH Jerk God" with a space moved. "Hilton | Starbucks" is not the Hilton.
+  const head = words(beforeTagline(listing)), own = words(company);
+  if (head.length !== own.length && head.join("").length >= 6 && head.join("") === own.join("")) return true;
   const street = addrParts(address)?.street ?? "";
   const drop = new Set([...street.split(" "), ...words(town)].filter(Boolean).map((x) => (x.length > 3 ? x.replace(/s$/, "") : x)));
-  const x = looseWords(listing, drop), y = looseWords(company, drop);
+  const p = looseWords(listing, drop), q = looseWords(company, drop);
+  const x = p.core, y = q.core;
   if (!x.length || !y.length) return false;
-  const [s, l] = x.length <= y.length ? [x, y] : [y, x];
-  const longer = new Set(l);
+  const [s, longer] = x.length <= y.length ? [x, q.all] : [y, p.all];
   // Both names must LEAD with the same real name word ("Bujio" / "Bujio Cake & Cafe"), not merely share one.
   const dx = distinct(x), dy = distinct(y);
   return s.every((w) => longer.has(w)) && dx.length > 0 && dx[0] === dy[0];
@@ -459,6 +469,7 @@ const BOROUGHS = { "new york": "", "new york city": "", nyc: "", manhattan: "Man
 const isNyc = state === "NY" && town in BOROUGHS;
 let permitPerson = null;
 const nyLegalHere = []; // full legal names a city or state record puts at this address, for the state filing below
+let nyPermitsHere = []; // restaurant permits at this address, whatever name they are filed under
 if (isNyc && houseNumber) {
   try {
     const num = address.match(/\d[\d-]*/)?.[0] ?? "";
@@ -470,6 +481,7 @@ if (isNyc && houseNumber) {
     const rows = sodaRows(page, ["dba", "building", "street"]);
     const atAddress = rows.filter((r) => sameAddress(`${r.building} ${r.street}`, address));
     const mine = atAddress.filter((r) => sameName(r.dba, company)).sort((a, b) => String(b.inspection_date).localeCompare(String(a.inspection_date)))[0];
+    nyPermitsHere = atAddress;
     if (mine && legalKey(mine.dba)) nyLegalHere.push(mine.dba);
     if (!mine) step("nyc-restaurant-permits", "no-match", `${atAddress.length} records at the address, none under this name`);
     else if (!validPhone(mine.phone)) step("nyc-restaurant-permits", "ok", "matched, but its phone is blank or malformed");
@@ -2291,6 +2303,17 @@ if (state === "NY" && houseNumber) {
       if (legalKey(r.legalname)) nyLegalHere.push(r.legalname);
       step("new-york-liquor-application", "ok", `application ${r.application_id} (${r.status ?? "status not stated"}) for ${r.legalname ?? "an unnamed entity"} at this address: a pending opening, no person named`);
       others.push({ kind: "opening-signal", name: r.legalname ?? r.dba ?? company, title: "Liquor-license applicant (legal entity, not a person)", source: src(r), flags: ["application-not-proof-of-opening"] });
+      // The restaurant permit is often filed under that company ("NINETYNINESECOND LLC" for Il Gigante).
+      const permit = nyPermitsHere.filter((x) => sameLegal(x.dba, r.legalname) && validPhone(x.phone)).sort((a, b) => String(b.inspection_date).localeCompare(String(a.inspection_date)))[0];
+      if (permit && (!phone || phone.confidence === "low")) {
+        let shared = false;
+        try {
+          const u = `https://data.cityofnewyork.us/resource/43nn-pn8j.json?$select=dba,building,street&$where=${encodeURIComponent(`phone='${phoneDigits(permit.phone)}'`)}&$group=dba,building,street&$limit=30`;
+          shared = new Set(sodaRows(await readPage(u)).map((x) => addrKey(`${x.building} ${x.street}`))).size >= 3;
+        } catch {}
+        step("nyc-restaurant-permits", "ok", `permit ${permit.camis} is filed under ${permit.dba}, the company on this liquor application${shared ? "; its phone is on permits at 3 or more addresses" : ""}`);
+        pickPhone({ number: phoneDigits(permit.phone), confidence: shared ? "low" : "medium", contactType: "business", source: `NYC restaurant permit ${permit.camis} (${permit.dba}, the company on the liquor application for this name)`, flags: ["filed-under-legal-name", ...(shared ? ["shared-phone"] : [])] });
+      }
     } else if (kin.length) {
       const r = kin[0];
       step("new-york-liquor-application", "possible-same-operator", `application ${r.application_id} for ${r.legalname || r.dba || "an unnamed entity"} at this address shares a distinctive word with this name: possibly the same operator's legal entity, not confirmed`);
