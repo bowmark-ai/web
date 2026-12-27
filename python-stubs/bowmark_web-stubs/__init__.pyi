@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 011baec62becce558fe989680e1a2b2dc91bf54ce8f3b5e2eaadb8e6779c0324
-# 103 capabilities, 1335 providers, 8510 typed functions, 20 refused.
+# Manifest version: 3cfc96de299e01d2b496c027b03f3ced7dad3b9a1220e38c99950ed726b81025
+# 103 capabilities, 1336 providers, 8513 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -24571,6 +24571,7 @@ class Prv_census_CensusSiteResult_Out(TypedDict):
 class Prv_census_searchTables_args_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    offset: NotRequired[float]
 
 class Prv_census_CensusTableSearch_Out(TypedDict):
     query: str
@@ -59372,6 +59373,86 @@ class Prv_hellotend_HellotendService_Out(TypedDict):
     bookingDescription: str | None
     duration: str | None
 
+class Prv_hibid_hibidSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    state: NotRequired[str]
+    zip: NotRequired[str]
+    miles: NotRequired[float]
+    shippingOnly: NotRequired[bool]
+    status: NotRequired[Literal["open"] | Literal["closed"] | Literal["all"]]
+    sort: NotRequired[Literal["relevance"] | Literal["ending-soonest"]]
+    auctionId: NotRequired[float]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_hibid_hibidLotPage_Out(TypedDict):
+    results: list[Prv_hibid_hibidLot_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_hibid_hibidLot_Out(TypedDict):
+    id: float
+    url: str
+    title: str
+    description: str | None
+    lotNumber: str | None
+    quantity: float | None
+    category: str | None
+    status: str | None
+    isClosed: bool
+    currency: str | None
+    highBid: float | None
+    nextMinimumBid: float | None
+    bidCount: float | None
+    buyNowPrice: float | None
+    priceRealized: float | None
+    reserveMet: bool | None
+    secondsLeft: float | None
+    estimate: str | None
+    buyerPremium: str | None
+    shippingOffered: bool
+    imageUrl: str | None
+    pictureCount: float | None
+    auction: Prv_hibid_hibidAuction_Out
+
+class Prv_hibid_hibidAuction_Out(TypedDict):
+    id: float | None
+    name: str | None
+    auctioneer: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    closesAt: str | None
+
+class Prv_hibid_hibidLotDetail_Out(TypedDict):
+    id: float
+    url: str
+    title: str
+    description: str | None
+    lotNumber: str | None
+    quantity: float | None
+    category: str | None
+    status: str | None
+    isClosed: bool
+    currency: str | None
+    highBid: float | None
+    nextMinimumBid: float | None
+    bidCount: float | None
+    buyNowPrice: float | None
+    priceRealized: float | None
+    reserveMet: bool | None
+    secondsLeft: float | None
+    estimate: str | None
+    buyerPremium: str | None
+    shippingOffered: bool
+    imageUrl: str | None
+    pictureCount: float | None
+    auction: Prv_hibid_hibidAuction_Out
+    images: list[str]
+
 class Prv_higgsfield_higgsfieldModel_Out(TypedDict):
     id: str
     path: str
@@ -70041,6 +70122,7 @@ class Prv_jw_org_JwSearchPage_Out(TypedDict):
     total: float
     offset: float
     nextOffset: float | None
+    warnings: NotRequired[list[str]]
 
 class Prv_jw_org_JwSearchHit_Out(TypedDict):
     kind: str
@@ -71201,6 +71283,27 @@ class Prv_khanacademy_learn_khanacademy_learnProfile_Out(TypedDict):
     videosCompleted: float | None
     joined: str | None
     isTeacher: bool
+
+class Prv_khanacademy_learn_listAssignments_args_In(TypedDict):
+    classCode: str
+
+class Prv_khanacademy_learn_khanacademy_learnAssignments_Out(TypedDict):
+    classCode: str
+    className: str | None
+    assignments: list[Prv_khanacademy_learn_khanacademy_learnAssignments_Out_assignments_item_Out]
+
+class Prv_khanacademy_learn_khanacademy_learnAssignments_Out_assignments_item_Out(TypedDict):
+    id: str
+    title: str | None
+    instructions: str | None
+    dueDate: str | None
+    contents: list[Prv_khanacademy_learn_khanacademy_learnAssignments_Out_assignments_item_Out_contents_item_Out]
+    states: list[str]
+
+class Prv_khanacademy_learn_khanacademy_learnAssignments_Out_assignments_item_Out_contents_item_Out(TypedDict):
+    id: str
+    kind: str | None
+    title: str | None
 
 class Prv_kick_KickSearchArgs_In(TypedDict):
     query: str
@@ -73397,6 +73500,7 @@ class Prv_lego_SearchProductsResult_Out(TypedDict):
     page: float
     products: list[Prv_lego_LegoProductRow_Out]
     coverage: Prv_lego_ListCoverage_Out
+    warnings: NotRequired[list[str]]
 
 class Prv_lego_LegoProductRow_Out(TypedDict):
     productCode: str
@@ -76635,9 +76739,19 @@ class Prv_lowes_LowesReview_Out(TypedDict):
     helpfulVotes: float
     notHelpfulVotes: float
 
+class Prv_lowes_LowesStockArgs_In(TypedDict):
+    productId: NotRequired[str]
+    url: NotRequired[str]
+    storeId: NotRequired[str]
+    near: NotRequired[str]
+
 class Prv_lowes_LowesInventory_Out(TypedDict):
     productId: str
     store: Prv_lowes_LowesInventory_Out_store_Out
+    price: float | None
+    wasPrice: float | None
+    aisle: str | None
+    bay: str | None
     inStoreQuantity: float | None
     inStock: bool
     fulfillment: list[Prv_lowes_LowesFulfillment_Out]
@@ -120015,6 +120129,7 @@ class Prv_theguardian_com_GuardianListArticlesResult_Out(TypedDict):
     section: str
     title: str | None
     articles: list[Prv_theguardian_com_GuardianArticleSummary_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_theguardian_com_GuardianArticleSummary_Out(TypedDict):
     title: str
@@ -120112,6 +120227,7 @@ class Prv_theguardian_com_GuardianListPhotosArgs_In(TypedDict):
 
 class Prv_theguardian_com_GuardianListPhotosResult_Out(TypedDict):
     galleries: list[Prv_theguardian_com_GuardianPhotoGallerySummary_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_theguardian_com_GuardianPhotoGallerySummary_Out(TypedDict):
     title: str
@@ -120154,6 +120270,7 @@ class Prv_theguardian_com_GuardianListVideosResult_Out(TypedDict):
     category: str
     title: str | None
     videos: list[Prv_theguardian_com_GuardianVideoSummary_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_theguardian_com_GuardianVideoSummary_Out(TypedDict):
     title: str
@@ -141043,27 +141160,29 @@ class Cap_hotels(Protocol):
         calendar reader. Searches stays for a place and a date range — `{ location: "SFO",
         checkIn: "2026-08-29", checkOut: "2026-09-01" }` — and returns up to `limit` normalized
         properties from multiple agencies (default every one found; at most 300), cheapest TOTAL
-        stay first, with unpriced properties last. `location` takes an IATA airport code (the
-        measured form) or a city name. Set `adults` for total guests and `rooms` when a party
-        needs more than one — occupancy is a rating input, so it changes which rooms are
-        quotable at all, and two rooms for four guests is not priced like one. THROWS on a
-        malformed date or a `checkOut` that is not after `checkIn`, because these sites answer
-        that by silently re-dating the search and returning real-looking rows for dates you
-        never asked about. Each row names the cheapest SELLER and how many sellers quoted that
-        property, so an agent can tell a genuinely cheap hotel from one nobody is competing on.
-        `price` is the WHOLE booking — every night and every room — while `nightPrice` is per
-        night per ROOM, so multiplying `nightPrice` by the night count on a multi-room search is
-        out by a factor of `rooms`; compare on `price`. `warnings` is always present and names
-        anything dropped or clamped — INCLUDING a site that timed out or failed, which returned
-        nothing and is not the same as a sold-out destination. And when NO site answered at all
-        this THROWS rather than returning `hotels: []`, because those two are the same value and
-        only one of them means there is nowhere to stay. Kayak and Cheapflights are searched
-        together and the same property is returned once, at its cheapest. This route drives a
-        real browser and is the slowest thing in the library: 11-26s measured; each site is
-        given at least 50000ms whatever `options.timeoutMs` says, because a refused exit costs a
-        second browser session. Each hotel carries `checkout`, a handoff URL (the property page
-        with the dates and guests in it) plus which account to use: give the person that and
-        stop, Bowmark never books or pays.
+        stay first, with unpriced properties last. `location` takes an IATA airport code or a
+        place as people write it ("Chicago, IL", "Downtown Seattle", "Eiffel Tower", "Tuscany");
+        a note says which place was searched when that is not plain. Set `adults` for total
+        guests and `rooms` when a party needs more than one — occupancy is a rating input, so it
+        changes which rooms are quotable at all, and two rooms for four guests is not priced
+        like one. THROWS on a malformed date or a `checkOut` that is not after `checkIn`,
+        because these sites answer that by silently re-dating the search and returning
+        real-looking rows for dates you never asked about. Each row names the cheapest SELLER
+        and how many sellers quoted that property, so an agent can tell a genuinely cheap hotel
+        from one nobody is competing on. `price` is the WHOLE booking — every night and every
+        room — while `nightPrice` is per night per ROOM, so multiplying `nightPrice` by the
+        night count on a multi-room search is out by a factor of `rooms`; compare on `price`.
+        `warnings` is always present and names anything dropped or clamped — INCLUDING a site
+        that timed out or failed, which returned nothing and is not the same as a sold-out
+        destination. And when NO site answered at all this THROWS rather than returning `hotels:
+        []`, because those two are the same value and only one of them means there is nowhere to
+        stay. Kayak and Cheapflights are searched together and the same property is returned
+        once, at its cheapest. This route drives a real browser and is the slowest thing in the
+        library: 11-26s measured; each site is given at least 50000ms whatever
+        `options.timeoutMs` says, because a refused exit costs a second browser session. Each
+        hotel carries `checkout`, a handoff URL (the property page with the dates and guests in
+        it) plus which account to use: give the person that and stop, Bowmark never books or
+        pays.
         """
 
 class Cap_hvac(Protocol):
@@ -152089,6 +152208,7 @@ class Prv_census(Protocol):
     async def searchTables(self, args: Prv_census_searchTables_args_In, /) -> Prv_census_CensusTableSearch_Out:
         """Searches data.census.gov for Census data tables on a topic ("population", "median
         income"), each with its dataset instances and table ids like "DECENNIALPL2020.P1".
+        `limit` defaults to 10 (up to 100), `offset` skips that many; `total` is how many match.
         """
 
     async def suggest(self, args: Prv_census_suggest_args_In, /) -> Prv_census_CensusSuggestions_Out:
@@ -168433,6 +168553,22 @@ class Prv_hellotend(Protocol):
         market.
         """
 
+class Prv_hibid(Protocol):
+    """HiBid online and live auctions: search auction lots (current bid, bid count, time left,
+    auctioneer, location) and read one lot with its pictures.
+    """
+
+    async def searchLots(self, args: Prv_hibid_hibidSearchArgs_In, /) -> Prv_hibid_hibidLotPage_Out:
+        """Search HiBid auction lots by words, state, ZIP radius or auction: current high bid, next
+        minimum bid, bid count, time left, auctioneer and location. For a bare "hibid.com" call
+        searchLots({ query }) with what the caller is looking for.
+        """
+
+    async def getLot(self, idOrUrl: float | str, /) -> Prv_hibid_hibidLotDetail_Out:
+        """One HiBid lot by id or URL: description, bids, price realized, buyer's premium, auction
+        and every picture.
+        """
+
 class Prv_higgsfield(Protocol):
     """Higgsfield's own documented generation API — turns a text prompt (or a prompt plus an
     input image) into images or video across 25 models live on this account, including Kling
@@ -173279,6 +173415,12 @@ class Prv_khanacademy_learn(Protocol):
         points, videos completed and join date. Needs the caller signed in to Khan Academy.
         """
 
+    async def listAssignments(self, args: Prv_khanacademy_learn_listAssignments_args_In, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnAssignments_Out:
+        """Lists the assignments a teacher set for the signed-in student in one class (classCode,
+        the code the teacher gave): title, instructions, due date, the content items and their
+        completion states. Needs the caller signed in to Khan Academy.
+        """
+
 class Prv_kick(Protocol):
     """Kick, the live-streaming site — channels, categories, VODs and clips."""
 
@@ -175252,32 +175394,37 @@ class Prv_linkedin(Protocol):
         job title, a location by name, and connection degree ("1st", "2nd", "3rd"). Returns 10
         ranked people per page with name, headline, location, profile URL and the caller's
         degree of connection. Unlike searchPeople, which needs no sign-in and relies on a web
-        index, this is LinkedIn's ranking and filters. Signed in: acts as the caller's own
-        LinkedIn account; with no saved sign-in the run pauses and hands back a link where they
-        sign in. Paced per LinkedIn account across runs to keep the account inside LinkedIn's
-        own limits — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x),
-        search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours,
-        and a reserve of 400 that refills about 17 an hour — and held 30 minutes after LinkedIn
-        throttles it; a call over the pace waits its turn for as long as the run has time (start
-        a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited saying
-        when to retry only when its turn comes after the run ends. The account owner may opt
-        into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
+        index, this is LinkedIn's ranking and filters. For multiple queries, sample one page
+        each before paging deeper. By default the account shares a burst of 10 search pages
+        across queries and runs, then regains one page every 72 s. Signed in: acts as the
+        caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
+        link where they sign in. Paced per LinkedIn account across runs to keep the account
+        inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait
+        randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and
+        100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held 30
+        minutes after LinkedIn throttles it; a call over the pace waits its turn for as long as
+        the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
+        LinkedinRateLimited saying when to retry only when its turn comes after the run ends.
+        The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
+        argument; ask them first.
         """
 
     async def searchCompanies(self, input: str | Prv_linkedin_searchCompanies_input_u1_In, opts: ConnectionOption | None = None, /) -> Any:
         """Searches LinkedIn's companies by name or keyword and returns 10 ranked companies per
         page with each one's handle, numeric id, industry, location and follower count. The
-        handle feeds getCompany; the id feeds listCompanyEmployees and searchMembers. Signed in:
-        acts as the caller's own LinkedIn account; with no saved sign-in the run pauses and
-        hands back a link where they sign in. Paced per LinkedIn account across runs to keep the
-        account inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each
-        wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10)
-        and 100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held
-        30 minutes after LinkedIn throttles it; a call over the pace waits its turn for as long
-        as the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
-        LinkedinRateLimited saying when to retry only when its turn comes after the run ends.
-        The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
-        argument; ask them first.
+        handle feeds getCompany; the id feeds listCompanyEmployees and searchMembers. For
+        multiple queries, sample one page each before paging deeper. By default the account
+        shares a burst of 10 search pages across queries and runs, then regains one page every
+        72 s. Signed in: acts as the caller's own LinkedIn account; with no saved sign-in the
+        run pauses and hands back a link where they sign in. Paced per LinkedIn account across
+        runs to keep the account inside LinkedIn's own limits — 10 requests a minute after a
+        burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any
+        hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills about 17
+        an hour — and held 30 minutes after LinkedIn throttles it; a call over the pace waits
+        its turn for as long as the run has time (start a run of many LinkedIn calls with
+        `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn
+        comes after the run ends. The account owner may opt into faster pacing with { pacing:
+        "fast" } as an extra last argument; ask them first.
         """
 
     async def listCompanyEmployees(self, input: str | Prv_linkedin_listCompanyEmployees_input_u1_In, opts: ConnectionOption | None = None, /) -> Any:
@@ -175287,33 +175434,37 @@ class Prv_linkedin(Protocol):
         URL, handle or numeric id — e.g. Kellogg alumni at Stripe is `{ company: "stripe",
         school: "kellogg-school-of-management" }`). It is LinkedIn's people search with the
         current-company filter applied. For the next page, pass the result's `nextInput` as-is:
-        it carries the numeric ids, so later pages skip the company and school lookups. Signed
-        in: acts as the caller's own LinkedIn account; with no saved sign-in the run pauses and
-        hands back a link where they sign in. Paced per LinkedIn account across runs to keep the
-        account inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each
-        wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10)
-        and 100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held
-        30 minutes after LinkedIn throttles it; a call over the pace waits its turn for as long
-        as the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
-        LinkedinRateLimited saying when to retry only when its turn comes after the run ends.
-        The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
-        argument; ask them first.
+        it carries the numeric ids, so later pages skip the company and school lookups. For
+        multiple queries, sample one page each before paging deeper. By default the account
+        shares a burst of 10 search pages across queries and runs, then regains one page every
+        72 s. Signed in: acts as the caller's own LinkedIn account; with no saved sign-in the
+        run pauses and hands back a link where they sign in. Paced per LinkedIn account across
+        runs to keep the account inside LinkedIn's own limits — 10 requests a minute after a
+        burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any
+        hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills about 17
+        an hour — and held 30 minutes after LinkedIn throttles it; a call over the pace waits
+        its turn for as long as the run has time (start a run of many LinkedIn calls with
+        `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn
+        comes after the run ends. The account owner may opt into faster pacing with { pacing:
+        "fast" } as an extra last argument; ask them first.
         """
 
     async def searchPosts(self, input: str | Prv_linkedin_searchPosts_input_u1_In, opts: ConnectionOption | None = None, /) -> Any:
         """Searches LinkedIn posts by keyword and returns 10 per page with author, text, how long
         ago each was posted, its reaction, comment and repost counts, and its URL. There is no
-        size argument: pass `start: nextStart` from one page to read the next. Signed in: acts
-        as the caller's own LinkedIn account; with no saved sign-in the run pauses and hands
-        back a link where they sign in. Paced per LinkedIn account across runs to keep the
-        account inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each
-        wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10)
-        and 100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held
-        30 minutes after LinkedIn throttles it; a call over the pace waits its turn for as long
-        as the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
-        LinkedinRateLimited saying when to retry only when its turn comes after the run ends.
-        The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
-        argument; ask them first.
+        size argument: pass `start: nextStart` from one page to read the next. For multiple
+        queries, sample one page each before paging deeper. By default the account shares a
+        burst of 10 search pages across queries and runs, then regains one page every 72 s.
+        Signed in: acts as the caller's own LinkedIn account; with no saved sign-in the run
+        pauses and hands back a link where they sign in. Paced per LinkedIn account across runs
+        to keep the account inside LinkedIn's own limits — 10 requests a minute after a burst of
+        5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a
+        burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills about 17 an hour
+        — and held 30 minutes after LinkedIn throttles it; a call over the pace waits its turn
+        for as long as the run has time (start a run of many LinkedIn calls with `maxSeconds`),
+        and throws LinkedinRateLimited saying when to retry only when its turn comes after the
+        run ends. The account owner may opt into faster pacing with { pacing: "fast" } as an
+        extra last argument; ask them first.
         """
 
     async def getHomeFeed(self, input: Prv_linkedin_getHomeFeed_input_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_linkedin_getHomeFeed_return_Out:
@@ -175499,16 +175650,19 @@ class Prv_linkedin(Protocol):
 
     async def searchGroups(self, input: str | Prv_linkedin_searchGroups_input_u1_In, opts: ConnectionOption | None = None, /) -> Any:
         """Searches LinkedIn groups by keyword, 10 per page — each group's id (for getGroup and
-        joinGroup), name, member count, description and URL. Signed in: acts as the caller's own
-        LinkedIn account; with no saved sign-in the run pauses and hands back a link where they
-        sign in. Paced per LinkedIn account across runs to keep the account inside LinkedIn's
-        own limits — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x),
-        search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours,
-        and a reserve of 400 that refills about 17 an hour — and held 30 minutes after LinkedIn
-        throttles it; a call over the pace waits its turn for as long as the run has time (start
-        a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited saying
-        when to retry only when its turn comes after the run ends. The account owner may opt
-        into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
+        joinGroup), name, member count, description and URL. For multiple queries, sample one
+        page each before paging deeper. By default the account shares a burst of 10 search pages
+        across queries and runs, then regains one page every 72 s. Signed in: acts as the
+        caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
+        link where they sign in. Paced per LinkedIn account across runs to keep the account
+        inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait
+        randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and
+        100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held 30
+        minutes after LinkedIn throttles it; a call over the pace waits its turn for as long as
+        the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
+        LinkedinRateLimited saying when to retry only when its turn comes after the run ends.
+        The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
+        argument; ask them first.
         """
 
     async def getGroup(self, input: str | Prv_linkedin_getGroup_input_u1_In, opts: ConnectionOption | None = None, /) -> Prv_linkedin_LinkedinGroupDetail_Out:
@@ -175543,7 +175697,9 @@ class Prv_linkedin(Protocol):
     async def searchSchools(self, input: str | Prv_linkedin_searchSchools_input_u1_In, opts: ConnectionOption | None = None, /) -> Any:
         """Searches LinkedIn schools and universities by name, 10 per page — each one's numeric id
         (for the `school` filter on searchMembers and listCompanyEmployees), handle (for
-        getSchool), name, location and URL. Signed in: acts as the caller's own LinkedIn
+        getSchool), name, location and URL. For multiple queries, sample one page each before
+        paging deeper. By default the account shares a burst of 10 search pages across queries
+        and runs, then regains one page every 72 s. Signed in: acts as the caller's own LinkedIn
         account; with no saved sign-in the run pauses and hands back a link where they sign in.
         Paced per LinkedIn account across runs to keep the account inside LinkedIn's own limits
         — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search
@@ -175557,14 +175713,16 @@ class Prv_linkedin(Protocol):
 
     async def searchEvents(self, input: str | Prv_linkedin_searchEvents_input_u1_In, opts: ConnectionOption | None = None, /) -> Any:
         """Searches LinkedIn events by keyword, 10 per page — each one's id, name, organizer,
-        LinkedIn's own time/format line and URL. The door to getEvent. Signed in: acts as the
-        caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
-        link where they sign in. Paced per LinkedIn account across runs to keep the account
-        inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait
-        randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and
-        100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held 30
-        minutes after LinkedIn throttles it; a call over the pace waits its turn for as long as
-        the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
+        LinkedIn's own time/format line and URL. The door to getEvent. For multiple queries,
+        sample one page each before paging deeper. By default the account shares a burst of 10
+        search pages across queries and runs, then regains one page every 72 s. Signed in: acts
+        as the caller's own LinkedIn account; with no saved sign-in the run pauses and hands
+        back a link where they sign in. Paced per LinkedIn account across runs to keep the
+        account inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each
+        wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10)
+        and 100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held
+        30 minutes after LinkedIn throttles it; a call over the pace waits its turn for as long
+        as the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
         LinkedinRateLimited saying when to retry only when its turn comes after the run ends.
         The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
         argument; ask them first.
@@ -176362,16 +176520,18 @@ class Prv_lowes(Protocol):
         15-40 s.
         """
 
-    async def checkStoreInventory(self, args: Prv_lowes_LowesGetProductArgs_In, /) -> Prv_lowes_LowesInventory_Out:
-        """Reads one Lowe's product stock at the nearest store to the call's exit location: units
-        on hand for pickup, and availability, quantity and lead days for pickup, parcel, truck
-        and same-day delivery. A real browser load, so expect 15-40 s.
+    async def checkStoreInventory(self, args: Prv_lowes_LowesStockArgs_In, /) -> Prv_lowes_LowesInventory_Out:
+        """Reads one Lowe's product's stock and price at the store you name: units on hand, aisle
+        and bay, price, and availability, quantity and lead days for pickup, parcel, truck and
+        same-day delivery. Name the store with `storeId` (from findStores) or `near` (a ZIP or
+        "City, ST", the nearest store); with neither, Lowe's picks one near the call's exit
+        location. Takes 5-40 s.
         """
 
     async def findStores(self, args: Prv_lowes_LowesFindStoresArgs_In, /) -> Prv_lowes_LowesStoresResult_Out:
         """Finds Lowe's stores near a ZIP, "City, ST" or store number (up to 20, default 5),
         nearest first, with address, phone, coordinates, weekly hours, services and distance in
-        miles. A real browser load, so expect 15-40 s.
+        miles. Takes 3-40 s.
         """
 
     async def getStore(self, args: Prv_lowes_LowesGetStoreArgs_In, /) -> Prv_lowes_LowesStoreDetail_Out:
@@ -205470,6 +205630,7 @@ class BowmarkProviders(Protocol):
     heatherwood: Prv_heatherwood
     hellofresh: Prv_hellofresh
     hellotend: Prv_hellotend
+    hibid: Prv_hibid
     higgsfield: Prv_higgsfield
     highlandhomes: Prv_highlandhomes
     hilton: Prv_hilton

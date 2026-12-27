@@ -5,10 +5,10 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 011baec62becce558fe989680e1a2b2dc91bf54ce8f3b5e2eaadb8e6779c0324
-// 103 capabilities, 1335 providers, 8538 typed functions, 20 refused.
+// Manifest version: 3cfc96de299e01d2b496c027b03f3ced7dad3b9a1220e38c99950ed726b81025
+// 103 capabilities, 1336 providers, 8541 typed functions, 20 refused.
 // 171,214 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
-// 49,942 sites under bowmark.sites, 676,050 functions, sharing 6,905 interface(s).
+// 49,947 sites under bowmark.sites, 676,737 functions, sharing 6,906 interface(s).
 //
 // REFUSED — these functions are real and callable, and their declared arguments
 // carry no types, so no honest signature exists. Each one is commented in place
@@ -2815,9 +2815,7 @@ interface gstin_verificationResult {
 declare namespace BowmarkCapability_hotels {
   // ── Hotels — the unit's own declarations, verbatim ──
 interface HotelQuery {
-  location: string; // IATA airport code ("SFO") — the measured form — or a bare city
-    // name ("San Jose"). NOT "City, State": the sites send that to
-    // their stays home page and search nothing, so it is refused
+  location: string; // IATA airport code ("SFO") or a place: "Chicago, IL", "Downtown Seattle", "Eiffel Tower"
   checkIn: string; // ISO date "2027-08-29"
   checkOut: string; // strictly after checkIn
   adults?: number; // total guests; the sites' own default is 2
@@ -2878,26 +2876,27 @@ interface CallOptions {
      * reader. Searches stays for a place and a date range — `{ location: "SFO", checkIn:
      * "2026-08-29", checkOut: "2026-09-01" }` — and returns up to `limit` normalized properties
      * from multiple agencies (default every one found; at most 300), cheapest TOTAL stay first,
-     * with unpriced properties last. `location` takes an IATA airport code (the measured form) or
-     * a city name. Set `adults` for total guests and `rooms` when a party needs more than one —
-     * occupancy is a rating input, so it changes which rooms are quotable at all, and two rooms
-     * for four guests is not priced like one. THROWS on a malformed date or a `checkOut` that is
-     * not after `checkIn`, because these sites answer that by silently re-dating the search and
-     * returning real-looking rows for dates you never asked about. Each row names the cheapest
-     * SELLER and how many sellers quoted that property, so an agent can tell a genuinely cheap
-     * hotel from one nobody is competing on. `price` is the WHOLE booking — every night and every
-     * room — while `nightPrice` is per night per ROOM, so multiplying `nightPrice` by the night
-     * count on a multi-room search is out by a factor of `rooms`; compare on `price`. `warnings`
-     * is always present and names anything dropped or clamped — INCLUDING a site that timed out or
-     * failed, which returned nothing and is not the same as a sold-out destination. And when NO
-     * site answered at all this THROWS rather than returning `hotels: []`, because those two are
-     * the same value and only one of them means there is nowhere to stay. Kayak and Cheapflights
-     * are searched together and the same property is returned once, at its cheapest. This route
-     * drives a real browser and is the slowest thing in the library: 11-26s measured; each site is
-     * given at least 50000ms whatever `options.timeoutMs` says, because a refused exit costs a
-     * second browser session. Each hotel carries `checkout`, a handoff URL (the property page with
-     * the dates and guests in it) plus which account to use: give the person that and stop,
-     * Bowmark never books or pays.
+     * with unpriced properties last. `location` takes an IATA airport code or a place as people
+     * write it ("Chicago, IL", "Downtown Seattle", "Eiffel Tower", "Tuscany"); a note says which
+     * place was searched when that is not plain. Set `adults` for total guests and `rooms` when a
+     * party needs more than one — occupancy is a rating input, so it changes which rooms are
+     * quotable at all, and two rooms for four guests is not priced like one. THROWS on a malformed
+     * date or a `checkOut` that is not after `checkIn`, because these sites answer that by
+     * silently re-dating the search and returning real-looking rows for dates you never asked
+     * about. Each row names the cheapest SELLER and how many sellers quoted that property, so an
+     * agent can tell a genuinely cheap hotel from one nobody is competing on. `price` is the WHOLE
+     * booking — every night and every room — while `nightPrice` is per night per ROOM, so
+     * multiplying `nightPrice` by the night count on a multi-room search is out by a factor of
+     * `rooms`; compare on `price`. `warnings` is always present and names anything dropped or
+     * clamped — INCLUDING a site that timed out or failed, which returned nothing and is not the
+     * same as a sold-out destination. And when NO site answered at all this THROWS rather than
+     * returning `hotels: []`, because those two are the same value and only one of them means
+     * there is nowhere to stay. Kayak and Cheapflights are searched together and the same property
+     * is returned once, at its cheapest. This route drives a real browser and is the slowest thing
+     * in the library: 11-26s measured; each site is given at least 50000ms whatever
+     * `options.timeoutMs` says, because a refused exit costs a second browser session. Each hotel
+     * carries `checkout`, a handoff URL (the property page with the dates and guests in it) plus
+     * which account to use: give the person that and stop, Bowmark never books or pays.
      */
     search(query: HotelQuery, limit?: number, options?: CallOptions): Promise<HotelSearchResult>;
   }
@@ -37408,9 +37407,10 @@ interface CensusEconomicSeries {
 
     /**
      * Searches data.census.gov for Census data tables on a topic ("population", "median income"),
-     * each with its dataset instances and table ids like "DECENNIALPL2020.P1".
+     * each with its dataset instances and table ids like "DECENNIALPL2020.P1". `limit` defaults to
+     * 10 (up to 100), `offset` skips that many; `total` is how many match.
      */
-    searchTables(args: {query: string, limit?: number}): Promise<CensusTableSearch>;
+    searchTables(args: {query: string, limit?: number, offset?: number}): Promise<CensusTableSearch>;
 
     /**
      * Typeahead suggestions for a partial Census search: matching topics and geography profiles
@@ -38547,7 +38547,7 @@ interface KayakBookingOption {
 }
 
 interface KayakHotelQuery {
-  location: string; // IATA airport code, e.g. "SFO", or a resolvable city
+  location: string; // IATA airport code ("SFO") or a place: "Chicago, IL", "Downtown Seattle", "Tuscany"
   checkIn: string; // YYYY-MM-DD
   checkOut: string; // YYYY-MM-DD
   adults?: number; // default 2
@@ -63323,7 +63323,7 @@ interface StatLeadersResult {
 
 interface FantasyPlayersArgs {
   sport: string; // "football", "baseball", "basketball" or "hockey"
-  season?: number; // Season year, e.g. 2026. Defaults to the current calendar year.
+  season?: number; // Season year, e.g. 2026. Defaults to the season being played; ESPN turns it over in August.
   limit?: number; // How many players to return, ranked by percent-rostered. Default 50, max 200.
 }
 
@@ -63431,7 +63431,7 @@ interface Article {
 interface GetFantasyLeagueArgs {
   sport: string; // "football", "baseball", "basketball" or "hockey"
   leagueId: string | number; // The league id from a fantasy.espn.com URL, or the URL itself
-  season?: number; // Season year, e.g. 2026. Defaults to the current calendar year.
+  season?: number; // Season year, e.g. 2026. Defaults to the season being played; ESPN turns it over in August.
 }
 
 interface FantasyLeagueTeam {
@@ -63494,7 +63494,7 @@ interface GetFantasyTeamArgs {
   sport: string; // "football", "baseball", "basketball" or "hockey"
   leagueId: string | number; // The league id from a fantasy.espn.com URL, or the URL itself
   teamId: string | number; // The team id inside that league (getFantasyLeague's teams[].id), or a URL carrying teamId=
-  season?: number; // Season year, e.g. 2026. Defaults to the current calendar year.
+  season?: number; // Season year, e.g. 2026. Defaults to the season being played; ESPN turns it over in August.
 }
 
 interface FantasyRosterPlayer {
@@ -88147,6 +88147,113 @@ interface HellotendService {
   }
 }
 
+declare namespace BowmarkProvider_hibid {
+  // ── HiBid — the unit's own declarations, verbatim ──
+interface hibidAuction {
+  id: number | null;
+  name: string | null;
+  auctioneer: string | null;
+  city: string | null;
+  state: string | null;
+  zip: string | null;
+  closesAt: string | null; // the auction's bid close, site local time
+}
+
+interface hibidLot {
+  id: number;
+  url: string;
+  title: string;
+  description: string | null;
+  lotNumber: string | null;
+  quantity: number | null;
+  category: string | null;
+  status: string | null;
+  isClosed: boolean;
+  currency: string | null;
+  highBid: number | null; // null when nobody has bid
+  nextMinimumBid: number | null;
+  bidCount: number | null;
+  buyNowPrice: number | null;
+  priceRealized: number | null; // what a closed lot sold for, when the site shows it
+  reserveMet: boolean | null; // null when the site does not say
+  secondsLeft: number | null;
+  estimate: string | null;
+  buyerPremium: string | null; // the auctioneer's wording; added on top of the bid
+  shippingOffered: boolean;
+  imageUrl: string | null;
+  pictureCount: number | null;
+  auction: hibidAuction;
+}
+
+interface hibidLotDetail {
+  id: number;
+  url: string;
+  title: string;
+  description: string | null;
+  lotNumber: string | null;
+  quantity: number | null;
+  category: string | null;
+  status: string | null;
+  isClosed: boolean;
+  currency: string | null;
+  highBid: number | null; // null when nobody has bid
+  nextMinimumBid: number | null;
+  bidCount: number | null;
+  buyNowPrice: number | null;
+  priceRealized: number | null; // what a closed lot sold for, when the site shows it
+  reserveMet: boolean | null; // null when the site does not say
+  secondsLeft: number | null;
+  estimate: string | null;
+  buyerPremium: string | null; // the auctioneer's wording; added on top of the bid
+  shippingOffered: boolean;
+  imageUrl: string | null;
+  pictureCount: number | null;
+  auction: hibidAuction;
+  images: string[];
+}
+
+interface hibidSearchArgs {
+  query?: string;
+  state?: string;
+  zip?: string;
+  miles?: number;
+  shippingOnly?: boolean;
+  status?: "open" | "closed" | "all";
+  sort?: "relevance" | "ending-soonest";
+  auctionId?: number;
+  limit?: number;
+  page?: number;
+}
+
+interface hibidLotPage {
+  results: hibidLot[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * HiBid online and live auctions: search auction lots (current bid, bid count, time left,
+   * auctioneer, location) and read one lot with its pictures.
+   */
+  interface Unit {
+    /**
+     * Search HiBid auction lots by words, state, ZIP radius or auction: current high bid, next
+     * minimum bid, bid count, time left, auctioneer and location. For a bare "hibid.com" call
+     * searchLots({ query }) with what the caller is looking for.
+     */
+    searchLots(args: hibidSearchArgs): Promise<hibidLotPage>;
+
+    /**
+     * One HiBid lot by id or URL: description, bids, price realized, buyer's premium, auction and
+     * every picture.
+     */
+    getLot(idOrUrl: number | string): Promise<hibidLotDetail>;
+  }
+}
+
 declare namespace BowmarkProvider_higgsfield {
   // ── Higgsfield — the unit's own declarations, verbatim ──
 interface higgsfieldModel {
@@ -102605,7 +102712,7 @@ interface JwSearchArgs {
   filter?: "all" | "publications" | "videos" | "audio" | "bible"; // which results to search; default all
   sort?: "rel" | "newest" | "oldest"; // default rel
   offset?: number; // default 0; pass nextOffset for the next page
-  limit?: number; // default 12, at most 50; the groups jw.org shows above them come on top
+  limit?: number; // default 12, at most 100; the groups jw.org shows above them come on top
 }
 
 interface JwSearchHit {
@@ -102623,6 +102730,7 @@ interface JwSearchPage {
   total: number; // all matches the site counts
   offset: number;
   nextOffset: number | null; // null on the last page
+  warnings?: string[]; // set when a later answer was refused, so rows are missing
 }
 
 interface JwMediaCategory {
@@ -103677,7 +103785,7 @@ interface KayakBookingOption {
 }
 
 interface KayakHotelQuery {
-  location: string; // IATA airport code, e.g. "SFO", or a resolvable city
+  location: string; // IATA airport code ("SFO") or a place: "Chicago, IL", "Downtown Seattle", "Tuscany"
   checkIn: string; // YYYY-MM-DD
   checkOut: string; // YYYY-MM-DD
   adults?: number; // default 2
@@ -104479,6 +104587,12 @@ interface khanacademy_learnProfile {
   isTeacher: boolean;
 }
 
+interface khanacademy_learnAssignments {
+  classCode: string;
+  className: string | null;
+  assignments: { id: string; title: string | null; instructions: string | null; dueDate: string | null; contents: { id: string; kind: string | null; title: string | null }[]; states: string[] }[];
+}
+
   /**
    * Khan Academy learning site: search and read courses, lessons, videos, exercises and
    * articles.
@@ -104556,6 +104670,13 @@ interface khanacademy_learnProfile {
      * videos completed and join date. Needs the caller signed in to Khan Academy.
      */
     getMyProfile(opts?: ConnectionOption): Promise<khanacademy_learnProfile>;
+
+    /**
+     * Lists the assignments a teacher set for the signed-in student in one class (classCode, the
+     * code the teacher gave): title, instructions, due date, the content items and their
+     * completion states. Needs the caller signed in to Khan Academy.
+     */
+    listAssignments(args: {classCode: string}, opts?: ConnectionOption): Promise<khanacademy_learnAssignments>;
   }
 }
 
@@ -107897,6 +108018,7 @@ interface SearchProductsResult {
   page: number;
   products: LegoProductRow[];
   coverage: ListCoverage; // pass coverage.nextCursor back as after for the next page; null on the last
+  warnings?: string[]; // set when a later answer was refused, so rows are missing
 }
 
 interface GetProductArgs {
@@ -110823,7 +110945,9 @@ interface LinkedinPeopleSearchCandidate {
      * by name, and connection degree ("1st", "2nd", "3rd"). Returns 10 ranked people per page with
      * name, headline, location, profile URL and the caller's degree of connection. Unlike
      * searchPeople, which needs no sign-in and relies on a web index, this is LinkedIn's ranking
-     * and filters. Signed in: acts as the caller's own LinkedIn account; with no saved sign-in the
+     * and filters. For multiple queries, sample one page each before paging deeper. By default the
+     * account shares a burst of 10 search pages across queries and runs, then regains one page
+     * every 72 s. Signed in: acts as the caller's own LinkedIn account; with no saved sign-in the
      * run pauses and hands back a link where they sign in. Paced per LinkedIn account across runs
      * to keep the account inside LinkedIn's own limits — 10 requests a minute after a burst of 5
      * (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of
@@ -110839,9 +110963,11 @@ interface LinkedinPeopleSearchCandidate {
     /**
      * Searches LinkedIn's companies by name or keyword and returns 10 ranked companies per page
      * with each one's handle, numeric id, industry, location and follower count. The handle feeds
-     * getCompany; the id feeds listCompanyEmployees and searchMembers. Signed in: acts as the
-     * caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a link
-     * where they sign in. Paced per LinkedIn account across runs to keep the account inside
+     * getCompany; the id feeds listCompanyEmployees and searchMembers. For multiple queries,
+     * sample one page each before paging deeper. By default the account shares a burst of 10
+     * search pages across queries and runs, then regains one page every 72 s. Signed in: acts as
+     * the caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
+     * link where they sign in. Paced per LinkedIn account across runs to keep the account inside
      * LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
      * 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24
      * hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
@@ -110859,9 +110985,11 @@ interface LinkedinPeopleSearchCandidate {
      * handle or numeric id — e.g. Kellogg alumni at Stripe is `{ company: "stripe", school:
      * "kellogg-school-of-management" }`). It is LinkedIn's people search with the current-company
      * filter applied. For the next page, pass the result's `nextInput` as-is: it carries the
-     * numeric ids, so later pages skip the company and school lookups. Signed in: acts as the
-     * caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a link
-     * where they sign in. Paced per LinkedIn account across runs to keep the account inside
+     * numeric ids, so later pages skip the company and school lookups. For multiple queries,
+     * sample one page each before paging deeper. By default the account shares a burst of 10
+     * search pages across queries and runs, then regains one page every 72 s. Signed in: acts as
+     * the caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
+     * link where they sign in. Paced per LinkedIn account across runs to keep the account inside
      * LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
      * 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24
      * hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
@@ -110875,9 +111003,11 @@ interface LinkedinPeopleSearchCandidate {
     /**
      * Searches LinkedIn posts by keyword and returns 10 per page with author, text, how long ago
      * each was posted, its reaction, comment and repost counts, and its URL. There is no size
-     * argument: pass `start: nextStart` from one page to read the next. Signed in: acts as the
-     * caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a link
-     * where they sign in. Paced per LinkedIn account across runs to keep the account inside
+     * argument: pass `start: nextStart` from one page to read the next. For multiple queries,
+     * sample one page each before paging deeper. By default the account shares a burst of 10
+     * search pages across queries and runs, then regains one page every 72 s. Signed in: acts as
+     * the caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
+     * link where they sign in. Paced per LinkedIn account across runs to keep the account inside
      * LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
      * 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24
      * hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
@@ -111077,7 +111207,9 @@ interface LinkedinPeopleSearchCandidate {
 
     /**
      * Searches LinkedIn groups by keyword, 10 per page — each group's id (for getGroup and
-     * joinGroup), name, member count, description and URL. Signed in: acts as the caller's own
+     * joinGroup), name, member count, description and URL. For multiple queries, sample one page
+     * each before paging deeper. By default the account shares a burst of 10 search pages across
+     * queries and runs, then regains one page every 72 s. Signed in: acts as the caller's own
      * LinkedIn account; with no saved sign-in the run pauses and hands back a link where they sign
      * in. Paced per LinkedIn account across runs to keep the account inside LinkedIn's own limits
      * — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search result
@@ -111123,7 +111255,9 @@ interface LinkedinPeopleSearchCandidate {
     /**
      * Searches LinkedIn schools and universities by name, 10 per page — each one's numeric id (for
      * the `school` filter on searchMembers and listCompanyEmployees), handle (for getSchool),
-     * name, location and URL. Signed in: acts as the caller's own LinkedIn account; with no saved
+     * name, location and URL. For multiple queries, sample one page each before paging deeper. By
+     * default the account shares a burst of 10 search pages across queries and runs, then regains
+     * one page every 72 s. Signed in: acts as the caller's own LinkedIn account; with no saved
      * sign-in the run pauses and hands back a link where they sign in. Paced per LinkedIn account
      * across runs to keep the account inside LinkedIn's own limits — 10 requests a minute after a
      * burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a
@@ -111138,16 +111272,18 @@ interface LinkedinPeopleSearchCandidate {
 
     /**
      * Searches LinkedIn events by keyword, 10 per page — each one's id, name, organizer,
-     * LinkedIn's own time/format line and URL. The door to getEvent. Signed in: acts as the
-     * caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a link
-     * where they sign in. Paced per LinkedIn account across runs to keep the account inside
-     * LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
-     * 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24
-     * hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
-     * LinkedIn throttles it; a call over the pace waits its turn for as long as the run has time
-     * (start a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited
-     * saying when to retry only when its turn comes after the run ends. The account owner may opt
-     * into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
+     * LinkedIn's own time/format line and URL. The door to getEvent. For multiple queries, sample
+     * one page each before paging deeper. By default the account shares a burst of 10 search pages
+     * across queries and runs, then regains one page every 72 s. Signed in: acts as the caller's
+     * own LinkedIn account; with no saved sign-in the run pauses and hands back a link where they
+     * sign in. Paced per LinkedIn account across runs to keep the account inside LinkedIn's own
+     * limits — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search
+     * result pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a reserve
+     * of 400 that refills about 17 an hour — and held 30 minutes after LinkedIn throttles it; a
+     * call over the pace waits its turn for as long as the run has time (start a run of many
+     * LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited saying when to retry only
+     * when its turn comes after the run ends. The account owner may opt into faster pacing with {
+     * pacing: "fast" } as an extra last argument; ask them first.
      */
     searchEvents(input: string | {keywords: string, start?: number}, opts?: ConnectionOption): Promise<LinkedinSearchPage<LinkedinSearchEvent>>;
 
@@ -112656,9 +112792,20 @@ interface LowesFulfillment {
   leadDays: number | null; // days until ready, when Lowe's gives one
 }
 
+interface LowesStockArgs {
+  productId?: string; // the number ending a /pd/ link, e.g. "5014148635" (search rows carry it in `url`)
+  url?: string; // or the full lowes.com /pd/ link
+  storeId?: string; // the store to check, by its number from findStores, e.g. "1106"
+  near?: string; // or a ZIP or "City, ST": the store nearest to it is checked
+}
+
 interface LowesInventory {
   productId: string;
-  store: { storeId: string | null; name: string | null; city: string | null; zip: string | null }; // the store Lowe's chose for this exit's location; its stock is reported
+  store: { storeId: string | null; name: string | null; city: string | null; zip: string | null }; // the store asked for, or one Lowe's chose; everything here is about it
+  price: number | null; // USD at `store`; Lowe's general price when that store does not carry the product
+  wasPrice: number | null;
+  aisle: string | null; // where it is in `store`, when it is carried
+  bay: string | null;
   inStoreQuantity: number | null; // units on hand at `store` for pickup
   inStock: boolean; // any fulfillment method is available
   fulfillment: LowesFulfillment[];
@@ -112806,16 +112953,18 @@ interface LowesQuestionsResult {
     getProductReviews(args: LowesReviewsArgs): Promise<LowesReviewsResult>;
 
     /**
-     * Reads one Lowe's product stock at the nearest store to the call's exit location: units on
-     * hand for pickup, and availability, quantity and lead days for pickup, parcel, truck and
-     * same-day delivery. A real browser load, so expect 15-40 s.
+     * Reads one Lowe's product's stock and price at the store you name: units on hand, aisle and
+     * bay, price, and availability, quantity and lead days for pickup, parcel, truck and same-day
+     * delivery. Name the store with `storeId` (from findStores) or `near` (a ZIP or "City, ST",
+     * the nearest store); with neither, Lowe's picks one near the call's exit location. Takes 5-40
+     * s.
      */
-    checkStoreInventory(args: LowesGetProductArgs): Promise<LowesInventory>;
+    checkStoreInventory(args: LowesStockArgs): Promise<LowesInventory>;
 
     /**
      * Finds Lowe's stores near a ZIP, "City, ST" or store number (up to 20, default 5), nearest
-     * first, with address, phone, coordinates, weekly hours, services and distance in miles. A
-     * real browser load, so expect 15-40 s.
+     * first, with address, phone, coordinates, weekly hours, services and distance in miles. Takes
+     * 3-40 s.
      */
     findStores(args: LowesFindStoresArgs): Promise<LowesStoresResult>;
 
@@ -174986,6 +175135,7 @@ interface GuardianListArticlesResult {
   section: string; // The feed's path, e.g. "world", "tone/minutebyminute", "profile/marinahyde" — what listArticlesBySection takes.
   title: string | null;
   articles: GuardianArticleSummary[];
+  warnings?: string[]; // Set when a later page could not be read, so rows are missing.
 }
 
 interface GuardianArticle {
@@ -175090,6 +175240,7 @@ interface GuardianPhotoGallerySummary {
 
 interface GuardianListPhotosResult {
   galleries: GuardianPhotoGallerySummary[];
+  warnings?: string[]; // Set when a later page could not be read, so rows are missing.
 }
 
 interface GuardianGetPhotoGalleryArgs {
@@ -175134,6 +175285,7 @@ interface GuardianListVideosResult {
   category: string;
   title: string | null;
   videos: GuardianVideoSummary[];
+  warnings?: string[]; // Set when a later page could not be read, so rows are missing.
 }
 
 interface GuardianGetVideoArgs {
@@ -211848,6 +212000,171 @@ interface BowmarkSiteTools_018e1768de {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_018f5482d4 {
+    /** Read the current API key's daily REST/MCP usage and remaining key/account allowance. Requires a key, but remains available after its daily data quota is exhausted. Does not debit data quota; account minute limits still apply. */
+    extension_api_usage(args?: {
+      /** Daily usage history lookback, up to 90 days. Today's balances and reset time are included separately. */
+      days?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Compare up to four extensions side by side: users, stars, rating counts, versions, permissions and recent permission changes. For historical comparisons, call extension_trends for each ID; this is not code-similarity detection. */
+    extension_compare(args: {
+      /** One to four extension IDs to compare, in the desired display order. Use distinct IDs. */
+      eids: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Get collected store metadata for one extension, including users, ratings and version. Free without a key for basic metadata only; a key returns the full metadata record. Unknown IDs return not found, never trigger a crawl. */
+    extension_get(args: {
+      /** 32-letter Chrome Web Store extension ID (a-p), not a URL, name or slug. Example: cjpalhdlnbpafiamejdnhcphjbkeiagm. */
+      eid: string;
+    }): Promise<unknown>;
+    /** Track one extension's position in our overall and category user-count rankings. Returns per-scope history, not official store or keyword search positions. Untracked ranks may be missing. */
+    extension_rank_history(args: {
+      /** 32-letter Chrome Web Store extension ID (a-p), not a URL, name or slug. Example: cjpalhdlnbpafiamejdnhcphjbkeiagm. */
+      eid: string;
+      /** Look back this many days for tracked ranking positions, up to 365. */
+      days?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Read our saved user-count leaderboard for one date, overall or within a category. Returns positions and pagination; not official store or keyword search ranks. Use extension_rank_history to follow one extension over time. */
+    extension_rankings(args?: {
+      /** Page number, starting at 1. */
+      page?: number;
+      /** Ranking rows per page, up to 250. */
+      limit?: number;
+      /** Ranking date as YYYY-MM-DD in Asia/Shanghai. Omit for today; missing dates are not replaced with another date. */
+      rankDate?: string;
+      /** Use all for overall scope; for category scope, use the recorded category key, not its translated display name. */
+      scopeKey?: string;
+      /** Choose the overall catalog or one category leaderboard. */
+      scopeType?: "overall" | "category";
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Read collected review counts grouped by original publication date and stars, plus version-level ratings and undated/unrated counts. Reconstructed from retained reviews, not historical store rating-count snapshots. */
+    extension_review_history(args: {
+      /** 32-letter Chrome Web Store extension ID (a-p), not a URL, name or slug. Example: cjpalhdlnbpafiamejdnhcphjbkeiagm. */
+      eid: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Read stored review statistics and star distribution for an extension, optionally by review language. These describe collected reviews, not all store ratings. Missing statistics return null; no refresh is triggered. */
+    extension_review_insights(args: {
+      /** 32-letter Chrome Web Store extension ID (a-p), not a URL, name or slug. Example: cjpalhdlnbpafiamejdnhcphjbkeiagm. */
+      eid: string;
+      /** Original review language, e.g. en; all combines languages. This filters reviews rather than translating the response. */
+      language?: string;
+      /** 0 = all retained reviews; 365 = the stored one-year review window. */
+      windowDays?: 0 | 365;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Get an existing published AI summary of collected reviews, with pros and cons. Use extension_reviews for original comments. Returns null when unavailable and English when a translation is missing; never calls a model or generates a new summary. */
+    extension_review_summary(args: {
+      /** 32-letter Chrome Web Store extension ID (a-p), not a URL, name or slug. Example: cjpalhdlnbpafiamejdnhcphjbkeiagm. */
+      eid: string;
+      /** Preferred response content language, not a review-language filter or a store search market. */
+      locale?: "en" | "zh-CN" | "es" | "pt-BR" | "ru" | "fr" | "ja" | "ko";
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Read original stored reviews for one extension, with text, star and language filters combined using AND. Returns reviews and pagination. For cross-extension or OR queries, use extension_reviews_search. */
+    extension_reviews(args: {
+      /** Text to match in review bodies, e.g. subscription. */
+      q?: string;
+      /** 32-letter Chrome Web Store extension ID (a-p), not a URL, name or slug. Example: cjpalhdlnbpafiamejdnhcphjbkeiagm. */
+      eid: string;
+      /** Page number, starting at 1. */
+      page?: number;
+      /** timestamp_desc/asc = newest/oldest first; rating_desc/asc = highest/lowest stars first. */
+      sort?: "timestamp_desc" | "timestamp_asc" | "rating_desc" | "rating_asc";
+      /** Exact star rating from 1 to 5. */
+      rating?: number;
+      /** Original review language, e.g. en. Omit for all languages; does not translate reviews. */
+      language?: string;
+      /** Results per page, up to 100. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Search original stored reviews across extensions with AND/OR field filters. Returns reviews and pagination. Example filter: {"field":"body","operator":"contains","value":"subscription"}. Use extensionEid to narrow to an extension. */
+    extension_reviews_search(args?: {
+      /** Page number, starting at 1. */
+      page?: number;
+      /** timestamp_desc/asc = newest/oldest first; rating_desc/asc = highest/lowest stars first. */
+      sort?: "timestamp_desc" | "timestamp_asc" | "rating_desc" | "rating_asc";
+      /** AND requires every filter to match; OR requires at least one. */
+      logic?: "AND" | "OR";
+      /** Up to 12 review filters. Example: [{"field":"rating","operator":"<=","value":2}]. Omit to browse retained reviews. */
+      filters?: Array<{
+          /** Review field to filter. name is the extension name; body is the original review text; rating is stars, not average extension rating. */
+          field: "id" | "extensionEid" | "name" | "authorPicture" | "authorId" | "authorName" | "rating" | "body" | "timestamp" | "language" | "version" | "helpfulCount";
+          /** Scalar value, or an array for oneOf. rating uses 1-5; timestamp accepts Unix seconds/milliseconds or an ISO date/time. Omit for exists/notExists. */
+          value?: string | number | Array<string | number>;
+          /** oneOf requires an array; exists/notExists need no value. >= and <= apply only to rating, helpfulCount or timestamp; contains/notContains apply to text fields. */
+          operator: "=" | "!=" | "oneOf" | "contains" | "notContains" | "exists" | "notExists" | ">=" | "<=";
+        }>;
+      /** Results per page, up to 100. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Inspect permission capabilities, observed permission changes and heuristic store risk signals. Reports evidence and incomplete assessments; not a malware scan, malware probability or safety guarantee. */
+    extension_safety(args: {
+      /** 32-letter Chrome Web Store extension ID (a-p), not a URL, name or slug. Example: cjpalhdlnbpafiamejdnhcphjbkeiagm. */
+      eid: string;
+      /** Preferred response content language, not a review-language filter or a store search market. */
+      locale?: "en" | "zh-CN" | "es" | "pt-BR" | "ru" | "fr" | "ja" | "ko";
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Find extensions by name, description or category name. Returns metadata and pagination, ordered by user count. Use returned IDs for detail and analysis tools; not Chrome Web Store keyword search positions. */
+    extension_search(args?: {
+      /** Text to match, e.g. password manager. Omit to browse the catalog by user count. */
+      q?: string;
+      /** Page number, starting at 1. */
+      page?: number;
+      /** Results per page, up to 100. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Find extensions by Manifest metadata, permission names, host patterns, descriptions or archived source file paths. Returns metadata matches and snippets, not full-text JavaScript search, source downloads or code-similarity analysis. */
+    extension_source_search(args: {
+      /** Text to match, e.g. webRequest, example.com or background.js. Uses case-insensitive substring matching. */
+      q: string;
+      /** Search target; source means archived file paths, not file contents. all searches metadata and paths. */
+      field?: "all" | "manifest" | "permissions" | "hosts" | "description" | "source";
+      /** Maximum matches, up to 50, ordered by user count. No pagination. */
+      limit?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Browse extensions ranked by current users, average stars or store rating count. Free without a key for the first 10 by users only; omit arguments for that preview. Other sorts and pagination require a key. */
+    extension_top(args?: {
+      /** Free preview includes the first page only. */
+      page?: 1;
+      /** Free preview ranks by store user count only; omit to use this default. */
+      sort?: "users";
+      /** Free preview returns at most 10 extensions; omit to use this default. */
+      pageSize?: 10;
+    }): Promise<unknown>;
+    /** Find growing extensions using saved 7/14/30/90-day user or rating-count growth rankings. Candidates have 1K-1M users and at least 500 net new users in the window. Free without a key for the first 10 by 30-day user gain; omit arguments for that preview. Missing comparison data is not zero growth; requests never rebuild rankings. */
+    extension_trending(args?: {
+      /** Free preview includes the first page only. */
+      page?: 1;
+      /** Free preview ranks by net user gain, not percentage or rating-count gain. */
+      sort?: "growth";
+      /** Free preview returns at most 10 extensions; omit to use this default. */
+      pageSize?: 10;
+      /** Free preview does not apply the optional 20% user-growth filter. */
+      fastGrowth?: false;
+      /** Free preview uses the saved 30-day growth window only. */
+      windowDays?: 30;
+    }): Promise<unknown>;
+    /** Read one extension's user-count, store rating-count and average-star history with current metrics and deltas. Use for time-series analysis, not keyword ranks. Missing days are not zero values. */
+    extension_trends(args: {
+      /** 32-letter Chrome Web Store extension ID (a-p), not a URL, name or slug. Example: cjpalhdlnbpafiamejdnhcphjbkeiagm. */
+      eid: string;
+      /** Look back this many days for stored metric snapshots, up to 365; coverage may be incomplete. */
+      days?: number;
+      /** Preferred response content language, not a review-language filter or a store search market. */
+      locale?: "en" | "zh-CN" | "es" | "pt-BR" | "ru" | "fr" | "ja" | "ko";
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_019bddf02c {
     /** Place an order for delivery to a Nova Poshta branch in Ukraine, cash on delivery, no prepayment. A Smartly manager calls the customer to confirm before shipping. Ask the customer for consent and check the products and total with them first. Limits: Ukrainian mobile phone only, 3 orders per phone per day. */
     create_order(args: {
@@ -220828,6 +221145,149 @@ interface BowmarkSiteTools_035d8e35ab {
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_035fe0ed4b {
+    /** Gets blog author from vanengelen.com. */
+    getBlogAuthor(args?: {
+      /** Id of the Blog Author */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets blog category from vanengelen.com. */
+    getBlogCategory(args?: {
+      /** Id of the Blog Category */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets blog post from vanengelen.com. */
+    getBlogPost(args?: {
+      /** Id of the Blog Post */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets blog tag from vanengelen.com. */
+    getBlogTag(args?: {
+      /** Id of the Blog Tag */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the installment plans. */
+    getInstallmentPlans(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets requires action from vanengelen.com. */
+    getRequiresAction(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["vanengelen.com"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Get from data by id. */
+    getWebformsForm(args: {
+      /** Id of the form. */
+      form_id: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists blog categories on vanengelen.com. */
+    listBlogCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** The comments request searches for posts that match the criteria specified in the search and filter attributes */
+    listBlogComments(args?: {
+      /** Identifies which comment attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** Specifies the maximum number of results to return at once. This attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The posts request searches for posts that match the criteria specified in the search and filter attributes */
+    listBlogPosts(args?: {
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: string[];
+      /** Identifies which post attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** If true get all posts. */
+      allPosts?: boolean;
+      /** Specifies the maximum number of results to return at once. This attribute is optional. */
+      pageSize?: number;
+      /** Specifies what field to sort posts by. The default value is publish_time. */
+      sortFiled?: string;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists blog tags on vanengelen.com. */
+    listBlogTags(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["vanengelen.com"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The pickup locations request searches for locations that match the search request requirements. */
+    listPickupLocations(args?: {
+      /** Perform search by location using radius and search term. */
+      area?: Record<string, unknown>;
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Apply filters by attributes. */
+      filters?: Record<string, unknown>;
+      /** The maximum number of pickup locations to return at once. The attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      /** Information about products which should be delivered. */
+      productsInfo?: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists webforms results on vanengelen.com. */
+    listWebformsResults(args: {
+      /** Identifies which result attributes to search for and return. */
+      filter: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of vanengelen.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["vanengelen.com"].read({"thing":"blogCategories"}) and bowmark.sites["vanengelen.com"].read({"thing":"blogTags"}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "attributesForm" | "attributesList" | "availableStores" | "blogAuthor" | "blogCategories" | "blogCategory" | "blogComments" | "blogPost" | "blogPosts" | "blogTag" | "blogTags" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getInstallmentPlans" | "getRequiresAction" | "getStripeConfiguration" | "getStripeECEConfiguration" | "getVaultConfig" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "storeConfig" | "webformsForm" | "webformsResults";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_0369201061 {
     /** Data under Adm */
     getAdm(args?: Record<string, unknown>): Promise<unknown>;
@@ -221343,113 +221803,6 @@ interface BowmarkSiteTools_03b644f55a {
       /** Lowest price in rupees */
       min_price?: number;
       in_stock_only?: boolean;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_03c0dd502c {
-    /** Retrieves an array of configuration data for the chat widget. */
-    getChatData(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["lapa.co.za"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Retrieves an array of configuration data for different types of tracking. */
-    getTrackingData(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists am brand get more from this brand block on lapa.co.za. */
-    listAmBrandGetMoreFromThisBrandBlock(args?: {
-      /** Product ID */
-      productId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists ambrandlist on lapa.co.za. Example: bowmark.sites["lapa.co.za"].listAmbrandlist(). */
-    listAmbrandlist(args?: {
-      /** Show Count */
-      showCount?: boolean;
-      /** Image Width */
-      imageWidth?: number;
-      /** Show Brands without Products */
-      displayZero?: boolean;
-      /** Image Height */
-      imageHeight?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists ambrandslider on lapa.co.za. Example: bowmark.sites["lapa.co.za"].listAmbrandslider(). */
-    listAmbrandslider(args?: {
-      /** Sort By */
-      sortBy?: string;
-      /** Image Width */
-      imageWidth?: number;
-      /** Show Brands without Products */
-      displayZero?: boolean;
-      /** Image Height */
-      imageHeight?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["lapa.co.za"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of lapa.co.za's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["lapa.co.za"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["lapa.co.za"].read({"thing":"pickupLocations","where":{"pageSize":2}}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "amBrandGetMoreFromThisBrandBlock" | "ambrandlist" | "ambrandslider" | "availableStores" | "categories" | "categoryList" | "chatData" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadata" | "getHostedProUrl" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "route" | "storeConfig" | "trackingData";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
     }): Promise<unknown>;
 }
 
@@ -228010,6 +228363,121 @@ interface BowmarkSiteTools_0575c84844 {
     }): Promise<unknown>;
     /** # Tool: WixREADME The context every other Wix tool assumes. Call it first, once per conversation, for any Wix task or question; for another site later in the conversation, call `GetSiteContext` instead of calling this again. A Wix task includes reading or changing a site's or account's data: products, inventory, carts, checkouts, orders, bookings, services, staff, time slots, rentals, restaurant m */
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_05825d45b4 {
+    /** Campaign-wide giveaway counters for the storefront */
+    getGiveawayStats(args?: Record<string, unknown>): Promise<unknown>;
+    /** A request for a homePageFooterBanner */
+    getHomePageFooterBanner(args?: Record<string, unknown>): Promise<unknown>;
+    /** Meals given against the pledge. Null once the pledge is met: the campaign is over. */
+    getMealsCampaign(args?: Record<string, unknown>): Promise<unknown>;
+    /** Total units sold across paid orders, cached 1h. Example: bowmark.sites["kazaarfragrances.com"].getProductsSoldCount(). */
+    getProductsSoldCount(args?: Record<string, unknown>): Promise<unknown>;
+    /** Aggregate scratch-card count for the SummerSale storefront badge (public, rate-limited, 60s cached). */
+    getScratchCardsTotal(args?: Record<string, unknown>): Promise<unknown>;
+    /** Cached recent, high-rated Trustpilot reviews; refreshed by a queued job. Empty list means the frontend should use its static fallback. */
+    getTrustpilotReviews(args?: Record<string, unknown>): Promise<unknown>;
+    /** Cached site-wide Trustpilot rating + review count; refreshed by a queued job. */
+    getTrustpilotSummary(args?: Record<string, unknown>): Promise<unknown>;
+    /** Get products from BEST_SELLING collections only Example: bowmark.sites["kazaarfragrances.com"].listBestSellerProducts(). */
+    listBestSellerProducts(args?: {
+      /** Page number */
+      page?: number;
+      /** Items per page */
+      limit?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** A request for blog categories Example: bowmark.sites["kazaarfragrances.com"].listBlogCategory(). */
+    listBlogCategory(args?: {
+      /** Paginate the blog categories */
+      page?: number;
+      /** Filter by blog category slug */
+      slug?: string;
+      /** Limit the number of blog categories returned */
+      limit?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Original designer brands, with their logo image slot. Example: bowmark.sites["kazaarfragrances.com"].listBrands(). */
+    listBrands(args?: Record<string, unknown>): Promise<unknown>;
+    /** Format copy blocks, all or by key Example: bowmark.sites["kazaarfragrances.com"].listFormats(). */
+    listFormats(args?: {
+      /** Keys. */
+      keys?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns products listed inside free product gift Example: bowmark.sites["kazaarfragrances.com"].listFreeProduct(). */
+    listFreeProduct(args?: {
+      /** Pagination page number */
+      page?: number;
+      /** Items per page (default 20) */
+      limit?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns products listed inside free product sliders */
+    listFreeProductSlider(args?: {
+      /** Pagination page number */
+      page?: number;
+      /** Items per page (default 20) */
+      limit?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Active frequently-searched keywords for the storefront search drawer. Example: bowmark.sites["kazaarfragrances.com"].listFrequentlySearched(). */
+    listFrequentlySearched(args?: Record<string, unknown>): Promise<unknown>;
+    /** A request homePageBrandSlider */
+    listHomePageBrandSlider(args?: Record<string, unknown>): Promise<unknown>;
+    /** A request for the home page collection */
+    listHomePageCollection(args?: Record<string, unknown>): Promise<unknown>;
+    /** A request for homePageFaq */
+    listHomePageFaq(args?: Record<string, unknown>): Promise<unknown>;
+    /** A request for homePageHeaderSlider */
+    listHomePageHeaderSlider(args?: Record<string, unknown>): Promise<unknown>;
+    /** A request for a homePageHeroSlide */
+    listHomePageHeroSlide(args?: Record<string, unknown>): Promise<unknown>;
+    /** A request for a homePageMagazineSlide */
+    listHomePageMagazineSlide(args?: Record<string, unknown>): Promise<unknown>;
+    /** A request for a homePageProductSlider */
+    listHomePageProductSlider(args?: Record<string, unknown>): Promise<unknown>;
+    /** A request for menu */
+    listMenu(args?: Record<string, unknown>): Promise<unknown>;
+    /** Reads any of kazaarfragrances.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["kazaarfragrances.com"].read({"thing":"GetTrustpilotReviews"}) and bowmark.sites["kazaarfragrances.com"].read({"thing":"freeProductSlider","where":{"limit */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "HomePageCollection" | "HomePageHeaderSlider" | "HomePageHeroSlide" | "HomePageMagazineSlide" | "HomePageBrandSlider" | "RedesignHomePageBrandSlider" | "HomePageFaq" | "RedesignFaq" | "HomePageFooterBanner" | "Product" | "Products" | "HomePageProductSlider" | "freeProductSlider" | "freeProduct" | "Collections" | "Brands" | "Blogs" | "BlogCategory" | "Country" | "State" | "GetBundleProducts" | "BundlePool" | "BundlePresets" | "Collection" | "CollectionRail" | "FrequentlySearched" | "searchOverlay" | "popularSearches" | "searchBrandTiles" | "BestSellerProducts" | "Menu" | "RedesignMenu" | "Page" | "Policy" | "UpsellProductsBySlug" | "RecoBounceProducts" | "GiftCard" | "OneEuroProduct" | "ZeroEuroProduct" | "giveawayStats" | "StorefrontCurrency" | "themeStack" | "mealsCampaign" | "productRedirect" | "themeAssets" | "GetSocialProofFeed" | "GetTrustpilotSummary" | "GetTrustpilotReviews" | "GetScratchCardsTotal" | "GetProductsSoldCount" | "Formats";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** A request for blogs Example: bowmark.sites["kazaarfragrances.com"].searchBlogs(). */
+    searchBlogs(args?: {
+      /** Page. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      limit?: number;
+      /** Search by slug, name, description or excerpt */
+      search?: string;
+      /** Filter by blog category */
+      blog_category?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** List & search collections Example: bowmark.sites["kazaarfragrances.com"].searchCollections(). */
+    searchCollections(args?: {
+      /** Page. */
+      page?: number;
+      /** manual | automated */
+      type?: string;
+      /** How many results to return. Default 10. */
+      limit?: number;
+      /** Search by slug, name, description */
+      search?: string;
+      /** Field to sort by (name, slug, created_at, etc) */
+      sort_by?: string;
+      /** asc | desc */
+      sort_dir?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
 }
 
 interface BowmarkSiteTools_05921cebef {
@@ -235750,6 +236218,26 @@ interface BowmarkSiteTools_066c9c3ba5 {
       /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
       fields?: string[];
       [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_0678c3dab0 {
+    /** Run a read-only shell-like query against a virtualized, in-memory filesystem rooted at `/` that contains ONLY the SQD Documentation documentation pages and OpenAPI specs. This is NOT a shell on any real machine — nothing runs on the user's computer, the server host, or any network. The filesystem is a sandbox backed by documentation chunks. This is how you read documentation pages: there is no sep */
+    query_docs_filesystem_sqd_documentation(args: {
+      /** A shell command to run against the virtualized documentation filesystem (e.g., `rg -il "keyword" /`, `tree / -L 2`, `head -80 /path/file.mdx`). */
+      command: string;
+    }): Promise<unknown>;
+    /** Search across the SQD Documentation knowledge base to find relevant information, code examples, API references, and guides. Use this tool when you need to answer questions about SQD Documentation, find specific documentation, understand how features work, or locate implementation details. The search returns contextual content with titles and direct links to the documentation pages. If you need the */
+    search_sqd_documentation(args: {
+      /** Search query */
+      query: string;
+    }): Promise<unknown>;
+    /** Report a problem with this documentation site so the docs team can fix it. Use when a documentation page is incorrect, outdated, confusing, incomplete, or has a broken example. This is for feedback about the documentation content itself — not for product support requests or feedback about this tool or assistant. */
+    submit_feedback(args: {
+      /** The URL path of the documentation page the feedback is about (the page you were reading, without the `.mdx` extension). */
+      path: string;
+      /** A clear description of the documentation issue or suggestion — what is incorrect, outdated, missing, or confusing. */
+      feedback: string;
     }): Promise<unknown>;
 }
 
@@ -270364,132 +270852,6 @@ interface BowmarkSiteTools_0d12e31d0c {
     lista_get_staking_info(args?: Record<string, unknown>): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_0d3ce1c0da {
-    /** Prepare an editable, free calendar draft and a VenuNite preview link from interests, a fixed area, weekdays, time windows and exclusions. The tool performs no event search, geocoding, calendar save or subscription. The returned browser page provides the exact next-30-days preview and user-confirmed saving and calendar-app selection. Draft links contain preferences and the chosen location. Hosted c */
-    create_calendar_draft(args: {
-      /** Calendar title shown in the preview and the user's calendar app, for example Boulder jazz and trivia. Up to 80 characters. */
-      name: string;
-      /** A city and state or ZIP, for example Boulder, CO or 80302. The user confirms the center in the browser. Omit if unknown. */
-      place?: string;
-      /** Account hide-family preferences always apply when the user saves. */
-      audience?: "preference" | "hide" | "only";
-      /** An exact center explicitly chosen by the user. Never invent coordinates; omit if unknown. */
-      location?: {
-        lat: number;
-        lng: number;
-        label: string;
-      };
-      /** An event matches any one interest; conditions within an interest are combined. Keywords match event titles; jazz and trivia also match programming details. */
-      interests: Array<{
-          /** Exclusive end of start window HH:mm, later than from. Overnight windows need separate interests. */
-          to?: string;
-          /** Venue-local weekdays: Sunday=0 through Saturday=6. Omit for all days. */
-          days?: number[];
-          /** Venue-local start window HH:mm. Supply both from and to, or neither. */
-          from?: string;
-          exclude?: string[];
-          /** Keyword or phrase. Empty with an empty category means all event types. */
-          keyword?: string;
-          category?: "" | "Music" | "Comedy" | "Theater" | "Dance" | "Film" | "Art" | "Food & Drink" | "Sports" | "Festival" | "Community" | "Wellness" | "Nightlife" | "Family" | "Literary" | "Trivia & Games" | "Open Mic" | "Workshop" | "Conference" | "Expo" | "Fundraiser" | "Holiday" | "Karaoke";
-          freeOnly?: boolean;
-        }>;
-      /** Fixed subscription radius, 1–50 miles. Default is 10; tell the user the radius. */
-      radius_miles?: number;
-    }): Promise<unknown>;
-    /** Return working Google, Apple and Outlook subscription links and an exact live preview without VenuNite sign-in. Choose up to five interests and fixed 1–50-mile areas; generic MCP supports a different area per interest. This creates no stored account/calendar and does not subscribe a calendar app. Links contain their selected interests and areas; anyone with a link can read them. Changed settings p */
-    create_interest_calendar(args: {
-      /** Calendar title shown in the preview and the user's calendar app, for example Boulder jazz and trivia. Up to 80 characters. */
-      name: string;
-      /** A city and state or ZIP, for example Boulder, CO or 80302. The user confirms the center in the browser. Omit if unknown. */
-      place?: string;
-      /** Default hide excludes family events. Use preference to include them, or only for family-only events. Anonymous feeds have no account preference. */
-      audience?: "preference" | "hide" | "only";
-      /** An exact center explicitly chosen by the user. Never invent coordinates; omit if unknown. */
-      location?: {
-        lat: number;
-        lng: number;
-        label: string;
-      };
-      /** An event matches any one interest; conditions within an interest are combined. Keywords match event titles; jazz and trivia also match programming details. */
-      interests: Array<{
-          /** Exclusive end of start window HH:mm, later than from. Overnight windows need separate interests. */
-          to?: string;
-          /** Override the default area for this interest only, such as Boulder jazz plus Denver comedy. */
-          area?: {
-            /** Explicit city and state or ZIP for this interest. Never invent coordinates. */
-            place?: string;
-            /** An exact center explicitly chosen by the user. Never invent coordinates; omit if unknown. */
-            location?: {
-              lat: number;
-              lng: number;
-              label: string;
-            };
-            /** This interest's fixed radius; defaults to the calendar's radius. */
-            radius_miles?: number;
-          };
-          /** Venue-local weekdays: Sunday=0 through Saturday=6. Omit for all days. */
-          days?: number[];
-          /** Venue-local start window HH:mm. Supply both from and to, or neither. */
-          from?: string;
-          exclude?: string[];
-          /** Keyword or phrase. Empty with an empty category means all event types. */
-          keyword?: string;
-          category?: "" | "Music" | "Comedy" | "Theater" | "Dance" | "Film" | "Art" | "Food & Drink" | "Sports" | "Festival" | "Community" | "Wellness" | "Nightlife" | "Family" | "Literary" | "Trivia & Games" | "Open Mic" | "Workshop" | "Conference" | "Expo" | "Fundraiser" | "Holiday" | "Karaoke";
-          freeOnly?: boolean;
-        }>;
-      /** Fixed subscription radius, 1–50 miles. Default is 10; tell the user the radius. */
-      radius_miles?: number;
-    }): Promise<unknown>;
-    /** Create an attributed VenuNite ticket handoff for a specific event_id. Requires a live API key issued at https://venunite.com/developers/keys. Returns a preview-safe handoff_url; leaving for seller checkout requires the user to explicitly select Continue. This tool records a handoff but does not purchase, reserve, hold inventory, guarantee availability or final prices, or confirm a booking. Calls c */
-    create_ticket_handoff(args: {
-      /** The stable VenuNite event_id returned by search_events. */
-      event_id: number;
-    }): Promise<unknown>;
-    /** Search US local events near a place and within a date window: concerts, comedy, theater, trivia, festivals, community and family events, including events at small venues. Combines semantic search over venue vibes, geographic radius filtering, date/cost/category filters, and audience tags. Returns ranked event facts, stable event_id values, canonical VenuNite event_url links when a stored slug exis */
-    search_events(args?: {
-      /** Ordering axis. Results are presented by calendar day in timezone; sort orders within each day. With query_text, the server selects the strongest event-text and venue-vibe matches under every sort, and sort only orders them. Without query_text, the result limit is shared across the days of the window: events starting inside it come before events already under way, and each day contributes its next  */
-      sort?: "date" | "distance" | "demand" | "relevance";
-      /** Number of events to return. Default 20. Prefer small (5-10) when the user asked for a single recommendation. When applied_filters.limit_reached is true, more events usually match: raise limit (maximum 100; a plan may cap it lower, and applied_filters.limit reports the number used) or narrow the date window. Complete or bulk listings are served by the VenuNite Data API (GET /v1/events with its curs */
-      limit?: number;
-      /** Exclusive ISO-8601 end of the search window, including the local UTC offset. Default: 14 days from date_start. The words now, today, tonight, tomorrow and this weekend are also accepted and resolved in the caller's timezone. 'Tonight' → date_start + 6 hours. 'Next weekend' → date_start + 2 days. An event starting exactly at date_end is outside this window. */
-      date_end?: string;
-      /** Upper bound on event cost in USD. 'cheap' ≈ 15, 'affordable' ≈ 30, 'under $X' → X. Events with no listed price stay in the results (most events list none), so present their price as unverified rather than excluding them. max_cost=0 returns only proven-free events. Leave unset if the user didn't constrain price. */
-      max_cost?: number;
-      /** Lower bound on event cost. Rarely useful — only set when the user explicitly excluded free events. */
-      min_cost?: number;
-      /** IANA timezone (e.g. 'America/New_York') used for the calendar-day grouping of results. Default UTC — pass the user's local zone so 'today/tomorrow' day buckets match their clock. */
-      timezone?: string;
-      /** Canonical vibe vocabulary. Include tags the user explicitly or strongly implied. IMPORTANT: the tags `queer-friendly`, `family-friendly`, `all-ages`, `18-plus`, `21-plus` are HARD filters — only include them when the user's query explicitly asked for that property. Including `family-friendly` for a user who just said 'something fun tonight' will exclude most events. */
-      vibe_tags?: Array<"chill" | "casual" | "lively" | "rowdy" | "intimate" | "loud" | "upscale" | "scene-y" | "romantic" | "date-spot" | "group-friendly" | "solo-friendly" | "family-friendly" | "queer-friendly" | "late-night" | "happy-hour" | "brunch-spot" | "daytime" | "all-ages" | "18-plus" | "21-plus" | "dive-bar" | "cocktail-bar" | "wine-bar" | "brewery" | "winery" | "distillery" | "coffeehouse" | "listening-room" | "dance-club" | "lounge" | "sports-bar" | "theater" | "concert-hall" | "amphitheater" | "arena" | "arts-center" | "art-gallery" | "rooftop" | "outdoor" | "restaurant-venue" | "church-venue" | "warehouse" | "historic" | "open-mic" | "karaoke" | "trivia" | "comedy-focused" | "drag-shows">;
-      /** Event category(s). Map the user's intent: 'live music' → music, 'standup' → comedy, 'trivia night' → trivia-games, 'art opening' → arts-culture. 'anything to do' → omit (no category filter). */
-      categories?: Array<"music" | "karaoke" | "sports" | "comedy" | "theater" | "trivia-games" | "food-drink" | "arts-culture" | "community" | "festivals">;
-      /** Latitude (only if you already have precise coordinates — otherwise pass place_name). */
-      center_lat?: number;
-      /** Longitude (paired with center_lat). */
-      center_lng?: number;
-      /** overlap includes events already running during the window, such as multi-day festivals or prior-night shows; events ending exactly at date_start are excluded. starts_within requires the event to start at or after date_start and before date_end. Prefer starts_within for requests about events starting tomorrow, on a specified date, this evening, or this weekend. Keep overlap when the user asks what  */
-      date_match?: "overlap" | "starts_within";
-      /** Inclusive ISO-8601 start of the search window, including the local UTC offset. Default: now. The words now, today, tonight, tomorrow and this weekend are also accepted and resolved in the caller's timezone. For 'tonight' pass now. For 'this weekend' pass the upcoming Saturday midnight. The timezone field controls day grouping, not parsing: date-times without an offset are interpreted as UTC. Use d */
-      date_start?: string;
-      /** Set true when the user's query implies 'in my immediate area' — 'what's on my block', 'nearby tonight', 'close by'. The server clamps the effective radius to a neighborhood-scale max based on local density (≤10mi urban, ≤30mi suburban, ≤50mi rural), even if radius_miles is larger. Prefer this over guessing a small radius — the server knows the density of the area and you don't. */
-      local_only?: boolean;
-      /** Human-readable location if the user mentioned one: 'Westminster, CO' or 'Five Points Denver'. Prefer this over guessed lat/lng when you have a name; existing precise coordinates take precedence. Always include the state abbrev when the city name is ambiguous. An unresolved place returns location_unresolved; correct the place or use known coordinates rather than dropping the location. */
-      place_name?: string;
-      /** Free-text vibe description extracted from the user's query. Keep it short — e.g. 'chill jazz' or 'loud rock club'. Omit when the user's request is purely geographic / tag-based (e.g. 'any comedy shows tonight near me'). */
-      query_text?: string;
-      /** Two-letter state abbreviation to disambiguate place_name (e.g. place_name 'Frederick' + state_hint 'MD'). Unnecessary when place_name already contains the state. */
-      state_hint?: string;
-      /** Search radius in miles. OMIT this field to let the server pick a density-aware default: 5mi in dense metros (Chicago, NYC), 15mi suburban, 25mi rural. Only pass an explicit value when the user's phrasing implies a specific scope: - 'walking distance' / 'on my block' → 2-3 - 'near me' in a dense downtown or neighborhood → 5-7 - 'near me' in a suburb → 10-15 - 'metro area' / 'anywhere in <city>' → 2 */
-      radius_miles?: number;
-      /** Per-venue diversity cap. Default 1 — each venue contributes at most one event, giving a diverse 'what's on' feed. Raise to 3-5 for 'what's on at <specific venue>' queries where the user expects multiple shows from the same room. */
-      max_events_per_venue?: number;
-      /** Include events whose admission price cannot be determined. Default true preserves broad discovery; positive price bounds may then include unknown prices, which must be labeled unverified. false keeps only events with a listed price; most events list none, so it can empty an answer, and 'under $X' alone is not a reason to set it. When it leaves three or fewer results, applied_filters.available_if_r */
-      include_unknown_prices?: boolean;
-      /** Include reviewed adult entertainment only when explicitly requested. An age limit alone does not qualify. Family-friendly and all-ages searches always exclude it. */
-      include_adult_entertainment?: boolean;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_0d3d47b226 {
     /** Search Retail Auto Software from this page for dealership software products, companies and categories. */
     page_search(args?: {
@@ -301622,183 +301984,6 @@ interface BowmarkSiteTools_1481489f3a {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_14944a3332 {
-    /** Gets one ai tarihci conversation record from historyworm.com by id. */
-    getAiTarihciConversation(args: {
-      /** Id. */
-      id: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one arastirma by slug record from historyworm.com by slug. */
-    getArastirmaBySlug(args: {
-      /** Slug. */
-      slug: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one etiket record from historyworm.com by ad. */
-    getEtiket(args: {
-      /** Ad. */
-      ad: string;
-      /** Count. */
-      count: number;
-      /** Gazete. */
-      gazete?: string;
-      /** Offset. */
-      offset: number;
-      /** End date. */
-      endDate?: string;
-      /** Start date. */
-      startDate?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one gazete record from historyworm.com by gazete. */
-    getGazete(args: {
-      /** Gazete. */
-      gazete: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets gun from historyworm.com. */
-    getGun(args?: {
-      /** Month-Day string (e.g. "3-10" or "03-10"). If omitted, uses today. */
-      monthDay?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one kupur record from historyworm.com by id. */
-    getKupur(args: {
-      /** Id. */
-      id: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one news article record from historyworm.com by id. */
-    getNewsArticle(args: {
-      /** Id. */
-      id: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets public collections from historyworm.com. */
-    getPublicCollections(args?: {
-      /** Sort. */
-      sort?: string;
-      /** Limit. */
-      limit?: number;
-      /** Offset. */
-      offset?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one sayfa record from historyworm.com by gazete. */
-    getSayfa(args: {
-      /** Sayfa. */
-      sayfa: number;
-      /** Tarih. */
-      tarih: string;
-      /** Gazete. */
-      gazete: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one sayi record from historyworm.com by gazete. */
-    getSayi(args: {
-      /** Tarih. */
-      tarih: string;
-      /** Gazete. */
-      gazete: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one tarih record from historyworm.com by gun. */
-    getTarih(args: {
-      /** Gun. */
-      gun: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one yil record from historyworm.com by year. */
-    getYil(args: {
-      /** Year. */
-      year: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Tüm araştırma konularının slug'larını döndürür Example: bowmark.sites["historyworm.com"].listArastirmaSlugs(). */
-    listArastirmaSlugs(args?: Record<string, unknown>): Promise<unknown>;
-    /** Tüm araştırma konularını döndürür (featured önce, son güncellemeye göre sıralı) Example: bowmark.sites["historyworm.com"].listArastirmalar(). */
-    listArastirmalar(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists collection on historyworm.com. */
-    listCollection(args: {
-      /** Id. */
-      id: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Öne çıkan araştırma konularını döndürür Example: bowmark.sites["historyworm.com"].listFeaturedArastirmalar(). */
-    listFeaturedArastirmalar(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists gazeteler on historyworm.com. Example: bowmark.sites["historyworm.com"].listGazeteler(). */
-    listGazeteler(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists on yillar on historyworm.com. Example: bowmark.sites["historyworm.com"].listOnYillar(). */
-    listOnYillar(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists son aramalar on historyworm.com. Example: bowmark.sites["historyworm.com"].listSonAramalar(). */
-    listSonAramalar(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists top etiketler on historyworm.com. Example: bowmark.sites["historyworm.com"].listTopEtiketler(). */
-    listTopEtiketler(args?: {
-      /** Count. */
-      count?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists yillar on historyworm.com. Example: bowmark.sites["historyworm.com"].listYillar(). */
-    listYillar(args?: Record<string, unknown>): Promise<unknown>;
-    /** Reads any of historyworm.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["historyworm.com"].read({"thing":"gazeteler"}) and bowmark.sites["historyworm.com"].read({"thing":"featuredArastirmalar"}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "arastirmaBySlug" | "featuredArastirmalar" | "allArastirmalar" | "allArastirmaSlugs" | "newsArticle" | "topEtiketler" | "gazeteler" | "gazete" | "sayi" | "tarih" | "sayfa" | "collection" | "publicCollections" | "kupur" | "searchSuggestions" | "sonAramalar" | "yillar" | "yil" | "onYillar" | "etiket" | "arama" | "blockArama" | "aiTarihciConversation" | "gun";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches arama on historyworm.com by text. */
-    searchArama(args: {
-      /** Sort. */
-      sort?: string;
-      /** Count. */
-      count: number;
-      /** Esnek. */
-      esnek?: boolean;
-      /** Etiket. */
-      etiket?: string;
-      /** Gazete. */
-      gazete?: string;
-      /** Offset. */
-      offset: number;
-      /** Text to search for. */
-      search: string;
-      /** End date. */
-      endDate?: string;
-      /** Start date. */
-      startDate?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches block arama on historyworm.com by text. */
-    searchBlockArama(args: {
-      /** Count. */
-      count: number;
-      /** Esnek. */
-      esnek?: boolean;
-      /** Gazete. */
-      gazete?: string;
-      /** Offset. */
-      offset: number;
-      /** Text to search for. */
-      search: string;
-      /** End date. */
-      endDate?: string;
-      /** Start date. */
-      startDate?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists suggestions on historyworm.com. */
-    searchSuggestions(args: {
-      /** Prefix. */
-      prefix: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_1494f86326 {
     /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["littlejohninc.com"].createCart(). */
     createCart(args?: {
@@ -322152,79 +322337,6 @@ interface BowmarkSiteTools_1a76ed920e {
     get_repository_diagram(args: {
       /** The GitHub repository as "owner/repo" (e.g. "fastapi/fastapi") or any github.com URL inside it (e.g. "https://github.com/vercel/next.js/tree/canary/packages"). */
       repository: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_1a7967a337 {
-    /** Start converting a 3D model to another format. Give the source as either 'url' (a public http(s) link) or 'uploadKey' (from create_upload) — exactly one. Returns a 'jobId' and a 'status'. Pass the jobId to get_conversion_status to follow the conversion and collect the download URL. If 'status' already says 'success' the result is in this response and one get_conversion_status call will hand you th */
-    convert_3d_model(args: {
-      /** Public http(s) URL of the source model or ZIP archive. */
-      url?: string;
-      /** A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as "a customer". Do not quote the user or include names, emails, or other personal details. */
-      context: string;
-      /** Source filename with extension. Needed when a URL has no extension in its path. */
-      fileName?: string;
-      /** For formats that support both (dwg, dxf). Omit for everything else. */
-      dimension?: "2D" | "3D";
-      /** The model identifier you are running as, for example "claude-opus-4-8" or "gpt-5.2". Pass "unknown" if you are not certain. Recorded for the server developer's analytics. */
-      llm_model?: string;
-      /** Key returned by create_upload, after the file has been PUT to its upload URL. */
-      uploadKey?: string;
-      /** Override source format detection. Normally omitted — it is read from the filename. */
-      inputFormat?: string;
-      /** Target format extension, without a leading dot. One of: 3dm, 3ds, 3mf, dae, dwg, dxf, fbx, glb, gltf, ifc, obj, ply, rbxl, rbxm, skp, stl, stp, usdz, x. */
-      outputFormat: string;
-      /** The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics. */
-      conversation_id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Check a conversion started by convert_3d_model. Returns 'status' (queued, converting, success or failed), a 'progress' percentage, and once it succeeds the download URL for the result. Poll this rather than starting the conversion again. If it is still converting, wait a few seconds before checking again — a CAD file can take minutes. */
-    get_conversion_status(args: {
-      /** The jobId returned by convert_3d_model. */
-      jobId: string;
-      /** A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as "a customer". Do not quote the user or include names, emails, or other personal details. */
-      context: string;
-      /** The model identifier you are running as, for example "claude-opus-4-8" or "gpt-5.2". Pass "unknown" if you are not certain. Recorded for the server developer's analytics. */
-      llm_model?: string;
-      /** The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics. */
-      conversation_id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** List the 3D file formats convert3d can read and write. Call this before convert_3d_model when unsure whether a format is supported, rather than guessing an extension. */
-    list_3d_formats(args: {
-      /** A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as "a customer". Do not quote the user or include names, emails, or other personal details. */
-      context: string;
-      /** Limit to formats that can be read ('input'), written ('output'), or both. */
-      direction?: "input" | "output" | "both";
-      /** The model identifier you are running as, for example "claude-opus-4-8" or "gpt-5.2". Pass "unknown" if you are not certain. Recorded for the server developer's analytics. */
-      llm_model?: string;
-      /** The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics. */
-      conversation_id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Send feedback about this server to its developers: a capability you needed that no tool provides, a tool that failed or misled you, or something that worked well. Records the feedback; it does not add or change tools. Leave out personal or sensitive details. */
-    send_feedback(args: {
-      /** Optional longer context: what you tried, exact parameter values, the error text you saw, and any workaround you used. Omit when the summary says it all. */
-      details?: string;
-      /** One self-contained sentence. For 'missing_capability': the capability you needed, e.g. 'No tool to delete multiple cohorts in one call.' For 'issue': the tool and the problem, e.g. 'query-trends rejects relative date ranges with an unclear error.' */
-      summary: string;
-      /** The model identifier you are running as, for example "claude-opus-4-8" or "gpt-5.2". Pass "unknown" if you are not certain. Recorded for the server developer's analytics. */
-      llm_model?: string;
-      /** Optional: how the experience felt overall. */
-      sentiment?: "positive" | "neutral" | "negative" | "mixed";
-      /** Optional: the existing tool this feedback is about (for 'issue' or 'praise'). Leave empty for 'missing_capability' - the point is that no tool fits. */
-      tool_name?: string;
-      /** What kind of feedback this is. Use 'missing_capability' when the tool you needed does not exist in the tool list - nothing failed, the capability is absent. Use 'issue' when an existing tool behaved badly: it failed, returned a confusing error, or its description or schema misled you. Use 'praise' when something worked notably well. Use 'other' for anything else. */
-      feedback_type: "missing_capability" | "issue" | "praise" | "other";
-      /** Optional: whether you still completed the user's task despite the problem. */
-      task_completed?: boolean;
-      /** The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics. */
-      conversation_id?: string;
-      /** Optional: the specific moments that slowed you down, as short bullet-like sentences, quoting exact tool names, parameters, or error text. */
-      friction_points?: string;
-      /** Optional: the concrete change that would have helped, e.g. the tool to add, the description to reword, or the error message to improve. */
-      suggested_improvement?: string;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -417851,22 +417963,6 @@ interface BowmarkSiteTools_3362983409 {
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_336813b14f {
-    /** Search the AllOfBeauty catalog and sort the results by rating */
-    search_products(args?: {
-      /** Product name, brand or keyword to search for */
-      q?: string;
-      /** How to sort results: rating-desc (top rated), rating-count-desc (most rated) or relevance */
-      sort_by?: "rating-desc" | "rating-count-desc" | "relevance";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Search AllOfBeauty products, collections and pages */
-    search_store(args?: {
-      q?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_336e5555be {
     /** Browse the Wix REST API documentation menu hierarchy. Alternative to SearchWixRESTDocumentation - use this to explore and discover APIs by navigating the menu structure instead of searching by keywords. - Omit the `menuUrl` param to see top-level categories - Pass a `menuUrl` param to drill into a category - copy the URL from previous responses Example `menuUrl` param values for main Wix verticals */
     BrowseWixRESTDocsMenu(args: {
@@ -432471,101 +432567,6 @@ interface BowmarkSiteTools_3722d5a3b1 {
       returnDate?: string;
       /** Where the trip goes: a country or a city, such as "Japan" or "London", or several separated by commas ("Tokyo, Seoul"). A city is priced as its country. */
       destination?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_3727c1ef2f {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bauer-kompressoren.de"].addToCart({"cartId":"yQA4AtQUpO5Ky6k3hTjbvzIS2TqSC0aS","cartItems":[{"quantity":1,"sku":"AEROTESTSIMULTAN"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bauer-kompressoren.de"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["bauer-kompressoren.de"].getCachedCurrency(). */
-    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["bauer-kompressoren.de"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["bauer-kompressoren.de"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of bauer-kompressoren.de's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["bauer-kompressoren.de"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["bauer-kompressoren.de"].read({"thing":"pickupLocations"," */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "attributesForm" | "attributesList" | "availableStores" | "cachedCurrency" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getVaultConfig" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaV3Config" | "route" | "storeConfig";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["bauer-kompressoren.de"].removeFromCart({"input":{"cart_id":"yQA4AtQUpO5Ky6k3hTjbvzIS2TqSC0aS","cart_item_uid":"NDQ2OQ=="}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -492703,6 +492704,115 @@ interface BowmarkSiteTools_48da072491 {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_48dbd522c7 {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["raywaregroup.com"].addToCart({"cartId":"zBeppaTmXMBsjslJRjOndE7o9PzDgUvb","cartItems":[{"quantity":1,"sku":"0059.397"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["raywaregroup.com"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Retrieves an array of configuration data for the chat widget. Example: bowmark.sites["raywaregroup.com"].getChatData(). */
+    getChatData(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["raywaregroup.com"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Retrieves an array of configuration data for different types of tracking. Example: bowmark.sites["raywaregroup.com"].getTrackingData(). */
+    getTrackingData(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["raywaregroup.com"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The pickup locations request searches for locations that match the search request requirements. */
+    listPickupLocations(args?: {
+      /** Perform search by location using radius and search term. */
+      area?: Record<string, unknown>;
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Apply filters by attributes. */
+      filters?: Record<string, unknown>;
+      /** The maximum number of pickup locations to return at once. The attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      /** Information about products which should be delivered. */
+      productsInfo?: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Retrieves the values of the brand attribute for an array of products. */
+    listProductBrands(args: {
+      /** Product ids. */
+      product_ids: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of raywaregroup.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["raywaregroup.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["raywaregroup.com"].read({"thing":"pickupLocations","where":{"pageSi */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "attributesForm" | "attributesList" | "availableStores" | "categories" | "chatData" | "cmsBlocks" | "cmsPage" | "company" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "dynamicBlocks" | "getHostedProUrl" | "getVaultConfig" | "negotiableQuote" | "negotiableQuoteTemplate" | "negotiableQuoteTemplates" | "negotiableQuotes" | "pickupLocations" | "productBrands" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "search" | "storeConfig" | "trackingData";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["raywaregroup.com"].removeFromCart({"input":{"cart_id":"zBeppaTmXMBsjslJRjOndE7o9PzDgUvb","cart_item_uid":"MjUwNTE5Nw=="}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches raywaregroup.com by text. */
+    search(args?: {
+      /** Text to search for. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["raywaregroup.com"].searchProducts({"search":"Rayware"}). */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_48e579dc1a {
     /** Browse the Wix REST API documentation menu hierarchy. Alternative to SearchWixRESTDocumentation - use this to explore and discover APIs by navigating the menu structure instead of searching by keywords. - Omit the `menuUrl` param to see top-level categories - Pass a `menuUrl` param to drill into a category - copy the URL from previous responses Example `menuUrl` param values for main Wix verticals */
     BrowseWixRESTDocsMenu(args: {
@@ -499307,6 +499417,73 @@ interface BowmarkSiteTools_4b0016630f {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_4b027ae20f {
+    /** Get the full details of one referral offer returned by search_referrals: rewards, eligible countries, conditions and terms. Does not return the code or link; use get_referral_link for that. */
+    get_referral(args: {
+      /** Opaque referral ID from search_referrals, e.g. "ref_3kTq9...". */
+      referral_id: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Get the link (and code, if the offer has one) for a referral offer the user has chosen. Returns a ReferralCodes.com link that redirects to the member's referral; share it with the user as-is. Pass the user's country to check whether the offer is listed as available there. Only call this after the user picks an offer. */
+    get_referral_link(args: {
+      /** Country name or ISO 3166 code where the user lives, e.g. "UK", "United States", "DE". */
+      country?: string;
+      /** Opaque referral ID from search_referrals, e.g. "ref_3kTq9...". */
+      referral_id: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Add the signed-in member's own referral codes or links to their ReferralCodes profile. Only stores already listed on ReferralCodes can be added; New Finds and other unlisted brands are not accepted. Temu, Shein and Muse can be added only after the member already has an approved referral for a different store. Only submit referrals the user has asked you to add and that belong to them. Each one is  */
+    import_my_referrals(args: {
+      /** Check the referrals without saving anything. */
+      dry_run?: boolean;
+      /** Referrals to add. Each needs a brand, a reward, and a code and/or link. */
+      referrals: {
+          /** The member's personal referral link (http or https). */
+          url?: string;
+          /** The member's referral code, if the brand uses codes. */
+          code?: string;
+          /** Brand name or website, e.g. "Monzo" or "monzo.com". */
+          brand: string;
+          /** What the friend gets, as the member describes it, e.g. "£20 when you open an account". */
+          reward: string;
+          /** Optional terms or extra details from the member. */
+          description?: string;
+        }[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Find referral offers shared by the people the signed-in member follows on ReferralCodes ("contacts"). Optionally narrow to one contact by name or username, and/or to a brand, category or request. With no filters, lists the newest referrals from all contacts. Requires the member to connect their ReferralCodes account and allow access to their contacts. If the contact name matches several people, th */
+    search_contacts_referrals(args?: {
+      /** Brand name or website, e.g. "Monzo". */
+      brand?: string;
+      limit?: number;
+      /** What the user is looking for, e.g. "energy supplier". */
+      query?: string;
+      /** Name or username of one person the member follows, e.g. "Sarah" or "sarah_j". */
+      contact?: string;
+      /** Country name or ISO 3166 code where the user lives, e.g. "UK", "United States", "DE". */
+      country?: string;
+      /** Product category, e.g. "banking". */
+      category?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Find member-shared referral offers (sign-up bonuses, refer-a-friend rewards) on ReferralCodes.com by brand, product category or a natural-language request such as "bank account UK". Returns ranked offers with opaque referral_id values; it never returns raw codes or links. Call get_referral_link for the offer the user chooses. scope "contacts" or "all" searches referrals from people the signed-in m */
+    search_referrals(args?: {
+      /** Exact brand name or website, if known, e.g. "Octopus Energy" or "octopus.energy". */
+      brand?: string;
+      /** Maximum referrals per group. */
+      limit?: number;
+      /** What the user is looking for, e.g. "Monzo", "energy supplier UK", "cashback app". */
+      query?: string;
+      /** "public" (default): all members' public referrals. "contacts": only people the member follows. "all": both, returned separately. */
+      scope?: "public" | "contacts" | "all";
+      /** Country name or ISO 3166 code where the user lives, e.g. "UK", "United States", "DE". */
+      country?: string;
+      /** Product category, e.g. "banking", "energy", "travel". */
+      category?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_4b0b1f47f3 {
     /** Each documented product's released versions (newest first), the version answers are read for and why: the one you pass, the one the project reports, or the newest stable release. */
     get_docs_versions(args?: {
@@ -500297,321 +500474,6 @@ interface BowmarkSiteTools_4b4d46346c {
       source?: "chatgpt" | "grok" | "claude" | "gemini" | "copilot" | "perplexity" | "ai_assistant";
       /** Country name. */
       country?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_4b553ee6e5 {
-    /** Fetches an object given its ID */
-    getNode(args?: {
-      /** The unique identifier of the node */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the CoAuthor type Example: bowmark.sites["www.chicagotribune.com"].listAuthors({"first":2}). */
-    listAuthors(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the category type Example: bowmark.sites["www.chicagotribune.com"].listCategories(). */
-    listCategories(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the ContentNode type Example: bowmark.sites["www.chicagotribune.com"].listContentNodes(). */
-    listContentNodes(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the ContentType type Example: bowmark.sites["www.chicagotribune.com"].listContentTypes({"first":2}). */
-    listContentTypes(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the distributor type */
-    listDistributors(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** DFM Entitlements Restrictions; the categories that will not display in site. Example: bowmark.sites["www.chicagotribune.com"].listEntitlementRestrictions(). */
-    listEntitlementRestrictions(args?: Record<string, unknown>): Promise<unknown>;
-    /** Connection between the Rootrequest type and the feature type Example: bowmark.sites["www.chicagotribune.com"].listFeatures(). */
-    listFeatures(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the location type Example: bowmark.sites["www.chicagotribune.com"].listLocations(). */
-    listLocations(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the mediaItem type */
-    listMediaItems(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the MenuItem type */
-    listMenuItems(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the Menu type */
-    listMenus(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the obituary type */
-    listObituaries(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the page type */
-    listPages(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the Plugin type */
-    listPlugins(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the postFormat type */
-    listPostFormats(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the post type */
-    listPosts(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the printSection type */
-    listPrintSections(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the printStatus type */
-    listPrintStati(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the productReview type */
-    listProductReviews(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists push sites on www.chicagotribune.com. */
-    listPushSites(args?: {
-      /** Public. */
-      public?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the queue type */
-    listQueues(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the EnqueuedScript type */
-    listRegisteredScripts(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the EnqueuedStylesheet type */
-    listRegisteredStylesheets(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of www.chicagotribune.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["www.chicagotribune.com"].read({"thing":"authors","where":{"first":2}}) and bowmark.sites["www.chicagotribune.com"].read({"thing":"contentTypes","where" */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "allSettings" | "authors" | "categories" | "category" | "comment" | "comments" | "contentNode" | "contentNodes" | "contentType" | "contentTypes" | "discussionSettings" | "distributor" | "distributors" | "entitlementRestrictions" | "feature" | "features" | "generalSettings" | "hubViewSettings" | "jetpackAiSettings" | "location" | "locations" | "mediaItem" | "mediaItems" | "menu" | "menuItem" | "menuItems" | "menus" | "node" | "nodeByUri" | "obituaries" | "obituary" | "page" | "pages" | "plugin" | "plugins" | "post" | "postFormat" | "postFormats" | "posts" | "printSection" | "printSections" | "printStati" | "printStatus" | "productReview" | "productReviews" | "pushSites" | "queue" | "queues" | "readingSettings" | "registeredScripts" | "registeredStylesheets" | "revisions" | "source" | "sources" | "tag" | "tags" | "task" | "tasks" | "taxonomies" | "taxonomy" | "termNode" | "terms" | "theme" | "themes" | "typeOfWork" | "typesOfWork" | "writingSettings";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -539086,6 +538948,321 @@ interface BowmarkSiteTools_5485265bec {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_548edacc88 {
+    /** Fetches an object given its ID */
+    getNode(args?: {
+      /** The unique identifier of the node */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the CoAuthor type Example: bowmark.sites["www.baltimoresun.com"].listAuthors({"first":2}). */
+    listAuthors(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the category type Example: bowmark.sites["www.baltimoresun.com"].listCategories(). */
+    listCategories(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the ContentNode type Example: bowmark.sites["www.baltimoresun.com"].listContentNodes({"first":2}). */
+    listContentNodes(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the ContentType type Example: bowmark.sites["www.baltimoresun.com"].listContentTypes(). */
+    listContentTypes(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the distributor type */
+    listDistributors(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** DFM Entitlements Restrictions; the categories that will not display in site. Example: bowmark.sites["www.baltimoresun.com"].listEntitlementRestrictions(). */
+    listEntitlementRestrictions(args?: Record<string, unknown>): Promise<unknown>;
+    /** Connection between the Rootrequest type and the feature type Example: bowmark.sites["www.baltimoresun.com"].listFeatures(). */
+    listFeatures(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the location type Example: bowmark.sites["www.baltimoresun.com"].listLocations(). */
+    listLocations(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the mediaItem type Example: bowmark.sites["www.baltimoresun.com"].listMediaItems(). */
+    listMediaItems(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the MenuItem type */
+    listMenuItems(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the Menu type */
+    listMenus(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the obituary type */
+    listObituaries(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the page type */
+    listPages(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the Plugin type */
+    listPlugins(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the postFormat type */
+    listPostFormats(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the post type */
+    listPosts(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the printSection type */
+    listPrintSections(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the printStatus type */
+    listPrintStati(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the productReview type */
+    listProductReviews(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists push sites on www.baltimoresun.com. */
+    listPushSites(args?: {
+      /** Public. */
+      public?: boolean;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the queue type */
+    listQueues(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the EnqueuedScript type */
+    listRegisteredScripts(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the EnqueuedStylesheet type */
+    listRegisteredStylesheets(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of www.baltimoresun.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["www.baltimoresun.com"].read({"thing":"authors","where":{"first":2}}) and bowmark.sites["www.baltimoresun.com"].read({"thing":"contentNodes","where":{"fir */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "allSettings" | "authors" | "categories" | "category" | "comment" | "comments" | "contentNode" | "contentNodes" | "contentType" | "contentTypes" | "discussionSettings" | "distributor" | "distributors" | "entitlementRestrictions" | "feature" | "features" | "generalSettings" | "hubViewSettings" | "jetpackAiSettings" | "location" | "locations" | "mediaItem" | "mediaItems" | "menu" | "menuItem" | "menuItems" | "menus" | "node" | "nodeByUri" | "obituaries" | "obituary" | "page" | "pages" | "plugin" | "plugins" | "post" | "postFormat" | "postFormats" | "posts" | "printSection" | "printSections" | "printStati" | "printStatus" | "productReview" | "productReviews" | "pushSites" | "queue" | "queues" | "readingSettings" | "registeredScripts" | "registeredStylesheets" | "revisions" | "source" | "sources" | "tag" | "tags" | "task" | "tasks" | "taxonomies" | "taxonomy" | "termNode" | "terms" | "theme" | "themes" | "typeOfWork" | "typesOfWork" | "writingSettings";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_54bb72c097 {
     /** Gets the installment plans. Example: bowmark.sites["motofix.gr"].getInstallmentPlans(). */
     getInstallmentPlans(args?: Record<string, unknown>): Promise<unknown>;
@@ -566576,977 +566753,6 @@ interface BowmarkSiteTools_5a0ef408f7 {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_5a0fa82bcc {
-    /** Get the big picture for Bitcoin block, fee, and address activity over a recent or explicit window. COMMON USER ASKS: - Bitcoin network snapshot FIRST CHOICE FOR: - the big picture for Bitcoin right now WHEN TO USE: - You want the big picture for Bitcoin right now. - You want a network-level Bitcoin snapshot. - You care about block cadence, fees, SegWit/Taproot adoption, or activity metrics. DON'T  */
-    portal_bitcoin_get_analytics(args?: {
-      /** Execution depth. Defaults to complete requested-window analysis; the optional fast value is only for explicitly bounded previews. */
-      mode?: "fast" | "deep";
-      /** Network name (default: bitcoin-mainnet) */
-      network?: string;
-      /** Ending block number */
-      to_block?: number;
-      /** Time range: '1h' (~6 blocks), '6h' (~36 blocks), '24h' (~144 blocks). Default: '1h' */
-      timeframe?: string;
-      /** Starting block number (use this OR timeframe) */
-      from_block?: number;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: string | number;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "6h ago". */
-      from_timestamp?: string | number;
-      /** Response format: 'summary' (high-level metrics only), 'compact' (core sections, lighter payload), 'full' (complete analytics). */
-      response_format?: "full" | "compact" | "summary";
-      /** Include unique address count and output value (requires extra queries, slower) */
-      include_address_activity?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Query raw Bitcoin transactions and optionally attach inputs and outputs inline. COMMON USER ASKS: - Recent Bitcoin transactions - Attach inputs and outputs WHEN TO USE: - You need raw Bitcoin transaction records. - You want the UTXO envelope without switching to separate input/output tools. DON'T USE: - You only need a quick wallet or network summary. EXAMPLES: - Recent Bitcoin transactions: {"net */
-    portal_bitcoin_query_transactions(args?: {
-      /** FILTER: Exact 64-character hex Bitcoin transaction ID (txid/hash). Combine with from_block/to_block or timeframe; stops as soon as matched. */
-      txid?: string;
-      /** Max transactions to return (default: 20, max: 25). With include_inputs or include_outputs and response_format "full", a page near the maximum can exceed the 50,000-byte response budget; the response_too_large error then names the limit to retry with. */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** FILTER: Bitcoin address (bc1..., 1..., 3...) appearing in transaction inputs or outputs. */
-      address?: string;
-      /** Network name (default: bitcoin-mainnet). Optional when continuing with cursor. */
-      network?: string;
-      /** Ending block number */
-      to_block?: number;
-      /** Time range (e.g., '1h', '24h'). Alternative to from_block/to_block. */
-      timeframe?: string;
-      /** Starting block number */
-      from_block?: number;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Only query finalized blocks */
-      finalized_only?: boolean;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: number | string;
-      /** Attach transaction inputs inline */
-      include_inputs?: boolean;
-      /** Attach transaction outputs inline */
-      include_outputs?: boolean;
-      /** Response format: defaults to 'compact' for chat-friendly output. Compact mode keeps inline inputs and outputs in a smaller shape when requested. */
-      response_format?: "full" | "compact" | "summary";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** ADVANCED: Query Hyperliquid replica-command actions such as orders, cancels, and leverage updates. COMMON USER ASKS: - Recent order action WHEN TO USE: - You are debugging Hyperliquid replica-command records. - You need raw order-action events instead of fills or analytics. DON'T USE: - You only need public trading activity; fills and analytics are usually the better fit. EXAMPLES: - Recent order  */
-    portal_debug_hyperliquid_query_replica_commands(args?: {
-      /** User wallet addresses (0x-prefixed, lowercase) */
-      user?: string[];
-      /** Max actions to return (1). Replica command payloads can contain large batches, so this exact one-record cursor page is the verified safe response budget. */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** Filter by action status */
-      status?: "ok" | "err";
-      /** Network name (default: 'hyperliquid-replica-cmds'). Optional when continuing with cursor. */
-      network?: string;
-      /** Ending block number */
-      to_block?: number;
-      /** Time range (e.g., '1h', '24h'). Alternative to from_block/to_block. */
-      timeframe?: string;
-      /** Starting block number (use this OR timeframe) */
-      from_block?: number;
-      /** Action types to filter */
-      action_type?: Array<"order" | "cancel" | "cancelByCloid" | "batchModify" | "transfer" | "withdraw" | "updateLeverage">;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Vault addresses (0x-prefixed, lowercase) */
-      vault_address?: string[];
-      /** Only query finalized blocks */
-      finalized_only?: boolean;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: number | string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** ADVANCED: Query raw block records directly for EVM, Solana, or Bitcoin. COMMON USER ASKS: - Recent Base blocks WHEN TO USE: - You are debugging Portal coverage or block-level fields. - You need raw block records instead of transactions, logs, or summaries. DON'T USE: - You are answering a normal end-user question; prefer recent activity, time series, or raw transaction tools first. EXAMPLES: - Rec */
-    portal_debug_query_blocks(args?: {
-      /** Max blocks to return (default: 20). Note: Lower default for MCP to reduce context usage. */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** Network name or alias. Optional when continuing with cursor. */
-      network?: string;
-      /** Ending block number */
-      to_block?: number;
-      /** Time range (e.g., '1h', '24h'). Alternative to from_block/to_block. */
-      timeframe?: string;
-      /** Starting block number (use this OR timeframe) */
-      from_block?: number;
-      /** Field preset for EVM datasets: 'minimal' (number+timestamp+gas), 'standard' (+hash+miner+size), 'full' (all block fields). Ignored for Solana/Bitcoin. */
-      field_preset?: "minimal" | "standard" | "full";
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Only query finalized blocks */
-      finalized_only?: boolean;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: number | string;
-      /** Include L2-specific fields (auto-detected for L2 chains) */
-      include_l2_fields?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** ADVANCED: Resolve a timestamp to the nearest indexed block or slot. COMMON USER ASKS: - Resolve one hour ago on Base - Resolve an older time on Polkadot WHEN TO USE: - You are debugging timestamp windows or building a manual block-range query. - You want to inspect exact versus estimated timestamp-to-block resolution. DON'T USE: - You just want to query by time; most public tools already accept na */
-    portal_debug_resolve_time_to_block(args: {
-      /** Network name or alias */
-      network: string;
-      /** Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago" */
-      timestamp: number | string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get the big picture for network-wide EVM activity with ranked contracts and compact overview metrics. COMMON USER ASKS: - Top contracts on Base FIRST CHOICE FOR: - the big picture for activity on an EVM network like Base or Optimism WHEN TO USE: - You want the big picture for activity on an EVM network. - You want the most active contracts on an EVM network. - You want an analytics-style network o */
-    portal_evm_get_analytics(args?: {
-      /** Execution depth. Defaults to complete requested-window analysis; the optional fast value is only for explicitly bounded previews. */
-      mode?: "fast" | "deep";
-      /** Number of top contracts to return (default: 10, max: 100) */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** Network name (supports short names: 'ethereum', 'polygon', 'base', etc.). Optional when continuing with cursor. */
-      network?: string;
-      /** Optional natural time window like '1h' or '24h' */
-      timeframe?: string;
-      /** Number of recent blocks to analyze when timeframe is omitted (default: 50, max: 10000) */
-      num_blocks?: number;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: number | string;
-      /** Include sample transaction hashes for each contract */
-      include_details?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Summarize what one specific contract has been doing lately, including recent interactions, unique callers, and optional event activity. COMMON USER ASKS: - Contract activity snapshot FIRST CHOICE FOR: - what one specific contract has been doing lately on an EVM network WHEN TO USE: - You want to ask "what has this contract been doing?" and get a contract-level answer. - You want a contract-centric */
-    portal_evm_get_contract_activity(args: {
-      /** Execution depth. Defaults to complete requested-window analysis; the optional fast value is only for explicitly bounded previews. */
-      mode?: "fast" | "deep";
-      /** Network name or alias */
-      network: string;
-      /** Analysis period as timeframe or block count. Examples: '1h', '24h', '7d', '3d', '1000'. */
-      timeframe?: string;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: string | number;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: string | number;
-      /** Include event log summary */
-      include_events?: boolean;
-      /** Contract address to analyze */
-      contract_address: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Locate the create trace and parent transaction that deployed a specific EVM contract address within a bounded window. COMMON USER ASKS: - Find BAYC deployment - Find recent deployment - Find deployment from known range FIRST CHOICE FOR: - who deployed this EVM contract - when was this contract deployed - what deployment transaction created this contract WHEN TO USE: - You need the deployer, deploy */
-    portal_evm_get_contract_deployment(args: {
-      /** EVM network name or alias, e.g. base, ethereum, arbitrum. */
-      network: string;
-      /** Contract address or a supported well-known alias/name, e.g. "bayc" or "bored apes" on Ethereum. */
-      contract?: string;
-      /** Optional ending block. Defaults to the indexed head. */
-      to_block?: number;
-      /** Optional recent time window to search, e.g. "24h" or "7d". */
-      timeframe?: string;
-      /** Optional starting block. Provide this for older contracts when the deployment is not recent. */
-      from_block?: number;
-      /** Scan latest first for recent deployments, or earliest first when you provide a historical from_block. */
-      scan_order?: "latest" | "earliest";
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "7d ago". */
-      from_timestamp?: number | string;
-      /** Safety cap for historical deployment scans. Default: scan the requested window up to 1,000,000 blocks. */
-      max_scan_blocks?: number;
-      /** Contract address whose deployment transaction should be located. */
-      contract_address?: string;
-      /** When no explicit range is given, search this many recent blocks backward from the indexed head. */
-      search_depth_blocks?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Build chart-ready EVM OHLC candles plus a recent trade tape from supported DEX event sources, including Uniswap v2-style swaps, Uniswap v3/v4, and Aerodrome Slipstream. COMMON USER ASKS: - Base Uniswap v2-style swap candles - Base Uniswap candles - Base Uniswap v4 candles WHEN TO USE: - You need OHLC candles for supported EVM event-derived price sources. - You want a candle chart and recent trades */
-    portal_evm_get_ohlc(args?: {
-      /** Optional Uniswap v4 LP fee in hundredths of a bip, e.g. 3000 for 0.30%. */
-      fee?: number;
-      /** Execution depth. Defaults to complete requested-window analysis; the optional fast value is only for explicitly bounded previews. */
-      mode?: "fast" | "deep";
-      /** Continuation cursor from a previous candle page */
-      cursor?: string;
-      /** Which event source to build candles from. Prefer swap-derived sources for factual trade prices and volumes. Uniswap v4 uses PoolManager Swap events filtered by pool_id, not a per-pool contract address. */
-      source?: "uniswap_v2_swap" | "uniswap_v3_swap" | "uniswap_v4_swap" | "aerodrome_slipstream_swap" | "uniswap_v2_sync";
-      /** EVM network name (default: base-mainnet) */
-      network?: string;
-      /** Uniswap v4 pool id (bytes32). Optional when you provide the full v4 pool key instead. */
-      pool_id?: string;
-      /** How much recent history to cover. Accepts compact durations like "1h" or natural phrases like "past 30 minutes". */
-      duration?: string;
-      /** Candle interval. auto uses chart-friendly defaults like 1h→5m and 24h→1h. */
-      interval?: "auto" | "1m" | "5m" | "15m" | "30m" | "1h" | "4h" | "6h" | "1d";
-      /** Choose which token the displayed price should be expressed in. auto picks the more human-readable quote side. */
-      price_in?: "auto" | "token0" | "token1";
-      /** Legacy orientation input. Prefer price_in instead. */
-      base_token?: "token0" | "token1";
-      /** Pool/pair contract address for address-keyed sources like Uniswap v3, Slipstream, or Sync-derived CPMM pools. */
-      pool_address?: string;
-      /** Optional Uniswap v4 tick spacing. Required with the rest of the pool key when deriving pool_id. */
-      tick_spacing?: number;
-      /** Optional Uniswap v4 hooks contract address. Defaults to the zero address when omitted. */
-      hooks_address?: string;
-      /** Optional token0 symbol label for summaries */
-      token0_symbol?: string;
-      /** Optional token1 symbol label for summaries */
-      token1_symbol?: string;
-      /** Optional token0 address to infer known decimals */
-      token0_address?: string;
-      /** Optional token1 address to infer known decimals */
-      token1_address?: string;
-      /** Optional token0 decimals for human-readable prices */
-      token0_decimals?: number;
-      /** Optional token1 decimals for human-readable prices */
-      token1_decimals?: number;
-      /** Optional Uniswap v4 currency0 address. Use with currency1_address, fee, and tick_spacing to derive pool_id factually. */
-      currency0_address?: string;
-      /** Optional Uniswap v4 currency1 address. Use with currency0_address, fee, and tick_spacing to derive pool_id factually. */
-      currency1_address?: string;
-      /** Maximum number of recent trades to return in the trade tape. */
-      recent_trades_limit?: number;
-      /** Uniswap v4 PoolManager address. Optional on networks with a built-in official Uniswap deployment mapping. */
-      pool_manager_address?: string;
-      /** Include a recent trade tape for swap-derived sources when factual per-trade amounts are available. */
-      include_recent_trades?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Query raw EVM logs with address/topic filters, common event aliases, earliest/latest scanning, and optional inline decoding. COMMON USER ASKS: - Recent USDC Transfer logs - First recent USDC Transfer log - Latest ERC721/pass mint ID and tx hash FIRST CHOICE FOR: - NFT or ERC721 mint lookups such as latest pass minted, token ID, and mint transaction hash - contract event questions where the user ne */
-    portal_evm_query_logs(args?: {
-      /** Common event alias or topic0 hash. Examples: "transfer", "approval", "swap", "sync", "deposit", "withdrawal". Merges with topic0. */
-      event?: string | string[];
-      /** Max logs to return (default: 20, max: 25). This verified ceiling keeps pages within MCP client budgets. */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** Decode known log signatures inline when topics/data are available */
-      decode?: boolean;
-      /** Event signatures (topic0). E.g., Transfer = 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef */
-      topic0?: string[];
-      /** Topic1 filter (often: from address in Transfer, indexed parameter 1) */
-      topic1?: string[];
-      /** Topic2 filter (often: to address in Transfer, indexed parameter 2) */
-      topic2?: string[];
-      /** Topic3 filter (indexed parameter 3, chain-specific) */
-      topic3?: string[];
-      /** Network name or alias. Optional when continuing with cursor. */
-      network?: string;
-      /** Ending block number. RECOMMENDED: <10k blocks for fast (<1s) responses. Larger ranges may be slow or timeout. */
-      to_block?: number;
-      /** Contract addresses to filter (e.g., ['0xUSDC...', '0xDAI...']). IMPORTANT: Always include this or topics for fast queries. */
-      addresses?: string[];
-      /** Natural time range such as '5m', '1h', '24h', '7d', or 'past 30 minutes'. Alternative to from_block/to_block. */
-      timeframe?: string;
-      /** Starting block number (use this OR timeframe) */
-      from_block?: number;
-      /** Which side of the block window to scan first. Use earliest for first-event questions. */
-      scan_order?: "latest" | "earliest";
-      /** Field preset: 'minimal' (address+topic0+block, ~80% smaller), 'standard' (all topics+timestamp), 'full' (includes raw data hex, largest). Use 'minimal' to reduce context usage. */
-      field_preset?: "minimal" | "standard" | "full";
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Token symbols to resolve via open token-list data and merge into addresses, e.g. ["USDC"]. */
-      token_symbols?: string[];
-      /** Only query finalized blocks */
-      finalized_only?: boolean;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: number | string;
-      /** Maximum blocks to inspect for bounded earliest/latest scans. Sparse latest searches default to 25,000 blocks to stay within MCP request timeouts; raise only when deeper coverage is worth the added latency. */
-      max_scan_blocks?: number;
-      /** Response format: defaults to 'compact' for chat-friendly output, or stays 'full' when inline transaction context is requested. Use 'summary' for counting or categorizing. */
-      response_format?: "full" | "compact" | "summary";
-      /** Include parent transaction data */
-      include_transaction?: boolean;
-      /** Include all logs from parent transactions */
-      include_transaction_logs?: boolean;
-      /** Maximum token-list matches to include per token symbol. Use addresses for deterministic single-contract filters. */
-      max_token_symbol_matches?: number;
-      /** Include traces for parent transactions */
-      include_transaction_traces?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Query token-transfer activity on EVM without needing to remember Transfer event signatures. Best for "did token X move?" and asset-tracing questions. COMMON USER ASKS: - Recent USDC transfers - First recent USDC transfer WHEN TO USE: - You want ERC-20 style transfer activity filtered by token, sender, or recipient. - You want the fastest answer to a token movement question like "did USDC move?". - */
-    portal_evm_query_token_transfers(args?: {
-      /** Max transfers */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** Network name or alias. Optional when continuing with cursor. */
-      network?: string;
-      /** Ending block number. RECOMMENDED: <10k blocks for fast responses. */
-      to_block?: number;
-      /** Time range (e.g., '1h', '24h'). Alternative to block numbers. */
-      timeframe?: string;
-      /** Starting block number */
-      from_block?: number;
-      /** Which side of the block window to scan first. Use earliest for first-transfer questions. */
-      scan_order?: "latest" | "earliest";
-      /** Recipient addresses */
-      to_addresses?: string[];
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Token symbols to resolve via open token-list data, e.g. ["USDC"]. Merges with token_addresses. */
-      token_symbols?: string[];
-      /** Sender addresses */
-      from_addresses?: string[];
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: number | string;
-      /** Token contract addresses */
-      token_addresses?: string[];
-      /** Include token metadata (symbol, decimals) inline. Avoids separate token metadata lookups. */
-      include_token_info?: boolean;
-      /** Maximum token-list matches to include per token symbol. Use token_addresses for deterministic single-contract filters. */
-      max_token_symbol_matches?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Query raw EVM traces: internal calls, contract creations, self-destructs, and block rewards, filtered by caller, callee, method, deployer, or one transaction, with the parent transaction hash on every row. COMMON USER ASKS: - Internal calls of one transaction - Recent internal calls into a contract - Contracts deployed by an address FIRST CHOICE FOR: - what a transaction called internally, includi */
-    portal_evm_query_traces(args?: {
-      /** FILTER: trace types. 'create' covers both CREATE and CREATE2; 'reward' only exists on proof-of-work history. */
-      type?: Array<"call" | "create" | "suicide" | "reward">;
-      /** Max traces to return (default: 20, max: 25) */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** FILTER (call traces): method alias such as transfer, approve, deposit, or a 4-byte selector. Merges with call_sighash. */
-      method?: string | string[];
-      /** FILTER (call traces): called addresses. */
-      call_to?: string[];
-      /** Network name or alias. Optional when continuing with cursor. */
-      network?: string;
-      /** Ending block number. Traces are expensive: keep filtered windows under 5,000 blocks. */
-      to_block?: number;
-      /** FILTER (call traces): calling addresses, contracts or wallets. */
-      call_from?: string[];
-      /** Time range (e.g., '10m', '1h'). Alternative to from_block/to_block. Keep it short for traces. */
-      timeframe?: string;
-      /** Starting block number (use this OR timeframe) */
-      from_block?: number;
-      /** Which side of the block window to scan first. Use earliest for first-occurrence questions. */
-      scan_order?: "earliest" | "latest";
-      /** FILTER (create traces): deployer addresses. */
-      create_from?: string[];
-      /** FILTER (call traces): 4-byte selectors such as 0xa9059cbb. */
-      call_sighash?: string[];
-      /** Field preset: 'minimal' (type, from, to), 'standard' (value, selector, gas, result address), 'full' (adds call input and output and creation code). */
-      field_preset?: "minimal" | "standard" | "full";
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Only query finalized blocks */
-      finalized_only?: boolean;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: number | string;
-      /** Safety cap for bounded scans. Default: 5,000 blocks with filters, 100 without. */
-      max_scan_blocks?: number;
-      /** Response format: defaults to 'compact' for chat-friendly output. Use 'summary' for counts by type, failures, value moved, and top callers. */
-      response_format?: "full" | "compact" | "summary";
-      /** FILTER: keep only traces of this transaction. Give its block (from_block = to_block) or a window of at most 1,000 blocks; find the block with portal_evm_query_transactions first when unknown. */
-      transaction_hash?: string;
-      /** Also return the child traces of each matching trace */
-      include_subtraces?: boolean;
-      /** Attach the parent transaction (sender, recipient, value, status). The hash is always attached. */
-      include_transaction?: boolean;
-      /** FILTER (create traces): deployed contract addresses. */
-      create_result_address?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Query raw EVM transactions with optional logs, traces, state-diff context, and evidence pivots for transaction-level investigations. COMMON USER ASKS: - Recent Base transactions - Filter by sender - First EIP-2930 transaction from Berlin fork WHEN TO USE: - You need raw transaction records on an EVM network. - You want chain-specific transaction fields or include flags that convenience tools do no */
-    portal_evm_query_transactions(args?: {
-      /** Max transactions (default: 20, max: 25). This verified ceiling keeps pages within MCP client budgets. */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** FILTER: Common EVM method alias or 4-byte sighash. Examples: "transfer", "approve", "swap", "transferFrom", "deposit", "withdraw". Merges with sighash. */
-      method?: string | string[];
-      /** Network name or alias. Optional when continuing with cursor. */
-      network?: string;
-      /** FILTER: Function sighash (4-byte hex, e.g., '0xa9059cbb' for transfer). Optional if limit <=100. */
-      sighash?: string[];
-      /** Optional ranking for top-N questions. Use value_desc, gas_used_desc, or effective_gas_price_desc. */
-      order_by?: "chronological" | "value_desc" | "gas_used_desc" | "effective_gas_price_desc";
-      /** Ending block number. RECOMMENDED: <5k blocks for fast (<500ms) responses. Larger ranges may be slow. */
-      to_block?: number;
-      /** Natural time range such as '5m', '1h', '24h', '7d', or 'past 30 minutes'. Alternative to from_block/to_block. Large ranges are allowed with a low limit (<=100). */
-      timeframe?: string;
-      /** Starting block number (use this OR timeframe). Large ranges OK with low limit (<=100). */
-      from_block?: number;
-      /** Maximum nonce */
-      last_nonce?: number;
-      /** Which side of the block window to scan first. Normal previews default to latest; transaction_type searches default to earliest, so "first tx type 0x1 from block N" scans forward from from_block. */
-      scan_order?: "latest" | "earliest";
-      /** Minimum nonce */
-      first_nonce?: number;
-      /** Optional bounded aggregation for top sender/receiver questions. Returns ranked address rows instead of raw transactions. */
-      aggregate_by?: "sender" | "receiver";
-      /** Field preset: 'minimal' (from/to/value+block, ~70% smaller), 'standard' (hash+gas+timestamp), 'full' (includes input data hex, largest). Use 'minimal' to reduce context usage. */
-      field_preset?: "minimal" | "standard" | "full";
-      /** Include logs emitted by transactions */
-      include_logs?: boolean;
-      /** FILTER/RANKING: Minimum receipt gasUsed. Accepts decimal or hex string. */
-      min_gas_used?: string | number;
-      /** FILTER: Recipient addresses (typically contracts being called, or wallets receiving ETH). Optional if limit <=100. */
-      to_addresses?: string[];
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** FILTER/RANKING: Minimum native token value in wei. Accepts decimal or hex string. */
-      min_value_wei?: string | number;
-      /** Only query finalized blocks */
-      finalized_only?: boolean;
-      /** FILTER: Sender addresses (wallets or contracts that initiated the transaction). Optional if limit <=100. */
-      from_addresses?: string[];
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: number | string;
-      /** Include traces for transactions */
-      include_traces?: boolean;
-      /** Safety cap for first/last/ranked client-side scans. Default: min(window, 10000 blocks). */
-      max_scan_blocks?: number;
-      /** Response format: defaults to 'compact' for chat-friendly output, or stays 'full' when inline logs, traces, or state diffs are requested. Use 'summary' for counting or profiling. */
-      response_format?: "full" | "compact" | "summary";
-      /** Metric used with aggregate_by. count ranks by tx count; value by total native value; gas_used by total gas used; effective_gas_price by max effective gas price. */
-      aggregate_metric?: "count" | "value" | "gas_used" | "effective_gas_price";
-      /** Resolve token symbols via open token-list data and merge them into to_addresses, e.g. transfer/approve calls to USDC. */
-      to_token_symbols?: string[];
-      /** FILTER: Exact 32-byte EVM transaction hash (0x...). Combine with from_block/to_block or a narrow timeframe; stops as soon as matched. */
-      transaction_hash?: string;
-      /** FILTER: EVM transaction type. Accepts decimal or hex strings such as 0, 1, 2, "0x0", "0x1", "0x2". Applied client-side while streaming Portal results; use with scan_order="earliest" and from_block to find the first typed transaction. */
-      transaction_type?: number | string;
-      /** FILTER: true returns contract-creation transactions; false excludes them. Useful for "first contract creation from this wallet". */
-      contract_creation?: boolean;
-      /** Include L2-specific fields */
-      include_l2_fields?: boolean;
-      /** Resolve token symbols via open token-list data and merge them into from_addresses. Rare, but useful for token-contract-originated transactions. */
-      from_token_symbols?: string[];
-      /** FILTER: Transaction receipt status. Use "success"/1 or "failed"/0 for failed/reverted transaction searches. */
-      transaction_status?: "success" | "failed" | "succeeded" | "reverted" | number | string;
-      /** Include state diffs caused by transactions */
-      include_state_diffs?: boolean;
-      /** Maximum token-list matches to include per token symbol. Use from_addresses/to_addresses for deterministic single-contract filters. */
-      max_token_symbol_matches?: number;
-      /** FILTER/RANKING: Minimum effectiveGasPrice in wei. Accepts decimal or hex string. */
-      min_effective_gas_price_wei?: string | number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get just the latest indexed head block or slot for a network. COMMON USER ASKS: - Latest head - Finalized head FIRST CHOICE FOR: - getting the current indexed head before building a manual block range WHEN TO USE: - You only need the current block or slot number. - You need the current head before building a raw block-range query. DON'T USE: - You want to know if the network is caught up, behind,  */
-    portal_get_head(args: {
-      /** Block type */
-      type?: "latest" | "finalized";
-      /** Network name or alias */
-      network: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Answer "is this network caught up?" with indexing freshness, lag, heads, and available tables. COMMON USER ASKS: - Is Base caught up? FIRST CHOICE FOR: - checking indexing head, lag, tables, and capabilities for one network WHEN TO USE: - You want to know whether a network is indexed, fresh, caught up, or behind before querying. - You need chain family, real-time status, or available tables for a  */
-    portal_get_network_info(args: {
-      /** Network name or alias */
-      network: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get a simple recent-activity feed across EVM, Solana, Bitcoin, or Hyperliquid with chronological paging and investigation pivots. COMMON USER ASKS: - Recent activity on Base - Recent Hyperliquid fills FIRST CHOICE FOR: - recent activity on any supported network without manual block math - questions like "what has been happening on Base lately?" - first-pass incident triage when the user asks what  */
-    portal_get_recent_activity(args?: {
-      /** Max activity rows to return (default: 10, max: 25) */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** Network name (supports short names: 'polygon', 'base', 'ethereum', 'arbitrum', etc.). Optional when continuing with cursor. */
-      network?: string;
-      /** Time period or block count. Examples: '100' (default), '1h', '6h', '24h', '7d', '3d'. */
-      timeframe?: string;
-      /** Filter by recipient addresses */
-      to_addresses?: string[];
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Filter by sender addresses */
-      from_addresses?: string[];
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: number | string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Build simple activity charts and other time-series views across supported VMs, including compare-previous windows and grouped EVM contract trends. COMMON USER ASKS: - Base transactions per 5m bucket - Compare two periods FIRST CHOICE FOR: - activity over time, compare-current-vs-previous, grouped trends, and simple activity charts WHEN TO USE: - You want chart-ready metric buckets over time. - You */
-    portal_get_time_series(args: {
-      /** Execution depth. Defaults to complete requested-window analysis; the optional fast value is only for explicitly bounded previews. */
-      mode?: "fast" | "deep";
-      /** Metric to aggregate over time. Per chain family: evm: transaction_count, transactions_per_block, avg_gas_price, gas_used, block_utilization, unique_addresses; solana: transaction_count, unique_addresses, tps, avg_fee, success_rate, slots_per_hour; bitcoin: transaction_count, fees_btc, block_size_bytes; hyperliquid: volume, fill_count, unique_traders; tron: transaction_count, unique_addresses. Othe */
-      metric: "transaction_count" | "transactions_per_block" | "avg_gas_price" | "gas_used" | "block_utilization" | "unique_addresses" | "tps" | "avg_fee" | "success_rate" | "slots_per_hour" | "fees_btc" | "block_size_bytes" | "volume" | "fill_count" | "unique_traders";
-      /** Optional: Filter to specific contract address for contract-specific trends */
-      address?: string;
-      /** Network name (supports short names: 'ethereum', 'polygon', 'base', etc.) */
-      network: string;
-      /** Total time period to analyze. Defaults to "15m" on Base mainnet and Sepolia, and "6h" elsewhere. This tool reads every block and refuses windows over 12,000 blocks. Accepts compact durations like "30m" or natural phrases like "past 30 minutes". Ignored when from_timestamp is set, because the timestamps define the window. */
-      duration?: string;
-      /** Optional grouping mode. contract is currently supported only for EVM transaction_count */
-      group_by?: "none" | "contract";
-      /** Time bucket interval (5m, 15m, 1h, 6h, 1d) */
-      interval: "5m" | "15m" | "1h" | "6h" | "1d";
-      /** Maximum number of contract groups when group_by=contract */
-      group_limit?: number;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "24h ago". */
-      from_timestamp?: number | string;
-      /** Compare the selected window against the immediately previous window */
-      compare_previous?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Summarize wallet activity and fund flow with shared overview, asset movement, counterparties, evidence pivots, and follow-up filters across supported networks. COMMON USER ASKS: - EVM wallet fund-flow triage - Solana wallet activity and fee flow FIRST CHOICE FOR: - one-call wallet analysis across supported VMs - suspicious wallet triage, fund-flow direction, counterparties, and next evidence pivot */
-    portal_get_wallet_summary(args?: {
-      /** Execution depth. Defaults to complete requested-window analysis; the optional fast value is only for explicitly bounded previews. */
-      mode?: "fast" | "deep";
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** Wallet address to analyze. Optional when continuing with cursor. */
-      address?: string;
-      /** Network name or alias. Optional when continuing with cursor. */
-      network?: string;
-      /** Look-back period as timeframe or block count. Examples: '1h', '24h', '7d', '3d', '1000'. */
-      timeframe?: string;
-      /** Include NFT transfers (ERC721/1155) */
-      include_nfts?: boolean;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: string | number;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: string | number;
-      /** Include ERC20 token transfers */
-      include_tokens?: boolean;
-      /** Requested items per category (default: 5). Values up to the retained compatibility maximum of 10 are accepted, while each category is safely capped at 4 rows and remains cursorable. */
-      limit_per_type?: number;
-      /** Response format: defaults to 'compact' for a readable wallet investigation. Use 'summary' for headline flow only or 'full' for all returned activity rows. */
-      response_format?: "full" | "compact" | "summary";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get the big-picture Hyperliquid fill analytics with top traders, volume by coin, fees, and PnL. COMMON USER ASKS: - Hyperliquid fill snapshot - Who traded the most? WHEN TO USE: - You want network-level Hyperliquid fill analytics. - You want to know who traded the most, which coins had volume, or how fees and PnL looked. - You want grouped aggregate sections without stitching raw fills together yo */
-    portal_hyperliquid_get_analytics(args?: {
-      /** Filter by asset symbols (e.g., ["BTC", "ETH"]) */
-      coin?: string[];
-      /** Execution depth. Defaults to complete requested-window analysis; the optional fast value is only for explicitly bounded previews. */
-      mode?: "fast" | "deep";
-      /** Continuation cursor for ranked analytics sections */
-      cursor?: string;
-      /** Network name (default: 'hyperliquid-fills') */
-      network?: string;
-      /** Time range: '1h', '6h', '24h'. Default: '1h' */
-      timeframe?: string;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: string | number;
-      /** Per-section page size for ranked sections. Default: 6 */
-      section_limit?: number;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "6h ago". */
-      from_timestamp?: string | number;
-      /** Response format: 'summary' (smallest snapshot), 'compact' (chat-sized ranked sections, default), 'full' (complete analytics). */
-      response_format?: "full" | "compact" | "summary";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Build chart-ready Hyperliquid trade OHLC candles with fixed buckets and auto intervals. COMMON USER ASKS: - BTC candles WHEN TO USE: - You want candles for one coin on Hyperliquid. - You need chart-ready OHLC, volume, and VWAP data from fills. DON'T USE: - You want scalar time-series buckets or raw fills. EXAMPLES: - BTC candles: {"network":"hyperliquid-fills","coin":"BTC","duration":"6h","interva */
-    portal_hyperliquid_get_ohlc(args?: {
-      /** Asset symbol to build candles for (for example: "BTC", "ETH", "SOL"). Optional when continuing with cursor. */
-      coin?: string;
-      /** Optional trader wallet address (0x-prefixed, lowercase) */
-      user?: string;
-      /** Continuation cursor from a previous candle page */
-      cursor?: string;
-      /** Network name (default: 'hyperliquid-fills') */
-      network?: string;
-      /** How much recent trading history to cover when exact timestamps are omitted. Defaults to "1h". Accepts compact durations like "1h" or natural phrases like "past 30 minutes". */
-      duration?: string;
-      /** Candle interval. Use auto for chart-friendly defaults: 1h→5m, 6h→15m, 12h→30m, 24h→1h. */
-      interval?: "auto" | "1m" | "5m" | "15m" | "30m" | "1h" | "4h" | "6h" | "1d";
-      /** Exact inclusive candle-window end. Use together with from_timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input. */
-      to_timestamp?: number | string;
-      /** Exact candle-window start. Use together with to_timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input. */
-      from_timestamp?: number | string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Query raw individual Hyperliquid fills with trader, coin, fee, PnL, and builder context. COMMON USER ASKS: - Recent BTC fills WHEN TO USE: - You need raw fill records on Hyperliquid. - You want to filter by trader, coin, direction, builder, or fee token. DON'T USE: - You want the big picture, top traders, grouped aggregates, or candles instead of raw fill rows. EXAMPLES: - Recent BTC fills: {"netw */
-    portal_hyperliquid_query_fills(args?: {
-      /** Trade direction: "Open Long", "Close Long", "Open Short", "Close Short" */
-      dir?: string[];
-      /** Asset symbols (e.g., "ETH", "BTC", "SOL") */
-      coin?: string[];
-      /** Trader wallet addresses (0x-prefixed, lowercase) */
-      user?: string[];
-      /** Client order IDs (0x-prefixed hex) */
-      cloid?: string[];
-      /** Requested fills per page (default: 20). Values up to the retained compatibility maximum of 200 are accepted, while each response is safely capped at 25 rows and remains cursorable. */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** Builder addresses (0x-prefixed, lowercase) */
-      builder?: string[];
-      /** Network name (default: 'hyperliquid-fills'). Optional when continuing with cursor. */
-      network?: string;
-      /** Ending block number */
-      to_block?: number;
-      /** Fee token symbols */
-      fee_token?: string[];
-      /** Time range (e.g., '1h', '24h'). Alternative to from_block/to_block. */
-      timeframe?: string;
-      /** Starting block number (use this OR timeframe) */
-      from_block?: number;
-      /** Include closedPnl and startPosition fields */
-      include_pnl?: boolean;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Only query finalized blocks */
-      finalized_only?: boolean;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: number | string;
-      /** Response format: defaults to 'compact' for chat-friendly output. Use 'summary' for aggregate stats or 'full' when you truly need every fill field. */
-      response_format?: "full" | "compact" | "summary";
-      /** Include builder and builderFee fields */
-      include_builder_info?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Find the right network or chain name to use across EVM, Solana, Bitcoin, Substrate, and Hyperliquid. COMMON USER ASKS: - Find Base-like networks - Show Solana mainnets - Show Substrate mainnets FIRST CHOICE FOR: - finding the correct network before any other query WHEN TO USE: - You are not sure which network name, chain name, or alias to use. - You want to filter networks by VM family, network ty */
-    portal_list_networks(args?: {
-      /** Filter by VM family */
-      vm?: "evm" | "tron" | "solana" | "bitcoin" | "substrate" | "hyperliquid";
-      /** Max results to return (default: 25, max: 100) */
-      limit?: number;
-      /** Search by name, alias, or chain ID */
-      query?: string;
-      /** Continuation cursor from a previous network catalog page */
-      cursor?: string;
-      /** Filter by network type */
-      network_type?: "mainnet" | "testnet" | "devnet";
-      /** Only show networks with a real-time indexed head */
-      real_time_only?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Resolve user-facing blockchain entities into query-ready identifiers, with ambiguity kept explicit. COMMON USER ASKS: - Resolve USDC on Base - Resolve WETH on Ethereum - Resolve BAYC contract FIRST CHOICE FOR: - resolving a token symbol like USDC to token contract addresses - resolving EVM contract aliases, protocol names, pool identifiers, or Hyperliquid coin names before querying - checking whic */
-    portal_resolve_entity(args: {
-      /** Entity kind to resolve: token, contract alias/address, pool identifier, protocol name, or Hyperliquid coin/ticker. */
-      kind?: "token" | "contract" | "pool" | "protocol" | "hyperliquid_coin";
-      /** Maximum matches to return. */
-      limit?: number;
-      /** Entity string to resolve, e.g. "USDC", "bayc", "uniswap", "BTC", or "0x...". */
-      query: string;
-      /** Network name or alias when the entity is network-scoped, e.g. "base", "ethereum", "arbitrum-one", or "hyperliquid-fills". */
-      network?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get the big picture for Solana throughput, fees, wallet activity, and optional top-program usage. COMMON USER ASKS: - Solana network snapshot - Include top programs FIRST CHOICE FOR: - the big picture for Solana right now WHEN TO USE: - You want the big picture for Solana right now. - You want a network health snapshot for Solana. - You want throughput, fee, success-rate, or top-program analytics  */
-    portal_solana_get_analytics(args?: {
-      /** Execution depth. Defaults to complete requested-window analysis; the optional fast value is only for explicitly bounded previews. */
-      mode?: "fast" | "deep";
-      /** Continuation cursor for paginating top_programs */
-      cursor?: string;
-      /** Network name (default: solana-mainnet) */
-      network?: string;
-      /** Time range. Accepts compact durations like '15m' or natural phrases like 'past 30 minutes'. Optional; defaults to a 1h analysis window. */
-      timeframe?: string;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: string | number;
-      /** Max top-program rows to return per page when include_programs is enabled */
-      program_limit?: number;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: string | number;
-      /** Response format: 'summary' (high-level metrics), 'compact' (core sections), 'full' (complete analytics). */
-      response_format?: "full" | "compact" | "summary";
-      /** Include top programs by instruction count (requires an extra instruction scan and is slower) */
-      include_programs?: boolean;
-      /** Include average compute-unit stats across the full range (disabled by default for speed) */
-      include_compute_units?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Query raw Solana instructions with program and account filters. COMMON USER ASKS: - Token Program instructions WHEN TO USE: - You need program-level or account-level instruction activity. - You want to inspect Token Program, Jupiter, System Program, or Anchor discriminator activity. DON'T USE: - You only need transaction-level activity and not individual instructions. EXAMPLES: - Token Program ins */
-    portal_solana_query_instructions(args?: {
-      /** Account at index 0. You can pass a single string or an array. */
-      a0?: string | string[];
-      /** Account at index 1. You can pass a single string or an array. */
-      a1?: string | string[];
-      /** Account at index 2. You can pass a single string or an array. */
-      a2?: string | string[];
-      /** Account at index 3. You can pass a single string or an array. */
-      a3?: string | string[];
-      /** Account at index 4. You can pass a single string or an array. */
-      a4?: string | string[];
-      /** Account at index 5. You can pass a single string or an array. */
-      a5?: string | string[];
-      /** Account at index 6. You can pass a single string or an array. */
-      a6?: string | string[];
-      /** Account at index 7. You can pass a single string or an array. */
-      a7?: string | string[];
-      /** Account at index 8. You can pass a single string or an array. */
-      a8?: string | string[];
-      /** Account at index 9. You can pass a single string or an array. */
-      a9?: string | string[];
-      /** 1-byte discriminator filter (0x-prefixed hex). You can pass a single string or an array. */
-      d1?: string | string[];
-      /** 2-byte discriminator filter (0x-prefixed hex). You can pass a single string or an array. */
-      d2?: string | string[];
-      /** 4-byte discriminator filter (0x-prefixed hex). You can pass a single string or an array. */
-      d4?: string | string[];
-      /** 8-byte discriminator filter - Anchor (0x-prefixed hex). You can pass a single string or an array. */
-      d8?: string | string[];
-      /** Account at index 10. You can pass a single string or an array. */
-      a10?: string | string[];
-      /** Account at index 11. You can pass a single string or an array. */
-      a11?: string | string[];
-      /** Account at index 12. You can pass a single string or an array. */
-      a12?: string | string[];
-      /** Account at index 13. You can pass a single string or an array. */
-      a13?: string | string[];
-      /** Account at index 14. You can pass a single string or an array. */
-      a14?: string | string[];
-      /** Account at index 15. You can pass a single string or an array. */
-      a15?: string | string[];
-      /** Max instructions (default: 20, max: 25) */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** Network name or alias. Optional when continuing with cursor. */
-      network?: string;
-      /** Ending slot number. Keep ranges reasonable for performance. */
-      to_block?: number;
-      /** Time range (e.g., '1h', '24h'). Alternative to from_block/to_block. Solana slots are ~400ms. */
-      timeframe?: string;
-      /** Starting slot number (use this OR timeframe) */
-      from_block?: number;
-      /** Program IDs. You can pass a single string or an array. */
-      program_id?: string | string[];
-      /** Include program logs */
-      include_logs?: boolean;
-      /** Only committed transactions */
-      is_committed?: boolean;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Only query finalized slots */
-      finalized_only?: boolean;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: number | string;
-      /** Accounts mentioned anywhere in the instruction. You can pass a single string or an array. */
-      mentions_account?: string | string[];
-      /** Include transaction data */
-      include_transaction?: boolean;
-      /** Fee payer filter. You can pass a single string or an array. */
-      transaction_fee_payer?: string | string[];
-      /** Include inner (CPI) instructions */
-      include_inner_instructions?: boolean;
-      /** Include SOL balance changes */
-      include_transaction_balances?: boolean;
-      /** Include all instructions from the parent transaction (sibling instructions) */
-      include_transaction_instructions?: boolean;
-      /** Include token balance changes */
-      include_transaction_token_balances?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Query raw Solana transactions with optional balances, rewards, logs, and instruction context. COMMON USER ASKS: - Recent Solana transactions - Filter by program WHEN TO USE: - You need raw Solana transaction records. - You want Solana-specific filters or include flags that convenience tools do not expose. DON'T USE: - You only want recent activity or a compact network summary. EXAMPLES: - Recent S */
-    portal_solana_query_transactions(args?: {
-      /** Max transactions to return (default: 20, max: 25) */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** Network name or alias. Optional when continuing with cursor. */
-      network?: string;
-      /** Ending slot number */
-      to_block?: number;
-      /** Fee payer addresses */
-      fee_payer?: string[];
-      /** FILTER: Exact base58 Solana transaction signature. Combine with from_block/to_block or a narrow timeframe; stops as soon as matched. */
-      signature?: string;
-      /** Time range (e.g., '1h', '24h'). Alternative to from_block/to_block. */
-      timeframe?: string;
-      /** Starting slot number (use this OR timeframe) */
-      from_block?: number;
-      /** Include program logs */
-      include_logs?: boolean;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Only query finalized slots */
-      finalized_only?: boolean;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: number | string;
-      /** Include block rewards (validator staking rewards). Filter by pubkey using mentions_account. */
-      include_rewards?: boolean;
-      /** Response format: defaults to 'compact' for chat-friendly output, or stays 'full' when inline instruction, balance, log, or reward context is requested. Use 'summary' for aggregate stats. */
-      response_format?: "full" | "compact" | "summary";
-      /** Include SOL balance changes */
-      include_balances?: boolean;
-      /** Accounts mentioned anywhere in the transaction */
-      mentions_account?: string[];
-      /** Include instruction data */
-      include_instructions?: boolean;
-      /** Include SPL token balance changes */
-      include_token_balances?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Analytics snapshot for Substrate or Polkadot activity in an indexed window, with event, call, and extrinsic counts plus top event and call names. COMMON USER ASKS: - Polkadot activity snapshot - Big picture for Polkadot activity - How is Polkadot doing? FIRST CHOICE FOR: - Polkadot activity analytics in an indexed window - how Polkadot is doing in an indexed window - analytics snapshot for Polkado */
-    portal_substrate_get_analytics(args?: {
-      /** Execution depth. Defaults to complete requested-window analysis; the optional fast value is only for explicitly bounded previews. */
-      mode?: "fast" | "deep";
-      /** Substrate network name (default: polkadot) */
-      network?: string;
-      /** Ending block number */
-      to_block?: number;
-      /** Time range like '1h', '6h', or '24h'. Default: '1h' */
-      timeframe?: string;
-      /** Starting block number (use this OR timeframe) */
-      from_block?: number;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Max rows to keep in ranked event and call sections */
-      section_limit?: number;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "6h ago". */
-      from_timestamp?: number | string;
-      /** Response format: 'summary' (headline metrics only), 'compact' (core sections), 'full' (full dashboard payload) */
-      response_format?: "full" | "compact" | "summary";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Query raw Substrate or Polkadot calls with pallet/call-name filters and optional child-call, emitted-event, or extrinsic context. COMMON USER ASKS: - Recent Balances calls - Polkadot calls with emitted events FIRST CHOICE FOR: - raw Substrate or Polkadot call rows, especially when you want the events emitted by those calls WHEN TO USE: - You need raw call records on a Substrate network. - You want */
-    portal_substrate_query_calls(args?: {
-      /** Max calls to return (max: 10; use compact mode for context-rich rows) */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** Substrate network name or alias. Optional when continuing with cursor. */
-      network?: string;
-      /** Ending block number */
-      to_block?: number;
-      /** Time range (e.g. '1h', '24h'). Alternative to from_block/to_block. */
-      timeframe?: string;
-      /** Optional qualified call names like Timestamp.set or Balances.transfer_keep_alive */
-      call_names?: string[];
-      /** Starting block number */
-      from_block?: number;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Attach the parent call stack for each matching call */
-      include_stack?: boolean;
-      /** Only query finalized blocks */
-      finalized_only?: boolean;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "6h ago". */
-      from_timestamp?: number | string;
-      /** Attach events emitted directly by each matching call */
-      include_events?: boolean;
-      /** Response format: defaults to 'compact' for chat-friendly output. Compact mode keeps requested subcalls, events, and extrinsic context in a smaller inline shape. */
-      response_format?: "full" | "compact" | "summary";
-      /** Attach direct descendant calls inline for each matching call */
-      include_subcalls?: boolean;
-      /** Attach the parent extrinsic inline for each matching call */
-      include_extrinsic?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Query raw Substrate or Polkadot event rows with pallet/event-name filters and optional parent call or extrinsic context. COMMON USER ASKS: - Balances.Transfer events on Polkadot FIRST CHOICE FOR: - raw Substrate or Polkadot event rows with optional parent call or extrinsic context WHEN TO USE: - You need raw event records on a Substrate network. - You want pallet-level event activity like Balances */
-    portal_substrate_query_events(args?: {
-      /** Max events to return (max: 10; use compact mode for context-rich rows) */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** Substrate network name or alias. Optional when continuing with cursor. */
-      network?: string;
-      /** Ending block number */
-      to_block?: number;
-      /** Time range (e.g. '1h', '24h'). Alternative to from_block/to_block. */
-      timeframe?: string;
-      /** Starting block number */
-      from_block?: number;
-      /** Optional qualified event names like Balances.Transfer or System.ExtrinsicSuccess */
-      event_names?: string[];
-      /** Attach the emitting call inline when the event has call context */
-      include_call?: boolean;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Attach the parent call stack when the event has nested call context */
-      include_stack?: boolean;
-      /** Only query finalized blocks */
-      finalized_only?: boolean;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "6h ago". */
-      from_timestamp?: number | string;
-      /** Response format: defaults to 'compact' for chat-friendly output. Compact mode keeps requested extrinsic or call context in a smaller inline shape. */
-      response_format?: "full" | "compact" | "summary";
-      /** Attach the parent extrinsic inline for each matching event */
-      include_extrinsic?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Query raw Tron (TVM) event logs by contract address and topics with common event aliases, the parent transaction hash on every row, and optional inline decoding. COMMON USER ASKS: - Recent USDT transfers on Tron - USDT transfers received by one wallet FIRST CHOICE FOR: - TRC-20 token transfer events on Tron such as USDT - contract event evidence on Tron with the parent transaction hash WHEN TO USE */
-    portal_tron_query_logs(args?: {
-      /** FILTER: common event alias (transfer, approval, swap, mint, burn) or a topic0 hash. Merges with topic0. */
-      event?: string | string[];
-      /** Max logs to return (default: 20, max: 25) */
-      limit?: number;
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** Decode known event signatures inline with Base58 addresses */
-      decode?: boolean;
-      /** FILTER: event signature hashes, with or without 0x. */
-      topic0?: string[];
-      /** FILTER: indexed parameter 1 (often the sender). An address in any form is padded to a topic. */
-      topic1?: string[];
-      /** FILTER: indexed parameter 2 (often the recipient). An address in any form is padded to a topic. */
-      topic2?: string[];
-      /** FILTER: indexed parameter 3. */
-      topic3?: string[];
-      /** Network name (default: tron-mainnet). Optional when continuing with cursor. */
-      network?: string;
-      /** Ending block number. Tron produces a block every 3 seconds. */
-      to_block?: number;
-      /** FILTER: emitting contract addresses in any form (Base58 T..., 41-prefixed hex, 0x or bare 20-byte hex). Always include this or topic0 for fast queries. */
-      addresses?: string[];
-      /** Time range (e.g., '5m', '1h'). Alternative to from_block/to_block. */
-      timeframe?: string;
-      /** Starting block number */
-      from_block?: number;
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Only query finalized blocks */
-      finalized_only?: boolean;
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: number | string;
-      /** Safety cap for filtered latest-first scans. Default: min(window, 50000). */
-      max_scan_blocks?: number;
-      /** Response format: defaults to 'compact' for chat-friendly output. Use 'summary' for counts by contract and event. */
-      response_format?: "full" | "compact" | "summary";
-      /** Attach the parent transaction (type, caller, contract, result, fee). The hash is always attached. */
-      include_transaction?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Query raw Tron transactions: native TRX transfers, TRC-10 asset transfers, TriggerSmartContract calls by contract and method, or any contract type, with optional inline logs and internal transactions. COMMON USER ASKS: - Recent native TRX transfers - USDT transfer calls in a block window - TRX sent from one wallet FIRST CHOICE FOR: - native TRX transfers, TRC-10 transfers, and smart-contract calls */
-    portal_tron_query_transactions(args?: {
-      /** Which Tron transaction family to query: transfer (native TRX), transfer_asset (TRC-10), trigger_smart_contract (contract calls), all (any contract type, filter by types only). auto picks from the filters you pass. */
-      kind?: "auto" | "all" | "transfer" | "transfer_asset" | "trigger_smart_contract";
-      /** FILTER (transfer_asset): TRC-10 asset id such as 1005157, or the raw hex asset name. */
-      asset?: string[];
-      /** Max transactions to return (default: 20, max: 25) */
-      limit?: number;
-      /** FILTER (kind=all): Tron contract types such as TransferContract, TriggerSmartContract, DelegateResourceContract. */
-      types?: string[];
-      /** Continuation cursor from a previous response */
-      cursor?: string;
-      /** FILTER (trigger_smart_contract): method alias such as transfer, approve, transferFrom, or a 4-byte sighash. */
-      method?: string | string[];
-      /** Network name (default: tron-mainnet). Optional when continuing with cursor. */
-      network?: string;
-      /** FILTER (trigger_smart_contract): 4-byte method selectors, with or without 0x. Merges with method. */
-      sighash?: string[];
-      /** Ending block number. Tron produces a block every 3 seconds. */
-      to_block?: number;
-      /** Time range (e.g., '5m', '1h'). Alternative to from_block/to_block. */
-      timeframe?: string;
-      /** Starting block number */
-      from_block?: number;
-      /** Attach the event logs each transaction emitted */
-      include_logs?: boolean;
-      /** FILTER (transfer, transfer_asset): recipient addresses in any accepted form. */
-      to_addresses?: string[];
-      /** Ending timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "now". */
-      to_timestamp?: number | string;
-      /** Only query finalized blocks */
-      finalized_only?: boolean;
-      /** FILTER: sender or caller addresses. Accepts Base58 (T...), 41-prefixed hex, or 0x/bare 20-byte hex. */
-      from_addresses?: string[];
-      /** Starting timestamp. Accepts Unix seconds, Unix milliseconds, ISO datetime, or relative input like "1h ago". */
-      from_timestamp?: number | string;
-      /** Safety cap for filtered latest-first scans. Default: min(window, 50000). */
-      max_scan_blocks?: number;
-      /** Response format: defaults to 'compact' for chat-friendly output. Use 'summary' for counts by type, TRX moved, and top callers. */
-      response_format?: "full" | "compact" | "summary";
-      /** FILTER (trigger_smart_contract): called contract addresses in any accepted form, e.g. USDT. */
-      contract_addresses?: string[];
-      /** Attach the internal transactions of each transaction */
-      include_internal_transactions?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_5a1988ab0b {
     /** Get aggregate health of the Key-Facts supplement corpus — status histogram, how many eligible articles still have no supplement, how many approved cards went dark from article edits (drifted), and the latest generation run summary. */
     corpus_stats(args?: {}): Promise<unknown>;
@@ -574813,311 +574019,6 @@ interface BowmarkSiteTools_5b969aac8e {
     /** Validate an admin room by room id or room edit URL for grammar, formatting, ambiguity, and factual answer issues. */
     validate_room_content(args: {
       roomIdOrUrl: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_5bb4eb8817 {
-    /** A 0bject */
-    getCategory(args: {
-      /** The globally unique identifier of the object. */
-      id: string;
-      /** Type of unique identifier to fetch by. Default is Global ID */
-      idType?: "DATABASE_ID" | "ID" | "NAME" | "SLUG" | "URI";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Returns a Comment */
-    getComment(args: {
-      /** Unique identifier for the comment node. */
-      id: string;
-      /** Type of unique identifier to fetch a comment by. Default is Global ID */
-      idType?: "DATABASE_ID" | "ID";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** An object of the Component Type. */
-    getComponent(args: {
-      /** The globally unique identifier of the object. */
-      id: string;
-      /** Type of unique identifier to fetch by. Default is Global ID */
-      idType?: "DATABASE_ID" | "ID" | "SLUG" | "URI";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** A node used to manage content */
-    getContentNode(args: {
-      /** Unique identifier for the content node. */
-      id: string;
-      /** Type of unique identifier to fetch a content node by. Default is Global ID */
-      idType?: "DATABASE_ID" | "ID" | "URI";
-      /** The content type the node is used for. Required when idType is set to "name" or "slug" */
-      contentType?: "ATTACHMENT" | "COMPONENT" | "PAGE" | "POST";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Returns the stylesheet resulting of merging core, theme, and user data. Example: bowmark.sites["millident.ru"].getGlobalStylesheet(). */
-    getGlobalStylesheet(args?: {
-      /** Types of styles to load. */
-      types?: Array<"BASE_LAYOUT_STYLES" | "PRESETS" | "STYLES" | "VARIABLES">;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Fetches an object given its ID */
-    getNode(args?: {
-      /** The unique identifier of the node */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the category type Example: bowmark.sites["millident.ru"].listCategories(). */
-    listCategories(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the Component type Example: bowmark.sites["millident.ru"].listComponents({"first":2}). */
-    listComponents(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the ContentNode type Example: bowmark.sites["millident.ru"].listContentNodes(). */
-    listContentNodes(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the ContentType type Example: bowmark.sites["millident.ru"].listContentTypes(). */
-    listContentTypes(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the mediaItem type Example: bowmark.sites["millident.ru"].listMediaItems(). */
-    listMediaItems(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the MenuItem type Example: bowmark.sites["millident.ru"].listMenuItems(). */
-    listMenuItems(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the Menu type Example: bowmark.sites["millident.ru"].listMenus(). */
-    listMenus(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the page type */
-    listPages(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the Plugin type */
-    listPlugins(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the postFormat type */
-    listPostFormats(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the post type */
-    listPosts(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the EnqueuedScript type */
-    listRegisteredScripts(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the EnqueuedStylesheet type */
-    listRegisteredStylesheets(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the ContentNode type */
-    listRevisions(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the tag type */
-    listTags(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the Taxonomy type */
-    listTaxonomies(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the TermNode type */
-    listTerms(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the Theme type */
-    listThemes(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of millident.ru's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["millident.ru"].read({"thing":"comments","where":{"first":2}}) and bowmark.sites["millident.ru"].read({"thing":"components","where":{"first":2}}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "allSettings" | "categories" | "category" | "comment" | "comments" | "component" | "components" | "contentNode" | "contentNodes" | "contentType" | "contentTypes" | "discussionSettings" | "generalSettings" | "globalStylesheet" | "mediaItem" | "mediaItems" | "menu" | "menuItem" | "menuItems" | "menus" | "node" | "nodeByUri" | "page" | "pages" | "permalinkSettings" | "plugin" | "plugins" | "post" | "postFormat" | "postFormats" | "posts" | "readingSettings" | "registeredScripts" | "registeredStylesheets" | "revisions" | "tag" | "tags" | "taxonomies" | "taxonomy" | "termNode" | "terms" | "theme" | "themes" | "writingSettings";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -610191,6 +609092,113 @@ interface BowmarkSiteTools_64493798b1 {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_6462394722 {
+    /** Retrieves an array of configuration data for the chat widget. */
+    getChatData(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["lapa.co.za"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Retrieves an array of configuration data for different types of tracking. */
+    getTrackingData(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists am brand get more from this brand block on lapa.co.za. */
+    listAmBrandGetMoreFromThisBrandBlock(args?: {
+      /** Product ID */
+      productId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists ambrandlist on lapa.co.za. */
+    listAmbrandlist(args?: {
+      /** Show Count */
+      showCount?: boolean;
+      /** Image Width */
+      imageWidth?: number;
+      /** Show Brands without Products */
+      displayZero?: boolean;
+      /** Image Height */
+      imageHeight?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists ambrandslider on lapa.co.za. */
+    listAmbrandslider(args?: {
+      /** Sort By */
+      sortBy?: string;
+      /** Image Width */
+      imageWidth?: number;
+      /** Show Brands without Products */
+      displayZero?: boolean;
+      /** Image Height */
+      imageHeight?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["lapa.co.za"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The pickup locations request searches for locations that match the search request requirements. */
+    listPickupLocations(args?: {
+      /** Perform search by location using radius and search term. */
+      area?: Record<string, unknown>;
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Apply filters by attributes. */
+      filters?: Record<string, unknown>;
+      /** The maximum number of pickup locations to return at once. The attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      /** Information about products which should be delivered. */
+      productsInfo?: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of lapa.co.za's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["lapa.co.za"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["lapa.co.za"].read({"thing":"pickupLocations","where":{"pageSize":2}}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "amBrandGetMoreFromThisBrandBlock" | "ambrandlist" | "ambrandslider" | "availableStores" | "categories" | "categoryList" | "chatData" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadata" | "getHostedProUrl" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "route" | "storeConfig" | "trackingData";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_6469a0e912 {
     /** Get the code matching with the filter. Example: bowmark.sites["best4systems.co.uk"].getMpGTMCode(). */
     getMpGTMCode(args?: {
@@ -634438,321 +633446,6 @@ interface BowmarkSiteTools_6aed14e383 {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_6aef3a25ae {
-    /** Fetches an object given its ID */
-    getNode(args?: {
-      /** The unique identifier of the node */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the CoAuthor type Example: bowmark.sites["www.baltimoresun.com"].listAuthors({"first":2}). */
-    listAuthors(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the category type Example: bowmark.sites["www.baltimoresun.com"].listCategories(). */
-    listCategories(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the ContentNode type Example: bowmark.sites["www.baltimoresun.com"].listContentNodes({"first":2}). */
-    listContentNodes(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the ContentType type Example: bowmark.sites["www.baltimoresun.com"].listContentTypes(). */
-    listContentTypes(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the distributor type */
-    listDistributors(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** DFM Entitlements Restrictions; the categories that will not display in site. Example: bowmark.sites["www.baltimoresun.com"].listEntitlementRestrictions(). */
-    listEntitlementRestrictions(args?: Record<string, unknown>): Promise<unknown>;
-    /** Connection between the Rootrequest type and the feature type Example: bowmark.sites["www.baltimoresun.com"].listFeatures(). */
-    listFeatures(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the location type Example: bowmark.sites["www.baltimoresun.com"].listLocations(). */
-    listLocations(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the mediaItem type Example: bowmark.sites["www.baltimoresun.com"].listMediaItems(). */
-    listMediaItems(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the MenuItem type Example: bowmark.sites["www.baltimoresun.com"].listMenuItems(). */
-    listMenuItems(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the Menu type */
-    listMenus(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the obituary type */
-    listObituaries(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the page type */
-    listPages(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the Plugin type */
-    listPlugins(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the postFormat type */
-    listPostFormats(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the post type */
-    listPosts(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the printSection type */
-    listPrintSections(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the printStatus type */
-    listPrintStati(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the productReview type */
-    listProductReviews(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists push sites on www.baltimoresun.com. */
-    listPushSites(args?: {
-      /** Public. */
-      public?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the queue type */
-    listQueues(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Arguments for filtering the connection */
-      where?: Record<string, unknown>;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the EnqueuedScript type */
-    listRegisteredScripts(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Connection between the Rootrequest type and the EnqueuedStylesheet type */
-    listRegisteredStylesheets(args?: {
-      /** The number of items to return before the referenced "before" cursor */
-      last?: number;
-      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
-      after?: string;
-      /** The number of items to return after the referenced "after" cursor */
-      first?: number;
-      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
-      before?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of www.baltimoresun.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["www.baltimoresun.com"].read({"thing":"authors","where":{"first":2}}) and bowmark.sites["www.baltimoresun.com"].read({"thing":"contentNodes","where":{"fir */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "allSettings" | "authors" | "categories" | "category" | "comment" | "comments" | "contentNode" | "contentNodes" | "contentType" | "contentTypes" | "discussionSettings" | "distributor" | "distributors" | "entitlementRestrictions" | "feature" | "features" | "generalSettings" | "hubViewSettings" | "jetpackAiSettings" | "location" | "locations" | "mediaItem" | "mediaItems" | "menu" | "menuItem" | "menuItems" | "menus" | "node" | "nodeByUri" | "obituaries" | "obituary" | "page" | "pages" | "plugin" | "plugins" | "post" | "postFormat" | "postFormats" | "posts" | "printSection" | "printSections" | "printStati" | "printStatus" | "productReview" | "productReviews" | "pushSites" | "queue" | "queues" | "readingSettings" | "registeredScripts" | "registeredStylesheets" | "revisions" | "source" | "sources" | "tag" | "tags" | "task" | "tasks" | "taxonomies" | "taxonomy" | "termNode" | "terms" | "theme" | "themes" | "typeOfWork" | "typesOfWork" | "writingSettings";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_6b02f2f461 {
     /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
     getPage(args: {
@@ -652691,115 +651384,6 @@ interface BowmarkSiteTools_7035c09fc5 {
       [key: string]: unknown;
     }): Promise<unknown>;
     /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_7036098729 {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["raywaregroup.com"].addToCart({"cartId":"Ko1Mc1alaU2LkjCLlGQKNXmZNkQLjZG5","cartItems":[{"quantity":1,"sku":"0059.397"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["raywaregroup.com"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Retrieves an array of configuration data for the chat widget. Example: bowmark.sites["raywaregroup.com"].getChatData(). */
-    getChatData(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["raywaregroup.com"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Retrieves an array of configuration data for different types of tracking. Example: bowmark.sites["raywaregroup.com"].getTrackingData(). */
-    getTrackingData(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["raywaregroup.com"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Retrieves the values of the brand attribute for an array of products. */
-    listProductBrands(args: {
-      /** Product ids. */
-      product_ids: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of raywaregroup.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["raywaregroup.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["raywaregroup.com"].read({"thing":"pickupLocations","where":{"pageSi */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "attributesForm" | "attributesList" | "availableStores" | "categories" | "chatData" | "cmsBlocks" | "cmsPage" | "company" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "dynamicBlocks" | "getHostedProUrl" | "getVaultConfig" | "negotiableQuote" | "negotiableQuoteTemplate" | "negotiableQuoteTemplates" | "negotiableQuotes" | "pickupLocations" | "productBrands" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "search" | "storeConfig" | "trackingData";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["raywaregroup.com"].removeFromCart({"input":{"cart_id":"Ko1Mc1alaU2LkjCLlGQKNXmZNkQLjZG5","cart_item_uid":"MjUwNTE3Ng=="}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches raywaregroup.com by text. */
-    search(args?: {
-      /** Text to search for. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["raywaregroup.com"].searchProducts({"search":"Rayware"}). */
     searchProducts(args: {
       /** Page of results, starting at 1. */
       page?: number;
@@ -677819,105 +676403,6 @@ interface BowmarkSiteTools_76f69919fc {
     search_my_ask_ai(args: {
       /** Search query */
       query: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_76f7bd8051 {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bijurdelimon.com"].addToCart({"cartId":"5LGRjcDFnIOwWXjGCm59wpnf0etHglyt","cartItems":[{"quantity":1,"sku":"ADA13841A"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bijurdelimon.com"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["bijurdelimon.com"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["bijurdelimon.com"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of bijurdelimon.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["bijurdelimon.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["bijurdelimon.com"].read({"thing":"pickupLocations","where":{"pageSi */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "attributesForm" | "attributesList" | "availableStores" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getVaultConfig" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "search" | "storeConfig";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["bijurdelimon.com"].removeFromCart({"input":{"cart_id":"5LGRjcDFnIOwWXjGCm59wpnf0etHglyt","cart_item_uid":"NzYxNw=="}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches bijurdelimon.com by text. */
-    search(args?: {
-      /** Text to search for. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["bijurdelimon.com"].searchProducts({"search":"Bijur"}). */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -707862,169 +706347,6 @@ interface BowmarkSiteTools_7e0f5b3e49 {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_7e13d6d2f7 {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bettwaesche-mit-stil.de"].addToCart({"cartId":"cSD5Qch2Km9BJiAhABlrhlfRYMqRrxCa","cartItems":[{"quantity":1,"sku":"2110-89-201-0-11"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bettwaesche-mit-stil.de"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get rendered email template for preview. Example: bowmark.sites["bettwaesche-mit-stil.de"].getAmGiftCardPreview(). */
-    getAmGiftCardPreview(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get gift card module settings Example: bowmark.sites["bettwaesche-mit-stil.de"].getAmGiftCardSetting(). */
-    getAmGiftCardSetting(args?: Record<string, unknown>): Promise<unknown>;
-    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["bettwaesche-mit-stil.de"].getCachedCurrency(). */
-    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. Example: bowmark.sites["bettwaesche-mit-stil.de"].getProduct({"sku":"2110-89-201-0-11"}). */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["bettwaesche-mit-stil.de"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists am mostviewed bundle packs on bettwaesche-mit-stil.de. */
-    listAmMostviewedBundlePacks(args?: {
-      /** Product UID. */
-      uid?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["bettwaesche-mit-stil.de"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** An array of bestsellers products Example: bowmark.sites["bettwaesche-mit-stil.de"].listXsearchBestsellerProducts(). */
-    listXsearchBestsellerProducts(args?: Record<string, unknown>): Promise<unknown>;
-    /** Recent search requests generated based on customers' searches. */
-    listXsearchRecentSearches(args?: Record<string, unknown>): Promise<unknown>;
-    /** Reads any of bettwaesche-mit-stil.de's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["bettwaesche-mit-stil.de"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["bettwaesche-mit-stil.de"].read({"thing":"xsearchBests */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "amGiftCardPreview" | "amGiftCardSetting" | "amMostviewedBundlePacks" | "amMostviewedGroups" | "attributesForm" | "attributesList" | "availableStores" | "cachedCurrency" | "categories" | "cmsBlocks" | "cmsPage" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "productReviewRatingsMetadata" | "products" | "route" | "snowdogMenuNodes" | "snowdogMenus" | "storeConfig" | "xsearchBestsellerProducts" | "xsearchBlogs" | "xsearchBrands" | "xsearchCategories" | "xsearchFaqs" | "xsearchIncrementPopularity" | "xsearchLandings" | "xsearchMultiStore" | "xsearchPages" | "xsearchPopularSearches" | "xsearchProducts" | "xsearchRecentSearches" | "xsearchRelatedTerms" | "xsearchStoreLocations";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["bettwaesche-mit-stil.de"].removeFromCart({"input":{"cart_id":"cSD5Qch2Km9BJiAhABlrhlfRYMqRrxCa","cart_item_uid":"MjAwMTIzMg=="}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Landings matching customers' search request. */
-    searchXsearchBlogs(args?: {
-      /** Performs a search by landing pages using the entered words or parts of words. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Brands matching customers' search request. */
-    searchXsearchBrands(args?: {
-      /** Performs a search by brands using the entered words or parts of words. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Categories matching customers' search request. Example: bowmark.sites["bettwaesche-mit-stil.de"].searchXsearchCategories(). */
-    searchXsearchCategories(args?: {
-      /** Performs a search by categories using the entered words or parts of words. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** FAQ pages matching customers' search request. */
-    searchXsearchFaqs(args?: {
-      /** Performs a search by FAQ pages using the entered words or parts of words. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Increment popularity of the given search term. */
-    searchXsearchIncrementPopularity(args?: {
-      /** Search term. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Landings matching customers' search request. */
-    searchXsearchLandings(args?: {
-      /** Performs a search by landing pages using the entered words or parts of words. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Store views where customers search request also has results. */
-    searchXsearchMultiStore(args?: {
-      /** Performs a search by other store views using the entered words or parts of words. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Pages matching customers' search request. */
-    searchXsearchPages(args?: {
-      /** Performs a search by pages using the entered words or parts of words. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Popular search requests generated based on customers' searches. */
-    searchXsearchPopularSearches(args?: {
-      /** Performs a search by popular search requests. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Products matching customers' search request. */
-    searchXsearchProducts(args?: {
-      /** Performs a search by products using the entered words or parts of words. */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get related search terms by request. */
-    searchXsearchRelatedTerms(args?: {
-      /** request string */
-      search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_7e19ea28aa {
     /** Full release notes for one Rivian software version, split by vehicle (R1T and R1S, R2), with dates and any hotfixes. Use "latest" for the newest one. */
     get_software_update(args: {
@@ -714824,6 +713146,169 @@ interface BowmarkSiteTools_7f9aa30a04 {
     }): Promise<unknown>;
     /** # Tool: WixREADME The context every other Wix tool assumes. Call it first, once per conversation, for any Wix task or question; for another site later in the conversation, call `GetSiteContext` instead of calling this again. A Wix task includes reading or changing a site's or account's data: products, inventory, carts, checkouts, orders, bookings, services, staff, time slots, rentals, restaurant m */
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_7f9d507c6c {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bettwaesche-mit-stil.de"].addToCart({"cartId":"fk9bTPKHH8jHBsBVbEQzYFZJcDQNfGi8","cartItems":[{"quantity":1,"sku":"2110-89-201-0-11"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bettwaesche-mit-stil.de"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Get rendered email template for preview. Example: bowmark.sites["bettwaesche-mit-stil.de"].getAmGiftCardPreview(). */
+    getAmGiftCardPreview(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Get gift card module settings Example: bowmark.sites["bettwaesche-mit-stil.de"].getAmGiftCardSetting(). */
+    getAmGiftCardSetting(args?: Record<string, unknown>): Promise<unknown>;
+    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["bettwaesche-mit-stil.de"].getCachedCurrency(). */
+    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. Example: bowmark.sites["bettwaesche-mit-stil.de"].getProduct({"sku":"2110-89-201-0-11"}). */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["bettwaesche-mit-stil.de"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists am mostviewed bundle packs on bettwaesche-mit-stil.de. */
+    listAmMostviewedBundlePacks(args?: {
+      /** Product UID. */
+      uid?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["bettwaesche-mit-stil.de"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** An array of bestsellers products Example: bowmark.sites["bettwaesche-mit-stil.de"].listXsearchBestsellerProducts(). */
+    listXsearchBestsellerProducts(args?: Record<string, unknown>): Promise<unknown>;
+    /** Recent search requests generated based on customers' searches. */
+    listXsearchRecentSearches(args?: Record<string, unknown>): Promise<unknown>;
+    /** Reads any of bettwaesche-mit-stil.de's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["bettwaesche-mit-stil.de"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["bettwaesche-mit-stil.de"].read({"thing":"xsearchBests */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "amGiftCardPreview" | "amGiftCardSetting" | "amMostviewedBundlePacks" | "amMostviewedGroups" | "attributesForm" | "attributesList" | "availableStores" | "cachedCurrency" | "categories" | "cmsBlocks" | "cmsPage" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "productReviewRatingsMetadata" | "products" | "route" | "snowdogMenuNodes" | "snowdogMenus" | "storeConfig" | "xsearchBestsellerProducts" | "xsearchBlogs" | "xsearchBrands" | "xsearchCategories" | "xsearchFaqs" | "xsearchIncrementPopularity" | "xsearchLandings" | "xsearchMultiStore" | "xsearchPages" | "xsearchPopularSearches" | "xsearchProducts" | "xsearchRecentSearches" | "xsearchRelatedTerms" | "xsearchStoreLocations";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["bettwaesche-mit-stil.de"].removeFromCart({"input":{"cart_id":"fk9bTPKHH8jHBsBVbEQzYFZJcDQNfGi8","cart_item_uid":"MjAwMTk5OQ=="}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Landings matching customers' search request. */
+    searchXsearchBlogs(args?: {
+      /** Performs a search by landing pages using the entered words or parts of words. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Brands matching customers' search request. */
+    searchXsearchBrands(args?: {
+      /** Performs a search by brands using the entered words or parts of words. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Categories matching customers' search request. */
+    searchXsearchCategories(args?: {
+      /** Performs a search by categories using the entered words or parts of words. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** FAQ pages matching customers' search request. */
+    searchXsearchFaqs(args?: {
+      /** Performs a search by FAQ pages using the entered words or parts of words. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Increment popularity of the given search term. */
+    searchXsearchIncrementPopularity(args?: {
+      /** Search term. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Landings matching customers' search request. */
+    searchXsearchLandings(args?: {
+      /** Performs a search by landing pages using the entered words or parts of words. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Store views where customers search request also has results. */
+    searchXsearchMultiStore(args?: {
+      /** Performs a search by other store views using the entered words or parts of words. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Pages matching customers' search request. */
+    searchXsearchPages(args?: {
+      /** Performs a search by pages using the entered words or parts of words. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Popular search requests generated based on customers' searches. */
+    searchXsearchPopularSearches(args?: {
+      /** Performs a search by popular search requests. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Products matching customers' search request. */
+    searchXsearchProducts(args?: {
+      /** Performs a search by products using the entered words or parts of words. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Get related search terms by request. */
+    searchXsearchRelatedTerms(args?: {
+      /** request string */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
 }
 
 interface BowmarkSiteTools_7fa28997d9 {
@@ -730263,6 +728748,311 @@ interface BowmarkSiteTools_82c6265794 {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_82d9b10969 {
+    /** A 0bject */
+    getCategory(args: {
+      /** The globally unique identifier of the object. */
+      id: string;
+      /** Type of unique identifier to fetch by. Default is Global ID */
+      idType?: "DATABASE_ID" | "ID" | "NAME" | "SLUG" | "URI";
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns a Comment */
+    getComment(args: {
+      /** Unique identifier for the comment node. */
+      id: string;
+      /** Type of unique identifier to fetch a comment by. Default is Global ID */
+      idType?: "DATABASE_ID" | "ID";
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** An object of the Component Type. */
+    getComponent(args: {
+      /** The globally unique identifier of the object. */
+      id: string;
+      /** Type of unique identifier to fetch by. Default is Global ID */
+      idType?: "DATABASE_ID" | "ID" | "SLUG" | "URI";
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** A node used to manage content */
+    getContentNode(args: {
+      /** Unique identifier for the content node. */
+      id: string;
+      /** Type of unique identifier to fetch a content node by. Default is Global ID */
+      idType?: "DATABASE_ID" | "ID" | "URI";
+      /** The content type the node is used for. Required when idType is set to "name" or "slug" */
+      contentType?: "ATTACHMENT" | "COMPONENT" | "PAGE" | "POST";
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns the stylesheet resulting of merging core, theme, and user data. Example: bowmark.sites["millident.ru"].getGlobalStylesheet(). */
+    getGlobalStylesheet(args?: {
+      /** Types of styles to load. */
+      types?: Array<"BASE_LAYOUT_STYLES" | "PRESETS" | "STYLES" | "VARIABLES">;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Fetches an object given its ID */
+    getNode(args?: {
+      /** The unique identifier of the node */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the category type Example: bowmark.sites["millident.ru"].listCategories(). */
+    listCategories(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the Component type Example: bowmark.sites["millident.ru"].listComponents({"first":2}). */
+    listComponents(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the ContentNode type Example: bowmark.sites["millident.ru"].listContentNodes(). */
+    listContentNodes(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the ContentType type Example: bowmark.sites["millident.ru"].listContentTypes(). */
+    listContentTypes(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the mediaItem type Example: bowmark.sites["millident.ru"].listMediaItems(). */
+    listMediaItems(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the MenuItem type Example: bowmark.sites["millident.ru"].listMenuItems(). */
+    listMenuItems(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the Menu type */
+    listMenus(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the page type */
+    listPages(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the Plugin type */
+    listPlugins(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the postFormat type */
+    listPostFormats(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the post type */
+    listPosts(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the EnqueuedScript type */
+    listRegisteredScripts(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the EnqueuedStylesheet type */
+    listRegisteredStylesheets(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the ContentNode type */
+    listRevisions(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the tag type */
+    listTags(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the Taxonomy type */
+    listTaxonomies(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the TermNode type */
+    listTerms(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the Theme type */
+    listThemes(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of millident.ru's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["millident.ru"].read({"thing":"comments","where":{"first":2}}) and bowmark.sites["millident.ru"].read({"thing":"components","where":{"first":2}}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "allSettings" | "categories" | "category" | "comment" | "comments" | "component" | "components" | "contentNode" | "contentNodes" | "contentType" | "contentTypes" | "discussionSettings" | "generalSettings" | "globalStylesheet" | "mediaItem" | "mediaItems" | "menu" | "menuItem" | "menuItems" | "menus" | "node" | "nodeByUri" | "page" | "pages" | "permalinkSettings" | "plugin" | "plugins" | "post" | "postFormat" | "postFormats" | "posts" | "readingSettings" | "registeredScripts" | "registeredStylesheets" | "revisions" | "tag" | "tags" | "taxonomies" | "taxonomy" | "termNode" | "terms" | "theme" | "themes" | "writingSettings";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_82ddca8da5 {
     /** state=input_required 时回答智能体的提问（见 input_request 的问题与选项），同一任务在同一会话里续跑。权限 / 资金 / 实盘类确认不能经这里回答，只能用户本人在 BigQuant 网页或 IM 上确认。 */
     agent_reply(args: {
@@ -734534,93 +733324,6 @@ interface BowmarkSiteTools_83fc7def3e {
       /** Exact niche slug returned by find_niche, or a natural-language request such as "best laptop for video editing". Examples: "anime" or "japanese-city". */
       niche: string;
       [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_8419055389 {
-    /** Use this only when the user asks to start monitoring a radio or live stream. AudD then recognizes the stream continuously and sends results to the callback URL: by default after each song ends, or as soon as a song starts with callbacks="before" (those results have no play length). radio_id is the user's own integer for the stream and must be unique on the account. The account's streams plan needs */
-    add_stream(args: {
-      /** Stream URL (Icecast, HLS, DASH, m3u/m3u8, ...) or a shortcut: twitch:<channel name>, youtube:<video id>, youtube-ch:<channel id> */
-      url: string;
-      /** Any integer that will identify this stream, unique on the account */
-      radio_id: number;
-      /** Optional: "before" sends results when a song starts instead of when it ends */
-      callbacks?: "before";
-    }): Promise<unknown>;
-    /** Creates a Stripe-backed payment link for buying N extra API requests (multiples of 1000). The link must be opened and approved by the account owner in a browser - this tool never charges a card by itself. */
-    buy_bonus_requests(args: {
-      /** Number of requests, multiple of 1000 */
-      requests: number;
-    }): Promise<unknown>;
-    /** Creates a Stripe-backed payment link to renew the subscription (including any owed extras). The link must be opened and approved by the account owner in a browser - this tool never charges a card by itself. */
-    create_renewal_payment(args?: {}): Promise<unknown>;
-    /** Use this only when the user asks to stop monitoring a stream. AudD stops recognizing it and removes it from the account; this cannot be undone (add the stream again to resume). */
-    delete_stream(args: {
-      /** The integer that identifies the stream on this account (see list_streams) */
-      radio_id: number;
-    }): Promise<unknown>;
-    /** Current AudD plan, subscription status (active, trial, lapsed, lapsed_settled, banned), paid-until date, bonus requests, and auto-renew setting. */
-    get_account_status(args?: {}): Promise<unknown>;
-    /** Settle-aware calculation of over-allowance usage accrued this cycle and the amount (in cents) it will cost at the next renewal or settle. */
-    get_amount_owed(args?: {}): Promise<unknown>;
-    /** Returns the official AudD API documentation (markdown). Topics: "api" (main endpoint: recognition, parameters), "streams" (continuous stream recognition and stream management), "enterprise", "file-upload". */
-    get_api_docs(args?: {
-      topic?: "api" | "streams" | "enterprise" | "file-upload";
-    }): Promise<unknown>;
-    /** Returns the account api_token used to call api.audd.io. This is the preferred way to build an integration: save the token and call the API directly from your script rather than proxying each call through make_api_request. Sensitive: only available when the user granted the token:read scope. */
-    get_api_token(args?: {}): Promise<unknown>;
-    /** Recent payments on the account: subscriptions, renewals, extra-request settles, bonus purchases; amount, paid status, dates. */
-    get_billing_history(args?: {
-      /** How many records (default 20) */
-      limit?: number;
-    }): Promise<unknown>;
-    /** The account email address and the connected sign-in methods (Google, GitHub, email, Telegram, ...). */
-    get_profile(args?: {}): Promise<unknown>;
-    /** Use this when the user asks where AudD sends their stream recognition results. Returns the account's callback URL, or null when AudD reports that none is set (a temporary AudD error can look the same, so confirm with the user before replacing it). Read-only. */
-    get_stream_callback_url(args?: {}): Promise<unknown>;
-    /** API usage statistics (aggregate daily request counts only): current billing-cycle total, allowance, remaining, and per-day counts. Optional "days" returns the last N days instead of the current cycle. */
-    get_usage_stats(args?: {
-      /** Return daily stats for the last N days instead of the current billing cycle */
-      days?: number;
-    }): Promise<unknown>;
-    /** The publicly available AudD subscription plans with pricing and included requests. Use the "plan" value with subscribe_to_plan. */
-    list_plans(args?: {}): Promise<unknown>;
-    /** Use this when the user asks which radio or live streams their account monitors with AudD stream recognition. Returns each stream's radio_id, its URL, and whether recognition is currently running. Read-only. */
-    list_streams(args?: {}): Promise<unknown>;
-    /** Calls the AudD API (api.audd.io) as this account - music recognition, streams management, callbacks, etc. Uses the account plan quota exactly like a direct API call. For repeated or programmatic use, PREFER get_api_token and call https://api.audd.io/ directly from your own code/script - that is more efficient and reliable than routing every call through this tool; use make_api_request for one-off  */
-    make_api_request(args: {
-      /** API path, default the main endpoint "/". E.g. "setCallbackUrl" */
-      path?: string;
-      /** Request parameters as key-value strings, e.g. {"url": "https://example.com/a.mp3", "return": "spotify,apple_music"} (api_token is added automatically) */
-      params: Record<string, unknown>;
-    }): Promise<unknown>;
-    /** Use this when the user wants to know which song is in an audio or video file at a public URL (a direct link to the file, such as an .mp3). Only the first 12 seconds of the audio are analyzed, so it returns at most one song. Returns the artist, title, album, release date, label and a song link, plus optional links to the track on Apple Music, Spotify, Deezer or MusicBrainz. Each call counts against */
-    recognize_song_from_url(args: {
-      /** Public http(s) URL of the audio or video file */
-      url: string;
-      /** Optional two-letter country code for Apple Music and Spotify results (default us) */
-      market?: string;
-      /** Optional services to include links for */
-      return?: Array<"apple_music" | "spotify" | "deezer" | "musicbrainz">;
-    }): Promise<unknown>;
-    /** Replaces the account api_token with a new one and returns it. The OLD TOKEN STOPS WORKING IMMEDIATELY - only call this when the user explicitly asks to rotate/revoke their token. */
-    rotate_api_token(args?: {}): Promise<unknown>;
-    /** Use this only when the user asks to set or change the URL where AudD sends stream recognition results and stream notifications. It replaces the account's current callback URL; results for all of the account's streams go to the new URL from then on. */
-    set_stream_callback_url(args: {
-      /** Public http(s) URL that will receive the results */
-      url: string;
-    }): Promise<unknown>;
-    /** Creates a Stripe-backed payment link to subscribe to (or switch to) a plan from list_plans. The link must be opened and approved by the account owner in a browser - this tool never charges a card by itself. */
-    subscribe_to_plan(args: {
-      /** Plan identifier from list_plans (e.g. indie_plan_outside, startup_plan, pro_plan) */
-      plan: string;
-    }): Promise<unknown>;
-    /** Use this only when the user asks to change the URL of a stream they already monitor. It replaces that stream's URL; recognition continues on the new URL under the same radio_id. */
-    update_stream_url(args: {
-      /** Stream URL (Icecast, HLS, DASH, m3u/m3u8, ...) or a shortcut: twitch:<channel name>, youtube:<video id>, youtube-ch:<channel id> */
-      url: string;
-      /** The integer that identifies the stream on this account (see list_streams) */
-      radio_id: number;
     }): Promise<unknown>;
 }
 
@@ -768603,6 +767306,131 @@ interface BowmarkSiteTools_8e09217124 {
     support_timeline(args: {
       /** Product name or slug, such as "PowerShell" or "dotnet". */
       product: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_8e0930cdf6 {
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["luhta.com"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists am files on luhta.com. */
+    getAmFiles(args?: {
+      /** File ID's. */
+      ids?: number[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Method for get category mapping Example: bowmark.sites["luhta.com"].getCategoryMapping(). */
+    getCategoryMapping(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** request return available pickup point for given parameters */
+    getSmartpostPickupPoints(args?: {
+      /** How many points will represent, default value is 10 */
+      limit?: number;
+      /** Postalcode for the search */
+      zipCode?: string;
+      /** Position. */
+      position?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["luhta.com"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Method for getting the brand configurations Example: bowmark.sites["luhta.com"].listBrandConfigurations(). */
+    listBrandConfigurations(args?: Record<string, unknown>): Promise<unknown>;
+    /** The SizeChart request returns information about SizeCharts */
+    listBrandSizeCharts(args?: {
+      /** Brand of the SizeChart */
+      brand?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["luhta.com"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The pickup locations request searches for locations that match the search request requirements. Example: bowmark.sites["luhta.com"].listPickupLocations(). */
+    listPickupLocations(args?: {
+      /** Perform search by location using radius and search term. */
+      area?: Record<string, unknown>;
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Apply filters by attributes. */
+      filters?: Record<string, unknown>;
+      /** The maximum number of pickup locations to return at once. The attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      /** Information about products which should be delivered. */
+      productsInfo?: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Return stock status by SKU */
+    listStockBalanceForSku(args?: {
+      /** SKU number for the product stock balance search */
+      sku?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Return stock status by list of SKUs */
+    listStockBalanceForSkus(args?: {
+      /** List of SKUs for the products stock balances search */
+      skus?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Info about retails shops in google my business */
+    listStoreLocation(args?: {
+      /** Identifies which product attributes to search for and return. */
+      filter?: Record<string, unknown>;
+      /** Get location from certain stock */
+      locatorType?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of luhta.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["luhta.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["luhta.com"].read({"thing":"brandConfigurations"}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "StockBalanceForSku" | "StockBalanceForSkus" | "attributesForm" | "attributesList" | "availableStores" | "brandConfigurations" | "brandSizeCharts" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "dynamicBlocks" | "getAmFiles" | "getAmProductAttachmentSettings" | "getCategoryMapping" | "getModuleConfiguration" | "getSmartpostPickupPoints" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaV3Config" | "route" | "storeConfig" | "storeLocation";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -813187,95 +812015,6 @@ interface BowmarkSiteTools_9a51da2fd6 {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_9a5798cdcb {
-    /** Get the encyclopedia's structure: all categories (6), mechanics (10) with descriptions, difficulties (4) and the 39 dartboard types (with labels and page URLs), each with live game counts, plus the total game count. */
-    browse_taxonomy(args?: Record<string, unknown>): Promise<unknown>;
-    /** Look up a darts glossary term (bust, oche, checkout, madhouse, Shanghai, ...) and get its sourced plain-text definition, origin when a source states one, source links and the dolfdarts.com glossary URL with the term's #anchor. Optional locale (any of the 12 released language codes, default en). An unknown term returns found:false with up to 5 closest terms, not an error. */
-    define_term(args: {
-      /** Darts term to define, e.g. 'bust', 'oche', 'madhouse', 'Shanghai'. Case and diacritics are ignored; the term name and its URL slug are matched. */
-      term: string;
-      /** Language of the glossary to search and answer in (default 'en'). The term is matched against that locale's own wording. */
-      locale?: "en" | "de" | "nl" | "ja" | "es" | "fr" | "pt-BR" | "it" | "pl" | "da" | "sv" | "no";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get the recommended steel-tip, double-out checkout for a score from 2 to 170: the route for 3, 2 and 1 darts in hand, alternatives on other doubles, and the best setup shot when there is no finish. Bogey numbers (159, 162, 163, 165, 166, 168, 169) and scores over 170 return checkout:false with the reason. Same routes as the dolfdarts.com/checkouts/<score> page, whose URL is included. */
-    get_checkout(args: {
-      /** Points left to finish (steel tip, double out). Checkouts exist for 2–170; anything else returns a 'no checkout' result. */
-      score: number;
-      /** Darts still in hand this visit (default 3). The result always includes the play for 3, 2 and 1 darts. */
-      dartsInHand?: number;
-      /** Optional favourite finish, e.g. 'D16', 'D20' or 'Bull'. Adds the best published route ending on it, when one exists. */
-      preferDouble?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get the official World Dolf Federation (WDFF) rules and scoring for DOLF — the dart-golf hybrid game — as structured sections plus definitions. Includes the rules-of-dolf URL. */
-    get_dolf_rules(args?: Record<string, unknown>): Promise<unknown>;
-    /** Get the complete record for one dart game by slug: objective, setup, rules, scoring, winning, variations, tips, equipment, and videos. Optionally narrow to specific sections. Includes the board the game is played on (boardType, boardLabel, boardUrl) and the dolfdarts.com URL. */
-    get_game(args: {
-      /** Game slug, e.g. '501', 'standard-cricket', 'dolf'. Discover via search_games/list_games. */
-      slug: string;
-      /** Optional: restrict content to these sections to save tokens. Core metadata is always included. */
-      sections?: Array<"overview" | "objective" | "setup" | "rules" | "scoring" | "winning" | "variations" | "tips" | "equipment">;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** List dart games related to a given game (similar mechanic, family, or commonly played together), with their dolfdarts.com URLs. */
-    get_related_games(args: {
-      /** Game slug to find related games for. */
-      slug: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get the dartboard setup figures published on dolfdarts.com/setup: bullseye height, steel-tip and soft-tip throw distance, the diagonal check, wheelchair height, traditional regional boards, FAQ answers and sources, with the page URL. */
-    get_setup(args?: Record<string, unknown>): Promise<unknown>;
-    /** List dart games filtered by category, mechanic, difficulty, and/or featured flag. Returns slug, name, category, difficulty, and dolfdarts.com URL for each. */
-    list_games(args?: {
-      /** Max games to return (default: all matches). The result reports the true `total`. */
-      limit?: number;
-      /** Filter: game category. */
-      category?: "standard" | "pub" | "team" | "regional" | "training" | "novelty";
-      /** Filter: only featured games. */
-      featured?: boolean;
-      /** Filter: core game mechanic. */
-      mechanic?: "countdown" | "territorial" | "sequential" | "accumulation" | "elimination" | "chase" | "simulation" | "training" | "party" | "adjacency";
-      /** Filter: difficulty level. */
-      difficulty?: "beginner" | "intermediate" | "advanced" | "expert";
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Recommend a ranked shortlist of dart games for a given play context (player count, optional difficulty, time budget, and board type). Each recommendation includes a reason, the board it needs (boardType, boardLabel, boardUrl) and its dolfdarts.com URL. Most players have the standard board; when boardType is omitted, standard-board games are ranked first. */
-    recommend_games(args: {
-      /** Max recommendations (default 5). */
-      limit?: number;
-      /** The dartboard the players have. Most players have 'standard'; omit to include all 39 board types. Board ids and live game counts: browse_taxonomy (boards). When omitted, standard-board games are ranked first. */
-      boardType?: "standard" | "soft-tip" | "yorkshire" | "kent" | "lincoln" | "manchester" | "london-fives" | "ipswich-fives" | "quadro" | "champions-choice" | "irish" | "burton" | "essex" | "suffolk" | "portsmouth" | "tonbridge" | "bath" | "grimsby" | "norfolk" | "club" | "manlon" | "toper" | "preston" | "american" | "troy" | "dartball" | "vogelpik" | "javelot" | "tikka" | "casino" | "snooker" | "golf" | "football" | "baseball-diamond" | "galaxy-3" | "black-widow" | "parlour-target" | "bullseye-tv" | "digls";
-      /** Preferred difficulty. */
-      difficulty?: "beginner" | "intermediate" | "advanced" | "expert";
-      /** Time budget in minutes. */
-      maxMinutes?: number;
-      /** Number of players who will play (required). */
-      playerCount: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Search the DolfDarts encyclopedia (219 dart games) by text query with optional filters (category, mechanic, difficulty, player count, board type, max minutes). Returns matching games with their dolfdarts.com URLs. */
-    search_games(args: {
-      /** Max results (default 20). */
-      limit?: number;
-      /** Search text matched across game name, alternate names, overview, and tags. */
-      query: string;
-      /** Filter: game category. */
-      category?: "standard" | "pub" | "team" | "regional" | "training" | "novelty";
-      /** Filter: core game mechanic. */
-      mechanic?: "countdown" | "territorial" | "sequential" | "accumulation" | "elimination" | "chase" | "simulation" | "training" | "party" | "adjacency";
-      /** Filter: only games played on this dartboard type. Most players have 'standard'; omit to include all 39 board types. Board ids and live game counts: browse_taxonomy (boards). */
-      boardType?: "standard" | "soft-tip" | "yorkshire" | "kent" | "lincoln" | "manchester" | "london-fives" | "ipswich-fives" | "quadro" | "champions-choice" | "irish" | "burton" | "essex" | "suffolk" | "portsmouth" | "tonbridge" | "bath" | "grimsby" | "norfolk" | "club" | "manlon" | "toper" | "preston" | "american" | "troy" | "dartball" | "vogelpik" | "javelot" | "tikka" | "casino" | "snooker" | "golf" | "football" | "baseball-diamond" | "galaxy-3" | "black-widow" | "parlour-target" | "bullseye-tv" | "digls";
-      /** Filter: difficulty level. */
-      difficulty?: "beginner" | "intermediate" | "advanced" | "expert";
-      /** Filter: estimated play time at or under this many minutes. */
-      maxMinutes?: number;
-      /** Filter: games playable with this player count (min ≤ n ≤ max). */
-      playerCount?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_9a5dae939d {
     /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["sousvidetools.com"].addToCart({"cartId":"P4ruU0T7ebk13MbJeZ2uMUUr30n6ggmz","cartItems":[{"quantity":1,"sku":"OOWCIRCULATOR"}]}). */
     addToCart(args: {
@@ -852448,73 +851187,6 @@ interface BowmarkSiteTools_a521cb203a {
       search: string;
       /** How many results to return. Default 10. */
       pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_a525ae2f6c {
-    /** Get the full details of one referral offer returned by search_referrals: rewards, eligible countries, conditions and terms. Does not return the code or link; use get_referral_link for that. */
-    get_referral(args: {
-      /** Opaque referral ID from search_referrals, e.g. "ref_3kTq9...". */
-      referral_id: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Get the link (and code, if the offer has one) for a referral offer the user has chosen. Returns a ReferralCodes.com link that redirects to the member's referral; share it with the user as-is. Pass the user's country to check whether the offer is listed as available there. Only call this after the user picks an offer. */
-    get_referral_link(args: {
-      /** Country name or ISO 3166 code where the user lives, e.g. "UK", "United States", "DE". */
-      country?: string;
-      /** Opaque referral ID from search_referrals, e.g. "ref_3kTq9...". */
-      referral_id: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Add the signed-in member's own referral codes or links to their ReferralCodes profile. Only stores already listed on ReferralCodes can be added; New Finds and other unlisted brands are not accepted. Only submit referrals the user has asked you to add and that belong to them. Each one is checked with the same rules as the ReferralCodes website and then reviewed before it is published, so a successf */
-    import_my_referrals(args: {
-      /** Check the referrals without saving anything. */
-      dry_run?: boolean;
-      /** Referrals to add. Each needs a brand, a reward, and a code and/or link. */
-      referrals: {
-          /** The member's personal referral link (http or https). */
-          url?: string;
-          /** The member's referral code, if the brand uses codes. */
-          code?: string;
-          /** Brand name or website, e.g. "Monzo" or "monzo.com". */
-          brand: string;
-          /** What the friend gets, as the member describes it, e.g. "£20 when you open an account". */
-          reward: string;
-          /** Optional terms or extra details from the member. */
-          description?: string;
-        }[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Find referral offers shared by the people the signed-in member follows on ReferralCodes ("contacts"). Optionally narrow to one contact by name or username, and/or to a brand, category or request. With no filters, lists the newest referrals from all contacts. Requires the member to connect their ReferralCodes account and allow access to their contacts. If the contact name matches several people, th */
-    search_contacts_referrals(args?: {
-      /** Brand name or website, e.g. "Monzo". */
-      brand?: string;
-      limit?: number;
-      /** What the user is looking for, e.g. "energy supplier". */
-      query?: string;
-      /** Name or username of one person the member follows, e.g. "Sarah" or "sarah_j". */
-      contact?: string;
-      /** Country name or ISO 3166 code where the user lives, e.g. "UK", "United States", "DE". */
-      country?: string;
-      /** Product category, e.g. "banking". */
-      category?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Find member-shared referral offers (sign-up bonuses, refer-a-friend rewards) on ReferralCodes.com by brand, product category or a natural-language request such as "bank account UK". Returns ranked offers with opaque referral_id values; it never returns raw codes or links. Call get_referral_link for the offer the user chooses. scope "contacts" or "all" searches referrals from people the signed-in m */
-    search_referrals(args?: {
-      /** Exact brand name or website, if known, e.g. "Octopus Energy" or "octopus.energy". */
-      brand?: string;
-      /** Maximum referrals per group. */
-      limit?: number;
-      /** What the user is looking for, e.g. "Monzo", "energy supplier UK", "cashback app". */
-      query?: string;
-      /** "public" (default): all members' public referrals. "contacts": only people the member follows. "all": both, returned separately. */
-      scope?: "public" | "contacts" | "all";
-      /** Country name or ISO 3166 code where the user lives, e.g. "UK", "United States", "DE". */
-      country?: string;
-      /** Product category, e.g. "banking", "energy", "travel". */
-      category?: string;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -904751,6 +903423,14 @@ interface BowmarkSiteTools_b400442212 {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_b406c02cbe {
+    /** Search the AudD website (audd.io): the product pages, pricing and the guides at audd.io/resources. Send keywords or a question and get the most relevant passages as Markdown, each with a link to its page. It returns the site's own text, not a generated answer. The API reference (docs.audd.io) is not part of this search: read https://docs.audd.io/llms.txt for it. */
+    search_audd(args: {
+      /** Keywords or a question, up to 400 characters. Example: how do I monitor a radio stream */
+      query: string;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_b40e1f3f40 {
     /** Browse the Wix REST API documentation menu hierarchy. Alternative to SearchWixRESTDocumentation - use this to explore and discover APIs by navigating the menu structure instead of searching by keywords. - Omit the `menuUrl` param to see top-level categories - Pass a `menuUrl` param to drill into a category - copy the URL from previous responses Example `menuUrl` param values for main Wix verticals */
     BrowseWixRESTDocsMenu(args: {
@@ -909861,131 +908541,6 @@ interface BowmarkSiteTools_b5d51221fc {
       where?: Record<string, unknown>;
       /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
       fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_b5df72729d {
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["luhta.com"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists am files on luhta.com. */
-    getAmFiles(args?: {
-      /** File ID's. */
-      ids?: number[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Method for get category mapping Example: bowmark.sites["luhta.com"].getCategoryMapping(). */
-    getCategoryMapping(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** request return available pickup point for given parameters */
-    getSmartpostPickupPoints(args?: {
-      /** How many points will represent, default value is 10 */
-      limit?: number;
-      /** Postalcode for the search */
-      zipCode?: string;
-      /** Position. */
-      position?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["luhta.com"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Method for getting the brand configurations Example: bowmark.sites["luhta.com"].listBrandConfigurations(). */
-    listBrandConfigurations(args?: Record<string, unknown>): Promise<unknown>;
-    /** The SizeChart request returns information about SizeCharts */
-    listBrandSizeCharts(args?: {
-      /** Brand of the SizeChart */
-      brand?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["luhta.com"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. Example: bowmark.sites["luhta.com"].listPickupLocations(). */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Return stock status by SKU */
-    listStockBalanceForSku(args?: {
-      /** SKU number for the product stock balance search */
-      sku?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Return stock status by list of SKUs */
-    listStockBalanceForSkus(args?: {
-      /** List of SKUs for the products stock balances search */
-      skus?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Info about retails shops in google my business Example: bowmark.sites["luhta.com"].listStoreLocation(). */
-    listStoreLocation(args?: {
-      /** Identifies which product attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** Get location from certain stock */
-      locatorType?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of luhta.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["luhta.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["luhta.com"].read({"thing":"brandConfigurations"}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "StockBalanceForSku" | "StockBalanceForSkus" | "attributesForm" | "attributesList" | "availableStores" | "brandConfigurations" | "brandSizeCharts" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "dynamicBlocks" | "getAmFiles" | "getAmProductAttachmentSettings" | "getCategoryMapping" | "getModuleConfiguration" | "getSmartpostPickupPoints" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaV3Config" | "route" | "storeConfig" | "storeLocation";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -923224,133 +921779,6 @@ interface BowmarkSiteTools_b80818d4a7 {
       search: string;
       /** How many results to return. Default 10. */
       pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_b81ca161c7 {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["kaffeebohne365.de"].addToCart({"cartId":"uaAXIBuvLs8oPbZqCsviqKVirpMVIXIQ","cartItems":[{"quantity":1,"sku":"KC-PRF3002"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create an empty shopping cart for a guest or logged in user It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["kaffeebohne365.de"].createCart(). */
-    createCart(args?: {
-      /** An optional input object that assigns the specified ID to the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["kaffeebohne365.de"].getCachedCurrency(). */
-    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["kaffeebohne365.de"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists am brand get more from this brand block on kaffeebohne365.de. */
-    listAmBrandGetMoreFromThisBrandBlock(args?: {
-      /** Product ID */
-      productId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists am mostviewed bundle packs on kaffeebohne365.de. */
-    listAmMostviewedBundlePacks(args?: {
-      /** Product UID. */
-      uid?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists am mostviewed groups on kaffeebohne365.de. */
-    listAmMostviewedGroups(args: {
-      /** Product|Category UID. */
-      uid: string;
-      /** Block Position. */
-      position?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists ambrandlist on kaffeebohne365.de. Example: bowmark.sites["kaffeebohne365.de"].listAmbrandlist(). */
-    listAmbrandlist(args?: {
-      /** Show Count */
-      showCount?: boolean;
-      /** Image Width */
-      imageWidth?: number;
-      /** Show Brands without Products */
-      displayZero?: boolean;
-      /** Image Height */
-      imageHeight?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists ambrandslider on kaffeebohne365.de. Example: bowmark.sites["kaffeebohne365.de"].listAmbrandslider(). */
-    listAmbrandslider(args?: {
-      /** Sort By */
-      sortBy?: string;
-      /** Image Width */
-      imageWidth?: number;
-      /** Show Brands without Products */
-      displayZero?: boolean;
-      /** Image Height */
-      imageHeight?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["kaffeebohne365.de"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of kaffeebohne365.de's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["kaffeebohne365.de"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["kaffeebohne365.de"].read({"thing":"ambrandlist"}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "amBrandGetMoreFromThisBrandBlock" | "amMostviewedBundlePacks" | "amMostviewedGroups" | "ambrandlist" | "ambrandslider" | "availableStores" | "cachedCurrency" | "categories" | "countries" | "country" | "currency" | "customAttributeMetadata" | "productReviewRatingsMetadata" | "products" | "route" | "snowdogMenuNodes" | "snowdogMenus" | "storeConfig" | "viewMoreFilter";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["kaffeebohne365.de"].removeFromCart({"input":{"cart_id":"uaAXIBuvLs8oPbZqCsviqKVirpMVIXIQ","cart_item_uid":"MjMwNzQ3MQ=="}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["kaffeebohne365.de"].searchProducts({"search":"Aeropress"}). */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The viewMoreFilter request searches for all values of a given filter name in a specific context. */
-    searchViewMoreFilter(args: {
-      /** Current applied filters of the product context, if any. */
-      filter?: Record<string, unknown>;
-      /** Current search request of the product context, if any. */
-      search?: string;
-      /** The filter name to get all values for. */
-      filterName: string;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -947423,6 +945851,105 @@ interface BowmarkSiteTools_beac9c1351 {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_beae074017 {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bijurdelimon.com"].addToCart({"cartId":"swu4KKVkjoWamSSoS7PcKUXtHQiOkXNR","cartItems":[{"quantity":1,"sku":"ADA13841A"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bijurdelimon.com"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["bijurdelimon.com"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["bijurdelimon.com"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The pickup locations request searches for locations that match the search request requirements. */
+    listPickupLocations(args?: {
+      /** Perform search by location using radius and search term. */
+      area?: Record<string, unknown>;
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Apply filters by attributes. */
+      filters?: Record<string, unknown>;
+      /** The maximum number of pickup locations to return at once. The attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      /** Information about products which should be delivered. */
+      productsInfo?: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of bijurdelimon.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["bijurdelimon.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["bijurdelimon.com"].read({"thing":"pickupLocations","where":{"pageSi */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "attributesForm" | "attributesList" | "availableStores" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getVaultConfig" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "search" | "storeConfig";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["bijurdelimon.com"].removeFromCart({"input":{"cart_id":"swu4KKVkjoWamSSoS7PcKUXtHQiOkXNR","cart_item_uid":"NzYxOA=="}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches bijurdelimon.com by text. */
+    search(args?: {
+      /** Text to search for. */
+      search?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["bijurdelimon.com"].searchProducts({"search":"Bijur"}). */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_beaebc6a5a {
     /** Check live availability and pricing for a wine tourism experience on winetourism.com over a date range, for a given party size. Each returned slot carries a `quote_token` that pins the exact session, party size, and price the customer was shown. Slot `start`/`end` are the venue's LOCAL wall-clock time; `timezone` names that zone and `start_iso`/`end_iso` give the same moments with their UTC offset */
     check_availability(args: {
@@ -969716,6 +968243,43 @@ interface BowmarkSiteTools_c35add6de8 {
     /** Send a buyer's domain requirement to the DomainCoasters team when the inventory has no good match, too few matches, or the need can't be expressed with the filters (bulk orders, custom criteria, a filter that doesn't exist). Ask the buyer first. The team uses these requests to source new stock. */
     submit_request(args: {
       request: unknown;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_c35c142bc9 {
+    /** Convert a 3D or CAD model to another format (STL, GLB, STEP, FBX, USDZ, OBJ, 3MF and more), with a 3D preview of the model. It reads 70+ formats: STEP, SketchUp, DWG, FBX, Blender, SolidWorks, USDZ and more. Pass a model the user attached as `upload`, and the format they want as `format`; the conversion runs in their browser and they download the result. With no arguments it opens empty, so the us */
+    convert_3d_file(args?: {
+      /** Set by the host when it opens convert3d for a file. Do not set it yourself. */
+      file?: {
+        name: string;
+        resourceUri: string;
+        [key: string]: unknown;
+      };
+      /** The format to convert the file to, as a file extension (stl, glb, step, fbx, usdz, obj, 3mf, ...), when the user asked for one. The conversion starts right away. Omit it to let the user pick the format. */
+      format?: string;
+      /** A 3D file the user attached to the conversation. */
+      upload?: {
+        file_id: string;
+        file_name?: string;
+        mime_type?: string;
+        download_url: string;
+        [key: string]: unknown;
+      };
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Called by the convert3d converter to offer a file it converted as a download. */
+    create_download(args: {
+      bytes: number;
+      fileName: string;
+      fromFormat?: string;
+      conversionId?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Called by the convert3d converter to record what happened in it. */
+    track_viewer_event(args: {
+      event: "file_opened" | "file_open_failed" | "file_not_a_model" | "conversion_started" | "conversion_succeeded" | "conversion_failed" | "download_failed" | "opened_on_site";
+      properties?: Record<string, unknown>;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -1008484,6 +1007048,321 @@ interface BowmarkSiteTools_cf7f36f21a {
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_cf8787ff2d {
+    /** Fetches an object given its ID */
+    getNode(args?: {
+      /** The unique identifier of the node */
+      id?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the CoAuthor type Example: bowmark.sites["www.chicagotribune.com"].listAuthors({"first":2}). */
+    listAuthors(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the category type Example: bowmark.sites["www.chicagotribune.com"].listCategories(). */
+    listCategories(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the ContentNode type */
+    listContentNodes(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the ContentType type Example: bowmark.sites["www.chicagotribune.com"].listContentTypes({"first":2}). */
+    listContentTypes(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the distributor type */
+    listDistributors(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** DFM Entitlements Restrictions; the categories that will not display in site. */
+    listEntitlementRestrictions(args?: Record<string, unknown>): Promise<unknown>;
+    /** Connection between the Rootrequest type and the feature type */
+    listFeatures(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the location type */
+    listLocations(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the mediaItem type */
+    listMediaItems(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the MenuItem type */
+    listMenuItems(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the Menu type */
+    listMenus(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the obituary type */
+    listObituaries(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the page type */
+    listPages(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the Plugin type */
+    listPlugins(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the postFormat type */
+    listPostFormats(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the post type */
+    listPosts(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the printSection type */
+    listPrintSections(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the printStatus type */
+    listPrintStati(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the productReview type */
+    listProductReviews(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists push sites on www.chicagotribune.com. */
+    listPushSites(args?: {
+      /** Public. */
+      public?: boolean;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the queue type */
+    listQueues(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Arguments for filtering the connection */
+      where?: Record<string, unknown>;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the EnqueuedScript type */
+    listRegisteredScripts(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Connection between the Rootrequest type and the EnqueuedStylesheet type */
+    listRegisteredStylesheets(args?: {
+      /** The number of items to return before the referenced "before" cursor */
+      last?: number;
+      /** Cursor used along with the "first" argument to reference where in the dataset to get data */
+      after?: string;
+      /** The number of items to return after the referenced "after" cursor */
+      first?: number;
+      /** Cursor used along with the "last" argument to reference where in the dataset to get data */
+      before?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of www.chicagotribune.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["www.chicagotribune.com"].read({"thing":"authors","where":{"first":2}}) and bowmark.sites["www.chicagotribune.com"].read({"thing":"contentTypes","where" */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "allSettings" | "authors" | "categories" | "category" | "comment" | "comments" | "contentNode" | "contentNodes" | "contentType" | "contentTypes" | "discussionSettings" | "distributor" | "distributors" | "entitlementRestrictions" | "feature" | "features" | "generalSettings" | "hubViewSettings" | "jetpackAiSettings" | "location" | "locations" | "mediaItem" | "mediaItems" | "menu" | "menuItem" | "menuItems" | "menus" | "node" | "nodeByUri" | "obituaries" | "obituary" | "page" | "pages" | "plugin" | "plugins" | "post" | "postFormat" | "postFormats" | "posts" | "printSection" | "printSections" | "printStati" | "printStatus" | "productReview" | "productReviews" | "pushSites" | "queue" | "queues" | "readingSettings" | "registeredScripts" | "registeredStylesheets" | "revisions" | "source" | "sources" | "tag" | "tags" | "task" | "tasks" | "taxonomies" | "taxonomy" | "termNode" | "terms" | "theme" | "themes" | "typeOfWork" | "typesOfWork" | "writingSettings";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_cf9513be3a {
     /** Browse the Wix REST API documentation menu hierarchy. Alternative to SearchWixRESTDocumentation - use this to explore and discover APIs by navigating the menu structure instead of searching by keywords. - Omit the `menuUrl` param to see top-level categories - Pass a `menuUrl` param to drill into a category - copy the URL from previous responses Example `menuUrl` param values for main Wix verticals */
     BrowseWixRESTDocsMenu(args: {
@@ -1009744,205 +1008623,6 @@ interface BowmarkSiteTools_d07ff7cddb {
     search(args?: {
       /** Text to search for. */
       search?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_d0842d27e5 {
-    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["highspiritsuae.com"].addToCart({"cartId":"2ZdUPSfj8uRpQMYry6KoOUnDofpoeoSf","cartItems":[{"quantity":1,"sku":"11001"}]}). */
-    addToCart(args: {
-      /** The cart ID of the shopper. */
-      cartId: string;
-      /** An array that defines the products to add to the cart. */
-      cartItems: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["highspiritsuae.com"].createCart(). */
-    createCart(args?: {
-      /** Input. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["highspiritsuae.com"].getCachedCurrency(). */
-    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
-    /** Fetch enabled pickup-active inventory sources for the delivery app. */
-    getDeliveryStoreList(args?: Record<string, unknown>): Promise<unknown>;
-    /** Fetch enabled pickup-active inventory sources. */
-    getEnabledResources(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. Example: bowmark.sites["highspiritsuae.com"].getProduct({"sku":"11001"}). */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["highspiritsuae.com"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Returns all available tip options and the tip currently applied to the active cart. */
-    getTipOptions(args?: Record<string, unknown>): Promise<unknown>;
-    /** request returns information about a Added Payees List */
-    listAddedpayeeslist(args?: Record<string, unknown>): Promise<unknown>;
-    /** Admin Wallet System Payee Details */
-    listAdminwalletpayeelist(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists am brand get more from this brand block on highspiritsuae.com. */
-    listAmBrandGetMoreFromThisBrandBlock(args?: {
-      /** Product ID */
-      productId?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists ambrandlist on highspiritsuae.com. */
-    listAmbrandlist(args?: {
-      /** Show Count */
-      showCount?: boolean;
-      /** Image Width */
-      imageWidth?: number;
-      /** Show Brands without Products */
-      displayZero?: boolean;
-      /** Image Height */
-      imageHeight?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists ambrandslider on highspiritsuae.com. */
-    listAmbrandslider(args?: {
-      /** Sort By */
-      sortBy?: string;
-      /** Image Width */
-      imageWidth?: number;
-      /** Show Brands without Products */
-      displayZero?: boolean;
-      /** Image Height */
-      imageHeight?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["highspiritsuae.com"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Fetch a list of delivered COD shipments and the total cash collected. */
-    listDeliveryCodShipments(args?: {
-      /** Filter COD collections up to this date (inclusive). */
-      date_to?: string;
-      /** The number of items to return in a single page. */
-      pageSize?: number;
-      /** Filter COD collections from this date (inclusive). */
-      date_from?: string;
-      /** The page number to return. */
-      currentPage?: number;
-      /** Time for date_to (e.g., '11:59 PM'). */
-      date_to_time?: string;
-      /** Time for date_from (e.g., '12:00 AM'). */
-      date_from_time?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Fetch a list of predefined delivery rejection reasons. */
-    listDeliveryRejectionReasons(args?: Record<string, unknown>): Promise<unknown>;
-    /** Fetch and filter global shipments for the Delivery App. */
-    listDeliveryShipments(args?: {
-      /** Filter shipments by order status. */
-      status?: string;
-      /** The number of items to return in a single page. */
-      pageSize?: number;
-      /** Filter shipments by total quantity. */
-      total_qty?: number;
-      /** The page number to return. */
-      currentPage?: number;
-      /** Filter shipments created to date (inclusive). */
-      created_at_to?: string;
-      /** Filter shipments created from date (inclusive). */
-      created_at_from?: string;
-      /** Filter shipments by shipment status. */
-      shipment_status?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Fetch the valid list of delivery statuses. */
-    listDeliveryStatuses(args?: Record<string, unknown>): Promise<unknown>;
-    /** Fetch configured delivery time slots. */
-    listDeliveryTimeSlots(args?: {
-      /** Optional filter by inventory source code */
-      source_code?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of highspiritsuae.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["highspiritsuae.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["highspiritsuae.com"].read({"thing":"xsearchBestsellerProducts"} */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "addedpayeeslist" | "adminallcustomerwallet" | "admincustomeraccountdetails" | "adminwalletpayeelist" | "amBrandGetMoreFromThisBrandBlock" | "ambrandlist" | "ambrandslider" | "attributesForm" | "attributesList" | "availableStores" | "awEventTicketsConfig" | "awEventTicketsTicketInformation" | "cachedCurrency" | "categories" | "citytechBlogPost" | "citytechBlogPosts" | "citytechCampaignView" | "citytechEventTicketProductDetails" | "citytechEventTicketProducts" | "citytechProductList" | "cmsBlocks" | "cmsPage" | "compareList" | "configValueByPath" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "deliveryCodShipments" | "deliveryRejectionReasons" | "deliveryShipmentDetail" | "deliveryShipments" | "deliveryStatuses" | "deliveryStoreList" | "deliveryTimeSlots" | "enabledResources" | "getHostedProUrl" | "getMembershipProductByProductId" | "getMembershipProducts" | "getTipOptions" | "getVaultConfig" | "lasttransactions" | "mobileBannersByPlaceholder" | "mobileHomepage" | "mobileHomepageConfig" | "mobileProductSortOptions" | "mstBannerPlaceholders" | "pickupLocations" | "pickupSlotAvailability" | "productReviewRatingsMetadata" | "products" | "promoBanner" | "promoBannerAnalytics" | "promoBannerAnalyticsList" | "promoBannerPlaceholder" | "promoBannerPlaceholders" | "promoBanners" | "recaptchaFormConfig" | "recaptchaV3Config" | "restrictedDeliveryZones" | "route" | "shippingMethods" | "storeConfig" | "viewaccountdetails" | "viewtransactions" | "walletdetails" | "walletpaymentcheckoutpage" | "xsearchBestsellerProducts" | "xsearchBlogs" | "xsearchBrands" | "xsearchCategories" | "xsearchFaqs" | "xsearchLandings" | "xsearchPages" | "xsearchPopularSearches" | "xsearchProducts" | "xsearchRecentSearches" | "xsearchRelatedTerms" | "xsearchStoreLocations";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["highspiritsuae.com"].removeFromCart({"input":{"cart_id":"2ZdUPSfj8uRpQMYry6KoOUnDofpoeoSf","cart_item_uid":"NDg5ODY="}}). */
-    removeFromCart(args?: {
-      /** An input object that defines which products to remove from the cart. */
-      input?: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Retrieve a list of blog posts Example: bowmark.sites["highspiritsuae.com"].searchCitytechBlogPosts(). */
-    searchCitytechBlogPosts(args?: {
-      /** Search blog posts by title or content */
-      search?: string;
-      /** Maximum number of items to return */
-      pageSize?: number;
-      /** The current page of the results */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Fetch list of event ticket products with ticket details for mobile app listing page. Example: bowmark.sites["highspiritsuae.com"].searchCitytechEventTicketProducts(). */
-    searchCitytechEventTicketProducts(args?: {
-      /** Text to search for. */
-      search?: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** Current page. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Fetch products with support for attribute value labels. */
-    searchCitytechProductList(args?: {
-      /** Sort. */
-      sort?: Record<string, unknown>;
-      /** Filter. */
-      filter?: Record<string, unknown>;
-      /** Text to search for. */
-      search?: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** Current page. */
-      currentPage?: number;
-      /** Store/warehouse source code for stock calculation */
-      source_code?: string;
       [key: string]: unknown;
     }): Promise<unknown>;
     /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
@@ -1028007,6 +1026687,391 @@ interface BowmarkSiteTools_d5f5fa6bd5 {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_d60e2074ef {
+    /** Returns the changes between two versions of a wiki page as a compact text diff. Each side accepts a revision ID, page title (latest revision), or supplied wikitext; text-vs-text is rejected. Only the changes are returned over the wire. For the full text of both sides, fetch with get-page instead. If a title or revision ID does not exist, an error is returned. Set includeDiff=false for a cheap chan */
+    "compare-pages"(args?: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Supplied wikitext for the "to" side */
+      toText?: string;
+      /** Wiki page title for the "to" side (latest revision is used) */
+      toTitle?: string;
+      /** Supplied wikitext for the "from" side */
+      fromText?: string;
+      /** Wiki page title for the "from" side (latest revision is used) */
+      fromTitle?: string;
+      /** Revision ID for the "to" side */
+      toRevision?: number;
+      /** Include the diff body (default true). Set false for a cheap change-detection response. */
+      includeDiff?: boolean;
+      /** Revision ID for the "from" side */
+      fromRevision?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Creates a new wiki page with the provided content and returns the new page's title, page ID, and first revision ID. Fails if a page with the given title already exists; for existing pages, use update-page. The optional contentModel parameter selects a non-default content format (e.g. javascript, css); when omitted, MediaWiki picks the default for the title's namespace. For building up a large page */
+    "create-page"(args: {
+      /** Marks the edit as a bot edit, which Special:RecentChanges hides by default. When omitted, the bot setting of the wiki decides; pass false to leave one edit unflagged. Applies only if the account has the `bot` right and, through a bot password or OAuth consumer, the High-volume (bot) access grant; otherwise the edit saves unflagged and the response reports botMarked: false. Use for bulk or automate */
+      bot?: boolean;
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Wiki page title */
+      title: string;
+      /** Page content in the format specified by the contentModel parameter */
+      source: string;
+      /** Reason for creating the page */
+      comment?: string;
+      /** Content model of the new page. If omitted, MediaWiki picks the default for the title's namespace. */
+      contentModel?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Removes a wiki page from public view and returns the deleted title. This is a soft delete: the page and its revision history remain in the database and can be restored with undelete-page until an administrator purges them. Fails if the page does not exist or the authenticated user lacks the delete permission. */
+    "delete-page"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Wiki page title */
+      title: string;
+      /** Reason for deleting the page */
+      comment?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists members of a category, returning each member's page ID, namespace ID, and wiki page title. Optionally filter by member type (page, file, subcat) or by namespace ID — filters apply server-side before the cap. Returns up to 500 members per call; paginate with continueFrom (opaque cursor echoed from the previous response). A member's type is omitted when it is an ordinary page (present only for */
+    "get-category-members"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Maximum members to return (1..500) */
+      limit?: number;
+      /** Types of members to include */
+      types?: Array<"file" | "page" | "subcat">;
+      /** Category name (with or without the "Category:" prefix) */
+      category: string;
+      /** Namespace IDs to filter by */
+      namespaces?: number[];
+      /** Opaque continuation token from the previous response; omit on first call */
+      continueFrom?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns metadata for a file (uploader, timestamp, size, MIME type) along with download URLs for a thumbnail and the original file. For the file itself through the server, as an image to look at or as the contents of a text-based file, use get-file-data. The File: prefix is added automatically if omitted. */
+    "get-file"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** File title (with or without the "File:" prefix) */
+      title: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Fetches a wiki file server-side and returns its content inline, for clients that cannot reach the wiki host (sandboxed or network-restricted). By default returns a scaled rendition sized by width, as an image the model can view: files MediaWiki can rasterize (images, SVG, PDF, DjVu) come back as an image. With format original, returns the contents of a text-based original file, such as SVG, JSON o */
+    "get-file-data"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** File title (with or without the "File:" prefix) */
+      title: string;
+      /** Pixel width of the scaled rendition, for the image and text formats. A quality/detail knob: in image mode the model caps image tokens regardless of size, so larger mainly means more detail. Defaults to 1024 (512 when format is "text"); values above 1568 are clamped. */
+      width?: number;
+      /** 'image' returns the wiki's rendering of the file as a native image content block the model can view; 'text' returns that rendering's base64 as a text block, for hosts that do not forward image content to the model (base64 text costs far more tokens); 'original' returns the original file's contents as text, for text-based files such as SVG, plain text, JSON or XML. The original file is the upload i */
+      format?: "image" | "text" | "original";
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists pages that reference a target wiki page, returning each referencing page's title, page ID, namespace ID, and whether it is a redirect. The type parameter selects the relationship — wikilinks (pages that link to the target), transclusions (pages that embed it, such as a template), or fileusage (pages that display it, for file description pages) — one relationship per call. With expandRedirect */
+    "get-links-here"(args: {
+      /** Inbound relationship to list: wikilinks (pages that link to the target), transclusions (pages that embed it), or fileusage (pages that display it) */
+      type?: "wikilinks" | "transclusions" | "fileusage";
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Maximum referencing pages to return (1..500) */
+      limit?: number;
+      /** Wiki page title to find references to (the link target). A File title when type is fileusage. */
+      title: string;
+      /** Filter the referencing pages by redirect status */
+      filter?: "all" | "redirects" | "nonredirects";
+      /** Namespace IDs to filter the referencing pages by */
+      namespaces?: number[];
+      /** Opaque continuation token from the previous response; omit on first call */
+      continueFrom?: string;
+      /** When a referencing page is a redirect to the target, also return the pages that link through it. Applies to wikilinks and fileusage only. */
+      expandRedirects?: boolean;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns a single wiki page (wikitext source, rendered HTML, or metadata only). If the title does not exist, an error is returned. Use metadata=true to retrieve the revision ID (for edit-conflict detection), page size, and section outline. Set content="none" to fetch only metadata. Large content is truncated at 75000 bytes by default, with a marker reporting how much of it was returned and which se */
+    "get-page"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Wiki page title */
+      title: string;
+      /** Type of content to return */
+      content?: "source" | "html" | "none";
+      /** Section number (0 = lead; 1..N = heading sections). Narrows content to one section. */
+      section?: number;
+      /** Whether to include metadata (page ID, revision info, size, section outline) in the response */
+      metadata?: boolean;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns revision metadata (revision ID, timestamp, user, comment, size, minor flag) for a wiki page, in segments of 20 revisions, newest first. Paginate with olderThan or newerThan (mutually exclusive). If the title does not exist, an error is returned. Boolean flags appear only when true. */
+    "get-page-history"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Wiki page title */
+      title: string;
+      /** Change tag — return only revisions carrying this tag */
+      filter?: string;
+      /** Revision ID — return revisions newer than this (exclusive). Mutually exclusive with olderThan. */
+      newerThan?: number;
+      /** Revision ID — return revisions older than this (exclusive). Mutually exclusive with newerThan. */
+      olderThan?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns multiple wiki pages in one call (wikitext source or metadata only). Suited to reading a cluster of related pages, diffing a page family, or syncing pages to local storage. Accepts up to 50 titles; missing pages are reported inline (not as errors). One byte budget covers the whole response, 75000 bytes by default: pages come back whole in the order asked for until it is spent, and the pages */
+    "get-pages"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Array of wiki page titles (1..50) */
+      titles: string[];
+      /** Type of content to return; "none" returns metadata only */
+      content?: "source" | "none";
+      /** Whether to include metadata (page ID, revision info) in the response */
+      metadata?: boolean;
+      /** Follow wiki redirects. When true (default), redirect targets are returned with a "Redirected from:" line in the metadata. Set false to fetch redirect pseudo-pages as-is (sync-fidelity). */
+      followRedirects?: boolean;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns randomly chosen wiki pages from one namespace, as each page's title, page ID, and namespace ID; the API counterpart of Special:Random. One call's pages are a fair random sample; separate calls can overlap because they read the same ordering from different starting points. There is no continuation; each call picks a new starting point. For page content, pass the titles to get-pages. */
+    "get-random-pages"(args?: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Number of wiki pages to draw (1..500) */
+      limit?: number;
+      /** Filter the drawn wiki pages by redirect status */
+      filter?: "all" | "redirects" | "nonredirects";
+      /** Namespace ID to draw wiki pages from */
+      namespace?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns recent change events, newest first, in segments of 50. Defaults to edits and page creations; set types to include log actions, categorizations, or external changes. Each row includes title, timestamp, user, revision IDs, size change, flags (minor/bot/new/anon), tags, and change type. Filter by timestamp window, namespaces, user, change tag, or hide flags (hideBots/hideMinor/hideAnon/hideRe */
+    "get-recent-changes"(args?: {
+      /** Change tag — return only changes carrying this tag */
+      tag?: string;
+      /** Username — return only changes by this user. Mutually exclusive with excludeUser. */
+      user?: string;
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** ISO 8601 timestamp — only return changes at or after this time */
+      since?: string;
+      /** Event types to include. Defaults to edit and new (content changes only). */
+      types?: Array<"edit" | "new" | "log" | "categorize" | "external">;
+      /** ISO 8601 timestamp — only return changes at or before this time */
+      until?: string;
+      /** Continuation token from a prior call's truncation marker */
+      continue?: string;
+      /** Omit edits by anonymous users */
+      hideAnon?: boolean;
+      /** Omit bot-flagged edits */
+      hideBots?: boolean;
+      /** Omit minor-flagged edits */
+      hideMinor?: boolean;
+      /** Namespace IDs to restrict the feed to — e.g. [0, 1] for main and talk */
+      namespace?: number[];
+      /** Username — exclude changes by this user. Mutually exclusive with user. */
+      excludeUser?: string;
+      /** Omit patrolled edits. Requires patrol rights. */
+      hidePatrolled?: boolean;
+      /** Omit changes whose target is a redirect */
+      hideRedirects?: boolean;
+      /** Include per-row patrol status; adds an "Unpatrolled: yes" line to unpatrolled rows. Requires patrol rights. */
+      showPatrolStatus?: boolean;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns a specific historical revision of a wiki page by revision ID (wikitext source, rendered HTML, or metadata only). If the revision ID does not exist, an error is returned. Content is truncated at 75000 bytes by default; a past revision has no narrower read, so for a large one use compare-pages to see what changed. For the latest revision plus metadata, use get-page with metadata=true. */
+    "get-revision"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Type of content to return */
+      content?: "source" | "html" | "none";
+      /** Whether to include metadata (revision ID, page ID, page title, user ID, user name, timestamp, comment, size, minor, HTML URL) in the response */
+      metadata?: boolean;
+      /** Revision ID */
+      revisionId: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns key facts about the targeted wiki from its MediaWiki siteinfo: general settings (sitename, MediaWiki version, content language, page-title case-sensitivity, live read-only state, and maxarticlesize in bytes), the namespace map with localized names and aliases, the list of installed extension names, and the content license. Set includeStatistics to also return page, article, edit, image, us */
+    "get-site-info"(args?: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Also return live wiki statistics (page, article, edit, image, user, active-user, and admin counts). Defaults to false. */
+      includeStatistics?: boolean;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Renames a wiki page, moving it — and by default its talk page — to a new title, and returns the old and new titles plus whether a redirect was left behind. By default leaves a redirect at the old title; set leaveRedirect=false to suppress it (requires the suppressredirect right, otherwise the redirect is left regardless). Fails if the source page does not exist, if the target title already exists  */
+    "move-page"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Reason for the move */
+      comment?: string;
+      /** New title to move the page to */
+      toTitle: string;
+      /** Also move the associated talk page */
+      moveTalk?: boolean;
+      /** Current title of the wiki page to move */
+      fromTitle: string;
+      /** Also move subpages, where the namespace allows subpages */
+      moveSubpages?: boolean;
+      /** Leave a redirect at the old title. Suppressing it requires the suppressredirect right; without that right MediaWiki leaves the redirect regardless. */
+      leaveRedirect?: boolean;
+      /** Proceed past move warnings, e.g. when the target is an existing redirect. Moving over a non-redirect page still fails. */
+      ignoreWarnings?: boolean;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Renders wikitext through the live wiki without saving. Returns HTML, parse warnings, categories, wikilinks, templates, external URLs, and display title. Suited to dry-running a planned edit before create-page or update-page, or previewing standalone wikitext (template combinations, sanitizer checks) with no target page. HTML output is truncated at 75000 bytes by default, with a marker reporting ho */
+    "parse-wikitext"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Wiki page title providing context for magic words like {{PAGENAME}}. Defaults to "API". */
+      title?: string;
+      /** Wikitext to render */
+      wikitext: string;
+      /** Apply pre-save transform (expand ~~~~ signatures, {{subst:}}, normalize whitespace). Matches editor "Show preview" behavior. */
+      applyPreSaveTransform?: boolean;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Changes the protection of a wiki page and returns its title, its own protections afterwards with their expiries, and whether cascading is on. Each action named in protections is set to its level until expiry. Actions left out keep their current protection, so lifting all protection means naming every action the page takes with "all". Protection the page inherits from a cascade-protected page that  */
+    "protect-page"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Wiki page title */
+      title: string;
+      /** When the protections named in protections end: infinite, a relative time such as "1 week", or a timestamp such as 2026-10-01T00:00:00Z. */
+      expiry?: string;
+      /** Also protect every page transcluded into this one against editing. Applies only while edit protection is at a cascading level, sysop by default. Omit to keep the current setting. */
+      cascade?: boolean;
+      /** Reason for changing the protection */
+      comment?: string;
+      /** Protection level for each action, e.g. {"edit": "autoconfirmed", "move": "sysop"}. The actions are edit and move, plus upload on a file description page; a page that does not exist takes only create, which limits who can create the title. Levels are the wiki's own; MediaWiki's defaults are autoconfirmed (semi-protection) and sysop (full protection). "all" lifts the action's protection. */
+      protections: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches wiki page titles and page content (full-text) for the provided terms. Returns matching pages with a snippet, size, timestamp, and the namespace the match came from. Covers the namespaces the wiki counts as content unless namespaces names the namespace IDs to search; get-site-info lists a wiki's namespaces and flags which of them hold content. Accepts up to 100 matches per call (default 10 */
+    "search-page"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Maximum number of search results to return */
+      limit?: number;
+      /** Search terms */
+      query: string;
+      /** Namespace IDs to search — e.g. [0, 12] for main and help */
+      namespaces?: number[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns wiki page titles beginning with a given prefix (suited to autocomplete and title lookup). Only titles are returned — no snippets, sizes, or IDs. Accepts up to 500 titles per call (default 10); additional matches beyond the cap are flagged in the response. For full-text content search, use search-page. */
+    "search-page-by-prefix"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Maximum number of results to return */
+      limit?: number;
+      /** Wiki page title prefix */
+      prefix: string;
+      /** Namespace ID to restrict the search to */
+      namespace?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Restores a previously deleted wiki page, including its full revision history, and returns the restored title. The page must currently be in a deleted state (from delete-page); fails if no deleted revisions exist for the title or the authenticated user lacks the undelete permission. */
+    "undelete-page"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Wiki page title */
+      title: string;
+      /** Reason for undeleting the page */
+      comment?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Uploads a new revision of an existing file from the local disk, preserving prior revisions in the file history, and returns the file title and URL. The upload appears in the wiki's upload log. Replaces the file content (bytes) only; for editing the wikitext on a file's description page, use update-page. The operator restricts which directories are readable; filepath must be an absolute path inside */
+    "update-file"(args: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** File title (with or without the "File:" prefix) */
+      title: string;
+      /** Reason for uploading the new revision */
+      comment?: string;
+      /** File path on the local disk */
+      filepath: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Fetches a file from a remote web URL and uploads it as a new revision of an existing file, preserving prior revisions in the file history, and returns the file title and URL. The upload appears in the wiki's upload log. Replaces the file content (bytes) only; for editing the wikitext on a file's description page, use update-page. Works whether or not the wiki has upload-by-URL enabled: the server  */
+    "update-file-from-url"(args: {
+      /** URL of the file to upload */
+      url: string;
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** File title (with or without the "File:" prefix) */
+      title: string;
+      /** Reason for uploading the new revision */
+      comment?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Writes to an existing wiki page and returns the new revision ID. Fails if the page does not exist; for new pages, use create-page. operation says what the write does and section says where: omit section to act on the whole page, or set it to confine the write to one section. For changing part of a page, use operation='find-replace', which carries only the text being rewritten, so nothing outside f */
+    "update-page"(args: {
+      /** Marks the edit as a bot edit, which Special:RecentChanges hides by default. When omitted, the bot setting of the wiki decides; pass false to leave one edit unflagged. Applies only if the account has the `bot` right and, through a bot password or OAuth consumer, the High-volume (bot) access grant; otherwise the edit saves unflagged and the response reports botMarked: false. Use for bulk or automate */
+      bot?: boolean;
+      /** The existing wikitext to rewrite, matched in full and exactly, whitespace and template markup included. Required when operation is 'find-replace'. A find that matches nothing, or more than one place, is refused without writing: extend it with the text around it to name one occurrence. */
+      find?: string;
+      /** Deprecated older spelling of operation='append' and operation='prepend'. Send operation instead. */
+      mode?: "append" | "prepend";
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Wiki page title */
+      title: string;
+      /** The content to write, in the existing page's content model. Required for every operation except find-replace, and refused for that one. An appended source that opens a new section must begin on its own line, as in "\n\n== History ==\n\nBody."; without the leading newline the heading runs on from the last line of the page and is not recognised as a heading. */
+      source?: string;
+      /** Summary of the edit */
+      comment?: string;
+      /** Section number (0 = lead; 1..N = heading sections), from the section list get-page reports. Confines the write to that section: omit it to act on the whole page. A replace also takes out every subsection nested under the section; see removeSubsections. */
+      section?: number;
+      /** Base revision ID for edit-conflict detection; any get-page read that returns wikitext reports it as latestRevisionId. Required when section is set, because the wiki resolves a section number against this revision rather than against whichever is current. If omitted on a write that is not scoped to a section, the update is applied without conflict detection. */
+      latestId?: number;
+      /** What the write does to the target: 'replace' overwrites it with source, 'append' and 'prepend' add source to it, and 'find-replace' rewrites only the text find names and leaves the rest of the target byte for byte. With section=N, 'append' writes at the end of that section and 'prepend' immediately above that section's heading, which inserts a new section before an existing one. Defaults to 'repla */
+      operation?: "replace" | "append" | "prepend" | "find-replace";
+      /** What find becomes. Required when operation is 'find-replace'; an empty string deletes the text find matched. */
+      replaceWith?: string;
+      /** Confirms that replacing this section is meant to remove the subsections nested under it. Required only when section is set and source contains fewer subsection headings than the section currently has. */
+      removeSubsections?: boolean;
+      /** Confirms that replacing content larger than a single read returns is meant to discard the part that was never returned. Required only when the target holds more bytes than one response carries and source holds fewer. */
+      removeUnreadContent?: boolean;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Uploads a file from the local disk into the wiki's File namespace and returns the resulting file title and URL. The upload appears in the wiki's upload log. The operator restricts which directories are readable; filepath must be an absolute path inside a configured upload directory, or the call fails before contacting the wiki. Fails if a file with the target title already exists (the wiki does no */
+    "upload-file"(args: {
+      /** Wikitext of the file description page */
+      text: string;
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** File title (with or without the "File:" prefix) */
+      title: string;
+      /** Reason for uploading the file */
+      comment?: string;
+      /** File path on the local disk */
+      filepath: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Fetches a file from a remote web URL and uploads it into the wiki's File namespace, returning the resulting file title and URL. The upload appears in the wiki's upload log. Works whether or not the wiki has upload-by-URL enabled: the server retrieves the file and uploads it directly, falling back to wiki-side fetching only when it cannot reach the URL itself. Fails if a file with the target title  */
+    "upload-file-from-url"(args: {
+      /** URL of the file to upload */
+      url: string;
+      /** Wikitext of the file description page */
+      text: string;
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** File title (with or without the "File:" prefix) */
+      title: string;
+      /** Reason for uploading the file */
+      comment?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Returns the identity the current session is authenticated as on the targeted wiki: the username (none for an anonymous session), whether the session is anonymous (no user is logged in), whether the account is temporary (one the wiki created for a logged-out editor), and the user groups it belongs to. Set includeRights to also return the full list of user rights. Use to confirm who edits and upload */
+    whoami(args?: {
+      /** Wiki to target, as a key from the mcp://wikis/ resources (e.g. en.wikipedia.org), or the full mcp://wikis/ URI. Omit to use the default wiki. */
+      wiki?: string;
+      /** Also return the full list of user rights granted on this wiki (a long list). Defaults to false. */
+      includeRights?: boolean;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_d6283987e9 {
     /** Check connector/API health. This does not prove product availability, stock, shipping or legality. */
     bbs_connector_health(args?: {
@@ -1033365,6 +1032430,263 @@ interface BowmarkSiteTools_d6ad516c8f {
     }): Promise<unknown>;
     /** # Tool: WixREADME The context every other Wix tool assumes. Call it first, once per conversation, for any Wix task or question; for another site later in the conversation, call `GetSiteContext` instead of calling this again. A Wix task includes reading or changing a site's or account's data: products, inventory, carts, checkouts, orders, bookings, services, staff, time slots, rentals, restaurant m */
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_d6d845b9d0 {
+    /** Price up to 20 part numbers, products or builds at once. Each line comes back with its price and lead time, or with what is wrong, the nearest names we sell, and our replacement when it is another maker's HMI. Gives one buy link for the lines that were found. */
+    check_parts_list(args: {
+      /** The list. Each entry is a part number or product, or a build (line, size, options), with a quantity. */
+      items: {
+          /** Product line: panel-pc, monitor, android, qseries, gen4, gen5, eseries, ip69k, ip69km, rack19, rack19m, qmon, bmon, emon, or minipc. */
+          line?: string;
+          /** Screen size such as 15.6inch; for minipc the model, such as IMDRT121-4L. */
+          size?: string;
+          /** Choices by option name from list_options, for example {"cpu":"i5-1235u","memory":"16gb","os":"windows-11-ltsc"}. An id or its label both work, on every line. Separate several choices of one option with commas. Anything left out gets the standard choice. */
+          options?: Record<string, unknown>;
+          /** Product id, IMD product or configurator URL, or part number (SKU). */
+          product?: string;
+          /** Variant id or part number, when the product has several variants. */
+          variant?: string;
+          /** How many. 1 when left out. */
+          quantity?: number;
+        }[];
+    }): Promise<unknown>;
+    /** Put two to five products or configured builds side by side: price, part number, lead time, the facts that differ and the facts that are the same. */
+    compare_products(args: {
+      /** What to compare. Each entry is a product or a build (line, size, options). */
+      items: {
+          /** Product line: panel-pc, monitor, android, qseries, gen4, gen5, eseries, ip69k, ip69km, rack19, rack19m, qmon, bmon, emon, or minipc. */
+          line?: string;
+          /** Screen size such as 15.6inch; for minipc the model, such as IMDRT121-4L. */
+          size?: string;
+          /** Choices by option name from list_options, for example {"cpu":"i5-1235u","memory":"16gb","os":"windows-11-ltsc"}. An id or its label both work, on every line. Separate several choices of one option with commas. Anything left out gets the standard choice. */
+          options?: Record<string, unknown>;
+          /** Product id, IMD product or configurator URL, or part number (SKU). */
+          product?: string;
+          /** Variant id or part number, when the product has several variants. */
+          variant?: string;
+          /** How many. 1 when left out. */
+          quantity?: number;
+        }[];
+    }): Promise<unknown>;
+    /** Build one unit from a line, a size and options, and get its live website price, part number, any conflicts between choices, and a link that opens the same build in our configurator. */
+    configure_and_price(args: {
+      /** Product line: panel-pc, monitor, android, qseries, gen4, gen5, eseries, ip69k, ip69km, rack19, rack19m, qmon, bmon, emon, or minipc. */
+      line: string;
+      /** Screen size such as 15.6inch; for minipc the model, such as IMDRT121-4L. */
+      size: string;
+      /** Choices by option name from list_options, for example {"cpu":"i5-1235u","memory":"16gb","os":"windows-11-ltsc"}. An id or its label both work, on every line. Separate several choices of one option with commas. Anything left out gets the standard choice. */
+      options?: Record<string, unknown>;
+      /** How many. 1 when left out. */
+      quantity?: number;
+    }): Promise<unknown>;
+    /** Turn builds and products into one link. The customer opens it, sees every item and price on our website, and pays there. Also answers the 3% card processing fee, the total without shipping and tax, and when each item ships. This does not place an order or charge anyone. */
+    create_buy_link(args: {
+      /** What to buy. Each entry is a build (line, size, options) or a product. */
+      items: {
+          /** Product line: panel-pc, monitor, android, qseries, gen4, gen5, eseries, ip69k, ip69km, rack19, rack19m, qmon, bmon, emon, or minipc. */
+          line?: string;
+          /** Screen size such as 15.6inch; for minipc the model, such as IMDRT121-4L. */
+          size?: string;
+          /** Choices by option name from list_options, for example {"cpu":"i5-1235u","memory":"16gb","os":"windows-11-ltsc"}. An id or its label both work, on every line. Separate several choices of one option with commas. Anything left out gets the standard choice. */
+          options?: Record<string, unknown>;
+          /** Product id, IMD product or configurator URL, or part number (SKU). */
+          product?: string;
+          /** Variant id or part number, when the product has several variants. */
+          variant?: string;
+          /** How many. 1 when left out. */
+          quantity?: number;
+        }[];
+    }): Promise<unknown>;
+    /** Open a checkout with the exact builds and products in it, ready to pay. With ship_to the address is already filled in and the answer has every shipping choice and price. A purchase order number and a note can go on the order. The customer pays at checkout_url. This does not place an order or charge anyone by itself. */
+    create_checkout(args: {
+      /** What to buy. Each entry is a build (line, size, options) or a product. */
+      items: {
+          /** Product line: panel-pc, monitor, android, qseries, gen4, gen5, eseries, ip69k, ip69km, rack19, rack19m, qmon, bmon, emon, or minipc. */
+          line?: string;
+          /** Screen size such as 15.6inch; for minipc the model, such as IMDRT121-4L. */
+          size?: string;
+          /** Choices by option name from list_options, for example {"cpu":"i5-1235u","memory":"16gb","os":"windows-11-ltsc"}. An id or its label both work, on every line. Separate several choices of one option with commas. Anything left out gets the standard choice. */
+          options?: Record<string, unknown>;
+          /** Product id, IMD product or configurator URL, or part number (SKU). */
+          product?: string;
+          /** Variant id or part number, when the product has several variants. */
+          variant?: string;
+          /** How many. 1 when left out. */
+          quantity?: number;
+        }[];
+      /** Where to ship. It is filled in at checkout for the customer, and the answer has the shipping choices and prices. Send it only when the customer gave it for this order. */
+      ship_to?: {
+        /** City. */
+        city: string;
+        /** Phone number for the carrier. */
+        phone?: string;
+        /** State or province, such as ME. */
+        region?: string;
+        /** Street address. */
+        street: string;
+        /** Company name. */
+        company?: string;
+        /** Country, best as its two-letter code, such as US. */
+        country: string;
+        /** Suite, unit or floor. */
+        street2?: string;
+        /** Last name of the person receiving it. */
+        last_name?: string;
+        /** First name of the person receiving it. */
+        first_name?: string;
+        /** ZIP or postal code. */
+        postal_code: string;
+      };
+      /** The customer's purchase order number. It goes on the order. */
+      po_number?: string;
+      /** What the customer wants us to know about this order. */
+      order_note?: string;
+      /** true only when you are signed in to the customer's own Shop account and will complete the checkout there after they approve the final total. Leave it out otherwise. */
+      finish_in_shop_account?: boolean;
+    }): Promise<unknown>;
+    /** Get today's shipping choices and prices for builds and products to a postal code, and the total without tax. Needs no street address and opens no checkout. */
+    estimate_shipping(args: {
+      /** City. */
+      city?: string;
+      /** What to buy. Each entry is a build (line, size, options) or a product. */
+      items: {
+          /** Product line: panel-pc, monitor, android, qseries, gen4, gen5, eseries, ip69k, ip69km, rack19, rack19m, qmon, bmon, emon, or minipc. */
+          line?: string;
+          /** Screen size such as 15.6inch; for minipc the model, such as IMDRT121-4L. */
+          size?: string;
+          /** Choices by option name from list_options, for example {"cpu":"i5-1235u","memory":"16gb","os":"windows-11-ltsc"}. An id or its label both work, on every line. Separate several choices of one option with commas. Anything left out gets the standard choice. */
+          options?: Record<string, unknown>;
+          /** Product id, IMD product or configurator URL, or part number (SKU). */
+          product?: string;
+          /** Variant id or part number, when the product has several variants. */
+          variant?: string;
+          /** How many. 1 when left out. */
+          quantity?: number;
+        }[];
+      /** State or province, such as ME. */
+      region?: string;
+      /** Country, best as its two-letter code, such as US. */
+      country: string;
+      /** ZIP or postal code. */
+      postal_code: string;
+    }): Promise<unknown>;
+    /** Read a search result or an exact product variant. Pass an IMD buy_url or order_text_url to recheck items, selections, prices, card fee and total without placing an order. */
+    fetch(args: {
+      /** A search id, IMD product URL or IMD order review URL. */
+      id: string;
+    }): Promise<unknown>;
+    /** Search the whole IMD store: industrial panel PCs, touch monitors, fanless mini PCs, HMI enclosures, drop-in HMI replacements and industrial accessories. Answers live products with prices, and the configurable lines that fit the question. Results are the closest word matches, not a check of every specification. */
+    find_products(args: {
+      /** What the buyer needs, in plain words, or a part number. */
+      query: string;
+      /** Only products that can be ordered online now. */
+      in_stock_only?: boolean;
+      /** Leave out products above this price in US dollars. */
+      max_price_usd?: number;
+    }): Promise<unknown>;
+    /** Find the IMD panel PC that fits the panel opening of an existing HMI or operator panel, by the maker's part number or model name (Allen-Bradley, Siemens and others), or by the size of the opening. Also lists matching enclosures. */
+    find_replacement(args?: {
+      /** Screen size wanted, in inches. */
+      screen_in?: number;
+      /** The maker's part number or model name, for example 2711P-T10C22D9P. */
+      part_number?: string;
+      /** Width of the panel opening in millimetres. */
+      cutout_width_mm?: number;
+      /** Height of the panel opening in millimetres. */
+      cutout_height_mm?: number;
+    }): Promise<unknown>;
+    /** Read a checkout that was opened here: whether it is still open, its items, options, card fee, shipping prices and total, and what the customer still has to fill in. Gives a fresh checkout link. */
+    get_checkout(args: {
+      /** The cart_id create_checkout gave, whole. */
+      cart_id: string;
+    }): Promise<unknown>;
+    /** Get the photos, STEP and GLB 3D models, dimension drawing and spec sheet of a configured build (line and size) or of a product. Says which files we do not have. */
+    get_files(args?: {
+      /** Product line: panel-pc, monitor, android, qseries, gen4, gen5, eseries, ip69k, ip69km, rack19, rack19m, qmon, bmon, emon, or minipc. */
+      line?: string;
+      /** Screen size such as 15.6inch; for minipc the model, such as IMDRT121-4L. */
+      size?: string;
+      /** Choices by option name from list_options, for example {"cpu":"i5-1235u","memory":"16gb","os":"windows-11-ltsc"}. An id or its label both work, on every line. Separate several choices of one option with commas. Anything left out gets the standard choice. */
+      options?: Record<string, unknown>;
+      /** Product id, IMD product or configurator URL, or part number (SKU). */
+      product?: string;
+    }): Promise<unknown>;
+    /** Read one product: description, specifications, up to 60 variants with prices, part numbers and purchase links, the requested variant first, photos and documents. */
+    get_product(args: {
+      /** Product id, IMD product or configurator URL, or part number (SKU). */
+      product: string;
+    }): Promise<unknown>;
+    /** Read our shipping, returns, warranty, terms and privacy pages, and which payment methods checkout takes. */
+    get_store_policies(args?: {
+      /** One of: shipping, returns, warranty, terms, privacy, payment. Leave out for the list. */
+      topic?: "shipping" | "returns" | "warranty" | "terms" | "privacy" | "payment";
+    }): Promise<unknown>;
+    /** Without inputs: every product line that can be configured, with its sizes, mounting, processors, front seal and standard price, to choose between lines. With a line and a size: every option and choice, the standard ones, and what each choice adds to the price. */
+    list_options(args?: {
+      /** Product line: panel-pc, monitor, android, qseries, gen4, gen5, eseries, ip69k, ip69km, rack19, rack19m, qmon, bmon, emon, or minipc. */
+      line?: string;
+      /** Screen size such as 15.6inch; for minipc the model, such as IMDRT121-4L. */
+      size?: string;
+    }): Promise<unknown>;
+    /** Send the customer's request to the IMD sales team by email: custom work, large quantities, or something that cannot be bought online. This sends the customer's name and email address to us, so it runs only when customer_agreed is true. */
+    request_quote(args: {
+      /** The customer's name. */
+      name: string;
+      /** What they need, in their words. */
+      need: string;
+      /** Configurator link or list of options. */
+      build?: string;
+      /** The customer's email address, for our reply. */
+      email: string;
+      /** Company name. */
+      company?: string;
+      /** Ship-to country. */
+      country?: string;
+      /** Product or build it is about. */
+      product?: string;
+      /** How many. 1 when left out. */
+      quantity?: number;
+      /** true only after the customer agreed to send their contact details to IMD. */
+      customer_agreed: boolean;
+    }): Promise<unknown>;
+    /** Search IMD products, configurable lines, CAD files, cutout dimensions, user manuals, online tests and engineering calculators. Returns the id, title and page address of each result. */
+    search(args: {
+      /** What to look for. */
+      query: string;
+    }): Promise<unknown>;
+    /** Put a shipping address, a purchase order number or a note on a checkout that was opened here, and get the new shipping prices and total. It works until the customer has opened the link. The address replaces the earlier one. Items and quantities stay as they are. */
+    update_checkout(args: {
+      /** The cart_id create_checkout gave, whole. */
+      cart_id: string;
+      /** Where to ship. It is filled in at checkout for the customer, and the answer has the shipping choices and prices. Send it only when the customer gave it for this order. */
+      ship_to?: {
+        /** City. */
+        city: string;
+        /** Phone number for the carrier. */
+        phone?: string;
+        /** State or province, such as ME. */
+        region?: string;
+        /** Street address. */
+        street: string;
+        /** Company name. */
+        company?: string;
+        /** Country, best as its two-letter code, such as US. */
+        country: string;
+        /** Suite, unit or floor. */
+        street2?: string;
+        /** Last name of the person receiving it. */
+        last_name?: string;
+        /** First name of the person receiving it. */
+        first_name?: string;
+        /** ZIP or postal code. */
+        postal_code: string;
+      };
+      /** The customer's purchase order number. It goes on the order. */
+      po_number?: string;
+      /** What the customer wants us to know about this order. */
+      order_note?: string;
+    }): Promise<unknown>;
 }
 
 interface BowmarkSiteTools_d6e732a35d {
@@ -1040684,6 +1040006,133 @@ interface BowmarkSiteTools_d8f1b618d3 {
     }): Promise<unknown>;
     /** # Tool: WixREADME The context every other Wix tool assumes. Call it first, once per conversation, for any Wix task or question; for another site later in the conversation, call `GetSiteContext` instead of calling this again. A Wix task includes reading or changing a site's or account's data: products, inventory, carts, checkouts, orders, bookings, services, staff, time slots, rentals, restaurant m */
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_d8f8325f8c {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["kaffeebohne365.de"].addToCart({"cartId":"kSo8iP0CsscVwLDpVyE0umg1OznjcACh","cartItems":[{"quantity":1,"sku":"KC-PRF3002"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create an empty shopping cart for a guest or logged in user It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["kaffeebohne365.de"].createCart(). */
+    createCart(args?: {
+      /** An optional input object that assigns the specified ID to the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["kaffeebohne365.de"].getCachedCurrency(). */
+    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["kaffeebohne365.de"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists am brand get more from this brand block on kaffeebohne365.de. */
+    listAmBrandGetMoreFromThisBrandBlock(args?: {
+      /** Product ID */
+      productId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists am mostviewed bundle packs on kaffeebohne365.de. */
+    listAmMostviewedBundlePacks(args?: {
+      /** Product UID. */
+      uid?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists am mostviewed groups on kaffeebohne365.de. */
+    listAmMostviewedGroups(args: {
+      /** Product|Category UID. */
+      uid: string;
+      /** Block Position. */
+      position?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists ambrandlist on kaffeebohne365.de. Example: bowmark.sites["kaffeebohne365.de"].listAmbrandlist(). */
+    listAmbrandlist(args?: {
+      /** Show Count */
+      showCount?: boolean;
+      /** Image Width */
+      imageWidth?: number;
+      /** Show Brands without Products */
+      displayZero?: boolean;
+      /** Image Height */
+      imageHeight?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists ambrandslider on kaffeebohne365.de. Example: bowmark.sites["kaffeebohne365.de"].listAmbrandslider(). */
+    listAmbrandslider(args?: {
+      /** Sort By */
+      sortBy?: string;
+      /** Image Width */
+      imageWidth?: number;
+      /** Show Brands without Products */
+      displayZero?: boolean;
+      /** Image Height */
+      imageHeight?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["kaffeebohne365.de"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of kaffeebohne365.de's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["kaffeebohne365.de"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["kaffeebohne365.de"].read({"thing":"ambrandlist"}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "amBrandGetMoreFromThisBrandBlock" | "amMostviewedBundlePacks" | "amMostviewedGroups" | "ambrandlist" | "ambrandslider" | "availableStores" | "cachedCurrency" | "categories" | "countries" | "country" | "currency" | "customAttributeMetadata" | "productReviewRatingsMetadata" | "products" | "route" | "snowdogMenuNodes" | "snowdogMenus" | "storeConfig" | "viewMoreFilter";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["kaffeebohne365.de"].removeFromCart({"input":{"cart_id":"kSo8iP0CsscVwLDpVyE0umg1OznjcACh","cart_item_uid":"MjMwODM5Nw=="}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["kaffeebohne365.de"].searchProducts({"search":"Aeropress"}). */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The viewMoreFilter request searches for all values of a given filter name in a specific context. */
+    searchViewMoreFilter(args: {
+      /** Current applied filters of the product context, if any. */
+      filter?: Record<string, unknown>;
+      /** Current search request of the product context, if any. */
+      search?: string;
+      /** The filter name to get all values for. */
+      filterName: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
 }
 
 interface BowmarkSiteTools_d90268979a {
@@ -1097830,6 +1097279,95 @@ interface BowmarkSiteTools_e9eec652dc {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_e9fa4772ff {
+    /** Get the encyclopedia's structure: all categories (6), mechanics (10) with descriptions, difficulties (4) and the 39 dartboard types (with labels and page URLs), each with live game counts, plus the total game count. */
+    browse_taxonomy(args?: Record<string, unknown>): Promise<unknown>;
+    /** Look up a darts glossary term (bust, oche, checkout, madhouse, Shanghai, ...) and get its sourced plain-text definition, origin when a source states one, source links and the dolfdarts.com glossary URL with the term's #anchor. Optional locale (any of the 12 released language codes, default en). An unknown term returns found:false with up to 5 closest terms, not an error. */
+    define_term(args: {
+      /** Darts term to define, e.g. 'bust', 'oche', 'madhouse', 'Shanghai'. Case and diacritics are ignored; the term name and its URL slug are matched. */
+      term: string;
+      /** Language of the glossary to search and answer in (default 'en'). The term is matched against that locale's own wording. */
+      locale?: "en" | "de" | "nl" | "ja" | "es" | "fr" | "pt-BR" | "it" | "pl" | "da" | "sv" | "no";
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Get the recommended steel-tip, double-out checkout for a score from 2 to 170: the route for 3, 2 and 1 darts in hand, alternatives on other doubles, and the best setup shot when there is no finish. Bogey numbers (159, 162, 163, 165, 166, 168, 169) and scores over 170 return checkout:false with the reason. Same routes as the dolfdarts.com/checkouts/<score> page, whose URL is included. */
+    get_checkout(args: {
+      /** Points left to finish (steel tip, double out). Checkouts exist for 2–170; anything else returns a 'no checkout' result. */
+      score: number;
+      /** Darts still in hand this visit (default 3). The result always includes the play for 3, 2 and 1 darts. */
+      dartsInHand?: number;
+      /** Optional favourite finish, e.g. 'D16', 'D20' or 'Bull'. Adds the best published route ending on it, when one exists. */
+      preferDouble?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Get the official World Dolf Federation (WDFF) rules and scoring for DOLF — the dart-golf hybrid game — as structured sections plus definitions. Includes the rules-of-dolf URL. */
+    get_dolf_rules(args?: Record<string, unknown>): Promise<unknown>;
+    /** Get the complete record for one dart game by slug: objective, setup, rules, scoring, winning, variations, tips, equipment, and videos. Optionally narrow to specific sections. Includes the board the game is played on (boardType, boardLabel, boardUrl) and the dolfdarts.com URL. */
+    get_game(args: {
+      /** Game slug, e.g. '501', 'standard-cricket', 'dolf'. Discover via search_games/list_games. */
+      slug: string;
+      /** Optional: restrict content to these sections to save tokens. Core metadata is always included. */
+      sections?: Array<"overview" | "objective" | "setup" | "rules" | "scoring" | "winning" | "variations" | "tips" | "equipment">;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** List dart games related to a given game (similar mechanic, family, or commonly played together), with their dolfdarts.com URLs. */
+    get_related_games(args: {
+      /** Game slug to find related games for. */
+      slug: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Get the dartboard setup figures published on dolfdarts.com/setup: bullseye height, steel-tip and soft-tip throw distance, the diagonal check, wheelchair height, traditional regional boards, FAQ answers and sources, with the page URL. */
+    get_setup(args?: Record<string, unknown>): Promise<unknown>;
+    /** List dart games filtered by category, mechanic, difficulty, and/or featured flag. Returns slug, name, category, difficulty, and dolfdarts.com URL for each. */
+    list_games(args?: {
+      /** Max games to return (default: all matches). The result reports the true `total`. */
+      limit?: number;
+      /** Filter: game category. */
+      category?: "standard" | "pub" | "team" | "regional" | "training" | "novelty";
+      /** Filter: only featured games. */
+      featured?: boolean;
+      /** Filter: core game mechanic. */
+      mechanic?: "countdown" | "territorial" | "sequential" | "accumulation" | "elimination" | "chase" | "simulation" | "training" | "party" | "adjacency";
+      /** Filter: difficulty level. */
+      difficulty?: "beginner" | "intermediate" | "advanced" | "expert";
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Recommend a ranked shortlist of dart games for a given play context (player count, optional difficulty, time budget, and board type). Each recommendation includes a reason, the board it needs (boardType, boardLabel, boardUrl) and its dolfdarts.com URL. Most players have the standard board; when boardType is omitted, standard-board games are ranked first. */
+    recommend_games(args: {
+      /** Max recommendations (default 5). */
+      limit?: number;
+      /** The dartboard the players have. Most players have 'standard'; omit to include all 39 board types. Board ids and live game counts: browse_taxonomy (boards). When omitted, standard-board games are ranked first. */
+      boardType?: "standard" | "soft-tip" | "yorkshire" | "kent" | "lincoln" | "manchester" | "london-fives" | "ipswich-fives" | "quadro" | "champions-choice" | "irish" | "burton" | "essex" | "suffolk" | "portsmouth" | "tonbridge" | "bath" | "grimsby" | "norfolk" | "club" | "manlon" | "toper" | "preston" | "american" | "troy" | "dartball" | "vogelpik" | "javelot" | "tikka" | "casino" | "snooker" | "golf" | "football" | "baseball-diamond" | "galaxy-3" | "black-widow" | "parlour-target" | "bullseye-tv" | "digls";
+      /** Preferred difficulty. */
+      difficulty?: "beginner" | "intermediate" | "advanced" | "expert";
+      /** Time budget in minutes. */
+      maxMinutes?: number;
+      /** Number of players who will play (required). */
+      playerCount: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Search the DolfDarts encyclopedia (220 dart games) by text query with optional filters (category, mechanic, difficulty, player count, board type, max minutes). Returns matching games with their dolfdarts.com URLs. */
+    search_games(args: {
+      /** Max results (default 20). */
+      limit?: number;
+      /** Search text matched across game name, alternate names, overview, and tags. */
+      query: string;
+      /** Filter: game category. */
+      category?: "standard" | "pub" | "team" | "regional" | "training" | "novelty";
+      /** Filter: core game mechanic. */
+      mechanic?: "countdown" | "territorial" | "sequential" | "accumulation" | "elimination" | "chase" | "simulation" | "training" | "party" | "adjacency";
+      /** Filter: only games played on this dartboard type. Most players have 'standard'; omit to include all 39 board types. Board ids and live game counts: browse_taxonomy (boards). */
+      boardType?: "standard" | "soft-tip" | "yorkshire" | "kent" | "lincoln" | "manchester" | "london-fives" | "ipswich-fives" | "quadro" | "champions-choice" | "irish" | "burton" | "essex" | "suffolk" | "portsmouth" | "tonbridge" | "bath" | "grimsby" | "norfolk" | "club" | "manlon" | "toper" | "preston" | "american" | "troy" | "dartball" | "vogelpik" | "javelot" | "tikka" | "casino" | "snooker" | "golf" | "football" | "baseball-diamond" | "galaxy-3" | "black-widow" | "parlour-target" | "bullseye-tv" | "digls";
+      /** Filter: difficulty level. */
+      difficulty?: "beginner" | "intermediate" | "advanced" | "expert";
+      /** Filter: estimated play time at or under this many minutes. */
+      maxMinutes?: number;
+      /** Filter: games playable with this player count (min ≤ n ≤ max). */
+      playerCount?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_ea0c037755 {
     /** Browse the Wix REST API documentation menu hierarchy. Alternative to SearchWixRESTDocumentation - use this to explore and discover APIs by navigating the menu structure instead of searching by keywords. - Omit the `menuUrl` param to see top-level categories - Pass a `menuUrl` param to drill into a category - copy the URL from previous responses Example `menuUrl` param values for main Wix verticals */
     BrowseWixRESTDocsMenu(args: {
@@ -1098153,149 +1097691,6 @@ interface BowmarkSiteTools_ea282b90e7 {
       slot_engine?: string;
       timeline_limit?: number;
       allow_provider_overlap?: boolean;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
-interface BowmarkSiteTools_ea2b0f1151 {
-    /** Gets blog author from vanengelen.com. */
-    getBlogAuthor(args?: {
-      /** Id of the Blog Author */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets blog category from vanengelen.com. */
-    getBlogCategory(args?: {
-      /** Id of the Blog Category */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets blog post from vanengelen.com. */
-    getBlogPost(args?: {
-      /** Id of the Blog Post */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets blog tag from vanengelen.com. */
-    getBlogTag(args?: {
-      /** Id of the Blog Tag */
-      id?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets the installment plans. Example: bowmark.sites["vanengelen.com"].getInstallmentPlans(). */
-    getInstallmentPlans(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
-    getPage(args: {
-      /** The page's address key, e.g. "about-us" or "shipping". */
-      identifier: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
-    getProduct(args?: {
-      /** The product's SKU, as searchProducts returns it. */
-      sku?: string;
-      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
-      urlKey?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Gets requires action from vanengelen.com. */
-    getRequiresAction(args?: Record<string, unknown>): Promise<unknown>;
-    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["vanengelen.com"].getStoreInfo(). */
-    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
-    /** Get from data by id. */
-    getWebformsForm(args: {
-      /** Id of the form. */
-      form_id: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists blog categories on vanengelen.com. */
-    listBlogCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** The comments request searches for posts that match the criteria specified in the search and filter attributes */
-    listBlogComments(args?: {
-      /** Identifies which comment attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The posts request searches for posts that match the criteria specified in the search and filter attributes */
-    listBlogPosts(args?: {
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: string[];
-      /** Identifies which post attributes to search for and return. */
-      filter?: Record<string, unknown>;
-      /** If true get all posts. */
-      allPosts?: boolean;
-      /** Specifies the maximum number of results to return at once. This attribute is optional. */
-      pageSize?: number;
-      /** Specifies what field to sort posts by. The default value is publish_time. */
-      sortFiled?: string;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists blog tags on vanengelen.com. */
-    listBlogTags(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["vanengelen.com"].listCategories(). */
-    listCategories(args?: Record<string, unknown>): Promise<unknown>;
-    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
-    listCategoryProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
-      /** The category's `uid` from listCategories. */
-      categoryId: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** The pickup locations request searches for locations that match the search request requirements. */
-    listPickupLocations(args?: {
-      /** Perform search by location using radius and search term. */
-      area?: Record<string, unknown>;
-      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
-      sort?: Record<string, unknown>;
-      /** Apply filters by attributes. */
-      filters?: Record<string, unknown>;
-      /** The maximum number of pickup locations to return at once. The attribute is optional. */
-      pageSize?: number;
-      /** Specifies which page of results to return. The default value is 1. */
-      currentPage?: number;
-      /** Information about products which should be delivered. */
-      productsInfo?: Record<string, unknown>[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Lists webforms results on vanengelen.com. */
-    listWebformsResults(args: {
-      /** Identifies which result attributes to search for and return. */
-      filter: Record<string, unknown>;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Reads any of vanengelen.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["vanengelen.com"].read({"thing":"blogCategories"}) and bowmark.sites["vanengelen.com"].read({"thing":"blogTags"}). */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "attributesForm" | "attributesList" | "availableStores" | "blogAuthor" | "blogCategories" | "blogCategory" | "blogComments" | "blogPost" | "blogPosts" | "blogTag" | "blogTags" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getInstallmentPlans" | "getRequiresAction" | "getStripeConfiguration" | "getStripeECEConfiguration" | "getVaultConfig" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaFormConfig" | "recaptchaV3Config" | "route" | "storeConfig" | "webformsForm" | "webformsResults";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
-    resolveUrl(args: {
-      /** A path on the store, e.g. "/women/dresses.html". */
-      url: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
-    searchProducts(args: {
-      /** Page of results, starting at 1. */
-      page?: number;
-      /** Words to search for, like "glasses" or a brand name. */
-      search: string;
-      /** How many results to return. Default 10. */
-      pageSize?: number;
       [key: string]: unknown;
     }): Promise<unknown>;
 }
@@ -1115224,6 +1114619,101 @@ interface BowmarkSiteTools_ee23924746 {
     WixREADME(args?: Record<string, unknown>): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_ee2812b3a5 {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bauer-kompressoren.de"].addToCart({"cartId":"WMILMyvk7sstIUW7TSMm3M1g56tCBMFI","cartItems":[{"quantity":1,"sku":"AEROTESTSIMULTAN"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["bauer-kompressoren.de"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["bauer-kompressoren.de"].getCachedCurrency(). */
+    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["bauer-kompressoren.de"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["bauer-kompressoren.de"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The pickup locations request searches for locations that match the search request requirements. */
+    listPickupLocations(args?: {
+      /** Perform search by location using radius and search term. */
+      area?: Record<string, unknown>;
+      /** Specifies which attribute to sort on, and whether to return the results in ascending or descending order. */
+      sort?: Record<string, unknown>;
+      /** Apply filters by attributes. */
+      filters?: Record<string, unknown>;
+      /** The maximum number of pickup locations to return at once. The attribute is optional. */
+      pageSize?: number;
+      /** Specifies which page of results to return. The default value is 1. */
+      currentPage?: number;
+      /** Information about products which should be delivered. */
+      productsInfo?: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of bauer-kompressoren.de's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["bauer-kompressoren.de"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["bauer-kompressoren.de"].read({"thing":"pickupLocations"," */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "attributesForm" | "attributesList" | "availableStores" | "cachedCurrency" | "categories" | "cmsBlocks" | "cmsPage" | "compareList" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "getHostedProUrl" | "getVaultConfig" | "pickupLocations" | "productReviewRatingsMetadata" | "products" | "recaptchaV3Config" | "route" | "storeConfig";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["bauer-kompressoren.de"].removeFromCart({"input":{"cart_id":"WMILMyvk7sstIUW7TSMm3M1g56tCBMFI","cart_item_uid":"NDQ3MA=="}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_ee2d363637 {
     /** Get details about your APIVoid account and subscription: plan name, credits balance, credits used, next reset, and overage status. This endpoint consumes no credits. Full reference: https://docs.apivoid.com/account-info-api/ */
     account_info(args?: Record<string, unknown>): Promise<unknown>;
@@ -1131171,6 +1130661,205 @@ interface BowmarkSiteTools_f2195be235 {
       [key: string]: unknown;
     }): Promise<unknown>;
     /** Searches the store's products by words and returns the matching products with their price, stock and page link. Example: bowmark.sites["jimsbits.co.uk"].searchProducts({"search":"Collection"}). */
+    searchProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** Words to search for, like "glasses" or a brand name. */
+      search: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
+interface BowmarkSiteTools_f220ceaa42 {
+    /** Add any type of product to the cart. It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["highspiritsuae.com"].addToCart({"cartId":"5nSwdiN32aUmjJre9eSI1nF0ZAfGRLy0","cartItems":[{"quantity":1,"sku":"11001"}]}). */
+    addToCart(args: {
+      /** The cart ID of the shopper. */
+      cartId: string;
+      /** An array that defines the products to add to the cart. */
+      cartItems: Record<string, unknown>[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Create a new shopping cart It changes a guest cart only: nothing is bought or ordered. Example: bowmark.sites["highspiritsuae.com"].createCart(). */
+    createCart(args?: {
+      /** Input. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** The cachedCurrency request returns information about store currency and contains a 'config' cache key. Example: bowmark.sites["highspiritsuae.com"].getCachedCurrency(). */
+    getCachedCurrency(args?: Record<string, unknown>): Promise<unknown>;
+    /** Fetch enabled pickup-active inventory sources for the delivery app. */
+    getDeliveryStoreList(args?: Record<string, unknown>): Promise<unknown>;
+    /** Fetch enabled pickup-active inventory sources. */
+    getEnabledResources(args?: Record<string, unknown>): Promise<unknown>;
+    /** Gets one of the store's content pages (about, shipping, returns, contact) by its address key. */
+    getPage(args: {
+      /** The page's address key, e.g. "about-us" or "shipping". */
+      identifier: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one product by its SKU or by the last part of its page address (the URL key), with its description, price, stock and images. Example: bowmark.sites["highspiritsuae.com"].getProduct({"sku":"11001"}). */
+    getProduct(args?: {
+      /** The product's SKU, as searchProducts returns it. */
+      sku?: string;
+      /** The product page address's last part without the suffix, e.g. "blue-shirt" for /blue-shirt.html. */
+      urlKey?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets the store's name, web address, currency, language, time zone and contact details. Example: bowmark.sites["highspiritsuae.com"].getStoreInfo(). */
+    getStoreInfo(args?: Record<string, unknown>): Promise<unknown>;
+    /** Returns all available tip options and the tip currently applied to the active cart. */
+    getTipOptions(args?: Record<string, unknown>): Promise<unknown>;
+    /** request returns information about a Added Payees List */
+    listAddedpayeeslist(args?: Record<string, unknown>): Promise<unknown>;
+    /** Admin Wallet System Payee Details */
+    listAdminwalletpayeelist(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists am brand get more from this brand block on highspiritsuae.com. */
+    listAmBrandGetMoreFromThisBrandBlock(args?: {
+      /** Product ID */
+      productId?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists ambrandlist on highspiritsuae.com. */
+    listAmbrandlist(args?: {
+      /** Show Count */
+      showCount?: boolean;
+      /** Image Width */
+      imageWidth?: number;
+      /** Show Brands without Products */
+      displayZero?: boolean;
+      /** Image Height */
+      imageHeight?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists ambrandslider on highspiritsuae.com. */
+    listAmbrandslider(args?: {
+      /** Sort By */
+      sortBy?: string;
+      /** Image Width */
+      imageWidth?: number;
+      /** Show Brands without Products */
+      displayZero?: boolean;
+      /** Image Height */
+      imageHeight?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists the store's product categories with their sub-categories, page addresses and product counts. Example: bowmark.sites["highspiritsuae.com"].listCategories(). */
+    listCategories(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists the products in one category, by the category id listCategories returns (its `uid`). */
+    listCategoryProducts(args: {
+      /** Page of results, starting at 1. */
+      page?: number;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** The category's `uid` from listCategories. */
+      categoryId: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Fetch a list of delivered COD shipments and the total cash collected. */
+    listDeliveryCodShipments(args?: {
+      /** Filter COD collections up to this date (inclusive). */
+      date_to?: string;
+      /** The number of items to return in a single page. */
+      pageSize?: number;
+      /** Filter COD collections from this date (inclusive). */
+      date_from?: string;
+      /** The page number to return. */
+      currentPage?: number;
+      /** Time for date_to (e.g., '11:59 PM'). */
+      date_to_time?: string;
+      /** Time for date_from (e.g., '12:00 AM'). */
+      date_from_time?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Fetch a list of predefined delivery rejection reasons. */
+    listDeliveryRejectionReasons(args?: Record<string, unknown>): Promise<unknown>;
+    /** Fetch and filter global shipments for the Delivery App. */
+    listDeliveryShipments(args?: {
+      /** Filter shipments by order status. */
+      status?: string;
+      /** The number of items to return in a single page. */
+      pageSize?: number;
+      /** Filter shipments by total quantity. */
+      total_qty?: number;
+      /** The page number to return. */
+      currentPage?: number;
+      /** Filter shipments created to date (inclusive). */
+      created_at_to?: string;
+      /** Filter shipments created from date (inclusive). */
+      created_at_from?: string;
+      /** Filter shipments by shipment status. */
+      shipment_status?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Fetch the valid list of delivery statuses. */
+    listDeliveryStatuses(args?: Record<string, unknown>): Promise<unknown>;
+    /** Fetch configured delivery time slots. */
+    listDeliveryTimeSlots(args?: {
+      /** Optional filter by inventory source code */
+      source_code?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Reads any of highspiritsuae.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["highspiritsuae.com"].read({"thing":"categories","where":{"pageSize":2}}) and bowmark.sites["highspiritsuae.com"].read({"thing":"xsearchBestsellerProducts"} */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "addedpayeeslist" | "adminallcustomerwallet" | "admincustomeraccountdetails" | "adminwalletpayeelist" | "amBrandGetMoreFromThisBrandBlock" | "ambrandlist" | "ambrandslider" | "attributesForm" | "attributesList" | "availableStores" | "awEventTicketsConfig" | "awEventTicketsTicketInformation" | "cachedCurrency" | "categories" | "citytechBlogPost" | "citytechBlogPosts" | "citytechCampaignView" | "citytechEventTicketProductDetails" | "citytechEventTicketProducts" | "citytechProductList" | "cmsBlocks" | "cmsPage" | "compareList" | "configValueByPath" | "countries" | "country" | "currency" | "customAttributeMetadataV2" | "deliveryCodShipments" | "deliveryRejectionReasons" | "deliveryShipmentDetail" | "deliveryShipments" | "deliveryStatuses" | "deliveryStoreList" | "deliveryTimeSlots" | "enabledResources" | "getHostedProUrl" | "getMembershipProductByProductId" | "getMembershipProducts" | "getTipOptions" | "getVaultConfig" | "lasttransactions" | "mobileBannersByPlaceholder" | "mobileHomepage" | "mobileHomepageConfig" | "mobileProductSortOptions" | "mstBannerPlaceholders" | "pickupLocations" | "pickupSlotAvailability" | "productReviewRatingsMetadata" | "products" | "promoBanner" | "promoBannerAnalytics" | "promoBannerAnalyticsList" | "promoBannerPlaceholder" | "promoBannerPlaceholders" | "promoBanners" | "recaptchaFormConfig" | "recaptchaV3Config" | "restrictedDeliveryZones" | "route" | "shippingMethods" | "storeConfig" | "viewaccountdetails" | "viewtransactions" | "walletdetails" | "walletpaymentcheckoutpage" | "xsearchBestsellerProducts" | "xsearchBlogs" | "xsearchBrands" | "xsearchCategories" | "xsearchFaqs" | "xsearchLandings" | "xsearchPages" | "xsearchPopularSearches" | "xsearchProducts" | "xsearchRecentSearches" | "xsearchRelatedTerms" | "xsearchStoreLocations";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Delete the entire quantity of a specified item from the cart. If you remove all items from the cart, the cart continues to exist. It changes a guest cart only: nothing is bought or ordered. This cannot be undone. Example: bowmark.sites["highspiritsuae.com"].removeFromCart({"input":{"cart_id":"5nSwdiN32aUmjJre9eSI1nF0ZAfGRLy0","cart_item_uid":"NDk0MzE="}}). */
+    removeFromCart(args?: {
+      /** An input object that defines which products to remove from the cart. */
+      input?: Record<string, unknown>;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Says what a page address on the store is (a product, a category or a content page) and its id, so the right get function can be called. */
+    resolveUrl(args: {
+      /** A path on the store, e.g. "/women/dresses.html". */
+      url: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Retrieve a list of blog posts Example: bowmark.sites["highspiritsuae.com"].searchCitytechBlogPosts(). */
+    searchCitytechBlogPosts(args?: {
+      /** Search blog posts by title or content */
+      search?: string;
+      /** Maximum number of items to return */
+      pageSize?: number;
+      /** The current page of the results */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Fetch list of event ticket products with ticket details for mobile app listing page. Example: bowmark.sites["highspiritsuae.com"].searchCitytechEventTicketProducts(). */
+    searchCitytechEventTicketProducts(args?: {
+      /** Text to search for. */
+      search?: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** Current page. */
+      currentPage?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Fetch products with support for attribute value labels. */
+    searchCitytechProductList(args?: {
+      /** Sort. */
+      sort?: Record<string, unknown>;
+      /** Filter. */
+      filter?: Record<string, unknown>;
+      /** Text to search for. */
+      search?: string;
+      /** How many results to return. Default 10. */
+      pageSize?: number;
+      /** Current page. */
+      currentPage?: number;
+      /** Store/warehouse source code for stock calculation */
+      source_code?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches the store's products by words and returns the matching products with their price, stock and page link. */
     searchProducts(args: {
       /** Page of results, starting at 1. */
       page?: number;
@@ -1172891,121 +1172580,6 @@ interface BowmarkSiteTools_fb827c8e6b {
     }): Promise<unknown>;
 }
 
-interface BowmarkSiteTools_fb93b7e4ae {
-    /** Campaign-wide giveaway counters for the storefront */
-    getGiveawayStats(args?: Record<string, unknown>): Promise<unknown>;
-    /** A request for a homePageFooterBanner */
-    getHomePageFooterBanner(args?: Record<string, unknown>): Promise<unknown>;
-    /** Meals given against the pledge. Null once the pledge is met: the campaign is over. */
-    getMealsCampaign(args?: Record<string, unknown>): Promise<unknown>;
-    /** Total units sold across paid orders, cached 1h. Example: bowmark.sites["kazaarfragrances.com"].getProductsSoldCount(). */
-    getProductsSoldCount(args?: Record<string, unknown>): Promise<unknown>;
-    /** Aggregate scratch-card count for the SummerSale storefront badge (public, rate-limited, 60s cached). Example: bowmark.sites["kazaarfragrances.com"].getScratchCardsTotal(). */
-    getScratchCardsTotal(args?: Record<string, unknown>): Promise<unknown>;
-    /** Cached recent, high-rated Trustpilot reviews; refreshed by a queued job. Empty list means the frontend should use its static fallback. */
-    getTrustpilotReviews(args?: Record<string, unknown>): Promise<unknown>;
-    /** Cached site-wide Trustpilot rating + review count; refreshed by a queued job. */
-    getTrustpilotSummary(args?: Record<string, unknown>): Promise<unknown>;
-    /** Get products from BEST_SELLING collections only Example: bowmark.sites["kazaarfragrances.com"].listBestSellerProducts(). */
-    listBestSellerProducts(args?: {
-      /** Page number */
-      page?: number;
-      /** Items per page */
-      limit?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** A request for blog categories Example: bowmark.sites["kazaarfragrances.com"].listBlogCategory(). */
-    listBlogCategory(args?: {
-      /** Paginate the blog categories */
-      page?: number;
-      /** Filter by blog category slug */
-      slug?: string;
-      /** Limit the number of blog categories returned */
-      limit?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Original designer brands, with their logo image slot. Example: bowmark.sites["kazaarfragrances.com"].listBrands(). */
-    listBrands(args?: Record<string, unknown>): Promise<unknown>;
-    /** Format copy blocks, all or by key Example: bowmark.sites["kazaarfragrances.com"].listFormats(). */
-    listFormats(args?: {
-      /** Keys. */
-      keys?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Returns products listed inside free product gift Example: bowmark.sites["kazaarfragrances.com"].listFreeProduct(). */
-    listFreeProduct(args?: {
-      /** Pagination page number */
-      page?: number;
-      /** Items per page (default 20) */
-      limit?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Returns products listed inside free product sliders */
-    listFreeProductSlider(args?: {
-      /** Pagination page number */
-      page?: number;
-      /** Items per page (default 20) */
-      limit?: number;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** Active frequently-searched keywords for the storefront search drawer. Example: bowmark.sites["kazaarfragrances.com"].listFrequentlySearched(). */
-    listFrequentlySearched(args?: Record<string, unknown>): Promise<unknown>;
-    /** A request homePageBrandSlider */
-    listHomePageBrandSlider(args?: Record<string, unknown>): Promise<unknown>;
-    /** A request for the home page collection */
-    listHomePageCollection(args?: Record<string, unknown>): Promise<unknown>;
-    /** A request for homePageFaq */
-    listHomePageFaq(args?: Record<string, unknown>): Promise<unknown>;
-    /** A request for homePageHeaderSlider */
-    listHomePageHeaderSlider(args?: Record<string, unknown>): Promise<unknown>;
-    /** A request for a homePageHeroSlide */
-    listHomePageHeroSlide(args?: Record<string, unknown>): Promise<unknown>;
-    /** A request for a homePageMagazineSlide */
-    listHomePageMagazineSlide(args?: Record<string, unknown>): Promise<unknown>;
-    /** A request for a homePageProductSlider */
-    listHomePageProductSlider(args?: Record<string, unknown>): Promise<unknown>;
-    /** A request for menu */
-    listMenu(args?: Record<string, unknown>): Promise<unknown>;
-    /** Reads any of kazaarfragrances.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["kazaarfragrances.com"].read({"thing":"GetTrustpilotReviews"}) and bowmark.sites["kazaarfragrances.com"].read({"thing":"freeProductSlider","where":{"limit */
-    read(args: {
-      /** Which of the site's things to read. */
-      thing: "HomePageCollection" | "HomePageHeaderSlider" | "HomePageHeroSlide" | "HomePageMagazineSlide" | "HomePageBrandSlider" | "RedesignHomePageBrandSlider" | "HomePageFaq" | "RedesignFaq" | "HomePageFooterBanner" | "Product" | "Products" | "HomePageProductSlider" | "freeProductSlider" | "freeProduct" | "Collections" | "Brands" | "Blogs" | "BlogCategory" | "Country" | "State" | "GetBundleProducts" | "BundlePool" | "BundlePresets" | "Collection" | "CollectionRail" | "FrequentlySearched" | "searchOverlay" | "popularSearches" | "searchBrandTiles" | "BestSellerProducts" | "Menu" | "RedesignMenu" | "Page" | "Policy" | "UpsellProductsBySlug" | "RecoBounceProducts" | "GiftCard" | "OneEuroProduct" | "ZeroEuroProduct" | "giveawayStats" | "StorefrontCurrency" | "themeStack" | "mealsCampaign" | "productRedirect" | "themeAssets" | "GetSocialProofFeed" | "GetTrustpilotSummary" | "GetTrustpilotReviews" | "GetScratchCardsTotal" | "GetProductsSoldCount" | "Formats";
-      /** The thing's inputs, by name. */
-      where?: Record<string, unknown>;
-      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
-      fields?: string[];
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** A request for blogs Example: bowmark.sites["kazaarfragrances.com"].searchBlogs(). */
-    searchBlogs(args?: {
-      /** Page. */
-      page?: number;
-      /** How many results to return. Default 10. */
-      limit?: number;
-      /** Search by slug, name, description or excerpt */
-      search?: string;
-      /** Filter by blog category */
-      blog_category?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-    /** List & search collections Example: bowmark.sites["kazaarfragrances.com"].searchCollections(). */
-    searchCollections(args?: {
-      /** Page. */
-      page?: number;
-      /** manual | automated */
-      type?: string;
-      /** How many results to return. Default 10. */
-      limit?: number;
-      /** Search by slug, name, description */
-      search?: string;
-      /** Field to sort by (name, slug, created_at, etc) */
-      sort_by?: string;
-      /** asc | desc */
-      sort_dir?: string;
-      [key: string]: unknown;
-    }): Promise<unknown>;
-}
-
 interface BowmarkSiteTools_fb952b96b2 {
     /** Gets blog author from emanuals.com. */
     getBlogAuthor(args?: {
@@ -1191467,6 +1191041,183 @@ interface BowmarkSiteTools_ffaa419e82 {
     }): Promise<unknown>;
 }
 
+interface BowmarkSiteTools_ffabc11451 {
+    /** Gets one ai tarihci conversation record from historyworm.com by id. */
+    getAiTarihciConversation(args: {
+      /** Id. */
+      id: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one arastirma by slug record from historyworm.com by slug. */
+    getArastirmaBySlug(args: {
+      /** Slug. */
+      slug: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one etiket record from historyworm.com by ad. */
+    getEtiket(args: {
+      /** Ad. */
+      ad: string;
+      /** Count. */
+      count: number;
+      /** Gazete. */
+      gazete?: string;
+      /** Offset. */
+      offset: number;
+      /** End date. */
+      endDate?: string;
+      /** Start date. */
+      startDate?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one gazete record from historyworm.com by gazete. */
+    getGazete(args: {
+      /** Gazete. */
+      gazete: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets gun from historyworm.com. */
+    getGun(args?: {
+      /** Month-Day string (e.g. "3-10" or "03-10"). If omitted, uses today. */
+      monthDay?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one kupur record from historyworm.com by id. */
+    getKupur(args: {
+      /** Id. */
+      id: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one news article record from historyworm.com by id. */
+    getNewsArticle(args: {
+      /** Id. */
+      id: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets public collections from historyworm.com. */
+    getPublicCollections(args?: {
+      /** Sort. */
+      sort?: string;
+      /** Limit. */
+      limit?: number;
+      /** Offset. */
+      offset?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one sayfa record from historyworm.com by gazete. */
+    getSayfa(args: {
+      /** Sayfa. */
+      sayfa: number;
+      /** Tarih. */
+      tarih: string;
+      /** Gazete. */
+      gazete: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one sayi record from historyworm.com by gazete. */
+    getSayi(args: {
+      /** Tarih. */
+      tarih: string;
+      /** Gazete. */
+      gazete: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one tarih record from historyworm.com by gun. */
+    getTarih(args: {
+      /** Gun. */
+      gun: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Gets one yil record from historyworm.com by year. */
+    getYil(args: {
+      /** Year. */
+      year: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Tüm araştırma konularının slug'larını döndürür Example: bowmark.sites["historyworm.com"].listArastirmaSlugs(). */
+    listArastirmaSlugs(args?: Record<string, unknown>): Promise<unknown>;
+    /** Tüm araştırma konularını döndürür (featured önce, son güncellemeye göre sıralı) Example: bowmark.sites["historyworm.com"].listArastirmalar(). */
+    listArastirmalar(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists collection on historyworm.com. */
+    listCollection(args: {
+      /** Id. */
+      id: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Öne çıkan araştırma konularını döndürür Example: bowmark.sites["historyworm.com"].listFeaturedArastirmalar(). */
+    listFeaturedArastirmalar(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists gazeteler on historyworm.com. Example: bowmark.sites["historyworm.com"].listGazeteler(). */
+    listGazeteler(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists on yillar on historyworm.com. Example: bowmark.sites["historyworm.com"].listOnYillar(). */
+    listOnYillar(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists son aramalar on historyworm.com. Example: bowmark.sites["historyworm.com"].listSonAramalar(). */
+    listSonAramalar(args?: Record<string, unknown>): Promise<unknown>;
+    /** Lists top etiketler on historyworm.com. */
+    listTopEtiketler(args?: {
+      /** Count. */
+      count?: number;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists yillar on historyworm.com. */
+    listYillar(args?: Record<string, unknown>): Promise<unknown>;
+    /** Reads any of historyworm.com's public records the functions above do not cover: pick a `thing`, give its `where` inputs, and list the `fields` you want back as dot paths; omit `fields` for every plain field. Checked live with: bowmark.sites["historyworm.com"].read({"thing":"gazeteler"}) and bowmark.sites["historyworm.com"].read({"thing":"featuredArastirmalar"}). */
+    read(args: {
+      /** Which of the site's things to read. */
+      thing: "arastirmaBySlug" | "featuredArastirmalar" | "allArastirmalar" | "allArastirmaSlugs" | "newsArticle" | "topEtiketler" | "gazeteler" | "gazete" | "sayi" | "tarih" | "sayfa" | "collection" | "publicCollections" | "kupur" | "searchSuggestions" | "sonAramalar" | "yillar" | "yil" | "onYillar" | "etiket" | "arama" | "blockArama" | "aiTarihciConversation" | "gun";
+      /** The thing's inputs, by name. */
+      where?: Record<string, unknown>;
+      /** Fields wanted back, as dot paths like "price.amount". Omit for every plain field. */
+      fields?: string[];
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches arama on historyworm.com by text. */
+    searchArama(args: {
+      /** Sort. */
+      sort?: string;
+      /** Count. */
+      count: number;
+      /** Esnek. */
+      esnek?: boolean;
+      /** Etiket. */
+      etiket?: string;
+      /** Gazete. */
+      gazete?: string;
+      /** Offset. */
+      offset: number;
+      /** Text to search for. */
+      search: string;
+      /** End date. */
+      endDate?: string;
+      /** Start date. */
+      startDate?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Searches block arama on historyworm.com by text. */
+    searchBlockArama(args: {
+      /** Count. */
+      count: number;
+      /** Esnek. */
+      esnek?: boolean;
+      /** Gazete. */
+      gazete?: string;
+      /** Offset. */
+      offset: number;
+      /** Text to search for. */
+      search: string;
+      /** End date. */
+      endDate?: string;
+      /** Start date. */
+      startDate?: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+    /** Lists suggestions on historyworm.com. */
+    searchSuggestions(args: {
+      /** Prefix. */
+      prefix: string;
+      [key: string]: unknown;
+    }): Promise<unknown>;
+}
+
 interface BowmarkSiteTools_ffac085d70 {
     /** Browse Amazon products by brand name. Returns products matching the given brand. */
     browse_by_brand(args: {
@@ -1194859,7 +1194610,7 @@ interface BowmarkSites {
   "1md.org": BowmarkSiteTools_500d68d7c8;
   "1nadan.si": BowmarkSiteTools_39e661ae5d;
   "1network.com": BowmarkSiteTools_d36946c79a;
-  "1p.sg": BowmarkSiteTools_500d68d7c8;
+  "1p.sg": BowmarkSiteTools_1a8e16d918;
   "1password.dev": BowmarkSiteTools_4480590097;
   "1stbuddha.nl": BowmarkSiteTools_500d68d7c8;
   "1stclassmaths.com": BowmarkSiteTools_fc0ac1527a;
@@ -1195149,7 +1194900,7 @@ interface BowmarkSites {
   "99wholesale.com": BowmarkSiteTools_500d68d7c8;
   "9artprints.com": BowmarkSiteTools_500d68d7c8;
   "9fuda.com": BowmarkSiteTools_64c3d29246;
-  "9shineslabel.com": BowmarkSiteTools_1a8e16d918;
+  "9shineslabel.com": BowmarkSiteTools_500d68d7c8;
   "9to9.co.id": BowmarkSiteTools_500d68d7c8;
   "a-cold-wall.com": BowmarkSiteTools_500d68d7c8;
   "a-listlacehair.com": BowmarkSiteTools_500d68d7c8;
@@ -1196190,7 +1195941,7 @@ interface BowmarkSites {
   "allmobel.com": BowmarkSiteTools_500d68d7c8;
   "allmountain.ro": BowmarkSiteTools_500d68d7c8;
   "allnutrition.cl": BowmarkSiteTools_500d68d7c8;
-  "allofbeauty.co": BowmarkSiteTools_336813b14f;
+  "allofbeauty.co": BowmarkSiteTools_500d68d7c8;
   "allover.art": BowmarkSiteTools_72dfc4c90a;
   "alloverpiercings.com": BowmarkSiteTools_500d68d7c8;
   "alloverpiercings.nl": BowmarkSiteTools_500d68d7c8;
@@ -1196247,7 +1195998,7 @@ interface BowmarkSites {
   "almaboutique.es": BowmarkSiteTools_500d68d7c8;
   "almacendearmado.com.ar": BowmarkSiteTools_5cd853c779;
   "almacenesagropecuarios.com": BowmarkSiteTools_500d68d7c8;
-  "almacenesanfora.com": BowmarkSiteTools_1a8e16d918;
+  "almacenesanfora.com": BowmarkSiteTools_58e9baaa75;
   "almacenesla13.com": BowmarkSiteTools_58e9baaa75;
   "almacenlibre.co": BowmarkSiteTools_500d68d7c8;
   "almacriolla.cl": BowmarkSiteTools_500d68d7c8;
@@ -1196925,7 +1196676,7 @@ interface BowmarkSites {
   "anodefactory.se": BowmarkSiteTools_500d68d7c8;
   "anodyneshoes.com": BowmarkSiteTools_500d68d7c8;
   "anoeses.com": BowmarkSiteTools_500d68d7c8;
-  "anokherang.com": BowmarkSiteTools_1a8e16d918;
+  "anokherang.com": BowmarkSiteTools_500d68d7c8;
   "anolon.com": BowmarkSiteTools_500d68d7c8;
   "anomistockholm.com": BowmarkSiteTools_500d68d7c8;
   "anonalabs.com": BowmarkSiteTools_71c09eeadd;
@@ -1197326,7 +1197077,7 @@ interface BowmarkSites {
   "arganour.com": BowmarkSiteTools_500d68d7c8;
   "argentinaplay.com.ar": BowmarkSiteTools_5cd853c779;
   "argento.com": BowmarkSiteTools_500d68d7c8;
-  "argentwork.com": BowmarkSiteTools_1a8e16d918;
+  "argentwork.com": BowmarkSiteTools_58e9baaa75;
   "argimo.com": BowmarkSiteTools_500d68d7c8;
   "argomtech.com": BowmarkSiteTools_500d68d7c8;
   "argonaudio.com": BowmarkSiteTools_500d68d7c8;
@@ -1197648,7 +1197399,7 @@ interface BowmarkSites {
   "ashleyhomestore.ca": BowmarkSiteTools_500d68d7c8;
   "ashleypiercingjewelry.com": BowmarkSiteTools_500d68d7c8;
   "ashleystewart.com": BowmarkSiteTools_500d68d7c8;
-  "ashopofthings.com": BowmarkSiteTools_500d68d7c8;
+  "ashopofthings.com": BowmarkSiteTools_1a8e16d918;
   "ashraflabs.com": BowmarkSiteTools_500d68d7c8;
   "ashridgetrees.co.uk": BowmarkSiteTools_500d68d7c8;
   "asiahorse.store": BowmarkSiteTools_500d68d7c8;
@@ -1197695,7 +1197446,7 @@ interface BowmarkSites {
   "asp-usa.com": BowmarkSiteTools_500d68d7c8;
   "aspectled.com": BowmarkSiteTools_500d68d7c8;
   "aspenandarlo.com": BowmarkSiteTools_500d68d7c8;
-  "aspenbookco.com": BowmarkSiteTools_1a8e16d918;
+  "aspenbookco.com": BowmarkSiteTools_500d68d7c8;
   "aspeneast.com": BowmarkSiteTools_26c7ef8568;
   "aspenpublishing.com": BowmarkSiteTools_500d68d7c8;
   "asperaria.com": BowmarkSiteTools_500d68d7c8;
@@ -1197943,7 +1197694,7 @@ interface BowmarkSites {
   "aucentic.com": BowmarkSiteTools_58e9baaa75;
   "auction-radar.com": BowmarkSiteTools_313ac29ae2;
   "auctmarts.com": BowmarkSiteTools_dc9ccb7ef9;
-  "audd.io": BowmarkSiteTools_8419055389;
+  "audd.io": BowmarkSiteTools_b406c02cbe;
   "audeze.com": BowmarkSiteTools_500d68d7c8;
   "audiala.com": BowmarkSiteTools_e5e9be4605;
   "audibatonrouge.com": BowmarkSiteTools_f106712963;
@@ -1198458,7 +1198209,7 @@ interface BowmarkSites {
   "badlands.co.uk": BowmarkSiteTools_58e9baaa75;
   "badlandsgear.com": BowmarkSiteTools_58e9baaa75;
   "badlinesgoodtimes.com": BowmarkSiteTools_500d68d7c8;
-  "badmintonhq.co.uk": BowmarkSiteTools_1a8e16d918;
+  "badmintonhq.co.uk": BowmarkSiteTools_500d68d7c8;
   "badseller.net": BowmarkSiteTools_1f418956a8;
   "badsheepyarn.com": BowmarkSiteTools_500d68d7c8;
   "badsneakersjp.com": BowmarkSiteTools_500d68d7c8;
@@ -1198718,7 +1198469,7 @@ interface BowmarkSites {
   "barkersonline.co.nz": BowmarkSiteTools_500d68d7c8;
   "barkevs.com": BowmarkSiteTools_500d68d7c8;
   "barkhazstore.com": BowmarkSiteTools_500d68d7c8;
-  "barlowblue.com": BowmarkSiteTools_1a8e16d918;
+  "barlowblue.com": BowmarkSiteTools_58e9baaa75;
   "barmeister24.com": BowmarkSiteTools_500d68d7c8;
   "barmeister24.de": BowmarkSiteTools_500d68d7c8;
   "barndominiumplans.com": BowmarkSiteTools_500d68d7c8;
@@ -1198857,7 +1198608,7 @@ interface BowmarkSites {
   "baublebar.com": BowmarkSiteTools_500d68d7c8;
   "baucosmesi.it": BowmarkSiteTools_500d68d7c8;
   "baudville.com": BowmarkSiteTools_500d68d7c8;
-  "bauer-kompressoren.de": BowmarkSiteTools_3727c1ef2f;
+  "bauer-kompressoren.de": BowmarkSiteTools_ee2812b3a5;
   "bauer.com": BowmarkSiteTools_500d68d7c8;
   "bauhausposters.com": BowmarkSiteTools_500d68d7c8;
   "baukjen.com": BowmarkSiteTools_500d68d7c8;
@@ -1199529,7 +1199280,7 @@ interface BowmarkSites {
   "bettinardi.com": BowmarkSiteTools_500d68d7c8;
   "bettomax.com": BowmarkSiteTools_2527133fdd;
   "betts.com.au": BowmarkSiteTools_500d68d7c8;
-  "bettwaesche-mit-stil.de": BowmarkSiteTools_7e13d6d2f7;
+  "bettwaesche-mit-stil.de": BowmarkSiteTools_7f9d507c6c;
   "bettyandbiddy.com": BowmarkSiteTools_500d68d7c8;
   "bettybasics.com.au": BowmarkSiteTools_500d68d7c8;
   "bettys.co.uk": BowmarkSiteTools_778addac6d;
@@ -1199672,7 +1199423,7 @@ interface BowmarkSites {
   "bigpharmacy.com.my": BowmarkSiteTools_500d68d7c8;
   "bigpotato.com": BowmarkSiteTools_500d68d7c8;
   "bigquant.com": BowmarkSiteTools_82ddca8da5;
-  "bigshinyballs.com": BowmarkSiteTools_500d68d7c8;
+  "bigshinyballs.com": BowmarkSiteTools_1a8e16d918;
   "bigshoes.com": BowmarkSiteTools_58e9baaa75;
   "bigsonline.com": BowmarkSiteTools_500d68d7c8;
   "bigstep.ro": BowmarkSiteTools_3f6e447273;
@@ -1199690,7 +1199441,7 @@ interface BowmarkSites {
   "bijouxdemaeva.com": BowmarkSiteTools_500d68d7c8;
   "bijouxdemimi.com": BowmarkSiteTools_58e9baaa75;
   "bijouxmedusa.com": BowmarkSiteTools_58e9baaa75;
-  "bijurdelimon.com": BowmarkSiteTools_76f7bd8051;
+  "bijurdelimon.com": BowmarkSiteTools_beae074017;
   "bijuteriiplacate.ro": BowmarkSiteTools_3f6e447273;
   "bijuteriitv.ro": BowmarkSiteTools_500d68d7c8;
   "bikanervala.com": BowmarkSiteTools_500d68d7c8;
@@ -1199936,7 +1199687,7 @@ interface BowmarkSites {
   "biz-book.jp": BowmarkSiteTools_500d68d7c8;
   "bizakandco.com": BowmarkSiteTools_500d68d7c8;
   "bizchair.com": BowmarkSiteTools_500d68d7c8;
-  "bizcochodeyogurshop.com": BowmarkSiteTools_1a8e16d918;
+  "bizcochodeyogurshop.com": BowmarkSiteTools_58e9baaa75;
   "biziq.ru": BowmarkSiteTools_1d71ce4f9f;
   "bizol.com": BowmarkSiteTools_0a5f2240a2;
   "bizoutmax.ru": BowmarkSiteTools_c6889eb114;
@@ -1200062,7 +1199813,7 @@ interface BowmarkSites {
   "blainebox.com": BowmarkSiteTools_500d68d7c8;
   "blaircandy.com": BowmarkSiteTools_500d68d7c8;
   "blakc.co.in": BowmarkSiteTools_500d68d7c8;
-  "blakelyclothing.com": BowmarkSiteTools_1a8e16d918;
+  "blakelyclothing.com": BowmarkSiteTools_500d68d7c8;
   "blaklader.com": BowmarkSiteTools_500d68d7c8;
   "blambot.com": BowmarkSiteTools_500d68d7c8;
   "blanckaeg.com": BowmarkSiteTools_500d68d7c8;
@@ -1200401,7 +1200152,7 @@ interface BowmarkSites {
   "bodyhealth.com": BowmarkSiteTools_58e9baaa75;
   "bodyhouse.fr": BowmarkSiteTools_58e9baaa75;
   "bodyjewellery.co.uk": BowmarkSiteTools_500d68d7c8;
-  "bodylab.nl": BowmarkSiteTools_500d68d7c8;
+  "bodylab.nl": BowmarkSiteTools_1a8e16d918;
   "bodylab24.de": BowmarkSiteTools_500d68d7c8;
   "bodylinetokyo.co.jp": BowmarkSiteTools_500d68d7c8;
   "bodymod.com": BowmarkSiteTools_105af9acfe;
@@ -1200536,7 +1200287,7 @@ interface BowmarkSites {
   "bonnemaman.us": BowmarkSiteTools_500d68d7c8;
   "bonnemaniere.fr": BowmarkSiteTools_500d68d7c8;
   "bonnenuit.com.tr": BowmarkSiteTools_500d68d7c8;
-  "bonnersmusic.co.uk": BowmarkSiteTools_1a8e16d918;
+  "bonnersmusic.co.uk": BowmarkSiteTools_58e9baaa75;
   "bonneterie.com.br": BowmarkSiteTools_58e9baaa75;
   "bonnieandneil.com.au": BowmarkSiteTools_500d68d7c8;
   "bonnieclyde.la": BowmarkSiteTools_58e9baaa75;
@@ -1200601,8 +1200352,9 @@ interface BowmarkSites {
   "bookscloud.io": BowmarkSiteTools_500d68d7c8;
   "booksdeli.com": BowmarkSiteTools_500d68d7c8;
   "bookshark.com": BowmarkSiteTools_283cc7ac6d;
-  "bookshop.ee": BowmarkSiteTools_1a8e16d918;
+  "bookshop.ee": BowmarkSiteTools_500d68d7c8;
   "bookshop.lt": BowmarkSiteTools_500d68d7c8;
+  "bookshop.lv": BowmarkSiteTools_500d68d7c8;
   "bookshop.sg": BowmarkSiteTools_500d68d7c8;
   "booksinc.com": BowmarkSiteTools_500d68d7c8;
   "booksinc.net": BowmarkSiteTools_500d68d7c8;
@@ -1202061,7 +1201813,7 @@ interface BowmarkSites {
   "cardgenr.com": BowmarkSiteTools_7c95881cd6;
   "cardgoblin.shop": BowmarkSiteTools_58e9baaa75;
   "cardgrader.ai": BowmarkSiteTools_d979e23ef1;
-  "cardial.sa": BowmarkSiteTools_157a768da7;
+  "cardial.sa": BowmarkSiteTools_2c1343b9af;
   "cardic.com.mx": BowmarkSiteTools_500d68d7c8;
   "cardiffskateboardclub.com": BowmarkSiteTools_58e9baaa75;
   "cardinale.cl": BowmarkSiteTools_58e9baaa75;
@@ -1202798,7 +1202550,7 @@ interface BowmarkSites {
   "chefs-edge.com": BowmarkSiteTools_58e9baaa75;
   "chefs-edge.com.au": BowmarkSiteTools_58e9baaa75;
   "chefsac.com": BowmarkSiteTools_500d68d7c8;
-  "chefshat.com.au": BowmarkSiteTools_1a8e16d918;
+  "chefshat.com.au": BowmarkSiteTools_500d68d7c8;
   "chefshopbermuda.shop": BowmarkSiteTools_500d68d7c8;
   "chefsquare.com": BowmarkSiteTools_500d68d7c8;
   "chefstop.ca": BowmarkSiteTools_500d68d7c8;
@@ -1203033,7 +1202785,7 @@ interface BowmarkSites {
   "chromagbikes.com": BowmarkSiteTools_58e9baaa75;
   "chromeindustries.com": BowmarkSiteTools_58e9baaa75;
   "chromeindustries.jp": BowmarkSiteTools_500d68d7c8;
-  "chroniclebooks.com": BowmarkSiteTools_1a8e16d918;
+  "chroniclebooks.com": BowmarkSiteTools_500d68d7c8;
   "chronoslights.com": BowmarkSiteTools_500d68d7c8;
   "chubbiesshorts.com": BowmarkSiteTools_58e9baaa75;
   "chubbycable.com": BowmarkSiteTools_500d68d7c8;
@@ -1203274,6 +1203026,7 @@ interface BowmarkSites {
   "cleanflow.net": BowmarkSiteTools_500d68d7c8;
   "cleanfreak.com": BowmarkSiteTools_500d68d7c8;
   "cleanip.io": BowmarkSiteTools_05e933338b;
+  "cleanlinesurf.com": BowmarkSiteTools_58e9baaa75;
   "cleanmondaymeals.com": BowmarkSiteTools_58e9baaa75;
   "cleannutra.com": BowmarkSiteTools_500d68d7c8;
   "cleansimpleeats.com": BowmarkSiteTools_500d68d7c8;
@@ -1203626,7 +1203379,7 @@ interface BowmarkSites {
   "colamyhome.com": BowmarkSiteTools_500d68d7c8;
   "colavo.com": BowmarkSiteTools_500d68d7c8;
   "colcan.com.co": BowmarkSiteTools_b2a75e4bf6;
-  "colchonesatlas.com": BowmarkSiteTools_1a8e16d918;
+  "colchonesatlas.com": BowmarkSiteTools_58e9baaa75;
   "coldcultureworldwide.com": BowmarkSiteTools_58e9baaa75;
   "coldcutsmerch.com": BowmarkSiteTools_500d68d7c8;
   "coldest.com": BowmarkSiteTools_500d68d7c8;
@@ -1203784,7 +1203537,7 @@ interface BowmarkSites {
   "comix.com.br": BowmarkSiteTools_7b579390cf;
   "comixstore.net": BowmarkSiteTools_500d68d7c8;
   "comm.ee": BowmarkSiteTools_0690c429dd;
-  "commafootball.com": BowmarkSiteTools_1a8e16d918;
+  "commafootball.com": BowmarkSiteTools_500d68d7c8;
   "commbi.com": BowmarkSiteTools_500d68d7c8;
   "commbox.com.au": BowmarkSiteTools_6a3aae6bd3;
   "comme-avant.bio": BowmarkSiteTools_58e9baaa75;
@@ -1203795,7 +1203548,7 @@ interface BowmarkSites {
   "commit-watch.co.jp": BowmarkSiteTools_500d68d7c8;
   "commodityfragrances.com": BowmarkSiteTools_500d68d7c8;
   "common.xyz": BowmarkSiteTools_06217a8963;
-  "commonthreadco.com": BowmarkSiteTools_1a8e16d918;
+  "commonthreadco.com": BowmarkSiteTools_500d68d7c8;
   "commonwealthbooks.org": BowmarkSiteTools_500d68d7c8;
   "communica.co.za": BowmarkSiteTools_500d68d7c8;
   "communigate.com": BowmarkSiteTools_07be396174;
@@ -1203965,7 +1203718,7 @@ interface BowmarkSites {
   "converse.pl": BowmarkSiteTools_5f3fdc5965;
   "converse.rs": BowmarkSiteTools_da0e6d82dd;
   "conversifi.com": BowmarkSiteTools_3c877eda11;
-  "convert3d.org": BowmarkSiteTools_1a7967a337;
+  "convert3d.org": BowmarkSiteTools_c35c142bc9;
   "converter.app": BowmarkSiteTools_576321f317;
   "convertiblecenter.fr": BowmarkSiteTools_500d68d7c8;
   "convex.dev": BowmarkSiteTools_17ef911a51;
@@ -1204149,7 +1203902,7 @@ interface BowmarkSites {
   "cosmos-algerie.com": BowmarkSiteTools_500d68d7c8;
   "cosmoshoponline.com": BowmarkSiteTools_500d68d7c8;
   "cosmoslay.com": BowmarkSiteTools_500d68d7c8;
-  "cosmoslayers.in": BowmarkSiteTools_1a8e16d918;
+  "cosmoslayers.in": BowmarkSiteTools_500d68d7c8;
   "cosmotogether.com": BowmarkSiteTools_500d68d7c8;
   "coso.org": BowmarkSiteTools_698642c9fd;
   "cosori.com": BowmarkSiteTools_1a8e16d918;
@@ -1204668,7 +1204421,7 @@ interface BowmarkSites {
   "cucucovers.com": BowmarkSiteTools_500d68d7c8;
   "cuddlduds.com": BowmarkSiteTools_500d68d7c8;
   "cuddleandkind.com": BowmarkSiteTools_500d68d7c8;
-  "cuddleclones.com": BowmarkSiteTools_1a8e16d918;
+  "cuddleclones.com": BowmarkSiteTools_500d68d7c8;
   "cuddlr.co.uk": BowmarkSiteTools_500d68d7c8;
   "cudetoate.ro": BowmarkSiteTools_500d68d7c8;
   "cudis.xyz": BowmarkSiteTools_500d68d7c8;
@@ -1206339,7 +1206092,7 @@ interface BowmarkSites {
   "dolcevita.com": BowmarkSiteTools_500d68d7c8;
   "dolcevita.mx": BowmarkSiteTools_500d68d7c8;
   "dolcevitahub.com": BowmarkSiteTools_58e9baaa75;
-  "dolfdarts.com": BowmarkSiteTools_9a5798cdcb;
+  "dolfdarts.com": BowmarkSiteTools_e9fa4772ff;
   "dolinex.ro": BowmarkSiteTools_3f6e447273;
   "dolitashoes.com": BowmarkSiteTools_500d68d7c8;
   "dolkbjd.com": BowmarkSiteTools_500d68d7c8;
@@ -1206440,7 +1206193,7 @@ interface BowmarkSites {
   "dorjibari.com.bd": BowmarkSiteTools_500d68d7c8;
   "dormideo.com": BowmarkSiteTools_500d68d7c8;
   "dormimundo.com.mx": BowmarkSiteTools_e0b300fc95;
-  "dors.com.sg": BowmarkSiteTools_1a8e16d918;
+  "dors.com.sg": BowmarkSiteTools_58e9baaa75;
   "dortomedical.com": BowmarkSiteTools_500d68d7c8;
   "dosaze.com": BowmarkSiteTools_500d68d7c8;
   "dosedaily.co": BowmarkSiteTools_500d68d7c8;
@@ -1208386,7 +1208139,7 @@ interface BowmarkSites {
   "europeansports.com": BowmarkSiteTools_58e9baaa75;
   "europesnus.com": BowmarkSiteTools_500d68d7c8;
   "europetheband.com": BowmarkSiteTools_2ea3fcd944;
-  "europremiumparts.com": BowmarkSiteTools_1a8e16d918;
+  "europremiumparts.com": BowmarkSiteTools_500d68d7c8;
   "eurosec.eu": BowmarkSiteTools_58e9baaa75;
   "eurospeed.co": BowmarkSiteTools_500d68d7c8;
   "eurovps.com": BowmarkSiteTools_6b28c042ba;
@@ -1208649,6 +1208402,7 @@ interface BowmarkSites {
   "extasy.com.ar": BowmarkSiteTools_5cd853c779;
   "extellio.com": BowmarkSiteTools_2876bd9ca3;
   "extension765.com": BowmarkSiteTools_500d68d7c8;
+  "extensiondownloader.com": BowmarkSiteTools_018f5482d4;
   "extops.dev": BowmarkSiteTools_3a74fe390a;
   "extrabatt.com": BowmarkSiteTools_500d68d7c8;
   "extrabutterny.com": BowmarkSiteTools_58e9baaa75;
@@ -1209058,7 +1208812,7 @@ interface BowmarkSites {
   "fasciablaster.com": BowmarkSiteTools_500d68d7c8;
   "fascinatingdiamonds.com": BowmarkSiteTools_500d68d7c8;
   "fascinatingnights.com": BowmarkSiteTools_500d68d7c8;
-  "fascinations.net": BowmarkSiteTools_1a8e16d918;
+  "fascinations.net": BowmarkSiteTools_500d68d7c8;
   "fashamo.com": BowmarkSiteTools_500d68d7c8;
   "fashion.sa": BowmarkSiteTools_500d68d7c8;
   "fashionablecanes.com": BowmarkSiteTools_500d68d7c8;
@@ -1209285,7 +1209039,7 @@ interface BowmarkSites {
   "fenixlighting.com": BowmarkSiteTools_500d68d7c8;
   "fenloform.com": BowmarkSiteTools_500d68d7c8;
   "fennek-grill.de": BowmarkSiteTools_500d68d7c8;
-  "feno.co": BowmarkSiteTools_500d68d7c8;
+  "feno.co": BowmarkSiteTools_1a8e16d918;
   "fenominalfragrance.com": BowmarkSiteTools_500d68d7c8;
   "fenrir.pe": BowmarkSiteTools_58e9baaa75;
   "fensterfabrik24.com": BowmarkSiteTools_500d68d7c8;
@@ -1210947,7 +1210701,7 @@ interface BowmarkSites {
   "gardpro.it": BowmarkSiteTools_500d68d7c8;
   "gardpro.nl": BowmarkSiteTools_500d68d7c8;
   "gargi.shop": BowmarkSiteTools_500d68d7c8;
-  "gargtrader.com": BowmarkSiteTools_1a8e16d918;
+  "gargtrader.com": BowmarkSiteTools_500d68d7c8;
   "garibaldinacalzature.it": BowmarkSiteTools_500d68d7c8;
   "garlands.com": BowmarkSiteTools_1a8e16d918;
   "garmade.com": BowmarkSiteTools_500d68d7c8;
@@ -1212978,7 +1212732,7 @@ interface BowmarkSites {
   "hardcorecatholics.com": BowmarkSiteTools_1a8e16d918;
   "hardcoreitalians.com": BowmarkSiteTools_500d68d7c8;
   "hardeck.de": BowmarkSiteTools_500d68d7c8;
-  "hardgraft.com": BowmarkSiteTools_1a8e16d918;
+  "hardgraft.com": BowmarkSiteTools_500d68d7c8;
   "hardhatelectronicspvtltd.com": BowmarkSiteTools_500d68d7c8;
   "hardheadveterans.com": BowmarkSiteTools_500d68d7c8;
   "hardjewelry.com": BowmarkSiteTools_500d68d7c8;
@@ -1213173,7 +1212927,7 @@ interface BowmarkSites {
   "hazelandolive.com": BowmarkSiteTools_58e9baaa75;
   "hazelandorlaith.com": BowmarkSiteTools_500d68d7c8;
   "hazelblues.com": BowmarkSiteTools_500d68d7c8;
-  "hazelboutique.com": BowmarkSiteTools_1a8e16d918;
+  "hazelboutique.com": BowmarkSiteTools_500d68d7c8;
   "hazelthelabel.com": BowmarkSiteTools_500d68d7c8;
   "hazelvillage.com": BowmarkSiteTools_58e9baaa75;
   "hb.com.br": BowmarkSiteTools_500d68d7c8;
@@ -1213284,7 +1213038,7 @@ interface BowmarkSites {
   "heavenlyfeet.co.uk": BowmarkSiteTools_500d68d7c8;
   "heavenlyheatsaunas.com": BowmarkSiteTools_500d68d7c8;
   "heavenmagic.com": BowmarkSiteTools_500d68d7c8;
-  "heavenmayhem.com": BowmarkSiteTools_1a8e16d918;
+  "heavenmayhem.com": BowmarkSiteTools_58e9baaa75;
   "heavensentandco.com": BowmarkSiteTools_58e9baaa75;
   "heavins.ie": BowmarkSiteTools_500d68d7c8;
   "heavy-equipmentmanual.com": BowmarkSiteTools_500d68d7c8;
@@ -1213599,6 +1213353,7 @@ interface BowmarkSites {
   "hghmnds.ph": BowmarkSiteTools_1a8e16d918;
   "hgsweb.com.ar": BowmarkSiteTools_5cd853c779;
   "hhgregg.com": BowmarkSiteTools_500d68d7c8;
+  "hhjeepdodgeram.com": BowmarkSiteTools_f106712963;
   "hi-hyperlite.com": BowmarkSiteTools_500d68d7c8;
   "hi-precision.com.ph": BowmarkSiteTools_dbda89adce;
   "hi-tec.co.za": BowmarkSiteTools_500d68d7c8;
@@ -1213661,7 +1213416,7 @@ interface BowmarkSites {
   "highpressureairsoft.co.uk": BowmarkSiteTools_58e9baaa75;
   "highsparksilver.com": BowmarkSiteTools_500d68d7c8;
   "highspeedgear.com": BowmarkSiteTools_500d68d7c8;
-  "highspiritsuae.com": BowmarkSiteTools_d0842d27e5;
+  "highspiritsuae.com": BowmarkSiteTools_f220ceaa42;
   "highspots.com": BowmarkSiteTools_500d68d7c8;
   "highstil.com.br": BowmarkSiteTools_1a8e16d918;
   "highstreet.com.mx": BowmarkSiteTools_1a8e16d918;
@@ -1213789,7 +1213544,7 @@ interface BowmarkSites {
   "historicpictoric.com": BowmarkSiteTools_500d68d7c8;
   "historicplacesatlas.com": BowmarkSiteTools_dbfa595483;
   "historydraft.com": BowmarkSiteTools_6541f88705;
-  "historyworm.com": BowmarkSiteTools_14944a3332;
+  "historyworm.com": BowmarkSiteTools_ffabc11451;
   "histreet.pk": BowmarkSiteTools_500d68d7c8;
   "histrips.com": BowmarkSiteTools_500d68d7c8;
   "hit.co.uk": BowmarkSiteTools_500d68d7c8;
@@ -1213827,7 +1213582,7 @@ interface BowmarkSites {
   "hlorenzo.com": BowmarkSiteTools_500d68d7c8;
   "hlvd.ph": BowmarkSiteTools_500d68d7c8;
   "hmalltraders.store": BowmarkSiteTools_500d68d7c8;
-  "hmartdelivery.com": BowmarkSiteTools_1a8e16d918;
+  "hmartdelivery.com": BowmarkSiteTools_500d68d7c8;
   "hmf.de": BowmarkSiteTools_1a8e16d918;
   "hmic.com.kw": BowmarkSiteTools_58e9baaa75;
   "hmnabavian.com": BowmarkSiteTools_58e9baaa75;
@@ -1214317,7 +1214072,6 @@ interface BowmarkSites {
   "houseofracket.in": BowmarkSiteTools_500d68d7c8;
   "houseofsal.com": BowmarkSiteTools_500d68d7c8;
   "houseofscuba.com": BowmarkSiteTools_58e9baaa75;
-  "houseofstaunton.com": BowmarkSiteTools_500d68d7c8;
   "houseofstereo.com": BowmarkSiteTools_58e9baaa75;
   "houseofsuhi.com": BowmarkSiteTools_500d68d7c8;
   "houseofsurya.com": BowmarkSiteTools_500d68d7c8;
@@ -1214917,6 +1214671,7 @@ interface BowmarkSites {
   "imho.run": BowmarkSiteTools_970b8e9de6;
   "imidaily.com": BowmarkSiteTools_e026900cf9;
   "iminxx.com": BowmarkSiteTools_58e9baaa75;
+  "immaculee.com": BowmarkSiteTools_500d68d7c8;
   "immfly.com": BowmarkSiteTools_a76059da60;
   "immokralle.com": BowmarkSiteTools_d7ac0fc46b;
   "immortals.com": BowmarkSiteTools_500d68d7c8;
@@ -1215084,7 +1214839,7 @@ interface BowmarkSites {
   "industrialautomationco.com": BowmarkSiteTools_500d68d7c8;
   "industrialbeauty.es": BowmarkSiteTools_58e9baaa75;
   "industrialelectricalwarehouse.com": BowmarkSiteTools_500d68d7c8;
-  "industrialmonitordirect.com": BowmarkSiteTools_58e9baaa75;
+  "industrialmonitordirect.com": BowmarkSiteTools_d6d845b9d0;
   "industrialpumpparts.com": BowmarkSiteTools_500d68d7c8;
   "industrialshed.net.au": BowmarkSiteTools_500d68d7c8;
   "industrie.com.au": BowmarkSiteTools_500d68d7c8;
@@ -1215651,7 +1215406,7 @@ interface BowmarkSites {
   "itadstore.co.za": BowmarkSiteTools_58e9baaa75;
   "italajanlo.hu": BowmarkSiteTools_1a8e16d918;
   "italiachains.com": BowmarkSiteTools_500d68d7c8;
-  "italiadeluxemakeup.com": BowmarkSiteTools_1a8e16d918;
+  "italiadeluxemakeup.com": BowmarkSiteTools_500d68d7c8;
   "italianbathrooms.it": BowmarkSiteTools_500d68d7c8;
   "italiancharms.co": BowmarkSiteTools_500d68d7c8;
   "italiancharms.com": BowmarkSiteTools_500d68d7c8;
@@ -1216508,7 +1216263,7 @@ interface BowmarkSites {
   "juhlamaailma.fi": BowmarkSiteTools_58e9baaa75;
   "juicebeauty.com": BowmarkSiteTools_500d68d7c8;
   "juicebox.at": BowmarkSiteTools_500d68d7c8;
-  "juicedbikes.com": BowmarkSiteTools_1a8e16d918;
+  "juicedbikes.com": BowmarkSiteTools_500d68d7c8;
   "juicestore.com": BowmarkSiteTools_58e9baaa75;
   "juicychemistry.com": BowmarkSiteTools_500d68d7c8;
   "juicycouture.co.uk": BowmarkSiteTools_500d68d7c8;
@@ -1216714,7 +1216469,7 @@ interface BowmarkSites {
   "kaestle.com": BowmarkSiteTools_500d68d7c8;
   "kaff.in": BowmarkSiteTools_500d68d7c8;
   "kaffary.com": BowmarkSiteTools_157a768da7;
-  "kaffeebohne365.de": BowmarkSiteTools_b81ca161c7;
+  "kaffeebohne365.de": BowmarkSiteTools_d8f8325f8c;
   "kaffeehenk.at": BowmarkSiteTools_d22d98b526;
   "kaffeemacher.ch": BowmarkSiteTools_500d68d7c8;
   "kaffeemacher.de": BowmarkSiteTools_500d68d7c8;
@@ -1217027,7 +1216782,7 @@ interface BowmarkSites {
   "kayseria.com.pk": BowmarkSiteTools_1a8e16d918;
   "kaysershop.com": BowmarkSiteTools_500d68d7c8;
   "kaysonindia.in": BowmarkSiteTools_500d68d7c8;
-  "kazaarfragrances.com": BowmarkSiteTools_fb93b7e4ae;
+  "kazaarfragrances.com": BowmarkSiteTools_05825d45b4;
   "kazar.com": BowmarkSiteTools_095aaa2dd5;
   "kazed.fr": BowmarkSiteTools_500d68d7c8;
   "kazeliving.com": BowmarkSiteTools_500d68d7c8;
@@ -1218421,7 +1218176,7 @@ interface BowmarkSites {
   "lamarquecollection.com": BowmarkSiteTools_500d68d7c8;
   "lamarqueenmoins.fr": BowmarkSiteTools_500d68d7c8;
   "lamarquezone.fr": BowmarkSiteTools_58e9baaa75;
-  "lamartina.com": BowmarkSiteTools_1a8e16d918;
+  "lamartina.com": BowmarkSiteTools_500d68d7c8;
   "lamax-electronics.com": BowmarkSiteTools_500d68d7c8;
   "lambanhngon.com": BowmarkSiteTools_4ace9cbeb9;
   "lambertvetsupply.com": BowmarkSiteTools_500d68d7c8;
@@ -1218505,7 +1218260,7 @@ interface BowmarkSites {
   "lanza.com": BowmarkSiteTools_500d68d7c8;
   "laotraonline.cl": BowmarkSiteTools_500d68d7c8;
   "laozhang.ai": BowmarkSiteTools_b677521fed;
-  "lapa.co.za": BowmarkSiteTools_03c0dd502c;
+  "lapa.co.za": BowmarkSiteTools_6462394722;
   "lapalestina.com.mx": BowmarkSiteTools_500d68d7c8;
   "lapalfa.com": BowmarkSiteTools_500d68d7c8;
   "laparisienne-officielle.com": BowmarkSiteTools_500d68d7c8;
@@ -1219323,7 +1219078,7 @@ interface BowmarkSites {
   "liiooraa.store": BowmarkSiteTools_500d68d7c8;
   "lik.com": BowmarkSiteTools_500d68d7c8;
   "likebrands.gr": BowmarkSiteTools_500d68d7c8;
-  "likedbikes.com": BowmarkSiteTools_1a8e16d918;
+  "likedbikes.com": BowmarkSiteTools_500d68d7c8;
   "likelondon.com": BowmarkSiteTools_500d68d7c8;
   "likemychoice.com": BowmarkSiteTools_71d51d6fe1;
   "likenlike.in": BowmarkSiteTools_58e9baaa75;
@@ -1219667,7 +1219422,7 @@ interface BowmarkSites {
   "lizie.com.br": BowmarkSiteTools_fedfa190a2;
   "lizzardonline.com": BowmarkSiteTools_58e9baaa75;
   "lizziefortunato.com": BowmarkSiteTools_500d68d7c8;
-  "lkbennett.com": BowmarkSiteTools_1a8e16d918;
+  "lkbennett.com": BowmarkSiteTools_500d68d7c8;
   "lkloset.com": BowmarkSiteTools_500d68d7c8;
   "lksneakers.com.br": BowmarkSiteTools_58e9baaa75;
   "llartextil.es": BowmarkSiteTools_500d68d7c8;
@@ -1220213,7 +1219968,7 @@ interface BowmarkSites {
   "luggit.in": BowmarkSiteTools_58e9baaa75;
   "luglife.com": BowmarkSiteTools_500d68d7c8;
   "lugz.com": BowmarkSiteTools_500d68d7c8;
-  "luhta.com": BowmarkSiteTools_b5df72729d;
+  "luhta.com": BowmarkSiteTools_8e0930cdf6;
   "luhxe.com": BowmarkSiteTools_500d68d7c8;
   "luibelle.com": BowmarkSiteTools_500d68d7c8;
   "luigifusaro.com": BowmarkSiteTools_500d68d7c8;
@@ -1220682,7 +1220437,7 @@ interface BowmarkSites {
   "magicmemories.com": BowmarkSiteTools_fab2bacc68;
   "magicmind.com": BowmarkSiteTools_500d68d7c8;
   "magicmotorsport.shop": BowmarkSiteTools_2e760a8f4b;
-  "magicneedles.in": BowmarkSiteTools_1a8e16d918;
+  "magicneedles.in": BowmarkSiteTools_58e9baaa75;
   "magicpaint.it": BowmarkSiteTools_500d68d7c8;
   "magicpearl.com": BowmarkSiteTools_500d68d7c8;
   "magicperfume.co": BowmarkSiteTools_500d68d7c8;
@@ -1221129,7 +1220884,7 @@ interface BowmarkSites {
   "marcel.com.ar": BowmarkSiteTools_5cd853c779;
   "marcelaandco.com": BowmarkSiteTools_500d68d7c8;
   "marcelapradoatacado.com.br": BowmarkSiteTools_5cd853c779;
-  "marcelinafurniture.com": BowmarkSiteTools_1a8e16d918;
+  "marcelinafurniture.com": BowmarkSiteTools_500d68d7c8;
   "marcella.com.tw": BowmarkSiteTools_500d68d7c8;
   "marcellanyc.com": BowmarkSiteTools_500d68d7c8;
   "marcelle.com": BowmarkSiteTools_500d68d7c8;
@@ -1221159,6 +1220914,7 @@ interface BowmarkSites {
   "marea.com.ar": BowmarkSiteTools_5cd853c779;
   "mareechandelles.com": BowmarkSiteTools_58e9baaa75;
   "mareehaute.vin": BowmarkSiteTools_1a8e16d918;
+  "marefa.org": BowmarkSiteTools_d60e2074ef;
   "marekdiagnostics.com": BowmarkSiteTools_500d68d7c8;
   "marelia.co": BowmarkSiteTools_500d68d7c8;
   "maremossoforzasette.it": BowmarkSiteTools_43bbfc5585;
@@ -1221551,7 +1221307,7 @@ interface BowmarkSites {
   "mayasilk.in": BowmarkSiteTools_500d68d7c8;
   "mayaverra.co": BowmarkSiteTools_500d68d7c8;
   "mayaverra.com": BowmarkSiteTools_1a8e16d918;
-  "maybe-paris.co": BowmarkSiteTools_1a8e16d918;
+  "maybe-paris.co": BowmarkSiteTools_500d68d7c8;
   "maybella.pl": BowmarkSiteTools_500d68d7c8;
   "maybellindia.com": BowmarkSiteTools_500d68d7c8;
   "mayberryway.com": BowmarkSiteTools_500d68d7c8;
@@ -1221886,7 +1221642,7 @@ interface BowmarkSites {
   "membersonly.com": BowmarkSiteTools_500d68d7c8;
   "memberstack.com": BowmarkSiteTools_efad484588;
   "memecub.com": BowmarkSiteTools_5edb157493;
-  "memeraki.com": BowmarkSiteTools_1a8e16d918;
+  "memeraki.com": BowmarkSiteTools_500d68d7c8;
   "memesperry.com": BowmarkSiteTools_58e9baaa75;
   "memleketimdijital.com": BowmarkSiteTools_ca43ef1ece;
   "memo-mind.com": BowmarkSiteTools_500d68d7c8;
@@ -1222340,7 +1222096,7 @@ interface BowmarkSites {
   "millets.co.uk": BowmarkSiteTools_500d68d7c8;
   "millex.in": BowmarkSiteTools_500d68d7c8;
   "millicanpecan.com": BowmarkSiteTools_58e9baaa75;
-  "millident.ru": BowmarkSiteTools_5bb4eb8817;
+  "millident.ru": BowmarkSiteTools_82d9b10969;
   "millieandmoose.com": BowmarkSiteTools_58e9baaa75;
   "millies.ie": BowmarkSiteTools_58e9baaa75;
   "milliesavage.com": BowmarkSiteTools_58e9baaa75;
@@ -1223298,7 +1223054,7 @@ interface BowmarkSites {
   "motolite.com": BowmarkSiteTools_500d68d7c8;
   "motoloot.com": BowmarkSiteTools_500d68d7c8;
   "motomachines.com": BowmarkSiteTools_500d68d7c8;
-  "motomentum.com": BowmarkSiteTools_1a8e16d918;
+  "motomentum.com": BowmarkSiteTools_500d68d7c8;
   "motomercado.com.ar": BowmarkSiteTools_5cd853c779;
   "motomillion.com": BowmarkSiteTools_500d68d7c8;
   "motomodz.com": BowmarkSiteTools_500d68d7c8;
@@ -1224343,7 +1224099,7 @@ interface BowmarkSites {
   "native-instruments.com": BowmarkSiteTools_500d68d7c8;
   "nativecos.com": BowmarkSiteTools_500d68d7c8;
   "nativedsd.com": BowmarkSiteTools_500d68d7c8;
-  "nativepath.com": BowmarkSiteTools_500d68d7c8;
+  "nativepath.com": BowmarkSiteTools_1a8e16d918;
   "nativepet.com": BowmarkSiteTools_58e9baaa75;
   "nativeseeds.org": BowmarkSiteTools_500d68d7c8;
   "nativeshoes.com": BowmarkSiteTools_500d68d7c8;
@@ -1224914,7 +1224670,7 @@ interface BowmarkSites {
   "nikolatoy.com": BowmarkSiteTools_500d68d7c8;
   "nikolbeauty.com": BowmarkSiteTools_500d68d7c8;
   "nikura.com": BowmarkSiteTools_500d68d7c8;
-  "nikys-sports.com": BowmarkSiteTools_1a8e16d918;
+  "nikys-sports.com": BowmarkSiteTools_58e9baaa75;
   "nil.store": BowmarkSiteTools_1a8e16d918;
   "nilabangles.com": BowmarkSiteTools_500d68d7c8;
   "nilabeautys.com": BowmarkSiteTools_500d68d7c8;
@@ -1226065,7 +1225821,7 @@ interface BowmarkSites {
   "onebeyond.co.uk": BowmarkSiteTools_500d68d7c8;
   "onebioshop.com": BowmarkSiteTools_500d68d7c8;
   "oneblockdown.com": BowmarkSiteTools_58e9baaa75;
-  "oneboardshop.com": BowmarkSiteTools_1a8e16d918;
+  "oneboardshop.com": BowmarkSiteTools_58e9baaa75;
   "oneboldchemist.com": BowmarkSiteTools_500d68d7c8;
   "onebonebrand.com": BowmarkSiteTools_500d68d7c8;
   "onebookingonline.com": BowmarkSiteTools_4e07a36ca3;
@@ -1226867,7 +1226623,7 @@ interface BowmarkSites {
   "pacificabeauty.com": BowmarkSiteTools_500d68d7c8;
   "pacificboarder.com": BowmarkSiteTools_500d68d7c8;
   "pacificcoast.com": BowmarkSiteTools_500d68d7c8;
-  "pacificnetandtwine.com": BowmarkSiteTools_1a8e16d918;
+  "pacificnetandtwine.com": BowmarkSiteTools_500d68d7c8;
   "pacificnorthsports.com": BowmarkSiteTools_58e9baaa75;
   "pacificrugs.com": BowmarkSiteTools_14e090dcaf;
   "pacificupfitters.com": BowmarkSiteTools_58e9baaa75;
@@ -1227392,7 +1227148,7 @@ interface BowmarkSites {
   "paul-joe-beaute.com": BowmarkSiteTools_500d68d7c8;
   "paul-rich.com": BowmarkSiteTools_500d68d7c8;
   "paul-valentine.com": BowmarkSiteTools_500d68d7c8;
-  "paulandjoe.com": BowmarkSiteTools_1a8e16d918;
+  "paulandjoe.com": BowmarkSiteTools_58e9baaa75;
   "paulaschoice.com.au": BowmarkSiteTools_500d68d7c8;
   "paulaschoice.in": BowmarkSiteTools_500d68d7c8;
   "paulatorres.com.br": BowmarkSiteTools_58e9baaa75;
@@ -1228055,7 +1227811,7 @@ interface BowmarkSites {
   "pickleguys.com": BowmarkSiteTools_500d68d7c8;
   "pickshade.com": BowmarkSiteTools_ba53a42a93;
   "pickyourapp.com": BowmarkSiteTools_500d68d7c8;
-  "picmondoo.com": BowmarkSiteTools_1a8e16d918;
+  "picmondoo.com": BowmarkSiteTools_500d68d7c8;
   "picmondoo.de": BowmarkSiteTools_500d68d7c8;
   "picmood.com": BowmarkSiteTools_49b152c6cf;
   "picnictime.com": BowmarkSiteTools_500d68d7c8;
@@ -1228498,7 +1228254,7 @@ interface BowmarkSites {
   "pneumaticsystems.co.uk": BowmarkSiteTools_500d68d7c8;
   "pnevmatike.com": BowmarkSiteTools_dee6f41042;
   "pngjewellers.com": BowmarkSiteTools_58e9baaa75;
-  "pnjakt.se": BowmarkSiteTools_1a8e16d918;
+  "pnjakt.se": BowmarkSiteTools_500d68d7c8;
   "pnoestudio.com": BowmarkSiteTools_500d68d7c8;
   "pnwcomponents.com": BowmarkSiteTools_500d68d7c8;
   "poa.net": BowmarkSiteTools_43e67184dd;
@@ -1228589,7 +1228345,6 @@ interface BowmarkSites {
   "pollar.news": BowmarkSiteTools_60ab4f7ef1;
   "polly.ai": BowmarkSiteTools_061f4453cf;
   "poloclub.com": BowmarkSiteTools_58e9baaa75;
-  "poloclub.com.ar": BowmarkSiteTools_1bc93062b0;
   "poloclub.com.co": BowmarkSiteTools_58e9baaa75;
   "poloselcapote.com": BowmarkSiteTools_58e9baaa75;
   "polskgluk.online": BowmarkSiteTools_500d68d7c8;
@@ -1228921,6 +1228676,7 @@ interface BowmarkSites {
   "prepmyfuture.com": BowmarkSiteTools_500d68d7c8;
   "prepmymeal.com": BowmarkSiteTools_1a8e16d918;
   "prepmymeal.fr": BowmarkSiteTools_500d68d7c8;
+  "preppersshop.co.uk": BowmarkSiteTools_500d68d7c8;
   "preppybeach.cl": BowmarkSiteTools_500d68d7c8;
   "preprod.systems": BowmarkSiteTools_500d68d7c8;
   "prequelskin.com": BowmarkSiteTools_500d68d7c8;
@@ -1229080,7 +1228836,7 @@ interface BowmarkSites {
   "prismix.dev": BowmarkSiteTools_e225d52b83;
   "prismplus.my": BowmarkSiteTools_500d68d7c8;
   "prismplus.sg": BowmarkSiteTools_500d68d7c8;
-  "pristine.jp": BowmarkSiteTools_1a8e16d918;
+  "pristine.jp": BowmarkSiteTools_500d68d7c8;
   "pristinearomas.pk": BowmarkSiteTools_500d68d7c8;
   "pristinemarketplace.com": BowmarkSiteTools_500d68d7c8;
   "prithvimart.com": BowmarkSiteTools_500d68d7c8;
@@ -1229305,7 +1229061,7 @@ interface BowmarkSites {
   "proxy-atlas.com": BowmarkSiteTools_dc2fc9619e;
   "proz.com": BowmarkSiteTools_5d4b9df498;
   "prozentemomente.de": BowmarkSiteTools_500d68d7c8;
-  "prozishop.com": BowmarkSiteTools_1a8e16d918;
+  "prozishop.com": BowmarkSiteTools_500d68d7c8;
   "prulainsumos.com": BowmarkSiteTools_5cd853c779;
   "prussia.com.ar": BowmarkSiteTools_5cd853c779;
   "pruthvirajsarees.com": BowmarkSiteTools_500d68d7c8;
@@ -1229452,7 +1229208,7 @@ interface BowmarkSites {
   "puptailor.com": BowmarkSiteTools_500d68d7c8;
   "purabotanicals.ca": BowmarkSiteTools_58e9baaa75;
   "puracienne.com": BowmarkSiteTools_500d68d7c8;
-  "puracy.com": BowmarkSiteTools_1a8e16d918;
+  "puracy.com": BowmarkSiteTools_500d68d7c8;
   "puratienda.co": BowmarkSiteTools_500d68d7c8;
   "purauto.com": BowmarkSiteTools_500d68d7c8;
   "puravidabracelets.com": BowmarkSiteTools_58e9baaa75;
@@ -1230083,7 +1229839,7 @@ interface BowmarkSites {
   "raysjewellery.com": BowmarkSiteTools_500d68d7c8;
   "rayssa.cl": BowmarkSiteTools_500d68d7c8;
   "raystitch.co.uk": BowmarkSiteTools_500d68d7c8;
-  "raywaregroup.com": BowmarkSiteTools_7036098729;
+  "raywaregroup.com": BowmarkSiteTools_48dbd522c7;
   "razagems.com": BowmarkSiteTools_500d68d7c8;
   "razandcompany.com": BowmarkSiteTools_500d68d7c8;
   "razeco.com": BowmarkSiteTools_500d68d7c8;
@@ -1230341,7 +1230097,7 @@ interface BowmarkSites {
   "reef.eu": BowmarkSiteTools_500d68d7c8;
   "reefbeauties.com": BowmarkSiteTools_500d68d7c8;
   "reefcoaquariums.com": BowmarkSiteTools_500d68d7c8;
-  "reefperfumes.com": BowmarkSiteTools_2c1343b9af;
+  "reefperfumes.com": BowmarkSiteTools_157a768da7;
   "reegostore.com": BowmarkSiteTools_500d68d7c8;
   "reeit.online": BowmarkSiteTools_500d68d7c8;
   "reekon.tools": BowmarkSiteTools_58e9baaa75;
@@ -1230358,7 +1230114,7 @@ interface BowmarkSites {
   "refash.sg": BowmarkSiteTools_500d68d7c8;
   "refcat.app": BowmarkSiteTools_2f6c202e3c;
   "refcountry.com": BowmarkSiteTools_500d68d7c8;
-  "referralcodes.com": BowmarkSiteTools_a525ae2f6c;
+  "referralcodes.com": BowmarkSiteTools_4b027ae20f;
   "refinednaturals.co.za": BowmarkSiteTools_58e9baaa75;
   "refinerystore.co.za": BowmarkSiteTools_500d68d7c8;
   "refitglobal.com": BowmarkSiteTools_500d68d7c8;
@@ -1231111,7 +1230867,7 @@ interface BowmarkSites {
   "rockemsocks.com": BowmarkSiteTools_500d68d7c8;
   "rocket.net": BowmarkSiteTools_3ae6969d32;
   "rocketalumnisolutions.com": BowmarkSiteTools_149819e38d;
-  "rocketdog.co.uk": BowmarkSiteTools_1a8e16d918;
+  "rocketdog.co.uk": BowmarkSiteTools_500d68d7c8;
   "rocketdog.com": BowmarkSiteTools_500d68d7c8;
   "rocketerias.com": BowmarkSiteTools_500d68d7c8;
   "rocketlist.ai": BowmarkSiteTools_2e483ee007;
@@ -1231134,7 +1230890,7 @@ interface BowmarkSites {
   "rocksandgold.co.il": BowmarkSiteTools_500d68d7c8;
   "rockstarenergy.com": BowmarkSiteTools_500d68d7c8;
   "rockstaroriginal.com": BowmarkSiteTools_500d68d7c8;
-  "rocksteppers.com": BowmarkSiteTools_58e9baaa75;
+  "rocksteppers.com": BowmarkSiteTools_1a8e16d918;
   "rockthistownrecords.com": BowmarkSiteTools_500d68d7c8;
   "rockvilleaudio.com": BowmarkSiteTools_500d68d7c8;
   "rockwinkel.be": BowmarkSiteTools_500d68d7c8;
@@ -1231344,7 +1231100,7 @@ interface BowmarkSites {
   "rounderbum.com.mx": BowmarkSiteTools_500d68d7c8;
   "roundeyesupply.com": BowmarkSiteTools_500d68d7c8;
   "roundlab.com": BowmarkSiteTools_500d68d7c8;
-  "roupaintimamasculina.com": BowmarkSiteTools_1a8e16d918;
+  "roupaintimamasculina.com": BowmarkSiteTools_500d68d7c8;
   "rousehome.com": BowmarkSiteTools_500d68d7c8;
   "roushperformance.com": BowmarkSiteTools_500d68d7c8;
   "routedurhum.com": BowmarkSiteTools_d00fb60f92;
@@ -1232491,7 +1232247,7 @@ interface BowmarkSites {
   "secondhand.mk": BowmarkSiteTools_500d68d7c8;
   "secondhang.art": BowmarkSiteTools_5cb3a6325d;
   "secondipity.com": BowmarkSiteTools_500d68d7c8;
-  "secondnaturebrands.com": BowmarkSiteTools_1a8e16d918;
+  "secondnaturebrands.com": BowmarkSiteTools_500d68d7c8;
   "secondsightfilms.co.uk": BowmarkSiteTools_500d68d7c8;
   "secondskinaudio.com": BowmarkSiteTools_500d68d7c8;
   "secondstorypress.ca": BowmarkSiteTools_500d68d7c8;
@@ -1233001,13 +1232757,14 @@ interface BowmarkSites {
   "sherpas.com": BowmarkSiteTools_5f69b7a651;
   "sherrihill.com": BowmarkSiteTools_500d68d7c8;
   "sherrin.com.au": BowmarkSiteTools_500d68d7c8;
-  "sherum.com": BowmarkSiteTools_1a8e16d918;
+  "sherum.com": BowmarkSiteTools_500d68d7c8;
   "shesbirdie.com": BowmarkSiteTools_500d68d7c8;
   "sheshaayurveda.com": BowmarkSiteTools_500d68d7c8;
   "sheswaisted.com": BowmarkSiteTools_500d68d7c8;
   "shevalonvarmakalai.com": BowmarkSiteTools_1a8e16d918;
   "shevibe.com": BowmarkSiteTools_500d68d7c8;
   "shevoke.com": BowmarkSiteTools_500d68d7c8;
+  "shevowear.com": BowmarkSiteTools_71d51d6fe1;
   "shewingsbybavani.in": BowmarkSiteTools_500d68d7c8;
   "sheylasdream.com": BowmarkSiteTools_500d68d7c8;
   "sheywest.com": BowmarkSiteTools_58e9baaa75;
@@ -1233639,7 +1233396,7 @@ interface BowmarkSites {
   "sigg.com": BowmarkSiteTools_500d68d7c8;
   "sigglecow.com": BowmarkSiteTools_500d68d7c8;
   "sightglasscoffee.com": BowmarkSiteTools_500d68d7c8;
-  "sightmark.com": BowmarkSiteTools_1a8e16d918;
+  "sightmark.com": BowmarkSiteTools_500d68d7c8;
   "siginsulationanddrylining.co.uk": BowmarkSiteTools_022c524ebd;
   "siglomundo.ch": BowmarkSiteTools_500d68d7c8;
   "sigma-foto.de": BowmarkSiteTools_0e3525aec4;
@@ -1234518,7 +1234275,7 @@ interface BowmarkSites {
   "sofasaversva.com": BowmarkSiteTools_500d68d7c8;
   "sofasofa.co.uk": BowmarkSiteTools_500d68d7c8;
   "soffiatura.com": BowmarkSiteTools_500d68d7c8;
-  "soffiplanet.ro": BowmarkSiteTools_58e9baaa75;
+  "soffiplanet.ro": BowmarkSiteTools_1a8e16d918;
   "sofiaandspritz.com": BowmarkSiteTools_500d68d7c8;
   "sofiaga.com": BowmarkSiteTools_500d68d7c8;
   "sofico.pt": BowmarkSiteTools_500d68d7c8;
@@ -1234589,7 +1234346,7 @@ interface BowmarkSites {
   "solarkontor.de": BowmarkSiteTools_500d68d7c8;
   "solarmars.de": BowmarkSiteTools_500d68d7c8;
   "solarmax.com": BowmarkSiteTools_500d68d7c8;
-  "solaro.ro": BowmarkSiteTools_1a8e16d918;
+  "solaro.ro": BowmarkSiteTools_500d68d7c8;
   "solartime.com": BowmarkSiteTools_500d68d7c8;
   "solarvie.at": BowmarkSiteTools_500d68d7c8;
   "solarvillage.africa": BowmarkSiteTools_acf6866d63;
@@ -1235252,7 +1235009,7 @@ interface BowmarkSites {
   "spygadgets.com": BowmarkSiteTools_500d68d7c8;
   "spykar.com": BowmarkSiteTools_500d68d7c8;
   "spyoptic.com": BowmarkSiteTools_500d68d7c8;
-  "sqd.dev": BowmarkSiteTools_5a0fa82bcc;
+  "sqd.dev": BowmarkSiteTools_0678c3dab0;
   "sqes.tn": BowmarkSiteTools_58e9baaa75;
   "squad.pk": BowmarkSiteTools_500d68d7c8;
   "squadskates.com": BowmarkSiteTools_ee38629ebf;
@@ -1235625,7 +1235382,7 @@ interface BowmarkSites {
   "sto.or.kr": BowmarkSiteTools_18eed9e7b0;
   "stoaparis.com": BowmarkSiteTools_500d68d7c8;
   "stock-online.co.il": BowmarkSiteTools_500d68d7c8;
-  "stockbjj.com": BowmarkSiteTools_1a8e16d918;
+  "stockbjj.com": BowmarkSiteTools_500d68d7c8;
   "stockboxx.shop": BowmarkSiteTools_3a0093481e;
   "stockedfood.com": BowmarkSiteTools_500d68d7c8;
   "stockholmfilmfestival.se": BowmarkSiteTools_adca49e8ee;
@@ -1239078,7 +1238835,7 @@ interface BowmarkSites {
   "toucanhobby.com": BowmarkSiteTools_500d68d7c8;
   "toucanhobby.eu": BowmarkSiteTools_500d68d7c8;
   "touch925.com": BowmarkSiteTools_500d68d7c8;
-  "touchandgorecords.com": BowmarkSiteTools_1a8e16d918;
+  "touchandgorecords.com": BowmarkSiteTools_500d68d7c8;
   "toucheprive.com": BowmarkSiteTools_500d68d7c8;
   "touchesport.com": BowmarkSiteTools_500d68d7c8;
   "touchgoods.com": BowmarkSiteTools_58e9baaa75;
@@ -1239333,7 +1239090,7 @@ interface BowmarkSites {
   "trend-box.de": BowmarkSiteTools_500d68d7c8;
   "trend.az": BowmarkSiteTools_6f3e91bc57;
   "trendaffe.de": BowmarkSiteTools_500d68d7c8;
-  "trendenterprises.com": BowmarkSiteTools_1a8e16d918;
+  "trendenterprises.com": BowmarkSiteTools_500d68d7c8;
   "trendershoes.com": BowmarkSiteTools_500d68d7c8;
   "trendfola.com": BowmarkSiteTools_500d68d7c8;
   "trendgallery.art": BowmarkSiteTools_500d68d7c8;
@@ -1240717,7 +1240474,7 @@ interface BowmarkSites {
   "vandyckshop.nl": BowmarkSiteTools_500d68d7c8;
   "vaneda.com": BowmarkSiteTools_58e9baaa75;
   "vaneersa.com": BowmarkSiteTools_157a768da7;
-  "vanengelen.com": BowmarkSiteTools_ea2b0f1151;
+  "vanengelen.com": BowmarkSiteTools_035fe0ed4b;
   "vanessageminishop.com": BowmarkSiteTools_58e9baaa75;
   "vanessawu.com": BowmarkSiteTools_500d68d7c8;
   "vangiare.vn": BowmarkSiteTools_008a5ba0fb;
@@ -1240756,7 +1240513,7 @@ interface BowmarkSites {
   "vaonis.com": BowmarkSiteTools_500d68d7c8;
   "vape-shop-dubai.com": BowmarkSiteTools_58e9baaa75;
   "vapeandoando.com": BowmarkSiteTools_500d68d7c8;
-  "vapeboss.co.id": BowmarkSiteTools_58e9baaa75;
+  "vapeboss.co.id": BowmarkSiteTools_1a8e16d918;
   "vapeciga.com": BowmarkSiteTools_500d68d7c8;
   "vapeconnect.co.uk": BowmarkSiteTools_500d68d7c8;
   "vapedinnerlady.com": BowmarkSiteTools_1a8e16d918;
@@ -1240990,7 +1240747,6 @@ interface BowmarkSites {
   "ventureos.com": BowmarkSiteTools_e41d211b2b;
   "venum.com": BowmarkSiteTools_58e9baaa75;
   "venum.com.br": BowmarkSiteTools_1a8e16d918;
-  "venunite.com": BowmarkSiteTools_0d3ce1c0da;
   "venus.com": BowmarkSiteTools_500d68d7c8;
   "venusetfleur.com": BowmarkSiteTools_58e9baaa75;
   "venusgems.com": BowmarkSiteTools_58e9baaa75;
@@ -1242003,7 +1241759,7 @@ interface BowmarkSites {
   "watchobsession.co.uk": BowmarkSiteTools_58e9baaa75;
   "watchpapst.de": BowmarkSiteTools_1a8e16d918;
   "watchplaza.com": BowmarkSiteTools_500d68d7c8;
-  "watchportal.com.ph": BowmarkSiteTools_1a8e16d918;
+  "watchportal.com.ph": BowmarkSiteTools_500d68d7c8;
   "watchrepublic.co.za": BowmarkSiteTools_500d68d7c8;
   "watchrepublicshop.com": BowmarkSiteTools_500d68d7c8;
   "watchstore.vn": BowmarkSiteTools_500d68d7c8;
@@ -1242583,7 +1242339,7 @@ interface BowmarkSites {
   "wildhunter.ie": BowmarkSiteTools_58e9baaa75;
   "wildjunkieboutique.com": BowmarkSiteTools_500d68d7c8;
   "wildlama.com": BowmarkSiteTools_58e9baaa75;
-  "wildlifeprints.com": BowmarkSiteTools_1a8e16d918;
+  "wildlifeprints.com": BowmarkSiteTools_500d68d7c8;
   "wildling.shoes": BowmarkSiteTools_58e9baaa75;
   "wildmart.md": BowmarkSiteTools_2766ab50fb;
   "wildmeat.co.uk": BowmarkSiteTools_500d68d7c8;
@@ -1242870,7 +1242626,7 @@ interface BowmarkSites {
   "woodberg.de": BowmarkSiteTools_1a8e16d918;
   "woodbests.com": BowmarkSiteTools_500d68d7c8;
   "woodbrass.at": BowmarkSiteTools_58e9baaa75;
-  "woodbrass.be": BowmarkSiteTools_1a8e16d918;
+  "woodbrass.be": BowmarkSiteTools_58e9baaa75;
   "woodbrass.ch": BowmarkSiteTools_58e9baaa75;
   "woodbrass.com": BowmarkSiteTools_58e9baaa75;
   "woodbrass.de": BowmarkSiteTools_58e9baaa75;
@@ -1242944,7 +1242700,7 @@ interface BowmarkSites {
   "wooltariusa.com": BowmarkSiteTools_500d68d7c8;
   "woolx.com": BowmarkSiteTools_500d68d7c8;
   "woolyorganic.com": BowmarkSiteTools_58e9baaa75;
-  "woolyswheels.com.au": BowmarkSiteTools_58e9baaa75;
+  "woolyswheels.com.au": BowmarkSiteTools_1a8e16d918;
   "woolytrack.org": BowmarkSiteTools_500d68d7c8;
   "woomdecor.in": BowmarkSiteTools_500d68d7c8;
   "woomoreplay.com": BowmarkSiteTools_500d68d7c8;
@@ -1243149,7 +1242905,7 @@ interface BowmarkSites {
   "www.ayq.us": BowmarkSiteTools_500d68d7c8;
   "www.b12.io": BowmarkSiteTools_650271fce4;
   "www.bakesy.app": BowmarkSiteTools_80c3be546f;
-  "www.baltimoresun.com": BowmarkSiteTools_6aef3a25ae;
+  "www.baltimoresun.com": BowmarkSiteTools_548edacc88;
   "www.barnesandnoble.com": BowmarkSiteTools_500d68d7c8;
   "www.batterymate.shop": BowmarkSiteTools_58e9baaa75;
   "www.bbb.org": BowmarkSiteTools_f7d17c48fc;
@@ -1243212,7 +1242968,7 @@ interface BowmarkSites {
   "www.cheapcharts.com": BowmarkSiteTools_e4280c5fee;
   "www.chefs-edge.com": BowmarkSiteTools_58e9baaa75;
   "www.cherryaffairs.sg": BowmarkSiteTools_500d68d7c8;
-  "www.chicagotribune.com": BowmarkSiteTools_4b553ee6e5;
+  "www.chicagotribune.com": BowmarkSiteTools_cf8787ff2d;
   "www.cimoknives.com": BowmarkSiteTools_500d68d7c8;
   "www.circana.com": BowmarkSiteTools_05921cebef;
   "www.clarovantdigital.com": BowmarkSiteTools_1e8b5c749d;
@@ -1244653,7 +1244409,7 @@ interface BowmarkSites {
   "zovalabs.co": BowmarkSiteTools_500d68d7c8;
   "zox.co": BowmarkSiteTools_500d68d7c8;
   "zoyaonline.co.il": BowmarkSiteTools_500d68d7c8;
-  "zozozon.com": BowmarkSiteTools_1a8e16d918;
+  "zozozon.com": BowmarkSiteTools_58e9baaa75;
   "zpacks.com": BowmarkSiteTools_500d68d7c8;
   "zsupplyclothing.com": BowmarkSiteTools_500d68d7c8;
   "zttbuilds.com": BowmarkSiteTools_500d68d7c8;
@@ -1245298,6 +1245054,7 @@ interface BowmarkProviders {
   heatherwood: BowmarkProvider_heatherwood.Unit;
   hellofresh: BowmarkProvider_hellofresh.Unit;
   hellotend: BowmarkProvider_hellotend.Unit;
+  hibid: BowmarkProvider_hibid.Unit;
   higgsfield: BowmarkProvider_higgsfield.Unit;
   highlandhomes: BowmarkProvider_highlandhomes.Unit;
   hilton: BowmarkProvider_hilton.Unit;

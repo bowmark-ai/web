@@ -1,5 +1,5 @@
 {
-  "version": "011baec62becce558fe989680e1a2b2dc91bf54ce8f3b5e2eaadb8e6779c0324",
+  "version": "3cfc96de299e01d2b496c027b03f3ced7dad3b9a1220e38c99950ed726b81025",
   "units": {
     "address_validation": {
       "defs": {
@@ -3957,7 +3957,7 @@
         ]
       },
       "digests": {
-        "search": "c7a287fccb3685ba"
+        "search": "71e3145ad512cdd8"
       }
     },
     "hvac": {
@@ -47866,6 +47866,13 @@
                     "k": "number"
                   },
                   "optional": true
+                },
+                {
+                  "name": "offset",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -48232,7 +48239,7 @@
         "getArticle": "3b5990d6d6e3fc49",
         "listStories": "42b077c4ccf0079d",
         "searchSite": "8dc0eb1153ddf061",
-        "searchTables": "49dff54e7bc4afda",
+        "searchTables": "600fe3ad7c163a54",
         "suggest": "65eb63a714ad3cdb",
         "tableData": "cbdb3370874d3b50",
         "tableMetadata": "c007a8621c7c6523",
@@ -50326,10 +50333,10 @@
         ]
       },
       "digests": {
-        "search": "cbe75ff32cbd3416",
-        "getBookingOptions": "992363aa189797b9",
-        "searchHotels": "9abd92f2178e9ba1",
-        "searchCars": "515b98eb27111865"
+        "search": "217975c7f8084f7e",
+        "getBookingOptions": "a47d4d03438688b8",
+        "searchHotels": "ccb7f94ffc0e0b94",
+        "searchCars": "51981986cd49c872"
       }
     },
     "providers.checkatrade": {
@@ -87205,41 +87212,41 @@
         ]
       },
       "digests": {
-        "listLeagues": "8dccf7b78d1773c1",
-        "scoreboard": "1487032dff9ca549",
-        "getGame": "8ebfe199ea79b0bf",
-        "standings": "e613731c806ed077",
-        "injuries": "d07f35662fbd043e",
-        "listTeams": "2e84bb558f0d92a8",
-        "teamSchedule": "33ccf2a464a20171",
-        "teamRoster": "cd8be6870bdf9001",
-        "search": "11053ad0409553fa",
-        "getPlayer": "5b2aee3ca92efe33",
-        "news": "9ff8e15f822bb815",
-        "getTeam": "3c20d2197987acff",
-        "teamStats": "70e7bbba0d09e2d8",
-        "statLeaders": "624391be83f16346",
-        "fantasyPlayers": "179666c8df13071f",
-        "playerStats": "57b1baec4e986755",
-        "playerGameLog": "35a110ba53e588d5",
-        "getArticle": "885d1a2ade48ddc7",
-        "getFantasyLeague": "8e6456d2ad04fcac",
-        "listVideos": "f3fe73c576c0be10",
-        "getFantasyTeam": "4f494b6fde75fa5a",
-        "setFantasyLineup": "17c9c901d197f78e",
-        "addDropFantasyPlayer": "3c96293449a16b78",
-        "proposeFantasyTrade": "4c2efef7fc49b5b0",
-        "createFantasyLeague": "b8ffd248471fbaa3",
-        "submitPicks": "7854be8302a2dad3",
-        "addFavorite": "87f8c074bdd8c7f0",
-        "removeFavorite": "d09d111f208ab8c6",
-        "listFavorites": "d6d9724c2292913d",
-        "listMyFantasyTeams": "4d10870d1f282fba",
-        "teamDepthChart": "134cfc41843526a0",
-        "transactions": "044fcd61a31d70ed",
-        "odds": "615a0120a106b636",
-        "draftPicks": "21969be241dbd71c",
-        "rankings": "ee2bca3c683a9640"
+        "listLeagues": "4d060e828dabba70",
+        "scoreboard": "4996c9dadc4028bc",
+        "getGame": "a513df9c65e1544e",
+        "standings": "ced0158984bc95d6",
+        "injuries": "eeb2aebc7ab99ced",
+        "listTeams": "547849f493f4938b",
+        "teamSchedule": "e936da06dc602e81",
+        "teamRoster": "fedbe982d871f38f",
+        "search": "8910ed8ca65921cf",
+        "getPlayer": "2d8b4209d1703102",
+        "news": "fc9f8fc199dfa3de",
+        "getTeam": "31f138a7e017cc98",
+        "teamStats": "712e776c039bb2a8",
+        "statLeaders": "83e988fc0208d498",
+        "fantasyPlayers": "01bdea0e04582b0c",
+        "playerStats": "42fe08ef4b8f6e6f",
+        "playerGameLog": "d942a2e800eccf78",
+        "getArticle": "0fe04ab1fdd1a6e0",
+        "getFantasyLeague": "3c5366faebfc38ed",
+        "listVideos": "651074c42c555776",
+        "getFantasyTeam": "4708282cda4cd385",
+        "setFantasyLineup": "a83523b037efeaf0",
+        "addDropFantasyPlayer": "82658d7b318f0d59",
+        "proposeFantasyTrade": "1538b2bf610cc06f",
+        "createFantasyLeague": "bc4d8585046e8e71",
+        "submitPicks": "4cac0c9dc05e356c",
+        "addFavorite": "2f33e2817f30ff2c",
+        "removeFavorite": "3ef183536ac0f9d6",
+        "listFavorites": "1084d05a2f5cfeea",
+        "listMyFantasyTeams": "10d4d8fafd4217d0",
+        "teamDepthChart": "f17ad54eecdc3ac3",
+        "transactions": "c2c419e7fc1e1c33",
+        "odds": "6e6bef92b63f8b26",
+        "draftPicks": "2bf4fc926b27c0da",
+        "rankings": "31714e62b18a1544"
       }
     },
     "providers.estes_express": {
@@ -122334,6 +122341,142 @@
         "listServices": "d5e885513e899ee9"
       }
     },
+    "providers.hibid": {
+      "defs": {
+        "hibidSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "miles",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "shippingOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "status",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "open"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "closed"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "all"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "ending-soonest"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "auctionId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchLots": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "hibidSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getLot": [
+          {
+            "name": "idOrUrl",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchLots": "b490879b77c9c501",
+        "getLot": "7d67d74cc1d84d1b"
+      }
+    },
     "providers.higgsfield": {
       "defs": {},
       "functions": {
@@ -145536,29 +145679,29 @@
         "listLanguages": []
       },
       "digests": {
-        "listNews": "143069af1a6ef827",
-        "listWhatsNew": "b9ca6cc2710aa749",
-        "listBethelTours": "46ad08550c826be3",
-        "findMeetings": "709418d6eb2a5080",
-        "getMemorialInfo": "0ab0678f1ace0ecc",
-        "findCongregations": "72bf7ce22b010448",
-        "getCongregation": "8a045e39479bcf58",
-        "listPublications": "037ed3f3a5584be8",
-        "getDailyText": "c49d24530f0e3478",
-        "getMeetingWorkbook": "492ca4f7fe1986a4",
-        "getWatchtowerStudy": "71bcdeb8278f2085",
-        "getPublicationDownloads": "befbe2ed56d3c8dd",
-        "getArticle": "6c99fa6be799def0",
-        "getTranscript": "0a6c7527b54b7023",
-        "getStudyNotes": "56ad08a4d557b082",
-        "getBibleVerses": "8d29f1cfd2644c0a",
-        "listBibleBooks": "3110db3f6599129c",
-        "getMediaItem": "065d3a4b344fa2ad",
-        "listMedia": "c65aae505fad1650",
-        "listMediaCategories": "f0645e3c36c79a5b",
-        "search": "3b23ced2c8b98bb0",
-        "searchOnlineLibrary": "2f390e817c7f349c",
-        "listLanguages": "820a741f410e6f11"
+        "listNews": "22817819aeddfa27",
+        "listWhatsNew": "5a9824ecf5e3420a",
+        "listBethelTours": "9979335cf94f017a",
+        "findMeetings": "956f6f5e97dc7bcc",
+        "getMemorialInfo": "fb0c846ff0f26668",
+        "findCongregations": "1c5ddae5baa615a8",
+        "getCongregation": "8485289672b55099",
+        "listPublications": "9436b5f0e97a4770",
+        "getDailyText": "8e009fae33c565d4",
+        "getMeetingWorkbook": "7a469eb3f49ab5d8",
+        "getWatchtowerStudy": "49ae96aea6c05720",
+        "getPublicationDownloads": "bb66cf3f0a89e3b7",
+        "getArticle": "86e86ba9c63468db",
+        "getTranscript": "e5abf3cfed40d173",
+        "getStudyNotes": "d651c70bb748cc5a",
+        "getBibleVerses": "2f93810a18dab68e",
+        "listBibleBooks": "716b0fc440d2724c",
+        "getMediaItem": "cfa7c80aa8a7a142",
+        "listMedia": "36414add608251e1",
+        "listMediaCategories": "dded283bbebb7c9f",
+        "search": "45978b56f206cc5b",
+        "searchOnlineLibrary": "8736ad1b32641b03",
+        "listLanguages": "002d0b769de9f1bd"
       }
     },
     "providers.kaggle_com": {
@@ -147461,10 +147604,10 @@
         ]
       },
       "digests": {
-        "search": "6654071b7e534ee6",
-        "getBookingOptions": "2bc8fb097d8dfd0b",
-        "searchHotels": "cee5b77b13216918",
-        "searchCars": "65dc72701d4bf739"
+        "search": "5706ad6c15fef60f",
+        "getBookingOptions": "6e85ff6453915a97",
+        "searchHotels": "40a335d01feb7b1f",
+        "searchCars": "ecec112dfc3d7adc"
       }
     },
     "providers.kbb": {
@@ -148685,20 +148828,58 @@
             },
             "optional": true
           }
+        ],
+        "listAssignments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "classCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "searchContent": "fd4ef66efac13f53",
-        "listSubjects": "3262d49f417f1446",
-        "getCourse": "cd56771acf8120d9",
-        "getLesson": "0d5fe7d3de053244",
-        "getVideo": "5316a6d0b3176600",
-        "getArticle": "715db19c8548f864",
-        "getExercise": "4be70fcf200c6630",
-        "getStandards": "1cdc2063de3525d4",
-        "getDiscussion": "1b0ea41b1c6a82fd",
-        "getCourseProgress": "095f3bea7886a8dc",
-        "getMyProfile": "49ef665ad9cfc67d"
+        "searchContent": "5eb2bd7d7ed5f1fe",
+        "listSubjects": "61750e3c5dc97a71",
+        "getCourse": "c84114e29563fb18",
+        "getLesson": "83608f8d9ef4eb6e",
+        "getVideo": "f52be7d2a49c2edc",
+        "getArticle": "130708670480fa79",
+        "getExercise": "2056941cffbd9aee",
+        "getStandards": "18875de80b2fd37d",
+        "getDiscussion": "232c560f47d6b1b8",
+        "getCourseProgress": "46e9b44350b7b9e6",
+        "getMyProfile": "1cd9b66a6de03bed",
+        "listAssignments": "96254893a9916ffe"
       }
     },
     "providers.kick": {
@@ -154510,19 +154691,19 @@
         ]
       },
       "digests": {
-        "searchProducts": "9687d1cee601d9de",
-        "getProduct": "02bd31400c3ff81e",
-        "listThemes": "57c3225112bb74e6",
-        "listThemeProducts": "d7a5a2b028bc12d4",
-        "listDeals": "90d45c92c3d8c861",
-        "getBuildingInstructions": "b8b4325a4d7bc1a6",
-        "getProductReviews": "66dfb3405faeeb09",
-        "searchPickABrickParts": "79dfe502047f02cc",
-        "listNewAndRetiring": "88ef5b74b5c4688e",
-        "listInsidersRewards": "200a34139c6679a5",
-        "findStores": "12b9ae9fc36b2218",
-        "getStore": "cc0f6a3599a3c64b",
-        "searchIdeas": "11f1f40669800a3d"
+        "searchProducts": "f91dead2670b225c",
+        "getProduct": "c1243d2f28bd2fa2",
+        "listThemes": "fe5aaf67f4d4ab4e",
+        "listThemeProducts": "28785cb56e054188",
+        "listDeals": "ff7ee316d72d51b5",
+        "getBuildingInstructions": "b7099d58b99e89ca",
+        "getProductReviews": "d4694372dab983b4",
+        "searchPickABrickParts": "ff0364d3f185db4f",
+        "listNewAndRetiring": "07927d451696f43f",
+        "listInsidersRewards": "8153360fb9affe22",
+        "findStores": "4bc0a259b6d4b0f3",
+        "getStore": "9ae8285dff81cc4b",
+        "searchIdeas": "b681ef94874c2ce9"
       }
     },
     "providers.lemlist": {
@@ -162059,6 +162240,39 @@
               "optional": true
             }
           ]
+        },
+        "LowesStockArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "productId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "near",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -162097,7 +162311,7 @@
             "name": "args",
             "schema": {
               "k": "ref",
-              "name": "LowesGetProductArgs"
+              "name": "LowesStockArgs"
             },
             "optional": false
           }
@@ -162146,16 +162360,16 @@
         "listDeals": []
       },
       "digests": {
-        "search": "de151989c02b68e9",
-        "getProduct": "01d1230d006bd2b2",
-        "getProductReviews": "8d22db294328d6a1",
-        "checkStoreInventory": "2071af5d684dae44",
-        "findStores": "cef13ecc19c493f7",
-        "getStore": "d036437a698cec47",
-        "listCategories": "0e56640ccde310c6",
-        "listCategoryProducts": "28f9e7ec292a16d1",
-        "getProductQuestions": "51acab709a312de7",
-        "listDeals": "00409a416dc7289c"
+        "search": "023efc25eaff8b53",
+        "getProduct": "05670fd44fdb6e02",
+        "getProductReviews": "6c7e5d7b408feda4",
+        "checkStoreInventory": "d5da207ab7f1bb93",
+        "findStores": "2c8455c5742c8b96",
+        "getStore": "76fd9c35b9fadf4b",
+        "listCategories": "67947c7e52336f9b",
+        "listCategoryProducts": "9c18686a4b166b11",
+        "getProductQuestions": "32dd3e038166d00a",
+        "listDeals": "9cbaf09f80110ae9"
       }
     },
     "providers.lufthansa": {
@@ -255674,30 +255888,30 @@
         ]
       },
       "digests": {
-        "listSections": "7fc70b2ac5f5e14a",
-        "listArticlesBySection": "1989d3dc5d211146",
-        "getArticle": "ce3eecf281c85047",
-        "listTopics": "7a05c2702f91a9ea",
-        "getTopicArticles": "1989d3dc5d211146",
-        "listBreakingNews": "620b58ab85fe510c",
-        "listContributors": "19804969fc4138e8",
-        "getContributorArticles": "27756e82460cf518",
-        "listOpinionPieces": "1623603b095f3336",
-        "listReviews": "7c4dbfb0d520a0db",
-        "getReview": "aaec55bf5dce20e3",
-        "listLiveBlogs": "e6bcf727a4d0f1c7",
-        "getLiveBlog": "6aa0c9bb8c6c5d6c",
-        "listPhotos": "7af787ac3af3ad2e",
-        "getPhotoGallery": "459fc198e9d81e57",
-        "listVideos": "e2bc92aa6b5a9931",
-        "getVideo": "eafbb4d8a163991d",
-        "listNewsletters": "39701733f9dd5cb2",
-        "getMostRead": "3ba53230da727fd6",
-        "getFootballTable": "f4cfe8ff860629de",
-        "listFootballMatches": "7ea5505e6e9b6548",
-        "getCrossword": "ef0c26bf0a08e3d2",
-        "listPodcastEpisodes": "e8bb570b2f63c8ac",
-        "getArticleComments": "f02e65cb191bdf26"
+        "listSections": "4ae918d454f2feb2",
+        "listArticlesBySection": "5146b19d7aeb98b3",
+        "getArticle": "780c949ccc9e413c",
+        "listTopics": "80166acfed045028",
+        "getTopicArticles": "5146b19d7aeb98b3",
+        "listBreakingNews": "071930a996099b75",
+        "listContributors": "33fe26f13003adc9",
+        "getContributorArticles": "eaaa6eeb2866ddfa",
+        "listOpinionPieces": "4c46d93f7c92ff0d",
+        "listReviews": "ea50c497d1d6f573",
+        "getReview": "6ccac6df72e65b26",
+        "listLiveBlogs": "3d4a79e55bdb35c6",
+        "getLiveBlog": "82bbb9e13b2336ad",
+        "listPhotos": "db51bccaaceb5b8a",
+        "getPhotoGallery": "ac0fd6c217af9b9a",
+        "listVideos": "64a91a2bceebbcc6",
+        "getVideo": "5930c2e54aa63976",
+        "listNewsletters": "0f882fef0bffcde8",
+        "getMostRead": "e872b3c7fa80ddf6",
+        "getFootballTable": "a56643a528441e9e",
+        "listFootballMatches": "da2345d949150d4c",
+        "getCrossword": "e903eb3b7d19adf1",
+        "listPodcastEpisodes": "2220aa6a5b438ff2",
+        "getArticleComments": "7cf856c3e40d5036"
       }
     },
     "providers.thehartford": {
