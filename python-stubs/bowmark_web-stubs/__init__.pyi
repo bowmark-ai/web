@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 60e4198342a194d1f3b129883b7c5d52d9763942a1d18e8a2490619e70651052
-# 103 capabilities, 1334 providers, 8488 typed functions, 20 refused.
+# Manifest version: 4700f0dea882ce52a5691d6e3ed1787805bb0f8d9d7c70267c9ac6f8938269fe
+# 103 capabilities, 1334 providers, 8490 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -38752,6 +38752,39 @@ class Prv_disney_DisneyTicketPrice_Out_child_u0_Out(TypedDict):
     subtotal: float
     tax: float
     total: float
+
+class Prv_disney_plus_DisneyPlusAccount_Out(TypedDict):
+    email: str
+    status: str | None
+    subscriptions: list[Prv_disney_plus_DisneyPlusSubscription_Out]
+
+class Prv_disney_plus_DisneyPlusSubscription_Out(TypedDict):
+    id: str
+    state: str | None
+    partner: str | None
+    entitled: bool | None
+    plan: str | None
+    sku: str | None
+    bundle: bool | None
+    billingPeriod: str | None
+    includes: list[str]
+    startDate: str | None
+    expiryDate: str | None
+    nextRenewalDate: str | None
+    freeTrial: bool | None
+
+class Prv_disney_plus_DisneyPlusBillingHistory_Out(TypedDict):
+    charges: list[Prv_disney_plus_DisneyPlusCharge_Out]
+    total: float
+
+class Prv_disney_plus_DisneyPlusCharge_Out(TypedDict):
+    date: Prv_disney_plus_DisneyPlusChargeText_Out
+    description: Prv_disney_plus_DisneyPlusChargeText_Out
+    total: Prv_disney_plus_DisneyPlusChargeText_Out
+
+class Prv_disney_plus_DisneyPlusChargeText_Out(TypedDict):
+    text: str
+    variables: Mapping[str, Any]
 
 class Prv_disney_plus_DisneyPlusProfileList_Out(TypedDict):
     profiles: list[Prv_disney_plus_DisneyPlusProfile_Out]
@@ -157966,8 +157999,18 @@ class Prv_disney(Protocol):
 class Prv_disney_plus(Protocol):
     """Disney+ streaming: search the catalog, read a series or movie and its seasons and
     episodes, plans and prices, the Top 10 and editorial articles; the caller's own
-    watchlist, profiles and account once signed in. Declared, not yet built.
+    watchlist, profiles and account once signed in.
     """
+
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusAccount_Out:
+        """Reads the signed-in caller's Disney+ account: email, subscriber status, and each
+        subscription's plan, billing period and next renewal date. Needs the caller signed in.
+        """
+
+    async def getBillingHistory(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusBillingHistory_Out:
+        """Lists the signed-in caller's past Disney+ charges: date, description and total, each as
+        the site's text and its variables. Needs the caller signed in.
+        """
 
     async def listProfiles(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusProfileList_Out:
         """Lists the profiles on the signed-in caller's Disney+ account: id, name, avatar id,

@@ -1,5 +1,5 @@
 {
-  "version": "60e4198342a194d1f3b129883b7c5d52d9763942a1d18e8a2490619e70651052",
+  "version": "4700f0dea882ce52a5691d6e3ed1787805bb0f8d9d7c70267c9ac6f8938269fe",
   "units": {
     "address_validation": {
       "defs": {
@@ -77531,6 +77531,48 @@
         }
       },
       "functions": {
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getBillingHistory": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listProfiles": [
           {
             "name": "opts",
@@ -77997,27 +78039,29 @@
         ]
       },
       "digests": {
-        "listProfiles": "dfc82ebeed317013",
-        "createProfile": "0b4c65bcc2eec382",
-        "updateProfile": "82dbad01acff93bf",
-        "deleteProfile": "edaba6848b3968a1",
-        "getWatchlist": "4ad72fad95bb5b95",
-        "getContinueWatching": "4ad72fad95bb5b95",
-        "getHomeFeed": "4ad72fad95bb5b95",
-        "getSimilarTitles": "79b0bb158a5ab1c0",
-        "listCollections": "4ad72fad95bb5b95",
-        "browseCollection": "79b0bb158a5ab1c0",
-        "addToWatchlist": "7106e95fd02a366e",
-        "removeFromWatchlist": "7106e95fd02a366e",
-        "getArticle": "d782a5854a1bdeda",
-        "listArticles": "872834f5c71cee46",
-        "getPlans": "4e056259672cfe94",
-        "getEpisodes": "d49180c06dd77f4c",
-        "getNewThisMonth": "b075e013229d3113",
-        "listCatalog": "679e427ec67ae9cf",
-        "getTop10": "705a4d297b77be2a",
-        "getTitle": "6554d346e4dac1b3",
-        "searchTitles": "b558d3a8532ca486"
+        "getAccount": "421bfb7841860f74",
+        "getBillingHistory": "79255ca5b9a2fc6c",
+        "listProfiles": "c9e34d7b132f680f",
+        "createProfile": "0a5be1c4aceb4aa7",
+        "updateProfile": "1b366574b46161ba",
+        "deleteProfile": "92d8a076ad13b4e9",
+        "getWatchlist": "82d026ff5641edb0",
+        "getContinueWatching": "82d026ff5641edb0",
+        "getHomeFeed": "82d026ff5641edb0",
+        "getSimilarTitles": "0bf6a356d5f87210",
+        "listCollections": "82d026ff5641edb0",
+        "browseCollection": "0bf6a356d5f87210",
+        "addToWatchlist": "9c1168e410142743",
+        "removeFromWatchlist": "9c1168e410142743",
+        "getArticle": "ed5d11dc5d6f79dc",
+        "listArticles": "ee6cb63455bb2ac5",
+        "getPlans": "0f2b87d5b46b3c98",
+        "getEpisodes": "b2fd0153a77f78ea",
+        "getNewThisMonth": "3342c421a74aac85",
+        "listCatalog": "7d280c24f0aff567",
+        "getTop10": "a10edf932d88f7fa",
+        "getTitle": "b31490dbffdcc8b6",
+        "searchTitles": "d0a62165a7ff73f5"
       }
     },
     "providers.dmv_virginia_gov": {
