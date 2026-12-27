@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: e5f99bbbb3baafc01eb8c75405652cc23379dc5d3a70fce4530a7a75d6162261
-// 103 capabilities, 1343 providers, 8594 typed functions, 20 refused.
+// Manifest version: 5afa58ca4b9e67f5dacf9ea24adbc79333e2c577e170bbf16c720270b460f240
+// 103 capabilities, 1344 providers, 8596 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,977 sites under bowmark.sites, 685,622 functions, sharing 6,907 interface(s).
 //
@@ -20191,6 +20191,60 @@ interface AtlasSearchCommunitiesResult {
      * returns the real, distance-sorted matching Atlas communities.
      */
     searchCommunities(arg: {location: string, careTypes?: AtlasCareType[], radiusMiles?: number, maxResults?: number}): Promise<AtlasSearchCommunitiesResult>;
+  }
+}
+
+declare namespace BowmarkProvider_atom_com {
+  // ── Atom.com — the unit's own declarations, verbatim ──
+interface AtomDomain {
+  domain: string;
+  kind: "listing" | "registration"; // listing: registered, sold on Atom. registration: unregistered.
+  price: number | null; // Buy-now or registration price, in `currency`.
+  currency: string | null;
+  available: boolean;
+  termYears: number | null; // Years a registration price covers.
+  url: string;
+}
+
+interface AtomSearchArgs {
+  query: string; // Keyword or description, e.g. "solar".
+  minPrice?: number; // US dollars.
+  maxPrice?: number; // US dollars. The site filters its top matches, so rows can be few.
+  limit?: number; // Rows per page, 1-25. Default 25.
+  page?: number; // Page of the at-most-25 matches, from 1.
+}
+
+interface AtomSearchPage {
+  results: AtomDomain[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface AtomGetDomainArgs {
+  domain: string; // e.g. "solara.io", or an atom.com/name/ listing URL.
+}
+
+  /**
+   * Atom.com (formerly Squadhelp), the premium domain-name marketplace: search brandable domains
+   * for sale with prices, and read one domain's price and whether it is a marketplace listing or
+   * a fresh registration.
+   */
+  interface Unit {
+    /**
+     * Searches atom.com's domain names for sale by keyword or a description (`{ query: "solar",
+     * maxPrice?: 5000 }`): each with its US dollar buy-now price and listing URL, at most 25.
+     */
+    searchDomains(args: AtomSearchArgs): Promise<AtomSearchPage>;
+
+    /**
+     * Reads one domain on atom.com (`{ domain: "solara.io" }` or its listing URL): the buy-now
+     * price of a listing, or the yearly price to register an unregistered one. null when Atom does
+     * not sell it.
+     */
+    getDomain(args: AtomGetDomainArgs): Promise<AtomDomain | null>;
   }
 }
 
@@ -65743,7 +65797,8 @@ interface ExpediaSearchHotelsArgs {
   checkIn?: string; // YYYY-MM-DD. Defaults to 14 days from today.
   checkOut?: string; // YYYY-MM-DD. Defaults to two nights after checkIn.
   adults?: number; // Adults in one room. Defaults to 2.
-  limit?: number; // 1 to 100. Defaults to the first page, 50.
+  limit?: number; // 1 to 500. Defaults to Expedia's page, 50; 500 is every hotel it lists.
+  after?: string; // `coverage.nextCursor` of an earlier answer to the same search. Expedia's order can move between calls; `limit: 500` reads the whole list in one.
 }
 
 interface ExpediaHotel {
@@ -65773,6 +65828,7 @@ interface ExpediaHotelSearch {
   totalResults: number | null; // the count Expedia states; null when it states only "300+"
   totalLabel: string | null; // Expedia's own words for the count, "300+ properties"
   hotels: ExpediaHotel[];
+  coverage: ListCoverage;
   warnings: string[]; // e.g. fewer hotels than `limit` asked for
   url: string;
 }
@@ -65880,7 +65936,8 @@ interface ExpediaSearchVacationRentalsArgs {
   checkOut?: string; // YYYY-MM-DD, after checkIn. Defaults to 3 nights.
   adults?: number; // 1-14, default 2
   propertyType?: "apartment" | "house" | "villa" | "condo"; // Expedia's property-type filter: "apartment" (default, the broadest), "house", "villa" or "condo".
-  limit?: number;
+  limit?: number; // 1 to 500, default 25
+  after?: string; // `coverage.nextCursor` of an earlier answer to the same search. Expedia's order can move between calls; `limit: 500` reads the whole list in one.
 }
 
 interface ExpediaRental {
@@ -65901,6 +65958,7 @@ interface ExpediaRentalSearch {
   totalResults: number | null; // the count Expedia states for this destination and type; null when it states only "300+"
   totalLabel: string | null; // Expedia's own words for the count, "300+ properties"
   rentals: ExpediaRental[];
+  coverage: ListCoverage;
   warnings: string[];
   url: string;
 }
@@ -66048,8 +66106,8 @@ interface ExpediaListDealsArgs {
   checkIn?: string; // YYYY-MM-DD. Defaults to 14 days from today.
   checkOut?: string; // YYYY-MM-DD. Defaults to two nights after checkIn.
   adults?: number; // Adults in one room. Defaults to 2.
-  limit?: number; // 1 to 100. Defaults to the first page, 50.
-  after?: string; // coverage.nextCursor of an earlier answer; always null today (one page read)
+  limit?: number; // 1 to 500. Defaults to Expedia's page, 50; 500 is every hotel it lists.
+  after?: string; // `coverage.nextCursor` of an earlier answer to the same search. Expedia's order can move between calls; `limit: 500` reads the whole list in one.
 }
 
 interface ExpediaDeals {
@@ -66219,8 +66277,9 @@ interface ExpediaProfile {
      * checkOut: "2026-12-12" })` — reading the same results page as `searchHotels` and keeping
      * only hotels whose card carries a struck-through earlier price above the current total; each
      * has the current total, the previous price and the amount saved. Ordinary full-price hotels
-     * are left out, so `deals` can be empty (`scanned` says how many were read: the first 50, or
-     * as many as `limit` says, up to 100). Never books.
+     * are left out, so `deals` can be empty (`scanned` says how many hotels were read: 50 a page,
+     * or `limit` up to 500, which holds all Expedia lists for one search); `coverage.nextCursor`
+     * goes back as `after` for the next page. Never books.
      */
     listDeals(args: ExpediaListDealsArgs): Promise<ExpediaDeals>;
 
@@ -66289,21 +66348,22 @@ interface ExpediaProfile {
      * broadest), house, villa or condo; Expedia has no single "vacation rental" filter, so
      * apartment can still list an aparthotel. `totalLabel` is Expedia's own words for how many
      * matched ("300+ properties"); `totalResults` is that number, or null when Expedia states only
-     * "300+". `limit` caps the list (default 25). A plain request as Expedia's own app, a few
-     * seconds. Never books.
+     * "300+". `limit` caps the list (default 25, up to 500); `coverage.nextCursor` goes back as
+     * `after` for the next ones. A plain request as Expedia's own app, a few seconds. Never books.
      */
     searchVacationRentals(args: string | ExpediaSearchVacationRentalsArgs): Promise<ExpediaRentalSearch>;
 
     /**
      * Runs Expedia's own hotel search — `bowmark.providers.expedia.searchHotels({ destination:
      * "Paris, France", checkIn: "2026-12-04", checkOut: "2026-12-06", adults: 2 })` — and returns
-     * the hotels its first results page lists, in Expedia's order (paid placements flagged
-     * `sponsored`): name, total price for the stay with taxes, nightly price, guest rating out of
-     * 10, review count, amenities, free cancellation and the property's Expedia link with the
-     * dates. `totalLabel` is Expedia's own words for how many hotels matched ("300+ properties");
-     * `totalResults` is that number, or null when Expedia states only "300+". Dates default to two
-     * nights starting 14 days out. The first page is 50 hotels; `limit` takes up to 100. One plain
-     * request, a second or two; a browser load (30-60 s) when Expedia walls it.
+     * the hotels it lists, in Expedia's order (paid placements flagged `sponsored`): name, total
+     * price for the stay with taxes, nightly price, guest rating out of 10, review count,
+     * amenities, free cancellation and the property's Expedia link with the dates. `totalLabel` is
+     * Expedia's own words for how many hotels matched ("300+ properties"); `totalResults` is that
+     * number, or null when Expedia states only "300+". Dates default to two nights starting 14
+     * days out. A page is 50 hotels, or `limit` up to 500, which holds all Expedia lists for one
+     * search; `coverage.nextCursor` goes back as `after` for the next page. One plain request, a
+     * second or two; a browser load (30-60 s) when Expedia walls it.
      */
     searchHotels(args: string | ExpediaSearchHotelsArgs): Promise<ExpediaHotelSearch>;
 
@@ -1239669,6 +1239729,7 @@ interface BowmarkProviders {
   atida: BowmarkProvider_atida.Unit;
   atlasoceanvoyages: BowmarkProvider_atlasoceanvoyages.Unit;
   atlasseniorliving: BowmarkProvider_atlasseniorliving.Unit;
+  atom_com: BowmarkProvider_atom_com.Unit;
   att: BowmarkProvider_att.Unit;
   attio: BowmarkProvider_attio.Unit;
   audibel: BowmarkProvider_audibel.Unit;

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e5f99bbbb3baafc01eb8c75405652cc23379dc5d3a70fce4530a7a75d6162261
-# 103 capabilities, 1343 providers, 8566 typed functions, 20 refused.
+# Manifest version: 5afa58ca4b9e67f5dacf9ea24adbc79333e2c577e170bbf16c720270b460f240
+# 103 capabilities, 1344 providers, 8568 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -13228,6 +13228,33 @@ class Prv_atlasseniorliving_AtlasCommunity_Out(TypedDict):
     lat: float
     lng: float
     url: str
+
+class Prv_atom_com_AtomSearchArgs_In(TypedDict):
+    query: str
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_atom_com_AtomSearchPage_Out(TypedDict):
+    results: list[Prv_atom_com_AtomDomain_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_atom_com_AtomDomain_Out(TypedDict):
+    domain: str
+    kind: Literal["listing"] | Literal["registration"]
+    price: float | None
+    currency: str | None
+    available: bool
+    termYears: float | None
+    url: str
+
+class Prv_atom_com_AtomGetDomainArgs_In(TypedDict):
+    domain: str
 
 class Prv_att_AttDevice_Out(TypedDict):
     name: str
@@ -44730,6 +44757,7 @@ class Prv_expedia_ExpediaSearchVacationRentalsArgs_In(TypedDict):
     adults: NotRequired[float]
     propertyType: NotRequired[Literal["apartment"] | Literal["house"] | Literal["villa"] | Literal["condo"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_expedia_ExpediaRentalSearch_Out(TypedDict):
     destination: str
@@ -44739,6 +44767,7 @@ class Prv_expedia_ExpediaRentalSearch_Out(TypedDict):
     totalResults: float | None
     totalLabel: str | None
     rentals: list[Prv_expedia_ExpediaRental_Out]
+    coverage: Prv_expedia_ListCoverage_Out
     warnings: list[str]
     url: str
 
@@ -44757,6 +44786,7 @@ class Prv_expedia_ExpediaSearchHotelsArgs_In(TypedDict):
     checkOut: NotRequired[str]
     adults: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_expedia_ExpediaHotelSearch_Out(TypedDict):
     destination: str
@@ -44766,6 +44796,7 @@ class Prv_expedia_ExpediaHotelSearch_Out(TypedDict):
     totalResults: float | None
     totalLabel: str | None
     hotels: list[Prv_expedia_ExpediaHotel_Out]
+    coverage: Prv_expedia_ListCoverage_Out
     warnings: list[str]
     url: str
 
@@ -147862,6 +147893,24 @@ class Prv_atlasseniorliving(Protocol):
         returns the real, distance-sorted matching Atlas communities.
         """
 
+class Prv_atom_com(Protocol):
+    """Atom.com (formerly Squadhelp), the premium domain-name marketplace: search brandable
+    domains for sale with prices, and read one domain's price and whether it is a
+    marketplace listing or a fresh registration.
+    """
+
+    async def searchDomains(self, args: Prv_atom_com_AtomSearchArgs_In, /) -> Prv_atom_com_AtomSearchPage_Out:
+        """Searches atom.com's domain names for sale by keyword or a description (`{ query:
+        "solar", maxPrice?: 5000 }`): each with its US dollar buy-now price and listing URL, at
+        most 25.
+        """
+
+    async def getDomain(self, args: Prv_atom_com_AtomGetDomainArgs_In, /) -> Prv_atom_com_AtomDomain_Out | None:
+        """Reads one domain on atom.com (`{ domain: "solara.io" }` or its listing URL): the buy-now
+        price of a listing, or the yearly price to register an unregistered one. null when Atom
+        does not sell it.
+        """
+
 class Prv_att(Protocol):
     """att.com's own phone catalog and device pricing — a phone's current full retail price and
     AT&T Installment Plan financing (term, monthly payment, Next Up Anytime charge, trade-in
@@ -162386,8 +162435,9 @@ class Prv_expedia(Protocol):
         checkOut: "2026-12-12" })` — reading the same results page as `searchHotels` and keeping
         only hotels whose card carries a struck-through earlier price above the current total;
         each has the current total, the previous price and the amount saved. Ordinary full-price
-        hotels are left out, so `deals` can be empty (`scanned` says how many were read: the
-        first 50, or as many as `limit` says, up to 100). Never books.
+        hotels are left out, so `deals` can be empty (`scanned` says how many hotels were read:
+        50 a page, or `limit` up to 500, which holds all Expedia lists for one search);
+        `coverage.nextCursor` goes back as `after` for the next page. Never books.
         """
 
     async def listTrips(self, opts: ConnectionOption | None = None, /) -> Prv_expedia_ExpediaTripList_Out:
@@ -162449,21 +162499,23 @@ class Prv_expedia(Protocol):
         (default, the broadest), house, villa or condo; Expedia has no single "vacation rental"
         filter, so apartment can still list an aparthotel. `totalLabel` is Expedia's own words
         for how many matched ("300+ properties"); `totalResults` is that number, or null when
-        Expedia states only "300+". `limit` caps the list (default 25). A plain request as
+        Expedia states only "300+". `limit` caps the list (default 25, up to 500);
+        `coverage.nextCursor` goes back as `after` for the next ones. A plain request as
         Expedia's own app, a few seconds. Never books.
         """
 
     async def searchHotels(self, args: str | Prv_expedia_ExpediaSearchHotelsArgs_In, /) -> Prv_expedia_ExpediaHotelSearch_Out:
         """Runs Expedia's own hotel search — `bowmark.providers.expedia.searchHotels({ destination:
         "Paris, France", checkIn: "2026-12-04", checkOut: "2026-12-06", adults: 2 })` — and
-        returns the hotels its first results page lists, in Expedia's order (paid placements
-        flagged `sponsored`): name, total price for the stay with taxes, nightly price, guest
-        rating out of 10, review count, amenities, free cancellation and the property's Expedia
-        link with the dates. `totalLabel` is Expedia's own words for how many hotels matched
-        ("300+ properties"); `totalResults` is that number, or null when Expedia states only
-        "300+". Dates default to two nights starting 14 days out. The first page is 50 hotels;
-        `limit` takes up to 100. One plain request, a second or two; a browser load (30-60 s)
-        when Expedia walls it.
+        returns the hotels it lists, in Expedia's order (paid placements flagged `sponsored`):
+        name, total price for the stay with taxes, nightly price, guest rating out of 10, review
+        count, amenities, free cancellation and the property's Expedia link with the dates.
+        `totalLabel` is Expedia's own words for how many hotels matched ("300+ properties");
+        `totalResults` is that number, or null when Expedia states only "300+". Dates default to
+        two nights starting 14 days out. A page is 50 hotels, or `limit` up to 500, which holds
+        all Expedia lists for one search; `coverage.nextCursor` goes back as `after` for the
+        next page. One plain request, a second or two; a browser load (30-60 s) when Expedia
+        walls it.
         """
 
     async def signup(self, args: Any, /) -> Prv_expedia_signup_return_u0_Out | Prv_expedia_signup_return_u1_Out | Prv_expedia_signup_return_u2_Out | Prv_expedia_signup_return_u3_Out:
@@ -206484,6 +206536,7 @@ class BowmarkProviders(Protocol):
     atida: Prv_atida
     atlasoceanvoyages: Prv_atlasoceanvoyages
     atlasseniorliving: Prv_atlasseniorliving
+    atom_com: Prv_atom_com
     att: Prv_att
     attio: Prv_attio
     audibel: Prv_audibel
