@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,077 sites, generated 2026-12-27.
+# Every website Bowmark covers and the functions it has: 186,079 sites, generated 2026-12-27.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -5822,6 +5822,7 @@
 = f4ca89d6 getChapterHistory getDocket listAgencies listChapters listDockets listFilingDocuments listTitles searchRules
 = f4cc5242 getProduct listShopProducts
 = f4cfe18c get_content#965d4178 search_content#8289b98d
+= f4d20dac getMember getMemberReviews searchBrands searchItems
 = f4d939fb searchProducts
 = f4e0faf4 createCart#89f67694 getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#95a61898 resolveUrl#2ae161e6 searchProducts#5ac04471
 = f4e83d4f search_flights#16747c6b search_holidays#83019a79
@@ -5925,7 +5926,6 @@
 = f98e2dcc create_cart_link#cdfe060a describe_shop#daea6ffc find_entries#18973594 get_checkout#635df1c4 get_product#cdcab5e6 pay_checkout#f5c92eda quote_checkout#c77f21ce search_shop#35143f26
 = f993303c getAnnonce#f42120d7 getAnnonceCategorie#0ec5d158 getAnnonceCategorieOrNull#0ec5d158 getAnnonceLocDpt#0ec5d158 getAnnonceLocDptOrNull#0ec5d158 getAnnonceLocPays#0ec5d158 getAnnonceLocPaysOrNull#0ec5d158 getAnnonceLocRegion#f42120d7 getAnnonceLocRegionOrNull#f42120d7 getAnnonceOrNull#f42120d7 getAnnonceValeur#f42120d7 getAnnonceValeurOrNull#f42120d7 getArticle#f42120d7 getArticleOrNull#f42120d7 getForumCategorie#f42120d7 listAnnonceCategories#f4ccdbf3 listAnnonceValeurs#f4ccdbf3 listAnnonces#f4ccdbf3 listArticles#f4ccdbf3 read#d19fb63d searchAnnonceCategories#05b347fd searchAnnonceLocDpt#36bfe66c searchAnnonceLocPays#36bfe66c searchAnnonceLocRegion#36bfe66c searchAnnonceValeur#5a9edb70
 = f9ac1dc3 get_job#208eced2 search_jobs#a98a0ceb
-= f9ad4f7d searchItems
 = f9ad911a check_blacklist#826a2696 get_page_markdown#47c7adfa search_site#90fa6a14
 = f9b176f2 getLeaderboard getPlayer getSchedule getStatLeaders listStats searchPlayers
 = f9c082bb getNode#f25cfcc3 listAuthors#2ae9aadc listCategories#b62a4dd8 listContentNodes#2ae9aadc listContentTypes#53901ac2 listDistributors#d4d83afd listEntitlementRestrictions#36bfe66c listFeatures#b62a4dd8 listLocations#b62a4dd8 listMediaItems#b62a4dd8 listMenuItems#b62a4dd8 listMenus#b62a4dd8 listObituaries#d4d83afd listPages#d4d83afd listPlugins#d4d83afd listPostFormats#d4d83afd listPosts#d4d83afd listProductReviews#d4d83afd listPushSites#3a2b0eb2 listQueues#d4d83afd listRegisteredScripts#1b6b05a9 listRegisteredStylesheets#1b6b05a9 listRevisions#d4d83afd listSources#d4d83afd read#373e28b7
@@ -96945,6 +96945,7 @@ gamainc.com	bb34c1bd
 gamaloop.com	05a9bb9e
 gamamusic.com	e6c30c75
 gamario.com	05a9bb9e
+gamart.com.au	da39a3ee
 gamassband.myshopify.com	a9af6443
 gambitproduct.com	a9af6443
 gambleonline.ca	9a11423e
@@ -165585,6 +165586,7 @@ spartanmosquito.myshopify.com	a9af6443
 spartanschoolsupplies.myshopify.com	a9af6443
 spartanunderwear.myshopify.com	a9af6443
 spartina449.com	a8234137
+spartoo.be	da39a3ee
 spartoo.com	3fef4aaa
 spartoo.com.hr	3fef4aaa
 spartoo.dk	3fef4aaa
@@ -184442,7 +184444,7 @@ vintagily.myshopify.com	a9af6443
 vintahome.com	bbc58b40
 vintandyork.com	bbc58b40
 vintaprints.myshopify.com	a9af6443
-vinted.com	f9ad4f7d
+vinted.com	f4d20dac
 vintedge-shop.myshopify.com	a9af6443
 vintedresells.com	bbc58b40
 vintepila.com.br	e9612bf0

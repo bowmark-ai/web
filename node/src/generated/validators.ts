@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: a53438ba3154d2ae04d7d8896fac0a78fc1ec52eaf546aee9e6f33ce9a836c44
-// 8543 checked, 20 unchecked.
+// Manifest version: beeac9a302b62bce4e4f849c65429100ed2d9bf1660337f8c964d0ed2905b9f5
+// 8546 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "a53438ba3154d2ae04d7d8896fac0a78fc1ec52eaf546aee9e6f33ce9a836c44",
+  "version": "beeac9a302b62bce4e4f849c65429100ed2d9bf1660337f8c964d0ed2905b9f5",
   "units": {
     "address_validation": {
       "defs": {
@@ -277587,6 +277587,49 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.vinted": {
       "defs": {
+        "VintedBrandArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "VintedMemberArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "memberId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "VintedReviewArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "memberId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "VintedSearchArgs": {
           "k": "object",
           "props": [
@@ -277694,10 +277737,43 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getMember": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VintedMemberArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getMemberReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VintedReviewArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchBrands": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VintedBrandArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchItems": "04b2853a950bfaa3"
+        "searchItems": "3836c7c67c65ada6",
+        "getMember": "16519bf715753ff8",
+        "getMemberReviews": "d121b3d3f9765418",
+        "searchBrands": "e6f836c17c73b6e6"
       }
     },
     "providers.visible": {

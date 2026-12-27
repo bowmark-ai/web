@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a53438ba3154d2ae04d7d8896fac0a78fc1ec52eaf546aee9e6f33ce9a836c44
-# 103 capabilities, 1341 providers, 8543 typed functions, 20 refused.
+# Manifest version: beeac9a302b62bce4e4f849c65429100ed2d9bf1660337f8c964d0ed2905b9f5
+# 103 capabilities, 1341 providers, 8546 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -130976,6 +130976,71 @@ class Prv_vinted_VintedSeller_Out(TypedDict):
     id: str
     business: bool
 
+class Prv_vinted_VintedMemberArgs_In(TypedDict):
+    memberId: str
+
+class Prv_vinted_VintedMember_Out(TypedDict):
+    id: str
+    username: str
+    url: str
+    about: str | None
+    city: str | None
+    country: str | None
+    rating: float | None
+    reviewCount: float
+    positiveReviewCount: float
+    neutralReviewCount: float
+    negativeReviewCount: float
+    followerCount: float
+    followingCount: float
+    itemCount: float
+    lastSeenAt: str | None
+    business: bool
+    onHoliday: bool
+    photoUrl: str | None
+    verified: list[str]
+
+class Prv_vinted_VintedReviewArgs_In(TypedDict):
+    memberId: str
+    page: NotRequired[float]
+
+class Prv_vinted_VintedReviewPage_Out(TypedDict):
+    results: list[Prv_vinted_VintedReview_Out]
+    total: float
+    page: float
+    pageCount: float
+    returned: float
+    warnings: list[str]
+
+class Prv_vinted_VintedReview_Out(TypedDict):
+    id: str
+    rating: float | None
+    text: str | None
+    createdAt: str | None
+    reviewer: Prv_vinted_VintedReview_Out_reviewer_u0_Out | None
+    itemId: str | None
+    automatic: bool
+    reply: str | None
+
+class Prv_vinted_VintedReview_Out_reviewer_u0_Out(TypedDict):
+    id: str
+    username: str
+
+class Prv_vinted_VintedBrandArgs_In(TypedDict):
+    query: str
+
+class Prv_vinted_VintedBrandResults_Out(TypedDict):
+    results: list[Prv_vinted_VintedBrand_Out]
+    count: float
+
+class Prv_vinted_VintedBrand_Out(TypedDict):
+    id: float
+    name: str
+    url: str
+    itemCount: float | None
+    followerCount: float | None
+    luxury: bool
+
 class Prv_visible_listDeals_options_In(TypedDict):
     includePrograms: NotRequired[bool]
 
@@ -200549,6 +200614,25 @@ class Prv_vinted(Protocol):
         id, title, url, price, buyer-protection fee and total, brand, size, condition, photo,
         favourite count, whether it is promoted, and the seller's id. `results` is [] when
         nothing matches.
+        """
+
+    async def getMember(self, args: Prv_vinted_VintedMemberArgs_In, /) -> Prv_vinted_VintedMember_Out:
+        """Reads a Vinted seller's public profile by member id or profile URL (a searchItems row's
+        seller.id works): username, about text, city, country, rating out of 5 with review
+        counts, followers, following, items listed, last seen, verifications, business and
+        holiday flags, photo.
+        """
+
+    async def getMemberReviews(self, args: Prv_vinted_VintedReviewArgs_In, /) -> Prv_vinted_VintedReviewPage_Out:
+        """Reads a Vinted seller's reviews by member id or profile URL, newest first, 20 a page
+        (`page`): stars out of 5, text, date, reviewer, item id, the seller's reply and whether
+        Vinted wrote it, with the total count.
+        """
+
+    async def searchBrands(self, args: Prv_vinted_VintedBrandArgs_In, /) -> Prv_vinted_VintedBrandResults_Out:
+        """Finds Vinted brands by name: each brand's numeric id (the `brandIds` searchItems filters
+        by), name, URL, listed item count, follower count and luxury flag. `results` is [] when
+        no brand matches.
         """
 
 class Prv_visible(Protocol):

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a53438ba3154d2ae04d7d8896fac0a78fc1ec52eaf546aee9e6f33ce9a836c44
-// 103 capabilities, 1341 providers, 8571 typed functions, 20 refused.
+// Manifest version: beeac9a302b62bce4e4f849c65429100ed2d9bf1660337f8c964d0ed2905b9f5
+// 103 capabilities, 1341 providers, 8574 typed functions, 20 refused.
 // 171,214 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,965 sites under bowmark.sites, 682,470 functions, sharing 6,905 interface(s).
 //
@@ -190316,6 +190316,75 @@ interface VintedSearchPage {
   warnings: string[]; // says when this page is partial (returned < total) and how to ask for the next
 }
 
+interface VintedMemberArgs {
+  memberId: string; // member id or profile URL, e.g. a searchItems seller.id
+}
+
+interface VintedMember {
+  id: string;
+  username: string;
+  url: string;
+  about: string | null;
+  city: string | null;
+  country: string | null;
+  rating: number | null; // average out of 5, null with no reviews
+  reviewCount: number;
+  positiveReviewCount: number;
+  neutralReviewCount: number;
+  negativeReviewCount: number;
+  followerCount: number;
+  followingCount: number;
+  itemCount: number; // items listed now
+  lastSeenAt: string | null;
+  business: boolean;
+  onHoliday: boolean;
+  photoUrl: string | null;
+  verified: string[]; // e.g. ["email","phone"]
+}
+
+interface VintedReviewArgs {
+  memberId: string; // member id or profile URL
+  page?: number; // 1-based, 20 reviews a page
+}
+
+interface VintedReview {
+  id: string;
+  rating: number | null; // stars out of 5
+  text: string | null;
+  createdAt: string | null;
+  reviewer: { id: string; username: string } | null; // null for a system review
+  itemId: string | null;
+  automatic: boolean; // written by Vinted itself
+  reply: string | null;
+}
+
+interface VintedReviewPage {
+  results: VintedReview[];
+  total: number;
+  page: number;
+  pageCount: number;
+  returned: number;
+  warnings: string[];
+}
+
+interface VintedBrandArgs {
+  query: string; // part of a brand name, e.g. "levi"
+}
+
+interface VintedBrand {
+  id: number; // what searchItems brandIds takes
+  name: string;
+  url: string;
+  itemCount: number | null;
+  followerCount: number | null;
+  luxury: boolean;
+}
+
+interface VintedBrandResults {
+  results: VintedBrand[];
+  count: number;
+}
+
   /**
    * Vinted second-hand marketplace (US site): search listings by words with the site's sort,
    * price, condition, brand and category filters.
@@ -190331,6 +190400,28 @@ interface VintedSearchPage {
      * is promoted, and the seller's id. `results` is [] when nothing matches.
      */
     searchItems(args: VintedSearchArgs): Promise<VintedSearchPage>;
+
+    /**
+     * Reads a Vinted seller's public profile by member id or profile URL (a searchItems row's
+     * seller.id works): username, about text, city, country, rating out of 5 with review counts,
+     * followers, following, items listed, last seen, verifications, business and holiday flags,
+     * photo.
+     */
+    getMember(args: VintedMemberArgs): Promise<VintedMember>;
+
+    /**
+     * Reads a Vinted seller's reviews by member id or profile URL, newest first, 20 a page
+     * (`page`): stars out of 5, text, date, reviewer, item id, the seller's reply and whether
+     * Vinted wrote it, with the total count.
+     */
+    getMemberReviews(args: VintedReviewArgs): Promise<VintedReviewPage>;
+
+    /**
+     * Finds Vinted brands by name: each brand's numeric id (the `brandIds` searchItems filters
+     * by), name, URL, listed item count, follower count and luxury flag. `results` is [] when no
+     * brand matches.
+     */
+    searchBrands(args: VintedBrandArgs): Promise<VintedBrandResults>;
   }
 }
 
