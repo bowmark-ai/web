@@ -7,6 +7,137 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.148.0 (2026-12-27)
+
+**Websites**
+
+- +13 websites, +1,056 functions, -7 websites, -358 functions. 186,059 websites and 2,111,316 functions in all.
+
+Added:
+
+- 10 websites, functions not listed yet:
+  - boutiquedesverts.fr
+  - cassimsandco.co.za
+  - dcubancafe.com
+  - e-1.ru
+  - frankgreen.com.au
+  - lameredefamille.com
+  - openbox.ca
+  - opulmkt.com
+  - ridgelineclothing.co.uk
+  - thinkspain.com
+- cleanlinesurf.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- hibid.com: `getLot`, `searchLots`
+- gnu.org: `getPackage`, `getPage`, `listReleases`, `searchLicenses`, `searchPackages`
+
+Changed:
+
+- 44 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 9shineslabel.com
+  - anokherang.com
+  - aspenbookco.com
+  - badmintonhq.co.uk
+  - blakelyclothing.com
+  - bookshop.ee
+  - chefshat.com.au
+  - chroniclebooks.com
+  - commafootball.com
+  - commonthreadco.com
+  - cosmoslayers.in
+  - cuddleclones.com
+  - europremiumparts.com
+  - fascinations.net
+  - gargtrader.com
+  - hardgraft.com
+  - hazelboutique.com
+  - hmartdelivery.com
+  - italiadeluxemakeup.com
+  - juicedbikes.com
+  - lamartina.com
+  - likedbikes.com
+  - lkbennett.com
+  - marcelinafurniture.com
+  - maybe-paris.co
+  - memeraki.com
+  - motomentum.com
+  - pacificnetandtwine.com
+  - picmondoo.com
+  - pnjakt.se
+  - pristine.jp
+  - prozishop.com
+  - puracy.com
+  - rocketdog.co.uk
+  - roupaintimamasculina.com
+  - secondnaturebrands.com
+  - sherum.com
+  - sightmark.com
+  - solaro.ro
+  - stockbjj.com
+  - touchandgorecords.com
+  - trendenterprises.com
+  - watchportal.com.ph
+  - wildlifeprints.com
+- 14 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - almacenesanfora.com
+  - argentwork.com
+  - barlowblue.com
+  - bizcochodeyogurshop.com
+  - bonnersmusic.co.uk
+  - colchonesatlas.com
+  - dors.com.sg
+  - heavenmayhem.com
+  - magicneedles.in
+  - nikys-sports.com
+  - oneboardshop.com
+  - paulandjoe.com
+  - woodbrass.be
+  - zozozon.com
+- 6 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 1p.sg
+  - ashopofthings.com
+  - bigshinyballs.com
+  - bodylab.nl
+  - feno.co
+  - nativepath.com
+- 5 websites, each changed `addToCart`, `removeFromCart`:
+  - bauer-kompressoren.de
+  - bijurdelimon.com
+  - highspiritsuae.com
+  - kaffeebohne365.de
+  - raywaregroup.com
+- 4 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - rocksteppers.com
+  - soffiplanet.ro
+  - vapeboss.co.id
+  - woolyswheels.com.au
+- allofbeauty.co: added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_products`, `search_store`
+- reefperfumes.com: added `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`
+- cardial.sa: added `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`; removed `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- industrialmonitordirect.com: added `check_parts_list`, `compare_products`, `configure_and_price`, `create_buy_link`, `estimate_shipping`, `fetch`, `find_products`, `find_replacement`, `get_files`, `get_store_policies`, `list_options`, `request_quote`; changed `create_checkout`, `get_checkout`, `get_product`, `update_checkout`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `get_cart`, `get_order`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`
+- convert3d.org: added `convert_3d_file`, `create_download`, `track_viewer_event`; removed `convert_3d_model`, `get_conversion_status`, `list_3d_formats`, `send_feedback`
+- khanacademy.org: added `listAssignments`
+- sqd.dev: added `query_docs_filesystem_sqd_documentation`, `search_sqd_documentation`, `submit_feedback`; removed `portal_bitcoin_get_analytics`, `portal_bitcoin_query_transactions`, `portal_debug_hyperliquid_query_replica_commands`, `portal_debug_query_blocks`, `portal_debug_resolve_time_to_block`, `portal_evm_get_analytics`, `portal_evm_get_contract_activity`, `portal_evm_get_contract_deployment`, `portal_evm_get_ohlc`, `portal_evm_query_logs`, `portal_evm_query_token_transfers`, `portal_evm_query_traces`, `portal_evm_query_transactions`, `portal_get_head`, `portal_get_network_info`, `portal_get_recent_activity`, `portal_get_time_series`, `portal_get_wallet_summary`, `portal_hyperliquid_get_analytics`, `portal_hyperliquid_get_ohlc`, `portal_hyperliquid_query_fills`, `portal_list_networks`, `portal_resolve_entity`, `portal_solana_get_analytics`, `portal_solana_query_instructions`, `portal_solana_query_transactions`, `portal_substrate_get_analytics`, `portal_substrate_query_calls`, `portal_substrate_query_events`, `portal_tron_query_logs`, `portal_tron_query_transactions`
+- audd.io: added `search_audd`; removed `add_stream`, `buy_bonus_requests`, `create_renewal_payment`, `delete_stream`, `get_account_status`, `get_amount_owed`, `get_api_docs`, `get_api_token`, `get_billing_history`, `get_profile`, `get_stream_callback_url`, `get_usage_stats`, `list_plans`, `list_streams`, `make_api_request`, `recognize_song_from_url`, `rotate_api_token`, `set_stream_callback_url`, `subscribe_to_plan`, `update_stream_url`
+- bettwaesche-mit-stil.de: changed `addToCart`, `removeFromCart`, `searchXsearchCategories`
+- vanengelen.com: changed `getInstallmentPlans`
+- kazaarfragrances.com: changed `getScratchCardsTotal`
+- lapa.co.za: changed `listAmbrandlist`, `listAmbrandslider`
+- millident.ru: changed `listMenus`
+- luhta.com: changed `listStoreLocation`
+- historyworm.com: changed `listTopEtiketler`, `listYillar`
+
+Removed:
+
+- moyoplan.com: `cheapest_mobile_plans_by_data`, `compare_mobile_plans`, `get_internet_plan`, `get_mobile_carrier`, `get_mobile_plan`, `get_mobile_plan_apply_link`, `get_rental_product`, `get_unlocked_phone`, `get_used_phone_prices`, `list_mobile_carriers`, `mobile_plan_market_stats`, `search_internet_plans`, `search_mobile_plans`, `search_moyo_events`, `search_phone_deals`, `search_rental_products`, `search_unlocked_phones`
+- activelyskin.com: `check_ingredient_list`, `check_pet_safety`, `get_product`, `lookup_ingredient`, `search_products`
+- schlichting-mode.de: `createCart`, `getCachedCurrency`, `getMhGiftCardPreview`, `getMhGiftCardSetting`, `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listMhBrandGetMoreFromThisBrandBlock`, `listMhbrandlist`, `listMhbrandslider`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+- cartaxcheck.co.uk: `delete_vehicle_from_users_account`, `get_user_profile`, `get_user_vouchers_balance`, `get_vehicle_data`, `list_user_purchased_reports`, `list_user_saved_vehicles`
+- kickoffedge.com: `fetch`, `find_bets`, `get_fixture_details`, `search`
+- dg-yug.ru: `search_business_news`
+- allurelily.com: `testcheckoutmcp20250101`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.147.0 (2026-12-27)
 
 **Websites**

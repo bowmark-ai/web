@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 3cfc96de299e01d2b496c027b03f3ced7dad3b9a1220e38c99950ed726b81025
-// 8513 checked, 20 unchecked.
+// Manifest version: d92bad68de7eaa8a23ef7c1ef0d35f2ee96fc586a5a0127fe139aad9a4591318
+// 8518 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "3cfc96de299e01d2b496c027b03f3ced7dad3b9a1220e38c99950ed726b81025",
+  "version": "d92bad68de7eaa8a23ef7c1ef0d35f2ee96fc586a5a0127fe139aad9a4591318",
   "units": {
     "address_validation": {
       "defs": {
@@ -114174,6 +114174,163 @@ export const VALIDATORS: ValidatorTable = {
         "sendAbuseReportCode": "f6ef7ffa3566ff96",
         "submitAbuseReport": "e6874eb3aa73de1b",
         "getAbuseCase": "5c11323a9bee8bca"
+      }
+    },
+    "providers.gnu_org": {
+      "defs": {},
+      "functions": {
+        "searchPackages": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getPackage": [
+          {
+            "name": "name",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listReleases": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "name",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchLicenses": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getPage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "offset",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "maxChars",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchPackages": "629984b2855ec0c5",
+        "getPackage": "5f976efe5213f157",
+        "listReleases": "70ce63e9142a025a",
+        "searchLicenses": "b96cf386682f5fba",
+        "getPage": "58947eba7d262983"
       }
     },
     "providers.gobrightwing": {

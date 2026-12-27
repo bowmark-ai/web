@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3cfc96de299e01d2b496c027b03f3ced7dad3b9a1220e38c99950ed726b81025
-# 103 capabilities, 1336 providers, 8513 typed functions, 20 refused.
+# Manifest version: d92bad68de7eaa8a23ef7c1ef0d35f2ee96fc586a5a0127fe139aad9a4591318
+# 103 capabilities, 1337 providers, 8518 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -55242,6 +55242,93 @@ class Prv_gname_GnameCaseArgs_In(TypedDict):
 class Prv_gname_GnameCase_Out(TypedDict):
     caseNumber: str
     url: str
+
+class Prv_gnu_org_searchPackages_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_gnu_org_gnu_orgPackageResults_Out(TypedDict):
+    results: list[Prv_gnu_org_gnu_orgPackage_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_gnu_org_gnu_orgPackage_Out(TypedDict):
+    name: str
+    title: str
+    description: str
+    url: str
+
+class Prv_gnu_org_gnu_orgPackageInfo_Out(TypedDict):
+    name: str
+    url: str
+    title: str
+    text: str
+    downloadUrl: str | None
+    manualUrl: str | None
+    links: list[Prv_gnu_org_gnu_orgLink_Out]
+
+class Prv_gnu_org_gnu_orgLink_Out(TypedDict):
+    text: str
+    url: str
+
+class Prv_gnu_org_listReleases_args_In(TypedDict):
+    name: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_gnu_org_gnu_orgReleaseResults_Out(TypedDict):
+    results: list[Prv_gnu_org_gnu_orgRelease_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_gnu_org_gnu_orgRelease_Out(TypedDict):
+    file: str
+    isDirectory: bool
+    version: str | None
+    url: str
+    signatureUrl: str | None
+    modified: str | None
+    size: str | None
+
+class Prv_gnu_org_searchLicenses_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_gnu_org_gnu_orgLicenseResults_Out(TypedDict):
+    results: list[Prv_gnu_org_gnu_orgLicense_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_gnu_org_gnu_orgLicense_Out(TypedDict):
+    id: str
+    name: str
+    category: str
+    url: str | None
+    comment: str
+
+class Prv_gnu_org_getPage_args_u1_In(TypedDict):
+    url: str
+    offset: NotRequired[float]
+    maxChars: NotRequired[float]
+
+class Prv_gnu_org_gnu_orgPage_Out(TypedDict):
+    url: str
+    title: str
+    text: str
+    totalChars: float
+    nextOffset: float | None
+    links: list[Prv_gnu_org_gnu_orgLink_Out]
 
 class Prv_gobrightwing_SearchJobsArgs_In(TypedDict):
     keyword: NotRequired[str]
@@ -166102,6 +166189,37 @@ class Prv_gname(Protocol):
         reporter's email.
         """
 
+class Prv_gnu_org(Protocol):
+    """The GNU Project's site: search GNU software packages, read a package's page and
+    documentation, list its release downloads from ftp.gnu.org, look up the FSF's verdict on
+    a software license, and read any gnu.org page (GPL text, manuals, philosophy).
+    """
+
+    async def searchPackages(self, args: Prv_gnu_org_searchPackages_args_In, /) -> Prv_gnu_org_gnu_orgPackageResults_Out:
+        """Lists GNU software packages with their one-paragraph descriptions, filtered to those
+        naming every word of `query` (e.g. "compiler"). No query lists all of them. Paged.
+        """
+
+    async def getPackage(self, name: str, /) -> Prv_gnu_org_gnu_orgPackageInfo_Out:
+        """Reads one GNU package's home page (e.g. "bash"): what it is, download and documentation
+        links, mailing lists.
+        """
+
+    async def listReleases(self, args: Prv_gnu_org_listReleases_args_In, /) -> Prv_gnu_org_gnu_orgReleaseResults_Out:
+        """Lists a GNU package's release files on ftp.gnu.org, newest first, with date, size and
+        signature url (e.g. "hello"). Paged.
+        """
+
+    async def searchLicenses(self, args: Prv_gnu_org_searchLicenses_args_In, /) -> Prv_gnu_org_gnu_orgLicenseResults_Out:
+        """Searches the FSF's license list (e.g. "Apache", "MIT"): whether each license is free and
+        GPL-compatible, with its comment.
+        """
+
+    async def getPage(self, args: str | Prv_gnu_org_getPage_args_u1_In, /) -> Prv_gnu_org_gnu_orgPage_Out:
+        """Reads any gnu.org page as plain text with its links: license texts, manual pages,
+        philosophy essays. Long pages are read in slices with `offset`.
+        """
+
 class Prv_gobrightwing(Protocol):
     """Search Brightwing's job listings by keyword, location and work type, with live pay
     ranges.
@@ -205580,6 +205698,7 @@ class BowmarkProviders(Protocol):
     gmail: Prv_gmail
     gmail_com: Prv_gmail_com
     gname: Prv_gname
+    gnu_org: Prv_gnu_org
     gobrightwing: Prv_gobrightwing
     gofundme: Prv_gofundme
     goldin: Prv_goldin

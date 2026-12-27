@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,056 sites, generated 2026-12-27.
+# Every website Bowmark covers and the functions it has: 186,059 sites, generated 2026-12-27.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -636,6 +636,7 @@
 = 1b7fa6a2 suscribirse-novedades-satena#734578bb
 = 1b84f281 get_categories#ddfb9735 get_menu#41e62348 get_post#16bd70d1 get_site_info#a6449078 search_posts#1b93df29
 = 1b8b847d book_an_appointment#c77d0711 get_partner_offers#a6449078 get_residential_permits#a6449078 get_sold_real_estate_listings#a6449078 get_user_property_details#a6449078
+= 1b8bbd1f getPackage getPage listReleases searchLicenses searchPackages
 = 1b9507b9 get_merchant#22f24caa list_categories#c3b67da7 list_cities#a6449078 search#a758c043 search_merchants#4b25f433 suggest#26a0b0da
 = 1ba5a21b show-taxi-summary#bc5920be
 = 1bb7bd03 get_product#4aa7ef44 search_products#595817df
@@ -1057,7 +1058,6 @@
 = 2c2239c4 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#61ed1393 resolveUrl#2ae161e6 search#5e152c22 searchProducts#28889d32
 = 2c3d2079 query_docs_filesystem_bland#1c279d62 search_bland#58af85d0 submit_feedback#7fd329e5
 = 2c4b9432 add_source#5273d2a2 airplane_lookup#b36a9c45 business_standing#7ff45da9 caller_id_lookup#5128e884 check_domain#884c2727 claim_profile#f78c8e6c create_feed#e5c19419 create_invite#a6f56e36 create_webhook#d5fc5ee9 delete_webhook#ac336f0d feed_items#b0239254 find_product#6891445c find_profile_by_linkedin#db09acc6 follow_feed#e4f25ccb get_item#99536eeb get_profile#6239efe9 get_tld#ebac078a list_adapters#a6449078 list_collections#a6449078 list_enrichers#a6449078 list_feeds#26a78394 list_invites#a6449078 list_sources#919dcd45 list_webhooks#a6449078 match_items#14b3b4db phone_lookup#7e1fb9fa places_nearby#4e83465b population#658c967c recent_items#bd827a6f redeem_code#e6fea1f6 reputation_lookup#1fde6a93 rotate_webhook_secret#ac336f0d run_source#a8e92fba satellite_lookup#8ea655d2 search_items#e11152ee search_profiles#0206b188 search_tlds#01f79c23 ship_lookup#7335afed stats#a6449078 submit_feed#59991c8d test_webhook#ac336f0d tld_changes#2f77430d traffic_list#654b2ef9 train_lookup#bac191a2 transit_city#b29ec4c4 transit_station#a604d85b trending#edd1fc3b upcoming#503ba2e0 update_profile#22d6fe93 update_webhook#07666467 vuln_lookup#c8630b2b webhook_deliveries#93c32ffe where_to_buy_book#85e436c9
-= 2c5d28e0 createCart#50771620 getCachedCurrency#36bfe66c getMhGiftCardPreview#50771620 getMhGiftCardSetting#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listMhBrandGetMoreFromThisBrandBlock#b909b1b9 listMhbrandlist#6ccd37ee listMhbrandslider#8d121501 listPickupLocations#a03a732a read#700205ec resolveUrl#2ae161e6 searchProducts#5ac04471
 = 2c7622fc get_price#42bb637c get_station#8f94c790 get_trip_details#61ba9e49 search_trips#a9adb76b
 = 2c764448 newsletter_signup#6705526a search_products#3ff038f5
 = 2c773aa0 best_choice#384a8dbe best_deals#7e4e1f25 chooser#c2d46066 compare_pairs#b718a9e0 compare_prices#3361c00c compare_products#1300aed4 find_by_code#0ac9aff8 get_guide#f29f0651 get_product#3361c00c get_toplist#a419c460 list_brands#202dda17 list_categories#62d31b40 list_guides#62d31b40 list_shops#97fc1d8d list_toplists#62d31b40 price_history#d064208c price_index#9fb8774c search_products#554f9353 shop_products#4c2dc46c social_deals#4564c9a5 tools#ee9c919c
@@ -2327,7 +2327,6 @@
 = 617710cf create_checkout_link#42cc2cd2 get_menu#228e8ba0 get_order_status#3a82ffd2 get_premium_signup_link#daea6ffc quote_order#26430ffa search_caterers#dbd7d91d search_restaurants#45e14fb6
 = 617d2030 getArea#fcaef562 getCommunity#fcaef562 getNews#7b21df1e getRegion#fcaef562 listAreas#36bfe66c listCommunities#5966bae8 listEvents#ee2364a6 listEventsByArea#0d3cc9a0 listEventsByOrganizer#6abdeaae listEventsByProject#71cf74fe listNewsByProjects#06393531 listNewsByTags#c4240070 listNewsWithProjects#ee2364a6 listRegions#5966bae8 read#63194581
 = 619b2a42 prepareFlightSearch#c5f865fd
-= 619b4cb5 check_ingredient_list#cc83f089 check_pet_safety#49928e5a get_product#88dbc401 lookup_ingredient#52a6497e search_products#59fd251b
 = 619da9e6 getAmGiftCardPreview#50771620 getAmGiftCardSetting#36bfe66c getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPromoProducts#dc97b874 read#c67d1cfe resolveUrl#2ae161e6 search#5e152c22 searchProducts#e13a1dbd
 = 61a03260 product search
 = 61b88475 get_public_knowledge_entry#10537a85 search_public_knowledge#99f7d2d5 search_public_pages#c63c8fe1
@@ -3207,7 +3206,6 @@
 = 87f69a29 get_job#5982155e search_jobs#2a8793fd
 = 87fa274c search_catalog#71da8016
 = 8825aca0 check_domain#c13908a6 create_redirect#5860a6d6 delete_redirect#710988b9 dns_propagation#5f00673f generate_qr#4f0cbff8 generate_redirect_rules#ec551514 get_analytics#15433714 get_dns_instructions#c13908a6 get_domain_diagnosis#9a67dde2 get_redirect#710988b9 list_domains#c1f72b67 list_redirects#470919ff ssl_check#c13908a6 trace_redirect#47071ba5 update_redirect#2bce89a8
-= 882695fa delete_vehicle_from_users_account#b21d29a7 get_user_profile#6579a11e get_user_vouchers_balance#6579a11e get_vehicle_data#b21d29a7 list_user_purchased_reports#6579a11e list_user_saved_vehicles#6579a11e
 = 8830bd1d getChatData#36bfe66c getDefaultIpData#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c getTrackingData#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#17c55b62 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 88341587 getCheckRedirect#8c8b3ef8 getPage#2281b221 getProcessCCResult#bf461df1 getProduct#1f2df331 getStoreInfo#36bfe66c listA3mMenus#1c481cc5 listA3mNodes#1c481cc5 listCategories#36bfe66c listCategoryProducts#f692c99c listContentListLayoutBlocks#1758fd07 listContentListLayoutFields#1758fd07 listContentListLayoutGroups#1758fd07 listContentLists#d3d40be5 listContentTypeLayoutBlocks#1758fd07 listContentTypeLayoutFields#1758fd07 listContentTypeLayoutGroups#1758fd07 listContentTypes#d3d40be5 listContents#d3d40be5 listCustomFieldSets#1758fd07 listCustomFields#1758fd07 listPickupLocations#c8bb71b4 listRepeaterFields#d3d40be5 read#4b5f4c0d resolveUrl#2ae161e6 searchProducts#5ac04471
 = 8836bac1 cancel_cart#755a7d08 cancel_checkout#56ba2d57 complete_checkout#316c12e7 create_cart#21513a12 create_checkout#f8bab80f get_cart#755a7d08 get_checkout#56ba2d57 get_order#56ba2d57 get_product#adcfc29d lookup_catalog#ca6883fa search_catalog#24d4cb6c search_shop_policies_and_faqs#f216c451 update_cart#0d926f9c update_checkout#d4a7959a
@@ -4394,7 +4392,6 @@
 = b8d76c9a getChisinauCurrent#36bfe66c getLiveCode#eebb93b9 getPage#bc4a09ac getProjectPoll#eebb93b9 getRates#36bfe66c getTopic#9de2d16d listContentsFeatured#bc8405a0 listTopics#0452f4c4 listWorldCupGroups#757e00df listWorldCupMatches#00ba76e4 read#368dbe33 searchContentsAutocomplete#43fc0f19 searchContentsCount#b0532829
 = b8e21bae get_category_products#5313dcab get_product#3ae91c81 get_product_documents#78498bcd get_product_faqs#13d5ae8c get_product_stock#da5dbc8b get_product_variations#f44f6ecc get_top_products#3ae68c6c list_categories#0beb5b18 search_products#12c47bbb
 = b8f5ec8a getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#c9607a40 resolveUrl#2ae161e6 searchProducts#5ac04471
-= b8f6255c search_business_news#fdb42f6d
 = b8ff8518 compareModels findDealers getFinanceEstimate getMaintenanceSchedule getModelDetails getOffers getOwnerManual getRecalls getVehicle listColors listNameplates searchInventory
 = b9056bc5 findParks getArticle getCampground getNewsRelease getPark getPasses getThingToDo listActivities listAlerts listAmenities listArticles listCampgrounds listEvents listLessonPlans listNewsReleases listParkingLots listPassportStampLocations listPeople listPlaces listRoadEvents listThingsToDo listTopics listTours listVideos listVisitorCenters listWebcams
 = b90a6b9a getActionCenterTaskConfigsCount#fa5d1356 getActionCenterTasks#5966bae8 getActivitiesCount#fa5d1356 getAuthenticatedItem#5966bae8 getBackgroundTasksCount#fa5d1356 getBadgesCount#fa5d1356 getChallengeSubmissionsCount#fa5d1356 getChallengesCount#fa5d1356 getChannelsCount#9ea1707b getContentWarningTagsCount#9ea1707b getEngagementEventsCount#9ea1707b getFeatureFlagsCount#9ea1707b getGenerateStripeConnectUrl#564834f0 getHasDismissedStripeRestrictedBanner#5966bae8 listActivities#e722e943 listBackgroundTasks#e722e943 listBadges#4c9c4be5 listChallengeSubmissions#4c9c4be5 listChallenges#87b6b317 listChannels#e722e943 listContentWarningTags#e722e943 listEngagementEvents#e722e943 listFeatureFlags#e722e943 listInterests#e722e943 read#f8362223
@@ -51105,7 +51102,6 @@ activelifestyler.com	bb34c1bd
 activeliving.ie	bb34c1bd
 activelook.myshopify.com	a9af6443
 activelyblack.com	a8234137
-activelyskin.com	619b4cb5
 activemeditationshop.com	bb34c1bd
 activemindsshop.myshopify.com	a9af6443
 activepoolsupply.com	bbc58b40
@@ -66958,6 +66954,7 @@ boutiquechel.myshopify.com	a9af6443
 boutiquedassi.com.br	92d6e213
 boutiquederoyal.com	fc552df4
 boutiquedesartsmartiaux.com	bbc58b40
+boutiquedesverts.fr	da39a3ee
 boutiquedourso.myshopify.com	a9af6443
 boutiquedressy.com	bbc58b40
 boutiquee-in.myshopify.com	a9af6443
@@ -71246,7 +71243,6 @@ cart-related-products-store-prod.myshopify.com	61e64875
 cart-save-and-share.myshopify.com	61e64875
 carta-bianca-store.myshopify.com	a9af6443
 carta.tech	9f8006f0
-cartaxcheck.co.uk	882695fa
 cartbloom-webibazaar.myshopify.com	a9af6443
 cartbooster.io	05a9bb9e
 cartconvert.myshopify.com	a9af6443
@@ -71542,6 +71538,7 @@ cassidyswesternboutique.myshopify.com	a9af6443
 cassiealexander.myshopify.com	a9af6443
 cassiela.co	bbc58b40
 cassili-home.com	97e5c747
+cassimsandco.co.za	da39a3ee
 cassonhardware.com	2e2c1a57
 cassoni.com	05a9bb9e
 casta-by-analia.myshopify.com	a9af6443
@@ -80721,6 +80718,7 @@ dcta-website.myshopify.com	a9af6443
 dctclothing.store	bbc58b40
 dctownsend.com	bb34c1bd
 dcualumni.myshopify.com	a9af6443
+dcubancafe.com	da39a3ee
 dcw-sales.myshopify.com	a9af6443
 dcweeddelivery.us	bb34c1bd
 dd24eb-e3.myshopify.com	a9af6443
@@ -82228,7 +82226,6 @@ dfwjerseys.com	a9af6443
 dg-imagery.myshopify.com	a9af6443
 dg-mcgee-enterprises.myshopify.com	a9af6443
 dg-myarcade.myshopify.com	a9af6443
-dg-yug.ru	b8f6255c
 dg41wm-7c.myshopify.com	a9af6443
 dga.de	bb34c1bd
 dgarageparts.com	bbc58b40
@@ -85526,6 +85523,7 @@ dzkopt.ru	05a9bb9e
 dznutzhardware.myshopify.com	a9af6443
 dzungla-plants.com	05a9bb9e
 dzynfurnitures.com	bbc58b40
+e-1.ru	da39a3ee
 e-advertoriale.ro	05a9bb9e
 e-aerovolo.gr	05a9bb9e
 e-badges.net	bb34c1bd
@@ -99557,6 +99555,7 @@ gnrhs.myshopify.com	a9af6443
 gnrmerch.com	bbc58b40
 gnswireless.com	bb34c1bd
 gnt-co.com	05a9bb9e
+gnu.org	1b8bbd1f
 gnuxcb-um.myshopify.com	a9af6443
 go-camp-pro.myshopify.com	a9af6443
 go-craft.co.uk	bbc58b40
@@ -153698,6 +153697,7 @@ ridge.com	2e2c1a57
 ridgeandriver.com	a8234137
 ridgebackdefense.com	05a9bb9e
 ridgecrest-farm-foods.myshopify.com	a9af6443
+ridgelineclothing.co.uk	da39a3ee
 ridgelinehatcompany.myshopify.com	a9af6443
 ridgemerino.com	a8234137
 ridgerun.com	d4328d3f
@@ -158035,7 +158035,6 @@ schlafstudio.myshopify.com	a9af6443
 schlappy.de	bbc58b40
 schlechtekarten.de	bbc58b40
 schlemmer-factory.myshopify.com	a9af6443
-schlichting-mode.de	2c5d28e0
 schloss-johannisberg.de	05a9bb9e
 schlummersack.de	a8234137
 schmancy-tees-and-gifts.myshopify.com	a9af6443
@@ -176379,6 +176378,7 @@ thinklifechange.com	bb34c1bd
 thinklucid.com	05a9bb9e
 thinkoutdoors.store	bb34c1bd
 thinkrobotics.com	bbc58b40
+thinkspain.com	da39a3ee
 thinktankphoto.com	bbc58b40
 thinktheday.myshopify.com	a9af6443
 thinkwaredashcam.eu	bb34c1bd

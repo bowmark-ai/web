@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3cfc96de299e01d2b496c027b03f3ced7dad3b9a1220e38c99950ed726b81025
-// 103 capabilities, 1336 providers, 8541 typed functions, 20 refused.
+// Manifest version: d92bad68de7eaa8a23ef7c1ef0d35f2ee96fc586a5a0127fe139aad9a4591318
+// 103 capabilities, 1337 providers, 8546 typed functions, 20 refused.
 // 171,214 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,947 sites under bowmark.sites, 676,737 functions, sharing 6,906 interface(s).
 //
@@ -81358,6 +81358,122 @@ interface GnameCase {
      * reporter's email.
      */
     getAbuseCase(args: GnameCaseArgs): Promise<GnameCase>;
+  }
+}
+
+declare namespace BowmarkProvider_gnu_org {
+  // ── GNU — the unit's own declarations, verbatim ──
+interface gnu_orgLink {
+  text: string;
+  url: string;
+}
+
+interface gnu_orgPackage {
+  name: string;
+  title: string;
+  description: string;
+  url: string;
+}
+
+interface gnu_orgLicense {
+  id: string;
+  name: string;
+  category: string; // e.g. GPL-compatible, GPL-incompatible, nonfree
+  url: string | null;
+  comment: string; // the FSF's verdict
+}
+
+interface gnu_orgRelease {
+  file: string;
+  isDirectory: boolean; // read with listReleases('<name>/<file>')
+  version: string | null;
+  url: string;
+  signatureUrl: string | null;
+  modified: string | null;
+  size: string | null;
+}
+
+interface gnu_orgPackageResults {
+  results: gnu_orgPackage[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface gnu_orgLicenseResults {
+  results: gnu_orgLicense[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface gnu_orgReleaseResults {
+  results: gnu_orgRelease[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface gnu_orgPackageInfo {
+  name: string;
+  url: string;
+  title: string;
+  text: string;
+  downloadUrl: string | null;
+  manualUrl: string | null;
+  links: gnu_orgLink[];
+}
+
+interface gnu_orgPage {
+  url: string;
+  title: string;
+  text: string;
+  totalChars: number;
+  nextOffset: number | null; // pass as offset to read on
+  links: gnu_orgLink[];
+}
+
+  /**
+   * The GNU Project's site: search GNU software packages, read a package's page and
+   * documentation, list its release downloads from ftp.gnu.org, look up the FSF's verdict on a
+   * software license, and read any gnu.org page (GPL text, manuals, philosophy).
+   */
+  interface Unit {
+    /**
+     * Lists GNU software packages with their one-paragraph descriptions, filtered to those naming
+     * every word of `query` (e.g. "compiler"). No query lists all of them. Paged.
+     */
+    searchPackages(args: {query?: string, page?: number, limit?: number /* default 25, max 500 */}): Promise<gnu_orgPackageResults>;
+
+    /**
+     * Reads one GNU package's home page (e.g. "bash"): what it is, download and documentation
+     * links, mailing lists.
+     */
+    getPackage(name: string): Promise<gnu_orgPackageInfo>;
+
+    /**
+     * Lists a GNU package's release files on ftp.gnu.org, newest first, with date, size and
+     * signature url (e.g. "hello"). Paged.
+     */
+    listReleases(args: {name: string, page?: number, limit?: number /* default 25, max 500 */}): Promise<gnu_orgReleaseResults>;
+
+    /**
+     * Searches the FSF's license list (e.g. "Apache", "MIT"): whether each license is free and
+     * GPL-compatible, with its comment.
+     */
+    searchLicenses(args: {query?: string, page?: number, limit?: number /* default 25, max 500 */}): Promise<gnu_orgLicenseResults>;
+
+    /**
+     * Reads any gnu.org page as plain text with its links: license texts, manual pages, philosophy
+     * essays. Long pages are read in slices with `offset`.
+     */
+    getPage(args: string | {url: string, offset?: number, maxChars?: number}): Promise<gnu_orgPage>;
   }
 }
 
@@ -1245004,6 +1245120,7 @@ interface BowmarkProviders {
   gmail: BowmarkProvider_gmail.Unit;
   gmail_com: BowmarkProvider_gmail_com.Unit;
   gname: BowmarkProvider_gname.Unit;
+  gnu_org: BowmarkProvider_gnu_org.Unit;
   gobrightwing: BowmarkProvider_gobrightwing.Unit;
   gofundme: BowmarkProvider_gofundme.Unit;
   goldin: BowmarkProvider_goldin.Unit;
