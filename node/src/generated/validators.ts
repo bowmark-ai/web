@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: beeac9a302b62bce4e4f849c65429100ed2d9bf1660337f8c964d0ed2905b9f5
-// 8546 checked, 20 unchecked.
+// Manifest version: 5c7118cdedcd1199b855f8e15784782530ad10f9aba03244b38a8c97a75bd464
+// 8553 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "beeac9a302b62bce4e4f849c65429100ed2d9bf1660337f8c964d0ed2905b9f5",
+  "version": "5c7118cdedcd1199b855f8e15784782530ad10f9aba03244b38a8c97a75bd464",
   "units": {
     "address_validation": {
       "defs": {
@@ -65769,6 +65769,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "CrunchyrollContinueWatchingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "CrunchyrollEpisodeIdArgs": {
           "k": "object",
           "props": [
@@ -65880,6 +65899,37 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "CrunchyrollWatchHistoryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CrunchyrollWatchlistAddArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "CrunchyrollWatchlistArgs": {
           "k": "object",
           "props": [
@@ -65930,6 +65980,114 @@ export const VALIDATORS: ValidatorTable = {
               "name": "CrunchyrollWatchlistArgs"
             },
             "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getWatchHistory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CrunchyrollWatchHistoryArgs"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getContinueWatching": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CrunchyrollContinueWatchingArgs"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listCrunchylists": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "addToWatchlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CrunchyrollWatchlistAddArgs"
+            },
+            "optional": false
           },
           {
             "name": "opts",
@@ -66094,23 +66252,27 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getAccount": "c01835fa07d430de",
-        "getWatchlist": "1850fbaeb89f613d",
-        "listProfiles": "be12708ada6b8fe3",
-        "searchCatalog": "2238c82e07ec8d58",
-        "browseCatalog": "418f6cb57356e312",
-        "listGenres": "69ee04610a5b4c87",
-        "listSimulcastSeasons": "b2659b282c6d2745",
-        "getSeries": "11feccc91d93c530",
-        "listSeasons": "33befe72f364f44a",
-        "listEpisodes": "4f370de0aaac2cf9",
-        "getSimilarSeries": "78156d1089ab092b",
-        "getEpisode": "8e7c08a139c8d3c1",
-        "getSeriesRating": "1cfbace50b9620f3",
-        "getMovie": "0575f77ad48188ff",
-        "getReleaseCalendar": "cd69e86ce60faf42",
-        "signup": "980aa37f6b6363fa",
-        "confirmSignup": "b8e639dda16e0859"
+        "getAccount": "8426ca460623ea28",
+        "getWatchlist": "755b1acf63dfb822",
+        "getWatchHistory": "5af2b14d53d07bbf",
+        "getContinueWatching": "133eb8948e19133f",
+        "listCrunchylists": "3d8b770f63394c5b",
+        "addToWatchlist": "1bae6cca78c9fee4",
+        "listProfiles": "df99974e67614492",
+        "searchCatalog": "ba930913d14a8ecf",
+        "browseCatalog": "34a7c207ad14db0b",
+        "listGenres": "0b50ce88b863db75",
+        "listSimulcastSeasons": "273634fefde00fa7",
+        "getSeries": "74d3c0600d487f6d",
+        "listSeasons": "ccdb2842e1000e08",
+        "listEpisodes": "2c24527c365aa7d1",
+        "getSimilarSeries": "7ec144ac4c23e123",
+        "getEpisode": "acee4782f9d6aaa1",
+        "getSeriesRating": "5e1e527aae3869c0",
+        "getMovie": "0b385d84bf670ee0",
+        "getReleaseCalendar": "04e656ffa4fa85f9",
+        "signup": "a1420d1a761a8b72",
+        "confirmSignup": "d031f348e0f379ce"
       }
     },
     "providers.crutchfield": {
@@ -102753,6 +102915,55 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "buildAndPrice": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "nameplate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "year",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "trim",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "variant",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "options",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getOwnerManual": [
           {
             "name": "args",
@@ -102789,18 +103000,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findDealers": "6f1c8b548187a873",
-        "listNameplates": "0851c3741ced2d82",
-        "getOffers": "4527bc7b8fc9379e",
-        "getModelDetails": "1b621a6e3827f9c6",
-        "compareModels": "3d45526fc0a8923f",
-        "listColors": "ad72cbaf3299bd62",
-        "searchInventory": "ed66fc6898d12582",
-        "getVehicle": "7a87c607689e4f46",
-        "getMaintenanceSchedule": "765fa599297bc4e8",
-        "getFinanceEstimate": "a99199006fa46055",
-        "getOwnerManual": "b1b07f197cf95292",
-        "getRecalls": "edccd1a2883c4535"
+        "findDealers": "037acd17fb6b034c",
+        "listNameplates": "f8611c6dff92d5eb",
+        "getOffers": "584b0b97a3e860f9",
+        "getModelDetails": "c4248d92801c9530",
+        "compareModels": "3f1e967f495e136c",
+        "listColors": "f9ac45e606977102",
+        "searchInventory": "c3467d0c0610754e",
+        "getVehicle": "ca28e2700ca44f60",
+        "getMaintenanceSchedule": "cd3e164ef2e632d3",
+        "getFinanceEstimate": "6813bc0e3537b660",
+        "buildAndPrice": "3df158a7c7bf13a2",
+        "getOwnerManual": "5540bc6b4eeb31bf",
+        "getRecalls": "1e1cd4bbacf9f86f"
       }
     },
     "providers.formax": {
@@ -134486,6 +134698,79 @@ export const VALIDATORS: ValidatorTable = {
         "getAccessoryRecommendations": "4b0c94aa588ee636",
         "getProductReviews": "52d7e36b7a8e8354",
         "searchSupportArticles": "fed17fffa01ad95c"
+      }
+    },
+    "providers.ilcc_illinois_gov": {
+      "defs": {
+        "SearchIlLicensesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "county",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "issuedSince",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "issuedUntil",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "newOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchLicenses": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchIlLicensesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchLicenses": "eda18f8d16485995"
       }
     },
     "providers.illinois_lottery": {
@@ -232265,6 +232550,25 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             }
           ]
+        },
+        "SubscribeNewsletterArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "email",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "newsletter",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
@@ -232351,6 +232655,16 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listNewsletters": [],
+        "subscribeNewsletter": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SubscribeNewsletterArgs"
+            },
+            "optional": false
+          }
+        ],
         "listPuzzles": [],
         "signup": [
           {
@@ -232372,18 +232686,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getAccount": "06cf1b91d70069fe",
-        "getArticle": "b798c3d4652e1429",
-        "getAuthor": "03b04f4f940b76ee",
-        "getHoroscope": "955632d05b41562c",
-        "getLatestNews": "9fa096b1200fd9e1",
-        "searchArticles": "fdb6ad9b91b3c48b",
-        "listSections": "a355f29a488bc2e9",
-        "listSectionArticles": "f7452c23ed675e0d",
-        "listNewsletters": "1c126ae0cba3decd",
-        "listPuzzles": "ea0ecff42e335f4b",
-        "signup": "ad15ee82e9213e89",
-        "confirmSignup": "51fbcbbbf4aaf30d"
+        "getAccount": "196ae6b21c778449",
+        "getArticle": "7302b2421e954c91",
+        "getAuthor": "685e24032a7e5408",
+        "getHoroscope": "fe9715fc0b67aba6",
+        "getLatestNews": "3f4a744ee4a16e79",
+        "searchArticles": "b7d74e5ed3669c22",
+        "listSections": "ce49fb91b2996913",
+        "listSectionArticles": "14529e8cd32bd620",
+        "listNewsletters": "32d516549a72dd77",
+        "subscribeNewsletter": "f9dc1dbb31b57cdb",
+        "listPuzzles": "cb2a37f711678ab8",
+        "signup": "e403d9382a82a5a7",
+        "confirmSignup": "f5226b857af86d9c"
       }
     },
     "providers.shein": {

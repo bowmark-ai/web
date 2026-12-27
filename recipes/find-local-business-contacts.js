@@ -329,7 +329,7 @@ const BUSINESS_WORDS = /\b(filings?|compliance|petroleum|oil|fuels?|lounge|pub|t
 const lawyerSigned = (n) => String(n ?? "").trim().split(/\s+/).slice(1).some((x) => /^(j\.?d|esq|esquire|attorney|atty)\.?$/i.test(x));
 const personShape = (n) => {
   const t = String(n ?? "").trim();
-  if (!t || ENTITY_WORDS.test(t) || BUSINESS_WORDS.test(t) || /\d/.test(t)) return false;
+  if (!t || ENTITY_WORDS.test(t) || BUSINESS_WORDS.test(t) || /\d|\b(owners|unknown|various)\b/i.test(t)) return false;
   const w = t.split(/\s+/);
   if (w.some((x) => /['\u2019]s$/i.test(x))) return false;
   if (lawyerSigned(t)) return false;
@@ -395,52 +395,55 @@ if (isChicago && houseNumber) {
     const atAddress = ins.rows.filter((r) => sameAddress(r.address, address));
     const mine = atAddress.filter((r) => sameName(r.dba_name, company) || sameName(r.aka_name, company));
     const before = atAddress.filter((r) => !mine.includes(r)).map((r) => r.dba_name);
+    const licenses = [];
     if (!mine.length) step("chicago-inspections", "no-match", `${atAddress.length} inspections at the address, none under this name`);
     else {
       // The NEWEST inspection under this name carries the current license; an older license under
       // the same name may be a previous owner's (a sale that kept the name).
       const current = mine[0].license_;
-      const licenses = /^\d+$/.test(current ?? "") && current !== "0" ? [current] : [];
+      if (/^\d+$/.test(current ?? "") && current !== "0") licenses.push(current);
       step("chicago-inspections", "ok", `license ${licenses.join(", ") || "none"}; earlier names at this address: ${[...new Set(before)].slice(0, 3).join(", ") || "none"}`);
       for (const old of [...new Set(before)].filter(Boolean).slice(0, 3))
         addEntityEdge({ dba: old, legalName: company, source: "City of Chicago inspections at this address", status: "stale", flags: ["previous-tenant"] });
-      if (licenses.length) {
-        const lic = await C.queryDataset({
-          datasetId: "r5kz-chrr",
-          select: "account_number, legal_name, doing_business_as_name, address, license_start_date",
-          where: `license_number = ${licenses[0]}`,
-          order: "license_start_date DESC",
-          limit: 5,
-        });
-        const row = lic.rows.find((r) => sameAddress(r.address, address));
-        if (!row) step("chicago-licenses", "not-yet-issued", "the license is not in the city's issued-license list yet (new openings lag days to weeks)");
-        else {
-          step("chicago-licenses", "ok", `legal name ${row.legal_name}`);
-          addEntityEdge({ dba: row.doing_business_as_name || company, legalName: row.legal_name, source: `City of Chicago business license ${licenses[0]}` });
-          const own = await C.queryDataset({ datasetId: "ezma-pppn", filters: { account_number: row.account_number }, limit: 20 });
-          const RANK = ["SOLE PROPRIETOR", "OWNER", "MANAGING MEMBER", "MEMBER", "PRESIDENT", "CEO", "MANAGER", "PARTNER", "DIRECTOR", "SECRETARY", "TREASURER", "VICE PRESIDENT"];
-          const rank = (t) => { const i = RANK.findIndex((x) => String(t ?? "").toUpperCase().includes(x)); return i < 0 ? 99 : i; };
-          const ENTITY = /\b(llc|inc|corp|corporation|company|co|ltd|lp|llp|trust|holdings)\b/i;
-          const seen = new Set();
-          const people = own.rows
-            .map((r) => ({ name: [r.owner_first_name, r.owner_middle_initial, r.owner_last_name].filter(Boolean).join(" ").replace(/\s+/g, " ").trim(), title: r.owner_title ?? "" }))
-            .filter((p) => p.name && !/agent/i.test(p.title) && !ENTITY.test(p.name))
-            .filter((p) => !seen.has(p.name.toUpperCase()) && seen.add(p.name.toUpperCase()))
-            .sort((a, b) => rank(a.title) - rank(b.title));
-          step("chicago-owners", people.length ? "ok" : "empty", `${people.length} people on the license account`);
-          if (people.length) {
-            const [top, ...rest] = people;
-            owner = {
-              name: top.name,
-              title: top.title,
-              confidence: rank(top.title) < 99 ? "high" : "low",
-              contactType: "personal",
-              source: `City of Chicago business owners, license account ${row.account_number} (${row.legal_name})`,
-              flags: [...(rest.length ? ["several-owners"] : []), ...(rank(top.title) < 99 ? [] : ["role-unclear"])],
-            };
-            for (const p of rest) others.push({ kind: "owner", ...p, source: owner.source });
-          }
-        }
+    }
+    const licenseQuery = (where) => C.queryDataset({
+      datasetId: "r5kz-chrr",
+      select: "account_number, legal_name, doing_business_as_name, address, license_number, license_start_date",
+      where,
+      order: "license_start_date DESC",
+      limit: 50,
+    });
+    let row = licenses.length ? (await licenseQuery(`license_number = ${licenses[0]}`)).rows.find((r) => sameAddress(r.address, address)) : null;
+    // A new place is often licensed before any inspection names it, so the list is also read by address.
+    row ??= (await licenseQuery(`upper(address) like '${sql(houseNumber)}%${sql(streetWord)}%'`)).rows
+      .find((r) => sameAddress(r.address, address) && [r.doing_business_as_name, r.legal_name].some((n) => sameName(n, company)));
+    if (!row && licenses.length) step("chicago-licenses", "not-yet-issued", "the license is not in the city's issued-license list yet (new openings lag days to weeks)");
+    else if (!row) step("chicago-licenses", "no-match", "no license at the address under this name");
+    else {
+      step("chicago-licenses", "ok", `legal name ${row.legal_name}`);
+      addEntityEdge({ dba: row.doing_business_as_name || company, legalName: row.legal_name, source: `City of Chicago business license ${row.license_number}` });
+      const own = await C.queryDataset({ datasetId: "ezma-pppn", filters: { account_number: row.account_number }, limit: 20 });
+      const RANK = ["SOLE PROPRIETOR", "OWNER", "MANAGING MEMBER", "MEMBER", "PRESIDENT", "CEO", "MANAGER", "PARTNER", "DIRECTOR", "SECRETARY", "TREASURER", "VICE PRESIDENT"];
+      const rank = (t) => { const i = RANK.findIndex((x) => String(t ?? "").toUpperCase().includes(x)); return i < 0 ? 99 : i; };
+      const ENTITY = /\b(llc|inc|corp|corporation|company|co|ltd|lp|llp|trust|holdings)\b/i;
+      const seen = new Set();
+      const people = own.rows
+        .map((r) => ({ name: [r.owner_first_name, r.owner_middle_initial, r.owner_last_name].filter(Boolean).join(" ").replace(/\s+/g, " ").trim(), title: r.owner_title ?? "" }))
+        .filter((p) => p.name && !/agent/i.test(p.title) && !ENTITY.test(p.name))
+        .filter((p) => !seen.has(p.name.toUpperCase()) && seen.add(p.name.toUpperCase()))
+        .sort((a, b) => rank(a.title) - rank(b.title));
+      step("chicago-owners", people.length ? "ok" : "empty", `${people.length} people on the license account`);
+      if (people.length) {
+        const [top, ...rest] = people;
+        owner = {
+          name: top.name,
+          title: top.title,
+          confidence: rank(top.title) < 99 ? "high" : "low",
+          contactType: "personal",
+          source: `City of Chicago business owners, license account ${row.account_number} (${row.legal_name})`,
+          flags: [...(rest.length ? ["several-owners"] : []), ...(rank(top.title) < 99 ? [] : ["role-unclear"])],
+        };
+        for (const p of rest) others.push({ kind: "owner", ...p, source: owner.source });
       }
     }
   } catch (e) {
@@ -2113,6 +2116,42 @@ if (!email && !listingOwnSite && !personalName) {
 } else if (!email && listingOwnSite) step("own-site-search", "skipped", "the map listing already linked the business's site");
 else if (!email) step("own-site-search", "skipped", "the name reads as a person's, not a business's");
 
+// ---- Illinois: a liquor license names the owners and the licensee's phone -----------------
+if (state === "IL" && houseNumber && !(owner && phone)) {
+  try {
+    const short = company.replace(/\b(llc|inc|corp)\b\.?/gi, "").replace(/[.,]/g, "").trim().split(/\s+/);
+    const licenseSearch = async (name) => (await bowmark.providers.ilcc_illinois_gov.searchLicenses({ name, limit: 200 })).licenses ?? [];
+    const here = (l) => sameAddress(l.address ?? "", address) && (!zip || !l.zip || l.zip === zip || fold(l.city).trim() === town) && [l.name, l.legalName].some((n) => n && licensedName(n, company));
+    // The search matches part of the name, so a long name that misses is asked again by its first word.
+    let found = await licenseSearch(short.slice(0, 3).join(" "));
+    if (!found.some(here) && short.length > 1 && short[0].length >= 4) found = await licenseSearch(short[0]);
+    const mine = found.filter(here).sort((a, b) => Number(/active/i.test(b.status ?? "")) - Number(/active/i.test(a.status ?? "")) || String(b.issuedDate ?? "").localeCompare(String(a.issuedDate ?? "")))[0];
+    if (!mine) step("illinois-liquor-license", "no-match", "no Illinois liquor license under this name at this address");
+    else {
+      const source = `Illinois liquor license ${mine.licenseNumber} (${mine.legalName ?? mine.name})`;
+      const RANK = ["OWNER", "MANAGING MEMBER", "LLC MEMBER", "PRESIDENT", "CEO", "GENERAL PARTNER", "PARTNER", "LLC MANAGER", "MANAGER", "MEMBER", "OFFICER", "SECRETARY", "TREASURER", "VICE PRESIDENT", "DIRECTOR"];
+      const rank = (t) => { const i = RANK.findIndex((x) => String(t ?? "").toUpperCase().includes(x)); return i < 0 ? 99 : i; };
+      const people = mine.owners.filter((o) => o.person && personShape(o.name)).sort((a, b) => rank(a.title) - rank(b.title) || (b.percent ?? 0) - (a.percent ?? 0));
+      if (mine.legalName) addEntityEdge({ dba: mine.name, legalName: mine.legalName, source });
+      step("illinois-liquor-license", "ok", `issued ${mine.issuedDate ?? "(no date)"}; ${people.length} named person(s)${mine.phone ? "; licensee phone" : ""}`);
+      if (people.length) {
+        const [top, ...rest] = people;
+        const pick = { name: top.name, title: top.title ?? "Owner or officer (liquor license)", confidence: rank(top.title) < 99 ? "high" : "low", contactType: "personal", source, flags: rest.length ? ["several-owners"] : [] };
+        if (owner) others.push({ kind: "owner", ...pick });
+        else owner = pick;
+        for (const p of rest) others.push({ kind: "owner", name: p.name, title: p.title, source });
+      }
+      if (validPhone(mine.phone)) {
+        // A number on licenses at 3 or more addresses is a chain's office, not this place.
+        const shared = new Set(found.filter((l) => l.phone === mine.phone).map((l) => `${l.address}|${l.city}`)).size > 2;
+        pickPhone({ number: mine.phone, confidence: shared ? "low" : "medium", contactType: "business", source: `${source}: the licensee's phone`, flags: ["license-filed", ...(shared ? ["shared-phone"] : [])] });
+      }
+    }
+  } catch (e) {
+    step("illinois-liquor-license", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+}
+
 // Bizapedia's copy of the Illinois filing is read first: one plain page read (~5 s), where the SOS
 // search needs a browser past a bot wall (25-77 s, and it failed on 15 of 25 Chicago rows on
 // 2026-12-22). It needs the exact registered name, so it tries the city's legal name, then the
@@ -2176,14 +2215,18 @@ if (state === "IL" && !ilFiled && !ilSosLate) {
         ...best.managers.map((m) => ({ name: m.name, title: "Manager" })),
         ...best.officers.map((o) => ({ name: o.name, title: o.title ?? "Officer" })),
         ...(best.agent && !agentOffice(best.agent.name, best.agent.address) ? [{ name: best.agent.name, title: "Registered agent" }] : []),
-      ].filter((p) => p.name && !/\b(llc|inc|corp|corporation|company|ltd|lp|llp|trust|holdings|registered agent|service)\b/i.test(p.name));
+      ].filter((p) => p.name && !/\b(llc|inc|corp|corporation|company|ltd|lp|llp|trust|holdings|registered agent|service)\b/i.test(p.name))
+        // The Secretary of State files people as "LAST, FIRST".
+        .map((p) => ({ ...p, name: p.name.replace(/^([^,]+),\s*((?!(?:jr|sr|ii|iii|iv)\.?$)[^,]+)$/i, "$2 $1") }));
       const seen = new Set();
       const uniq = people.filter((p) => !seen.has(p.name.toUpperCase()) && seen.add(p.name.toUpperCase()));
       step("illinois-sos", uniq.length ? "ok" : "empty", `file ${best.fileNumber} (${best.status}); address ${addrHit(best) ? "matches" : "does not match"}; ${uniq.length} people${best.agent && agentOffice(best.agent.name, best.agent.address) ? "; registered-agent service dropped" : ""}`);
       if (uniq.length) {
         const [top, ...rest] = uniq;
         const anchored = addrHit(best) && /^ACTIVE/i.test(best.status);
-        if (owner) others.push({ kind: "owner", ...owner });
+        // A city record's owner stays; a filing only takes its place when the filing is at this address.
+        const kept = owner && !anchored && owner.confidence !== "low" ? owner : null;
+        if (owner && !kept) others.push({ kind: "owner", ...owner });
         owner = {
           name: top.name,
           title: top.title,
@@ -2196,6 +2239,12 @@ if (state === "IL" && !ilFiled && !ilSosLate) {
         for (const filing of tied.slice(1)) {
           const rival = [...(filing.managers ?? []), ...(filing.officers ?? [])][0];
           if (rival?.name) others.push({ kind: "owner", name: rival.name, title: rival.title ?? "Controller", source: `Illinois Secretary of State, file ${filing.fileNumber} (${filing.name})`, flags: ["several-filings-same-name"] });
+        }
+        if (kept) {
+          // Everyone on a filing that is not this business's carries its doubt.
+          for (const o of others) if (o.source === owner.source) o.flags = owner.flags;
+          others.push({ kind: "owner", ...owner });
+          owner = kept;
         }
       }
     }
@@ -2280,7 +2329,7 @@ if (state === "NY" && !owner && houseNumber) {
     const principals = (raw) =>
       text(raw).split(";").flatMap((entry) => {
         const [last, first, ...more] = entry.split(",").map((x) => x.replace(/\s+/g, " ").trim());
-        if (!last || !first || more.length || /\d/.test(entry) || ENTITY_WORDS.test(entry) || /\b(entity|trus|tru|hold|ll|limited|family|vehicle|fund|children|irr|irrv|tr|int|estate|sas|societe|etal|associes|consulting)\b|&|\bs\.a\./i.test(entry)) return [];
+        if (!last || !first || more.length || /\d/.test(entry) || ENTITY_WORDS.test(entry) || /\b(entity|trus|tru|hold|ll|limited|family|vehicle|fund|children|irr|irrv|tr|int|estate|sas|societe|etal|associes|consulting|owners|unknown|various)\b|&|\bs\.a\./i.test(entry)) return [];
         const bare = (n) => n.split(" ").filter((w) => !NAME_SUFFIX.test(w));
         const suffix = `${first} ${last}`.split(" ").find((w) => NAME_SUFFIX.test(w));
         if (!bare(first).length || !bare(last).length) return [];
@@ -2866,18 +2915,24 @@ else if (registryLead) others.push({ kind: "owner", ...registryLead });
       const toks = (n) => String(n ?? "").toLowerCase().replace(/[^a-z ]+/g, " ").split(/\s+/).filter((w) => w && !SUFFIX.has(w));
       const [s, l] = [toks(x), toks(y)].sort((m, n) => m.length - n.length);
       const left = [...l];
-      let full = 0;
+      let full = 0, exact = 0;
       for (const w of s) {
-        const i = left.findIndex((v) => v === w || (w.length === 1 && v.startsWith(w)) || (v.length === 1 && w.startsWith(v)));
+        const i = left.findIndex((v) => v === w || oneSlip(w, v) || (w.length === 1 && v.startsWith(w)) || (v.length === 1 && w.startsWith(v)));
         if (i < 0) return false;
-        if (left[i] === w && w.length > 1) full++;
+        // "WENER" for "WERNER" is a clerk's slip; one word still has to match letter for letter.
+        if (w.length > 1 && left[i].length > 1) full++;
+        if (left[i] === w && w.length > 1) exact++;
         left.splice(i, 1);
       }
-      return full >= 2;
+      return full >= 2 && exact >= 1;
     };
     // A second person the owner's OWN record also names (its secretary, a co-member) is a co-owner, not a rival.
     const coOwners = others.filter((c) => (c.kind === "owner" || c.kind === "person") && c.name && sameSource(c));
-    const rival = usable.filter((c) => personKey(c.name) && personKey(c.name) !== ownerKey && !compatible(c.name, owner.name) && !coOwners.some((o) => compatible(o.name, c.name)) && CONTROL.test(c.title ?? ""));
+    // A record that names the owner too lists co-principals (sometimes the company itself), not a rival.
+    const agreeing = new Set(others.filter((c) => c.name && compatible(c.name, owner.name)).map((c) => c.source));
+    // A filing tied by name alone does not outvote a high-confidence record of this address.
+    const nameOnly = (c) => owner.confidence === "high" && (c.flags ?? []).includes("matched-by-name-only");
+    const rival = usable.filter((c) => !agreeing.has(c.source) && !nameOnly(c) && personKey(c.name) && personKey(c.name) !== ownerKey && !compatible(c.name, owner.name) && !coOwners.some((o) => compatible(o.name, c.name)) && CONTROL.test(c.title ?? ""));
     const flags = new Set(owner.flags ?? []);
     if (same.length && !(owner.flags ?? []).some((f) => TRAP.has(f))) {
       flags.add("corroborated");

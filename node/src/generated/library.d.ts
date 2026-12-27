@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: beeac9a302b62bce4e4f849c65429100ed2d9bf1660337f8c964d0ed2905b9f5
-// 103 capabilities, 1341 providers, 8574 typed functions, 20 refused.
+// Manifest version: 5c7118cdedcd1199b855f8e15784782530ad10f9aba03244b38a8c97a75bd464
+// 103 capabilities, 1342 providers, 8581 typed functions, 20 refused.
 // 171,214 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,965 sites under bowmark.sites, 682,470 functions, sharing 6,905 interface(s).
 //
@@ -49684,6 +49684,43 @@ interface CrunchyrollWatchlist {
   coverage: ListCoverage;
 }
 
+interface CrunchyrollWatchHistoryArgs {
+  limit?: number; // default 50
+  after?: string; // coverage.nextCursor of an earlier answer: the next rows
+}
+
+interface CrunchyrollWatchHistory {
+  total: number | null;
+  items: { id: string; title: string; seriesId: string | null; seriesTitle: string | null; playheadSeconds: number | null; fullyWatched: boolean | null; playedAt: string | null }[];
+  coverage: ListCoverage;
+}
+
+interface CrunchyrollContinueWatchingArgs {
+  limit?: number; // default 20
+  after?: string; // coverage.nextCursor of an earlier answer: the next rows
+}
+
+interface CrunchyrollContinueWatching {
+  total: number | null;
+  items: { id: string; title: string; seriesId: string | null; seriesTitle: string | null; playheadSeconds: number | null; fullyWatched: boolean | null; playedAt: string | null }[];
+  coverage: ListCoverage;
+}
+
+interface CrunchyrollCrunchylists {
+  total: number;
+  maxLists: number;
+  items: { id: string; title: string; itemCount: number | null; modifiedAt: string | null }[];
+}
+
+interface CrunchyrollWatchlistAddArgs {
+  id: string; // series or movie id
+}
+
+interface CrunchyrollWatchlistAdded {
+  added: boolean;
+  id: string;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -49706,6 +49743,18 @@ interface ListCoverage {
 
     /** Lists the signed-in caller's watchlist with whether each title has a new episode. */
     getWatchlist(args?: CrunchyrollWatchlistArgs, opts?: ConnectionOption): Promise<CrunchyrollWatchlist>;
+
+    /** Lists what the signed-in caller has watched, most recent first, with progress per title. */
+    getWatchHistory(args?: CrunchyrollWatchHistoryArgs, opts?: ConnectionOption): Promise<CrunchyrollWatchHistory>;
+
+    /** Reads the signed-in caller's continue-watching row: what to play next. */
+    getContinueWatching(args?: CrunchyrollContinueWatchingArgs, opts?: ConnectionOption): Promise<CrunchyrollContinueWatching>;
+
+    /** Lists the signed-in caller's Crunchylists (custom lists) with their sizes. */
+    listCrunchylists(opts?: ConnectionOption): Promise<CrunchyrollCrunchylists>;
+
+    /** Adds a series or movie to the signed-in caller's watchlist. */
+    addToWatchlist(args: CrunchyrollWatchlistAddArgs, opts?: ConnectionOption): Promise<CrunchyrollWatchlistAdded>;
 
     /** Lists the profiles on the signed-in caller's account (name, avatar, maturity setting). */
     listProfiles(opts?: ConnectionOption): Promise<CrunchyrollProfileList>;
@@ -73679,6 +73728,47 @@ interface fordMaintenanceSchedule {
   disclaimer: string | null;
 }
 
+interface fordBuildPrice {
+  nameplate: string;
+  year: number;
+  pageUrl: string;
+  trims: fordBuildTrim[];
+  configuration: fordBuildConfiguration | null;
+  warnings: string[];
+}
+
+interface fordBuildTrim {
+  trim: string;
+  name: string;
+  variants: fordBuildVariant[];
+}
+
+interface fordBuildVariant {
+  variant: string;
+  msrp: number;
+}
+
+interface fordBuildConfiguration {
+  trim: string;
+  variant: string;
+  url: string;
+  baseMsrp: number;
+  selected: fordBuildOption[];
+  optionsTotal: number;
+  destinationCharge: number | null;
+  total: number;
+  options: fordBuildOption[];
+}
+
+interface fordBuildOption {
+  code: string;
+  name: string;
+  group: string;
+  category: string;
+  price: number;
+  status: "default" | "included" | "available" | "excluded";
+}
+
 interface fordFinanceEstimate {
   summary: string;
   plan: "finance" | "lease";
@@ -73853,6 +73943,16 @@ interface fordOwnerDocument {
      * `milesPerYear` (lease) and `apr`. An estimate, not a credit offer.
      */
     getFinanceEstimate(args: {nameplate: string, trim: string, year: number, postalCode: string, plan?: "finance" | "lease", termMonths?: number, downPayment?: number, tradeInValue?: number, tradeInPayoff?: number, milesPerYear?: number, apr?: number}): Promise<fordFinanceEstimate>;
+
+    /**
+     * Builds and prices a new Ford as ford.com's Build & Price does, without submitting anything.
+     * With `nameplate` (a slug such as `f150`, `explorer`, `bronco`, `mach-e`) and `year` it lists
+     * every trim and body variant with its MSRP. Add `trim` (and `variant`, e.g. "SuperCrew
+     * 6-1/2", when a trim has several; the cheapest is used otherwise) to get every option with
+     * its code and price, and `options` (codes or exact names) to get the configured total with
+     * destination charge. Taxes and dealer fees are not included.
+     */
+    buildAndPrice(args: {nameplate: string, year: number, trim?: string, variant?: string, options?: string[]}): Promise<fordBuildPrice>;
 
     /**
      * Lists the owner documents Ford publishes for one model year, as
@@ -96116,6 +96216,71 @@ type IkeaSearchSupportArticlesResult = { content: string /* The article’s full
      * content, and identifier.
      */
     searchSupportArticles(args: IkeaSearchSupportArticlesArgs): Promise<IkeaSearchSupportArticlesResult>;
+  }
+}
+
+declare namespace BowmarkProvider_ilcc_illinois_gov {
+  // ── Illinois Liquor Control Commission — the unit's own declarations, verbatim ──
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+interface IlLiquorOwner {
+  name: string; // "First Last" for a person; a company's name as filed.
+  title: string | null; // e.g. "OWNER", "LLC MANAGER", "PRESIDENT".
+  percent: number | null; // Ownership share as filed; 0 is common for managers.
+  person: boolean; // false for a company listed as an owner.
+}
+
+interface IlLiquorLicense {
+  name: string; // The name the business trades under.
+  legalName: string | null;
+  address: string | null;
+  city: string | null;
+  county: string | null; // e.g. "Will County".
+  zip: string | null;
+  licenseNumber: string;
+  licenseClass: string | null; // e.g. "1A - RETAILER".
+  licenseType: string | null; // e.g. "ON-PREMISES CONSUMPTION".
+  status: string | null;
+  kind: string | null; // "New" or "Renewal".
+  issuedDate: string | null; // YYYY-MM-DD
+  phone: string | null; // The licensee's phone, ten digits.
+  owners: IlLiquorOwner[];
+}
+
+interface SearchIlLicensesArgs {
+  name?: string; // Business or legal name, or part of it.
+  county?: string; // e.g. "Cook" or "Cook County".
+  issuedSince?: string; // YYYY-MM-DD
+  issuedUntil?: string; // YYYY-MM-DD
+  newOnly?: boolean; // Only new licenses, no renewals.
+  limit?: number; // Licenses returned (default 50, max 200).
+  cursor?: string; // coverage.nextCursor of an earlier answer to the same search.
+}
+
+interface IlLicenseSearch {
+  total: number; // Licenses the search matched.
+  licenses: IlLiquorLicense[];
+  coverage: ListCoverage;
+}
+
+  /**
+   * Illinois liquor licenses (ilccportal.illinois.gov): search by business name, county and
+   * issue date for the address, licensee phone and named owners with their titles.
+   */
+  interface Unit {
+    /**
+     * Searches Illinois liquor licenses by business name, county or issue date, returning each
+     * licensee's name, street address, license class and status, issue date, phone and named
+     * owners with titles and shares.
+     */
+    searchLicenses(args: SearchIlLicensesArgs): Promise<IlLicenseSearch>;
   }
 }
 
@@ -159170,6 +159335,17 @@ interface ListSectionArticlesArgs {
   section: string; // a path from listSections
 }
 
+interface SubscribeNewsletterArgs {
+  email: string;
+  newsletter: string; // a listKey from listNewsletters
+}
+
+interface sfgateSubscription {
+  subscribed: true;
+  email: string;
+  newsletter: string;
+}
+
   /**
    * SFGATE, the free San Francisco Bay Area news site: search and read stories, section fronts,
    * latest news.
@@ -159226,6 +159402,12 @@ interface ListSectionArticlesArgs {
      * description — from the site's /newsletters/ page.
      */
     listNewsletters(): Promise<sfgateNewsletter[]>;
+
+    /**
+     * Signs an email address up for one SFGATE newsletter through the site's own logged-out
+     * sign-up call.
+     */
+    subscribeNewsletter(args: SubscribeNewsletterArgs): Promise<sfgateSubscription>;
 
     /**
      * Lists SFGATE's daily puzzles and games (California Mini Crossword, Cross|word, Typeshift,
@@ -1244165,6 +1244347,7 @@ interface BowmarkProviders {
   ign: BowmarkProvider_ign.Unit;
   ihg: BowmarkProvider_ihg.Unit;
   ikea: BowmarkProvider_ikea.Unit;
+  ilcc_illinois_gov: BowmarkProvider_ilcc_illinois_gov.Unit;
   illinois_lottery: BowmarkProvider_illinois_lottery.Unit;
   ilsos_gov: BowmarkProvider_ilsos_gov.Unit;
   imdb: BowmarkProvider_imdb.Unit;

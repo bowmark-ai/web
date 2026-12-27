@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: beeac9a302b62bce4e4f849c65429100ed2d9bf1660337f8c964d0ed2905b9f5
-# 103 capabilities, 1341 providers, 8546 typed functions, 20 refused.
+# Manifest version: 5c7118cdedcd1199b855f8e15784782530ad10f9aba03244b38a8c97a75bd464
+# 103 capabilities, 1342 providers, 8553 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -33089,6 +33089,60 @@ class Prv_crunchyroll_ListCoverage_Out(TypedDict):
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
 
+class Prv_crunchyroll_CrunchyrollWatchHistoryArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_crunchyroll_CrunchyrollWatchHistory_Out(TypedDict):
+    total: float | None
+    items: list[Prv_crunchyroll_CrunchyrollWatchHistory_Out_items_item_Out]
+    coverage: Prv_crunchyroll_ListCoverage_Out
+
+class Prv_crunchyroll_CrunchyrollWatchHistory_Out_items_item_Out(TypedDict):
+    id: str
+    title: str
+    seriesId: str | None
+    seriesTitle: str | None
+    playheadSeconds: float | None
+    fullyWatched: bool | None
+    playedAt: str | None
+
+class Prv_crunchyroll_CrunchyrollContinueWatchingArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_crunchyroll_CrunchyrollContinueWatching_Out(TypedDict):
+    total: float | None
+    items: list[Prv_crunchyroll_CrunchyrollContinueWatching_Out_items_item_Out]
+    coverage: Prv_crunchyroll_ListCoverage_Out
+
+class Prv_crunchyroll_CrunchyrollContinueWatching_Out_items_item_Out(TypedDict):
+    id: str
+    title: str
+    seriesId: str | None
+    seriesTitle: str | None
+    playheadSeconds: float | None
+    fullyWatched: bool | None
+    playedAt: str | None
+
+class Prv_crunchyroll_CrunchyrollCrunchylists_Out(TypedDict):
+    total: float
+    maxLists: float
+    items: list[Prv_crunchyroll_CrunchyrollCrunchylists_Out_items_item_Out]
+
+class Prv_crunchyroll_CrunchyrollCrunchylists_Out_items_item_Out(TypedDict):
+    id: str
+    title: str
+    itemCount: float | None
+    modifiedAt: str | None
+
+class Prv_crunchyroll_CrunchyrollWatchlistAddArgs_In(TypedDict):
+    id: str
+
+class Prv_crunchyroll_CrunchyrollWatchlistAdded_Out(TypedDict):
+    added: bool
+    id: str
+
 class Prv_crunchyroll_CrunchyrollProfileList_Out(TypedDict):
     total: float
     items: list[Prv_crunchyroll_CrunchyrollProfileList_Out_items_item_Out]
@@ -49880,6 +49934,49 @@ class Prv_ford_fordFinanceEstimate_Out(TypedDict):
     disclaimers: list[str]
     offersEnd: str | None
 
+class Prv_ford_buildAndPrice_args_In(TypedDict):
+    nameplate: str
+    year: float
+    trim: NotRequired[str]
+    variant: NotRequired[str]
+    options: NotRequired[Sequence[str]]
+
+class Prv_ford_fordBuildPrice_Out(TypedDict):
+    nameplate: str
+    year: float
+    pageUrl: str
+    trims: list[Prv_ford_fordBuildTrim_Out]
+    configuration: Prv_ford_fordBuildConfiguration_Out | None
+    warnings: list[str]
+
+class Prv_ford_fordBuildTrim_Out(TypedDict):
+    trim: str
+    name: str
+    variants: list[Prv_ford_fordBuildVariant_Out]
+
+class Prv_ford_fordBuildVariant_Out(TypedDict):
+    variant: str
+    msrp: float
+
+class Prv_ford_fordBuildConfiguration_Out(TypedDict):
+    trim: str
+    variant: str
+    url: str
+    baseMsrp: float
+    selected: list[Prv_ford_fordBuildOption_Out]
+    optionsTotal: float
+    destinationCharge: float | None
+    total: float
+    options: list[Prv_ford_fordBuildOption_Out]
+
+class Prv_ford_fordBuildOption_Out(TypedDict):
+    code: str
+    name: str
+    group: str
+    category: str
+    price: float
+    status: Literal["default"] | Literal["included"] | Literal["available"] | Literal["excluded"]
+
 class Prv_ford_getOwnerManual_args_In(TypedDict):
     nameplate: str
     year: float
@@ -65566,6 +65663,50 @@ class Prv_ikea_IkeaSearchSupportArticlesResult_item_Out(TypedDict):
     description: str
     title: str
     vetaGuid: str
+
+class Prv_ilcc_illinois_gov_SearchIlLicensesArgs_In(TypedDict):
+    name: NotRequired[str]
+    county: NotRequired[str]
+    issuedSince: NotRequired[str]
+    issuedUntil: NotRequired[str]
+    newOnly: NotRequired[bool]
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+
+class Prv_ilcc_illinois_gov_IlLicenseSearch_Out(TypedDict):
+    total: float
+    licenses: list[Prv_ilcc_illinois_gov_IlLiquorLicense_Out]
+    coverage: Prv_ilcc_illinois_gov_ListCoverage_Out
+
+class Prv_ilcc_illinois_gov_IlLiquorLicense_Out(TypedDict):
+    name: str
+    legalName: str | None
+    address: str | None
+    city: str | None
+    county: str | None
+    zip: str | None
+    licenseNumber: str
+    licenseClass: str | None
+    licenseType: str | None
+    status: str | None
+    kind: str | None
+    issuedDate: str | None
+    phone: str | None
+    owners: list[Prv_ilcc_illinois_gov_IlLiquorOwner_Out]
+
+class Prv_ilcc_illinois_gov_IlLiquorOwner_Out(TypedDict):
+    name: str
+    title: str | None
+    percent: float | None
+    person: bool
+
+class Prv_ilcc_illinois_gov_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_illinois_lottery_IllinoisLotteryJackpot_Out(TypedDict):
     gameId: str
@@ -108835,6 +108976,15 @@ class Prv_sfgate_sfgateNewsletter_Out(TypedDict):
     cadence: NotRequired[str]
     description: NotRequired[str]
     listKey: str
+
+class Prv_sfgate_SubscribeNewsletterArgs_In(TypedDict):
+    email: str
+    newsletter: str
+
+class Prv_sfgate_sfgateSubscription_Out(TypedDict):
+    subscribed: Literal[True]
+    email: str
+    newsletter: str
 
 class Prv_sfgate_sfgatePuzzle_Out(TypedDict):
     title: str
@@ -156709,6 +156859,18 @@ class Prv_crunchyroll(Protocol):
     async def getWatchlist(self, args: Prv_crunchyroll_CrunchyrollWatchlistArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_crunchyroll_CrunchyrollWatchlist_Out:
         """Lists the signed-in caller's watchlist with whether each title has a new episode."""
 
+    async def getWatchHistory(self, args: Prv_crunchyroll_CrunchyrollWatchHistoryArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_crunchyroll_CrunchyrollWatchHistory_Out:
+        """Lists what the signed-in caller has watched, most recent first, with progress per title."""
+
+    async def getContinueWatching(self, args: Prv_crunchyroll_CrunchyrollContinueWatchingArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_crunchyroll_CrunchyrollContinueWatching_Out:
+        """Reads the signed-in caller's continue-watching row: what to play next."""
+
+    async def listCrunchylists(self, opts: ConnectionOption | None = None, /) -> Prv_crunchyroll_CrunchyrollCrunchylists_Out:
+        """Lists the signed-in caller's Crunchylists (custom lists) with their sizes."""
+
+    async def addToWatchlist(self, args: Prv_crunchyroll_CrunchyrollWatchlistAddArgs_In, opts: ConnectionOption | None = None, /) -> Prv_crunchyroll_CrunchyrollWatchlistAdded_Out:
+        """Adds a series or movie to the signed-in caller's watchlist."""
+
     async def listProfiles(self, opts: ConnectionOption | None = None, /) -> Prv_crunchyroll_CrunchyrollProfileList_Out:
         """Lists the profiles on the signed-in caller's account (name, avatar, maturity setting)."""
 
@@ -164265,6 +164427,15 @@ class Prv_ford(Protocol):
         `tradeInPayoff`, `milesPerYear` (lease) and `apr`. An estimate, not a credit offer.
         """
 
+    async def buildAndPrice(self, args: Prv_ford_buildAndPrice_args_In, /) -> Prv_ford_fordBuildPrice_Out:
+        """Builds and prices a new Ford as ford.com's Build & Price does, without submitting
+        anything. With `nameplate` (a slug such as `f150`, `explorer`, `bronco`, `mach-e`) and
+        `year` it lists every trim and body variant with its MSRP. Add `trim` (and `variant`,
+        e.g. "SuperCrew 6-1/2", when a trim has several; the cheapest is used otherwise) to get
+        every option with its code and price, and `options` (codes or exact names) to get the
+        configured total with destination charge. Taxes and dealer fees are not included.
+        """
+
     async def getOwnerManual(self, args: Prv_ford_getOwnerManual_args_In, /) -> Prv_ford_fordOwnerManual_Out | None:
         """Lists the owner documents Ford publishes for one model year, as
         ford.com/support/owner-manuals-details/ does: the owner's manual (web and PDF, with the
@@ -171346,6 +171517,17 @@ class Prv_ikea(Protocol):
     async def searchSupportArticles(self, args: Prv_ikea_IkeaSearchSupportArticlesArgs_In, /) -> list[Prv_ikea_IkeaSearchSupportArticlesResult_item_Out]:
         """Returns matching IKEA customer-service articles, with each article’s title, summary,
         full content, and identifier.
+        """
+
+class Prv_ilcc_illinois_gov(Protocol):
+    """Illinois liquor licenses (ilccportal.illinois.gov): search by business name, county and
+    issue date for the address, licensee phone and named owners with their titles.
+    """
+
+    async def searchLicenses(self, args: Prv_ilcc_illinois_gov_SearchIlLicensesArgs_In, /) -> Prv_ilcc_illinois_gov_IlLicenseSearch_Out:
+        """Searches Illinois liquor licenses by business name, county or issue date, returning each
+        licensee's name, street address, license class and status, issue date, phone and named
+        owners with titles and shares.
         """
 
 class Prv_illinois_lottery(Protocol):
@@ -191206,6 +191388,11 @@ class Prv_sfgate(Protocol):
         description — from the site's /newsletters/ page.
         """
 
+    async def subscribeNewsletter(self, args: Prv_sfgate_SubscribeNewsletterArgs_In, /) -> Prv_sfgate_sfgateSubscription_Out:
+        """Signs an email address up for one SFGATE newsletter through the site's own logged-out
+        sign-up call.
+        """
+
     async def listPuzzles(self, /) -> list[Prv_sfgate_sfgatePuzzle_Out]:
         """Lists SFGATE's daily puzzles and games (California Mini Crossword, Cross|word,
         Typeshift, SpellTower…) with their links from /puzzles/.
@@ -206445,6 +206632,7 @@ class BowmarkProviders(Protocol):
     ign: Prv_ign
     ihg: Prv_ihg
     ikea: Prv_ikea
+    ilcc_illinois_gov: Prv_ilcc_illinois_gov
     illinois_lottery: Prv_illinois_lottery
     ilsos_gov: Prv_ilsos_gov
     imdb: Prv_imdb
