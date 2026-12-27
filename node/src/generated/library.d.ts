@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: eb37834edc88b0fdf398f1417415f946c10473d95d411d9d670d3ee2b2fc5411
-// 103 capabilities, 1335 providers, 8531 typed functions, 20 refused.
+// Manifest version: 011baec62becce558fe989680e1a2b2dc91bf54ce8f3b5e2eaadb8e6779c0324
+// 103 capabilities, 1335 providers, 8538 typed functions, 20 refused.
 // 171,214 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,942 sites under bowmark.sites, 676,050 functions, sharing 6,905 interface(s).
 //
@@ -11912,12 +11912,13 @@ interface AirbnbProfilePhotoUpdate {
      * does: optional `checkin`/`checkout` (`YYYY-MM-DD`), guest counts (`adults`, `children`,
      * `infants`, `pets`) and filters (`minPrice`/`maxPrice` per night in the site's currency,
      * `roomType`, `minBedrooms`, `minBeds`, `minBathrooms`); `page` (1-15, default 1) walks the
-     * results 18 at a time (Airbnb ranks each read afresh, so a few places can come back on a
-     * later page: drop repeats by url). Returns each place's title, subtitle, star rating, review
-     * count, the site's own display price string with what it covers (`priceQualifier`, e.g. "for
-     * 2 nights": a stay total, not a nightly rate), cover photo and `/rooms/<id>` url.
+     * results 18 at a time (`rows.coverage` carries how many homes match and the `nextCursor` to
+     * pass as `after`); Airbnb ranks anew on every visit, so a few homes repeat between pages.
+     * Returns each place's title, subtitle, star rating, review count, the site's own display
+     * price string with what it covers (`priceQualifier`, e.g. "for 2 nights": a stay total, not a
+     * nightly rate), cover photo and `/rooms/<id>` url.
      */
-    search(args: {location: string, checkin?: string, checkout?: string, adults?: number, children?: number, infants?: number, pets?: number, minPrice?: number, maxPrice?: number, roomType?: "entire_home" | "private_room" | "hotel_room", minBedrooms?: number, minBeds?: number, minBathrooms?: number, page?: number}): Promise<AirbnbListing[]>;
+    search(args: {location: string, checkin?: string, checkout?: string, adults?: number, children?: number, infants?: number, pets?: number, minPrice?: number, maxPrice?: number, roomType?: "entire_home" | "private_room" | "hotel_room", minBedrooms?: number, minBeds?: number, minBathrooms?: number, page?: number, after?: string /* The coverage.nextCursor of the page before, for the next one. */}): Promise<AirbnbListing[]>;
 
     /**
      * Check the availability calendar for one Airbnb listing: is the vacation rental available for
@@ -20607,6 +20608,86 @@ interface AudibleCategoryPage {
   coverage: ListCoverage;
 }
 
+interface AudibleSimilarArgs {
+  asin: string;
+  limit?: number; // default 10
+  page?: number; // default 1
+  after?: string; // pass back coverage.nextCursor to continue
+}
+
+interface AudibleSimilarPage {
+  asin: string;
+  total: number;
+  page: number;
+  items: AudibleTitleRow[];
+  coverage: ListCoverage;
+}
+
+interface AudibleSeriesArgs {
+  asin: string;
+  limit?: number; // default 10
+  page?: number; // default 1
+  after?: string; // pass back coverage.nextCursor to continue
+}
+
+interface AudibleSeriesRow {
+  asin: string;
+  title: string;
+  authors: { asin: string | null; name: string }[];
+  narrators: string[];
+  publisher: string | null;
+  runtimeMinutes: number | null;
+  releaseDate: string | null; // YYYY-MM-DD
+  language: string | null;
+  summary: string | null;
+  rating: number | null; // average of 5
+  ratingCount: number | null;
+  coverImage: string | null;
+  url: string | null; // audible.com product page
+  sequence: string | null; // position in the series
+}
+
+interface AudibleSeriesPage {
+  asin: string;
+  title: string;
+  total: number;
+  page: number;
+  items: AudibleSeriesRow[];
+  coverage: ListCoverage;
+}
+
+interface AudibleAuthorArgs {
+  asin: string;
+  limit?: number; // default 10
+  page?: number; // default 1
+  after?: string; // pass back coverage.nextCursor to continue
+}
+
+interface AudibleAuthorPage {
+  asin: string;
+  name: string;
+  bio: string | null;
+  image: string | null;
+  page: number;
+  items: AudibleTitleRow[];
+  coverage: ListCoverage;
+}
+
+interface AudibleEpisodesArgs {
+  asin: string;
+  limit?: number; // default 10
+  page?: number; // default 1
+  after?: string; // pass back coverage.nextCursor to continue
+}
+
+interface AudibleEpisodesPage {
+  asin: string;
+  total: number;
+  page: number;
+  items: AudibleTitleRow[];
+  coverage: ListCoverage;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -20647,6 +20728,24 @@ interface ListCoverage {
 
     /** Lists one category's titles by bestsellers, paged. Pass a categoryId from listCategories. */
     browseCategory(args: AudibleBrowseCategoryArgs): Promise<AudibleCategoryPage>;
+
+    /**
+     * Lists titles similar to one title (listeners also enjoyed), paged. Pass an asin from
+     * searchCatalog.
+     */
+    getSimilarProducts(args: AudibleSimilarArgs): Promise<AudibleSimilarPage>;
+
+    /** Lists the books of a series in reading order, paged. Pass the series asin (not a book's). */
+    getSeries(args: AudibleSeriesArgs): Promise<AudibleSeriesPage>;
+
+    /**
+     * Reads an author's bio and their titles by bestsellers, paged. Author asins come from
+     * getProduct.
+     */
+    getAuthor(args: AudibleAuthorArgs): Promise<AudibleAuthorPage>;
+
+    /** Lists a podcast's episodes, newest first, paged. Pass a podcast's asin from searchCatalog. */
+    listPodcastEpisodes(args: AudibleEpisodesArgs): Promise<AudibleEpisodesPage>;
   }
 }
 
@@ -21618,8 +21717,8 @@ interface DisruptionRow {
 interface BahnDisruptionsResult {
   disruptions: DisruptionRow[];
   offset: number;
-  hasMore: boolean; // True when the listing continues past what this call read.
-  nextOffset: number | null; // Pass as offset to read on; null when the listing is exhausted.
+  hasMore: boolean; // Always false: one call reads the whole list.
+  nextOffset: number | null; // Always null: nothing follows these rows.
 }
 
   /**
@@ -21634,8 +21733,8 @@ interface BahnDisruptionsResult {
      * effect, affected train categories, states and named railway sections — read live off the
      * same API bahn.de's own disruption map calls. By default returns only disruptions that have
      * started (begin <= now). Pass includePlanned: true to include announced future disruptions,
-     * or trainCategory (e.g. "ICE") to narrow to disruptions affecting that category. Page through
-     * results with offset: result.nextOffset while result.hasMore is true.
+     * or trainCategory (e.g. "ICE") to narrow to disruptions affecting that category. One call
+     * returns the whole list; offset skips that many rows of it.
      */
     listDisruptions(options?: {trainCategory?: string, includePlanned?: boolean, offset?: number}): Promise<BahnDisruptionsResult>;
   }
@@ -24387,7 +24486,7 @@ interface bestbuyTradeInQuote {
     getProductQuestions(args: string | number | {sku: string | number, page?: number}): Promise<bestbuyQuestionPage>;
 
     /**
-     * Reads customer reviews for one Best Buy SKU, 11 a page (`page` from 1): rating, title, text,
+     * Reads customer reviews for one Best Buy SKU, 8 a page (`page` from 1): rating, title, text,
      * nickname, location, date, recommended flag, plus the rating breakdown. bestbuy.com's own
      * review page refuses us, so these come from the Canadian bestbuy.ca reviews syndicated
      * through Bazaarvoice; `warnings` states how many that is against the count on the US product
@@ -36853,6 +36952,7 @@ declare namespace BowmarkProvider_cdc {
 interface CdcSearchArgs {
   query: string; // e.g. "flu symptoms", "measles cases"
   limit?: number; // 1-50, default 10
+  offset?: number; // rows to skip, default 0
 }
 
 interface CdcSearchResult {
@@ -36898,7 +36998,8 @@ interface CdcPage {
     /**
      * Runs cdc.gov's own site search over CDC health and disease pages and returns the total match
      * count plus ranked pages with title, url, description, updated date and a text snippet.
-     * results is [] when nothing matches.
+     * results is [] when nothing matches. `limit` is up to 50; `offset` skips the rows already
+     * read, so offset 50 gives the next ones.
      */
     search(args: CdcSearchArgs): Promise<CdcSearchPage>;
   }
@@ -60381,9 +60482,11 @@ interface DuckDuckGoTranslation {
      * when it shows one — about ten per page; a trustworthy first page short of that is topped up
      * with one more free request to this engine's own next page before answering. Optional
      * `region` ("us-en", "uk-en", "wt-wt"…), `safeSearch` and `time` filters; pass the returned
-     * `next` back as `cursor` for the following page. `substituted` is true when these rows look
-     * like an answer to a different query than the one asked, or no trustworthy answer at all — an
-     * empty page, no row sharing a query word, or the query's identity words mostly absent.
+     * `next` back as `cursor` for the following page (DuckDuckGo mostly keeps later web pages for
+     * a real browser and then the call says so: for more rows use bowmark.search.web).
+     * `substituted` is true when these rows look like an answer to a different query than the one
+     * asked, or no trustworthy answer at all — an empty page, no row sharing a query word, or the
+     * query's identity words mostly absent.
      */
     searchWeb(args: DuckDuckGoSearchWebArgs): Promise<DuckDuckGoSearchWebResult>;
 
@@ -61297,8 +61400,9 @@ interface ChatDetail {
     search(args: SearchArgs): Promise<SearchResults>;
 
     /**
-     * Ecosia image search: title, full-size URL, thumbnail, source page and size per image. Ecosia
-     * sits behind Cloudflare, so expect 2-15 s.
+     * Ecosia image search: title, full-size URL, thumbnail, source page and size per image. A
+     * search has about 60 images on 2 pages; a later page is empty. Ecosia sits behind Cloudflare,
+     * so expect 2-15 s.
      */
     searchImages(args: MediaSearchArgs): Promise<ImageResults>;
 
@@ -65735,8 +65839,8 @@ interface ExpediaProfile {
      * "Las Vegas", pickUpDate: "2026-12-10", dropOffDate: "2026-12-13" })`, same place for pickup
      * and dropoff, 10:00 both days — and returns the priced vehicles in Expedia's order: class,
      * model, rental company, features, pickup spot, price per day and total with taxes and fees,
-     * and the offer's Expedia link. `limit` caps the list (default 25). A plain request as
-     * Expedia's own app, a few seconds. Never books.
+     * and the offer's Expedia link. `limit` caps the list (default 25, up to 100). A plain request
+     * as Expedia's own app, a few seconds. Never books.
      */
     searchCars(args: string | ExpediaSearchCarsArgs): Promise<ExpediaCarSearch>;
 
@@ -75111,6 +75215,7 @@ interface GetProfessionalReviewsArgs {
   sort?: "relevance" | "latest" | "best" | "worst"; // Fresha's own orders.
   ratings?: number[]; // Only these star ratings, e.g. [1, 2].
   search?: string; // Words the review text must match.
+  cursor?: string; // cursor from a previous call's result, for the next 5 reviews.
   withReplyOnly?: boolean; // Only reviews with a reply.
 }
 
@@ -75118,7 +75223,8 @@ interface FreshaProfessionalReviews {
   professionalSlug: string;
   total: number | null; // Reviews matching the filters.
   ratingCounts: { 1: number | null; 2: number | null; 3: number | null; 4: number | null; 5: number | null };
-  reviews: FreshaReview[]; // The first 5 matching reviews; Fresha gives no cursor to read further.
+  reviews: FreshaReview[]; // Five a page.
+  cursor: string | null; // For the next page; null on the last.
   hasMore: boolean;
 }
 
@@ -75795,11 +75901,32 @@ interface ListCoverage {
   nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
+interface GallupCoachSearch {
+  total: number; // matches across all pages; 12 per page
+  page: number;
+  hasMore: boolean;
+  coaches: GallupCoach[];
+}
+
+interface GallupCoach {
+  name: string;
+  email: string | null;
+  expertise: string[];
+  photoUrl: string | null;
+  profileUrl: string;
+}
+
   /**
    * Gallup: public opinion poll articles, historical trends and their chart data, presidential
    * approval, research reports and CliftonStrengths theme pages, all logged out.
    */
   interface Unit {
+    /**
+     * Finds Gallup-Certified Strengths Coaches in Gallup's directory by name, or by country, state
+     * and coaching language; returns name, public email, expertise and profile link, 12 per page.
+     */
+    findCoach(args: {name?: string, country?: string, state?: string, language?: string, page?: number}): Promise<GallupCoachSearch>;
+
     /**
      * Searches Gallup News (news.gallup.com) articles and poll releases by keyword, e.g.
      * "abortion" or "presidential approval", relevance or newest first; returns title, link, date
@@ -75887,6 +76014,20 @@ interface ListCoverage {
      * description, how people strong in it describe themselves and ideas for applying it.
      */
     getStrengthsTheme(args: {theme: string}): Promise<GallupTheme>;
+
+    /**
+     * Makes a NEW Gallup account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -81503,7 +81644,7 @@ interface GofundmeCommentsArgs {
 }
 
 interface GofundmeCitiesArgs {
-  limit?: number; // 1-50, default 10
+  limit?: number; // 1-10, default 10
   after?: string; // coverage.nextCursor from the previous page
 }
 
@@ -81606,8 +81747,8 @@ interface GofundmeCharity {
     listFundraiserComments(args: GofundmeCommentsArgs): Promise<GofundmeCommentsResult>;
 
     /**
-     * Lists the cities with the most active fundraisers right now, as GoFundMe's discover page
-     * shows them, for the location filter on searchFundraisers.
+     * Lists the 10 cities with the most active fundraisers right now, as GoFundMe's discover page
+     * shows them, for the location filter on searchFundraisers. GoFundMe names no more than 10.
      */
     listTrendingCities(args: GofundmeCitiesArgs): Promise<GofundmeCitiesResult>;
 
@@ -101098,7 +101239,8 @@ interface JcrewReview {
 
 interface ListProductReviewsArgs {
   id: string;
-  limit?: number;
+  limit?: number; // 1-100, default 20
+  offset?: number; // reviews to skip, default 0
 }
 
 interface ListProductReviewsResult {
@@ -101437,7 +101579,8 @@ interface ListCoverage {
      * each review's rating, title, body, helpful-vote count, date, reviewer screen name and the
      * size they say they bought, most recent first. `total` is the site's own review count for the
      * style, matching `getProduct`'s `reviewCount`, and can exceed `reviews.length` when the style
-     * has more reviews than the optional `limit` (default 20, capped 50) asked for.
+     * has more reviews than the optional `limit` (default 20, max 100) asked for; `offset` skips
+     * the ones already read.
      */
     listProductReviews(args: ListProductReviewsArgs): Promise<ListProductReviewsResult>;
   }
@@ -119009,7 +119152,7 @@ interface MetlifeDentist {
 interface MetlifeDentistSearch {
   zip: string;
   network: string;
-  radiusMiles: number;
+  radiusMiles: number; // miles searched: 100 when MetLife found none in the radius asked for
   total: number; // dentists matching, before limit/offset
   directoryUpdated: string | null; // YYYY-MM-DD the directory was refreshed
   dentists: MetlifeDentist[];
@@ -126874,7 +127017,7 @@ declare namespace BowmarkProvider_newyorkpost {
   // ── New York Post — the unit's own declarations, verbatim ──
 interface NypostAuthor {
   name: string;
-  slug: string; // The author's slug, the path segment of /author/<slug>/.
+  slug: string; // The author's slug, the path segment of /author/<slug>/. Empty when the listing gives the name alone.
   url: string;
 }
 
@@ -126987,7 +127130,7 @@ interface NypostSectionPage {
 
 interface ListSectionArticlesArgs {
   section: string; // A section slug from listSections, e.g. "metro".
-  page?: number; // Page number from 1. Default 1.
+  page?: number; // Page number from 1 to 10. Default 1.
 }
 
 interface NypostFeedItem {
@@ -127157,8 +127300,9 @@ interface ListVideosArgs {
     searchArticles(args: SearchArticlesArgs): Promise<NypostSearch>;
 
     /**
-     * The articles on one section's front page (for example sports or metro): title, URL, byline
-     * and time. page reads deeper pages where the section has them.
+     * The articles in one section (for example sports or metro): title, URL, byline and time. Page
+     * 1 is the section's front page; pages 2 to 10 are its older stories, without the ones page 1
+     * shows.
      */
     listSectionArticles(args: ListSectionArticlesArgs): Promise<NypostSectionPage>;
 
@@ -146613,7 +146757,11 @@ interface QuickbooksAccountant {
     /** Upcoming Community events and webinars, by slug and URL */
     listEvents(): Promise<QuickbooksCommunityEvent[]>;
 
-    /** Articles in one Resource Center topic (accounting, taxes, payroll…), with title and URL */
+    /**
+     * Articles in one Resource Center topic (accounting, taxes, payroll…), with title and URL.
+     * Page 1 is QuickBooks' own picks; the full list is on the pages from 2 and holds many of the
+     * picks again
+     */
     listResourceArticles(args: string | QuickbooksListResourceArticlesArgs): Promise<QuickbooksResourceArticle[]>;
 
     /** One Resource Center article's title, author, dates and body text */
@@ -189289,8 +189437,8 @@ interface VillagerealtyobxQuote {
      * villagerealtyobx.com/outer-banks-vacation-rentals does — filter by town (e.g. "Corolla",
      * "Nags Head"), exact bedroom count, amenities (e.g. "Private Pool", "Elevator"), and
      * optionally a date range (`checkin`/`checkout` as `YYYY-MM-DD`) — returning each matching
-     * property's id, name, town, address, bedroom count, max guests and detail-page URL. Call
-     * getQuote with a result's propertyID for a real priced quote.
+     * property's id, name, town, address, bedroom count, max guests and detail-page URL, 12 a page
+     * by name (`page` from 1). Call getQuote with a result's propertyID for a real priced quote.
      */
     searchRentals(args?: {town?: string, bedrooms?: number, amenities?: string[], checkin?: string, checkout?: string, page?: number}): Promise<VillagerealtyobxListing[]>;
 
@@ -201325,7 +201473,8 @@ interface YoukuSearchPage {
     /**
      * Searches Youku by keyword (Chinese works best) and returns shows, films and short videos
      * with title, link, where each plays, whether a show is paid or free, and episode count. Up to
-     * 100 a page, every show on page 1; page 2 holds further short videos.
+     * 100 a page, every show on page 1; page 2 holds the rest, all short videos, and is the last
+     * page.
      */
     search(args: {keyword: string, page?: number}): Promise<YoukuSearchPage>;
   }

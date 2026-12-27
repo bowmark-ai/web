@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,048 sites, generated 2026-12-27.
+# Every website Bowmark covers and the functions it has: 186,053 sites, generated 2026-12-27.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2792,7 +2792,6 @@
 = 752c75c9 cancelBooking cancelClassBooking checkAvailability findBusiness getBooking getBusiness getService listCategories listClasses listCreditPacks listLocations listMyBookings listMyClassBookings listServices listStaff
 = 752e30be getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmMostviewedBundlePacks#0b657af3 listAmMostviewedGroups#9631576d listAmbrandlist#36a4c14e listAmbrandslider#3d4dc30e listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#20b6d8f8 read#eb84c691 resolveUrl#2ae161e6 searchProducts#d7b9f96c
 = 7531ba35 get_product#63ac3b0e list_categories#a6449078 list_category_products#89fbcacf search_products#ddaaecc6
-= 7535fc3e getArticle getChartData getPresidentialApproval getReport getStrengthsTheme getTrend listLatestArticles listReports listStrengthsThemes listTopicArticles listTopics listTrendTopics searchArticles suggestTopics
 = 7553eab8 fair_shortlist#3b258945 get_meet_pair#265130a5 list_meet_pairs#6ce22965 list_placelists#09a72e4c open_plan_link#e2783542 ping#4fe32910
 = 7562d720 getListing search search-houses-carousel#81c75cf4
 = 7564982f getAmGiftCardPreview#a49b062d getAmGiftCardSetting#5966bae8 getAmRmaPolicy#5966bae8 getAmRmaReturnById#7cf4a350 getAmRmaReturnInstruction#16c48295 getCachedCurrency#5966bae8 getDependencyState#c486a81e getPage#2281b221 getProduct#1f2df331 getProductFinalPrice#d19a5075 getStoreInfo#5966bae8 getSwatchMediaData#d4c79257 listCategories#36bfe66c listCategoryProducts#f692c99c read#1de4cc6f resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
@@ -3941,6 +3940,7 @@
 = a603b95b get_product#e00be8cd search_products#4cb5cd29 substructure_search#190dd307
 = a62d2de2 bookSlot findOperator getAvailability getPriceQuote getProduct listGroupOperators listMyBookings listProducts
 = a6377f20 getCityInfo getHomePage getInfoPage getMenu getMenuItem getRestaurant listCategories listCities listInfoPages listRestaurants searchMenuItems searchRestaurants
+= a64b7b60 findCoach getArticle getChartData getPresidentialApproval getReport getStrengthsTheme getTrend listLatestArticles listReports listStrengthsThemes listTopicArticles listTopics listTrendTopics searchArticles suggestTopics
 = a659a8da check_org_status#a64cd07f find_lookalike_funders#b2186565 get_990_summary#b2a3d90e get_funder_profile#d4c0b6c1 get_provenance#5a6bbb25 list_grants#1a8ec617 search_federal_opportunities#fadda308 search_funders#fc3952fd
 = a6874ebd create_comparison#885ed777 delete_upload#100a364a get_upload#87158bd8 list_uploads#14a20222 qr_code#d3d8a02b sign_in#a6449078 update_upload#741147b0 upload_from_url#e5d2e73a upload_image#bf99ce85
 = a687e5aa convertCurrency
@@ -4000,6 +4000,7 @@
 = a8616d82 compare_places#96c664ca fetch#e8d033af get_place#fd701082 get_ranking#5f47edb6 lookup_postcode#8e1e8c01 search#5b5f4dd2 search_places#3023a2ca
 = a883e499 Assistants_ListAssistants#a80ea612 CRMAssociationService_CreateAssociation#2363f97c CRMAssociationService_ListAssociation#0c3625d9 CRMCompanyService_CreateCompany#7d2a7f60 CRMCompanyService_GetMultiCompany#ac58d55b CRMCompanyService_ListCompanies#b86dd038 CRMCompanyService_UpdateCompany#0f4151a2 CRMContext_FindCRMEntity#e45754f0 CRMContext_GetCRMContext#8c4f388e CRMFieldSchemaService_ListFieldSchema#f0b1d45b CRMOpportunityService_CreateOpportunity#7d2a7f60 CRMOpportunityService_GetMultiOpportunity#ac58d55b CRMOpportunityService_ListOpportunities#b86dd038 CRMOpportunityService_UpdateOpportunity#0f4151a2 CRMService_CreateContact#7d2a7f60 CRMService_GetMultiContact#ac58d55b CRMService_ListContacts#b86dd038 CRMService_UpdateContact#0f4151a2 Citations_GetCitationData#375642a5 ConversationService_GetMultiConversationDetailsV2#f35c83a3 ConversationService_ListConversations#9a1a05c7 ConversationService_ListMessages#2ac505cc ConversationService_SearchConversations#0b7f2d0f Knowledge_GetKnowledgeStatus#a07d74dd Knowledge_UpsertKnowledge#0a462b6f ListingProductsService_GetSyncData#37caf700 ListingService_GetListings#4ef894ac MeetingAnalysis_GetConversation#546a6331 MeetingAnalysis_ListConversations#b2404a3d Pipelines_CreatePipeline#bca54b50 Pipelines_ListPipelines#da6fef1d SnapshotService_GetLatestSnapshotID#7da7456d SnapshotService_GetSummary#18928bca SnapshotService_Provision#42ba33b7 SocialContent_Create#0e599420 SocialContent_ListPosts#e8fd3bec SocialContent_Update#069f0b32 SocialPostsV2_ListPostableSocialServices#ff2e7c12 get_doc#be558613 search_docs#04d73279
 = a88649de searchAwardFlights searchAwardHotels searchInsiderGuides search_award_flights#0f767786 search_award_hotels#0149520a search_insider_guides#e525b399
+= a894df80 browseCategory getAuthor getProduct getProductReviews getSeries getSimilarProducts listCategories listPodcastEpisodes searchCatalog
 = a89768a8 subscribe_newsletter#bc994c24
 = a89913c6 genshin_bulk_builds_export#03690cf0 genshin_character_build#465a1c97 genshin_character_tierlist#99a82ecf genshin_team_builder#465a1c97 hsr_character_build#0bc7e7e8 priority_data_snapshot#99a82ecf search_site#fcc4f666 tof_character_info#637454e3 wuthering_waves_character_build#42777fdf zenless_character_build#adaa6829
 = a89d59a3 getRentalDetail getRentalQuote searchRentals
@@ -4899,7 +4900,6 @@
 = cd7c2306 get_advert#3f50b8df get_category_filters#2c5c224e list_categories#25bad0c2 reveal_contact#146b2051 search_adverts#7b2377fd show_listings#ea422522
 = cd98703c airport_parking#5d9f73a0 calculate_take_home_pay#04b5385f check_deal#6d83434c check_refund_rights#c2f45be6 fetch#8a88a167 find_phone_deals#809145df find_software#6401f993 game_prices#7f122776 get_poll_result#38aeae7c get_product#cdb5af64 get_store_offers#b0252c71 gift_card_prices#764c4850 price_drops#dddf6ebc search#41b89998 search_products#5cc2cef4 search_stores#0b464df1 sim_only_deals#bb74e0f0 student_loan_repayments#82e2ad25 whats_on#181cebae
 = cd9d899e compareCommits createComment createIssue createPullRequest createReview createReviewComment deleteComment getDocPage getFileContents getIssue getOrganization getProfileReadme getPullRequest getReadme getRepo getSocialAccounts getSponsorPage getUser getUserRepositories listCommits listContributors listDocPages listIssueComments listIssues listMarketplaceActions listNotifications listOrganizationMembers listOrganizationRepositories listPullRequestFiles listPullRequests listReleases listSecurityAdvisories listStarredRepositories listTopics listTrendingRepositories listWorkflowRuns mergePullRequest searchCode searchDocs searchIssues searchRepositories searchUsers starRepository unstarRepository unwatchRepository updateComment updateIssue updatePullRequest watchRepository
-= cda0ff96 browseCategory getProduct getProductReviews listCategories searchCatalog
 = cdad0438 changelog_search#1217c1ad docs_get#70650b18 docs_playbook#82597959 docs_search#51068ea1 log_search#d987f6a3 order_lookup#ec2b5dc3 product_lookup#05f71bb5 report_issue#d19710e2 web_traffic#aaa5403b whoami#6579a11e
 = cdae5105 get_event_price_history#a391973e get_event_prices#a391973e search_events#74a55b22
 = cdb3700f search_jobs#5435b394
@@ -58794,7 +58794,7 @@ audiala.com	27727a0d
 audian.ai	0d4249d4
 audibatonrouge.com	46427cab
 audibel.com	0ce98840
-audible.com	cda0ff96
+audible.com	a894df80
 audibot.myshopify.com	a9af6443
 audiclub.fi	05a9bb9e
 audiclubna.org	05a9bb9e
@@ -90649,6 +90649,7 @@ extended-readings.myshopify.com	a9af6443
 extendons-digital-downloads.myshopify.com	61e64875
 extendons-product-navigation.myshopify.com	61e64875
 extension765.com	bbc58b40
+extensiondownloader.com	da39a3ee
 extera.eco	bb34c1bd
 exteriorcars.com	05a9bb9e
 exteriorcoatings.com	bb34c1bd
@@ -96914,7 +96915,7 @@ gallopandglitz.myshopify.com	a9af6443
 gallopingentertainment.com	bb34c1bd
 galloway-lodge.myshopify.com	a9af6443
 gallun-shop.com	05a9bb9e
-gallup.com	7535fc3e
+gallup.com	a64b7b60
 galo-biani-clothing.myshopify.com	a9af6443
 galoir.com	bbc58b40
 galosom.com	05a9bb9e
@@ -104841,6 +104842,7 @@ hhaexchange.myshopify.com	a9af6443
 hhands.co.uk	bb34c1bd
 hhcv75-v9.myshopify.com	a9af6443
 hhgregg.com	bbc58b40
+hhjeepdodgeram.com	da39a3ee
 hhnoi.myshopify.com	a9af6443
 hhofcontest.myshopify.com	a9af6443
 hhs.gov	c129f58a
@@ -106871,7 +106873,7 @@ houseofroyal.myshopify.com	a9af6443
 houseofsal.com	bbc58b40
 houseofscuba.com	a8234137
 houseofsew.com	bb34c1bd
-houseofstaunton.com	bbc58b40
+houseofstaunton.com	61e64875
 houseofstereo.com	a8234137
 houseofsuhi.com	bbc58b40
 houseofsurya.com	97e5c747
@@ -108730,6 +108732,7 @@ imlivingagain.myshopify.com	a9af6443
 imm-hamburg.de	05a9bb9e
 imma.ie	05a9bb9e
 immaculatesolutionsgroup.com	bb34c1bd
+immaculee.com	da39a3ee
 immafighter.myshopify.com	a9af6443
 immaginazioneelavoro.it	05a9bb9e
 immenberg.myshopify.com	a9af6443
@@ -126404,6 +126407,7 @@ mare-me.de	a9af6443
 marea.com.ar	06f08d57
 mareechandelles.com	a8234137
 mareehaute.vin	8b50d914
+marefa.org	da39a3ee
 marekdiagnostics.com	bbc58b40
 mareli-beauty.myshopify.com	a9af6443
 marelia.co	2e2c1a57
@@ -147942,6 +147946,7 @@ prepmyfuture.com	97e5c747
 prepmymeal.com	fc552df4
 prepmymeal.fr	97e5c747
 preppednplated.com	53185b99
+preppersshop.co.uk	da39a3ee
 preppingwithpeppers.com	bb34c1bd
 preppybeach.cl	bbc58b40
 preppypeacock.myshopify.com	a9af6443

@@ -1,5 +1,5 @@
 {
-  "version": "eb37834edc88b0fdf398f1417415f946c10473d95d411d9d670d3ee2b2fc5411",
+  "version": "011baec62becce558fe989680e1a2b2dc91bf54ce8f3b5e2eaadb8e6779c0324",
   "units": {
     "address_validation": {
       "defs": {
@@ -14680,6 +14680,13 @@
                     "k": "number"
                   },
                   "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -15318,7 +15325,7 @@
         "getExperience": "1764a6eb689435a3",
         "getExperienceReviews": "163197aa71a91651",
         "searchExperiences": "9b4de9a44330f09a",
-        "search": "1b15335826e86df3",
+        "search": "f5d72de870de416d",
         "getListing": "b8241a10c72bb3f0",
         "getListingCalendar": "2e86d17c18ccc6c1",
         "getTrip": "ebb90ca9313cf65f",
@@ -26383,11 +26390,77 @@
             }
           ]
         },
+        "AudibleAuthorArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "asin",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "AudibleBrowseCategoryArgs": {
           "k": "object",
           "props": [
             {
               "name": "categoryId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AudibleEpisodesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "asin",
               "schema": {
                 "k": "string"
               },
@@ -26491,6 +26564,72 @@
               "optional": true
             }
           ]
+        },
+        "AudibleSeriesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "asin",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AudibleSimilarArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "asin",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -26534,14 +26673,58 @@
             },
             "optional": false
           }
+        ],
+        "getSimilarProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AudibleSimilarArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getSeries": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AudibleSeriesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getAuthor": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AudibleAuthorArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listPodcastEpisodes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AudibleEpisodesArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchCatalog": "a045dc29bbb56795",
-        "getProduct": "780e1485ae9b3a1d",
-        "getProductReviews": "da690d76a9210b5e",
-        "listCategories": "b8639e8c2ae89fa6",
-        "browseCategory": "354e9c2ce4723cd2"
+        "searchCatalog": "a430f5b1329b7c70",
+        "getProduct": "4948d3183188eda3",
+        "getProductReviews": "f42c0c1081441000",
+        "listCategories": "a74a9e53cd68c138",
+        "browseCategory": "8205591d3dd8ede4",
+        "getSimilarProducts": "df778563430aabd9",
+        "getSeries": "0cf36800fbae864a",
+        "getAuthor": "1f03942e5cb60c02",
+        "listPodcastEpisodes": "6643bdf35f0b3861"
       }
     },
     "providers.auspost": {
@@ -27703,7 +27886,7 @@
         ]
       },
       "digests": {
-        "listDisruptions": "979ae48923e2ba15"
+        "listDisruptions": "c093fa9a9c598774"
       }
     },
     "providers.balthazarlondon": {
@@ -47307,6 +47490,13 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
             }
           ]
         }
@@ -47333,8 +47523,8 @@
         ]
       },
       "digests": {
-        "getPage": "1c024a7ec9b57796",
-        "search": "5bb7b6ff66c53f8c"
+        "getPage": "73155fcc8fe8dfbc",
+        "search": "6b6af7139aa98261"
       }
     },
     "providers.cdiscount": {
@@ -104085,6 +104275,13 @@
               "optional": true
             },
             {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "withReplyOnly",
               "schema": {
                 "k": "boolean"
@@ -104356,20 +104553,20 @@
         ]
       },
       "digests": {
-        "searchVenues": "b72ad59258fa8570",
-        "searchProfessionals": "2e169d8f9bcbbd04",
-        "getSearchSuggestions": "59cf7849924445b1",
-        "getVenue": "dd365865c11edefb",
-        "getAvailability": "1dc805b1009db827",
-        "getBookingQuote": "27673ed6cd76a38c",
-        "getVenueReviews": "34c716fb65e385a5",
-        "getVenuePhotos": "882ef99ecc849e82",
-        "listVenueOffers": "099d68775685e009",
-        "listBusinessTypes": "24b3eddf5bd02553",
-        "getProfessional": "ad9cc57649fb01dc",
-        "getProfessionalReviews": "55db7d3630871869",
-        "signup": "ebc6c364bcc4e247",
-        "confirmSignup": "af112c7a6a7b2e20"
+        "searchVenues": "9e6634871256b0e6",
+        "searchProfessionals": "6bd5f612ec9f600d",
+        "getSearchSuggestions": "49ddce8a155c07db",
+        "getVenue": "0efd604d3a188126",
+        "getAvailability": "77d3d8b8a5cf7f80",
+        "getBookingQuote": "aa77537871c472a8",
+        "getVenueReviews": "c2519f58846bbd30",
+        "getVenuePhotos": "0f957dbcaa25ee46",
+        "listVenueOffers": "704149adc7c66e74",
+        "listBusinessTypes": "7bafa2c30c648461",
+        "getProfessional": "a051248b0ec255c5",
+        "getProfessionalReviews": "0acd1d332918b374",
+        "signup": "8af66eaab4648dc9",
+        "confirmSignup": "4b00e4e5203b7f6a"
       }
     },
     "providers.frontiersin": {
@@ -104899,6 +105096,52 @@
     "providers.gallup": {
       "defs": {},
       "functions": {
+        "findCoach": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "name",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "country",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "state",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "language",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "searchArticles": [
           {
             "name": "args",
@@ -105186,23 +105429,44 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchArticles": "0fdd46edb16c5303",
-        "getArticle": "cfdcc02513f95424",
-        "getChartData": "df9f91be52c4f417",
-        "listLatestArticles": "5f9ecf0281bd291c",
-        "listTopics": "f97159d9de1be5d8",
-        "suggestTopics": "8fcb6b0df495b716",
-        "listTopicArticles": "95d5b2a15dc41993",
-        "listTrendTopics": "a74ad22466940301",
-        "getTrend": "dca3be8351699648",
-        "getPresidentialApproval": "5b2e2ca42212a46e",
-        "listReports": "3e950cbe32234381",
-        "getReport": "262f1ff4cb48ffbe",
-        "listStrengthsThemes": "57d903472c1c4c34",
-        "getStrengthsTheme": "2cc8b38aeedf003e"
+        "findCoach": "b6241846ba04795b",
+        "searchArticles": "9dcb4d82de7ab852",
+        "getArticle": "bb98aaa9ac19ca37",
+        "getChartData": "bb3dd6f629ed3a93",
+        "listLatestArticles": "251f9fe02391c257",
+        "listTopics": "10d6bd5b63453ea6",
+        "suggestTopics": "cbeebab374e47853",
+        "listTopicArticles": "765bea587b30bdb0",
+        "listTrendTopics": "b12af77c7fe3745e",
+        "getTrend": "f62685a964eea868",
+        "getPresidentialApproval": "bea581968352ccb1",
+        "listReports": "99f27d4cc322a497",
+        "getReport": "b909f681697e3c38",
+        "listStrengthsThemes": "0cd7a652a0d3b98f",
+        "getStrengthsTheme": "0d0c7b0630d372a0",
+        "signup": "42f6df95fd3f490d",
+        "confirmSignup": "16c5a9630c70ce7f"
       }
     },
     "providers.gamespot": {
@@ -114250,20 +114514,20 @@
         ]
       },
       "digests": {
-        "getProfile": "03d847ae6c520a3b",
-        "searchProfiles": "ed90566a26d98226",
-        "searchCommunities": "3ad0cdda9058a78b",
-        "searchFundraisers": "d3ab26438967f910",
-        "searchCharities": "4f533ffbe4a32294",
-        "getCharity": "8406c449387c1753",
-        "getFundraiser": "45aeeb877e05320c",
-        "listFundraiserDonations": "7d39bd7380e7301a",
-        "listCategories": "7d07d5533e051994",
-        "listFundraiserComments": "755374784f5375b4",
-        "listTrendingCities": "1f6470a57f93e056",
-        "listFundraiserUpdates": "7cdd239b92d91a62",
-        "signup": "cabe7b5932218d26",
-        "confirmSignup": "9d064fafb15a7353"
+        "getProfile": "040027551280c8d6",
+        "searchProfiles": "4794da47a58958ae",
+        "searchCommunities": "9a603eeeeb4311b7",
+        "searchFundraisers": "45e380e6528844d9",
+        "searchCharities": "d663f8aafa10cc6b",
+        "getCharity": "6f90d66e407a7efc",
+        "getFundraiser": "9770c8d08f78a203",
+        "listFundraiserDonations": "ce41fb18affabf03",
+        "listCategories": "f01b53122f844185",
+        "listFundraiserComments": "23325072b4fa8b87",
+        "listTrendingCities": "35fb7b3a2d739ad9",
+        "listFundraiserUpdates": "a56fcf383658a9da",
+        "signup": "89b23d063b0cdb13",
+        "confirmSignup": "7fd75c1733b0a37b"
       }
     },
     "providers.goldin": {
@@ -142807,6 +143071,13 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
             }
           ]
         },
@@ -143065,18 +143336,18 @@
         ]
       },
       "digests": {
-        "listCategories": "9e7b66c59487f302",
-        "searchProducts": "083aa41a9c342c50",
-        "browseCategory": "86827bd99f714186",
-        "getProduct": "d81944b4a58508ac",
-        "getProducts": "cbb342cb450ac422",
-        "checkVariantStock": "e92b2610bf6c3430",
-        "suggestSearchTerms": "c27d666e38a668a4",
-        "getCategory": "026785ed8b8aa706",
-        "listSearchRefinements": "c5c66ade6d0cc3a6",
-        "listSortOptions": "dd34048b14d0d565",
-        "findStores": "09c0c28d40f197f9",
-        "listProductReviews": "c017b618a4848227"
+        "listCategories": "d774328e980e85c6",
+        "searchProducts": "b347d823a2131b77",
+        "browseCategory": "37b245fa1fdcf729",
+        "getProduct": "1ec10050a50a51a7",
+        "getProducts": "de1a01e030dd42f9",
+        "checkVariantStock": "b413a4d063048eec",
+        "suggestSearchTerms": "7c0e460364f34d16",
+        "getCategory": "23fb76cc4e04cab8",
+        "listSearchRefinements": "da8e6c3e50f7aab0",
+        "listSortOptions": "4e942dc0c0151613",
+        "findStores": "1e29c9b733ff7ff8",
+        "listProductReviews": "16dd67cda75cd3ac"
       }
     },
     "providers.jennikayne": {
@@ -171133,7 +171404,7 @@
         ]
       },
       "digests": {
-        "findDentists": "6018f1cf59c9198c"
+        "findDentists": "04bf27b7651b5d7f"
       }
     },
     "providers.microcenter": {
@@ -184435,23 +184706,23 @@
         ]
       },
       "digests": {
-        "getMyProfile": "91dfb72dabe65431",
-        "listMyNewsletters": "a7e44120d8b8cf7a",
-        "setNewsletterSubscription": "4220e0c0e4ae2182",
-        "updateMyProfile": "b5853df0890b40d5",
-        "listHeadlines": "763ed58fc19b103c",
-        "getArticle": "d95fecf87ac9bf87",
-        "searchArticles": "d955e7cf6dadd89c",
-        "listSectionArticles": "bcee15cf15ab0286",
-        "listSections": "b81b85506dcb94c4",
-        "listLatestArticles": "bebf663776914c46",
-        "getAuthor": "b39a4b11738f5612",
-        "listVideos": "de2bcc68b0bc1a7a",
-        "listPodcasts": "aa1025199416e915",
-        "listGames": "0f0986df0c5db67d",
-        "getCrossword": "d98963213bce1311",
-        "getArticleComments": "33124b263e24e5a9",
-        "getHoroscope": "704628b014ae4766"
+        "getMyProfile": "3fe45445f982756d",
+        "listMyNewsletters": "ee64444413062a26",
+        "setNewsletterSubscription": "372cb1d0f81381c2",
+        "updateMyProfile": "fa995439818ffbe9",
+        "listHeadlines": "0541df50b1480faa",
+        "getArticle": "b091f8aa7691ed25",
+        "searchArticles": "04c34d863a641f89",
+        "listSectionArticles": "1bcf4a36822b38dd",
+        "listSections": "0db80a346ac29b33",
+        "listLatestArticles": "b94826b199696dab",
+        "getAuthor": "bc71260e7a2d279e",
+        "listVideos": "fe4d1eaad679ed9b",
+        "listPodcasts": "2fa4de8d0bdb63c9",
+        "listGames": "3cf4d1890a2ac346",
+        "getCrossword": "5797d25e89964418",
+        "getArticleComments": "1844314e864a8c2b",
+        "getHoroscope": "abace950c385da0d"
       }
     },
     "providers.nextdoor": {

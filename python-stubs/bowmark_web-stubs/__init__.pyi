@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: eb37834edc88b0fdf398f1417415f946c10473d95d411d9d670d3ee2b2fc5411
-# 103 capabilities, 1335 providers, 8503 typed functions, 20 refused.
+# Manifest version: 011baec62becce558fe989680e1a2b2dc91bf54ce8f3b5e2eaadb8e6779c0324
+# 103 capabilities, 1335 providers, 8510 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -7374,6 +7374,7 @@ class Prv_airbnb_search_args_In(TypedDict):
     minBeds: NotRequired[float]
     minBathrooms: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_airbnb_AirbnbListing_Out(TypedDict):
     id: str
@@ -13447,6 +13448,81 @@ class Prv_audible_AudibleBrowseCategoryArgs_In(TypedDict):
 
 class Prv_audible_AudibleCategoryPage_Out(TypedDict):
     categoryId: str
+    total: float
+    page: float
+    items: list[Prv_audible_AudibleTitleRow_Out]
+    coverage: Prv_audible_ListCoverage_Out
+
+class Prv_audible_AudibleSimilarArgs_In(TypedDict):
+    asin: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_audible_AudibleSimilarPage_Out(TypedDict):
+    asin: str
+    total: float
+    page: float
+    items: list[Prv_audible_AudibleTitleRow_Out]
+    coverage: Prv_audible_ListCoverage_Out
+
+class Prv_audible_AudibleSeriesArgs_In(TypedDict):
+    asin: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_audible_AudibleSeriesPage_Out(TypedDict):
+    asin: str
+    title: str
+    total: float
+    page: float
+    items: list[Prv_audible_AudibleSeriesRow_Out]
+    coverage: Prv_audible_ListCoverage_Out
+
+class Prv_audible_AudibleSeriesRow_Out(TypedDict):
+    asin: str
+    title: str
+    authors: list[Prv_audible_AudibleSeriesRow_Out_authors_item_Out]
+    narrators: list[str]
+    publisher: str | None
+    runtimeMinutes: float | None
+    releaseDate: str | None
+    language: str | None
+    summary: str | None
+    rating: float | None
+    ratingCount: float | None
+    coverImage: str | None
+    url: str | None
+    sequence: str | None
+
+class Prv_audible_AudibleSeriesRow_Out_authors_item_Out(TypedDict):
+    asin: str | None
+    name: str
+
+class Prv_audible_AudibleAuthorArgs_In(TypedDict):
+    asin: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_audible_AudibleAuthorPage_Out(TypedDict):
+    asin: str
+    name: str
+    bio: str | None
+    image: str | None
+    page: float
+    items: list[Prv_audible_AudibleTitleRow_Out]
+    coverage: Prv_audible_ListCoverage_Out
+
+class Prv_audible_AudibleEpisodesArgs_In(TypedDict):
+    asin: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_audible_AudibleEpisodesPage_Out(TypedDict):
+    asin: str
     total: float
     page: float
     items: list[Prv_audible_AudibleTitleRow_Out]
@@ -24318,6 +24394,7 @@ class Prv_cdc_CdcSection_Out(TypedDict):
 class Prv_cdc_CdcSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    offset: NotRequired[float]
 
 class Prv_cdc_CdcSearchPage_Out(TypedDict):
     query: str
@@ -50842,6 +50919,7 @@ class Prv_fresha_GetProfessionalReviewsArgs_In(TypedDict):
     sort: NotRequired[Literal["relevance"] | Literal["latest"] | Literal["best"] | Literal["worst"]]
     ratings: NotRequired[Sequence[float]]
     search: NotRequired[str]
+    cursor: NotRequired[str]
     withReplyOnly: NotRequired[bool]
 
 class Prv_fresha_FreshaProfessionalReviews_Out(TypedDict):
@@ -50849,6 +50927,7 @@ class Prv_fresha_FreshaProfessionalReviews_Out(TypedDict):
     total: float | None
     ratingCounts: Prv_fresha_FreshaProfessionalReviews_Out_ratingCounts_Out
     reviews: list[Prv_fresha_FreshaReview_Out]
+    cursor: str | None
     hasMore: bool
 
 Prv_fresha_FreshaProfessionalReviews_Out_ratingCounts_Out = TypedDict(
@@ -51204,6 +51283,26 @@ class Prv_g2_G2Category_Out_products_item_Out(TypedDict):
     vendor: str | None
     domain: str | None
 
+class Prv_gallup_findCoach_args_In(TypedDict):
+    name: NotRequired[str]
+    country: NotRequired[str]
+    state: NotRequired[str]
+    language: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_gallup_GallupCoachSearch_Out(TypedDict):
+    total: float
+    page: float
+    hasMore: bool
+    coaches: list[Prv_gallup_GallupCoach_Out]
+
+class Prv_gallup_GallupCoach_Out(TypedDict):
+    name: str
+    email: str | None
+    expertise: list[str]
+    photoUrl: str | None
+    profileUrl: str
+
 class Prv_gallup_searchArticles_args_In(TypedDict):
     query: str
     page: NotRequired[float]
@@ -51405,6 +51504,46 @@ class Prv_gallup_GallupTheme_Out(TypedDict):
     description: str
     selfDescriptions: list[str]
     applyIdeas: list[str]
+
+class Prv_gallup_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_gallup_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_gallup_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_gallup_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_gallup_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_gallup_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_gallup_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_gallup_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_gamespot_SearchGamesArgs_In(TypedDict):
     query: str
@@ -68971,6 +69110,7 @@ class Prv_jcrew_JcrewStoreWeek_Out(TypedDict):
 class Prv_jcrew_ListProductReviewsArgs_In(TypedDict):
     id: str
     limit: NotRequired[float]
+    offset: NotRequired[float]
 
 class Prv_jcrew_ListProductReviewsResult_Out(TypedDict):
     id: str
@@ -143947,11 +144087,11 @@ class Prv_airbnb(Protocol):
         airbnb.com/s does: optional `checkin`/`checkout` (`YYYY-MM-DD`), guest counts (`adults`,
         `children`, `infants`, `pets`) and filters (`minPrice`/`maxPrice` per night in the
         site's currency, `roomType`, `minBedrooms`, `minBeds`, `minBathrooms`); `page` (1-15,
-        default 1) walks the results 18 at a time (Airbnb ranks each read afresh, so a few
-        places can come back on a later page: drop repeats by url). Returns each place's title,
-        subtitle, star rating, review count, the site's own display price string with what it
-        covers (`priceQualifier`, e.g. "for 2 nights": a stay total, not a nightly rate), cover
-        photo and `/rooms/<id>` url.
+        default 1) walks the results 18 at a time (`rows.coverage` carries how many homes match
+        and the `nextCursor` to pass as `after`); Airbnb ranks anew on every visit, so a few
+        homes repeat between pages. Returns each place's title, subtitle, star rating, review
+        count, the site's own display price string with what it covers (`priceQualifier`, e.g.
+        "for 2 nights": a stay total, not a nightly rate), cover photo and `/rooms/<id>` url.
         """
 
     async def getListing(self, args: Prv_airbnb_getListing_args_In, /) -> Prv_airbnb_AirbnbListingAvailability_Out:
@@ -146753,6 +146893,26 @@ class Prv_audible(Protocol):
         listCategories.
         """
 
+    async def getSimilarProducts(self, args: Prv_audible_AudibleSimilarArgs_In, /) -> Prv_audible_AudibleSimilarPage_Out:
+        """Lists titles similar to one title (listeners also enjoyed), paged. Pass an asin from
+        searchCatalog.
+        """
+
+    async def getSeries(self, args: Prv_audible_AudibleSeriesArgs_In, /) -> Prv_audible_AudibleSeriesPage_Out:
+        """Lists the books of a series in reading order, paged. Pass the series asin (not a
+        book's).
+        """
+
+    async def getAuthor(self, args: Prv_audible_AudibleAuthorArgs_In, /) -> Prv_audible_AudibleAuthorPage_Out:
+        """Reads an author's bio and their titles by bestsellers, paged. Author asins come from
+        getProduct.
+        """
+
+    async def listPodcastEpisodes(self, args: Prv_audible_AudibleEpisodesArgs_In, /) -> Prv_audible_AudibleEpisodesPage_Out:
+        """Lists a podcast's episodes, newest first, paged. Pass a podcast's asin from
+        searchCatalog.
+        """
+
 class Prv_auspost(Protocol):
     """Australia Post (AusPost): get the auspost.com.au tracking link for a domestic or
     international parcel number.
@@ -147050,8 +147210,7 @@ class Prv_bahn(Protocol):
         same API bahn.de's own disruption map calls. By default returns only disruptions that
         have started (begin <= now). Pass includePlanned: true to include announced future
         disruptions, or trainCategory (e.g. "ICE") to narrow to disruptions affecting that
-        category. Page through results with offset: result.nextOffset while result.hasMore is
-        true.
+        category. One call returns the whole list; offset skips that many rows of it.
         """
 
 class Prv_balthazarlondon(Protocol):
@@ -147845,7 +148004,7 @@ class Prv_bestbuy(Protocol):
         """
 
     async def getProductReviews(self, args: str | float | Prv_bestbuy_getProductReviews_args_u2_In, /) -> Prv_bestbuy_bestbuyReviewPage_Out:
-        """Reads customer reviews for one Best Buy SKU, 11 a page (`page` from 1): rating, title,
+        """Reads customer reviews for one Best Buy SKU, 8 a page (`page` from 1): rating, title,
         text, nickname, location, date, recommended flag, plus the rating breakdown.
         bestbuy.com's own review page refuses us, so these come from the Canadian bestbuy.ca
         reviews syndicated through Bazaarvoice; `warnings` states how many that is against the
@@ -151856,7 +152015,8 @@ class Prv_cdc(Protocol):
     async def search(self, args: Prv_cdc_CdcSearchArgs_In, /) -> Prv_cdc_CdcSearchPage_Out:
         """Runs cdc.gov's own site search over CDC health and disease pages and returns the total
         match count plus ranked pages with title, url, description, updated date and a text
-        snippet. results is [] when nothing matches.
+        snippet. results is [] when nothing matches. `limit` is up to 50; `offset` skips the
+        rows already read, so offset 50 gives the next ones.
         """
 
 class Prv_cdiscount(Protocol):
@@ -159293,10 +159453,11 @@ class Prv_duckduckgo(Protocol):
         snippet and a date when it shows one — about ten per page; a trustworthy first page
         short of that is topped up with one more free request to this engine's own next page
         before answering. Optional `region` ("us-en", "uk-en", "wt-wt"…), `safeSearch` and
-        `time` filters; pass the returned `next` back as `cursor` for the following page.
-        `substituted` is true when these rows look like an answer to a different query than the
-        one asked, or no trustworthy answer at all — an empty page, no row sharing a query word,
-        or the query's identity words mostly absent.
+        `time` filters; pass the returned `next` back as `cursor` for the following page
+        (DuckDuckGo mostly keeps later web pages for a real browser and then the call says so:
+        for more rows use bowmark.search.web). `substituted` is true when these rows look like
+        an answer to a different query than the one asked, or no trustworthy answer at all — an
+        empty page, no row sharing a query word, or the query's identity words mostly absent.
         """
 
     async def searchVideos(self, args: Prv_duckduckgo_SearchVideosArgs_In, /) -> Prv_duckduckgo_SearchVideosResult_Out:
@@ -159644,8 +159805,9 @@ class Prv_ecosia(Protocol):
         """
 
     async def searchImages(self, args: Prv_ecosia_MediaSearchArgs_In, /) -> Prv_ecosia_ImageResults_Out:
-        """Ecosia image search: title, full-size URL, thumbnail, source page and size per image.
-        Ecosia sits behind Cloudflare, so expect 2-15 s.
+        """Ecosia image search: title, full-size URL, thumbnail, source page and size per image. A
+        search has about 60 images on 2 pages; a later page is empty. Ecosia sits behind
+        Cloudflare, so expect 2-15 s.
         """
 
     async def searchNews(self, args: Prv_ecosia_MediaSearchArgs_In, /) -> Prv_ecosia_NewsResults_Out:
@@ -160969,8 +161131,8 @@ class Prv_expedia(Protocol):
         "Las Vegas", pickUpDate: "2026-12-10", dropOffDate: "2026-12-13" })`, same place for
         pickup and dropoff, 10:00 both days — and returns the priced vehicles in Expedia's
         order: class, model, rental company, features, pickup spot, price per day and total with
-        taxes and fees, and the offer's Expedia link. `limit` caps the list (default 25). A
-        plain request as Expedia's own app, a few seconds. Never books.
+        taxes and fees, and the offer's Expedia link. `limit` caps the list (default 25, up to
+        100). A plain request as Expedia's own app, a few seconds. Never books.
         """
 
     async def searchActivities(self, args: str | Prv_expedia_ExpediaSearchActivitiesArgs_In, /) -> Prv_expedia_ExpediaActivitySearch_Out:
@@ -164050,6 +164212,12 @@ class Prv_gallup(Protocol):
     out.
     """
 
+    async def findCoach(self, args: Prv_gallup_findCoach_args_In, /) -> Prv_gallup_GallupCoachSearch_Out:
+        """Finds Gallup-Certified Strengths Coaches in Gallup's directory by name, or by country,
+        state and coaching language; returns name, public email, expertise and profile link, 12
+        per page.
+        """
+
     async def searchArticles(self, args: Prv_gallup_searchArticles_args_In, /) -> Prv_gallup_GallupArticleSearch_Out:
         """Searches Gallup News (news.gallup.com) articles and poll releases by keyword, e.g.
         "abortion" or "presidential approval", relevance or newest first; returns title, link,
@@ -164123,6 +164291,18 @@ class Prv_gallup(Protocol):
     async def getStrengthsTheme(self, args: Prv_gallup_getStrengthsTheme_args_In, /) -> Prv_gallup_GallupTheme_Out:
         """Reads one CliftonStrengths theme (e.g. Achiever): its domain, short definition, full
         description, how people strong in it describe themselves and ideas for applying it.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_gallup_signup_return_u0_Out | Prv_gallup_signup_return_u1_Out | Prv_gallup_signup_return_u2_Out | Prv_gallup_signup_return_u3_Out:
+        """Makes a NEW Gallup account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_gallup_confirmSignup_return_u0_Out | Prv_gallup_confirmSignup_return_u1_Out | Prv_gallup_confirmSignup_return_u2_Out | Prv_gallup_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_gamespot(Protocol):
@@ -165872,8 +166052,9 @@ class Prv_gofundme(Protocol):
         """
 
     async def listTrendingCities(self, args: Prv_gofundme_GofundmeCitiesArgs_In, /) -> Prv_gofundme_GofundmeCitiesResult_Out:
-        """Lists the cities with the most active fundraisers right now, as GoFundMe's discover page
-        shows them, for the location filter on searchFundraisers.
+        """Lists the 10 cities with the most active fundraisers right now, as GoFundMe's discover
+        page shows them, for the location filter on searchFundraisers. GoFundMe names no more
+        than 10.
         """
 
     async def listFundraiserUpdates(self, args: Prv_gofundme_GofundmeUpdatesArgs_In, /) -> Prv_gofundme_GofundmeUpdatesResult_Out:
@@ -172204,7 +172385,7 @@ class Prv_jcrew(Protocol):
         name and the size they say they bought, most recent first. `total` is the site's own
         review count for the style, matching `getProduct`'s `reviewCount`, and can exceed
         `reviews.length` when the style has more reviews than the optional `limit` (default 20,
-        capped 50) asked for.
+        max 100) asked for; `offset` skips the ones already read.
         """
 
 class Prv_jennikayne(Protocol):
@@ -180386,8 +180567,9 @@ class Prv_newyorkpost(Protocol):
         """
 
     async def listSectionArticles(self, args: Prv_newyorkpost_ListSectionArticlesArgs_In, /) -> Prv_newyorkpost_NypostSectionPage_Out:
-        """The articles on one section's front page (for example sports or metro): title, URL,
-        byline and time. page reads deeper pages where the section has them.
+        """The articles in one section (for example sports or metro): title, URL, byline and time.
+        Page 1 is the section's front page; pages 2 to 10 are its older stories, without the
+        ones page 1 shows.
         """
 
     async def listSections(self, /) -> Prv_newyorkpost_NypostSections_Out:
@@ -186358,7 +186540,10 @@ class Prv_quickbooks(Protocol):
         """Upcoming Community events and webinars, by slug and URL"""
 
     async def listResourceArticles(self, args: str | Prv_quickbooks_QuickbooksListResourceArticlesArgs_In, /) -> list[Prv_quickbooks_QuickbooksResourceArticle_Out]:
-        """Articles in one Resource Center topic (accounting, taxes, payroll…), with title and URL"""
+        """Articles in one Resource Center topic (accounting, taxes, payroll…), with title and URL.
+        Page 1 is QuickBooks' own picks; the full list is on the pages from 2 and holds many of
+        the picks again
+        """
 
     async def getResourceArticle(self, url: str, /) -> Prv_quickbooks_QuickbooksResourceArticleDetail_Out:
         """One Resource Center article's title, author, dates and body text"""
@@ -199471,8 +199656,9 @@ class Prv_villagerealtyobx(Protocol):
         villagerealtyobx.com/outer-banks-vacation-rentals does — filter by town (e.g. "Corolla",
         "Nags Head"), exact bedroom count, amenities (e.g. "Private Pool", "Elevator"), and
         optionally a date range (`checkin`/`checkout` as `YYYY-MM-DD`) — returning each matching
-        property's id, name, town, address, bedroom count, max guests and detail-page URL. Call
-        getQuote with a result's propertyID for a real priced quote.
+        property's id, name, town, address, bedroom count, max guests and detail-page URL, 12 a
+        page by name (`page` from 1). Call getQuote with a result's propertyID for a real priced
+        quote.
         """
 
     async def getQuote(self, args: Prv_villagerealtyobx_getQuote_args_In, /) -> Prv_villagerealtyobx_VillagerealtyobxQuote_Out:
@@ -203631,7 +203817,8 @@ class Prv_youku(Protocol):
     async def search(self, args: Prv_youku_search_args_In, /) -> Prv_youku_YoukuSearchPage_Out:
         """Searches Youku by keyword (Chinese works best) and returns shows, films and short videos
         with title, link, where each plays, whether a show is paid or free, and episode count.
-        Up to 100 a page, every show on page 1; page 2 holds further short videos.
+        Up to 100 a page, every show on page 1; page 2 holds the rest, all short videos, and is
+        the last page.
         """
 
 class Prv_yourarborhome(Protocol):
