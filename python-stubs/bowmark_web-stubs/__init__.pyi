@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d92bad68de7eaa8a23ef7c1ef0d35f2ee96fc586a5a0127fe139aad9a4591318
-# 103 capabilities, 1337 providers, 8518 typed functions, 20 refused.
+# Manifest version: 83ba49c8e217780e5c8ff881ad4a2b8d4fa2b6664e6ecfbe293c5597237303bd
+# 103 capabilities, 1337 providers, 8522 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -120059,6 +120059,43 @@ class Prv_theatlantic_updateAccount_request_In(TypedDict):
     lastName: NotRequired[str]
     email: NotRequired[str]
 
+class Prv_theatlantic_unsubscribeFromNewsletter_request_In(TypedDict):
+    newsletter: str
+
+class Prv_theatlantic_unsubscribeFromNewsletter_return_Out(TypedDict):
+    unsubscribed: Literal[True]
+    id: str
+    name: str
+
+class Prv_theatlantic_createGiftLink_request_In(TypedDict):
+    articleUrl: str
+
+class Prv_theatlantic_createGiftLink_return_Out(TypedDict):
+    url: str
+    key: str
+    dateIssued: str | None
+    giftedThisMonth: float | None
+    warnings: list[str]
+
+class Prv_theatlantic_getSubscription_return_Out(TypedDict):
+    status: str | None
+    type: str | None
+    startDate: str | None
+    fields: Mapping[str, str | float | bool | None]
+
+class Prv_theatlantic_listDigitalEditions_request_In(TypedDict):
+    kind: NotRequired[Literal["magazine"] | Literal["exclusive"]]
+    after: NotRequired[str]
+
+class Prv_theatlantic_listDigitalEditions_return_Out(TypedDict):
+    results: list[Prv_theatlantic_listDigitalEditions_return_Out_results_item_Out]
+    coverage: Prv_theatlantic_ListCoverage_Out
+
+class Prv_theatlantic_listDigitalEditions_return_Out_results_item_Out(TypedDict):
+    title: str
+    downloadUrl: str | None
+    coverUrl: str | None
+
 class Prv_theatlantic_changePassword_request_In(TypedDict):
     currentPassword: str
     newPassword: str
@@ -165330,9 +165367,10 @@ class Prv_github(Protocol):
         limit (403/429); a repo with no matching issues returns `issues: []`, not a throw.
         `coverage` says how much of the list this page is (`stopReason`, and `nextCursor` while
         more remains); pass `coverage.nextCursor` back as `options.after` with the same other
-        options to read the next page. A page can hold fewer issues than `per_page` while more
-        remain, because GitHub counts the pull requests it drops; follow `nextCursor`, not the
-        page size.
+        options to read the next page. The pull requests are replaced: the list is read on until
+        it holds `per_page` issues or ends. Only with `options.page` is it GitHub's own page,
+        which can hold few issues or none while more remain; leave `page` out and follow
+        `nextCursor` instead.
         """
 
     async def listPullRequests(self, owner: str, repo: str, options: Prv_github_GithubListPullRequestsOptions_In | None = None, /) -> Prv_github_GithubListPullRequestsResult_Out:
@@ -195409,6 +195447,22 @@ class Prv_theatlantic(Protocol):
     async def updateAccount(self, request: Prv_theatlantic_updateAccount_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_AtlanticAccount_Out:
         """Changes the signed-in caller's Atlantic account name or email and returns the updated
         account.
+        """
+
+    async def unsubscribeFromNewsletter(self, request: Prv_theatlantic_unsubscribeFromNewsletter_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_unsubscribeFromNewsletter_return_Out:
+        """Unsubscribes the signed-in caller from one Atlantic newsletter. Takes its name or id."""
+
+    async def createGiftLink(self, request: Prv_theatlantic_createGiftLink_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_createGiftLink_return_Out:
+        """Makes a gift link to one story from the signed-in subscriber's monthly gift allowance,
+        so someone without a subscription can read it.
+        """
+
+    async def getSubscription(self, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_getSubscription_return_Out:
+        """Reads the signed-in caller's Atlantic subscription: plan type, status and start date."""
+
+    async def listDigitalEditions(self, request: Prv_theatlantic_listDigitalEditions_request_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_listDigitalEditions_return_Out:
+        """Lists the magazine issues or digital exclusives in the signed-in subscriber's library,
+        with download links. Paged.
         """
 
     async def changePassword(self, request: Prv_theatlantic_changePassword_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_changePassword_return_Out:

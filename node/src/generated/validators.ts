@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: d92bad68de7eaa8a23ef7c1ef0d35f2ee96fc586a5a0127fe139aad9a4591318
-// 8518 checked, 20 unchecked.
+// Manifest version: 83ba49c8e217780e5c8ff881ad4a2b8d4fa2b6664e6ecfbe293c5597237303bd
+// 8522 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "d92bad68de7eaa8a23ef7c1ef0d35f2ee96fc586a5a0127fe139aad9a4591318",
+  "version": "83ba49c8e217780e5c8ff881ad4a2b8d4fa2b6664e6ecfbe293c5597237303bd",
   "units": {
     "address_validation": {
       "defs": {
@@ -212120,9 +212120,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listCategories": "5a5fc0a5e3e54036",
-        "searchProducts": "a24a683a9026839e",
-        "getProduct": "733e800387594bc4"
+        "listCategories": "cb56c16676c30d52",
+        "searchProducts": "f6006ae2aab231e2",
+        "getProduct": "5e3d79001fb6a794"
       }
     },
     "providers.puls_com": {
@@ -255317,6 +255317,155 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "unsubscribeFromNewsletter": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "newsletter",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "createGiftLink": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "articleUrl",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getSubscription": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listDigitalEditions": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "kind",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "magazine"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "exclusive"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "changePassword": [
           {
             "name": "request",
@@ -255502,6 +255651,10 @@ export const VALIDATORS: ValidatorTable = {
         "getAccount": "4075d90134636cf4",
         "listMyNewsletters": "b6039ae7317e83ca",
         "updateAccount": "31db5a0ea3653159",
+        "unsubscribeFromNewsletter": "2f597991f3ed2478",
+        "createGiftLink": "bd8c558086a99417",
+        "getSubscription": "85892745df140519",
+        "listDigitalEditions": "85242f22550e6c4b",
         "changePassword": "7abfae7fb8b62787",
         "followAuthor": "43d871b5a3dafc42",
         "listPodcasts": "821e308d09deeeca",
