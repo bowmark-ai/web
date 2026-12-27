@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 420fc22f9e67ca8da8e42311de3c57c442f4de4da0f215b53f0438ae33581667
-// 8557 checked, 20 unchecked.
+// Manifest version: 727fde6380b27ad70f5a9a7408f428fd4d752c142b54a74264d47f2a77624662
+// 8564 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "420fc22f9e67ca8da8e42311de3c57c442f4de4da0f215b53f0438ae33581667",
+  "version": "727fde6380b27ad70f5a9a7408f428fd4d752c142b54a74264d47f2a77624662",
   "units": {
     "address_validation": {
       "defs": {
@@ -79138,6 +79138,139 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "searchProducts": "f341fbd330375f12"
+      }
+    },
+    "providers.domainregistrar_ai": {
+      "defs": {},
+      "functions": {
+        "listNames": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getDomain": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "domain",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listSales": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "kind",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "latest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "seven_figure"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "six_figure"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "unicode_and_x"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ventures"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "landmark"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "listNames": "11611bbcb54358da",
+        "getDomain": "2c8c6e60fd115d01",
+        "listSales": "cc3dcd7cd76d1ddf"
       }
     },
     "providers.dominos": {
@@ -228330,12 +228463,20 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
-        ]
+        ],
+        "getPricing": [],
+        "listMoneyMarketFunds": [],
+        "getCashRates": [],
+        "listMarketCommentary": []
       },
       "digests": {
-        "searchSymbols": "c64b3bc937e2a232",
-        "getQuote": "41ac49716aecbbc7",
-        "getFund": "4e395e0979f07ee5"
+        "searchSymbols": "07d60a19aafc7d2e",
+        "getQuote": "e7b72da7ec223ab6",
+        "getFund": "667f39ed81cdffe0",
+        "getPricing": "72055ce5cc50cfe5",
+        "listMoneyMarketFunds": "9f36b9c1b81b6c1b",
+        "getCashRates": "7b55c3a5a2f097bb",
+        "listMarketCommentary": "fbc2113b0019bd68"
       }
     },
     "providers.scottfraser_co_uk": {

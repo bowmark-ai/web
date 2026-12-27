@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 420fc22f9e67ca8da8e42311de3c57c442f4de4da0f215b53f0438ae33581667
-// 103 capabilities, 1342 providers, 8585 typed functions, 20 refused.
+// Manifest version: 727fde6380b27ad70f5a9a7408f428fd4d752c142b54a74264d47f2a77624662
+// 103 capabilities, 1343 providers, 8592 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,975 sites under bowmark.sites, 683,803 functions, sharing 6,907 interface(s).
 //
@@ -58864,6 +58864,107 @@ interface dollartreeSearchArgs {
      * stock, rating and product page
      */
     searchProducts(args: dollartreeSearchArgs): Promise<dollartreeSearchResult>;
+  }
+}
+
+declare namespace BowmarkProvider_domainregistrar_ai {
+  // ── domainregistrar.ai (Domain Desk) — the unit's own declarations, verbatim ──
+interface domainregistrar_aiName {
+  domain: string;
+  category: string; // e.g. "AI-era brand", "Domain tools", "Brandable"
+  description: string;
+  saleType: "buy_now" | "offers_from" | "make_offer";
+  priceUsd: number | null; // the buy-now price, or the lowest offer for offers_from; null for make_offer
+  ownershipVerified: boolean;
+  url: string;
+}
+
+interface domainregistrar_aiAppraisal {
+  provider: string; // e.g. "EstiBot"
+  valueUsd: number | null;
+  observed: string | null; // the day the site read it
+  dataDate: string | null; // null when the appraiser does not say
+}
+
+interface domainregistrar_aiSale {
+  domain: string;
+  priceUsd: number | null;
+  priceText: string; // as printed; "$8.52M" is rounded
+  date: string; // YYYY-MM-DD, or only the year for landmark sales
+  venue: string | null; // marketplace or broker; null for landmark
+  grade: string | null; // how the price was confirmed; landmark only
+  basis: string | null; // why it has that grade; landmark only
+}
+
+interface domainregistrar_aiNameResults {
+  results: domainregistrar_aiName[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface domainregistrar_aiSaleResults {
+  results: domainregistrar_aiSale[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface domainregistrar_aiDomain {
+  domain: string;
+  listed: boolean; // false: not sold on this site, every field below is null; says nothing of whether it is registered
+  url: string | null;
+  category: string | null;
+  headline: string | null;
+  description: string | null;
+  saleType: "buy_now" | "offers_from" | "make_offer" | null;
+  priceUsd: number | null; // the buy-now price, or the lowest offer for offers_from; null for make_offer
+  leaseToOwn: { monthlyUsd: number; months: number } | null;
+  ownershipVerified: boolean | null;
+  ownershipVerifiedOn: string | null;
+  registrar: string | null; // where the name is held
+  whoisLookups30d: number | null;
+  settlement: string | null;
+  transfer: string | null;
+  recordId: string | null;
+  recordUrl: string | null;
+  deskEstimateUsd: number | null; // the site's own model estimate, not the asking price
+  deskEstimateDate: string | null;
+  appraisals: domainregistrar_aiAppraisal[]; // outside opinions; they often disagree
+  warnings: string[];
+}
+
+  /**
+   * The Domain Desk at domainregistrar.ai: list the domain names it has for sale with their
+   * prices, look up one name's price, ownership and appraisals, and read recent and record
+   * domain sales. It sells its own shelf of names; it does not check whether an unregistered
+   * domain is free.
+   */
+  interface Unit {
+    /**
+     * Lists the domain names for sale on domainregistrar.ai with category, buy-now price or lowest
+     * offer, filtered by words in the name or description ("coffee") or by category. No arguments
+     * lists the whole shelf. Paged.
+     */
+    listNames(args?: {query?: string, category?: string, page?: number, limit?: number /* default 50, max 200 */}): Promise<domainregistrar_aiNameResults>;
+
+    /**
+     * Looks up one domain name ("freckles.ai") on domainregistrar.ai: whether it is for sale
+     * there, its price, lease-to-own terms, registrar, ownership check, and the GoDaddy, EstiBot
+     * and HumbleWorth appraisals on record. `listed: false` when the site does not sell it.
+     */
+    getDomain(args: string | {domain: string}): Promise<domainregistrar_aiDomain>;
+
+    /**
+     * Lists domain sales domainregistrar.ai reports, with price, date and venue: `latest`
+     * (default), `seven_figure`, `six_figure`, `unicode_and_x`, `ventures` (.ventures names), or
+     * all-time `landmark` sales with how each price was confirmed. Paged.
+     */
+    listSales(args?: {kind?: "latest" | "seven_figure" | "six_figure" | "unicode_and_x" | "ventures" | "landmark", page?: number, limit?: number /* default 50, max 200 */}): Promise<domainregistrar_aiSaleResults>;
   }
 }
 
@@ -156295,6 +156396,55 @@ interface SchwabFund {
   url: string;
 }
 
+interface SchwabPricing {
+  trading: { product: string; online: string; brokerAssisted: string }[];
+  accounts: { account: string; openingAndMaintenanceFee: string; minimum: string }[];
+  managed: { program: string; fees: string; minimum: string }[];
+  url: string;
+}
+
+interface SchwabMoneyMarketFund {
+  symbol: string;
+  name: string;
+  category: string | null;
+  sevenDayYieldPercent: number;
+  yieldAsOf: string | null;
+  minimumInvestment: number | null; // US dollars; 0 when there is none
+  eligibleInvestors: string;
+  url: string;
+}
+
+interface SchwabCashRates {
+  rates: { product: string; rate: string /* as Schwab prints it */; lowPercent: number; highPercent: number }[];
+  url: string;
+}
+
+interface SchwabArticleCard {
+  title: string;
+  format: string | null; // Article, Podcast or Video
+  date: string | null;
+  summary: string | null;
+  url: string;
+}
+
+interface SchwabMoneyMarketFundList {
+  results: SchwabMoneyMarketFund[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface SchwabArticleList {
+  results: SchwabArticleCard[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
   /**
    * Charles Schwab: published fees, cash and money-market rates, quotes, fund research,
    * commentary and branches; the account half on the caller's own login.
@@ -156317,6 +156467,27 @@ interface SchwabFund {
      * category, minimum, assets and strategy.
      */
     getFund(args: {symbol: string}): Promise<SchwabFund>;
+
+    /** Reads Schwab's published commissions, account fees and minimums, and managed-investing fees. */
+    getPricing(): Promise<SchwabPricing>;
+
+    /**
+     * Lists Schwab's money-market funds and money-market ETF with ticker, 7-day yield, minimum and
+     * eligible investors.
+     */
+    listMoneyMarketFunds(): Promise<SchwabMoneyMarketFundList>;
+
+    /**
+     * Reads Schwab's published cash rates: CD and money-fund yield ranges, bank savings, checking
+     * and brokerage cash APY.
+     */
+    getCashRates(): Promise<SchwabCashRates>;
+
+    /**
+     * Lists the articles, podcasts and videos on Schwab's market commentary page: title, format,
+     * date and link.
+     */
+    listMarketCommentary(): Promise<SchwabArticleList>;
   }
 }
 
@@ -1241879,6 +1242050,7 @@ interface BowmarkProviders {
   docs_github_com: BowmarkProvider_docs_github_com.Unit;
   doctorofcredit: BowmarkProvider_doctorofcredit.Unit;
   dollartree: BowmarkProvider_dollartree.Unit;
+  domainregistrar_ai: BowmarkProvider_domainregistrar_ai.Unit;
   dominos: BowmarkProvider_dominos.Unit;
   donate_torproject_org: BowmarkProvider_donate_torproject_org.Unit;
   donsappliances: BowmarkProvider_donsappliances.Unit;

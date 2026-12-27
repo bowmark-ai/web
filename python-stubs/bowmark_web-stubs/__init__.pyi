@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 420fc22f9e67ca8da8e42311de3c57c442f4de4da0f215b53f0438ae33581667
-# 103 capabilities, 1342 providers, 8557 typed functions, 20 refused.
+# Manifest version: 727fde6380b27ad70f5a9a7408f428fd4d752c142b54a74264d47f2a77624662
+# 103 capabilities, 1343 providers, 8564 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -39557,6 +39557,87 @@ class Prv_dollartree_dollartreeProduct_Out(TypedDict):
     description: str | None
     imageUrl: str | None
     url: str
+
+class Prv_domainregistrar_ai_listNames_args_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_domainregistrar_ai_domainregistrar_aiNameResults_Out(TypedDict):
+    results: list[Prv_domainregistrar_ai_domainregistrar_aiName_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_domainregistrar_ai_domainregistrar_aiName_Out(TypedDict):
+    domain: str
+    category: str
+    description: str
+    saleType: Literal["buy_now"] | Literal["offers_from"] | Literal["make_offer"]
+    priceUsd: float | None
+    ownershipVerified: bool
+    url: str
+
+class Prv_domainregistrar_ai_getDomain_args_u1_In(TypedDict):
+    domain: str
+
+class Prv_domainregistrar_ai_domainregistrar_aiDomain_Out(TypedDict):
+    domain: str
+    listed: bool
+    url: str | None
+    category: str | None
+    headline: str | None
+    description: str | None
+    saleType: Literal["buy_now"] | Literal["offers_from"] | Literal["make_offer"] | None
+    priceUsd: float | None
+    leaseToOwn: Prv_domainregistrar_ai_domainregistrar_aiDomain_Out_leaseToOwn_u0_Out | None
+    ownershipVerified: bool | None
+    ownershipVerifiedOn: str | None
+    registrar: str | None
+    whoisLookups30d: float | None
+    settlement: str | None
+    transfer: str | None
+    recordId: str | None
+    recordUrl: str | None
+    deskEstimateUsd: float | None
+    deskEstimateDate: str | None
+    appraisals: list[Prv_domainregistrar_ai_domainregistrar_aiAppraisal_Out]
+    warnings: list[str]
+
+class Prv_domainregistrar_ai_domainregistrar_aiDomain_Out_leaseToOwn_u0_Out(TypedDict):
+    monthlyUsd: float
+    months: float
+
+class Prv_domainregistrar_ai_domainregistrar_aiAppraisal_Out(TypedDict):
+    provider: str
+    valueUsd: float | None
+    observed: str | None
+    dataDate: str | None
+
+class Prv_domainregistrar_ai_listSales_args_In(TypedDict):
+    kind: NotRequired[Literal["latest"] | Literal["seven_figure"] | Literal["six_figure"] | Literal["unicode_and_x"] | Literal["ventures"] | Literal["landmark"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_domainregistrar_ai_domainregistrar_aiSaleResults_Out(TypedDict):
+    results: list[Prv_domainregistrar_ai_domainregistrar_aiSale_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_domainregistrar_ai_domainregistrar_aiSale_Out(TypedDict):
+    domain: str
+    priceUsd: float | None
+    priceText: str
+    date: str
+    venue: str | None
+    grade: str | None
+    basis: str | None
 
 class Prv_dominos_DominosStoreRef_In(TypedDict):
     storeId: str
@@ -107009,6 +107090,70 @@ class Prv_schwab_SchwabFund_Out(TypedDict):
     strategy: str | None
     url: str
 
+class Prv_schwab_SchwabPricing_Out(TypedDict):
+    trading: list[Prv_schwab_SchwabPricing_Out_trading_item_Out]
+    accounts: list[Prv_schwab_SchwabPricing_Out_accounts_item_Out]
+    managed: list[Prv_schwab_SchwabPricing_Out_managed_item_Out]
+    url: str
+
+class Prv_schwab_SchwabPricing_Out_trading_item_Out(TypedDict):
+    product: str
+    online: str
+    brokerAssisted: str
+
+class Prv_schwab_SchwabPricing_Out_accounts_item_Out(TypedDict):
+    account: str
+    openingAndMaintenanceFee: str
+    minimum: str
+
+class Prv_schwab_SchwabPricing_Out_managed_item_Out(TypedDict):
+    program: str
+    fees: str
+    minimum: str
+
+class Prv_schwab_SchwabMoneyMarketFundList_Out(TypedDict):
+    results: list[Prv_schwab_SchwabMoneyMarketFund_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_schwab_SchwabMoneyMarketFund_Out(TypedDict):
+    symbol: str
+    name: str
+    category: str | None
+    sevenDayYieldPercent: float
+    yieldAsOf: str | None
+    minimumInvestment: float | None
+    eligibleInvestors: str
+    url: str
+
+class Prv_schwab_SchwabCashRates_Out(TypedDict):
+    rates: list[Prv_schwab_SchwabCashRates_Out_rates_item_Out]
+    url: str
+
+class Prv_schwab_SchwabCashRates_Out_rates_item_Out(TypedDict):
+    product: str
+    rate: str
+    lowPercent: float
+    highPercent: float
+
+class Prv_schwab_SchwabArticleList_Out(TypedDict):
+    results: list[Prv_schwab_SchwabArticleCard_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_schwab_SchwabArticleCard_Out(TypedDict):
+    title: str
+    format: str | None
+    date: str | None
+    summary: str | None
+    url: str
+
 class Prv_scottfraser_co_uk_ScottFraserListing_Out(TypedDict):
     reference: str
     url: str
@@ -159843,6 +159988,32 @@ class Prv_dollartree(Protocol):
         category, stock, rating and product page
         """
 
+class Prv_domainregistrar_ai(Protocol):
+    """The Domain Desk at domainregistrar.ai: list the domain names it has for sale with their
+    prices, look up one name's price, ownership and appraisals, and read recent and record
+    domain sales. It sells its own shelf of names; it does not check whether an unregistered
+    domain is free.
+    """
+
+    async def listNames(self, args: Prv_domainregistrar_ai_listNames_args_In | None = None, /) -> Prv_domainregistrar_ai_domainregistrar_aiNameResults_Out:
+        """Lists the domain names for sale on domainregistrar.ai with category, buy-now price or
+        lowest offer, filtered by words in the name or description ("coffee") or by category. No
+        arguments lists the whole shelf. Paged.
+        """
+
+    async def getDomain(self, args: str | Prv_domainregistrar_ai_getDomain_args_u1_In, /) -> Prv_domainregistrar_ai_domainregistrar_aiDomain_Out:
+        """Looks up one domain name ("freckles.ai") on domainregistrar.ai: whether it is for sale
+        there, its price, lease-to-own terms, registrar, ownership check, and the GoDaddy,
+        EstiBot and HumbleWorth appraisals on record. `listed: false` when the site does not
+        sell it.
+        """
+
+    async def listSales(self, args: Prv_domainregistrar_ai_listSales_args_In | None = None, /) -> Prv_domainregistrar_ai_domainregistrar_aiSaleResults_Out:
+        """Lists domain sales domainregistrar.ai reports, with price, date and venue: `latest`
+        (default), `seven_figure`, `six_figure`, `unicode_and_x`, `ventures` (.ventures names),
+        or all-time `landmark` sales with how each price was confirmed. Paged.
+        """
+
 class Prv_dominos(Protocol):
     """Domino's Pizza (dominos.com): find stores near a ZIP, read a store's hours and wait
     times, and browse its live menu with prices. Read-only — never builds a cart or orders.
@@ -190526,6 +190697,26 @@ class Prv_schwab(Protocol):
         category, minimum, assets and strategy.
         """
 
+    async def getPricing(self, /) -> Prv_schwab_SchwabPricing_Out:
+        """Reads Schwab's published commissions, account fees and minimums, and managed-investing
+        fees.
+        """
+
+    async def listMoneyMarketFunds(self, /) -> Prv_schwab_SchwabMoneyMarketFundList_Out:
+        """Lists Schwab's money-market funds and money-market ETF with ticker, 7-day yield, minimum
+        and eligible investors.
+        """
+
+    async def getCashRates(self, /) -> Prv_schwab_SchwabCashRates_Out:
+        """Reads Schwab's published cash rates: CD and money-fund yield ranges, bank savings,
+        checking and brokerage cash APY.
+        """
+
+    async def listMarketCommentary(self, /) -> Prv_schwab_SchwabArticleList_Out:
+        """Lists the articles, podcasts and videos on Schwab's market commentary page: title,
+        format, date and link.
+        """
+
 class Prv_scottfraser_co_uk(Protocol):
     """Scott Fraser, the Oxfordshire estate and letting agent: list its rental listing links
     and read one letting — status, rent, deposit, rooms, availability and features.
@@ -206550,6 +206741,7 @@ class BowmarkProviders(Protocol):
     docs_github_com: Prv_docs_github_com
     doctorofcredit: Prv_doctorofcredit
     dollartree: Prv_dollartree
+    domainregistrar_ai: Prv_domainregistrar_ai
     dominos: Prv_dominos
     donate_torproject_org: Prv_donate_torproject_org
     donsappliances: Prv_donsappliances
