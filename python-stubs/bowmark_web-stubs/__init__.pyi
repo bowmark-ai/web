@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 83ba49c8e217780e5c8ff881ad4a2b8d4fa2b6664e6ecfbe293c5597237303bd
-# 103 capabilities, 1337 providers, 8522 typed functions, 20 refused.
+# Manifest version: 3fd1a4be05f32d73318a15d568413e465ce210f0f43fc7d97e71b57d788fe0bf
+# 103 capabilities, 1338 providers, 8526 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -66527,6 +66527,66 @@ class Prv_independent_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_indiamart_com_search_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_indiamart_com_IndiamartSearchPage_Out(TypedDict):
+    results: list[Prv_indiamart_com_IndiamartProduct_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_indiamart_com_IndiamartProduct_Out(TypedDict):
+    id: str
+    name: str
+    priceInr: float | None
+    unit: str | None
+    minOrderQuantity: float | None
+    specs: list[Prv_indiamart_com_IndiamartSpec_Out]
+    image: str | None
+    url: str
+    supplier: Prv_indiamart_com_IndiamartSupplier_Out
+
+class Prv_indiamart_com_IndiamartSpec_Out(TypedDict):
+    name: str
+    value: str
+
+class Prv_indiamart_com_IndiamartSupplier_Out(TypedDict):
+    name: str
+    city: str | None
+    state: str | None
+    businessType: str | None
+    rating: float | None
+    ratingCount: float | None
+    phone: str | None
+    website: str | None
+
+class Prv_indiamart_com_getListing_args_In(TypedDict):
+    id: str
+
+class Prv_indiamart_com_IndiamartListing_Out(TypedDict):
+    id: str
+    name: str
+    priceInr: float | None
+    specs: list[Prv_indiamart_com_IndiamartSpec_Out]
+    image: str | None
+    url: str
+    supplier: Prv_indiamart_com_IndiamartListing_Out_supplier_Out
+
+class Prv_indiamart_com_IndiamartListing_Out_supplier_Out(TypedDict):
+    name: str
+    location: str | None
+    country: str | None
+    businessType: str | None
+    gstVerified: bool
+    rating: float | None
+    ratingCount: float | None
+    website: str | None
+    exportsTo: list[str]
+
 class Prv_indiegogo_IndiegogoSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -88922,6 +88982,47 @@ class Prv_nps_NpsTopics_Out(TypedDict):
     warnings: NotRequired[list[str]]
     start: float
     topics: list[Prv_nps_NpsNamedId_Out]
+
+class Prv_nps_NpsParksByActivityArgs_In(TypedDict):
+    activity: str
+    state: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_nps_NpsParksByActivity_Out(TypedDict):
+    activity: str
+    total: float
+    parks: list[Prv_nps_NpsFilteredPark_Out]
+    coverage: Prv_nps_ListCoverage_Out
+
+class Prv_nps_NpsFilteredPark_Out(TypedDict):
+    parkCode: str
+    name: str
+    designation: str | None
+    states: list[str]
+    latitude: float | None
+    longitude: float | None
+    url: str | None
+
+class Prv_nps_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_nps_NpsParksByTopicArgs_In(TypedDict):
+    topic: str
+    state: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_nps_NpsParksByTopic_Out(TypedDict):
+    topic: str
+    total: float
+    parks: list[Prv_nps_NpsFilteredPark_Out]
+    coverage: Prv_nps_ListCoverage_Out
 
 class Prv_nps_NpsListSearchArgs_In(TypedDict):
     parkCode: NotRequired[str]
@@ -120726,6 +120827,7 @@ class Prv_thehill_AuthorPage_Out(TypedDict):
 
 class Prv_thehill_SearchArticlesArgs_In(TypedDict):
     query: str
+    sort: NotRequired[Literal["relevance"] | Literal["newest"]]
     limit: NotRequired[float]
     page: NotRequired[float]
     after: NotRequired[str]
@@ -142416,7 +142518,8 @@ class Cap_search(Protocol):
 
     async def news(self, query: str | Cap_search_news_query_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchNewsResult_Out:
         """Searches news coverage and returns stories with the headline, the outlet's own article
-        URL, a summary, the publisher's name and a real publication timestamp. Use this rather
+        URL, a summary, the publisher's name and a real publication timestamp (`published` is
+        null on rows past the feed's own page, which shows only a relative age). Use this rather
         than `web` whenever the question is about what happened or when — `web`'s dates are
         commonly the engine's crawl stamp, and these are the story's own. ZERO RESULTS HERE ARE
         NOT EVIDENCE OF ABSENCE, and this is the opposite of `web`: unlike the web feed, the
@@ -148671,10 +148774,11 @@ class Prv_bing(Protocol):
         this rather than searchWeb when the question is 'what happened' — the web feed's dates
         are Bing's crawl stamps, this feed's are the story's. Keep each query to 2–3 words:
         OR-joined and more-than-three-term queries return an empty feed and are warned as
-        unsupported, so split them into separate calls rather than retrying. The first page is
-        Bing's news feed (about 10 stories); `coverage.nextCursor` passed back as `after` reads
-        on through Bing News' own scroll, leaving out stories already returned. Rows past the
-        first page carry `published: null` (the scroll shows only a relative age).
+        unsupported, so split them into separate calls rather than retrying. The first stories
+        are Bing's news feed (at most about 10, sometimes 2); the rest of `limit`, and the pages
+        `coverage.nextCursor` passed back as `after` opens, come from Bing News' own scroll,
+        leaving out stories already returned. Rows from the scroll carry `published: null` (it
+        shows only a relative age).
         """
 
     async def searchImages(self, args: Prv_bing_searchImages_args_In, /) -> Prv_bing_BingImageSearchResult_Out:
@@ -171295,6 +171399,22 @@ class Prv_independent(Protocol):
         `code`, the email's verification `link`, or the person's `phone`.
         """
 
+class Prv_indiamart_com(Protocol):
+    """IndiaMART (indiamart.com) B2B marketplace: search products and suppliers with prices in
+    rupees, and read one listing.
+    """
+
+    async def search(self, args: Prv_indiamart_com_search_args_In, /) -> Prv_indiamart_com_IndiamartSearchPage_Out:
+        """Search IndiaMART (B2B marketplace) by product keyword: each row is a listing with its
+        price in rupees, specs and supplier. 10 rows a page; pages 1 and 2 only, which is all
+        the site shows without a sign-in.
+        """
+
+    async def getListing(self, args: Prv_indiamart_com_getListing_args_In, /) -> Prv_indiamart_com_IndiamartListing_Out:
+        """Read one IndiaMART listing by the id search returns (or its product url): price,
+        specifications, supplier, ratings and export countries.
+        """
+
 class Prv_indiegogo(Protocol):
     """Search Indiegogo crowdfunding projects and read a project's funds raised, backers,
     followers and campaign end date.
@@ -181679,10 +181799,24 @@ class Prv_nps(Protocol):
         """Returns a park's entrance fees and the passes accepted there, by park code."""
 
     async def listActivities(self, args: Prv_nps_NpsListPagingArgs_In, /) -> Prv_nps_NpsActivities_Out:
-        """Lists the activities parks offer (hiking, camping, stargazing) with their ids."""
+        """Lists the activities parks offer (hiking, camping, astronomy) with their ids;
+        listParksByActivity finds the parks by name.
+        """
 
     async def listTopics(self, args: Prv_nps_NpsListPagingArgs_In, /) -> Prv_nps_NpsTopics_Out:
-        """Lists the topics parks are tagged with (Civil War, glaciers) with their ids."""
+        """Lists the topics parks are tagged with (wars, glaciers) with their ids; listParksByTopic
+        finds the parks by name.
+        """
+
+    async def listParksByActivity(self, args: str | Prv_nps_NpsParksByActivityArgs_In, /) -> Prv_nps_NpsParksByActivity_Out:
+        """Lists the parks that offer an activity (stargazing is "Astronomy"), optionally in one
+        state, with a total and paging by `after`.
+        """
+
+    async def listParksByTopic(self, args: str | Prv_nps_NpsParksByTopicArgs_In, /) -> Prv_nps_NpsParksByTopic_Out:
+        """Lists the parks tagged with a theme ("Wars and Conflicts", "Glaciers"), optionally in
+        one state, with a total and paging by `after`.
+        """
 
     async def listNewsReleases(self, args: str | Prv_nps_NpsListSearchArgs_In, /) -> Prv_nps_NpsNewsReleases_Out:
         """Lists news releases (optionally one park's, or by search words), newest first: title,
@@ -195722,8 +195856,8 @@ class Prv_thehill(Protocol):
         """
 
     async def searchArticles(self, args: Prv_thehill_SearchArticlesArgs_In, /) -> Prv_thehill_ArticlePage_Out:
-        """Search The Hill's articles by keyword; rows carry headline, summary, url, dates, section
-        ids and a Premium flag.
+        """Search The Hill's articles by keyword, best match first (sort: "newest" for the latest);
+        rows carry headline, summary, url, dates, section ids and a Premium flag.
         """
 
     async def getArticle(self, args: Prv_thehill_GetArticleArgs_In, /) -> Prv_thehill_Article_Out:
@@ -205846,6 +205980,7 @@ class BowmarkProviders(Protocol):
     imgur: Prv_imgur
     indeed: Prv_indeed
     independent: Prv_independent
+    indiamart_com: Prv_indiamart_com
     indiegogo: Prv_indiegogo
     infor_cloudsuite: Prv_infor_cloudsuite
     inspirecommunities: Prv_inspirecommunities

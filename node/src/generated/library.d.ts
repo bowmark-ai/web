@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 83ba49c8e217780e5c8ff881ad4a2b8d4fa2b6664e6ecfbe293c5597237303bd
-// 103 capabilities, 1337 providers, 8550 typed functions, 20 refused.
+// Manifest version: 3fd1a4be05f32d73318a15d568413e465ce210f0f43fc7d97e71b57d788fe0bf
+// 103 capabilities, 1338 providers, 8554 typed functions, 20 refused.
 // 171,214 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,954 sites under bowmark.sites, 677,509 functions, sharing 6,903 interface(s).
 //
@@ -5989,7 +5989,8 @@ interface CallOptions {
 
     /**
      * Searches news coverage and returns stories with the headline, the outlet's own article URL,
-     * a summary, the publisher's name and a real publication timestamp. Use this rather than `web`
+     * a summary, the publisher's name and a real publication timestamp (`published` is null on
+     * rows past the feed's own page, which shows only a relative age). Use this rather than `web`
      * whenever the question is about what happened or when — `web`'s dates are commonly the
      * engine's crawl stamp, and these are the story's own. ZERO RESULTS HERE ARE NOT EVIDENCE OF
      * ABSENCE, and this is the opposite of `web`: unlike the web feed, the news feed CAN return an
@@ -25769,10 +25770,10 @@ interface ListCoverage {
      * than searchWeb when the question is 'what happened' — the web feed's dates are Bing's crawl
      * stamps, this feed's are the story's. Keep each query to 2–3 words: OR-joined and
      * more-than-three-term queries return an empty feed and are warned as unsupported, so split
-     * them into separate calls rather than retrying. The first page is Bing's news feed (about 10
-     * stories); `coverage.nextCursor` passed back as `after` reads on through Bing News' own
-     * scroll, leaving out stories already returned. Rows past the first page carry `published:
-     * null` (the scroll shows only a relative age).
+     * them into separate calls rather than retrying. The first stories are Bing's news feed (at
+     * most about 10, sometimes 2); the rest of `limit`, and the pages `coverage.nextCursor` passed
+     * back as `after` opens, come from Bing News' own scroll, leaving out stories already
+     * returned. Rows from the scroll carry `published: null` (it shows only a relative age).
      */
     searchNews(args: {query: string, limit?: number, after?: string /* `coverage.nextCursor` from the previous answer for the same query, passed back unchanged */}): Promise<BingNewsSearchResult>;
 
@@ -97487,6 +97488,77 @@ interface ListBookmarksResult {
   }
 }
 
+declare namespace BowmarkProvider_indiamart_com {
+  // ── IndiaMART — the unit's own declarations, verbatim ──
+// IndiaMART's own shapes. Prices are in Indian rupees.
+
+interface IndiamartSpec {
+  name: string;
+  value: string;
+}
+
+interface IndiamartSupplier {
+  name: string;
+  city: string | null;
+  state: string | null;
+  businessType: string | null; // "Manufacturer", "Wholesaler", …
+  rating: number | null; // out of 5
+  ratingCount: number | null;
+  phone: string | null; // the IndiaMART number printed on the listing
+  website: string | null;
+}
+
+interface IndiamartProduct {
+  id: string; // what getListing takes
+  name: string;
+  priceInr: number | null; // null when the supplier lists no price
+  unit: string | null;
+  minOrderQuantity: number | null;
+  specs: IndiamartSpec[];
+  image: string | null;
+  url: string;
+  supplier: IndiamartSupplier;
+}
+
+interface IndiamartSearchPage {
+  results: IndiamartProduct[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface IndiamartListing {
+  id: string;
+  name: string;
+  priceInr: number | null;
+  specs: IndiamartSpec[];
+  image: string | null;
+  url: string;
+  supplier: { name: string; location: string | null; country: string | null; businessType: string | null; gstVerified: boolean; rating: number | null; ratingCount: number | null; website: string | null; exportsTo: string[] };
+}
+
+  /**
+   * IndiaMART (indiamart.com) B2B marketplace: search products and suppliers with prices in
+   * rupees, and read one listing.
+   */
+  interface Unit {
+    /**
+     * Search IndiaMART (B2B marketplace) by product keyword: each row is a listing with its price
+     * in rupees, specs and supplier. 10 rows a page; pages 1 and 2 only, which is all the site
+     * shows without a sign-in.
+     */
+    search(args: {query: string, page?: number}): Promise<IndiamartSearchPage>;
+
+    /**
+     * Read one IndiaMART listing by the id search returns (or its product url): price,
+     * specifications, supplier, ratings and export countries.
+     */
+    getListing(args: {id: string}): Promise<IndiamartListing>;
+  }
+}
+
 declare namespace BowmarkProvider_indiegogo {
   // ── Indiegogo — the unit's own declarations, verbatim ──
 interface IndiegogoSearchArgs {
@@ -130321,6 +130393,53 @@ interface NpsVideos {
   videos: NpsVideo[];
 }
 
+interface NpsParksByActivityArgs {
+  activity: string; // name, e.g. "Astronomy"
+  state?: string; // one two-letter code, e.g. "UT"
+  limit?: number; // 0-500, default 50
+  after?: string; // coverage.nextCursor of the previous page
+}
+
+interface NpsParksByActivity {
+  activity: string;
+  total: number;
+  parks: NpsFilteredPark[];
+  coverage: ListCoverage;
+}
+
+interface NpsFilteredPark {
+  parkCode: string;
+  name: string;
+  designation: string | null;
+  states: string[];
+  latitude: number | null;
+  longitude: number | null;
+  url: string | null;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+interface NpsParksByTopicArgs {
+  topic: string; // name, e.g. "Wars and Conflicts"
+  state?: string; // one two-letter code, e.g. "UT"
+  limit?: number; // 0-500, default 50
+  after?: string; // coverage.nextCursor of the previous page
+}
+
+interface NpsParksByTopic {
+  topic: string;
+  total: number;
+  parks: NpsFilteredPark[];
+  coverage: ListCoverage;
+}
+
 interface NpsNewsRelease {
   id: string;
   parkCodes: string[];
@@ -130399,11 +130518,29 @@ interface NpsArticle {
     /** Returns a park's entrance fees and the passes accepted there, by park code. */
     getPasses(parkCode: string): Promise<NpsPasses>;
 
-    /** Lists the activities parks offer (hiking, camping, stargazing) with their ids. */
+    /**
+     * Lists the activities parks offer (hiking, camping, astronomy) with their ids;
+     * listParksByActivity finds the parks by name.
+     */
     listActivities(args: NpsListPagingArgs): Promise<NpsActivities>;
 
-    /** Lists the topics parks are tagged with (Civil War, glaciers) with their ids. */
+    /**
+     * Lists the topics parks are tagged with (wars, glaciers) with their ids; listParksByTopic
+     * finds the parks by name.
+     */
     listTopics(args: NpsListPagingArgs): Promise<NpsTopics>;
+
+    /**
+     * Lists the parks that offer an activity (stargazing is "Astronomy"), optionally in one state,
+     * with a total and paging by `after`.
+     */
+    listParksByActivity(args: string | NpsParksByActivityArgs): Promise<NpsParksByActivity>;
+
+    /**
+     * Lists the parks tagged with a theme ("Wars and Conflicts", "Glaciers"), optionally in one
+     * state, with a total and paging by `after`.
+     */
+    listParksByTopic(args: string | NpsParksByTopicArgs): Promise<NpsParksByTopic>;
 
     /**
      * Lists news releases (optionally one park's, or by search words), newest first: title, date,
@@ -175910,6 +176047,7 @@ interface PageArgs {
 
 interface SearchArticlesArgs {
   query: string;
+  sort?: "relevance" | "newest"; // default "relevance"; "newest" is by date
   limit?: number;
   page?: number;
   after?: string; // coverage.nextCursor from the last answer
@@ -176067,8 +176205,8 @@ interface ListCoverage {
     getAuthor(args: GetAuthorArgs): Promise<AuthorPage>;
 
     /**
-     * Search The Hill's articles by keyword; rows carry headline, summary, url, dates, section ids
-     * and a Premium flag.
+     * Search The Hill's articles by keyword, best match first (sort: "newest" for the latest);
+     * rows carry headline, summary, url, dates, section ids and a Premium flag.
      */
     searchArticles(args: SearchArticlesArgs): Promise<ArticlePage>;
 
@@ -1246231,6 +1246369,7 @@ interface BowmarkProviders {
   imgur: BowmarkProvider_imgur.Unit;
   indeed: BowmarkProvider_indeed.Unit;
   independent: BowmarkProvider_independent.Unit;
+  indiamart_com: BowmarkProvider_indiamart_com.Unit;
   indiegogo: BowmarkProvider_indiegogo.Unit;
   infor_cloudsuite: BowmarkProvider_infor_cloudsuite.Unit;
   inspirecommunities: BowmarkProvider_inspirecommunities.Unit;

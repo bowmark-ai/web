@@ -7,6 +7,180 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.149.0 (2026-12-27)
+
+**Websites**
+
+- +6 websites, +1,246 functions, -5 websites, -612 functions. 186,060 websites and 2,112,648 functions in all.
+
+Added:
+
+- 5 websites, functions not listed yet:
+  - amealiancas.com.br
+  - browser-use.com
+  - ponroy.com
+  - rubbersole.co.uk
+  - rubyrose.com.co
+- indiamart.com: `getListing`, `search`
+
+Changed:
+
+- 58 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - aevor.com
+  - alleyesoverhere.com
+  - astrthelabel.com
+  - aureusboutique.com
+  - aurialight.com
+  - bargainchemist.co.nz
+  - basariopticals.com
+  - basicslife.com
+  - boker.de
+  - brics-craft.com
+  - cellecor.com
+  - chaserbrand.com
+  - chilewich.com
+  - circleoftrust.nl
+  - compasia.sg
+  - cosmetics.lk
+  - cosori.com
+  - coveritup.com
+  - elevenmark.com
+  - esprit-padel-shop.com
+  - feestkleding365.be
+  - greatlakeslavenderfarm.com
+  - gruv.ca
+  - gubelin.com
+  - hailthekale.com.au
+  - hardcorecatholics.com
+  - hellobonafide.com
+  - jeffnippard.com
+  - kidichicusa.com
+  - kreo-tech.com
+  - labcart.com
+  - lifepharmacy.co.nz
+  - lightingdesign.com
+  - lofarisbackdrop.com
+  - maisonflaneur.com
+  - micromark.com
+  - mikucare.com
+  - nishatlinenuk.com
+  - novomins.com
+  - opositiv.com
+  - pets-dreams.uk
+  - rasoishop.com
+  - reddress.com
+  - reformhaus.de
+  - renuar.co.il
+  - serenawilliams.com
+  - singer-featherweight.com
+  - skinlee.com
+  - skinnydiplondon.com
+  - soundmatch.co.za
+  - teslabs.de
+  - the-beadshop.co.uk
+  - twentyfourseven.co.il
+  - versalie.com
+  - vitacsolutions.com
+  - wellnityy.com
+  - wishkaro.in
+  - yomoment.com
+- 18 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - bennii.com
+  - biostream.bio
+  - braintumourresearch.org
+  - defjam.com
+  - easybuy-shop.com
+  - elwoodclothing.com
+  - hodalump-ratschkatl.de
+  - jasonl.com.au
+  - magicspoon.com
+  - momperfume.in
+  - pupsik.sg
+  - recodestudios.com
+  - shopdezired.com
+  - sportscraft.com.au
+  - storiarts.com
+  - sunski.com
+  - westcoastchoppers.com
+  - wuka.co.uk
+- 16 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 49thcoffee.com
+  - babyvillage.com.au
+  - crypticcabin.com
+  - dalfilo.com
+  - delugs.com
+  - digibazar.pk
+  - golfdirectnow.com
+  - homecoffeesolutions.com
+  - keizers.nu
+  - kingdultes.com
+  - noteshop.co.uk
+  - nutritionwarehouse.com.au
+  - riddlesjewelry.com
+  - shoppeamberlewis.com
+  - spiralcircle.com
+  - yokkao.com
+- 12 websites, each changed `addToCart`, `removeFromCart`:
+  - babydo.ee
+  - coversandall.com
+  - dalvey.com
+  - effekt-boutique.de
+  - getmore.co.zw
+  - mekonomen.se
+  - petertysonelectricals.co.uk
+  - rapidssl.com
+  - rvpartsexpress.com.au
+  - schamotte-shop.de
+  - teclacenter.com.br
+  - worldofwallpaper.com
+- 9 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - buybookbook.com
+  - draperjames.com
+  - inheritco.com
+  - ironandresin.com
+  - maskscara.co.za
+  - moldemania.com
+  - neomwellbeing.com
+  - swimoutlet.com
+  - yahkiawakened.com
+- 3 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - dinnerladies.com.au
+  - gosun.co
+  - partybestbuy.com.au
+- 3 websites, each added `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`; removed `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - actan.com
+  - pharmabrand.sa
+  - sfaqat.com
+- viralhooks.org: added `atlas_check_study`, `atlas_study_guide`, `atlas_study_schema`, `atlas_submit_study`
+- mockuuups.studio: added `create_upload_url`, `upload_image_base64`; changed `render_mockup`, `render_mockup_advanced`; removed `upload_image`
+- theatlantic.com: added `createGiftLink`, `getSubscription`, `listDigitalEditions`, `unsubscribeFromNewsletter`
+- no-prompt-club.vercel.app: added `evolution_report`
+- foundplay.io: added `get_game`, `list_games`, `search_games`; removed `check_game`, `get_boost_options`, `get_launch_checklist`, `get_listing_link`
+- nichedb.dev: added `goldilocks`
+- nps.gov: added `listParksByActivity`, `listParksByTopic`
+- kovkacom.com.ua: changed `addToCart`, `getCachedCurrency`, `removeFromCart`
+- vitadrogerie.ch: changed `addToCart`, `removeFromCart`, `searchXsearchIncrementPopularity`
+- metaratings.tj: changed `listAuthorsSimple`, `listBonusSliders`, `listBonusesOnAdditionalPage`
+- original-bootcamp.com: changed `listBookieRelevantCamps`
+- gillette.co.uk: changed `listCMSMedia`
+- mcall.com: changed `listMenus`
+- nexscope.ai: changed `nexscope_tiktok_new_product_rank`
+- floot.com: changed `publish_app`
+- quicktype.io: changed `quicktype`
+- electricasbogota.com: changed `read`
+- lhentai.com: changed `search_catalog`
+- sweetgreen.com: removed `open_ordering`, `open_ordering_panel`, `search_mentions`
+
+Removed:
+
+- mightytravels.com: `catalog`, `download_deals`, `search_deals`, `search_fare_alerts`, `search_hotel_alerts`
+- aqua-terra24.de: `createCart`, `getAskitQuestions`, `getEasyTab`, `getEasyslider`, `getHighlightProducts`, `getInstallmentPlans`, `getNavproMenu`, `getPage`, `getProduct`, `getRequiresAction`, `getSoldTogetherProducts`, `getStoreInfo`, `getTestimonials`, `listCategories`, `listCategoryProducts`, `listKnowledgeBaseCategories`, `listPickupLocations`, `read`, `resolveUrl`, `search`, `searchKnowledgeBaseFaqs`, `searchProducts`
+- miraenchoco.com: `findAllBoBulkSmsJobs`, `findAllCmnCodes`, `findAllCodes`, `findAllGeneral`, `findAllGeneralForSubjectLearning`, `findAllOrganization`, `findAllPublisher`, `findAllSheetTypes`, `getAndroidChocoApkInfo`, `getCanChangedSchedule`, `getCheckByChildChooseTextbook`, `getCheckIsNewTerm`, `getCheckOnboarding`, `getCheckReadAlimHam`, `getCheckingStatus`, `getChkParentCertNeeded`, `getCountBoMenu`, `getCountKidsThisWeekCompletedStudy`, `getCountKidsThisWeekMissStudy`, `getCountThisWeekCompletedStudy`, `getCountThisWeekMileage`, `getCountThisWeekMissStudy`, `getEventCount`, `listFiles`, `read`
+- curricanes.com: `getChatData`, `getDesktopBanner`, `getMobileBanner`, `getPage`, `getParalloxbanner`, `getProduct`, `getStoreInfo`, `getTrackingData`, `listCatalogRules`, `listCategories`, `listCategoryProducts`, `listDesktopBanners`, `listMobileBanners`, `listParalloxbanners`, `listPickupLocations`, `listProductBrands`, `read`, `resolveUrl`, `searchProducts`
+- purposewrecker.com: `getMpGTMCode`, `getMpGTMCodeHome`, `getMpGTMHead`, `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.148.0 (2026-12-27)
 
 **Websites**

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,059 sites, generated 2026-12-27.
+# Every website Bowmark covers and the functions it has: 186,060 sites, generated 2026-12-27.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2070,7 +2070,6 @@
 = 5514f6a4 addLinks#36b78e87 banAddress#78dbe09c cancelContestMetadata#1093bcd2 createComment#d0d8f598 createCommentReaction#126a3cb5 createCommunity#2e045199 createContestMetadata#c1d46ebf createGroup#59a5ccd6 createPoll#79d9d64b createPollVote#a0ae7322 createThread#39291201 createThreadReaction#f46e4b77 createThreadToken#08d167e2 createThreadTokenTrade#cc0df96a createToken#28928cb0 createTopic#333fb014 createTrade#668708d4 deleteComment#b955b20d deleteContestMetadata#e7efa897 deleteGroup#e2018e8e deleteLinks#6e430993 deletePoll#ea499f09 deleteReaction#14a4b678 deleteThread#d572d580 getAllContests#a534b05a getComments#b4b05284 getCommunities#ca7f4377 getCommunity#3906addd getGlobalActivity#c53cc482 getLaunchpadTrades#80ec7f6e getLinks#844b9159 getMembers#416e847a getNewContent#dc5bb877 getPollVotes#1a7d69a5 getPolls#5c77fcc3 getThreadTokenHolders#41efac84 getThreads#055ee3fb getTokenInfoAlchemy#fcf62c12 getTokens#5928045d getTopics#25b6773f getUser#3de0dee8 getUserActivity#46f53a5b joinCommunity#e076f74d launchTokenBot#5d4006b4 toggleArchiveTopic#11e68589 toggleCommentSpam#b74aaff2 updateComment#e75e55d8 updateCommunity#2859049f updateContestMetadata#2ae1a0da updateGroup#d1fb6252 updateRole#5f9be922 updateThread#9f65be4d updateTopic#435da476
 = 551ab343 getCachedCurrency#36bfe66c getDependencyState#c486a81e getPage#2281b221 getProduct#1f2df331 getProductFinalPrice#d19a5075 getStoreInfo#36bfe66c getSwatchMediaData#d4c79257 listCategories#36bfe66c listCategoryProducts#f692c99c listMfAlternateHreflang#846ce6dd listPickupLocations#c8bb71b4 read#0782309a resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = 551c99f2 getCheckExistsInTelegram#5046ca83 getCurrencyByCode#78a7b2d6 getDepositToContinue#5966bae8 getExchangeCurrency#df786da1 getProject#50245fe9 getTournamentInstance#f42120d7 listProjects#36bfe66c listTournamentInstances#df786da1 listTransactions#0d348dbd listWallets#2e18f325 read#e7fd6fe5
-= 552552b6 getMpGTMCode#9ba0b4ff getMpGTMCodeHome#36bfe66c getMpGTMHead#599bdbd9 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#f6893f5e resolveUrl#2ae161e6 searchProducts#5ac04471
 = 5535512c read#651d14e4 searchArticle#5d5118c8 searchArticleAggregated#a54ebddb searchArticleArticle#5d5118c8 searchArticleArticleAggregated#a54ebddb searchArticleCategory#5d5118c8 searchArticleCategoryAggregated#a54ebddb searchArticleDownload#5d5118c8 searchArticleDownloadAggregated#a54ebddb searchArticleExternalLink#5d5118c8 searchArticleExternalLinkAggregated#a54ebddb searchArticleFiles#5d5118c8 searchArticleFilesAggregated#a54ebddb searchArticleImageGallery#820c1ed3 searchArticleImageGalleryAggregated#4aade8b6 searchArticleSystem#820c1ed3 searchArticleSystemAggregated#4aade8b6 searchArticleTranslations#820c1ed3 searchArticleTranslationsAggregated#4aade8b6 searchArticleVideo#820c1ed3 searchArticleVideoAggregated#4aade8b6 searchBriefcase#820c1ed3 searchBriefcaseAggregated#4aade8b6 searchCategory#820c1ed3 searchCategoryAggregated#4aade8b6
 = 5555f18e findSeoParams#aaf3a457 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCategoryFilters#a49b062d getPage#2281b221 getProduct#1f2df331 getSearchFilters#a49b062d getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#bc910e99 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 5559fa74 chain_get_block#9a8752d1 chain_get_logs#8f1e6246 chain_get_status#4b89069a chain_get_transaction#b5c9c61d contract_explore#3e782d74 contract_read#bda2bda7 delegation_build_delegate#a7ec5be3 delegation_build_undelegate_all#1bf6d8e1 delegation_get_status#74de6a1e delegation_list_providers#bd38323b docs_fetch#004d8ef2 docs_search#8288580f fassets_build_execute_minting#7ad56563 fassets_build_legacy_execute_minting#c0c7b4be fassets_build_legacy_reserve_collateral#f017184a fassets_build_mark_unblocked_minting_allowed#a80d6245 fassets_build_redeem#274750a9 fassets_build_redemption_payment_default#b7004da3 fassets_build_reserve_minting_tag#ec332580 fassets_build_set_minting_tag_executor#cd1de338 fassets_build_set_minting_tag_recipient#92265d17 fassets_build_transfer#59c74539 fassets_build_transfer_minting_tag#35bf910f fassets_encode_minting_memo#985262ce fassets_get_agent_info#6f042137 fassets_get_balance#9ddcb3e8 fassets_get_collateral_reservation#3528de82 fassets_get_collateral_types#b1ed3586 fassets_get_core_vault_info#b1ed3586 fassets_get_info#b1ed3586 fassets_get_minting_info#b1ed3586 fassets_get_minting_status#717f0a3d fassets_get_minting_tags#44597bc3 fassets_get_redemption_info#dc4c1863 fassets_get_redemption_queue#ceb978bb fassets_get_redemption_request#64402d35 fassets_get_settings#b1ed3586 fassets_list#4b89069a fassets_list_agents#0e534d85 fassets_prepare_minting_payment#463bdbd0 fcc_get_extension#b4363552 fcc_get_info#4b89069a fcc_get_instruction#80cac4a8 fcc_get_operation_fee#39784901 fcc_get_tee_machine#2be6cc31 fcc_list_extensions#7365fa72 fcc_list_tee_machines#a0ce9b1a fdc_build_attestation_request#4e0b4e59 fdc_get_proof#3c5877c0 fdc_get_round_status#f132ffdf fdc_lookup_attestation_type#357355d1 fdc_prepare_evm_transaction#46c9478d fdc_prepare_request#0cf64cfd fdc_verify_proof#9d9a2b30 ftso_build_volatility_incentive#1bf6d8e1 ftso_feed_id#38d12f00 ftso_get_anchor_feeds#b99b2ea3 ftso_get_cross_rate#85d5f52f ftso_get_feeds#d2e10b22 ftso_get_volatility_incentive#158443a5 ftso_list_feeds#99a43432 ftso_lookup_feed#47019e77 governance_get_proposal#e2d8dc47 governance_list_proposals#93ecd0cd network_get_info#4b89069a pchain_get_balance#2a026122 pchain_get_validator#c07e8f81 pchain_get_validators#4d0d6dc9 registry_get_contract_address#c70d2af3 registry_list_contracts#2b817910 rewards_build_claim#f6109d6d rewards_get_state#2c072ecd rng_get_random_number#0335e1a9 sa_build_custom_instruction#2e1675e4 sa_build_executor_transaction#0e09946d sa_build_recovery_instruction#0e111cc0 sa_check_transaction#284e7417 sa_decode_instruction#127c25b6 sa_encode_instruction#eb7a9cba sa_get_account#e1a789ba sa_get_info#ba257577 staking_get_stakes#d3fc6ef9 wnat_build_unwrap#1bc997a1 wnat_build_wrap#2ccb1789 wnat_get_balance#74de6a1e
@@ -2579,6 +2578,7 @@
 = 6bcab1ac romb_find_locations#0480b5a2 romb_get_category_filters#a30f588f romb_get_listing#626c7160 romb_list_categories#076740b4 romb_search_listings#390c94d2
 = 6bcb4878 getChat getFinancialReport getImpactCounters getMyImpact getWeather listChats listFinancialReports listMarkets listPlantingProjects listTreeUpdates search searchImages searchNews searchVideos suggest
 = 6bd8a190 getChatData#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c getTrackingData#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a9c06700 resolveUrl#2ae161e6 searchProducts#5ac04471
+= 6bd9f22c findParks getArticle getCampground getNewsRelease getPark getPasses getThingToDo listActivities listAlerts listAmenities listArticles listCampgrounds listEvents listLessonPlans listNewsReleases listParkingLots listParksByActivity listParksByTopic listPassportStampLocations listPeople listPlaces listRoadEvents listThingsToDo listTopics listTours listVideos listVisitorCenters listWebcams
 = 6bdbff0d award_prices#e5636a41 cards#92d67ac5 credit_flight#691d4521 find#9b69857d hotels#ff2996ba lounges#98e2194b my_wallet#461babee points#69c350fb read_page#54261977 restaurant_credits#3688a236 routes#941d1ad9 sweet_spots#0ca8de9e
 = 6bddfc0a check_availability#d78c4c67 get_policies#7495eca2 get_product#50d465c6 get_shipping_options#adfbf534 list_categories#f87261a6 search_products#f11f29a3
 = 6be89acc check_export#1b6a4901 check_repairable#1b6a4901 find_nsn_by_part_number#c976c86e get_checkout_link#3b2b7412 get_photos#1b6a4901 get_safety_documents#cd35afc0 get_subscription_link#48ea39e7 get_trade_codes#1b6a4901 get_weight_dims#1b6a4901 lookup_cage#b3ed30ed lookup_fsc#e643ec45 lookup_inc#2cb8ff34 lookup_nsn#7e736e5c search_cage#b1944a5b search_nsn#36395f13 seller_inventory_remove#316be584 seller_inventory_search#3b6912ea seller_inventory_summary#a6449078 seller_inventory_update#1d039d24 submit_rfq#64417f2c
@@ -3733,7 +3733,6 @@
 = 9d7e452d getBlocks#5966bae8 getContribution#36bfe66c getFaqcategory#5966bae8 getFaqhome#36bfe66c getFooter#36bfe66c getHomepage#5966bae8 getJob#506a2217 getMethodDeliveryDateInterval#5966bae8 getSellerContext#5966bae8 getSellerCurrentSalesperson#5966bae8 getSellerCurrentShop#5966bae8 getShop#5966bae8 getSlicesPage#5966bae8 listBrandsIndex#36bfe66c listBrandsSlices#36bfe66c listCountries#36bfe66c listCountryList#36bfe66c listMenu#5966bae8 listNavigationMenu#e1419597 listOpenedCategoriesIds#5966bae8 listRetrieveAllStore#5966bae8 listSellerSalespersons#5966bae8 read#b0d79bff searchEmptyState#5966bae8 searchPaginatedJobs#219672df
 = 9d887100 create_basket_link#66df7e39 find_display_products#35c18182 find_stand_kits#b67ef3ee getProduct get_product_details#bea15d62 listCategories listProducts order_by_date#ac779d72 plan_stand_by_budget#fdb92a44 searchProducts
 = 9da286a1 compare_copies#24204ee4 get_item#55e7b281 search_inventory#65a61680 search_titles#b11c9f0d
-= 9db810ba findAllBoBulkSmsJobs#9a4a3237 findAllCmnCodes#5966bae8 findAllCodes#5966bae8 findAllGeneral#5966bae8 findAllGeneralForSubjectLearning#5966bae8 findAllOrganization#5966bae8 findAllPublisher#5966bae8 findAllSheetTypes#1d04d7a3 getAndroidChocoApkInfo#36bfe66c getCanChangedSchedule#5966bae8 getCheckByChildChooseTextbook#5966bae8 getCheckIsNewTerm#36bfe66c getCheckOnboarding#5966bae8 getCheckReadAlimHam#5966bae8 getCheckingStatus#5966bae8 getChkParentCertNeeded#5966bae8 getCountBoMenu#5966bae8 getCountKidsThisWeekCompletedStudy#5966bae8 getCountKidsThisWeekMissStudy#5966bae8 getCountThisWeekCompletedStudy#5966bae8 getCountThisWeekMileage#5966bae8 getCountThisWeekMissStudy#5966bae8 getEventCount#5966bae8 listFiles#5966bae8 read#a4070e17
 = 9db8901c getArticle getDoc getDocPage listArticles listDocPages
 = 9dba480c get_api#4e3aebf6 get_page#6b957f14 list_api#beae09c0 list_pages#00f1d61b list_versions#a6449078 search_docs#0b87a3fd
 = 9dc5f8fc checkCharterAvailability searchCharterYachts
@@ -4394,7 +4393,6 @@
 = b8e21bae get_category_products#5313dcab get_product#3ae91c81 get_product_documents#78498bcd get_product_faqs#13d5ae8c get_product_stock#da5dbc8b get_product_variations#f44f6ecc get_top_products#3ae68c6c list_categories#0beb5b18 search_products#12c47bbb
 = b8f5ec8a getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#c9607a40 resolveUrl#2ae161e6 searchProducts#5ac04471
 = b8ff8518 compareModels findDealers getFinanceEstimate getMaintenanceSchedule getModelDetails getOffers getOwnerManual getRecalls getVehicle listColors listNameplates searchInventory
-= b9056bc5 findParks getArticle getCampground getNewsRelease getPark getPasses getThingToDo listActivities listAlerts listAmenities listArticles listCampgrounds listEvents listLessonPlans listNewsReleases listParkingLots listPassportStampLocations listPeople listPlaces listRoadEvents listThingsToDo listTopics listTours listVideos listVisitorCenters listWebcams
 = b90a6b9a getActionCenterTaskConfigsCount#fa5d1356 getActionCenterTasks#5966bae8 getActivitiesCount#fa5d1356 getAuthenticatedItem#5966bae8 getBackgroundTasksCount#fa5d1356 getBadgesCount#fa5d1356 getChallengeSubmissionsCount#fa5d1356 getChallengesCount#fa5d1356 getChannelsCount#9ea1707b getContentWarningTagsCount#9ea1707b getEngagementEventsCount#9ea1707b getFeatureFlagsCount#9ea1707b getGenerateStripeConnectUrl#564834f0 getHasDismissedStripeRestrictedBanner#5966bae8 listActivities#e722e943 listBackgroundTasks#e722e943 listBadges#4c9c4be5 listChallengeSubmissions#4c9c4be5 listChallenges#87b6b317 listChannels#e722e943 listContentWarningTags#e722e943 listEngagementEvents#e722e943 listFeatureFlags#e722e943 listInterests#e722e943 read#f8362223
 = b91708a4 get_recipe#204414f1 list_recipe_filters#daea6ffc search_recipes#c397ff84
 = b925eb7f book_ai_strategy_call#fffcd14c email_me_the_report#7fcc2032 get_scan_results#f412d5a5 list_my_schedules#ff751200 run_ai_visibility_scan#136bf081 schedule_recheck#2f949276 update_schedule#a4439da6
@@ -5241,7 +5239,6 @@
 = dcbd4989 compare_ai_models#67a55f5f recommend_ai_model#e1e7a6c8 recommend_ai_model_for_language#e1e7a6c8 recommend_low_cost_ai_model#47df727f
 = dcd0e9ad appwrite_search_docs#1d083309
 = dcd4e07a get_collection#9f0b4f3b get_resource#9a6d5b0e list_collections#39bab374 list_daily_picks#39bab374 list_featured#4b7f7362 list_hot#17a05d9b list_professions#39bab374 list_tags#bc65d261 search_resources#ff11a788
-= dce7d293 createCart#50771620 getAskitQuestions#88f75801 getEasyTab#392b4144 getEasyslider#47b61c3c getHighlightProducts#53cdedac getInstallmentPlans#36bfe66c getNavproMenu#202ba209 getPage#2281b221 getProduct#fe4cbbac getRequiresAction#5966bae8 getSoldTogetherProducts#55131c2b getStoreInfo#36bfe66c getTestimonials#39f50630 listCategories#36bfe66c listCategoryProducts#f692c99c listKnowledgeBaseCategories#d760de9d listPickupLocations#c8bb71b4 read#aff54a8d resolveUrl#2ae161e6 search#5e152c22 searchKnowledgeBaseFaqs#26c7dbcc searchProducts#d72cdaff
 = dcf7ae64 all_observers#a16af6bd ask#4e36c499 find_channel#4ad6ee51 find_node#4ad6ee51 find_observer#4ad6ee51 find_place#4ad6ee51 find_region#4ad6ee51 list_measures#d9873742 send_feedback#167cbbba where_heard#dd46eb8d
 = dcf96206 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#16bb876a resolveUrl#2ae161e6 searchProducts#5ac04471
 = dd11c345 all_time_leaders#aa64ba5e biggest_upsets#daea6ffc bookmaker_margins#daea6ffc changed_matches#4e22bd9e coverage#4954de0d doubles_on_day#456ff4fd doubles_pair#f6e40e45 doubles_points#a2e0c98f doubles_statistics#a2e0c98f elo_history#f6e40e45 elo_ratings#fee2a703 events_this_week#7b0ab000 find_player#02872a5b find_tournament#81830612 fixtures#42e74939 head_to_head#04402058 head_to_head_statistics#39c197a8 live_changes#df0837ae live_statistics#1138b052 market_accuracy#daea6ffc match_detail#a2e0c98f match_points#a2e0c98f match_prices#a2e0c98f match_statistics#a2e0c98f matches_on_day#a7272a3a player_matches#11b1b360 player_profile#a2e0c98f player_seasons#a2e0c98f player_statistics#be389fb2 player_statistics_by_season#d534d461 player_titles#7ea25b97 price_moves#a2e0c98f ranking_history#5e662e60 rankings#8b6a06da rankings_on_date#2a62892a results_yesterday#2b5dc20f search#d1210eee season_draw#7e0f5dea season_leaders#28c51a20 tournament_champions#a2e0c98f tournament_results#e717142b tournament_seasons#a2e0c98f
@@ -54479,6 +54476,7 @@ amdiscountfurniture.com	a8234137
 amdpak.com	bb34c1bd
 amdthailand.com	05a9bb9e
 ame-gallery.myshopify.com	a9af6443
+amealiancas.com.br	da39a3ee
 amebastuff.myshopify.com	a9af6443
 amechef.com	99ceb26b
 amecla.fr	97e5c747
@@ -56524,7 +56522,6 @@ aqua-plus-philippines.myshopify.com	a9af6443
 aqua-quest-waterproof.myshopify.com	a9af6443
 aqua-sc.myshopify.com	a9af6443
 aqua-teck.de	a8234137
-aqua-terra24.de	dce7d293
 aquaasian.com	bb34c1bd
 aquaatlantis.co.za	bb34c1bd
 aquablumosaics.com	bbc58b40
@@ -85968,7 +85965,7 @@ easyathomehealth.com	bbc58b40
 easybadges.com	bb34c1bd
 easybookkeepingspreadsheets.com	bb34c1bd
 easybreathe.com	bbc58b40
-easybuy-shop.com	bbc58b40
+easybuy-shop.com	fc552df4
 easybuy-shop.de	97e5c747
 easycandle.pl	bbc58b40
 easycaretablecloths.co.uk	bb34c1bd
@@ -109071,6 +109068,7 @@ indiacurrents.com	05a9bb9e
 indiagovtmint.in	05a9bb9e
 indiainabag.com	bb34c1bd
 indiainnings.in	05a9bb9e
+indiamart.com	f3615efe
 indian-hair-store.myshopify.com	a9af6443
 indian-house-southwest-arts.myshopify.com	a9af6443
 indian-summer-south-africa.myshopify.com	a9af6443
@@ -130376,7 +130374,6 @@ miraculinespiruline-de-lest.myshopify.com	a9af6443
 miraculousmedal.org	bb34c1bd
 miradoroutdoor.com	97e5c747
 miraducksolutions.com	bb34c1bd
-miraenchoco.com	9db810ba
 miragebeaute.com	a8234137
 mirageperfume.com	bbc58b40
 miraggiolife.com	bbc58b40
@@ -138267,7 +138264,7 @@ npower.com.vn	a8234137
 npp1et-2y.myshopify.com	a9af6443
 npr.org	d5cac50c
 nps-solovair.com	bbc58b40
-nps.gov	b9056bc5
+nps.gov	6bd9f22c
 npteff.com	05a9bb9e
 nqlnstore.com	a8234137
 nqsolar.myshopify.com	a9af6443
@@ -149739,7 +149736,6 @@ purpleunited.com	97e5c747
 purpose-coffee-co.myshopify.com	a9af6443
 purposefulplaybox.myshopify.com	a9af6443
 purposegrit.myshopify.com	a9af6443
-purposewrecker.com	552552b6
 purpulhair.co.za	bb34c1bd
 purpuremakeup.com	bbc58b40
 purpuremayorista.com	bbc58b40
@@ -155533,6 +155529,7 @@ rubberflooringuk.co.uk	bb34c1bd
 rubberonline.co.za	bb34c1bd
 rubberroofing.co.nz	bb34c1bd
 rubbersealsandgaskets.com	bb34c1bd
+rubbersole.co.uk	da39a3ee
 rubberstamps.com	bbc58b40
 rubberstampsa.co.za	bb34c1bd
 rubberworld.com	05a9bb9e
@@ -155572,6 +155569,7 @@ rubyfury.co.uk	bb34c1bd
 rubygems.org	ffd2d745
 rubynz.com	a8234137
 rubyradiance.in	bb34c1bd
+rubyrose.com.co	da39a3ee
 rubyrouge.ie	bbc58b40
 rubys-rubbish-wholesale.myshopify.com	a9af6443
 rubyscuits.myshopify.com	a9af6443
@@ -160921,7 +160919,7 @@ shopdcsbdc.com	bb34c1bd
 shopdecor.com	bbc58b40
 shopdelphiu.com	bb34c1bd
 shopdennys.com	97e5c747
-shopdezired.com	bbc58b40
+shopdezired.com	fc552df4
 shopdiamantnoir.myshopify.com	a9af6443
 shopdidong.vn	05a9bb9e
 shopdilmah.cl	2e2c1a57

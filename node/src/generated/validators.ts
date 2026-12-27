@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 83ba49c8e217780e5c8ff881ad4a2b8d4fa2b6664e6ecfbe293c5597237303bd
-// 8522 checked, 20 unchecked.
+// Manifest version: 3fd1a4be05f32d73318a15d568413e465ce210f0f43fc7d97e71b57d788fe0bf
+// 8526 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "83ba49c8e217780e5c8ff881ad4a2b8d4fa2b6664e6ecfbe293c5597237303bd",
+  "version": "3fd1a4be05f32d73318a15d568413e465ce210f0f43fc7d97e71b57d788fe0bf",
   "units": {
     "address_validation": {
       "defs": {
@@ -137164,6 +137164,58 @@ export const VALIDATORS: ValidatorTable = {
         "confirmSignup": "93682d9506830763"
       }
     },
+    "providers.indiamart_com": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getListing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "c71674d9a7bffa55",
+        "getListing": "fe8ad5f418a2d12a"
+      }
+    },
     "providers.indiegogo": {
       "defs": {
         "IndiegogoProjectArgs": {
@@ -188670,6 +188722,72 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "NpsParksByActivityArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "activity",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NpsParksByTopicArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "topic",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -188894,6 +189012,42 @@ export const VALIDATORS: ValidatorTable = {
             "schema": {
               "k": "ref",
               "name": "NpsListPagingArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listParksByActivity": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsParksByActivityArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listParksByTopic": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsParksByTopicArgs"
+                }
+              ]
             },
             "optional": false
           }
@@ -189132,32 +189286,34 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findParks": "051aff4347906e4d",
-        "getPark": "c0ee9212b19e9626",
-        "listAlerts": "9cf963b1ef7f0a6e",
-        "listCampgrounds": "b0492ccaa87caf3b",
-        "listEvents": "e7a5cb3f7dfa4a28",
-        "listThingsToDo": "f65d8e9a3a70b81c",
-        "getCampground": "2fb2ff5ae612ec0e",
-        "getThingToDo": "9636a392cd92acd5",
-        "listVisitorCenters": "127a263c8522a0f5",
-        "listRoadEvents": "af65053e5e2a6490",
-        "listWebcams": "2839836015f971d3",
-        "getPasses": "263dcdf78d912a49",
-        "listActivities": "141a7ed475832dca",
-        "listTopics": "6c21a14838ebce9a",
-        "listNewsReleases": "452077c691d77b3d",
-        "getNewsRelease": "c62f8d667d7d816d",
-        "listArticles": "1f72c5628399f884",
-        "getArticle": "c62f8d667d7d816d",
-        "listPlaces": "28fe0f493c570453",
-        "listAmenities": "36d464fb8ac79944",
-        "listParkingLots": "8fd5453f1f41d10f",
-        "listTours": "196bc054272a5e76",
-        "listPassportStampLocations": "2977040c95d4387e",
-        "listPeople": "1a8a92aeb6db3c23",
-        "listLessonPlans": "2bdf7cb6d8f2ebe9",
-        "listVideos": "4b33d1434bc18420"
+        "findParks": "8a39bc0f18eba488",
+        "getPark": "27a6b45c2e208808",
+        "listAlerts": "578d0772b06942ae",
+        "listCampgrounds": "de62473c43998d49",
+        "listEvents": "625d7057e4358fdf",
+        "listThingsToDo": "50b96e3325bd0b30",
+        "getCampground": "ee3117608c10d8fb",
+        "getThingToDo": "8ffaf1606e83f42a",
+        "listVisitorCenters": "b4d729198c076280",
+        "listRoadEvents": "216f5ea65ede7856",
+        "listWebcams": "94c3a9e1d9d77bf9",
+        "getPasses": "51ef315c35f67f64",
+        "listActivities": "6e0ac9e9cedf8fb9",
+        "listTopics": "726307c9e80168cb",
+        "listParksByActivity": "bb1855976ca9b14d",
+        "listParksByTopic": "a5574b75bc59894e",
+        "listNewsReleases": "6765fc6aed3d7dcb",
+        "getNewsRelease": "f2029dbaced67724",
+        "listArticles": "751228af22cda481",
+        "getArticle": "f2029dbaced67724",
+        "listPlaces": "6883a4bd29488f07",
+        "listAmenities": "4e126dc847f518f7",
+        "listParkingLots": "51c998ab2c3f2c77",
+        "listTours": "f224de314eeed8ba",
+        "listPassportStampLocations": "85dab3d3bec7a766",
+        "listPeople": "cb42287f158f4b2f",
+        "listLessonPlans": "7c3a12cd0c9b00be",
+        "listVideos": "b03e1722029741ea"
       }
     },
     "providers.nuget": {
@@ -256651,6 +256807,23 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             },
             {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
               "name": "limit",
               "schema": {
                 "k": "number"
@@ -256945,23 +257118,23 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listGalleries": "af6a7b511b44b9b9",
-        "getGallery": "eabd7ce4b48274ee",
-        "getVideo": "8fba8c58fb819ccb",
-        "getPlayback": "4c4d3105b8a8cae5",
-        "listVideos": "5090f4fe6dad0de6",
-        "listNewsletters": "57f471d68cd7bc1b",
-        "getAuthor": "97793b5f294c6f6c",
-        "searchArticles": "963125154b53d364",
-        "getArticle": "57cb4320d18650b6",
-        "listLatestArticles": "5090f4fe6dad0de6",
-        "listSections": "5d5639a1eeeb1292",
-        "listSectionArticles": "9da6e7d982fdef23",
-        "searchTopics": "a426fc7f0314da48",
-        "listTopicArticles": "8b04311dc7a0b1d4",
-        "listTopStories": "0dba615a6ed0a572",
-        "signup": "5085e9ef4778acaa",
-        "confirmSignup": "0ff13dbd4ea9c4ce"
+        "listGalleries": "fc4d28c18b837165",
+        "getGallery": "dcc3c45dc3b42c78",
+        "getVideo": "9fd03c49e90a30a3",
+        "getPlayback": "edaa6bac8790a62d",
+        "listVideos": "4d1ed1fd89da5c50",
+        "listNewsletters": "602a4f98e4018a24",
+        "getAuthor": "b70b5a3881cfcbe7",
+        "searchArticles": "ae22e809e44ccd51",
+        "getArticle": "a78189d506a869e4",
+        "listLatestArticles": "4d1ed1fd89da5c50",
+        "listSections": "683cdbf2e3622b34",
+        "listSectionArticles": "e9cb8a40622a3e96",
+        "searchTopics": "28c48735739fb9d4",
+        "listTopicArticles": "4ef31d4effb87d4c",
+        "listTopStories": "61b1d4a1c6a8ab96",
+        "signup": "37ed79f41814953d",
+        "confirmSignup": "8aac2be27aae8dec"
       }
     },
     "providers.thepioneerwoman": {
