@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5afa58ca4b9e67f5dacf9ea24adbc79333e2c577e170bbf16c720270b460f240
-// 103 capabilities, 1344 providers, 8596 typed functions, 20 refused.
+// Manifest version: 28f190ddd6a57d8c0d1102b3f639fe41a58c51b49096d758f33a4a1da50a1dc4
+// 103 capabilities, 1346 providers, 8609 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,977 sites under bowmark.sites, 685,622 functions, sharing 6,907 interface(s).
 //
@@ -24476,6 +24476,51 @@ interface BenningtonModel {
 
 declare namespace BowmarkProvider_bestbuy {
   // ── Best Buy — the unit's own declarations, verbatim ──
+interface bestbuyOrder {
+  id: string;
+  placedAt: string | null;
+  status: string;
+  total: number | null;
+  currency: string | null;
+  merchant: string | null;
+  itemCount: number | null;
+  url: string;
+}
+
+interface bestbuyOrderPage {
+  orders: bestbuyOrder[];
+  nextCursor: string | null;
+  coverage: ListCoverage;
+}
+
+interface bestbuyOrderItem {
+  sku: string | null;
+  name: string;
+  quantity: number | null;
+  unitPrice: number | null;
+  total: number | null;
+  fulfillmentType: string | null;
+  fulfillmentStatus: string | null;
+  deliveryDate: string | null;
+  storeId: string | null;
+  carrier: string | null;
+  trackingNumber: string | null;
+  trackingUrl: string | null;
+}
+
+interface bestbuyOrderDetail {
+  id: string;
+  placedAt: string | null;
+  status: string;
+  total: number | null;
+  productTotal: number | null;
+  shippingTotal: number | null;
+  tax: number | null;
+  currency: string | null;
+  items: bestbuyOrderItem[];
+  url: string;
+}
+
 interface bestbuyProduct {
   sku: number;
   name: string;
@@ -24636,6 +24681,18 @@ interface bestbuyTradeInQuote {
    * when a key is available — and looks up one product by Best Buy's own SKU (key required).
    */
   interface Unit {
+    /**
+     * One of the signed-in shopper's Best Buy orders, by the `id` from listOrders: status, totals,
+     * items and tracking.
+     */
+    getOrder(orderId: string, opts?: ConnectionOption): Promise<bestbuyOrderDetail>;
+
+    /**
+     * The signed-in shopper's own Best Buy orders, newest first: id, date, status, total and item
+     * count. Pass back nextCursor for older orders.
+     */
+    listOrders(args?: {limit?: number, cursor?: string}, opts?: ConnectionOption): Promise<bestbuyOrderPage>;
+
     /**
      * Prices a Best Buy trade-in for one device SKU. Called with a SKU alone it returns the
      * device's maximum value and the condition questions; called with `answers` for every question
@@ -47046,6 +47103,133 @@ interface CompletehomewarrantyComPlan {
      * the way to find current ones.
      */
     getPlan(name: string): Promise<CompletehomewarrantyComPlan>;
+  }
+}
+
+declare namespace BowmarkProvider_computemarket_place {
+  // ── ComputeMarket — the unit's own declarations, verbatim ──
+interface ComputeMarketPrice {
+  provider: string; // "all" is the figure across providers.
+  market: string; // on_demand, spot or reserved.
+  termHours: number; // Reserved commitment length; 0 otherwise.
+  priceKind: string; // e.g. median_rate, advertised_floor, tariff.
+  usdPerGpuHour: number;
+  low: number | null;
+  high: number | null;
+  sampleCount: number | null;
+  providerCount: number | null;
+  gpuCount: number | null;
+  observedAt: string | null;
+  sourceUrl: string | null;
+}
+
+interface ComputeMarketGpu {
+  id: string;
+  name: string;
+  vendor: string | null;
+  architecture: string | null;
+  gpuClass: string | null;
+  formFactor: string | null;
+  memoryGb: number | null;
+  memoryType: string | null;
+}
+
+interface ComputeMarketGpuPrices {
+  id: string;
+  name: string;
+  vendor: string | null;
+  architecture: string | null;
+  gpuClass: string | null;
+  formFactor: string | null;
+  memoryGb: number | null;
+  memoryType: string | null;
+  prices: ComputeMarketPrice[];
+}
+
+interface ComputeMarketListArgs {
+  query?: string; // GPU words, e.g. "h100" or "rtx 4090".
+  provider?: string; // e.g. "azure", or "all".
+  market?: "on_demand" | "spot" | "reserved";
+  reservedTermHours?: number; // 24, 168 (default) or 720.
+  page?: number;
+  limit?: number; // GPU models per page, 1-100. Default 20.
+}
+
+interface ComputeMarketHistoryArgs {
+  gpu: string; // Model id, or words naming one model, e.g. "h100 sxm".
+  period?: "24h" | "7d" | "30d" | "90d"; // Default 30d.
+}
+
+interface ComputeMarketHistory {
+  gpu: ComputeMarketGpu;
+  period: string;
+  since: string | null;
+  until: string | null;
+  current: ComputeMarketPrice[];
+  history: ComputeMarketPrice[]; // One row per market and bucket: daily, hourly for 24h.
+}
+
+interface ComputeMarketMachine {
+  id: string;
+  hostname: string | null;
+  status: string | null;
+  os: string | null;
+  arch: string | null;
+  gpus: string[];
+  ramGib: number | null;
+  cpuCores: number | null;
+  uplinkMbps: number | null;
+  reliabilityScore: number | null;
+  offers: { listingId: string; market: string | null; gpuModel: string | null; usdPerGpuHour: number | null; available: boolean; minimumHours: number | null }[];
+}
+
+interface ComputeMarketMachineArgs {
+  gpu?: string; // e.g. "a40".
+  page?: number;
+  limit?: number; // 1-100. Default 20.
+}
+
+interface ComputeMarketGpuPage {
+  results: ComputeMarketGpuPrices[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface ComputeMarketMachinePage {
+  results: ComputeMarketMachine[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * ComputeMarket (computemarket.place): compare GPU rental prices per hour across cloud
+   * providers, read GPU specs and price history, and see rentable machines.
+   */
+  interface Unit {
+    /**
+     * Lists GPU models with specs and current hourly rental prices per provider and market (on
+     * demand, spot, reserved), filterable by GPU, provider or market: `{ query: "h100", market:
+     * "on_demand" }`.
+     */
+    listGpuPrices(args?: ComputeMarketListArgs): Promise<ComputeMarketGpuPage>;
+
+    /**
+     * Reads one GPU model's price history per market over 24h to 90 days, with its current rates:
+     * `{ gpu: "nvidia-h100-sxm-80gb", period: "30d" }`.
+     */
+    getGpuPriceHistory(args: ComputeMarketHistoryArgs): Promise<ComputeMarketHistory>;
+
+    /**
+     * Lists the machines rentable on ComputeMarket's own fleet with GPUs, RAM, reliability and
+     * price per GPU hour: `{ gpu: "a40" }`. Read only; it does not rent.
+     */
+    listMachines(args?: ComputeMarketMachineArgs): Promise<ComputeMarketMachinePage>;
   }
 }
 
@@ -93896,8 +94080,8 @@ interface humana_directoryProviderSearch {
 }
 
   /**
-   * Doctors and other practitioners in Humana's network near a US ZIP code, from Humana's public
-   * CMS provider directory: name, specialty, office address, phone and NPI
+   * Doctors, dentists and other practitioners in Humana's Medicare networks near a US ZIP code,
+   * from Humana's own Find Care site: name, specialty, office address, phone and NPI
    */
   interface Unit {
     /**
@@ -136199,6 +136383,95 @@ interface OriginBusinessElectricityQuoteArgs {
   }
 }
 
+declare namespace BowmarkProvider_ornn {
+  // ── Ornn — the unit's own declarations, verbatim ──
+interface OrnnGpuPrice {
+  gpu: string;
+  region: string;
+  usdPerGpuHour: number;
+  settledOn: string; // YYYY-MM-DD.
+}
+
+interface OrnnGpuPrices {
+  prices: OrnnGpuPrice[];
+}
+
+interface OrnnGpuArgs {
+  gpu?: string; // e.g. "h100" or "rtx pro 6000".
+}
+
+interface OrnnGpuHistoryArgs {
+  gpu: string; // One GPU, e.g. "h200".
+  startDate?: string; // YYYY-MM-DD. Only the last 3 months exist.
+  endDate?: string; // YYYY-MM-DD.
+}
+
+interface OrnnGpuHistory {
+  gpu: string;
+  history: { date: string; usdPerGpuHour: number }[]; // One row per day, oldest first.
+  warnings: string[];
+}
+
+interface OrnnTokenArgs {
+  lab?: string; // e.g. "anthropic".
+}
+
+interface OrnnTokenPrices {
+  prices: { lab: string; usdPerMillionTokens: number; date: string }[];
+}
+
+interface OrnnTokenHistoryArgs {
+  lab: string; // e.g. "openai".
+  startDate?: string; // YYYY-MM-DD. Only the last 3 months exist.
+  endDate?: string; // YYYY-MM-DD.
+}
+
+interface OrnnTokenHistory {
+  lab: string;
+  history: { date: string; usdPerMillionTokens: number }[]; // One row per day, oldest first.
+  warnings: string[];
+}
+
+interface OrnnAvailability {
+  asOf: string; // When the site last refreshed it (hourly).
+  capacity: { gpu: string; atLeast: number /* Count, rounded down by the site. */; fromUsdPerHour: number; unit: string /* GPU-hour, or vCPU-hour for CPU. */ }[];
+  warnings: string[];
+}
+
+  /**
+   * Ornn (ornn.com): the GPU compute price index (OCPI) with history, the AI token price index,
+   * and the GPU capacity for rent on Ornn Compute.
+   */
+  interface Unit {
+    /**
+     * Gets the latest Ornn Compute Price Index (OCPI), the settled rental price per GPU hour, for
+     * H100, H200, B200, B300, A100 and other GPUs: `{ gpu: "h100" }`.
+     */
+    getGpuPrices(args?: OrnnGpuArgs): Promise<OrnnGpuPrices>;
+
+    /**
+     * Reads one GPU's daily OCPI rental price over the last three months: `{ gpu: "h200",
+     * startDate: "2026-12-01" }`.
+     */
+    getGpuPriceHistory(args: OrnnGpuHistoryArgs): Promise<OrnnGpuHistory>;
+
+    /**
+     * Gets the latest Ornn Token Price Index, the blended USD per million tokens for Anthropic,
+     * OpenAI, Google and DeepSeek: `{ lab: "openai" }`.
+     */
+    getTokenPrices(args?: OrnnTokenArgs): Promise<OrnnTokenPrices>;
+
+    /** Reads one lab's daily token price index over the last three months: `{ lab: "anthropic" }`. */
+    getTokenPriceHistory(args: OrnnTokenHistoryArgs): Promise<OrnnTokenHistory>;
+
+    /**
+     * Shows the GPU capacity rentable on Ornn Compute right now: how many of each GPU and the
+     * lowest asking price per hour. Read only; it does not reserve.
+     */
+    getComputeAvailability(args?: OrnnGpuArgs): Promise<OrnnAvailability>;
+  }
+}
+
 declare namespace BowmarkProvider_osc_ca {
   // ── Ontario Securities Commission (osc.ca) — the unit's own declarations, verbatim ──
 interface osc_caLink {
@@ -154704,11 +154977,66 @@ interface RumbleCategoryVideosArgs {
   page?: number;
 }
 
+interface RumbleTrendingArgs {
+  period?: "today" | "week" | "month";
+  page?: number;
+}
+
+interface RumbleChannelPlaylistsArgs {
+  channel: string;
+  page?: number;
+}
+
+interface RumblePlaylistSummary {
+  id: string;
+  title: string;
+  url: string;
+  description: string | null;
+  videoCount: number | null;
+  updatedAt: string | null;
+}
+
+interface RumblePlaylistArgs {
+  playlist: string;
+  page?: number;
+}
+
+interface RumblePlaylist {
+  id: string;
+  title: string;
+  url: string;
+  owner: string | null;
+  ownerUrl: string | null;
+  description: string | null;
+  videoCount: number | null;
+  videos: RumbleListedVideo[];
+  page: number;
+  hasMore: boolean;
+}
+
   /**
    * Search Rumble videos, list a channel's uploads or the live streams on air, and look up a
    * Rumble video by URL: title, channel, duration, thumbnail and embed player URL.
    */
   interface Unit {
+    /**
+     * Lists Rumble's most viewed videos for today, this week or this month, with title, watch URL,
+     * channel, views and publish time; paged with page.
+     */
+    trendingVideos(args?: RumbleTrendingArgs): Promise<RumbleListedVideo[]>;
+
+    /**
+     * Lists a Rumble channel's public playlists with id, title, URL, description, video count and
+     * last update; paged with page.
+     */
+    listChannelPlaylists(args: RumbleChannelPlaylistsArgs): Promise<{ results: RumblePlaylistSummary[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+
+    /**
+     * Reads a public Rumble playlist by id or URL: title, owner, description, video count and its
+     * videos, 10 per page with page.
+     */
+    getPlaylist(args: RumblePlaylistArgs): Promise<RumblePlaylist>;
+
     /**
      * Lists the videos Rumble recommends beside a video, given its watch URL: title, watch URL,
      * channel, duration, views, publish time and thumbnail.
@@ -1239934,6 +1240262,7 @@ interface BowmarkProviders {
   companies_house: BowmarkProvider_companies_house.Unit;
   compass_living: BowmarkProvider_compass_living.Unit;
   completehomewarranty_com: BowmarkProvider_completehomewarranty_com.Unit;
+  computemarket_place: BowmarkProvider_computemarket_place.Unit;
   concur: BowmarkProvider_concur.Unit;
   conrad_de: BowmarkProvider_conrad_de.Unit;
   consultnet: BowmarkProvider_consultnet.Unit;
@@ -1240508,6 +1240837,7 @@ interface BowmarkProviders {
   oracle_recruiting: BowmarkProvider_oracle_recruiting.Unit;
   oreilly: BowmarkProvider_oreilly.Unit;
   originenergy_com_au: BowmarkProvider_originenergy_com_au.Unit;
+  ornn: BowmarkProvider_ornn.Unit;
   osc_ca: BowmarkProvider_osc_ca.Unit;
   osu: BowmarkProvider_osu.Unit;
   othership: BowmarkProvider_othership.Unit;

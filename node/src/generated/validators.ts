@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 5afa58ca4b9e67f5dacf9ea24adbc79333e2c577e170bbf16c720270b460f240
-// 8568 checked, 20 unchecked.
+// Manifest version: 28f190ddd6a57d8c0d1102b3f639fe41a58c51b49096d758f33a4a1da50a1dc4
+// 8581 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "5afa58ca4b9e67f5dacf9ea24adbc79333e2c577e170bbf16c720270b460f240",
+  "version": "28f190ddd6a57d8c0d1102b3f639fe41a58c51b49096d758f33a4a1da50a1dc4",
   "units": {
     "address_validation": {
       "defs": {
@@ -30936,6 +30936,78 @@ export const VALIDATORS: ValidatorTable = {
     "providers.bestbuy": {
       "defs": {},
       "functions": {
+        "getOrder": [
+          {
+            "name": "orderId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listOrders": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "cursor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getTradeInQuote": [
           {
             "name": "args",
@@ -31314,19 +31386,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getTradeInQuote": "f5e1b3ef7ea523a7",
-        "listOpenBoxOffers": "c751f5f5a3dd389f",
-        "browseCategory": "c4291ef07365639f",
-        "findStores": "341c17eeea202593",
-        "getProductQuestions": "1e6b5f35cef0ef2e",
-        "getProductReviews": "6aa871aed33ba251",
-        "listCategories": "a0aebdf6b3a98195",
-        "listDeals": "eddec9d73b6c3838",
-        "getStore": "2eae051f554ddad8",
-        "search": "f226a536b653e4ed",
-        "getProduct": "5ddb48e6ac975ceb",
-        "signup": "fb830cb1cb76d49a",
-        "confirmSignup": "f0b7328014ae6089"
+        "getOrder": "0fb6cfa12aabe5c4",
+        "listOrders": "49341fa931f73f36",
+        "getTradeInQuote": "44f5eeba391b776a",
+        "listOpenBoxOffers": "d4e7570f5e5771bd",
+        "browseCategory": "f3ee937c06215838",
+        "findStores": "28e80731e3640139",
+        "getProductQuestions": "8ffc8ff88a9ba8b1",
+        "getProductReviews": "d01e03fbe8e6bf5e",
+        "listCategories": "cf660b37eedaaee3",
+        "listDeals": "063e6cff59992389",
+        "getStore": "33c2df6d53a29833",
+        "search": "d557d84025e9819e",
+        "getProduct": "aa1dc9c0b3d0f8bc",
+        "signup": "4a262fd482ac1d1f",
+        "confirmSignup": "b76ef8392a2435a8"
       }
     },
     "providers.bestbuy_ca": {
@@ -61798,6 +61872,171 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "listPlans": "b091385a4c4d1324",
         "getPlan": "6ca0f858c11caa52"
+      }
+    },
+    "providers.computemarket_place": {
+      "defs": {
+        "ComputeMarketHistoryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gpu",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "period",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "24h"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "7d"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "30d"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "90d"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ComputeMarketListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "provider",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "market",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "on_demand"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "spot"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "reserved"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "reservedTermHours",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ComputeMarketMachineArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gpu",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listGpuPrices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ComputeMarketListArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getGpuPriceHistory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ComputeMarketHistoryArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listMachines": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ComputeMarketMachineArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "listGpuPrices": "736e0651a527f1f6",
+        "getGpuPriceHistory": "5dd832301b5b8101",
+        "listMachines": "eb6715b2d99e6e41"
       }
     },
     "providers.concur": {
@@ -197471,6 +197710,145 @@ export const VALIDATORS: ValidatorTable = {
         "getBusinessElectricityQuote": "e326dd171cd7943e"
       }
     },
+    "providers.ornn": {
+      "defs": {
+        "OrnnGpuArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gpu",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "OrnnGpuHistoryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gpu",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "startDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "endDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "OrnnTokenArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "lab",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "OrnnTokenHistoryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "lab",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "startDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "endDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getGpuPrices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "OrnnGpuArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getGpuPriceHistory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "OrnnGpuHistoryArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTokenPrices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "OrnnTokenArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getTokenPriceHistory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "OrnnTokenHistoryArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getComputeAvailability": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "OrnnGpuArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "getGpuPrices": "12da9a71f901f897",
+        "getGpuPriceHistory": "5ca19fe3f9481022",
+        "getTokenPrices": "3038b67754ca5221",
+        "getTokenPriceHistory": "dbebf583f8dabbb0",
+        "getComputeAvailability": "36d3d39944454cdf"
+      }
+    },
     "providers.osc_ca": {
       "defs": {
         "osc_caGuidanceArgs": {
@@ -226578,6 +226956,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "RumbleChannelPlaylistsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "channel",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "RumbleChannelVideosArgs": {
           "k": "object",
           "props": [
@@ -226618,6 +227015,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "RumblePlaylistArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "playlist",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "RumbleSearchArgs": {
           "k": "object",
           "props": [
@@ -226627,6 +227043,39 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "RumbleTrendingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "period",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "today"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "week"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "month"
+                  }
+                ]
+              },
+              "optional": true
             },
             {
               "name": "page",
@@ -226651,6 +227100,36 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "trendingVideos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RumbleTrendingArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listChannelPlaylists": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RumbleChannelPlaylistsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPlaylist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RumblePlaylistArgs"
+            },
+            "optional": false
+          }
+        ],
         "relatedVideos": [
           {
             "name": "args",
@@ -226742,16 +227221,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "relatedVideos": "5f95aa7219be3eca",
-        "listCategories": "f5af302d3ca234e4",
-        "categoryVideos": "176ae02c993a9162",
-        "search": "874c4a4658be6c16",
-        "channelVideos": "b8cb83d6dba3ecdb",
-        "liveStreams": "3411ceb5175ebbfb",
-        "getChannel": "2a425754ebb63e9f",
-        "video": "5bf375cdbb88824b",
-        "signup": "cd0b353dbc296f75",
-        "confirmSignup": "62c8b016ad40cb65"
+        "trendingVideos": "b2eb7e39293d8964",
+        "listChannelPlaylists": "feec227b74ddd870",
+        "getPlaylist": "fc98d7970dfe5c4f",
+        "relatedVideos": "28cae68539bd2683",
+        "listCategories": "39088e8de34c765d",
+        "categoryVideos": "72222b24f8359bea",
+        "search": "0980b428ba674ecf",
+        "channelVideos": "e85f4adfd33e3048",
+        "liveStreams": "6fbdd2f4f6ce9da3",
+        "getChannel": "8d41fdcdb54062da",
+        "video": "3855d74d5bd828de",
+        "signup": "568807818668ad98",
+        "confirmSignup": "b3afb332edb2104f"
       }
     },
     "providers.runsignup": {

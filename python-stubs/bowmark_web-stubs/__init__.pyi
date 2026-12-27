@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5afa58ca4b9e67f5dacf9ea24adbc79333e2c577e170bbf16c720270b460f240
-# 103 capabilities, 1344 providers, 8568 typed functions, 20 refused.
+# Manifest version: 28f190ddd6a57d8c0d1102b3f639fe41a58c51b49096d758f33a4a1da50a1dc4
+# 103 capabilities, 1346 providers, 8581 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -16010,6 +16010,59 @@ class Prv_bennington_BenningtonModel_Out(TypedDict):
     availableLengths: str | None
     specText: str
 
+class Prv_bestbuy_bestbuyOrderDetail_Out(TypedDict):
+    id: str
+    placedAt: str | None
+    status: str
+    total: float | None
+    productTotal: float | None
+    shippingTotal: float | None
+    tax: float | None
+    currency: str | None
+    items: list[Prv_bestbuy_bestbuyOrderItem_Out]
+    url: str
+
+class Prv_bestbuy_bestbuyOrderItem_Out(TypedDict):
+    sku: str | None
+    name: str
+    quantity: float | None
+    unitPrice: float | None
+    total: float | None
+    fulfillmentType: str | None
+    fulfillmentStatus: str | None
+    deliveryDate: str | None
+    storeId: str | None
+    carrier: str | None
+    trackingNumber: str | None
+    trackingUrl: str | None
+
+class Prv_bestbuy_listOrders_args_In(TypedDict):
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+
+class Prv_bestbuy_bestbuyOrderPage_Out(TypedDict):
+    orders: list[Prv_bestbuy_bestbuyOrder_Out]
+    nextCursor: str | None
+    coverage: Prv_bestbuy_ListCoverage_Out
+
+class Prv_bestbuy_bestbuyOrder_Out(TypedDict):
+    id: str
+    placedAt: str | None
+    status: str
+    total: float | None
+    currency: str | None
+    merchant: str | None
+    itemCount: float | None
+    url: str
+
+class Prv_bestbuy_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_bestbuy_getTradeInQuote_args_u2_In(TypedDict):
     sku: str | float
     answers: NotRequired[Mapping[str, str]]
@@ -16082,14 +16135,6 @@ class Prv_bestbuy_bestbuyProduct_Out(TypedDict):
     customerReviewAverage: float | None
     customerReviewCount: float | None
     marketplace: bool | None
-
-class Prv_bestbuy_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_bestbuy_findStores_args_u2_In(TypedDict):
     zip: str | float
@@ -31441,6 +31486,103 @@ class Prv_completehomewarranty_com_CompletehomewarrantyComPlan_Out(TypedDict):
     price: float
     priceCurrency: str
     coverageSummary: str
+
+class Prv_computemarket_place_ComputeMarketListArgs_In(TypedDict):
+    query: NotRequired[str]
+    provider: NotRequired[str]
+    market: NotRequired[Literal["on_demand"] | Literal["spot"] | Literal["reserved"]]
+    reservedTermHours: NotRequired[float]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_computemarket_place_ComputeMarketGpuPage_Out(TypedDict):
+    results: list[Prv_computemarket_place_ComputeMarketGpuPrices_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_computemarket_place_ComputeMarketGpuPrices_Out(TypedDict):
+    id: str
+    name: str
+    vendor: str | None
+    architecture: str | None
+    gpuClass: str | None
+    formFactor: str | None
+    memoryGb: float | None
+    memoryType: str | None
+    prices: list[Prv_computemarket_place_ComputeMarketPrice_Out]
+
+class Prv_computemarket_place_ComputeMarketPrice_Out(TypedDict):
+    provider: str
+    market: str
+    termHours: float
+    priceKind: str
+    usdPerGpuHour: float
+    low: float | None
+    high: float | None
+    sampleCount: float | None
+    providerCount: float | None
+    gpuCount: float | None
+    observedAt: str | None
+    sourceUrl: str | None
+
+class Prv_computemarket_place_ComputeMarketHistoryArgs_In(TypedDict):
+    gpu: str
+    period: NotRequired[Literal["24h"] | Literal["7d"] | Literal["30d"] | Literal["90d"]]
+
+class Prv_computemarket_place_ComputeMarketHistory_Out(TypedDict):
+    gpu: Prv_computemarket_place_ComputeMarketGpu_Out
+    period: str
+    since: str | None
+    until: str | None
+    current: list[Prv_computemarket_place_ComputeMarketPrice_Out]
+    history: list[Prv_computemarket_place_ComputeMarketPrice_Out]
+
+class Prv_computemarket_place_ComputeMarketGpu_Out(TypedDict):
+    id: str
+    name: str
+    vendor: str | None
+    architecture: str | None
+    gpuClass: str | None
+    formFactor: str | None
+    memoryGb: float | None
+    memoryType: str | None
+
+class Prv_computemarket_place_ComputeMarketMachineArgs_In(TypedDict):
+    gpu: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_computemarket_place_ComputeMarketMachinePage_Out(TypedDict):
+    results: list[Prv_computemarket_place_ComputeMarketMachine_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_computemarket_place_ComputeMarketMachine_Out(TypedDict):
+    id: str
+    hostname: str | None
+    status: str | None
+    os: str | None
+    arch: str | None
+    gpus: list[str]
+    ramGib: float | None
+    cpuCores: float | None
+    uplinkMbps: float | None
+    reliabilityScore: float | None
+    offers: list[Prv_computemarket_place_ComputeMarketMachine_Out_offers_item_Out]
+
+class Prv_computemarket_place_ComputeMarketMachine_Out_offers_item_Out(TypedDict):
+    listingId: str
+    market: str | None
+    gpuModel: str | None
+    usdPerGpuHour: float | None
+    available: bool
+    minimumHours: float | None
 
 class Prv_concur_ListReportsArgs_In(TypedDict):
     approvalStatusCode: NotRequired[str]
@@ -93067,6 +93209,68 @@ class Prv_originenergy_com_au_OriginBusinessElectricityPlan_Out(TypedDict):
     percentSavingVsReference: float | None
     isRegulated: bool
 
+class Prv_ornn_OrnnGpuArgs_In(TypedDict):
+    gpu: NotRequired[str]
+
+class Prv_ornn_OrnnGpuPrices_Out(TypedDict):
+    prices: list[Prv_ornn_OrnnGpuPrice_Out]
+
+class Prv_ornn_OrnnGpuPrice_Out(TypedDict):
+    gpu: str
+    region: str
+    usdPerGpuHour: float
+    settledOn: str
+
+class Prv_ornn_OrnnGpuHistoryArgs_In(TypedDict):
+    gpu: str
+    startDate: NotRequired[str]
+    endDate: NotRequired[str]
+
+class Prv_ornn_OrnnGpuHistory_Out(TypedDict):
+    gpu: str
+    history: list[Prv_ornn_OrnnGpuHistory_Out_history_item_Out]
+    warnings: list[str]
+
+class Prv_ornn_OrnnGpuHistory_Out_history_item_Out(TypedDict):
+    date: str
+    usdPerGpuHour: float
+
+class Prv_ornn_OrnnTokenArgs_In(TypedDict):
+    lab: NotRequired[str]
+
+class Prv_ornn_OrnnTokenPrices_Out(TypedDict):
+    prices: list[Prv_ornn_OrnnTokenPrices_Out_prices_item_Out]
+
+class Prv_ornn_OrnnTokenPrices_Out_prices_item_Out(TypedDict):
+    lab: str
+    usdPerMillionTokens: float
+    date: str
+
+class Prv_ornn_OrnnTokenHistoryArgs_In(TypedDict):
+    lab: str
+    startDate: NotRequired[str]
+    endDate: NotRequired[str]
+
+class Prv_ornn_OrnnTokenHistory_Out(TypedDict):
+    lab: str
+    history: list[Prv_ornn_OrnnTokenHistory_Out_history_item_Out]
+    warnings: list[str]
+
+class Prv_ornn_OrnnTokenHistory_Out_history_item_Out(TypedDict):
+    date: str
+    usdPerMillionTokens: float
+
+class Prv_ornn_OrnnAvailability_Out(TypedDict):
+    asOf: str
+    capacity: list[Prv_ornn_OrnnAvailability_Out_capacity_item_Out]
+    warnings: list[str]
+
+class Prv_ornn_OrnnAvailability_Out_capacity_item_Out(TypedDict):
+    gpu: str
+    atLeast: float
+    fromUsdPerHour: float
+    unit: str
+
 class Prv_osc_ca_osc_caGuidanceArgs_In(TypedDict):
     topic: Literal["program"] | Literal["awards"] | Literal["protections"] | Literal["reporting_checklist"] | Literal["submission_guide"]
 
@@ -105892,8 +106096,9 @@ class Prv_rules_nebraska_gov_NeFilingDocument_Out(TypedDict):
     blobName: str
     uploadedOn: str
 
-class Prv_rumble_RumbleVideoArgs_In(TypedDict):
-    url: str
+class Prv_rumble_RumbleTrendingArgs_In(TypedDict):
+    period: NotRequired[Literal["today"] | Literal["week"] | Literal["month"]]
+    page: NotRequired[float]
 
 class Prv_rumble_RumbleListedVideo_Out(TypedDict):
     title: str
@@ -105904,6 +106109,45 @@ class Prv_rumble_RumbleListedVideo_Out(TypedDict):
     views: float | None
     publishedAt: str | None
     thumbnailUrl: str | None
+
+class Prv_rumble_RumbleChannelPlaylistsArgs_In(TypedDict):
+    channel: str
+    page: NotRequired[float]
+
+class Prv_rumble_listChannelPlaylists_return_Out(TypedDict):
+    results: list[Prv_rumble_RumblePlaylistSummary_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_rumble_RumblePlaylistSummary_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    description: str | None
+    videoCount: float | None
+    updatedAt: str | None
+
+class Prv_rumble_RumblePlaylistArgs_In(TypedDict):
+    playlist: str
+    page: NotRequired[float]
+
+class Prv_rumble_RumblePlaylist_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    owner: str | None
+    ownerUrl: str | None
+    description: str | None
+    videoCount: float | None
+    videos: list[Prv_rumble_RumbleListedVideo_Out]
+    page: float
+    hasMore: bool
+
+class Prv_rumble_RumbleVideoArgs_In(TypedDict):
+    url: str
 
 class Prv_rumble_RumbleCategoryListArgs_In(TypedDict):
     query: NotRequired[str]
@@ -149191,6 +149435,16 @@ class Prv_bestbuy(Protocol):
     (key required).
     """
 
+    async def getOrder(self, orderId: str, opts: ConnectionOption | None = None, /) -> Prv_bestbuy_bestbuyOrderDetail_Out:
+        """One of the signed-in shopper's Best Buy orders, by the `id` from listOrders: status,
+        totals, items and tracking.
+        """
+
+    async def listOrders(self, args: Prv_bestbuy_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_bestbuy_bestbuyOrderPage_Out:
+        """The signed-in shopper's own Best Buy orders, newest first: id, date, status, total and
+        item count. Pass back nextCursor for older orders.
+        """
+
     async def getTradeInQuote(self, args: str | float | Prv_bestbuy_getTradeInQuote_args_u2_In, /) -> Prv_bestbuy_bestbuyTradeInQuote_Out:
         """Prices a Best Buy trade-in for one device SKU. Called with a SKU alone it returns the
         device's maximum value and the condition questions; called with `answers` for every
@@ -156339,6 +156593,27 @@ class Prv_completehomewarranty_com(Protocol):
         """Reads one plan by name (e.g. "Essential Plan") — its monthly price and coverage summary.
         `name` is a plan name from `listPlans()`. THROWS on an unknown name, naming
         `listPlans()` as the way to find current ones.
+        """
+
+class Prv_computemarket_place(Protocol):
+    """ComputeMarket (computemarket.place): compare GPU rental prices per hour across cloud
+    providers, read GPU specs and price history, and see rentable machines.
+    """
+
+    async def listGpuPrices(self, args: Prv_computemarket_place_ComputeMarketListArgs_In | None = None, /) -> Prv_computemarket_place_ComputeMarketGpuPage_Out:
+        """Lists GPU models with specs and current hourly rental prices per provider and market (on
+        demand, spot, reserved), filterable by GPU, provider or market: `{ query: "h100",
+        market: "on_demand" }`.
+        """
+
+    async def getGpuPriceHistory(self, args: Prv_computemarket_place_ComputeMarketHistoryArgs_In, /) -> Prv_computemarket_place_ComputeMarketHistory_Out:
+        """Reads one GPU model's price history per market over 24h to 90 days, with its current
+        rates: `{ gpu: "nvidia-h100-sxm-80gb", period: "30d" }`.
+        """
+
+    async def listMachines(self, args: Prv_computemarket_place_ComputeMarketMachineArgs_In | None = None, /) -> Prv_computemarket_place_ComputeMarketMachinePage_Out:
+        """Lists the machines rentable on ComputeMarket's own fleet with GPUs, RAM, reliability and
+        price per GPU hour: `{ gpu: "a40" }`. Read only; it does not rent.
         """
 
 class Prv_concur(Protocol):
@@ -171180,8 +171455,8 @@ class Prv_hulu(Protocol):
         """
 
 class Prv_humana_directory(Protocol):
-    """Doctors and other practitioners in Humana's network near a US ZIP code, from Humana's
-    public CMS provider directory: name, specialty, office address, phone and NPI
+    """Doctors, dentists and other practitioners in Humana's Medicare networks near a US ZIP
+    code, from Humana's own Find Care site: name, specialty, office address, phone and NPI
     """
 
     async def findProviders(self, query: str | Prv_humana_directory_findProviders_query_u1_In, /) -> Prv_humana_directory_humana_directoryProviderSearch_Out:
@@ -184296,6 +184571,36 @@ class Prv_originenergy_com_au(Protocol):
         postcode it does not retail electricity into (WA, TAS, NT), not a failure.
         """
 
+class Prv_ornn(Protocol):
+    """Ornn (ornn.com): the GPU compute price index (OCPI) with history, the AI token price
+    index, and the GPU capacity for rent on Ornn Compute.
+    """
+
+    async def getGpuPrices(self, args: Prv_ornn_OrnnGpuArgs_In | None = None, /) -> Prv_ornn_OrnnGpuPrices_Out:
+        """Gets the latest Ornn Compute Price Index (OCPI), the settled rental price per GPU hour,
+        for H100, H200, B200, B300, A100 and other GPUs: `{ gpu: "h100" }`.
+        """
+
+    async def getGpuPriceHistory(self, args: Prv_ornn_OrnnGpuHistoryArgs_In, /) -> Prv_ornn_OrnnGpuHistory_Out:
+        """Reads one GPU's daily OCPI rental price over the last three months: `{ gpu: "h200",
+        startDate: "2026-12-01" }`.
+        """
+
+    async def getTokenPrices(self, args: Prv_ornn_OrnnTokenArgs_In | None = None, /) -> Prv_ornn_OrnnTokenPrices_Out:
+        """Gets the latest Ornn Token Price Index, the blended USD per million tokens for
+        Anthropic, OpenAI, Google and DeepSeek: `{ lab: "openai" }`.
+        """
+
+    async def getTokenPriceHistory(self, args: Prv_ornn_OrnnTokenHistoryArgs_In, /) -> Prv_ornn_OrnnTokenHistory_Out:
+        """Reads one lab's daily token price index over the last three months: `{ lab: "anthropic"
+        }`.
+        """
+
+    async def getComputeAvailability(self, args: Prv_ornn_OrnnGpuArgs_In | None = None, /) -> Prv_ornn_OrnnAvailability_Out:
+        """Shows the GPU capacity rentable on Ornn Compute right now: how many of each GPU and the
+        lowest asking price per hour. Read only; it does not reserve.
+        """
+
 class Prv_osc_ca(Protocol):
     """Ontario's securities regulator: whistleblower program guidance and report forms,
     investor warnings by company name, news releases, and site search over rules, orders and
@@ -190234,6 +190539,21 @@ class Prv_rumble(Protocol):
     """Search Rumble videos, list a channel's uploads or the live streams on air, and look up a
     Rumble video by URL: title, channel, duration, thumbnail and embed player URL.
     """
+
+    async def trendingVideos(self, args: Prv_rumble_RumbleTrendingArgs_In | None = None, /) -> list[Prv_rumble_RumbleListedVideo_Out]:
+        """Lists Rumble's most viewed videos for today, this week or this month, with title, watch
+        URL, channel, views and publish time; paged with page.
+        """
+
+    async def listChannelPlaylists(self, args: Prv_rumble_RumbleChannelPlaylistsArgs_In, /) -> Prv_rumble_listChannelPlaylists_return_Out:
+        """Lists a Rumble channel's public playlists with id, title, URL, description, video count
+        and last update; paged with page.
+        """
+
+    async def getPlaylist(self, args: Prv_rumble_RumblePlaylistArgs_In, /) -> Prv_rumble_RumblePlaylist_Out:
+        """Reads a public Rumble playlist by id or URL: title, owner, description, video count and
+        its videos, 10 per page with page.
+        """
 
     async def relatedVideos(self, args: Prv_rumble_RumbleVideoArgs_In, /) -> list[Prv_rumble_RumbleListedVideo_Out]:
         """Lists the videos Rumble recommends beside a video, given its watch URL: title, watch
@@ -206741,6 +207061,7 @@ class BowmarkProviders(Protocol):
     companies_house: Prv_companies_house
     compass_living: Prv_compass_living
     completehomewarranty_com: Prv_completehomewarranty_com
+    computemarket_place: Prv_computemarket_place
     concur: Prv_concur
     conrad_de: Prv_conrad_de
     consultnet: Prv_consultnet
@@ -207315,6 +207636,7 @@ class BowmarkProviders(Protocol):
     oracle_recruiting: Prv_oracle_recruiting
     oreilly: Prv_oreilly
     originenergy_com_au: Prv_originenergy_com_au
+    ornn: Prv_ornn
     osc_ca: Prv_osc_ca
     osu: Prv_osu
     othership: Prv_othership
