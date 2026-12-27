@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 28f190ddd6a57d8c0d1102b3f639fe41a58c51b49096d758f33a4a1da50a1dc4
-// 8581 checked, 20 unchecked.
+// Manifest version: bce4b4ec88147bf131513f6d50b90cb7469565f39bb164b8d47d970e7ca6d0e3
+// 8582 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "28f190ddd6a57d8c0d1102b3f639fe41a58c51b49096d758f33a4a1da50a1dc4",
+  "version": "bce4b4ec88147bf131513f6d50b90cb7469565f39bb164b8d47d970e7ca6d0e3",
   "units": {
     "address_validation": {
       "defs": {
@@ -10352,6 +10352,81 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ListAuthorArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "author",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "article"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "video"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "slideshow"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "liveblog"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "createdAt:desc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "createdAt:asc"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ListAuthorsArgs": {
           "k": "object",
           "props": [
@@ -10616,6 +10691,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listAuthorArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListAuthorArticlesArgs"
+            },
+            "optional": false
+          }
+        ],
         "getLiveStream": [],
         "listLatestVideos": [
           {
@@ -10702,24 +10787,25 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getLiveBlog": "edda0a9bc32c6cd6",
-        "getPhotoGallery": "a0afa3d80c872020",
-        "getExitPoll": "9c6ae3bb55e334ae",
-        "listShowEpisodes": "a1bc345a9496ec61",
-        "listAuthors": "3bdbef46ede9daf3",
-        "getAuthor": "db351cdb9511d1e7",
-        "getLiveStream": "ee66147a19097430",
-        "listLatestVideos": "301b04d0f3cc602b",
-        "listSections": "4b5b9886afe2cdbb",
-        "listSectionStories": "0dec50aeaef900f5",
-        "listShows": "4b5b9886afe2cdbb",
-        "listTopicStories": "247c6aaebfbbd427",
-        "getVideoTranscript": "0b93fefc48c5e311",
-        "getVideo": "ca8dddbdb875964b",
-        "listTopStories": "9234e54c9502fcee",
-        "getArticle": "a3b00295e0287a9d",
-        "searchNews": "355169eaf08a37ea",
-        "listLatestStories": "fbbd3956c79e5b4c"
+        "getLiveBlog": "2fe90191c028d9ae",
+        "getPhotoGallery": "7bbea15b0dd9ff58",
+        "getExitPoll": "e69c354005e6e1a9",
+        "listShowEpisodes": "79dbbdacc38862cb",
+        "listAuthors": "d7b51517865983a3",
+        "getAuthor": "81d108d2744c06ae",
+        "listAuthorArticles": "ba18997792f95a9f",
+        "getLiveStream": "348aa19c9687ba4f",
+        "listLatestVideos": "0f8c2900b2e28109",
+        "listSections": "00f985268068a493",
+        "listSectionStories": "a044c9fa5027c87c",
+        "listShows": "00f985268068a493",
+        "listTopicStories": "0cb3a2ef5f261674",
+        "getVideoTranscript": "9db66592bd93661b",
+        "getVideo": "b07bd42f938719b7",
+        "listTopStories": "61f6e9ee04d64cba",
+        "getArticle": "658df92162c4d428",
+        "searchNews": "f1273558546a149b",
+        "listLatestStories": "1c5c0d1deece0a7b"
       }
     },
     "providers.abercrombie": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 28f190ddd6a57d8c0d1102b3f639fe41a58c51b49096d758f33a4a1da50a1dc4
-# 103 capabilities, 1346 providers, 8581 typed functions, 20 refused.
+# Manifest version: bce4b4ec88147bf131513f6d50b90cb7469565f39bb164b8d47d970e7ca6d0e3
+# 103 capabilities, 1346 providers, 8582 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -5035,6 +5035,24 @@ class Prv_abcnews_AuthorSocial_Out(TypedDict):
     platform: str
     handle: str | None
     url: str
+
+class Prv_abcnews_ListAuthorArticlesArgs_In(TypedDict):
+    author: str
+    type: NotRequired[Literal["article"] | Literal["video"] | Literal["slideshow"] | Literal["liveblog"]]
+    section: NotRequired[str]
+    sort: NotRequired[Literal["createdAt:desc"] | Literal["createdAt:asc"]]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_abcnews_AuthorArticles_Out(TypedDict):
+    author: str
+    total: float
+    offset: float
+    nextOffset: float | None
+    items: list[Prv_abcnews_StoryRow_Out]
+    typeCounts: Mapping[str, float]
+    coverage: Prv_abcnews_ListCoverage_Out
+    warnings: NotRequired[list[str]]
 
 class Prv_abcnews_LiveStream_Out(TypedDict):
     title: str | None
@@ -144381,6 +144399,11 @@ class Prv_abcnews(Protocol):
     async def getAuthor(self, args: Prv_abcnews_GetAuthorArgs_In, /) -> Prv_abcnews_Author_Out:
         """Read an ABC News journalist's page by profile URL or slug: name, role, bio, bureaus,
         desk, social accounts and recent stories when the site lists any.
+        """
+
+    async def listAuthorArticles(self, args: Prv_abcnews_ListAuthorArticlesArgs_In, /) -> Prv_abcnews_AuthorArticles_Out:
+        """List the stories one ABC News journalist wrote, by name or profile URL, newest or oldest
+        first, with section filter, paging and the total count.
         """
 
     async def getLiveStream(self, /) -> Prv_abcnews_LiveStream_Out:
