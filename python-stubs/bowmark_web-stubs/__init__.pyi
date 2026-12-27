@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 38000bcd3616f7377fcb9ad31956859486f2005d32195a19bb38728b2a357394
-# 103 capabilities, 1334 providers, 8497 typed functions, 20 refused.
+# Manifest version: eb37834edc88b0fdf398f1417415f946c10473d95d411d9d670d3ee2b2fc5411
+# 103 capabilities, 1335 providers, 8503 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4879,6 +4879,7 @@ class Prv_aauto_AautoSearchResult_Out(TypedDict):
     query: str
     totalResults: float
     products: list[Prv_aauto_AautoSearchProduct_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_aauto_AautoSearchProduct_Out(TypedDict):
     id: str
@@ -7490,6 +7491,14 @@ class Prv_airbnb_updateProfile_args_In(TypedDict):
 class Prv_airbnb_AirbnbProfileUpdate_Out(TypedDict):
     userId: str
     updated: Literal[True]
+
+class Prv_airbnb_changeProfilePhoto_args_In(TypedDict):
+    imageBase64: str
+
+class Prv_airbnb_AirbnbProfilePhotoUpdate_Out(TypedDict):
+    userId: str
+    updated: Literal[True]
+    photoUrl: str | None
 
 class Prv_airbnb_listWishlists_args_In(TypedDict):
     limit: NotRequired[float]
@@ -36739,6 +36748,34 @@ class Prv_dice_DiceJobDetails_Out(TypedDict):
     description: str
     skills: list[str]
     warnings: list[str]
+
+class Prv_dickssportinggoods_search_arg0_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_dickssportinggoods_dickssportinggoodsProductSearch_Out(TypedDict):
+    results: list[Prv_dickssportinggoods_dickssportinggoodsProduct_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_dickssportinggoods_dickssportinggoodsProduct_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    price: float | None
+    priceMax: float | None
+    listPrice: float | None
+    onSale: bool | None
+    minimumAdvertisedPrice: bool
+    rating: float | None
+    reviewCount: float
+    colors: list[str]
+    url: str
+    imageUrl: str | None
 
 class Prv_dictionary_DictionarySearchArgs_In(TypedDict):
     query: str
@@ -100645,6 +100682,116 @@ class Prv_realestate_com_au_RealEstateListing_Out(TypedDict):
     imageUrl: str | None
     description: str | None
 
+class Prv_realtor_findLocation_args_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_realtor_findLocation_return_Out(TypedDict):
+    locations: list[Prv_realtor_RealtorLocation_Out]
+    coverage: Prv_realtor_ListCoverage_Out
+
+class Prv_realtor_RealtorLocation_Out(TypedDict):
+    id: str
+    areaType: str
+    slugId: str | None
+    city: str | None
+    stateCode: str | None
+    postalCode: str | None
+    neighborhood: str | None
+    county: str | None
+    school: str | None
+    address: str | None
+
+class Prv_realtor_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_realtor_searchHomes_args_In(TypedDict):
+    location: str
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    minBeds: NotRequired[float]
+    minBaths: NotRequired[float]
+    sort: NotRequired[Literal["newest"] | Literal["priceAsc"] | Literal["priceDesc"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_realtor_searchHomes_return_Out(TypedDict):
+    location: str
+    total: float
+    page: float
+    hasMore: bool
+    homes: list[Prv_realtor_RealtorHomeSummary_Out]
+    coverage: Prv_realtor_ListCoverage_Out
+
+class Prv_realtor_RealtorHomeSummary_Out(TypedDict):
+    propertyId: str
+    listingId: str | None
+    status: str | None
+    price: float | None
+    listedAt: str | None
+    url: str | None
+    address: str | None
+    city: str | None
+    stateCode: str | None
+    postalCode: str | None
+    latitude: float | None
+    longitude: float | None
+    beds: float | None
+    baths: float | None
+    sqft: float | None
+    lotSqft: float | None
+    yearBuilt: float | None
+    propertyType: str | None
+    photoUrl: str | None
+    brokerage: str | None
+
+class Prv_realtor_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_realtor_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_realtor_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_realtor_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_realtor_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_realtor_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_realtor_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_realtor_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_recreation_gov_SearchCampgroundsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -108082,11 +108229,17 @@ class Prv_shein_sheinStore_Out(TypedDict):
 
 class Prv_shein_SheinListStoreProductsArgs_In(TypedDict):
     storeCode: str
+    limit: NotRequired[float | str]
+    after: NotRequired[str]
 
 class Prv_shein_sheinTrendingSearch_Out(TypedDict):
     word: str
     wordId: str | None
     type: str | None
+
+class Prv_shein_SheinGridArgs_In(TypedDict):
+    limit: NotRequired[float | str]
+    after: NotRequired[str]
 
 class Prv_shein_sheinOrder_Out(TypedDict):
     orderId: str
@@ -142637,8 +142790,8 @@ class Prv_aauto(Protocol):
 
     async def search(self, query: str, opts: Prv_aauto_search_opts_In | None = None, /) -> Prv_aauto_AautoSearchResult_Out:
         """Reads 1A Auto's own search-results page for `query` — real price, brand, category and
-        product URL per row, plus the site's own total-match count. `limit` truncates the first
-        results page (the site itself paginates; this reads only the first page).
+        product URL per row, plus the site's own total-match count. `limit` is 10 by default
+        (one page of the site) and at most 100.
         """
 
     async def getProduct(self, url: str, /) -> Prv_aauto_AautoProduct_Out:
@@ -143794,10 +143947,11 @@ class Prv_airbnb(Protocol):
         airbnb.com/s does: optional `checkin`/`checkout` (`YYYY-MM-DD`), guest counts (`adults`,
         `children`, `infants`, `pets`) and filters (`minPrice`/`maxPrice` per night in the
         site's currency, `roomType`, `minBedrooms`, `minBeds`, `minBathrooms`); `page` (1-15,
-        default 1) walks the results 18 at a time. Returns each place's title, subtitle, star
-        rating, review count, the site's own display price string with what it covers
-        (`priceQualifier`, e.g. "for 2 nights": a stay total, not a nightly rate), cover photo
-        and `/rooms/<id>` url.
+        default 1) walks the results 18 at a time (Airbnb ranks each read afresh, so a few
+        places can come back on a later page: drop repeats by url). Returns each place's title,
+        subtitle, star rating, review count, the site's own display price string with what it
+        covers (`priceQualifier`, e.g. "for 2 nights": a stay total, not a nightly rate), cover
+        photo and `/rooms/<id>` url.
         """
 
     async def getListing(self, args: Prv_airbnb_getListing_args_In, /) -> Prv_airbnb_AirbnbListingAvailability_Out:
@@ -143869,6 +144023,13 @@ class Prv_airbnb(Protocol):
         Only that field; location, work and languages are not editable here. Runs through the
         caller's own Chrome when Bowmark Buddy is attached, otherwise from a saved Airbnb
         sign-in; with neither, the run pauses for the caller to sign in.
+        """
+
+    async def changeProfilePhoto(self, args: Prv_airbnb_changeProfilePhoto_args_In, opts: ConnectionOption | None = None, /) -> Prv_airbnb_AirbnbProfilePhotoUpdate_Out:
+        """SIGNED IN — CHANGES the profile photo on the caller's own Airbnb account: `{ imageBase64
+        }`, a JPEG of at least 32x32 pixels and at most 10 MB. Returns the uploaded photo's url.
+        Runs through the caller's own Chrome when Bowmark Buddy is attached, otherwise from a
+        saved Airbnb sign-in; with neither, the run pauses for the caller to sign in.
         """
 
     async def listWishlists(self, args: Prv_airbnb_listWishlists_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_airbnb_AirbnbWishlists_Out:
@@ -150663,9 +150824,10 @@ class Prv_canadacomputers(Protocol):
 
     async def search(self, args: Prv_canadacomputers_CanadaComputersSearchArgs_In | str, /) -> Prv_canadacomputers_CanadaComputersSearchResult_Out:
         """Searches canadacomputers.com (Canada Computers & Electronics) for a product, e.g. "rtx
-        5070", and returns the first page of matches: title, SKU, product URL, price in CAD,
-        regular price and sale flag, and stock — available online (ship/order) and available in
-        store for pickup, with the site's own status labels.
+        5070", and returns its matches (the first 12, or up to `limit`, at most 120): title,
+        SKU, product URL, price in CAD, regular price and sale flag, and stock — available
+        online (ship/order) and available in store for pickup, with the site's own status
+        labels.
         """
 
 class Prv_cancer(Protocol):
@@ -157415,12 +157577,17 @@ class Prv_dice(Protocol):
         """
 
 class Prv_dickssportinggoods(Protocol):
-    """DICK'S Sporting Goods' own storefront — product search, product detail, store-level
-    stock and store locator. The store locator is callable now: it finds stores near a ZIP
-    or a city with full address, phone, per-day trading and curbside hours, and in-store
-    services. The other four declared functions are still stubs, walled behind the main
-    storefront host.
+    """DICK'S Sporting Goods' own storefront. Product search returns names, brands, current and
+    list prices, ratings, colours, images and product links. The store locator finds stores
+    near a ZIP or a city with address, phone, trading and curbside hours and in-store
+    services. Product detail, stock and the weekly ad are not built.
     """
+
+    async def search(self, arg0: Prv_dickssportinggoods_search_arg0_In, /) -> Prv_dickssportinggoods_dickssportinggoodsProductSearch_Out:
+        """Search DICK'S Sporting Goods products by keyword: name, brand, current price, list
+        price, rating, colours, image and product URL. `limit` defaults to 24 (max 96); `page`
+        starts at 1.
+        """
 
     # UNTYPED, DELIBERATELY OMITTED — `findStores` declares no types for its
     # argument, so there is no honest signature to emit.
@@ -173959,15 +174126,15 @@ class Prv_letterboxd(Protocol):
 
     async def searchFilms(self, args: Prv_letterboxd_searchFilms_args_In, /) -> list[Prv_letterboxd_LetterboxdMemberFilm_Out]:
         """Finds films by title words — { query: "parasite" }, with `limit` capping rows (default
-        20, max 100). Returns slug, title, year and URL per hit, best match first; the slug is
-        what `film` takes.
+        20, which is all the site's own search shows). Returns slug, title, year and URL per
+        hit, best match first; the slug is what `film` takes.
         """
 
     async def searchMembers(self, args: Prv_letterboxd_searchMembers_args_In, /) -> list[Prv_letterboxd_LetterboxdMemberHit_Out]:
         """Finds letterboxd members by name or username — { query: "david" }, with `limit` capping
-        rows (default 20, max 100). Returns username, displayName, profileUrl, avatarUrl and
-        badge (patron / pro / null) per member; the username is what `memberFilms` and
-        `memberDiary` take.
+        rows (default 20, which is all the site's own search shows). Returns username,
+        displayName, profileUrl, avatarUrl and badge (patron / pro / null) per member; the
+        username is what `memberFilms` and `memberDiary` take.
         """
 
     async def searchLists(self, args: Prv_letterboxd_searchLists_args_In, /) -> Prv_letterboxd_searchLists_return_Out:
@@ -181652,8 +181819,8 @@ class Prv_nytimes(Protocol):
         """
 
     async def searchArticles(self, query: str, limit: float | None = None, offset: float | None = None, /) -> list[Prv_nytimes_NytimesSearchResult_Out]:
-        """Searches articles by keyword and returns paginated results with headlines, descriptions,
-        and metadata.
+        """Searches articles by keyword and returns headlines, descriptions, and metadata. Pages
+        with limit and offset within the first 100 hits the site gives a query.
         """
 
     async def getArticleComments(self, path: str, sort: Literal["newest"] | Literal["oldest"] | None = None, limit: float | None = None, offset: float | None = None, /) -> Prv_nytimes_NytimesArticleComments_Out:
@@ -186537,6 +186704,33 @@ class Prv_realestate_com_au(Protocol):
         sold or available date, photo, description and listing url.
         """
 
+class Prv_realtor(Protocol):
+    """Realtor.com US home listings: homes for sale, for rent and sold, one property's details,
+    value estimates, schools and market data, and the caller's saved homes and searches.
+    """
+
+    async def findLocation(self, args: Prv_realtor_findLocation_args_In, /) -> Prv_realtor_findLocation_return_Out:
+        """Turn words (a city, ZIP, neighborhood, school or street address) into realtor.com's
+        locations.
+        """
+
+    async def searchHomes(self, args: Prv_realtor_searchHomes_args_In, /) -> Prv_realtor_searchHomes_return_Out:
+        """Search US homes for sale in a city or ZIP, with price, bed and bath filters, sorting and
+        pages.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_realtor_signup_return_u0_Out | Prv_realtor_signup_return_u1_Out | Prv_realtor_signup_return_u2_Out | Prv_realtor_signup_return_u3_Out:
+        """Makes a NEW Realtor.com account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_realtor_confirmSignup_return_u0_Out | Prv_realtor_confirmSignup_return_u1_Out | Prv_realtor_confirmSignup_return_u2_Out | Prv_realtor_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_recreation_gov(Protocol):
     """Find federal campgrounds (national parks, forests, Army Corps lakes) on recreation.gov
     and check which campsites are bookable on given nights.
@@ -188196,7 +188390,8 @@ class Prv_rottentomatoes(Protocol):
         """Read one movie or TV series on Rotten Tomatoes: Tomatometer (critic %, average rating,
         review count, liked/not-liked, Certified Fresh) and Popcornmeter (audience %, average
         rating, rating-count band, Verified Hot), plus year, release date, rating, genres and
-        synopsis. Takes a /m/… or /tv/… path or its URL.
+        synopsis. Takes a /m/… or /tv/… path or its URL; one season is getTvSeason, one episode
+        getTvEpisode.
         """
 
     async def getCriticReviews(self, path: str, options: Prv_rottentomatoes_RtReviewOptions_In | None = None, /) -> Prv_rottentomatoes_RtCriticReviews_Out:
@@ -189988,8 +190183,10 @@ class Prv_shein(Protocol):
         """
 
     async def listStoreProducts(self, args: Prv_shein_SheinListStoreProductsArgs_In, /) -> list[Prv_shein_sheinProduct_Out]:
-        """The first page of products a marketplace store sells (about 20) — title, price, image
-        and product page URL. Takes the `storeCode` `getStore` returns.
+        """The products a marketplace store sells — title, price, image and product page URL. Takes
+        the `storeCode` `getStore` returns. 40 at a time unless `limit` says otherwise (120 at
+        most); the answer carries `coverage` with how many the site holds, and
+        `coverage.nextCursor` passed back as `after` reads the next ones.
         """
 
     async def listTrendingSearches(self, /) -> list[Prv_shein_sheinTrendingSearch_Out]:
@@ -189998,14 +190195,18 @@ class Prv_shein(Protocol):
         typed, so this takes no query.
         """
 
-    async def listNewArrivals(self, /) -> list[Prv_shein_sheinProduct_Out]:
+    async def listNewArrivals(self, args: Prv_shein_SheinGridArgs_In | None = None, /) -> list[Prv_shein_sheinProduct_Out]:
         """The products on Shein's New In page — title, price, image and product page URL for each,
-        newest first as the page orders them.
+        newest first as the page orders them. 40 at a time unless `limit` says otherwise (120 at
+        most); the answer carries `coverage` with how many the site holds, and
+        `coverage.nextCursor` passed back as `after` reads the next ones.
         """
 
-    async def listFlashSale(self, /) -> list[Prv_shein_sheinProduct_Out]:
+    async def listFlashSale(self, args: Prv_shein_SheinGridArgs_In | None = None, /) -> list[Prv_shein_sheinProduct_Out]:
         """The products on Shein's Sale tab (its discounted grid; the site has no separate Flash
-        Sale page) — title, sale price, image and product page URL for each.
+        Sale page) — title, sale price, image and product page URL for each. 40 at a time unless
+        `limit` says otherwise (120 at most); the answer carries `coverage` with how many the
+        site holds, and `coverage.nextCursor` passed back as `after` reads the next ones.
         """
 
     async def listOrders(self, opts: ConnectionOption | None = None, /) -> list[Prv_shein_sheinOrder_Out]:
@@ -205476,6 +205677,7 @@ class BowmarkProviders(Protocol):
     rakuten: Prv_rakuten
     rawstory_com: Prv_rawstory_com
     realestate_com_au: Prv_realestate_com_au
+    realtor: Prv_realtor
     recreation_gov: Prv_recreation_gov
     recruitee: Prv_recruitee
     redbull: Prv_redbull
