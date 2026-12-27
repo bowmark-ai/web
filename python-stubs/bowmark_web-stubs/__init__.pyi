@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7b3323e857e98e9be10a14ec32f3ef6b4781469c3abe666bbcf8c080805b10f4
-# 103 capabilities, 1339 providers, 8530 typed functions, 20 refused.
+# Manifest version: 51ff47a3f3317ba83a3c7fe34746246c346ffc7a4ecdec7977e4d56cda8d7977
+# 103 capabilities, 1340 providers, 8541 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -6631,6 +6631,67 @@ class Prv_affirm_affirmStorePage_Out_faqs_item_Out(TypedDict):
     question: str
     answer: str
 
+class Prv_affirm_searchStores_args_In(TypedDict):
+    query: str
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_affirm_affirmStoreSearch_Out(TypedDict):
+    query: str
+    total: float
+    stores: list[Prv_affirm_affirmStoreSearch_Out_stores_item_Out]
+    warnings: list[str]
+    coverage: Prv_affirm_ListCoverage_Out
+
+class Prv_affirm_affirmStoreSearch_Out_stores_item_Out(TypedDict):
+    name: str
+    merchantId: str | None
+    categories: list[str]
+    zeroAprOffer: bool
+    merchantUrl: str | None
+    storePageSlug: str | None
+
+class Prv_affirm_estimatePayments_args_In(TypedDict):
+    amount: float
+    merchantPublicKey: str
+
+class Prv_affirm_affirmPaymentEstimate_Out(TypedDict):
+    amount: float
+    merchantPublicKey: str
+    merchantId: str | None
+    monthlyPayment: float | None
+    zeroAprAvailable: bool
+    loanType: str | None
+    message: str
+
+class Prv_affirm_affirmWalletOptionList_Out(TypedDict):
+    results: list[Prv_affirm_affirmWalletOptionList_Out_results_item_Out]
+    total: float
+    page: float
+    pageCount: float
+    returned: float
+    warnings: list[str]
+
+class Prv_affirm_affirmWalletOptionList_Out_results_item_Out(TypedDict):
+    name: str
+    howToPay: str
+
+class Prv_affirm_affirmCardPage_Out(TypedDict):
+    url: str
+    title: str
+    description: str | None
+    sections: list[Prv_affirm_affirmCardPage_Out_sections_item_Out]
+    faqs: list[Prv_affirm_affirmCardPage_Out_faqs_item_Out]
+    disclaimers: list[str]
+
+class Prv_affirm_affirmCardPage_Out_sections_item_Out(TypedDict):
+    heading: str | None
+    text: str
+
+class Prv_affirm_affirmCardPage_Out_faqs_item_Out(TypedDict):
+    question: str
+    answer: str
+
 class Prv_agakhanhospitals_getHospitalInfo_location_u1_In(TypedDict):
     location: str
 
@@ -7944,6 +8005,74 @@ class Prv_albertsons_AlbertsonsDeal_Out(TypedDict):
     imageUrl: str | None
     flyerName: str
     flyerId: float
+
+class Prv_alexandria_firecrawl_dev_listProviders_args_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_alexandria_firecrawl_dev_alexandria_firecrawl_devProviderPage_Out(TypedDict):
+    results: list[Prv_alexandria_firecrawl_dev_alexandria_firecrawl_devProvider_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_alexandria_firecrawl_dev_alexandria_firecrawl_devProvider_Out(TypedDict):
+    id: str
+    name: str
+    domain: str | None
+    category: str
+    summary: str
+    toolCount: float
+    calls: float | None
+    url: str
+
+class Prv_alexandria_firecrawl_dev_getProvider_args_In(TypedDict):
+    provider: str
+
+class Prv_alexandria_firecrawl_dev_alexandria_firecrawl_devProviderDetail_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    categories: list[str]
+    exampleQuestions: list[str]
+    tools: list[Prv_alexandria_firecrawl_dev_alexandria_firecrawl_devToolSummary_Out]
+    url: str
+
+class Prv_alexandria_firecrawl_dev_alexandria_firecrawl_devToolSummary_Out(TypedDict):
+    tool: str
+    name: str
+    summary: str
+    credits: float | None
+    pricedPer: Literal["call"] | Literal["record"]
+    qualityPercent: float | None
+    url: str
+
+class Prv_alexandria_firecrawl_dev_getTool_args_In(TypedDict):
+    provider: str
+    tool: str
+
+class Prv_alexandria_firecrawl_dev_alexandria_firecrawl_devToolDetail_Out(TypedDict):
+    provider: str
+    tool: str
+    title: str
+    description: str | None
+    credits: float | None
+    pricedPer: Literal["call"] | Literal["record"]
+    options: list[Prv_alexandria_firecrawl_dev_alexandria_firecrawl_devToolDetail_Out_options_item_Out]
+    exampleRequest: str | None
+    exampleResponse: str | None
+    url: str
+
+class Prv_alexandria_firecrawl_dev_alexandria_firecrawl_devToolDetail_Out_options_item_Out(TypedDict):
+    name: str
+    type: str
+    required: bool
+    description: str
+    example: str | None
 
 class Prv_alibaba_searchProducts_args_In(TypedDict):
     query: str
@@ -74008,6 +74137,69 @@ class Prv_lego_LegoIdea_Out(TypedDict):
     isExpired: bool
     publishedAt: str | None
     supportEndingAt: str | None
+
+class Prv_lego_GetIdeasProjectArgs_In(TypedDict):
+    project: str
+
+class Prv_lego_LegoIdeaProject_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    creator: str | None
+    description: str
+    supporterMessage: str | None
+    state: str
+    isGatheringSupport: bool
+    supportCount: float
+    commentsCount: float
+    officialCommentsCount: float
+    achievedSupport: bool
+    soldOut: bool
+    publishedAt: str | None
+    stateEnteredAt: str | None
+    supportEndingAt: str | None
+    daysLeft: float | None
+    tags: list[str]
+    images: list[str]
+
+class Prv_lego_AddToBagArgs_In(TypedDict):
+    product: str
+    quantity: NotRequired[float]
+    locale: NotRequired[str]
+
+class Prv_lego_LegoBag_Out(TypedDict):
+    items: list[Prv_lego_LegoBag_Out_items_item_Out]
+    itemCount: float
+    total: str | None
+    currency: str | None
+    bagUrl: str
+
+class Prv_lego_LegoBag_Out_items_item_Out(TypedDict):
+    lineId: str
+    productCode: str
+    name: str
+    url: str
+    quantity: float
+    lineTotal: str | None
+
+class Prv_lego_GetBagArgs_In(TypedDict):
+    locale: NotRequired[str]
+
+class Prv_lego_LegoWishlists_Out(TypedDict):
+    wishlists: list[Prv_lego_LegoWishlists_Out_wishlists_item_Out]
+
+class Prv_lego_LegoWishlists_Out_wishlists_item_Out(TypedDict):
+    id: str
+    name: str
+    items: list[Prv_lego_LegoWishlists_Out_wishlists_item_Out_items_item_Out]
+
+class Prv_lego_LegoWishlists_Out_wishlists_item_Out_items_item_Out(TypedDict):
+    lineId: str
+    productCode: str
+    name: str
+    url: str
+    price: str | None
+    addedAt: str | None
 
 class Prv_lemlist_LemlistCampaignList_Out(TypedDict):
     campaigns: list[Prv_lemlist_LemlistCampaign_Out]
@@ -142418,7 +142610,7 @@ class Cap_reviews(Protocol):
     to one row shape and left unscored.
     """
 
-    async def forCompany(self, args: Cap_reviews_ForCompanyArgs_In, options: Cap_reviews_forCompany_options_In, /) -> Cap_reviews_CompanyReviews_Out:
+    async def forCompany(self, args: Cap_reviews_ForCompanyArgs_In, options: Cap_reviews_forCompany_options_In | None = None, /) -> Cap_reviews_CompanyReviews_Out:
         """One company's public customer feedback from G2, Trustpilot and Reddit, in parallel, as
         one list of raw rows (`{ name: "Linear", domain: "linear.app" }`). G2 is matched by
         `domain`, then by NAME, and left null with a warning naming the candidates when it is
@@ -143801,7 +143993,7 @@ class Prv_actblue(Protocol):
     limit).
     """
 
-    async def searchDirectory(self, args: Prv_actblue_actblueSearchArgs_In, /) -> Prv_actblue_actblueEntityPage_Out:
+    async def searchDirectory(self, args: Prv_actblue_actblueSearchArgs_In | None = None, /) -> Prv_actblue_actblueEntityPage_Out:
         """DEFAULT for a bare "secure.actblue.com": call searchDirectory({}) at once. Searches the
         ActBlue directory by name (candidate, committee, cause); returns each entity with its
         donate form url; page sizes vary, follow nextPageHint.
@@ -143931,7 +144123,7 @@ class Prv_adminrules_utah_gov(Protocol):
     citations.
     """
 
-    async def getRule(self, rule: str, offset: float, limit: float, /) -> Prv_adminrules_utah_gov_AdminrulesUtahRule_Out:
+    async def getRule(self, rule: str, offset: float | None = None, limit: float | None = None, /) -> Prv_adminrules_utah_gov_AdminrulesUtahRule_Out:
         """Reads the current text of one Utah Administrative Code rule from the Office of
         Administrative Rules, no login. rule is the rule number as the code writes it (e.g.
         "R414-70", Medicaid durable medical equipment). Returns metadata plus the rule
@@ -144094,7 +144286,7 @@ class Prv_adp_recruiting(Protocol):
     and posting link, live off the site's own public JSON.
     """
 
-    async def listJobs(self, company: str, options: Prv_adp_recruiting_AdpRecruitingListOptions_In, /) -> Prv_adp_recruiting_AdpRecruitingBoard_Out:
+    async def listJobs(self, company: str, options: Prv_adp_recruiting_AdpRecruitingListOptions_In | None = None, /) -> Prv_adp_recruiting_AdpRecruitingBoard_Out:
         """Open jobs on one ADP career site, live, until `maxJobs` (default 200, at most 1000).
         `company` is the career-site URL: a Workforce Now Career Center link
         ("https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=a7d85d0d-fc6b-44ce-9b96-3bcf63b801e7";
@@ -144179,6 +144371,20 @@ class Prv_affirm(Protocol):
 
     async def getStore(self, args: Prv_affirm_getStore_args_In, /) -> Prv_affirm_affirmStorePage_Out:
         """Read one store's Affirm page: how to pay with Affirm there and its FAQ."""
+
+    async def searchStores(self, args: Prv_affirm_searchStores_args_In, /) -> Prv_affirm_affirmStoreSearch_Out:
+        """Find stores that take Affirm by name, with the categories each is listed in."""
+
+    async def estimatePayments(self, args: Prv_affirm_estimatePayments_args_In, /) -> Prv_affirm_affirmPaymentEstimate_Out:
+        """The monthly payment a given store would show for a price through Affirm; needs the
+        store's public key.
+        """
+
+    async def listWalletOptions(self, /) -> Prv_affirm_affirmWalletOptionList_Out:
+        """List how to pay with Affirm through Apple Pay, Google Pay, Shop Pay and Amazon."""
+
+    async def getAffirmCard(self, /) -> Prv_affirm_affirmCardPage_Out:
+        """Read the Affirm Card's public page: how it works and its FAQ."""
 
 class Prv_agakhanhospitals(Protocol):
     """Reads the Aga Khan Hospital, Kisumu (AKHK)'s public contact info, department leadership
@@ -144760,6 +144966,29 @@ class Prv_albertsons(Protocol):
         flyer: the broader sibling of getWeeklyAd.
         """
 
+class Prv_alexandria_firecrawl_dev(Protocol):
+    """Firecrawl Alexandria (alexandria.firecrawl.dev), a library of data providers for AI
+    agents: search the providers, read one provider's tools, and read a tool's inputs and
+    credit price.
+    """
+
+    async def listProviders(self, args: Prv_alexandria_firecrawl_dev_listProviders_args_In | None = None, /) -> Prv_alexandria_firecrawl_dev_alexandria_firecrawl_devProviderPage_Out:
+        """Searches the data providers in Firecrawl Alexandria's library. `query` words must all
+        appear in a provider's name, domain, category or description; `category` is one of the
+        site's headings, e.g. "Finance". 25 rows a page unless `limit` says otherwise (up to
+        200).
+        """
+
+    async def getProvider(self, args: Prv_alexandria_firecrawl_dev_getProvider_args_In, /) -> Prv_alexandria_firecrawl_dev_alexandria_firecrawl_devProviderDetail_Out:
+        """Reads one data provider by id, domain or name: description, categories, example
+        questions and every tool with its credit price.
+        """
+
+    async def getTool(self, args: Prv_alexandria_firecrawl_dev_getTool_args_In, /) -> Prv_alexandria_firecrawl_dev_alexandria_firecrawl_devToolDetail_Out:
+        """Reads one provider tool: its request options, credit price per call, example request and
+        example response. It describes the tool and does not run it.
+        """
+
 class Prv_alibaba(Protocol):
     """Search and browse products on Alibaba's B2B marketplace; read product details, reviews,
     and supplier information.
@@ -144836,7 +145065,7 @@ class Prv_alibaba(Protocol):
         activity counts. Pauses for sign-in when the caller has none.
         """
 
-    async def listMessages(self, args: Prv_alibaba_alibabaListConversationsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaConversationList_Out:
+    async def listMessages(self, args: Prv_alibaba_alibabaListConversationsArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaConversationList_Out:
         """The signed-in buyer's supplier messages, newest conversation first: the same rows as
         listConversations (conversationId, supplier, last message, `lastFrom`, time, unread
         count). To read all the messages of one, pass its conversationId to getThread. Pauses
@@ -144875,7 +145104,7 @@ class Prv_alibaba(Protocol):
         for sign-in when the caller has none.
         """
 
-    async def listConversations(self, args: Prv_alibaba_alibabaListConversationsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaConversationList_Out:
+    async def listConversations(self, args: Prv_alibaba_alibabaListConversationsArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaConversationList_Out:
         """The signed-in buyer's supplier conversations, newest first: conversationId, the
         supplier, last message, who wrote it (`lastFrom`), time and unread count. The answer
         carries `coverage`; pass `coverage.nextCursor` back as `after` (or `nextCursor` as
@@ -145928,7 +146157,7 @@ class Prv_apkmirror(Protocol):
         latest version with its upload date and size; paged with page.
         """
 
-    async def listLatestUploads(self, args: Prv_apkmirror_ApkmirrorPageArgs_In, /) -> Prv_apkmirror_listLatestUploads_return_Out:
+    async def listLatestUploads(self, args: Prv_apkmirror_ApkmirrorPageArgs_In | None = None, /) -> Prv_apkmirror_listLatestUploads_return_Out:
         """Lists the newest APK uploads on APKMirror (10 per page, newest first) from the site's
         RSS feed, with title, app name, version, developer, upload time and release link; paged
         with page.
@@ -146049,12 +146278,12 @@ class Prv_apod_nasa_gov(Protocol):
     credit and image URL
     """
 
-    async def getPictureOfTheDay(self, args: Prv_apod_nasa_gov_apodPictureArgs_In, /) -> Prv_apod_nasa_gov_apodPicture_Out:
+    async def getPictureOfTheDay(self, args: Prv_apod_nasa_gov_apodPictureArgs_In | None = None, /) -> Prv_apod_nasa_gov_apodPicture_Out:
         """Today's Astronomy Picture of the Day (or a recent date): title, explanation, credit,
         image URL
         """
 
-    async def listPictures(self, args: Prv_apod_nasa_gov_apodListArgs_In, /) -> Prv_apod_nasa_gov_apodPictureList_Out:
+    async def listPictures(self, args: Prv_apod_nasa_gov_apodListArgs_In | None = None, /) -> Prv_apod_nasa_gov_apodPictureList_Out:
         """The recent Astronomy Pictures of the Day: date, title and page URL, newest first"""
 
 class Prv_app_store(Protocol):
@@ -146489,7 +146718,7 @@ class Prv_applicantpro(Protocol):
     the site's own JSON list, with its keyword filter.
     """
 
-    async def listJobs(self, company: str, options: Prv_applicantpro_ApplicantProListOptions_In, /) -> Prv_applicantpro_ApplicantProBoard_Out:
+    async def listJobs(self, company: str, options: Prv_applicantpro_ApplicantProListOptions_In | None = None, /) -> Prv_applicantpro_ApplicantProBoard_Out:
         """Open jobs on one ApplicantPro career site, live, until `maxJobs` (default 200, at most
         1000). `company` is the career-site URL ("https://harneydh.applicantpro.com/jobs/");
         `query` is the site's own keyword filter. The list is one request; `details` (default
@@ -146506,7 +146735,7 @@ class Prv_apploi(Protocol):
     Apploi's own search endpoint.
     """
 
-    async def searchJobs(self, options: Prv_apploi_ApploiSearchOptions_In, /) -> Prv_apploi_ApploiResults_Out:
+    async def searchJobs(self, options: Prv_apploi_ApploiSearchOptions_In | None = None, /) -> Prv_apploi_ApploiResults_Out:
         """Open jobs across Apploi (most US nursing homes and senior-care operators), live, until
         `maxJobs`. Filter by `state` (GA or Georgia), `city` and a keyword; `employer` keeps the
         postings whose employer name contains it, a whole word or part of one ("Avir"; "Harbor"
@@ -146892,13 +147121,13 @@ class Prv_asendia(Protocol):
         languages offered and whether tracking needs a captcha.
         """
 
-    async def getBrandedUrlConfig(self, tenant: str, /) -> Prv_asendia_AsendiaBrandedUrlConfig_Out:
+    async def getBrandedUrlConfig(self, tenant: str | None = None, /) -> Prv_asendia_AsendiaBrandedUrlConfig_Out:
         """Reads a branded Asendia tracking portal's settings by its host (default
         track.asendia.com): brand name, welcome and button text, colours, logo and the contact,
         legal and privacy links.
         """
 
-    async def getTranslations(self, locale: str, /) -> Prv_asendia_AsendiaTranslations_Out:
+    async def getTranslations(self, locale: str | None = None, /) -> Prv_asendia_AsendiaTranslations_Out:
         """Reads the Asendia tracking portal's UI strings (the 'common' i18n namespace) for one
         locale, default English.
         """
@@ -147018,7 +147247,7 @@ class Prv_athenahealth(Protocol):
         text. THROWS on a path the site does not publish (404) or another host.
         """
 
-    async def listPages(self, args: Prv_athenahealth_athenahealthListArgs_In, /) -> Prv_athenahealth_athenahealthListPage_Out:
+    async def listPages(self, args: Prv_athenahealth_athenahealthListArgs_In | None = None, /) -> Prv_athenahealth_athenahealthListPage_Out:
         """Lists www.athenahealth.com pages from the site's own sitemap.xml, newest first, narrowed
         by section and by words in the url. No argument lists the 50 most recently modified
         pages.
@@ -147380,7 +147609,7 @@ class Prv_avature(Protocol):
     portal's own search page, with its keyword search.
     """
 
-    async def listJobs(self, company: str, options: Prv_avature_AvatureListOptions_In, /) -> Prv_avature_AvatureBoard_Out:
+    async def listJobs(self, company: str, options: Prv_avature_AvatureListOptions_In | None = None, /) -> Prv_avature_AvatureBoard_Out:
         """Open jobs on one Avature career portal, live, up to `maxJobs` (default 500, at most
         2000). `company` is the portal's URL ("https://jobs.lenovo.com/en_US/careers"); `query`
         is the portal's own keyword search. Throws, caller-fixable, when the address is not an
@@ -147636,7 +147865,7 @@ class Prv_baly_iq(Protocol):
     browse Baly Digital's mobile-credit and gift cards with denomination prices.
     """
 
-    async def listRestaurants(self, args: Prv_baly_iq_listRestaurants_args_In, /) -> Prv_baly_iq_BalyRestaurantPage_Out:
+    async def listRestaurants(self, args: Prv_baly_iq_listRestaurants_args_In | None = None, /) -> Prv_baly_iq_BalyRestaurantPage_Out:
         """DEFAULT for a bare "baly.iq": call listRestaurants({}) at once. Restaurants on Baly
         Food, one page at a time; pass area (from listAreas) for delivery fee, time and open
         status there.
@@ -147654,7 +147883,7 @@ class Prv_baly_iq(Protocol):
     async def listDigitalCategories(self, /) -> list[Prv_baly_iq_BalyDigitalCategory_Out]:
         """Baly Digital's card categories with how many cards each holds."""
 
-    async def searchDigitalProducts(self, args: Prv_baly_iq_searchDigitalProducts_args_In, /) -> Prv_baly_iq_BalyDigitalCardPage_Out:
+    async def searchDigitalProducts(self, args: Prv_baly_iq_searchDigitalProducts_args_In | None = None, /) -> Prv_baly_iq_BalyDigitalCardPage_Out:
         """Search or list Baly Digital's mobile credit, internet, game and gift cards."""
 
     async def getDigitalProduct(self, product: str, /) -> Prv_baly_iq_BalyDigitalProduct_Out:
@@ -148272,7 +148501,7 @@ class Prv_belk(Protocol):
     price, original price, brand, rating and product URL.
     """
 
-    async def browseCategory(self, args: Prv_belk_BelkBrowseArgs_In, /) -> Prv_belk_BelkProductPage_Out:
+    async def browseCategory(self, args: Prv_belk_BelkBrowseArgs_In | None = None, /) -> Prv_belk_BelkProductPage_Out:
         """DEFAULT for a bare "belk.com": call browseCategory() with no arguments for Belk's new
         arrivals. Lists the products in one belk.com category ("women", "shoes",
         "women-womens-clothing-dresses", "holiday-gifts") with price, original price, brand,
@@ -148963,7 +149192,7 @@ class Prv_bjs_com(Protocol):
         sign-in; read only.
         """
 
-    async def listClubs(self, args: Prv_bjs_com_ListClubsArgs_In, /) -> Prv_bjs_com_BjsClubList_Out:
+    async def listClubs(self, args: Prv_bjs_com_ListClubsArgs_In | None = None, /) -> Prv_bjs_com_BjsClubList_Out:
         """Every BJ's Wholesale Club location (city, club number, page URL) from bjs.com's
         club-locator sitemap, as one page { results, total }; optional { query } filters by city
         name or club number. Feed a row's clubNumber or url to getClub.
@@ -149017,7 +149246,7 @@ class Prv_bls(Protocol):
     any series (CPI, unemployment rate, payrolls, wages)
     """
 
-    async def getOccupationWages(self, title: str, location: str, /) -> Prv_bls_occupationWages_Out | None:
+    async def getOccupationWages(self, title: str, location: str | None = None, /) -> Prv_bls_occupationWages_Out | None:
         """What a job title is paid in a US state, from the government OEWS survey: 10th
         percentile, median and 90th percentile, hourly and yearly, e.g. ("Registered Nurse",
         "Atlanta, GA"). An ESTIMATE for the occupation, not one employer's pay. Falls back to
@@ -150527,7 +150756,7 @@ class Prv_brew7(Protocol):
     phone, and read the drink menu by category.
     """
 
-    async def listStores(self, args: Prv_brew7_brew7ListStoresArgs_In, /) -> Prv_brew7_brew7StorePage_Out:
+    async def listStores(self, args: Prv_brew7_brew7ListStoresArgs_In | None = None, /) -> Prv_brew7_brew7StorePage_Out:
         """Lists 7 Brew stands (state, city, street, page url) by state code alone (every stand in
         that state, complete) or state plus city.
         """
@@ -151355,7 +151584,7 @@ class Prv_campjellystone(Protocol):
         2 nights starting 30 days out), so run it with just the park. No sign-in; books nothing.
         """
 
-    async def listParks(self, args: Prv_campjellystone_ListParksArgs_In, /) -> Prv_campjellystone_JellystoneParkList_Out:
+    async def listParks(self, args: Prv_campjellystone_ListParksArgs_In | None = None, /) -> Prv_campjellystone_JellystoneParkList_Out:
         """Every Yogi Bear's Jellystone Park camp-resort on campjellystone.com (name, state, page
         URL), read from the site's sitemap, as one page { results, total }; optional { query,
         state } filters by name words or state. Feed a row's url (or its name) to
@@ -152466,12 +152695,12 @@ class Prv_census(Protocol):
         with the source where the page names one.
         """
 
-    async def listPressReleases(self, args: Prv_census_listPressReleases_args_In, /) -> Prv_census_CensusArticleList_Out:
+    async def listPressReleases(self, args: Prv_census_listPressReleases_args_In | None = None, /) -> Prv_census_CensusArticleList_Out:
         """Lists census.gov newsroom press releases, newest first, with title, date, topic, summary
         and URL.
         """
 
-    async def listPublications(self, args: Prv_census_listPublications_args_In, /) -> Prv_census_CensusArticleList_Out:
+    async def listPublications(self, args: Prv_census_listPublications_args_In | None = None, /) -> Prv_census_CensusArticleList_Out:
         """Lists census.gov library publications and reports, newest first, with title, date,
         topic, summary and URL.
         """
@@ -152481,12 +152710,12 @@ class Prv_census(Protocol):
         for a NAICS year (2022 by default), returning each matching industry's title and code.
         """
 
-    async def listSurveys(self, args: Prv_census_listSurveys_args_In, /) -> Prv_census_CensusSurveyList_Out:
+    async def listSurveys(self, args: Prv_census_listSurveys_args_In | None = None, /) -> Prv_census_CensusSurveyList_Out:
         """Lists the surveys census.gov runs (American Community Survey, Annual Business Survey and
         more), each with its name and page URL.
         """
 
-    async def listReleaseCalendar(self, args: Prv_census_listReleaseCalendar_args_In, /) -> Prv_census_CensusReleaseList_Out:
+    async def listReleaseCalendar(self, args: Prv_census_listReleaseCalendar_args_In | None = None, /) -> Prv_census_CensusReleaseList_Out:
         """Lists upcoming economic indicator releases from census.gov's release calendar: the
         indicator, its release date and time, and the period it covers.
         """
@@ -152496,7 +152725,7 @@ class Prv_census(Protocol):
         date, summary and body paragraphs.
         """
 
-    async def listStories(self, args: Prv_census_listStories_args_In, /) -> Prv_census_CensusArticleList_Out:
+    async def listStories(self, args: Prv_census_listStories_args_In | None = None, /) -> Prv_census_CensusArticleList_Out:
         """Lists census.gov library stories (America Counts and other features), newest first, with
         title, date, topic, summary and URL.
         """
@@ -152579,7 +152808,7 @@ class Prv_census(Protocol):
         geoLevel pick another, and the reply lists the choices.
         """
 
-    async def getInternationalPopulation(self, args: Prv_census_getInternationalPopulation_args_In, /) -> Prv_census_CensusInternationalPopulation_Out:
+    async def getInternationalPopulation(self, args: Prv_census_getInternationalPopulation_args_In | None = None, /) -> Prv_census_CensusInternationalPopulation_Out:
         """Reads the Census International Database: the world population series by year (1950-2100:
         population, density, births, deaths, fertility, infant mortality) and, for a two-letter
         country code, that country's base-population and data-source notes. Per-country series
@@ -153224,7 +153453,7 @@ class Prv_chess_com(Protocol):
         saved sign-in.
         """
 
-    async def getMyProfile(self, args: Prv_chess_com_getMyProfile_args_In, opts: ConnectionOption | None = None, /) -> Prv_chess_com_getMyProfile_return_Out:
+    async def getMyProfile(self, args: Prv_chess_com_getMyProfile_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_chess_com_getMyProfile_return_Out:
         """Reads the signed-in caller's own Chess.com profile and ratings; needs a saved sign-in."""
 
     async def listCountryClubs(self, args: Prv_chess_com_chess_comCountryClubsArgs_In, /) -> Prv_chess_com_chess_comCountryClubs_Out:
@@ -154422,12 +154651,12 @@ class Prv_cleveland_clinic(Protocol):
         text by section.
         """
 
-    async def listPodcastEpisodes(self, args: Prv_cleveland_clinic_ListPodcastEpisodesArgs_In, /) -> Prv_cleveland_clinic_PodcastEpisodePage_Out:
+    async def listPodcastEpisodes(self, args: Prv_cleveland_clinic_ListPodcastEpisodesArgs_In | None = None, /) -> Prv_cleveland_clinic_PodcastEpisodePage_Out:
         """List the episodes of one Cleveland Clinic podcast, newest first, with air date,
         description and url.
         """
 
-    async def listOpenSchedulingSlots(self, args: Prv_cleveland_clinic_ListOpenSchedulingSlotsArgs_In, /) -> Prv_cleveland_clinic_OpenSlotPage_Out:
+    async def listOpenSchedulingSlots(self, args: Prv_cleveland_clinic_ListOpenSchedulingSlotsArgs_In | None = None, /) -> Prv_cleveland_clinic_OpenSlotPage_Out:
         """List open new-patient adult primary care appointment times from MyChart open scheduling,
         without booking.
         """
@@ -154470,7 +154699,7 @@ class Prv_cleveland_clinic(Protocol):
         getHealthArticle.
         """
 
-    async def listDepartments(self, args: Prv_cleveland_clinic_ListDepartmentsArgs_In, /) -> Prv_cleveland_clinic_DepartmentPage_Out:
+    async def listDepartments(self, args: Prv_cleveland_clinic_ListDepartmentsArgs_In | None = None, /) -> Prv_cleveland_clinic_DepartmentPage_Out:
         """List Cleveland Clinic institutes, departments and centers, each with the slug
         getDepartment takes.
         """
@@ -154485,7 +154714,7 @@ class Prv_cleveland_clinic(Protocol):
         clinic-wide rating summary.
         """
 
-    async def getWaitTimes(self, args: Prv_cleveland_clinic_GetWaitTimesArgs_In, /) -> Prv_cleveland_clinic_WaitTimes_Out:
+    async def getWaitTimes(self, args: Prv_cleveland_clinic_GetWaitTimesArgs_In | None = None, /) -> Prv_cleveland_clinic_WaitTimes_Out:
         """Read the current ExpressCare / urgent-care wait figures per Cleveland Clinic site,
         optionally filtered by name or city.
         """
@@ -154513,7 +154742,7 @@ class Prv_cliniko(Protocol):
         SMS credit price and what every plan includes. Example: getPricing().
         """
 
-    async def listBlogPosts(self, args: Prv_cliniko_ClinikoListBlogArgs_In, /) -> Prv_cliniko_listBlogPosts_return_Out:
+    async def listBlogPosts(self, args: Prv_cliniko_ClinikoListBlogArgs_In | None = None, /) -> Prv_cliniko_listBlogPosts_return_Out:
         """List Cliniko blog posts (url, category, slug title), narrowed by keywords in the url
         and/or a category. Returns { results, total, returned, categories, warnings }. Example:
         listBlogPosts({ query: "recalls" }).
@@ -154991,7 +155220,7 @@ class Prv_cmxcinemas(Protocol):
     map with taken seats.
     """
 
-    async def listTheaters(self, args: Prv_cmxcinemas_listTheaters_args_In, /) -> Prv_cmxcinemas_cmxcinemasTheaters_Out:
+    async def listTheaters(self, args: Prv_cmxcinemas_listTheaters_args_In | None = None, /) -> Prv_cmxcinemas_cmxcinemasTheaters_Out:
         """List CMX Cinemas theaters with their city and address, by state or city."""
 
     async def getShowtimes(self, args: Prv_cmxcinemas_getShowtimes_args_In, /) -> Prv_cmxcinemas_cmxcinemasShowtimes_Out:
@@ -155295,7 +155524,7 @@ class Prv_coinmarketcap(Protocol):
     CoinMarketCap
     """
 
-    async def listTopCoins(self, limit: float, page: float, /) -> Prv_coinmarketcap_coinmarketcapCoinPage_Out:
+    async def listTopCoins(self, limit: float | None = None, page: float | None = None, /) -> Prv_coinmarketcap_coinmarketcapCoinPage_Out:
         """Top cryptocurrencies by market cap on CoinMarketCap with USD price, market cap, 24h
         volume and 1h/24h/7d change, one page at a time (limit 1-100 per page, default 20; page
         from 1; the total says how many coins exist); each row's slug feeds getCoin
@@ -155322,7 +155551,7 @@ class Prv_collegeboard(Protocol):
         asks, filtered by state or college name; 50 per page.
         """
 
-    async def searchScholarships(self, args: Prv_collegeboard_searchScholarships_args_In, /) -> Prv_collegeboard_collegeboardScholarshipSearchResult_Out:
+    async def searchScholarships(self, args: Prv_collegeboard_searchScholarships_args_In | None = None, /) -> Prv_collegeboard_collegeboardScholarshipSearchResult_Out:
         """Search BigFuture Scholarship Search by keyword, state, need or merit basis and GPA:
         sponsor, award amounts, open and close dates, 20 per page.
         """
@@ -156537,7 +156766,7 @@ class Prv_customs_go_jp(Protocol):
         title, url, edition date), parsed from the schedule's own index page.
         """
 
-    async def getChapter(self, chapter: float | str, options: Prv_customs_go_jp_customs_go_jpOptions_In, /) -> Prv_customs_go_jp_customs_go_jpChapterPage_Out:
+    async def getChapter(self, chapter: float | str, options: Prv_customs_go_jp_customs_go_jpOptions_In | None = None, /) -> Prv_customs_go_jp_customs_go_jpChapterPage_Out:
         """Reads one chapter (1-97, or a full schedule chapter url) of Japan's import tariff
         schedule: every row's statistical code, HS code, description, base duty rates
         (General/Temporary/WTO/GSP/LDC), EPA rates by partner, units and law. Optional second
@@ -157320,7 +157549,7 @@ class Prv_dayforce(Protocol):
     posting and apply links, live off the site's own JSON search and posting pages.
     """
 
-    async def listJobs(self, company: str, options: Prv_dayforce_DayforceListOptions_In, /) -> Prv_dayforce_DayforceBoard_Out:
+    async def listJobs(self, company: str, options: Prv_dayforce_DayforceListOptions_In | None = None, /) -> Prv_dayforce_DayforceBoard_Out:
         """Open jobs on one Dayforce career site, live, until `maxJobs` (default 100, at most
         1000), 25 a request. `company` is the career-site URL
         ("https://jobs.dayforcehcm.com/en-US/mchhs/CANDIDATEPORTAL"; a posting link or an older
@@ -157397,7 +157626,7 @@ class Prv_dealnews(Protocol):
     search, each with price, list price, store, posted and expiry dates.
     """
 
-    async def listDeals(self, args: Prv_dealnews_DealnewsListDealsArgs_In, /) -> Prv_dealnews_DealnewsDeals_Out:
+    async def listDeals(self, args: Prv_dealnews_DealnewsListDealsArgs_In | None = None, /) -> Prv_dealnews_DealnewsDeals_Out:
         """Lists DealNews's newest editorial deals, optionally for one category (e.g.
         "Electronics", "Home & Garden"), each with price, list price, store, URL, posted and
         expiry dates.
@@ -157564,19 +157793,19 @@ class Prv_delivery_yallago_net(Protocol):
     delivery fees.
     """
 
-    async def listCities(self, args: Prv_delivery_yallago_net_listCities_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netCities_Out:
+    async def listCities(self, args: Prv_delivery_yallago_net_listCities_args_In | None = None, /) -> Prv_delivery_yallago_net_delivery_yallago_netCities_Out:
         """Lists the cities YallaGo delivers in, with their city codes."""
 
-    async def getCityInfo(self, args: Prv_delivery_yallago_net_getCityInfo_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netCityInfo_Out:
+    async def getCityInfo(self, args: Prv_delivery_yallago_net_getCityInfo_args_In | None = None, /) -> Prv_delivery_yallago_net_delivery_yallago_netCityInfo_Out:
         """Reads a city's ordering rules: minimum order, payment types, opening hours."""
 
-    async def getHomePage(self, args: Prv_delivery_yallago_net_getHomePage_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netHomePage_Out:
+    async def getHomePage(self, args: Prv_delivery_yallago_net_getHomePage_args_In | None = None, /) -> Prv_delivery_yallago_net_delivery_yallago_netHomePage_Out:
         """Reads what the home page shows: popular and offer restaurants and banners."""
 
-    async def listCategories(self, args: Prv_delivery_yallago_net_listCategories_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netCategories_Out:
+    async def listCategories(self, args: Prv_delivery_yallago_net_listCategories_args_In | None = None, /) -> Prv_delivery_yallago_net_delivery_yallago_netCategories_Out:
         """Lists restaurant and shop categories (cuisines) with how many places each has."""
 
-    async def searchRestaurants(self, args: Prv_delivery_yallago_net_searchRestaurants_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netRestaurants_Out:
+    async def searchRestaurants(self, args: Prv_delivery_yallago_net_searchRestaurants_args_In | None = None, /) -> Prv_delivery_yallago_net_delivery_yallago_netRestaurants_Out:
         """Finds restaurants and shops by name, keyword, street or cuisine."""
 
     async def listRestaurants(self, args: Prv_delivery_yallago_net_listRestaurants_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netRestaurants_Out:
@@ -157594,7 +157823,7 @@ class Prv_delivery_yallago_net(Protocol):
     async def searchMenuItems(self, args: Prv_delivery_yallago_net_searchMenuItems_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netMenuHits_Out:
         """Finds menu items by word across restaurants or inside one. No prices: use getMenuItem."""
 
-    async def listInfoPages(self, args: Prv_delivery_yallago_net_listInfoPages_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netInfoPages_Out:
+    async def listInfoPages(self, args: Prv_delivery_yallago_net_listInfoPages_args_In | None = None, /) -> Prv_delivery_yallago_net_delivery_yallago_netInfoPages_Out:
         """Lists the site's information pages (terms, privacy, promo codes)."""
 
     async def getInfoPage(self, args: Prv_delivery_yallago_net_getInfoPage_args_In, /) -> Prv_delivery_yallago_net_delivery_yallago_netInfoPage_Out:
@@ -159212,7 +159441,7 @@ class Prv_docs_github_com(Protocol):
 class Prv_doctorofcredit(Protocol):
     """Doctor of Credit's latest posts and its ranked best credit-card sign-up bonuses."""
 
-    async def listPosts(self, args: Prv_doctorofcredit_DoctorofcreditPostsArgs_In, /) -> Prv_doctorofcredit_DoctorofcreditPosts_Out:
+    async def listPosts(self, args: Prv_doctorofcredit_DoctorofcreditPostsArgs_In | None = None, /) -> Prv_doctorofcredit_DoctorofcreditPosts_Out:
         """Doctor of Credit's latest posts (15 per page), newest first: title, url, postedAt,
         author, categories and excerpt. Pass a category to narrow to one section of the site.
         """
@@ -159268,7 +159497,7 @@ class Prv_donate_torproject_org(Protocol):
     default, minimum, maximum and frequency defaults. Read-only.
     """
 
-    async def getDonationForm(self, args: Prv_donate_torproject_org_TorDonationFormArgs_In, /) -> Prv_donate_torproject_org_TorDonationForm_Out:
+    async def getDonationForm(self, args: Prv_donate_torproject_org_TorDonationFormArgs_In | None = None, /) -> Prv_donate_torproject_org_TorDonationForm_Out:
         """Reads the Tor Project donation form: listed one-time and monthly amounts, default,
         custom-amount minimum and maximum (US dollars), and the frequency, gift and
         email-updates defaults. Read-only; it does not donate.
@@ -159411,7 +159640,7 @@ class Prv_dpd_co_uk(Protocol):
         prices.
         """
 
-    async def listCountries(self, args: Prv_dpd_co_uk_DpdListCountriesArgs_In, /) -> Prv_dpd_co_uk_DpdListCountriesResult_Out:
+    async def listCountries(self, args: Prv_dpd_co_uk_DpdListCountriesArgs_In | None = None, /) -> Prv_dpd_co_uk_DpdListCountriesResult_Out:
         """Lists the destination countries DPD sends parcels to, with each one's postcode rules, EU
         status, liability cap and cheapest price. Filter by name or code with `query`.
         """
@@ -160332,7 +160561,7 @@ class Prv_eightfold(Protocol):
     keyword search.
     """
 
-    async def listJobs(self, company: str, options: Prv_eightfold_EightfoldListOptions_In, /) -> Prv_eightfold_EightfoldBoard_Out:
+    async def listJobs(self, company: str, options: Prv_eightfold_EightfoldListOptions_In | None = None, /) -> Prv_eightfold_EightfoldBoard_Out:
         """Open jobs on one Eightfold careers site, live, up to `maxJobs` (default 500, at most
         1000; the site serves 10 at a time, so a `query` is much faster than a whole large
         board), newest first. `company` is the site's URL ("https://jobs.circana.com/careers");
@@ -160698,7 +160927,7 @@ class Prv_equibase(Protocol):
     each card's races with horses, jockeys, trainers and morning-line odds.
     """
 
-    async def listRaceCards(self, options: Prv_equibase_EquibaseListRaceCardsOptions_In, /) -> list[Prv_equibase_EquibaseRaceCard_Out]:
+    async def listRaceCards(self, options: Prv_equibase_EquibaseListRaceCardsOptions_In | None = None, /) -> list[Prv_equibase_EquibaseRaceCard_Out]:
         """Lists the horse racing entry cards Equibase publishes (track, date, race count), from
         its entries index of today, tomorrow, upcoming and recent cards.
         """
@@ -161385,7 +161614,7 @@ class Prv_evite_com(Protocol):
     link.
     """
 
-    async def searchDesigns(self, query: str, kind: Literal["invitation"] | Literal["card"], /) -> list[Prv_evite_com_evite_comDesign_Out]:
+    async def searchDesigns(self, query: str, kind: Literal["invitation"] | Literal["card"] | None = None, /) -> list[Prv_evite_com_evite_comDesign_Out]:
         """Searches Evite's design gallery by words (e.g. "birthday", "baby shower", "thank you")
         and returns the matching invitation and card designs with name, kind, tier and
         create-page url. Pass kind "card" in the optional second argument to search greeting
@@ -161454,7 +161683,7 @@ class Prv_evri(Protocol):
     stage and the event history. A calling-card number also takes the delivery postcode.
     """
 
-    async def trackParcel(self, trackingNumber: str, postcode: str, /) -> Prv_evri_EvriParcel_Out:
+    async def trackParcel(self, trackingNumber: str, postcode: str | None = None, /) -> Prv_evri_EvriParcel_Out:
         """Where an Evri parcel is, by its 16-character tracking number, which is all it needs:
         current stage and the dated event history. found is false when Evri has no record. Only
         a calling-card number (8 digits, or P and 7 digits) also takes the delivery postcode as
@@ -162238,41 +162467,41 @@ class Prv_fantasypros_com(Protocol):
     log, roster, schedule and expert consensus rankings.
     """
 
-    async def findPlayers(self, query: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], page: float, /) -> Prv_fantasypros_com_FantasyProsPlayerPage_Out:
+    async def findPlayers(self, query: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"] | None = None, page: float | None = None, /) -> Prv_fantasypros_com_FantasyProsPlayerPage_Out:
         """Finds NFL, MLB, NBA and NHL players on FantasyPros by name (25 per page). Without sport
         it searches all four.
         """
 
-    async def getPlayer(self, player: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], /) -> Prv_fantasypros_com_FantasyProsPlayer_Out:
+    async def getPlayer(self, player: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"] | None = None, /) -> Prv_fantasypros_com_FantasyProsPlayer_Out:
         """Reads a player's FantasyPros overview: team, position, latest news, rankings,
         projections and recent results. player is a name, slug or URL.
         """
 
-    async def getPlayerStats(self, player: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], /) -> Prv_fantasypros_com_FantasyProsPlayerTables_Out:
+    async def getPlayerStats(self, player: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"] | None = None, /) -> Prv_fantasypros_com_FantasyProsPlayerTables_Out:
         """Reads a player's season-by-season stats. player is a name, slug or URL."""
 
-    async def getPlayerGameLog(self, player: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], /) -> Prv_fantasypros_com_FantasyProsPlayerTables_Out:
+    async def getPlayerGameLog(self, player: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"] | None = None, /) -> Prv_fantasypros_com_FantasyProsPlayerTables_Out:
         """Reads a player's game-by-game results for the season. player is a name, slug or URL."""
 
-    async def findTeams(self, query: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], page: float, /) -> Prv_fantasypros_com_FantasyProsTeamPage_Out:
+    async def findTeams(self, query: str | None = None, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"] | None = None, page: float | None = None, /) -> Prv_fantasypros_com_FantasyProsTeamPage_Out:
         """Finds NFL, MLB, NBA and NHL teams by name, or lists all of them (40 per page)."""
 
-    async def getTeam(self, team: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], /) -> Prv_fantasypros_com_FantasyProsTeam_Out:
+    async def getTeam(self, team: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"] | None = None, /) -> Prv_fantasypros_com_FantasyProsTeam_Out:
         """Reads a team's roster or depth chart, plus team stats for NFL. team is a name such as
         "Chiefs", a slug or a URL.
         """
 
-    async def getTeamSchedule(self, team: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], /) -> Prv_fantasypros_com_FantasyProsSchedule_Out:
+    async def getTeamSchedule(self, team: str, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"] | None = None, /) -> Prv_fantasypros_com_FantasyProsSchedule_Out:
         """Reads a team's schedule, with scores where FantasyPros shows them (NFL rows carry no
         score).
         """
 
-    async def getRankings(self, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], position: str, scoring: Literal["std"] | Literal["ppr"] | Literal["half"], page: float, /) -> Prv_fantasypros_com_FantasyProsRankings_Out:
+    async def getRankings(self, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], position: str | None = None, scoring: Literal["std"] | Literal["ppr"] | Literal["half"] | None = None, page: float | None = None, /) -> Prv_fantasypros_com_FantasyProsRankings_Out:
         """Reads expert consensus rankings (50 per page). position is "overall" (default) or a
         position such as "qb"; scoring "std", "ppr" or "half" is NFL only.
         """
 
-    async def getNews(self, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], page: float, /) -> Prv_fantasypros_com_FantasyProsNewsPage_Out:
+    async def getNews(self, sport: Literal["nfl"] | Literal["mlb"] | Literal["nba"] | Literal["nhl"], page: float | None = None, /) -> Prv_fantasypros_com_FantasyProsNewsPage_Out:
         """Reads the latest player news with fantasy impact for a sport, newest first."""
 
 class Prv_fareharbor(Protocol):
@@ -162647,7 +162876,7 @@ class Prv_fidelity(Protocol):
         description, type, topics and products.
         """
 
-    async def findBranch(self, filters: Prv_fidelity_FindBranchArgs_In, /) -> Prv_fidelity_FidelityBranchList_Out:
+    async def findBranch(self, filters: Prv_fidelity_FindBranchArgs_In | None = None, /) -> Prv_fidelity_FidelityBranchList_Out:
         """Finds Fidelity investor centers (about 217 branches) by state, city or ZIP prefix: city,
         state, ZIP and page link.
         """
@@ -162657,7 +162886,7 @@ class Prv_fidelity(Protocol):
         yield per term, for new issues and non-callable new issues.
         """
 
-    async def searchBonds(self, args: Prv_fidelity_SearchBondsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_fidelity_FidelityPageRead_Out:
+    async def searchBonds(self, args: Prv_fidelity_SearchBondsArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_fidelity_FidelityPageRead_Out:
         """Fidelity's secondary-market bond inventory (Treasuries, munis) for a maturity window,
         from the page the yield table links to. SIGNED IN — runs through the caller's own Chrome
         when Bowmark Buddy is attached, otherwise from a saved Fidelity sign-in; with neither,
@@ -162723,19 +162952,19 @@ class Prv_fincen_gov(Protocol):
         retaliation protections, with the official links
         """
 
-    async def listWhistleblowerStatutes(self, args: Prv_fincen_gov_fincen_govPagingArgs_In, /) -> Prv_fincen_gov_fincen_govStatuteList_Out:
+    async def listWhistleblowerStatutes(self, args: Prv_fincen_gov_fincen_govPagingArgs_In | None = None, /) -> Prv_fincen_gov_fincen_govStatuteList_Out:
         """The laws FinCEN cites for its whistleblower program, with document links"""
 
-    async def listWhistleblowerUpdates(self, args: Prv_fincen_gov_fincen_govProgramUpdateListArgs_In, /) -> Prv_fincen_gov_fincen_govProgramUpdateList_Out:
+    async def listWhistleblowerUpdates(self, args: Prv_fincen_gov_fincen_govProgramUpdateListArgs_In | None = None, /) -> Prv_fincen_gov_fincen_govProgramUpdateList_Out:
         """Whistleblower bulletins, their translations, press releases and rulemakings"""
 
-    async def listNews(self, args: Prv_fincen_gov_fincen_govNewsListArgs_In, /) -> Prv_fincen_gov_fincen_govNewsList_Out:
+    async def listNews(self, args: Prv_fincen_gov_fincen_govNewsListArgs_In | None = None, /) -> Prv_fincen_gov_fincen_govNewsList_Out:
         """FinCEN press releases, speeches and testimony, or readouts, newest first"""
 
-    async def listEnforcementActions(self, args: Prv_fincen_gov_fincen_govEnforcementActionListArgs_In, /) -> Prv_fincen_gov_fincen_govEnforcementActionList_Out:
+    async def listEnforcementActions(self, args: Prv_fincen_gov_fincen_govEnforcementActionListArgs_In | None = None, /) -> Prv_fincen_gov_fincen_govEnforcementActionList_Out:
         """FinCEN enforcement actions since 1999, with matter number and order PDF"""
 
-    async def listAdvisories(self, args: Prv_fincen_gov_fincen_govAdvisoryListArgs_In, /) -> Prv_fincen_gov_fincen_govAdvisoryList_Out:
+    async def listAdvisories(self, args: Prv_fincen_gov_fincen_govAdvisoryListArgs_In | None = None, /) -> Prv_fincen_gov_fincen_govAdvisoryList_Out:
         """FinCEN alerts, advisories, notices, bulletins and fact sheets, newest first"""
 
     async def getPage(self, args: Prv_fincen_gov_fincen_govPageArgs_In, /) -> Prv_fincen_gov_fincen_govPage_Out:
@@ -162957,7 +163186,7 @@ class Prv_fitdegree(Protocol):
         filled counts.
         """
 
-    async def listMyNotifications(self, fitspotId: str, page: float, opts: ConnectionOption | None = None, /) -> Prv_fitdegree_FitdegreeNotificationPage_Out:
+    async def listMyNotifications(self, fitspotId: str, page: float | None = None, opts: ConnectionOption | None = None, /) -> Prv_fitdegree_FitdegreeNotificationPage_Out:
         """Signed in: lists the caller's FitDegree notifications, 30 per page (booking
         confirmations, waitlist promotions, studio messages) with title, text, read state and
         time.
@@ -163238,7 +163467,7 @@ class Prv_flipkart(Protocol):
     INR, list price, stock, rating, images.
     """
 
-    async def searchProducts(self, query: str, limit: float, /) -> Prv_flipkart_FlipkartSearchResult_Out:
+    async def searchProducts(self, query: str, limit: float | None = None, /) -> Prv_flipkart_FlipkartSearchResult_Out:
         """Searches flipkart.com for products by free text (e.g. "hp 680 ink cartridge") and
         returns the first page of results with id, title, price and list price in INR, stock,
         rating and url. Pass a result url to getProduct.
@@ -164329,7 +164558,7 @@ class Prv_freelancer(Protocol):
     freelancers, read profiles and reviews. No sign-in.
     """
 
-    async def searchProjects(self, args: Prv_freelancer_searchProjects_args_In, /) -> Prv_freelancer_FreelancerProjectPage_Out:
+    async def searchProjects(self, args: Prv_freelancer_searchProjects_args_In | None = None, /) -> Prv_freelancer_FreelancerProjectPage_Out:
         """Searches the OPEN projects (freelance jobs) on freelancer.com by `query`, `skills`
         (names, see listSkills) and `type` ("fixed" or "hourly"); with no argument, the newest
         ones. Takes the address of a project list too (https://www.freelancer.com/jobs/php/,
@@ -164356,7 +164585,7 @@ class Prv_freelancer(Protocol):
         amount paid.
         """
 
-    async def searchContests(self, args: Prv_freelancer_searchContests_args_In, /) -> Prv_freelancer_FreelancerContestPage_Out:
+    async def searchContests(self, args: Prv_freelancer_searchContests_args_In | None = None, /) -> Prv_freelancer_FreelancerContestPage_Out:
         """Lists the open design and other contests on freelancer.com, optionally by `skills`:
         prize, deadline and brief.
         """
@@ -164364,7 +164593,7 @@ class Prv_freelancer(Protocol):
     async def getContest(self, args: str | float, /) -> Prv_freelancer_FreelancerContest_Out:
         """Reads one freelancer.com contest by id or URL."""
 
-    async def listSkills(self, args: Prv_freelancer_listSkills_args_In, /) -> Prv_freelancer_FreelancerSkillPage_Out:
+    async def listSkills(self, args: Prv_freelancer_listSkills_args_In | None = None, /) -> Prv_freelancer_FreelancerSkillPage_Out:
         """Lists freelancer.com's skill names (its job categories), optionally filtered by `query`."""
 
 class Prv_frequentmiler(Protocol):
@@ -164372,7 +164601,7 @@ class Prv_frequentmiler(Protocol):
     and other programs.
     """
 
-    async def getPointValuations(self, args: Prv_frequentmiler_FrequentmilerValuationsArgs_In, /) -> Prv_frequentmiler_FrequentmilerValuations_Out:
+    async def getPointValuations(self, args: Prv_frequentmiler_FrequentmilerValuationsArgs_In | None = None, /) -> Prv_frequentmiler_FrequentmilerValuations_Out:
         """Frequent Miler's Reasonable Redemption Values: every transferable-bank, airline, hotel
         and other program with its value in cents per point, its category, the page's modified
         date and its source note. Hotel free-night certificates (dollar values) are not rows.
@@ -165847,7 +166076,7 @@ class Prv_glassdoor(Protocol):
     review counts. The first salary rows run in a hosted browser.
     """
 
-    async def searchJobs(self, query: str, options: Prv_glassdoor_GlassdoorJobSearchOptions_In, /) -> Prv_glassdoor_GlassdoorJobSearch_Out:
+    async def searchJobs(self, query: str, options: Prv_glassdoor_GlassdoorJobSearchOptions_In | None = None, /) -> Prv_glassdoor_GlassdoorJobSearch_Out:
         """Searches Glassdoor's job listings by job title or keyword and, optionally, a place
         (`searchJobs("registered nurse", { location: "Austin, TX" })`) with Glassdoor's filters:
         postedWithinDays (1, 3, 7, 14 or 30), minRating (the employer's rating, 1-4), remote,
@@ -165871,7 +166100,7 @@ class Prv_glassdoor(Protocol):
         (searchCompanies returns overviewUrl and reviewsUrl) or { employerId, name }.
         """
 
-    async def getCompanySalary(self, company: str | Prv_glassdoor_GlassdoorEmployerArg_u1_In, jobTitle: str, /) -> Prv_glassdoor_GlassdoorRoleSalary_Out:
+    async def getCompanySalary(self, company: str | Prv_glassdoor_GlassdoorEmployerArg_u1_In, jobTitle: str | None = None, /) -> Prv_glassdoor_GlassdoorRoleSalary_Out:
         """Pay for one job title at one employer (`getCompanySalary({ employerId: "671932", name:
         "Stripe" }, "Software Engineer")`, or a row url from listCompanySalaries): median and
         25th-75th total pay, base pay, bonus, stock and other additional pay, the number of
@@ -165895,7 +166124,7 @@ class Prv_glassdoor(Protocol):
         }.
         """
 
-    async def listCompanyInterviews(self, company: str | Prv_glassdoor_GlassdoorEmployerArg_u1_In, options: Prv_glassdoor_GlassdoorPageOptions_In, /) -> Prv_glassdoor_GlassdoorInterviewPage_Out:
+    async def listCompanyInterviews(self, company: str | Prv_glassdoor_GlassdoorEmployerArg_u1_In, options: Prv_glassdoor_GlassdoorPageOptions_In | None = None, /) -> Prv_glassdoor_GlassdoorInterviewPage_Out:
         """An employer's interview reports, 5 a page: job title, location, dates, difficulty,
         experience, offer outcome, how the person applied, how long it took, the described
         process and the questions asked, with the total, average difficulty (1-5) and counts of
@@ -165903,7 +166132,7 @@ class Prv_glassdoor(Protocol):
         a Glassdoor URL or { employerId, name }, and { page }.
         """
 
-    async def listCompanyPhotos(self, company: str | Prv_glassdoor_GlassdoorEmployerArg_u1_In, options: Prv_glassdoor_GlassdoorPageOptions_In, /) -> Prv_glassdoor_GlassdoorPhotoPage_Out:
+    async def listCompanyPhotos(self, company: str | Prv_glassdoor_GlassdoorEmployerArg_u1_In, options: Prv_glassdoor_GlassdoorPageOptions_In | None = None, /) -> Prv_glassdoor_GlassdoorPhotoPage_Out:
         """An employer's office photos on Glassdoor, 18 a page: caption, location, photo page and
         image URL, with the total. Takes the employer as a Glassdoor URL or { employerId, name
         }, and { page }.
@@ -165934,14 +166163,14 @@ class Prv_glassdoor(Protocol):
         previewed replies.
         """
 
-    async def listTopCompanies(self, options: Prv_glassdoor_GlassdoorTopCompaniesOptions_In, /) -> Prv_glassdoor_GlassdoorTopCompanies_Out:
+    async def listTopCompanies(self, options: Prv_glassdoor_GlassdoorTopCompaniesOptions_In | None = None, /) -> Prv_glassdoor_GlassdoorTopCompanies_Out:
         """Glassdoor's company explorer, ranked as the site ranks it, 10 a page: `{ industry?:
         "Information Technology", page? }`. Each company with its overall and per-category
         ratings, review and salary counts, open jobs, headquarters, industry, description and
         its overview and reviews URLs.
         """
 
-    async def listBestPlacesToWork(self, options: Prv_glassdoor_GlassdoorAwardOptions_In, /) -> Prv_glassdoor_GlassdoorAwardList_Out:
+    async def listBestPlacesToWork(self, options: Prv_glassdoor_GlassdoorAwardOptions_In | None = None, /) -> Prv_glassdoor_GlassdoorAwardList_Out:
         """Glassdoor's current award list: Best Places to Work (100 ranked employers) or, with `{
         list: "best-ceos" }`, Best CEOs (50, with the CEO's name). Rank, employer id and name,
         open jobs, and for Best Places headquarters and industry.
@@ -166369,18 +166598,18 @@ class Prv_gname(Protocol):
         USD.
         """
 
-    async def searchTldPricing(self, args: Prv_gname_GnameTldArgs_In, /) -> Prv_gname_GnameTldPage_Out:
+    async def searchTldPricing(self, args: Prv_gname_GnameTldArgs_In | None = None, /) -> Prv_gname_GnameTldPage_Out:
         """Lists what Gname charges for each domain ending (.com, .io, .shop, ...): registration,
         renewal, transfer and redemption in USD, with the regular price when it is on sale.
         Filter by ending or maximum price, sort by price.
         """
 
-    async def searchAuctions(self, args: Prv_gname_GnameAuctionArgs_In, /) -> Prv_gname_GnameAuctionPage_Out:
+    async def searchAuctions(self, args: Prv_gname_GnameAuctionArgs_In | None = None, /) -> Prv_gname_GnameAuctionPage_Out:
         """Searches the expired and dropped domains now in auction at Gname, with the current bid,
         the next bid and when each auction ends. Filter by keyword, ending, price and length.
         """
 
-    async def searchMarketplace(self, args: Prv_gname_GnameMarketArgs_In, /) -> Prv_gname_GnameMarketPage_Out:
+    async def searchMarketplace(self, args: Prv_gname_GnameMarketArgs_In | None = None, /) -> Prv_gname_GnameMarketPage_Out:
         """Searches the domains sellers offer at a fixed price (Buy It Now) on Gname's marketplace.
         Filter by keyword, ending, price and length.
         """
@@ -166504,7 +166733,7 @@ class Prv_gofundme(Protocol):
         donation amount and photos. The latest 20 only.
         """
 
-    async def listTrendingCities(self, args: Prv_gofundme_GofundmeCitiesArgs_In, /) -> Prv_gofundme_GofundmeCitiesResult_Out:
+    async def listTrendingCities(self, args: Prv_gofundme_GofundmeCitiesArgs_In | None = None, /) -> Prv_gofundme_GofundmeCitiesResult_Out:
         """Lists the 10 cities with the most active fundraisers right now, as GoFundMe's discover
         page shows them, for the location filter on searchFundraisers. GoFundMe names no more
         than 10.
@@ -166551,7 +166780,7 @@ class Prv_goldsky(Protocol):
         host.
         """
 
-    async def listDocPages(self, query: str, /) -> list[Prv_goldsky_goldskyDocLink_Out]:
+    async def listDocPages(self, query: str | None = None, /) -> list[Prv_goldsky_goldskyDocLink_Out]:
         """Lists every Goldsky doc page (about 500: Turbo, Mirror, subgraphs, Edge RPC, Compose,
         chains, pricing), each with title, .md url, one-line description and section, read from
         the site's /llms.txt and its two /_llms/*.txt sub-indexes (3 requests). Optional `query`
@@ -168747,7 +168976,7 @@ class Prv_healthcaresource(Protocol):
     link, live off the portal's own search page or search API.
     """
 
-    async def listJobs(self, company: str, options: Prv_healthcaresource_HealthcareSourceListOptions_In, /) -> Prv_healthcaresource_HealthcareSourceBoard_Out:
+    async def listJobs(self, company: str, options: Prv_healthcaresource_HealthcareSourceListOptions_In | None = None, /) -> Prv_healthcaresource_HealthcareSourceBoard_Out:
         """Open jobs on one HealthcareSource portal, live, until `maxJobs` (default 500). `company`
         is the portal URL: a {tenant}.hctsportals.com portal
         ("https://umcelpasocareers.hctsportals.com/jobs/search", 25 a page) or an older Position
@@ -169464,7 +169693,7 @@ class Prv_hm(Protocol):
         themed pages it offers.
         """
 
-    async def listCategories(self, args: Prv_hm_listCategories_args_u0_In | str, /) -> Prv_hm_HmCategories_Out:
+    async def listCategories(self, args: Prv_hm_listCategories_args_u0_In | str | None = None, /) -> Prv_hm_HmCategories_Out:
         """Lists H&M US's category menu (Women, Men, Kids, Home, Beauty) two levels deep, each with
         its page path; pass a department name for its whole branch.
         """
@@ -170039,7 +170268,7 @@ class Prv_huggingface(Protocol):
         "julien-c", limit: 20 }).
         """
 
-    async def listDailyPapers(self, args: Prv_huggingface_HuggingFaceDailyPapersArgs_In, /) -> Prv_huggingface_HuggingFaceDailyPapers_Out:
+    async def listDailyPapers(self, args: Prv_huggingface_HuggingFaceDailyPapersArgs_In | None = None, /) -> Prv_huggingface_HuggingFaceDailyPapers_Out:
         """The Hub's Daily Papers feed: AI papers with upvotes, comments and code links, for one
         day (`date` "YYYY-MM-DD", ranked by upvotes), the rolling feed newest first, or `sort:
         "trending"` (ignores date); pass coverage.nextCursor as `after` for the next page.
@@ -170057,7 +170286,7 @@ class Prv_huggingface(Protocol):
         the models, datasets and Spaces that cite it. Example: getPaper("1706.03762").
         """
 
-    async def listPosts(self, args: Prv_huggingface_HuggingFacePostsArgs_In, /) -> Prv_huggingface_HuggingFacePosts_Out:
+    async def listPosts(self, args: Prv_huggingface_HuggingFacePostsArgs_In | None = None, /) -> Prv_huggingface_HuggingFacePosts_Out:
         """The Hub's social posts feed, newest first (`limit` 1-10, default 10); pass
         coverage.nextCursor as `after` for older posts. Example: listPosts({ limit: 10 }).
         """
@@ -170098,7 +170327,7 @@ class Prv_huggingface(Protocol):
         "baidu/Unlimited-SVG", endpoint: "generate" }).
         """
 
-    async def listBlogPosts(self, args: Prv_huggingface_HuggingFaceBlogArgs_In, /) -> Prv_huggingface_HuggingFaceBlogPosts_Out:
+    async def listBlogPosts(self, args: Prv_huggingface_HuggingFaceBlogArgs_In | None = None, /) -> Prv_huggingface_HuggingFaceBlogPosts_Out:
         """Hugging Face's blog, newest first, 14 a page (`page` from 0); pass `nextPage` as `page`
         for older posts. Example: listBlogPosts({ page: 0 }).
         """
@@ -170108,7 +170337,7 @@ class Prv_huggingface(Protocol):
         organisations. Pauses the run for a sign-in when there is none. Example: getMyAccount().
         """
 
-    async def listNotifications(self, args: Prv_huggingface_HuggingFaceNotificationsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceNotifications_Out:
+    async def listNotifications(self, args: Prv_huggingface_HuggingFaceNotificationsArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceNotifications_Out:
         """The signed-in caller's notifications: new discussions, comments and mentions on their
         repos (`limit` 1-100, default 20). Pauses the run for a sign-in when there is none.
         Example: listNotifications({ limit: 10 }).
@@ -170494,7 +170723,7 @@ class Prv_icims(Protocol):
     portal's own server-rendered search.
     """
 
-    async def listJobs(self, company: str, options: Prv_icims_IcimsListOptions_In, /) -> Prv_icims_IcimsBoard_Out:
+    async def listJobs(self, company: str, options: Prv_icims_IcimsListOptions_In | None = None, /) -> Prv_icims_IcimsBoard_Out:
         """Open jobs on one iCIMS career portal, live, read a results page at a time until
         `maxJobs` (default 500). `company` is the portal URL
         ("https://careers-northside.icims.com/jobs/search"); `query` is iCIMS's keyword search
@@ -171511,7 +171740,7 @@ class Prv_infor_cloudsuite(Protocol):
     JSON list, with its keyword filter.
     """
 
-    async def listJobs(self, company: str, options: Prv_infor_cloudsuite_InforCloudSuiteListOptions_In, /) -> Prv_infor_cloudsuite_InforCloudSuiteBoard_Out:
+    async def listJobs(self, company: str, options: Prv_infor_cloudsuite_InforCloudSuiteListOptions_In | None = None, /) -> Prv_infor_cloudsuite_InforCloudSuiteBoard_Out:
         """Open jobs on one Infor CloudSuite HCM job board, live, until `maxJobs` (default 200, at
         most 1000). `company` is the board URL
         ("https://css-leememorial-prd.inforcloudsuite.com/hcm/Jobs/form/JobBoard(1000,EXTERNAL).JobSearchCompositeForm?csk.JobBoard=EXTERNAL&csk.HROrganization=1000");
@@ -172527,27 +172756,27 @@ class Prv_iqcars(Protocol):
     async def listCategoryCars(self, args: Prv_iqcars_listCategoryCars_args_In, /) -> Prv_iqcars_IqCarPage_Out:
         """Lists cars in one browse category: family, muscle, pickup, personal, van, us, gcc or ev."""
 
-    async def listDeals(self, args: Prv_iqcars_listDeals_args_In, /) -> Prv_iqcars_IqDealPage_Out:
+    async def listDeals(self, args: Prv_iqcars_listDeals_args_In | None = None, /) -> Prv_iqcars_IqDealPage_Out:
         """Lists featured IQ Cars offers on parts, maintenance and car services."""
 
     async def listModels(self, args: Prv_iqcars_listModels_args_In, /) -> Prv_iqcars_IqModelList_Out:
         """Lists the model names of one featured manufacturer, such as Toyota."""
 
-    async def listNewModels(self, args: Prv_iqcars_listNewModels_args_In, /) -> Prv_iqcars_IqNewModelPage_Out:
+    async def listNewModels(self, args: Prv_iqcars_listNewModels_args_In | None = None, /) -> Prv_iqcars_IqNewModelPage_Out:
         """Lists new car models in the IQ Cars buying guide with make, model and year."""
 
-    async def listNews(self, args: Prv_iqcars_listNews_args_In, /) -> Prv_iqcars_IqNewsPage_Out:
+    async def listNews(self, args: Prv_iqcars_listNews_args_In | None = None, /) -> Prv_iqcars_IqNewsPage_Out:
         """Lists IQ Cars automotive news articles with title, date and link."""
 
-    async def listPlates(self, args: Prv_iqcars_listPlates_args_In, /) -> Prv_iqcars_IqPlatePage_Out:
+    async def listPlates(self, args: Prv_iqcars_listPlates_args_In | None = None, /) -> Prv_iqcars_IqPlatePage_Out:
         """Lists licence plate numbers for sale in Iraq with city, type, price and link. No seller
         contacts.
         """
 
-    async def listShowrooms(self, args: Prv_iqcars_listShowrooms_args_In, /) -> Prv_iqcars_IqShowroomPage_Out:
+    async def listShowrooms(self, args: Prv_iqcars_listShowrooms_args_In | None = None, /) -> Prv_iqcars_IqShowroomPage_Out:
         """Lists IQ Cars featured car dealers with city, advertised car count and link."""
 
-    async def searchCars(self, args: Prv_iqcars_searchCars_args_In, /) -> Prv_iqcars_IqCarPage_Out:
+    async def searchCars(self, args: Prv_iqcars_searchCars_args_In | None = None, /) -> Prv_iqcars_IqCarPage_Out:
         """Searches new and used cars for sale in Iraq by brand, model and condition, 33 per page
         with price (USD or IQD), mileage and city.
         """
@@ -172732,7 +172961,7 @@ class Prv_jazzhr(Protocol):
     company's name, live off the board itself.
     """
 
-    async def listJobs(self, company: str, options: Prv_jazzhr_JazzhrListOptions_In, /) -> Prv_jazzhr_JazzhrBoard_Out:
+    async def listJobs(self, company: str, options: Prv_jazzhr_JazzhrListOptions_In | None = None, /) -> Prv_jazzhr_JazzhrBoard_Out:
         """Every open job on one company's JazzHR job board, live, with the company's name.
         `company` is the board link ("https://aerotech.applytojob.com/apply") or the code in it
         ("aerotech"). `query` keeps the jobs whose title, department or place has every word.
@@ -172923,7 +173152,7 @@ class Prv_jibe(Protocol):
     link, live off the site's own public JSON route.
     """
 
-    async def listJobs(self, company: str, options: Prv_jibe_JibeListOptions_In, /) -> Prv_jibe_JibeBoard_Out:
+    async def listJobs(self, company: str, options: Prv_jibe_JibeListOptions_In | None = None, /) -> Prv_jibe_JibeBoard_Out:
         """Open jobs on one iCIMS Universal Careers site, live, 100 a page until `maxJobs` (default
         500). `company` is the careers-site URL ("https://jobs.wakemed.org/careers-home/jobs");
         `query` is the site's keyword search. Throws, caller-fixable, when the host is not such
@@ -172972,7 +173201,7 @@ class Prv_jobvite(Protocol):
     link — with the company's name, live off the board's own search.
     """
 
-    async def listJobs(self, company: str, options: Prv_jobvite_JobviteListOptions_In, /) -> Prv_jobvite_JobviteBoard_Out:
+    async def listJobs(self, company: str, options: Prv_jobvite_JobviteListOptions_In | None = None, /) -> Prv_jobvite_JobviteBoard_Out:
         """Open jobs on one company's Jobvite job board, live, up to `maxJobs` (default 500, at
         most 2000), with the company's name. `company` is the board link
         ("https://jobs.jobvite.com/ziffdavis/jobs") or the code in it ("ziffdavis"); `query` is
@@ -173120,7 +173349,7 @@ class Prv_justwatch(Protocol):
     other services by country, and where to stream, rent or buy a title.
     """
 
-    async def getServices(self, args: Prv_justwatch_getServices_args_In, /) -> Prv_justwatch_getServices_return_Out:
+    async def getServices(self, args: Prv_justwatch_getServices_args_In | None = None, /) -> Prv_justwatch_getServices_return_Out:
         """The streaming services JustWatch covers in a country, with the id each is called by."""
 
     async def listServiceTitles(self, args: str | Prv_justwatch_listServiceTitles_args_u1_In, /) -> Prv_justwatch_listServiceTitles_return_Out:
@@ -173140,7 +173369,7 @@ class Prv_jw_org(Protocol):
     audio, news, and finding a congregation or meeting place.
     """
 
-    async def listNews(self, args: Prv_jw_org_JwNewsArgs_In, /) -> list[Prv_jw_org_JwStory_Out]:
+    async def listNews(self, args: Prv_jw_org_JwNewsArgs_In | None = None, /) -> list[Prv_jw_org_JwStory_Out]:
         """The latest news reports from jw.org's newsroom, optionally for one region, with title,
         date, region and link.
         """
@@ -173177,27 +173406,27 @@ class Prv_jw_org(Protocol):
         congregation number.
         """
 
-    async def listPublications(self, args: Prv_jw_org_JwShelfArgs_In, /) -> list[Prv_jw_org_JwPublicationSummary_Out]:
+    async def listPublications(self, args: Prv_jw_org_JwShelfArgs_In | None = None, /) -> list[Prv_jw_org_JwPublicationSummary_Out]:
         """Browse one library shelf: books, brochures, magazines, tracts, jw-meeting-workbook,
         kingdom-ministry, indexes or guidelines. Returns each publication's title, link and
         symbol (and issue) for getPublicationDownloads. Magazine shelves show the latest few
         issues.
         """
 
-    async def getDailyText(self, args: Prv_jw_org_JwDailyTextArgs_In, /) -> Prv_jw_org_JwDailyText_Out:
+    async def getDailyText(self, args: Prv_jw_org_JwDailyTextArgs_In | None = None, /) -> Prv_jw_org_JwDailyText_Out:
         """The daily Bible text for a date (Examining the Scriptures Daily, English): the theme
         scripture with its citation and the day's comment as paragraphs. Takes a date as
         YYYY-MM-DD, default today (UTC).
         """
 
-    async def getMeetingWorkbook(self, args: Prv_jw_org_JwIssueArgs_In, /) -> Prv_jw_org_JwMeetingWorkbook_Out:
+    async def getMeetingWorkbook(self, args: Prv_jw_org_JwIssueArgs_In | None = None, /) -> Prv_jw_org_JwMeetingWorkbook_Out:
         """The midweek meeting workbook (Our Christian Life and Ministry, English) for an issue:
         each week's Bible reading and every part with its section, minutes and source lines.
         Takes an issue as YYYYMM (odd months, e.g. 202601) and/or a date YYYY-MM-DD to get only
         that week; default is this week's issue.
         """
 
-    async def getWatchtowerStudy(self, args: Prv_jw_org_JwIssueArgs_In, /) -> Prv_jw_org_JwWatchtowerStudy_Out:
+    async def getWatchtowerStudy(self, args: Prv_jw_org_JwIssueArgs_In | None = None, /) -> Prv_jw_org_JwWatchtowerStudy_Out:
         """The Watchtower study articles (weekend meeting, English) of a study-edition issue: week,
         title, song, theme scripture, focus, numbered paragraphs and study questions. Takes an
         issue as YYYYMM and/or a date YYYY-MM-DD to get only the article studied that week;
@@ -173246,7 +173475,7 @@ class Prv_jw_org(Protocol):
         date and duration. Takes a key from listMediaCategories.
         """
 
-    async def listMediaCategories(self, args: Prv_jw_org_JwParentArgs_In, /) -> list[Prv_jw_org_JwMediaCategory_Out]:
+    async def listMediaCategories(self, args: Prv_jw_org_JwParentArgs_In | None = None, /) -> list[Prv_jw_org_JwMediaCategory_Out]:
         """Video and audio categories: the two top-level libraries and their groups, or the
         sub-categories of one parent. The finder for listMedia.
         """
@@ -174465,7 +174694,7 @@ class Prv_latimes(Protocol):
         description.
         """
 
-    async def getCrossword(self, args: Prv_latimes_GetCrosswordArgs_In, /) -> Prv_latimes_Crossword_Out:
+    async def getCrossword(self, args: Prv_latimes_GetCrosswordArgs_In | None = None, /) -> Prv_latimes_Crossword_Out:
         """Reads a day's L.A. Times Daily, Midi or Mini Crossword from its Amuse Labs host: title,
         author, the blank grid, and the numbered across and down clues with lengths and start
         cells. Pass puzzle (daily, midi, mini), date (YYYY-MM-DD, default the latest) and
@@ -174740,6 +174969,22 @@ class Prv_lego(Protocol):
         count, comments and days left to support.
         """
 
+    async def getIdeasProject(self, args: Prv_lego_GetIdeasProjectArgs_In, /) -> Prv_lego_LegoIdeaProject_Out:
+        """Read one LEGO Ideas fan project: full description, creator, supporters, days left,
+        review state, tags and images.
+        """
+
+    async def addToBag(self, args: Prv_lego_AddToBagArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lego_LegoBag_Out:
+        """Add a set to the caller's LEGO shopping bag with a quantity, confirmed by reading the
+        bag line.
+        """
+
+    async def getBag(self, args: Prv_lego_GetBagArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lego_LegoBag_Out:
+        """Read the caller's LEGO shopping bag: items, quantities, total and the bag link."""
+
+    async def listWishlist(self, args: Prv_lego_GetBagArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lego_LegoWishlists_Out:
+        """Read the caller's LEGO wishlists and their sets."""
+
 class Prv_lemlist(Protocol):
     """List lemlist outreach campaigns and look up leads with the caller's own lemlist API key."""
 
@@ -174919,7 +175164,7 @@ class Prv_letterboxd(Protocol):
         `memberFilms`, without review text.
         """
 
-    async def listFriendsActivity(self, args: Prv_letterboxd_listFriendsActivity_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_listFriendsActivity_return_Out:
+    async def listFriendsActivity(self, args: Prv_letterboxd_listFriendsActivity_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_listFriendsActivity_return_Out:
         """Reads the signed-in caller's friends activity feed: who logged, rated, reviewed or liked
         which film, newest first, with the star rating where the row has one. Signed-in only (it
         pauses the run for a sign-in when there is none); { limit } caps rows (default 30, max
@@ -177388,7 +177633,7 @@ class Prv_maplestory_io(Protocol):
     and read one item's stats.
     """
 
-    async def searchItems(self, query: str, options: Prv_maplestory_io_SearchOptions_In, /) -> Prv_maplestory_io_searchItems_return_Out:
+    async def searchItems(self, query: str, options: Prv_maplestory_io_SearchOptions_In | None = None, /) -> Prv_maplestory_io_searchItems_return_Out:
         """Searches MapleStory items (equipment, consumables, etc.) by name on maplestory.io;
         returns id, name, category and required level per row.
         """
@@ -177398,12 +177643,12 @@ class Prv_maplestory_io(Protocol):
         numeric stat (attack, required stats, upgrade slots).
         """
 
-    async def searchMobs(self, query: str, options: Prv_maplestory_io_SearchOptions_In, /) -> Prv_maplestory_io_searchMobs_return_Out:
+    async def searchMobs(self, query: str, options: Prv_maplestory_io_SearchOptions_In | None = None, /) -> Prv_maplestory_io_searchMobs_return_Out:
         """Searches MapleStory mobs (monsters) by name; returns id, name, level and whether it is a
         boss.
         """
 
-    async def searchMaps(self, query: str, options: Prv_maplestory_io_SearchOptions_In, /) -> Prv_maplestory_io_searchMaps_return_Out:
+    async def searchMaps(self, query: str, options: Prv_maplestory_io_SearchOptions_In | None = None, /) -> Prv_maplestory_io_searchMaps_return_Out:
         """Searches MapleStory maps by name; returns map id, name and street (area) name."""
 
 class Prv_mapquest(Protocol):
@@ -177745,7 +177990,7 @@ class Prv_marketwatch(Protocol):
     async def getAuthor(self, args: Prv_marketwatch_AuthorArgs_In, /) -> Prv_marketwatch_AuthorProfile_Out:
         """Gets a MarketWatch author's profile: name, title, bio and contact links."""
 
-    async def getEarningsCalendar(self, args: Prv_marketwatch_GetEarningsCalendarArgs_In, /) -> Prv_marketwatch_EarningsCalendar_Out:
+    async def getEarningsCalendar(self, args: Prv_marketwatch_GetEarningsCalendarArgs_In | None = None, /) -> Prv_marketwatch_EarningsCalendar_Out:
         """Lists this week's company earnings reports with EPS forecast, actual and surprise."""
 
     async def listSections(self, /) -> list[Prv_marketwatch_SectionRow_Out]:
@@ -177786,7 +178031,7 @@ class Prv_marketwatch(Protocol):
         and date.
         """
 
-    async def getMarketData(self, args: Prv_marketwatch_GetMarketDataArgs_In, /) -> Prv_marketwatch_MarketData_Out:
+    async def getMarketData(self, args: Prv_marketwatch_GetMarketDataArgs_In | None = None, /) -> Prv_marketwatch_MarketData_Out:
         """Gets every quote row on MarketWatch's Markets overview (world indices, a bond yield, an
         ETF) with asset type and country, optionally filtered.
         """
@@ -178504,7 +178749,7 @@ class Prv_meowdb(Protocol):
         slug feeds listGamePages.
         """
 
-    async def listGamePages(self, game: str, section: str, /) -> list[Prv_meowdb_meowdbGamePage_Out]:
+    async def listGamePages(self, game: str, section: str | None = None, /) -> list[Prv_meowdb_meowdbGamePage_Out]:
         """Lists every page of one game's database on meowdb.com from the site's own sitemap, each
         with its url and section — for MapleStory Classic ("msclassic") that is ~8,600 pages:
         items, monsters, maps, NPCs, quests, classes, every skill ("skills/thief/lucky-seven"),
@@ -179095,7 +179340,7 @@ class Prv_minted(Protocol):
     pricing data.
     """
 
-    async def priceCard(self, groupSlug: str, sku: str, styleSlug: str, selections: Prv_minted_MintedCardSelections_In, /) -> Prv_minted_MintedCardPrice_Out:
+    async def priceCard(self, groupSlug: str, sku: str, styleSlug: str, selections: Prv_minted_MintedCardSelections_In | None = None, /) -> Prv_minted_MintedCardPrice_Out:
         """Prices ONE exact card configuration from Minted's own pricing data: the base price for
         the quantity, each selected option's upcharge, the list total, the promo total when a
         promo is running, the base price at every quantity tier, the choices this design
@@ -179105,7 +179350,7 @@ class Prv_minted(Protocol):
         it does.
         """
 
-    async def searchCards(self, category: str, options: Prv_minted_MintedSearchOptions_In, /) -> Prv_minted_MintedCardPage_Out:
+    async def searchCards(self, category: str, options: Prv_minted_MintedSearchOptions_In | None = None, /) -> Prv_minted_MintedCardPage_Out:
         """Browses one of Minted's card categories by its path on minted.com (e.g.
         "holiday-photo-cards", "birth-announcements") and returns one page of its designs, 60 a
         page, with Minted's own total: sku, title, artist, dimension, and the color swatches
@@ -179118,7 +179363,7 @@ class Prv_mintmobile(Protocol):
     ids, SKUs, data amounts and prices.
     """
 
-    async def listPlans(self, options: Prv_mintmobile_MintMobilePlansOptions_In, /) -> list[Prv_mintmobile_MintMobilePlan_Out]:
+    async def listPlans(self, options: Prv_mintmobile_MintMobilePlansOptions_In | None = None, /) -> list[Prv_mintmobile_MintMobilePlan_Out]:
         """Lists Mint Mobile's current phone plans (3, 6 and 12-month terms) with product id, SKU,
         data amount, upfront and per-month price, and sale state, optionally for one term.
         """
@@ -179530,7 +179775,7 @@ class Prv_mobygames(Protocol):
     page.
     """
 
-    async def searchByTitle(self, query: str, options: Prv_mobygames_MobygamesSearchOptions_In, /) -> Prv_mobygames_MobygamesSearchPage_Out:
+    async def searchByTitle(self, query: str, options: Prv_mobygames_MobygamesSearchOptions_In | None = None, /) -> Prv_mobygames_MobygamesSearchPage_Out:
         """Searches MobyGames for video games by title (e.g. "zelda") and returns one page of
         matches, twelve a page: id, title, game page URL, first release date and year, alternate
         titles, box art cover image URL, and every platform with its release year. Returns the
@@ -180657,10 +180902,10 @@ class Prv_ncgmovies(Protocol):
     or film, and each showing's seat map with sold seats.
     """
 
-    async def listTheaters(self, args: Prv_ncgmovies_listTheaters_args_In, /) -> Prv_ncgmovies_ncgmoviesTheaters_Out:
+    async def listTheaters(self, args: Prv_ncgmovies_listTheaters_args_In | None = None, /) -> Prv_ncgmovies_ncgmoviesTheaters_Out:
         """List NCG Cinemas theaters by state, city or name."""
 
-    async def listMovies(self, args: Prv_ncgmovies_listMovies_args_In, /) -> Prv_ncgmovies_ncgmoviesFilms_Out:
+    async def listMovies(self, args: Prv_ncgmovies_listMovies_args_In | None = None, /) -> Prv_ncgmovies_ncgmoviesFilms_Out:
         """List films now playing and coming soon at NCG, with rating and runtime."""
 
     async def getShowtimes(self, args: Prv_ncgmovies_getShowtimes_args_In, /) -> Prv_ncgmovies_ncgmoviesShowtimes_Out:
@@ -180713,7 +180958,7 @@ class Prv_nebius_com(Protocol):
         GPU-hour), CPU instances, storage and other services, in USD.
         """
 
-    async def getSpotPrices(self, args: Prv_nebius_com_getSpotPrices_args_In, /) -> Prv_nebius_com_getSpotPrices_return_Out:
+    async def getSpotPrices(self, args: Prv_nebius_com_getSpotPrices_args_In | None = None, /) -> Prv_nebius_com_getSpotPrices_return_Out:
         """Live spot (preemptible) GPU prices per region, from Nebius's public API. platform
         matches the platform id or product name (e.g. "h100"); region is exact (e.g.
         "eu-north1").
@@ -181871,12 +182116,12 @@ class Prv_nps(Protocol):
     async def getPasses(self, parkCode: str, /) -> Prv_nps_NpsPasses_Out:
         """Returns a park's entrance fees and the passes accepted there, by park code."""
 
-    async def listActivities(self, args: Prv_nps_NpsListPagingArgs_In, /) -> Prv_nps_NpsActivities_Out:
+    async def listActivities(self, args: Prv_nps_NpsListPagingArgs_In | None = None, /) -> Prv_nps_NpsActivities_Out:
         """Lists the activities parks offer (hiking, camping, astronomy) with their ids;
         listParksByActivity finds the parks by name.
         """
 
-    async def listTopics(self, args: Prv_nps_NpsListPagingArgs_In, /) -> Prv_nps_NpsTopics_Out:
+    async def listTopics(self, args: Prv_nps_NpsListPagingArgs_In | None = None, /) -> Prv_nps_NpsTopics_Out:
         """Lists the topics parks are tagged with (wars, glaciers) with their ids; listParksByTopic
         finds the parks by name.
         """
@@ -183014,7 +183259,7 @@ class Prv_on3(Protocol):
         player's status, date entered, old and new team, and rating. 50 a page.
         """
 
-    async def getNews(self, args: Prv_on3_On3NewsArgs_In, /) -> Prv_on3_On3News_Out:
+    async def getNews(self, args: Prv_on3_On3NewsArgs_In | None = None, /) -> Prv_on3_On3News_Out:
         """On3's latest headlines, nationally or for one team's site (`{ team?: "Texas" }`): title,
         url, author, time and summary.
         """
@@ -183305,7 +183550,7 @@ class Prv_oracle_recruiting(Protocol):
     link, live off the site's own public search route.
     """
 
-    async def listJobs(self, company: str, options: Prv_oracle_recruiting_OracleRecruitingListOptions_In, /) -> Prv_oracle_recruiting_OracleRecruitingBoard_Out:
+    async def listJobs(self, company: str, options: Prv_oracle_recruiting_OracleRecruitingListOptions_In | None = None, /) -> Prv_oracle_recruiting_OracleRecruitingBoard_Out:
         """Open jobs on one Oracle Recruiting Cloud career site, live, 50 a page until `maxJobs`
         (default 500). `company` is the career-site URL
         ("https://eohh.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"); `query`
@@ -183365,10 +183610,10 @@ class Prv_osc_ca(Protocol):
     async def search(self, args: Prv_osc_ca_osc_caSearchArgs_In, /) -> Prv_osc_ca_osc_caSearchList_Out:
         """Search all of osc.ca, or only its rules and policies, or its orders and decisions"""
 
-    async def listNews(self, args: Prv_osc_ca_osc_caNewsArgs_In, /) -> Prv_osc_ca_osc_caNewsList_Out:
+    async def listNews(self, args: Prv_osc_ca_osc_caNewsArgs_In | None = None, /) -> Prv_osc_ca_osc_caNewsList_Out:
         """OSC and CSA news releases, by words, category or date"""
 
-    async def listInvestorWarnings(self, args: Prv_osc_ca_osc_caInvestorWarningArgs_In, /) -> Prv_osc_ca_osc_caInvestorWarningList_Out:
+    async def listInvestorWarnings(self, args: Prv_osc_ca_osc_caInvestorWarningArgs_In | None = None, /) -> Prv_osc_ca_osc_caInvestorWarningList_Out:
         """Companies and people the OSC has warned investors about, by name or date"""
 
     async def getPage(self, args: Prv_osc_ca_osc_caPageArgs_In, /) -> Prv_osc_ca_osc_caPage_Out:
@@ -183907,7 +184152,7 @@ class Prv_paulgraham(Protocol):
     async def getEssay(self, args: Prv_paulgraham_PaulGrahamGetEssayArgs_In, /) -> Prv_paulgraham_PaulGrahamEssay_Out:
         """Reads one Paul Graham essay: title, date line and full text."""
 
-    async def listEssays(self, args: Prv_paulgraham_PaulGrahamListEssaysArgs_In, /) -> list[Prv_paulgraham_PaulGrahamEssayListing_Out]:
+    async def listEssays(self, args: Prv_paulgraham_PaulGrahamListEssaysArgs_In | None = None, /) -> list[Prv_paulgraham_PaulGrahamEssayListing_Out]:
         """Lists Paul Graham's essays from paulgraham.com/articles.html, newest first: slug, title
         and url.
         """
@@ -184016,7 +184261,7 @@ class Prv_paya_realestate(Protocol):
         floor, amenities, photos and agency phones.
         """
 
-    async def getSearchOptions(self, args: Prv_paya_realestate_getSearchOptions_args_In, /) -> Prv_paya_realestate_PayaSearchOptions_Out:
+    async def getSearchOptions(self, args: Prv_paya_realestate_getSearchOptions_args_In | None = None, /) -> Prv_paya_realestate_PayaSearchOptions_Out:
         """Lists the cities, property types, bedroom choices and project types that Paya's searches
         accept, with their ids.
         """
@@ -184024,7 +184269,7 @@ class Prv_paya_realestate(Protocol):
     async def getServiceCompany(self, company: float | str, /) -> Prv_paya_realestate_PayaCompanyDetail_Out:
         """Reads one home-service company: phones, address, links, about text and gallery."""
 
-    async def listServiceCategories(self, args: Prv_paya_realestate_listServiceCategories_args_In, /) -> Prv_paya_realestate_PayaServiceCategoryPage_Out:
+    async def listServiceCategories(self, args: Prv_paya_realestate_listServiceCategories_args_In | None = None, /) -> Prv_paya_realestate_PayaServiceCategoryPage_Out:
         """Lists Paya's home-service categories in Iraq, such as cleaning, interior design and
         movers.
         """
@@ -184032,7 +184277,7 @@ class Prv_paya_realestate(Protocol):
     async def listServiceCompanies(self, args: Prv_paya_realestate_listServiceCompanies_args_In, /) -> Prv_paya_realestate_PayaCompanyPage_Out:
         """Lists the home-service companies in one category with phones, address and description."""
 
-    async def searchAgencies(self, args: Prv_paya_realestate_searchAgencies_args_In, /) -> Prv_paya_realestate_PayaAgencyPage_Out:
+    async def searchAgencies(self, args: Prv_paya_realestate_searchAgencies_args_In | None = None, /) -> Prv_paya_realestate_PayaAgencyPage_Out:
         """Searches real estate agencies in Iraq by name and city, most listings first, 15 per
         page.
         """
@@ -184042,12 +184287,12 @@ class Prv_paya_realestate(Protocol):
         searchProperties.
         """
 
-    async def searchProjects(self, args: Prv_paya_realestate_searchProjects_args_In, /) -> Prv_paya_realestate_PayaProjectPage_Out:
+    async def searchProjects(self, args: Prv_paya_realestate_searchProjects_args_In | None = None, /) -> Prv_paya_realestate_PayaProjectPage_Out:
         """Searches developers' projects in Iraq by name, city, type and building status, newest
         first, 15 per page.
         """
 
-    async def searchProperties(self, args: Prv_paya_realestate_searchProperties_args_In, /) -> Prv_paya_realestate_PayaPropertyPage_Out:
+    async def searchProperties(self, args: Prv_paya_realestate_searchProperties_args_In | None = None, /) -> Prv_paya_realestate_PayaPropertyPage_Out:
         """Searches homes, land and commercial property for sale, rent or daily rent in Iraq by
         city, area, type, beds, price and furnishing, 15 per page.
         """
@@ -184060,7 +184305,7 @@ class Prv_paycom(Protocol):
     posting link, live off the board's own JSON API, with its keyword filter.
     """
 
-    async def listJobs(self, company: str, options: Prv_paycom_PaycomListOptions_In, /) -> Prv_paycom_PaycomBoard_Out:
+    async def listJobs(self, company: str, options: Prv_paycom_PaycomListOptions_In | None = None, /) -> Prv_paycom_PaycomBoard_Out:
         """Open jobs on one Paycom job board, live, until `maxJobs` (default 200, at most 1000),
         100 a request. `company` is the board URL
         ("https://www.paycomonline.net/v4/ats/web.php/jobs?clientkey=FB1A890F98B1D3DDFF7273EC6DDED38E",
@@ -184079,7 +184324,7 @@ class Prv_paylocity(Protocol):
     with the company's name, live off the board itself.
     """
 
-    async def listJobs(self, company: str, options: Prv_paylocity_PaylocityListOptions_In, /) -> Prv_paylocity_PaylocityBoard_Out:
+    async def listJobs(self, company: str, options: Prv_paylocity_PaylocityListOptions_In | None = None, /) -> Prv_paylocity_PaylocityBoard_Out:
         """Every open job on one company's Paylocity job board, live, with the company's name.
         `company` is the board link
         ("https://recruiting.paylocity.com/recruiting/jobs/All/f263d6ee-3055-4d60-94ce-3c964d790daf");
@@ -184555,7 +184800,7 @@ class Prv_phenom(Protocol):
     apply link, live off the site's own search endpoint.
     """
 
-    async def listJobs(self, company: str, options: Prv_phenom_PhenomListOptions_In, /) -> Prv_phenom_PhenomBoard_Out:
+    async def listJobs(self, company: str, options: Prv_phenom_PhenomListOptions_In | None = None, /) -> Prv_phenom_PhenomBoard_Out:
         """Open jobs on one Phenom careers site, live, read 500 at a time (split by the board
         categories when bigger, so no job is missed or repeated) until `maxJobs` (default 500,
         at most 2000). `company` is the careers-site URL ("https://jobs.bswhealth.com/us/en");
@@ -185515,7 +185760,7 @@ class Prv_politico(Protocol):
         time, image, and nextPage.
         """
 
-    async def listPolls(self, args: Prv_politico_ListPollsArgs_In, /) -> Prv_politico_PoliticoPolls_Out:
+    async def listPolls(self, args: Prv_politico_ListPollsArgs_In | None = None, /) -> Prv_politico_PoliticoPolls_Out:
         """Lists The POLITICO Poll releases (/polling), newest first: period, headline topics,
         description and field dates.
         """
@@ -185525,7 +185770,7 @@ class Prv_politico(Protocol):
         page.
         """
 
-    async def listVideos(self, args: Prv_politico_ListVideosArgs_In, /) -> Prv_politico_PoliticoVideos_Out:
+    async def listVideos(self, args: Prv_politico_ListVideosArgs_In | None = None, /) -> Prv_politico_PoliticoVideos_Out:
         """Lists the latest POLITICO videos (/video), newest first: title, page, publish time and
         thumbnail.
         """
@@ -187316,7 +187561,7 @@ class Prv_radancy(Protocol):
     the like) — title, location and apply link, live off the site's own search page.
     """
 
-    async def listJobs(self, company: str, options: Prv_radancy_RadancyListOptions_In, /) -> Prv_radancy_RadancyBoard_Out:
+    async def listJobs(self, company: str, options: Prv_radancy_RadancyListOptions_In | None = None, /) -> Prv_radancy_RadancyBoard_Out:
         """Open jobs on one TalentBrew careers site, live, up to `maxJobs` (default 1000, at most
         2000). `company` is the site URL ("https://careers.akronchildrens.org/search-jobs");
         `query` is the site's keyword search. Throws, caller-fixable, when the host does not
@@ -189567,14 +189812,14 @@ class Prv_sam_gov(Protocol):
     and firms) and contract opportunities, no login.
     """
 
-    async def searchExclusions(self, query: str, page: float, includeInactive: bool, /) -> Prv_sam_gov_SamExclusionPage_Out:
+    async def searchExclusions(self, query: str, page: float | None = None, includeInactive: bool | None = None, /) -> Prv_sam_gov_SamExclusionPage_Out:
         """Searches SAM.gov exclusions (debarments, suspensions) by name or free text, e.g. "acme",
         no login. Returns a page envelope of rows with name, classification, exclusion type,
         excluding agency, active flag, dates, UEI, CAGE and location. Active exclusions only
         unless includeInactive is true.
         """
 
-    async def searchOpportunities(self, query: str, page: float, includeInactive: bool, /) -> Prv_sam_gov_SamOpportunityPage_Out:
+    async def searchOpportunities(self, query: str, page: float | None = None, includeInactive: bool | None = None, /) -> Prv_sam_gov_SamOpportunityPage_Out:
         """Searches SAM.gov federal contract opportunities by keyword, e.g. "software", no login.
         Returns a page envelope of notices with title, notice type, solicitation number, agency,
         office, publish and response dates and the notice url. Active notices only unless
@@ -191438,13 +191683,13 @@ class Prv_sleepy_end(Protocol):
     seller) and its item database with stats.
     """
 
-    async def listMarketListings(self, args: Prv_sleepy_end_listMarketListings_args_In, /) -> Prv_sleepy_end_listMarketListings_return_Out:
+    async def listMarketListings(self, args: Prv_sleepy_end_listMarketListings_args_In | None = None, /) -> Prv_sleepy_end_listMarketListings_return_Out:
         """Lists the MapleStory Classic player-shop listings sleepy-end has recorded: price in
         mesos, quantity, Free Market room and channel, shop title, seller and when seen. Filter
         by item name query or category (equip, use, setup, etc, cash).
         """
 
-    async def searchItems(self, args: Prv_sleepy_end_searchItems_args_In, /) -> Prv_sleepy_end_searchItems_return_Out:
+    async def searchItems(self, args: Prv_sleepy_end_searchItems_args_In | None = None, /) -> Prv_sleepy_end_searchItems_return_Out:
         """Searches sleepy-end's MapleStory item database by name, category (Equipment, Use, Setup,
         Etc, Cash Shop, Cosmetic) or type (for example Hat, Claw). Returns ids, names and icons.
         """
@@ -192866,7 +193111,7 @@ class Prv_spotify(Protocol):
         to Spotify.
         """
 
-    async def createPlaylist(self, name: str, opts: Prv_spotify_createPlaylist_opts_In, connectionOpts: ConnectionOption | None = None, /) -> Prv_spotify_createPlaylist_return_Out:
+    async def createPlaylist(self, name: str, opts: Prv_spotify_createPlaylist_opts_In | None = None, connectionOpts: ConnectionOption | None = None, /) -> Prv_spotify_createPlaylist_return_Out:
         """Creates a playlist on the signed-in caller's account (name 1-100 characters, optional
         description and public flag). Returns the new playlist's id and url. Needs the caller
         signed in to Spotify.
@@ -193265,7 +193510,7 @@ class Prv_stackexchange(Protocol):
     API.
     """
 
-    async def listSites(self, query: str, /) -> Prv_stackexchange_listSites_return_Out:
+    async def listSites(self, query: str | None = None, /) -> Prv_stackexchange_listSites_return_Out:
         """List the Stack Exchange network's Q&A sites — slug, name, url, audience. An optional
         topic string narrows it ("linux", "math", "cooking"). Returns { results, total, … };
         pass a result's `site` to searchQuestions or getQuestion. Example: listSites("ubuntu").
@@ -193280,7 +193525,7 @@ class Prv_stackexchange(Protocol):
         searchQuestions({ site: "serverfault", query: "nginx reverse proxy" }).
         """
 
-    async def getQuestion(self, ref: str | float, site: str, /) -> Prv_stackexchange_StackExchangeQuestion_Out:
+    async def getQuestion(self, ref: str | float, site: str | None = None, /) -> Prv_stackexchange_StackExchangeQuestion_Out:
         """Read one Stack Exchange question by its url, or by id plus site — its plain-text body
         plus up to 10 answers, top-voted first, each flagged isAccepted. THROWS when the
         question does not exist. Example:
@@ -193844,16 +194089,16 @@ class Prv_stripe_dashboard(Protocol):
     async def getBalance(self, /) -> Prv_stripe_dashboard_StripeBalance_Out:
         """Your Stripe account's available and pending balance, per currency."""
 
-    async def listPayments(self, args: Prv_stripe_dashboard_StripeListArgs_In, /) -> Prv_stripe_dashboard_StripePaymentPage_Out:
+    async def listPayments(self, args: Prv_stripe_dashboard_StripeListArgs_In | None = None, /) -> Prv_stripe_dashboard_StripePaymentPage_Out:
         """Your account's most recent payments (PaymentIntents), newest first."""
 
-    async def listCustomers(self, args: Prv_stripe_dashboard_StripeListArgs_In, /) -> Prv_stripe_dashboard_StripeCustomerPage_Out:
+    async def listCustomers(self, args: Prv_stripe_dashboard_StripeListArgs_In | None = None, /) -> Prv_stripe_dashboard_StripeCustomerPage_Out:
         """Your account's customers, newest first."""
 
-    async def listPayouts(self, args: Prv_stripe_dashboard_StripeListArgs_In, /) -> Prv_stripe_dashboard_StripePayoutPage_Out:
+    async def listPayouts(self, args: Prv_stripe_dashboard_StripeListArgs_In | None = None, /) -> Prv_stripe_dashboard_StripePayoutPage_Out:
         """Payouts from your Stripe balance to your bank, newest first."""
 
-    async def listInvoices(self, args: Prv_stripe_dashboard_StripeListArgs_In, /) -> Prv_stripe_dashboard_StripeInvoicePage_Out:
+    async def listInvoices(self, args: Prv_stripe_dashboard_StripeListArgs_In | None = None, /) -> Prv_stripe_dashboard_StripeInvoicePage_Out:
         """Your account's invoices, newest first."""
 
 class Prv_stripe_press(Protocol):
@@ -194288,7 +194533,7 @@ class Prv_successfactors(Protocol):
     link — live off the site's own search, with its keyword search and its own count.
     """
 
-    async def listJobs(self, company: str, options: Prv_successfactors_SuccessFactorsListOptions_In, /) -> Prv_successfactors_SuccessFactorsBoard_Out:
+    async def listJobs(self, company: str, options: Prv_successfactors_SuccessFactorsListOptions_In | None = None, /) -> Prv_successfactors_SuccessFactorsBoard_Out:
         """Open jobs on one SAP SuccessFactors career site, live, up to `maxJobs` (default 500, at
         most 2000). `company` is the site's address or any link on it
         ("https://careers.ey.com"); a link under a brand's own path
@@ -194402,10 +194647,10 @@ class Prv_sunraycinema(Protocol):
     guest checkout needed.
     """
 
-    async def listMovies(self, args: Prv_sunraycinema_listMovies_args_In, /) -> Prv_sunraycinema_sunraycinemaFilms_Out:
+    async def listMovies(self, args: Prv_sunraycinema_listMovies_args_In | None = None, /) -> Prv_sunraycinema_sunraycinemaFilms_Out:
         """List films now playing and coming soon at Sun-Ray Cinema, with rating and runtime."""
 
-    async def getShowtimes(self, args: Prv_sunraycinema_getShowtimes_args_In, /) -> Prv_sunraycinema_sunraycinemaShowtimes_Out:
+    async def getShowtimes(self, args: Prv_sunraycinema_getShowtimes_args_In | None = None, /) -> Prv_sunraycinema_sunraycinemaShowtimes_Out:
         """Movie showtimes at Sun-Ray Cinema on a date, all films or one, with seats left and the
         showing id of each.
         """
@@ -194438,7 +194683,7 @@ class Prv_supporters_eff_org(Protocol):
     levels, frequencies, default and minimum amount. Read-only.
     """
 
-    async def getDonationForm(self, args: Prv_supporters_eff_org_EffDonationFormArgs_In, /) -> Prv_supporters_eff_org_EffDonationForm_Out:
+    async def getDonationForm(self, args: Prv_supporters_eff_org_EffDonationFormArgs_In | None = None, /) -> Prv_supporters_eff_org_EffDonationForm_Out:
         """Reads the EFF donation form: recipient, currency, frequencies and default, listed giving
         levels, minimum online amount and the fields it asks for. Read-only; it does not donate.
         """
@@ -194715,7 +194960,7 @@ class Prv_talabat(Protocol):
     one, menus and prices in IQD, reviews and brands.
     """
 
-    async def listAreas(self, args: Prv_talabat_listAreas_args_In, /) -> Prv_talabat_TalabatAreas_Out:
+    async def listAreas(self, args: Prv_talabat_listAreas_args_In | None = None, /) -> Prv_talabat_TalabatAreas_Out:
         """talabat Iraq delivery areas, 100 a page, optionally narrowed by words in the name."""
 
     async def listRestaurants(self, args: Prv_talabat_listRestaurants_args_In, /) -> Prv_talabat_TalabatRestaurants_Out:
@@ -194727,7 +194972,7 @@ class Prv_talabat(Protocol):
     async def listReviews(self, args: Prv_talabat_listReviews_args_In, /) -> Prv_talabat_TalabatReviews_Out:
         """What customers wrote about one restaurant branch, newest first."""
 
-    async def listBrands(self, args: Prv_talabat_listBrands_args_In, /) -> Prv_talabat_TalabatBrands_Out:
+    async def listBrands(self, args: Prv_talabat_listBrands_args_In | None = None, /) -> Prv_talabat_TalabatBrands_Out:
         """Restaurant and shop brands across Iraq, 30 a page, or those matching a name."""
 
     async def getBrand(self, args: Prv_talabat_getBrand_args_In, /) -> Prv_talabat_TalabatBrand_Out:
@@ -194755,7 +195000,7 @@ class Prv_taleo(Protocol):
     off the section's own search endpoint.
     """
 
-    async def listJobs(self, company: str, options: Prv_taleo_TaleoListOptions_In, /) -> Prv_taleo_TaleoBoard_Out:
+    async def listJobs(self, company: str, options: Prv_taleo_TaleoListOptions_In | None = None, /) -> Prv_taleo_TaleoBoard_Out:
         """Open jobs on one Taleo career section, live, paged 25 at a time until `maxJobs` (default
         500). `company` is the section URL
         ("https://utsw.taleo.net/careersection/2/jobsearch.ftl"); `query` is Taleo's own keyword
@@ -195481,7 +195726,7 @@ class Prv_theatlantic(Protocol):
     comments and the subscription need the caller's own sign-in.
     """
 
-    async def listSavedArticles(self, request: Prv_theatlantic_listSavedArticles_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_listSavedArticles_return_Out:
+    async def listSavedArticles(self, request: Prv_theatlantic_listSavedArticles_request_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_listSavedArticles_return_Out:
         """Lists the stories the signed-in caller saved, newest first, with title, link and save
         date. Paged.
         """
@@ -195528,12 +195773,12 @@ class Prv_theatlantic(Protocol):
         edition id from getNewsletter. The body text is not available.
         """
 
-    async def listNarratedArticles(self, args: Prv_theatlantic_listNarratedArticles_args_In, /) -> Prv_theatlantic_AtlanticArticlePage_Out:
+    async def listNarratedArticles(self, args: Prv_theatlantic_listNarratedArticles_args_In | None = None, /) -> Prv_theatlantic_AtlanticArticlePage_Out:
         """Lists stories that have a narrated audio version, newest first. Paged; feed a row's id
         to getArticle.
         """
 
-    async def listPhotoStories(self, args: Prv_theatlantic_listPhotoStories_args_In, /) -> Prv_theatlantic_AtlanticArticlePage_Out:
+    async def listPhotoStories(self, args: Prv_theatlantic_listPhotoStories_args_In | None = None, /) -> Prv_theatlantic_AtlanticArticlePage_Out:
         """Lists the photography section's galleries, newest first. Paged; feed a row's id to
         getArticle.
         """
@@ -195541,12 +195786,12 @@ class Prv_theatlantic(Protocol):
     async def listGames(self, /) -> Prv_theatlantic_listGames_return_Out:
         """Lists The Atlantic's daily games (crossword, Bracket City, Rabbithole) with their links."""
 
-    async def getBracketCity(self, args: Prv_theatlantic_getBracketCity_args_In, /) -> Prv_theatlantic_getBracketCity_return_Out:
+    async def getBracketCity(self, args: Prv_theatlantic_getBracketCity_args_In | None = None, /) -> Prv_theatlantic_getBracketCity_return_Out:
         """Reads Bracket City puzzles, newest first: the nested clue text and its solution.
         Optional limit and startDate; pass nextCursor back as cursor for older ones.
         """
 
-    async def getCrossword(self, args: Prv_theatlantic_getCrossword_args_In, /) -> Prv_theatlantic_AtlanticCrossword_Out:
+    async def getCrossword(self, args: Prv_theatlantic_getCrossword_args_In | None = None, /) -> Prv_theatlantic_AtlanticCrossword_Out:
         """Reads The Atlantic's daily crossword: grid, numbered clues with lengths and start cells.
         Optional date (YYYY-MM-DD, default latest) and includeSolution.
         """
@@ -195561,7 +195806,7 @@ class Prv_theatlantic(Protocol):
         month, and past stops with their detail links. Reads the page through a browser.
         """
 
-    async def getRabbithole(self, id: str | Prv_theatlantic_getRabbithole_id_u1_In, /) -> Prv_theatlantic_AtlanticRabbithole_Out:
+    async def getRabbithole(self, id: str | Prv_theatlantic_getRabbithole_id_u1_In | None = None, /) -> Prv_theatlantic_AtlanticRabbithole_Out:
         """Reads a Rabbithole trivia puzzle (today's, or by id): its questions, answers and hints."""
 
     async def getProject(self, project: str | Prv_theatlantic_getProject_project_u1_In, /) -> Prv_theatlantic_AtlanticProjectDetail_Out:
@@ -195569,7 +195814,7 @@ class Prv_theatlantic(Protocol):
         stories, paged.
         """
 
-    async def listProjects(self, args: Prv_theatlantic_listProjects_args_In, /) -> Prv_theatlantic_listProjects_return_Out:
+    async def listProjects(self, args: Prv_theatlantic_listProjects_args_In | None = None, /) -> Prv_theatlantic_listProjects_return_Out:
         """Lists the site's editorial projects and series with their links. Paged."""
 
     async def listHeadlines(self, /) -> Prv_theatlantic_listHeadlines_return_Out:
@@ -195577,7 +195822,7 @@ class Prv_theatlantic(Protocol):
         dek, kicker, authors and link. Feed a row's id to getArticle.
         """
 
-    async def listLatestArticles(self, args: Prv_theatlantic_listLatestArticles_args_In, /) -> Prv_theatlantic_AtlanticArticlePage_Out:
+    async def listLatestArticles(self, args: Prv_theatlantic_listLatestArticles_args_In | None = None, /) -> Prv_theatlantic_AtlanticArticlePage_Out:
         """The newest stories across The Atlantic, newest first. Returns story rows plus a
         nextCursor for the next page.
         """
@@ -195598,7 +195843,7 @@ class Prv_theatlantic(Protocol):
         their stories with paging.
         """
 
-    async def listMostPopular(self, args: Prv_theatlantic_listMostPopular_args_In, /) -> Prv_theatlantic_AtlanticArticlePage_Out:
+    async def listMostPopular(self, args: Prv_theatlantic_listMostPopular_args_In | None = None, /) -> Prv_theatlantic_AtlanticArticlePage_Out:
         """The stories readers are opening most right now across The Atlantic, with paging."""
 
     async def browseTopic(self, topic: str | Prv_theatlantic_browseTopic_topic_u1_In, /) -> Prv_theatlantic_browseTopic_return_Out:
@@ -195616,12 +195861,12 @@ class Prv_theatlantic(Protocol):
         URL.
         """
 
-    async def listMagazineIssues(self, args: Prv_theatlantic_listMagazineIssues_args_In, /) -> Prv_theatlantic_listMagazineIssues_return_Out:
+    async def listMagazineIssues(self, args: Prv_theatlantic_listMagazineIssues_args_In | None = None, /) -> Prv_theatlantic_listMagazineIssues_return_Out:
         """Lists the print magazine's issues, newest first, optionally by decade (such as 1990),
         the door for getMagazineIssue.
         """
 
-    async def getMagazineIssue(self, issue: str | Prv_theatlantic_getMagazineIssue_issue_u1_In, /) -> Prv_theatlantic_AtlanticMagazineIssueDetail_Out:
+    async def getMagazineIssue(self, issue: str | Prv_theatlantic_getMagazineIssue_issue_u1_In | None = None, /) -> Prv_theatlantic_AtlanticMagazineIssueDetail_Out:
         """Reads one magazine issue and its table of contents by section. Takes an issue slug like
         202612 from listMagazineIssues; omit it for the latest issue.
         """
@@ -195997,7 +196242,7 @@ class Prv_thepointsguy(Protocol):
     hotel program.
     """
 
-    async def getPointValuations(self, args: Prv_thepointsguy_ThepointsguyValuationsArgs_In, /) -> Prv_thepointsguy_ThepointsguyValuations_Out:
+    async def getPointValuations(self, args: Prv_thepointsguy_ThepointsguyValuationsArgs_In | None = None, /) -> Prv_thepointsguy_ThepointsguyValuations_Out:
         """TPG's current monthly points-and-miles valuations: every bank, airline and hotel program
         with its value in cents per point, the month it is dated, and TPG's latest-news note.
         """
@@ -196056,7 +196301,7 @@ class Prv_theregister(Protocol):
     article's full text by URL.
     """
 
-    async def listLatestArticles(self, args: Prv_theregister_ListLatestArticlesArgs_In, /) -> Prv_theregister_RegisterLatest_Out:
+    async def listLatestArticles(self, args: Prv_theregister_ListLatestArticlesArgs_In | None = None, /) -> Prv_theregister_RegisterLatest_Out:
         """The newest ~50 The Register articles from its RSS feed: title, URL, section, publish
         time and summary. section filters by feed category.
         """
@@ -197258,7 +197503,7 @@ class Prv_tmobile(Protocol):
     (the site signs every pricing request).
     """
 
-    async def findDevices(self, arg: Prv_tmobile_findDevices_arg_In, /) -> Prv_tmobile_TmobileDeviceList_Out:
+    async def findDevices(self, arg: Prv_tmobile_findDevices_arg_In | None = None, /) -> Prv_tmobile_TmobileDeviceList_Out:
         """Lists the phones, tablets and smartwatches on t-mobile.com (brand, name, device page
         path), narrowed by words in the name and by category. Prices are not in the listing:
         pass a devicePath to getUpgradeOffer for the list price and monthly financing.
@@ -197270,7 +197515,7 @@ class Prv_tmobile(Protocol):
         getUpgradeOffer for the list price and monthly financing.
         """
 
-    async def listPlans(self, arg: Prv_tmobile_listPlans_arg_In, /) -> Prv_tmobile_TmobilePlanList_Out:
+    async def listPlans(self, arg: Prv_tmobile_listPlans_arg_In | None = None, /) -> Prv_tmobile_TmobilePlanList_Out:
         """Lists T-Mobile's postpaid phone plans (name, audience such as Consumer, 55+, Military,
         First Responder or Student, the number of lines the card covers, billing SOC, tagline
         and highlights), narrowed by category and line count. Monthly prices are not returned:
@@ -197289,7 +197534,7 @@ class Prv_tmobile(Protocol):
         Monthly prices are not returned: the page fills them in with its own signed script call.
         """
 
-    async def listDeals(self, arg: Prv_tmobile_listDeals_arg_In, /) -> Prv_tmobile_TmobileDealList_Out:
+    async def listDeals(self, arg: Prv_tmobile_listDeals_arg_In | None = None, /) -> Prv_tmobile_TmobileDealList_Out:
         """Lists T-Mobile's current deals from its offers page (phones, smartwatches, tablets,
         accessories, switching offers) with the headline, details, product link and fine-print
         terms, optionally narrowed by section.
@@ -197480,7 +197725,7 @@ class Prv_toast(Protocol):
         points can be redeemed online. hasProgram: false means the restaurant runs none.
         """
 
-    async def getReviews(self, ref: str, limit: float, pageToken: str, /) -> Prv_toast_ToastReviews_Out:
+    async def getReviews(self, ref: str, limit: float | None = None, pageToken: str | None = None, /) -> Prv_toast_ToastReviews_Out:
         """Reads the Google reviews a restaurant's Toast site shows, newest first: the average
         rating, the total count and a page of reviews (stars, comment, reviewer, date, the
         restaurant's reply), with nextPageToken for the next page.
@@ -197499,7 +197744,7 @@ class Prv_toast(Protocol):
         site's reason, not an error.
         """
 
-    async def getWaitlistEstimate(self, ref: str, partySize: float, /) -> Prv_toast_ToastWaitlistEstimate_Out:
+    async def getWaitlistEstimate(self, ref: str, partySize: float | None = None, /) -> Prv_toast_ToastWaitlistEstimate_Out:
         """Reads a Toast Tables restaurant's live waitlist for a party size: whether it is taking
         names, the parties ahead and the estimated wait in minutes. A restaurant not on Toast
         Tables comes back onTables: false, not an error.
@@ -197576,7 +197821,7 @@ class Prv_tock(Protocol):
         is open that day for that party size.
         """
 
-    async def searchEvents(self, businessSlug: str, query: str, /) -> list[Prv_tock_TockExperience_Out]:
+    async def searchEvents(self, businessSlug: str, query: str | None = None, /) -> list[Prv_tock_TockExperience_Out]:
         """Ticketed one-off events a Tock venue lists (movie nights, dinners, benefits) with price
         and sold-out state, for a business slug and an optional text filter, e.g. ("bogle",
         "movie"). Empty means the venue lists none.
@@ -199014,7 +199259,7 @@ class Prv_ukg_recruiting(Protocol):
     posting link, live off the board's own JSON search, with its keyword filter.
     """
 
-    async def listJobs(self, company: str, options: Prv_ukg_recruiting_UkgRecruitingListOptions_In, /) -> Prv_ukg_recruiting_UkgRecruitingBoard_Out:
+    async def listJobs(self, company: str, options: Prv_ukg_recruiting_UkgRecruitingListOptions_In | None = None, /) -> Prv_ukg_recruiting_UkgRecruitingBoard_Out:
         """Open jobs on one UKG Pro Recruiting job board, live, until `maxJobs` (default 200, at
         most 1000), 50 a request. `company` is the board URL
         ("https://recruiting.ultipro.com/MEA1004MEVM/JobBoard/d561e1d3-aa5e-4c1b-bcf5-5319c6abdcac");
@@ -199118,7 +199363,7 @@ class Prv_ultimate_guitar(Protocol):
         totals; 100 per page, pass page for more
         """
 
-    async def getTopTabs(self, type: str | Prv_ultimate_guitar_getTopTabs_type_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarTopTabs_Out:
+    async def getTopTabs(self, type: str | Prv_ultimate_guitar_getTopTabs_type_u1_In | None = None, /) -> Prv_ultimate_guitar_ultimate_guitarTopTabs_Out:
         """Reads the site's top chart of the most-viewed tabs today, for all types or one (chords,
         tabs, pro, power, bass, drums, ukulele, official, video), with each tab's views today
         """
@@ -199772,7 +200017,7 @@ class Prv_va_gov(Protocol):
         content
         """
 
-    async def listEvents(self, args: str | Prv_va_gov_listEvents_args_u1_In, /) -> Prv_va_gov_va_govEventList_Out:
+    async def listEvents(self, args: str | Prv_va_gov_listEvents_args_u1_In | None = None, /) -> Prv_va_gov_va_govEventList_Out:
         """Upcoming VA outreach events nationally, or for one facility system (no argument, or {
         system: "boston-health-care" }): title, occurrences, location, description and link
         """
@@ -200977,7 +201222,7 @@ class Prv_wealthbox(Protocol):
     async def getMe(self, /) -> Prv_wealthbox_WealthboxMe_Out:
         """Who your Wealthbox token signs in as: user id, name, email and workspace."""
 
-    async def listContacts(self, args: Prv_wealthbox_ListContactsArgs_In, /) -> Prv_wealthbox_ListContactsResult_Out:
+    async def listContacts(self, args: Prv_wealthbox_ListContactsArgs_In | None = None, /) -> Prv_wealthbox_ListContactsResult_Out:
         """Lists or searches contacts in your own Wealthbox CRM by name, email, kind or tag —
         paged, with Wealthbox's total. The door to getContact and every per-contact list.
         """
@@ -200985,19 +201230,19 @@ class Prv_wealthbox(Protocol):
     async def getContact(self, args: Prv_wealthbox_GetContactArgs_In, /) -> Prv_wealthbox_WealthboxContact_Out:
         """Reads one Wealthbox contact by id (or contact link): details, emails, phones, tags."""
 
-    async def listTasks(self, args: Prv_wealthbox_ListTasksArgs_In, /) -> Prv_wealthbox_ListTasksResult_Out:
+    async def listTasks(self, args: Prv_wealthbox_ListTasksArgs_In | None = None, /) -> Prv_wealthbox_ListTasksResult_Out:
         """Lists Wealthbox tasks — open by default, optionally for one contact."""
 
-    async def listEvents(self, args: Prv_wealthbox_ContactFilterArgs_In, /) -> Prv_wealthbox_ListEventsResult_Out:
+    async def listEvents(self, args: Prv_wealthbox_ContactFilterArgs_In | None = None, /) -> Prv_wealthbox_ListEventsResult_Out:
         """Lists Wealthbox calendar events, optionally for one contact."""
 
-    async def listNotes(self, args: Prv_wealthbox_ContactFilterArgs_In, /) -> Prv_wealthbox_ListNotesResult_Out:
+    async def listNotes(self, args: Prv_wealthbox_ContactFilterArgs_In | None = None, /) -> Prv_wealthbox_ListNotesResult_Out:
         """Lists Wealthbox notes with their text, optionally for one contact."""
 
     async def listTags(self, /) -> Prv_wealthbox_ListTagsResult_Out:
         """Lists every contact tag in your Wealthbox workspace."""
 
-    async def listWorkflows(self, args: Prv_wealthbox_ListWorkflowsArgs_In, /) -> Prv_wealthbox_ListWorkflowsResult_Out:
+    async def listWorkflows(self, args: Prv_wealthbox_ListWorkflowsArgs_In | None = None, /) -> Prv_wealthbox_ListWorkflowsResult_Out:
         """Lists Wealthbox workflows — active by default, optionally for one contact."""
 
 class Prv_wealthbox_store(Protocol):
@@ -202101,7 +202346,7 @@ class Prv_whistleblower_gov(Protocol):
     protections.
     """
 
-    async def listCoveredActions(self, args: Prv_whistleblower_gov_whistleblower_govNoticeListArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govNoticeList_Out:
+    async def listCoveredActions(self, args: Prv_whistleblower_gov_whistleblower_govNoticeListArgs_In | None = None, /) -> Prv_whistleblower_gov_whistleblower_govNoticeList_Out:
         """Notices of Covered Action, newest first, each with its award-claim deadline and whether
         it is still open
         """
@@ -202109,7 +202354,7 @@ class Prv_whistleblower_gov(Protocol):
     async def getCoveredAction(self, args: Prv_whistleblower_gov_whistleblower_govNoticeArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govNotice_Out:
         """One notice's full text, deadline and case documents, by notice number"""
 
-    async def listAwardDeterminations(self, args: Prv_whistleblower_gov_whistleblower_govDeterminationListArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govDeterminationList_Out:
+    async def listAwardDeterminations(self, args: Prv_whistleblower_gov_whistleblower_govDeterminationListArgs_In | None = None, /) -> Prv_whistleblower_gov_whistleblower_govDeterminationList_Out:
         """Final orders on whistleblower award claims: granted or denied, with the order PDF"""
 
     async def getGuidance(self, args: Prv_whistleblower_gov_whistleblower_govGuidanceArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govGuidance_Out:
@@ -202117,16 +202362,16 @@ class Prv_whistleblower_gov(Protocol):
         award, confidentiality and retaliation protections, FAQ, contact
         """
 
-    async def listNews(self, args: Prv_whistleblower_gov_whistleblower_govDatedListArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govNewsList_Out:
+    async def listNews(self, args: Prv_whistleblower_gov_whistleblower_govDatedListArgs_In | None = None, /) -> Prv_whistleblower_gov_whistleblower_govNewsList_Out:
         """News items about the program, newest first"""
 
-    async def listAnnualReports(self, args: Prv_whistleblower_gov_whistleblower_govReportListArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govReportList_Out:
+    async def listAnnualReports(self, args: Prv_whistleblower_gov_whistleblower_govReportListArgs_In | None = None, /) -> Prv_whistleblower_gov_whistleblower_govReportList_Out:
         """The program's annual reports to Congress, as PDFs"""
 
-    async def listAlerts(self, args: Prv_whistleblower_gov_whistleblower_govAlertListArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govAlertList_Out:
+    async def listAlerts(self, args: Prv_whistleblower_gov_whistleblower_govAlertListArgs_In | None = None, /) -> Prv_whistleblower_gov_whistleblower_govAlertList_Out:
         """The office's whistleblower alerts on trending misconduct, by topic"""
 
-    async def listEvents(self, args: Prv_whistleblower_gov_whistleblower_govDatedListArgs_In, /) -> Prv_whistleblower_gov_whistleblower_govEventList_Out:
+    async def listEvents(self, args: Prv_whistleblower_gov_whistleblower_govDatedListArgs_In | None = None, /) -> Prv_whistleblower_gov_whistleblower_govEventList_Out:
         """Public appearances by Whistleblower Office staff, newest first"""
 
 class Prv_wholefoodsmarket(Protocol):
@@ -202980,7 +203225,7 @@ class Prv_wunderground(Protocol):
         `nearestStationId`, the closest personal weather station.
         """
 
-    async def findNearbyStations(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_findNearbyStations_options_In, /) -> Prv_wunderground_WundergroundNearby_Out:
+    async def findNearbyStations(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_findNearbyStations_options_In | None = None, /) -> Prv_wunderground_WundergroundNearby_Out:
         """Lists the personal weather stations (PWS) Weather Underground shows nearest a place —
         e.g. `findNearbyStations("Mission District, San Francisco")` or `findNearbyStations({
         latitude: 40.01, longitude: -105.27 })` — up to 10, nearest first. Each carries its
@@ -202989,7 +203234,7 @@ class Prv_wunderground(Protocol):
         getStationHistory / getStationRecentDays.
         """
 
-    async def getStationConditions(self, stationId: str, options: Prv_wunderground_WundergroundUnitsOption_In, /) -> Prv_wunderground_WundergroundStationNow_Out:
+    async def getStationConditions(self, stationId: str, options: Prv_wunderground_WundergroundUnitsOption_In | None = None, /) -> Prv_wunderground_WundergroundStationNow_Out:
         """Live readings from one personal weather station — e.g.
         `getStationConditions("KCASANFR2022")` — the numbers on its
         wunderground.com/dashboard/pws page: temperature, heat index, dew point, wind chill,
@@ -203006,7 +203251,7 @@ class Prv_wunderground(Protocol):
         Units default to imperial.
         """
 
-    async def getStationRecentDays(self, stationId: str, options: Prv_wunderground_WundergroundUnitsOption_In, /) -> Prv_wunderground_WundergroundRecentDays_Out:
+    async def getStationRecentDays(self, stationId: str, options: Prv_wunderground_WundergroundUnitsOption_In | None = None, /) -> Prv_wunderground_WundergroundRecentDays_Out:
         """The last 7 days of daily summaries for one personal weather station — e.g.
         `getStationRecentDays("KCASANFR2022")` — each day's high/low/average temperature,
         humidity, wind, gust, pressure range and precipitation total, oldest first, as its
@@ -203037,7 +203282,7 @@ class Prv_wunderground(Protocol):
         Units default to imperial.
         """
 
-    async def getForecast(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getForecast_options_In, /) -> Prv_wunderground_WundergroundForecast_Out:
+    async def getForecast(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getForecast_options_In | None = None, /) -> Prv_wunderground_WundergroundForecast_Out:
         """Weather Underground's 10-day forecast for a place — e.g. `getForecast("Seattle, WA", {
         days: 5 })` or `getForecast({ latitude: 47.6, longitude: -122.3 })`. Each day carries
         the high/low, the narrative, precipitation and snow amounts, sunrise/sunset, moon phase,
@@ -203046,7 +203291,7 @@ class Prv_wunderground(Protocol):
         Units default to imperial.
         """
 
-    async def getCurrentConditions(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_WundergroundUnitsOption_In, /) -> Prv_wunderground_WundergroundConditions_Out:
+    async def getCurrentConditions(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_WundergroundUnitsOption_In | None = None, /) -> Prv_wunderground_WundergroundConditions_Out:
         """Current conditions for a place as Weather Underground shows them — e.g.
         `getCurrentConditions("Chicago")` — temperature, feels-like, dew point, humidity, wind
         speed/gust/direction, pressure and its trend, visibility, UV, cloud cover, last-hour and
@@ -203054,7 +203299,7 @@ class Prv_wunderground(Protocol):
         station use findNearbyStations then getStationConditions. Units default to imperial.
         """
 
-    async def getHourlyForecast(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getHourlyForecast_options_In, /) -> Prv_wunderground_WundergroundHourly_Out:
+    async def getHourlyForecast(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getHourlyForecast_options_In | None = None, /) -> Prv_wunderground_WundergroundHourly_Out:
         """Weather Underground's hour-by-hour forecast for a place — the /hourly page — e.g.
         `getHourlyForecast("Chicago", { hours: 48 })` (1 to 240 hours, default 48): per hour the
         temperature, feels-like, conditions, chance, type and amount of precipitation, cloud
@@ -203082,14 +203327,14 @@ class Prv_wunderground(Protocol):
         sensitive groups.
         """
 
-    async def getPrecipitationForecast(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_WundergroundUnitsOption_In, /) -> Prv_wunderground_WundergroundPrecipitation_Out:
+    async def getPrecipitationForecast(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_WundergroundUnitsOption_In | None = None, /) -> Prv_wunderground_WundergroundPrecipitation_Out:
         """The short-range precipitation outlook for a place — e.g.
         `getPrecipitationForecast("Portland, OR")`: a plain `summary` of whether rain or snow is
         expected in the next ~7 hours, when it starts and stops, and per 15-minute interval the
         type (`none`, `rain`, `snow`), rate and chance. Units default to imperial.
         """
 
-    async def listCat6Articles(self, options: Prv_wunderground_listCat6Articles_options_In, /) -> Prv_wunderground_WundergroundCat6Articles_Out:
+    async def listCat6Articles(self, options: Prv_wunderground_listCat6Articles_options_In | None = None, /) -> Prv_wunderground_WundergroundCat6Articles_Out:
         """Weather Underground's Category 6 blog, newest first — e.g. `listCat6Articles()` or
         `listCat6Articles({ page: 2 })`: 12 articles a page, each with its slug (pass it to
         getCat6Article), title, section, author and publish date. `nextPage` says whether a
@@ -203115,7 +203360,7 @@ class Prv_wunderground(Protocol):
         duration, thumbnail and page URL.
         """
 
-    async def listMaps(self, options: Prv_wunderground_listMaps_options_In, /) -> Prv_wunderground_WundergroundMaps_Out:
+    async def listMaps(self, options: Prv_wunderground_listMaps_options_In | None = None, /) -> Prv_wunderground_WundergroundMaps_Out:
         """The weather maps Weather Underground publishes — the /maps catalog — e.g. `listMaps({
         category: "satellite" })`: radar, satellite, convective outlook, temperature and other
         maps with their regions and ids for getMap.
@@ -203146,7 +203391,7 @@ class Prv_wunderground(Protocol):
         the track so far and the forecast track.
         """
 
-    async def getAlmanac(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getAlmanac_options_In, /) -> Prv_wunderground_WundergroundAlmanac_Out:
+    async def getAlmanac(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getAlmanac_options_In | None = None, /) -> Prv_wunderground_WundergroundAlmanac_Out:
         """The almanac for a place and calendar day — e.g. `getAlmanac("Chicago", { date: "12-25"
         })` (default today): the average high and low, the record high and low with the years
         they were set, average precipitation and snowfall, and the station the normals come
@@ -203258,13 +203503,17 @@ class Prv_x(Protocol):
         """Reads who an account follows as the signed-in caller, scrolling until `limit` is met."""
 
     async def listConversations(self, args: Prv_x_listConversations_args_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_x_XConversation_Out]:
-        """Reads the signed-in caller's DM conversation list — id, participants and the last
-        message — scrolling until `limit` is met.
+        """Reads the signed-in caller's DM conversations from X's older message inbox: id,
+        participants and the last message, newest first, up to `limit`. Messages sent through
+        X's encrypted Chat are not in it, so the array carries a warning saying so, and an inbox
+        with nothing in it throws instead of returning [].
         """
 
     async def getConversation(self, args: Prv_x_GetConversationArgs_In, opts: ConnectionOption | None = None, /) -> list[Prv_x_XDirectMessageRow_Out]:
-        """Reads the messages inside one of the signed-in caller's DM conversations, by the id
-        listConversations returns.
+        """Reads the messages of one of the signed-in caller's DM conversations, by the id
+        listConversations returns, from X's older message inbox. Messages sent through X's
+        encrypted Chat are not in it, so the array carries a warning saying so, and a thread
+        with nothing in it throws instead of returning [].
         """
 
     async def createPost(self, args: Prv_x_createPost_args_In, opts: ConnectionOption | None = None, /) -> Prv_x_XPostWriteResult_Out:
@@ -203392,7 +203641,7 @@ class Prv_xfinity(Protocol):
         Equipment, taxes and fees are extra.
         """
 
-    async def searchDevices(self, arg: Prv_xfinity_searchDevices_arg_In, /) -> Prv_xfinity_XfinityDevices_Out:
+    async def searchDevices(self, arg: Prv_xfinity_searchDevices_arg_In | None = None, /) -> Prv_xfinity_XfinityDevices_Out:
         """Searches the phones, tablets and smartwatches Xfinity Mobile sells by name or brand
         (`query`, `brand`): outright and monthly price, promo price, colors and the id getDevice
         takes. Pass nothing for the whole catalog.
@@ -203435,12 +203684,12 @@ class Prv_xfinity(Protocol):
         price with Xfinity Internet, and what each includes, as shown nationally.
         """
 
-    async def getInternationalCallingRates(self, arg: Prv_xfinity_getInternationalCallingRates_arg_In, /) -> Prv_xfinity_XfinityCallingRates_Out:
+    async def getInternationalCallingRates(self, arg: Prv_xfinity_getInternationalCallingRates_arg_In | None = None, /) -> Prv_xfinity_XfinityCallingRates_Out:
         """Reads Xfinity Voice per-minute rates (US$) for calling a country from a home phone, to
         landlines and to mobiles. Pass `country` to narrow by name.
         """
 
-    async def getMobileRoamingRates(self, arg: Prv_xfinity_getMobileRoamingRates_arg_In, /) -> Prv_xfinity_XfinityRoamingRates_Out:
+    async def getMobileRoamingRates(self, arg: Prv_xfinity_getMobileRoamingRates_arg_In | None = None, /) -> Prv_xfinity_XfinityRoamingRates_Out:
         """Reads Xfinity Mobile rates by country: roaming minutes, texts and data, international
         calling, and the Global Travel Pass price. Pass `country` to narrow by name. Rates are
         the site's own numbers; null means the site lists none.
@@ -204121,7 +204370,7 @@ class Prv_yelp(Protocol):
         Read-only.
         """
 
-    async def getCollection(self, ref: str, after: str, /) -> Prv_yelp_YelpCollection_Out:
+    async def getCollection(self, ref: str, after: str | None = None, /) -> Prv_yelp_YelpCollection_Out:
         """Reads a public Yelp collection (a member's named list of places) from its
         /collection/<id> url: title, description, owner (id for getUser, name), follower count,
         how many places it holds, and the first page of up to 30 businesses (alias for
@@ -205476,6 +205725,7 @@ class BowmarkProviders(Protocol):
     akc_org: Prv_akc_org
     alaskaair: Prv_alaskaair
     albertsons: Prv_albertsons
+    alexandria_firecrawl_dev: Prv_alexandria_firecrawl_dev
     alibaba: Prv_alibaba
     alibaba_1688: Prv_alibaba_1688
     aliexpress: Prv_aliexpress
