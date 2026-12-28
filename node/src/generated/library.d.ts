@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1b63cff7317333b9671da6f20bcf169b961b30e6498c889f31ef7dca303fce3d
+// Manifest version: 6c44b2c618b3ce596a8ff71393ed5ec8270e980cf702303b89d3a149f202e1a4
 // 103 capabilities, 1355 providers, 8698 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,091 sites under bowmark.sites, 691,744 functions, sharing 6,977 interface(s).
@@ -957,7 +957,7 @@ interface CarQuery {
   dropoffDate: string;
   pickupHour?: number; // 0-23, defaults to the site's own 10:00
   dropoffHour?: number;
-  driverAge?: number; // under-25 changes which fleet is quotable at all
+  driverAge?: number; // the sites list the same offers for every age; the rental company may add a fee or refuse
 }
 
 // One normalized offer. Nulls mean "this site does not report it for this
@@ -1013,15 +1013,15 @@ interface CallOptions {
      * Searches car hire for an airport and date range — `{ pickup: "SFO", pickupDate:
      * "2027-09-01", dropoffDate: "2027-09-05" }` — and returns up to `limit` normalized offers
      * (default every one found; at most 300), cheapest TOTAL first, with unpriced offers last. Set
-     * `dropoff` for a one-way hire, `pickupHour`/`dropoffHour` (0-23) to move off the site's
-     * default 10:00, and `driverAge` when the driver is under 25, which changes which fleet is
-     * quotable at all. Sponsored rows are dropped. THROWS on a non-airport `pickup`, because these
-     * sites quote on IATA codes and a city name would come back as an empty list an agent would
-     * misread as "no cars available". `warnings` is always present and names anything dropped or
-     * clamped — INCLUDING a site that timed out or failed, which quoted nothing and is not the
-     * same as an airport with no availability. And when NO site answered at all this THROWS rather
-     * than returning `cars: []`, because those two are the same value and only one of them means
-     * there are no cars: a list you receive is always a list a site actually gave.
+     * `dropoff` for a one-way hire, and `pickupHour`/`dropoffHour` (0-23) to move off the site's
+     * default 10:00. The sites list the same offers for every `driverAge`, so a young driver's fee
+     * is not in the price. Sponsored rows are dropped. THROWS on a non-airport `pickup`, because
+     * these sites quote on IATA codes and a city name would come back as an empty list an agent
+     * would misread as "no cars available". `warnings` is always present and names anything
+     * dropped or clamped — INCLUDING a site that timed out or failed, which quoted nothing and is
+     * not the same as an airport with no availability. And when NO site answered at all this
+     * THROWS rather than returning `cars: []`, because those two are the same value and only one
+     * of them means there are no cars: a list you receive is always a list a site actually gave.
      * `options.timeoutMs` sets the per-site budget (default 30000; each site is given at least
      * 50000, because a site that refuses its fast path is searched in a real browser, ~10-25s).
      * Momondo, Kayak and Cheapflights are searched together and the same offer is returned once,
@@ -2151,8 +2151,8 @@ interface EventListing {
 interface EventTicketsArgs {
   query: string; // team, artist, show or kind of event, e.g. "Toronto Raptors", "Coldplay", "jazz". A name alone is enough
   location?: string; // a city, e.g. "New York, NY" or "Berlin". Eventbrite is only searched when this is set
-  startDate?: string; // YYYY-MM-DD, eventbrite and ticketmaster
-  endDate?: string; // YYYY-MM-DD, eventbrite and ticketmaster
+  startDate?: string; // YYYY-MM-DD
+  endDate?: string; // YYYY-MM-DD
 }
 
 interface event_ticketsResult {
@@ -14146,10 +14146,10 @@ interface AmazonProductDetail {
   title: string;
   url: string;
   brand: string | null;
-  price: number | null;
+  price: number | null; // null when Amazon features no offer: `availabilityText` says why (sold out, or only other sellers have it, whose prices listSellerOffers gives)
   listPrice: number | null; // the struck "List Price:", or "Typical price:" (90-day median paid)
   currency: string; // ISO 4217 of the prices on this row, as the page printed them: the call's market ("USD" on amazon.com, "INR" on amazon.in)
-  inStock: boolean;
+  inStock: boolean; // false when sold out, and when only other sellers have it
   availabilityText: string | null;
   rating: number | null;
   ratingCount: number | null;
@@ -39475,7 +39475,7 @@ interface KayakCarQuery {
   dropoffDate: string; // YYYY-MM-DD
   pickupHour?: number; // 0-23, default 10
   dropoffHour?: number; // 0-23, default 10
-  driverAge?: number; // default 30; under-25 changes what is quotable
+  driverAge?: number; // default 30; the offers are the same for every age, and the rental company may add a fee or refuse
   limit?: number; // the most cars to give: 1 to 500, default 50
   after?: string; // `coverage.nextCursor` of an earlier answer
 }
@@ -106799,7 +106799,7 @@ interface KayakCarQuery {
   dropoffDate: string; // YYYY-MM-DD
   pickupHour?: number; // 0-23, default 10
   dropoffHour?: number; // 0-23, default 10
-  driverAge?: number; // default 30; under-25 changes what is quotable
+  driverAge?: number; // default 30; the offers are the same for every age, and the rental company may add a fee or refuse
   limit?: number; // the most cars to give: 1 to 500, default 50
   after?: string; // `coverage.nextCursor` of an earlier answer
 }
@@ -126391,7 +126391,7 @@ interface KayakCarQuery {
   dropoffDate: string; // YYYY-MM-DD
   pickupHour?: number; // 0-23, default 10
   dropoffHour?: number; // 0-23, default 10
-  driverAge?: number; // default 30; under-25 changes what is quotable
+  driverAge?: number; // default 30; the offers are the same for every age, and the rental company may add a fee or refuse
   limit?: number; // the most cars to give: 1 to 500, default 50
   after?: string; // `coverage.nextCursor` of an earlier answer
 }
@@ -161239,6 +161239,7 @@ declare namespace BowmarkProvider_seatgeek {
   // ── SeatGeek — the unit's own declarations, verbatim ──
 interface SearchEventsArgs {
   q?: string;
+  city?: string; // events in and around one city, e.g. "Chicago, IL": within 30 miles, or your `range`. Not with lat/lon
   geoip?: boolean;
   lat?: number;
   lon?: number;
@@ -161361,13 +161362,13 @@ interface seatgeekOrder {
     /**
      * Searches live events — concerts, sports, comedy, theater and family — by keyword, location,
      * date range and category. Returns event id, title, performers, venue, datetime and price
-     * stats. A keyword `q` alone is NOT location-scoped — to get one city's events pass `lat`,
-     * `lon` and `range` too, e.g. { q: "Amanda Marshall", lat: 43.65, lon: -79.38, range: "50mi"
-     * }. The array carries `coverage` (`available` is SeatGeek's own match count); pass
-     * `coverage.nextCursor` back as `after` to read on. SeatGeek serves only the first 10,000
-     * matches of one search, so a longer walk ends `source-cap` there (an event added or removed
-     * mid-walk can shift a row across a page boundary): narrow with `q`, dates,
-     * `lat`/`lon`/`range`, a performer or a venue to read the rest.
+     * stats. A keyword `q` alone is NOT location-scoped — to get one city's events pass `city`
+     * too, e.g. { q: "Amanda Marshall", city: "Toronto, ON" } (30 miles around it; `range` widens
+     * it), or `lat`, `lon` and `range`. The array carries `coverage` (`available` is SeatGeek's
+     * own match count); pass `coverage.nextCursor` back as `after` to read on. SeatGeek serves
+     * only the first 10,000 matches of one search, so a longer walk ends `source-cap` there (an
+     * event added or removed mid-walk can shift a row across a page boundary): narrow with `q`,
+     * dates, `lat`/`lon`/`range`, a performer or a venue to read the rest.
      */
     searchEvents(args: SearchEventsArgs): Promise<seatgeekEvent[]>;
 

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 1b63cff7317333b9671da6f20bcf169b961b30e6498c889f31ef7dca303fce3d
+// Manifest version: 6c44b2c618b3ce596a8ff71393ed5ec8270e980cf702303b89d3a149f202e1a4
 // 8670 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "1b63cff7317333b9671da6f20bcf169b961b30e6498c889f31ef7dca303fce3d",
+  "version": "6c44b2c618b3ce596a8ff71393ed5ec8270e980cf702303b89d3a149f202e1a4",
   "units": {
     "address_validation": {
       "defs": {
@@ -1402,7 +1402,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "e424f1a218cb3be6"
+        "search": "6ecdd1e01d09230f"
       }
     },
     "concert_setlist": {
@@ -3062,7 +3062,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "54aad9f714f5c5e3"
+        "search": "974fb48c25e3c7b9"
       }
     },
     "flights": {
@@ -19324,26 +19324,26 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "7e5e5f5b1736c65a",
-        "searchWholeFoods": "4ea35c77133073d3",
-        "listCategoryProducts": "631bf1c655f73af0",
-        "suggestKeywords": "c477395dedd6a880",
-        "listBestSellerCategories": "0cda9e196bc48c2b",
-        "getProduct": "b0c45988c5d458e1",
-        "listVariations": "c151d03849ff654a",
-        "listReviews": "26a0f309862506d9",
-        "getReviewSummary": "d43b7e347b4a74b6",
-        "listRelatedProducts": "81721f63658ae2f4",
-        "listBestSellers": "4b82761c1739dc51",
-        "listNewReleases": "4b82761c1739dc51",
-        "listMostWishedFor": "43544b3e3085b9fe",
-        "listDeals": "d7cd1c5d5d1a6a36",
-        "getSeller": "765548989374c27d",
-        "getDeliveryEstimate": "aa41022a2b6e566d",
-        "listSellerOffers": "a96166c59a81d562",
-        "getCart": "4caaa7bc4360ab28",
-        "addToCart": "8dc63e0aedc74e6c",
-        "listOrders": "04a9c623bb7012c6"
+        "searchProducts": "58aad71f76a8ef98",
+        "searchWholeFoods": "f1398dc26c861391",
+        "listCategoryProducts": "15ae258ac7d20ae7",
+        "suggestKeywords": "d38d5fba4a8025c5",
+        "listBestSellerCategories": "0bd38fc332107bb6",
+        "getProduct": "d20b91e9eef50a63",
+        "listVariations": "5285a0d905c4623b",
+        "listReviews": "847190ee763d4f64",
+        "getReviewSummary": "a73046f828731df4",
+        "listRelatedProducts": "9b1df31fb301795f",
+        "listBestSellers": "721f2fa8185a6a2a",
+        "listNewReleases": "721f2fa8185a6a2a",
+        "listMostWishedFor": "161f4bee1ec0cfa3",
+        "listDeals": "37eaea2a2ce30cc4",
+        "getSeller": "2286d5139fd3a9db",
+        "getDeliveryEstimate": "1e55a3129a1780d5",
+        "listSellerOffers": "475ebc066c4be8ff",
+        "getCart": "431aee3f88dab9e1",
+        "addToCart": "31fae90d8c63afea",
+        "listOrders": "b5783197b7217537"
       }
     },
     "providers.amazon_br": {
@@ -51616,10 +51616,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "8fe7b3e60ddd6748",
-        "getBookingOptions": "fc64c1f777484f5d",
-        "searchHotels": "4993b5d5ffcd10e1",
-        "searchCars": "a6475f7c609f80d3"
+        "search": "01f748e69d18b557",
+        "getBookingOptions": "c5d0a9726fb85bfe",
+        "searchHotels": "d8abdfb9b62a2ec5",
+        "searchCars": "a35d8085bc94aea1"
       }
     },
     "providers.checkatrade": {
@@ -151807,10 +151807,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "fbd644de37bf35a0",
-        "getBookingOptions": "17897526e357eca4",
-        "searchHotels": "62f0013eb5b9d915",
-        "searchCars": "aba6bc958c3658ab"
+        "search": "0f3fee4c648d8fab",
+        "getBookingOptions": "83e71fa21643f441",
+        "searchHotels": "6f81bef0b99af976",
+        "searchCars": "d459e1ac0ef10387"
       }
     },
     "providers.kbb": {
@@ -184835,9 +184835,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "6c2b1080b25ac304",
-        "getBookingOptions": "c226233af3f8235f",
-        "searchCars": "73141bbe72b783fa"
+        "search": "2597350cee2e507f",
+        "getBookingOptions": "f4cae3dabd3dd931",
+        "searchCars": "fab7503d67c91fac"
       }
     },
     "providers.monotaro": {
@@ -235486,6 +235486,13 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "geoip",
               "schema": {
                 "k": "boolean"
@@ -235868,21 +235875,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchEvents": "81e135d8758341de",
-        "findPerformers": "b9fb869f1e11a041",
-        "findVenues": "f2ffe65139ba1d91",
-        "getEvent": "5ec68685c3ffc357",
-        "getPerformer": "47c62a012515ea8f",
-        "getVenue": "b748a64afbc2d721",
-        "listTaxonomies": "9ad66ca84b42215d",
-        "listTrackedEvents": "d555a279d2905e78",
-        "trackEvent": "a06d4f42502cd936",
-        "untrackEvent": "383625f028903391",
-        "listFollowedPerformers": "ca08ba1c69720812",
-        "followPerformer": "75ca6acd04810fe5",
-        "unfollowPerformer": "75ca6acd04810fe5",
-        "listMyOrders": "00931c63262db7c7",
-        "getOrder": "7056b638b7a0334e"
+        "searchEvents": "5fd15112004fb642",
+        "findPerformers": "74278fcd680956c9",
+        "findVenues": "7418815d44e31dac",
+        "getEvent": "a8aed87b9d9564fe",
+        "getPerformer": "d75702881c34ad61",
+        "getVenue": "76289f85e3667ac1",
+        "listTaxonomies": "8f0af59757eff38b",
+        "listTrackedEvents": "393060d618f4ec60",
+        "trackEvent": "2d51f8d6aebbef43",
+        "untrackEvent": "6f3bd91903b9a717",
+        "listFollowedPerformers": "37c84a50b93a15b5",
+        "followPerformer": "4437a6937d73fc5f",
+        "unfollowPerformer": "4437a6937d73fc5f",
+        "listMyOrders": "7a0986399467b5a7",
+        "getOrder": "fb3e33218796d7de"
       }
     },
     "providers.seats_aero": {
