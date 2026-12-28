@@ -19,7 +19,7 @@ npm i @bowmark/web
 ```
 
 **You need an API key.** Sign up at https://bowmark.ai/sign-up (new accounts start
-with a free $10), create a key at
+with 300 free runs), create a key at
 https://bowmark.ai/dashboard/keys, and pass it in:
 
 ```ts

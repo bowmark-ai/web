@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 76cf18048b2d7f30abc4922de3194b0b411c6139ca9864631882803bb9a0bbea
-// 8594 checked, 20 unchecked.
+// Manifest version: 43a4a3abb8e5cd663cf00a1663609b1912c0d38a34fdc928f3dd9336ea4de98a
+// 8605 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "76cf18048b2d7f30abc4922de3194b0b411c6139ca9864631882803bb9a0bbea",
+  "version": "43a4a3abb8e5cd663cf00a1663609b1912c0d38a34fdc928f3dd9336ea4de98a",
   "units": {
     "address_validation": {
       "defs": {
@@ -3535,9 +3535,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "2a71bfd545088ff8",
-        "getBookingOptions": "7471eb92f66dac52",
-        "getFlightStatus": "0c8c329af55eaa91"
+        "search": "e1ac36f7ac4cfc03",
+        "getBookingOptions": "8c7b8ffa93a8e8c1",
+        "getFlightStatus": "4d274f3ea6a6b4f7"
       }
     },
     "fuel_card_fees": {
@@ -13199,6 +13199,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -13217,8 +13224,8 @@ export const VALIDATORS: ValidatorTable = {
         "listCategories": []
       },
       "digests": {
-        "search": "4c2884c443dec30d",
-        "listCategories": "88c33af508bc8369"
+        "search": "7ba088817f2305d7",
+        "listCategories": "fdd65f5b3688db75"
       }
     },
     "providers.adp_recruiting": {
@@ -13614,6 +13621,13 @@ export const VALIDATORS: ValidatorTable = {
                         "k": "string"
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -13624,7 +13638,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findProviders": "1bfd5bee1c0d5806"
+        "findProviders": "7ab5c8057d289ff1"
       }
     },
     "providers.affirm": {
@@ -13993,6 +14007,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -14020,8 +14041,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getSkill": "eda3d99c847cfcf0",
-        "listSkills": "0555e42cb83c8e79"
+        "getSkill": "34bd9b8b66cbcc23",
+        "listSkills": "2bfa762a8b6f3dbe"
       }
     },
     "providers.agentsocketbox": {
@@ -36814,6 +36835,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -36831,7 +36859,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "97d43b624e82b379"
+        "searchProducts": "227cc0bb5f43fd66"
       }
     },
     "providers.bodacc": {
@@ -41223,6 +41251,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -41287,11 +41322,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "categories": "0113d0f9af18e615",
-        "images": "7c94f95ccdf02be3",
-        "item": "7dcd0b3d2350d977",
-        "offers": "69358e5235a51952",
-        "search": "a1bfb8ee323d248b"
+        "categories": "c2641ff4c8ceaf01",
+        "images": "0e15bfba1433a8d0",
+        "item": "a4c850b908dbd047",
+        "offers": "1f252d1bb6b193ea",
+        "search": "5640282a7c9cc732"
       }
     },
     "providers.britannica": {
@@ -42293,6 +42328,32 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "BuzzfeedSubscribeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "email",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "newsletter",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "BuzzfeedSuggestArgs": {
           "k": "object",
           "props": [
@@ -42396,6 +42457,16 @@ export const VALIDATORS: ValidatorTable = {
               }
             },
             "optional": true
+          }
+        ],
+        "subscribeNewsletter": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BuzzfeedSubscribeArgs"
+            },
+            "optional": false
           }
         ],
         "deleteComment": [
@@ -42579,29 +42650,30 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getMyProfile": "7442a5e30a36811d",
-        "savePost": "54b43ca7c389aa4d",
-        "postComment": "9d04d6f3e97ab474",
-        "deleteComment": "efecb2715ce54a6b",
-        "listSavedPosts": "2886ca05a6a7b312",
-        "reactToPost": "52add26d9ee5d042",
-        "listTagPosts": "db0929251c793a1e",
-        "getAuthor": "85688b1ca6c6c9b0",
-        "listGames": "d59ccb8513abfad7",
-        "listNewsletters": "1f44d4a45a186655",
-        "listVideos": "4936afc82a37d42d",
-        "listShoppingGuides": "3d93dba91a3e5afd",
-        "listQuizzes": "b4d39e8dc7036fd2",
-        "listSectionPosts": "244e1974abc5a762",
-        "listSections": "36713a59ea6e3e5e",
-        "listTrending": "c8b52988c1f98c94",
-        "getPost": "451e709b06599f21",
-        "listComments": "22b0c267794974d3",
-        "getQuiz": "7864ca86525231ec",
-        "searchPosts": "0a43d6785e8258d7",
-        "suggestSearch": "4fd1714fa04564ea",
-        "signup": "a49cfafce65539e7",
-        "confirmSignup": "a1cadc8171c4a2ca"
+        "getMyProfile": "66fb9beabe11c1e0",
+        "savePost": "8bedb1cf547f507b",
+        "postComment": "983e5e41d7789896",
+        "subscribeNewsletter": "f4bd8b143a6133a2",
+        "deleteComment": "3fad4c9d6f103331",
+        "listSavedPosts": "b3fdbfd18b292a1a",
+        "reactToPost": "3a542db0642f4843",
+        "listTagPosts": "3db1ed1e95d25405",
+        "getAuthor": "15564121f8b04e06",
+        "listGames": "ccd9566fc1c0e236",
+        "listNewsletters": "3fdae07fe39f0e39",
+        "listVideos": "a9b1b4d5a94919ec",
+        "listShoppingGuides": "b7a2a1c885f8d134",
+        "listQuizzes": "6c1b7dc0e251160d",
+        "listSectionPosts": "9fbc9c57db6721bf",
+        "listSections": "5c7c0efb01067fb8",
+        "listTrending": "db83736c13314ed3",
+        "getPost": "89ce79c6a2ebc8da",
+        "listComments": "cde8cedcbcc3bc5e",
+        "getQuiz": "7f46af361ddccd4f",
+        "searchPosts": "939f6bf6f5d7e066",
+        "suggestSearch": "aef2ed30a38722ba",
+        "signup": "5bff5332fa08e8bd",
+        "confirmSignup": "81ec438606258c7c"
       }
     },
     "providers.bykoket": {
@@ -44236,6 +44308,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -44261,7 +44340,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "35379a7e3f7e2b0b"
+        "search": "e5e50335e3686cdc"
       }
     },
     "providers.cancer": {
@@ -44940,6 +45019,39 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "CapitalOneListCafeEventsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "near",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "radius",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "CapitalOneListCreditCardsArgs": {
           "k": "object",
           "props": [
@@ -45195,18 +45307,35 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
-        ]
+        ],
+        "listCafeEvents": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CapitalOneListCafeEventsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getDepositRates": [],
+        "listBankAccounts": [],
+        "getAutoLoanRates": []
       },
       "digests": {
-        "listCreditCards": "635fac15dd28534b",
-        "getCreditCard": "3f9e783e1398a712",
-        "listAccounts": "f2715f777da58e7a",
-        "listTransactions": "219e16b0dfef70e2",
-        "listOffers": "7e294f46b7637157",
-        "activateOffer": "81615913b77f9f0d",
-        "findLocations": "b399bf9dd58215cd",
-        "getLocation": "dfc35b3729941902",
-        "listBankHolidays": "2776ce14a9808204"
+        "listCreditCards": "c54a19623076e436",
+        "getCreditCard": "6faa773428a8c39f",
+        "listAccounts": "5afa585760324b51",
+        "listTransactions": "13a37618eb104024",
+        "listOffers": "27b6bbb889625ecf",
+        "activateOffer": "fb660638ecf19753",
+        "findLocations": "a534b48d81e08765",
+        "getLocation": "8137c85d4252479e",
+        "listBankHolidays": "98f836fc742c7ea5",
+        "listCafeEvents": "1ae6fb8e5e15e5b6",
+        "getDepositRates": "7b8e3b324fd35cf3",
+        "listBankAccounts": "5f2652f730469192",
+        "getAutoLoanRates": "1010f6994d62565a"
       }
     },
     "providers.capitaloneshopping": {
@@ -47020,6 +47149,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -47037,7 +47173,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "cd610861b0eca29d"
+        "searchProducts": "3e49aa5980399a6c"
       }
     },
     "providers.cbhhomes": {
@@ -53306,6 +53442,13 @@ export const VALIDATORS: ValidatorTable = {
                       "optional": true
                     },
                     {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
                       "name": "cursor",
                       "schema": {
                         "k": "string"
@@ -53321,7 +53464,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findProviders": "9d789eb4f3f70092"
+        "findProviders": "a4e97f3d7fde272c"
       }
     },
     "providers.cinemark": {
@@ -71734,6 +71877,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -71780,8 +71930,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listPublications": "a395c0e79baa6466",
-        "listBlogPosts": "f7273b78b3ca35da"
+        "listPublications": "04615ffef246b93e",
+        "listBlogPosts": "e42b7dc3bfaa70cf"
       }
     },
     "providers.defillama": {
@@ -73114,6 +73264,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -73141,8 +73298,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchEntries": "85053f3016b66192",
-        "getEntry": "aa47f5b29f39a713"
+        "searchEntries": "b1bce531fc1d8755",
+        "getEntry": "07be91d0f104a458"
       }
     },
     "providers.deutschepost": {
@@ -74401,6 +74558,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -74427,8 +74591,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchArticles": "109778552a628b64",
-        "getProfile": "da7e59461ae32e22"
+        "searchArticles": "81edd23749f38198",
+        "getProfile": "a1c1efab7f2a51f8"
       }
     },
     "providers.dexscreener": {
@@ -79914,6 +80078,93 @@ export const VALIDATORS: ValidatorTable = {
         "store": "6c7ffa17599caa24"
       }
     },
+    "providers.domyr_com": {
+      "defs": {},
+      "functions": {
+        "searchNames": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "industry",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "syllables",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "startsWith",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "contains",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getName": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "name",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchNames": "3755a0a4d80fb1d9",
+        "getName": "bda08eb05a358048"
+      }
+    },
     "providers.donate_torproject_org": {
       "defs": {
         "TorDonationFormArgs": {
@@ -80093,6 +80344,13 @@ export const VALIDATORS: ValidatorTable = {
               "name": "limit",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -80340,18 +80598,18 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findAddress": "33fe972e4d555b7e",
-        "search": "e976c5fe24beb98d",
-        "getStore": "ee48669ad126b13b",
-        "getStoreReviews": "348073d91b909081",
-        "getMenu": "301431af6fb52468",
-        "getMenuItem": "4631fb59bb122aa9",
-        "browseStores": "7f5c4aa6bc8de238",
-        "listCuisines": "75726f4419f68844",
-        "searchDishes": "e2563da4fd92936b",
-        "listOrders": "6e8059f90e59b49d",
-        "getRetailStore": "2493d5f6b90ddf8e",
-        "searchStoreProducts": "621f156f70d9b948"
+        "findAddress": "1944bdccf917d932",
+        "search": "daf7b018638e8365",
+        "getStore": "ea0e3717a40714f8",
+        "getStoreReviews": "db3fa9a894004539",
+        "getMenu": "55bead3256c37998",
+        "getMenuItem": "5952f48679579ca5",
+        "browseStores": "c52b691d43cef6fa",
+        "listCuisines": "5da55d13a9c1ef88",
+        "searchDishes": "d8634806154586ab",
+        "listOrders": "31ee335629551d36",
+        "getRetailStore": "3518c205fabaaefa",
+        "searchStoreProducts": "999175875bc129b8"
       }
     },
     "providers.dpd_co_uk": {
@@ -84976,6 +85234,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -84993,7 +85258,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchJobs": "5c39068551aeabeb"
+        "searchJobs": "13ad306b32777fc7"
       }
     },
     "providers.edmunds": {
@@ -106630,6 +106895,78 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GamespotListGameContentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "article"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "review"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "video"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "gallery"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GamespotListNewsArgs": {
           "k": "object",
           "props": [
@@ -106644,6 +106981,158 @@ export const VALIDATORS: ValidatorTable = {
               "name": "topic",
               "schema": {
                 "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GamespotListPlatformsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GamespotListPopularArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "article"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "review"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "video"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "gallery"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GamespotSearchContentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "article"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "review"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "video"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "gallery"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "order",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "oldest"
+                  }
+                ]
               },
               "optional": true
             },
@@ -106789,6 +107278,46 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "searchContent": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GamespotSearchContentArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listGameContent": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GamespotListGameContentArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listPopular": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GamespotListPopularArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listPlatforms": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GamespotListPlatformsArgs"
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -106809,14 +107338,18 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchGames": "473d600516819078",
-        "listReviews": "b8958e8f41db4c70",
-        "getReview": "59a34c34352f8863",
-        "getGame": "4a3aaeaef8aa0cf7",
-        "listNews": "d4c5c76eb7db9bc3",
-        "getArticle": "dc4e25993c73677f",
-        "signup": "342a6b3f39298ed9",
-        "confirmSignup": "1ab9f1e122526bc6"
+        "searchGames": "346cd48efcc592be",
+        "listReviews": "76ab84e63cf57847",
+        "getReview": "e6b5c588a28e7085",
+        "getGame": "240f6f74b52a7059",
+        "listNews": "44c7116525bd6816",
+        "getArticle": "e0bf5e6c9cdeaecb",
+        "searchContent": "ab1f8beeca1d5f37",
+        "listGameContent": "9d08a8790521c9ee",
+        "listPopular": "92c1c82993727e13",
+        "listPlatforms": "566fab7bbc91b833",
+        "signup": "2dffba2b2c007eab",
+        "confirmSignup": "4796fa5938a21806"
       }
     },
     "providers.gap": {
@@ -107710,6 +108243,13 @@ export const VALIDATORS: ValidatorTable = {
                 ]
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -107727,7 +108267,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findCheapestNearby": "dceaa4509d7ab393"
+        "findCheapestNearby": "fa98886ea91c9e4f"
       }
     },
     "providers.gazelle": {
@@ -109017,6 +109557,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -109061,8 +109608,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getFeature": "5ddab88bbad90100",
-        "search": "74f03e4016ce14ed"
+        "getFeature": "5e4047254eced435",
+        "search": "533397a3201dfac2"
       }
     },
     "providers.georgia_lottery": {
@@ -112000,6 +112547,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -112072,10 +112626,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProjects": "5851922c6b8ecbab",
-        "getProject": "47c1d274c34483f1",
-        "searchIssues": "384adcf960a0c352",
-        "searchMergeRequests": "384adcf960a0c352"
+        "searchProjects": "f0cff1ea467b5b04",
+        "getProject": "d91042e68c6a7331",
+        "searchIssues": "2493e47ecbc8be50",
+        "searchMergeRequests": "2493e47ecbc8be50"
       }
     },
     "providers.glama": {
@@ -122139,6 +122693,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -122480,25 +123041,25 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "b8dccd5901b9f3a9",
-        "getRestaurant": "d3b52fd4dfaa873e",
-        "getMenu": "4fb82a1503912d1f",
-        "getMenuItem": "9012956524919917",
-        "getDeliveryEstimate": "1d63295117ec0dec",
-        "getRestaurantReviews": "1fb374d1cb006f05",
-        "listCuisines": "50a61f1b79e6456b",
-        "getPromoOffers": "539ebbbc7d01c2c5",
-        "getCart": "e6572c4b1f463c03",
-        "addToCart": "40d982cc15595bd2",
-        "removeFromCart": "97f2f981f5ffb24e",
-        "updateCartItem": "1532405f2a09be51",
-        "applyPromoCode": "45e1436b6a7342d3",
-        "getSavedAddresses": "9c6ac41e4d1df7af",
-        "getFavoriteRestaurants": "1c3e754a0951a5d8",
-        "getPaymentMethods": "9da11e00d707b611",
-        "getOrderHistory": "b0d267831f58872f",
-        "getOrderStatus": "15087eb10971922e",
-        "saveRestaurant": "1453952ebc415481"
+        "search": "d557099dedb0f97c",
+        "getRestaurant": "0539614263d6b1ab",
+        "getMenu": "4db27d2b80b04c06",
+        "getMenuItem": "7a2d58b4dcf59aaf",
+        "getDeliveryEstimate": "7e515c6b347a6446",
+        "getRestaurantReviews": "2213b39d595fb84a",
+        "listCuisines": "ec10345b60c658c8",
+        "getPromoOffers": "0733e210bc7d7e83",
+        "getCart": "09717475cd5984fa",
+        "addToCart": "27367470f0f81b02",
+        "removeFromCart": "d200a056d303aad8",
+        "updateCartItem": "494b8e8605042953",
+        "applyPromoCode": "41e8148d4e27333c",
+        "getSavedAddresses": "54331b59ddabb5f9",
+        "getFavoriteRestaurants": "91f280b23e959813",
+        "getPaymentMethods": "24490240651279ac",
+        "getOrderHistory": "ff1b28283dd3e555",
+        "getOrderStatus": "ace8c15a47cb7922",
+        "saveRestaurant": "e62f8ff1802f0529"
       }
     },
     "providers.gst_india": {
@@ -135974,6 +136535,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -136282,15 +136850,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "bbab41347596fbdc",
-        "searchTitles": "ce8f97b4f024a9d9",
-        "searchSuggestions": "b3e1ead2ca262a35",
-        "getTitle": "483f6b72c35dca2d",
-        "getPerson": "99a5c469b29d0417",
-        "getTitleReviews": "0ddc7fc896dd06be",
-        "listWatchlist": "d5bf08c5a02dec30",
-        "listRatings": "c6fe058df819d413",
-        "listCustomLists": "8ccbdb9705b5be2c"
+        "search": "f7c75165776197f1",
+        "searchTitles": "f9dd179348f75264",
+        "searchSuggestions": "7cdfb143dc435393",
+        "getTitle": "d4a89ed60d255409",
+        "getPerson": "7328c7d97d5fe2d6",
+        "getTitleReviews": "f7857d8b67c9d1bf",
+        "listWatchlist": "04f0ebb9130f04d3",
+        "listRatings": "04107fd27e9c878f",
+        "listCustomLists": "e12e80f73a8bf9c9"
       }
     },
     "providers.imgur": {
@@ -152240,6 +152808,13 @@ export const VALIDATORS: ValidatorTable = {
               "k": "number"
             },
             "optional": true
+          },
+          {
+            "name": "after",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
           }
         ],
         "getProduct": [
@@ -152647,23 +153222,23 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "273be5554428dd26",
-        "getProduct": "9530812110fde6ec",
-        "listCategories": "1d1306df2d8958d5",
-        "listDeals": "90df9c2d97ecc3ef",
-        "findStores": "a654c2c52c6d16a1",
-        "getProductReviews": "bfac42f160cf43ef",
-        "getCart": "35b715eb5c1b51e2",
-        "addToCart": "ac088699922e02df",
-        "removeFromCart": "33dd297dd4a1e0bd",
-        "getRewards": "3d8fc36015407452",
-        "listWishlist": "239cae11d96cf9ea",
-        "addToWishlist": "a459961a50d65cca",
-        "listOrders": "731c440372f9b216",
-        "getOrder": "0bbe6b9aaa1175d7",
-        "updateProfile": "da154cc1a6b191b5",
-        "signup": "ce1f43b91cb61125",
-        "confirmSignup": "c10695d5fffbad34"
+        "search": "f750eff3d0f48431",
+        "getProduct": "4c0ad1c437eb09a9",
+        "listCategories": "a05f91f821c5cb21",
+        "listDeals": "59790fe7f88180c5",
+        "findStores": "6f2e7439513afeab",
+        "getProductReviews": "301295b1410b3ccf",
+        "getCart": "0b92605451d8c35f",
+        "addToCart": "0bb67ca7c0235b7f",
+        "removeFromCart": "f6caa08103a30476",
+        "getRewards": "46381ea6f62f9cf1",
+        "listWishlist": "c166168082ed02b5",
+        "addToWishlist": "6a02a788553884de",
+        "listOrders": "67cef28f105017da",
+        "getOrder": "50517f5f7ceb68d3",
+        "updateProfile": "bbcfd8a3335c8078",
+        "signup": "665927f157e78e9c",
+        "confirmSignup": "a4c26642f407ec93"
       }
     },
     "providers.kompan": {
@@ -167349,6 +167924,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -167416,10 +167998,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchItems": "c2b63f20f93fb7af",
-        "getItem": "416be6d6e447813b",
-        "searchMobs": "8f220c9fce33902f",
-        "searchMaps": "623e5b8dc33f932e"
+        "searchItems": "31faccd7cb62b45d",
+        "getItem": "4b53b58323016b06",
+        "searchMobs": "1562e9f1c10e1adb",
+        "searchMaps": "8b96b6a19bd6287b"
       }
     },
     "providers.mapquest": {
@@ -171815,6 +172397,13 @@ export const VALIDATORS: ValidatorTable = {
                         "k": "number"
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -171832,7 +172421,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "c0b1bedbbd0442df"
+        "search": "3bd47ce53522254b"
       }
     },
     "providers.mcpcollection_com": {
@@ -171948,6 +172537,13 @@ export const VALIDATORS: ValidatorTable = {
                         "k": "number"
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -171998,7 +172594,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "052f11b683d4be36",
+        "search": "4de1c419a85e47f1",
         "server": "a0efafaf38cc4202"
       }
     },
@@ -181730,6 +182326,13 @@ export const VALIDATORS: ValidatorTable = {
                     "k": "number"
                   },
                   "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             }
@@ -181749,7 +182352,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "908187991d531558"
+        "search": "c8c8f534f0fce085"
       }
     },
     "providers.mqa_internet_doh_state_fl_us": {
@@ -184160,6 +184763,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -184186,8 +184796,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getMedia": "901cad509fa76121",
-        "searchImages": "b1ffa872890d2eb5"
+        "getMedia": "febda6c5a70b1087",
+        "searchImages": "a8e74c7f4ce73430"
       }
     },
     "providers.nationalbusinessfurniture": {
@@ -188890,7 +189500,27 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "providers.nintendo": {
-      "defs": {},
+      "defs": {
+        "NintendoListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
         "getProduct": [
           {
@@ -188913,16 +189543,8 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "options",
             "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "limit",
-                  "schema": {
-                    "k": "number"
-                  },
-                  "optional": true
-                }
-              ]
+              "k": "ref",
+              "name": "NintendoListOptions"
             },
             "optional": true
           }
@@ -188938,16 +189560,8 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "options",
             "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "limit",
-                  "schema": {
-                    "k": "number"
-                  },
-                  "optional": true
-                }
-              ]
+              "k": "ref",
+              "name": "NintendoListOptions"
             },
             "optional": true
           }
@@ -188956,16 +189570,8 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "options",
             "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "limit",
-                  "schema": {
-                    "k": "number"
-                  },
-                  "optional": true
-                }
-              ]
+              "k": "ref",
+              "name": "NintendoListOptions"
             },
             "optional": true
           }
@@ -189019,15 +189625,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getProduct": "e5086e3ccf7a5356",
-        "listCategories": "a2ff58f199e8dc19",
-        "searchProducts": "2f3a5fdc31a9c896",
-        "browseCategory": "d51515d59be03836",
-        "listDeals": "8e3afae556f17544",
-        "searchSupport": "121c86dab4877070",
-        "getSupportArticle": "125631371ce7ee46",
-        "listNews": "096e8c37f98e377c",
-        "getMyNintendoRewardsBalance": "1bbb85faaba595dc"
+        "getProduct": "40433414f3d59659",
+        "listCategories": "11b5c15e319b887a",
+        "searchProducts": "a794874bd02a9fab",
+        "browseCategory": "59657570fa67779d",
+        "listDeals": "87b0744f39b796f0",
+        "searchSupport": "282ba5812942dda3",
+        "getSupportArticle": "eee59f7b22962f1e",
+        "listNews": "9727c3cfc50c4cdc",
+        "getMyNintendoRewardsBalance": "a26025d0c349721f"
       }
     },
     "providers.noaa_gov": {
@@ -189143,6 +189749,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -189168,7 +189781,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "8c885e72cfb44214"
+        "search": "0935a6815b2fb28c"
       }
     },
     "providers.notion": {
@@ -197139,6 +197752,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -197156,7 +197776,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchLicenses": "54faadccadfe15c9"
+        "searchLicenses": "c3f03b887f407d9f"
       }
     },
     "providers.open_library": {
@@ -197563,6 +198183,13 @@ export const VALIDATORS: ValidatorTable = {
                     "k": "number"
                   },
                   "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             }
@@ -197592,8 +198219,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findCompanies": "3b6c090be48f11ab",
-        "getCompany": "33219acf1bb726c0"
+        "findCompanies": "c27898f435257aef",
+        "getCompany": "9eb4c934188340e5"
       }
     },
     "providers.openrent": {
@@ -204311,6 +204938,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -204328,7 +204962,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "1e11c8c9c4cd8def"
+        "searchProducts": "271302ec8ce796bb"
       }
     },
     "providers.pexels": {
@@ -213641,6 +214275,13 @@ export const VALIDATORS: ValidatorTable = {
                     ]
                   },
                   "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -213674,8 +214315,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchLots": "9ed8e8608ee30c2a",
-        "getLot": "0d16c7390dad7889"
+        "searchLots": "88949f83e4dd824a",
+        "getLot": "0d02a763e4c8bcb5"
       }
     },
     "providers.proxmox": {
@@ -214044,6 +214685,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -214101,10 +214749,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "navigation": "abdcb0a2699453a1",
-        "searchStores": "4ad44e010cc3e84a",
-        "store": "39803ae1549ef99a",
-        "suggestions": "a14e901efafd3712"
+        "navigation": "45905e63c9567f11",
+        "searchStores": "47171cc274b8b963",
+        "store": "c653401c60b36a0b",
+        "suggestions": "f57d4a00d4accd8f"
       }
     },
     "providers.pubmed": {
@@ -217469,6 +218117,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -217517,9 +218172,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "locations": "7448c85ca77c8997",
-        "location": "502f43dfcb9fb712",
-        "menu": "a49d7356470b674d"
+        "locations": "788ea43a5467de45",
+        "location": "9af0d62996f55169",
+        "menu": "7448a9fabed16164"
       }
     },
     "providers.rakuten": {
@@ -218103,6 +218758,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -218120,7 +218782,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listEvents": "af3caa52cd687aae"
+        "listEvents": "5d9b9baac01420e4"
       }
     },
     "providers.reddit": {
@@ -221025,6 +221687,13 @@ export const VALIDATORS: ValidatorTable = {
                         "k": "number"
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -221100,6 +221769,13 @@ export const VALIDATORS: ValidatorTable = {
                         "k": "number"
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -221128,21 +221804,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchAgents": "dac46fb5c1843b42",
-        "listFavorites": "6e7b44b9f6798408",
-        "listSavedSearches": "6e7b44b9f6798408",
-        "getHomeEstimate": "86f651073f1a01c6",
-        "getHomeSchools": "06dd52b7b2c1e6b8",
-        "getHome": "0a00c5d4919ed814",
-        "findPlace": "39e1552474ff55ed",
-        "getAgent": "09a3438bc89389e2",
-        "listOpenHouses": "0b7cd86d6edb192d",
-        "getMarketData": "2c6b44c294dc11a4",
-        "searchSold": "179168f14cead5a9",
-        "searchRentals": "0fa63a5e06f2aa1b",
-        "search": "5a3b9e9ad6f98c9f",
-        "signup": "3cf4e9c75acc5b6e",
-        "confirmSignup": "ad4db305ac7da3a0"
+        "searchAgents": "392d26f0ba350626",
+        "listFavorites": "e042c3c9290b843d",
+        "listSavedSearches": "e042c3c9290b843d",
+        "getHomeEstimate": "f86831dacf2a9cf7",
+        "getHomeSchools": "a53d6a36c799774d",
+        "getHome": "cb26367ba2967333",
+        "findPlace": "d763589a826a2ad8",
+        "getAgent": "edc76e8caa861274",
+        "listOpenHouses": "18c901532961dc0f",
+        "getMarketData": "0b81b71971ec3c48",
+        "searchSold": "a4fdc2d0aa789abe",
+        "searchRentals": "63870f79f2bb3ff9",
+        "search": "17302c01e6c3aab5",
+        "signup": "68fe42e2cd9ce13b",
+        "confirmSignup": "6dfa86302350daf8"
       }
     },
     "providers.regmovies": {
@@ -228140,6 +228816,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -228176,9 +228859,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findAirport": "80fbbdd9ca72967a",
-        "searchFares": "a24b18388a286032",
-        "fareCalendar": "def1915b84511b52"
+        "findAirport": "707c573ef9870582",
+        "searchFares": "6ae8b6755ae90529",
+        "fareCalendar": "f01524515e28e7d9"
       }
     },
     "providers.saatva": {
@@ -230879,6 +231562,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -230896,7 +231586,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchLicenses": "44bcf9228e970d8a"
+        "searchLicenses": "8a98d0f54306714d"
       }
     },
     "providers.sears": {
@@ -231796,6 +232486,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -231833,9 +232530,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findCompany": "c7085d6b48b65d53",
-        "companyFacts": "34d28b8ecd7d39e9",
-        "listFilings": "acc05316f192f024"
+        "findCompany": "4ce400c7bdc63721",
+        "companyFacts": "bb628a5891b9be80",
+        "listFilings": "25c8e63d25646d43"
       }
     },
     "providers.secondswing": {
@@ -237036,6 +237733,13 @@ export const VALIDATORS: ValidatorTable = {
                     "k": "number"
                   },
                   "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -237275,12 +237979,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchFlights": "10035d2c2136a94e",
-        "findCheapDestinations": "b79bd03798b501c5",
-        "getFareCalendar": "331eac91cb62d390",
-        "searchHotels": "99468f718e6650c3",
-        "searchCars": "8472fcc0201d9280",
-        "resolveAirport": "f887f58befbda35f"
+        "searchFlights": "572177b11a13cba0",
+        "findCheapDestinations": "fec15deec5bbdf5b",
+        "getFareCalendar": "9950b09fa40cf02e",
+        "searchHotels": "f0327084ba258b0c",
+        "searchCars": "b2124e7a96e943f2",
+        "resolveAirport": "7947df007c78942d"
       }
     },
     "providers.skyscanner": {
@@ -242933,6 +243637,13 @@ export const VALIDATORS: ValidatorTable = {
                 ]
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -243288,6 +243999,13 @@ export const VALIDATORS: ValidatorTable = {
                         "v": "site"
                       }
                     ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
                   },
                   "optional": true
                 }
@@ -244055,50 +244773,50 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "d97250b4010a9a73",
-        "getTrack": "f107e9dabfd0d50b",
-        "getAudioFeatures": "e3f71d6cb5714f44",
-        "getAudioAnalysis": "66fbe51753d36e6f",
-        "getAlbum": "a4e038a98039c06d",
-        "getArtist": "dfb9179556a98743",
-        "getPlaylist": "72ffa9cf965572fe",
-        "getPodcast": "483bcc8d70e7589b",
-        "getEpisode": "93b97a567bc02513",
-        "listArtistTracks": "2a9519ccc74f1a4a",
-        "listAlbumTracks": "34b26c5c3882b66d",
-        "listArtistAlbums": "b26ee6d76f48b153",
-        "listPlaylistTracks": "9ef077536964f71c",
-        "listNewReleases": "686838fe06a6c823",
-        "getOEmbed": "11f3ff90b425d17c",
-        "getChart": "2c4db9fb81e060bd",
-        "browseCategory": "4c884b4f705a621a",
-        "getFeaturedPlaylists": "06d466c2cc3210bf",
-        "getRecommendations": "f447e6ce9bc704ac",
-        "getRecommendationsByArtist": "00c2a555e62fb4bc",
-        "getRelatedArtists": "bdabc80abcd26a54",
-        "getAvailableMarkets": "1b90a5555959a4d1",
-        "searchPlaylists": "7cecd9e7fa74bc9f",
-        "getGenreSeeds": "d20b6ba58c4c1340",
-        "getPlaylistCoverImage": "2e1d93f602058f3d",
-        "getUserProfile": "1bb3235c25fae312",
-        "getTopTracks": "c077a2b33f3dff79",
-        "getTopArtists": "7b5409129f6c656e",
-        "getLibraryTracks": "717a8a110898dcd2",
-        "getLibraryAlbums": "a4cd8375d520aa0f",
-        "getLibraryArtists": "150c85511b6ffd77",
-        "getLibraryPlaylists": "ef6e2c96720d3c84",
-        "searchMyLibrary": "f30b21e30ab3dab4",
-        "getRecentlyPlayed": "29e0e757a18cad2a",
-        "getDevices": "42fbe1a5518dee3f",
-        "getLyrics": "484048a7479c3f30",
-        "saveTracks": "377af0e17b14f9c4",
-        "removeSavedTracks": "ad052a1c1f88c087",
-        "followArtist": "acf7357c4f47cfde",
-        "unfollowArtist": "acf7357c4f47cfde",
-        "createPlaylist": "639666838adff262",
-        "addTracksToPlaylist": "5c1da63f336b1424",
-        "controlPlayback": "637bf201d996ff75",
-        "getCurrentPlayback": "b78d1cf0aeddfac6"
+        "search": "adf9455b5b6ce443",
+        "getTrack": "f69d160edb6b973f",
+        "getAudioFeatures": "554e1d67a6948408",
+        "getAudioAnalysis": "135fb5670a010048",
+        "getAlbum": "e17a173a3ff04ba5",
+        "getArtist": "036768f864759af8",
+        "getPlaylist": "1b28cd0604105f68",
+        "getPodcast": "fb1d35bba426c56c",
+        "getEpisode": "de16fb81a5f31c30",
+        "listArtistTracks": "24f368fb73d8d7c9",
+        "listAlbumTracks": "388b6b38eadab6cc",
+        "listArtistAlbums": "c816bad3aead1b82",
+        "listPlaylistTracks": "16899e8d10d29196",
+        "listNewReleases": "1d2a8b278b64bfb7",
+        "getOEmbed": "5f7667bbea8cae68",
+        "getChart": "5502ee9492e992dc",
+        "browseCategory": "8434b07b8dafc09d",
+        "getFeaturedPlaylists": "4cc705d19e55ef3c",
+        "getRecommendations": "8e12b76623e6bc96",
+        "getRecommendationsByArtist": "4765c9dd513d3943",
+        "getRelatedArtists": "5152a32cd39fa90b",
+        "getAvailableMarkets": "6f8db3cdd4546204",
+        "searchPlaylists": "871e1ec95369759f",
+        "getGenreSeeds": "299e2ecf381ce29d",
+        "getPlaylistCoverImage": "24160608e86d6cfe",
+        "getUserProfile": "4360d126dddf01a3",
+        "getTopTracks": "2f303b443287202a",
+        "getTopArtists": "6c67eabe9ecf9cc9",
+        "getLibraryTracks": "25a33dd1f250dc5c",
+        "getLibraryAlbums": "1a0cb8da63b96703",
+        "getLibraryArtists": "a64e0233e21ede15",
+        "getLibraryPlaylists": "05e53f73a7f0fc1e",
+        "searchMyLibrary": "eb1120ca9234caa2",
+        "getRecentlyPlayed": "96c7439b33b4dc2e",
+        "getDevices": "3907543eb6703351",
+        "getLyrics": "fbbe60b0fa151d91",
+        "saveTracks": "7c178a25ab84dc01",
+        "removeSavedTracks": "a90246c5903c9ccb",
+        "followArtist": "552fbad0fd71a3b9",
+        "unfollowArtist": "552fbad0fd71a3b9",
+        "createPlaylist": "2ea950facfe31fc5",
+        "addTracksToPlaylist": "8b2c30434d801916",
+        "controlPlayback": "199d67070ce3392e",
+        "getCurrentPlayback": "a1b80dd666c73192"
       }
     },
     "providers.square_appointments": {
@@ -246245,6 +246963,13 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "includeArchived",
               "schema": {
                 "k": "boolean"
@@ -246287,9 +247012,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchTables": "aa21998894feb3f7",
-        "getTable": "4320ae06ad1f8f4b",
-        "getLatestValues": "282e5e9e740978ca"
+        "searchTables": "0a940cfb78fb67d4",
+        "getTable": "6038cfc6bee4c91f",
+        "getLatestValues": "1c7f71e3513a05c4"
       }
     },
     "providers.state_gov": {
@@ -258545,6 +259270,32 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "GuardianSectionArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -258554,7 +259305,7 @@ export const VALIDATORS: ValidatorTable = {
             "name": "args",
             "schema": {
               "k": "ref",
-              "name": "GuardianListArticlesArgs"
+              "name": "GuardianSectionArticlesArgs"
             },
             "optional": true
           }
@@ -258743,30 +259494,30 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSections": "4ae918d454f2feb2",
-        "listArticlesBySection": "5146b19d7aeb98b3",
-        "getArticle": "780c949ccc9e413c",
-        "listTopics": "80166acfed045028",
-        "getTopicArticles": "5146b19d7aeb98b3",
-        "listBreakingNews": "071930a996099b75",
-        "listContributors": "33fe26f13003adc9",
-        "getContributorArticles": "eaaa6eeb2866ddfa",
-        "listOpinionPieces": "4c46d93f7c92ff0d",
-        "listReviews": "ea50c497d1d6f573",
-        "getReview": "6ccac6df72e65b26",
-        "listLiveBlogs": "3d4a79e55bdb35c6",
-        "getLiveBlog": "82bbb9e13b2336ad",
-        "listPhotos": "db51bccaaceb5b8a",
-        "getPhotoGallery": "ac0fd6c217af9b9a",
-        "listVideos": "64a91a2bceebbcc6",
-        "getVideo": "5930c2e54aa63976",
-        "listNewsletters": "0f882fef0bffcde8",
-        "getMostRead": "e872b3c7fa80ddf6",
-        "getFootballTable": "a56643a528441e9e",
-        "listFootballMatches": "da2345d949150d4c",
-        "getCrossword": "e903eb3b7d19adf1",
-        "listPodcastEpisodes": "2220aa6a5b438ff2",
-        "getArticleComments": "7cf856c3e40d5036"
+        "listSections": "59701509771a2b37",
+        "listArticlesBySection": "901ddf720a4049fb",
+        "getArticle": "8d42d3e2109dd564",
+        "listTopics": "3cc14e46de86100f",
+        "getTopicArticles": "a3fe3a762ff547e7",
+        "listBreakingNews": "51b8a27584b8950f",
+        "listContributors": "acbef6c8a2d84f1e",
+        "getContributorArticles": "f0892d6ab2ed9568",
+        "listOpinionPieces": "76a0583cbb97e800",
+        "listReviews": "7c3afff787d18b07",
+        "getReview": "a60b744ec0e749ac",
+        "listLiveBlogs": "c8dd80705a1b678a",
+        "getLiveBlog": "f083dcef2e3bfbe6",
+        "listPhotos": "24c81b518ca34944",
+        "getPhotoGallery": "39a4807544a0ebaa",
+        "listVideos": "40d889e622759e4c",
+        "getVideo": "eb14af659ae0bc33",
+        "listNewsletters": "14853951e9e3e159",
+        "getMostRead": "097b122a4a6b85ba",
+        "getFootballTable": "fbdcdde23d0dca28",
+        "listFootballMatches": "ec0afdad01c2a824",
+        "getCrossword": "507fce78be5b1230",
+        "listPodcastEpisodes": "aee7eb3762cf033f",
+        "getArticleComments": "93cc7d0961d0e006"
       }
     },
     "providers.thehartford": {
@@ -259726,6 +260477,13 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "cursor",
               "schema": {
                 "k": "string"
@@ -259769,6 +260527,13 @@ export const VALIDATORS: ValidatorTable = {
                     "v": "price_desc"
                   }
                 ]
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             },
@@ -259821,9 +260586,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "92753a64bc3f726a",
-        "browse": "2acc2d7b6e2a782a",
-        "getProduct": "0147ef2ae7fc7845"
+        "search": "7edf7c7ba4647ba6",
+        "browse": "4931df8d00693911",
+        "getProduct": "df71a1e36e89beb1"
       }
     },
     "providers.theregister": {
@@ -272491,6 +273256,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -272565,8 +273337,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "upcomingSalesTaxOutlets": "108abaa4ec423dca",
-        "franchiseTaxStatus": "058a81419da4165c"
+        "upcomingSalesTaxOutlets": "f7682c5778ce8ac9",
+        "franchiseTaxStatus": "3433b5145ba2a286"
       }
     },
     "providers.uber": {
@@ -273908,6 +274680,13 @@ export const VALIDATORS: ValidatorTable = {
                       "optional": true
                     },
                     {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
                       "name": "cursor",
                       "schema": {
                         "k": "string"
@@ -273923,8 +274702,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findCommercialProviders": "28e90ac73f0c1e63",
-        "findProviders": "6ff32b25f7c5d9e4"
+        "findCommercialProviders": "890b50b2d2e8c295",
+        "findProviders": "365559feba42a41d"
       }
     },
     "providers.uhc_smallbusiness": {
@@ -275487,6 +276266,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -275532,10 +276318,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getFlightStatus": "c3c8fcd758ab46f3",
-        "searchFlightStatus": "28b580dfa7b7819c",
-        "signup": "9175da37c3087cf1",
-        "confirmSignup": "a8ab91f1ed5c790b"
+        "getFlightStatus": "62541f6350189a62",
+        "searchFlightStatus": "fe3b2d877d69be9c",
+        "signup": "bbf7e762c632cb3a",
+        "confirmSignup": "2fc9d42e0f3ed9bf"
       }
     },
     "providers.unsplash": {
@@ -279001,6 +279787,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -279098,14 +279891,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchPhones": "ec43b633a1be5f5d",
-        "searchDevices": "5dd5773789aad4c7",
-        "listDeals": "1ccde37187b56a6f",
-        "listPlanPerks": "e127dce9f3329ece",
-        "getDevice": "e428e6b81ee92302",
-        "searchAccessories": "1bcde542ddf1afc9",
-        "getAccessory": "f1dc4a6e9c6e7ac1",
-        "getSupportArticle": "a100482cc8ba88ac"
+        "searchPhones": "6abc9fcd5f6f1be2",
+        "searchDevices": "2045135d32fe9b63",
+        "listDeals": "ec88b1d3de0f8f1f",
+        "listPlanPerks": "040530a278f62ae6",
+        "getDevice": "88cb7e585dc4e8ce",
+        "searchAccessories": "237f87d0867e970f",
+        "getAccessory": "f482bb397d8f3cd8",
+        "getSupportArticle": "66581c3e65eaa96c"
       }
     },
     "providers.vervecoffee": {
@@ -279367,6 +280160,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -279392,7 +280192,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "c35b0a0feef92f5e"
+        "search": "1312542deb4c445c"
       }
     },
     "providers.viewrail": {
@@ -279971,6 +280771,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -279988,7 +280795,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "8d23b7cbe20bc44b"
+        "search": "c332be92cef23808"
       }
     },
     "providers.vscode": {
@@ -282960,6 +283767,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -282977,7 +283791,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "6574d3ee3a365342"
+        "search": "1bb5bebe626ab780"
       }
     },
     "providers.wealthbox": {
@@ -292750,6 +293564,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -294077,36 +294898,36 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "userTimeline": "6fcc7eec7b2e3e9a",
-        "profile": "b0bb3d63a8001605",
-        "post": "bb21be25b847a157",
-        "getPlayback": "1b4df0b26ed6969f",
-        "getPostReplies": "8dd798edd06a8540",
-        "search": "3be8cf0c272bb6b7",
-        "listHomeFeed": "8cb5d8ddf142e307",
-        "listBookmarks": "8cb5d8ddf142e307",
-        "getListPosts": "bb1db69c1818fc91",
-        "listLists": "697eec245fc60598",
-        "listNotifications": "4f6544bae407595e",
-        "sendDirectMessage": "5de939310ae6870e",
-        "listFollowers": "61fd0ee74d29c5e2",
-        "listFollowing": "61fd0ee74d29c5e2",
-        "listConversations": "903ca7936ede3781",
-        "getConversation": "13c53fbd7a384b57",
-        "createPost": "e03de7f0e44edb43",
-        "replyToPost": "e9736eed90a881ee",
-        "likePost": "0b5b8bc9c0393800",
-        "repost": "21eb956372ee8e36",
-        "bookmarkPost": "9942c124526240f1",
-        "followUser": "a69212e416dd0ca1",
-        "blockUser": "80770195aa7716f6",
-        "muteUser": "1fc2d364624e8cdd",
-        "listTrending": "535243b6cd404483",
-        "quotePost": "886bfba7f8cc7f92",
-        "deletePost": "f1887634c2447528",
-        "updateProfile": "655b6b1415f67d82",
-        "uploadProfilePicture": "2dd2eef734699727",
-        "login": "3dbcc4bf2a515d73"
+        "userTimeline": "5d0fcd9f08972232",
+        "profile": "60cefcb734fdb8c3",
+        "post": "38988d6a041a9195",
+        "getPlayback": "e3d0640ee55c2f44",
+        "getPostReplies": "630a7e0dec9a7046",
+        "search": "ee57aa7c21ea23cc",
+        "listHomeFeed": "ec01930aeaa82bf9",
+        "listBookmarks": "ec01930aeaa82bf9",
+        "getListPosts": "32c1ab8ae1577762",
+        "listLists": "60d5b672af7e4869",
+        "listNotifications": "9cc624e4cf55b73a",
+        "sendDirectMessage": "9e6eb759529c85ab",
+        "listFollowers": "bb1cf6d70a75fc5a",
+        "listFollowing": "bb1cf6d70a75fc5a",
+        "listConversations": "3cd8dbd046981373",
+        "getConversation": "f658ab6e7d189e8d",
+        "createPost": "4a738b9870443c0e",
+        "replyToPost": "26707233d2f7bef6",
+        "likePost": "6da67cdd62a4e3b7",
+        "repost": "859994dc467db530",
+        "bookmarkPost": "af227757a796dfd9",
+        "followUser": "6fa16cf7d2c5efd5",
+        "blockUser": "7ddd6b75ba242d9e",
+        "muteUser": "c7b3b518d502b1f8",
+        "listTrending": "d0f2a6a5463e6e1d",
+        "quotePost": "c62339df62ae0225",
+        "deletePost": "7b03c6330c47eb40",
+        "updateProfile": "b4a587d93738e121",
+        "uploadProfilePicture": "edb563fb09cb1195",
+        "login": "a8e749185fa2918e"
       }
     },
     "providers.x_ai": {
@@ -294628,6 +295449,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -294655,8 +295483,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchClosed": "7a9dcd33b3617216",
-        "searchActive": "7a9dcd33b3617216"
+        "searchClosed": "7e42044f93c57114",
+        "searchActive": "7e42044f93c57114"
       }
     },
     "providers.yahoo_finance": {

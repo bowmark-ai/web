@@ -4,7 +4,7 @@ Call live websites as typed functions from your own code. `bm.music.search("aphe
 returns a typed list, not a page of HTML for you to parse. The same library is available in
 TypeScript and Python.
 
-New accounts start with a free $10. Sign up at https://bowmark.ai/sign-up.
+New accounts start with 300 free runs. Sign up at https://bowmark.ai/sign-up.
 
 ## Install
 
