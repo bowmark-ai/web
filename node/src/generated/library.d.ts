@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 65ce2455d9e59be759d86d364dad3570858e4f347f4a7cb0bd56d0b016358bd0
-// 103 capabilities, 1350 providers, 8649 typed functions, 20 refused.
+// Manifest version: 52cadf9de855a0b9565528804341c5963ef1231f5b3613a9535d6d121279907f
+// 103 capabilities, 1350 providers, 8650 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,067 sites under bowmark.sites, 691,189 functions, sharing 6,959 interface(s).
 //
@@ -91716,6 +91716,17 @@ interface HltvUpvoteResult {
   commentId: string;
 }
 
+interface HltvSubmitPickemsArgs {
+  eventId: string;
+  picks: Record<string, string>;
+  groupId?: number;
+}
+
+interface HltvPickemsResult {
+  submitted: boolean;
+  groupId: number;
+}
+
 interface HltvCreateFantasyTeamArgs {
   fantasyId: number;
   leagueId: number;
@@ -91935,6 +91946,9 @@ interface HltvTransfer {
 
     /** Upvote one comment on HLTV as the signed-in caller; never removes an existing upvote. */
     upvoteComment(args: HltvUpvoteCommentArgs, opts?: ConnectionOption): Promise<HltvUpvoteResult>;
+
+    /** Save the signed-in caller's group-stage pick'em predictions for an HLTV event. */
+    submitPickems(args: HltvSubmitPickemsArgs, opts?: ConnectionOption): Promise<HltvPickemsResult>;
 
     /**
      * Create a free HLTV fantasy team by joining a league with a name and lineup as the signed-in

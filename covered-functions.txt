@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,248 sites, generated 2026-12-28.
+# Every website Bowmark covers and the functions it has: 186,253 sites, generated 2026-12-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2573,7 +2573,6 @@
 = 6a7bc8fd apply_coupon#f3302303 complete_checkout#0276b053 create_checkout#25b4bc4b get_checkout#46f7b0c6 get_order#2c96e8a9 get_product#69e02ed1 get_product_availability#7a32318a get_product_offer#7a32318a get_shipping_options#47c4418c search_products#17d990fb update_checkout#08f3c9f9
 = 6a905f4b findStores getWeeklyAd listDeals
 = 6aa6133a getMenu getRestaurant listMenus
-= 6aa97c8c createFantasyTeam getEvent getMapPoolStats getMapStats getMatch getMyProfile getNewsArticle getPlayer getPlayerStats getTeam getTeamRanking getUserProfile getValveRanking listComments listEvents listForumThreads listMatches listMvpAwards listNews listResults listTop20Players listTopPlayerStats listTopTeamStats listTransfers postComment replyToComment search updateProfileSettings upvoteComment
 = 6aaa58f9 analyze_my_brickfolio#493d765d get_minifigure#58658260 get_my_brickfolios#99a82ecf get_my_retail_watch#0d36a2e9 get_my_sales_ledger#b4545bb1 get_set#c530e45f list_my_holdings#21ab347a search_catalog#83f8e506 summarize_my_sales#42dc0a07
 = 6ac4c84f getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#5191ef2f resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = 6ac5c9f4 create_betslip_link#4265fd09
@@ -4857,6 +4856,7 @@
 = c96df784 search_portugalist#8843b3de
 = c96df7c0 bookClass bookCourse bookFacilitySlot bookTrainerSlot cancelBooking cancelMembership changePassword findStudio getClass getMyProfile getPrice getStudio joinWaitlist listAppointmentTypes listClassTypes listClasses listCourses listFacilities listFacilitySlots listLinkedAccounts listMemberships listMyBookings listMyCredits listMyMemberships listMyTransactions listTrainerSlots listTrainers pauseMembership updateMyProfile
 = c9726378 findDevices findStores getAccountBalance getDevicePricing getMonthlyBill getTradeInQuote getTradeInValue getUsage listDeals listInternetPlans listLines listPlans listPrepaidPlans listTablets listTvPlans viewBillHistory viewOrderHistory
+= c978558a createFantasyTeam getEvent getMapPoolStats getMapStats getMatch getMyProfile getNewsArticle getPlayer getPlayerStats getTeam getTeamRanking getUserProfile getValveRanking listComments listEvents listForumThreads listMatches listMvpAwards listNews listResults listTop20Players listTopPlayerStats listTopTeamStats listTransfers postComment replyToComment search submitPickems updateProfileSettings upvoteComment
 = c9944ada compare_peer_ownership#c83a3afd compare_studies#cbbbfa78 find_company#d92f05d0 find_holder#32260ccd find_mineral_projects#0c8361d0 get_company_decks#c1b5e6ac get_company_earnings_calls#b25f134a get_company_insider_transactions#ff6d80f7 get_company_news_releases#c1b5e6ac get_company_ownership#71c74153 get_company_studies#e33eee29 get_company_substantial_holders#019ec406 get_deck#9e10e9ce get_drill_model#e4c45afa get_drill_results#d3475930 get_earnings_calendar#41fc5a2c get_earnings_call_transcript#12c6555e get_holder_holdings#2b9b8198 get_latest_news_releases#7684f48f get_latest_ownership_filings#83f6f8d1 get_mineral_project#ebe12049 get_news_release#d22e2057 get_price_history#fe2798c2 get_share_price#4997176c search_decks#edddf62b search_news_releases#76f9bf35
 = c9a08315 getBetType#75ba5233 getBonusFilter#51666e19 getCasinoBonusSearch#81b8be05 getCasinoGamesSearch#e96ff986 getCasinoSearch#e658f458 getContestsGlobalLeaderboard#1f5071c9 getContestsMetaOverview#0d2b0369 getEdgeaiAccaOptions#5966bae8 listActiveContests#5966bae8 listAnnounces#57447a58 listAsideBookmakers#d626c6fa listAuthorsDashboard#5966bae8 listAuthorsSimple#aa420795 listBetTypes#5966bae8 listBonusFilterExpiredBonuses#2febb388 listBonusSliders#5966bae8 listBonusesOnAdditionalPage#26658b84 listBrandings#9e96f478 listCasino#f98b8cc8 listCasinoBonusProperties#713a84fb listCasinoGenres#5966bae8 listCasinoProviders#5966bae8 listComparison#fcaef562 listComparisonBonuses#fcaef562 read#d41d9957
 = c9af80e0 get_guide#f03b409d get_product_details#ee81ed9e search_guides#48fe3447 search_products#122d666c
@@ -52631,6 +52631,7 @@ airplaneshop.com	e6c30c75
 airplum.fr	05a9bb9e
 airportag.com	bbc58b40
 airportia.com	4e2bf1eb
+airporttransferportal.com	da39a3ee
 airpowerproducts.co.uk	bb34c1bd
 airpump.ie	bb34c1bd
 airpura-industries-ca.myshopify.com	a9af6443
@@ -53086,6 +53087,7 @@ aldawlifurniture.com	05a9bb9e
 aldeco.pt	bb34c1bd
 aldeebaj.com	bbc58b40
 aldefglobal.com	bb34c1bd
+alden-mercer.com	da39a3ee
 aldentelasalsa.myshopify.com	a9af6443
 aldenyork.co	bbc58b40
 alder-creek.myshopify.com	a9af6443
@@ -77903,6 +77905,7 @@ crazypatterns.net	14269576
 crazypitamerch.myshopify.com	a9af6443
 crazyrobot.myshopify.com	a9af6443
 crazyrocket.myshopify.com	a9af6443
+crazyrouter.com	da39a3ee
 crazyshirts.com	a8234137
 crazyshopdeal.com	05a9bb9e
 crazysmiles.myshopify.com	a9af6443
@@ -105673,7 +105676,7 @@ hlorenzo.com	bbc58b40
 hlps.myshopify.com	a9af6443
 hlrc.com	a9af6443
 hlsoutdoorleisure.com	bb34c1bd
-hltv.org	6aa97c8c
+hltv.org	c978558a
 hlvd.ph	bbc58b40
 hlvfineguns.com	bb34c1bd
 hm-hodgson.myshopify.com	a9af6443
@@ -107286,6 +107289,7 @@ hucks-creations.myshopify.com	a9af6443
 hudabeauty.com	2e2c1a57
 huddle-up-pod.myshopify.com	a9af6443
 huds-comics.myshopify.com	a9af6443
+hudson-clarke.com	da39a3ee
 hudson-institute-of-coaching.myshopify.com	a9af6443
 hudson-uk.myshopify.com	a9af6443
 hudson-vale.co	bbc58b40
@@ -158422,6 +158426,7 @@ scn-boost-sales.myshopify.com	a9af6443
 scn-checkout-boost.myshopify.com	a9af6443
 scoala.ro	d22f1502
 scoliadarts.com	05a9bb9e
+scommerce-mage.com	da39a3ee
 scooboo.in	bbc58b40
 scoopedup.myshopify.com	a9af6443
 scooprx.myshopify.com	a9af6443

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 65ce2455d9e59be759d86d364dad3570858e4f347f4a7cb0bd56d0b016358bd0
-// 8621 checked, 20 unchecked.
+// Manifest version: 52cadf9de855a0b9565528804341c5963ef1231f5b3613a9535d6d121279907f
+// 8622 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "65ce2455d9e59be759d86d364dad3570858e4f347f4a7cb0bd56d0b016358bd0",
+  "version": "52cadf9de855a0b9565528804341c5963ef1231f5b3613a9535d6d121279907f",
   "units": {
     "address_validation": {
       "defs": {
@@ -127981,6 +127981,35 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HltvSubmitPickemsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "eventId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "picks",
+              "schema": {
+                "k": "record",
+                "value": {
+                  "k": "string"
+                }
+              },
+              "optional": false
+            },
+            {
+              "name": "groupId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HltvUpdateProfileSettingsArgs": {
           "k": "object",
           "props": [
@@ -128309,6 +128338,35 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "submitPickems": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvSubmitPickemsArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "createFantasyTeam": [
           {
             "name": "args",
@@ -128458,37 +128516,38 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listTopPlayerStats": "dcd26621aaeadabe",
-        "listTopTeamStats": "2c71a2faeb651936",
-        "getPlayerStats": "f51e14275bf752e9",
-        "getMapStats": "531982370dd9589b",
-        "getMapPoolStats": "6a1a598025ae265f",
-        "getMatch": "a314a1845eb1fd30",
-        "getEvent": "c59c2d1b5e458ff7",
-        "getPlayer": "7235a8a4db6698d3",
-        "getTeam": "c02f805ac8a5a1ac",
-        "listEvents": "05038b1883508826",
-        "listMatches": "2cfc76619e2aee69",
-        "getNewsArticle": "a349968730c7f4ca",
-        "listForumThreads": "7afa3028f9c6f73d",
-        "listComments": "792f4e80b3bab1b4",
-        "listTransfers": "03c65d353b840850",
-        "listNews": "e739c5280ee78de3",
-        "listResults": "5b1794c793ddc6f7",
-        "listTop20Players": "78a48d8df2dc7d7f",
-        "postComment": "74605605afe2277d",
-        "replyToComment": "6736a162cff04940",
-        "upvoteComment": "d6080bce7858f6cb",
-        "createFantasyTeam": "e1bc7e58b58356c4",
-        "updateProfileSettings": "18c4800bdd671372",
-        "getMyProfile": "c21ac20951e7ef72",
-        "getUserProfile": "836c080549534e96",
-        "listMvpAwards": "451716ed27e0fc0c",
-        "getValveRanking": "1882ad623706b231",
-        "getTeamRanking": "d2b696e131995fd7",
-        "search": "84bbe19575bcaa0b",
-        "signup": "df10f25fcfb8887a",
-        "confirmSignup": "d7052a906df0fd6b"
+        "listTopPlayerStats": "9326e66706e1cebd",
+        "listTopTeamStats": "f88ca2416158ac5f",
+        "getPlayerStats": "62645a2685d06066",
+        "getMapStats": "230e377c87f56f19",
+        "getMapPoolStats": "b84e3e94978f51cf",
+        "getMatch": "79eaf68f8164d834",
+        "getEvent": "c2dbea22812c808e",
+        "getPlayer": "4d0b3d9255007d9a",
+        "getTeam": "5e39238a1d182817",
+        "listEvents": "ca0032d57178a5bb",
+        "listMatches": "84cd4aab51dbc85d",
+        "getNewsArticle": "ef9deb8985c50573",
+        "listForumThreads": "8174168429900adc",
+        "listComments": "d5ba1b1e4dfde327",
+        "listTransfers": "5352ab3b95d0bebf",
+        "listNews": "791bc79ae4254ade",
+        "listResults": "a9e819c3ee90ea40",
+        "listTop20Players": "44e180540cda5bc2",
+        "postComment": "946d447ffe63ecf9",
+        "replyToComment": "1097f1f7dd260e58",
+        "upvoteComment": "802309b6d8297ff9",
+        "submitPickems": "173900a6d44acb1c",
+        "createFantasyTeam": "9db52ce5d49a3080",
+        "updateProfileSettings": "ef522f3ebd70e001",
+        "getMyProfile": "50cec94d2a4d8484",
+        "getUserProfile": "f39441b3af19894f",
+        "listMvpAwards": "f23ffca0252aa26e",
+        "getValveRanking": "dff8aef81f5b4c8f",
+        "getTeamRanking": "f401f99139384d63",
+        "search": "cd5356de150f361a",
+        "signup": "33eee50969a5c34f",
+        "confirmSignup": "b06428e0feec36a0"
       }
     },
     "providers.hm": {

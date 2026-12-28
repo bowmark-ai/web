@@ -7,6 +7,150 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.157.0 (2026-12-28)
+
+**Websites**
+
+- +27 websites, +871 functions, -3 websites, -259 functions. 186,253 websites and 2,128,247 functions in all.
+
+Added:
+
+- 13 websites, functions not listed yet:
+  - 247garden.com
+  - airporttransferportal.com
+  - alden-mercer.com
+  - crazyrouter.com
+  - extremeperformancewpg.ca
+  - fabglassandmirror.com
+  - hiind.net
+  - hudson-clarke.com
+  - just4kira.com
+  - lameesoftware.com
+  - moveadvisor.com
+  - roadhousemotor.com
+  - scommerce-mage.com
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - chargriller.com
+  - elliegoulding.com
+  - temporaryinked.com
+- 2 websites, each with `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`:
+  - personalarte.com.br
+  - pescaboutique.com
+- fxnx.com: `account_types`, `client_answers`, `company_facts`, `economic_calendar`, `fetch`, `instruments`, `margin_required`, `pip_value`, `position_size`, `price_history`, `profit_loss`, `search`
+- kickoffedge.com: `fetch`, `find_bets`, `get_fixture_details`, `search`
+- uhb.ac.id: `get_university_info`, `list_study_programs`, `search_uhb_news`
+- fusioncx.com: `get-company-overview`, `get-page`, `search-content`
+- christmastreeworld.co.uk: `getAmCookieBar`, `getAmCookieGroups`, `getAmCookieInformationBar`, `getAmCookieSettingsBar`, `getAmRichSnippets`, `getBlogAuthor`, `getBlogCategory`, `getBlogPost`, `getBlogTag`, `getBudleoptions`, `getCachedCurrency`, `getPage`, `getProduct`, `getStoreInfo`, `listBlogAuthors`, `listBlogCategories`, `listBlogComments`, `listBlogPosts`, `listBlogTags`, `listBundlesOptionsData`, `listCategories`, `listCategoryProducts`, `read`, `resolveUrl`, `searchProducts`
+- vixevendas.com: `getBlogAuthor`, `getBlogCategory`, `getBlogPost`, `getBlogTag`, `getPage`, `getProduct`, `getStoreInfo`, `listBlogAuthors`, `listBlogCategories`, `listBlogComments`, `listBlogPosts`, `listBlogTags`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+- liveauctioneers.com: `getLot`, `searchLots`
+- food.gov.uk: `newFoodBusinesses`
+- myfloridalicense.com: `newRestaurants`, `ownerChanges`, `planReviews`
+
+Changed:
+
+- 34 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - anuschkaleather.ca
+  - balega.com
+  - broken-society.com
+  - cardmerchanttakapuna.co.nz
+  - castellese.it
+  - colettehayman.com.au
+  - costosoitaliano.com
+  - factorypure.com
+  - hooraindesignerwear.com
+  - innioasis.com
+  - krkmusic.com
+  - ladivine.com
+  - lagarconne.com
+  - lostgenclub.com
+  - loveamika.com
+  - lumioshine.com
+  - madysclothing.com
+  - mexicada.shop
+  - mgigolf.com
+  - missionworkshop.com
+  - netvue.com
+  - novas-jewellery.com
+  - particula-tech.com
+  - partypieces.co.uk
+  - platadepalo.com
+  - shopatshowcaseusa.com
+  - shopsohobloo.com
+  - teriamservice.com
+  - thefleececompany.com
+  - tilvalhallaproject.com
+  - tools.de
+  - toyzone.pk
+  - tradecounterdirect.com
+  - trendmoebel24.de
+- 12 websites, each changed `addToCart`, `removeFromCart`:
+  - corbettselectrical.co.uk
+  - csnmint.com
+  - customandcommercial.com
+  - ditur.com
+  - ditur.se
+  - hobbyshop-online.nl
+  - mekster.no
+  - opticswarehouse.eu
+  - promotop.eu
+  - subitofarma.com
+  - temashop.no
+  - yerevanmobile.am
+- 7 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - adrift.com.au
+  - dubruitdanslacuisine.fr
+  - lifeandhome.com
+  - originalpenguin.co.uk
+  - sarahandsebastian.com
+  - tokyolife.co.jp
+  - uggaustraliaclassic.com.au
+- 7 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - littlemachineshop.com
+  - lspace.com
+  - modeautoconcepts.com
+  - rockmount.com
+  - sneakerpolitics.com
+  - vixpaulahermanny.com
+  - west3d.com
+- 5 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - aquaticarts.com
+  - felina.com
+  - inmotionworld.com
+  - littleblockshop.co.uk
+  - mochipan.com
+- custom-rider.fr: added `addToCart`
+- d-more.in: added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- lichess.org: added `bookmarkGame`, `listFollowing`, `seekGame`, `sendMessage`
+- myproduct.guru: added `energy_label`
+- aucadastre.fr: added `find_french_address_from_listing`
+- expedia.com: added `findBooking`
+- hltv.org: added `submitPickems`
+- tractorpartsasap.com: changed `addToCart`, `getCommerceOptimizer`, `removeFromCart`
+- make.fun: changed `get_action_log`, `get_breakdown`, `list_comments`, `list_competitions`, `list_markets`, `list_rankings`, `search`
+- scholarfeed.org: changed `get_citations`, `setup_digest`
+- sigb.ai: changed `get_desk_feed`, `get_topic_record`, `save_watch`, `unfurl_watch`
+- omronbrandshop.com: changed `getBlogs`
+- outorah.org: changed `getDafDate`, `listFeaturedPosts`, `searchAuthors`, `searchBlogs`
+- amboss.space: changed `getEdgeChanges`, `getHello`, `getLatestClaimedNodes`, `getMarketMetrics`, `getMempoolFees`, `getNetworkMetrics`
+- rajalacamera.fi: changed `getMagentoAltApiJwtClaims`, `getStoreInfo`
+- dekra-arbeit.de: changed `getOfficeById`, `getOfficeByOe`, `getOfficeByShortcut`, `getOfficesByRegion`
+- namestaj.rs: changed `getProduct`
+- subsidesports.de: changed `getStoreInfo`, `read`
+- aqora.io: changed `listBlogArticles`, `listEvents`, `listOauth2LinkProviders`, `listOauth2Providers`, `listPapers`, `searchForums`, `searchLeaderboard`
+- claroads.com: changed `read`
+- indicadores.ar: changed `serie_economica`
+- abcdecorativerugs.com: removed `addToCart`, `removeFromCart`
+- tropicfeel.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- glimind.com: removed `call_remote_tool`, `create_key`, `find_tool`
+
+Removed:
+
+- peerquantis.org: `compare_journals`, `find_by_subject`, `find_journal`, `journal_lookup`, `predatory_signals`
+- djangotricks.com: `get_blog_post`, `get_server_instructions`, `get_trick`, `list_blog_tags`, `list_trick_topics`, `search_blog_posts`, `search_tricks`
+- reliefdb.org: `get_facility_details`, `search_available_supplies`, `search_relief_facilities`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.156.0 (2026-12-28)
 
 **Websites**

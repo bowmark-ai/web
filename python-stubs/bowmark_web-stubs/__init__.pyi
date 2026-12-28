@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 65ce2455d9e59be759d86d364dad3570858e4f347f4a7cb0bd56d0b016358bd0
-# 103 capabilities, 1350 providers, 8621 typed functions, 20 refused.
+# Manifest version: 52cadf9de855a0b9565528804341c5963ef1231f5b3613a9535d6d121279907f
+# 103 capabilities, 1350 providers, 8622 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -62500,6 +62500,15 @@ class Prv_hltv_HltvUpvoteResult_Out(TypedDict):
     upvoted: bool
     alreadyUpvoted: bool
     commentId: str
+
+class Prv_hltv_HltvSubmitPickemsArgs_In(TypedDict):
+    eventId: str
+    picks: Mapping[str, str]
+    groupId: NotRequired[float]
+
+class Prv_hltv_HltvPickemsResult_Out(TypedDict):
+    submitted: bool
+    groupId: float
 
 class Prv_hltv_HltvCreateFantasyTeamArgs_In(TypedDict):
     fantasyId: float
@@ -172742,6 +172751,9 @@ class Prv_hltv(Protocol):
 
     async def upvoteComment(self, args: Prv_hltv_HltvUpvoteCommentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hltv_HltvUpvoteResult_Out:
         """Upvote one comment on HLTV as the signed-in caller; never removes an existing upvote."""
+
+    async def submitPickems(self, args: Prv_hltv_HltvSubmitPickemsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hltv_HltvPickemsResult_Out:
+        """Save the signed-in caller's group-stage pick'em predictions for an HLTV event."""
 
     async def createFantasyTeam(self, args: Prv_hltv_HltvCreateFantasyTeamArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hltv_HltvFantasyTeamResult_Out:
         """Create a free HLTV fantasy team by joining a league with a name and lineup as the

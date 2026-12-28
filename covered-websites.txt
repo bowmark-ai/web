@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,248 sites, generated 2026-12-28.
+# Every website Bowmark covers: 186,253 sites, generated 2026-12-28.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -46492,6 +46492,7 @@ airplaneshop.com	airplaneshop.com	16
 airplum.fr	Airplum	4
 airportag.com	Airportag	22
 airportia.com	airportia.com	5
+airporttransferportal.com	airporttransferportal.com	2
 airpowerproducts.co.uk	Air Power Products	6
 airpump.ie	Air Pump	6
 airpura-industries-ca.myshopify.com	Airpura Industries	10
@@ -46947,6 +46948,7 @@ aldawlifurniture.com	Aldawlifurniture	4
 aldeco.pt	Aldeco	6
 aldeebaj.com	Al-Deebaj	22
 aldefglobal.com	Aldef Global	6
+alden-mercer.com	alden-mercer.com	1
 aldentelasalsa.myshopify.com	Al Dente La Salsa	10
 aldenyork.co	Alden York	22
 alder-creek.myshopify.com	Alder Creek	10
@@ -71764,6 +71766,7 @@ crazypatterns.net	crazypatterns.net	12
 crazypitamerch.myshopify.com	Crazy Pita Merch Store	10
 crazyrobot.myshopify.com	Crazy Robot	10
 crazyrocket.myshopify.com	crazyrocket	10
+crazyrouter.com	crazyrouter.com	14
 crazyshirts.com	Crazy Shirts	24
 crazyshopdeal.com	Crazyshopdeal	4
 crazysmiles.myshopify.com	crazysmiles	10
@@ -99534,7 +99537,7 @@ hlorenzo.com	H. Lorenzo	22
 hlps.myshopify.com	hlps	10
 hlrc.com	HLRC.com	10
 hlsoutdoorleisure.com	HLS Outdoor Leisure	6
-hltv.org	HLTV.org	29
+hltv.org	HLTV.org	30
 hlvd.ph	Home Life Vacation Dreams	22
 hlvfineguns.com	HLV Fine Guns	6
 hm-hodgson.myshopify.com	HM Hodgson	10
@@ -101147,6 +101150,7 @@ hucks-creations.myshopify.com	Huck's Creations	10
 hudabeauty.com	Huda Beauty	24
 huddle-up-pod.myshopify.com	Mile High Huddle Merch	10
 huds-comics.myshopify.com	Hud's Comics	10
+hudson-clarke.com	hudson-clarke.com	1
 hudson-institute-of-coaching.myshopify.com	Hudson Institute of Coaching	10
 hudson-uk.myshopify.com	HUDSON UK	10
 hudson-vale.co	Hudson Vale	22
@@ -148544,7 +148548,7 @@ rocketalumnisolutions.com	rocketalumnisolutions.com	4
 rocketbike-store.myshopify.com	RocketBike™	10
 rocketboost-wir-optimieren-ihre-ladezeiten-und-ihr-ranking.myshopify.com	RocketBoost | Wir optimieren Ihre Ladezeiten und Ihr Ranking	8
 rocketdog.co.uk	Rocket Dog UK	22
-rocketdog.com	rocketdog.com	14
+rocketdog.com	rocketdog.com	1
 rocketerias.com	Rocketerías	22
 rocketfiretest.myshopify.com	Rocketfire Torch	10
 rocketgardens.co.uk	Rocket Gardens	6
@@ -152283,6 +152287,7 @@ scn-boost-sales.myshopify.com	SCN Boost Sales	10
 scn-checkout-boost.myshopify.com	SCN Checkout Boost	10
 scoala.ro	scoala.ro	7
 scoliadarts.com	Scoliadarts	4
+scommerce-mage.com	scommerce-mage.com	10
 scooboo.in	SCOOBOO	22
 scoopedup.myshopify.com	Scooped up	10
 scooprx.myshopify.com	ScoopRX	10
