@@ -12,6 +12,11 @@
 //                      Professional Regulation)
 //   Texas              new sales tax permits for food businesses, statewide, with the opening date
 //                      on file and the owner of a sole proprietorship (Comptroller of Public Accounts)
+//   United Kingdom     restaurants, pubs and takeaways new on the official food hygiene register
+//                      (Food Standards Agency): not yet inspected (no date) or just first rated
+//   Calgary            first-time food and drink business licences (data.calgary.ca)
+//   Toronto            new food business licences, with the business phone and a person who holds
+//                      the licence (open.toronto.ca)
 // Anywhere else is refused with that list.
 //
 // With `find: "pest-citations"` it lists instead the open places inspectors cited for rats, mice,
@@ -20,6 +25,8 @@
 // Input (the `input` global): `near` (an address) or `lat` + `lon`; optional `find` ("openings",
 // the default, or "pest-citations"), `radiusMiles` (default 5, at most 100), `since` and `until` ("YYYY-MM-DD", default the last 30 days), `limit` (default
 // 100, at most 500), `includeChains` (default false).
+//
+// Outside the US, `contactsInput` is for reference: find-local-business-contacts reads US numbers.
 //
 // Output: `places` (newest first), each { name, address, city, region, postalCode, event, date,
 // distanceMiles, owner, ownerTitle, phone, email (Florida only), source, contactsInput } where `contactsInput` goes
@@ -54,8 +61,12 @@ let lat = number("lat", null, -90, 90), lon = number("lon", null, -180, 180);
 if (lat === null || lon === null) {
   const near = text(input.near);
   if (!near) throw new Error('Say where: { "near": "7551 W 99th St, Bridgeview, IL" } or { "lat": 41.71, "lon": -87.81 }.');
-  let hit = await bowmark.providers.census.geocodeAddress(near);
-  if (!hit) {
+  const ukPostcode = /\b([A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2})\s*(,\s*(uk|united kingdom|england|scotland|wales))?$/i.exec(near)?.[1];
+  const abroad = !!ukPostcode || /,\s*(uk|united kingdom|england|scotland|wales|northern ireland|canada)\s*$|,\s*(AB|ON)(\s+[A-Z]\d[A-Z]\s*\d[A-Z]\d)?\s*$/i.test(near);
+  let hit = null;
+  if (ukPostcode) hit = await bowmark.providers.postcodes_io.lookup(ukPostcode).catch(() => null);
+  if (!hit && !abroad) hit = await bowmark.providers.census.geocodeAddress(near);
+  if (!hit && !abroad) {
     // The geocoder lacks some blocks: the ZIP's center, or the town's, is close enough to search around.
     const zip = /\b(\d{5})(-\d{4})?\s*$/.exec(near)?.[1];
     const town = /([^,]+),\s*([A-Za-z]{2})\b[^,]*$/.exec(near);
@@ -67,6 +78,11 @@ if (lat === null || lon === null) {
       hit = { latitude: Number(at.latitude), longitude: Number(at.longitude) };
       warnings.push(`The address "${near}" was not found, so the search is around the center of ${zip ? `ZIP ${zip}` : town[1].trim()}.`);
     }
+  }
+  if (!hit) {
+    // Outside the US the map's own search finds the place.
+    const [at] = await bowmark.providers.openstreetmap.searchPlaces({ query: near, limit: 1 }).catch(() => []);
+    if (at) hit = { latitude: at.lat, longitude: at.lon };
   }
   if (!hit) throw new Error(`No place was found for "${near}". Give "street, city, ST ZIP", or lat and lon.`);
   lat = hit.latitude;
@@ -81,7 +97,10 @@ const nearIllinois = lat > 36.9 && lat < 42.6 && lon > -91.6 && lon < -87.4;
 const inNyc = miles(40.71, -73.95) <= radiusMiles + 15;
 const nearFlorida = lat > 24.3 && lat < 31.1 && lon > -87.7 && lon < -79.9;
 const nearTexas = lat > 25.8 && lat < 36.6 && lon > -106.7 && lon < -93.5;
-if (!inChicago && !nearIllinois && !inNyc && !nearFlorida && !nearTexas) throw new Error("find-new-openings covers Chicago, the rest of Illinois (liquor licenses), New York City, Florida and Texas today; this point is outside them.");
+const nearUk = lat > 49.8 && lat < 60.9 && lon > -8.7 && lon < 1.8;
+const inCalgary = miles(51.05, -114.07) <= radiusMiles + 15;
+const inToronto = miles(43.7, -79.39) <= radiusMiles + 15;
+if (!inChicago && !nearIllinois && !inNyc && !nearFlorida && !nearTexas && !nearUk && !inCalgary && !inToronto) throw new Error("find-new-openings covers Chicago, the rest of Illinois (liquor licenses), New York City, Florida, Texas, the United Kingdom, Calgary and Toronto today; this point is outside them.");
 const meters = Math.round(radiusMiles * 1609.34);
 
 const jsonBody = (page) => page?.json ?? JSON.parse(String(page?.content ?? "").replace(/^```\w*\n?|```[\s\S]*$/g, "").trim() || "null");
@@ -89,9 +108,9 @@ const read = async (url) => jsonBody(await bowmark.read.page(url, { maxChars: 30
 const title = (s) => text(s).replace(/\s+/g, " ").toLowerCase().replace(/(^|[\s('&/-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/'(S|T)\b/g, (_, a) => `'${a.toLowerCase()}`).replace(/\b(Llc|Inc|Bbq|Ii|Iii)\b/g, (x) => x.toUpperCase());
 const person = (n) => !!text(n) && !/\b(llc|inc|corp|corporation|company|co|ltd|lp|llp|lllp|trust|holdings|group|entity|enterprises?|management|hospitality|minor|owners|unknown|trus|investors?|investments?|fund|attached)\b|\d/i.test(n) && text(n).split(/\s+/).length >= 2;
 // Brands no independent would trade under, matched at the start of the name.
-const CHAIN = /^(mcdonald'?s|starbucks|dunkin'?|chipotle|wingstop|popeyes|domino'?s|pizza hut|kfc|taco bell|burger king|chick-fil-a|jimmy john'?s|jersey mike'?s|potbelly|panera|sweetgreen|culver'?s|portillo'?s|walgreens|cvs|7-?eleven|dollar (general|tree)|sam'?s club|applebee'?s|olive garden|buffalo wild wings|hooters|sonic drive|little caesars|firehouse subs|seven brew|7 brew|tim hortons|jack in the box|subway|whataburger|raising cane'?s|dairy queen|five guys|panda express|in-n-out|zaxby'?s|smoothie king|papa john'?s|marco'?s pizza)\b/i;
+const CHAIN = /^(greggs|costa coffee|pret a manger|tesco|sainsbury'?s|caff[eè] nero|german doner kebab|mcdonald'?s|starbucks|dunkin'?|chipotle|wingstop|popeyes|domino'?s|pizza hut|kfc|taco bell|burger king|chick-fil-a|jimmy john'?s|jersey mike'?s|potbelly|panera|sweetgreen|culver'?s|portillo'?s|walgreens|cvs|7-?eleven|dollar (general|tree)|sam'?s club|applebee'?s|olive garden|buffalo wild wings|hooters|sonic drive|little caesars|firehouse subs|seven brew|7 brew|tim hortons|jack in the box|subway|whataburger|raising cane'?s|dairy queen|five guys|panda express|in-n-out|zaxby'?s|smoothie king|papa john'?s|marco'?s pizza)\b/i;
 // Brands that are also everyday words or names count only when they are the whole name.
-const BRAND_ONLY = /^(subway|wendy'?s|chili'?s|shell|bp|mobil|marathon|speedway|circle k|casey'?s( general store)?|jewel([- ]osco)?|target|walmart|costco|aldi|hampton inn|hilton|hyatt|marriott|holiday inn)( (gas|gas station|food ?mart|mart|store|supercenter|sandwiches))?( ?#? ?\d+)?$/i;
+const BRAND_ONLY = /^(costa|pret|co-?op|asda|lidl|subway|wendy'?s|chili'?s|shell|bp|mobil|marathon|speedway|circle k|casey'?s( general store)?|jewel([- ]osco)?|target|walmart|costco|aldi|hampton inn|hilton|hyatt|marriott|holiday inn)( (gas|gas station|food ?mart|mart|store|supercenter|sandwiches))?( ?#? ?\d+)?$/i;
 const found = [];
 const add = (row) => found.push(row);
 const CAP = 20000;
@@ -283,6 +302,79 @@ if (find === "openings" && nearTexas) {
   });
 }
 
+// ---- United Kingdom: the food hygiene register ----------------------------------------
+if (find === "openings" && nearUk) {
+  await source("uk-food-hygiene-register", async () => {
+    if (radiusMiles > 15) warnings.push("The UK register is searched at most 15 miles around the point.");
+    const rows = [];
+    let after, answer;
+    do {
+      answer = await bowmark.providers.ratings_food_gov_uk.newFoodBusinesses({ latitude: lat, longitude: lon, radiusMiles: Math.min(radiusMiles, 15), ratedSince: since, limit: 1000, ...(after ? { after } : {}) });
+      rows.push(...answer.places);
+      after = answer.coverage.nextCursor;
+    } while (after && rows.length < 3000);
+    if (after) warnings.push("More than 3000 UK places matched; only the newest registrations were read. Ask a smaller radius.");
+    warnings.push(...answer.warnings);
+    if (!answer.councils.length) warnings.push("The UK food hygiene register lists no council here.");
+    else warnings.push("The UK register states no date for a place not yet inspected, so `since` does not bound those; they are listed newest registration first.");
+    for (const r of rows) {
+      if (r.ratingDate && r.ratingDate > until) continue;
+      const lines = r.address.replace(/\s+/g, " ").split(", ");
+      const town = lines.length > 1 ? lines.pop() : r.council;
+      add({ name: r.name, address: lines.join(", "), city: town, region: "UK", postalCode: r.postcode, distanceMiles: r.distanceMiles, event: r.awaitingInspection ? "Registered with the council, not yet inspected" : `First hygiene rating: ${r.rating}`, date: r.ratingDate, owner: null, ownerTitle: null, phone: null, source: "Food Standards Agency hygiene register" });
+    }
+  });
+}
+
+// ---- Calgary: first-time business licences ----------------------------------------------
+if (find === "openings" && inCalgary) {
+  await source("calgary-business-licences", async () => {
+    const kinds = ["FOOD SERVICE", "ALCOHOL BEVERAGE SALES (RESTAURANT)", "ALCOHOL BEVERAGE SALES (DRINKING"].map((k) => `licencetypes like '%${k}%'`).join(" OR ");
+    const rows = await read(`https://data.calgary.ca/resource/vdjc-pybd.json?${new URLSearchParams({ $where: `first_iss_dt between '${since}T00:00:00' AND '${until}T23:59:59' AND (${kinds}) AND homeoccind = 'N' AND within_circle(point, ${lat.toFixed(5)}, ${lon.toFixed(5)}, ${meters})`, $order: "first_iss_dt DESC, getbusid", $limit: "5000" })}`);
+    if (!Array.isArray(rows)) throw new Error("source did not return rows");
+    if (rows.length >= 5000) capped("Calgary licences");
+    for (const r of rows) {
+      const at = r.point?.coordinates;
+      add({ name: title(r.tradename), address: title(r.address), city: "Calgary", region: "AB", postalCode: "", distanceMiles: at ? Math.round(miles(at[1], at[0]) * 10) / 10 : null, event: "New food business licence", date: text(r.first_iss_dt).slice(0, 10), owner: null, ownerTitle: null, phone: null, source: "City of Calgary business licences" });
+    }
+  });
+}
+
+// ---- Toronto: new food business licences ---------------------------------------------------
+if (find === "openings" && inToronto) {
+  await source("toronto-business-licences", async () => {
+    const kinds = ["EATING OR DRINKING ESTABLISHMENT", "TAKE-OUT OR RETAIL FOOD ESTABLISHMENT", "EXPANDED EATING/DRINKING ESTABLISHMENT"];
+    const rows = [];
+    // Newest first, a page at a time, until the dates asked are passed.
+    for (let offset = 0; offset < CAP; offset += 1000) {
+      const body = await read(`https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?${new URLSearchParams({ resource_id: "169e90ba-3ae0-43dd-8b2f-919e87002f50", filters: JSON.stringify({ Category: kinds }), sort: "Issued desc nulls last, _id", limit: "1000", offset: String(offset) })}`);
+      const page = body?.result?.records;
+      if (!Array.isArray(page)) throw new Error("source did not return rows");
+      rows.push(...page.filter((r) => r.Issued >= since && r.Issued <= until && !r["Cancel Date"]));
+      if (page.length < 1000 || !(page.at(-1).Issued >= since)) break;
+    }
+    // The licences carry no coordinates: the middle of the postal area (the first three characters).
+    const code = (r) => text(r["Licence Address Line 3"]).slice(0, 3).toUpperCase();
+    const centers = new Map();
+    let unread = 0;
+    await each([...new Set(rows.map(code).filter((c) => /^M\d[A-Z]$/.test(c)))], 4, async (c) => {
+      const body = await read(`https://api.zippopotam.us/ca/${c}`).catch(() => null);
+      const at = body?.places?.[0];
+      if (at) centers.set(c, miles(Number(at.latitude), Number(at.longitude)));
+    });
+    for (const r of rows) {
+      const d = centers.get(code(r));
+      if (d === undefined) { unread++; continue; }
+      if (d > radiusMiles) continue;
+      const holder = text(r["Client Name"]);
+      const owner = person(holder) && !/\b(ontario|canada)\b/i.test(holder) ? title(holder) : null;
+      const phone = text(r["Business Phone"]).replace(/\D/g, "");
+      add({ name: title(text(r["Operating Name"]) || holder), address: title(r["Licence Address Line 1"]), city: "Toronto", region: "ON", postalCode: text(r["Licence Address Line 3"]), distanceMiles: Math.round(d * 10) / 10, event: "New food business licence", date: r.Issued, owner, ownerTitle: owner ? "Licence holder" : null, phone: phone.length === 10 ? phone : null, source: "City of Toronto business licences" });
+    }
+    if (unread) warnings.push(`${unread} Toronto licences have no postal area on the map and are left out.`);
+  });
+}
+
 // ---- Illinois outside Chicago: new liquor licenses ----------------------------------
 if (find === "openings" && nearIllinois) {
   await source("illinois-liquor-licenses", async () => {
@@ -365,6 +457,8 @@ if (find === "openings" && inNyc) {
 }
 
 if (found.some((r) => r.region === "TX" || r.region === "FL")) warnings.push("Distances for Texas and Florida places are to the center of their ZIP code, so a radius of a few miles takes or leaves whole ZIP codes.");
+if (found.some((r) => r.region === "ON")) warnings.push("Distances for Toronto places are to the middle of their postal area.");
+if (found.some((r) => r.region === "UK" || r.region === "AB" || r.region === "ON")) warnings.push("find-local-business-contacts reads US phone numbers only, so look these places up on a map for a phone.");
 if (!areas.length) throw new Error(`find: "${find}" has no source at this point; pest citations cover Chicago and New York City only.`);
 if (areas.every((a) => a.status === "failed")) throw new Error(`Every source failed: ${areas.map((a) => `${a.source}: ${a.error}`).join("; ")}`);
 

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,246 sites, generated 2026-12-28.
+# Every website Bowmark covers and the functions it has: 186,248 sites, generated 2026-12-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1945,6 +1945,7 @@
 = 4e9457e9 get_home_details#98c64bce get_stay_quote#d2e6364a search_homes#a987a799
 = 4e99947a get-article#10bfcd5e latest-news#754a6560 news-about#73d59640 search-news#34832daa trending-stories#d120595e
 = 4ea95a1f open_gpu_workflow#e6e0fb0a open_model_api_workflow#1b8958dd open_novita_auth#7ff3d863 open_novita_console#d6fef99c open_novita_docs#b25d889e open_sandbox_workflow#a1017669
+= 4ebad4e6 newFoodBusinesses
 = 4ec04749 compare_witnesses#492345a1 find_citations#dfe4945a find_similar#bd50eb3e find_text_reuse#08b88b20 get_interpretation#832cb50a get_line_image#7913979c get_metadata#f1a4bad5 get_structure#19ae31de get_text#def79d83 locate_segment#d46a1720 search_interpretations#83ced757 search_texts#e34d2381
 = 4edd3d72 cloud_api_request#ebfa9747 cloud_cancel_endpoint_jobs#18b09ad6 cloud_create_endpoint#834d4294 cloud_delete_endpoint#ed888cc9 cloud_deploy_app#db50ac34 cloud_destroy_rental#477d3886 cloud_get_app#1e862ca4 cloud_get_app_operation#643858c4 cloud_get_balance#53fe9322 cloud_get_endpoint#cab7bf9b cloud_get_endpoint_job#0a2036b6 cloud_get_machine#008cc3aa cloud_get_platform_status#99a82ecf cloud_get_provider_earnings#4834ffff cloud_get_rental#3e2919c0 cloud_get_rental_logs#44a04512 cloud_get_statement#f81dd96f cloud_get_usage#4e52c7ff cloud_inspect_image#fa202721 cloud_link_app#1d736471 cloud_list_api_keys#99a82ecf cloud_list_apps#0c2298e8 cloud_list_endpoints#896400e5 cloud_list_invoices#03f28fea cloud_list_provider_machines#602df380 cloud_list_rentals#3341ee0d cloud_list_reservations#c9a4b34f cloud_list_spending_alerts#069cd194 cloud_list_templates#ecd85e07 cloud_list_volumes#353d97d3 cloud_manage_reservation#18d421db cloud_manage_spending_alert#eba229bd cloud_manage_volume#ce4fc877 cloud_quote_app#ce7b5654 cloud_release_app#31619553 cloud_remove_container#9f529f46 cloud_renew_app#b67c2846 cloud_rent_machine#17a1bc9c cloud_reserve_machine#bcdee533 cloud_run_container#9c67fe7b cloud_run_endpoint_job#7c39c20b cloud_search_offers#8cc444c4 cloud_set_app_auto_renew#10498f6d cloud_set_rental_ssh_keys#1b8f38ab cloud_sign_app_operation#b75bf84f cloud_start_rental#d20f379f cloud_stop_rental#477d3886 cloud_transfer_app#2c8070ff cloud_update_app#473b1a18 cloud_update_endpoint#ee8f8e2f cloud_whoami#99a82ecf flux_build_spec#45c875c0 flux_cancel_app#713b849c flux_control_app#6bf7f7e6 flux_deploy_app#1c36fbf0 flux_generate_keys#4b3c75fd flux_get_app#e8a47054 flux_get_app_logs#36ccbe1f flux_get_app_stats#616f6963 flux_get_identity#4b3c75fd flux_get_network_info#4b3c75fd flux_get_pricing#4b3c75fd flux_list_my_apps#05ff9a94 flux_quote_app#c7fdde6e flux_validate_spec#7723f8d5 flux_wait_for_app#7ee211bf
 = 4ee17905 add_store_domain#022b63aa arrange_store_collections#ce57a164 assign_products_to_store_collections#3a3e5854 check_store_domain#a997fbf0 create_designs#9fea4a25 create_folder#286e56f0 create_products#494064de create_store#99f3ba01 create_store_collection#b6d68bd9 create_store_images#fae35b1f deep_search_designs#9d012497 delete_design_from_card#316e07f1 delete_designs#d83996ed delete_folder#656123d6 delete_products#4e1fc7d2 delete_store_collection#8f01dc6f design_creation_progress#8e5fb39d duplicate_designs#d8d68bc9 get_account#a6449078 get_deep_search_results#3788e6a4 get_design_status#8e5fb39d get_order#c3182eea get_product_status#667e25b2 get_store_stats#f576987b get_tiktok_shop_options#bde42ffc list_designs#d44c27b9 list_folders#a6449078 list_orders#ec0eb53e list_product_types#590fce6b list_products#3527f430 list_profiles#2e83734f list_store_collections#3cc65043 list_store_domains#3cc65043 list_stores#a6449078 list_woocommerce_categories#9ec5aa6e move_designs#b17c3b37 move_folder#f1e35157 publish_products#f823cde9 remove_store_domain#a997fbf0 rename_folder#e770ea6d save_store_image#f9b65fdc save_uploaded_design#3e42f4c1 search_docs#4e126e30 set_store_main_domain#e1fecf99 update_products#743e5e19 update_seller_info#d3a1b974 update_store#17b38e26 update_store_collection#cd0eed51 update_store_trust_badges#716235c0 upload_designs#17525b5a upload_store_image#9f15be15
@@ -28640,6 +28641,7 @@
 247e44-5f.myshopify.com	a9af6443
 247eshoppingpa.myshopify.com	a9af6443
 247fulfillment.myshopify.com	a9af6443
+247garden.com	da39a3ee
 247giftshop.myshopify.com	a9af6443
 247gym.myshopify.com	a9af6443
 247gymequipment.myshopify.com	a9af6443
@@ -94646,6 +94648,7 @@ food-over-drugs.myshopify.com	a9af6443
 food-st-australia.myshopify.com	a9af6443
 food-time.sk	d4328d3f
 food-truck-championship-of-texas.myshopify.com	a9af6443
+food.gov.uk	4ebad4e6
 food1947.com	05a9bb9e
 foodallergyfriends.co.uk	bb34c1bd
 foodallergytest.co.uk	bb34c1bd
@@ -179751,7 +179754,7 @@ tropicalplantguy.com	05a9bb9e
 tropice.com.au	bb34c1bd
 tropicexotic.ca	bb34c1bd
 tropicfeel.ae	a9af6443
-tropicfeel.com	a8234137
+tropicfeel.com	61e64875
 tropicflow.com	2e2c1a57
 tropicskincare.com	97e5c747
 tropix-international-sounds.myshopify.com	a9af6443

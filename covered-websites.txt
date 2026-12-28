@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,246 sites, generated 2026-12-28.
+# Every website Bowmark covers: 186,248 sites, generated 2026-12-28.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -22502,6 +22502,7 @@
 247e44-5f.myshopify.com	247e445f	10
 247eshoppingpa.myshopify.com	247eshoppingpa	10
 247fulfillment.myshopify.com	247fulfillment	10
+247garden.com	247garden.com	10
 247giftshop.myshopify.com	247giftshop	10
 247gym.myshopify.com	247gym	10
 247gymequipment.myshopify.com	247gymequipment	10
@@ -47140,7 +47141,7 @@ algaecal.com	AlgaeCal	22
 algaefoods.myshopify.com	Hungie	10
 algameya.com	Al Gameya	6
 algeomma.myshopify.com	Algeo MMA	10
-algharbis.com	algharbis.com	16
+algharbis.com	algharbis.com	17
 algiyin.ir	Algiyin	4
 algjagare-emellan.myshopify.com	Älgjägare emellan	10
 alglist.myshopify.com	Alglist	10
@@ -50535,7 +50536,7 @@ aquatimo.de	AquaTimo	24
 aquatixbottles.myshopify.com	Aquatixbottles	10
 aquatru.com	AquaTru	22
 aquatrueblue.com	Aqua True Blue	6
-aquatruwater.com	aquatruwater.com	1
+aquatruwater.com	aquatruwater.com	14
 aquatuneinternational.myshopify.com	AquaTuneInternational	10
 aquavape.co.uk	Aquavape	22
 aquaventura.ro	Aquaventura	4
@@ -64960,7 +64961,7 @@ carlosisla.com.ar	carlosisla.com.ar	8
 carlowrugby.myshopify.com	County Carlow FC store	10
 carlsgolfland.com	Carl's Golfland	4
 carlsonlabs.com	Carlson Labs	24
-carltonlondon.co.in	Carlton London Online	22
+carltonlondon.co.in	Carlton London Online	9
 carltonlondonbeauty.com	CarltonLondonBeauty	22
 carltonservices.co.uk	Carlton Services UK Ltd	6
 carluccios.com	Carluccio's	22
@@ -88508,6 +88509,7 @@ food-over-drugs.myshopify.com	Food Over Drugs	10
 food-st-australia.myshopify.com	FoodSt	10
 food-time.sk	food-time.sk	10
 food-truck-championship-of-texas.myshopify.com	Visit Graham Texas	10
+food.gov.uk	UK food hygiene ratings (ratings.food.gov.uk)	1
 food1947.com	Food1947	4
 foodallergyfriends.co.uk	Food Allergy Friends	6
 foodallergytest.co.uk	Allergy testing	6
@@ -89208,7 +89210,7 @@ fragranceandlingerie.com	Fragrance and Lingerie	6
 fragrancecanada.ca	Fragrance Canada	22
 fragrancefractions.co.uk	Fragrance Fractions	6
 fragrancegallery.pk	Fragrance Gallery	6
-fragranceheaven.in	fragranceheaven.in	14
+fragranceheaven.in	fragranceheaven.in	1
 fragrancehouse.co.uk	Fragrance House	6
 fragrancehub.co.uk	Fragrancehub.co.uk	22
 fragrancekorner.com	FragranceKorner	24
@@ -95098,7 +95100,7 @@ greenbeancoffee.myshopify.com	Green Bean Coffee	10
 greenbeanscoffee.myshopify.com	Green Beans Coffee	10
 greenbelly.co	Greenbelly Meals	22
 greenboog.com	GreenboogGarden	6
-greenbook.org	greenbook.org	7
+greenbook.org	greenbook.org	3
 greenbrainsmd.myshopify.com	GreenBrainsMD	10
 greenbridge.com	Greenbridge	6
 greenbuds.fr	Greenbuds	22
@@ -111533,7 +111535,7 @@ kosmofoto.com	Kosmofoto	4
 kosmos.de	KOSMOS Verlag	22
 kosmose.myshopify.com	kosMose	10
 kosmosman.gr	kosmosman	6
-kosmosq.com	Kosmos Q BBQ Products & Supplies	22
+kosmosq.com	Kosmos Q BBQ Products & Supplies	9
 kospet.com	KOSPET Smartwatch Online Shop	22
 kosprod.com	Kosprod - Dycan i Produkteve Teknologjike	6
 koss-forge.myshopify.com	Koss Forge	8
@@ -115839,7 +115841,7 @@ linusbike.myshopify.com	Linus	10
 linuxi.org	Retronepa Productions	6
 linuxleather.com	Linux Leather	6
 linwood-fabrics.myshopify.com	Linwood	10
-linwoodfabric.com	Linwood	22
+linwoodfabric.com	Linwood	9
 linya-linya.myshopify.com	Linya-Linya	10
 linyingmusic.myshopify.com	Linying	10
 linzi.com	Linzi	24
@@ -127767,7 +127769,7 @@ my-global-brand.myshopify.com	My global brand	8
 my-gnx.com	my-gnx.com	14
 my-greek-orchard.myshopify.com	My Greek Orchard	10
 my-grove-hotel.myshopify.com	THE GROVE COLLECTION	10
-my-harry.de	myHarry™	9
+my-harry.de	myHarry™	22
 my-hero-project.myshopify.com	My Hero Project	10
 my-home-colonic-board.myshopify.com	My Home Colonic Board	10
 my-janky.myshopify.com	my-janky	10
@@ -132012,7 +132014,7 @@ norway-chess.myshopify.com	Norway Chess	10
 norwegianamericanhistory.org	Norwegianamericanhistory	4
 norwichantiqueclockshop.com	Antique Clocks Norwich The Norwich Antique Clock Shop	6
 norwoodinstruments.co.uk	Norwoodinstruments	4
-noryyfashion.com	noryyfashion.com	14
+noryyfashion.com	noryyfashion.com	1
 nos-colonnes.com	Nos Colonnes	22
 noschooltomorrow.myshopify.com	No School Tomorrow	10
 noseshop.jp	NOSE SHOP	22
@@ -155151,7 +155153,7 @@ shopimur.myshopify.com	shopimur	10
 shopinaccra.com	Shop-In-Accra	6
 shopincognito.myshopify.com	Incognito Sunglasses	10
 shopindoorgolf.com	Shop Indoor Golf	22
-shopinglen.com.au	TSG Glen Innes	22
+shopinglen.com.au	TSG Glen Innes	9
 shopinplanet.com	ShopinPlanet	6
 shopintertex.com	shopintertex.com	14
 shopintoxication.com	Intoxication EU	22
@@ -159210,7 +159212,7 @@ soundiiz.com	soundiiz.com	4
 soundirective.com	SounDirective	6
 soundiron.com	Soundiron	22
 soundium.at	soundium.at	14
-soundium.cz	soundium.cz	14
+soundium.cz	soundium.cz	1
 soundium.gr	soundium.gr	14
 soundium.lt	Soundium	22
 soundium.ro	soundium.ro	14
@@ -173613,7 +173615,7 @@ tropicalplantguy.com	Tropical Plant Guy	4
 tropice.com.au	Tropice La Mode	6
 tropicexotic.ca	Tropic Exotic	6
 tropicfeel.ae	Tropicfeel.ae	10
-tropicfeel.com	Tropicfeel	24
+tropicfeel.com	Tropicfeel	8
 tropicflow.com	Tropicflow	24
 tropicskincare.com	tropicskincare.com	14
 tropix-international-sounds.myshopify.com	Regular Guys Random Thoughts	10
@@ -178310,7 +178312,7 @@ vilniaustureklai.lt	Vilniaus Turėklai	6
 vilrita.com	VILRITA	22
 vilrita.fr	vilrita.fr	14
 vilrita.lv	vilrita.lv	14
-vilros.com	Vilros.com	24
+vilros.com	Vilros.com	11
 viltgarden.myshopify.com	Viltgården -Vapaata riistaa	10
 viltrox.com	Viltrox Store	22
 vilvahstore.com	Vilvah Store	24

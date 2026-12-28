@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f121a18e4aee932023679e60bfe62b4b2b97338711d920a3d6717e42768d7c30
-// 103 capabilities, 1349 providers, 8648 typed functions, 20 refused.
+// Manifest version: 65ce2455d9e59be759d86d364dad3570858e4f347f4a7cb0bd56d0b016358bd0
+// 103 capabilities, 1350 providers, 8649 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,067 sites under bowmark.sites, 691,189 functions, sharing 6,959 interface(s).
 //
@@ -6786,7 +6786,8 @@ interface LibraryVideo {
 
 interface LibraryPage {
   videos: LibraryVideo[];
-  continuation: string | null; // pass back for the next page; null on the last
+  continuation: string | null; // YouTube's own next page; always null on homeFeed
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -6832,6 +6833,7 @@ interface MyVideoPage {
   videos: MyVideo[];
   nextPageToken: string | null; // pass back as { pageToken } for the next page; null on the last
   total: number | null; // how many videos the channel has
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -6930,6 +6932,15 @@ interface CallOptions {
     // NAMED in warnings — never silently absent
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Reads and writes the caller's OWN YouTube account: Watch Later, likes, playlists, channel
    * videos — uploading a video file, changing its title, description, tags, category, privacy or
@@ -6941,31 +6952,35 @@ interface CallOptions {
      * The videos on the caller's OWN YouTube home page — the personalized recommendation grid, in
      * YouTube's own order, which is what they see when they open youtube.com right now. It exists
      * nowhere else: not in YouTube's public API, and logged out the same request answers an EMPTY
-     * grid rather than an error. `continuation` is always null; the home feed is one ranked page.
-     * Needs a YouTube sign-in.
+     * grid rather than an error. Pass `coverage.nextCursor` back as `after` for more videos, none
+     * given twice; YouTube redraws the grid each time, so the feed is never called whole. Needs a
+     * YouTube sign-in.
      */
-    homeFeed(options?: {limit?: number}): Promise<LibraryPage>;
+    homeFeed(options?: {limit?: number, after?: string /* an earlier `coverage.nextCursor`, unchanged */}): Promise<LibraryPage>;
 
     /**
-     * The caller's own Watch Later queue, newest first. `limit` keeps only the first N videos of
-     * the first page; pass `continuation` for more. Not reachable through YouTube's public API at
-     * all — Google removed access to this list in 2016. Needs a YouTube sign-in.
+     * The caller's own Watch Later queue, newest first. One page a call, cut to `limit`; pass
+     * `coverage.nextCursor` back as `after` for the rest, including what `limit` cut
+     * (`continuation` skips those). Not reachable through YouTube's public API at all — Google
+     * removed access to this list in 2016. Needs a YouTube sign-in.
      */
-    watchLater(options?: {continuation?: string, limit?: number}): Promise<LibraryPage>;
+    watchLater(options?: {continuation?: string, limit?: number, after?: string /* an earlier `coverage.nextCursor`, unchanged */}): Promise<LibraryPage>;
 
     /**
-     * The videos the caller has liked, newest first. `limit` keeps only the first N videos of the
-     * first page; pass `continuation` for more. Needs a YouTube sign-in.
+     * The videos the caller has liked, newest first. One page a call, cut to `limit`; pass
+     * `coverage.nextCursor` back as `after` for the rest, including what `limit` cut
+     * (`continuation` skips those). Needs a YouTube sign-in.
      */
-    liked(options?: {continuation?: string, limit?: number}): Promise<LibraryPage>;
+    liked(options?: {continuation?: string, limit?: number, after?: string /* an earlier `coverage.nextCursor`, unchanged */}): Promise<LibraryPage>;
 
     /**
      * What the caller has WATCHED, newest first, each video with `percentWatched` (0-100, 100 =
      * watched to the end) from YouTube's own progress bar: which videos they finish and which they
-     * abandon. Not in YouTube's public API. `limit` keeps only the first N videos of the first
-     * page; pass `continuation` for more. Needs a YouTube sign-in.
+     * abandon. Not in YouTube's public API. One page a call, cut to `limit`; pass
+     * `coverage.nextCursor` back as `after` for the rest, including what `limit` cut
+     * (`continuation` skips those). Needs a YouTube sign-in.
      */
-    history(options?: {continuation?: string, limit?: number}): Promise<LibraryPage>;
+    history(options?: {continuation?: string, limit?: number, after?: string /* an earlier `coverage.nextCursor`, unchanged */}): Promise<LibraryPage>;
 
     /**
      * Creates an empty playlist on the caller's own account and returns its id and URL. Defaults
@@ -7016,9 +7031,10 @@ interface CallOptions {
      * The videos on the caller's OWN channel, newest first, including private and unlisted ones,
      * each with its privacy and processing status — what they see on YouTube Studio's Content
      * page. Use it to find a video's id before editing or deleting it, or to see whether an upload
-     * has finished processing. `limit` 1-100 (default 30). Needs a YouTube sign-in.
+     * has finished processing. `limit` 1-100 (default 30); `after` goes on to older ones. Needs a
+     * YouTube sign-in.
      */
-    myVideos(options?: {limit?: number, pageToken?: string}): Promise<MyVideoPage>;
+    myVideos(options?: {limit?: number, pageToken?: string, after?: string /* an earlier `coverage.nextCursor`, unchanged */}): Promise<MyVideoPage>;
 
     /**
      * Uploads a video file to the caller's own YouTube channel and returns its id and link. Pass
@@ -8869,6 +8885,7 @@ declare namespace BowmarkProvider_abt {
   // ── Abt Electronics — the unit's own declarations, verbatim ──
 interface AbtSearchArgs {
   query: string; // e.g. "refrigerator", "french door refrigerator", "LG OLED TV"
+  after?: string; // coverage.nextCursor of an earlier answer for the same query
 }
 
 interface AbtSearchResult {
@@ -8910,9 +8927,9 @@ interface AbtProduct {
    */
   interface Unit {
     /**
-     * Runs abt.com's own keyword search and returns the first page of real listed products (up to
-     * ~20) with live price, Abt model, review count, stock text and key features. Returns [] when
-     * nothing matches.
+     * Runs abt.com's own keyword search and returns real listed products, 20 at a time, with live
+     * price, Abt model, review count, stock text and key features. Returns [] when nothing
+     * matches. For the next 20, pass `coverage.nextCursor` back as `after`.
      */
     search(args: AbtSearchArgs): Promise<AbtSearchResult[]>;
 
@@ -11766,6 +11783,7 @@ interface AirbnbListingReviews {
   offset: number;
   reviews: AirbnbReview[];
   nextOffset: number | null; // Pass as 'offset' for the next page; null when this was the last.
+  coverage: ListCoverage;
   topics: { tag: string; count: number }[]; // Guest-mentioned topics with counts, e.g. { tag: "Location", count: 124 }.
 }
 
@@ -11884,6 +11902,15 @@ interface AirbnbLocationSuggestion {
   boundingBox: { swLat: number; swLng: number; neLat: number; neLng: number } | null;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
 interface AirbnbThreads {
   threads: AirbnbThreadSummary[];
   hasMore: boolean;
@@ -11971,10 +11998,10 @@ interface AirbnbProfilePhotoUpdate {
      * each with star rating, date, full text, reviewer first name and home town, the stay note
      * ("Stayed a few nights") and any host reply, plus the listing's total review count and the
      * topics guests mention most (Location 124, Cleanliness 55). `sort` is mostRecent (default),
-     * highestRated, lowestRated or bestQuality; page with `limit` (1-50, default 10) and the
-     * `nextOffset` the last result returned.
+     * highestRated, lowestRated or bestQuality; page with `limit` (1-50, default 10), passing
+     * `coverage.nextCursor` of the last result back as `after` (or its `nextOffset` as `offset`).
      */
-    getListingReviews(args: {url?: string, id?: string, sort?: "mostRecent" | "highestRated" | "lowestRated" | "bestQuality", limit?: number, offset?: number}): Promise<AirbnbListingReviews>;
+    getListingReviews(args: {url?: string, id?: string, sort?: "mostRecent" | "highestRated" | "lowestRated" | "bestQuality", limit?: number, after?: string /* coverage.nextCursor of an earlier answer to the same call */, offset?: number}): Promise<AirbnbListingReviews>;
 
     /**
      * The total price of staying at one Airbnb vacation rental for given dates, with every line
@@ -12604,6 +12631,7 @@ interface AlbertsonsStore {
 interface AlbertsonsFindStoresResult {
   zipcode: string;
   stores: AlbertsonsStore[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -12651,12 +12679,22 @@ interface AlbertsonsDeals {
 interface AlbertsonsFindStoresArgs {
   zipcode: string;
   radiusMiles?: number;
-  limit?: number;
+  limit?: number; // 1-20, default 5.
+  after?: string; // coverage.nextCursor of an earlier answer for the same ZIP and radius.
 }
 
 interface AlbertsonsStoreArgs {
   storeId: string;
   zipcode: string; // the store's own ZIP, from findStores
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -12666,8 +12704,9 @@ interface AlbertsonsStoreArgs {
   interface Unit {
     /**
      * Finds Albertsons stores near a ZIP code: store id, address, distance, timezone and whether
-     * each offers pickup. THROWS rather than returning [] when the gateway answers without its
-     * store list.
+     * each offers pickup. Nearest first, `limit` 5 unless given, 20 at most; pass
+     * `coverage.nextCursor` back as `after`, with the same ZIP and radius, for the next ones.
+     * THROWS rather than returning [] when the gateway answers without its store list.
      */
     findStores(args: AlbertsonsFindStoresArgs): Promise<AlbertsonsFindStoresResult>;
 
@@ -13161,9 +13200,12 @@ interface ListCoverage {
      * own `filters` (verified suppliers, minimum order, category, sort by sales and more).
      * Suppliers worldwide unless `country` (a two-letter code) names the supplier's own country;
      * it is not where you ship to. Each row's `price` is what is charged now, per `unit` (piece,
-     * kilogram, metric ton), null when the site does not say; `moq` is the smallest order.
+     * kilogram, metric ton), null when the site does not say; `moq` is the smallest order. 48 a
+     * page; pass `coverage.nextCursor` back as `after` for the next. A broad search goes on to
+     * page 100; a narrow one ends after about 20 pages, where alibaba.com starts over, and
+     * `coverage` says so. The order moves between two asks, so drop repeats by `id`.
      */
-    searchProducts(args: {query: string, language?: string /* of the titles: en (default), es, pt, fr, de, it, ru, ja, ko, ar, tr, th, vi, id, hi, he, nl, pl or zh; others are refused */, country?: string, priceMin?: number /* US dollars, before a discount */, priceMax?: number, page?: number, filters?: alibabaSearchFilters}): Promise<alibabaSearchRow[]>;
+    searchProducts(args: {query: string, language?: string /* of the titles: en (default), es, pt, fr, de, it, ru, ja, ko, ar, tr, th, vi, id, hi, he, nl, pl or zh; others are refused */, country?: string, priceMin?: number /* US dollars, before a discount */, priceMax?: number, page?: number, after?: string /* coverage.nextCursor of an earlier answer for the same search */, filters?: alibabaSearchFilters}): Promise<alibabaSearchRow[]>;
 
     /**
      * Search by picture: the products that look like the one at `imageUrl`, an address on
@@ -13186,8 +13228,13 @@ interface ListCoverage {
     /** Get search suggestions and autocomplete hints based on partial keyword. */
     getSuggestions(keyword: string): Promise<alibabaSuggestionRow[]>;
 
-    /** Search for suppliers by company name or product type. */
-    listSuppliers(args: {query: string}): Promise<alibabaSupplierRow[]>;
+    /**
+     * Search for suppliers by company name or product type. Pass `coverage.nextCursor` back as
+     * `after` for the next page, up to page 100. The order moves between two asks and a supplier
+     * with several products can come back on a later page: drop repeats by `id`, and expect that
+     * some suppliers are missed between pages.
+     */
+    listSuppliers(args: {query: string, after?: string /* coverage.nextCursor of an earlier answer for the same search */}): Promise<alibabaSupplierRow[]>;
 
     /**
      * Get a supplier's storefront profile — company info, verification status, rating and contact
@@ -13225,9 +13272,10 @@ interface ListCoverage {
 
     /**
      * List the products a supplier's storefront carries, from its listSuppliers() profileUrl.
-     * `unit` is what `price` is per, null when the site does not say.
+     * `unit` is what `price` is per, null when the site does not say. 16 a page; for the next pass
+     * `{ profileUrl, after }`, with `coverage.nextCursor` as `after`.
      */
-    listSupplierProducts(profileUrl: string): Promise<alibabaSupplierProductRow[]>;
+    listSupplierProducts(supplier: string | {profileUrl: string, after?: string /* coverage.nextCursor of an earlier answer for the same supplier */}): Promise<alibabaSupplierProductRow[]>;
 
     /**
      * The signed-in caller's own Alibaba.com profile: name, email, region, company and account
@@ -13530,6 +13578,7 @@ interface SearchArgs {
   minPrice?: number; // US dollars.
   maxPrice?: number; // US dollars.
   page?: number; // From 1 to 60, up to 60 products each. Default 1. A product can be on two pages: compare `id`.
+  after?: string; // coverage.nextCursor of an earlier answer for the same search, instead of `page`.
 }
 
 interface aliexpressProduct {
@@ -13719,7 +13768,8 @@ interface aliexpressWishlistItem {
     /**
      * Searches AliExpress by keyword, up to 60 products a page: title, price, rating, review
      * count, sold count and link. Can sort by most ordered or by price, filter by price in US
-     * dollars, and turn pages.
+     * dollars, and turn pages: pass `coverage.nextCursor` back as `after` for the next, up to page
+     * 60. The order moves between two asks, so drop repeats by `id`.
      */
     search(args: SearchArgs): Promise<aliexpressProduct[]>;
 
@@ -13873,6 +13923,11 @@ interface AmazonMarketOptions {
   market?: AmazonMarket; // which Amazon store to ask; amazon.com when omitted. A product URL on another store's host selects it by itself
 }
 
+interface AmazonPageOptions {
+  market?: AmazonMarket; // which Amazon store to ask; amazon.com when omitted. A product URL on another store's host selects it by itself
+  after?: string; // coverage.nextCursor of an earlier answer for the same list
+}
+
 type AmazonProductReference = string | { asin: string } | { product: string | { asin: string } } | { productUrl: string } | { url: string }; // a bare ASIN or product URL, `{ asin }`, or an ASIN-bearing search result — pass a row directly from `searchProducts().products`
 
 interface AmazonCoupon {
@@ -13903,9 +13958,15 @@ interface AmazonSearchResult {
     // answer it could not confirm with a delivery location set). Absent on a whole answer.
 }
 
+interface AmazonSearchPage {
+  products: AmazonProduct[];
+  totalResultCount: number;
+  coverage: ListCoverage;
+}
+
 // `query` is the same field as `keywords`: the runtime reads either, so the type admits either.
 // `market` picks which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za", "co.jp", "nl".
-type SearchProductsArgs = { market?: AmazonMarket; keywords: string; department?: string /* a search alias or department name ("electronics", "Pet Supplies"); one Amazon does not have is refused with the list */; sort?: AmazonSort; priceMin?: number /* in the store's own currency */; priceMax?: number /* in the store's own currency */; brand?: string; page?: number } | { market?: AmazonMarket; query: string; department?: string /* a search alias or department name ("electronics", "Pet Supplies"); one Amazon does not have is refused with the list */; sort?: AmazonSort; priceMin?: number /* in the store's own currency */; priceMax?: number /* in the store's own currency */; brand?: string; page?: number };
+type SearchProductsArgs = { market?: AmazonMarket; keywords: string; department?: string /* a search alias or department name ("electronics", "Pet Supplies"); one Amazon does not have is refused with the list */; sort?: AmazonSort; priceMin?: number /* in the store's own currency */; priceMax?: number /* in the store's own currency */; brand?: string; page?: number; after?: string /* coverage.nextCursor of an earlier answer for the same list, instead of `page` */ } | { market?: AmazonMarket; query: string; department?: string /* a search alias or department name ("electronics", "Pet Supplies"); one Amazon does not have is refused with the list */; sort?: AmazonSort; priceMin?: number /* in the store's own currency */; priceMax?: number /* in the store's own currency */; brand?: string; page?: number; after?: string /* coverage.nextCursor of an earlier answer for the same list, instead of `page` */ };
 
 interface SearchWholeFoodsArgs {
   keywords: string;
@@ -13939,6 +14000,7 @@ interface ListBestSellersArgs {
   market?: AmazonMarket; // which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za", "co.jp", "nl"
   department: string;
   page?: number;
+  after?: string; // coverage.nextCursor of an earlier answer for the same list, instead of `page`
 }
 
 interface AmazonBestSellerEntry {
@@ -14090,7 +14152,8 @@ interface AmazonSellerOffer {
 interface AmazonSellerOffersResult {
   asin: string;
   totalOfferCount: number | null; // Amazon's own count of the OTHER offers: not the featured one, but including any this page did not render
-  offers: AmazonSellerOffer[]; // the featured offer, then page one of the others (up to 10)
+  offers: AmazonSellerOffer[]; // the featured offer (first page only), then the others, 10 a page
+  coverage: ListCoverage;
 }
 
 interface AmazonCartItem {
@@ -14130,6 +14193,17 @@ interface SignedInOrder {
 interface SignedInOrderPage {
   orders: SignedInOrder[]; // newest first
   nextCursor: string | null; // pass back as { cursor } for older orders
+  coverage: ListCoverage;
+  warnings?: string[]; // only when an order the site listed could not be read
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -14147,26 +14221,24 @@ interface SignedInOrderPage {
    */
   interface Unit {
     /**
-     * Paginate through Amazon search results by keyword using the page parameter to reach rows
-     * 49+, 97+, and beyond. Takes `{ keywords: string }` — `query` is accepted as an alias for
-     * `keywords`, since that is the name most other search tools use. searchProducts({keywords,
-     * page}) returns a full result total count (e.g., "48 of 6476 total results") so a caller
-     * knows how many results exist and can keep paging. Pass page 2 to get rows 49-96, page 3 for
-     * rows 97-144, etc. Returns `{ products, totalResultCount }` — the array is `products`, NOT
-     * `results` — and each row is `{ asin, title, url, price, listPrice, rating, ratingCount,
-     * sponsored, image, coupon }`: `rating` is the 0-5 star average and `ratingCount` how many
-     * ratings it is over (there is no `reviewCount` or `starRating`), so rank the top-rated on
-     * those two and skip `sponsored` rows. Search Amazon's catalogue for what a person would type
-     * — "cast iron skillet", "usb c hub" — and get back the result cards as the site ranks them.
-     * The page parameter is fully supported: page 2 returns rows 49-96 (a genuinely different set,
-     * not page one repeated), page 3 returns rows 97-144, and you can continue paging to reach all
-     * 6000+ results. The totalResultCount field tells you how many total rows exist so you can
-     * page efficiently. Optionally narrowed to a department, a brand, a price range (in the
-     * store's own currency), a sort order. A department, a sort or a price window Amazon would
-     * ignore is refused, naming what it takes. THE provider's door: every function below that
-     * takes an ASIN is fed by this one.
+     * Search Amazon by keyword, a page (usually 48 rows) at a time: pass `coverage.nextCursor`
+     * back as `after`, or `page`, for the next. Takes `{ keywords: string }` — `query` is accepted
+     * as an alias for `keywords`, since that is the name most other search tools use.
+     * searchProducts({keywords, page}) returns `{ products, totalResultCount, coverage }` — the
+     * array is `products`, NOT `results` — and each row is `{ asin, title, url, price, listPrice,
+     * rating, ratingCount, sponsored, image, coupon }`: `rating` is the 0-5 star average and
+     * `ratingCount` how many ratings it is over (there is no `reviewCount` or `starRating`), so
+     * rank the top-rated on those two and skip `sponsored` rows. Search Amazon's catalogue for
+     * what a person would type — "cast iron skillet", "usb c hub" — and get back the result cards
+     * as the site ranks them. totalResultCount is Amazon's own count and moves between asks.
+     * Amazon serves only the first 300 or so rows of any search, however many it counts: to reach
+     * more, split it by price window, brand or department. It reorders them between asks, so
+     * across pages some rows repeat (drop them by `asin`) and others are missed. Optionally
+     * narrowed to a department, a brand, a price range (in the store's own currency), a sort
+     * order. A department, a sort or a price window Amazon would ignore is refused, naming what it
+     * takes. THE provider's door: every function below that takes an ASIN is fed by this one.
      */
-    searchProducts(args: SearchProductsArgs): Promise<AmazonSearchResult>;
+    searchProducts(args: SearchProductsArgs): Promise<AmazonSearchPage>;
 
     /**
      * Amazon.com only — search Whole Foods Market groceries sold on amazon.com, not another Amazon
@@ -14238,9 +14310,10 @@ interface SignedInOrderPage {
      * on 2026-11-06; five amazon.de listings all answered on 2026-11-28); then this refuses with a
      * sign-in error naming getReviewSummary rather than answer an empty list, unless the caller
      * has a saved Amazon login (the default one, or a trailing `{ connection }` naming it), which
-     * reads them signed in on amazon.com; asking again later can answer. Sorting, filtering and
-     * paging need a signed-in account. The read an agent needs to answer "is this any good" rather
-     * than "what does it cost".
+     * reads them signed in on amazon.com; asking again later can answer. Which reviews it shows is
+     * Amazon's own pick, so this cannot be read on: sorting, filtering and paging need a signed-in
+     * account, and getReviewSummary says what all of them add up to. The read an agent needs to
+     * answer "is this any good" rather than "what does it cost".
      */
     listReviews(asinOrUrl: AmazonProductReference, options?: AmazonMarketOptions): Promise<AmazonReview[]>;
 
@@ -14268,9 +14341,9 @@ interface SignedInOrderPage {
      * Amazon's hourly-updated top sellers in one department (the slug listBestSellerCategories
      * returns, e.g. "kitchen") — each row's ASIN, rank, title, price and rating, in rank order.
      * What is actually selling right now, as opposed to searchProducts' relevance ranking. Takes a
-     * bare department slug, or { department, page } for a second page: page 2 returns ranks 51-80,
-     * NOT contiguous with page 1's 1-30 — ranks 31-50 and 81-100 are never rendered on either
-     * page. Only these two pages are available on the site.
+     * bare department slug and returns ranks 1-30; pass `coverage.nextCursor` back as {
+     * department, after } for 31-50, then 51-80, then 81-100, where Amazon's own ranking ends. {
+     * department, page: 2 } starts at rank 51.
      */
     listBestSellers(args: string | ListBestSellersArgs, options?: AmazonMarketOptions): Promise<AmazonBestSellerEntry[]>;
 
@@ -14278,9 +14351,9 @@ interface SignedInOrderPage {
      * What is newly out in a department (the slug listBestSellerCategories returns, e.g.
      * "kitchen"), in Amazon's own hot-new-releases order — each row's ASIN, rank, title, price and
      * rating. The ranking a caller wants when "best seller" would only ever return the same
-     * entrenched products. Takes a bare department slug, or { department, page } for a second
-     * page: page 2 returns ranks 51-80, the same non-contiguous window listBestSellers carries and
-     * for the same reason.
+     * entrenched products. Takes a bare department slug and returns ranks 1-30; pass
+     * `coverage.nextCursor` back as { department, after } for the next, up to 100, as
+     * listBestSellers does.
      */
     listNewReleases(args: string | ListBestSellersArgs, options?: AmazonMarketOptions): Promise<AmazonBestSellerEntry[]>;
 
@@ -14288,8 +14361,7 @@ interface SignedInOrderPage {
      * What people in a department (the slug listBestSellerCategories returns, e.g. "kitchen") are
      * adding to wish lists and registries most — each row's ASIN, rank, title, price and rating.
      * Demand that has not turned into a purchase yet, which is a different signal from
-     * listBestSellers' sales rank. Page one only (up to 30 rows), the same limit the other
-     * rankings carry.
+     * listBestSellers' sales rank. Page one only (up to 30 rows).
      */
     listMostWishedFor(department: string, options?: AmazonMarketOptions): Promise<AmazonBestSellerEntry[]>;
 
@@ -14297,10 +14369,11 @@ interface SignedInOrderPage {
      * Today's Deals — what is discounted right now: ASIN, title, the deal price, the price it was,
      * the percentage off, and any "limited time" wording (a plain label, or, for a countdown deal,
      * the fragment plus its ISO deadline). Read off the page's own widget JSON rather than scraped
-     * from a card, so the discount is a published field rather than something to compute. Page one
-     * only (30 deals) — the site's own paging control was not found this pass.
+     * from a card, so the discount is a published field rather than something to compute. 30 deals
+     * a page: pass `coverage.nextCursor` back as { after } for the next. The order moves while you
+     * read, so drop repeats by `asin`.
      */
-    listDeals(options?: AmazonMarketOptions): Promise<AmazonDeal[]>;
+    listDeals(options?: AmazonPageOptions): Promise<AmazonDeal[]>;
 
     /**
      * Read a marketplace seller's storefront — their name, feedback across four windows (30 days,
@@ -14329,11 +14402,11 @@ interface SignedInOrderPage {
      * price, shipping cost and estimate, and the seller's own name, id and star rating — read off
      * the site's "All Offers Display" modal not just the buy-box winner. What tells an agent who
      * has it cheapest, and whether the cheap one is Amazon itself or a thirty-rating marketplace
-     * seller. The buy-box offer comes first (`featured: true`), then page one of the others (up to
-     * 10; `totalOfferCount` is the site's own count of those others). Empty `offers` means nobody
-     * has it for sale.
+     * seller. The buy-box offer comes first (`featured: true`), then the others, 10 a page
+     * (`totalOfferCount` is the site's own count of them): pass `coverage.nextCursor` back as {
+     * after } for the next 10. Empty `offers` on the first page means nobody has it for sale.
      */
-    listSellerOffers(asinOrUrl: AmazonProductReference, options?: AmazonMarketOptions): Promise<AmazonSellerOffersResult>;
+    listSellerOffers(asinOrUrl: AmazonProductReference, options?: AmazonPageOptions): Promise<AmazonSellerOffersResult>;
 
     /**
      * Read what is in the cart — the same cart `addToCart` writes. With the caller's connected
@@ -15451,9 +15524,11 @@ interface AndersenDealer {
      * Finds Andersen-certified dealers and contractors near a US ZIP code — the entry point to a
      * real Andersen quote, since Andersen prices windows and doors only through a local dealer,
      * never online. Returns each dealer's name, address, phone, program tier (e.g. "Certified
-     * Contractor Elite"), distance and Andersen's own locator page URL, closest first.
+     * Contractor Elite"), distance and Andersen's own locator page URL, nearest first. 10 at a
+     * time (`limit`); pass `coverage.nextCursor` back as `after` for the next ones. No dealer at
+     * all may only mean a ZIP the locator does not know (60601, 10001): try a neighbouring one.
      */
-    findDealers(args: {zip: string, radiusMiles?: number, limit?: number}): Promise<AndersenDealer[]>;
+    findDealers(args: {zip: string, radiusMiles?: number, limit?: number /* default 10 */, after?: string /* coverage.nextCursor of an earlier answer to the same call */}): Promise<AndersenDealer[]>;
   }
 }
 
@@ -20653,8 +20728,8 @@ interface AttMonthlyBill {
 
     /**
      * The signed-in caller's past bills: month, amount due and payment date. Limit defaults to 12;
-     * pass a smaller number for only the most recent N. CALLER-login function, declared in
-     * authFunctions.
+     * pass a larger number for more of what the page holds, a smaller one for the most recent N.
+     * CALLER-login function, declared in authFunctions.
      */
     viewBillHistory(limit?: number, opts?: ConnectionOption): Promise<AttBillHistoryEntry[]>;
 
@@ -24835,9 +24910,11 @@ interface bestbuyTradeInQuote {
 
     /**
      * Finds the Best Buy stores nearest a US ZIP code: store id, name, address, distance, phone
-     * and the next six weeks of opening hours. `limit` is 1-20 (default 5).
+     * and the next six weeks of opening hours. `limit` is 1-20 (default 5). `coverage.nextCursor`
+     * passed back as `after` with the same ZIP gives the next nearest, to the 25 the site gives of
+     * a ZIP.
      */
-    findStores(args: string | number | {zip: string | number, limit?: number}): Promise<bestbuyStore[]>;
+    findStores(args: string | number | {zip: string | number, limit?: number, after?: string /* `coverage.nextCursor` of the previous answer for the same ZIP */}): Promise<bestbuyStore[]>;
 
     /**
      * Reads the shopper questions and answers posted on one Best Buy SKU, 20 a page (`page` from
@@ -25026,6 +25103,11 @@ interface StoreOffer {
   url: string | null; // product page on bhphotovideo.com
 }
 
+interface StoreSearchArgs {
+  part: string;
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same part, unchanged: the rest of that results page's matches first, cheapest first, then the store's next page
+}
+
 // One product page in full. Nulls mean "B&H Photo does not report it for
 // this product", never "we failed to read it".
 interface StoreSpec {
@@ -25074,13 +25156,16 @@ interface StoreStock {
    */
   interface Unit {
     /**
-     * Searches bhphotovideo.com for a part and returns up to 3 rows, cheapest first. The store's
-     * results are filtered PROVIDER-side to rows that genuinely match the part (identity tokens
-     * like "4070" or "1tb" must all be present, used/open-box excluded, and a prebuilt PC or
-     * laptop that merely LISTS the part among its components excluded unless the query itself asks
-     * for a whole system), so a near-variant never wins on price.
+     * Searches bhphotovideo.com for a part and returns up to 3 rows, cheapest first. For 3 more,
+     * call `search({ part, after })` with `rows.coverage.nextCursor` as `after`: they come
+     * cheapest first within each page of the store, so a later page can hold a cheaper one, and a
+     * row can repeat or be missed when the store reorders its pages. The store's results are
+     * filtered PROVIDER-side to rows that genuinely match the part (identity tokens like "4070" or
+     * "1tb" must all be present, used/open-box excluded, and a prebuilt PC or laptop that merely
+     * LISTS the part among its components excluded unless the query itself asks for a whole
+     * system), so a near-variant never wins on price.
      */
-    search(part: string): Promise<StoreOffer[]>;
+    search(part: string | StoreSearchArgs): Promise<StoreOffer[]>;
 
     /**
      * Reads ONE bhphotovideo.com product page in full — the identity `search` cannot give you
@@ -25986,6 +26071,7 @@ interface BingShoppingResult {
 interface BingShoppingSearchResult {
   query: string;
   results: BingShoppingResult[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -26156,9 +26242,11 @@ interface ListCoverage {
      * Searches Bing Shopping and returns each product's title, price, merchant, star rating and
      * thumbnail — the retail-comparison read for 'who sells X and for how much'. `url` is Bing's
      * OWN listing page for the offer (`/shop/productdetails?…`), never the merchant's — the grid
-     * never carries the merchant's own product URL, only the retailer's name.
+     * never carries the merchant's own product URL, only the retailer's name. Bing pages through a
+     * query's listings (30 to 36 a page): `coverage.nextCursor` passed back as `after` reads on,
+     * until a page comes empty. Bing states no count.
      */
-    searchShopping(args: {query: string, limit?: number}): Promise<BingShoppingSearchResult>;
+    searchShopping(args: {query: string, limit?: number /* default 10; a call reads one page, 30 to 36 listings */, after?: string /* `coverage.nextCursor` of the previous answer: the listings after it */}): Promise<BingShoppingSearchResult>;
 
     /**
      * Looks up a word in Bing's dictionary and returns its definitions grouped by part of speech,
@@ -31566,10 +31654,10 @@ interface BrixtonCheckoutLink {
     /**
      * Reads the live Brixton catalogue as the storefront publishes it — every product, its handle,
      * title, vendor, description, tags, images and the per-variant price the storefront is quoting
-     * right now. Returns [] on a transport failure. The catalog page is the line and the parse is
-     * the unit of work.
+     * right now. With a `limit`, pass `coverage.nextCursor` back as `after` for the next ones;
+     * without one the whole catalogue comes back.
      */
-    listBrixtonProducts(opts?: {limit?: number}): Promise<BrixtonProduct[]>;
+    listBrixtonProducts(opts?: {limit?: number, after?: string /* coverage.nextCursor of an earlier answer to the same call */}): Promise<BrixtonProduct[]>;
 
     /**
      * Reads one product by its handle — every size/color variant, its exact price and whether that
@@ -33847,6 +33935,11 @@ interface CamelSearchResult {
   url: string;
 }
 
+interface CamelSearchArgs {
+  query: string;
+  after?: string; // `coverage.nextCursor` of an earlier answer to the same query, unchanged
+}
+
 interface CamelPriceStat {
   price: number | null;
   date: string | null;
@@ -33880,9 +33973,11 @@ interface CamelPriceHistory {
      * this is how a caller holding only a shopper's words finds one. Pass the product's name; if
      * the full wording matches nothing it retries on its own with measurements ("24000mAh",
      * "140W") dropped, so there is no need to re-run it with shorter queries, and no need to
-     * search Amazon as well to find the ASIN.
+     * search Amazon as well to find the ASIN. 16 at a time, 20 pages at most: for the next 16,
+     * call `search({ query, after })` with `hits.coverage.nextCursor` as `after`. Hits can repeat
+     * or be missed between pages.
      */
-    search(query: string): Promise<CamelSearchResult[]>;
+    search(query: string | CamelSearchArgs): Promise<CamelSearchResult[]>;
 
     /**
      * Reads camelcamelcamel's independently-tracked Amazon price history for one ASIN — the site's
@@ -36816,10 +36911,10 @@ interface Cb2Product {
 
 interface Cb2Search {
   products: Cb2Product[];
-  total: number; // matches across all pages
+  total: number | null; // matches across all pages; null when `redirect` is set
   page: number;
   redirect: string | null; // Set when the store maps this term to a category page instead of searching it; the
-    // products then come from the store's own autocomplete and there is no next page.
+    // products then come from the store's own autocomplete, which gives 50 at most.
   coverage: ListCoverage;
   warnings?: string[]; // rows that are missing, and why
 }
@@ -36844,7 +36939,7 @@ interface ListCoverage {
      * returns products with current and regular price, sale/clearance flag, family price range,
      * rating, stock status, width, image and product-page link. 24 at a time (`limit` up to 100);
      * pass `coverage.nextCursor` back as `after` for the rest. A term CB2 sends to a category page
-     * (`redirect` is set) has only the store's suggestions and no further page.
+     * (`redirect` is set) has only the store's first 50 suggestions.
      */
     searchProducts(args: Cb2SearchArgs): Promise<Cb2Search>;
   }
@@ -38695,6 +38790,8 @@ interface ConversationSummary {
 interface ConversationList {
   conversations: ConversationSummary[];
   total: number | null;
+  coverage: ListCoverage;
+  warnings?: string[];
 }
 
 interface ConversationSearchHit {
@@ -38814,6 +38911,15 @@ interface SharedConversation {
   model: string | null;
   messages: SharedMessage[]; // The visible thread in order — hidden system turns and tool calls left out.
   warnings: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -38988,11 +39094,12 @@ interface SharedConversation {
 
     /**
      * The caller's own ChatGPT chat history, newest first — id, title, times, GPT and project;
-     * limit up to 100, page with offset, archived: true for archived chats. Needs the caller
-     * signed in to chatgpt.com through the relay; the run pauses for a sign-in link when they are
-     * not. THROWS `ChatGPTSessionError` when the saved sign-in has expired.
+     * limit up to 100 (default 28), archived: true for archived chats. Pass `coverage.nextCursor`
+     * back as `after` for older ones. Needs the caller signed in to chatgpt.com through the relay;
+     * the run pauses for a sign-in link when they are not. THROWS `ChatGPTSessionError` when the
+     * saved sign-in has expired.
      */
-    listConversations(opts?: {limit?: number, offset?: number, archived?: boolean}, connectionOpts?: ConnectionOption): Promise<ConversationList>;
+    listConversations(opts?: {limit?: number, offset?: number, after?: string /* `coverage.nextCursor` of an earlier answer, unchanged; in place of `offset` */, archived?: boolean}, connectionOpts?: ConnectionOption): Promise<ConversationList>;
 
     /**
      * Searches the caller's own ChatGPT chat history by keyword, like the sidebar search — id,
@@ -49032,12 +49139,16 @@ interface Coupon {
 
 interface SearchCouponsResult {
   stores: CouponsStore[]; // up to 10 matching stores, best first
-  coupons: Coupon[]; // offers of the best 3 matches
+  storesMatched: number; // how many stores match in all
+  coupons: Coupon[]; // the matching stores' offers, best match first
+  coverage: ListCoverage;
+  warnings: string[]; // what is missing; empty when nothing is
 }
 
 interface SearchCouponsArgs {
   query: string; // store name or part of it
   limit?: number; // max coupons, default 20
+  after?: string; // `coverage.nextCursor` of the previous answer for the same query
 }
 
 interface ListCouponsArgs {
@@ -49046,14 +49157,25 @@ interface ListCouponsArgs {
   limit?: number; // default 50
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Find retailer promo codes and deals on Coupons.com by store: value, code, expiry, verified.
    * No login.
    */
   interface Unit {
     /**
-     * Finds Coupons.com stores by name and returns the matching stores plus the current promo
-     * codes and deals of the best three matches (title, value, code, expiry, verified). Read-only.
+     * Finds Coupons.com stores by name and returns the matching stores plus their current promo
+     * codes and deals, three stores a call, best match first (title, value, code, expiry,
+     * verified). `coverage.nextCursor` passed back as `after` with the same query reads on, to the
+     * last matching store. Read-only.
      */
     searchCoupons(args: SearchCouponsArgs): Promise<SearchCouponsResult>;
 
@@ -53466,6 +53588,11 @@ interface dblpSearchOptions {
   limit?: number; // 1-50, default 10
 }
 
+interface dblpPublicationOptions {
+  limit?: number; // 1-50, default 10
+  after?: string; // coverage.nextCursor of an earlier answer to the same call
+}
+
   /**
    * dblp, the computer-science bibliography — search papers by title words (authors, venue,
    * year, DOI) and find researchers with their publication counts.
@@ -53475,9 +53602,10 @@ interface dblpSearchOptions {
      * Searches dblp's computer-science bibliography for papers whose TITLE contains every word of
      * the query ("attention is all you need", "graph neural network survey"), closest title first.
      * Each record carries authors in order, venue, year, type, DOI and its dblp url. Slow — a
-     * query takes 5-30 s. `coverage.partial` on the answer array is true when there may be more.
+     * query takes 5-30 s. `coverage.available` counts the matches; pass `coverage.nextCursor` back
+     * as `after` for the next ones.
      */
-    searchPublications(query: string, opts?: dblpSearchOptions): Promise<dblpPublication[]>;
+    searchPublications(query: string, opts?: dblpPublicationOptions): Promise<dblpPublication[]>;
 
     /**
      * Finds computer-science researchers on dblp whose name contains every word of the query
@@ -56154,8 +56282,9 @@ interface dickssportinggoodsStoreSearch {
   center: { latitude: number; longitude: number } | null;
   resolvedTo: { city: string | null; state: string | null; postalCode: string | null } | null; // How the site itself named the place it geocoded to.
   radiusMiles: number;
-  stores: dickssportinggoodsStore[]; // Nearest first. The endpoint never discloses a total, so a complete result
-    // set cannot be told from a truncated one except by raising `limit`.
+  stores: dickssportinggoodsStore[]; // Nearest first.
+  coverage: ListCoverage;
+  warnings: string[]; // what is missing; empty when nothing is
 }
 
 interface dickssportinggoodsProduct {
@@ -56183,6 +56312,15 @@ interface dickssportinggoodsProductSearch {
   warnings: string[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * DICK'S Sporting Goods' own storefront. Product search returns names, brands, current and
    * list prices, ratings, colours, images and product links. The store locator finds stores near
@@ -56196,7 +56334,7 @@ interface dickssportinggoodsProductSearch {
      */
     search(arg0: {query: string, page?: number, limit?: number}): Promise<dickssportinggoodsProductSearch>;
 
-    // UNTYPED, DELIBERATELY OMITTED — `findStores({ near, radiusMiles, limit })` declares no types for
+    // UNTYPED, DELIBERATELY OMITTED — `findStores({ near, radiusMiles, limit, after })` declares no types for
     // its argument, so there is no honest signature to emit.
     // It is CALLABLE at runtime; `bowmark.providers.dickssportinggoods.findStores` is a compile error here on purpose.
     // A `(...args: unknown[])` stand-in would compile and tell you nothing.
@@ -66556,7 +66694,8 @@ interface ExpediaSearchPackagesArgs {
   departDate?: string; // YYYY-MM-DD, default 14 days out
   returnDate?: string; // YYYY-MM-DD, default 5 nights later
   adults?: number; // 1-6, default 2
-  limit?: number;
+  limit?: number; // up to 500, default 10
+  after?: string; // `coverage.nextCursor` of an earlier answer to the same search
 }
 
 interface ExpediaPackage {
@@ -66581,10 +66720,11 @@ interface ExpediaPackageSearch {
   departDate: string;
   returnDate: string;
   adults: number;
-  totalResults: number | null; // hotels Expedia counts for the search; packages holds only the first few, which its page draws before you scroll
+  totalResults: number | null; // hotels Expedia counts for the search, sold-out ones too, which are not in the list
   packages: ExpediaPackage[];
-  warnings: string[]; // e.g. fewer packages than `limit` asked for
+  warnings: string[]; // e.g. only the page's first cards could be read
   url: string; // Expedia's package results page, to pick and book there
+  coverage: ListCoverage;
 }
 
 interface ExpediaGetHotelDetailsArgs {
@@ -66818,6 +66958,15 @@ interface ExpediaCalendarPrice {
   amount: number | null;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
 interface ExpediaListDealsArgs {
   destination: string; // Free text, as typed into Expedia's search box: "Las Vegas", "Paris, France".
   checkIn?: string; // YYYY-MM-DD. Defaults to 14 days from today.
@@ -66857,15 +67006,6 @@ interface ExpediaDealHotel {
   vipAccess: boolean;
   url: string;
   savedAmount: number | null; // previous price minus the current total, in the same currency
-}
-
-interface ListCoverage {
-  returned: number; // rows in this answer
-  found: number; // rows the reader collected before `limit` cut the list
-  available: number | null; // the source's own total when it states one; null when it does not
-  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
-  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
-  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
 interface ExpediaTripList {
@@ -66932,11 +67072,12 @@ interface ExpediaProfile {
     /**
      * Runs Expedia's own flight + hotel package search —
      * `bowmark.providers.expedia.searchPackages({ from: "LAX", to: "Cancun", departDate:
-     * "2026-12-10", returnDate: "2026-12-15", adults: 2 })` — and returns the vacation packages
-     * its first results page lists: hotel, guest rating, review count, the bundled price per
-     * traveller (round-trip flight plus stay) and the whole package total, plus the results `url`
-     * to pick a flight and book on Expedia (Bowmark never books). One plain request, a few
-     * seconds.
+     * "2026-12-10", returnDate: "2026-12-15", adults: 2 })` — and returns the vacation packages in
+     * Expedia's order, starting with the cards its page opens with (a paid one says `sponsored`),
+     * 10 at a time (`limit` up to 500; pass `coverage.nextCursor` back as `after` for the next):
+     * hotel, guest rating, review count, the bundled price per traveller (round-trip flight plus
+     * stay) and the whole package total, plus the results `url` to pick a flight and book on
+     * Expedia (Bowmark never books). One or two plain requests, a few seconds.
      */
     searchPackages(args: ExpediaSearchPackagesArgs): Promise<ExpediaPackageSearch>;
 
@@ -85616,6 +85757,7 @@ interface ListReviewsArgs {
   sort?: GooglePlayReviewSort; // Default "newest".
   limit?: number; // How many reviews, 1-2000. Default 200.
   stars?: number; // Only reviews of this star rating, 1-5.
+  after?: string; // coverage.nextCursor of an earlier answer to the same call
   hl?: string;
   gl?: string;
 }
@@ -85639,7 +85781,17 @@ interface GooglePlayReviewsResult {
   gl: string;
   reviews: GooglePlayReview[];
   hasMore: boolean;
+  coverage: ListCoverage;
   warnings: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -85661,9 +85813,9 @@ interface GooglePlayReviewsResult {
 
     /**
      * An Android app's Google Play reviews, newest first by default (or most relevant, or by
-     * rating), up to 2000 — author, stars, text, date, thumbs-up count, app version reviewed and
-     * the developer's reply. Narrow to one star rating with `stars`; `hl`/`gl` pick the review
-     * language and store.
+     * rating), up to 2000 a call (pass `coverage.nextCursor` back as `after` for the next ones) —
+     * author, stars, text, date, thumbs-up count, app version reviewed and the developer's reply.
+     * Narrow to one star rating with `stars`; `hl`/`gl` pick the review language and store.
      */
     listReviews(args: ListReviewsArgs): Promise<GooglePlayReviewsResult>;
   }
@@ -95691,6 +95843,7 @@ interface SearchIlLicensesArgs {
   firstName?: string; // First name or its beginning.
   profession?: "RN" | "LPN" | "LVN" | "APRN" | "NP" | "PA" | "MD" | "DO" | "MD/DO"; // Omit to search all five. MD and DO are one IDFPR license.
   limit?: number; // Licenses returned (default 50, max 200).
+  after?: string; // `coverage.nextCursor` of the previous answer for the same search.
   detailLimit?: number; // Accepted for parity with other license lookups and ignored: every license already carries full detail.
 }
 
@@ -95701,7 +95854,17 @@ interface IlLicenseSearch {
   sourceUrl: string; // The dataset query actually read.
   fetchedAt: string; // ISO UTC time of the fetch.
   dataUpdatedAt: string | null; // When IDFPR last refreshed the dataset (ISO UTC); daily.
+  coverage: ListCoverage;
   warnings: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -95715,6 +95878,8 @@ interface IlLicenseSearch {
      * profession), from IDFPR's own daily-refreshed public license dataset; returns every match
      * with status, original issue, effective and expiration dates, the ever-disciplined flag,
      * disciplinary actions, city and county, plus whether the name matched one person or several.
+     * `coverage.nextCursor` passed back as `after` with the same search reads on to the last
+     * match.
      */
     searchLicenses(args: SearchIlLicensesArgs): Promise<IlLicenseSearch>;
   }
@@ -99833,6 +99998,8 @@ interface InstacartCart {
 interface InstacartOrderPage {
   orders: InstacartOrderRow[]; // newest first
   nextCursor: string | null; // pass back as { cursor } for older orders
+  coverage: ListCoverage;
+  warnings?: string[]; // only when an order the site listed could not be read
 }
 
 interface InstacartGetClosestStoreLocationArgs {
@@ -102832,6 +102999,7 @@ interface ItunesSearchArgs {
   term: string; // words to search, e.g. '"Erik Bernhardsson" Modal' (matched loosely: filter the rows)
   limit?: number; // 1-200, default 25
   country?: string; // two-letter store, default "us"
+  after?: string; // `coverage.nextCursor` of the previous answer for the same term
 }
 
 interface ItunesPodcastEpisode {
@@ -102851,6 +103019,17 @@ interface ItunesPodcastEpisode {
 interface ItunesPodcastSearch {
   episodes: ItunesPodcastEpisode[];
   count: number;
+  coverage: ListCoverage;
+  warnings: string[]; // what is missing; empty when nothing is
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -102861,7 +103040,9 @@ interface ItunesPodcastSearch {
     /**
      * Podcast episodes on Apple Podcasts matching some words, newest Apple ranking first: title,
      * show, show notes, release date and the episode page. Apple matches loosely (any word can
-     * carry a row), so check the rows name what you searched for.
+     * carry a row), so check the rows name what you searched for. `coverage.nextCursor` passed
+     * back as `after` reads on, to the 100 rows Apple serves of a search; past those, narrow the
+     * term.
      */
     searchPodcastEpisodes(args: ItunesSearchArgs): Promise<ItunesPodcastSearch>;
   }
@@ -110707,11 +110888,12 @@ interface LetterboxdMemberProfile {
 
     /**
      * Finds letterboxd members by name or username — { query: "david" }, with `limit` capping rows
-     * (default 20, which is all the site's own search shows). Returns username, displayName,
-     * profileUrl, avatarUrl and badge (patron / pro / null) per member; the username is what
-     * `memberFilms` and `memberDiary` take.
+     * (default 20, max 100). Returns username, displayName, profileUrl, avatarUrl and badge
+     * (patron / pro / null) per member; the username is what `memberFilms` and `memberDiary` take.
+     * For the rest, pass `coverage.nextCursor` back as `after`; letterboxd itself stops at about
+     * 250 members a search.
      */
-    searchMembers(args: {query: string, limit?: number}): Promise<LetterboxdMemberHit[]>;
+    searchMembers(args: {query: string, limit?: number, after?: string /* coverage.nextCursor of an earlier answer for the same query */}): Promise<LetterboxdMemberHit[]>;
 
     /**
      * Finds public lists by title words — { query: "david lynch" }, with `limit` capping rows
@@ -110749,9 +110931,10 @@ interface LetterboxdMemberProfile {
     /**
      * Lists the lists a member made — { member: "davidehrlich" }, with `limit` capping rows
      * (default 24, max 300, 12 per page). Returns slug (what `getList` takes with owner), title,
-     * filmCount, likeCount, commentCount, description and URL.
+     * filmCount, likeCount, commentCount, description and URL. For the rest, pass
+     * `coverage.nextCursor` back as `after`.
      */
-    listMemberLists(args: {member: string, limit?: number}): Promise<{ results: LetterboxdMemberList[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+    listMemberLists(args: {member: string, limit?: number, after?: string /* coverage.nextCursor of an earlier answer for the same member */}): Promise<{ results: LetterboxdMemberList[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: ListCoverage }>;
 
     /**
      * Reads one member's review of one film — { member: "davidehrlich", slug: "the-holy-boy" } or
@@ -112907,19 +113090,20 @@ interface LinkedinPeopleSearchCandidate {
     /**
      * Lists the caller's first-degree connections, most recently connected first, with each
      * person's name, headline, profile URL and when they connected. `count` up to 100 per page
-     * (default 40). A headline usually names the person's title and employer, so this answers
-     * "where do my connections work" 100 people per request, where getProfileDetails answers one.
-     * Signed in: acts as the caller's own LinkedIn account; with no saved sign-in the run pauses
-     * and hands back a link where they sign in. Paced per LinkedIn account across runs to keep the
-     * account inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait
-     * randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100
-     * in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes
-     * after LinkedIn throttles it; a call over the pace waits its turn for as long as the run has
-     * time (start a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited
-     * saying when to retry only when its turn comes after the run ends. The account owner may opt
-     * into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
+     * (default 40). Pass `coverage.nextCursor` back as `after` for the rest. A headline usually
+     * names the person's title and employer, so this answers "where do my connections work" 100
+     * people per request, where getProfileDetails answers one. Signed in: acts as the caller's own
+     * LinkedIn account; with no saved sign-in the run pauses and hands back a link where they sign
+     * in. Paced per LinkedIn account across runs to keep the account inside LinkedIn's own limits
+     * — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search result
+     * pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400
+     * that refills about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over
+     * the pace waits its turn for as long as the run has time (start a run of many LinkedIn calls
+     * with `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn
+     * comes after the run ends. The account owner may opt into faster pacing with { pacing: "fast"
+     * } as an extra last argument; ask them first.
      */
-    listConnections(input?: {start?: number, count?: number}, opts?: ConnectionOption): Promise<{ connections: LinkedinConnection[]; start: number; nextStart: number | null }>;
+    listConnections(input?: {start?: number, count?: number, after?: string /* `coverage.nextCursor` of an earlier answer, unchanged; in place of `start` */}, opts?: ConnectionOption): Promise<{ connections: LinkedinConnection[]; start: number; nextStart: number | null; coverage: ListCoverage; warnings?: string[] }>;
 
     /**
      * Returns one member's full profile as a signed-in member sees it — headline, the About
@@ -113071,33 +113255,35 @@ interface LinkedinPeopleSearchCandidate {
 
     /**
      * Lists the connection invitations the caller has received and not yet answered — who sent
-     * each, their note if any, and when. Signed in: acts as the caller's own LinkedIn account;
-     * with no saved sign-in the run pauses and hands back a link where they sign in. Paced per
-     * LinkedIn account across runs to keep the account inside LinkedIn's own limits — 10 requests
-     * a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at
-     * 60 in any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills
-     * about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over the pace
-     * waits its turn for as long as the run has time (start a run of many LinkedIn calls with
-     * `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn comes
-     * after the run ends. The account owner may opt into faster pacing with { pacing: "fast" } as
-     * an extra last argument; ask them first.
+     * each, their note if any, and when. `count` up to 100 per page (default 20). Pass
+     * `coverage.nextCursor` back as `after` for the rest. Signed in: acts as the caller's own
+     * LinkedIn account; with no saved sign-in the run pauses and hands back a link where they sign
+     * in. Paced per LinkedIn account across runs to keep the account inside LinkedIn's own limits
+     * — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search result
+     * pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400
+     * that refills about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over
+     * the pace waits its turn for as long as the run has time (start a run of many LinkedIn calls
+     * with `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn
+     * comes after the run ends. The account owner may opt into faster pacing with { pacing: "fast"
+     * } as an extra last argument; ask them first.
      */
-    listInvitations(input?: {start?: number, count?: number}, opts?: ConnectionOption): Promise<{ invitations: LinkedinInvitation[]; start: number; nextStart: number | null }>;
+    listInvitations(input?: {start?: number, count?: number, after?: string /* `coverage.nextCursor` of an earlier answer, unchanged; in place of `start` */}, opts?: ConnectionOption): Promise<{ invitations: LinkedinInvitation[]; start: number; nextStart: number | null; coverage: ListCoverage; warnings?: string[] }>;
 
     /**
      * Lists the connection invitations the caller has sent that are still pending — who each went
-     * to, the note, and when it was sent. Signed in: acts as the caller's own LinkedIn account;
-     * with no saved sign-in the run pauses and hands back a link where they sign in. Paced per
-     * LinkedIn account across runs to keep the account inside LinkedIn's own limits — 10 requests
-     * a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at
-     * 60 in any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills
-     * about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over the pace
-     * waits its turn for as long as the run has time (start a run of many LinkedIn calls with
-     * `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn comes
-     * after the run ends. The account owner may opt into faster pacing with { pacing: "fast" } as
-     * an extra last argument; ask them first.
+     * to, the note, and when it was sent. `count` up to 100 per page (default 20). Pass
+     * `coverage.nextCursor` back as `after` for the rest. Signed in: acts as the caller's own
+     * LinkedIn account; with no saved sign-in the run pauses and hands back a link where they sign
+     * in. Paced per LinkedIn account across runs to keep the account inside LinkedIn's own limits
+     * — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search result
+     * pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400
+     * that refills about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over
+     * the pace waits its turn for as long as the run has time (start a run of many LinkedIn calls
+     * with `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn
+     * comes after the run ends. The account owner may opt into faster pacing with { pacing: "fast"
+     * } as an extra last argument; ask them first.
      */
-    listSentInvitations(input?: {start?: number, count?: number}, opts?: ConnectionOption): Promise<{ invitations: LinkedinInvitation[]; start: number; nextStart: number | null }>;
+    listSentInvitations(input?: {start?: number, count?: number, after?: string /* `coverage.nextCursor` of an earlier answer, unchanged; in place of `start` */}, opts?: ConnectionOption): Promise<{ invitations: LinkedinInvitation[]; start: number; nextStart: number | null; coverage: ListCoverage; warnings?: string[] }>;
 
     /**
      * Returns "who viewed your profile" for the caller: the view count LinkedIn reports and the
@@ -113134,18 +113320,19 @@ interface LinkedinPeopleSearchCandidate {
     /**
      * Lists the people LinkedIn suggests the caller connect with ("People you may know") — name,
      * headline, profile URL and what the caller shares with them (connections, an employer or a
-     * school), where LinkedIn says. `count` up to 100 per page (default 20). Signed in: acts as
-     * the caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
-     * link where they sign in. Paced per LinkedIn account across runs to keep the account inside
-     * LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
-     * 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24
-     * hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
-     * LinkedIn throttles it; a call over the pace waits its turn for as long as the run has time
-     * (start a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited
-     * saying when to retry only when its turn comes after the run ends. The account owner may opt
-     * into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
+     * school), where LinkedIn says. `count` up to 100 per page (default 20). Pass
+     * `coverage.nextCursor` back as `after` for the rest. Signed in: acts as the caller's own
+     * LinkedIn account; with no saved sign-in the run pauses and hands back a link where they sign
+     * in. Paced per LinkedIn account across runs to keep the account inside LinkedIn's own limits
+     * — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search result
+     * pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400
+     * that refills about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over
+     * the pace waits its turn for as long as the run has time (start a run of many LinkedIn calls
+     * with `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn
+     * comes after the run ends. The account owner may opt into faster pacing with { pacing: "fast"
+     * } as an extra last argument; ask them first.
      */
-    listSuggestedConnections(input?: {start?: number, count?: number}, opts?: ConnectionOption): Promise<{ suggestions: LinkedinSuggestedConnection[]; start: number; nextStart: number | null; warnings?: string[] }>;
+    listSuggestedConnections(input?: {start?: number, count?: number, after?: string /* `coverage.nextCursor` of an earlier answer, unchanged; in place of `start` */}, opts?: ConnectionOption): Promise<{ suggestions: LinkedinSuggestedConnection[]; start: number; nextStart: number | null; coverage: ListCoverage; warnings?: string[] }>;
 
     /**
      * Lists the members and the company pages the caller follows, with each one's name, URL and
@@ -120389,6 +120576,7 @@ interface medicareClinicianQuery {
     // as payment in full. Read `medicareAssignmentAcceptance` — there is no "no"
     // in this data, so a false here is not the opposite of a true.
   limit?: number; // Max distinct clinicians returned, default 20, max 100.
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same place, radius and filters.
 }
 
 interface medicareClinicianSearch {
@@ -120406,6 +120594,8 @@ interface medicareClinicianSearch {
     // extract, not a live read.
   clinicians: medicareClinician[]; // Distinct by NPI, nearest first; a clinician with several addresses in range
     // appears once, at the nearest.
+  coverage: ListCoverage;
+  warnings: string[];
 }
 
 interface medicareMedigapDiscountRange {
@@ -120606,6 +120796,8 @@ interface ListCoverage {
      * soon as `limit` was satisfied, which in a city is the first ZIP of several hundred, and
      * `matchesInSearchedZips` counts practice-location records rather than distinct clinicians.
      * `dataAsOf` carries CMS's own publication date — this is a periodic extract, not a live read.
+     * Pass `coverage.nextCursor` back as `after` for the clinicians after these; one with several
+     * addresses still comes once.
      */
     findDoctors(query: medicareClinicianQuery): Promise<medicareClinicianSearch>;
 
@@ -121664,6 +121856,11 @@ interface StoreOffer {
   url: string | null; // product page on microcenter.com
 }
 
+interface StoreSearchArgs {
+  part: string;
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same part, unchanged: the rest of that results page's matches first, cheapest first, then the store's next page
+}
+
 // One product page in full. Nulls mean "Micro Center does not report it for
 // this product", never "we failed to read it".
 interface StoreSpec {
@@ -121735,13 +121932,16 @@ interface StoreShelfRoster {
    */
   interface Unit {
     /**
-     * Searches microcenter.com for a part and returns up to 3 rows, cheapest first. The store's
-     * results are filtered PROVIDER-side to rows that genuinely match the part (identity tokens
-     * like "4070" or "1tb" must all be present, used/open-box excluded, and a prebuilt PC or
-     * laptop that merely LISTS the part among its components excluded unless the query itself asks
-     * for a whole system), so a near-variant never wins on price.
+     * Searches microcenter.com for a part and returns up to 3 rows, cheapest first. For 3 more,
+     * call `search({ part, after })` with `rows.coverage.nextCursor` as `after`: they come
+     * cheapest first within each page of the store, so a later page can hold a cheaper one, and a
+     * row can repeat or be missed when the store reorders its pages. The store's results are
+     * filtered PROVIDER-side to rows that genuinely match the part (identity tokens like "4070" or
+     * "1tb" must all be present, used/open-box excluded, and a prebuilt PC or laptop that merely
+     * LISTS the part among its components excluded unless the query itself asks for a whole
+     * system), so a near-variant never wins on price.
      */
-    search(part: string): Promise<StoreOffer[]>;
+    search(part: string | StoreSearchArgs): Promise<StoreOffer[]>;
 
     /**
      * Reads ONE microcenter.com product page in full — the identity `search` cannot give you (SKU,
@@ -129229,6 +129429,11 @@ interface StoreOffer {
   url: string | null; // product page on newegg.com
 }
 
+interface StoreSearchArgs {
+  part: string;
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same part, unchanged: the rest of that results page's matches first, cheapest first, then the store's next page
+}
+
 // One product page in full. Nulls mean "Newegg does not report it for
 // this product", never "we failed to read it".
 interface StoreSpec {
@@ -129277,13 +129482,16 @@ interface StoreStock {
    */
   interface Unit {
     /**
-     * Searches newegg.com for a part and returns up to 3 rows, cheapest first. The store's results
-     * are filtered PROVIDER-side to rows that genuinely match the part (identity tokens like
-     * "4070" or "1tb" must all be present, used/open-box excluded, and a prebuilt PC or laptop
-     * that merely LISTS the part among its components excluded unless the query itself asks for a
-     * whole system), so a near-variant never wins on price.
+     * Searches newegg.com for a part and returns up to 3 rows, cheapest first. For 3 more, call
+     * `search({ part, after })` with `rows.coverage.nextCursor` as `after`: they come cheapest
+     * first within each page of the store, so a later page can hold a cheaper one, and a row can
+     * repeat or be missed when the store reorders its pages. The store's results are filtered
+     * PROVIDER-side to rows that genuinely match the part (identity tokens like "4070" or "1tb"
+     * must all be present, used/open-box excluded, and a prebuilt PC or laptop that merely LISTS
+     * the part among its components excluded unless the query itself asks for a whole system), so
+     * a near-variant never wins on price.
      */
-    search(part: string): Promise<StoreOffer[]>;
+    search(part: string | StoreSearchArgs): Promise<StoreOffer[]>;
 
     /**
      * Reads ONE newegg.com product page in full — the identity `search` cannot give you (SKU,
@@ -131915,7 +132123,8 @@ interface ListSectionStoriesArgs {
 
 interface SearchStoriesArgs {
   query: string;
-  limit?: number;
+  limit?: number; // default 10, max 250
+  after?: string; // coverage.nextCursor of an earlier answer to the same call
 }
 
 interface NprSearchResult {
@@ -132155,7 +132364,8 @@ interface NprSeriesStories {
     /**
      * Search NPR's story archive by keyword via Algolia. Returns absolute npr.org links with story
      * id (for getStory), publication date, bylines, teaser, show and whether it has audio.
-     * Defaults to 10 results; max 250.
+     * Defaults to 10 results; max 250. Pass `coverage.nextCursor` back as `after` for the next
+     * ones; NPR serves the first 1,000 matches of a search.
      */
     searchStories(args: SearchStoriesArgs): Promise<NprSearchResult[]>;
 
@@ -142092,9 +142302,9 @@ interface PetcoProduct {
 
 interface PetcoSearch {
   products: PetcoProduct[];
-  total: number; // matches across all pages; the store counts to 10,000
+  total: number | null; // matches across all pages, counted to 10,000; null when `redirect` is set
   page: number;
-  redirect: string | null; // Set when the store maps this term to a category page; products then come from its autocomplete and there is no next page.
+  redirect: string | null; // Set when the store maps this term to a category page; products then come from its autocomplete, which gives 50 at most.
   coverage: ListCoverage;
   warnings?: string[];
 }
@@ -146671,6 +146881,7 @@ interface ProgressiveAgentQuery {
   zip: string; // 5-digit US ZIP — the only required input
   product?: ProgressiveAgentProduct; // the line the agency must be appointed to write; default "auto"
   language?: "english" | "spanish"; // default "english"
+  after?: string; // coverage.nextCursor of an earlier answer to the same call
 }
 
 // Nulls mean "the site does not report this for this agency", never "we failed to
@@ -147031,15 +147242,19 @@ interface ProgressiveHomeCarrier {
    */
   interface Unit {
     /**
-     * Finds the independent agencies appointed to sell Progressive near a ZIP, nearest first —
-     * name, street address, phone, coordinates, distance and the agency's own page. Takes a ZIP
-     * and nothing else; `product` narrows to agencies appointed for that line (an agency that
-     * writes auto may not write motorcycle), and `language` filters to Spanish-speaking agencies.
-     * Returns the ~20 nearest the directory publishes; there is no paging. An empty array means
-     * the site positively reported "no agents were found" for that ZIP, which happens in genuinely
-     * remote areas — it is never how a failure is reported. THROWS on a ZIP the site does not
-     * recognise, and THROWS if the results page carries neither an agent list nor a no-results
-     * notice, so a re-skin can never be mistaken for an empty neighbourhood.
+     * Finds the independent agencies appointed to sell Progressive near a ZIP, in Progressive's
+     * own order, the ones it promotes (`topReferral`) first; sort by `distanceMiles` for the
+     * nearest — name, street address, phone, coordinates, distance and the agency's own page.
+     * Takes a ZIP and nothing else; `product` narrows to agencies appointed for that line (an
+     * agency that writes auto may not write motorcycle), and `language` filters to
+     * Spanish-speaking agencies. Returns what the directory publishes for a ZIP, 20 agencies at
+     * most and none beyond about 120 miles (a neighbouring ZIP reaches others); with a `limit`,
+     * pass `coverage.nextCursor` back as `after` in the query for the next ones. An empty array
+     * means the site positively reported "no agents were found" for that ZIP, which happens in
+     * genuinely remote areas and, at times, for every ZIP while its directory is down (`coverage`
+     * then says `unknown`; ask again later). THROWS on a ZIP the site does not recognise, and
+     * THROWS if the results page carries neither an agent list nor a no-results notice, so a
+     * re-skin can never be mistaken for an empty neighbourhood.
      */
     findAgent(query: ProgressiveAgentQuery, limit?: number): Promise<ProgressiveAgent[]>;
 
@@ -150696,6 +150911,60 @@ interface ListCoverage {
   }
 }
 
+declare namespace BowmarkProvider_ratings_food_gov_uk {
+  // ── UK food hygiene ratings (ratings.food.gov.uk) — the unit's own declarations, verbatim ──
+interface ratings_food_gov_ukPlace {
+  id: string; // the register number (FHRSID); higher was registered later
+  name: string;
+  businessType: string;
+  address: string;
+  postcode: string;
+  council: string;
+  awaitingInspection: boolean; // true: registered, not yet inspected
+  rating: string | null;
+  ratingDate: string | null;
+  latitude: number;
+  longitude: number;
+  approximateLocation: boolean; // true: no coordinates on file, placed by its postcode sector
+  distanceMiles: number;
+}
+
+interface ratings_food_gov_ukNewPlaces {
+  places: ratings_food_gov_ukPlace[]; // newest registration first
+  total: number;
+  councils: string[];
+  warnings: string[];
+  coverage: ListCoverage; // pass `coverage.nextCursor` back as `after` for the next page (null at the end)
+}
+
+interface ratings_food_gov_ukNewFoodBusinessesArgs {
+  latitude: number; // a point in the UK
+  longitude: number;
+  radiusMiles?: number; // default 3, max 15
+  ratedSince?: string; // YYYY-MM-DD, default 60 days ago; only bounds places already rated
+  limit?: number; // default 100, max 1000
+  after?: string; // `coverage.nextCursor` of the previous answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /** New restaurants, cafes, pubs and takeaways near a UK point, from the official register. */
+  interface Unit {
+    /**
+     * Lists the food businesses near a UK point that are new on the Food Standards Agency's
+     * hygiene register: not yet inspected, or just given a first rating, newest first.
+     */
+    newFoodBusinesses(args: ratings_food_gov_ukNewFoodBusinessesArgs): Promise<ratings_food_gov_ukNewPlaces>;
+  }
+}
+
 declare namespace BowmarkProvider_rawstory_com {
   // ── Raw Story — the unit's own declarations, verbatim ──
 interface RawStoryCard {
@@ -152358,7 +152627,7 @@ interface ListCoverage {
      * count, deals closed, service areas and profile slug (pass it to getAgent). Find the city URL
      * first.
      */
-    searchAgents(place: number | string | {regionId?: number, url?: string}): Promise<RedfinAgentSearch>;
+    searchAgents(place: number | string | {regionId?: number, regionType?: number, url?: string}): Promise<RedfinAgentSearch>;
 
     /**
      * The signed-in caller's favorited homes on Redfin, as Redfin's own rows. Needs the caller
@@ -155253,8 +155522,11 @@ interface RingEvent {
      */
     findRetailer(): Promise<RingRetailer[]>;
 
-    /** Search Ring's help articles by words in their titles; returns title and url. */
-    searchSupport(args: {query: string}): Promise<RingSupportHit[]>;
+    /**
+     * Search Ring's help articles by words in their titles, best match first; returns title and
+     * url, 20 at a time. For the next 20, pass `coverage.nextCursor` back as `after`.
+     */
+    searchSupport(args: {query: string, after?: string /* coverage.nextCursor of an earlier answer for the same query */}): Promise<RingSupportHit[]>;
 
     /** Read one Ring help article's title, update date and full text by url. */
     getSupportArticle(args: {url: string}): Promise<RingSupportArticle>;
@@ -157814,6 +158086,11 @@ interface SamsclubMembershipPlan {
   benefits: SamsclubMembershipBenefit[];
 }
 
+interface SamsclubSearchArgs {
+  query: string;
+  after?: string; // `coverage.nextCursor` of an earlier answer to the same query, unchanged
+}
+
   /**
    * Sam's Club (samsclub.com) — club-priced product search, product detail, club-level stock,
    * club locator, membership plans and more. search reads the site's own live catalog search for
@@ -157836,9 +158113,11 @@ interface SamsclubMembershipPlan {
      * Searches samsclub.com's live catalog for a keyword and returns matching products — name,
      * member price, item id, thumbnail and rating — the way the site's own search bar does. No
      * category/brand/price filter: `?cat_id=` was measured and found not to actually scope results
-     * (see index.ts's file-top note).
+     * (see index.ts's file-top note). One of the site's pages at a time (about 45 products; its
+     * order moves a little, so between pages some repeat and a few can be missed): for the next,
+     * call `search({ query, after })` with `items.coverage.nextCursor` as `after`.
      */
-    search(query: string): Promise<SamsclubCategoryItem[]>;
+    search(query: string | SamsclubSearchArgs): Promise<SamsclubCategoryItem[]>;
 
     /**
      * Reads one page (47 rows) of samsclub.com's live Instant Savings promotional catalog —
@@ -160412,17 +160691,18 @@ interface SerperOrganicResult {
   date: string | null;
 }
 
-interface SerperSearchOptions {
-  num?: number; // 1-100, default 10. A Google page holds at most 10: for more, pass `coverage.nextCursor` back as `after`
-  gl?: string; // country, e.g. "us"
-  hl?: string; // language, e.g. "en"
-}
-
 interface SerperWebSearchOptions {
   num?: number; // 1-100, default 10. A Google page holds at most 10: for more, pass `coverage.nextCursor` back as `after`
   gl?: string; // country, e.g. "us"
   hl?: string; // language, e.g. "en"
   after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (e.g. "2:10": the next Google results page and the page size it was cut at, which wins over `num`)
+}
+
+interface SerperShoppingOptions {
+  num?: number; // 1-100, default 20. A Google Shopping page holds 40, and a call reads one page
+  gl?: string; // country, e.g. "us"
+  hl?: string; // language, e.g. "en"
+  after?: string; // `coverage.nextCursor` of the previous answer: the rows after it
 }
 
 interface SerperSearchResult {
@@ -160449,6 +160729,7 @@ interface SerperShoppingSearchResult {
   query: string;
   results: SerperShoppingResult[]; // num caps it, default 20
   credits: number | null;
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -160487,9 +160768,11 @@ interface ListCoverage {
     /**
      * Searches Google Shopping and returns its product rows — title, seller, price as Google
      * prints it, rating, link — to compare prices for a product across sellers. `num` caps the
-     * rows (default 20). Keyed and metered like `search`.
+     * rows (default 20); a Google page holds 40, and `coverage.nextCursor` passed back as `after`
+     * reads on from there. Every call pays for one page, so `num: 40` costs no more than 20. Keyed
+     * and metered like `search`.
      */
-    searchShopping(query: string, opts?: SerperSearchOptions): Promise<SerperShoppingSearchResult>;
+    searchShopping(query: string, opts?: SerperShoppingOptions): Promise<SerperShoppingSearchResult>;
   }
 }
 
@@ -164197,6 +164480,11 @@ interface SlickdealsDeal {
   author: string | null;
 }
 
+interface SlickdealsSearchArgs {
+  query: string;
+  after?: string; // coverage.nextCursor of an earlier answer for the same query
+}
+
   /**
    * Slickdeals deals: today's frontpage hot deals, or search deals by keyword — price, store and
    * community thumb score.
@@ -164204,15 +164492,19 @@ interface SlickdealsDeal {
   interface Unit {
     /**
      * Reads the deals currently on the Slickdeals frontpage — the community-voted hot deals —
-     * newest first, each with price, store, thumb score and its thread URL.
+     * newest first, each with price, store, thumb score and its thread URL. The feed holds the 25
+     * newest and has no second page; `searchDeals` reads further back.
      */
     getFrontpageDeals(): Promise<SlickdealsDeal[]>;
 
     /**
      * Searches Slickdeals deal threads by keyword, e.g. "laptop" or "airpods", newest first, each
-     * with price, store, thumb score and its thread URL.
+     * with price, store, thumb score and its thread URL. 25 at a time: for older deals, pass
+     * `coverage.nextCursor` back as `after`, e.g. { query: "laptop", after:
+     * deals.coverage.nextCursor }. New deals push the older ones down, so between calls some can
+     * repeat or be missed.
      */
-    searchDeals(query: string): Promise<SlickdealsDeal[]>;
+    searchDeals(query: string | SlickdealsSearchArgs): Promise<SlickdealsDeal[]>;
   }
 }
 
@@ -170665,6 +170957,7 @@ interface StatefarmAgentQuery {
   state: string; // Two-letter state code, e.g. "IL".
   zip?: string; // Optional filter on each office's OWN ZIP. Throws (naming the ZIPs the city
     // really has) rather than returning [] when nothing matches.
+  after?: string; // coverage.nextCursor of an earlier answer to the same call
 }
 
 /** What getLifeQuote takes. Every field is an axis of State Farm's own rate
@@ -170837,14 +171130,15 @@ interface StatefarmBusinessCoverage {
      * state; State Farm indexes this directory BY CITY and not by ZIP (its agent sitemap carries
      * 51 state, 6,675 city and 19,111 agent URLs and no ZIP-keyed URL at all), so `zip` is an
      * optional filter over the city's offices rather than a radius search. Returns every office
-     * the city publishes in the directory's own order — there is no paging and no result cap (177
-     * for Chicago, 17 for Springfield IL, 1 for Homer AK). `zip` is always five digits even though
-     * State Farm publishes ZIP+4 on most offices, with the full form kept in `zipPlus4`, so
-     * comparing on it actually works. NEVER returns an empty array: a city State Farm does not
-     * index is answered by the site with HTTP 200 and its generic locator page, so that case
-     * THROWS `StatefarmCityNotIndexed` naming the closest slugs the state really publishes (State
-     * Farm abbreviates some — "corona-dl-mar", "lk-havasu-cty" — and its own slug is always
-     * accepted as `city`). A ZIP that matches no office in the city throws a DIFFERENT error,
+     * the city publishes in the directory's own order — no result cap (177 for Chicago, 17 for
+     * Springfield IL, 1 for Homer AK); with a `limit`, pass `coverage.nextCursor` back as `after`
+     * in the query for the next ones. `zip` is always five digits even though State Farm publishes
+     * ZIP+4 on most offices, with the full form kept in `zipPlus4`, so comparing on it actually
+     * works. NEVER returns an empty array: a city State Farm does not index is answered by the
+     * site with HTTP 200 and its generic locator page, so that case THROWS
+     * `StatefarmCityNotIndexed` naming the closest slugs the state really publishes (State Farm
+     * abbreviates some — "corona-dl-mar", "lk-havasu-cty" — and its own slug is always accepted as
+     * `city`). A ZIP that matches no office in the city throws a DIFFERENT error,
      * `StatefarmZipNotInCity`, naming the ZIPs it does list — the two are separate classes because
      * they say opposite things about the city, so "no agent in that ZIP" can never be mistaken for
      * a misspelt city.
@@ -175477,6 +175771,7 @@ interface TargetStore {
 interface TargetStoreSearch {
   query: string;
   stores: TargetStore[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -175844,7 +176139,9 @@ interface ListCoverage {
 
     /**
      * Searches the store-locator for nearby Targets by ZIP, partial ZIP, city, or street+city, and
-     * returns each store's id, slug, name, address, phone, time-zone and 14-day weekly hours.
+     * returns each store's id, slug, name, address, phone, time-zone and 14-day weekly hours. At
+     * most the 20 nearest: `coverage` says when there may be more, and a ZIP or city nearer to
+     * them lists those.
      */
     findStore(args: {query: string}): Promise<TargetStoreSearch>;
 
@@ -181573,6 +181870,7 @@ interface ListUserPlaylistsArgs {
   username?: string;
   secUid?: string;
   limit?: number;
+  after?: string; // coverage.nextCursor of an earlier answer to the same call
 }
 
 interface ListPlaylistVideosArgs {
@@ -181641,6 +181939,7 @@ interface tiktokSearchResult {
 
 interface SearchVideosArgs {
   query: string;
+  after?: string; // coverage.nextCursor of an earlier answer for the same query
 }
 
 interface tiktokUserSearchResult {
@@ -181791,6 +182090,7 @@ interface SendDirectMessageArgs {
 
 interface ListBookmarkedVideosArgs {
   count?: number;
+  after?: string; // `coverage.nextCursor` of an earlier answer, unchanged
 }
 
 interface ListConversationsArgs {
@@ -181834,6 +182134,15 @@ interface tiktokPlaybackFile {
   bitrate: number | null;
   bytes: number | null;
   qualityLabel: string | null; // SHORT side
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -181907,7 +182216,8 @@ interface tiktokPlaybackFile {
      * The playlists a TikTok creator shows on their profile — id, name, video count, cover and
      * URL. Takes a username or a secUid; a username costs one profile page first. Reads the
      * unsigned `/api/user/playlist/` door, no browser, no login. Up to 100 with limit (default
-     * 20). Throws when the account is private. Pass an id to listPlaylistVideos for the videos.
+     * 20); pass `coverage.nextCursor` back as `after` for the next ones. Throws when the account
+     * is private. Pass an id to listPlaylistVideos for the videos.
      */
     listUserPlaylists(args: ListUserPlaylistsArgs): Promise<tiktokPlaylist[]>;
 
@@ -181954,7 +182264,8 @@ interface tiktokPlaybackFile {
      * rounded stats (plays, likes, comments, shares). When TikTok has no topic page for the exact
      * query, the nearest phrase it does have one for (its search suggestions, then the query with
      * fewer words) is used and a note says which. Not TikTok's own signed-in search ranking. No
-     * browser.
+     * browser. The array carries `coverage`: pass `coverage.nextCursor` back as `after` with the
+     * same query for the next posts of the topic page, none repeated.
      */
     searchVideos(args: SearchVideosArgs): Promise<tiktokSearchResult[]>;
 
@@ -182175,12 +182486,13 @@ interface tiktokPlaybackFile {
 
     /**
      * The signed-in caller's own saved (Favorites) videos — the companion read to bookmarkVideo.
-     * Optional count (1-30, default 30). Loads the caller's TikTok profile with their session
-     * cookies, opens the Favorites tab and reads the page's own /api/user/collect/item_list/
-     * response, because that door is signature-walled to any browserless request. The caller signs
-     * in through the auth relay; Bowmark never signs up on this site.
+     * Optional count (1-30, default 30); pass `coverage.nextCursor` back as `after` for the next
+     * ones. Loads the caller's TikTok profile with their session cookies, opens the Favorites tab
+     * and reads the page's own /api/user/collect/item_list/ response, because that door is
+     * signature-walled to any browserless request. The caller signs in through the auth relay;
+     * Bowmark never signs up on this site.
      */
-    listBookmarkedVideos(args: ListBookmarkedVideosArgs, opts?: ConnectionOption): Promise<{ videos: tiktokVideoSummary[]; hasMore: boolean; warnings: string[] }>;
+    listBookmarkedVideos(args: ListBookmarkedVideosArgs, opts?: ConnectionOption): Promise<{ videos: tiktokVideoSummary[]; hasMore: boolean; warnings: string[]; coverage: ListCoverage }>;
 
     /**
      * The signed-in caller's own DM inbox — threads, last message and unread state, newest first.
@@ -187901,6 +188213,7 @@ interface ListChannelVodsArgs {
 interface ListChannelClipsArgs {
   login: string; // A Twitch channel login, e.g. "ninja" or a twitch.tv/<login> link.
   limit?: number; // Max clips to return, 1-100. Default 20.
+  after?: string; // coverage.nextCursor of an earlier answer to the same call
 }
 
 interface GetClipArgs {
@@ -188078,8 +188391,9 @@ interface TwitchFollowChannelResult {
     /**
      * Lists clips cut from a channel, ranked by Twitch's own default ordering: title, creation
      * date, view count, duration, who cut it, and the category being played. No sign-in. THROWS
-     * naming the login when Twitch has no such channel. Returns one page — up to `limit`, default
-     * 20, max 100.
+     * naming the login when Twitch has no such channel. Up to `limit`, default 20, max 100; pass
+     * `coverage.nextCursor` back as `after` for the next ones. Twitch gives the first 100 clips of
+     * a channel.
      */
     listChannelClips(args: ListChannelClipsArgs): Promise<TwitchClip[]>;
 
@@ -188160,7 +188474,8 @@ interface TwitchFollowChannelResult {
     /**
      * Lists recently watched streams and VODs for the signed-in user, newest watched first: id,
      * title, length in seconds, status, type, creation date and channel login. NEEDS the viewer's
-     * Twitch sign-in. Returns one page — up to `limit`, default 20, max 100.
+     * Twitch sign-in. Up to `limit`, default 20, max 100: Twitch has no way to ask for older ones,
+     * and `coverage.stopReason` says when there may be more.
      */
     listWatchHistory(args?: ListWatchHistoryArgs, opts?: ConnectionOption): Promise<TwitchVideo[]>;
 
@@ -191081,6 +191396,7 @@ interface va_govSearchArgs {
   type?: "health" | "benefits" | "cemetery" | "vet_center"; // default "health"
   radius?: number; // miles, default 25, max 500
   limit?: number; // default 10, max 50
+  after?: string; // coverage.nextCursor of an earlier answer to the same call
 }
 
 interface va_govFacility {
@@ -191102,6 +191418,7 @@ interface va_govSearch {
   origin: { lat: number; long: number; zip: string | null };
   facilities: va_govFacility[]; // nearest first
   totalInRadius: number;
+  coverage: ListCoverage;
 }
 
 interface va_govFacilityDetail {
@@ -191307,6 +191624,15 @@ interface va_govEventList {
   warning?: string; // present when events holds fewer than total; names both counts
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
 interface va_govGiSchoolArgs {
   name?: string;
   city?: string;
@@ -191327,7 +191653,8 @@ interface va_govGiProgramArgs {
     /**
      * VA facilities nearest a ZIP code or coordinates, nearest first ("20420" or { zip: "94107",
      * type: "benefits" }): medical centers, clinics, benefits offices, Vet Centers, cemeteries,
-     * with address, phone, hours and miles away
+     * with address, phone, hours and miles away. Pass `coverage.nextCursor` back as `after` for
+     * the next ones
      */
     findFacilities(args: string | va_govSearchArgs): Promise<va_govSearch>;
 
@@ -194512,6 +194839,7 @@ interface walmartReviewSummary {
 interface walmartProductReviews {
   summary: walmartReviewSummary;
   reviews: walmartReview[];
+  coverage: ListCoverage;
 }
 
 interface walmartProduct {
@@ -194571,6 +194899,15 @@ interface walmartSeller {
   name: string;
   rating: number | null;
   reviewCount: number;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -194646,9 +194983,10 @@ interface walmartSeller {
     /**
      * Lists what is on sale right now — Rollbacks, clearance and the site's current deal events —
      * with the sale price and the price it replaced, the way the site's own 'Rollbacks & more'
-     * savings page does.
+     * savings page does. One of the site's pages at a time: for the next, pass
+     * `rows.coverage.nextCursor` back as `after`.
      */
-    listDeals(): Promise<walmartSearchResult[]>;
+    listDeals(args?: {after?: string /* `coverage.nextCursor` of an earlier listDeals answer, unchanged */}): Promise<walmartSearchResult[]>;
 
     /**
      * Autocomplete for the search bar — what the site suggests as you type a partial word, so an
@@ -194659,9 +194997,12 @@ interface walmartSeller {
     /**
      * Reads a product's customer reviews — star rating, title, text, date, verified-purchase flag,
      * author and helpful-vote count — plus the rating breakdown (average, total count,
-     * one-through-five-star counts, recommended percentage), for an item id `search` returned.
+     * one-through-five-star counts, recommended percentage), for an item id `search` returned. 10
+     * reviews at a time, the site's most relevant first: for the next 10, pass
+     * `coverage.nextCursor` back as `after`. `coverage.available` counts the reviews with a text;
+     * `summary.totalReviewCount` counts every rating.
      */
-    listReviews(args: {itemId: string}): Promise<walmartProductReviews>;
+    listReviews(args: {itemId: string, after?: string /* `coverage.nextCursor` of an earlier answer for the same item, unchanged */}): Promise<walmartProductReviews>;
 
     /**
      * Lists every seller offering one item — Walmart itself and Marketplace sellers — with each
@@ -198692,7 +199033,22 @@ interface Product {
 
 interface SearchResults {
   products: Product[];
+  coverage: ListCoverage;
   warnings: string[];
+}
+
+interface SearchArgs {
+  query: string;
+  after?: string; // `coverage.nextCursor` of an earlier answer to the same query, unchanged
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -198710,9 +199066,12 @@ interface SearchResults {
      * with the product name they give you. Calling without a product query will fail. One item:
      * pass its product URL or its `id`, and only that item comes back. Each row carries the
      * package's `nutrition` label (calories, serving size, sodium and the rest) and `ingredients`
-     * where the store lists them.
+     * where the store lists them. 30 products at a time, the most relevant first and then the rest
+     * by how much they are bought: for the next 30, call `search({ query, after })` with
+     * `coverage.nextCursor` as `after`. Products can repeat or be missed when the store reorders
+     * its list. `coverage.available` is the store's own count for the query.
      */
-    search(query: string): Promise<SearchResults>;
+    search(query: string | SearchArgs): Promise<SearchResults>;
   }
 }
 
@@ -201610,6 +201969,7 @@ interface XNotification {
 interface ListFollowersArgs {
   handle: string;
   limit?: number;
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same list, unchanged
 }
 
 interface XListSummary {
@@ -201858,33 +202218,43 @@ interface XUploadProfilePictureResult {
 
     /**
      * Reads the signed-in caller's personalized home timeline, in X's own order, scrolling until
-     * `limit` is met.
+     * `limit` is met. The array also carries `coverage` (X states no total): pass
+     * `rows.coverage?.nextCursor` back as `after` for the next ones, up to 400 in all; null when
+     * nothing new came.
      */
-    listHomeFeed(args?: {limit?: number}, opts?: ConnectionOption): Promise<XTweet[]>;
+    listHomeFeed(args?: {limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer for the same list, unchanged */}, opts?: ConnectionOption): Promise<XTweet[]>;
 
     /**
      * Reads the signed-in caller's saved bookmarks, newest saved first, scrolling until `limit` is
-     * met.
+     * met. The array also carries `coverage` (X states no total): pass `rows.coverage?.nextCursor`
+     * back as `after` for the next ones, up to 400 in all; null when nothing new came.
      */
-    listBookmarks(args?: {limit?: number}, opts?: ConnectionOption): Promise<XTweet[]>;
+    listBookmarks(args?: {limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer for the same list, unchanged */}, opts?: ConnectionOption): Promise<XTweet[]>;
 
     /**
      * Reads the posts in an X List (by id or x.com/i/lists/<id> url) as the signed-in caller,
-     * scrolling until `limit` is met.
+     * scrolling until `limit` is met. The array also carries `coverage` (X states no total): pass
+     * `rows.coverage?.nextCursor` back as `after`, with the same `listId`, for the next ones, up
+     * to 400 in all; null when nothing new came.
      */
-    getListPosts(args: {listId: string, limit?: number}, opts?: ConnectionOption): Promise<XTweet[]>;
+    getListPosts(args: {listId: string, limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer for the same list, unchanged */}, opts?: ConnectionOption): Promise<XTweet[]>;
 
     /**
      * Reads the X Lists an account owns, follows or belongs to (x.com/<handle>/lists) as the
-     * signed-in caller — each List's id, name, member count and owner, ready for getListPosts.
+     * signed-in caller — each List's id, name, member count and owner, ready for getListPosts. The
+     * array also carries `coverage` (X states no total): pass `rows.coverage?.nextCursor` back as
+     * `after`, with the same `handle`, for the next ones, up to 400 in all; null when nothing new
+     * came.
      */
-    listLists(args: {handle: string, limit?: number}, opts?: ConnectionOption): Promise<XListSummary[]>;
+    listLists(args: {handle: string, limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer for the same list, unchanged */}, opts?: ConnectionOption): Promise<XListSummary[]>;
 
     /**
      * Reads the signed-in caller's notifications — likes, reposts, follows, replies, mentions and
-     * quotes — with who did it and the post it points at.
+     * quotes — with who did it and the post it points at. The array also carries `coverage` (X
+     * states no total): pass `rows.coverage?.nextCursor` back as `after` for the next ones, up to
+     * 400 in all; null when nothing new came.
      */
-    listNotifications(args?: {limit?: number}, opts?: ConnectionOption): Promise<XNotification[]>;
+    listNotifications(args?: {limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer for the same list, unchanged */}, opts?: ConnectionOption): Promise<XNotification[]>;
 
     /**
      * Sends a direct message (DM) on X / Twitter to a user by handle, as the signed-in caller —
@@ -201892,10 +202262,20 @@ interface XUploadProfilePictureResult {
      */
     sendDirectMessage(args: SendDirectMessageArgs, opts?: ConnectionOption): Promise<XDirectMessageResult>;
 
-    /** Reads an account's followers list as the signed-in caller, scrolling until `limit` is met. */
+    /**
+     * Reads an account's followers list as the signed-in caller, scrolling until `limit` is met.
+     * The array also carries `coverage` (X states no total): pass `rows.coverage?.nextCursor` back
+     * as `after`, with the same `handle`, for the next ones, up to 400 in all; null when nothing
+     * new came.
+     */
     listFollowers(args: ListFollowersArgs, opts?: ConnectionOption): Promise<XUserSummary[]>;
 
-    /** Reads who an account follows as the signed-in caller, scrolling until `limit` is met. */
+    /**
+     * Reads who an account follows as the signed-in caller, scrolling until `limit` is met. The
+     * array also carries `coverage` (X states no total): pass `rows.coverage?.nextCursor` back as
+     * `after`, with the same `handle`, for the next ones, up to 400 in all; null when nothing new
+     * came.
+     */
     listFollowing(args: ListFollowersArgs, opts?: ConnectionOption): Promise<XUserSummary[]>;
 
     /**
@@ -201966,9 +202346,11 @@ interface XUploadProfilePictureResult {
 
     /**
      * Reads the signed-in caller's trending topics from /explore — name, category and the site's
-     * own post-volume string.
+     * own post-volume string. The array also carries `coverage` (X states no total): pass
+     * `rows.coverage?.nextCursor` back as `after` for the next ones, up to 400 in all; null when
+     * nothing new came.
      */
-    listTrending(args?: {limit?: number}, opts?: ConnectionOption): Promise<XTrend[]>;
+    listTrending(args?: {limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer for the same list, unchanged */}, opts?: ConnectionOption): Promise<XTrend[]>;
 
     /** Quote-posts another X post with the signed-in caller's own added comment, by url or id. */
     quotePost(args: {url?: string, id?: string, text: string}, opts?: ConnectionOption): Promise<XQuotePostResult>;
@@ -204042,8 +204424,9 @@ interface SearchLegislationArgs {
   query: string;
   in?: "title" | "text"; // "title" (default) matches the law's name; "text" searches its full text.
   type?: string | string[]; // e.g. "KANUN", "YONETMELIK", "CB_KARARNAME", "KHK", "TEBLIGLER".
-  page?: number;
-  limit?: number;
+  page?: number; // 1-based page; the site serves at most 10 per page.
+  limit?: number; // 1-10, default 10.
+  after?: string; // coverage.nextCursor of an earlier answer for the same search; not together with `page`.
 }
 
 interface TurkishLegislation {
@@ -204094,9 +204477,10 @@ interface ListCoverage {
      * Searches Turkish legislation (mevzuat): laws (kanun), presidential decrees, regulations,
      * decree-laws, communiqués. Matches the title by default ("borçlar kanunu" → Türk Borçlar
      * Kanunu, no. 6098); in: "text" searches the full text instead. Returns number, type, Official
-     * Gazette date and number, and the mevzuat.gov.tr url.
+     * Gazette date and number, and the mevzuat.gov.tr url. Newest first, 10 per page; pass
+     * `coverage.nextCursor` back as `after` for the next ones.
      */
-    searchLegislation(args: SearchLegislationArgs): Promise<{ laws: TurkishLegislation[]; total: number; page: number }>;
+    searchLegislation(args: SearchLegislationArgs): Promise<{ laws: TurkishLegislation[]; total: number | null /* the site's own match count; null when it sent none */; page: number; coverage: ListCoverage; warnings: string[] /* what is missing from this answer; empty when nothing is */ }>;
   }
 }
 
@@ -205688,6 +206072,12 @@ interface YoutubePlaylistVideoPage {
   continuation: string | null; // pass back as { continuation } for the next page; null on the last
 }
 
+interface YoutubeAccountVideoPage {
+  videos: YoutubePlaylistVideo[];
+  continuation: string | null; // pass back as { continuation } for the next page; null on the last
+  coverage: ListCoverage;
+}
+
 interface YoutubeStreamFormat {
   itag: number;
   mimeType: string;
@@ -205740,6 +206130,15 @@ interface YoutubePlayback {
   warnings: string[]; // why a list is empty or short
   storyboard: { width: number; height: number; cols: number; rows: number; count: number; intervalMs: number; sheets: string[] } | null; // scrub-preview frames: frame i (every intervalMs) is on sheets[floor(i / (cols*rows))] at column i % cols, row floor(i / cols) % rows, each width x height px; null when YouTube sends none
   carry?: { args: { poToken: string; visitorData: string }; expiresAt: string; refusedBy: { hostSuffix: string; param: string; status: number; arg: string } }; // the PO token THIS call minted in the caller's Chrome: merge args into the next call's input to skip the mint, until expiresAt; refusedBy names the media refusal that means it went stale; absent when none was minted
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -206067,9 +206466,12 @@ interface YoutubePlayback {
      * recommendation grid, in YouTube's own order, which is what that account actually sees on
      * youtube.com right now. NEEDS A SIGN-IN and exists nowhere else: it is not in the public Data
      * API, and logged out the same request answers 200 with an EMPTY grid rather than an error.
-     * Call `bowmark.video_library.homeFeed` rather than this directly.
+     * The array also carries `coverage`: pass `rows.coverage.nextCursor` back as `after` for the
+     * next videos (videos already given are left out; YouTube draws the grid anew each time, so it
+     * never says the feed is whole). Call `bowmark.video_library.homeFeed` rather than this
+     * directly.
      */
-    listHomeFeed(input?: {limit?: number}, opts?: ConnectionOption): Promise<YoutubeSearchVideo[]>;
+    listHomeFeed(input?: {limit?: number, after?: string /* an earlier `coverage.nextCursor`, unchanged */}, opts?: ConnectionOption): Promise<YoutubeSearchVideo[]>;
 
     /**
      * The signed-in account's own YouTube home feed one page at a time, for infinite scrolling, as
@@ -206083,28 +206485,32 @@ interface YoutubePlayback {
     homeFeedPage(input?: {cursor?: string, waitForSignIn?: boolean}, opts?: ConnectionOption): Promise<YoutubeHomeFeedPage>;
 
     /**
-     * The signed-in account's Watch Later queue, newest first, paged like any playlist; `limit`
-     * keeps only the first N rows of the first page and never reads further — pass `continuation`
-     * for more. NEEDS A SIGN-IN, and a grant is issued to a capability — call
+     * The signed-in account's Watch Later queue, newest first, one page a call; `limit` keeps the
+     * first N rows of the page. Pass `coverage.nextCursor` back as `after` for the next rows,
+     * including the ones `limit` cut (`continuation` starts at YouTube's next page and passes over
+     * those). NEEDS A SIGN-IN, and a grant is issued to a capability — call
      * `bowmark.video_library.watchLater` rather than this directly. Not reachable through
      * YouTube's public Data API at all: Google removed access to the `WL` list in 2016.
      */
-    listWatchLater(input?: {continuation?: string, limit?: number}, opts?: ConnectionOption): Promise<YoutubePlaylistVideoPage>;
+    listWatchLater(input?: {continuation?: string, limit?: number, after?: string /* an earlier `coverage.nextCursor`, unchanged */}, opts?: ConnectionOption): Promise<YoutubeAccountVideoPage>;
 
     /**
-     * The videos the signed-in account has liked, newest first, paged like any playlist; `limit`
-     * keeps only the first N rows of the first page and never reads further — pass `continuation`
-     * for more. NEEDS A SIGN-IN — call `bowmark.video_library.liked` rather than this directly.
+     * The videos the signed-in account has liked, newest first, one page a call; `limit` keeps the
+     * first N rows of the page. Pass `coverage.nextCursor` back as `after` for the next rows,
+     * including the ones `limit` cut (`continuation` starts at YouTube's next page and passes over
+     * those). NEEDS A SIGN-IN — call `bowmark.video_library.liked` rather than this directly.
      */
-    listLikedVideos(input?: {continuation?: string, limit?: number}, opts?: ConnectionOption): Promise<YoutubePlaylistVideoPage>;
+    listLikedVideos(input?: {continuation?: string, limit?: number, after?: string /* an earlier `coverage.nextCursor`, unchanged */}, opts?: ConnectionOption): Promise<YoutubeAccountVideoPage>;
 
     /**
-     * What the signed-in account has watched, newest first, paged like any playlist, each row with
-     * `percentWatched` (0-100, 100 = watched to the end) when YouTube draws its progress bar.
-     * NEEDS A SIGN-IN — `bowmark.video_library.history()` is the capability over it. Per-account
-     * and starts empty.
+     * What the signed-in account has watched, newest first, one page a call, each row with
+     * `percentWatched` (0-100, 100 = watched to the end) when YouTube draws its progress bar;
+     * Shorts are not included. `limit` keeps the first N rows of the page. Pass
+     * `coverage.nextCursor` back as `after` for the next rows, including the ones `limit` cut
+     * (`continuation` starts at YouTube's next page and passes over those). NEEDS A SIGN-IN —
+     * `bowmark.video_library.history()` is the capability over it. Per-account and starts empty.
      */
-    listWatchHistory(input?: {continuation?: string, limit?: number}, opts?: ConnectionOption): Promise<YoutubePlaylistVideoPage>;
+    listWatchHistory(input?: {continuation?: string, limit?: number, after?: string /* an earlier `coverage.nextCursor`, unchanged */}, opts?: ConnectionOption): Promise<YoutubeAccountVideoPage>;
 
     /**
      * Creates an EMPTY playlist on the signed-in account and returns its id and URL. `privacy`
@@ -1243571,6 +1243977,7 @@ interface BowmarkProviders {
   railway: BowmarkProvider_railway.Unit;
   raisingcanes: BowmarkProvider_raisingcanes.Unit;
   rakuten: BowmarkProvider_rakuten.Unit;
+  ratings_food_gov_uk: BowmarkProvider_ratings_food_gov_uk.Unit;
   rawstory_com: BowmarkProvider_rawstory_com.Unit;
   realestate_com_au: BowmarkProvider_realestate_com_au.Unit;
   realtor: BowmarkProvider_realtor.Unit;
