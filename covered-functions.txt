@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,269 sites, generated 2026-12-28.
+# Every website Bowmark covers and the functions it has: 186,270 sites, generated 2026-12-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -5024,7 +5024,6 @@
 = cfec2673 get_fund_details#a47162d0 get_portfolio#99a82ecf get_transactions#1e518e20 list_assets#c0b6d534 list_funds#99a82ecf prepare_investment#f63d33a1
 = cff42f55 addToCart#c7582bdd createCart#89f67694 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#a03a732a read#b09c3d78 removeFromCart#fb52f3e0 resolveUrl#2ae161e6 searchProducts#4fe862b9
 = d008967b getActivePuzzleServe#5966bae8 getActiveSiteTheme#5966bae8 getAggregateAuctionCard#9ea1707b getAggregateMarketplace#9ea1707b getBonusPolicy#6e98919b getBotAuctionQuota#5966bae8 getBrowseLiveAuctions#3fe386aa getBrowseMarketplace#7be1128e getCardEvents#ff863642 listArtistGroupPaths#36bfe66c listArtistPaths#36bfe66c listArtistSlugs#36bfe66c listArtists#0842da5b listAuctionCards#9a07b47d listBlacklists#5966bae8 listBonusPayoutSlots#5966bae8 listCardAvailabilityGroups#5966bae8 listCardUpdates#8f6e3166 listCards#ba4bade1 read#5a09f61c searchArtistGroupCount#4c3781c7 searchArtistGroups#b1b7be0f searchCardAvailability#8ecbc50f searchCardAvailabilitySummary#65aedd1b searchCardGroups#5e152c22
-= d00e73cc search_help#bb862fcb
 = d02272ae csa_feedback#ac45f6c3 csa_get_caiq#3beae75c csa_get_controls#1778eb98 csa_get_coverage_summary#85e9c35e csa_get_mappings#59c5a061 csa_get_version#99a82ecf csa_presentation_get_description#e5ef30b6 csa_presentation_get_file#af8f3f03 csa_presentation_list#4487895d csa_search#65d94ad7 csa_search_controls#10873977 csa_search_get_artifact#92fd5cf5 csa_search_list_documents#80d2d90a csa_search_list_tags#99a82ecf
 = d03a37fc browse_articles#b7e8f4c8 list_topics#22f86705 read_article#8fa02c86 search_articles#4a92fe2e
 = d04aa5c4 add_to_collection#84be8d26 annotate_paper#86c730a9 ask_library#232ccb36 check_drift#e8deb1bc check_watches#f38ed9e4 co_author_graph#326e7161 create_collection#2a95e5a3 create_watch#92f8b233 delete_watch#c9db6822 embed_text#99ef1874 fetch_fulltext#a6ad0efa find_author#69934182 find_gaps#47a7f4b4 get_citations#a46d3d76 get_field_orientation#41eec1ff get_foundational_lineage#325b0ecf get_paper#6f9c86f9 like_paper#2e415555 list_collections#99a82ecf list_library#c8934a3b list_watches#99a82ecf preview_watch#d4b5cc2b remove_from_collection#3f06a0d5 save_paper#49b28861 search_papers#b1698651 setup_digest#2c7e4106 unsave_paper#1926a042 update_watch#20cf74c5
@@ -5428,7 +5427,6 @@
 = e0d35251 get_athlete_insights#c62f1a1e get_athlete_result#709db020 get_elevation_profile#8dcdcc41 get_race_info#b7c7162b get_race_results#78fac3de list_curated_race_issues#0a7775e1 list_race_distances#99a82ecf list_races#99a82ecf search_athletes#f9ddcede search_curated_races#f9e949fa
 = e0e73663 getCalendarItemFilters#ce9d1ef6 getGes2Menu#36bfe66c getMaterial#d5721e46 getMaterialOrPage#5168868f getPage#66013e1c getSetka#5966bae8 getSredaPost#158fd1b5 getTranslation#d2a7823e listAreas#cc26f985 listAvailableTranslations#6018430f listAvailableTranslationsGes2#e93fc350 listCalendarItems#31dd0497 listGes2Banners#36bfe66c listGes2Marquees#5966bae8 listGes2News#36bfe66c listMaterialSearchSuggestions#a41cdd68 listPageImages#c7296cd6 listPages#59d11bd8 listSredaPosts#2d4c4d49 listTours#ccfbeec3 read#47c4ae82 searchMaterialFilters#62a7916a searchMaterials#f83052b8
 = e0fc10c0 getCollectionStats#04d5315a getNode#f25cfcc3 getProductVariation#44245997 listAllowedCountries#36bfe66c listCategories#b62a4dd8 listContentNodes#b62a4dd8 listContentTypes#1b6b05a9 listLoginClients#5966bae8 listMediaItems#d4d83afd listMenuItems#d4d83afd listMenus#d4d83afd listPaFrequency#b62a4dd8 listPages#d4d83afd listPlugins#d4d83afd listPostFormats#d4d83afd listPosts#d4d83afd listProductCategories#d4d83afd listProductTags#d4d83afd listProductTypes#d4d83afd listProducts#d4d83afd listRefunds#d4d83afd listRegisteredScripts#1b6b05a9 listRegisteredStylesheets#1b6b05a9 listRevisions#d4d83afd read#f695e60b
-= e10a5966 divan_get_category_products#3aee19a3 divan_get_pick_up_points#544adc85 divan_get_product#41deb670 divan_get_product_bestsellers#f4903a0e divan_get_product_cross_sell#53b9ef1a divan_get_product_delivery_date#53b9ef1a divan_get_product_delivery_pickup#53b9ef1a divan_get_product_outlets#53b9ef1a divan_get_product_preorder#53b9ef1a divan_get_product_recommendation#6b28ed47 divan_get_product_reviews#ebd71ff9 divan_get_product_sell_points#53b9ef1a divan_get_promo_by_category#ae6c8723 divan_get_promo_products#edc67a18 divan_get_region_hints#96afaec8 divan_get_sell_point#cf0aade0 divan_get_similar_products#1a089286 divan_search_products#d4342f9b divan_search_sell_points#1dbedbf8
 = e11ec624 createCart#89f67694 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPromoProducts#dc97b874 read#e9effdf2 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
 = e1238b31 find_in_transcript#d33e0156 find_in_videos#a30bf056 get_account_status#a6449078 get_spoken_context#89198639 get_transcript_section#f8bab718 get_transcripts_batch#6290c987 get_video_comments#4716c8cf get_video_details#e5efb406 get_youtube_transcript#01c3cec2 latest_from_channels#344e8468 list_channel_videos#95658e34 rank_channels_by_topic#3fe7c855 rank_videos_by_topic#d53a404c search_spoken_words#b3377ee3 search_youtube_videos#7fdaea10 spoken_mentions_over_time#2b57e3c7
 = e134bf3c getPage
@@ -50947,7 +50945,6 @@ acemagic.com	bbc58b40
 acemembersonly.myshopify.com	a9af6443
 acemetaphor.shop	bbc58b40
 acemixer.com	05a9bb9e
-acemobile.fr	d4328d3f
 acemodelcardecals.com	bb34c1bd
 acepokersolutions.com	05a9bb9e
 acepremiums.com	bb34c1bd
@@ -83322,7 +83319,6 @@ divalighting.com	05a9bb9e
 divalingerie-swimwear.myshopify.com	a9af6443
 divan.by	ef38af1d
 divan.com.ua	35420b46
-divan.ru	e10a5966
 divani.store	a8234137
 divaninr1.lv	05a9bb9e
 divanlito.com	bbc58b40
@@ -96662,6 +96658,7 @@ futurewellness.co.uk	bb34c1bd
 futuristicmerch.myshopify.com	a9af6443
 futuristspeaker.myshopify.com	a9af6443
 futurixlabs.com	bbc58b40
+futurumgroup.com	da39a3ee
 futurz4x4.in	bbc58b40
 fuumuui.com	bbc58b40
 fuwangceramic.com	05a9bb9e
@@ -110652,7 +110649,7 @@ ireneshimizu.com	bb34c1bd
 irenklairie.ua	05a9bb9e
 irestore-wholesale.myshopify.com	a9af6443
 irestore.com.tw	05a9bb9e
-irestorelaser.com	bbc58b40
+irestorelaser.com	61e64875
 irestorestuff.com	bb34c1bd
 irfanoglumotor.com	05a9bb9e
 irfantraders.pk	bb34c1bd
@@ -122986,7 +122983,7 @@ loja-inciclo.myshopify.com	61e64875
 loja.myshopify.com	a9af6443
 lojaarenagames.com.br	05a9bb9e
 lojaaudacce.com.br	bbc58b40
-lojaavante.com	bbc58b40
+lojaavante.com	61e64875
 lojabasique.com.br	c32228dc
 lojaboaforma.com.br	06f08d57
 lojaboutiquedoboleiro.com.br	fc552df4
@@ -149985,6 +149982,7 @@ purpleunited.com	97e5c747
 purpose-coffee-co.myshopify.com	a9af6443
 purposefulplaybox.myshopify.com	a9af6443
 purposegrit.myshopify.com	a9af6443
+purposewrecker.com	da39a3ee
 purpulhair.co.za	bb34c1bd
 purpuremakeup.com	bbc58b40
 purpuremayorista.com	bbc58b40
@@ -152036,6 +152034,7 @@ reasn.com	a8234137
 reasonclothing.com	bbc58b40
 reasound.myshopify.com	a9af6443
 reaspack.cz	2042c0d0
+reassurez-moi.fr	da39a3ee
 reatec.ch	bbc58b40
 reatonfood.eu	a306a5a7
 reaven.co	bbc58b40
@@ -166024,6 +166023,7 @@ spellbinders.co.uk	bbc58b40
 spellbinders.com	97e5c747
 spellbinderspaperarts.com	97e5c747
 spellboundgalleries.com	bb34c1bd
+spellingjoy.com	da39a3ee
 spellingsafari.com	d4328d3f
 spellsync.com	5e42c0c8
 speltrollet.se	a8234137
@@ -177428,7 +177428,6 @@ timesunionplus-store.myshopify.com	a9af6443
 timetackle.com	c891bb20
 timetimer.com	bbc58b40
 timetravelrecords.myshopify.com	a9af6443
-timetta.com	d00e73cc
 timevision.pk	bb34c1bd
 timevisionsme.com	bb34c1bd
 timex-philippines.myshopify.com	a9af6443

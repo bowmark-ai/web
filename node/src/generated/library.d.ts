@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: cfc5addb6a4d0a6ff1786fdd9a7324d5a93097a392c2c07ae4d54d9bbb833dc9
+// Manifest version: a54f10a6ae928c5de04bf4c1e3bb29d44ae05bc9ac85053cd8b62adc13614f6a
 // 103 capabilities, 1353 providers, 8685 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,091 sites under bowmark.sites, 691,744 functions, sharing 6,977 interface(s).
@@ -118003,7 +118003,7 @@ interface MapquestPlaceSummary {
 interface MapquestSearchArgs {
   query: string;
   near: { latitude: number; longitude: number };
-  highlyRated?: boolean; // only highly rated and reviewed
+  highlyRated?: boolean; // only places rated 4 or more out of 5, with a review
   page?: number; // from 1; 10 rows a page, 4 pages at most
 }
 

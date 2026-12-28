@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: cfc5addb6a4d0a6ff1786fdd9a7324d5a93097a392c2c07ae4d54d9bbb833dc9
+// Manifest version: a54f10a6ae928c5de04bf4c1e3bb29d44ae05bc9ac85053cd8b62adc13614f6a
 // 8657 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "cfc5addb6a4d0a6ff1786fdd9a7324d5a93097a392c2c07ae4d54d9bbb833dc9",
+  "version": "a54f10a6ae928c5de04bf4c1e3bb29d44ae05bc9ac85053cd8b62adc13614f6a",
   "units": {
     "address_validation": {
       "defs": {
@@ -170436,15 +170436,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchPlaces": "00f5a578baaa2f94",
-        "getPlace": "e904cc14856c2ea9",
-        "getPlaceReviews": "6e6eb79eb1e7b2c1",
-        "reverseGeocode": "d811090685f21a8d",
-        "geocodeAddress": "655ec3904141d8c4",
-        "getDirections": "b479d4d3b3012926",
-        "suggestPlaces": "e0b0060ab99ca843",
-        "signup": "059002d93b6ad1f8",
-        "confirmSignup": "be58422add351dcb"
+        "searchPlaces": "6460af752262ebc7",
+        "getPlace": "4c56d3df864cc8da",
+        "getPlaceReviews": "ee2d8ab8897b42f1",
+        "reverseGeocode": "455588b5bd05efd2",
+        "geocodeAddress": "a90c5c15893afb3a",
+        "getDirections": "1a659c356c358f3c",
+        "suggestPlaces": "23e702e3ad9e5002",
+        "signup": "f99fd1bf82f4f940",
+        "confirmSignup": "5ff6e890639cf8a8"
       }
     },
     "providers.marianatek": {
