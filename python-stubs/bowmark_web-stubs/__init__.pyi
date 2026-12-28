@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1bf69d065a6b4cbbb0c6876464d947854c8d8b60a36fb79ecadf1b14e627d383
+# Manifest version: 8c49650e83b718419c44ffa2707f54462cf1c9111d1286de47d4fb0d0f51b633
 # 103 capabilities, 1355 providers, 8688 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -9110,6 +9110,8 @@ class Prv_alibaba_1688_A1688Offer_Out_seller_Out(TypedDict):
 class Prv_aliexpress_SearchArgs_In(TypedDict):
     query: str
     sort: NotRequired[Literal["best_match"] | Literal["top_sales"] | Literal["price_low"] | Literal["price_high"]]
+    country: NotRequired[str]
+    currency: NotRequired[str]
     minPrice: NotRequired[float]
     maxPrice: NotRequired[float]
     page: NotRequired[float]
@@ -149971,9 +149973,10 @@ class Prv_aliexpress(Protocol):
 
     async def search(self, args: Prv_aliexpress_SearchArgs_In, /) -> list[Prv_aliexpress_aliexpressProduct_Out]:
         """Searches AliExpress by keyword, up to 60 products a page: title, price, rating, review
-        count, sold count and link. Can sort by most ordered or by price, filter by price in US
-        dollars, and turn pages: pass `coverage.nextCursor` back as `after` for the next, up to
-        page 60. The order moves between two asks, so drop repeats by `id`.
+        count, sold count and link. Can sort by most ordered or by price, filter by price, list
+        what a shopper in another country can buy there in its own money (`country`,
+        `currency`), and turn pages: pass `coverage.nextCursor` back as `after` for the next, up
+        to page 60. The order moves between two asks, so drop repeats by `id`.
         """
 
     async def getProduct(self, args: Prv_aliexpress_GetProductArgs_In, /) -> Prv_aliexpress_aliexpressProductDetail_Out:

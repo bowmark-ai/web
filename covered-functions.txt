@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,288 sites, generated 2026-12-28.
+# Every website Bowmark covers and the functions it has: 186,285 sites, generated 2026-12-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -971,7 +971,6 @@
 = 27d97029 create_collection#73ac2d73 create_folder#6490360d create_smart_collection#e954983f delete_collection#df6e0c41 delete_folder#8f487a8e get_collection#f83e533e get_content#78c55a0c get_folder#de1385b0 list_collections#1bd3c6a5 list_contents#983f5944 list_folders#6a4045f3 list_rule_options#6401d874 list_sitemaps#945944ad process_collection#e9e317fd remove_contents_from_collection#c9b52cd5 update_collection#c53c451c update_folder#de9c85a2 update_smart_collection#169d295b
 = 27dd7d87 growsurf_program_design_advisor#1b09d2c9
 = 27de9691 lp_quote_by_license_plate#5d7d2ebf
-= 27dec469 get_subscribe_link#30b1b0ae get_upcoming_events#30b1b0ae search_calendars#303d1e2f
 = 27ece241 get_card_content#94f663e7 get_card_image#ec78a899 get_cards_content#4076bb24 get_cards_image#5453b43f get_collection_items#cbff99f8 get_explore_feed#500b2a4e get_highlights#c66b761e get_library_overview#2c948c7c get_recent_public#f62bdd28 get_user_profile#9c5d81d8 search_library#498f1ee4 search_public#5d5b6b4f
 = 28028c42 catalog#b42c6832 describe_type#f9c17c0e document#19e74640 media#3698a646 product#81fea96d search#852dbc64 tag#8ebbc3b9 theme#7660c059
 = 28052873 getAmGiftCardPreview#50771620 getAmGiftCardSetting#36bfe66c getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#3611b708 resolveUrl#2ae161e6 searchProducts#1ef8cc87
@@ -4872,7 +4871,6 @@
 = c91632f8 find_similar_properties#2e9f4643 get_market_stats#47a1c059 get_property_detail#2310743c search_articles#05e9df66 search_neighbourhoods#68d864f7 search_properties#17e6ef03 search_properties_by_description#1751d7fa
 = c9231113 getBaseStore#36bfe66c getGiftCardVerifyPlafond#aafa9299 getIsGiftCardEnable#5966bae8 getLogout#36bfe66c getProduct#1f2df331 getProductReferences#a49b062d getProductReviews#a49b062d getProductsFaFamily#c3d70bb4 getRegions#77832910 getStoreInfo#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c read#677b0040 searchProducts#5ac04471 searchProductsSuggestions#c6cf6a7d
 = c935a1d0 getBlogPost#dd9c79ac getBlogPostsGroupedByCategories#5966bae8 getBrand#48e2b2d8 getBrandsLetter#5966bae8 getCatalogProduct#f2656810 getCmsAdvancedPage#e54705bb getCurrentSwitcherLocation#5966bae8 getPage#2281b221 getProduct#1f2df331 getShippingSettlements#5db2fcaf getStoreInfo#36bfe66c getStores#5966bae8 listAdvancedMainMenuItemsTree#c682c09c listAdvancedMainMenuList#8e17eef9 listBlogCategoryList#04d4fff0 listBlogPostList#07d5e056 listBrands#ead05575 listCategories#36bfe66c listCategoryProducts#f692c99c listCmsAdvancedPageList#85bf910b listCmsAdvancedPageTree#83839c72 listDeliveryTimeTypeList#5966bae8 read#56a13c7e resolveUrl#2ae161e6 searchProducts#49c72d4e
-= c93fa5b4 get_boat_details#f69d7923 get_booking_link#f12f22be search_boats#9ca1a05c show_boats#812d3012
 = c94ea3d8 get_blog_post#1e9b303f get_case_study#bdefa534 get_pricing#71c74fdd list_blog_posts#dda6f60c list_case_studies#83592297 list_competitor_comparisons#99a82ecf list_integrations#99a82ecf list_solutions#99a82ecf recommend_solution#0fcadd52 search_content#44bfda3e
 = c9567ae9 subscribe_newsletter#cc875524
 = c958a008 dafontstyle_search_fonts#27b6b827
@@ -5044,7 +5042,6 @@
 = d0a6b73d ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getScentProducts get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listScentFamilies lookup_catalog#1b7541e7 matchScent search_catalog#00f04bbe update_cart#e19c1555 update_checkout#b07b0bbe
 = d0ca6c24 submit_lead#879f1890
 = d0cb3f08 find#4fd2cff4 get_address#36d1e1d5 get_block#192e200b get_chart#42d364a3 get_fees#a95f5222 get_network#a95f5222 get_rich_list#edb0291d get_supply#a95f5222 get_transaction#5b686685
-= d0d4b269 get_region_details#ca1be0d1 get_route_details#b4083e17 get_trail_conditions#154e7c8c get_trail_details#8e66fd13 get_trail_status#154e7c8c list_filter_values#51fa620d list_tags#3bbcc62e list_trails_in_region#2bdf0bac popular_trails_in_area#00c35f59 recent_trail_reports#f477031b render_map#df8f433d search_pois_near_location#60e12b6b search_regions_near_location#1aa916e9 search_routes_near_location#f13cc4ad search_trails_near_location#d1419e93 search_trails_within_bounds#08b57067
 = d0d5587e addToCart#9b23d0df createCart#50771620 getAmastyShippingRates#36bfe66c getBanner#4e13b87e getBestSellerCollection#5966bae8 getCollection#36a25af0 getCurrentCategory#5966bae8 getDependencyState#c486a81e getFaq#8b2e0927 getLookbookAttributes#434754b1 getPage#2281b221 getProduct#1f2df331 getRecentCategories#9e96f478 getSemanticRecommendations#5b4246b7 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listFaqCategories#36bfe66c listGoogleReviews#5966bae8 listInstagramPhotos#5966bae8 listLookbookCategories#5966bae8 listLookbookColors#bbdd08d5 listLookbookStyles#bbdd08d5 listLookbooks#33df1c5f read#c58e3059 removeFromCart#05e842d7 resolveUrl#2ae161e6 searchProducts#5ac04471
 = d1057e4c register_user_complete#ccc1b057 register_user_start#8a4c4442
 = d10a5711 findTeams getGame getNews getPlayer getPollRankings getScoreboard getTeamRoster getTeamSchedule listPlayerRankings listTeamCommits listTeamRecruitingRankings listTransferPortal searchPlayers
@@ -74910,7 +74907,6 @@ click2kart.co.in	bbc58b40
 click2pharmacy.co.uk	bb34c1bd
 click4fans.co.uk	bb34c1bd
 clickajobs.com	e812a692
-clickandboat.com	c93fa5b4
 clickandbook.com	a184f14b
 clickandgrow.com	bbc58b40
 clickatkitchen.com.au	05a9bb9e
@@ -158278,7 +158274,6 @@ schaumaiercontainer.myshopify.com	a9af6443
 schaumburg-boomers-store.myshopify.com	a9af6443
 schaumburgspecialties.com	bb34c1bd
 schaumrollenmanufaktur.myshopify.com	a9af6443
-schedjoules.com	27dec469
 schee.shop	bbc58b40
 scheels.com	fa32ea46
 schego.myshopify.com	a9af6443
@@ -179062,7 +179057,6 @@ trailerpartsnz.com	bbc58b40
 trailersdownunder.com.au	05a9bb9e
 trailerwarehousetownsville.com.au	bb34c1bd
 trailfitsa.co.za	bb34c1bd
-trailforks.com	d0d4b269
 trailgridpro.com	bbc58b40
 trailherostore.myshopify.com	a9af6443
 trailiner.myshopify.com	a9af6443

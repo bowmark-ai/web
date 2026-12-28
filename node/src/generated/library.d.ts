@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1bf69d065a6b4cbbb0c6876464d947854c8d8b60a36fb79ecadf1b14e627d383
+// Manifest version: 8c49650e83b718419c44ffa2707f54462cf1c9111d1286de47d4fb0d0f51b633
 // 103 capabilities, 1355 providers, 8716 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,096 sites under bowmark.sites, 691,814 functions, sharing 6,983 interface(s).
@@ -13700,8 +13700,10 @@ interface AliexpressCheckoutHandoff {
 interface SearchArgs {
   query: string; // A word AliExpress does not know still gets products, unrelated ones: check titles.
   sort?: "best_match" | "top_sales" | "price_low" | "price_high"; // Default best_match. top_sales is most ordered first. A price sort orders each page by itself and leaves products out: a cheaper one can be on a later page or under another sort.
-  minPrice?: number; // US dollars.
-  maxPrice?: number; // US dollars.
+  country?: string; // Who is buying, as two letters: "DE". Default "US". Only products on sale there are listed, so ask here for the country getProduct will be asked for.
+  currency?: string; // What prices are in, minPrice and maxPrice too: "EUR". Default "USD".
+  minPrice?: number; // In `currency`.
+  maxPrice?: number; // In `currency`.
   page?: number; // From 1 to 60, up to 60 products each. Default 1. A product can be on two pages: compare `id`.
   after?: string; // coverage.nextCursor of an earlier answer for the same search, instead of `page`.
 }
@@ -13711,7 +13713,7 @@ interface aliexpressProduct {
   title: string;
   price: number; // The card's own price, sale price when there is one. Never a stand-in 0: a result whose price could
     //  not be read is left out of the list.
-  currency?: string; // "USD" unless AliExpress says otherwise.
+  currency?: string; // The one asked for: "USD" by default.
   deal?: string; // Set when `price` holds only inside a bundle offer, e.g. "Dollar Express" (several items bought together). `url` is then the offer's page; getProduct gives the price of one alone.
   rating?: number;
   review_count?: number; // Exact below 1000. Above, AliExpress prints "2K+" and this is 2000.
@@ -13892,9 +13894,10 @@ interface aliexpressWishlistItem {
   interface Unit {
     /**
      * Searches AliExpress by keyword, up to 60 products a page: title, price, rating, review
-     * count, sold count and link. Can sort by most ordered or by price, filter by price in US
-     * dollars, and turn pages: pass `coverage.nextCursor` back as `after` for the next, up to page
-     * 60. The order moves between two asks, so drop repeats by `id`.
+     * count, sold count and link. Can sort by most ordered or by price, filter by price, list what
+     * a shopper in another country can buy there in its own money (`country`, `currency`), and
+     * turn pages: pass `coverage.nextCursor` back as `after` for the next, up to page 60. The
+     * order moves between two asks, so drop repeats by `id`.
      */
     search(args: SearchArgs): Promise<aliexpressProduct[]>;
 

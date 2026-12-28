@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 1bf69d065a6b4cbbb0c6876464d947854c8d8b60a36fb79ecadf1b14e627d383
+// Manifest version: 8c49650e83b718419c44ffa2707f54462cf1c9111d1286de47d4fb0d0f51b633
 // 8688 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "1bf69d065a6b4cbbb0c6876464d947854c8d8b60a36fb79ecadf1b14e627d383",
+  "version": "8c49650e83b718419c44ffa2707f54462cf1c9111d1286de47d4fb0d0f51b633",
   "units": {
     "address_validation": {
       "defs": {
@@ -18019,6 +18019,20 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "currency",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "minPrice",
               "schema": {
                 "k": "number"
@@ -18220,16 +18234,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "3476ef71f4dddc6b",
-        "getProduct": "91dbbcd6b91eb57e",
-        "listReviews": "e79d1e2ebdd7b586",
-        "getStore": "ab0f791a9e36d25c",
-        "listStoreProducts": "70674deaa61d1fc8",
-        "listCart": "0be2be5482836b50",
-        "addToCart": "8fe700a9f7ae4dbb",
-        "listOrders": "de198c6e6ce3294c",
-        "listCategories": "0ab1a9f3c9306522",
-        "listWishlist": "939937b85c9ecb14"
+        "search": "8d23315955e00726",
+        "getProduct": "ebd3655462e4a32a",
+        "listReviews": "28e4d9aad578f04f",
+        "getStore": "c57962f04b3ba9c9",
+        "listStoreProducts": "0ec60cb721cdb18e",
+        "listCart": "2a2649199724fbc5",
+        "addToCart": "8d0dc6264a82f3a9",
+        "listOrders": "121981a1934f2bf4",
+        "listCategories": "611758ecd71e7cb8",
+        "listWishlist": "614c03ee2c128544"
       }
     },
     "providers.allied": {
