@@ -7,6 +7,167 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.159.0 (2026-12-28)
+
+**Websites**
+
+- +5 websites, +894 functions, -6 websites, -747 functions. 186,268 websites and 2,128,678 functions in all.
+
+Added:
+
+- 5 websites, functions not listed yet:
+  - curricanes.com
+  - datatalks.club
+  - gymbeam.com
+  - manmatters.com
+  - swimmingpoolchemicals.co.uk
+
+Changed:
+
+- 32 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 1p.sg
+  - anycubicofficial.com.br
+  - armotechusa.shop
+  - ashopofthings.com
+  - bennii.com
+  - bigshinyballs.com
+  - bodylab.nl
+  - braintumourresearch.org
+  - cyclespot.net
+  - defjam.com
+  - earthingharmony.com
+  - elwoodclothing.com
+  - feno.co
+  - gogadgets.co.za
+  - hepha.com
+  - hitschies.de
+  - lillemartine.no
+  - magicspoon.com
+  - miniso.pk
+  - nativepath.com
+  - pawpremiere.com
+  - qwertycases.com
+  - roschic.com
+  - sportscraft.com.au
+  - sunski.com
+  - teachabags.com
+  - theartment.com
+  - themanechoice.com
+  - vapedinnerlady.com
+  - volksusa.store
+  - willisjudd.com.au
+  - wuka.co.uk
+- 16 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - baybridal.nz
+  - elclcd.com
+  - hex.store
+  - igloocoolers.com
+  - ivapegreat.com
+  - kurlon.com
+  - levoit.com
+  - linefriendssquare.us
+  - metaldetectingstuff.com
+  - momastore.org
+  - mygardenflag.com
+  - myjukebox.com
+  - nakedcph.com
+  - polkadots.pk
+  - rootandbones.com
+  - zavonix.com
+- 15 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 15e-organic.com
+  - affthehype.com
+  - busbyandfox.com
+  - buybookbook.com
+  - draperjames.com
+  - essence-garden.de
+  - guesswheretrips.com
+  - inheritco.com
+  - ironandresin.com
+  - neomwellbeing.com
+  - rocksteppers.com
+  - soffiplanet.ro
+  - superanimestore.com
+  - swimoutlet.com
+  - vapeboss.co.id
+- 15 websites, each changed `addToCart`, `removeFromCart`:
+  - babydo.ee
+  - bauer-kompressoren.de
+  - bijurdelimon.com
+  - coversandall.com
+  - fernandoswinehouse.pt
+  - highspiritsuae.com
+  - kaffeebohne365.de
+  - kovkacom.com.ua
+  - mekonomen.se
+  - petertysonelectricals.co.uk
+  - rapidssl.com
+  - raywaregroup.com
+  - schamotte-shop.de
+  - vitadrogerie.ch
+  - worldofwallpaper.com
+- 13 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - 8-bits.cl
+  - billyreid.com
+  - clebastien.com
+  - deliawhisky.de
+  - mac-center.com
+  - nopalera.co
+  - odettecollective.com
+  - okanui.com
+  - peesafe.com
+  - shadesbyerickuster.com
+  - theprettyhotmess.com
+  - unicpharma.com.br
+  - woodbrass.be
+- 2 websites, each added `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`; removed `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - aecksa.com
+  - reefperfumes.com
+- 2 websites, each changed `catalog_lookup`, `catalog_search`, `get_product`, `lookup_catalog`, `search_catalog`:
+  - abraryz.com
+  - wixstor.com
+- audd.io: added `add_stream`, `buy_bonus_requests`, `create_renewal_payment`, `delete_stream`, `get_account_status`, `get_amount_owed`, `get_api_docs`, `get_api_token`, `get_billing_history`, `get_profile`, `get_stream_callback_url`, `get_usage_stats`, `list_plans`, `list_streams`, `make_api_request`, `recognize_song_from_url`, `rotate_api_token`, `set_stream_callback_url`, `subscribe_to_plan`, `update_stream_url`; removed `search_audd`
+- gpc.pe: added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- breakfinder.surf: added `compare_spots`, `get_my_spots`, `get_my_windows`, `get_progress`, `get_season`, `get_session`, `get_session_track`, `get_sessions`, `list_sessions`, `list_swell_alerts`, `where_to_surf`; changed `best_spots`, `search_spots`, `spot_forecast`
+- convert3d.org: added `convert_3d_model`, `get_conversion_status`, `list_3d_formats`, `send_feedback`; removed `convert_3d_file`, `create_download`, `track_viewer_event`
+- emperionstore.com: added `createCart`
+- tesla.com: added `estimatePrice`, `getShopProduct`, `planTrip`
+- google.com: added `findRecentlyOpened`
+- enuygun.com: added `get_booking_lookup_link`; changed `bus_get_reservations`, `flight_get_reservations`, `flight_request_refund_receipt`, `flight_send_refund_mail`; removed `bus_cancel_viewonly`, `bus_get_reservation_detail`, `bus_reservation_reissue`, `bus_send_invoice_mail`, `bus_send_refund_mail`, `bus_send_ticket_mail`, `car_cancel_viewonly`, `car_get_reservation_detail`, `car_rental_reservation_reissue`, `car_send_invoice_mail`, `car_send_refund_mail`, `car_send_ticket_mail`, `flight_cancel_viewonly`, `flight_checkin`, `flight_get_reservation_detail`, `flight_send_invoice_mail`, `flight_send_ticket_mail`, `flight_ticket_reissue`
+- riverdata.org: added `get_drought_status`, `get_reservoir_status`, `get_river_status`, `search_rivers`
+- sqd.dev: added `portal_bitcoin_get_analytics`, `portal_bitcoin_query_transactions`, `portal_debug_hyperliquid_query_replica_commands`, `portal_debug_query_blocks`, `portal_debug_resolve_time_to_block`, `portal_evm_get_analytics`, `portal_evm_get_contract_activity`, `portal_evm_get_contract_deployment`, `portal_evm_get_ohlc`, `portal_evm_query_logs`, `portal_evm_query_token_transfers`, `portal_evm_query_traces`, `portal_evm_query_transactions`, `portal_get_head`, `portal_get_network_info`, `portal_get_recent_activity`, `portal_get_time_series`, `portal_get_wallet_summary`, `portal_hyperliquid_get_analytics`, `portal_hyperliquid_get_ohlc`, `portal_hyperliquid_query_fills`, `portal_list_networks`, `portal_resolve_entity`, `portal_solana_get_analytics`, `portal_solana_query_instructions`, `portal_solana_query_transactions`, `portal_substrate_get_analytics`, `portal_substrate_query_calls`, `portal_substrate_query_events`, `portal_tron_query_logs`, `portal_tron_query_transactions`; removed `query_docs_filesystem_sqd_documentation`, `search_sqd_documentation`, `submit_feedback`
+- eurokos.lt: changed `addToCart`
+- ukmeds.co.uk: changed `addToCart`, `listConditions`, `removeFromCart`
+- bettwaesche-mit-stil.de: changed `addToCart`, `removeFromCart`, `searchXsearchCategories`
+- donotage.org: changed `commerce_cart_link_create`
+- oswiki.xyz: changed `get_oswiki_offers`
+- krisshop.com: changed `getAllInterests`, `listMpOfferStates`
+- vibration.fr: changed `getDefaultZoneType`, `getInfos`, `getRadio`, `listRadiosHosts`
+- vanengelen.com: changed `getInstallmentPlans`
+- kazaarfragrances.com: changed `getScratchCardsTotal`
+- deus.com.gh: changed `listAmbrandlist`, `listAmbrandslider`
+- metaratings.tj: changed `listAuthorsDashboard`, `listAuthorsSimple`, `listBonusSliders`, `listBonusesOnAdditionalPage`
+- original-bootcamp.com: changed `listBookieRelevantCamps`
+- chicagotribune.com: changed `listContentNodes`, `listEntitlementRestrictions`, `listFeatures`, `listLocations`
+- psicologiaymente.com: changed `listDirectories`, `listFooterFeaturedProfessionals`, `read`
+- millident.ru: changed `listMenus`
+- luhta.com: changed `listStoreLocation`
+- historyworm.com: changed `listTopEtiketler`
+- luxalgo.com: changed `quant_backtest_script`, `quant_save_script`
+- dutch-headshop.nl: changed `searchProducts`
+- ch4nnels.com: removed `start_checkout`
+
+Removed:
+
+- yami.com: `about`, `add_to_cart`, `checkout`, `get_bti_result`, `get_trending_products`, `link_yami_account`, `report_missing_capability`, `search_products`, `start_bti_quiz`, `submit_bti_answers`, `view_cart`
+- kwlt.net: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- zgames.sa: `createCart`, `getBlogAuthor`, `getBlogCategory`, `getBlogPost`, `getBlogTag`, `getPage`, `getProduct`, `getStoreInfo`, `listBlogCategories`, `listBlogComments`, `listBlogPosts`, `listBlogTags`, `listCategories`, `listCategoryProducts`, `read`, `resolveUrl`, `searchProducts`, `searchViewMoreFilter`
+- nexscope.ai: `nexscope_1688_product_billboard`, `nexscope_1688_product_detail`, `nexscope_1688_product_search`, `nexscope_1688_search_by_image`, `nexscope_amazon_alexa_search`, `nexscope_amazon_asin_keywords`, `nexscope_amazon_broad_product_search`, `nexscope_amazon_category_lookup`, `nexscope_amazon_competitor_lookup`, `nexscope_amazon_keyword_expansion`, `nexscope_amazon_keyword_intelligence`, `nexscope_amazon_keyword_overview`, `nexscope_amazon_keyword_search_history`, `nexscope_amazon_keyword_share_of_voice`, `nexscope_amazon_market_product_detail`, `nexscope_amazon_market_product_search`, `nexscope_amazon_market_research`, `nexscope_amazon_market_statistics`, `nexscope_amazon_niche_info_by_asin`, `nexscope_amazon_niche_info_by_keyword`, `nexscope_amazon_niche_reviews_by_keyword`, `nexscope_amazon_opportunity_search_by_metrics`, `nexscope_amazon_product_database`, `nexscope_amazon_product_database_search`, `nexscope_amazon_product_detail`, `nexscope_amazon_product_discovery`, `nexscope_amazon_product_history`, `nexscope_amazon_product_price_series`, `nexscope_amazon_product_research`, `nexscope_amazon_reviews_list`, `nexscope_amazon_sales_estimates`, `nexscope_amazon_search`, `nexscope_amazon_traffic_keywords`, `nexscope_background_remover`, `nexscope_banana_2_1_image_generation`, `nexscope_banana_2_image_generation`, `nexscope_banana_3_image_generation`, `nexscope_banana_image_generation`, `nexscope_banana_pro_image_generation`, `nexscope_chuhaijiang_tiktok_ad_detail`, `nexscope_chuhaijiang_tiktok_ad_search`, `nexscope_chuhaijiang_tiktok_creator_detail`, `nexscope_chuhaijiang_tiktok_creator_rankings_commercial`, `nexscope_chuhaijiang_tiktok_creator_search`, `nexscope_chuhaijiang_tiktok_product_detail`, `nexscope_chuhaijiang_tiktok_product_rankings_most_promoted`, `nexscope_chuhaijiang_tiktok_product_rankings_new_arrivals`, `nexscope_chuhaijiang_tiktok_product_rankings_top_selling`, `nexscope_chuhaijiang_tiktok_product_related_videos`, `nexscope_chuhaijiang_tiktok_product_reviews`, `nexscope_chuhaijiang_tiktok_product_search`, `nexscope_chuhaijiang_tiktok_shop_detail`, `nexscope_chuhaijiang_tiktok_shop_rankings_top_selling`, `nexscope_chuhaijiang_tiktok_shop_related_creators`, `nexscope_chuhaijiang_tiktok_shop_related_videos`, `nexscope_chuhaijiang_tiktok_shop_search`, `nexscope_chuhaijiang_tiktok_video_detail`, `nexscope_chuhaijiang_tiktok_video_reviews`, `nexscope_chuhaijiang_tiktok_video_search`, `nexscope_data_alibaba1688_image_search`, `nexscope_data_alibaba1688_product_detail`, `nexscope_data_amazon_product_detail`, `nexscope_data_amazon_search`, `nexscope_data_cj_ad_creative_ads_search`, `nexscope_data_dl_product_search`, `nexscope_data_eh_shopify_store_query`, `nexscope_data_eh_temu_product_query`, `nexscope_data_et_batch_product_detail`, `nexscope_data_fm_product_rank_top_selling`, `nexscope_data_fm_product_search`, `nexscope_data_gb_temu_goods_detail`, `nexscope_data_gb_temu_goods_search`, `nexscope_data_gb_temu_site_list`, `nexscope_data_google_trend_get_trend_by_keys`, `nexscope_data_jm_product_discovery`, `nexscope_data_js_keywords_by_keyword`, `nexscope_data_js_keywords_historical_search_volume`, `nexscope_data_kd_product_detail`, `nexscope_data_kd_product_rank`, `nexscope_data_kd_shop_detail`, `nexscope_data_lazada_product_detail`, `nexscope_data_mp_ozon_product_search`, `nexscope_data_rg_detection_patent_design`, `nexscope_data_sf_keyword_overview`, `nexscope_data_shopee_product_detail`, `nexscope_data_tiktok_shop_product_detail`, `nexscope_data_yy_shopee_get_product_infos`, `nexscope_design_similarity_search`, `nexscope_ebay_search`, `nexscope_etsy_category_search`, `nexscope_etsy_product_query`, `nexscope_etsy_store_query`, `nexscope_geekbi_temu_category_list`, `nexscope_geekbi_temu_category_search`, `nexscope_geekbi_temu_goods_detail`, `nexscope_geekbi_temu_goods_search`, `nexscope_geekbi_temu_site_list`, `nexscope_gemini_omni_flash_video_generation`, `nexscope_google_ai_mode_search`, `nexscope_google_patent_search`, `nexscope_google_trends_by_keywords`, `nexscope_google_trends_by_time`, `nexscope_gpt_image_2_5_generation`, `nexscope_gpt_image_2_6_flare_generation`, `nexscope_gpt_image_2_6_generation`, `nexscope_gpt_image_2_generation`, `nexscope_happywan_video_generation`, `nexscope_image_captioning`, `nexscope_image_translation`, `nexscope_image_upscale`, `nexscope_mercado_market_intelligence`, `nexscope_mercado_product_selection`, `nexscope_minimax_h3_image_fast_generation`, `nexscope_minimax_h3_image_generation`, `nexscope_ozon_category_products`, `nexscope_ozon_category_search`, `nexscope_ozon_keyword_mining`, `nexscope_ozon_market_keyword_search`, `nexscope_ozon_product_detail`, `nexscope_ozon_product_detail_search`, `nexscope_ozon_product_search`, `nexscope_ozon_shop_search`, `nexscope_page_lighthouse`, `nexscope_patent_core_bibliography`, `nexscope_patent_description_data`, `nexscope_patent_detailed_bibliography`, `nexscope_patent_family_data`, `nexscope_patent_legal_status_data`, `nexscope_patent_search`, `nexscope_product_description_generator`, `nexscope_product_scene_variations`, `nexscope_ruiguan_detection_patent_design`, `nexscope_seedance_2_0_fast_video_generation`, `nexscope_seedance_2_0_video_generation`, `nexscope_seedance_2_5_video_generation`, `nexscope_seedream_5_5_image_generation`, `nexscope_seedream_5_pro_image_generation`, `nexscope_seo_ai_top_cited_domains`, `nexscope_seo_backlink_overview`, `nexscope_seo_backlink_records`, `nexscope_seo_keyword_expand`, `nexscope_seo_keyword_metrics`, `nexscope_seo_referring_domains`, `nexscope_seo_search_volume_country_distribution`, `nexscope_shopee_product_detail`, `nexscope_shopee_product_search`, `nexscope_shopify_product_query`, `nexscope_shopify_store_query`, `nexscope_temu_category_search`, `nexscope_temu_product_source_query`, `nexscope_text_trademark_detector`, `nexscope_tiktok_batch_product_detail`, `nexscope_tiktok_creator_analytics`, `nexscope_tiktok_new_product_rank`, `nexscope_tiktok_product_analytics`, `nexscope_tiktok_product_analytics_api`, `nexscope_tiktok_product_discovery`, `nexscope_tiktok_product_search`, `nexscope_tiktok_shop_product_detail`, `nexscope_tiktok_top_selling_products`, `nexscope_tiktok_video_analytics`, `nexscope_tiktok_video_rank`, `nexscope_tiktok_video_search`, `nexscope_utility_patent_detector`, `nexscope_walmart_search`, `nexscope_web_search`, `nexscope_zhihuiya_patent_image_search`
+- quicktype.io: `quicktype`
+- cotabllas.com: `testcheckoutmcp20250101`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.158.0 (2026-12-28)
 
 **Websites**

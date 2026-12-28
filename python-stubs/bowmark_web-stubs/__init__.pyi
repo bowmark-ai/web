@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 79a2bc7ef8f3c99cb31839f2a9a8fc8e6dd860d0ab79f017aa80040564eb5b98
+# Manifest version: 46b832b75512b9c5853e90d3fa73a6d0ac7fe13bf2dd5ed75e28ea66f1fdc3bc
 # 103 capabilities, 1352 providers, 8651 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -139967,6 +139967,7 @@ class Prv_wunderground_WundergroundActiveStorms_Out_storms_item_Out(TypedDict):
     longitude: float | None
     updatedAt: str | None
     url: str
+    pageUrl: str | None
 
 class Prv_wunderground_WundergroundStorm_Out(TypedDict):
     stormId: str
@@ -157051,9 +157052,11 @@ class Prv_cheapflights(Protocol):
         price-ascending. Interaction-gated: the prices only exist after the site's own live poll
         completes, so this is not fetchable as static HTML. 50 at a time: ask for more with
         `limit` (500 at most), or pass `coverage.nextCursor` back as `after`, e.g. { from:
-        "SFO", to: "JFK", depart: "2027-03-01", after: flights.coverage.nextCursor }. Each call
-        prices the search again, so one call with a bigger `limit` reads the list straighter
-        than several.
+        "SFO", to: "JFK", depart: "2027-03-01", after: flights.coverage.nextCursor }. A search
+        the site had not finished pricing hands back the cursor "unfinished": passing it
+        searches again and gives the list from its cheapest row, in place of the rows you had.
+        Each call prices the search again, so one call with a bigger `limit` reads the list
+        straighter than several.
         """
 
     async def getBookingOptions(self, flight: Prv_cheapflights_KayakFlight_In, /) -> list[Prv_cheapflights_KayakBookingOption_Out]:
@@ -177872,9 +177875,11 @@ class Prv_kayak(Protocol):
         price-ascending. Interaction-gated: the prices only exist after the site's own live poll
         completes, so this is not fetchable as static HTML. 50 at a time: ask for more with
         `limit` (500 at most), or pass `coverage.nextCursor` back as `after`, e.g. { from:
-        "SFO", to: "JFK", depart: "2027-03-01", after: flights.coverage.nextCursor }. Each call
-        prices the search again, so one call with a bigger `limit` reads the list straighter
-        than several.
+        "SFO", to: "JFK", depart: "2027-03-01", after: flights.coverage.nextCursor }. A search
+        the site had not finished pricing hands back the cursor "unfinished": passing it
+        searches again and gives the list from its cheapest row, in place of the rows you had.
+        Each call prices the search again, so one call with a bigger `limit` reads the list
+        straighter than several.
         """
 
     async def getBookingOptions(self, flight: Prv_kayak_KayakFlight_In, /) -> list[Prv_kayak_KayakBookingOption_Out]:
@@ -184295,9 +184300,11 @@ class Prv_momondo(Protocol):
         price-ascending. Interaction-gated: the prices only exist after the site's own live poll
         completes, so this is not fetchable as static HTML. 50 at a time: ask for more with
         `limit` (500 at most), or pass `coverage.nextCursor` back as `after`, e.g. { from:
-        "SFO", to: "JFK", depart: "2027-03-01", after: flights.coverage.nextCursor }. Each call
-        prices the search again, so one call with a bigger `limit` reads the list straighter
-        than several.
+        "SFO", to: "JFK", depart: "2027-03-01", after: flights.coverage.nextCursor }. A search
+        the site had not finished pricing hands back the cursor "unfinished": passing it
+        searches again and gives the list from its cheapest row, in place of the rows you had.
+        Each call prices the search again, so one call with a bigger `limit` reads the list
+        straighter than several.
         """
 
     async def getBookingOptions(self, flight: Prv_momondo_KayakFlight_In, /) -> list[Prv_momondo_KayakBookingOption_Out]:

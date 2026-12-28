@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 79a2bc7ef8f3c99cb31839f2a9a8fc8e6dd860d0ab79f017aa80040564eb5b98
+// Manifest version: 46b832b75512b9c5853e90d3fa73a6d0ac7fe13bf2dd5ed75e28ea66f1fdc3bc
 // 103 capabilities, 1352 providers, 8679 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,091 sites under bowmark.sites, 691,842 functions, sharing 6,976 interface(s).
@@ -39492,8 +39492,10 @@ interface CheapflightsMarketOption {
      * price-ascending. Interaction-gated: the prices only exist after the site's own live poll
      * completes, so this is not fetchable as static HTML. 50 at a time: ask for more with `limit`
      * (500 at most), or pass `coverage.nextCursor` back as `after`, e.g. { from: "SFO", to: "JFK",
-     * depart: "2027-03-01", after: flights.coverage.nextCursor }. Each call prices the search
-     * again, so one call with a bigger `limit` reads the list straighter than several.
+     * depart: "2027-03-01", after: flights.coverage.nextCursor }. A search the site had not
+     * finished pricing hands back the cursor "unfinished": passing it searches again and gives the
+     * list from its cheapest row, in place of the rows you had. Each call prices the search again,
+     * so one call with a bigger `limit` reads the list straighter than several.
      */
     search(query: KayakQuery & CheapflightsMarketOption): Promise<KayakFlight[]>;
 
@@ -106333,7 +106335,9 @@ interface KayakMarketOption {
      * Interaction-gated: the prices only exist after the site's own live poll completes, so this
      * is not fetchable as static HTML. 50 at a time: ask for more with `limit` (500 at most), or
      * pass `coverage.nextCursor` back as `after`, e.g. { from: "SFO", to: "JFK", depart:
-     * "2027-03-01", after: flights.coverage.nextCursor }. Each call prices the search again, so
+     * "2027-03-01", after: flights.coverage.nextCursor }. A search the site had not finished
+     * pricing hands back the cursor "unfinished": passing it searches again and gives the list
+     * from its cheapest row, in place of the rows you had. Each call prices the search again, so
      * one call with a bigger `limit` reads the list straighter than several.
      */
     search(query: KayakQuery & KayakMarketOption): Promise<KayakFlight[]>;
@@ -125837,7 +125841,9 @@ interface MomondoMarketOption {
      * Interaction-gated: the prices only exist after the site's own live poll completes, so this
      * is not fetchable as static HTML. 50 at a time: ask for more with `limit` (500 at most), or
      * pass `coverage.nextCursor` back as `after`, e.g. { from: "SFO", to: "JFK", depart:
-     * "2027-03-01", after: flights.coverage.nextCursor }. Each call prices the search again, so
+     * "2027-03-01", after: flights.coverage.nextCursor }. A search the site had not finished
+     * pricing hands back the cursor "unfinished": passing it searches again and gives the list
+     * from its cheapest row, in place of the rows you had. Each call prices the search again, so
      * one call with a bigger `limit` reads the list straighter than several.
      */
     search(query: KayakQuery & MomondoMarketOption): Promise<KayakFlight[]>;
@@ -202593,7 +202599,7 @@ interface WundergroundRadarMap {
 
 interface WundergroundActiveStorms {
   count: number;
-  storms: { stormId: string; name: string; basin: string | null; category: string | null; maxWindMph: number | null; pressure: string | null; movement: string | null; latitude: number | null; longitude: number | null; updatedAt: string | null; url: string }[];
+  storms: { stormId: string; name: string; basin: string | null; category: string | null; maxWindMph: number | null; pressure: string | null; movement: string | null; latitude: number | null; longitude: number | null; updatedAt: string | null; url: string; pageUrl: string | null /* the storm's own page; null while wunderground.com has none, so no track */ }[];
   url: string;
 }
 
