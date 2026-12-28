@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,253 sites, generated 2026-12-28.
+# Every website Bowmark covers: 186,259 sites, generated 2026-12-28.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -46968,6 +46968,7 @@ aldoshoes.com	aldoshoes.com	16
 aldoshoes.com.my	aldoshoes.com.my	14
 aldoshoes.com.ph	ALDO Philippines Official Online Store	22
 aldoshoes.com.tr	aldoshoes.com.tr	14
+aldoshoes.me	aldoshoes.me	14
 aldoshoes.pk	aldoshoes.pk	14
 aldousbio.com	Aldous - ES	22
 aldousbio.pt	aldousbio.pt	14
@@ -54364,7 +54365,7 @@ badgerstatebrewing.myshopify.com	Badger State Brewing	10
 badgirlsadvice.com.au	Bad Girls Advice™	6
 badgleymischka.com	Badgley Mischka	22
 badi-culture.myshopify.com	BADI Culture	10
-badinka.com	BADINKA	9
+badinka.com	BADINKA	22
 badkranenwinkel.nl	Badkranenwinkel.nl	10
 badlandmusicgroup.myshopify.com	Badland Music Group	10
 badlands-off-road-park.myshopify.com	Badlands Off Road Park	10
@@ -59684,6 +59685,7 @@ bmt-officesupply-hub.myshopify.com	BMT OfficeSupply Hub	8
 bmtcusa.com	Bmtcusa	4
 bmwinesandmore.myshopify.com	BM Wines	10
 bmwmotomichigan.com	BMW Motorcycles Southeast Michigan	6
+bmwnorthwest.com	bmwnorthwest.com	3
 bmwparts613.myshopify.com	BMW Parts 613	10
 bmwsklep.pl	Bmwsklep	4
 bmwusa.com	BMW USA	5
@@ -76726,7 +76728,7 @@ dimensional-energy-store.myshopify.com	Dimensional Energy Store	10
 dimensionaloutletfurniture.com	dimensionaloutletfurniture.com	14
 dimensioncalculator.myshopify.com	dimensioncalculator	10
 dimeon.com.ua	Dimeon	5
-dimercom.mx	Dimercom	11
+dimercom.mx	Dimercom	12
 dimers-com.myshopify.com	Dimers Shop	10
 dimers.com	dimers.com	10
 dimito.com	DIMITO INTERNATIONAL	22
@@ -85536,7 +85538,7 @@ fantasiacards.de	fantasiacards.de	14
 fantasiamoda.it	fantasiamoda.it	14
 fantasiamoda.myshopify.com	Fantasia Moda	10
 fantasias-miguel-store.myshopify.com	Fantasías Miguel	10
-fantasiasmiguel.com	fantasiasmiguel.com	16
+fantasiasmiguel.com	fantasiasmiguel.com	1
 fantasie.com	Fantasie	22
 fantasium.com	Fantasium	22
 fantasize.net	fantasize.net	10
@@ -91405,6 +91407,7 @@ gaudibebe.com	Gaudi Bebe	22
 gaudieandco.com	Gaudie and Company	24
 gaudiknopf.de	Gaudiknopf	22
 gaudirswim.com	Gaudir Swim	24
+gaugedb.com	gaugedb.com	7
 gaultmillau.ch	gaultmillau.ch	22
 gaultsdeli.co.nz	Gault's Deli	6
 gaumayapaints.com	Gaumaya Paints	6
@@ -106574,7 +106577,7 @@ jewelrynetworkinc.com	Jewelry Network Inc	6
 jewelryrider.com	JewelryRider	6
 jewelryshopnew.myshopify.com	jewelryshopnew	10
 jewelryshopping.com	jewelryshopping.com	10
-jewelrystoresnetwork.com	jewelrystoresnetwork.com	1
+jewelrystoresnetwork.com	jewelrystoresnetwork.com	14
 jewelrysuppliesbyaboli.myshopify.com	Jewelry Supplies	10
 jewelrysuppliez.com	Jewelry SupplieZ	6
 jewelrywale.com	Jewelry Wale	22
@@ -112906,7 +112909,7 @@ lakloha.com	LakLoha.com	6
 lakloppa.myshopify.com	Lakloppa Sportswear	10
 lakmeindia.com	lakmeindia.com	14
 lakmesalon.in	lakmesalon.in	14
-lakoh.com	lakoh	9
+lakoh.com	lakoh	22
 lakotahoneylodge.myshopify.com	LakotaHoneyLodge	10
 lakoulaonlineshop.myshopify.com	LAKOULA	10
 lakpura.com	lakpura.com	14
@@ -119587,7 +119590,7 @@ maitrecorbeau.myshopify.com	Maître Corbeau's shop	10
 maitrelucas.fr	Maitrelucas	4
 maitrepierre.myshopify.com	Maitrepierre	10
 maitridesigns.in	Maitri designs	22
-maiwa.com	MAIWA	9
+maiwa.com	MAIWA	24
 maizic.com	maizic	24
 majasportswear.com	MAJA SPORTWEAR	24
 majeestic.com	majeestic.com	6
@@ -131809,7 +131812,7 @@ nordurequipment.myshopify.com	My Store	10
 nordwearshop.myshopify.com	Nordwearshop	10
 nordwolle.com	M.S. Nordwolle GmbH	24
 norea-mediemisjons-nettbutikk.myshopify.com	Noreas nettbutikk	10
-norev.com	Norev	9
+norev.com	Norev	22
 norfolk-admirals-hockey.myshopify.com	Norfolk Admirals Hockey	10
 norfolk-bbq.myshopify.com	Norfolk bbq	10
 norfolkbeds.co.uk	Norfolk Beds	6
@@ -132387,6 +132390,7 @@ nstcmadultcatalog.myshopify.com	Adult Class Store 🎶 🪕🎻	10
 nsteaset.com	Nsteaset	4
 nstsports.myshopify.com	nst-sports	10
 nsv-store-1847.myshopify.com	NSV STORE	10
+nsw.gov.au	New South Wales licences and planning (nsw.gov.au)	2
 nsxkc1-fd.myshopify.com	Stories by Leia Bookshop	10
 nt-souvenirs-gifts.myshopify.com	NT Souvenirs & Gifts	10
 nt0naz-gv.myshopify.com	Redd Ink Publishing	10
@@ -133420,6 +133424,7 @@ offroadarmor.com	Offroad Armor Offroad Accessories	6
 offroadchampions.myshopify.com	offroadchampions	10
 offroadsource.com	Offroad Source	22
 offroadtradingco.com	Offroad Trading Company®	22
+offroadusa.com	offroadusa.com	14
 offscriptstore.com	OFF SCRIPT	22
 offsetco.myshopify.com	OFFSET | Shwa	10
 offsetyoyo.com	offsetyoyo.com	14
@@ -134304,7 +134309,7 @@ onepeace-online.jp	ONE PEACE ONLINE	22
 onepeak-medical.myshopify.com	OnePeak Medical	10
 onepeloton.com	onepeloton.com	4
 onepiece-universe.com	One Piece Universe - The Best Store for One Piece Merchandise	6
-onepiece.com	Onepiece	9
+onepiece.com	Onepiece	22
 onepoundeliquid.com	LiQuid	22
 oneprotest.myshopify.com	One Protest	10
 oneractive.com	Oner Active - ROW	22
@@ -134758,7 +134763,6 @@ openrangestore.myshopify.com	Open Range Store	10
 openreality.co.uk	Open Reality	6
 openrecyclemap.org	openrecyclemap.org	5
 openrent.co.uk	OpenRent	2
-openreview.net	openreview.net	3
 openreviews.io	openreviews.io	5
 openroad4wd.com	Openroad4wd	22
 openrouter.ai	openrouter.ai	3
@@ -161384,7 +161388,7 @@ stick-enterprises-store.myshopify.com	Stick Enterprises Store	10
 stick-tea.myshopify.com	STICKTEA ITALIA - P.IVA 01565910054	10
 stickandball.myshopify.com	Stick & Ball	10
 stickerboost.com	Sticker Boost	6
-stickerbox.com	Stickerbox	9
+stickerbox.com	Stickerbox	22
 stickerdad-shirtmama.myshopify.com	StickerDad & ShirtMama	10
 stickerfab.com	StickerFab	22
 stickerfule.myshopify.com	Stickerfule	10
@@ -168648,6 +168652,7 @@ thegolfsocietyus.com	thegolfsocietyus.com	16
 thegolftrolleystore.co.uk	The Golf Trolley Store	6
 thegolfwarehouse.com.au	The Golf Warehouse	22
 thegood.cloud	Thegood	4
+thegoodapi.com	thegoodapi.com	19
 thegoodbug.com	thegoodbug.com	14
 thegoodchocolate.com	The Good Chocolate	6
 thegooddeck.myshopify.com	The Good Deck	10
@@ -171558,7 +171563,7 @@ tkdsa.com	ACE Taekwon-Do Centre	6
 tkees.com	TKEES	24
 tkesweden.se	TKE Sweden Webstore	6
 tkhairandbeauty.co.uk	Tkhairandbeauty	4
-tkhotpick.com	Tkhotpick	9
+tkhotpick.com	Tkhotpick	22
 tklbows-morellc.myshopify.com	TKL Bows&More LLC	10
 tkleighauthor.com	tkleighauthor.com	10
 tkmakademi.com	Tkmakademi	4
@@ -177997,6 +178002,7 @@ vibriance.com	Vibriance	22
 vibrolandia.com	Vibrolandia	24
 vibros.co.uk	Vibros	4
 vic-and-jo-tea-co.myshopify.com	Vic and Jo Tea Co.	10
+vic.gov.au	Victoria liquor licences (vic.gov.au)	1
 vicambounion.myshopify.com	Victorian Ambulance Union Incorporated	10
 viccenza.com.br	Viccenza	4
 vice-vertu.myshopify.com	Liquidation Vice & Vertu	10

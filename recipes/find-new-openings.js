@@ -17,6 +17,10 @@
 //   Calgary            first-time food and drink business licences (data.calgary.ca)
 //   Toronto            new food business licences, with the business phone and a person who holds
 //                      the licence (open.toronto.ca)
+//   Victoria, AU       new and transferred liquor licences, with the licensee, as of the end of each
+//                      month (vic.gov.au)
+//   New South Wales    new liquor licences with their licensee, and council applications to build or
+//                      fit out a cafe, restaurant or bar (nsw.gov.au)
 // Anywhere else is refused with that list.
 //
 // With `find: "pest-citations"` it lists instead the open places inspectors cited for rats, mice,
@@ -29,7 +33,8 @@
 // Outside the US, `contactsInput` is for reference: find-local-business-contacts reads US numbers.
 //
 // Output: `places` (newest first), each { name, address, city, region, postalCode, event, date,
-// distanceMiles, owner, ownerTitle, phone, email (Florida only), source, contactsInput } where `contactsInput` goes
+// distanceMiles, owner, ownerTitle, phone, email (Florida only), licensee (Australia), source,
+// contactsInput } (a planned NSW place has no name and no contactsInput) where `contactsInput` goes
 // straight into find-local-business-contacts or business-profile `rows`; `total`, `areas` (one row
 // per source with its status), `chainsLeftOut` and `warnings`.
 
@@ -62,7 +67,7 @@ if (lat === null || lon === null) {
   const near = text(input.near);
   if (!near) throw new Error('Say where: { "near": "7551 W 99th St, Bridgeview, IL" } or { "lat": 41.71, "lon": -87.81 }.');
   const ukPostcode = /\b([A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2})\s*(,\s*(uk|united kingdom|england|scotland|wales))?$/i.exec(near)?.[1];
-  const abroad = !!ukPostcode || /,\s*(uk|united kingdom|england|scotland|wales|northern ireland|canada)\s*$|,\s*(AB|ON)(\s+[A-Z]\d[A-Z]\s*\d[A-Z]\d)?\s*$/i.test(near);
+  const abroad = !!ukPostcode || /,\s*(uk|united kingdom|england|scotland|wales|northern ireland|canada|australia)\s*$|,\s*(AB|ON)(\s+[A-Z]\d[A-Z]\s*\d[A-Z]\d)?\s*$|,\s*(VIC|NSW)(\s+\d{4})?\s*$/i.test(near);
   let hit = null;
   if (ukPostcode) hit = await bowmark.providers.postcodes_io.lookup(ukPostcode).catch(() => null);
   if (!hit && !abroad) hit = await bowmark.providers.census.geocodeAddress(near);
@@ -100,7 +105,10 @@ const nearTexas = lat > 25.8 && lat < 36.6 && lon > -106.7 && lon < -93.5;
 const nearUk = lat > 49.8 && lat < 60.9 && lon > -8.7 && lon < 1.8;
 const inCalgary = miles(51.05, -114.07) <= radiusMiles + 15;
 const inToronto = miles(43.7, -79.39) <= radiusMiles + 15;
-if (!inChicago && !nearIllinois && !inNyc && !nearFlorida && !nearTexas && !nearUk && !inCalgary && !inToronto) throw new Error("find-new-openings covers Chicago, the rest of Illinois (liquor licenses), New York City, Florida, Texas, the United Kingdom, Calgary and Toronto today; this point is outside them.");
+// The two states meet on the Murray, so a point near the river asks both registers.
+const nearVictoria = lat > -39.2 && lat < -33.9 && lon > 140.9 && lon < 150.1;
+const nearNsw = lat > -37.6 && lat < -28.1 && lon > 140.9 && lon < 153.7;
+if (!inChicago && !nearIllinois && !inNyc && !nearFlorida && !nearTexas && !nearUk && !inCalgary && !inToronto && !nearVictoria && !nearNsw) throw new Error("find-new-openings covers Chicago, the rest of Illinois (liquor licenses), New York City, Florida, Texas, the United Kingdom, Calgary, Toronto, Victoria and New South Wales today; this point is outside them.");
 const meters = Math.round(radiusMiles * 1609.34);
 
 const jsonBody = (page) => page?.json ?? JSON.parse(String(page?.content ?? "").replace(/^```\w*\n?|```[\s\S]*$/g, "").trim() || "null");
@@ -108,9 +116,10 @@ const read = async (url) => jsonBody(await bowmark.read.page(url, { maxChars: 30
 const title = (s) => text(s).replace(/\s+/g, " ").toLowerCase().replace(/(^|[\s('&/-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/'(S|T)\b/g, (_, a) => `'${a.toLowerCase()}`).replace(/\b(Llc|Inc|Bbq|Ii|Iii)\b/g, (x) => x.toUpperCase());
 const person = (n) => !!text(n) && !/\b(llc|inc|corp|corporation|company|co|ltd|lp|llp|lllp|trust|holdings|group|entity|enterprises?|management|hospitality|minor|owners|unknown|trus|investors?|investments?|fund|attached)\b|\d/i.test(n) && text(n).split(/\s+/).length >= 2;
 // Brands no independent would trade under, matched at the start of the name.
-const CHAIN = /^(greggs|costa coffee|pret a manger|tesco|sainsbury'?s|caff[eè] nero|german doner kebab|mcdonald'?s|starbucks|dunkin'?|chipotle|wingstop|popeyes|domino'?s|pizza hut|kfc|taco bell|burger king|chick-fil-a|jimmy john'?s|jersey mike'?s|potbelly|panera|sweetgreen|culver'?s|portillo'?s|walgreens|cvs|7-?eleven|dollar (general|tree)|sam'?s club|applebee'?s|olive garden|buffalo wild wings|hooters|sonic drive|little caesars|firehouse subs|seven brew|7 brew|tim hortons|jack in the box|subway|whataburger|raising cane'?s|dairy queen|five guys|panda express|in-n-out|zaxby'?s|smoothie king|papa john'?s|marco'?s pizza)\b/i;
+const CHAIN = /^(liquorland|bws|dan murphy'?s|first choice liquor|vintage cellars|woolworths|coles|hungry jack'?s|red rooster|guzman y gomez|grill'?d|betty'?s burgers|nando'?s|boost juice|greggs|costa coffee|pret a manger|tesco|sainsbury'?s|caff[eè] nero|german doner kebab|mcdonald'?s|starbucks|dunkin'?|chipotle|wingstop|popeyes|domino'?s|pizza hut|kfc|taco bell|burger king|chick-fil-a|jimmy john'?s|jersey mike'?s|potbelly|panera|sweetgreen|culver'?s|portillo'?s|walgreens|cvs|7-?eleven|dollar (general|tree)|sam'?s club|applebee'?s|olive garden|buffalo wild wings|hooters|sonic drive|little caesars|firehouse subs|seven brew|7 brew|tim hortons|jack in the box|subway|whataburger|raising cane'?s|dairy queen|five guys|panda express|in-n-out|zaxby'?s|smoothie king|papa john'?s|marco'?s pizza)\b/i;
 // Brands that are also everyday words or names count only when they are the whole name.
 const BRAND_ONLY = /^(costa|pret|co-?op|asda|lidl|subway|wendy'?s|chili'?s|shell|bp|mobil|marathon|speedway|circle k|casey'?s( general store)?|jewel([- ]osco)?|target|walmart|costco|aldi|hampton inn|hilton|hyatt|marriott|holiday inn)( (gas|gas station|food ?mart|mart|store|supercenter|sandwiches))?( ?#? ?\d+)?$/i;
+const COMPANY = /\b(pty|ltd|limited|proprietary|club|inc|incorporated|association|society|trust|holdings|group|company|corporation|rsl|league|co-?operative|council|university|school|church|foundation)\b/i;
 const found = [];
 const add = (row) => found.push(row);
 const CAP = 20000;
@@ -326,6 +335,83 @@ if (find === "openings" && nearUk) {
   });
 }
 
+// The registers stop at their state lines, and the ACT has none of its own here.
+if (find === "openings" && (nearNsw || nearVictoria)) {
+  const beyond = [
+    miles(-35.3, 149.13) <= radiusMiles + 12 && "the ACT",
+    lon < 153.7 && lat + radiusMiles / 69 > -28.9 && lon > 141 && "Queensland",
+    lon - radiusMiles / 55 < 141 && "South Australia",
+  ].filter(Boolean);
+  if (beyond.length) warnings.push(`This circle reaches ${beyond.join(" and ")}, which is not read, so places there are not listed.`);
+}
+
+// ---- Victoria: new and transferred liquor licences ---------------------------------------
+if (find === "openings" && nearVictoria) {
+  await source("victoria-liquor-licences", async () => {
+    const rows = [];
+    let after, answer;
+    do {
+      answer = await bowmark.providers.vic_gov_au.newLiquorLicences({ latitude: lat, longitude: lon, radiusMiles, since, until, limit: 1000, ...(after ? { after } : {}) });
+      rows.push(...answer.places);
+      after = answer.coverage.nextCursor;
+    } while (after && rows.length < CAP);
+    // A comparison across several months cannot say which month a change happened in.
+    const wide = !!answer.asOf && Date.parse(answer.asOf) - Date.parse(answer.comparedWith) > 45 * 864e5;
+    if (answer.asOf && answer.latestFile < until) warnings.push(`Victoria's latest monthly licence list is dated ${answer.latestFile}, so licences granted after it are not listed yet.`);
+    if (wide) warnings.push(`Victorian changes are those between the lists of ${answer.comparedWith} and ${answer.asOf}; the lists give no day, so those places are undated.`);
+    if (answer.asOf && answer.comparedWith > since) warnings.push(`No Victorian list is dated before ${since}, so changes are counted only from ${answer.comparedWith}.`);
+    if (!answer.asOf) warnings.push(`Victoria publishes licences monthly and no file is dated between ${since} and ${until}${answer.latestFile ? ` (the latest is ${answer.latestFile})` : ""}, so no Victorian place is listed. Ask an earlier since.`);
+    for (const r of rows) {
+      const kind = r.category.replace(/\s+(licence|permit)$/i, "");
+      // Victoria writes a person surname first.
+      const [last, ...given] = title(r.licensee).split(" ");
+      const owner = person(r.licensee) && !COMPANY.test(r.licensee) ? [...given, last].join(" ") : null;
+      const unnamed = /^(to be (advised|confirmed)|tba|tbc)$/i.test(text(r.name));
+      add({ name: unnamed ? "Name to be advised" : title(r.name || r.licensee), planned: unnamed, address: title(r.address), city: title(r.suburb), region: "VIC", postalCode: r.postcode, distanceMiles: r.distanceMiles, event: `${r.change === "new" ? "New liquor licence" : "Liquor licence moved to a new licensee"} (${kind})${wide ? ` between ${answer.comparedWith} and ${answer.asOf}` : ""}`, date: wide ? null : answer.asOf, owner, ownerTitle: owner ? "Licensee" : null, licensee: r.licensee, phone: null, source: "Liquor Control Victoria monthly licence list" });
+    }
+  });
+}
+
+// ---- New South Wales: new liquor licences and council applications --------------------------
+if (find === "openings" && nearNsw) {
+  await source("nsw-liquor-licences", async () => {
+    const rows = [];
+    let after, month;
+    do {
+      const answer = await bowmark.providers.nsw_gov_au.newLiquorLicences({ latitude: lat, longitude: lon, radiusMiles, since, until, limit: 1000, ...(after ? { after } : {}) });
+      rows.push(...answer.places);
+      month = answer.listMonth;
+      after = answer.coverage.nextCursor;
+    } while (after && rows.length < CAP);
+    // The list of a month is as at its first day.
+    if (month && until >= `${month}-01`) warnings.push(`The latest NSW premises list is as at ${month}-01, so licences starting after that are not listed yet.`);
+    for (const r of rows) {
+      const owner = r.licenseeIsPerson ? title(r.licensee) : null;
+      add({ name: title(r.name), address: title(r.address), city: title(r.suburb), region: "NSW", postalCode: r.postcode, distanceMiles: r.distanceMiles, event: `New liquor licence (${r.licenceType.replace(/^Liquor - | licence$/gi, "")})`, date: r.startDate, owner, ownerTitle: owner ? "Licensee" : null, licensee: r.licensee, phone: null, source: "Liquor & Gaming NSW premises list" });
+    }
+  });
+  await source("nsw-planning-applications", async () => {
+    // The feeds are read by lodgement date and hold at most about two months a call.
+    const earliest = iso(Math.min(Date.parse(until), Date.now()) - 62 * 864e5);
+    const from = since < earliest ? earliest : since;
+    if (from !== since) warnings.push(`NSW council applications are read from ${from}, at most 62 days back, not from ${since}.`);
+    const rows = [];
+    let after;
+    do {
+      const answer = await bowmark.providers.nsw_gov_au.foodVenueApplications({ latitude: lat, longitude: lon, radiusMiles, since: from, until, limit: 1000, ...(after ? { after } : {}) });
+      rows.push(...answer.places);
+      if (!after) warnings.push(...answer.warnings);
+      after = answer.coverage.nextCursor;
+    } while (after && rows.length < CAP);
+    for (const r of rows) {
+      const plan = r.plans.find((p) => /restaurant|cafe|food|take ?away|pub$|small bar|kiosk/i.test(p)) ?? "food premises";
+      const street = r.address.replace(new RegExp(`\\s+${r.suburb}\\s+${r.postcode}\\s*$`, "i"), "");
+      add({ name: `Planned: ${plan}`, address: title(street), city: title(r.suburb), region: "NSW", postalCode: r.postcode, distanceMiles: r.distanceMiles, event: `Council ${r.applicationType}: ${r.status}`, date: r.lodged, owner: null, ownerTitle: null, phone: null, planned: true, source: "NSW Planning Portal" });
+    }
+    if (rows.length) warnings.push("A NSW council application states no business name and can be a change to a venue already open.");
+  });
+}
+
 // ---- Calgary: first-time business licences ----------------------------------------------
 if (find === "openings" && inCalgary) {
   await source("calgary-business-licences", async () => {
@@ -458,13 +544,14 @@ if (find === "openings" && inNyc) {
 
 if (found.some((r) => r.region === "TX" || r.region === "FL")) warnings.push("Distances for Texas and Florida places are to the center of their ZIP code, so a radius of a few miles takes or leaves whole ZIP codes.");
 if (found.some((r) => r.region === "ON")) warnings.push("Distances for Toronto places are to the middle of their postal area.");
-if (found.some((r) => r.region === "UK" || r.region === "AB" || r.region === "ON")) warnings.push("find-local-business-contacts reads US phone numbers only, so look these places up on a map for a phone.");
+if (found.some((r) => ["UK", "AB", "ON", "VIC", "NSW"].includes(r.region))) warnings.push("find-local-business-contacts reads US phone numbers only, so look these places up on a map for a phone.");
 if (!areas.length) throw new Error(`find: "${find}" has no source at this point; pest citations cover Chicago and New York City only.`);
 if (areas.every((a) => a.status === "failed")) throw new Error(`Every source failed: ${areas.map((a) => `${a.source}: ${a.error}`).join("; ")}`);
 
 // ---- One row per place: the newest record leads, the others fill its blanks ----------
 // Pest citations are of places already open, chains included: the list is who to sell to.
 const key = (r) => {
+  if (r.region === "VIC" || r.region === "NSW") return [r.region, r.postalCode, r.address, r.source === "NSW Planning Portal" ? "" : r.name].join("|").toLowerCase().replace(/[^a-z0-9|]+/g, "");
   const words = text(r.address).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w && !/^(n|s|e|w|north|south|east|west)$/.test(w));
   return `${r.region}|${r.postalCode || r.city.toLowerCase()}|${words.slice(0, 2).join(" ").replace(/(\d+)(st|nd|rd|th)\b/g, "$1")}|${r.name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 5)}`;
 };
@@ -497,7 +584,8 @@ if (accounts.length) {
     warnings.push(`Chicago's owner records could not be read, so those owners are blank: ${String(e?.message ?? e).slice(0, 160)}`);
   }
 }
-out = out.map(({ chain, account, ...r }) => ({ ...r, contactsInput: { company: r.name, address: r.address, town: r.city, region: r.region, postalCode: r.postalCode } }));
+// A planned place has no name to look up.
+out = out.map(({ chain, account, planned, ...r }) => (planned ? r : { ...r, contactsInput: { company: r.name, address: r.address, town: r.city, region: r.region, postalCode: r.postalCode } }));
 if (total > out.length) warnings.push(`${total} places matched; the newest ${out.length} are returned. Raise input.limit (at most 500) or narrow the dates.`);
 // A point near a state line is only half covered, and an empty list must not read as none opening.
 const state = await (async () => bowmark.providers.census.geographiesAtPoint({ latitude: lat, longitude: lon }))().then((g) => g?.state?.name).catch(() => null);

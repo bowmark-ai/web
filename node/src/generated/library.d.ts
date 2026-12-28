@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 52cadf9de855a0b9565528804341c5963ef1231f5b3613a9535d6d121279907f
-// 103 capabilities, 1350 providers, 8650 typed functions, 20 refused.
+// Manifest version: 90a0682b2b1e52ae25ef4a4d11bf6d83186b47e3572d6de558c746f001e825f9
+// 103 capabilities, 1352 providers, 8653 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,067 sites under bowmark.sites, 691,189 functions, sharing 6,959 interface(s).
 //
@@ -133198,6 +133198,90 @@ interface NpsArticle {
   }
 }
 
+declare namespace BowmarkProvider_nsw_gov_au {
+  // ── New South Wales licences and planning (nsw.gov.au) — the unit's own declarations, verbatim ──
+interface nsw_gov_auLicensedVenue {
+  number: string; // licence number
+  name: string; // the licence name, usually the name on the door
+  licensee: string;
+  licenseeIsPerson: boolean;
+  licenceType: string;
+  businessType: string | null;
+  address: string;
+  suburb: string;
+  postcode: string;
+  council: string;
+  latitude: number;
+  longitude: number;
+  startDate: string;
+  distanceMiles: number;
+}
+
+interface nsw_gov_auLicensedVenues {
+  places: nsw_gov_auLicensedVenue[]; // newest licence first
+  total: number;
+  listMonth: string; // YYYY-MM of the monthly list read
+  coverage: ListCoverage; // pass `coverage.nextCursor` back as `after` for the next page (null at the end)
+}
+
+interface nsw_gov_auPlannedVenue {
+  applicationNumber: string;
+  applicationType: "development application" | "complying development certificate";
+  address: string;
+  suburb: string;
+  postcode: string;
+  council: string;
+  plans: string[]; // the development types applied for
+  lodged: string;
+  status: string;
+  estimatedCost: number | null; // Australian dollars
+  latitude: number;
+  longitude: number;
+  distanceMiles: number;
+}
+
+interface nsw_gov_auPlannedVenues {
+  places: nsw_gov_auPlannedVenue[]; // newest application first
+  total: number;
+  warnings: string[];
+  coverage: ListCoverage;
+}
+
+interface nsw_gov_auPointArgs {
+  latitude: number; // a point in New South Wales
+  longitude: number;
+  radiusMiles?: number; // default 5, max 100
+  since?: string; // YYYY-MM-DD, default 60 days ago
+  until?: string; // YYYY-MM-DD, default today
+  limit?: number; // default 100, max 1000
+  after?: string; // `coverage.nextCursor` of the previous answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /** New liquor licences and planned cafes and bars near a point in New South Wales, Australia. */
+  interface Unit {
+    /**
+     * Lists the restaurants, bars, pubs and bottle shops near a point in New South Wales,
+     * Australia whose liquor licence started between two dates.
+     */
+    newLiquorLicences(args: nsw_gov_auPointArgs): Promise<nsw_gov_auLicensedVenues>;
+
+    /**
+     * Lists the council applications near a point in New South Wales, Australia to build or fit
+     * out a cafe, restaurant, takeaway or bar.
+     */
+    foodVenueApplications(args: nsw_gov_auPointArgs): Promise<nsw_gov_auPlannedVenues>;
+  }
+}
+
 declare namespace BowmarkProvider_nuget {
   // ── NuGet Gallery — the unit's own declarations, verbatim ──
 interface nugetPackage {
@@ -193265,6 +193349,63 @@ interface ListCoverage {
      * a search, and `coverage.stopReason` is then "source-cap": narrow the words for the others.
      */
     search(args: string | VestiaireSearchArgs): Promise<VestiaireSearchResult>;
+  }
+}
+
+declare namespace BowmarkProvider_vic_gov_au {
+  // ── Victoria liquor licences (vic.gov.au) — the unit's own declarations, verbatim ──
+interface vic_gov_auVenue {
+  number: string; // licence number
+  licensee: string; // the company or person holding the licence
+  name: string; // the name it trades as
+  category: string;
+  capacity: number | null;
+  address: string;
+  suburb: string;
+  postcode: string;
+  council: string;
+  latitude: number;
+  longitude: number;
+  change: "new" | "transfer"; // new: a new licence number; transfer: the licence has a new holder
+  previousLicensee: string | null;
+  distanceMiles: number;
+}
+
+interface vic_gov_auVenues {
+  places: vic_gov_auVenue[]; // new licences first, nearest first
+  total: number;
+  asOf: string | null; // date of the file read; null when no monthly file falls between since and until
+  comparedWith: string | null;
+  latestFile: string | null;
+  coverage: ListCoverage; // pass `coverage.nextCursor` back as `after` for the next page (null at the end)
+}
+
+interface vic_gov_auNewLiquorLicencesArgs {
+  latitude: number; // a point in Victoria, Australia
+  longitude: number;
+  radiusMiles?: number; // default 5, max 100
+  since?: string; // YYYY-MM-DD, default 60 days ago
+  until?: string; // YYYY-MM-DD, default today
+  limit?: number; // default 100, max 1000
+  after?: string; // `coverage.nextCursor` of the previous answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /** New and transferred liquor licences near a point in Victoria, Australia. */
+  interface Unit {
+    /**
+     * Lists the venues near a point in Victoria, Australia that newly hold a liquor licence, or
+     * whose licence moved to a new owner, from the regulator's monthly files.
+     */
+    newLiquorLicences(args: vic_gov_auNewLiquorLicencesArgs): Promise<vic_gov_auVenues>;
   }
 }
 
@@ -1243859,6 +1244000,7 @@ interface BowmarkProviders {
   npmjs: BowmarkProvider_npmjs.Unit;
   npr: BowmarkProvider_npr.Unit;
   nps: BowmarkProvider_nps.Unit;
+  nsw_gov_au: BowmarkProvider_nsw_gov_au.Unit;
   nuget: BowmarkProvider_nuget.Unit;
   nurturelife: BowmarkProvider_nurturelife.Unit;
   nutrafol: BowmarkProvider_nutrafol.Unit;
@@ -1244277,6 +1244419,7 @@ interface BowmarkProviders {
   vervecoffee: BowmarkProvider_vervecoffee.Unit;
   vessi: BowmarkProvider_vessi.Unit;
   vestiaire_collective: BowmarkProvider_vestiaire_collective.Unit;
+  vic_gov_au: BowmarkProvider_vic_gov_au.Unit;
   viewrail: BowmarkProvider_viewrail.Unit;
   villagerealtyobx: BowmarkProvider_villagerealtyobx.Unit;
   vimeo: BowmarkProvider_vimeo.Unit;

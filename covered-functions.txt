@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,253 sites, generated 2026-12-28.
+# Every website Bowmark covers and the functions it has: 186,259 sites, generated 2026-12-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3175,7 +3175,6 @@
 = 852d4721 get_acc_battle#e3d664be get_acc_rankings#991b39a5 get_competition#e53325b4 get_competition_results#3632bbdf get_council#5966bae8 get_course#22336cfd get_department_courses#678902a5 get_member#8ecbe894 get_member_acc_record#8ecbe894 get_page#31ad375b get_roster#7cd6e6f7 get_unit#80391e62 get_unit_hierarchy#5966bae8 get_unit_leaders#f52a6caf list_acc_halls#5966bae8 list_active_acc_battles#0ea413fe list_competitions#4eb51891 list_departments#5966bae8 search_competitions#5d8bb87e search_courses#acd7c911 search_members#a937a967 search_wiki#93494ac2
 = 85472d28 addFavorite checkAvailability checkIn findLocation findStudio getBillingHistory getBookingQuote getClass getClassReviews getCreditBalance getMyProfile getMySubscription getReservation getSchedule getStudio getStudioReviews getVideo listCategories listFavorites listMarkets listMyReservations listOnDemandVideos listSimilarStudios listStudioBranches listStudioClasses removeFavorite search
 = 854a9474 careclinic_account#fc4ff621 careclinic_capabilities#fc4ff621 careclinic_commit_log#bf54a66f careclinic_get_insights#e2c4f50b careclinic_preview_log#61b16f81 careclinic_recent_wellness#52e92a3f careclinic_search_catalog#db550c1d careclinic_today_schedule#fc4ff621
-= 854eccbb get_method_signature#7e81ef93 search_api#ac6d5149 search_test_examples#3b17f4c5
 = 8551cde4 crewai_developer_resources#99a82ecf crewai_list_blog_posts#e20d3d64 crewai_list_case_studies#269b5904 crewai_list_events#e20d3d64 crewai_list_webinars#e20d3d64
 = 8555e512 getArticle getGame getReview listGameContent listNews listPlatforms listPopular listReviews searchContent searchGames
 = 85596c44 buildAndPrice compareModels findDealers getFinanceEstimate getMaintenanceSchedule getModelDetails getOffers getOwnerManual getRecalls getVehicle listColors listNameplates searchInventory
@@ -4134,6 +4133,7 @@
 = ab86c617 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#bd8e848e resolveUrl#2ae161e6 searchProducts#28889d32
 = ab920a9e get_account_usage#c1f72b67 get_market_stats#6430cd45 get_national_summary#e66e8602 get_price_cuts#ceda5ba3 get_profile#c1f72b67 get_property#80effe25 get_rent_history#41e6c887 list_covered_cities#6ecafd46 report_feedback#7bb27002 search_apartments#588e7e2b
 = abaf60cd getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCheckRedirect#8c8b3ef8 getPage#2281b221 getProcessCCResult#bf461df1 getProcessHCResult#bf461df1 getProcessRPResult#bf461df1 getProduct#edb50186 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#8dd6b2aa resolveUrl#2ae161e6 searchProducts#5ac04471
+= abb304ec foodVenueApplications newLiquorLicences
 = abc47bf4 lastUpdated search
 = abc4e95e bulk_export#351fb812 create_watchlist#0b71913e delete_comment#48d2fcb9 get_filing_section#a656d0db get_financials#6bf23f0a get_forecast#dcaccf93 get_insider_trades#d2e78431 get_leaderboard#e37c6d1b get_market_activity#1bd4c54e get_target#e68c86ae get_track_record#9f40bfd0 join_league#bdfcd6e4 list_filings#b5ffaee6 post_comment#687b8e38 rate_forecast#f43bda84 report_content#667b8ffc screen#60d0e6b1 search_companies#cf0d34f9 set_alert#7e1bd8ec share#7c687d3d submit_forecast#e6198e29
 = abc7cf9c searchByCity#751dd4cc searchByProperty#d231e846 searchRatePlans#2d9ef6ef
@@ -5993,6 +5993,7 @@
 = f9f3291a get_account_status#a6449078 rv_about#a6449078 rv_calendar#63bbd909 rv_community_pulse#8e9205f3 rv_crypto#3ca39fcc rv_crypto_read#a6449078 rv_headlines#f7ac07ca rv_macro_changes#a7b24000 rv_macro_regime#1062ecac rv_macro_seasons#cfcb1aa8 rv_market_bulletin#a6449078 rv_markets_moves#b90db3b5 rv_pro_call#5a993a03 rv_pro_positions#2ac8bb23 rv_raouls_take#a6449078 rv_sign_in#a6449078 rv_submit_feedback#a02262c7 rv_ticker#43d59d8e
 = f9f98f0b apiKeyUsage#a6449078 asnWhoisLookup#d79d6a32 bulkDnsLookup#832fea04 bulkDomainAvailability#09b15057 bulkIpGeolocation#5138dd43 bulkIpSecurity#45db96b8 bulkWhoisLookup#0728f4f6 contactDetails#c73bc99a databaseFileStatus#a6449078 dnsHistory#936b4b99 dnsLookup#ebfb1dde domainAvailability#823338b3 domainDiscovery#84204a3a domainReputation#102a9aaa droppedDomains#962d0718 ipGeolocation#50636bb8 ipSecurity#09878b47 ipWhoisLookup#e6da2e7d liveWhoisLookup#ee418bcb newlyRegisteredDomains#a06e43b8 reverseDnsLookup#ff73fe47 reverseWhoisLookup#01db1a2c signupFraudCheck#a557910f snapshotStatus#e17a49d9 sslLookup#2721f523 subdomainLookup#468b38a8 subdomainTyposquatting#88f8161e whoisHistory#2cd7c91c
 = fa0644de find_answer#a47a9e30 find_pages#c465658a get_adcp_capabilities#24524318 get_page#f61d87ec get_product_facts#d3272a61 get_ranking#27d7d3d7 get_request_status#2839e1ad get_site_profile#daea6ffc get_task_status#86c93b79 latest_posts#60e8546e list_products#89a1bbb9 list_sponsorship_options#daea6ffc request_proposals#c4891580 request_sponsorship_proposal#66514655 search_articles#b116ff8a
+= fa0f9305 newLiquorLicences
 = fa156c8e ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getRxConfigurator get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listRxFrameStyles lookup_catalog#1b7541e7 lookup_locations#bcfc1803 priceRxConfiguration search_catalog#00f04bbe search_locations#461c84b1 update_cart#e19c1555 update_checkout#b07b0bbe
 = fa222792 edit_trip#254d0c3b find_trips#e1db316f get_trip#6472e4c4 meet_up#8fda5c4f nonstop_fares#88089bd9 nonstop_from#72a68938 swap_stop#d8463e22
 = fa2ecea3 about_mcp#7fc49c96 check_price_and_availability#0c9fa74a compare_products#fa864461 find_alternatives#1a4af0e3 find_shop_nobi_page#b0082bbf get_product_details#ff366100 search_products#3724f662
@@ -53107,6 +53108,7 @@ aldoshoes.com	e6c30c75
 aldoshoes.com.my	97e5c747
 aldoshoes.com.ph	bbc58b40
 aldoshoes.com.tr	97e5c747
+aldoshoes.me	da39a3ee
 aldoshoes.pk	97e5c747
 aldousbio.com	bbc58b40
 aldousbio.pt	97e5c747
@@ -65823,6 +65825,7 @@ bmt-officesupply-hub.myshopify.com	61e64875
 bmtcusa.com	05a9bb9e
 bmwinesandmore.myshopify.com	a9af6443
 bmwmotomichigan.com	bb34c1bd
+bmwnorthwest.com	da39a3ee
 bmwparts613.myshopify.com	a9af6443
 bmwsklep.pl	05a9bb9e
 bmwusa.com	65880d80
@@ -97544,6 +97547,7 @@ gaudibebe.com	bbc58b40
 gaudieandco.com	a8234137
 gaudiknopf.de	bbc58b40
 gaudirswim.com	a8234137
+gaugedb.com	da39a3ee
 gaultmillau.ch	13149e30
 gaultsdeli.co.nz	bb34c1bd
 gaumayapaints.com	bb34c1bd
@@ -138526,6 +138530,7 @@ nstcmadultcatalog.myshopify.com	a9af6443
 nsteaset.com	05a9bb9e
 nstsports.myshopify.com	a9af6443
 nsv-store-1847.myshopify.com	a9af6443
+nsw.gov.au	abb304ec
 nsxkc1-fd.myshopify.com	a9af6443
 nt-souvenirs-gifts.myshopify.com	a9af6443
 nt0naz-gv.myshopify.com	a9af6443
@@ -139559,6 +139564,7 @@ offroadarmor.com	bb34c1bd
 offroadchampions.myshopify.com	a9af6443
 offroadsource.com	bbc58b40
 offroadtradingco.com	bbc58b40
+offroadusa.com	da39a3ee
 offscriptstore.com	bbc58b40
 offsetco.myshopify.com	a9af6443
 offsetyoyo.com	97e5c747
@@ -140897,7 +140903,6 @@ openrangestore.myshopify.com	a9af6443
 openreality.co.uk	bb34c1bd
 openrecyclemap.org	fcb99656
 openrent.co.uk	401adf0e
-openreview.net	854eccbb
 openreviews.io	c649aae7
 openroad4wd.com	bbc58b40
 openrouter.ai	02bc36f5
@@ -174787,6 +174792,7 @@ thegolfsocietyus.com	e6c30c75
 thegolftrolleystore.co.uk	bb34c1bd
 thegolfwarehouse.com.au	bbc58b40
 thegood.cloud	05a9bb9e
+thegoodapi.com	da39a3ee
 thegoodbug.com	97e5c747
 thegoodchocolate.com	bb34c1bd
 thegooddeck.myshopify.com	a9af6443
@@ -184136,6 +184142,7 @@ vibriance.com	bbc58b40
 vibrolandia.com	a8234137
 vibros.co.uk	05a9bb9e
 vic-and-jo-tea-co.myshopify.com	a9af6443
+vic.gov.au	fa0f9305
 vicambounion.myshopify.com	a9af6443
 viccenza.com.br	05a9bb9e
 vice-vertu.myshopify.com	a9af6443

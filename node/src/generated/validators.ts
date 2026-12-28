@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 52cadf9de855a0b9565528804341c5963ef1231f5b3613a9535d6d121279907f
-// 8622 checked, 20 unchecked.
+// Manifest version: 90a0682b2b1e52ae25ef4a4d11bf6d83186b47e3572d6de558c746f001e825f9
+// 8625 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "52cadf9de855a0b9565528804341c5963ef1231f5b3613a9535d6d121279907f",
+  "version": "90a0682b2b1e52ae25ef4a4d11bf6d83186b47e3572d6de558c746f001e825f9",
   "units": {
     "address_validation": {
       "defs": {
@@ -193321,6 +193321,90 @@ export const VALIDATORS: ValidatorTable = {
         "listVideos": "b03e1722029741ea"
       }
     },
+    "providers.nsw_gov_au": {
+      "defs": {
+        "nsw_gov_auPointArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "latitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "longitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "radiusMiles",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "since",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "until",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "newLiquorLicences": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nsw_gov_auPointArgs"
+            },
+            "optional": false
+          }
+        ],
+        "foodVenueApplications": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nsw_gov_auPointArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "newLiquorLicences": "f31df0b6d470cc98",
+        "foodVenueApplications": "6cf96b7b18b313c1"
+      }
+    },
     "providers.nuget": {
       "defs": {},
       "functions": {
@@ -282017,6 +282101,79 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "search": "1312542deb4c445c"
+      }
+    },
+    "providers.vic_gov_au": {
+      "defs": {
+        "vic_gov_auNewLiquorLicencesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "latitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "longitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "radiusMiles",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "since",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "until",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "newLiquorLicences": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "vic_gov_auNewLiquorLicencesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "newLiquorLicences": "7c88e1def7cff80b"
       }
     },
     "providers.viewrail": {

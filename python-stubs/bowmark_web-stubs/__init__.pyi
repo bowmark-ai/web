@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 52cadf9de855a0b9565528804341c5963ef1231f5b3613a9535d6d121279907f
-# 103 capabilities, 1350 providers, 8622 typed functions, 20 refused.
+# Manifest version: 90a0682b2b1e52ae25ef4a4d11bf6d83186b47e3572d6de558c746f001e825f9
+# 103 capabilities, 1352 providers, 8625 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -91425,6 +91425,66 @@ class Prv_nps_NpsVideo_Out(TypedDict):
     parkCodes: list[str]
     url: str | None
 
+class Prv_nsw_gov_au_nsw_gov_auPointArgs_In(TypedDict):
+    latitude: float
+    longitude: float
+    radiusMiles: NotRequired[float]
+    since: NotRequired[str]
+    until: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_nsw_gov_au_nsw_gov_auLicensedVenues_Out(TypedDict):
+    places: list[Prv_nsw_gov_au_nsw_gov_auLicensedVenue_Out]
+    total: float
+    listMonth: str
+    coverage: Prv_nsw_gov_au_ListCoverage_Out
+
+class Prv_nsw_gov_au_nsw_gov_auLicensedVenue_Out(TypedDict):
+    number: str
+    name: str
+    licensee: str
+    licenseeIsPerson: bool
+    licenceType: str
+    businessType: str | None
+    address: str
+    suburb: str
+    postcode: str
+    council: str
+    latitude: float
+    longitude: float
+    startDate: str
+    distanceMiles: float
+
+class Prv_nsw_gov_au_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_nsw_gov_au_nsw_gov_auPlannedVenues_Out(TypedDict):
+    places: list[Prv_nsw_gov_au_nsw_gov_auPlannedVenue_Out]
+    total: float
+    warnings: list[str]
+    coverage: Prv_nsw_gov_au_ListCoverage_Out
+
+class Prv_nsw_gov_au_nsw_gov_auPlannedVenue_Out(TypedDict):
+    applicationNumber: str
+    applicationType: Literal["development application"] | Literal["complying development certificate"]
+    address: str
+    suburb: str
+    postcode: str
+    council: str
+    plans: list[str]
+    lodged: str
+    status: str
+    estimatedCost: float | None
+    latitude: float
+    longitude: float
+    distanceMiles: float
+
 class Prv_nuget_nugetPackagePage_Out(TypedDict):
     results: list[Prv_nuget_nugetPackage_Out]
     total: float | None
@@ -133387,6 +133447,47 @@ class Prv_vestiaire_collective_VestiaireListing_Out_price_u0_Out(TypedDict):
     formatted: str
 
 class Prv_vestiaire_collective_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_vic_gov_au_vic_gov_auNewLiquorLicencesArgs_In(TypedDict):
+    latitude: float
+    longitude: float
+    radiusMiles: NotRequired[float]
+    since: NotRequired[str]
+    until: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_vic_gov_au_vic_gov_auVenues_Out(TypedDict):
+    places: list[Prv_vic_gov_au_vic_gov_auVenue_Out]
+    total: float
+    asOf: str | None
+    comparedWith: str | None
+    latestFile: str | None
+    coverage: Prv_vic_gov_au_ListCoverage_Out
+
+class Prv_vic_gov_au_vic_gov_auVenue_Out(TypedDict):
+    number: str
+    licensee: str
+    name: str
+    category: str
+    capacity: float | None
+    address: str
+    suburb: str
+    postcode: str
+    council: str
+    latitude: float
+    longitude: float
+    change: Literal["new"] | Literal["transfer"]
+    previousLicensee: str | None
+    distanceMiles: float
+
+class Prv_vic_gov_au_ListCoverage_Out(TypedDict):
     returned: float
     found: float
     available: float | None
@@ -185551,6 +185652,21 @@ class Prv_nps(Protocol):
     async def listVideos(self, args: str | Prv_nps_NpsListVideosArgs_In, /) -> Prv_nps_NpsVideos_Out:
         """Lists parks' videos with title, length and URL."""
 
+class Prv_nsw_gov_au(Protocol):
+    """New liquor licences and planned cafes and bars near a point in New South Wales,
+    Australia.
+    """
+
+    async def newLiquorLicences(self, args: Prv_nsw_gov_au_nsw_gov_auPointArgs_In, /) -> Prv_nsw_gov_au_nsw_gov_auLicensedVenues_Out:
+        """Lists the restaurants, bars, pubs and bottle shops near a point in New South Wales,
+        Australia whose liquor licence started between two dates.
+        """
+
+    async def foodVenueApplications(self, args: Prv_nsw_gov_au_nsw_gov_auPointArgs_In, /) -> Prv_nsw_gov_au_nsw_gov_auPlannedVenues_Out:
+        """Lists the council applications near a point in New South Wales, Australia to build or
+        fit out a cafe, restaurant, takeaway or bar.
+        """
+
 class Prv_nuget(Protocol):
     """nuget.org, the .NET package registry — find packages by keyword, read one package's
     metadata and download counts, and list every published version.
@@ -203985,6 +204101,14 @@ class Prv_vestiaire_collective(Protocol):
         words for the others.
         """
 
+class Prv_vic_gov_au(Protocol):
+    """New and transferred liquor licences near a point in Victoria, Australia."""
+
+    async def newLiquorLicences(self, args: Prv_vic_gov_au_vic_gov_auNewLiquorLicencesArgs_In, /) -> Prv_vic_gov_au_vic_gov_auVenues_Out:
+        """Lists the venues near a point in Victoria, Australia that newly hold a liquor licence,
+        or whose licence moved to a new owner, from the regulator's monthly files.
+        """
+
 class Prv_viewrail(Protocol):
     """Cable railing / floating-stair manufacturer — the material and mounting-style catalog
     behind Victor, Viewrail's own draw-and-quote design app (victor.viewrail.com).
@@ -210181,6 +210305,7 @@ class BowmarkProviders(Protocol):
     npmjs: Prv_npmjs
     npr: Prv_npr
     nps: Prv_nps
+    nsw_gov_au: Prv_nsw_gov_au
     nuget: Prv_nuget
     nurturelife: Prv_nurturelife
     nutrafol: Prv_nutrafol
@@ -210599,6 +210724,7 @@ class BowmarkProviders(Protocol):
     vervecoffee: Prv_vervecoffee
     vessi: Prv_vessi
     vestiaire_collective: Prv_vestiaire_collective
+    vic_gov_au: Prv_vic_gov_au
     viewrail: Prv_viewrail
     villagerealtyobx: Prv_villagerealtyobx
     vimeo: Prv_vimeo
