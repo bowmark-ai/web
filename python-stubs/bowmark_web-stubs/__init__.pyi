@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d078d1d9b572073f296c678d78d8e954309f624c4e3959f965664c1682796f83
-# 103 capabilities, 1347 providers, 8614 typed functions, 20 refused.
+# Manifest version: 37a79a77a294235e7f56c87e11fb0f94b4f3152017e33375c06f351bbd90d2af
+# 103 capabilities, 1348 providers, 8617 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -86843,6 +86843,35 @@ class Prv_myanimelist_myanimelistSeasonRow_Out(TypedDict):
     startDate: str | None
     genres: list[str]
     synopsis: str | None
+
+class Prv_myfloridalicense_com_FloridaPlaceArgs_In(TypedDict):
+    city: NotRequired[str]
+    county: NotRequired[str]
+    zip: NotRequired[str]
+    name: NotRequired[str]
+    address: NotRequired[str]
+    contact: NotRequired[str]
+    since: NotRequired[str]
+    until: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_myfloridalicense_com_myfloridalicense_comPlace_Out(TypedDict):
+    name: str
+    legalName: str | None
+    address: str
+    city: str
+    zip: str
+    county: str | None
+    phone: str | None
+    email: str | None
+    contactPhone: str | None
+    contactEmail: str | None
+    mailingAddress: str | None
+    mailingCity: str | None
+    status: str | None
+    date: str | None
+    licenseNumber: str | None
 
 class Prv_myollie_MyollieGetMealPlanArgs_In(TypedDict):
     weightLbs: float
@@ -183301,6 +183330,31 @@ class Prv_myanimelist(Protocol):
         current one) with start date, genres, score, members and synopsis. No account needed.
         """
 
+class Prv_myfloridalicense_com(Protocol):
+    """Florida's new restaurants and food businesses, statewide: plan reviews filed before
+    opening (with phone and email), new licenses and owner changes, from the state's own
+    records
+    """
+
+    async def planReviews(self, args: Prv_myfloridalicense_com_FloridaPlaceArgs_In, /) -> list[Prv_myfloridalicense_com_myfloridalicense_comPlace_Out]:
+        """Florida food businesses that filed kitchen plans with the state (usually before they
+        open), newest first: door name, owning company, address, facility and contact phone and
+        email. Filter by city, county, zip, name, address or application date; page with
+        coverage.nextCursor.
+        """
+
+    async def newRestaurants(self, args: Prv_myfloridalicense_com_FloridaPlaceArgs_In, /) -> list[Prv_myfloridalicense_com_myfloridalicense_comPlace_Out]:
+        """Restaurants Florida licensed in the current cycle, newest first: door name, licensee
+        (the owner), address and phone. Filter by city, county, zip, name, address or approval
+        date; page with coverage.nextCursor.
+        """
+
+    async def ownerChanges(self, args: Prv_myfloridalicense_com_FloridaPlaceArgs_In, /) -> list[Prv_myfloridalicense_com_myfloridalicense_comPlace_Out]:
+        """Florida restaurants that changed owner in the current cycle, newest first: door name,
+        new licensee, address and phone. Filter by city, county, zip, name, address or approval
+        date; page with coverage.nextCursor.
+        """
+
 class Prv_myollie(Protocol):
     """Fresh dog food subscription. getMealPlan is live — the same
     weight/activity/neuter-status-driven meal plan and REAL per-plan weekly price the site's
@@ -209570,6 +209624,7 @@ class BowmarkProviders(Protocol):
     my_best_studio: Prv_my_best_studio
     my_fsf_org: Prv_my_fsf_org
     myanimelist: Prv_myanimelist
+    myfloridalicense_com: Prv_myfloridalicense_com
     myollie: Prv_myollie
     n8n: Prv_n8n
     nafdac: Prv_nafdac

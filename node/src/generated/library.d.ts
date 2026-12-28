@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: d078d1d9b572073f296c678d78d8e954309f624c4e3959f965664c1682796f83
-// 103 capabilities, 1347 providers, 8642 typed functions, 20 refused.
+// Manifest version: 37a79a77a294235e7f56c87e11fb0f94b4f3152017e33375c06f351bbd90d2af
+// 103 capabilities, 1348 providers, 8645 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,050 sites under bowmark.sites, 690,586 functions, sharing 6,949 interface(s).
 //
@@ -126607,6 +126607,68 @@ interface myanimelistSeason {
      * one) with start date, genres, score, members and synopsis. No account needed.
      */
     listSeasonAnime(args: {year?: number, season?: string}): Promise<myanimelistSeason>;
+  }
+}
+
+declare namespace BowmarkProvider_myfloridalicense_com {
+  // ── Florida DBPR Hotels and Restaurants — the unit's own declarations, verbatim ──
+interface myfloridalicense_comPlace {
+  name: string;
+  legalName: string | null; // Licensee or mailing name: the owning company, or the person for a sole proprietor.
+  address: string;
+  city: string;
+  zip: string;
+  county: string | null;
+  phone: string | null;
+  email: string | null;
+  contactPhone: string | null;
+  contactEmail: string | null;
+  mailingAddress: string | null;
+  mailingCity: string | null;
+  status: string | null;
+  date: string | null; // YYYY-MM-DD: the plan review's application date, or the license's approval date.
+  licenseNumber: string | null;
+}
+
+interface FloridaPlaceArgs {
+  city?: string;
+  county?: string;
+  zip?: string;
+  name?: string; // every word in the door or licensee name
+  address?: string; // matched on house number and street
+  contact?: string; // a phone or email: the rows that list it
+  since?: string; // YYYY-MM-DD
+  until?: string; // YYYY-MM-DD
+  limit?: number; // 1-1000, default 100
+  after?: string; // `coverage.nextCursor` of an earlier answer to the same call
+}
+
+  /**
+   * Florida's new restaurants and food businesses, statewide: plan reviews filed before opening
+   * (with phone and email), new licenses and owner changes, from the state's own records
+   */
+  interface Unit {
+    /**
+     * Florida food businesses that filed kitchen plans with the state (usually before they open),
+     * newest first: door name, owning company, address, facility and contact phone and email.
+     * Filter by city, county, zip, name, address or application date; page with
+     * coverage.nextCursor.
+     */
+    planReviews(args: FloridaPlaceArgs): Promise<myfloridalicense_comPlace[]>;
+
+    /**
+     * Restaurants Florida licensed in the current cycle, newest first: door name, licensee (the
+     * owner), address and phone. Filter by city, county, zip, name, address or approval date; page
+     * with coverage.nextCursor.
+     */
+    newRestaurants(args: FloridaPlaceArgs): Promise<myfloridalicense_comPlace[]>;
+
+    /**
+     * Florida restaurants that changed owner in the current cycle, newest first: door name, new
+     * licensee, address and phone. Filter by city, county, zip, name, address or approval date;
+     * page with coverage.nextCursor.
+     */
+    ownerChanges(args: FloridaPlaceArgs): Promise<myfloridalicense_comPlace[]>;
   }
 }
 
@@ -1242411,6 +1242473,7 @@ interface BowmarkProviders {
   my_best_studio: BowmarkProvider_my_best_studio.Unit;
   my_fsf_org: BowmarkProvider_my_fsf_org.Unit;
   myanimelist: BowmarkProvider_myanimelist.Unit;
+  myfloridalicense_com: BowmarkProvider_myfloridalicense_com.Unit;
   myollie: BowmarkProvider_myollie.Unit;
   n8n: BowmarkProvider_n8n.Unit;
   nafdac: BowmarkProvider_nafdac.Unit;

@@ -2,7 +2,8 @@
 //
 // Finds who owns a brand-new small local business (a restaurant, shop or salon that
 // often has no website or LinkedIn page yet) and a phone for it, from public records
-// first: the city's own license, inspection and permit data, the company's state filing
+// first: the city's own license, inspection and permit data (in Florida, the state's restaurant
+// plan reviews and licenses), the company's state filing
 // (every state), then its map listing.
 // Each source is chosen from where the business is (state and city), and each later
 // step reads what the earlier ones found.
@@ -823,6 +824,83 @@ if (isOrlando && houseNumber) {
     step("orlando-tax-receipts", "failed", String(e?.message ?? e).slice(0, 160));
   }
 } else step("orlando-tax-receipts", "skipped", isOrlando ? "no house number in the address" : "not in Orlando");
+
+// ---- Florida: the restaurant division's plan reviews and new licenses, statewide -------------
+// A plan review carries the applicant's phone and email before the place opens; a new license names
+// the licensee. Applications are often filed by permit expediters, so a number or mailbox listed for
+// three or more addresses is a filer's, not this business's.
+if (state === "FL" && houseNumber) {
+  try {
+    const florida = (fn, args) => spend("page", "https://www2.myfloridalicense.com/", () => bowmark.providers.myfloridalicense_com[fn](args));
+    const [licensed, planned] = await Promise.all(["newRestaurants", "planReviews"].map((fn) => florida(fn, { address, limit: 50 })));
+    const here = [...licensed.map((r) => ({ ...r, list: "license" })), ...planned.map((r) => ({ ...r, list: "plan-review permit application" }))].filter((r) => (zip && r.zip === zip) || (town && fold(r.city) === town) || (!zip && !town));
+    const mine = here.filter((r) => sameName(r.name, company) || sameName(r.legalName ?? "", company));
+    if (!mine.length) step("florida-restaurant-records", "no-match", `${here.length} plan review(s) or license(s) at the address, none under this name`);
+    else {
+      const src = (r) => `Florida restaurant ${r.list}${r.date ? ` dated ${r.date}` : ""}`;
+      step("florida-restaurant-records", "ok", `${mine.length} record(s) for this name at this address`);
+      for (const r of mine) {
+        const holder = String(r.legalName ?? "").trim();
+        // The company's own full legal name is what ties its state filing to this address.
+        if (!holder || (sameName(holder, company) && !legalKey(holder))) continue;
+        if (!ENTITY_WORDS.test(holder) && personShape(holder) && !sameName(holder, company)) {
+          const cand = { name: holder, title: r.list === "license" ? "Licensee on the restaurant license" : "Applicant on the kitchen plan review", confidence: "medium", contactType: "personal", source: src(r), flags: [] };
+          if (!owner || owner.confidence === "low") {
+            if (owner) others.push({ kind: "owner", ...owner });
+            owner = cand;
+          } else if (!sameName(owner.name, holder)) others.push({ kind: "owner", ...cand });
+        } else {
+          addEntityEdge({ dba: r.name, legalName: holder, source: src(r) });
+          // The licensee company is the one whose state filing names the owner.
+          if (legalKey(holder)) others.push({ kind: "entity", name: holder, title: "Company on the restaurant record", source: src(r) });
+        }
+      }
+      // How many addresses list this number or mailbox in either file.
+      const spread = async (contact) => {
+        const rows = (await Promise.all(["newRestaurants", "planReviews"].map((fn) => florida(fn, { contact, limit: 50 })))).flat();
+        return new Set(rows.map((x) => `${addrKey(x.address)}|${x.zip}`)).size;
+      };
+      const newest = [...mine].sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
+      const filed = newest.flatMap((r) => [r.contactPhone, r.phone].map((n) => ({ n, r }))).find((x) => x.n && validPhone(x.n));
+      if (filed) {
+        const shared = (await spread(filed.n)) >= 3;
+        pickPhone({ number: phoneDigits(filed.n), confidence: shared ? "low" : "high", contactType: "business", source: src(filed.r), flags: shared ? ["permit-filer-phone"] : [] });
+      }
+      // The licensee company's own page at the Division of Corporations names its managers and officers.
+      const companyName = newest.map((r) => String(r.legalName ?? "").trim()).find((n) => legalKey(n));
+      if (companyName && (!owner || owner.confidence === "low")) {
+        try {
+          const found = await readPage(`https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResults?inquiryType=EntityName&searchNameOrder=${encodeURIComponent(companyName.toUpperCase().replace(/[^A-Z0-9]/g, ""))}&searchTerm=${encodeURIComponent(companyName)}`, { format: "html" });
+          const unescape = (t) => t.replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
+          const hit = [...String(found.content).matchAll(/href="(\/Inquiry\/CorporationSearch\/SearchResultDetail[^"]+)"[^>]*>([^<]+)</g)].find((m) => legalKey(unescape(m[2])) === legalKey(companyName));
+          if (!hit) step("florida-corporation", "no-match", `no company named exactly ${companyName}`);
+          else {
+            const detail = String((await readPage(`https://search.sunbiz.org${unescape(hit[1])}`)).content);
+            const people = [...detail.matchAll(/Title\s+([A-Z][A-Z ,/&.-]*?)\s*\n\s*\n\s*([A-Z][A-Z'. -]*), ([A-Z][A-Z'. -]*?)\s*\n/g)]
+              .map((m) => ({ title: m[1].trim(), name: `${m[3]} ${m[2]}`.replace(/\s+/g, " ").trim() }))
+              .filter((x) => personShape(x.name) && !agentOffice(x.name, ""));
+            const unique = people.filter((x, i) => people.findIndex((y) => y.name === x.name) === i);
+            step("florida-corporation", unique.length ? "ok" : "empty", `${companyName}: ${unique.length} person(s) named`);
+            if (unique.length) {
+              const src = `Florida Division of Corporations filing of ${companyName}`;
+              if (owner) others.push({ kind: "owner", ...owner });
+              owner = { name: unique[0].name, title: `${unique[0].title} (state company filing)`, confidence: "medium", contactType: "personal", source: src, flags: unique.length > 1 ? ["several-owners"] : [] };
+              for (const x of unique.slice(1)) others.push({ kind: "person", name: x.name, title: x.title, source: src });
+            }
+          }
+        } catch (e) {
+          step("florida-corporation", "failed", String(e?.message ?? e).slice(0, 160));
+        }
+      }
+      const mailed = newest.flatMap((r) => [r.contactEmail, r.email].map((a) => ({ a, r }))).find((x) => x.a && !/permit|expedit|filing|architect|consult|drafting|registeredagent/.test(x.a));
+      if (!email && mailed && (await spread(mailed.a)) < 3) {
+        email = { address: mailed.a, confidence: "medium", contactType: /@(gmail|yahoo|hotmail|outlook|icloud|aol|live|msn|comcast)\./.test(mailed.a) ? "personal" : "business", source: `${src(mailed.r)}: the email on the application`, flags: ["state-application"] };
+      }
+    }
+  } catch (e) {
+    step("florida-restaurant-records", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else step("florida-restaurant-records", "skipped", state === "FL" ? "no house number in the address" : "not in Florida");
 
 // ---- Boston: the Licensing Board's alcohol licenses name the licensee, a manager and a phone ----
 // data.boston.gov "Section 12 Licenses (Alcohol)": `applicant` is the licensee (usually the entity),

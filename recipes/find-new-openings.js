@@ -7,6 +7,9 @@
 //                      licensee's phone
 //   New York City      pre-permit health inspections (with the permit phone) and pending liquor
 //                      applications (NY State Liquor Authority), with the applicants
+//   Florida            kitchen plan reviews (usually before opening, with phone and email) and new
+//                      restaurant licenses (with the licensee), statewide (Department of Business and
+//                      Professional Regulation)
 // Anywhere else is refused with that list.
 //
 // With `find: "pest-citations"` it lists instead the open places inspectors cited for rats, mice,
@@ -17,7 +20,7 @@
 // 100, at most 500), `includeChains` (default false).
 //
 // Output: `places` (newest first), each { name, address, city, region, postalCode, event, date,
-// distanceMiles, owner, ownerTitle, phone, source, contactsInput } where `contactsInput` goes
+// distanceMiles, owner, ownerTitle, phone, email (Florida only), source, contactsInput } where `contactsInput` goes
 // straight into find-local-business-contacts or business-profile `rows`; `total`, `areas` (one row
 // per source with its status), `chainsLeftOut` and `warnings`.
 
@@ -74,7 +77,8 @@ const miles = (a, b) => {
 const inChicago = miles(41.84, -87.68) <= radiusMiles + 14;
 const nearIllinois = lat > 36.9 && lat < 42.6 && lon > -91.6 && lon < -87.4;
 const inNyc = miles(40.71, -73.95) <= radiusMiles + 15;
-if (!inChicago && !nearIllinois && !inNyc) throw new Error("find-new-openings covers Chicago, the rest of Illinois (liquor licenses) and New York City today; this point is outside them.");
+const nearFlorida = lat > 24.3 && lat < 31.1 && lon > -87.7 && lon < -79.9;
+if (!inChicago && !nearIllinois && !inNyc && !nearFlorida) throw new Error("find-new-openings covers Chicago, the rest of Illinois (liquor licenses), New York City and Florida today; this point is outside them.");
 const meters = Math.round(radiusMiles * 1609.34);
 
 const jsonBody = (page) => page?.json ?? JSON.parse(String(page?.content ?? "").replace(/^```\w*\n?|```[\s\S]*$/g, "").trim() || "null");
@@ -191,6 +195,48 @@ if (find === "openings" && inChicago) {
   });
 }
 
+// Licenses carry no coordinates. Their ZIP areas' centers come from one Census map query.
+const zipCenters = async (zips) => {
+  const centers = new Map();
+  const codes = [...new Set(zips.filter((z) => /^\d{5}$/.test(z ?? "")))];
+  for (let i = 0; i < codes.length; i += 200) {
+    const body = await read(`https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/PUMA_TAD_TAZ_UGA_ZCTA/MapServer/1/query?${new URLSearchParams({ where: `ZCTA5 IN (${quoted(codes.slice(i, i + 200))})`, outFields: "ZCTA5,INTPTLAT,INTPTLON", returnGeometry: "false", f: "json" })}`);
+    if (!Array.isArray(body?.features)) throw new Error(body?.error?.message ?? "ZIP areas could not be read");
+    for (const { attributes: z } of body.features) centers.set(z.ZCTA5, miles(Number(z.INTPTLAT), Number(z.INTPTLON)));
+  }
+  return centers;
+};
+
+// ---- Florida: plan reviews and new restaurant licenses -------------------------------
+if (find === "openings" && nearFlorida) {
+  const florida = [
+    ["florida-plan-reviews", "planReviews", "Kitchen plans filed", "Florida DBPR plan reviews"],
+    ["florida-new-licenses", "newRestaurants", "New restaurant license", "Florida DBPR new restaurant licenses"],
+  ];
+  for (const [area, fn, event, from] of florida) {
+    await source(area, async () => {
+      const rows = [];
+      let after;
+      do {
+        const page = await bowmark.providers.myfloridalicense_com[fn]({ since, until, limit: 1000, ...(after ? { after } : {}) });
+        rows.push(...page);
+        after = page.coverage?.nextCursor;
+      } while (after && rows.length < CAP);
+      if (after) capped(from);
+      const centers = await zipCenters(rows.map((r) => r.zip));
+      let unplaced = 0;
+      for (const r of rows) {
+        const d = centers.get(r.zip);
+        if (d === undefined) { unplaced++; continue; }
+        if (d > radiusMiles) continue;
+        const owner = person(r.legalName) && r.legalName.toLowerCase() !== r.name.toLowerCase() ? title(r.legalName) : null;
+        add({ name: title(r.name), address: title(r.address), city: title(r.city), region: "FL", postalCode: r.zip, distanceMiles: Math.round(d * 10) / 10, event: r.status ? `${event}: ${r.status}` : event, date: r.date, owner, ownerTitle: owner ? "Licensee" : null, phone: r.contactPhone ?? r.phone, email: r.contactEmail ?? r.email, source: from });
+      }
+      if (unplaced) warnings.push(`${unplaced} rows from ${from} have no ZIP area on the Census map and are left out.`);
+    });
+  }
+}
+
 // ---- Illinois outside Chicago: new liquor licenses ----------------------------------
 if (find === "openings" && nearIllinois) {
   await source("illinois-liquor-licenses", async () => {
@@ -203,15 +249,7 @@ if (find === "openings" && nearIllinois) {
     } while (cursor && licenses.length < 2000);
     if (cursor) warnings.push("More than 2000 new Illinois licenses in the dates asked; the rest were not read. Ask a shorter span.");
     const here = licenses.filter((l) => /^1A/i.test(l.licenseClass ?? "") && l.address && !/^chicago$/i.test(l.city ?? ""));
-    // The licenses carry no coordinates. Their ZIP areas' centers come from one Census map query;
-    // only an address near the edge of the circle, or in a ZIP with no area, is geocoded.
-    const centers = new Map();
-    const codes = [...new Set(here.map((l) => l.zip).filter((z) => /^\d{5}$/.test(z ?? "")))];
-    for (let i = 0; i < codes.length; i += 200) {
-      const body = await read(`https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/PUMA_TAD_TAZ_UGA_ZCTA/MapServer/1/query?${new URLSearchParams({ where: `ZCTA5 IN (${quoted(codes.slice(i, i + 200))})`, outFields: "ZCTA5,INTPTLAT,INTPTLON", returnGeometry: "false", f: "json" })}`);
-      if (!Array.isArray(body?.features)) throw new Error(body?.error?.message ?? "ZIP areas could not be read");
-      for (const { attributes: z } of body.features) centers.set(z.ZCTA5, miles(Number(z.INTPTLAT), Number(z.INTPTLON)));
-    }
+    const centers = await zipCenters(here.map((l) => l.zip));
     const EDGE = 1.5;
     const near = here.map((l) => ({ l, d: centers.get(l.zip) ?? null })).filter((x) => x.d === null || x.d <= radiusMiles + EDGE);
     const unsure = near.filter((x) => x.d === null || x.d > radiusMiles - EDGE);
@@ -294,7 +332,7 @@ for (const row of found.sort((a, b) => text(b.date).localeCompare(text(a.date)))
   const k = key(row);
   const have = places.get(k);
   if (!have) places.set(k, row);
-  else for (const f of ["owner", "ownerTitle", "phone", "postalCode", "distanceMiles", "account", "chain"]) have[f] ||= row[f];
+  else for (const f of ["owner", "ownerTitle", "phone", "email", "postalCode", "distanceMiles", "account", "chain"]) have[f] ||= row[f];
 }
 let out = [...places.values()].filter((r) => r.name && !/^\d+$/.test(r.name));
 let chainsLeftOut = 0;
@@ -322,5 +360,5 @@ out = out.map(({ chain, account, ...r }) => ({ ...r, contactsInput: { company: r
 if (total > out.length) warnings.push(`${total} places matched; the newest ${out.length} are returned. Raise input.limit (at most 500) or narrow the dates.`);
 // A point near a state line is only half covered, and an empty list must not read as none opening.
 const state = await (async () => bowmark.providers.census.geographiesAtPoint({ latitude: lat, longitude: lon }))().then((g) => g?.state?.name).catch(() => null);
-if (state && state !== "Illinois" && state !== "New York") warnings.push(`This point is in ${state}. Only records from Illinois and New York are read, so places in ${state} are not listed.`);
+if (state && !["Illinois", "New York", "Florida"].includes(state)) warnings.push(`This point is in ${state}. Only records from Illinois, New York and Florida are read, so places in ${state} are not listed.`);
 return { places: out, total, chainsLeftOut, since, until, radiusMiles, areas, warnings };

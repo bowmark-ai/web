@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: d078d1d9b572073f296c678d78d8e954309f624c4e3959f965664c1682796f83
-// 8614 checked, 20 unchecked.
+// Manifest version: 37a79a77a294235e7f56c87e11fb0f94b4f3152017e33375c06f351bbd90d2af
+// 8617 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "d078d1d9b572073f296c678d78d8e954309f624c4e3959f965664c1682796f83",
+  "version": "37a79a77a294235e7f56c87e11fb0f94b4f3152017e33375c06f351bbd90d2af",
   "units": {
     "address_validation": {
       "defs": {
@@ -184664,6 +184664,122 @@ export const VALIDATORS: ValidatorTable = {
         "getAnime": "c556417c96fd12cd",
         "getTopAnime": "a3fd75f169fde01d",
         "listSeasonAnime": "4f3e39d25a0b4f58"
+      }
+    },
+    "providers.myfloridalicense_com": {
+      "defs": {
+        "FloridaPlaceArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "county",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "address",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "contact",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "since",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "until",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "planReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FloridaPlaceArgs"
+            },
+            "optional": false
+          }
+        ],
+        "newRestaurants": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FloridaPlaceArgs"
+            },
+            "optional": false
+          }
+        ],
+        "ownerChanges": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FloridaPlaceArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "planReviews": "9ae26c4909bb6e9d",
+        "newRestaurants": "9ae26c4909bb6e9d",
+        "ownerChanges": "9ae26c4909bb6e9d"
       }
     },
     "providers.myollie": {

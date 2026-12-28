@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,233 sites, generated 2026-12-28.
+# Every website Bowmark covers and the functions it has: 186,236 sites, generated 2026-12-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1599,6 +1599,7 @@
 = 414307d6 delete_vault_item#91aaf703 get_article#24b7c48e get_mcp_server#75fd0a87 get_series#ef090907 get_skill#41b76173 get_tool#a6b60ec0 get_vault_bundle_url#91aaf703 get_vault_item#d582916c list_teams#a6449078 list_vault_items#e9cf1208 save_vault_item#d394585b scan_skill#f3182d36 search_articles#fc433e0e search_commands#9f2fc37c search_mcp_servers#8a3a5751 search_series#bffd94c8 search_skills#13beb85c search_tools#57b4c322
 = 414f5fcd getAvailability listServices
 = 4154147f get_navigation#1fe179e9 get_page#5ee92886 list_pages#f5ba0e04 search_docs#588058fc
+= 41554a9c newRestaurants ownerChanges planReviews
 = 416e0cfe estimate_senior_care_cost#5f069165
 = 4175ccde integrations_lookup#d96cee9d plans_and_prices#95798d0f read_page#f11f5d14 search#545adbd8
 = 4176395c check_reference#02875779 edges_about#d6b9fa45 references_of#d6b9fa45 retraction_listing#83ea5308 what_cites#d6b9fa45 what_refutes#d6b9fa45 what_supports#d6b9fa45
@@ -1882,7 +1883,6 @@
 = 4bfd023e activate_qr_code#4b6777fc add_user#96cbbfe8 attach_form_to_qr#b9515e93 attach_lead_list_to_qr#b6251801 create_analytics_report#fb16145c create_custom_role#cd948487 create_folder#4a6fbeab create_form#53ce4dee create_form_notification#7a83d062 create_gs1_recall#8234af2a create_page#488dfcb0 create_qr_code#6c2a23d5 deactivate_qr_code#4b6777fc delete_folder#79408590 delete_form#5f8e51df delete_lead_list#47856b0b delete_qr_code#4b6777fc detach_form_from_qr#4b6777fc detach_lead_list_from_qr#4b6777fc download_qr_code#7e50c914 edit_page#f89715c9 get_account_scan_breakdown#aa278262 get_account_stats#1fa54a83 get_activity_feed#cee93528 get_activity_summary#092f2045 get_ai_page#36b92b8c get_ai_page_quota#a6449078 get_analytics_overview#bdf7f6dc get_bulk_operation_stats#a6449078 get_current_plan#a6449078 get_custom_domain#403b7dc7 get_downgrade_impact#95eefe3f get_form_analytics#4c8a798c get_form_question_analytics#ab3974fa get_integrations_overview#a6449078 get_page#5e1e9733 get_page_block#96d4ad6f get_page_preview#9f50da7d get_page_template#3b620ed8 get_page_theme#a5cf6ead get_qr_analytics#0e7e54fb get_qr_categories#1df725f5 get_qr_category_fields#fc4d33f6 get_qr_design_options#a6449078 get_qr_health#a6449078 get_user#f0dcaff6 list_analytics_reports#b8139067 list_available_plans#a6449078 list_bulk_operations#b8139067 list_custom_domains#a6449078 list_folders#555128ea list_form_notifications#a6449078 list_form_responses#4be97e4c list_form_templates#a6449078 list_forms#0f82ca8a list_gs1_recalls#b8139067 list_lead_lists#0f82ca8a list_media#1ca69d44 list_orders#b8139067 list_page_blocks#95a1d3a8 list_page_templates#18773aaf list_page_themes#a6449078 list_payments#08def89b list_qr_codes#5d57888f list_quota_topups#a6449078 list_tags#2911a2c6 list_tracking_funnels#95814a3f list_tracking_sites#b8139067 list_trashed_qr_codes#88537e5a list_user_roles#a6449078 list_users#a6449078 list_webhooks#55e28c0c move_qr_codes_to_folder#5e957768 open_qr_code_creation_form#be6f7e66 preview_qr_design#f22b8fdf probe_docs_mcp#a6449078 publish_page#85242a05 query_docs#ecd61cd7 remove_user#f0dcaff6 resend_user_invitation#f9d892c8 restore_qr_codes#5713c374 retrieve_form#5f8e51df retrieve_lead_list#47856b0b retrieve_qr_code#4b6777fc save_ai_page#f4ca13ae set_qr_design#afd3f654 top_qr_codes_by_scans#3e0291b8 unassign_qr_codes_from_folder#d178c488 update_folder#3ed371ca update_form#68b88eda update_form_notification#98843505 update_gs1_recall#49a2d931 update_lead_list#aab8216b update_qr_code#4f535839 update_qr_tags#c4124d59 update_user_role#c201e0e7 upload_media#1ffcb776 validate_qr_info#4cb0f7e6
 = 4bfd13d8 compare_taste#d6ec93bb get_media#cc1b23ed get_my_passport#99a82ecf get_passport#d6ec93bb log_media#fafe1fb8 remove_from_library#cc1b23ed search_media#bdb4765d
 = 4bff45ad ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getKitConfigurator get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 priceKitConfiguration searchClosetKits search_catalog#00f04bbe update_cart#e19c1555 update_checkout#b07b0bbe
-= 4c296b46 get_blog_post#0172bf11 get_server_instructions#0cf88c1f get_trick#38776eaa list_blog_tags#2055095e list_trick_topics#4341f7f4 search_blog_posts#9cb1c334 search_tricks#aa2a93ab
 = 4c2ed504 find_offers#d743d367 get_offer#7417ed48 list_services#a6449078 list_vendors#a6449078 search_articles#1005f55e search_city#e86a7d6a search_street#f25f6d2e
 = 4c382487 agenda#604fedfd buscar#0eefd850 buscar_criptopedia#4aa791f4 buscar_glosario#2c344d2a contacto#5b131123 eventos#549b4d99 get_dossier#0b3c3472 get_etiqueta#ce8132c7 get_fecha#4e08fc81 get_nota#21d235a0 get_termino#f646dfac listar_boletines#4f6b9421 listar_dossiers#f81874f9 listar_etiquetas#f81874f9 listar_secciones#dd8ae118 precio#8d10606d precio_local#75ed23c5 ultimas_notas#efe37e37
 = 4c3f94f9 get_product#db6c6511 list_categories#7e999671 search_products#9d1f4615
@@ -83444,7 +83444,6 @@ dj.app	419f1234
 djakninnvapeshop.myshopify.com	a9af6443
 djameskennedy.org	bb34c1bd
 djamgatech.myshopify.com	a9af6443
-djangotricks.com	4c296b46
 djantiquesandthings.com	bb34c1bd
 djb0wk-75.myshopify.com	a9af6443
 djbcard.com	05a9bb9e
@@ -96549,6 +96548,7 @@ fusionacademy.com	bb34c1bd
 fusionbarsmushroom.com	bb34c1bd
 fusionbyrizwan.com	bbc58b40
 fusioncomputers.co.ke	bb34c1bd
+fusioncx.com	da39a3ee
 fusioneat.it	bbc58b40
 fusiongamingonline.com	bbc58b40
 fusionhippie.com	bb34c1bd
@@ -96646,6 +96646,7 @@ fxify.com	05a9bb9e
 fxlb.myshopify.com	61e64875
 fxmacrodata.com	0c5e9c7b
 fxmiller.com	bb34c1bd
+fxnx.com	da39a3ee
 fxqsgi-q1.myshopify.com	a9af6443
 fxrracing.ca	e6c30c75
 fxrracing.com	bbc58b40
@@ -134198,6 +134199,7 @@ myfitnessbag.com	bb34c1bd
 myfitnessrevolution.myshopify.com	a9af6443
 myfixguide.com	05a9bb9e
 myfizzymilk.myshopify.com	a9af6443
+myfloridalicense.com	41554a9c
 myflowers.co.uk	bbc58b40
 myfonts.com	2e2c1a57
 myfootshop.com	bbc58b40
@@ -185152,6 +185154,7 @@ vixbrasil.com	a8234137
 vixejz-gs.myshopify.com	a9af6443
 vixen-creations.myshopify.com	a9af6443
 vixenshairbar.myshopify.com	a9af6443
+vixevendas.com	da39a3ee
 vixionstore.myshopify.com	a9af6443
 vixpaulahermanny.com	a8234137
 viyaura.com	bbc58b40
