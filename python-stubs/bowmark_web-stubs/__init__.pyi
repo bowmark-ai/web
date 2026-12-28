@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e11c7e4c2ada6a4682ea14079b8ac55ebb77b011716c60e58edf5ad5d0c5ac70
-# 103 capabilities, 1347 providers, 8610 typed functions, 20 refused.
+# Manifest version: d078d1d9b572073f296c678d78d8e954309f624c4e3959f965664c1682796f83
+# 103 capabilities, 1347 providers, 8614 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -76591,6 +76591,38 @@ class Prv_lichess_TeamRefArgs_In(TypedDict):
 
 class Prv_lichess_leaveTeam_return_Out(TypedDict):
     teamId: str
+    ok: Literal[True]
+
+class Prv_lichess_SeekGameArgs_In(TypedDict):
+    days: NotRequired[float]
+    rated: NotRequired[bool]
+    variant: NotRequired[str]
+    ratingRange: NotRequired[str]
+
+class Prv_lichess_seekGame_return_Out(TypedDict):
+    seekId: str
+    days: float
+    rated: bool
+    ok: Literal[True]
+
+class Prv_lichess_listFollowing_return_Out(TypedDict):
+    players: list[Prv_lichess_LichessUser_Out]
+
+class Prv_lichess_SendMessageArgs_In(TypedDict):
+    username: str
+    text: str
+
+class Prv_lichess_sendMessage_return_Out(TypedDict):
+    username: str
+    ok: Literal[True]
+
+class Prv_lichess_BookmarkGameArgs_In(TypedDict):
+    gameId: str
+    bookmarked: NotRequired[bool]
+
+class Prv_lichess_bookmarkGame_return_Out(TypedDict):
+    gameId: str
+    bookmarked: bool
     ok: Literal[True]
 
 class Prv_lichess_ChallengePlayerArgs_In(TypedDict):
@@ -178186,6 +178218,27 @@ class Prv_lichess(Protocol):
 
     async def leaveTeam(self, args: Prv_lichess_TeamRefArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_leaveTeam_return_Out:
         """Leaves a Lichess team the signed-in caller belongs to. Needs the caller's sign-in."""
+
+    async def seekGame(self, args: Prv_lichess_SeekGameArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_seekGame_return_Out:
+        """Posts a public correspondence seek (1-14 days per move, default 3, casual unless rated)
+        that any player may accept. It returns the seek id at once, not a game; see
+        listOngoingGames once someone joins. No real-time clocks. Needs the caller's sign-in.
+        """
+
+    async def listFollowing(self, opts: ConnectionOption | None = None, /) -> Prv_lichess_listFollowing_return_Out:
+        """Lists every player the signed-in caller follows, with their profile and ratings. Needs
+        the caller's sign-in.
+        """
+
+    async def sendMessage(self, args: Prv_lichess_SendMessageArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_sendMessage_return_Out:
+        """Sends a private message to a Lichess player by username. It reaches a real person's
+        inbox. Needs the caller's sign-in.
+        """
+
+    async def bookmarkGame(self, args: Prv_lichess_BookmarkGameArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_bookmarkGame_return_Out:
+        """Bookmarks a game (id or URL) on the signed-in caller's account, or removes the bookmark
+        with bookmarked: false. Needs the caller's sign-in.
+        """
 
     async def challengePlayer(self, args: Prv_lichess_ChallengePlayerArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_challengePlayer_return_Out:
         """Challenges a Lichess player by username to a game with a clock in seconds (or days for

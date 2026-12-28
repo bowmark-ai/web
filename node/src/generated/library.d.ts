@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: e11c7e4c2ada6a4682ea14079b8ac55ebb77b011716c60e58edf5ad5d0c5ac70
-// 103 capabilities, 1347 providers, 8638 typed functions, 20 refused.
+// Manifest version: d078d1d9b572073f296c678d78d8e954309f624c4e3959f965664c1682796f83
+// 103 capabilities, 1347 providers, 8642 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,050 sites under bowmark.sites, 690,586 functions, sharing 6,949 interface(s).
 //
@@ -111586,6 +111586,23 @@ interface TeamRefArgs {
   teamId: string;
 }
 
+interface SeekGameArgs {
+  days?: number;
+  rated?: boolean;
+  variant?: string;
+  ratingRange?: string;
+}
+
+interface SendMessageArgs {
+  username: string;
+  text: string;
+}
+
+interface BookmarkGameArgs {
+  gameId: string;
+  bookmarked?: boolean;
+}
+
 interface ChallengePlayerArgs {
   username: string;
   clockLimit?: number;
@@ -111858,6 +111875,31 @@ interface ResignGameArgs {
 
     /** Leaves a Lichess team the signed-in caller belongs to. Needs the caller's sign-in. */
     leaveTeam(args: TeamRefArgs, opts?: ConnectionOption): Promise<{ teamId: string; ok: true }>;
+
+    /**
+     * Posts a public correspondence seek (1-14 days per move, default 3, casual unless rated) that
+     * any player may accept. It returns the seek id at once, not a game; see listOngoingGames once
+     * someone joins. No real-time clocks. Needs the caller's sign-in.
+     */
+    seekGame(args?: SeekGameArgs, opts?: ConnectionOption): Promise<{ seekId: string; days: number; rated: boolean; ok: true }>;
+
+    /**
+     * Lists every player the signed-in caller follows, with their profile and ratings. Needs the
+     * caller's sign-in.
+     */
+    listFollowing(opts?: ConnectionOption): Promise<{ players: LichessUser[] }>;
+
+    /**
+     * Sends a private message to a Lichess player by username. It reaches a real person's inbox.
+     * Needs the caller's sign-in.
+     */
+    sendMessage(args: SendMessageArgs, opts?: ConnectionOption): Promise<{ username: string; ok: true }>;
+
+    /**
+     * Bookmarks a game (id or URL) on the signed-in caller's account, or removes the bookmark with
+     * bookmarked: false. Needs the caller's sign-in.
+     */
+    bookmarkGame(args: BookmarkGameArgs, opts?: ConnectionOption): Promise<{ gameId: string; bookmarked: boolean; ok: true }>;
 
     /**
      * Challenges a Lichess player by username to a game with a clock in seconds (or days for

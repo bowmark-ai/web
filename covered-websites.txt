@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,229 sites, generated 2026-12-28.
+# Every website Bowmark covers: 186,233 sites, generated 2026-12-28.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -52697,7 +52697,7 @@ aubouquets.ca	Fleuriste Au Bouquet	6
 aubrywines.myshopify.com	My Store	10
 aubuckets.com.au	Aubuckets	4
 auburn-dental-store.myshopify.com	Auburn Dental Store	10
-aucadastre.fr	aucadastre.fr	6
+aucadastre.fr	aucadastre.fr	7
 aucentic.com	aucentic	24
 aucentredufoyer.myshopify.com	Centre du Foyer	10
 auchenstroan.com	Auchenstroan Wool	6
@@ -61851,7 +61851,7 @@ broilsteakhouse.myshopify.com	BROIL Store	10
 brokeh-lighting.myshopify.com	Brokeh Lighting	10
 broken-oar-outfitters-2.myshopify.com	Broken Oar Outfitters	10
 broken-rudder-inc.myshopify.com	Broken Rudder, Inc.	10
-broken-society.com	Broken Society	9
+broken-society.com	Broken Society	22
 broken-wave-jewelllery.myshopify.com	Broken Wave Jewellery	10
 broken-yolk-cafe.myshopify.com	Broken Yolk Cafe	10
 brokenbowshop.com	Broken Bow Country	24
@@ -66746,6 +66746,7 @@ chargerarms.com	Charger Arms	6
 chargergogo.myshopify.com	ChargerGoGo	10
 chargie.org	Chargie	4
 chargingshop.eu	Everything necessary for EV charging - Hardware and Software!	6
+chargriller.com	chargriller.com	14
 charichari.bike	charichari.bike	4
 charis-and-ecc-merch.myshopify.com	Charis and ECC Merch!	10
 charischristiancenter.com	Charis Christian Center	6
@@ -81790,6 +81791,7 @@ ellicottcitysewvac.myshopify.com	Ellicott City Sew Vac	10
 ellie-mac-embroidery.myshopify.com	Ellie Mac Embroidery	10
 ellieandmac.com	Ellie and Mac	22
 elliebelle.com	Ellie Belle	24
+elliegoulding.com	elliegoulding.com	14
 elliejmaui.com	Elliejmaui	6
 elliejules.com	Ellie Jules	22
 ellieshirt.com	Ellieshirt	4
@@ -86320,7 +86322,7 @@ felicissimo.de	Felicissimo	4
 felicitasgift.com	Felicitas Gift	22
 felicitysolar.us	Felicitysolar	4
 felin-merch.myshopify.com	FELIN MERCH	10
-felina.com	Felina	22
+felina.com	Felina	9
 feline-guitars.myshopify.com	Feline Guitars	10
 felinediabetes.com	Felinediabetes	4
 felinutri.myshopify.com	FeliNutri	10
@@ -103577,7 +103579,7 @@ inmoco.co.uk	Intelligent Motion Control	6
 inmoov.fr	Inmoov	4
 inmorale.myshopify.com	LARUBIAINMORAL	10
 inmotion-store.com	The Best Of Electric Mobility	6
-inmotionworld.com	INMOTION	24
+inmotionworld.com	INMOTION	11
 inmydraws-shop-stop.myshopify.com	INMYDRAWS Shop Stop	10
 inmyheartbyjanet.myshopify.com	In My Heart	10
 inmyjammers.com	In My Jammers	22
@@ -103613,7 +103615,7 @@ innervisioncrystals.net	InnerVision Crystals	22
 innes.co.uk	Innes	24
 innhanh.co	Innhanh	4
 innings-festival-merchandise.myshopify.com	Innings Festival Merchandise	10
-innioasis.com	innioasis - experts of audio and	9
+innioasis.com	innioasis - experts of audio and	22
 innisfree.jp	イニスフリー 日本公式	22
 innkbean.myshopify.com	innkbean	10
 innocence-project-of-florida-merch.myshopify.com	Innocence Project of Florida	10
@@ -109980,6 +109982,7 @@ kickitupseasoning.myshopify.com	Kick It Up	10
 kicklo.com	Kicklo	22
 kickmarketers.com	KICK MARKETERS	6
 kickmate.in	Kickmate	22
+kickoffedge.com	kickoffedge.com	4
 kickoffjerseys.com	Kickoffjerseys	4
 kickoffshopper.com	KICKOFFSHOPPER	6
 kickpleat.com	kickpleat.com	14
@@ -112752,7 +112755,7 @@ laftah.com	laftah.com	17
 lafurniturecenter.com	lafurniturecenter.com	14
 lafz1.myshopify.com	Lafz	10
 lagaleriaelefante.com	La Galeria Elefante	6
-lagarconne.com	La Garçonne	9
+lagarconne.com	La Garçonne	22
 lagazzettadelmezzogiorno.it	lagazzettadelmezzogiorno.it	1
 lagedorparis.myshopify.com	My Store	10
 lagen.se	lagen.se	18
@@ -115133,7 +115136,7 @@ licentiepromo.be	LicentiePromo	6
 lichcards.nl	Lichcards	22
 lichen.pl	Lichen	4
 lichenwoodgames.myshopify.com	Lichenwood Games	10
-lichess.org	Lichess	62
+lichess.org	Lichess	66
 licht-geluid.nl	Licht-geluid	4
 lichtbild.com	lichtbild.com	7
 lichttechnik24.de	Lichttechnik24.de	22
@@ -116186,7 +116189,7 @@ littlelearns.com	Littlelearns	4
 littlelightstudios.tv	Little Light Studios	6
 littlelovelies.myshopify.com	Lorraine Elizabeth Designs	10
 littlelukes.co.uk	Littlelukes	4
-littlemachineshop.com	LittleMachineShop.com	24
+littlemachineshop.com	LittleMachineShop.com	9
 littlemainstreetdreams.myshopify.com	Little Main Street Dreams, LLC	10
 littlemaniamedia.myshopify.com	LITTLE MANIA	10
 littleme.com	Little Me	22
@@ -117748,7 +117751,7 @@ lskd.co	LSKD	24
 lslncca-the-store.myshopify.com	LSLNCCA the store	10
 lslowryfineart.co.uk	LS Lowry Fine Art	6
 lsm-chiro.myshopify.com	LSM & FNM Supplement Store	10
-lspace.com	L Space	24
+lspace.com	L Space	9
 lsport.com.br	Lupo Sport	22
 lstech-apolo.myshopify.com	Alano	10
 lstore.hr	lstore.hr	14
@@ -137322,7 +137325,7 @@ partypacks.co.uk	Party Packs	22
 partypals.com	Party Pals	6
 partyperfect.my	PartyPerfect.my	6
 partyperfetto.com	PartyPerfetto	22
-partypieces.co.uk	Party Pieces	9
+partypieces.co.uk	Party Pieces	22
 partyplacear.com	Party Place	6
 partyrama.co.uk	Partyrama	9
 partyreflections.com	Party Reflections, Inc.	6
@@ -138715,6 +138718,7 @@ persol.com	Persol	24
 personal-choice.co.uk	Personal Choice	6
 personal-statements-of-purpose.myshopify.com	Dr. Robert F. Edinger	10
 personalabs.com	Personalabs	4
+personalarte.com.br	personalarte.com.br	9
 personalchic.com	personalchic.com	14
 personalcollection.com.ph	Personalcollection	4
 personaldienstleister.de	Personaldienstleister	4
@@ -146642,7 +146646,6 @@ relictcg.com	RelicTCG	24
 relicwood.com	Relic Wood	6
 relief-mobility.co.uk	Relief Mobility in Airdrie, Lanarkshire & Glasgow	6
 reliefband.com	Reliefband®	22
-reliefdb.org	reliefdb.org	3
 reliefprint.myshopify.com	Ian Phillips	10
 religionclothing.com	RELIGION Clothing	22
 relikart.com	Relikart	6
@@ -148564,7 +148567,7 @@ rocklove.com	RockLove Jewelry	22
 rockmans.com.au	Rockmans	22
 rockmolds.com	RockMolds	6
 rockmosaik.myshopify.com	Pixel-Of-Rock Shop	10
-rockmount.com	Rockmount	24
+rockmount.com	Rockmount	9
 rockmushroom.com	https://rockmushroom.com/	6
 rockmysleep.com	Rock my Sleep	22
 rockmysoul.myshopify.com	Rock My Soul	10
@@ -155466,7 +155469,7 @@ shopsmi.com	South Main Iron	22
 shopsmythe.com	SMYTHE	24
 shopsocialgoods.myshopify.com	Social Goods	10
 shopsocialthreads.com	Social Threads	24
-shopsohobloo.com	SohoBloo Shop	9
+shopsohobloo.com	SohoBloo Shop	22
 shopsolar.myshopify.com	South William Clinic	10
 shopsolarkits.com	ShopSolar	22
 shopsonnyrising.myshopify.com	Shopsonnyrising	10
@@ -165865,6 +165868,7 @@ tempo.xyz	tempo.xyz	28
 tempodelume.myshopify.com	Tempo de Lume	10
 temporal.io	temporal.io	2
 temporalis.tattoo	Temporalis	9
+temporaryinked.com	temporaryinked.com	14
 temporaryresidence.com	Temporary Residence Ltd	22
 temporarytattoostore.co.uk	Temporary Tattoo Store	6
 temporunningstore.com	Tempo Running Store	6
@@ -166029,7 +166033,7 @@ terexgear.myshopify.com	Terex Utilities	10
 terhan.com.uy	Terhan	22
 terhuurne.nl	Terhuurne	4
 teri-larsens-tack-room.myshopify.com	Teri Larsen's Tack Room	10
-teriamservice.com	Teriam Service	9
+teriamservice.com	Teriam Service	22
 terijon.com	Terijon.com	24
 terjin.cn	Terjin	4
 terkclothing.myshopify.com	TERK	10
@@ -179022,7 +179026,7 @@ vixejz-gs.myshopify.com	TAKE TENN Publications	10
 vixen-creations.myshopify.com	Vixen Creations	10
 vixenshairbar.myshopify.com	VIXENS HAIR BAR	10
 vixionstore.myshopify.com	ViXion公式オンラインショップ	10
-vixpaulahermanny.com	ViX Paula Hermanny	24
+vixpaulahermanny.com	ViX Paula Hermanny	9
 viyaura.com	viyaura	22
 vizagetienda.digital	Vizage Colômbia	22
 vizcodeph.com	Vizcodeph	4
@@ -181162,7 +181166,7 @@ west-offshore.myshopify.com	West Offshore Products	10
 west-virginia-harvest.myshopify.com	West Virginia Harvest	10
 west-wind.dk	WestWind	24
 west22uk.myshopify.com	west22	10
-west3d.com	West3D 3D Printing Supplies	24
+west3d.com	West3D 3D Printing Supplies	9
 west49.com	west49.com	14
 westbasedirect.com	West Base Direct	22
 westbrae-nursery.myshopify.com	Westbrae Nursery	10
