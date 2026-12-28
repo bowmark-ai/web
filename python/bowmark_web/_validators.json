@@ -1,5 +1,5 @@
 {
-  "version": "806623edd1ba0af6a713d25f655841f098e8b85731557b46a16c7aae4e09e4b4",
+  "version": "18c57f59c7c7ca5fb8328c7f6285b85c30ffb026b569f82610d6858d4d2b724f",
   "units": {
     "address_validation": {
       "defs": {
@@ -26024,7 +26024,7 @@
         ]
       },
       "digests": {
-        "listJobs": "9fdb069d97b1875d"
+        "listJobs": "5e201526d15c737b"
       }
     },
     "providers.ashleyfurniture": {
@@ -28851,7 +28851,7 @@
         ]
       },
       "digests": {
-        "listJobs": "2e034740fafdcf17"
+        "listJobs": "9bc6f282fae8646a"
       }
     },
     "providers.banana_republic": {
@@ -39079,6 +39079,53 @@
             }
           ]
         },
+        "PagedSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "destination",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "checkIn",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "checkOut",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "adults",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "children",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SearchArgs": {
           "k": "object",
           "props": [
@@ -39136,7 +39183,7 @@
             "name": "args",
             "schema": {
               "k": "ref",
-              "name": "SearchArgs"
+              "name": "PagedSearchArgs"
             },
             "optional": false
           }
@@ -39409,21 +39456,21 @@
         ]
       },
       "digests": {
-        "autocompleteDestination": "5f02cd4124f0e184",
-        "search": "62c46b4902d40aa6",
-        "getProperty": "a30ab748dc4d3651",
-        "listAvailability": "ca3673829d573425",
-        "checkPrice": "c081e8beb36b8b3c",
-        "listPropertyReviews": "6b57308d001f8565",
-        "listFilterOptions": "de683d0b74fde92b",
-        "listPropertyPhotos": "49506f77d72b31db",
-        "getReviewBreakdown": "9fabcc832112fbe6",
-        "listBookings": "2be8d576f437e179",
-        "getBooking": "e5fc8c306b47d168",
-        "listWishlist": "86d763bc1621c3db",
-        "addToWishlist": "57507eaf6b4f43b9",
-        "removeFromWishlist": "57507eaf6b4f43b9",
-        "getAccountProfile": "8f90369d42a11d76"
+        "autocompleteDestination": "8a2a75e7f3485847",
+        "search": "48c8ed3cf842b1c3",
+        "getProperty": "aaade79b0f4b4266",
+        "listAvailability": "fcce988e5f7ad6d6",
+        "checkPrice": "16da33faaaf2d15b",
+        "listPropertyReviews": "f4a1721a56c5f94c",
+        "listFilterOptions": "c8ef92f20f2a7ea1",
+        "listPropertyPhotos": "4c8d00a2e7b66140",
+        "getReviewBreakdown": "8792c54ec9c4bfb7",
+        "listBookings": "04f797b7939feef4",
+        "getBooking": "46073fcd98c40927",
+        "listWishlist": "2f792058971588d1",
+        "addToWishlist": "896c9ecf42da4176",
+        "removeFromWishlist": "896c9ecf42da4176",
+        "getAccountProfile": "9a9f33b3ca4261e9"
       }
     },
     "providers.booksy": {
@@ -41397,7 +41444,7 @@
         ]
       },
       "digests": {
-        "listJobs": "2b528c2caff2ba29"
+        "listJobs": "fff17759d56ff75b"
       }
     },
     "providers.breitbart": {
@@ -51362,6 +51409,20 @@
                   "optional": true
                 },
                 {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
                   "name": "market",
                   "schema": {
                     "k": "ref",
@@ -51494,6 +51555,20 @@
                   "optional": true
                 },
                 {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
                   "name": "market",
                   "schema": {
                     "k": "ref",
@@ -51508,10 +51583,10 @@
         ]
       },
       "digests": {
-        "search": "217975c7f8084f7e",
-        "getBookingOptions": "a47d4d03438688b8",
-        "searchHotels": "ccb7f94ffc0e0b94",
-        "searchCars": "51981986cd49c872"
+        "search": "8fe7b3e60ddd6748",
+        "getBookingOptions": "fc64c1f777484f5d",
+        "searchHotels": "4993b5d5ffcd10e1",
+        "searchCars": "a6475f7c609f80d3"
       }
     },
     "providers.checkatrade": {
@@ -106834,6 +106909,13 @@
                     "k": "string"
                   },
                   "optional": false
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -107171,7 +107253,7 @@
         ]
       },
       "digests": {
-        "search": "01548dfa14f7e08b",
+        "search": "172f24d157d51440",
         "getProduct": "1142c109e11ceee1",
         "listReviews": "3e25caa2c2341042",
         "getDiscussion": "16ef706253e0793e",
@@ -109352,7 +109434,7 @@
         ]
       },
       "digests": {
-        "listJobs": "c33dbd0ccf2a2c85"
+        "listJobs": "1b09f6639ca4d9c2"
       }
     },
     "providers.genius": {
@@ -118199,6 +118281,22 @@
               "k": "string"
             },
             "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
           }
         ],
         "getBook": [
@@ -118744,7 +118842,7 @@
       },
       "digests": {
         "read": "c0187b33d601ecb4",
-        "searchBooks": "cce9663d2b886183",
+        "searchBooks": "a75d191a364fc345",
         "getBook": "e0b62c71f632ddd0",
         "getBookReviews": "b7c2428081e65453",
         "getSimilarBooks": "dbc5f5e376582d73",
@@ -119420,6 +119518,13 @@
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -119573,6 +119678,20 @@
                 "k": "number"
               },
               "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -119588,6 +119707,20 @@
             },
             {
               "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
               "schema": {
                 "k": "string"
               },
@@ -119974,24 +120107,24 @@
         ]
       },
       "digests": {
-        "suggestPlaces": "9604cc3715b2ed89",
-        "searchPlaces": "058fb39c89609416",
-        "searchNearby": "a726651913702433",
-        "geocodeAddress": "6845f5bc60faa488",
-        "reverseGeocode": "2e57213d590c4245",
-        "getPlace": "34d4482b10304f75",
-        "listReviews": "4ca2cf9e52a0326d",
-        "listRelatedPlaces": "1809126b6dd378e4",
-        "getDirections": "ffe3048400c55f88",
-        "resolvePlaceUrl": "b3a3a23a56a9931b",
-        "listPhotos": "f105f23e5b551fdd",
-        "getPopularTimes": "bc749fdce669ed8f",
-        "listSavedPlaces": "cc7ca48e5bbd13b3",
-        "listMyContributions": "849026d97a3115c2",
-        "savePlace": "18198368beef4465",
-        "writeReview": "adc1fe70657a4738",
-        "suggestPlaceEdit": "9f1889f2bf5159f6",
-        "addMissingPlace": "20da1b626d0a5ce7"
+        "suggestPlaces": "a42bbc0937a46eed",
+        "searchPlaces": "032763d5d788c124",
+        "searchNearby": "5907be62e79d42ea",
+        "geocodeAddress": "e15978b2d5343a27",
+        "reverseGeocode": "249d2ab12b27e947",
+        "getPlace": "e6b8a08d84117fe0",
+        "listReviews": "430838f4b4735d47",
+        "listRelatedPlaces": "4650528dc9ce4475",
+        "getDirections": "ea48cf952d5b4458",
+        "resolvePlaceUrl": "497f987ff284a84b",
+        "listPhotos": "14ef3080530eee46",
+        "getPopularTimes": "0b2be37f8124ba87",
+        "listSavedPlaces": "27277aff7d0ead7e",
+        "listMyContributions": "257cf99c85779cb8",
+        "savePlace": "a094c512c553c35c",
+        "writeReview": "eb4219154c3b0701",
+        "suggestPlaceEdit": "244ad4c080975432",
+        "addMissingPlace": "37cfa0a609f94b65"
       }
     },
     "providers.google_news": {
@@ -123087,8 +123220,8 @@
         ]
       },
       "digests": {
-        "listJobs": "2fd0b2a113ec8cc3",
-        "getJob": "8e7f63e0c9de523d"
+        "listJobs": "10f41eb416654293",
+        "getJob": "637db7e8713eed2a"
       }
     },
     "providers.grok": {
@@ -123885,6 +124018,25 @@
             }
           ]
         },
+        "HackerNewsSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HackerNewsSearchCommentsArgs": {
           "k": "object",
           "props": [
@@ -124035,7 +124187,16 @@
           {
             "name": "query",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HackerNewsSearchArgs"
+                }
+              ]
             },
             "optional": false
           }
@@ -124081,11 +124242,11 @@
         ]
       },
       "digests": {
-        "topStories": "e968f8fdc1dd2c3f",
-        "getItem": "c343def701c238d0",
-        "search": "5cf2ec650e1a41ea",
-        "searchComments": "7bde0a0709628f5e",
-        "getThread": "14169c83f2512a43"
+        "topStories": "b6b25f46a89947d1",
+        "getItem": "e70c27f4557f4d03",
+        "search": "9b0828bd5076286b",
+        "searchComments": "fb2d5b0da10e242e",
+        "getThread": "bf4104089b07e15d"
       }
     },
     "providers.halara": {
@@ -150820,6 +150981,20 @@
                   "optional": true
                 },
                 {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
                   "name": "market",
                   "schema": {
                     "k": "ref",
@@ -150952,6 +151127,20 @@
                   "optional": true
                 },
                 {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
                   "name": "market",
                   "schema": {
                     "k": "ref",
@@ -150966,10 +151155,10 @@
         ]
       },
       "digests": {
-        "search": "5706ad6c15fef60f",
-        "getBookingOptions": "6e85ff6453915a97",
-        "searchHotels": "40a335d01feb7b1f",
-        "searchCars": "ecec112dfc3d7adc"
+        "search": "fbd644de37bf35a0",
+        "getBookingOptions": "17897526e357eca4",
+        "searchHotels": "62f0013eb5b9d915",
+        "searchCars": "aba6bc958c3658ab"
       }
     },
     "providers.kbb": {
@@ -159850,7 +160039,7 @@
         ]
       },
       "digests": {
-        "listJobs": "8bfc41588754ee07"
+        "listJobs": "4dfe2002cfc7e1a9"
       }
     },
     "providers.lichess": {
@@ -162160,74 +162349,74 @@
         ]
       },
       "digests": {
-        "getUserPerformance": "b2a05cd3210fe3e3",
-        "getUserActivity": "d470eaec618d0f7e",
-        "getCloudEval": "0ecf47f8d92a48fb",
-        "exploreMastersOpening": "33f57fa78c4a7595",
-        "exploreLichessOpening": "63ac852540835227",
-        "explorePlayerOpenings": "93d20a03001909c0",
-        "getTablebase": "c2550d7263176bc2",
-        "listTournaments": "07d1ad0c6760136d",
-        "getTournament": "36f989ffb3eb8a66",
-        "getTournamentResults": "44d749332b256072",
-        "searchTeams": "c5eaeda7ebf6a202",
-        "listTvChannels": "b0ea327cef5c14a2",
-        "listSimuls": "8a5c1e5fc6c46702",
-        "listLiveStreamers": "1920ed88ac079a30",
-        "listTeamTournaments": "8c95d7410f0a06b2",
-        "getSwissTournament": "d9f6bea45d0d58cb",
-        "getTeam": "ed440527bf33dcb0",
-        "getRandomPuzzle": "173534056c2bfeb8",
-        "getPuzzle": "127f1fb9aea5c644",
-        "getCurrentGame": "85580f70214bc63f",
-        "getOnlineStatus": "76e86d81d6c67e5d",
-        "getUserRatingHistory": "caafa0ec0b87c52c",
-        "listUserGames": "930cc939ae9e6020",
-        "searchPlayers": "66f8f3ec10923c11",
-        "getUser": "221811e7d0e42a4c",
-        "getAccount": "4bd494f2e8e37f84",
-        "listUserTeams": "437b4193ccc26e75",
-        "listOngoingGames": "9c21b74cc6e9ab60",
-        "listChallenges": "c84530bfdff448f7",
-        "followPlayer": "697d9f49ccdd12a4",
-        "unfollowPlayer": "697d9f49ccdd12a4",
-        "cancelChallenge": "ae98663658908c16",
-        "respondToChallenge": "7ed82b9a5df2fcd6",
-        "joinTeam": "609290f8f8a8ef8c",
-        "leaveTeam": "f85ffb28220c4561",
-        "seekGame": "1a1d9137e2be79b0",
-        "listFollowing": "b81cafbeaf35def7",
-        "sendMessage": "fcaddfe1c80f408d",
-        "bookmarkGame": "ba0cce7c957bebb6",
-        "challengePlayer": "d892888611f2d877",
-        "joinTournament": "c7bc9c960c9eb02e",
-        "withdrawFromTournament": "7f0f903021db2bad",
-        "createStudy": "3ca14cebdcc88007",
-        "importPgnToStudy": "4474c2caaf279963",
-        "challengeAi": "aece5ce84e85ac01",
-        "makeMove": "d81be7b48bfc5876",
-        "offerDraw": "a3cb0fc9a7ed1eb1",
-        "resignGame": "6be9c6779acde523",
-        "getPuzzleDashboard": "71f538910fd81c86",
-        "topPlayers": "09d6b90eb7994af1",
-        "exportGame": "1f37a94282f7f240",
-        "getDailyPuzzle": "cb1b065b53d44e59",
-        "listBroadcasts": "16839b41b9374904",
-        "searchBroadcasts": "56ab299f252c67c6",
-        "getBroadcast": "526019cf0fee4b88",
-        "exportBroadcastGames": "eceda6cb1365e253",
-        "searchFidePlayers": "b522033e15a35306",
-        "getFidePlayer": "1edb7441731dd58d",
-        "listBroadcastPlayers": "ea4c6beeef9fb5eb",
-        "listTeamMembers": "52b700a29ff812ee",
-        "getTvGame": "70517cf06edb3513",
-        "listUserStudies": "f88c4158b6d65a49",
-        "createOpenChallenge": "cded75c6ab12bbe0",
-        "exportStudy": "02f9d2f56e8587cf",
-        "importGame": "28ed843c2e8ad12b",
-        "getCrosstable": "c9651bbc9b57d77b",
-        "signup": "1ece3db980e77498",
-        "confirmSignup": "da6197e9a7ca03c0"
+        "getUserPerformance": "c48d0233b1c1c78f",
+        "getUserActivity": "3990421ecc1c0e1d",
+        "getCloudEval": "8e24076b7e8708e2",
+        "exploreMastersOpening": "681b8520a7ccf155",
+        "exploreLichessOpening": "f66d3cf6901e33de",
+        "explorePlayerOpenings": "e1c1e28ebae99e70",
+        "getTablebase": "9627ae043ef11697",
+        "listTournaments": "84b758f50c9802c4",
+        "getTournament": "80453fc5b0e740dc",
+        "getTournamentResults": "1d7bcb8a425e17bf",
+        "searchTeams": "41123d5106201c20",
+        "listTvChannels": "55821909095cb951",
+        "listSimuls": "98e342f38a6f4ecf",
+        "listLiveStreamers": "bd38ae18e3e323e6",
+        "listTeamTournaments": "8e906390b5010329",
+        "getSwissTournament": "1ec4fab9a7aa7f1a",
+        "getTeam": "b3c5ee6b76f5f074",
+        "getRandomPuzzle": "34df2655f998f3b5",
+        "getPuzzle": "0cc927249701a68c",
+        "getCurrentGame": "42de262ece588a11",
+        "getOnlineStatus": "fe394bf34b1d9d24",
+        "getUserRatingHistory": "3d0cb6c003a847d5",
+        "listUserGames": "f035672155a43806",
+        "searchPlayers": "c4259d6d5ae96c82",
+        "getUser": "59f068cb5de0782e",
+        "getAccount": "3d10dd0853f2994b",
+        "listUserTeams": "d51b8140ef8ec83d",
+        "listOngoingGames": "b63a033d78f02fe9",
+        "listChallenges": "72477bda19053c1f",
+        "followPlayer": "f37617acdd3e6fcf",
+        "unfollowPlayer": "f37617acdd3e6fcf",
+        "cancelChallenge": "5187fdf64929b87a",
+        "respondToChallenge": "e72cbc9ef299c4fa",
+        "joinTeam": "1abc0e41636037ef",
+        "leaveTeam": "9491b441f8c40ff9",
+        "seekGame": "9d6729fbbdd80a5f",
+        "listFollowing": "53b5a5608b43d119",
+        "sendMessage": "65cce4e0d11cbb3b",
+        "bookmarkGame": "8b814624a55af860",
+        "challengePlayer": "73abd33177047dd5",
+        "joinTournament": "cfd428050be36385",
+        "withdrawFromTournament": "6deb05959794120b",
+        "createStudy": "7e9cdb71d2c2b505",
+        "importPgnToStudy": "8983d7738e8fd1cb",
+        "challengeAi": "93a18ef9933bd9d7",
+        "makeMove": "66bebb6615f705a9",
+        "offerDraw": "89be29867b997df6",
+        "resignGame": "e703fdcd87649df1",
+        "getPuzzleDashboard": "877af6a58cd996c3",
+        "topPlayers": "2918c3e382a76c0f",
+        "exportGame": "d328a189a0920b00",
+        "getDailyPuzzle": "3bf4528e0223e567",
+        "listBroadcasts": "f37673a06d6b73aa",
+        "searchBroadcasts": "3eb4eca6fdc02093",
+        "getBroadcast": "3b9c316fd01b69ab",
+        "exportBroadcastGames": "4bf3a217b275fad1",
+        "searchFidePlayers": "64cc3d1e9b7bc394",
+        "getFidePlayer": "f7bcc0d9fa057bb4",
+        "listBroadcastPlayers": "09bb4fc460de6557",
+        "listTeamMembers": "58621cebb9f485c9",
+        "getTvGame": "e2d720db99ccd1f0",
+        "listUserStudies": "f1d3877a35024309",
+        "createOpenChallenge": "7389701d85c27a2d",
+        "exportStudy": "15204c75516aceba",
+        "importGame": "a3d4f1bca4c9cc6d",
+        "getCrosstable": "caeb9eb537632706",
+        "signup": "126bc3ef452bd0ff",
+        "confirmSignup": "9168f0614dfc0e63"
       }
     },
     "providers.lime": {
@@ -183778,6 +183967,20 @@
                   "optional": true
                 },
                 {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
                   "name": "market",
                   "schema": {
                     "k": "ref",
@@ -183856,6 +184059,20 @@
                   "optional": true
                 },
                 {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
                   "name": "market",
                   "schema": {
                     "k": "ref",
@@ -183870,9 +184087,9 @@
         ]
       },
       "digests": {
-        "search": "9406537d2720eb44",
-        "getBookingOptions": "c28f2523eed94935",
-        "searchCars": "b076a025ad3fc786"
+        "search": "6c2b1080b25ac304",
+        "getBookingOptions": "c226233af3f8235f",
+        "searchCars": "73141bbe72b783fa"
       }
     },
     "providers.monotaro": {
@@ -192342,7 +192559,20 @@
       }
     },
     "providers.npmjs": {
-      "defs": {},
+      "defs": {
+        "npmjsSearchOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
         "getPackageInfo": [
           {
@@ -192390,13 +192620,21 @@
               "k": "number"
             },
             "optional": true
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "npmjsSearchOptions"
+            },
+            "optional": true
           }
         ]
       },
       "digests": {
-        "getPackageInfo": "7cd60d426224e8de",
-        "getDownloads": "01cf2effea480961",
-        "search": "5a356aa842cba807"
+        "getPackageInfo": "f8857b8fc6413942",
+        "getDownloads": "e17bcb035b902e6e",
+        "search": "f8766ed5d9b45516"
       }
     },
     "providers.npr": {
@@ -200657,6 +200895,13 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -200825,13 +201070,13 @@
         ]
       },
       "digests": {
-        "search": "73ef7f7316cffd56",
-        "checkAvailability": "aa6effa34e8280a6",
-        "startBooking": "10850c9078ab828b",
-        "confirmBooking": "e550b7807bdcc2fc",
-        "cancelBooking": "e6628bd9cbd25217",
-        "getBooking": "51e034e06d114189",
-        "listMyReservations": "9beaa7bf1135569c"
+        "search": "a877bf8620007774",
+        "checkAvailability": "ad8f38207dc32be8",
+        "startBooking": "5a1e361ef8abc378",
+        "confirmBooking": "10b340b18e48ef2c",
+        "cancelBooking": "0220d495af739150",
+        "getBooking": "4c987557fa7fcec0",
+        "listMyReservations": "4b06c62f18bddb4b"
       }
     },
     "providers.ophanimus_com": {
@@ -206976,7 +207221,7 @@
         ]
       },
       "digests": {
-        "listJobs": "c686be4af5fdca6d"
+        "listJobs": "594f9b3c4e1d4457"
       }
     },
     "providers.petco": {
@@ -208489,6 +208734,25 @@
               "optional": true
             }
           ]
+        },
+        "PinterestSearchOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "bookmark",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -208503,16 +208767,8 @@
           {
             "name": "options",
             "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "bookmark",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ]
+              "k": "ref",
+              "name": "PinterestSearchOptions"
             },
             "optional": true
           }
@@ -208578,16 +208834,8 @@
           {
             "name": "options",
             "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "bookmark",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ]
+              "k": "ref",
+              "name": "PinterestSearchOptions"
             },
             "optional": true
           }
@@ -210006,54 +210254,54 @@
         ]
       },
       "digests": {
-        "searchPins": "6d5009090293c756",
-        "searchBoards": "51178e44aa70e418",
-        "searchUsers": "afb51a6903ce9c57",
-        "searchVideos": "54314937eae91682",
-        "getPin": "a2759183f60b7abd",
-        "getProduct": "89c2952bf8ae5204",
-        "listVisualObjects": "226045b1dfd4808f",
-        "suggestSearches": "df139779ec21a129",
-        "getUser": "d07754d69d11dcc8",
-        "listUserBoards": "11558046a48b5b56",
-        "listUserSavedPins": "1b846ab749d8cfdf",
-        "listUserCreatedPins": "1b846ab749d8cfdf",
-        "getBoard": "61ce4f019246134a",
-        "listRelatedPins": "99275775c015ccea",
-        "listPinComments": "e374b95250329059",
-        "listRelatedProducts": "3bce3423a6c96641",
-        "listBoardPins": "08dbff3037f7537b",
-        "listBoardSections": "1dd4103862b2a0c8",
-        "listBoardSectionPins": "dc71fa080e8aeaa5",
-        "listTopics": "d3c6935b62ee765a",
-        "getTopic": "e6457d5cc0f57b40",
-        "listTopicPins": "d07edad831fdfefb",
-        "getCurrentUser": "f829a6a0129fbf47",
-        "getHomeFeed": "c962d89aafef7593",
-        "searchMyPins": "3105db898ccf9770",
-        "listUserFollowing": "ae8c49cb7f15df85",
-        "listConversations": "5fc3a505a99a9af8",
-        "createBoard": "0fd9ffd2079b3b56",
-        "hidePin": "50cd0e3666a0a48e",
-        "updateBoard": "790b9e37a25cd9e7",
-        "deleteBoard": "1e5778e2744fcf6f",
-        "savePin": "c7182380521ba955",
-        "deletePin": "8323d200c80d2c8c",
-        "createPin": "5550b3b559f43bb3",
-        "updateProfile": "1e4742623630b8ba",
-        "reactToPin": "61db72b7ed2cc92c",
-        "commentOnPin": "4da35358078cc2eb",
-        "sendPin": "08460bfdbcab0147",
-        "followTopic": "1c5a5e98e03c5ab4",
-        "unfollowTopic": "1c5a5e98e03c5ab4",
-        "followUser": "17c5819159176f3f",
-        "unfollowUser": "17c5819159176f3f",
-        "followBoard": "0faaf8275ed3c224",
-        "unfollowBoard": "0faaf8275ed3c224",
-        "listNotifications": "e6d79123e5dff586",
-        "listUserFollowers": "e840e838829bc081",
-        "signup": "a720625842e3bd46",
-        "confirmSignup": "111169ec604434ba"
+        "searchPins": "f0157499ff7f00ac",
+        "searchBoards": "c2ecdd7d98fd659d",
+        "searchUsers": "758b1c129e742ae5",
+        "searchVideos": "7b079ecb68e17b82",
+        "getPin": "6c42dc5733631017",
+        "getProduct": "08205d9cb5a6b86f",
+        "listVisualObjects": "b02cf10fbca5cedc",
+        "suggestSearches": "f07be8fba026caaa",
+        "getUser": "20e479b3bb377674",
+        "listUserBoards": "5ac6e90611e8e236",
+        "listUserSavedPins": "1e8cf7534032acc9",
+        "listUserCreatedPins": "1e8cf7534032acc9",
+        "getBoard": "e3dff8548ddcc07c",
+        "listRelatedPins": "93582a18b73484b5",
+        "listPinComments": "9efab34646a5044b",
+        "listRelatedProducts": "ba4c4828c5269580",
+        "listBoardPins": "edf16194b75fd210",
+        "listBoardSections": "5cecf22620005a6d",
+        "listBoardSectionPins": "69d10e50bc780f47",
+        "listTopics": "0ff5542fcc061585",
+        "getTopic": "e4264916ef2819ad",
+        "listTopicPins": "81f58c054ae8f5e9",
+        "getCurrentUser": "4de8aadb06f78ee0",
+        "getHomeFeed": "099be6eb420664ec",
+        "searchMyPins": "04bec3d5017423c6",
+        "listUserFollowing": "549479b11b0a2706",
+        "listConversations": "faeb5f047f76ecbd",
+        "createBoard": "af08c5e66817de65",
+        "hidePin": "044d974ff7cb5581",
+        "updateBoard": "6d66a0b234c316ff",
+        "deleteBoard": "9605bc836afb1be7",
+        "savePin": "9e8ef204a92e2be4",
+        "deletePin": "e26f20d4c45601ef",
+        "createPin": "e9103020669c0d83",
+        "updateProfile": "b0bf2800ad649cc8",
+        "reactToPin": "cd52143007f231cf",
+        "commentOnPin": "871e2c57d12f8c19",
+        "sendPin": "ccc6cd5a874e5900",
+        "followTopic": "c108738d230ac632",
+        "unfollowTopic": "c108738d230ac632",
+        "followUser": "9378af3377da6660",
+        "unfollowUser": "9378af3377da6660",
+        "followBoard": "45047985c7d7c349",
+        "unfollowBoard": "45047985c7d7c349",
+        "listNotifications": "e1f02b032ee87595",
+        "listUserFollowers": "5d0951efe575a144",
+        "signup": "fa3ddb6a8b8016f1",
+        "confirmSignup": "e68da6294e9a8a5e"
       }
     },
     "providers.pirateship": {
@@ -220892,7 +221140,7 @@
         ]
       },
       "digests": {
-        "listJobs": "ca309bd4b3d50633"
+        "listJobs": "891fcc7c983bf749"
       }
     },
     "providers.redbull": {
@@ -226217,6 +226465,13 @@
                         "k": "number"
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -226452,7 +226707,7 @@
         ]
       },
       "digests": {
-        "search": "f56c8a8251690a19",
+        "search": "0884f11ecefb61bb",
         "checkAvailability": "51cd2fe9515fa03b",
         "startBooking": "3d2a78188cea193d",
         "confirmBooking": "63680a093ce83881",
@@ -228948,7 +229203,7 @@
         ]
       },
       "digests": {
-        "listJobs": "f1a08f903d1b2275"
+        "listJobs": "f7e6f6515614ff18"
       }
     },
     "providers.rishitea": {
@@ -232914,6 +233169,22 @@
               "k": "number"
             },
             "optional": true
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
           }
         ],
         "getDocument": [
@@ -233623,7 +233894,7 @@
         ]
       },
       "digests": {
-        "searchDocuments": "fd085b71cbf5b754",
+        "searchDocuments": "530707e0f7e66713",
         "getDocument": "0f3206b82225c8dc",
         "getDocumentText": "c66413ec82753abc",
         "getUserProfile": "298a54b46f8e37a3",
@@ -241179,6 +241450,13 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -241203,7 +241481,7 @@
         ]
       },
       "digests": {
-        "listJobs": "c5bad50779da92e8"
+        "listJobs": "1f29711f90e34c3a"
       }
     },
     "providers.smartsign": {
@@ -257687,7 +257965,7 @@
         ]
       },
       "digests": {
-        "listJobs": "a445799587a55635"
+        "listJobs": "2d1c84062286fbf1"
       }
     },
     "providers.techround_co_uk": {
@@ -258835,6 +259113,57 @@
     },
     "providers.tesla": {
       "defs": {
+        "teslaEstimatePriceArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "model",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "m3"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "my"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "ms"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "mx"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "ct"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "trim",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "options",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            }
+          ]
+        },
         "teslaFindLocationsArgs": {
           "k": "object",
           "props": [
@@ -258933,6 +259262,18 @@
             }
           ]
         },
+        "teslaGetShopProductArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "teslaGetSupportArticleArgs": {
           "k": "object",
           "props": [
@@ -259014,6 +259355,56 @@
             }
           ]
         },
+        "teslaPlanTripArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "from",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "to",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "trim",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "startCharge",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "season",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "summer"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "winter"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "teslaSearchInventoryArgs": {
           "k": "object",
           "props": [
@@ -259071,6 +259462,16 @@
             "optional": false
           }
         ],
+        "estimatePrice": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "teslaEstimatePriceArgs"
+            },
+            "optional": false
+          }
+        ],
         "getInventoryVehicle": [
           {
             "name": "args",
@@ -259107,6 +259508,26 @@
             "schema": {
               "k": "ref",
               "name": "teslaListShopProductsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getShopProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "teslaGetShopProductArgs"
+            },
+            "optional": false
+          }
+        ],
+        "planTrip": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "teslaPlanTripArgs"
             },
             "optional": false
           }
@@ -259173,17 +259594,20 @@
         ]
       },
       "digests": {
-        "getConfiguratorOptions": "3a682e658865591f",
-        "getInventoryVehicle": "54a502e0e8b1e12f",
-        "searchSupport": "39ea9ec9a9e1c485",
-        "listEvents": "65aa46adb1da9054",
-        "listShopProducts": "a50ff358c3e3e26a",
-        "getSupportArticle": "b560634b7a8992d6",
-        "listBlogPosts": "8a6823f2fc067e92",
-        "listModels": "884c4b38aaefa8dc",
-        "getLocation": "9a7bff6a33758a70",
-        "findLocations": "3be11afa9447112c",
-        "searchInventory": "a65448d5042631f9"
+        "getConfiguratorOptions": "482d9f3c71a21ffc",
+        "estimatePrice": "8a6ad652f45085af",
+        "getInventoryVehicle": "f1f2db918678425e",
+        "searchSupport": "ff1e5e804dd746bf",
+        "listEvents": "365c95e6a1543acf",
+        "listShopProducts": "de7c30ee4ecb6833",
+        "getShopProduct": "3201ccedc0815481",
+        "planTrip": "5da4ac8845aad7b0",
+        "getSupportArticle": "b46e08221dbc2b60",
+        "listBlogPosts": "a6605da87a214388",
+        "listModels": "ca4e06f1c74c1c3e",
+        "getLocation": "aec478c1126b63a1",
+        "findLocations": "37d582ebadfcb7b3",
+        "searchInventory": "086ddaa043b5bffd"
       }
     },
     "providers.texas_gov": {
@@ -278812,20 +279236,49 @@
       }
     },
     "providers.unsplash": {
-      "defs": {},
+      "defs": {
+        "UnsplashSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
         "search": [
           {
             "name": "query",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "UnsplashSearchArgs"
+                }
+              ]
             },
             "optional": false
           }
         ]
       },
       "digests": {
-        "search": "56fd44ce961a2dba"
+        "search": "a5ccbf2acbf187a8"
       }
     },
     "providers.upkeepstl_com": {
@@ -294808,7 +295261,7 @@
         ]
       },
       "digests": {
-        "listJobs": "58a8a0cd6b29dd99"
+        "listJobs": "d99f4606eb50c731"
       }
     },
     "providers.workday": {
@@ -295171,6 +295624,13 @@
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -295497,31 +295957,31 @@
         "listTrending": []
       },
       "digests": {
-        "listSections": "97e1652aae3b87f9",
-        "listArticles": "5a512ecea08de270",
-        "getArticle": "77790da05afc001d",
-        "getArticleFullText": "0a17587ad1b15ecc",
-        "listSavedArticles": "6e457ef5dddd9ab4",
-        "getWatchlist": "849ac2ed02d81fa4",
-        "addToWatchlist": "24df536b74126cbd",
-        "removeFromWatchlist": "24df536b74126cbd",
-        "saveArticle": "616469498b5b092b",
-        "unsaveArticle": "616469498b5b092b",
-        "searchArticles": "c55a4b8afe63a1f2",
-        "listMarketIndices": "2a8c25c872397cd6",
-        "listCommodities": "2f848a3b8868c0a3",
-        "listTreasuryYields": "caa7f4e4ee927a50",
-        "listCurrencies": "2f848a3b8868c0a3",
-        "getQuote": "5582b92c91c85091",
-        "listQuotes": "250b115e819779c3",
-        "listPodcasts": "e0c2547994434a2d",
-        "getPodcast": "dd0f11b89d0fd49b",
-        "listEpisodes": "495d4ee2475b93e7",
-        "getAuthor": "411ed28dd88c78eb",
-        "listArticlesByAuthor": "2a507a1788f51cd8",
-        "listNewsletters": "1ab0d756ea917cc5",
-        "getNewsletter": "c10dc8bfa1eeae38",
-        "listTrending": "9668f76d4e9221dd"
+        "listSections": "9ffdf579ca426124",
+        "listArticles": "d13accaaa5d83e70",
+        "getArticle": "8b44c5c7b29fe2b4",
+        "getArticleFullText": "92b37d8ed5edc81e",
+        "listSavedArticles": "5caa7e13ceddc526",
+        "getWatchlist": "8f2c3fe1593afd26",
+        "addToWatchlist": "af36421e230c8188",
+        "removeFromWatchlist": "af36421e230c8188",
+        "saveArticle": "99714e8b261872f1",
+        "unsaveArticle": "99714e8b261872f1",
+        "searchArticles": "6dfc54101bbd44de",
+        "listMarketIndices": "82c8882640de086e",
+        "listCommodities": "b255a2ce8c4977a0",
+        "listTreasuryYields": "53534a6bfbd44ca1",
+        "listCurrencies": "b255a2ce8c4977a0",
+        "getQuote": "f8e2b4a7780e7ce6",
+        "listQuotes": "11bb871dc5bf9970",
+        "listPodcasts": "eaaf6bd1a0bea471",
+        "getPodcast": "0a0c1d9cabe4c42f",
+        "listEpisodes": "85b7b3359a88bb72",
+        "getAuthor": "116d0825a7147f73",
+        "listArticlesByAuthor": "29f49ef5c94c58b5",
+        "listNewsletters": "87b99103120a5b48",
+        "getNewsletter": "462c38dbbe2b0af7",
+        "listTrending": "41a80395e0426a64"
       }
     },
     "providers.wunderflats": {
@@ -300103,7 +300563,27 @@
       }
     },
     "providers.ycombinator": {
-      "defs": {},
+      "defs": {
+        "YCombinatorSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
         "getArticle": [
           {
@@ -300127,16 +300607,25 @@
           {
             "name": "query",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "YCombinatorSearchArgs"
+                }
+              ]
             },
             "optional": false
           }
         ]
       },
       "digests": {
-        "getArticle": "5b2bebf1a29928b7",
-        "getBlogPost": "6ffb8d743dffa997",
-        "search": "85c39ed1965f9151"
+        "getArticle": "e46d73d740e92075",
+        "getBlogPost": "fbe55d1d2e621b0c",
+        "search": "96968efd96d5b338"
       }
     },
     "providers.yellowdoorlets_co_uk": {

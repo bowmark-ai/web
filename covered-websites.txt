@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,269 sites, generated 2026-12-28.
+# Every website Bowmark covers: 186,267 sites, generated 2026-12-28.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -82743,7 +82743,7 @@ entwickler.de	Entwickler	4
 entwistlepickups.myshopify.com	Entwistle Pickups	10
 enueibusiness.myshopify.com	エヌエービジネス	10
 enutri.com.br	Enutri	22
-enuygun.com	enuygun.com	46
+enuygun.com	enuygun.com	29
 envasesexclusivos.cr	Envasesexclusivos	4
 envato.com	envato.com	15
 envelopes.com	Envelopes.com	22
@@ -128908,7 +128908,7 @@ nakedandthriving.com	Naked & Thriving Skincare	22
 nakedblendsproducts.com	Handmade Soap & Body Care in Reidsville, NC	6
 nakedcashmere.com	NAKEDCASHMERE	24
 nakedcover.com	Naked Cover	6
-nakedcph.com	Naked Copenhagen	22
+nakedcph.com	Naked Copenhagen	9
 nakeddresses.com	Naked Dresses	22
 nakedfurniture.ca	Naked Furniture	6
 nakedkiwi.nz	Naked Kiwi	22
@@ -131400,7 +131400,7 @@ no-one-listens-to-me.myshopify.com	No one listens to me	10
 no-ordinary-moments-nutrition.myshopify.com	No Ordinary Moments Nutrition	10
 no-place-for-fear.myshopify.com	No Place For Fear	10
 no-prep-racing.myshopify.com	No Prep Racing	10
-no-prompt-club.vercel.app	no-prompt-club.vercel.app	6
+no-prompt-club.vercel.app	no-prompt-club.vercel.app	7
 no-quarter-trading-co.myshopify.com	No Quarter Trading Co.	10
 no-regrets-mens-ministry-inc.myshopify.com	No Regrets Mens Ministry	10
 no-risk-europe.myshopify.com	No Risk	10
@@ -144489,7 +144489,6 @@ quicksand-us.myshopify.com	Quicksand US	10
 quickshade.co.za	Quick Shade	6
 quickshipkeys.com	QuickShipKeys.com	22
 quicksilverscientific.com	Quicksilver Scientific	24
-quicktype.io	quicktype.io	1
 quickview-2.myshopify.com	quickview	10
 quickview-and-colorswatches.myshopify.com	quickview-and-colorswatches	10
 quickviewpro.myshopify.com	quickviewpro	10
@@ -166185,7 +166184,7 @@ tesevo.com	Tesevo	22
 tesfa-farms.myshopify.com	Tesfa Farms	10
 teskeys.com	Teskeys	24
 tesla-science-center-wardenclyffe.myshopify.com	Tesla Science Center at Wardenclyffe	10
-tesla.com	Tesla	11
+tesla.com	Tesla	14
 teslaacessories.com	teslaacessories.com	1
 teslaany.com	TeslaAny.com	10
 teslabs.de	Teslabs	22
@@ -184237,7 +184236,6 @@ yamatomichi.myshopify.com	山と道	10
 yamazaki-meat.myshopify.com	山﨑精肉店	10
 yamazing-linen.myshopify.com	Yamazing	10
 yame.vn	yame.vn	14
-yami.com	yami.com	11
 yamilcraft.com	Yamil Craft	6
 yamitsuki.myshopify.com	埜蜜喜(yamitsuki)	10
 yamm.com	yamm.com	6
