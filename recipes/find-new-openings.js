@@ -10,6 +10,8 @@
 //   Florida            kitchen plan reviews (usually before opening, with phone and email) and new
 //                      restaurant licenses (with the licensee), statewide (Department of Business and
 //                      Professional Regulation)
+//   Texas              new sales tax permits for food businesses, statewide, with the opening date
+//                      on file and the owner of a sole proprietorship (Comptroller of Public Accounts)
 // Anywhere else is refused with that list.
 //
 // With `find: "pest-citations"` it lists instead the open places inspectors cited for rats, mice,
@@ -78,7 +80,8 @@ const inChicago = miles(41.84, -87.68) <= radiusMiles + 14;
 const nearIllinois = lat > 36.9 && lat < 42.6 && lon > -91.6 && lon < -87.4;
 const inNyc = miles(40.71, -73.95) <= radiusMiles + 15;
 const nearFlorida = lat > 24.3 && lat < 31.1 && lon > -87.7 && lon < -79.9;
-if (!inChicago && !nearIllinois && !inNyc && !nearFlorida) throw new Error("find-new-openings covers Chicago, the rest of Illinois (liquor licenses), New York City and Florida today; this point is outside them.");
+const nearTexas = lat > 25.8 && lat < 36.6 && lon > -106.7 && lon < -93.5;
+if (!inChicago && !nearIllinois && !inNyc && !nearFlorida && !nearTexas) throw new Error("find-new-openings covers Chicago, the rest of Illinois (liquor licenses), New York City, Florida and Texas today; this point is outside them.");
 const meters = Math.round(radiusMiles * 1609.34);
 
 const jsonBody = (page) => page?.json ?? JSON.parse(String(page?.content ?? "").replace(/^```\w*\n?|```[\s\S]*$/g, "").trim() || "null");
@@ -86,7 +89,7 @@ const read = async (url) => jsonBody(await bowmark.read.page(url, { maxChars: 30
 const title = (s) => text(s).replace(/\s+/g, " ").toLowerCase().replace(/(^|[\s('&/-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/'(S|T)\b/g, (_, a) => `'${a.toLowerCase()}`).replace(/\b(Llc|Inc|Bbq|Ii|Iii)\b/g, (x) => x.toUpperCase());
 const person = (n) => !!text(n) && !/\b(llc|inc|corp|corporation|company|co|ltd|lp|llp|lllp|trust|holdings|group|entity|enterprises?|management|hospitality|minor|owners|unknown|trus|investors?|investments?|fund|attached)\b|\d/i.test(n) && text(n).split(/\s+/).length >= 2;
 // Brands no independent would trade under, matched at the start of the name.
-const CHAIN = /^(mcdonald'?s|starbucks|dunkin'?|chipotle|wingstop|popeyes|domino'?s|pizza hut|kfc|taco bell|burger king|chick-fil-a|jimmy john'?s|jersey mike'?s|potbelly|panera|sweetgreen|culver'?s|portillo'?s|walgreens|cvs|7-?eleven|dollar (general|tree)|sam'?s club|applebee'?s|olive garden|buffalo wild wings|hooters)\b/i;
+const CHAIN = /^(mcdonald'?s|starbucks|dunkin'?|chipotle|wingstop|popeyes|domino'?s|pizza hut|kfc|taco bell|burger king|chick-fil-a|jimmy john'?s|jersey mike'?s|potbelly|panera|sweetgreen|culver'?s|portillo'?s|walgreens|cvs|7-?eleven|dollar (general|tree)|sam'?s club|applebee'?s|olive garden|buffalo wild wings|hooters|sonic drive|little caesars|firehouse subs|seven brew|7 brew|tim hortons|jack in the box|subway|whataburger|raising cane'?s|dairy queen|five guys|panda express|in-n-out|zaxby'?s|smoothie king|papa john'?s|marco'?s pizza)\b/i;
 // Brands that are also everyday words or names count only when they are the whole name.
 const BRAND_ONLY = /^(subway|wendy'?s|chili'?s|shell|bp|mobil|marathon|speedway|circle k|casey'?s( general store)?|jewel([- ]osco)?|target|walmart|costco|aldi|hampton inn|hilton|hyatt|marriott|holiday inn)( (gas|gas station|food ?mart|mart|store|supercenter|sandwiches))?( ?#? ?\d+)?$/i;
 const found = [];
@@ -237,6 +240,49 @@ if (find === "openings" && nearFlorida) {
   }
 }
 
+// ---- Texas: new sales tax permits, which state the date of the first sale ----------------
+if (find === "openings" && nearTexas) {
+  await source("texas-sales-tax-permits", async () => {
+    // Only the ZIP areas around the point are asked for, so a long window keeps its newest permits.
+    const zipArea = async (distance) => {
+      const body = await read(`https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/PUMA_TAD_TAZ_UGA_ZCTA/MapServer/1/query?${new URLSearchParams({ geometry: `${lon},${lat}`, geometryType: "esriGeometryPoint", inSR: "4326", spatialRel: "esriSpatialRelIntersects", ...(distance ? { distance: String(distance), units: "esriSRUnit_StatuteMile" } : {}), outFields: "ZCTA5,INTPTLAT,INTPTLON", returnGeometry: "false", f: "json" })}`);
+      if (!Array.isArray(body?.features)) throw new Error(body?.error?.message ?? "ZIP areas could not be read");
+      return body.features.map(({ attributes: z }) => [z.ZCTA5, miles(Number(z.INTPTLAT), Number(z.INTPTLON))]);
+    };
+    // The ZIP the point is in counts even when its center is farther than the radius.
+    const [own, around] = await Promise.all([zipArea(0), zipArea(radiusMiles)]);
+    const centers = new Map([...around.filter(([, d]) => d <= radiusMiles), ...own]);
+    if (!centers.size) return;
+    const within = (column) => `${column} between '${since}T00:00:00' AND '${until}T23:59:59'`;
+    // Restaurants, bars, caterers and food trucks (not contract cafeterias), food and drink shops
+    // (not vending operators), retail bakeries.
+    const kinds = "((outlet_naics_code between 722000 and 722999 AND outlet_naics_code != 722310) OR (outlet_naics_code between 445000 and 445999 AND outlet_naics_code != 445132) OR outlet_naics_code = 311811)";
+    const where = `outlet_zip_code in(${quoted([...centers.keys()])}) AND ${kinds} AND (${within("outlet_permit_issue_date")} OR ${within("outlet_first_sales_date")}) AND outlet_permit_issue_date <= '${until}T23:59:59'`;
+    const rows = [];
+    for (;;) {
+      const page = await read(`https://data.texas.gov/resource/jrea-zgmq.json?${new URLSearchParams({ $select: "taxpayer_name, taxpayer_organization_type, outlet_number, outlet_name, outlet_address, outlet_city, outlet_zip_code, outlet_permit_issue_date, outlet_first_sales_date", $where: where, $order: "outlet_permit_issue_date DESC, taxpayer_number, outlet_number", $limit: "1000", $offset: String(rows.length) })}`);
+      if (!Array.isArray(page)) throw new Error("source did not return rows");
+      rows.push(...page);
+      if (page.length < 1000) break;
+      if (rows.length >= CAP) {
+        capped("Texas sales tax permits");
+        break;
+      }
+    }
+    const today = iso(Date.now());
+    for (const r of rows) {
+      const name = r.outlet_name || r.taxpayer_name;
+      if (!r.outlet_address || /\bvending\b/i.test(name)) continue;
+      // IS is a sole owner and PI a couple or partnership of people: the taxpayer is the owner.
+      const owner = ["IS", "PI"].includes(r.taxpayer_organization_type) && person(r.taxpayer_name) ? title(r.taxpayer_name) : null;
+      const first = text(r.outlet_first_sales_date).slice(0, 10);
+      const opens = first ? `, ${first > today ? "opening" : "opened"} ${first}` : "";
+      const d = centers.get(r.outlet_zip_code);
+      add({ name: title(name), address: title(r.outlet_address), city: title(r.outlet_city), region: "TX", postalCode: r.outlet_zip_code, distanceMiles: Math.round(d * 10) / 10, event: `New sales tax permit${opens}`, date: text(r.outlet_permit_issue_date).slice(0, 10) || first, owner, ownerTitle: owner ? "Sole owner" : null, phone: null, chain: Number(r.outlet_number) > 20 || /#\s?\d{3,}/.test(name), source: "Texas Comptroller sales tax permits" });
+    }
+  });
+}
+
 // ---- Illinois outside Chicago: new liquor licenses ----------------------------------
 if (find === "openings" && nearIllinois) {
   await source("illinois-liquor-licenses", async () => {
@@ -318,6 +364,7 @@ if (find === "openings" && inNyc) {
   });
 }
 
+if (found.some((r) => r.region === "TX" || r.region === "FL")) warnings.push("Distances for Texas and Florida places are to the center of their ZIP code, so a radius of a few miles takes or leaves whole ZIP codes.");
 if (!areas.length) throw new Error(`find: "${find}" has no source at this point; pest citations cover Chicago and New York City only.`);
 if (areas.every((a) => a.status === "failed")) throw new Error(`Every source failed: ${areas.map((a) => `${a.source}: ${a.error}`).join("; ")}`);
 
@@ -360,5 +407,5 @@ out = out.map(({ chain, account, ...r }) => ({ ...r, contactsInput: { company: r
 if (total > out.length) warnings.push(`${total} places matched; the newest ${out.length} are returned. Raise input.limit (at most 500) or narrow the dates.`);
 // A point near a state line is only half covered, and an empty list must not read as none opening.
 const state = await (async () => bowmark.providers.census.geographiesAtPoint({ latitude: lat, longitude: lon }))().then((g) => g?.state?.name).catch(() => null);
-if (state && !["Illinois", "New York", "Florida"].includes(state)) warnings.push(`This point is in ${state}. Only records from Illinois, New York and Florida are read, so places in ${state} are not listed.`);
+if (state && !["Illinois", "New York", "Florida", "Texas"].includes(state)) warnings.push(`This point is in ${state}. Only records from Illinois, New York, Florida and Texas are read, so places in ${state} are not listed.`);
 return { places: out, total, chainsLeftOut, since, until, radiusMiles, areas, warnings };

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 37a79a77a294235e7f56c87e11fb0f94b4f3152017e33375c06f351bbd90d2af
-// 103 capabilities, 1348 providers, 8645 typed functions, 20 refused.
+// Manifest version: 6d789f479b8d7168db8015dc568862b2d0dd79d9a1c3cce051f9cb4955716079
+// 103 capabilities, 1349 providers, 8647 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,050 sites under bowmark.sites, 690,586 functions, sharing 6,949 interface(s).
 //
@@ -114014,6 +114014,94 @@ interface LittleWordsProjectCheckoutLink {
      * allowed-character rule — the error names the concrete options or the exact rule that failed.
      */
     getLittleWordsProjectCheckoutLink(handle: string, selections: {options?: Record<string, string>, word?: string}, opts?: {quantity?: number}): Promise<LittleWordsProjectCheckoutLink>;
+  }
+}
+
+declare namespace BowmarkProvider_liveauctioneers {
+  // ── LiveAuctioneers — the unit's own declarations, verbatim ──
+interface LiveauctioneersLot {
+  id: string;
+  title: string;
+  url: string;
+  lotNumber: string | null;
+  status: "upcoming" | "live" | "sold" | "passed" | "ended";
+  currency: string | null;
+  lowEstimate: number | null; // Auction house estimate, in `currency`.
+  highEstimate: number | null;
+  startingPrice: number | null;
+  currentBid: number | null;
+  buyNowPrice: number | null;
+  soldPrice: number | null; // Hammer price of a sold lot, without buyer's premium.
+  bidCount: number;
+  saleDate: string | null; // Auction start, ISO 8601.
+  lotEndsAt: string | null; // Estimated close of this lot, ISO 8601.
+  auctionTitle: string | null;
+  auctionHouse: string | null;
+  auctionHouseLocation: string | null;
+}
+
+interface LiveauctioneersLotDetail {
+  id: string;
+  title: string;
+  url: string;
+  lotNumber: string | null;
+  status: "upcoming" | "live" | "sold" | "passed" | "ended";
+  currency: string | null;
+  lowEstimate: number | null; // Auction house estimate, in `currency`.
+  highEstimate: number | null;
+  startingPrice: number | null;
+  currentBid: number | null;
+  buyNowPrice: number | null;
+  soldPrice: number | null; // Hammer price of a sold lot, without buyer's premium.
+  bidCount: number;
+  saleDate: string | null; // Auction start, ISO 8601.
+  lotEndsAt: string | null; // Estimated close of this lot, ISO 8601.
+  auctionTitle: string | null;
+  auctionHouse: string | null;
+  auctionHouseLocation: string | null;
+  description: string | null;
+  dimensions: string | null;
+  conditionReport: string | null;
+}
+
+interface LiveauctioneersSearchArgs {
+  query: string; // Keywords, e.g. "rolex submariner".
+  status?: "upcoming" | "sold"; // "sold" reads past sale prices. Default "upcoming" (includes live).
+  sort?: "relevance" | "sale_date" | "most_bids" | "highest_estimate" | "highest_price"; // most_bids and highest_estimate: upcoming only. highest_price: sold only. Default relevance.
+  page?: number; // From 1, 24 lots each.
+}
+
+interface LiveauctioneersSearchPage {
+  results: LiveauctioneersLot[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface LiveauctioneersGetLotArgs {
+  lot: string; // A lot id or liveauctioneers.com/item/ URL from searchLots.
+}
+
+  /**
+   * LiveAuctioneers (liveauctioneers.com), online auctions of art, antiques, jewelry and
+   * collectibles: search upcoming auction lots and past sold prices, and read one lot's
+   * estimate, bid, sale date and description.
+   */
+  interface Unit {
+    /**
+     * Searches LiveAuctioneers auction lots by keyword (`{ query: "rolex submariner", status?:
+     * "upcoming" | "sold" }`): estimate, current bid or sold price, sale date and auction house,
+     * 24 a page.
+     */
+    searchLots(args: LiveauctioneersSearchArgs): Promise<LiveauctioneersSearchPage>;
+
+    /**
+     * Reads one LiveAuctioneers lot (`{ lot }`: id or /item/ URL): price, estimate, sale date,
+     * auction house, description and condition report. null when there is no such lot.
+     */
+    getLot(args: LiveauctioneersGetLotArgs): Promise<LiveauctioneersLotDetail | null>;
   }
 }
 
@@ -1242376,6 +1242464,7 @@ interface BowmarkProviders {
   liquiddeath: BowmarkProvider_liquiddeath.Unit;
   liquidspace: BowmarkProvider_liquidspace.Unit;
   littlewordsproject: BowmarkProvider_littlewordsproject.Unit;
+  liveauctioneers: BowmarkProvider_liveauctioneers.Unit;
   llbean: BowmarkProvider_llbean.Unit;
   lmstudio: BowmarkProvider_lmstudio.Unit;
   lobehub_com: BowmarkProvider_lobehub_com.Unit;

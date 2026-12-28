@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 37a79a77a294235e7f56c87e11fb0f94b4f3152017e33375c06f351bbd90d2af
-# 103 capabilities, 1348 providers, 8617 typed functions, 20 refused.
+# Manifest version: 6d789f479b8d7168db8015dc568862b2d0dd79d9a1c3cce051f9cb4955716079
+# 103 capabilities, 1349 providers, 8619 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -77949,6 +77949,66 @@ class Prv_littlewordsproject_LittleWordsProjectCheckoutLink_Out(TypedDict):
     url: str
     variant: Prv_littlewordsproject_LittleWordsProjectVariant_Out
     product: Prv_littlewordsproject_LittleWordsProjectProduct_Out
+
+class Prv_liveauctioneers_LiveauctioneersSearchArgs_In(TypedDict):
+    query: str
+    status: NotRequired[Literal["upcoming"] | Literal["sold"]]
+    sort: NotRequired[Literal["relevance"] | Literal["sale_date"] | Literal["most_bids"] | Literal["highest_estimate"] | Literal["highest_price"]]
+    page: NotRequired[float]
+
+class Prv_liveauctioneers_LiveauctioneersSearchPage_Out(TypedDict):
+    results: list[Prv_liveauctioneers_LiveauctioneersLot_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_liveauctioneers_LiveauctioneersLot_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    lotNumber: str | None
+    status: Literal["upcoming"] | Literal["live"] | Literal["sold"] | Literal["passed"] | Literal["ended"]
+    currency: str | None
+    lowEstimate: float | None
+    highEstimate: float | None
+    startingPrice: float | None
+    currentBid: float | None
+    buyNowPrice: float | None
+    soldPrice: float | None
+    bidCount: float
+    saleDate: str | None
+    lotEndsAt: str | None
+    auctionTitle: str | None
+    auctionHouse: str | None
+    auctionHouseLocation: str | None
+
+class Prv_liveauctioneers_LiveauctioneersGetLotArgs_In(TypedDict):
+    lot: str
+
+class Prv_liveauctioneers_LiveauctioneersLotDetail_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    lotNumber: str | None
+    status: Literal["upcoming"] | Literal["live"] | Literal["sold"] | Literal["passed"] | Literal["ended"]
+    currency: str | None
+    lowEstimate: float | None
+    highEstimate: float | None
+    startingPrice: float | None
+    currentBid: float | None
+    buyNowPrice: float | None
+    soldPrice: float | None
+    bidCount: float
+    saleDate: str | None
+    lotEndsAt: str | None
+    auctionTitle: str | None
+    auctionHouse: str | None
+    auctionHouseLocation: str | None
+    description: str | None
+    dimensions: str | None
+    conditionReport: str | None
 
 class Prv_llbean_llbeanProductPage_Out(TypedDict):
     id: str
@@ -179657,6 +179717,23 @@ class Prv_littlewordsproject(Protocol):
         failed.
         """
 
+class Prv_liveauctioneers(Protocol):
+    """LiveAuctioneers (liveauctioneers.com), online auctions of art, antiques, jewelry and
+    collectibles: search upcoming auction lots and past sold prices, and read one lot's
+    estimate, bid, sale date and description.
+    """
+
+    async def searchLots(self, args: Prv_liveauctioneers_LiveauctioneersSearchArgs_In, /) -> Prv_liveauctioneers_LiveauctioneersSearchPage_Out:
+        """Searches LiveAuctioneers auction lots by keyword (`{ query: "rolex submariner", status?:
+        "upcoming" | "sold" }`): estimate, current bid or sold price, sale date and auction
+        house, 24 a page.
+        """
+
+    async def getLot(self, args: Prv_liveauctioneers_LiveauctioneersGetLotArgs_In, /) -> Prv_liveauctioneers_LiveauctioneersLotDetail_Out | None:
+        """Reads one LiveAuctioneers lot (`{ lot }`: id or /item/ URL): price, estimate, sale date,
+        auction house, description and condition report. null when there is no such lot.
+        """
+
 class Prv_llbean(Protocol):
     """Search L.L.Bean's outdoor clothing, footwear and gear catalog by keyword, and read a
     product page: price, sale price, colors, sizes, stock and ratings.
@@ -209527,6 +209604,7 @@ class BowmarkProviders(Protocol):
     liquiddeath: Prv_liquiddeath
     liquidspace: Prv_liquidspace
     littlewordsproject: Prv_littlewordsproject
+    liveauctioneers: Prv_liveauctioneers
     llbean: Prv_llbean
     lmstudio: Prv_lmstudio
     lobehub_com: Prv_lobehub_com

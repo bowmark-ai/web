@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,236 sites, generated 2026-12-28.
+# Every website Bowmark covers: 186,238 sites, generated 2026-12-28.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -67794,6 +67794,7 @@ christmassweats.fr	Christmassweats.fr	10
 christmastheoriginal.it	Christmastheoriginal	4
 christmastraditions.com	Traditions	24
 christmastreewarehouse.co.uk	Christmastreewarehouse	4
+christmastreeworld.co.uk	christmastreeworld.co.uk	25
 christmasworld.com.au	christmasworld.com.au	16
 christopher-burdett.myshopify.com	Christopher Burdett	10
 christopher-radko.myshopify.com	Christopher Radko	10
@@ -116302,6 +116303,7 @@ live4lovecharities.myshopify.com	Live4lovecharities	10
 live4soccer.co.uk	Live4Soccer	6
 liveanabolic.myshopify.com	LiveAnabolic	10
 liveaquaria.com	LiveAquaria	22
+liveauctioneers.com	LiveAuctioneers	2
 liveavatar.com	liveavatar.com	7
 liveb4buy.myshopify.com	LIVEARf*	8
 livebearded.com	Live Bearded	24
@@ -125092,7 +125094,7 @@ mochasecret.com.au	Mocha's Secret	22
 mochatown-1.myshopify.com	Chara City	10
 mochi-kids.myshopify.com	Mochi Kids	10
 mochi.fast	mochi.fast	2
-mochipan.com	Mochipan	22
+mochipan.com	Mochipan	9
 mochishoes.com	Mochi	22
 mock-s-crossroads-coffee-mill.myshopify.com	Mock’s Crossroads Coffee Mill	10
 mocka.co.nz	Mocka New Zealand	24

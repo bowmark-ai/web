@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 37a79a77a294235e7f56c87e11fb0f94b4f3152017e33375c06f351bbd90d2af
-// 8617 checked, 20 unchecked.
+// Manifest version: 6d789f479b8d7168db8015dc568862b2d0dd79d9a1c3cce051f9cb4955716079
+// 8619 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "37a79a77a294235e7f56c87e11fb0f94b4f3152017e33375c06f351bbd90d2af",
+  "version": "6d789f479b8d7168db8015dc568862b2d0dd79d9a1c3cce051f9cb4955716079",
   "units": {
     "address_validation": {
       "defs": {
@@ -164504,6 +164504,113 @@ export const VALIDATORS: ValidatorTable = {
         "listLittleWordsProjectProducts": "17e602018f9110b7",
         "getLittleWordsProjectProduct": "83fa7825e4be94ae",
         "getLittleWordsProjectCheckoutLink": "65e636ce7c1ea796"
+      }
+    },
+    "providers.liveauctioneers": {
+      "defs": {
+        "LiveauctioneersGetLotArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "lot",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "LiveauctioneersSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "status",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "upcoming"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "sold"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "sale_date"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "most_bids"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "highest_estimate"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "highest_price"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchLots": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LiveauctioneersSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getLot": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LiveauctioneersGetLotArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchLots": "b0fe406cef1eb70e",
+        "getLot": "c249e5cc40ae565f"
       }
     },
     "providers.llbean": {
