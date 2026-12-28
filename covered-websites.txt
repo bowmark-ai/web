@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,156 sites, generated 2026-12-28.
+# Every website Bowmark covers: 186,155 sites, generated 2026-12-28.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -72924,6 +72924,7 @@ currentboutique.com	Current Boutique	22
 currentcropcoffee.com	Current Crop Coffee	22
 currenwatches.com.pk	Curren Watches	22
 curriculum-hq.myshopify.com	Curriculum HQ	10
+curriculumexpress.com	curriculumexpress.com	1
 currier.org	currier.org	10
 currumbincycles.com.au	Currumbin Cycles	22
 curry-tenjiku.myshopify.com	スープカレー天竺	10
@@ -107753,7 +107754,7 @@ juliette-fogra.myshopify.com	Juliette Fogra	10
 juliettehasagun.com	Juliette has a gun	22
 julietteparis.com	Juliette Paris	22
 julietterose.ca	Juliette & Rose	22
-juliettoys.com	Juliet & Martin's toy store	11
+juliettoys.com	Juliet & Martin's toy store	24
 julievos.com	Julie Vos	22
 juliewebb.myshopify.com	Julie Webb	10
 juliska.com	Juliska	24
@@ -160958,7 +160959,7 @@ statusdosar.ro	statusdosar.ro	5
 statuslost.com	statuslost.com	14
 statussalonservices.co.uk	StatusSalonServices	22
 statusy.jp	革財布・革小物 STATUSY	22
-statz.ai	statz.ai	12
+statz.ai	statz.ai	11
 staud.clothing	STAUD	24
 staudiomaster.com	ST Audio Master	6
 stauer.co.uk	Stauer	6
@@ -163686,7 +163687,7 @@ sweetlegs.com	sweetlegs.com	16
 sweetlenabows.com	sweetlenabows.com	6
 sweetliving.ie	Sweet Living Kilkenny	6
 sweetmarias.com	Sweet Maria's	22
-sweetnight.com	sweetnight.com	1
+sweetnight.com	sweetnight.com	14
 sweetopia.net	Sweetopia	4
 sweetpea-and-co.myshopify.com	Sweetpea and Co.	10
 sweetpea-treacle.co.uk	Sweetpea & Treacle	6
@@ -164539,7 +164540,6 @@ tallyfy.com	tallyfy.com	5
 tallythemes.com	TallyThemes.Com	6
 talonairguns.com	TalonTunes	6
 talosdrones.com	Talos Drones	22
-talroo.com	talroo.com	1
 talumart.com	Talumart Online Shopping	6
 talya.pl	TALYA	22
 tama-tea.myshopify.com	Tama Tea	10
@@ -181317,7 +181317,6 @@ whatsapp.com	WhatsApp	94
 whatsappbuttonpro.myshopify.com	whatsappbuttonpro	8
 whatsappbycc.myshopify.com	whatsappbycc	8
 whatshare.myshopify.com	whatshare	10
-whatshouldireadnext.com	whatshouldireadnext.com	6
 whatsinmyjar.com	whatsinmyjar.com	25
 whatskip.co.uk	What Skip?	6
 whatsmenu.com.br	whatsmenu.com.br	61
