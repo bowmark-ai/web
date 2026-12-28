@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,267 sites, generated 2026-12-28.
+# Every website Bowmark covers and the functions it has: 186,269 sites, generated 2026-12-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -10,6 +10,7 @@
 = 0067cb8d adicionar_implementacao_pizza#3a7ecaea adicionar_sabor_pizza#8bd2f8c5 adicionar_tamanho_pizza#f00b17b0 analise_rfm_clientes#4a59c381 analise_risco_churn_usuario#49c855b9 atualizar_complementos_pizza#975c93b3 atualizar_produto#6b5e2b95 buscar_imagem_produto#d067985d buscar_prompt#85fa52a1 buscar_prompts#384fb203 buscar_usuarios_em_risco#dba6585d checar_usuario#094917a3 comparativo_periodos#6341e5e3 consultar_cliente_detalhes#f5962010 consultar_clientes_loja#a4f750d8 consultar_faturas#8a7d5f3b consultar_pedido_detalhes#96766c9b consultar_pedidos_loja#11afc1d6 consultar_perfil_loja#29df39ae consultar_saude_usuario#ab9b6fd4 consultar_status_assinatura#4ce4ca46 consultar_usuario_completo#e3abe4a6 criar_categoria#78394bdf criar_produto#a8b22409 criar_usuario#162a514c criar_usuario_anual_credito#e13a2741 criar_usuario_anual_pix#e13a2741 desempenho_por_suporte#0175da8a historico_engajamento_usuario#fcb69e99 liberacao_emergencial#f6927d35 listar_categorias#dd7ca389 listar_categorias_imagens#99a82ecf listar_imagens_por_categoria#8c103ead listar_pizzas_complementos#c2b5d097 listar_produtos#45be8316 listar_prompts#6ed8c742 listar_usuarios_por_periodo#c7187400 menu_busca_imagens_buscar_prompt#4534e647 menu_busca_imagens_buscar_prompts#45f6ec88 menu_busca_imagens_listar_prompts#33d92bd1 menu_listagem_buscar_prompt#2af16c2a menu_listagem_buscar_prompts#5b0d5c26 menu_listagem_listar_prompts#2696cd0a menu_orquestrador_buscar_prompt#932bb032 menu_orquestrador_buscar_prompts#5e35e4dc menu_orquestrador_listar_prompts#ffdc985a menu_produtos_padrao_buscar_prompt#57c9ff51 menu_produtos_padrao_buscar_prompts#d337ff29 menu_produtos_padrao_listar_prompts#239fa2ae menu_produtos_pizza_buscar_prompt#e5f4e71d menu_produtos_pizza_buscar_prompts#a7ced6e8 menu_produtos_pizza_listar_prompts#81fce056 menu_web_crawler_buscar_prompt#7b466fa8 menu_web_crawler_buscar_prompts#79ccaabe menu_web_crawler_listar_prompts#a8ffb8ff ranking_lojas#3c98823e registrar_tokens#e40097df resumo_executivo_plataforma#d77c9e92 resumo_financeiro_usuario#6df071ba resumo_pedidos_loja#05fcf1d5 verificar_pagamento#d3fc0484
 = 0076470b compare_suburbs#21e4a6d5 find_businesses#2894db6e list_directory#cd00e613 read_page_as_markdown#0e8a4fb2 search_the_record#624325d6 what_changed#83f9b19e what_stood_here#5d6e11b4
 = 007f3322 getAvailableStores#0228a6fd getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryListByAttribute#1c3ab919 listCategoryProducts#f692c99c listDropdownOptions#5c093a47 listFiles#e51b0b0e listMpSitemap#36bfe66c listProductFilesSearch#efb68f46 listSelectorItems#410851a9 listSelectorProducts#6912007c listSelectors#507132eb listSlider#f42120d7 listSliders#8baec2d0 read#002df4a6 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
+= 00867a39 calculateAffordability calculateMortgagePayment getAccount getAgent getBuilding getHome getMarketOverview getMortgageRates getNewConstructionCommunity getZestimate hideHome listConversations listSavedHomes listSavedSearches saveHome saveSearch searchAgents searchHomes searchLocations unsaveHome updateProfile
 = 008c0929 contact_email#daea6ffc contact_whatsapp#daea6ffc navigate_to_section#822d32b1 open_app_store_android#daea6ffc open_app_store_ios#daea6ffc submit_contact_form#95c992ae switch_language#45a2ccba
 = 008d9f22 get_course_details#b246b53f get_courses#5966bae8 get_episode#46f3e5e6 get_episodes#5966bae8 get_guest_by_id#29a359a2 get_guests#5966bae8 get_recent_episodes#c03cc3ce get_transcript_for_episode#acc16886 get_transcript_vtt#acc16886 search_courses#1aaa8dfe search_episodes#6887e0db search_guests#c470ce3d
 = 0093a51b historique_prix#cbd9897f prix_moyen#5e8e7439 rechercher_stations#df8cb84f station_la_moins_chere#37b5b887 stations_en_rupture#8eadc00b synthese_ruptures#4485989b
@@ -3761,7 +3762,6 @@
 = 9c28700a check_availability#44e05795 get_booking_link#56a51bb4 register_fare_alert#ca8869ea search_routes#617a1862
 = 9c3346d5 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#16c8b5ff resolveUrl#2ae161e6 searchProducts#e159984d
 = 9c3745ae compare_destinations#35eba8e0 destination_costs#e0a99846 find_destinations#83727afc walking_route#d73c00d8
-= 9c3c154b create_order#3252c0e4 delivery_info#a9306952 get_product#5ad21dd5 list_categories#3f833d6d list_collections#3f833d6d search_products#7cc8a6bb
 = 9c41d9cb getPage getWhistleblowerGuidance listAdvisories listEnforcementActions listNews listWhistleblowerStatutes listWhistleblowerUpdates
 = 9c5d8daf checkServiceAvailability getPricingCatalog getQuote read
 = 9c615130 mcp-discovery___get_categories#fe221c8d mcp-discovery___get_category_filters#d9098fb4 mcp-discovery___get_listing_details#0521f6f0 mcp-discovery___get_location_id#d135076f mcp-discovery___get_locations#2609acfd mcp-discovery___get_search_suggestions#d1b08b29 mcp-discovery___search_categories#185fdddb mcp-discovery___search_listings#8cb00a19 mcp-discovery___search_location#19eaca15 mcp-discovery___search_with_filters#1276f8e1
@@ -4283,7 +4283,6 @@
 = b19eb0dd addFilmToList addToWatchlist browseFilms commentOnReview createList deleteDiaryEntry deleteList film followMember getFilmReviews getFilmStats getList getMemberProfile getOwnAccount getPerson getReview getWatchlist likeReview listFollowers listFollowing listFriendsActivity listMemberLikes listMemberLists listMemberReviews logFilm markWatched memberDiary memberFilms rateFilm removeFromWatchlist searchFilms searchLists searchMembers setFilmLike
 = b1a63e34 getAvailability getShow listShows
 = b1cffae9 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#1d705edb resolveUrl#2ae161e6 searchProducts#5ac04471
-= b1d12881 calculateAffordability calculateMortgagePayment getAccount getAgent getBuilding getHome getMarketOverview getMortgageRates getNewConstructionCommunity getZestimate hideHome listConversations listSavedHomes listSavedSearches saveHome searchAgents searchHomes searchLocations unsaveHome updateProfile
 = b1d2d21f getAmLabelSetting#36bfe66c getAmRichSnippets#36bfe66c getCategoryFilters#a49b062d getPage#2281b221 getProduct#edb50186 getSearchFilters#a49b062d getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmLabelProvider#757fa662 listAmbrandlist#36a4c14e listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c listXsearchBestsellerProducts#36bfe66c read#3e6787f6 resolveUrl#2ae161e6 searchProducts#cfcf9dac searchXsearchBlogs#c699f635 searchXsearchBrands#d4a10546 searchXsearchCategories#c9aa9f91 searchXsearchFaqs#275cad62 searchXsearchIncrementPopularity#224a006e searchXsearchLandings#c699f635 searchXsearchMultiStore#4079b327 searchXsearchPages#441eaad3
 = b1dab39b check_orthography#57925059 check_pairing#b26c30db check_text#6d204517 explain_rule#b2e5a00c find_expression#87155f25 get_forms#aa9e906b lookup_word#6751d0c0 normalize_text#9baf766d suggest_replacements#1403097b
 = b1e777d3 about_valor#daea6ffc get_owner_situations#5648825d get_owner_tools#daea6ffc get_provider_due_diligence#e80e2658 get_resource_guides#5648825d get_services_and_coverage#daea6ffc lookup_operator#d379c966 search_faq#fe4fd724 search_glossary#50c896c0
@@ -92484,6 +92483,7 @@ felina.com	fc552df4
 feline-guitars.myshopify.com	a9af6443
 felinediabetes.com	05a9bb9e
 felinutri.myshopify.com	a9af6443
+feliubadalo.com	da39a3ee
 feliway.de	97e5c747
 feliway.it	bbc58b40
 feliwayus.myshopify.com	a9af6443
@@ -116865,6 +116865,7 @@ kitegroup.com.mt	bb34c1bd
 kitemonkey.eu	bb34c1bd
 kitempleo.com.ar	c3be315a
 kitempleo.com.co	c3be315a
+kitempleo.es	da39a3ee
 kitesurfshop.nl	a9af6443
 kitesurfsupuae.myshopify.com	a9af6443
 kith.com	2e2c1a57
@@ -163919,7 +163920,6 @@ smartland-tech.com	05a9bb9e
 smartless.com	d4328d3f
 smartline-shop24.myshopify.com	a9af6443
 smartliner-usa.com	bbc58b40
-smartly.com.ua	9c3c154b
 smartlysaves.com	05a9bb9e
 smartmarket-01.myshopify.com	a9af6443
 smartmoms.uk	61e64875
@@ -187253,6 +187253,7 @@ wemightbetiny.myshopify.com	a9af6443
 wemmerce.com	bb34c1bd
 wemove-freiburg.myshopify.com	a9af6443
 wenameble.pl	bbc58b40
+wenatex.com	da39a3ee
 wenba.in	05a9bb9e
 wendecraggcameracornerbook.myshopify.com	a9af6443
 wendellaboats.com	bbc58b40
@@ -191956,7 +191957,7 @@ zillazon.com	bb34c1bd
 zillinger-weinshop.myshopify.com	a9af6443
 zillionparts.com	b5e0405f
 zilliqa.com	102b0084
-zillow.com	b1d12881
+zillow.com	00867a39
 zillymonkey.com	a8234137
 zilmoney.com	e72ddc41
 zilmor.com	bbc58b40

@@ -1,5 +1,5 @@
 {
-  "version": "24b35225becea7d4b99410ef89a079bec3442a4247c2fca140d981a0a35e5786",
+  "version": "806623edd1ba0af6a713d25f655841f098e8b85731557b46a16c7aae4e09e4b4",
   "units": {
     "address_validation": {
       "defs": {
@@ -305787,6 +305787,67 @@
             }
           ]
         },
+        "ZillowSaveSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "regionId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "regionType",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "listingType",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "minPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "minBeds",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "emailFrequency",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ZillowUpdateProfileArgs": {
           "k": "object",
           "props": [
@@ -305913,6 +305974,35 @@
             "schema": {
               "k": "ref",
               "name": "ZillowUpdateProfileArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "saveSearch": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ZillowSaveSearchArgs"
             },
             "optional": false
           },
@@ -306160,28 +306250,29 @@
         ]
       },
       "digests": {
-        "saveHome": "3dc094257dd58a6a",
-        "unsaveHome": "3dc094257dd58a6a",
-        "hideHome": "3dc094257dd58a6a",
-        "updateProfile": "671caff92613dcc5",
-        "listSavedHomes": "14c6bb4e2de030e5",
-        "getAccount": "14c6bb4e2de030e5",
-        "listSavedSearches": "14c6bb4e2de030e5",
-        "listConversations": "14c6bb4e2de030e5",
-        "searchLocations": "55d37d84aa8cb295",
-        "searchHomes": "852402c5cd6180c3",
-        "getHome": "8e0707b69a8ec4c4",
-        "getZestimate": "c6b402483d033b54",
-        "getMarketOverview": "138d9a71951b2774",
-        "searchAgents": "2208145c085d5dcb",
-        "getAgent": "d8709717329301a7",
-        "getBuilding": "1e82eb43be56fa28",
-        "getNewConstructionCommunity": "cfe9720f3598effa",
-        "getMortgageRates": "0776b970c16681fd",
-        "calculateMortgagePayment": "ef9cf1de6d0cd28c",
-        "calculateAffordability": "5dab1cf88a24ec1d",
-        "signup": "6cfa9cdb99261acc",
-        "confirmSignup": "32e1069f8661eec0"
+        "saveHome": "10e1842fed5adb18",
+        "unsaveHome": "10e1842fed5adb18",
+        "hideHome": "10e1842fed5adb18",
+        "updateProfile": "31bebeb974c7673a",
+        "saveSearch": "53c56298a4e09c00",
+        "listSavedHomes": "06da2ab3b9ef28d9",
+        "getAccount": "06da2ab3b9ef28d9",
+        "listSavedSearches": "06da2ab3b9ef28d9",
+        "listConversations": "06da2ab3b9ef28d9",
+        "searchLocations": "0a25244366c2b156",
+        "searchHomes": "3be9fc44089de357",
+        "getHome": "a93783fc0a4a82dd",
+        "getZestimate": "29013b8777b16ec9",
+        "getMarketOverview": "7b3d0377bb0f8d11",
+        "searchAgents": "4837f9c2129d82ee",
+        "getAgent": "0cb4ca09f8372840",
+        "getBuilding": "1d88b5f91e90d986",
+        "getNewConstructionCommunity": "e247298a4faeb203",
+        "getMortgageRates": "0f3d2339f98a1b15",
+        "calculateMortgagePayment": "ddbb984324157296",
+        "calculateAffordability": "86333750e27b5bba",
+        "signup": "0b7934c06bf1681d",
+        "confirmSignup": "f0f71aa9d6bfc237"
       }
     },
     "providers.zoom": {

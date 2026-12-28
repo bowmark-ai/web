@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 24b35225becea7d4b99410ef89a079bec3442a4247c2fca140d981a0a35e5786
-# 103 capabilities, 1352 providers, 8646 typed functions, 20 refused.
+# Manifest version: 806623edd1ba0af6a713d25f655841f098e8b85731557b46a16c7aae4e09e4b4
+# 103 capabilities, 1352 providers, 8647 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -143363,6 +143363,21 @@ class Prv_zillow_ZillowProfileName_Out(TypedDict):
     firstName: str
     lastName: str
 
+class Prv_zillow_ZillowSaveSearchArgs_In(TypedDict):
+    name: str
+    regionId: float
+    regionType: str
+    listingType: NotRequired[str]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    minBeds: NotRequired[float]
+    emailFrequency: NotRequired[str]
+
+class Prv_zillow_ZillowSavedSearch_Out(TypedDict):
+    id: str
+    name: str
+    searchUrl: str | None
+
 class Prv_zillow_ListSavedHomesResult_Out(TypedDict):
     raw: Mapping[str, Any]
 
@@ -209730,6 +209745,12 @@ class Prv_zillow(Protocol):
     async def updateProfile(self, args: Prv_zillow_ZillowUpdateProfileArgs_In, opts: ConnectionOption | None = None, /) -> Prv_zillow_ZillowProfileName_Out:
         """Changes the first and last name on the signed-in caller's Zillow profile. Names are the
         only profile fields it edits.
+        """
+
+    async def saveSearch(self, args: Prv_zillow_ZillowSaveSearchArgs_In, opts: ConnectionOption | None = None, /) -> Prv_zillow_ZillowSavedSearch_Out:
+        """Saves a home search for a region on the signed-in caller's account, with email alerts
+        off unless asked. Example: { name: 'Austin under 600k', regionId: 10221, regionType:
+        'city', maxPrice: 600000 }.
         """
 
     async def listSavedHomes(self, opts: ConnectionOption | None = None, /) -> Prv_zillow_ListSavedHomesResult_Out:

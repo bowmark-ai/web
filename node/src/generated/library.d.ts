@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 24b35225becea7d4b99410ef89a079bec3442a4247c2fca140d981a0a35e5786
-// 103 capabilities, 1352 providers, 8674 typed functions, 20 refused.
+// Manifest version: 806623edd1ba0af6a713d25f655841f098e8b85731557b46a16c7aae4e09e4b4
+// 103 capabilities, 1352 providers, 8675 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,083 sites under bowmark.sites, 691,499 functions, sharing 6,968 interface(s).
 //
@@ -207990,6 +207990,23 @@ interface ZillowProfileName {
   lastName: string;
 }
 
+interface ZillowSaveSearchArgs {
+  name: string;
+  regionId: number; // regionId of a searchLocations region.
+  regionType: string; // That row's regionType: city, zipcode, county, state or neighborhood.
+  listingType?: string; // "sale" (default), "rent" or "sold".
+  minPrice?: number;
+  maxPrice?: number;
+  minBeds?: number;
+  emailFrequency?: string; // "never" (default), "daily" or "instant".
+}
+
+interface ZillowSavedSearch {
+  id: string;
+  name: string;
+  searchUrl: string | null;
+}
+
 /** One match from `searchLocations`: a region (city, ZIP, county, neighborhood, state) or a street address. */
 interface ZillowLocation {
   display: string; // The text Zillow shows, e.g. "Austin, TX" or "78704" or "11008 Sierra Ridge Ct Austin, TX 78739".
@@ -208420,6 +208437,13 @@ interface ListSavedHomesResult {
      * profile fields it edits.
      */
     updateProfile(args: ZillowUpdateProfileArgs, opts?: ConnectionOption): Promise<ZillowProfileName>;
+
+    /**
+     * Saves a home search for a region on the signed-in caller's account, with email alerts off
+     * unless asked. Example: { name: 'Austin under 600k', regionId: 10221, regionType: 'city',
+     * maxPrice: 600000 }.
+     */
+    saveSearch(args: ZillowSaveSearchArgs, opts?: ConnectionOption): Promise<ZillowSavedSearch>;
 
     /** Lists the homes the signed-in caller has saved (hearted). */
     listSavedHomes(opts?: ConnectionOption): Promise<ListSavedHomesResult>;

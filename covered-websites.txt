@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,267 sites, generated 2026-12-28.
+# Every website Bowmark covers: 186,269 sites, generated 2026-12-28.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -43358,7 +43358,7 @@
 7xr1wx-t7.myshopify.com	Steel Rain Pottery	10
 7ztd0h-py.myshopify.com	Links Drinks Store	10
 7zzdv6-5v.myshopify.com	LUCKY SHOP	10
-8-bits.cl	8 BITS	24
+8-bits.cl	8 BITS	9
 8-doors-distillery.myshopify.com	8 Doors Distillery	10
 8-hair.com	8 Hair Factory	6
 8-on-8.myshopify.com	8ON8	10
@@ -73267,7 +73267,7 @@ cyclescattin.myshopify.com	Cycles Cattin	10
 cyclescience.co.nz	Cycle Science NZ	22
 cycleservestore.com	Cycleservestore	4
 cyclesolutions.ca	Cycle Solutions	6
-cyclespot.net	cyclespot.net	1
+cyclespot.net	cyclespot.net	14
 cyclespotshop.com	Cyclespot Group	22
 cyclestore.co.uk	Cyclestore	24
 cycletyres.fr	Cycletyres	22
@@ -86338,6 +86338,7 @@ felina.com	Felina	9
 feline-guitars.myshopify.com	Feline Guitars	10
 felinediabetes.com	Felinediabetes	4
 felinutri.myshopify.com	FeliNutri	10
+feliubadalo.com	feliubadalo.com	13
 feliway.de	feliway.de	14
 feliway.it	Feliway.it	22
 feliwayus.myshopify.com	FELIWAY Shop	10
@@ -110719,6 +110720,7 @@ kitegroup.com.mt	Kite Group	6
 kitemonkey.eu	Kitemonkey	6
 kitempleo.com.ar	kitempleo.com.ar	1
 kitempleo.com.co	kitempleo.com.co	1
+kitempleo.es	kitempleo.es	1
 kitesurfshop.nl	Kitesurfshop.nl	10
 kitesurfsupuae.myshopify.com	KiteSurfSUPUAE	10
 kith.com	Kith	24
@@ -157773,7 +157775,6 @@ smartland-tech.com	Smartland-tech	4
 smartless.com	smartless.com	10
 smartline-shop24.myshopify.com	Smartline 24 Shop	10
 smartliner-usa.com	Smartliner USA	22
-smartly.com.ua	smartly.com.ua	6
 smartlysaves.com	Smartlysaves	4
 smartmarket-01.myshopify.com	smartmarket-01	10
 smartmoms.uk	Smartmoms	8
@@ -181107,6 +181108,7 @@ wemightbetiny.myshopify.com	We Might Be Tiny	10
 wemmerce.com	skincare	6
 wemove-freiburg.myshopify.com	WEMOVE. Freiburg	10
 wenameble.pl	Wena Meble	22
+wenatex.com	wenatex.com	20
 wenba.in	Wenba	4
 wendecraggcameracornerbook.myshopify.com	Camera Corner	10
 wendellaboats.com	Wendella Boats	22
@@ -185810,7 +185812,7 @@ zillazon.com	Zillazon	6
 zillinger-weinshop.myshopify.com	Zillinger Weinshop	10
 zillionparts.com	zillionparts.com	1
 zilliqa.com	zilliqa.com	4
-zillow.com	Zillow	20
+zillow.com	Zillow	21
 zillymonkey.com	zillymonkey	24
 zilmoney.com	zilmoney.com	9
 zilmor.com	Zilmor	22
