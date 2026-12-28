@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c79ba56ac36df1cc2241c79b2b3b08008b3fb0fe8c813167d4e783de17454285
-# 103 capabilities, 1358 providers, 8721 typed functions, 20 refused.
+# Manifest version: 5c5c95e6bd17090b2ed2bc2b3e2fb2dac0db0dad0e8da43ee2ab156e30c1e3b8
+# 103 capabilities, 1359 providers, 8729 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -8375,6 +8375,167 @@ class Prv_alexandria_firecrawl_dev_alexandria_firecrawl_devToolDetail_Out_option
     description: str
     example: str | None
 
+class Prv_algora_listOpenBounties_args_In(TypedDict):
+    org: NotRequired[str]
+    repo: NotRequired[str]
+    language: NotRequired[str]
+    query: NotRequired[str]
+    sort: NotRequired[Literal["newest"] | Literal["updated"] | Literal["discussed"]]
+    amounts: NotRequired[bool]
+    page: NotRequired[float]
+
+class Prv_algora_AlgoraOpenBountyList_Out(TypedDict):
+    results: list[Prv_algora_AlgoraOpenBounty_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_algora_AlgoraOpenBounty_Out(TypedDict):
+    title: str
+    repo: str
+    number: float
+    amountUsd: float | None
+    amountFrom: Literal["label"] | Literal["algora"] | None
+    labels: list[str]
+    assignees: list[str]
+    comments: float
+    createdAt: str
+    updatedAt: str
+    issueUrl: str
+    algoraUrl: str
+
+class Prv_algora_getBounty_args_In(TypedDict):
+    url: NotRequired[str]
+    repo: NotRequired[str]
+    number: NotRequired[float]
+
+class Prv_algora_AlgoraBounty_Out(TypedDict):
+    title: str
+    repo: str
+    number: float
+    amountUsd: float
+    description: str | None
+    issueUrl: str
+    algoraUrl: str
+
+class Prv_algora_listPaidBounties_args_In(TypedDict):
+    org: str
+    page: NotRequired[float]
+
+class Prv_algora_AlgoraPaidBountyList_Out(TypedDict):
+    results: list[Prv_algora_AlgoraPaidBounty_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_algora_AlgoraPaidBounty_Out(TypedDict):
+    title: str
+    repo: str
+    number: float
+    amountUsd: float | None
+    paid: str | None
+    awardedTo: str | None
+    issueUrl: str
+
+class Prv_algora_getOrganization_args_In(TypedDict):
+    org: str
+
+class Prv_algora_AlgoraOrganization_Out(TypedDict):
+    handle: str
+    name: str
+    description: str | None
+    openBountiesUsd: float | None
+    totalAwardedUsd: float | None
+    payouts: float | None
+    links: list[str]
+    url: str
+    warnings: list[str]
+
+class Prv_algora_getContributor_args_In(TypedDict):
+    handle: str
+
+class Prv_algora_AlgoraContributor_Out(TypedDict):
+    handle: str
+    name: str | None
+    skills: list[str]
+    totalEarnedUsd: float
+    bountiesSolved: float | None
+    projectsContributed: float | None
+    recentBounties: list[Prv_algora_AlgoraContributor_Out_recentBounties_item_Out]
+    topContributions: list[Prv_algora_AlgoraContributor_Out_topContributions_item_Out]
+    url: str
+
+class Prv_algora_AlgoraContributor_Out_recentBounties_item_Out(TypedDict):
+    title: str
+    repo: str
+    number: float
+    amountUsd: float | None
+    issueUrl: str
+
+class Prv_algora_AlgoraContributor_Out_topContributions_item_Out(TypedDict):
+    repo: str
+    stars: str | None
+    mergedPullRequests: float | None
+
+class Prv_algora_listHiringCompanies_args_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_algora_AlgoraHiringCompanyList_Out(TypedDict):
+    results: list[Prv_algora_AlgoraHiringCompany_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_algora_AlgoraHiringCompany_Out(TypedDict):
+    company: str
+    listedJobs: float
+    updated: str | None
+    url: str
+
+class Prv_algora_listJobs_args_In(TypedDict):
+    company: str
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_algora_AlgoraJobList_Out(TypedDict):
+    results: list[Prv_algora_AlgoraJobRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_algora_AlgoraJobRow_Out(TypedDict):
+    title: str
+    department: str | None
+    location: str | None
+    pay: str | None
+    url: str
+
+class Prv_algora_getJob_args_In(TypedDict):
+    url: str
+
+class Prv_algora_AlgoraJob_Out(TypedDict):
+    title: str
+    company: str | None
+    companyUrl: str | None
+    remote: bool
+    locations: list[str]
+    applicantCountries: list[str]
+    salaryMin: float | None
+    salaryMax: float | None
+    salaryCurrency: str | None
+    salaryPer: str | None
+    postedAt: str | None
+    description: str
+    url: str
+
 class Prv_alibaba_searchProducts_args_In(TypedDict):
     query: str
     language: NotRequired[str]
@@ -8738,6 +8899,17 @@ class Prv_alibaba_alibabaConversation_Out_counterpart_Out(TypedDict):
     aliId: str
     name: str | None
     companyName: str | None
+
+Prv_alibaba_alibabaListOrdersArgs_In = TypedDict(
+    "Prv_alibaba_alibabaListOrdersArgs_In",
+    {
+    "from": NotRequired[str],
+    "to": NotRequired[str],
+    "query": NotRequired[str],
+    "page": NotRequired[float],
+    "after": NotRequired[str],
+    },
+)
 
 class Prv_alibaba_alibabaOrderList_Out(TypedDict):
     url: str
@@ -73523,7 +73695,7 @@ class Prv_kalshi_KalshiMarket_Out(TypedDict):
     volume: str
     volume24h: str
     openInterest: str
-    liquidity: str
+    liquidity: NotRequired[str]
     rules: str
 
 class Prv_katzsdelicatessen_KatzsdelicatessenSiteReadInput_u0_In(TypedDict):
@@ -151044,6 +151216,50 @@ class Prv_alexandria_firecrawl_dev(Protocol):
         example response. It describes the tool and does not run it.
         """
 
+class Prv_algora(Protocol):
+    """Open-source bounties and engineering jobs on Algora: open bounties with their amounts,
+    what an organization has paid and to whom, a contributor's earnings, and company job
+    boards.
+    """
+
+    async def listOpenBounties(self, args: Prv_algora_listOpenBounties_args_In | None = None, /) -> Prv_algora_AlgoraOpenBountyList_Out:
+        """Lists open GitHub issues that carry an Algora bounty, 30 per `page`, by `org`, `repo`,
+        `language` or words. `amountUsd` with `amountFrom: "label"` is the repository's own
+        label, which Algora may not back: confirm it with getBounty. `amounts: true` reads the
+        rows with no label from Algora, one request each.
+        """
+
+    async def getBounty(self, args: Prv_algora_getBounty_args_In, /) -> Prv_algora_AlgoraBounty_Out:
+        """Reads one bounty's amount, title and description from Algora by issue URL or `repo` and
+        `number`. It does not say whether the bounty is still open or already paid.
+        """
+
+    async def listPaidBounties(self, args: Prv_algora_listPaidBounties_args_In, /) -> Prv_algora_AlgoraPaidBountyList_Out:
+        """Lists the bounties an organization has paid out on Algora, newest first, 20 per `page`:
+        amount, issue, when, and who was awarded.
+        """
+
+    async def getOrganization(self, args: Prv_algora_getOrganization_args_In, /) -> Prv_algora_AlgoraOrganization_Out:
+        """Reads an organization's Algora page: description, links, dollars in open bounties now,
+        total awarded and number of payouts.
+        """
+
+    async def getContributor(self, args: Prv_algora_getContributor_args_In, /) -> Prv_algora_AlgoraContributor_Out:
+        """Reads a contributor's Algora profile by GitHub handle: total earned, bounties solved,
+        skills, latest bounties and the repositories they contributed most to.
+        """
+
+    async def listHiringCompanies(self, args: Prv_algora_listHiringCompanies_args_In | None = None, /) -> Prv_algora_AlgoraHiringCompanyList_Out:
+        """Lists the companies with a job board on Algora and how many jobs each lists."""
+
+    async def listJobs(self, args: Prv_algora_listJobs_args_In, /) -> Prv_algora_AlgoraJobList_Out:
+        """Lists the open jobs on one company's Algora board with department, location and pay,
+        filtered by `query`, 50 per `page`. Take `company` from listHiringCompanies.
+        """
+
+    async def getJob(self, args: Prv_algora_getJob_args_In, /) -> Prv_algora_AlgoraJob_Out:
+        """Reads one Algora job in full by its `url` from listJobs: salary, location, description."""
+
 class Prv_alibaba(Protocol):
     """Search and browse products on Alibaba's B2B marketplace; read product details, reviews,
     and supplier information.
@@ -151135,10 +151351,12 @@ class Prv_alibaba(Protocol):
         for sign-in when needed.
         """
 
-    async def listOrders(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaOrderList_Out:
-        """The signed-in caller's buyer orders, the first page of ten: order number, status, date,
-        supplier, total, amount paid, and each product with quantity and price. `totalCount` is
-        how many orders the account has. Pauses for sign-in when the caller has none.
+    async def listOrders(self, args: Prv_alibaba_alibabaListOrdersArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaOrderList_Out:
+        """The signed-in caller's buyer orders, newest first, ten at a time: order number, status,
+        date, supplier, total, amount paid, and each product with quantity and price. `from` and
+        `to` name the days the orders were placed, `query` words in them. `totalCount` is how
+        many there are; pass `coverage.nextCursor` back as `after` for the next ten. Pauses for
+        sign-in when the caller has none.
         """
 
     async def getOrder(self, args: Prv_alibaba_alibabaGetOrderArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaOrderPage_Out:
@@ -213347,6 +213565,7 @@ class BowmarkProviders(Protocol):
     alaskaair: Prv_alaskaair
     albertsons: Prv_albertsons
     alexandria_firecrawl_dev: Prv_alexandria_firecrawl_dev
+    algora: Prv_algora
     alibaba: Prv_alibaba
     alibaba_1688: Prv_alibaba_1688
     aliexpress: Prv_aliexpress

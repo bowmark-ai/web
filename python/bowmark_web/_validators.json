@@ -1,5 +1,5 @@
 {
-  "version": "c79ba56ac36df1cc2241c79b2b3b08008b3fb0fe8c813167d4e783de17454285",
+  "version": "5c5c95e6bd17090b2ed2bc2b3e2fb2dac0db0dad0e8da43ee2ab156e30c1e3b8",
   "units": {
     "address_validation": {
       "defs": {
@@ -16691,6 +16691,256 @@
         "getTool": "97e4b2a51493bee4"
       }
     },
+    "providers.algora": {
+      "defs": {},
+      "functions": {
+        "listOpenBounties": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "org",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "repo",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "language",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "updated"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "discussed"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "amounts",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getBounty": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "repo",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "number",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listPaidBounties": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "org",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getOrganization": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "org",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getContributor": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "handle",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listHiringCompanies": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listJobs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "company",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getJob": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listOpenBounties": "4a4be2a64448e465",
+        "getBounty": "6abce21ed02726d6",
+        "listPaidBounties": "aeff4d7bdaa37cdc",
+        "getOrganization": "2ce6a5dfb4d15037",
+        "getContributor": "b2b3129b26703d23",
+        "listHiringCompanies": "56047ab423872030",
+        "listJobs": "eff21806a2463d89",
+        "getJob": "8c570931690e63c6"
+      }
+    },
     "providers.alibaba": {
       "defs": {
         "alibabaContactSupplierArgs": {
@@ -16796,6 +17046,46 @@
             },
             {
               "name": "cursor",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "alibabaListOrdersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "from",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "to",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
               "schema": {
                 "k": "number"
               },
@@ -17331,6 +17621,14 @@
         ],
         "listOrders": [
           {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "alibabaListOrdersArgs"
+            },
+            "optional": true
+          },
+          {
             "name": "opts",
             "schema": {
               "k": "object",
@@ -17628,32 +17926,32 @@
         ]
       },
       "digests": {
-        "searchProducts": "7497fa5ecea005c4",
-        "searchByImage": "4447e2604044ce7e",
-        "getProduct": "1107dc713ef32a28",
-        "listCategories": "d89faa4dce4feb1e",
-        "getSuggestions": "47c17abcc1425d55",
-        "listSuppliers": "a02901ca4e76425a",
-        "getSupplier": "e1eb3be2f8e56201",
-        "getSupplierProfile": "53e16907be17ec16",
-        "getSupplierReviews": "a9c0572990720b24",
-        "getProductReviews": "ddf6ff2de7ed7546",
-        "listSupplierProducts": "959e331cb32bcee6",
-        "getProfile": "726ad30f24a3b15f",
-        "listMessages": "751eebf8a3632d03",
-        "listOrders": "98dccbf4232c92b5",
-        "getOrder": "37b7f1b733c7eafb",
-        "listSavedItems": "98f3900ae18b1990",
-        "listRfqs": "98f3900ae18b1990",
-        "listInvoices": "98f3900ae18b1990",
-        "getCart": "ae41d0f02b8cbc7e",
-        "listConversations": "751eebf8a3632d03",
-        "getThread": "5c705f64cc14c5c8",
-        "getAttachment": "8f63c08bf3974330",
-        "replyToThread": "e683c8f1384b32d6",
-        "contactSupplier": "7ce82ac18bb4c140",
-        "signup": "f01b0266a6d23a4a",
-        "confirmSignup": "bd953877186a492e"
+        "searchProducts": "32b39d7c7e7dd246",
+        "searchByImage": "696200c0aa0e3c8a",
+        "getProduct": "75d7508395fcc016",
+        "listCategories": "15fae01f7194bd5a",
+        "getSuggestions": "96f4a2b377773835",
+        "listSuppliers": "a293638e20cbf668",
+        "getSupplier": "6464cd1ac3315bb8",
+        "getSupplierProfile": "f2cf9c936dd17756",
+        "getSupplierReviews": "d90f7ca7554b7dfd",
+        "getProductReviews": "b51c0b184df6aa80",
+        "listSupplierProducts": "8b2467a8040718ee",
+        "getProfile": "c5cf9b26bae2db86",
+        "listMessages": "69e165d6c3e3a570",
+        "listOrders": "234024e45de05c70",
+        "getOrder": "b30abcc9c61882a8",
+        "listSavedItems": "3b7468fb350e8aa1",
+        "listRfqs": "3b7468fb350e8aa1",
+        "listInvoices": "3b7468fb350e8aa1",
+        "getCart": "0a440ab5f15197a6",
+        "listConversations": "69e165d6c3e3a570",
+        "getThread": "039ab0a15858719d",
+        "getAttachment": "df3544f37d820c25",
+        "replyToThread": "41c242d2a99100fb",
+        "contactSupplier": "5e28ace42ac5405c",
+        "signup": "2f8c91f82eccfc6e",
+        "confirmSignup": "0c12f491fc760da3"
       }
     },
     "providers.alibaba_1688": {
@@ -152057,8 +152355,8 @@
         ]
       },
       "digests": {
-        "getMarkets": "08de86e7bf43cdf5",
-        "getMarket": "9ae00b4353f034a6"
+        "getMarkets": "be0d172bef70ef01",
+        "getMarket": "f7a5bc681c239e78"
       }
     },
     "providers.katzsdelicatessen": {
@@ -300176,31 +300474,31 @@
         "listTrending": []
       },
       "digests": {
-        "listSections": "fb314cfd62fcd281",
-        "listArticles": "e18d6d7aaef08e1b",
-        "getArticle": "ccc0935c5077f328",
-        "getArticleFullText": "2e1f04c0ab039788",
-        "listSavedArticles": "f55de9e2581203e5",
-        "getWatchlist": "ce653b5438bed102",
-        "addToWatchlist": "9f8d7645fdaddb81",
-        "removeFromWatchlist": "9f8d7645fdaddb81",
-        "saveArticle": "06c3cdfcc14ca9b0",
-        "unsaveArticle": "06c3cdfcc14ca9b0",
-        "searchArticles": "32bce5a735e2369d",
-        "listMarketIndices": "9765d4d2d8b4bff8",
-        "listCommodities": "acc1d7dc72689df2",
-        "listTreasuryYields": "0e8363fa340906e3",
-        "listCurrencies": "acc1d7dc72689df2",
-        "getQuote": "ff11052bd41a2091",
-        "listQuotes": "73e61f44874b517c",
-        "listPodcasts": "cc2f97cb21e37d69",
-        "getPodcast": "0284b14cc7595888",
-        "listEpisodes": "85c999ba9069d864",
-        "getAuthor": "32a560f00cddb152",
-        "listArticlesByAuthor": "489f84e101aa65f0",
-        "listNewsletters": "3622cac6e47e3514",
-        "getNewsletter": "50c283173c4099e1",
-        "listTrending": "b695f2b7ca17fbde"
+        "listSections": "763d7de0c4f7e7dc",
+        "listArticles": "9614493c9c3a15e4",
+        "getArticle": "e93bc1ee99b2db4a",
+        "getArticleFullText": "5944b2d28d1aeef3",
+        "listSavedArticles": "0b48601d62b327a3",
+        "getWatchlist": "017434da36f5484d",
+        "addToWatchlist": "f01357881c625f9a",
+        "removeFromWatchlist": "f01357881c625f9a",
+        "saveArticle": "b125a6510b179cfb",
+        "unsaveArticle": "b125a6510b179cfb",
+        "searchArticles": "ed16e481625b89de",
+        "listMarketIndices": "2f4172a30ae7772f",
+        "listCommodities": "2a66784637747bf3",
+        "listTreasuryYields": "0f526b6af25f5a1f",
+        "listCurrencies": "2a66784637747bf3",
+        "getQuote": "3507c172cb24e785",
+        "listQuotes": "9151ec1a1be5521a",
+        "listPodcasts": "0f3118aaf149686b",
+        "getPodcast": "fd33a04a6fd25348",
+        "listEpisodes": "86961d6bbd8b30a6",
+        "getAuthor": "0f4db659f58add34",
+        "listArticlesByAuthor": "d1248ae6c5bf9fec",
+        "listNewsletters": "9a9942ac947c8683",
+        "getNewsletter": "437605b54a2f6689",
+        "listTrending": "1caa437814b00aea"
       }
     },
     "providers.wunderflats": {
