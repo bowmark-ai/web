@@ -1,5 +1,5 @@
 {
-  "version": "4de3d4727a0a964c4892620b2d0e7493c4ee6a5e832def18643d83c2d55e6eb5",
+  "version": "65266207878a0f0587e3ca9aa482d2ef9d15f278b579986158dd5ba482ac3d11",
   "units": {
     "address_validation": {
       "defs": {
@@ -269319,6 +269319,37 @@
     },
     "providers.timeanddate": {
       "defs": {
+        "TimeanddateAbbreviationArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "abbreviation",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "TimeanddateAbbreviationListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "region",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "TimeanddateAddToDateArgs": {
           "k": "object",
           "props": [
@@ -269455,6 +269486,25 @@
               "name": "year",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TimeanddateDstListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -269993,6 +270043,46 @@
             "optional": false
           }
         ],
+        "listDstChanges": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateDstListArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTimeZoneAbbreviation": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateAbbreviationArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listTimeZoneAbbreviations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateAbbreviationListArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getClimate": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddatePlaceArg"
+            },
+            "optional": false
+          }
+        ],
         "getOnThisDay": [
           {
             "name": "args",
@@ -270063,33 +270153,37 @@
         ]
       },
       "digests": {
-        "search": "897a251b6647b926",
-        "findPlace": "aa0c5c0577f51223",
-        "getLocalTime": "7330ad26a4507bef",
-        "getTimeZone": "e074160174d0f87a",
-        "getSunTimes": "95d9e7e73c50fb3d",
-        "getDstChanges": "c0642dda987f0964",
-        "getWeather": "6cb651deaa86e716",
-        "planMeeting": "44d21d8b158477af",
-        "getHourlyForecast": "cc02e29d0bcb99c5",
-        "getExtendedForecast": "da304e64023ba80a",
-        "getPastWeather": "2f21e3c74ff0e24a",
-        "getMoonTimes": "85d39839e12b7cb8",
-        "getMoonPhases": "102838d8e345cffe",
-        "listHolidays": "1aaafcce2105cb5e",
-        "getCalendar": "fce2d2a17b5b365e",
-        "listEclipses": "68cbb2f169752cec",
-        "convertTime": "508d9d186beb50b8",
-        "getEclipse": "a762e7e1bc3a3cc1",
-        "getEclipsesForPlace": "82f17c99236f41d2",
-        "listWorldClock": "a9d7f0e417448670",
-        "getOnThisDay": "105fdd2060977b61",
-        "getHoliday": "7fd0f90ee087dd45",
-        "addToDate": "aa6267cf153bbf75",
-        "calculateDuration": "234241d1ee22a651",
-        "countWorkdays": "8333b0acacf2cfcb",
-        "signup": "c486b85779d828e6",
-        "confirmSignup": "5590679295936a44"
+        "search": "6956528857141eec",
+        "findPlace": "64ccaa4d742e88c3",
+        "getLocalTime": "f21491e897589d18",
+        "getTimeZone": "dba96afc4aa88b38",
+        "getSunTimes": "1c6ba6f43e2b3a5f",
+        "getDstChanges": "b70dd19e0899ee82",
+        "getWeather": "546a5263846e7ea0",
+        "planMeeting": "06b48d361591c226",
+        "getHourlyForecast": "9b68360b5fb21571",
+        "getExtendedForecast": "d3bc82f4dad2ff6d",
+        "getPastWeather": "4c5aaf82c1becd01",
+        "getMoonTimes": "85accedd1d88932f",
+        "getMoonPhases": "22ec3cbcc3940214",
+        "listHolidays": "a594e1a31b983800",
+        "getCalendar": "ec6fdf535bc6c974",
+        "listEclipses": "b06390199ea48395",
+        "convertTime": "74efd31c532d38e3",
+        "getEclipse": "a0ea9d0daedc15a7",
+        "getEclipsesForPlace": "be03ae269c5b0125",
+        "listWorldClock": "1ae26cb14e599ee0",
+        "listDstChanges": "f098e2daadcc45ab",
+        "getTimeZoneAbbreviation": "fd6d34c14a7977b6",
+        "listTimeZoneAbbreviations": "fd9a2ee0ae4659c3",
+        "getClimate": "75f0528aa6deab59",
+        "getOnThisDay": "20616f3006efceb9",
+        "getHoliday": "e0ac3e9cfc1c16ec",
+        "addToDate": "6e97ce897b1a6a4f",
+        "calculateDuration": "a5bf5fcfd3a9859b",
+        "countWorkdays": "c017bb27f0ced916",
+        "signup": "edaba80df1eb91b2",
+        "confirmSignup": "14e6b242b1d4f8b7"
       }
     },
     "providers.titlenine": {

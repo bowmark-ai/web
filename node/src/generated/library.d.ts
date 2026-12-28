@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 4de3d4727a0a964c4892620b2d0e7493c4ee6a5e832def18643d83c2d55e6eb5
-// 103 capabilities, 1355 providers, 8711 typed functions, 20 refused.
+// Manifest version: 65266207878a0f0587e3ca9aa482d2ef9d15f278b579986158dd5ba482ac3d11
+// 103 capabilities, 1355 providers, 8715 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,096 sites under bowmark.sites, 691,814 functions, sharing 6,983 interface(s).
 //
@@ -184645,6 +184645,90 @@ interface TimeanddatePlace {
   links: { worldClock?: string; weather?: string; timeZone?: string; dstChanges?: string; sunAndMoon?: string; eclipses?: string; [key: string]: string | undefined };
 }
 
+interface TimeanddateClimateAverages {
+  period: string;
+  highTemp: number | null;
+  lowTemp: number | null;
+  meanTemp: number | null;
+  precipitation: number | null;
+  humidityPercent: number | null;
+  dewPoint: number | null;
+  wind: number | null;
+  pressure: number | null;
+  visibility: number | null;
+}
+
+interface TimeanddateClimate {
+  place: string;
+  path: string;
+  units: Record<string, string>;
+  year: TimeanddateClimateAverages | null;
+  months: TimeanddateClimateAverages[];
+  basedOn: string | null;
+  source: string;
+}
+
+interface TimeanddateAbbreviationListArgs {
+  query?: string;
+  region?: string;
+}
+
+interface TimeanddateAbbreviationRow {
+  id: string;
+  abbreviation: string;
+  name: string;
+  alsoKnownAs: string[];
+  region: string;
+  utcOffset: string;
+  offsetHours: number | null;
+  url: string;
+}
+
+interface TimeanddateAbbreviationList {
+  total: number;
+  zones: TimeanddateAbbreviationRow[];
+  coverage: ListCoverage;
+  source: string;
+}
+
+interface TimeanddateAbbreviationArgs {
+  abbreviation: string;
+}
+
+interface TimeanddateAbbreviation {
+  id: string;
+  name: string;
+  abbreviation: string;
+  utcOffset: string | null;
+  offsetHours: number | null;
+  alsoKnownAs: string[];
+  usedIn: string[];
+  description: string | null;
+  source: string;
+}
+
+interface TimeanddateDstListArgs {
+  year?: number;
+  country?: string;
+}
+
+interface TimeanddateDstCountry {
+  country: string;
+  path: string;
+  regions: string;
+  observesDst: boolean;
+  dstStart: string | null;
+  dstEnd: string | null;
+  note: string | null;
+}
+
+interface TimeanddateDstList {
+  year: number;
+  countries: TimeanddateDstCountry[];
+  coverage: ListCoverage;
+  source: string;
+}
+
 interface TimeanddatePage {
   title: string;
   url: string;
@@ -185156,6 +185240,15 @@ interface TimeanddateWorldClockCity {
   dst: boolean;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
 interface TimeanddateOnThisDayArgs {
   month?: number | string;
   day?: number;
@@ -185322,6 +185415,34 @@ interface TimeanddateOnThisDayEntry {
      * local time and DST flag in about 140 popular cities, or about 215 capitals.
      */
     listWorldClock(args: TimeanddateWorldClockArgs): Promise<TimeanddateWorldClock>;
+
+    /**
+     * Which countries change their clocks in a year — /time/dst/<year>.html — e.g.
+     * `listDstChanges({ year: 2027 })` or `{ country: "Australia" }`: each country and region
+     * group, whether it observes DST and the start and end dates.
+     */
+    listDstChanges(args: TimeanddateDstListArgs): Promise<TimeanddateDstList>;
+
+    /**
+     * One time zone by its abbreviation — /time/zones/<id> — e.g. `getTimeZoneAbbreviation({
+     * abbreviation: "EST" })`: full name, UTC offset, other names and the regions that use it.
+     * Abbreviations shared by several zones (IST) have one id each in listTimeZoneAbbreviations.
+     */
+    getTimeZoneAbbreviation(args: TimeanddateAbbreviationArgs): Promise<TimeanddateAbbreviation>;
+
+    /**
+     * Every time zone abbreviation — /time/zones/ — e.g. `listTimeZoneAbbreviations({ region:
+     * "Europe" })` or `{ query: "IST" }`: each abbreviation, full name, region, UTC offset and the
+     * id for getTimeZoneAbbreviation.
+     */
+    listTimeZoneAbbreviations(args: TimeanddateAbbreviationListArgs): Promise<TimeanddateAbbreviationList>;
+
+    /**
+     * Climate averages for a place — /weather/<country>/<city>/climate — e.g.
+     * `getClimate("London")`: for each month and the whole year the high, low and mean
+     * temperature, precipitation, humidity, wind and pressure, with the units.
+     */
+    getClimate(args: TimeanddatePlaceArg): Promise<TimeanddateClimate>;
 
     /**
      * Historical events, births and deaths on a calendar day — /on-this-day/<month>/<day> — e.g.

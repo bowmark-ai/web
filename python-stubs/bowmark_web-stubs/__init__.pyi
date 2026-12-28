@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 4de3d4727a0a964c4892620b2d0e7493c4ee6a5e832def18643d83c2d55e6eb5
-# 103 capabilities, 1355 providers, 8683 typed functions, 20 refused.
+# Manifest version: 65266207878a0f0587e3ca9aa482d2ef9d15f278b579986158dd5ba482ac3d11
+# 103 capabilities, 1355 providers, 8687 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -127603,6 +127603,88 @@ class Prv_timeanddate_TimeanddateWorldClockCity_Out(TypedDict):
     localTime: str
     dst: bool
 
+class Prv_timeanddate_TimeanddateDstListArgs_In(TypedDict):
+    year: NotRequired[float]
+    country: NotRequired[str]
+
+class Prv_timeanddate_TimeanddateDstList_Out(TypedDict):
+    year: float
+    countries: list[Prv_timeanddate_TimeanddateDstCountry_Out]
+    coverage: Prv_timeanddate_ListCoverage_Out
+    source: str
+
+class Prv_timeanddate_TimeanddateDstCountry_Out(TypedDict):
+    country: str
+    path: str
+    regions: str
+    observesDst: bool
+    dstStart: str | None
+    dstEnd: str | None
+    note: str | None
+
+class Prv_timeanddate_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_timeanddate_TimeanddateAbbreviationArgs_In(TypedDict):
+    abbreviation: str
+
+class Prv_timeanddate_TimeanddateAbbreviation_Out(TypedDict):
+    id: str
+    name: str
+    abbreviation: str
+    utcOffset: str | None
+    offsetHours: float | None
+    alsoKnownAs: list[str]
+    usedIn: list[str]
+    description: str | None
+    source: str
+
+class Prv_timeanddate_TimeanddateAbbreviationListArgs_In(TypedDict):
+    query: NotRequired[str]
+    region: NotRequired[str]
+
+class Prv_timeanddate_TimeanddateAbbreviationList_Out(TypedDict):
+    total: float
+    zones: list[Prv_timeanddate_TimeanddateAbbreviationRow_Out]
+    coverage: Prv_timeanddate_ListCoverage_Out
+    source: str
+
+class Prv_timeanddate_TimeanddateAbbreviationRow_Out(TypedDict):
+    id: str
+    abbreviation: str
+    name: str
+    alsoKnownAs: list[str]
+    region: str
+    utcOffset: str
+    offsetHours: float | None
+    url: str
+
+class Prv_timeanddate_TimeanddateClimate_Out(TypedDict):
+    place: str
+    path: str
+    units: Mapping[str, str]
+    year: Prv_timeanddate_TimeanddateClimateAverages_Out | None
+    months: list[Prv_timeanddate_TimeanddateClimateAverages_Out]
+    basedOn: str | None
+    source: str
+
+class Prv_timeanddate_TimeanddateClimateAverages_Out(TypedDict):
+    period: str
+    highTemp: float | None
+    lowTemp: float | None
+    meanTemp: float | None
+    precipitation: float | None
+    humidityPercent: float | None
+    dewPoint: float | None
+    wind: float | None
+    pressure: float | None
+    visibility: float | None
+
 class Prv_timeanddate_TimeanddateOnThisDayArgs_In(TypedDict):
     month: NotRequired[float | str]
     day: NotRequired[float]
@@ -203218,6 +203300,31 @@ class Prv_timeanddate(Protocol):
     async def listWorldClock(self, args: Prv_timeanddate_TimeanddateWorldClockArgs_In, /) -> Prv_timeanddate_TimeanddateWorldClock_Out:
         """The World Clock — /worldclock/ — e.g. `listWorldClock({ set: "capitals" })`: the current
         local time and DST flag in about 140 popular cities, or about 215 capitals.
+        """
+
+    async def listDstChanges(self, args: Prv_timeanddate_TimeanddateDstListArgs_In, /) -> Prv_timeanddate_TimeanddateDstList_Out:
+        """Which countries change their clocks in a year — /time/dst/<year>.html — e.g.
+        `listDstChanges({ year: 2027 })` or `{ country: "Australia" }`: each country and region
+        group, whether it observes DST and the start and end dates.
+        """
+
+    async def getTimeZoneAbbreviation(self, args: Prv_timeanddate_TimeanddateAbbreviationArgs_In, /) -> Prv_timeanddate_TimeanddateAbbreviation_Out:
+        """One time zone by its abbreviation — /time/zones/<id> — e.g. `getTimeZoneAbbreviation({
+        abbreviation: "EST" })`: full name, UTC offset, other names and the regions that use it.
+        Abbreviations shared by several zones (IST) have one id each in
+        listTimeZoneAbbreviations.
+        """
+
+    async def listTimeZoneAbbreviations(self, args: Prv_timeanddate_TimeanddateAbbreviationListArgs_In, /) -> Prv_timeanddate_TimeanddateAbbreviationList_Out:
+        """Every time zone abbreviation — /time/zones/ — e.g. `listTimeZoneAbbreviations({ region:
+        "Europe" })` or `{ query: "IST" }`: each abbreviation, full name, region, UTC offset and
+        the id for getTimeZoneAbbreviation.
+        """
+
+    async def getClimate(self, args: Prv_timeanddate_TimeanddatePlaceArg_In, /) -> Prv_timeanddate_TimeanddateClimate_Out:
+        """Climate averages for a place — /weather/<country>/<city>/climate — e.g.
+        `getClimate("London")`: for each month and the whole year the high, low and mean
+        temperature, precipitation, humidity, wind and pressure, with the units.
         """
 
     async def getOnThisDay(self, args: Prv_timeanddate_TimeanddateOnThisDayArgs_In, /) -> Prv_timeanddate_TimeanddateOnThisDay_Out:
