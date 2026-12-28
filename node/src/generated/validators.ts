@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 57a7b78c5c6b972074581bb0c831856efceb70477902d78cf93f742d7bfb2b8b
-// 8718 checked, 20 unchecked.
+// Manifest version: 025d6c5f16836f26448bdd9636de7d22f31c184d22a9dc416d60aad7e56e4bef
+// 8720 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "57a7b78c5c6b972074581bb0c831856efceb70477902d78cf93f742d7bfb2b8b",
+  "version": "025d6c5f16836f26448bdd9636de7d22f31c184d22a9dc416d60aad7e56e4bef",
   "units": {
     "address_validation": {
       "defs": {
@@ -98710,9 +98710,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "latest": "881a9d0f175073ca",
-        "search": "4f26e305ccf59778",
-        "article": "193919df2a0ddcea"
+        "latest": "09bcc97f59dd3937",
+        "search": "b85209c845c8ec68",
+        "article": "a5c32eee40845fb2"
       }
     },
     "providers.fbsappliance": {
@@ -204095,9 +204095,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getContentMetadata": "37d3a6c9426fc3e4",
-        "getMetadataByUrls": "ec5ecd30dcef0827",
-        "search": "8d84d4923475294e"
+        "getContentMetadata": "82a17dc135108279",
+        "getMetadataByUrls": "aa11dbba89311e8f",
+        "search": "72873c69ef1ff086"
       }
     },
     "providers.originenergy_com_au": {
@@ -206047,6 +206047,58 @@ export const VALIDATORS: ValidatorTable = {
         "searchTitles": "74c366cb54b16b0b",
         "signup": "a929529d57d01f25",
         "confirmSignup": "2f924bfbd37adbf9"
+      }
+    },
+    "providers.parcelsapp": {
+      "defs": {},
+      "functions": {
+        "trackPackage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "trackingNumber",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listCarriers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "trackPackage": "00936b633dce10ed",
+        "listCarriers": "edf34d3b9c5b22c6"
       }
     },
     "providers.partiful": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 57a7b78c5c6b972074581bb0c831856efceb70477902d78cf93f742d7bfb2b8b
-# 103 capabilities, 1357 providers, 8718 typed functions, 20 refused.
+# Manifest version: 025d6c5f16836f26448bdd9636de7d22f31c184d22a9dc416d60aad7e56e4bef
+# 103 capabilities, 1358 providers, 8720 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -97678,6 +97678,56 @@ class Prv_paramountplus_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_parcelsapp_trackPackage_args_In(TypedDict):
+    trackingNumber: str
+
+class Prv_parcelsapp_ParcelsappTracking_Out(TypedDict):
+    trackingNumber: str
+    url: str
+    found: bool
+    status: str | None
+    subStatus: str | None
+    origin: str | None
+    destination: str | None
+    weight: str | None
+    checkedCountry: str | None
+    carriers: list[str]
+    events: list[Prv_parcelsapp_ParcelsappEvent_Out]
+    details: list[Prv_parcelsapp_ParcelsappTracking_Out_details_item_Out]
+    carrierLinks: list[Prv_parcelsapp_ParcelsappTracking_Out_carrierLinks_item_Out]
+
+class Prv_parcelsapp_ParcelsappEvent_Out(TypedDict):
+    date: str | None
+    location: str | None
+    description: str
+    carrier: str | None
+
+class Prv_parcelsapp_ParcelsappTracking_Out_details_item_Out(TypedDict):
+    name: str
+    value: str
+
+class Prv_parcelsapp_ParcelsappTracking_Out_carrierLinks_item_Out(TypedDict):
+    carrier: str
+    url: str
+
+class Prv_parcelsapp_listCarriers_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_parcelsapp_ParcelsappCarrierList_Out(TypedDict):
+    results: list[Prv_parcelsapp_ParcelsappCarrier_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_parcelsapp_ParcelsappCarrier_Out(TypedDict):
+    slug: str
+    name: str
+    type: str | None
+    url: str
+
 class Prv_partiful_GetEventArgs_In(TypedDict):
     url: str
 
@@ -162252,11 +162302,12 @@ class Prv_coursera(Protocol):
         `limit` rows in `results` (name, url, partner universities/companies, rating,
         difficulty, duration bucket, skills), Coursera's own count of courses for the query in
         `total`, and a warning when the rows came back short of it. Query is optional: with none
-        it returns Coursera's popular picks. 12 results per page; page is 1-based and reaches
-        page 100 at most (pageCount is capped there). Coursera ranks by best match and that
-        order is not stable between calls, so courses can repeat across pages (measured
-        2026-11-24: 8 of 23 page pairs repeated at least one course, and up to 8 of page 2's 12
-        rows, leaving as few as 4 new); de-duplicate by url when collecting several pages.
+        it returns Coursera's popular picks. `page` is 1-based and turns pages of `limit` rows
+        (1–12, default 12), so page 2 starts where page 1 stopped; it reaches the first 1,200
+        rows at most (pageCount is capped there). Coursera ranks by best match and that order is
+        not stable between calls, so courses can repeat across pages (measured 2026-11-24: 8 of
+        23 page pairs repeated at least one course, and up to 8 of page 2's 12 rows, leaving as
+        few as 4 new); de-duplicate by url when collecting several pages.
         """
 
 class Prv_craigslist(Protocol):
@@ -168735,8 +168786,8 @@ class Prv_faroutmagazine(Protocol):
     """
 
     async def latest(self, args: Prv_faroutmagazine_LatestArgs_In | None = None, /) -> Prv_faroutmagazine_latest_return_Out:
-        """Lists Far Out Magazine's newest stories from its own feed, 10 a page, newest first; page
-        2 and on go back through the archive.
+        """Lists Far Out Magazine's newest stories from its own feed, newest first; `page` 2 and on
+        go back through the archive, `limit` stories (1-10, default 10) a page.
         """
 
     async def search(self, args: Prv_faroutmagazine_SearchArgs_In, /) -> Prv_faroutmagazine_search_return_Out:
@@ -183474,8 +183525,9 @@ class Prv_lobsters(Protocol):
         """The stories on Lobsters (lobste.rs) right now, in the site's own order — title, link,
         score, comment count, submitter, tags and the lobste.rs discussion url. `list` is
         "hottest" (the front page, default), "newest" or "active"; `tag` (e.g. "rust") lists one
-        tag's stories instead; `page` 1-50; `limit` 1-25, default 25. THROWS on an unknown tag.
-        Example: listStories({ list: "newest", limit: 10 }).
+        tag's stories instead; `limit` 1-25, default 25; `page` turns pages of `limit` rows,
+        1-based, over the first 1,250 stories. THROWS on an unknown tag. Example: listStories({
+        list: "newest", limit: 10 }).
         """
 
     async def getStory(self, id: str, /) -> Prv_lobsters_LobstersStoryWithComments_Out:
@@ -190781,6 +190833,21 @@ class Prv_paramountplus(Protocol):
         `code`, the email's verification `link`, or the person's `phone`.
         """
 
+class Prv_parcelsapp(Protocol):
+    """Tracks a package or freight shipment by tracking number across postal services and
+    couriers, and lists the carriers it covers.
+    """
+
+    async def trackPackage(self, args: Prv_parcelsapp_trackPackage_args_In, /) -> Prv_parcelsapp_ParcelsappTracking_Out:
+        """Tracks one tracking number and returns its status, origin, destination, scan events and
+        the carriers that reported them; `found` is false when the site has nothing for it.
+        """
+
+    async def listCarriers(self, args: Prv_parcelsapp_listCarriers_args_In | None = None, /) -> Prv_parcelsapp_ParcelsappCarrierList_Out:
+        """Lists the postal services, couriers and air-cargo lines parcelsapp.com covers, filtered
+        by `query`, 100 per `page`.
+        """
+
 class Prv_partiful(Protocol):
     """Partiful events — read one public event's date, time and timezone, venue name and full
     street address (which the page shows only inside its map), hosts, guest counts, whether
@@ -195212,9 +195279,9 @@ class Prv_reichelt_de(Protocol):
     """
 
     async def searchProducts(self, args: Prv_reichelt_de_ReicheltSearchArgs_In, /) -> Prv_reichelt_de_ReicheltSearchResult_Out:
-        """Search reichelt.de by keyword or part number, one page at a time; returns the site's
-        total, raw page size, rows with article number, title, EUR price, stock and listing
-        properties, and warnings for partial results.
+        """Search reichelt.de by keyword or part number, a page of `limit` rows (16 at most) at a
+        time; returns the site's total, raw page size, rows with article number, title, EUR
+        price, stock and listing properties, and warnings for partial results.
         """
 
     async def getProduct(self, args: Prv_reichelt_de_ReicheltGetProductArgs_In, /) -> Prv_reichelt_de_ReicheltProductDetail_Out:
@@ -213846,6 +213913,7 @@ class BowmarkProviders(Protocol):
     pallet2ship: Prv_pallet2ship
     palmettostatearmory: Prv_palmettostatearmory
     paramountplus: Prv_paramountplus
+    parcelsapp: Prv_parcelsapp
     partiful: Prv_partiful
     partsgeek: Prv_partsgeek
     patreon: Prv_patreon

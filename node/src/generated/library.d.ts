@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 57a7b78c5c6b972074581bb0c831856efceb70477902d78cf93f742d7bfb2b8b
-// 103 capabilities, 1357 providers, 8746 typed functions, 20 refused.
+// Manifest version: 025d6c5f16836f26448bdd9636de7d22f31c184d22a9dc416d60aad7e56e4bef
+// 103 capabilities, 1358 providers, 8748 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,106 sites under bowmark.sites, 690,943 functions, sharing 6,996 interface(s).
 //
@@ -49964,11 +49964,12 @@ interface SearchArgs {
      * `results` (name, url, partner universities/companies, rating, difficulty, duration bucket,
      * skills), Coursera's own count of courses for the query in `total`, and a warning when the
      * rows came back short of it. Query is optional: with none it returns Coursera's popular
-     * picks. 12 results per page; page is 1-based and reaches page 100 at most (pageCount is
-     * capped there). Coursera ranks by best match and that order is not stable between calls, so
-     * courses can repeat across pages (measured 2026-11-24: 8 of 23 page pairs repeated at least
-     * one course, and up to 8 of page 2's 12 rows, leaving as few as 4 new); de-duplicate by url
-     * when collecting several pages.
+     * picks. `page` is 1-based and turns pages of `limit` rows (1–12, default 12), so page 2
+     * starts where page 1 stopped; it reaches the first 1,200 rows at most (pageCount is capped
+     * there). Coursera ranks by best match and that order is not stable between calls, so courses
+     * can repeat across pages (measured 2026-11-24: 8 of 23 page pairs repeated at least one
+     * course, and up to 8 of page 2's 12 rows, leaving as few as 4 new); de-duplicate by url when
+     * collecting several pages.
      */
     search(args?: SearchArgs): Promise<CourseraSearchPage>;
   }
@@ -70945,7 +70946,7 @@ interface FarOutArticle {
 }
 
 interface LatestArgs {
-  page?: number; // Feed page, 1 = newest. 10 stories a page. Default 1.
+  page?: number; // Page of `limit` stories, 1 = newest. Default 1.
   limit?: number; // Max stories, 1-10. Default 10.
 }
 
@@ -70965,8 +70966,8 @@ interface ArticleArgs {
    */
   interface Unit {
     /**
-     * Lists Far Out Magazine's newest stories from its own feed, 10 a page, newest first; page 2
-     * and on go back through the archive.
+     * Lists Far Out Magazine's newest stories from its own feed, newest first; `page` 2 and on go
+     * back through the archive, `limit` stories (1-10, default 10) a page.
      */
     latest(args?: LatestArgs): Promise<{ page: number; stories: FarOutStory[] }>;
 
@@ -116408,8 +116409,9 @@ interface LobstersSearchArgs {
      * The stories on Lobsters (lobste.rs) right now, in the site's own order — title, link, score,
      * comment count, submitter, tags and the lobste.rs discussion url. `list` is "hottest" (the
      * front page, default), "newest" or "active"; `tag` (e.g. "rust") lists one tag's stories
-     * instead; `page` 1-50; `limit` 1-25, default 25. THROWS on an unknown tag. Example:
-     * listStories({ list: "newest", limit: 10 }).
+     * instead; `limit` 1-25, default 25; `page` turns pages of `limit` rows, 1-based, over the
+     * first 1,250 stories. THROWS on an unknown tag. Example: listStories({ list: "newest", limit:
+     * 10 }).
      */
     listStories(args?: LobstersListStoriesArgs): Promise<LobstersStoryPage>;
 
@@ -140312,7 +140314,7 @@ declare namespace BowmarkProvider_oreilly {
   // ── O'Reilly Learning — the unit's own declarations, verbatim ──
 interface OreillySearchArgs {
   query: string; // e.g. "kubernetes", "fluent python"
-  page?: number; // 0-based
+  page?: number; // 0-based; each page holds `limit` rows
   limit?: number; // 1-10, default 10
 }
 
@@ -141871,6 +141873,66 @@ interface getLiveScheduleResult {
      * the email's verification `link`, or the person's `phone`.
      */
     confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+  }
+}
+
+declare namespace BowmarkProvider_parcelsapp {
+  // ── Parcels (parcelsapp.com) — the unit's own declarations, verbatim ──
+interface ParcelsappEvent {
+  date: string | null;
+  location: string | null;
+  description: string;
+  carrier: string | null;
+}
+
+interface ParcelsappTracking {
+  trackingNumber: string;
+  url: string;
+  found: boolean; // false: the site has no scans for this number
+  status: string | null;
+  subStatus: string | null;
+  origin: string | null;
+  destination: string | null;
+  weight: string | null;
+  checkedCountry: string | null;
+  carriers: string[];
+  events: ParcelsappEvent[]; // newest first
+  details: { name: string; value: string }[];
+  carrierLinks: { carrier: string; url: string }[]; // the carriers' own tracking pages
+}
+
+interface ParcelsappCarrier {
+  slug: string;
+  name: string;
+  type: string | null;
+  url: string;
+}
+
+interface ParcelsappCarrierList {
+  results: ParcelsappCarrier[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Tracks a package or freight shipment by tracking number across postal services and couriers,
+   * and lists the carriers it covers.
+   */
+  interface Unit {
+    /**
+     * Tracks one tracking number and returns its status, origin, destination, scan events and the
+     * carriers that reported them; `found` is false when the site has nothing for it.
+     */
+    trackPackage(args: {trackingNumber: string}): Promise<ParcelsappTracking>;
+
+    /**
+     * Lists the postal services, couriers and air-cargo lines parcelsapp.com covers, filtered by
+     * `query`, 100 per `page`.
+     */
+    listCarriers(args?: {query?: string, page?: number}): Promise<ParcelsappCarrierList>;
   }
 }
 
@@ -155533,9 +155595,9 @@ interface ReicheltGetProductArgs {
    */
   interface Unit {
     /**
-     * Search reichelt.de by keyword or part number, one page at a time; returns the site's total,
-     * raw page size, rows with article number, title, EUR price, stock and listing properties, and
-     * warnings for partial results.
+     * Search reichelt.de by keyword or part number, a page of `limit` rows (16 at most) at a time;
+     * returns the site's total, raw page size, rows with article number, title, EUR price, stock
+     * and listing properties, and warnings for partial results.
      */
     searchProducts(args: ReicheltSearchArgs): Promise<ReicheltSearchResult>;
 
@@ -1247589,6 +1247651,7 @@ interface BowmarkProviders {
   pallet2ship: BowmarkProvider_pallet2ship.Unit;
   palmettostatearmory: BowmarkProvider_palmettostatearmory.Unit;
   paramountplus: BowmarkProvider_paramountplus.Unit;
+  parcelsapp: BowmarkProvider_parcelsapp.Unit;
   partiful: BowmarkProvider_partiful.Unit;
   partsgeek: BowmarkProvider_partsgeek.Unit;
   patreon: BowmarkProvider_patreon.Unit;

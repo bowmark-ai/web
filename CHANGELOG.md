@@ -7,6 +7,191 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.163.0 (2026-12-28)
+
+**Websites**
+
+- +6 websites, +800 functions, -3 websites, -1,001 functions. 186,298 websites and 2,127,848 functions in all.
+
+Added:
+
+- 6 websites, functions not listed yet:
+  - daystarsolutions.in
+  - pipevet.com
+  - scorebooklive.com
+  - stretta-music.es
+  - techbloat.com
+  - vanilladays.ro
+
+Changed:
+
+- 49 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 6ixice.com
+  - animemart.in
+  - bangclothes.com
+  - brownopto.com
+  - cutleryandmore.com
+  - derma.pk
+  - devacurl.com
+  - dispropancaribe.com
+  - ekantastudio.com
+  - elegantsmockers.lk
+  - elenaartnails.com
+  - epicdesk.shop
+  - equivalenza.it
+  - evierose.in
+  - fandomlights.com
+  - featherlitestore.com
+  - feel.ink
+  - fincalamesa.com
+  - fuggler.com
+  - gardinenmeister.de
+  - goldenpearl.com.pk
+  - gymglamour.ro
+  - gzstoretns.com.br
+  - harper-logan.com
+  - harringtonoxford.co.uk
+  - hirosaki-redapple.com
+  - histreet.pk
+  - hobbii.be
+  - hobbymarket.cl
+  - holyheaden.in
+  - hubo.nl
+  - hystericmini.jp
+  - igwatches.com
+  - impressioncart.com
+  - impulsecoffees.com
+  - incalpaca.com
+  - johnsonclean.co.il
+  - joymolcouture.in
+  - jperfumdeals.pk
+  - jubilerwolski.pl
+  - junofires.nl
+  - karachibookshop.com
+  - karibik.co
+  - key.com.pl
+  - lagunastore.com.br
+  - mistermascotas.com.mx
+  - palmtreefashionbeach.com
+  - thewheelgallery.com.au
+  - trynowadays.com
+- 33 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - adelaidegunshop.com.au
+  - atsueigo.shop
+  - cowhidesdirect.com
+  - cyrillus.de
+  - dualhome.ro
+  - dubaiperfumesa.co.za
+  - dvigi.com.ar
+  - dynamicdiscs.com
+  - farmacialapaz.com.mx
+  - flomattress.com
+  - gargi.shop
+  - genussmanufaktur-trier.de
+  - gildednewyork.com
+  - goodgudi.com
+  - goudy.store
+  - grytt.in
+  - hardwork.cl
+  - kapramehal.com
+  - koruraclub.com
+  - krishnaayurved.com
+  - lecomptoirmaritime.com
+  - lepratique-du-motard.fr
+  - magnoliaboutique.com
+  - memoparis.com
+  - migros-shop.de
+  - mollyandmy.at
+  - ourhome305.com
+  - saiko-shop.com
+  - shop4tesla.com
+  - stkmodelcar.com
+  - sunshinesafetyservices.com
+  - thebasewarehouse.com.au
+  - thirtytwo.com
+- 12 websites, each changed `addToCart`, `removeFromCart`:
+  - bateel.com
+  - beyerdynamic.de
+  - bookshark.com
+  - conforama.it
+  - dutchbone.com
+  - goldtime.ee
+  - herbalista.cy
+  - ibb.uk
+  - jimsbits.co.uk
+  - olimpstore.de
+  - stokesstores.com
+  - wdlifestyle.it
+- 10 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - bbqdripez.com
+  - billyj.com
+  - firn.com
+  - hexclad.eu
+  - imperquimia.mx
+  - importacionescmf.cl
+  - marcnolan.com
+  - marksdancewear.com
+  - pjt.com
+  - poke-geek.fr
+- 10 websites, each changed `catalog_lookup`, `catalog_search`, `get_product`, `lookup_catalog`, `search_catalog`:
+  - backcare.com.sa
+  - daralamirat.com.sa
+  - darlena.com
+  - factory-moon.com
+  - hassm.com
+  - hebrsa.com
+  - iblackphone.com
+  - ic5r.com
+  - kznstore.com
+  - optiononee.com
+- 7 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 303boards.com
+  - cosmeticconnection.co.za
+  - farmrio.com
+  - hghmnds.ph
+  - justsunnies.com.au
+  - ladylifehyvinkaa.fi
+  - tygastore.co.uk
+- 3 websites, each added `cancel_cart`, `create_cart`, `get_cart`, `lookup_catalog`, `search_catalog`, `update_cart`; changed `get_product`; removed `get_category`, `get_store_info`, `list_categories`, `list_products`, `search_policies`, `search_products`:
+  - ferrelan.cl
+  - festaemcasa.pt
+  - joyasbaron.cl
+- 3 websites, each added `get_category`, `get_store_info`, `list_categories`, `list_products`, `search_policies`, `search_products`; changed `get_product`; removed `cancel_cart`, `create_cart`, `get_cart`, `lookup_catalog`, `search_catalog`, `update_cart`:
+  - imprink.cl
+  - promano.cl
+  - sairam.cl
+- 2 websites, each removed `addToCart`, `removeFromCart`:
+  - ecotools.nl
+  - militarka.com.ua
+- austinsdiving.com: added `addToCart`, `removeFromCart`
+- synapticrelay.com: added `ask_listing`, `close_quote_request`, `decline_quote_request`, `end_mandate`, `get_mandates`, `get_quotes`, `propose_mandate`, `request_quotes`, `take_firm_price`; changed `respond_to_offer`, `search_listings`, `send_message`, `update_listing`
+- govyy.com: added `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`
+- dukan.me: added `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`; removed `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- osm2cdr.ru: added `convert_coordinates`
+- parcelsapp.com: added `listCarriers`, `trackPackage`
+- lakshmiboutique.co.in: added `lookup_locations`, `search_locations`
+- lamost.org: added `Send_Chinavo_Base_Static`; changed `Get_Query_Result`, `Get_Query_Result_Count`
+- secretbox.fr: changed `addToCart`
+- crossbreedholsters.com: changed `addToCart`, `getMwDonationsInfo`, `listFirearms`, `listLightsAndLasers`, `listManufacturers`, `listModels`, `removeFromCart`
+- pixellab.ai: changed `cancel_job`, `character_equipment`, `create_1_direction_object`, `create_room`, `image_to_pixelart`, `manage_state`, `place_map_object`, `place_map_tiles`, `remove_map_object`, `wait_for_jobs`
+- nycrsvps.com: changed `find_upcoming_releases`, `prepare_reminder`, `render_reservation_options`, `search_restaurants`
+- kolonsport.com: changed `getCheckNewMagazineContent`, `listCommonCategories`, `listCommunitySubject`
+- sweetfm.fr: changed `getInfos`, `getRadio`, `listRadiosHosts`
+- placewellretail.com: changed `getProduct`
+- m5stack.com: changed `knowledge_search`
+- kive.ai: changed `listIdeaShotTypesPublic`, `listReelNewGallery`
+- afbudsrejser.dk: changed `search_holidays`
+- relvato.com: changed `update_site_settings`
+- labodegahyc.store: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Removed:
+
+- nirveoina.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- assetra.co: `get_auction_events`, `get_card`, `get_lot_audit`, `get_market_pulse`, `get_news_and_releases`, `get_set`, `get_slab_stories`, `lookup_cert`, `price_slabs`, `read_page`, `search_cards`, `search_live_listings`, `search_sales`
+- hol.org: `search_agents`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.162.0 (2026-12-28)
 
 **Websites**
