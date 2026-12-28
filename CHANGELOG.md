@@ -7,6 +7,116 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.160.0 (2026-12-28)
+
+**Websites**
+
+- +18 websites, +431 functions, -7 websites, -331 functions. 186,279 websites and 2,128,836 functions in all.
+
+Added:
+
+- 16 websites, functions not listed yet:
+  - brightdata.com
+  - canadawheels.ca
+  - easternmarine.com
+  - essentiallynatural.co.za
+  - expandeo.com
+  - flatironstuning.com
+  - futurumgroup.com
+  - gtarestoration.com
+  - lexusofchandler.com
+  - mzwallace.com
+  - pompea.com
+  - purposewrecker.com
+  - reassurez-moi.fr
+  - rooming.co.kr
+  - spellingjoy.com
+  - testforce.com
+- make.com: `getTopic`, `listLatestTopics`, `searchTopics`
+- lambda.com: `listClusterPrices`, `listInstancePrices`
+
+Changed:
+
+- 10 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - alloywheelshop.com
+  - biostream.bio
+  - haka.com
+  - hodalump-ratschkatl.de
+  - jasonl.com.au
+  - momperfume.in
+  - pupsik.sg
+  - recodestudios.com
+  - storiarts.com
+  - westcoastchoppers.com
+- 8 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - butlerhemp.co
+  - commetoi.it
+  - drsebis.com
+  - egan.it
+  - fabriclandonline.com
+  - getnuzzle.com
+  - therapyblankets.com
+  - tronic.co.tz
+- 6 websites, each changed `addToCart`, `removeFromCart`:
+  - dalvey.com
+  - effekt-boutique.de
+  - rvpartsexpress.com.au
+  - souleiado.com
+  - teclacenter.com.br
+  - thawte.com
+- 4 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - maskscara.co.za
+  - moldemania.com
+  - mollyogmy.dk
+  - yahkiawakened.com
+- 4 websites, each removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - bergnerhome.in
+  - greatstellar.com
+  - irestorelaser.com
+  - lojaavante.com
+- 3 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - eastsidegolf.com
+  - reginaspecialties.com
+  - transformertable.com
+- familyshop.cl: added `cancel_cart`, `create_cart`, `get_cart`, `lookup_catalog`, `search_catalog`, `update_cart`; changed `get_product`; removed `get_category`, `get_store_info`, `list_categories`, `list_products`, `search_policies`, `search_products`
+- housetw.com: added `commute_circle`
+- homedepot.com: added `findStores`, `getStore`, `listBrands`, `listProductOffers`
+- ign.com: added `followList`, `getAccount`, `getComments`, `getMyLists`
+- greatbharatspares.com: added `gbe_get_tv_part_or_order_help`, `gbe_search_desktop`, `gbe_search_mobile`, `gbe_subscribe_stock_updates`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- thehill.com: added `getAccount`, `listComments`, `listEvents`, `listMyNewsletters`
+- collegeboard.org: added `getApCreditPolicy`, `getCareer`, `listSatTestCenterClosings`, `searchCareers`
+- rottentomatoes.com: added `getEditorialArticle`, `getWatchlist`, `listEditorialArticles`
+- nextdoor.com: added `getFeed`, `getPost`, `searchForSale`, `searchPosts`
+- n8n.io: added `getTopic`, `listLatestTopics`, `searchTopics`
+- no-prompt-club.vercel.app: added `return_home`
+- clevelandclinic.org: added `subscribeNewsletter`
+- getmore.co.zw: changed `addToCart`, `read`, `removeFromCart`
+- godbolt.org: changed `compile`
+- 1322.io: changed `get_public_counts`
+- zephior.com: changed `get_zephior_document`
+- paralympics.org.uk: changed `getArticle`
+- polipet.com.br: changed `getShop`, `listScripts`
+- mujdum.cz: changed `getSitemap`, `searchSuppliers`, `searchTags`
+- woodyjobs.com: changed `job_alert_link`, `search_jobs`
+- incrediblefi.com: changed `list_podcast_episodes`
+- gillette.co.uk: changed `listCMSMedia`
+- mcall.com: changed `listMediaItems`, `listMenuItems`, `listMenus`
+- theinside.com: changed `read`
+- ootdy.com: removed `lookup_locations`, `search_locations`
+
+Removed:
+
+- 2 websites, each with `get_cart`, `get_free_shipping_promotions`, `get_payment_methods`, `get_promotions`, `get_shipping_methods`, `order_tracking`, `search_products`, `update_cart`:
+  - ruizyrocaperfumeria.com
+  - samirabijou.com.ar
+- watch-connection.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- acemobile.fr: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- divan.ru: `divan_get_category_products`, `divan_get_pick_up_points`, `divan_get_product`, `divan_get_product_bestsellers`, `divan_get_product_cross_sell`, `divan_get_product_delivery_date`, `divan_get_product_delivery_pickup`, `divan_get_product_outlets`, `divan_get_product_preorder`, `divan_get_product_recommendation`, `divan_get_product_reviews`, `divan_get_product_sell_points`, `divan_get_promo_by_category`, `divan_get_promo_products`, `divan_get_region_hints`, `divan_get_sell_point`, `divan_get_similar_products`, `divan_search_products`, `divan_search_sell_points`
+- egghead.io: `getEnhancedTranscript`, `getInstructor`, `getLesson`, `getLessonById`, `getTag`, `getVideoMedia`, `getVideoResource`, `listArticles`, `listComments`, `listCourse`, `listCourses`, `listCourses2`, `listEnhancedTranscripts`, `listInstructors`, `listLessonComments`, `listLessons`, `listRatings`, `listVideoResources`, `read`
+- timetta.com: `search_help`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.159.0 (2026-12-28)
 
 **Websites**

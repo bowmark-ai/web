@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 6c44b2c618b3ce596a8ff71393ed5ec8270e980cf702303b89d3a149f202e1a4
-// 103 capabilities, 1355 providers, 8698 typed functions, 20 refused.
+// Manifest version: 792068891e5b31d70dde9c02df98105415175c44d0a878d1629df49f7cdc1213
+// 103 capabilities, 1355 providers, 8711 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,091 sites under bowmark.sites, 691,744 functions, sharing 6,977 interface(s).
 //
@@ -44240,11 +44240,30 @@ interface DoctorRatings {
   organization: { ratingCount: number; averageRating: number }; // Clinic-wide patient rating summary from the site's physician-ratings door
 }
 
+interface SubscribeNewsletterArgs {
+  email: string;
+  newsletters: string[];
+  firstName?: string;
+  lastName?: string;
+}
+
+interface NewsletterSubscription {
+  email: string;
+  newsletters: string[];
+  received: boolean; // The form answered Thank You
+}
+
   /**
    * Cleveland Clinic: Health Library articles and drugs, Find a Doctor, locations and wait
    * times, clinical trials and the Health Essentials blog — all logged out.
    */
   interface Unit {
+    /**
+     * Subscribe an email address (the caller's own) to chosen Health Essentials newsletters by
+     * name; no sign-in needed.
+     */
+    subscribeNewsletter(args: SubscribeNewsletterArgs): Promise<NewsletterSubscription>;
+
     /**
      * Search the whole Cleveland Clinic site by words: health library pages, doctors, locations
      * and departments, each with its url.
@@ -46771,6 +46790,58 @@ interface collegeboardApCreditResult {
   colleges: collegeboardApCreditCollege[];
 }
 
+interface collegeboardApCreditPolicy {
+  orgId: string;
+  name: string;
+  city: string | null;
+  state: string | null;
+  offersCredit: boolean | null;
+  offersPlacement: boolean | null;
+  description: string | null;
+  policyUrl: string | null;
+  exams: { code: string; name: string; rules: { minScore: number | null; credits: string | null; courseEquivalent: string | null; major: string | null; usedFor: string | null }[] }[];
+}
+
+interface collegeboardCareerRef {
+  slug: string; // pass to getCareer
+  title: string;
+  onetId: string | null;
+  url: string;
+}
+
+interface collegeboardCareerSearchResult {
+  totalHits: number;
+  page: number;
+  hasMore: boolean;
+  careers: collegeboardCareerRef[];
+  coverage: ListCoverage; // How much of the career match list this answer is (`available` is College Board's own count); pass coverage.nextCursor back as after, with the same term, for the next page; null at the end
+}
+
+interface collegeboardCareer {
+  slug: string; // pass to getCareer
+  title: string;
+  onetId: string | null;
+  url: string;
+  description: string | null;
+  typicalEducation: string | null;
+  medianEarnings: number | null;
+  lowEarnings: number | null;
+  highEarnings: number | null;
+  currentJobs: number | null;
+  futureJobs: number | null;
+  projectedJobGrowth: number | null;
+  tasks: string[];
+  skills: string[];
+  knowledge: string[];
+  otherJobTitles: string[];
+  similarCareers: collegeboardCareerRef[];
+}
+
+interface collegeboardSatClosingsResult {
+  coverage: ListCoverage; // Every upcoming date College Board tracks is in `dates`, so this is whole; `state` narrows the centers, not the dates
+  dates: { date: string; centers: { code: string; name: string; city: string | null; state: string | null; notes: string | null }[] }[];
+}
+
 interface collegeboardScholarshipRow {
   id: string;
   slug: string; // pass to getScholarship
@@ -47022,6 +47093,30 @@ interface ListCoverage {
      * filtered by state or college name; 50 per page.
      */
     searchApCreditPolicies(args: {course: string, state?: string, college?: string, page?: number}): Promise<collegeboardApCreditResult>;
+
+    /**
+     * Read one college's full AP credit and placement policy by orgId or name: for each exam the
+     * minimum score, credits and course equivalent.
+     */
+    getApCreditPolicy(args: {college: string /* orgId or full name */, course?: string}): Promise<collegeboardApCreditPolicy>;
+
+    /**
+     * Find BigFuture careers by partial title (e.g. 'nurse'): title, O*NET code and the slug
+     * getCareer takes, 20 per page. Pass coverage.nextCursor back as after for the next page.
+     */
+    searchCareers(args: {term: string, page?: number, after?: string /* coverage.nextCursor from an earlier search with the same term */}): Promise<collegeboardCareerSearchResult>;
+
+    /**
+     * Read one BigFuture career by slug: description, typical education, pay range, job outlook,
+     * tasks, skills and similar careers.
+     */
+    getCareer(args: {career: string /* slug from searchCareers */}): Promise<collegeboardCareer>;
+
+    /**
+     * SAT test centers reported closed for each upcoming date College Board is tracking (empty
+     * when there are none), US or international, filtered by state.
+     */
+    listSatTestCenterClosings(args?: {international?: boolean, state?: string}): Promise<collegeboardSatClosingsResult>;
 
     /**
      * Search BigFuture Scholarship Search by keyword, state, need or merit basis and GPA: sponsor,
@@ -97447,6 +97542,65 @@ interface IgnGameFollow {
   followedCount: number;
 }
 
+interface IgnFollowListArgs {
+  listId: number;
+  follow?: boolean; // false unfollows; default true
+}
+
+interface IgnListFollowed {
+  listId: number;
+  following: boolean;
+}
+
+interface IgnAccount {
+  id: string;
+  nickname: string | null;
+  name: string | null;
+  email: string | null;
+  emailConfirmed: boolean | null;
+  avatarUrl: string | null;
+  aboutMe: string | null;
+  website: string | null;
+  createdAt: string | null;
+  prime: boolean | null; // IGN Plus
+}
+
+interface IgnMyListsArgs {
+  query?: string;
+  limit?: number; // 1-100, default 50
+  after?: string; // coverage.nextCursor
+}
+
+interface IgnMyLists {
+  total: number | null;
+  items: { id: number; name: string; slug: string | null; description: string | null; isPrivate: boolean; itemCount: number | null; updatedAt: string | null }[];
+  coverage: ListCoverage;
+}
+
+interface IgnCommentsArgs {
+  slug: string;
+  kind?: "article" | "video"; // default article
+  sort?: "best" | "newest" | "oldest";
+  limit?: number; // top-level comments, 1-100, default 20
+  after?: string; // coverage.nextCursor
+}
+
+interface IgnReply {
+  id: string;
+  author: string | null;
+  text: string;
+  postedAt: string | null;
+  upvotes: number;
+  downvotes: number;
+}
+
+interface IgnComments {
+  total: number; // top-level comments
+  totalWithReplies: number;
+  items: { id: string; author: string | null; text: string; postedAt: string | null; upvotes: number; downvotes: number; replyCount: number; replies: IgnReply[] }[];
+  coverage: ListCoverage;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -97462,6 +97616,18 @@ interface ListCoverage {
    * caller's Playlist library, lists and reviews.
    */
   interface Unit {
+    /** Follows or unfollows another user's public Playlist list. */
+    followList(args: IgnFollowListArgs, opts?: ConnectionOption): Promise<IgnListFollowed>;
+
+    /** Reads the caller's IGN account: nickname, email, avatar, bio. */
+    getAccount(args: IgnNoArgs, opts?: ConnectionOption): Promise<IgnAccount>;
+
+    /** Lists the caller's own Playlist lists, private ones included. */
+    getMyLists(args: IgnMyListsArgs, opts?: ConnectionOption): Promise<IgnMyLists>;
+
+    /** Reads the reader comments, with inline replies, on an IGN article or video. */
+    getComments(args: IgnCommentsArgs): Promise<IgnComments>;
+
     /** Follows or unfollows a game on the caller's Playlist, keeping the other followed games. */
     followGame(args: IgnFollowGameArgs, opts?: ConnectionOption): Promise<IgnGameFollow>;
 
@@ -181253,12 +181419,91 @@ interface ListCoverage {
   nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
+interface HillAccount {
+  accountId: string;
+  subscriptionStatus: string;
+  premium: boolean; // true when the account holds any entitlement
+  entitlements: unknown[];
+}
+
+interface MyNewsletters {
+  items: string[]; // list names, as listNewsletters' id
+  coverage: ListCoverage;
+}
+
+interface EventPage {
+  total: number | null;
+  items: HillEvent[];
+  warnings: string[];
+  coverage: ListCoverage;
+}
+
+interface HillEvent {
+  id: string;
+  url: string;
+  title: string;
+  publishedAt: string | null; // when the page went up, not the event day
+  when: string | null; // the page's DATE & TIME text; usually no year
+  location: string | null;
+  registerUrl: string | null;
+}
+
+interface ListCommentsArgs {
+  article: string;
+  limit?: number; // 1-50 comment threads, default 10
+  sort?: "newest" | "oldest"; // default "newest"
+  after?: string; // coverage.nextCursor from the last answer
+  authorNames?: boolean; // also read each commenter's name; one extra read each, default false
+}
+
+interface CommentList {
+  articleId: string;
+  total: number | null; // visible comments on the article
+  items: HillComment[]; // threads with their replies
+  warnings: string[];
+  coverage: ListCoverage;
+}
+
+interface HillComment {
+  id: string;
+  parentId: string | null; // null on a top-level comment
+  authorId: string;
+  authorName: string | null; // null unless authorNames
+  text: string;
+  postedAt: string | null;
+  likes: number;
+  dislikes: number;
+  replies: number;
+  pinned: boolean;
+}
+
   /**
    * The Hill: US political news. Search and read articles, top stories, sections, people and
    * topic pages, authors, videos, live blogs, galleries, events and newsletters; the signed-in
    * reader's newsletters, profile name and comments.
    */
   interface Unit {
+    /**
+     * The signed-in reader's Hill account id, subscription status and entitlements (Premium or
+     * not).
+     */
+    getAccount(opts?: ConnectionOption): Promise<HillAccount>;
+
+    /** The newsletters the signed-in reader's Hill account is subscribed to. */
+    listMyNewsletters(opts?: ConnectionOption): Promise<MyNewsletters>;
+
+    /**
+     * The Hill's policy event pages, newest first: title, date and time as written, location and
+     * registration link.
+     */
+    listEvents(args?: PageArgs): Promise<EventPage>;
+
+    /**
+     * Reader comments and replies on one Hill article, newest or oldest first, with text, time,
+     * likes and (on request) names.
+     */
+    listComments(args: ListCommentsArgs): Promise<CommentList>;
+
     /** The Hill's photo galleries, newest first, with paging. */
     listGalleries(args: PageArgs): Promise<GalleryPage>;
 

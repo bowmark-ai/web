@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6c44b2c618b3ce596a8ff71393ed5ec8270e980cf702303b89d3a149f202e1a4
-# 103 capabilities, 1355 providers, 8670 typed functions, 20 refused.
+# Manifest version: 792068891e5b31d70dde9c02df98105415175c44d0a878d1629df49f7cdc1213
+# 103 capabilities, 1355 providers, 8683 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -29063,6 +29063,17 @@ class Prv_cleartrip_CleartripHotel_Out(TypedDict):
     description: str | None
     pageUrl: str
 
+class Prv_cleveland_clinic_SubscribeNewsletterArgs_In(TypedDict):
+    email: str
+    newsletters: Sequence[str]
+    firstName: NotRequired[str]
+    lastName: NotRequired[str]
+
+class Prv_cleveland_clinic_NewsletterSubscription_Out(TypedDict):
+    email: str
+    newsletters: list[str]
+    received: bool
+
 class Prv_cleveland_clinic_SearchSiteArgs_In(TypedDict):
     limit: NotRequired[float]
     page: NotRequired[float]
@@ -31211,6 +31222,100 @@ class Prv_collegeboard_collegeboardApCreditCollege_Out(TypedDict):
     state: str | None
     minScore: float | None
 
+class Prv_collegeboard_getApCreditPolicy_args_In(TypedDict):
+    college: str
+    course: NotRequired[str]
+
+class Prv_collegeboard_collegeboardApCreditPolicy_Out(TypedDict):
+    orgId: str
+    name: str
+    city: str | None
+    state: str | None
+    offersCredit: bool | None
+    offersPlacement: bool | None
+    description: str | None
+    policyUrl: str | None
+    exams: list[Prv_collegeboard_collegeboardApCreditPolicy_Out_exams_item_Out]
+
+class Prv_collegeboard_collegeboardApCreditPolicy_Out_exams_item_Out(TypedDict):
+    code: str
+    name: str
+    rules: list[Prv_collegeboard_collegeboardApCreditPolicy_Out_exams_item_Out_rules_item_Out]
+
+class Prv_collegeboard_collegeboardApCreditPolicy_Out_exams_item_Out_rules_item_Out(TypedDict):
+    minScore: float | None
+    credits: str | None
+    courseEquivalent: str | None
+    major: str | None
+    usedFor: str | None
+
+class Prv_collegeboard_searchCareers_args_In(TypedDict):
+    term: str
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_collegeboard_collegeboardCareerSearchResult_Out(TypedDict):
+    totalHits: float
+    page: float
+    hasMore: bool
+    careers: list[Prv_collegeboard_collegeboardCareerRef_Out]
+    coverage: Prv_collegeboard_ListCoverage_Out
+
+class Prv_collegeboard_collegeboardCareerRef_Out(TypedDict):
+    slug: str
+    title: str
+    onetId: str | None
+    url: str
+
+class Prv_collegeboard_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_collegeboard_getCareer_args_In(TypedDict):
+    career: str
+
+class Prv_collegeboard_collegeboardCareer_Out(TypedDict):
+    slug: str
+    title: str
+    onetId: str | None
+    url: str
+    description: str | None
+    typicalEducation: str | None
+    medianEarnings: float | None
+    lowEarnings: float | None
+    highEarnings: float | None
+    currentJobs: float | None
+    futureJobs: float | None
+    projectedJobGrowth: float | None
+    tasks: list[str]
+    skills: list[str]
+    knowledge: list[str]
+    otherJobTitles: list[str]
+    similarCareers: list[Prv_collegeboard_collegeboardCareerRef_Out]
+
+class Prv_collegeboard_listSatTestCenterClosings_args_In(TypedDict):
+    international: NotRequired[bool]
+    state: NotRequired[str]
+
+class Prv_collegeboard_collegeboardSatClosingsResult_Out(TypedDict):
+    coverage: Prv_collegeboard_ListCoverage_Out
+    dates: list[Prv_collegeboard_collegeboardSatClosingsResult_Out_dates_item_Out]
+
+class Prv_collegeboard_collegeboardSatClosingsResult_Out_dates_item_Out(TypedDict):
+    date: str
+    centers: list[Prv_collegeboard_collegeboardSatClosingsResult_Out_dates_item_Out_centers_item_Out]
+
+class Prv_collegeboard_collegeboardSatClosingsResult_Out_dates_item_Out_centers_item_Out(TypedDict):
+    code: str
+    name: str
+    city: str | None
+    state: str | None
+    notes: str | None
+
 class Prv_collegeboard_searchScholarships_args_In(TypedDict):
     keyword: NotRequired[str]
     state: NotRequired[str]
@@ -31358,14 +31463,6 @@ class Prv_collegeboard_collegeboardCollegeRow_Out(TypedDict):
     satComposite75th: float | None
     actComposite25th: float | None
     actComposite75th: float | None
-
-class Prv_collegeboard_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_collegeboard_getCollege_args_In(TypedDict):
     college: str
@@ -66340,6 +66437,87 @@ class Prv_idme_IdmeOfferSearchRow_Out(TypedDict):
     cashBack: str | None
     url: str
 
+class Prv_ign_IgnFollowListArgs_In(TypedDict):
+    listId: float
+    follow: NotRequired[bool]
+
+class Prv_ign_IgnListFollowed_Out(TypedDict):
+    listId: float
+    following: bool
+
+class Prv_ign_IgnNoArgs_In(TypedDict):
+    pass
+
+class Prv_ign_IgnAccount_Out(TypedDict):
+    id: str
+    nickname: str | None
+    name: str | None
+    email: str | None
+    emailConfirmed: bool | None
+    avatarUrl: str | None
+    aboutMe: str | None
+    website: str | None
+    createdAt: str | None
+    prime: bool | None
+
+class Prv_ign_IgnMyListsArgs_In(TypedDict):
+    query: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_ign_IgnMyLists_Out(TypedDict):
+    total: float | None
+    items: list[Prv_ign_IgnMyLists_Out_items_item_Out]
+    coverage: Prv_ign_ListCoverage_Out
+
+class Prv_ign_IgnMyLists_Out_items_item_Out(TypedDict):
+    id: float
+    name: str
+    slug: str | None
+    description: str | None
+    isPrivate: bool
+    itemCount: float | None
+    updatedAt: str | None
+
+class Prv_ign_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_ign_IgnCommentsArgs_In(TypedDict):
+    slug: str
+    kind: NotRequired[Literal["article"] | Literal["video"]]
+    sort: NotRequired[Literal["best"] | Literal["newest"] | Literal["oldest"]]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_ign_IgnComments_Out(TypedDict):
+    total: float
+    totalWithReplies: float
+    items: list[Prv_ign_IgnComments_Out_items_item_Out]
+    coverage: Prv_ign_ListCoverage_Out
+
+class Prv_ign_IgnComments_Out_items_item_Out(TypedDict):
+    id: str
+    author: str | None
+    text: str
+    postedAt: str | None
+    upvotes: float
+    downvotes: float
+    replyCount: float
+    replies: list[Prv_ign_IgnReply_Out]
+
+class Prv_ign_IgnReply_Out(TypedDict):
+    id: str
+    author: str | None
+    text: str
+    postedAt: str | None
+    upvotes: float
+    downvotes: float
+
 class Prv_ign_IgnFollowGameArgs_In(TypedDict):
     gameSlug: str
     follow: NotRequired[bool]
@@ -66420,14 +66598,6 @@ class Prv_ign_IgnLibrary_Out_items_item_Out(TypedDict):
     statuses: list[str]
     updatedAt: str | None
 
-class Prv_ign_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
-
 class Prv_ign_IgnSetStatusArgs_In(TypedDict):
     gameSlug: str
     status: str
@@ -66437,9 +66607,6 @@ class Prv_ign_IgnStatusChange_Out(TypedDict):
     gameSlug: str
     status: str
     value: bool
-
-class Prv_ign_IgnNoArgs_In(TypedDict):
-    pass
 
 class Prv_ign_IgnMapList_Out(TypedDict):
     items: list[Prv_ign_IgnMapGame_Out]
@@ -124847,10 +125014,69 @@ class Prv_thehartford_HartfordQuote_Out_assumed_item_Out(TypedDict):
     question: str
     answer: str
 
+class Prv_thehill_HillAccount_Out(TypedDict):
+    accountId: str
+    subscriptionStatus: str
+    premium: bool
+    entitlements: list[Any]
+
+class Prv_thehill_MyNewsletters_Out(TypedDict):
+    items: list[str]
+    coverage: Prv_thehill_ListCoverage_Out
+
+class Prv_thehill_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_thehill_PageArgs_In(TypedDict):
     limit: NotRequired[float]
     page: NotRequired[float]
     after: NotRequired[str]
+
+class Prv_thehill_EventPage_Out(TypedDict):
+    total: float | None
+    items: list[Prv_thehill_HillEvent_Out]
+    warnings: list[str]
+    coverage: Prv_thehill_ListCoverage_Out
+
+class Prv_thehill_HillEvent_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    publishedAt: str | None
+    when: str | None
+    location: str | None
+    registerUrl: str | None
+
+class Prv_thehill_ListCommentsArgs_In(TypedDict):
+    article: str
+    limit: NotRequired[float]
+    sort: NotRequired[Literal["newest"] | Literal["oldest"]]
+    after: NotRequired[str]
+    authorNames: NotRequired[bool]
+
+class Prv_thehill_CommentList_Out(TypedDict):
+    articleId: str
+    total: float | None
+    items: list[Prv_thehill_HillComment_Out]
+    warnings: list[str]
+    coverage: Prv_thehill_ListCoverage_Out
+
+class Prv_thehill_HillComment_Out(TypedDict):
+    id: str
+    parentId: str | None
+    authorId: str
+    authorName: str | None
+    text: str
+    postedAt: str | None
+    likes: float
+    dislikes: float
+    replies: float
+    pinned: bool
 
 class Prv_thehill_GalleryPage_Out(TypedDict):
     total: float | None
@@ -124863,14 +125089,6 @@ class Prv_thehill_GalleryRow_Out(TypedDict):
     title: str
     publishedAt: str | None
     photoCount: float
-
-class Prv_thehill_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_thehill_GetGalleryArgs_In(TypedDict):
     gallery: str
@@ -159174,6 +159392,11 @@ class Prv_cleveland_clinic(Protocol):
     times, clinical trials and the Health Essentials blog — all logged out.
     """
 
+    async def subscribeNewsletter(self, args: Prv_cleveland_clinic_SubscribeNewsletterArgs_In, /) -> Prv_cleveland_clinic_NewsletterSubscription_Out:
+        """Subscribe an email address (the caller's own) to chosen Health Essentials newsletters by
+        name; no sign-in needed.
+        """
+
     async def searchSite(self, args: Prv_cleveland_clinic_SearchSiteArgs_In, /) -> Prv_cleveland_clinic_SiteHitPage_Out:
         """Search the whole Cleveland Clinic site by words: health library pages, doctors,
         locations and departments, each with its url.
@@ -160089,6 +160312,26 @@ class Prv_collegeboard(Protocol):
     async def searchApCreditPolicies(self, args: Prv_collegeboard_searchApCreditPolicies_args_In, /) -> Prv_collegeboard_collegeboardApCreditResult_Out:
         """Which colleges give credit or placement for an AP exam, with the minimum score each
         asks, filtered by state or college name; 50 per page.
+        """
+
+    async def getApCreditPolicy(self, args: Prv_collegeboard_getApCreditPolicy_args_In, /) -> Prv_collegeboard_collegeboardApCreditPolicy_Out:
+        """Read one college's full AP credit and placement policy by orgId or name: for each exam
+        the minimum score, credits and course equivalent.
+        """
+
+    async def searchCareers(self, args: Prv_collegeboard_searchCareers_args_In, /) -> Prv_collegeboard_collegeboardCareerSearchResult_Out:
+        """Find BigFuture careers by partial title (e.g. 'nurse'): title, O*NET code and the slug
+        getCareer takes, 20 per page. Pass coverage.nextCursor back as after for the next page.
+        """
+
+    async def getCareer(self, args: Prv_collegeboard_getCareer_args_In, /) -> Prv_collegeboard_collegeboardCareer_Out:
+        """Read one BigFuture career by slug: description, typical education, pay range, job
+        outlook, tasks, skills and similar careers.
+        """
+
+    async def listSatTestCenterClosings(self, args: Prv_collegeboard_listSatTestCenterClosings_args_In | None = None, /) -> Prv_collegeboard_collegeboardSatClosingsResult_Out:
+        """SAT test centers reported closed for each upcoming date College Board is tracking (empty
+        when there are none), US or international, filtered by state.
         """
 
     async def searchScholarships(self, args: Prv_collegeboard_searchScholarships_args_In | None = None, /) -> Prv_collegeboard_collegeboardScholarshipSearchResult_Out:
@@ -175769,6 +176012,18 @@ class Prv_ign(Protocol):
     scores, reviews, news, upcoming releases, wiki guides and maps, videos, Playlist lists;
     the caller's Playlist library, lists and reviews.
     """
+
+    async def followList(self, args: Prv_ign_IgnFollowListArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnListFollowed_Out:
+        """Follows or unfollows another user's public Playlist list."""
+
+    async def getAccount(self, args: Prv_ign_IgnNoArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnAccount_Out:
+        """Reads the caller's IGN account: nickname, email, avatar, bio."""
+
+    async def getMyLists(self, args: Prv_ign_IgnMyListsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnMyLists_Out:
+        """Lists the caller's own Playlist lists, private ones included."""
+
+    async def getComments(self, args: Prv_ign_IgnCommentsArgs_In, /) -> Prv_ign_IgnComments_Out:
+        """Reads the reader comments, with inline replies, on an IGN article or video."""
 
     async def followGame(self, args: Prv_ign_IgnFollowGameArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnGameFollow_Out:
         """Follows or unfollows a game on the caller's Playlist, keeping the other followed games."""
@@ -201647,6 +201902,24 @@ class Prv_thehill(Protocol):
     topic pages, authors, videos, live blogs, galleries, events and newsletters; the
     signed-in reader's newsletters, profile name and comments.
     """
+
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_thehill_HillAccount_Out:
+        """The signed-in reader's Hill account id, subscription status and entitlements (Premium or
+        not).
+        """
+
+    async def listMyNewsletters(self, opts: ConnectionOption | None = None, /) -> Prv_thehill_MyNewsletters_Out:
+        """The newsletters the signed-in reader's Hill account is subscribed to."""
+
+    async def listEvents(self, args: Prv_thehill_PageArgs_In | None = None, /) -> Prv_thehill_EventPage_Out:
+        """The Hill's policy event pages, newest first: title, date and time as written, location
+        and registration link.
+        """
+
+    async def listComments(self, args: Prv_thehill_ListCommentsArgs_In, /) -> Prv_thehill_CommentList_Out:
+        """Reader comments and replies on one Hill article, newest or oldest first, with text,
+        time, likes and (on request) names.
+        """
 
     async def listGalleries(self, args: Prv_thehill_PageArgs_In, /) -> Prv_thehill_GalleryPage_Out:
         """The Hill's photo galleries, newest first, with paging."""

@@ -1,5 +1,5 @@
 {
-  "version": "6c44b2c618b3ce596a8ff71393ed5ec8270e980cf702303b89d3a149f202e1a4",
+  "version": "792068891e5b31d70dde9c02df98105415175c44d0a878d1629df49f7cdc1213",
   "units": {
     "address_validation": {
       "defs": {
@@ -58056,9 +58056,55 @@
               "optional": false
             }
           ]
+        },
+        "SubscribeNewsletterArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "email",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "newsletters",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": false
+            },
+            {
+              "name": "firstName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "lastName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "subscribeNewsletter": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SubscribeNewsletterArgs"
+            },
+            "optional": false
+          }
+        ],
         "searchSite": [
           {
             "name": "args",
@@ -58261,26 +58307,27 @@
         ]
       },
       "digests": {
-        "searchSite": "abf0c28370aee2be",
-        "searchHealthEssentials": "d29a56c154f5560e",
-        "getHealthEssentialsArticle": "5e9498ce534092e0",
-        "listPodcastEpisodes": "8c0f4a50c3d45fb4",
-        "listOpenSchedulingSlots": "ef47c7858f434045",
-        "searchDrugs": "e2e8ea3a4cc67a74",
-        "getDrug": "273f771cf978d183",
-        "findDoctors": "e12ee1e734eeaa59",
-        "getDoctor": "c64a18ed5c267bc8",
-        "findLocations": "33e83b41f2b6e1ee",
-        "getLocation": "d53713ae97496e40",
-        "getHealthArticle": "65a053304aac620d",
-        "searchHealthLibrary": "7e3a12f93e2f40e3",
-        "listDepartments": "33298c3110891e43",
-        "getDepartment": "87c2a29776942658",
-        "getDoctorRatings": "ff5327790358df12",
-        "getWaitTimes": "23d095292addc0c8",
-        "searchClinicalTrials": "606d41e31de46649",
-        "getClinicalTrial": "72bc4655ffae4b35",
-        "listHealthTopics": "e75394a8e3d69abe"
+        "subscribeNewsletter": "edf7ae5c742f49b2",
+        "searchSite": "769f5294b8b73b93",
+        "searchHealthEssentials": "60542cb32da9049c",
+        "getHealthEssentialsArticle": "bdf151f5357f65ab",
+        "listPodcastEpisodes": "fb883860fa11d604",
+        "listOpenSchedulingSlots": "37bb4b483a547c6b",
+        "searchDrugs": "2b329b1a15b48715",
+        "getDrug": "36b43d74153536d9",
+        "findDoctors": "8f615eab3a6f6bb1",
+        "getDoctor": "7dbe07c88a566bd7",
+        "findLocations": "d6ce97884b341878",
+        "getLocation": "83fa86a8b05e5a7a",
+        "getHealthArticle": "e9a505fd4d694ffe",
+        "searchHealthLibrary": "eeb61ab637d99d5d",
+        "listDepartments": "9db14ebf3a18c792",
+        "getDepartment": "c617c34a0d9ee547",
+        "getDoctorRatings": "84afb4cf4953467f",
+        "getWaitTimes": "16d1dee679f5d461",
+        "searchClinicalTrials": "3fcf595021773af1",
+        "getClinicalTrial": "5d17c6878730c775",
+        "listHealthTopics": "9514dfd5bd4ded92"
       }
     },
     "providers.cliniko": {
@@ -61916,6 +61963,106 @@
             "optional": false
           }
         ],
+        "getApCreditPolicy": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "college",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "course",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchCareers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "term",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getCareer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "career",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listSatTestCenterClosings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "international",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "state",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "searchScholarships": [
           {
             "name": "args",
@@ -62164,23 +62311,27 @@
         ]
       },
       "digests": {
-        "findSatTestCenters": "54379bc2a1862747",
-        "searchApCreditPolicies": "4078eef77ed6ecb0",
-        "searchScholarships": "333707ab8cdfe55d",
-        "getScholarship": "1a830a15338a3589",
-        "listMajors": "9cc78c34ca30c2b9",
-        "searchMajors": "6db89211045430c4",
-        "getMajor": "c0666797d69fb5bd",
-        "suggestColleges": "0141c5c6b2778222",
-        "searchColleges": "412ea309fd36ec44",
-        "getCollege": "df3997ec4ea1bc36",
-        "listSatTestDates": "3721683fa492fbf0",
-        "listSatScoreReleaseDates": "aba08e304d65f80a",
-        "listApCourses": "e8db498440dd4e79",
-        "getApCourse": "3d3ff96a26cf4975",
-        "listApExamDates": "76336234808bbe9c",
-        "signup": "ec97d53c65bedc0a",
-        "confirmSignup": "41368cfca2f4bae9"
+        "findSatTestCenters": "201757deb6987684",
+        "searchApCreditPolicies": "79ec29a250ad74c3",
+        "getApCreditPolicy": "f92043deb4f7115b",
+        "searchCareers": "398adffd98ae1ba8",
+        "getCareer": "5b48a85df099d33b",
+        "listSatTestCenterClosings": "fdaae1118656b118",
+        "searchScholarships": "3285bee7f03ecde2",
+        "getScholarship": "ba1342557a41e242",
+        "listMajors": "c051eab34853a900",
+        "searchMajors": "a3a0524ef498d6d1",
+        "getMajor": "d04726e59df2c3ba",
+        "suggestColleges": "57e09917cd748d0d",
+        "searchColleges": "7437a6bb2e33341b",
+        "getCollege": "5baef6c62e92f2bd",
+        "listSatTestDates": "edbe125f23794356",
+        "listSatScoreReleaseDates": "334d512ff16b54f4",
+        "listApCourses": "ce6c11d099941dad",
+        "getApCourse": "46227633c6e1d1a5",
+        "listApExamDates": "c1763fae8b3dadba",
+        "signup": "fdd0dccd4e831ded",
+        "confirmSignup": "ecae2fe2c84ef0e1"
       }
     },
     "providers.comeet": {
@@ -135803,6 +135954,70 @@
             }
           ]
         },
+        "IgnCommentsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "article"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "video"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "best"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "oldest"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "IgnCreateListArgs": {
           "k": "object",
           "props": [
@@ -135872,6 +136087,25 @@
             }
           ]
         },
+        "IgnFollowListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "listId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "follow",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
         "IgnGameArgs": {
           "k": "object",
           "props": [
@@ -135926,6 +136160,32 @@
                 "k": "string"
               },
               "optional": false
+            }
+          ]
+        },
+        "IgnMyListsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -136087,6 +136347,103 @@
         }
       },
       "functions": {
+        "followList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnFollowListArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getAccount": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnNoArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getMyLists": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnMyListsArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getComments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnCommentsArgs"
+            },
+            "optional": false
+          }
+        ],
         "followGame": [
           {
             "name": "args",
@@ -136511,33 +136868,37 @@
         ]
       },
       "digests": {
-        "followGame": "d37a503758e3a008",
-        "deleteUserReview": "8016145d6fe0da10",
-        "deleteList": "b620d69c127b3b08",
-        "writeUserReview": "e39c6909c5a8f72d",
-        "addToList": "185fd4112e651d5f",
-        "createList": "d8b1b42b10f9ebfb",
-        "getMyLibrary": "5d882645dad5a194",
-        "setGameStatus": "9024c24fe6df6790",
-        "listMaps": "9daaf25151077062",
-        "getMap": "7f834ab637131c51",
-        "listChecklists": "68b4c81aa16943b6",
-        "getPlaylistProfile": "5b1e2239447b3403",
-        "getPlaylistList": "8e68d2d7516dcc06",
-        "getVideo": "5e022ffde03c12a3",
-        "listVideos": "5600e1b7ac33821b",
-        "getArticle": "bbe54f2c322af8f9",
-        "getReview": "bbe54f2c322af8f9",
-        "listReviews": "41515dee58d9caf1",
-        "listNews": "41515dee58d9caf1",
-        "listUpcomingReleases": "b0b9b65f06835ac1",
-        "getWiki": "a5541fb95364688d",
-        "getWikiPage": "7e34d215a16f7562",
-        "search": "d176ca3a26e3a605",
-        "getMovie": "cabebc2e0bd8df2a",
-        "getTvShow": "cabebc2e0bd8df2a",
-        "getGame": "cabebc2e0bd8df2a",
-        "listUserReviews": "51ebaef5004c8246"
+        "followList": "13c3d05e2342cf03",
+        "getAccount": "2f463b77d198dd30",
+        "getMyLists": "e40e636efcd6d23b",
+        "getComments": "ff544bc7e639cd56",
+        "followGame": "a4fb5e3372f29812",
+        "deleteUserReview": "7737546e8e9e2eec",
+        "deleteList": "7b2648a6c88a11d0",
+        "writeUserReview": "0785cd2eddc7fb87",
+        "addToList": "4ca9578ffbf623ec",
+        "createList": "3d09770f1ef68372",
+        "getMyLibrary": "7794c55fc8fd10c2",
+        "setGameStatus": "cd0017db0c2cd516",
+        "listMaps": "560d4f4706924799",
+        "getMap": "fe6b9f721f59cf3a",
+        "listChecklists": "0229c4eabaa98bd7",
+        "getPlaylistProfile": "9331c5242d03793f",
+        "getPlaylistList": "1dbe94fb167e9aea",
+        "getVideo": "bda85c1c9ab06400",
+        "listVideos": "25870b167e61021d",
+        "getArticle": "e5266b6361abd813",
+        "getReview": "e5266b6361abd813",
+        "listReviews": "2a7610ba6a4da041",
+        "listNews": "2a7610ba6a4da041",
+        "listUpcomingReleases": "fabf80824eb4321b",
+        "getWiki": "2f3a6bb4be0287f5",
+        "getWikiPage": "05390e7bbb8c6ee0",
+        "search": "62736a0a4684db0c",
+        "getMovie": "8cfd73965f612cc3",
+        "getTvShow": "8cfd73965f612cc3",
+        "getGame": "8cfd73965f612cc3",
+        "listUserReviews": "aa76d10e974d5699"
       }
     },
     "providers.ihg": {
@@ -263872,6 +264233,56 @@
             }
           ]
         },
+        "ListCommentsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "article",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "oldest"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "authorNames",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ListSectionsArgs": {
           "k": "object",
           "props": [
@@ -264094,6 +264505,68 @@
         }
       },
       "functions": {
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listMyNewsletters": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listEvents": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PageArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listComments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListCommentsArgs"
+            },
+            "optional": false
+          }
+        ],
         "listGalleries": [
           {
             "name": "args",
@@ -264246,23 +264719,27 @@
         ]
       },
       "digests": {
-        "listGalleries": "fc4d28c18b837165",
-        "getGallery": "dcc3c45dc3b42c78",
-        "getVideo": "9fd03c49e90a30a3",
-        "getPlayback": "edaa6bac8790a62d",
-        "listVideos": "4d1ed1fd89da5c50",
-        "listNewsletters": "602a4f98e4018a24",
-        "getAuthor": "b70b5a3881cfcbe7",
-        "searchArticles": "ae22e809e44ccd51",
-        "getArticle": "a78189d506a869e4",
-        "listLatestArticles": "4d1ed1fd89da5c50",
-        "listSections": "683cdbf2e3622b34",
-        "listSectionArticles": "e9cb8a40622a3e96",
-        "searchTopics": "28c48735739fb9d4",
-        "listTopicArticles": "4ef31d4effb87d4c",
-        "listTopStories": "61b1d4a1c6a8ab96",
-        "signup": "37ed79f41814953d",
-        "confirmSignup": "8aac2be27aae8dec"
+        "getAccount": "cbdb54d92385436a",
+        "listMyNewsletters": "80b9b9f29fba2f7a",
+        "listEvents": "17a454cb5f3c12d9",
+        "listComments": "5893313b51727d56",
+        "listGalleries": "4dc9210fa71cab2d",
+        "getGallery": "b06554581dec6bf3",
+        "getVideo": "cc4aa7ec09ab93de",
+        "getPlayback": "1d6fe84a73c186d2",
+        "listVideos": "9e0927401359d3c7",
+        "listNewsletters": "77166170ebd95056",
+        "getAuthor": "a5125f4ee3d20548",
+        "searchArticles": "d466a325554990c1",
+        "getArticle": "34d9b20ce9bd0b8a",
+        "listLatestArticles": "9e0927401359d3c7",
+        "listSections": "c94136befaffbf58",
+        "listSectionArticles": "b63378fc9ee2b76d",
+        "searchTopics": "44164692ea3bfb1f",
+        "listTopicArticles": "2b98ebe0b5c69302",
+        "listTopStories": "974857e992d62091",
+        "signup": "4d3ed544cd48ff85",
+        "confirmSignup": "04bdf70911eccb81"
       }
     },
     "providers.thepioneerwoman": {
