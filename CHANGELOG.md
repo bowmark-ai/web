@@ -7,6 +7,159 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.155.0 (2026-12-28)
+
+**Websites**
+
+- +7 websites, +1,238 functions, -7 websites, -419 functions. 186,156 websites and 2,126,108 functions in all.
+
+Added:
+
+- 6 websites, functions not listed yet:
+  - flowaivideo.org
+  - footbalance.com
+  - golavoro.it
+  - itechguides.com
+  - rmac.store
+  - tw.live
+- gdhdijital.com: `get_column_by_id`, `get_content_collection`, `get_imprint`, `get_infographic_by_id`, `get_news_by_id`, `get_recent_earthquakes`, `get_short_by_slug`, `get_writer`, `list_brands`, `list_columns`, `list_content_collections`, `list_infographics`, `list_news`, `list_podcasts`, `list_shorts`, `list_writers`, `search_news`
+
+Changed:
+
+- 51 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 50plusmakeup.com
+  - agshop.com.mx
+  - amigofoods.com
+  - arrowfootwear.com
+  - artin-athletics.com
+  - atlantishandmade.com
+  - automobilist.com
+  - batterywholesale.com
+  - beglarianfabrics.com
+  - bestic.in
+  - bicyclesquilicot.com
+  - bulknaturalswholesale.com
+  - buyrawaha.com
+  - capezio.eu
+  - charmepraiano.com
+  - coddleme.com
+  - dedoles.com
+  - edelstahlonline24.de
+  - elevatecycling.com
+  - elitewoodenfloors.com.au
+  - elitsasofia.com
+  - elvaro.de
+  - evolutionvaping.co.uk
+  - fabiennechapot.com
+  - farbenbote.de
+  - florencebymillsfashion.com
+  - furnituretogosi.com
+  - geurwolkje.nl
+  - gingerray.co.uk
+  - hmf.de
+  - homducts.pk
+  - hotelify.com
+  - kamuklife.com
+  - karchershop.com.mx
+  - keenfootwear.com.au
+  - lieblingsstueck.com
+  - littleadventures.com
+  - loveleefabric.com.au
+  - nanamall.com
+  - nood.co.nz
+  - northcountryfire.com
+  - omacshop.de
+  - piyama.com.au
+  - purviscellars.com.au
+  - righteousbabe.com
+  - sarahraven.com
+  - sewhungryhippie.com
+  - thmarinesupplies.com
+  - topfloor.jp
+  - wallpapermural.com
+  - woodstockshop.com
+- 23 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 425motorsports.com
+  - billetproshop.com
+  - bookexchangewv.com
+  - boutique-losc.fr
+  - cardgameclub.it
+  - carsupplieswarehouse.com
+  - citizensofhumanity.com
+  - combatarena.de
+  - dubai-aroma.co.za
+  - fillingpieces.com
+  - gflock.lk
+  - hwbt.shop
+  - icelanticskis.com
+  - kingzeurope.com
+  - liquidasport.com
+  - motoscoot.net
+  - mxprostoreparts.com
+  - plantedtechnology.com
+  - pressingwebshop.com
+  - shepsoutfitters.com.au
+  - voltaat.com
+  - westernranchandpetsupply.com
+  - xn--gewrzkontor-vhb.de
+- 11 websites, each changed `addToCart`, `removeFromCart`:
+  - eijerkamp.nl
+  - gigaparts.com
+  - klockia.se
+  - mrsushi.sk
+  - muscatdutyfree.com
+  - partsinmotion.co.uk
+  - polette.com
+  - temashop.se
+  - trikart.com
+  - ublockout.com
+  - yamaha-motor.com.au
+- 8 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - circleofsecurityinternational.com
+  - craftup.ro
+  - daals.co.uk
+  - feidclothes.com
+  - harempants.com
+  - hello82.com
+  - luke1977.com
+  - miabellegirls.com
+- 2 websites, each added `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`; removed `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - alborgdx.com
+  - mokab.com
+- 2 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - farah.co.uk
+  - thespicehouse.com
+- vitax.ro: added `add_to_cart_11218267767122`; removed `add_to_cart_11218298503506`
+- livemomentous.com: added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- swisscorner.co: added `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`
+- joyascoray.cl: added `cancel_cart`, `create_cart`, `get_cart`, `lookup_catalog`, `search_catalog`, `update_cart`; changed `get_product`; removed `get_category`, `get_store_info`, `list_categories`, `list_products`, `search_policies`, `search_products`
+- gofundme.com: added `getMyAccount`, `listMyDonations`, `startDonation`
+- almasrypharmacy.com: changed `addToCart`, `getAmReviewSetting`, `getBackendSetting`, `getBrandInSlider`, `getBrands`, `listAmbrandlist`, `removeFromCart`
+- fitandfix.com: changed `addToCart`, `listFaqCategories`
+- autoverzekering.nl: changed `compare-car-insurance`
+- quintadb.com: changed `create_field`, `update_field`
+- dogdrop.io: changed `getAssetByPk`, `getBoxByPk`, `getContractGameByPk`, `getDigGameByPk`, `getGiveawayByPk`
+- tibiona.it: changed `getCachedCurrency`, `listBlogCategories`, `listBlogTags`, `searchBlogPosts`
+- montero.ec: changed `getProduct`
+- fivesenseseducation.com.au: changed `getTrackingData`
+- planningportal.im: changed `list_documents`, `search_applications`
+- iu.edu.sa: changed `listApprovalEntry`, `listApprovals`, `listArticle`, `listArticles`
+- courant.com: changed `listMediaItems`, `listMenuItems`, `listMenus`
+- gethosted.no: removed `add_client`, `add_dns_record`, `approve_approval`, `cancel_app`, `cancel_domain`, `cancel_hosting`, `cancel_order`, `change_holder`, `change_hosting_plan`, `connect_app_domain`, `connect_drop_domain`, `connect_github`, `create_app`, `create_hosting`, `create_order`, `decline_approval`, `delete_app`, `delete_app_variable`, `delete_dns_record`, `delete_drop`, `deploy_app`, `disconnect_app_domain`, `disconnect_drop_domain`, `edit_dns_record`, `get_app`, `get_app_logs`, `get_app_variables`, `get_approval`, `get_client`, `get_deploy`, `get_domain`, `get_domain_contacts`, `get_hosting`, `get_nameservers`, `get_order`, `get_receipt`, `get_saved_card`, `get_standing_declaration`, `list_activity`, `list_agent_keys`, `list_app_domains`, `list_approvals`, `list_apps`, `list_assistant_grants`, `list_branches`, `list_deploys`, `list_dns_records`, `list_domain_activity`, `list_domains`, `list_drops`, `list_github_accounts`, `list_hosting`, `list_orders`, `list_receipts`, `list_repos`, `renew_domain`, `replace_dns_records`, `replace_drop_files`, `resend_pay_link`, `reveal_auth_code`, `revoke_agent_key`, `revoke_assistant_grant`, `rollback_app`, `set_app_variables`, `set_auto_renew`, `set_nameservers`, `set_spending_limit`, `update_domain_contacts`, `use_our_nameservers`, `whoami`
+
+Removed:
+
+- 2 websites, each with `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `read`, `resolveUrl`, `searchProducts`:
+  - annharringtonjewelry.com
+  - columbiasportswear.ec
+- templeandwebster.com.au: `add_to_cart`, `apply_gift_card`, `apply_gift_promo`, `apply_promo_code`, `apply_store_credit`, `browse_category`, `cancel_cart`, `change_line_quantity`, `get_cart`, `get_content_footer`, `get_content_navigation`, `get_product`, `get_product_reviews`, `get_save_for_later`, `move_saved_line_to_cart`, `proceed_to_checkout`, `remove_gift_card`, `remove_line_item`, `remove_promo_code`, `remove_saved_line`, `remove_store_credit`, `save_line_for_later`, `search_products`, `search_suggestions`, `set_purchase_protection`, `set_shipping_destination`
+- canarias.com: `buscar_disponibilidad`, `buscar_oficinas`, `crear_enlace_reserva`, `ver_oferta`
+- spl.co.za: `create_my_quote`, `get_handoff_status`, `get_my_price`, `get_part`, `get_policies`, `list_my_orders`, `list_my_quotes`, `match_parts`, `prepare_handoff`, `search_parts`
+- oriba.com.br: `getNode`, `getPartnerByCoordinates`, `getPartnerByRegion`, `getShop`, `getShopSetting`, `listBrands`, `listCategories`, `listContents`, `listDocumentsSearch`, `listEventListType`, `listEventLists`, `listInformationGroupFields`, `listNodes`, `listPartners`, `listScripts`, `listSellers`, `read`
+- thesungift.com: `testcheckoutmcp20250101`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.154.0 (2026-12-28)
 
 **Websites**

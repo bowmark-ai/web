@@ -1602,7 +1602,6 @@
 = 41e8f480 getChatData#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c getTrackingData#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#775fa332 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 41efa31e search-car-hire#5b1685b2 search-holidays#3bf56e09
 = 41f66414 addToCart compareProducts findRetailer getCart getDevice getPlans getProduct getProductReviews getSupportArticle listCollection listCollections listDevices listEvents removeFromCart search searchSupport
-= 41feffa5 getCharity getFundraiser getProfile listCategories listFundraiserComments listFundraiserDonations listFundraiserUpdates listTrendingCities searchCharities searchCommunities searchFundraisers searchProfiles
 = 41ff26d9 my_account#baf429bf search_templates#ccb7c002
 = 42076321 getActionCenterTaskConfigsCount#fa5d1356 getActionCenterTasks#5966bae8 getActivitiesCount#fa5d1356 getAuthenticatedItem#5966bae8 getBackgroundTasksCount#fa5d1356 getBadgesCount#fa5d1356 getChallengeSubmissionsCount#fa5d1356 getChallengesCount#fa5d1356 getChannelsCount#fa5d1356 getContentWarningTagsCount#fa5d1356 getEngagementEventsCount#9ea1707b getFeatureFlagsCount#9ea1707b getGenerateStripeConnectUrl#564834f0 getHasDismissedStripeRestrictedBanner#5966bae8 listActivities#e722e943 listBackgroundTasks#e722e943 listBadges#4c9c4be5 listChallengeSubmissions#4c9c4be5 listChallenges#87b6b317 listChannels#4c9c4be5 listContentWarningTags#e722e943 listEngagementEvents#e722e943 listFeatureFlags#e722e943 listInterests#e722e943 read#78835055
 = 421019c1 addToCart#81a25d75 createCart#50771620 getBannersContent#d4241e8b getBlogAuthor#641325d0 getBlogCategory#8b0137d8 getBlogPost#bedc0b62 getBlogTag#4cfe894a getLandingPage#e70312c8 getPage#2281b221 getPendingLegalDocuments#5966bae8 getProduct#f845b33a getProductFilterAttributes#36bfe66c getRegion#52e177a9 getStoreInfo#36bfe66c listBlogCategories#36bfe66c listBlogPosts#d8df2d78 listBlogTags#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listCmsBlocksByZone#a24dcc0c listLegalDocumentRequiredStates#36bfe66c listMenu#0475e73e read#2de086f6 removeFromCart#d9934f73 resolveUrl#2ae161e6 searchAutocomplete#142b751d searchProducts#f7890921 searchTerms#fcc5983d
@@ -2563,6 +2562,7 @@
 = 6b1ab2c2 create_website_with_ai#11eb35a4
 = 6b1db980 astro_clock#7ce31f87 compare_moments#75d63b41 find_players#e0102651 find_venues#3d984e6a get_event#f824a14f get_event_chart#f60c8676 get_event_compare#f824a14f get_event_conditions#f824a14f get_event_moments#57cf4d36 get_event_personnel#f824a14f get_event_read#35b61c16 get_lab#a6449078 get_player#c685f2c6 get_team#f824a14f get_venue#c685f2c6 list_changed_games#7e5259c2 list_events#1ba11985 list_leagues#4b7d04fc list_sports#a6449078 list_teams#7e5259c2 sky_now#7e5259c2 venue_clock#f51875cd venue_conditions#f51875cd
 = 6b265825 excerpt_text#0303f0cd get_config#ba2d31a2 get_count#a8b87f16 get_metadata#b70dc87a get_testimonials#5966bae8 process_numbers#27b97445 render#c032b867 search_users#312c968a spawn_process#4508cbe3 update_user#162cc096
+= 6b368fbc getCharity getFundraiser getMyAccount getProfile listCategories listFundraiserComments listFundraiserDonations listFundraiserUpdates listMyDonations listTrendingCities searchCharities searchCommunities searchFundraisers searchProfiles startDonation
 = 6b4dbeaa search-circuits#ade34216 search-hotels#7b3c2e3a search-packages#66ee05d5
 = 6b657db0 estimate_ai_footprint#e75eeaa4 make_ai_use_card#beea2351 read_ai_environment_guide#6772774e search_ai_environment_guides#c2966ba1
 = 6b78c7b4 browse_subject#e2d86ff0 get_chapter#dcfa0042 get_commentaries#8af633b8 get_plan#3b75b595 get_verse#b6436868 hebrew_word#dc540065 list_books#17f14ed5 list_subjects#8db60d25
@@ -4502,7 +4502,6 @@
 = bcd32b89 getListing searchLettings
 = bcd8935d tgl_get#7e3f3627 tgl_search#b2b8f053 tgl_timeline#22aaf672
 = bcdde29f get_pricing#daea6ffc list_plans#daea6ffc service_status#daea6ffc
-= bce2d2df create_my_quote#484320bf get_handoff_status#97a52a28 get_my_price#7e861e44 get_part#7e861e44 get_policies#daea6ffc list_my_orders#daea6ffc list_my_quotes#daea6ffc match_parts#1dd265f3 prepare_handoff#4289385c search_parts#3390cb9e
 = bcf6e5a8 check_exempt_status#5f252f96 explain_irs_reject_code#7320b30e get_filing_due_date#47de1c41 get_nonprofit_profile#88513f45 get_nonprofit_stats#1a18711e get_top_nonprofits#b8c88090 search_nonprofits#656ad278 which_990_form#eb4aee64
 = bd1b06c3 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c getVbjBlogHomepage#36bfe66c getVbjBlogPost#947edb2c listCatalogRules#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listVbjBlogCategories#36bfe66c listVbjBlogPosts#9db72dd6 read#6c9139e3 resolveUrl#2ae161e6 searchProducts#5ac04471
 = bd21e707 get_post#2dc08f3e search_dev_blogs#f8c6581c
@@ -5359,7 +5358,6 @@
 = e11ec624 createCart#89f67694 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPromoProducts#dc97b874 read#e9effdf2 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
 = e1238b31 find_in_transcript#d33e0156 find_in_videos#a30bf056 get_account_status#a6449078 get_spoken_context#89198639 get_transcript_section#f8bab718 get_transcripts_batch#6290c987 get_video_comments#4716c8cf get_video_details#e5efb406 get_youtube_transcript#01c3cec2 latest_from_channels#344e8468 list_channel_videos#95658e34 rank_channels_by_topic#3fe7c855 rank_videos_by_topic#d53a404c search_spoken_words#b3377ee3 search_youtube_videos#7fdaea10 spoken_mentions_over_time#2b57e3c7
 = e134bf3c getPage
-= e14d4cd4 add_to_cart#0b19dcc4 apply_gift_card#86e4cbb3 apply_gift_promo#c54c667e apply_promo_code#fbc5c2fb apply_store_credit#fc4ff621 browse_category#e831a2ca cancel_cart#fc4ff621 change_line_quantity#8ca3b0b5 get_cart#fc4ff621 get_content_footer#fc4ff621 get_content_navigation#fc4ff621 get_product#1d0696d9 get_product_reviews#e7732447 get_save_for_later#fc4ff621 move_saved_line_to_cart#e511a9e0 proceed_to_checkout#fc4ff621 remove_gift_card#205630db remove_line_item#fc6cef4d remove_promo_code#b224f55a remove_saved_line#2f192fe6 remove_store_credit#fc4ff621 save_line_for_later#8d59e3fa search_products#4f41786e search_suggestions#5fa05c90 set_purchase_protection#964ea168 set_shipping_destination#ac934c50
 = e162c27c ask#056c9672 get_city#2bae75bc get_event#f7f8d504 get_performer#87da5121 get_price_trend#4c97377b get_tickets#c397838b get_venue#2098b03b search#671c0b9a search_events#900a874b
 = e165bf97 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listContentListLayoutBlocks#1758fd07 listContentListLayoutFields#1758fd07 listContentListLayoutGroups#1758fd07 listContentLists#d3d40be5 listContentTypeLayoutBlocks#1758fd07 listContentTypeLayoutFields#1758fd07 listContentTypeLayoutGroups#1758fd07 listContents#d3d40be5 read#c08d7e89 resolveUrl#2ae161e6 searchProducts#5ac04471
 = e16f8834 ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getCollection getProduct getProducts getSetEvidence get_cart#58b90052 get_checkout#320c16ba get_order#c54d1d98 get_product#e6f5dc4f listCollections listProducts lookup_catalog#1b7541e7 resolveProductUrl search search_catalog#00f04bbe update_cart#e19c1555 update_checkout#b07b0bbe
@@ -55624,7 +55622,6 @@ annettevoneinem.myshopify.com	a9af6443
 annevera.myshopify.com	a9af6443
 annewoodman.myshopify.com	a9af6443
 annfridhansenart.myshopify.com	a9af6443
-annharringtonjewelry.com	2964fd5f
 annie-grace-boutique-5805.myshopify.com	a9af6443
 anniemakescakes.myshopify.com	a9af6443
 annies-bakes-cakes.myshopify.com	a9af6443
@@ -94150,6 +94147,7 @@ flouronmyface.com	05a9bb9e
 flourpower.sg	bb34c1bd
 flow-down.com	a8234137
 flow-glow-6230.myshopify.com	a9af6443
+flowaivideo.org	da39a3ee
 flowar.la	bbc58b40
 flowbeats.in	05a9bb9e
 flowcali.fi	bb34c1bd
@@ -99781,7 +99779,7 @@ goforsmurf.com	bb34c1bd
 goforzero.com.au	a8234137
 gofreewheel.com	d4328d3f
 gofst.com	05a9bb9e
-gofundme.com	41feffa5
+gofundme.com	6b368fbc
 goga.si	bb34c1bd
 gogadgets.co.za	8b50d914
 gogeomatics.ca	05a9bb9e
@@ -111036,6 +111034,7 @@ itead.cc	05a9bb9e
 itecaudio.com	bb34c1bd
 itech.info	b0c54cd5
 itechbrands.com	05a9bb9e
+itechguides.com	da39a3ee
 itechnologyrepairs.co.uk	bb34c1bd
 itechworld.com.au	a8234137
 itegy.com.eg	05a9bb9e
@@ -166050,7 +166049,6 @@ spitz.co.za	2e2c1a57
 spivi.myshopify.com	a9af6443
 spkr.store	bbc58b40
 spkupacademy.com	05a9bb9e
-spl.co.za	bce2d2df
 splash-clothing-company.myshopify.com	a9af6443
 splash-edu.myshopify.com	a9af6443
 splash-in-style-pool-builder.myshopify.com	a9af6443
@@ -171861,7 +171859,6 @@ templatemela.com	05a9bb9e
 templatetoaster.com	05a9bb9e
 templatez.co	bb34c1bd
 temple-hair-wear.myshopify.com	a9af6443
-templeandwebster.com.au	e14d4cd4
 templecommunityoutreach.myshopify.com	a9af6443
 templedesigner.com	bbc58b40
 templehousegallery.com	bb34c1bd
@@ -180464,6 +180461,7 @@ tvwikilnk4.org	d4328d3f
 tvwikilnk5.org	d4328d3f
 tvxi0i-m1.myshopify.com	a9af6443
 tvzoneuk.com	d4328d3f
+tw.live	da39a3ee
 twacomm.com	bbc58b40
 twansmitsracing.myshopify.com	a9af6443
 twc-collections.myshopify.com	a9af6443

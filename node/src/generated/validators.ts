@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: b2b240879c924d41b9fbb5c8ca350400a70ec79460e75356e5e53f179bc5053f
-// 8591 checked, 20 unchecked.
+// Manifest version: 76cf18048b2d7f30abc4922de3194b0b411c6139ca9864631882803bb9a0bbea
+// 8594 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "b2b240879c924d41b9fbb5c8ca350400a70ec79460e75356e5e53f179bc5053f",
+  "version": "76cf18048b2d7f30abc4922de3194b0b411c6139ca9864631882803bb9a0bbea",
   "units": {
     "address_validation": {
       "defs": {
@@ -115767,6 +115767,120 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getMyAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listMyDonations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "startDonation": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "amount",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "monthly",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "paymentMethod",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "CREDIT_CARD"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ACH"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getProfile": [
           {
             "name": "profile",
@@ -115895,20 +116009,23 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getProfile": "040027551280c8d6",
-        "searchProfiles": "4794da47a58958ae",
-        "searchCommunities": "9a603eeeeb4311b7",
-        "searchFundraisers": "45e380e6528844d9",
-        "searchCharities": "d663f8aafa10cc6b",
-        "getCharity": "6f90d66e407a7efc",
-        "getFundraiser": "9770c8d08f78a203",
-        "listFundraiserDonations": "ce41fb18affabf03",
-        "listCategories": "f01b53122f844185",
-        "listFundraiserComments": "23325072b4fa8b87",
-        "listTrendingCities": "27e4d622056c2895",
-        "listFundraiserUpdates": "a56fcf383658a9da",
-        "signup": "89b23d063b0cdb13",
-        "confirmSignup": "7fd75c1733b0a37b"
+        "getMyAccount": "66b39d912346570c",
+        "listMyDonations": "eb9e386a2b678549",
+        "startDonation": "c4ea0f7b65d128c8",
+        "getProfile": "88e0051714c578ea",
+        "searchProfiles": "d725762ffff7e721",
+        "searchCommunities": "b022777e189a6604",
+        "searchFundraisers": "84bd252f4aec62e1",
+        "searchCharities": "c3b9bda08d0f7b62",
+        "getCharity": "69dd547f7c4e9a6d",
+        "getFundraiser": "33dfc83c0e19e9be",
+        "listFundraiserDonations": "c9e49cc0f6973dbb",
+        "listCategories": "88ab9e764637770b",
+        "listFundraiserComments": "ff21f80a5ea2a15a",
+        "listTrendingCities": "d4d6fd228f2bb1bd",
+        "listFundraiserUpdates": "341b852e5db6d45d",
+        "signup": "d4dc3e6fea139119",
+        "confirmSignup": "25a8982fe53b959e"
       }
     },
     "providers.goldin": {

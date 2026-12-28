@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b2b240879c924d41b9fbb5c8ca350400a70ec79460e75356e5e53f179bc5053f
-# 103 capabilities, 1346 providers, 8591 typed functions, 20 refused.
+# Manifest version: 76cf18048b2d7f30abc4922de3194b0b411c6139ca9864631882803bb9a0bbea
+# 103 capabilities, 1346 providers, 8594 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -56054,6 +56054,83 @@ class Prv_gobrightwing_JobDetails_Out(TypedDict):
     applyUrl: str
     requirements: NotRequired[list[str]]
 
+class Prv_gofundme_GofundmeAccount_Out(TypedDict):
+    id: str
+    userId: str | None
+    firstName: str | None
+    lastName: str | None
+    donationCount: float | None
+
+class Prv_gofundme_listMyDonations_args_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_gofundme_GofundmeMyDonations_Out(TypedDict):
+    donations: list[Prv_gofundme_GofundmeMyDonations_Out_donations_item_Out]
+    coverage: Prv_gofundme_ListCoverage_Out
+
+class Prv_gofundme_GofundmeMyDonations_Out_donations_item_Out(TypedDict):
+    id: str
+    amount: Prv_gofundme_GofundmeMoney_Out
+    createdAt: str | None
+    isAnonymous: bool
+    isRecurring: bool
+    fundraiser: Prv_gofundme_GofundmeMyDonations_Out_donations_item_Out_fundraiser_u0_Out | None
+
+class Prv_gofundme_GofundmeMoney_Out(TypedDict):
+    amount: float
+    currency: str
+
+class Prv_gofundme_GofundmeMyDonations_Out_donations_item_Out_fundraiser_u0_Out(TypedDict):
+    slug: str | None
+    title: str | None
+    url: str | None
+
+class Prv_gofundme_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_gofundme_startDonation_args_In(TypedDict):
+    slug: str
+    amount: float
+    monthly: NotRequired[bool]
+    paymentMethod: NotRequired[Literal["CREDIT_CARD"] | Literal["ACH"]]
+
+class Prv_gofundme_GofundmeDonationHandoff_Out(TypedDict):
+    slug: str
+    paymentMethods: list[str]
+    checkout: Prv_gofundme_GofundmeDonationHandoff_Out_checkout_Out
+
+class Prv_gofundme_GofundmeDonationHandoff_Out_checkout_Out(TypedDict):
+    status: Literal["ready_to_checkout"] | Literal["needs_login"] | Literal["unavailable"]
+    url: str
+    urlKind: NotRequired[Literal["carries_items"] | Literal["signed_in_cart"] | Literal["product_page"]]
+    reason: NotRequired[str]
+    detail: NotRequired[str]
+    account: Prv_gofundme_GofundmeDonationHandoff_Out_checkout_Out_account_Out
+    summary: Prv_gofundme_GofundmeDonationHandoff_Out_checkout_Out_summary_u0_Out | None
+    warnings: list[str]
+
+class Prv_gofundme_GofundmeDonationHandoff_Out_checkout_Out_account_Out(TypedDict):
+    site: str
+    hint: str
+
+class Prv_gofundme_GofundmeDonationHandoff_Out_checkout_Out_summary_u0_Out(TypedDict):
+    items: list[Prv_gofundme_GofundmeDonationHandoff_Out_checkout_Out_summary_u0_Out_items_item_Out]
+    total: str | None
+    currency: str
+
+class Prv_gofundme_GofundmeDonationHandoff_Out_checkout_Out_summary_u0_Out_items_item_Out(TypedDict):
+    title: str
+    variant: str | None
+    quantity: float
+    unitPrice: str | None
+    lineTotal: str | None
+
 class Prv_gofundme_GofundmeProfile_Out(TypedDict):
     id: str
     slug: str
@@ -56155,10 +56232,6 @@ class Prv_gofundme_GofundmeFundraiserHit_Out(TypedDict):
     createdAt: str | None
     lastDonationAt: str | None
     imageUrl: str | None
-
-class Prv_gofundme_GofundmeMoney_Out(TypedDict):
-    amount: float
-    currency: str
 
 class Prv_gofundme_GofundmeCharitySearchArgs_In(TypedDict):
     query: str
@@ -56307,14 +56380,6 @@ class Prv_gofundme_GofundmeCitiesArgs_In(TypedDict):
 class Prv_gofundme_GofundmeCitiesResult_Out(TypedDict):
     cities: list[str]
     coverage: Prv_gofundme_ListCoverage_Out
-
-class Prv_gofundme_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_gofundme_GofundmeUpdatesArgs_In(TypedDict):
     slug: str
@@ -143708,32 +143773,33 @@ class Cap_real_estate_listings(Protocol):
         """
 
 class Cap_restaurant_booking(Protocol):
-    """Finds a restaurant by name on Resy and OpenTable and reads its real-time open
-    reservation slots for a date and party size, plus a direct link to book one (per slot on
-    OpenTable). It does not book; to book a slot, call the platform's own `startBooking`
-    then `confirmBooking` (`bowmark.providers.resy` or `bowmark.providers.opentable`) in one
-    Bowmark session.
+    """Finds a restaurant by name on Resy, SevenRooms and OpenTable and reads its real-time
+    open reservation slots for a date and party size, plus a direct link to book one (per
+    slot on OpenTable). It does not book; to book a slot, call the platform's own
+    `startBooking` then `confirmBooking` (`bowmark.providers.resy` or
+    `bowmark.providers.opentable`) in one Bowmark session.
     """
 
     async def findAvailability(self, name: str | Cap_restaurant_booking_findAvailability_name_u1_In, options: Cap_restaurant_booking_CallOptions_In | None = None, /) -> Cap_restaurant_booking_RestaurantAvailabilityResult_Out:
         """Finds a restaurant by name — `bowmark.restaurant_booking.findAvailability("Paco
-        Meralgo")` — on whichever booking platform it runs on (Resy and OpenTable are searched
-        together, and a venue counts only when its NAME matches), and reads its real open
+        Meralgo")` — on whichever booking platform it runs on (Resy, then SevenRooms, then
+        OpenTable; a venue counts only when its NAME matches), and reads its real open
         reservation slots for `day` (default: tomorrow, UTC) and `partySize` (default 2); on
         OpenTable the slots are the ones around `time` (`"HH:mm"`, default `"19:00"`), each with
-        its own `bookingUrl`. A restaurant on OpenTable takes a real browser, so expect 30-60 s
-        and pass `{ timeoutMs: 55000 }`. Returns `venue: null` when no platform has a matching
-        restaurant, and `slots: []` when the venue exists but has nothing open for that
-        date/party — both real, complete answers, not failures. `venue.bookingUrl` is the
-        platform's own page, pre-filled with the requested date and party size, because this
-        function only reads. To book, hand the person a slot's `checkout.url` (OpenTable: that
-        exact time) or `venue.checkout.url` (Resy: pick the time there) and
-        `checkout.account.hint`, and stop: they reserve on the platform themselves, and Bowmark
-        never books. `location` narrows a common restaurant name when passed as `"lat,lon"`
-        (e.g. `"37.7749,-122.4194"` for San Francisco); a city as free-form text (`"London"`,
-        `"London, UK"`) keeps only venues whose own listed location names it, so a same-named
-        restaurant elsewhere is never returned (`venue: null` with a warning when none is
-        there).
+        its own `bookingUrl`. Resy and SevenRooms answer in 1-5 s; a restaurant only on
+        OpenTable takes a real browser, so expect 30-60 s and pass `{ timeoutMs: 55000 }`.
+        SevenRooms pages are found with one Google search, charged to your account like
+        `bowmark.search.web`. Returns `venue: null` when no platform has a matching restaurant,
+        and `slots: []` when the venue exists but has nothing open for that date/party — both
+        real, complete answers, not failures. `venue.bookingUrl` is the platform's own page,
+        pre-filled with the requested date and party size, because this function only reads. To
+        book, hand the person a slot's `checkout.url` (OpenTable: that exact time) or
+        `venue.checkout.url` (Resy: pick the time there) and `checkout.account.hint`, and stop:
+        they reserve on the platform themselves, and Bowmark never books. `location` is the
+        city, borough or neighbourhood it is in (`"Brooklyn"`, `"London, UK"`) or a `"lat,lon"`
+        point: the venue there is taken first, one in the next town (up to 50 km) comes with a
+        line saying so, and one farther away is never returned. When none is there, `venue` is
+        null and `warnings` says which platforms were asked.
         """
 
 class Cap_retail(Protocol):
@@ -168000,8 +168066,26 @@ class Prv_gobrightwing(Protocol):
 
 class Prv_gofundme(Protocol):
     """GoFundMe, the US crowdfunding site: search public fundraisers and read their goal,
-    progress, updates and donors. Stub list only until the build lands.
+    progress, updates and donors. Donations stop at a checkout link; nothing is ever paid.
     """
+
+    async def getMyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_gofundme_GofundmeAccount_Out:
+        """Reads the signed-in caller's own GoFundMe account: id, first and last name and how many
+        donations they have made.
+        """
+
+    async def listMyDonations(self, args: Prv_gofundme_listMyDonations_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_gofundme_GofundmeMyDonations_Out:
+        """Lists the signed-in caller's own donations: amount, date and the fundraiser each went
+        to. Page with `after`.
+        """
+
+    async def startDonation(self, args: Prv_gofundme_startDonation_args_In, /) -> Prv_gofundme_GofundmeDonationHandoff_Out:
+        """Donate to a fundraiser: returns a checkout link with the amount filled in. Never submits
+        or pays; the person finishes on GoFundMe, as a guest or signed in. `amount` is in the
+        fundraiser's currency; `monthly` asks for a monthly gift; `paymentMethod` preselects
+        "CREDIT_CARD" or "ACH". An optional GoFundMe tip is added on the page. A closed
+        fundraiser answers `unavailable`.
+        """
 
     async def getProfile(self, profile: str, /) -> Prv_gofundme_GofundmeProfile_Out:
         """Reads a person's or organiser's public GoFundMe profile by id, slug or url: name, bio,
@@ -168204,7 +168288,9 @@ class Prv_goodreads(Protocol):
 
     async def searchBooks(self, query: str, /) -> list[Prv_goodreads_GoodreadsBookRow_Out]:
         """Runs goodreads.com's book search and returns title, author, url and (when the card shows
-        one) average rating per row.
+        one) average rating per row. Search by title, or title and author ("Dune Frank
+        Herbert"): rows by the author named come first, before the study guides Goodreads puts
+        on top.
         """
 
     async def getBook(self, idOrUrl: str, /) -> Prv_goodreads_GoodreadsBook_Out:

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b2b240879c924d41b9fbb5c8ca350400a70ec79460e75356e5e53f179bc5053f
-// 103 capabilities, 1346 providers, 8619 typed functions, 20 refused.
+// Manifest version: 76cf18048b2d7f30abc4922de3194b0b411c6139ca9864631882803bb9a0bbea
+// 103 capabilities, 1346 providers, 8622 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,984 sites under bowmark.sites, 688,975 functions, sharing 6,895 interface(s).
 //
@@ -5484,29 +5484,32 @@ interface CallOptions {
 }
 
   /**
-   * Finds a restaurant by name on Resy and OpenTable and reads its real-time open reservation
-   * slots for a date and party size, plus a direct link to book one (per slot on OpenTable). It
-   * does not book; to book a slot, call the platform's own `startBooking` then `confirmBooking`
-   * (`bowmark.providers.resy` or `bowmark.providers.opentable`) in one Bowmark session.
+   * Finds a restaurant by name on Resy, SevenRooms and OpenTable and reads its real-time open
+   * reservation slots for a date and party size, plus a direct link to book one (per slot on
+   * OpenTable). It does not book; to book a slot, call the platform's own `startBooking` then
+   * `confirmBooking` (`bowmark.providers.resy` or `bowmark.providers.opentable`) in one Bowmark
+   * session.
    */
   interface Unit {
     /**
      * Finds a restaurant by name — `bowmark.restaurant_booking.findAvailability("Paco Meralgo")` —
-     * on whichever booking platform it runs on (Resy and OpenTable are searched together, and a
-     * venue counts only when its NAME matches), and reads its real open reservation slots for
-     * `day` (default: tomorrow, UTC) and `partySize` (default 2); on OpenTable the slots are the
-     * ones around `time` (`"HH:mm"`, default `"19:00"`), each with its own `bookingUrl`. A
-     * restaurant on OpenTable takes a real browser, so expect 30-60 s and pass `{ timeoutMs: 55000
-     * }`. Returns `venue: null` when no platform has a matching restaurant, and `slots: []` when
-     * the venue exists but has nothing open for that date/party — both real, complete answers, not
-     * failures. `venue.bookingUrl` is the platform's own page, pre-filled with the requested date
-     * and party size, because this function only reads. To book, hand the person a slot's
-     * `checkout.url` (OpenTable: that exact time) or `venue.checkout.url` (Resy: pick the time
-     * there) and `checkout.account.hint`, and stop: they reserve on the platform themselves, and
-     * Bowmark never books. `location` narrows a common restaurant name when passed as `"lat,lon"`
-     * (e.g. `"37.7749,-122.4194"` for San Francisco); a city as free-form text (`"London"`,
-     * `"London, UK"`) keeps only venues whose own listed location names it, so a same-named
-     * restaurant elsewhere is never returned (`venue: null` with a warning when none is there).
+     * on whichever booking platform it runs on (Resy, then SevenRooms, then OpenTable; a venue
+     * counts only when its NAME matches), and reads its real open reservation slots for `day`
+     * (default: tomorrow, UTC) and `partySize` (default 2); on OpenTable the slots are the ones
+     * around `time` (`"HH:mm"`, default `"19:00"`), each with its own `bookingUrl`. Resy and
+     * SevenRooms answer in 1-5 s; a restaurant only on OpenTable takes a real browser, so expect
+     * 30-60 s and pass `{ timeoutMs: 55000 }`. SevenRooms pages are found with one Google search,
+     * charged to your account like `bowmark.search.web`. Returns `venue: null` when no platform
+     * has a matching restaurant, and `slots: []` when the venue exists but has nothing open for
+     * that date/party — both real, complete answers, not failures. `venue.bookingUrl` is the
+     * platform's own page, pre-filled with the requested date and party size, because this
+     * function only reads. To book, hand the person a slot's `checkout.url` (OpenTable: that exact
+     * time) or `venue.checkout.url` (Resy: pick the time there) and `checkout.account.hint`, and
+     * stop: they reserve on the platform themselves, and Bowmark never books. `location` is the
+     * city, borough or neighbourhood it is in (`"Brooklyn"`, `"London, UK"`) or a `"lat,lon"`
+     * point: the venue there is taken first, one in the next town (up to 50 km) comes with a line
+     * saying so, and one farther away is never returned. When none is there, `venue` is null and
+     * `warnings` says which platforms were asked.
      */
     findAvailability(name: string | {name: string, location?: string, day?: string, time?: string, partySize?: number}, options?: CallOptions): Promise<RestaurantAvailabilityResult>;
   }
@@ -82438,6 +82441,26 @@ interface GofundmeCitiesResult {
   coverage: ListCoverage; // how much of the list this is; nextCursor goes back as `after`, null at the end
 }
 
+interface GofundmeDonationHandoff {
+  slug: string;
+  paymentMethods: string[]; // what the site lists, e.g. "CREDIT_CARD", "PAYPAL_PAYFAST"
+  // switch on `status`; an unknown status means "show the person url"
+  checkout: { status: "ready_to_checkout" | "needs_login" | "unavailable"; url: string /* the page the person opens to finish */; urlKind?: "carries_items" | "signed_in_cart" | "product_page"; reason?: string /* unavailable only */; detail?: string /* unavailable only */; account: { site: string; hint: string }; summary: { items: { title: string; variant: string | null; quantity: number; unitPrice: string | null; lineTotal: string | null }[]; total: string | null /* null: the site's tip is added on top */; currency: string } | null; warnings: string[] };
+}
+
+interface GofundmeAccount {
+  id: string;
+  userId: string | null;
+  firstName: string | null;
+  lastName: string | null;
+  donationCount: number | null;
+}
+
+interface GofundmeMyDonations {
+  donations: { id: string; amount: GofundmeMoney; createdAt: string | null; isAnonymous: boolean; isRecurring: boolean; fundraiser: { slug: string | null; title: string | null; url: string | null } | null }[];
+  coverage: ListCoverage;
+}
+
 interface GofundmeFundraiser {
   id: string;
   slug: string; // current slug; a retired one redirects to it
@@ -82651,9 +82674,30 @@ interface GofundmeCharity {
 
   /**
    * GoFundMe, the US crowdfunding site: search public fundraisers and read their goal, progress,
-   * updates and donors. Stub list only until the build lands.
+   * updates and donors. Donations stop at a checkout link; nothing is ever paid.
    */
   interface Unit {
+    /**
+     * Reads the signed-in caller's own GoFundMe account: id, first and last name and how many
+     * donations they have made.
+     */
+    getMyAccount(opts?: ConnectionOption): Promise<GofundmeAccount>;
+
+    /**
+     * Lists the signed-in caller's own donations: amount, date and the fundraiser each went to.
+     * Page with `after`.
+     */
+    listMyDonations(args?: {limit?: number, after?: string}, opts?: ConnectionOption): Promise<GofundmeMyDonations>;
+
+    /**
+     * Donate to a fundraiser: returns a checkout link with the amount filled in. Never submits or
+     * pays; the person finishes on GoFundMe, as a guest or signed in. `amount` is in the
+     * fundraiser's currency; `monthly` asks for a monthly gift; `paymentMethod` preselects
+     * "CREDIT_CARD" or "ACH". An optional GoFundMe tip is added on the page. A closed fundraiser
+     * answers `unavailable`.
+     */
+    startDonation(args: {slug: string, amount: number, monthly?: boolean, paymentMethod?: "CREDIT_CARD" | "ACH"}): Promise<GofundmeDonationHandoff>;
+
     /**
      * Reads a person's or organiser's public GoFundMe profile by id, slug or url: name, bio,
      * follower counts and the fundraisers featured on it.
@@ -83440,7 +83484,8 @@ interface GoodreadsShelfBook {
 
     /**
      * Runs goodreads.com's book search and returns title, author, url and (when the card shows
-     * one) average rating per row.
+     * one) average rating per row. Search by title, or title and author ("Dune Frank Herbert"):
+     * rows by the author named come first, before the study guides Goodreads puts on top.
      */
     searchBooks(query: string): Promise<GoodreadsBookRow[]>;
 
