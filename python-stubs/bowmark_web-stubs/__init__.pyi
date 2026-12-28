@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a54f10a6ae928c5de04bf4c1e3bb29d44ae05bc9ac85053cd8b62adc13614f6a
-# 103 capabilities, 1353 providers, 8657 typed functions, 20 refused.
+# Manifest version: 9db85530d5f7d07e7295aaff0a83961e846bdb6e05269eb7db02f6bc972e03c2
+# 103 capabilities, 1354 providers, 8663 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -31513,6 +31513,94 @@ class Prv_comeet_ComeetJob_Out(TypedDict):
     updatedAt: str | None
     url: str
     companyPageUrl: str | None
+
+class Prv_community_make_com_community_make_comSearchArgs_In(TypedDict):
+    query: str
+    category: NotRequired[str]
+    solvedOnly: NotRequired[bool]
+    order: NotRequired[Literal["relevance"] | Literal["latest"] | Literal["latest_topic"] | Literal["likes"] | Literal["views"]]
+    page: NotRequired[float]
+
+class Prv_community_make_com_community_make_comSearchPage_Out(TypedDict):
+    results: list[Prv_community_make_com_community_make_comSearchRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_community_make_com_community_make_comSearchRow_Out(TypedDict):
+    topicId: float
+    title: str
+    url: str
+    excerpt: str | None
+    category: str | None
+    tags: list[str]
+    postsCount: float | None
+    views: float | None
+    likes: float | None
+    solved: bool
+    createdAt: str | None
+    lastPostedAt: str | None
+    matchedPostNumber: float
+    matchedAuthor: str | None
+
+class Prv_community_make_com_community_make_comListArgs_In(TypedDict):
+    category: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_community_make_com_community_make_comTopicPage_Out(TypedDict):
+    results: list[Prv_community_make_com_community_make_comTopicRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_community_make_com_community_make_comTopicRow_Out(TypedDict):
+    topicId: float
+    title: str
+    url: str
+    excerpt: str | None
+    category: str | None
+    tags: list[str]
+    postsCount: float | None
+    views: float | None
+    likes: float | None
+    solved: bool
+    createdAt: str | None
+    lastPostedAt: str | None
+
+class Prv_community_make_com_community_make_comGetTopicArgs_In(TypedDict):
+    topic: float | str
+    page: NotRequired[float]
+
+class Prv_community_make_com_community_make_comTopic_Out(TypedDict):
+    topicId: float
+    title: str
+    url: str
+    category: str | None
+    tags: list[str]
+    views: float | None
+    likes: float | None
+    createdAt: str | None
+    solved: bool
+    closed: bool
+    totalPosts: float
+    page: float
+    pageCount: float
+    posts: list[Prv_community_make_com_community_make_comPost_Out]
+
+class Prv_community_make_com_community_make_comPost_Out(TypedDict):
+    postNumber: float
+    author: str
+    authorName: str | None
+    createdAt: str | None
+    text: str
+    likes: float
+    replyToPostNumber: float | None
+    acceptedAnswer: bool
+    url: str
 
 class Prv_companies_house_companies_houseSearchArgs_In(TypedDict):
     query: str
@@ -107984,6 +108072,46 @@ class Prv_rottentomatoes_RtCredit_Out(TypedDict):
     certifiedFresh: bool
     audienceScore: float | None
 
+class Prv_rottentomatoes_RtEditorialArgs_In(TypedDict):
+    section: NotRequired[Literal["article"] | Literal["guide"]]
+    query: NotRequired[str]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_rottentomatoes_RtEditorialList_Out(TypedDict):
+    section: Literal["article"] | Literal["guide"]
+    query: str | None
+    results: list[Prv_rottentomatoes_RtEditorialRow_Out]
+    coverage: Prv_rottentomatoes_ListCoverage_Out
+
+class Prv_rottentomatoes_RtEditorialRow_Out(TypedDict):
+    title: str
+    url: str
+    publishedAt: str | None
+    excerpt: str | None
+    author: str | None
+
+class Prv_rottentomatoes_RtEditorialReadOptions_In(TypedDict):
+    offset: NotRequired[float]
+    maxChars: NotRequired[float]
+
+class Prv_rottentomatoes_RtEditorialArticle_Out(TypedDict):
+    url: str
+    title: str
+    subtitle: str | None
+    authors: list[str]
+    publishedAt: str | None
+    modifiedAt: str | None
+    titlePaths: list[str]
+    text: str
+    nextOffset: float | None
+
+class Prv_rottentomatoes_RtWatchlist_Out(TypedDict):
+    movieIds: list[str]
+    seasonIds: list[str]
+    seriesIds: list[str]
+
 class Prv_rottentomatoes_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -159542,6 +159670,25 @@ class Prv_comeet(Protocol):
         board.
         """
 
+class Prv_community_make_com(Protocol):
+    """community.make.com, the Make (Integromat) community forum — search questions and solved
+    answers about scenarios, modules, webhooks and errors, list the latest topics, and read
+    a topic's posts.
+    """
+
+    async def searchTopics(self, args: Prv_community_make_com_community_make_comSearchArgs_In, /) -> Prv_community_make_com_community_make_comSearchPage_Out:
+        """Search Make's community forum by words, optionally within a category or solved topics
+        only; one row per matching topic.
+        """
+
+    async def listLatestTopics(self, args: Prv_community_make_com_community_make_comListArgs_In, /) -> Prv_community_make_com_community_make_comTopicPage_Out:
+        """The forum's most recently active topics, 30 a page, for the whole forum or one category."""
+
+    async def getTopic(self, args: Prv_community_make_com_community_make_comGetTopicArgs_In, /) -> Prv_community_make_com_community_make_comTopic_Out:
+        """Read one forum topic: its posts as plain text with authors, likes and the accepted
+        answer, 20 a page.
+        """
+
 class Prv_companies_house(Protocol):
     """Companies House, the UK company register: search companies, officers and disqualified
     directors, and read a company's overview, filings, officers, owners, charges and
@@ -194026,6 +194173,24 @@ class Prv_rottentomatoes(Protocol):
         as after.
         """
 
+    async def listEditorialArticles(self, args: Prv_rottentomatoes_RtEditorialArgs_In | None = None, /) -> Prv_rottentomatoes_RtEditorialList_Out:
+        """List Rotten Tomatoes' own editorial pieces, newest first: news articles (section
+        "article", the default) or ranked guides ("guide"), optionally matching a search query.
+        Title, URL, date, author and excerpt; limit 1-50; pass coverage.nextCursor back as after
+        for the next rows.
+        """
+
+    async def getEditorialArticle(self, url: str, options: Prv_rottentomatoes_RtEditorialReadOptions_In | None = None, /) -> Prv_rottentomatoes_RtEditorialArticle_Out:
+        """Read one Rotten Tomatoes editorial article or guide by its URL: title, subtitle,
+        authors, dates, body text and the movie and TV paths it links. Long guides come in
+        pieces: pass nextOffset back as offset.
+        """
+
+    async def getWatchlist(self, opts: ConnectionOption | None = None, /) -> Prv_rottentomatoes_RtWatchlist_Out:
+        """Read the signed-in caller's Rotten Tomatoes watchlist as title ids, one list each for
+        movies, TV seasons and series.
+        """
+
     async def signup(self, args: Any, /) -> Prv_rottentomatoes_signup_return_u0_Out | Prv_rottentomatoes_signup_return_u1_Out | Prv_rottentomatoes_signup_return_u2_Out | Prv_rottentomatoes_signup_return_u3_Out:
         """Makes a NEW Rotten Tomatoes account with the person's own email and password, in a
         session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
@@ -210871,6 +211036,7 @@ class BowmarkProviders(Protocol):
     coinmarketcap: Prv_coinmarketcap
     collegeboard: Prv_collegeboard
     comeet: Prv_comeet
+    community_make_com: Prv_community_make_com
     companies_house: Prv_companies_house
     compass_living: Prv_compass_living
     completehomewarranty_com: Prv_completehomewarranty_com

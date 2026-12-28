@@ -74,7 +74,11 @@ const sameName = (a, b) => {
   if (!x || !y) return Boolean(text(a) && text(a).toLowerCase() === text(b).toLowerCase());
   if (x === y) return true;
   const [short, long] = x.length <= y.length ? [x, y] : [y, x];
-  return short.split(" ").length >= 2 && long.startsWith(`${short} `);
+  // "Medspa" and "Med Spa" are one spelling: whole leading words are compared with the spaces out.
+  const want = short.replace(/ /g, "");
+  if (want === long.replace(/ /g, "")) return true;
+  const words = long.split(" ");
+  return short.split(" ").length >= 2 && words.some((_w, i) => words.slice(0, i + 1).join("") === want);
 };
 const hostOf = (u) => {
   try {

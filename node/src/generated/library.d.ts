@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a54f10a6ae928c5de04bf4c1e3bb29d44ae05bc9ac85053cd8b62adc13614f6a
-// 103 capabilities, 1353 providers, 8685 typed functions, 20 refused.
+// Manifest version: 9db85530d5f7d07e7295aaff0a83961e846bdb6e05269eb7db02f6bc972e03c2
+// 103 capabilities, 1354 providers, 8691 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,091 sites under bowmark.sites, 691,744 functions, sharing 6,977 interface(s).
 //
@@ -47119,6 +47119,128 @@ interface ComeetBoard {
      * `bowmark.job_search.atCompany`. Throws, caller-fixable, when Comeet has no such board.
      */
     listJobs(company: string): Promise<ComeetBoard>;
+  }
+}
+
+declare namespace BowmarkProvider_community_make_com {
+  // ── Make Community — community.make.com, Make's forum: search topics and read posts — the unit's own declarations, verbatim ──
+interface community_make_comTopicRow {
+  topicId: number;
+  title: string;
+  url: string;
+  excerpt: string | null; // start of the matched or first post
+  category: string | null;
+  tags: string[];
+  postsCount: number | null;
+  views: number | null; // null in search results
+  likes: number | null; // null in search results
+  solved: boolean; // true when a post is marked as the accepted answer
+  createdAt: string | null;
+  lastPostedAt: string | null;
+}
+
+interface community_make_comSearchRow {
+  topicId: number;
+  title: string;
+  url: string;
+  excerpt: string | null; // start of the matched or first post
+  category: string | null;
+  tags: string[];
+  postsCount: number | null;
+  views: number | null; // null in search results
+  likes: number | null; // null in search results
+  solved: boolean; // true when a post is marked as the accepted answer
+  createdAt: string | null;
+  lastPostedAt: string | null;
+  matchedPostNumber: number; // the post in the topic that matched
+  matchedAuthor: string | null;
+}
+
+interface community_make_comSearchPage {
+  results: community_make_comSearchRow[];
+  total: number | null; // the forum states none, so null
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // says when a later page exists
+}
+
+interface community_make_comTopicPage {
+  results: community_make_comTopicRow[];
+  total: number | null; // the forum states none, so null
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // says when a later page exists
+}
+
+interface community_make_comPost {
+  postNumber: number;
+  author: string;
+  authorName: string | null;
+  createdAt: string | null;
+  text: string; // the post as plain text
+  likes: number;
+  replyToPostNumber: number | null;
+  acceptedAnswer: boolean;
+  url: string;
+}
+
+interface community_make_comTopic {
+  topicId: number;
+  title: string;
+  url: string;
+  category: string | null;
+  tags: string[];
+  views: number | null;
+  likes: number | null;
+  createdAt: string | null;
+  solved: boolean;
+  closed: boolean;
+  totalPosts: number;
+  page: number;
+  pageCount: number;
+  posts: community_make_comPost[]; // at most 20, oldest first
+}
+
+interface community_make_comSearchArgs {
+  query: string; // words to find, at least 3 characters
+  category?: string; // category name or slug
+  solvedOnly?: boolean; // only topics with an accepted answer
+  order?: "relevance" | "latest" | "latest_topic" | "likes" | "views"; // default relevance
+  page?: number; // 1 to 10, up to 50 rows each
+}
+
+interface community_make_comListArgs {
+  category?: string; // category name or slug; omit for the whole forum
+  page?: number; // 1-based, 30 topics each
+}
+
+interface community_make_comGetTopicArgs {
+  topic: number | string; // topic id or topic url
+  page?: number; // 1-based, 20 posts each
+}
+
+  /**
+   * community.make.com, the Make (Integromat) community forum — search questions and solved
+   * answers about scenarios, modules, webhooks and errors, list the latest topics, and read a
+   * topic's posts.
+   */
+  interface Unit {
+    /**
+     * Search Make's community forum by words, optionally within a category or solved topics only;
+     * one row per matching topic.
+     */
+    searchTopics(args: community_make_comSearchArgs): Promise<community_make_comSearchPage>;
+
+    /** The forum's most recently active topics, 30 a page, for the whole forum or one category. */
+    listLatestTopics(args: community_make_comListArgs): Promise<community_make_comTopicPage>;
+
+    /**
+     * Read one forum topic: its posts as plain text with authors, likes and the accepted answer,
+     * 20 a page.
+     */
+    getTopic(args: community_make_comGetTopicArgs): Promise<community_make_comTopic>;
   }
 }
 
@@ -157043,6 +157165,52 @@ interface RtCelebrity {
   coverage: ListCoverage;
 }
 
+interface RtEditorialArgs {
+  section?: "article" | "guide"; // Default "article".
+  query?: string;
+  limit?: number; // 1-50, default 10.
+  page?: number;
+  after?: string; // coverage.nextCursor of an earlier answer.
+}
+
+interface RtEditorialRow {
+  title: string;
+  url: string; // Pass to getEditorialArticle.
+  publishedAt: string | null;
+  excerpt: string | null;
+  author: string | null;
+}
+
+interface RtEditorialList {
+  section: "article" | "guide";
+  query: string | null;
+  results: RtEditorialRow[];
+  coverage: ListCoverage;
+}
+
+interface RtEditorialReadOptions {
+  offset?: number; // nextOffset of an earlier answer.
+  maxChars?: number; // 500-100000, default 20000.
+}
+
+interface RtEditorialArticle {
+  url: string;
+  title: string;
+  subtitle: string | null;
+  authors: string[];
+  publishedAt: string | null;
+  modifiedAt: string | null;
+  titlePaths: string[]; // Linked /m and /tv paths, in page order.
+  text: string;
+  nextOffset: number | null;
+}
+
+interface RtWatchlist {
+  movieIds: string[]; // RT title ids (a title page's ems-id).
+  seasonIds: string[];
+  seriesIds: string[];
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -157146,6 +157314,27 @@ interface RtWatchOption {
      * after.
      */
     getCelebrity(path: string, options?: RtCelebrityOptions): Promise<RtCelebrity>;
+
+    /**
+     * List Rotten Tomatoes' own editorial pieces, newest first: news articles (section "article",
+     * the default) or ranked guides ("guide"), optionally matching a search query. Title, URL,
+     * date, author and excerpt; limit 1-50; pass coverage.nextCursor back as after for the next
+     * rows.
+     */
+    listEditorialArticles(args?: RtEditorialArgs): Promise<RtEditorialList>;
+
+    /**
+     * Read one Rotten Tomatoes editorial article or guide by its URL: title, subtitle, authors,
+     * dates, body text and the movie and TV paths it links. Long guides come in pieces: pass
+     * nextOffset back as offset.
+     */
+    getEditorialArticle(url: string, options?: RtEditorialReadOptions): Promise<RtEditorialArticle>;
+
+    /**
+     * Read the signed-in caller's Rotten Tomatoes watchlist as title ids, one list each for
+     * movies, TV seasons and series.
+     */
+    getWatchlist(opts?: ConnectionOption): Promise<RtWatchlist>;
 
     /**
      * Makes a NEW Rotten Tomatoes account with the person's own email and password, in a session.
@@ -1243190,6 +1243379,7 @@ interface BowmarkProviders {
   coinmarketcap: BowmarkProvider_coinmarketcap.Unit;
   collegeboard: BowmarkProvider_collegeboard.Unit;
   comeet: BowmarkProvider_comeet.Unit;
+  community_make_com: BowmarkProvider_community_make_com.Unit;
   companies_house: BowmarkProvider_companies_house.Unit;
   compass_living: BowmarkProvider_compass_living.Unit;
   completehomewarranty_com: BowmarkProvider_completehomewarranty_com.Unit;

@@ -1,5 +1,5 @@
 {
-  "version": "a54f10a6ae928c5de04bf4c1e3bb29d44ae05bc9ac85053cd8b62adc13614f6a",
+  "version": "9db85530d5f7d07e7295aaff0a83961e846bdb6e05269eb7db02f6bc972e03c2",
   "units": {
     "address_validation": {
       "defs": {
@@ -62177,6 +62177,155 @@
       },
       "digests": {
         "listJobs": "c4bacb9cb174b9e1"
+      }
+    },
+    "providers.community_make_com": {
+      "defs": {
+        "community_make_comGetTopicArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "topic",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "community_make_comListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "community_make_comSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "solvedOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "order",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "latest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "latest_topic"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "likes"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "views"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchTopics": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "community_make_comSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listLatestTopics": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "community_make_comListArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTopic": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "community_make_comGetTopicArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchTopics": "aa0114d8db7719bc",
+        "listLatestTopics": "a6a3f0c6dc2f009f",
+        "getTopic": "d943787c274ca9a6"
       }
     },
     "providers.companies_house": {
@@ -230421,6 +230570,75 @@
             }
           ]
         },
+        "RtEditorialArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "article"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "guide"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "RtEditorialReadOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxChars",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "RtReviewOptions": {
           "k": "object",
           "props": [
@@ -230596,6 +230814,54 @@
             "optional": true
           }
         ],
+        "listEditorialArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RtEditorialArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getEditorialArticle": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "RtEditorialReadOptions"
+            },
+            "optional": true
+          }
+        ],
+        "getWatchlist": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -230616,17 +230882,20 @@
         ]
       },
       "digests": {
-        "search": "cdce717ab35745e5",
-        "getTitle": "1282b65fa854dc25",
-        "getCriticReviews": "9e994c9c4faea9e1",
-        "getAudienceReviews": "cb2d9736c1f6665b",
-        "getWhereToWatch": "9408e1243e78d217",
-        "browseTitles": "caa01f412f5add4e",
-        "getTvSeason": "414e1d9b4dd1bacb",
-        "getTvEpisode": "e1a04b5a26aa2ce8",
-        "getCelebrity": "965b1c92f499a197",
-        "signup": "5d3c1fdb4cd7e375",
-        "confirmSignup": "e7e96add6b8bc037"
+        "search": "d54b0c79806ec8c9",
+        "getTitle": "ac2dfe9f0468deec",
+        "getCriticReviews": "4eea599261d1702c",
+        "getAudienceReviews": "c21a95cf07345676",
+        "getWhereToWatch": "4a4e415072e332cb",
+        "browseTitles": "7d6922ed6b2048a1",
+        "getTvSeason": "32de955d1c1d7b89",
+        "getTvEpisode": "682473bc3e9afb3f",
+        "getCelebrity": "e1f7b70dbac7ca42",
+        "listEditorialArticles": "debcee6f1907b391",
+        "getEditorialArticle": "8c9fefc6e5b33d2d",
+        "getWatchlist": "d8b87831f38da2e7",
+        "signup": "535146d59feea2ce",
+        "confirmSignup": "10d109eb50c3fb9b"
       }
     },
     "providers.rover": {

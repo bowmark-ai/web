@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,270 sites, generated 2026-12-28.
+# Every website Bowmark covers: 186,272 sites, generated 2026-12-28.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -62034,7 +62034,7 @@ brownwoodnews.com	Brownwoodnews	4
 brownycoffee.com	Browny Coffee Roasters	22
 browsandbeyond.co.nz	Brows & Beyond®	6
 browsefashions.com.au	Browse Fashions	6
-browser-use.com	browser-use.com	3
+browser-use.com	browser-use.com	7
 browserbase.com	browserbase.com	6
 browsergateway.com	Browser Gateway	4
 browsers-den-of-magic.myshopify.com	Browser's Den of Magic	10
@@ -114986,6 +114986,7 @@ lexmark.com	lexmark.com	17
 lexon-design.myshopify.com	LEXON JAPAN	10
 lexrecords.com	Lex Records	10
 lexservice.ro	lexservice.ro	1
+lexusofchandler.com	lexusofchandler.com	3
 lexusoflexington.com	lexusoflexington.com	3
 leyadoll.com	Leya Doll	22
 leylafolwellceramics.com	Leyla Folwell Ceramics	6
@@ -119650,6 +119651,7 @@ make-neon-sign.myshopify.com	make neon sign	10
 make-real-estate-real.myshopify.com	Make Real Estate Real	10
 make-up-artist-magazine.myshopify.com	Make-Up Artist Magazine	10
 make-up-pro.myshopify.com	Make Up Pro	10
+make.com	Make Community — community.make.com, Make's forum: search topics and read posts	3
 make.do	Makedo	22
 make.fun	make.fun	25
 makealifestore.myshopify.com	MakeALifestore	10
@@ -149214,7 +149216,7 @@ rotorworks.myshopify.com	www.rotorworks.myshopify.com	10
 rototank.co.za	Rototank	4
 rototo.jp	ROTOTO（ロトト）	22
 rotronic-usa-2.myshopify.com	Rotronic USA (Process Sensing Technologies, Corp.)	10
-rottentomatoes.com	Rotten Tomatoes	12
+rottentomatoes.com	Rotten Tomatoes	15
 rottermond.myshopify.com	Rottermond Jewelers	10
 rottweiler-bikes.myshopify.com	Rottweiler Motorcycle Co.	10
 rottweiler-records.myshopify.com	Rottweiler Records	10
@@ -174494,7 +174496,7 @@ tw.live	tw.live	3
 twacomm.com	Twacomm.com	22
 twansmitsracing.myshopify.com	Twan Smits Racing	10
 twc-collections.myshopify.com	TWC COLLECTIONS	10
-twc.health	The Wellness Company	22
+twc.health	The Wellness Company	9
 twd4x4.com.au	TWD 4x4	6
 twdc.com.sg	TWDC The Wine Distribution Co	6
 twdshop.co	Weed Delivery Toronto	6

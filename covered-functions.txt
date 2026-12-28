@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,270 sites, generated 2026-12-28.
+# Every website Bowmark covers and the functions it has: 186,272 sites, generated 2026-12-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -462,6 +462,7 @@
 = 13abc046 glossary_term#205e8e73 match_of_day#eef5856c match_strength#54b226f1 top_money_load_today#497af868 trend_of_day#eef5856c
 = 13b18307 search_catalog#3d1da2bc
 = 13b63718 find_free_developer_domains#1592191c get_account#a6449078 get_app#a3f6e5cd get_app_countries#a3f6e5cd get_app_rankings#19f27385 get_app_reviews#4321aa95 get_apps#6ffb87f8 get_database_stats#a6449078 get_developer#8a8baa03 get_markets#b67d50d4 get_new_apps#a474f647 get_removed_apps#f56f5561 get_top_chart#063852ab list_categories#e3cbd0ed search_apps#02e063f3 search_title_keywords#15645f6a suggest_apps#2b891c7c
+= 13c230bd browseTitles getAudienceReviews getCelebrity getCriticReviews getEditorialArticle getTitle getTvEpisode getTvSeason getWatchlist getWhereToWatch get_review_summary#562b051d listEditorialArticles navigate_to_discovery#871ea196 navigate_to_login#7c665cac search
 = 13c4b23e get_resource#a4a36f94 list_resources#daea6ffc
 = 13cab6ad compare_places#0b861f0e convert_time#8657fbb4 convert_unix_time#db06b09b fetch_page_markdown#c58588fd get_antipode#139dc372 get_current_time#2b70a03d get_day_length_extremes#e0c7cf44 get_distance#45cbaf02 get_dst_transitions#03584556 get_local_solar_time#2b70a03d get_moon_phases#49d92df2 get_moon_position#2b70a03d get_moon_times#a64be6a6 get_night_sky#e68575b2 get_place#416932ca get_planet_events#0a7ec7d5 get_planet_position#58bc138c get_seasons#707481b0 get_sidereal_time#2b70a03d get_sun_position#b87e260b get_sun_times#c1be9ceb get_time_zone#90f8ec22 get_week_number#f6f5f8dd list_nearby_places#14514d84 list_time_zones#ade72786 lookup_timezone_abbreviation#efd182a2 search_places#295a7008 timezone_from_coordinates#c488495e
 = 13cce937 etf_flows#bf3e2d83 federal_interest#713a205e get_commoner#d61af464 get_guest#6103cd4a get_transcript#41bc8e59 latest_commoner#daea6ffc search_tftc#e06fa1f3 tbill_rates#0ff7ec3e tftc_deals#ac08a2e1 tftc_socials#58cf346e treasury_auctions#96e42377 treasury_buybacks#65895aaf us_liquidity#7ecf9823 whats_new#e0d96325
@@ -3236,7 +3237,6 @@
 = 871e985f get_book#daa7979a list_bookshops#0bd6b3b8 search_books#34913583
 = 873978df cat_name#a6449078 listing_details#91f2a92c listing_rates#bad1baad mcp_guide#a6449078 stays_search#227ab1a0
 = 87398249 cancel_cart#ee2ae369 cancel_checkout#4fa26b31 complete_checkout#4fa26b31 create_cart#ee2ae369 create_checkout#4fa26b31 get_cart#ee2ae369 get_checkout#4fa26b31 get_product#3cca5215 lookup_catalog#539e8354 search_catalog#539e8354 update_cart#ee2ae369 update_checkout#4fa26b31
-= 873bce17 browseTitles getAudienceReviews getCelebrity getCriticReviews getTitle getTvEpisode getTvSeason getWhereToWatch get_review_summary#562b051d navigate_to_discovery#871ea196 navigate_to_login#7c665cac search
 = 87409e89 getCachedCurrency#36bfe66c getCategoryFilters#a49b062d getPage#2281b221 getProduct#612bdf49 getSanityPage#73207367 getSearchFilters#a49b062d getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmMostviewedBundlePacks#0b657af3 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listPromoProducts#dc97b874 listXsearchBestsellerProducts#5966bae8 read#f3e2cab4 resolveUrl#2ae161e6 searchProducts#5ac04471 searchXsearchBlogs#c699f635 searchXsearchBrands#d4a10546 searchXsearchCategories#c9aa9f91 searchXsearchFaqs#275cad62 searchXsearchLandings#c699f635 searchXsearchPages#441eaad3
 = 8740a515 add_to_list#a75ce26d add_to_ownlist#8e2c3c2f add_to_wishlist#afb29d6b change_store_country#501d827c create_list#7d7ff4ed delete_list#e1c13a31 get_charts#67851e86 get_lists#2b9a11b4 get_mydeals#2b9a11b4 get_ownlist#2b9a11b4 get_price_history#7d26d7b3 get_price_info#b7dc100b get_recommendations#a3dfd652 get_store_country#99a82ecf get_topseller#15d14170 get_wishlist#2b9a11b4 list_deals#c02b5256 remove_from_list#a75ce26d remove_from_ownlist#8e2c3c2f remove_from_wishlist#8e2c3c2f rename_list#e4fa4fb1 search_titles#f54b9132 set_wishlist_price#a0b7c32a submit_feedback#a975e597
 = 874a7e22 get_category#b24ad7fd get_event#5d101b37 get_price_zones#5d101b37 list_categories#1ce17c1d search_events#ac1c9469
@@ -4359,6 +4359,7 @@
 = b45f48e4 create_server#8cc53b01 create_snapshot#aa5c5579 create_ssh_key#ed77d9b9 delete_server#ade349f0 delete_snapshot#600ba899 delete_ssh_key#d645531b get_account_info#96072a0c get_server#7c4942dd get_snapshot#8e5a7626 get_ssh_key#c079a55f list_images#5bfbe723 list_locations#02a34778 list_plans#55dbcc6a list_servers#2bf2fcb8 list_snapshots#a67150ae list_ssh_keys#c1e019dc reboot_server#d9419820 reset_server_password#17fe656c shutdown_server#4c2081c1 start_server#55c11bb7 update_snapshot#cdc5f727
 = b484bfbb create_quote_draft#dbad4bcb get_categories#ac547210 get_client_quotes#435bfc20 get_gift_selections#a5e7700a get_new_products#fc5f4fb0 get_product_details#4c41a82d get_product_price#8a48dba5 get_top_clients#dcbb4574 get_top_products#dcbb4574 search_clients#3b385064 search_portfolio#2481dcf6 search_products#fc5f4fb0
 = b489aa42 browse#e13a00ef compare#b0bf9821 fetch#236a2317 home#daea6ffc lookup_code#594c7fa0 milestones#95078222 pathway#b6cc5c54 red_flags#a60ee46a related#ebc913f5 search#347cfe7d topic#d644de27
+= b48bdcca getTopic listLatestTopics searchTopics
 = b49944c3 get_abroad_stock#daea6ffc get_abroad_stock_history#fcdcf04d get_platform_stats#daea6ffc
 = b4b07030 belisol_budget_estimate#34ae4a60
 = b4bbdaa3 listApiClients#5966bae8 listAreas#53686592 listCabinAccessibilities#36bfe66c listCabinFacilities#36bfe66c listCabinServiceLevels#36bfe66c listCabins#53686592 listCheckinMoveJobItems#53686592 listCounties#53686592 listFollowingLists#5966bae8 listGroupTypes#aaa1efe7 listGroups#53686592 listGuestbookEntries#53686592 listJobResults#9e96f478 listLists#53686592 listMedia#53686592 listMunicipalities#53686592 listPoiTypes#6e56cec4 listPois#53686592 listPublicStats#9e96f478 listReports#53686592 listRouteWaymarkTypes#5966bae8 listRoutes#53686592 listSuitableFor#5966bae8 listsRegisteredTo#5966bae8 read#7884ab52
@@ -121145,6 +121146,7 @@ lexmark.com	6c7fe2f1
 lexon-design.myshopify.com	a9af6443
 lexrecords.com	a9af6443
 lexservice.ro	357f4ac8
+lexusofchandler.com	da39a3ee
 lexusoflexington.com	46427cab
 leyadoll.com	bbc58b40
 leylafolwellceramics.com	bb34c1bd
@@ -125809,6 +125811,7 @@ make-neon-sign.myshopify.com	a9af6443
 make-real-estate-real.myshopify.com	a9af6443
 make-up-artist-magazine.myshopify.com	a9af6443
 make-up-pro.myshopify.com	a9af6443
+make.com	b48bdcca
 make.do	bbc58b40
 make.fun	209700d9
 makealifestore.myshopify.com	a9af6443
@@ -155373,7 +155376,7 @@ rotorworks.myshopify.com	a9af6443
 rototank.co.za	05a9bb9e
 rototo.jp	bbc58b40
 rotronic-usa-2.myshopify.com	a9af6443
-rottentomatoes.com	873bce17
+rottentomatoes.com	13c230bd
 rottermond.myshopify.com	a9af6443
 rottweiler-bikes.myshopify.com	a9af6443
 rottweiler-records.myshopify.com	a9af6443
