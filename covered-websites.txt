@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,268 sites, generated 2026-12-28.
+# Every website Bowmark covers: 186,269 sites, generated 2026-12-28.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45372,7 +45372,7 @@ adoliadecor.com	Adoliadecor	6
 adonit.net	Adonit	22
 adoore.com	adoore.com	22
 adoptapet.com	Adopt a Pet	26
-ador.com	ADOR	22
+ador.com	ADOR	9
 adora.ro	ADORA	22
 adorable-chocolat.myshopify.com	Adorable Chocolat	10
 adorableprojects.store	Adorable Projects	6
@@ -57934,7 +57934,7 @@ bigvaporpk.com	BIGVAPORPK	6
 bigwalldecor.com	bigwalldecor.com	14
 bigwoollydesign.myshopify.com	Big Woolly's	10
 bigyaadmarketplace.com	BIG YAAD MARKETPLACE	6
-bigyflyco.com	Big Y Fly Co	24
+bigyflyco.com	Big Y Fly Co	9
 bigzfabric.com	Big Z Fabric	22
 bihadado-tokyo.myshopify.com	DR.KiSO®︎	10
 bihanijewellers.in	Bihanijewellers	4
@@ -68889,7 +68889,7 @@ cloro.dev	cloro.dev	14
 clorophillashop.com	Clorophilla Shop	24
 clos-de-gat-il.myshopify.com	Clos de Gat IL	10
 clos-guilhem.myshopify.com	Clos Guilhem	10
-close-up.be	CLOSE-UP	24
+close-up.be	CLOSE-UP	9
 closeknitbylifted.myshopify.com	Close-Knit by Lifted	10
 closer-shop.jp	CLOSERストア	22
 closertowholesale.com	Closer To Wholesale	22
@@ -89032,7 +89032,7 @@ foundationpumps.com.au	Foundation Pumps	24
 foundawtion-shop.myshopify.com	Foundawtion Shop	10
 foundbyohbaby.com	Found. By Oh Baby!	22
 foundcleanbeauty.com	Found Clean Beauty	6
-foundco.com	FOUND	22
+foundco.com	FOUND	9
 foundersprime.com	foundersprime.com	3
 foundfootagefestival.myshopify.com	Found Footage Festival	10
 foundimage.com	Found Image Retail	22
@@ -93628,7 +93628,7 @@ gobeyondskool.com	Gobeyondskool	4
 gobi-gear.myshopify.com	Gobi Gear	10
 gobicashmere.com	Gobi Cashmere Europe GmbH	22
 gobiheat.ca	gobiheat.ca	14
-gobiheat.com	Gobi Heat	22
+gobiheat.com	Gobi Heat	9
 gobik.com	Gobik	22
 gobinous.com	Gobinous	22
 goblack.biz	GoBlack Shops	6
@@ -95752,6 +95752,7 @@ gt12sx-wx.myshopify.com	The Lab @ Surf Skate Science	10
 gt23k1-fd.myshopify.com	Secretary	10
 gt351.com	GT 351	6
 gt4pua-ub.myshopify.com	AM HOUSE	10
+gtarestoration.com	gtarestoration.com	2
 gtartistoo.com	Gtartistoo	4
 gtartistootattoo.com	GTARTISTOO	22
 gtatown.com	gtatown.com	31
@@ -97283,7 +97284,7 @@ harry-potter-template.myshopify.com	harry-potter-template	10
 harrybooster.myshopify.com	harrybooster	10
 harrycorry.com	harrycorry.com	7
 harryepstein.com	Harry J. Epstein Co.	24
-harryhartog.com.au	Harry Hartog Bookseller	24
+harryhartog.com.au	Harry Hartog Bookseller	9
 harryhillmerch.myshopify.com	Harry Hill	10
 harrypottershop.co.uk	harrypottershop.co.uk	14
 harrypottershop.com	harrypottershop.com	14
@@ -100766,7 +100767,7 @@ houndstooth.com.au	houndstooth.com.au	8
 houndstraining.myshopify.com	HOUNDS	10
 houndsy.com	Houndsy	22
 hourglasscosmetics.com	hourglasscosmetics.com	16
-hourloop.com	Hour Loop	22
+hourloop.com	Hour Loop	9
 hourstudio.com	hourstudio.com	14
 house-copper-cookware.myshopify.com	House Copper & Cookware	10
 house-details-architecture.myshopify.com	house details architecture	10
@@ -107986,7 +107987,7 @@ just4tennis.com	JUST4Tennis	6
 justaballhop.ie	JustABallhop	6
 justaboutanything.co.za	Just About Anything	6
 justacorpse.com	Just A Corpse	6
-justaddbuoy.com	Buoy	11
+justaddbuoy.com	Buoy	24
 justaddclaws.myshopify.com	Just Add Claws	10
 justagent.myshopify.com	JUST A STORE	10
 justamericanjackets.com	Just American Jackets	6
@@ -113002,6 +113003,7 @@ lamarzoccousa.com	Lamarzoccousa	4
 lamax-electronics.com	LAMAX	22
 lambanhngon.com	lambanhngon.com	5
 lambda-eta-store.myshopify.com	Lambda Eta Store	10
+lambda.com	Lambda	2
 lambdaliterary.org	Lambdaliterary	4
 lamberts.gr	Lamberts	4
 lambertslately.com	Lambertslately	4
@@ -116903,7 +116905,7 @@ lolaand.myshopify.com	Lola & The Vibe	10
 lolaandtheboys.com	Lola + The Boys	24
 lolabean-yarn-co.myshopify.com	LolaBean Yarn Co.	10
 lolabeauty.com	lo la	24
-lolablankets.com	Lola Blankets	9
+lolablankets.com	Lola Blankets	24
 lolacasademunt.com	Lolacasademunt	24
 lolacompany.com	lolacompany.com	16
 lolacosmetics.com.br	Lola Cosmetics	22
@@ -128689,6 +128691,7 @@ mzee.media	Mzee	4
 mznari.com	Mznari	4
 mzs.ru	mzs.ru	25
 mzskin.com	MZ SKIN Limited	24
+mzwallace.com	mzwallace.com	16
 mzwmvd-2h.myshopify.com	Sugar Me Sweet	10
 n-denkeiamericas.com	N-denkeiamericas	4
 n-e-a-s-y-j-u-n-g-l-e.myshopify.com	NEASYJUNGLE	10
@@ -149789,7 +149792,6 @@ ruigrokflowerbulbs.com	Ruigrok Flowerbulbs	6
 ruiruisquishy.com	ruirui	22
 ruisell.com	Ruisell	4
 ruiterhuiszierikzee.myshopify.com	Ruiterhuis Zierikzee	10
-ruizyrocaperfumeria.com	ruizyrocaperfumeria.com	8
 rujoboots.com	Rujo Boots	24
 rujutasheth.com	Rujuta Sheth	22
 ruka-hair.myshopify.com	Ruka Hair	10
@@ -151007,7 +151009,6 @@ saminasleep.com	SAMINA Sleep	6
 samiol.com	Samiol	24
 samion.com	Samion	4
 samiprimors.com	Samiprimors	4
-samirabijou.com.ar	samirabijou.com.ar	8
 samita.io	samita.io	14
 samiwatches.com	Samiwatches	4
 samjaymerch.myshopify.com	Sam Jay Store	10
@@ -163492,7 +163493,7 @@ suspensionmoto.com	suspensionmoto	22
 suspensiononly.myshopify.com	This Could Be Your Parts Store	8
 suspensionsyndicate.com	suspensionsyndicate.com	10
 suspicious-garage.myshopify.com	Suspicious Garage	10
-suspiciousantwerp.com	Suspicious Antwerp	9
+suspiciousantwerp.com	Suspicious Antwerp	24
 suspire.in	Suspire	24
 sussex-academy-school-store.myshopify.com	Sussex Academy School Store	10
 sussex-model-centre.co.uk	Sussex Model Centre	24
@@ -169806,7 +169807,7 @@ thermomix.com.au	thermomix.com.au	16
 thermos.com	thermos.com	14
 thermos.com.co	Thermos	22
 thermotile.al	THERMOTILE - The house of fire!	6
-thermoworks.com	ThermoWorks	24
+thermoworks.com	ThermoWorks	9
 theroastersdaughter.myshopify.com	The Roaster's Daughter Store	10
 theroasterspack.com	The Roasters Pack	22
 therockcrystalshop.com.au	The Rock Crystal Shop	6
@@ -177120,7 +177121,7 @@ vasallolacrosse.myshopify.com	VASALLO（バサロ）ラクロス｜公式ショ�
 vasansi.com	Vasansi Jaipur	22
 vasantagrand.com	Vasanta grand	22
 vasaprodavnica.rs	vasaprodavnica.rs	1
-vasbutor.hu	VASBÚTOR	24
+vasbutor.hu	VASBÚTOR	9
 vaschool.nl	Vaschool	4
 vasco-cigars.myshopify.com	Vasco Cigars	10
 vascsc.org	Science Shop	6
@@ -183240,7 +183241,7 @@ worldsbestwines.eu	WorldsBestWines.eu	6
 worldseedsupply.com	World Seed Supply	6
 worldshottestdrivers.com	World's Hottest Drivers	6
 worldsource.me	World Source	6
-worldspice.com	World Spice	9
+worldspice.com	World Spice	24
 worldsuperstore.myshopify.com	World Super Store	10
 worldsuperstorez.com	worldsuperstorez.com	1
 worldteaacademy.com	World Tea Academy	6
@@ -183354,7 +183355,7 @@ wpkoi.com	Wpkoi	4
 wpl-rc.com	WPL RC Official Store	22
 wplister.com	Wplister	4
 wplook.com	Wplook	4
-wpnews.pro	wpnews.pro	13
+wpnews.pro	wpnews.pro	15
 wpnova.io	WP NOVA	6
 wpnulled.pro	WP Nulled Pro	6
 wpnulledplugins.com	WP NULLED PLUGINS	6

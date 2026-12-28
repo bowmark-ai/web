@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 46b832b75512b9c5853e90d3fa73a6d0ac7fe13bf2dd5ed75e28ea66f1fdc3bc
-// 103 capabilities, 1352 providers, 8679 typed functions, 20 refused.
+// Manifest version: bd706f2d308c8dadc51d754586ddd8536fa3c6de523b9e4b39cc514d9b5f27d7
+// 103 capabilities, 1353 providers, 8681 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,091 sites under bowmark.sites, 691,842 functions, sharing 6,976 interface(s).
 //
@@ -108966,6 +108966,79 @@ interface LabcorpTestDetail extends LabcorpTestSummary {
      * the sku returned by `search`.
      */
     getTest(sku: string): Promise<LabcorpTestDetail>;
+  }
+}
+
+declare namespace BowmarkProvider_lambda_ai {
+  // ── Lambda — the unit's own declarations, verbatim ──
+interface LambdaInstancePrice {
+  gpu: string;
+  gpusPerInstance: number;
+  vramGbPerGpu: number | null;
+  vcpus: number | null;
+  ramGib: number | null;
+  storage: string | null;
+  usdPerGpuHour: number; // Before sales tax/VAT/GST.
+  usdPerInstanceHour: number; // usdPerGpuHour times gpusPerInstance.
+  url: string;
+}
+
+interface LambdaClusterPrice {
+  gpu: string;
+  duration: string; // e.g. "2 weeks – 1 year".
+  gpuCount: string; // Cluster size as printed, e.g. "16" or "256+".
+  usdPerGpuHour: number | null; // null = no published price; ask sales.
+  url: string;
+}
+
+interface LambdaInstanceArgs {
+  gpu?: string; // GPU words, e.g. "H100" or "B200".
+  page?: number;
+  limit?: number; // Rows per page, 1-100. Default 50.
+  gpusPerInstance?: number; // 1, 2, 4 or 8.
+}
+
+interface LambdaClusterArgs {
+  gpu?: string; // GPU words, e.g. "H100" or "B200".
+  page?: number;
+  limit?: number; // Rows per page, 1-100. Default 50.
+}
+
+interface LambdaInstancePage {
+  results: LambdaInstancePrice[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface LambdaClusterPage {
+  results: LambdaClusterPrice[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Lambda (lambda.ai, now lambda.com; formerly Lambda Labs), the GPU cloud, not AWS Lambda:
+   * on-demand GPU instance types with specs and hourly prices, and 1-Click Cluster prices.
+   */
+  interface Unit {
+    /**
+     * Lists Lambda's on-demand GPU instance types with VRAM, vCPUs, RAM, storage and the published
+     * price per GPU hour and per instance hour, filterable by GPU or GPU count: `{ gpu: "H100",
+     * gpusPerInstance: 8 }`.
+     */
+    listInstancePrices(args?: LambdaInstanceArgs): Promise<LambdaInstancePage>;
+
+    /**
+     * Lists Lambda's published 1-Click Cluster prices per GPU hour by GPU, commitment length and
+     * cluster size; a price of null means ask sales: `{ gpu: "B200" }`.
+     */
+    listClusterPrices(args?: LambdaClusterArgs): Promise<LambdaClusterPage>;
   }
 }
 
@@ -1247747,6 +1247820,7 @@ interface BowmarkProviders {
   kwworldwide: BowmarkProvider_kwworldwide.Unit;
   la_county_fbn: BowmarkProvider_la_county_fbn.Unit;
   labcorp: BowmarkProvider_labcorp.Unit;
+  lambda_ai: BowmarkProvider_lambda_ai.Unit;
   landmarkhw_com: BowmarkProvider_landmarkhw_com.Unit;
   landsend: BowmarkProvider_landsend.Unit;
   lanebryant: BowmarkProvider_lanebryant.Unit;

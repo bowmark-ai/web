@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,268 sites, generated 2026-12-28.
+# Every website Bowmark covers and the functions it has: 186,269 sites, generated 2026-12-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3489,6 +3489,7 @@
 = 90dc83cb getTicketPrice
 = 90dd4e5e compare_homes#6d195be3 get_area_guide#2a5496e1 get_home#d50b25b0 search_homes#bd6f09d7
 = 90e82d2b analyze_name#d42977d0 astro_chart#0d7aa483 bazi_chart#696d098f dream_lookup#d8135011 fengshui_zhai#433995bf hecai_score#56b50b62 hehun_score#51f3aebd huangli_day#969626a4 luban_ruler#496a65ab numerology_number#1987708e qimen_pan#692ef91f shengxiao_by_year#f3772b84 xingzuo_by_date#5bbe571a zeri_good_days#e2898f3b
+= 90ee68c3 listClusterPrices listInstancePrices
 = 90f18125 addToCart#eb0026a9 createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#415b3e5b removeFromCart#d4a153c1 resolveUrl#2ae161e6 searchProducts#976db662 searchViewMoreFilter#b5c6d43a
 = 9110cb69 categoryVideos channelVideos getChannel getPlaylist listCategories listChannelPlaylists liveStreams relatedVideos search trendingVideos video
 = 911ae02e getCategory#ade06cd9 getChat#e3e99ecd listCategories#36bfe66c listCategoryLeafs#36bfe66c listMainCategories#36bfe66c read#8b926dd8
@@ -101907,6 +101908,7 @@ gt12sx-wx.myshopify.com	a9af6443
 gt23k1-fd.myshopify.com	a9af6443
 gt351.com	bb34c1bd
 gt4pua-ub.myshopify.com	a9af6443
+gtarestoration.com	da39a3ee
 gtartistoo.com	05a9bb9e
 gtartistootattoo.com	bbc58b40
 gtatown.com	7f22f875
@@ -119157,6 +119159,7 @@ lamarzoccousa.com	05a9bb9e
 lamax-electronics.com	bbc58b40
 lambanhngon.com	cc480497
 lambda-eta-store.myshopify.com	a9af6443
+lambda.com	90ee68c3
 lambdaliterary.org	05a9bb9e
 lamberts.gr	05a9bb9e
 lambertslately.com	05a9bb9e
@@ -134844,6 +134847,7 @@ mzee.media	05a9bb9e
 mznari.com	05a9bb9e
 mzs.ru	877486cf
 mzskin.com	a8234137
+mzwallace.com	da39a3ee
 mzwmvd-2h.myshopify.com	a9af6443
 n-denkeiamericas.com	05a9bb9e
 n-e-a-s-y-j-u-n-g-l-e.myshopify.com	a9af6443
@@ -155944,7 +155948,6 @@ ruigrokflowerbulbs.com	bb34c1bd
 ruiruisquishy.com	bbc58b40
 ruisell.com	05a9bb9e
 ruiterhuiszierikzee.myshopify.com	a9af6443
-ruizyrocaperfumeria.com	c32228dc
 rujoboots.com	a8234137
 rujutasheth.com	bbc58b40
 ruka-hair.myshopify.com	a9af6443
@@ -157162,7 +157165,6 @@ saminasleep.com	bb34c1bd
 samiol.com	2e2c1a57
 samion.com	05a9bb9e
 samiprimors.com	05a9bb9e
-samirabijou.com.ar	c32228dc
 samita.io	97e5c747
 samiwatches.com	05a9bb9e
 samjaymerch.myshopify.com	a9af6443

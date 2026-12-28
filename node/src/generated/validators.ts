@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 46b832b75512b9c5853e90d3fa73a6d0ac7fe13bf2dd5ed75e28ea66f1fdc3bc
-// 8651 checked, 20 unchecked.
+// Manifest version: bd706f2d308c8dadc51d754586ddd8536fa3c6de523b9e4b39cc514d9b5f27d7
+// 8653 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "46b832b75512b9c5853e90d3fa73a6d0ac7fe13bf2dd5ed75e28ea66f1fdc3bc",
+  "version": "bd706f2d308c8dadc51d754586ddd8536fa3c6de523b9e4b39cc514d9b5f27d7",
   "units": {
     "address_validation": {
       "defs": {
@@ -155875,6 +155875,95 @@ export const VALIDATORS: ValidatorTable = {
         "read": "46581d821461a0f6",
         "search": "49af8f3642678d2d",
         "getTest": "64fc132e180dc7be"
+      }
+    },
+    "providers.lambda_ai": {
+      "defs": {
+        "LambdaClusterArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gpu",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "LambdaInstanceArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gpu",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "gpusPerInstance",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listInstancePrices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LambdaInstanceArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listClusterPrices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LambdaClusterArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "listInstancePrices": "139957468db93ac1",
+        "listClusterPrices": "9f56d9a051e240a6"
       }
     },
     "providers.landmarkhw_com": {

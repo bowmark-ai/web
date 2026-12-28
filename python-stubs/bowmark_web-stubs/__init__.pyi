@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 46b832b75512b9c5853e90d3fa73a6d0ac7fe13bf2dd5ed75e28ea66f1fdc3bc
-# 103 capabilities, 1352 providers, 8651 typed functions, 20 refused.
+# Manifest version: bd706f2d308c8dadc51d754586ddd8536fa3c6de523b9e4b39cc514d9b5f27d7
+# 103 capabilities, 1353 providers, 8653 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -74609,6 +74609,51 @@ class Prv_labcorp_LabcorpTestDetail_Out(TypedDict):
     metaTitle: str
     shortDescriptionHtml: str
     descriptionHtml: str
+
+class Prv_lambda_ai_LambdaInstanceArgs_In(TypedDict):
+    gpu: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+    gpusPerInstance: NotRequired[float]
+
+class Prv_lambda_ai_LambdaInstancePage_Out(TypedDict):
+    results: list[Prv_lambda_ai_LambdaInstancePrice_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_lambda_ai_LambdaInstancePrice_Out(TypedDict):
+    gpu: str
+    gpusPerInstance: float
+    vramGbPerGpu: float | None
+    vcpus: float | None
+    ramGib: float | None
+    storage: str | None
+    usdPerGpuHour: float
+    usdPerInstanceHour: float
+    url: str
+
+class Prv_lambda_ai_LambdaClusterArgs_In(TypedDict):
+    gpu: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_lambda_ai_LambdaClusterPage_Out(TypedDict):
+    results: list[Prv_lambda_ai_LambdaClusterPrice_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_lambda_ai_LambdaClusterPrice_Out(TypedDict):
+    gpu: str
+    duration: str
+    gpuCount: str
+    usdPerGpuHour: float | None
+    url: str
 
 class Prv_landmarkhw_com_LandmarkhwComOrderState_Out(TypedDict):
     code: str
@@ -178679,6 +178724,22 @@ class Prv_labcorp(Protocol):
         HTML. Pass the sku returned by `search`.
         """
 
+class Prv_lambda_ai(Protocol):
+    """Lambda (lambda.ai, now lambda.com; formerly Lambda Labs), the GPU cloud, not AWS Lambda:
+    on-demand GPU instance types with specs and hourly prices, and 1-Click Cluster prices.
+    """
+
+    async def listInstancePrices(self, args: Prv_lambda_ai_LambdaInstanceArgs_In | None = None, /) -> Prv_lambda_ai_LambdaInstancePage_Out:
+        """Lists Lambda's on-demand GPU instance types with VRAM, vCPUs, RAM, storage and the
+        published price per GPU hour and per instance hour, filterable by GPU or GPU count: `{
+        gpu: "H100", gpusPerInstance: 8 }`.
+        """
+
+    async def listClusterPrices(self, args: Prv_lambda_ai_LambdaClusterArgs_In | None = None, /) -> Prv_lambda_ai_LambdaClusterPage_Out:
+        """Lists Lambda's published 1-Click Cluster prices per GPU hour by GPU, commitment length
+        and cluster size; a price of null means ask sales: `{ gpu: "B200" }`.
+        """
+
 class Prv_landmarkhw_com(Protocol):
     """Landmark Home Warranty's public order-form choices: market states and property types,
     read from server-rendered bootstrap data.
@@ -211148,6 +211209,7 @@ class BowmarkProviders(Protocol):
     kwworldwide: Prv_kwworldwide
     la_county_fbn: Prv_la_county_fbn
     labcorp: Prv_labcorp
+    lambda_ai: Prv_lambda_ai
     landmarkhw_com: Prv_landmarkhw_com
     landsend: Prv_landsend
     lanebryant: Prv_lanebryant
