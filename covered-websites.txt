@@ -130659,7 +130659,7 @@ nextdaylocks.co.uk	nextdaylocks.co.uk	12
 nextdaypaint.co.uk	Next Day Paint	22
 nextdaysafety.com.au	Next Day Safety	6
 nextdayukmed.com	nextdayukmed.com	6
-nextdoor.com	Nextdoor — neighborhood feed, local recommendations and business pages	10
+nextdoor.com	Nextdoor — neighborhood feed, local recommendations and business pages	14
 nextdoorrecords.myshopify.com	Next Door Records	10
 nexteradigitalss.shop	Nexteradigitalss	4
 nexterahealth.net	Your one-spot access to quality wellbeing	6
@@ -152937,7 +152937,7 @@ seestation.myshopify.com	SeeStation	10
 seethewayisee.myshopify.com	SEE THE WAY I SEE	10
 seetronic.com	SEETRONIC	6
 seeworldgps.com	SEEWORLD	6
-seez.dk	seez.dk	60
+seez.dk	seez.dk	59
 sefam.com	Sefam Pvt. Ltd.	22
 sefaria.org	sefaria.org	14
 sefertorah.net	Sefer Torah	6

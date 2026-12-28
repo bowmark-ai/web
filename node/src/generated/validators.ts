@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: bd706f2d308c8dadc51d754586ddd8536fa3c6de523b9e4b39cc514d9b5f27d7
-// 8653 checked, 20 unchecked.
+// Manifest version: cfc5addb6a4d0a6ff1786fdd9a7324d5a93097a392c2c07ae4d54d9bbb833dc9
+// 8657 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "bd706f2d308c8dadc51d754586ddd8536fa3c6de523b9e4b39cc514d9b5f27d7",
+  "version": "cfc5addb6a4d0a6ff1786fdd9a7324d5a93097a392c2c07ae4d54d9bbb833dc9",
   "units": {
     "address_validation": {
       "defs": {
@@ -129291,13 +129291,13 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "031f969314ecc79a",
-        "getSearchSuggestions": "48acc47bb7ac1be9",
-        "listCategories": "38569d7e749efef5",
-        "browseCategory": "053c5d7ff4b31fe5",
-        "getProduct": "5d847dbdded0757a",
-        "getProductReviews": "63cf3797562bbc05",
-        "findStores": "0e8f04ae5e2c2516"
+        "searchProducts": "3cf750d6d1a366a2",
+        "getSearchSuggestions": "5c70dc2033f8b462",
+        "listCategories": "8f1147a0ce38d9a8",
+        "browseCategory": "94d6ae7cb73ac0b0",
+        "getProduct": "f379c2a7ee0a5f5c",
+        "getProductReviews": "0f3784ca7553733b",
+        "findStores": "562fec014b7c6b68"
       }
     },
     "providers.hobbylobby": {
@@ -190021,6 +190021,32 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "nextdoorCardSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "nextdoorEventsArgs": {
           "k": "object",
           "props": [
@@ -190030,6 +190056,25 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            }
+          ]
+        },
+        "nextdoorFeedArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -190102,6 +190147,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "nextdoorPostArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "nextdoorSearchArgs": {
           "k": "object",
           "props": [
@@ -190149,6 +190206,122 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getFeed": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nextdoorFeedArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getPost": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nextdoorPostArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "searchPosts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nextdoorCardSearchArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "searchForSale": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nextdoorCardSearchArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "findCity": [
           {
             "name": "args",
@@ -190242,16 +190415,20 @@ export const VALIDATORS: ValidatorTable = {
         "listDirectories": []
       },
       "digests": {
-        "findCity": "f88c190de1417f46",
-        "getCity": "7775807e42686234",
-        "listNeighborhoods": "c85e6d9b71ab5c0e",
-        "getNeighborhood": "214985fe2acb3070",
-        "listRecommendationTopics": "13d6c156c69ac1af",
-        "getLocalRecommendations": "fa663800f7d47abf",
-        "searchBusinesses": "217b3eb2683207a5",
-        "getBusinessPage": "a198df1a3c9b0935",
-        "listEvents": "0774f3a8ce048752",
-        "listDirectories": "352f0cb082b29186"
+        "getFeed": "8e58696096073c83",
+        "getPost": "2b76231e896e8e4e",
+        "searchPosts": "63e9e5c48567f22e",
+        "searchForSale": "63e9e5c48567f22e",
+        "findCity": "74ce46e13642f52f",
+        "getCity": "76a6b23cd4e8211f",
+        "listNeighborhoods": "a85d9ad2e1b26b51",
+        "getNeighborhood": "e178efc988df3a52",
+        "listRecommendationTopics": "09c2295aac7ad7ed",
+        "getLocalRecommendations": "faaa41ebbbf402d7",
+        "searchBusinesses": "d374221bf502b1da",
+        "getBusinessPage": "4dc1b2fc25f62157",
+        "listEvents": "53cb4818ff3f2502",
+        "listDirectories": "41d480e271f6595c"
       }
     },
     "providers.nfa_futures_org": {
@@ -195993,6 +196170,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -196818,43 +197002,43 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchRecipes": "2d0e7d4b29a63bd3",
-        "getRecipe": "f53c791f27d988f0",
-        "getAuthorRecipes": "468a7bdbad482a96",
-        "getCollection": "e894790a6137ed71",
-        "listFeaturedCollections": "a15be84628611d5b",
-        "getTopic": "182618f3438af9d4",
-        "listTopics": "b3d254794c26f12f",
-        "getArticle": "fe24dc2ccb12f5b8",
-        "getSeasonalGuide": "9a5f72b7460ebef3",
-        "getRecipeNotes": "ecd92c76c7ee86ae",
-        "getRelatedRecipes": "8558dccfa60e9563",
-        "getTrendingArticles": "c5c4b31b0f96084d",
-        "saveRecipe": "0df81eda0ab30e93",
-        "unsaveRecipe": "729ce4f6802b685c",
-        "rateRecipe": "c7a96b61fe881fd9",
-        "getMyRating": "322cc88787a4ccf7",
-        "markRecipeCooked": "f93172f6863af420",
-        "getCookedRecipes": "ecdc261f2ed40a76",
-        "getGroceryList": "57f77fa1917087e4",
-        "addToGroceryList": "6b04a8ec69f968e9",
-        "removeFromGroceryList": "d1cfd9e8d42ecfc1",
-        "clearGroceryList": "2393d8edb1ed6f1a",
-        "listRecipeBoxFolders": "483f8b1bf13cf984",
-        "createRecipeBoxFolder": "b13bd7b4f34030cc",
-        "renameRecipeBoxFolder": "27a9f50097f3fc7c",
-        "deleteRecipeBoxFolder": "54671a2e5ed63898",
-        "addRecipeToFolder": "2a9617ab7bf9f2e9",
-        "removeRecipeFromFolder": "04950d94ba5bbea5",
-        "createRecipeNote": "2c63d4f3771dd1b1",
-        "getMyNotes": "48fb95fa277bbd32",
-        "updateRecipeNote": "8734c12830fbc3ac",
-        "getSavedRecipes": "1521464a7a456afe",
-        "searchMyRecipeBox": "048b86416effe03c",
-        "getAccountProfile": "f4295c293d4b326d",
-        "deleteRecipeNote": "1aafbdd066570ee3",
-        "signup": "067693bdbd7eb726",
-        "confirmSignup": "9c083c505b1d2fba"
+        "searchRecipes": "0795cfd677a23f2a",
+        "getRecipe": "4cdbb7a73dbb7aef",
+        "getAuthorRecipes": "ab79d46fa89180c2",
+        "getCollection": "2068300d8fe3256e",
+        "listFeaturedCollections": "9e3deb21a4ea415f",
+        "getTopic": "da9d6e7e24a32ac0",
+        "listTopics": "45a89411add8f552",
+        "getArticle": "cfaa26bf6f16d1b7",
+        "getSeasonalGuide": "22a5f927a7c9bc18",
+        "getRecipeNotes": "ef65d01c32c58ad2",
+        "getRelatedRecipes": "286e882bcf9b4e67",
+        "getTrendingArticles": "d1a8ce89ff452afe",
+        "saveRecipe": "73a80ffbe890e20b",
+        "unsaveRecipe": "3f9254e5c104e0ee",
+        "rateRecipe": "37a9c9f09ea110a2",
+        "getMyRating": "f06456275e4c6d46",
+        "markRecipeCooked": "0d2b3efc9c89fb8c",
+        "getCookedRecipes": "93b21f5dbf709c9e",
+        "getGroceryList": "4c9a21d3c391e1d6",
+        "addToGroceryList": "0663ee9e816769d8",
+        "removeFromGroceryList": "ded518493d29cca3",
+        "clearGroceryList": "dd36b0caa749a3f9",
+        "listRecipeBoxFolders": "2c0c799aca0c90bf",
+        "createRecipeBoxFolder": "2b31db8f9bbc7404",
+        "renameRecipeBoxFolder": "92825796739e6d1f",
+        "deleteRecipeBoxFolder": "ebf11431cb4d877e",
+        "addRecipeToFolder": "cb6673d84998ffff",
+        "removeRecipeFromFolder": "1b0413855dfb752a",
+        "createRecipeNote": "a61aca7a51f696fd",
+        "getMyNotes": "8f0b901ab63858f6",
+        "updateRecipeNote": "af582b8c4a4b9928",
+        "getSavedRecipes": "0347973279916704",
+        "searchMyRecipeBox": "1d31dc64630babcb",
+        "getAccountProfile": "7c527415e9f596e6",
+        "deleteRecipeNote": "d3208b082d726834",
+        "signup": "6789b6bbf54c764b",
+        "confirmSignup": "7869f14eb5fecd74"
       }
     },
     "providers.nyt_games": {
@@ -230444,17 +230628,17 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "3cecb867954de552",
-        "getTitle": "d833aca437704c8d",
-        "getCriticReviews": "c677f395060ea3c1",
-        "getAudienceReviews": "c72e0c867dda32ce",
-        "getWhereToWatch": "28c77598e4c14f64",
-        "browseTitles": "e1bb9b2dfaba845a",
-        "getTvSeason": "6e0fe2200ef8543d",
-        "getTvEpisode": "f7ccc53740ccfcea",
-        "getCelebrity": "46bbd12ec99507ab",
-        "signup": "c5c58dbce5d4aedb",
-        "confirmSignup": "5f3b4a53da068cbc"
+        "search": "cdce717ab35745e5",
+        "getTitle": "1282b65fa854dc25",
+        "getCriticReviews": "9e994c9c4faea9e1",
+        "getAudienceReviews": "cb2d9736c1f6665b",
+        "getWhereToWatch": "9408e1243e78d217",
+        "browseTitles": "caa01f412f5add4e",
+        "getTvSeason": "414e1d9b4dd1bacb",
+        "getTvEpisode": "e1a04b5a26aa2ce8",
+        "getCelebrity": "965b1c92f499a197",
+        "signup": "5d3c1fdb4cd7e375",
+        "confirmSignup": "e7e96add6b8bc037"
       }
     },
     "providers.rover": {

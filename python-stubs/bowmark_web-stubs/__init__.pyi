@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: bd706f2d308c8dadc51d754586ddd8536fa3c6de523b9e4b39cc514d9b5f27d7
-# 103 capabilities, 1353 providers, 8653 typed functions, 20 refused.
+# Manifest version: cfc5addb6a4d0a6ff1786fdd9a7324d5a93097a392c2c07ae4d54d9bbb833dc9
+# 103 capabilities, 1353 providers, 8657 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -89783,6 +89783,42 @@ class Prv_newyorkpost_NypostHoroscope_Out(TypedDict):
     today: str
     yesterday: NotRequired[str]
 
+class Prv_nextdoor_nextdoorFeedArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_nextdoor_nextdoorCards_Out(TypedDict):
+    items: list[Prv_nextdoor_nextdoorCard_Out]
+    coverage: Prv_nextdoor_ListCoverage_Out
+
+class Prv_nextdoor_nextdoorCard_Out(TypedDict):
+    kind: str
+    title: str
+    description: str
+    url: str
+    imageUrl: str | None
+    neighborhood: str | None
+    price: str | None
+    currency: str | None
+    isFree: bool | None
+    isSold: bool | None
+
+class Prv_nextdoor_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_nextdoor_nextdoorPostArgs_In(TypedDict):
+    id: str
+
+class Prv_nextdoor_nextdoorCardSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
 class Prv_nextdoor_nextdoorFindCityArgs_In(TypedDict):
     query: str
 
@@ -89852,14 +89888,6 @@ class Prv_nextdoor_nextdoorNeighborhoodList_Out_neighborhoods_item_Out(TypedDict
     title: str
     url: str
     slug: str
-
-class Prv_nextdoor_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_nextdoor_nextdoorGetNeighborhoodArgs_In(TypedDict):
     slug: str
@@ -92573,10 +92601,20 @@ class Prv_nyt_cooking_NytCookingSearchArgs_In(TypedDict):
     cuisine: NotRequired[str]
     mealType: NotRequired[str]
     author: NotRequired[str]
+    after: NotRequired[str]
 
 class Prv_nyt_cooking_NytCookingSearchResult_Out(TypedDict):
     results: list[Any]
+    coverage: Prv_nyt_cooking_ListCoverage_Out
     warnings: NotRequired[list[str]]
+
+class Prv_nyt_cooking_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_nyt_cooking_NytCookingGetRecipeArgs_In(TypedDict):
     id: float | str
@@ -185818,6 +185856,18 @@ class Prv_nextdoor(Protocol):
     neighborhood feed, posts and messages through the caller's own sign-in.
     """
 
+    async def getFeed(self, args: Prv_nextdoor_nextdoorFeedArgs_In, opts: ConnectionOption | None = None, /) -> Prv_nextdoor_nextdoorCards_Out:
+        """Read the signed-in caller's neighborhood feed as cards (title, text, link, image)."""
+
+    async def getPost(self, args: Prv_nextdoor_nextdoorPostArgs_In, opts: ConnectionOption | None = None, /) -> Prv_nextdoor_nextdoorCard_Out:
+        """Read one post card by id or URL, as the signed-in caller."""
+
+    async def searchPosts(self, args: Prv_nextdoor_nextdoorCardSearchArgs_In, opts: ConnectionOption | None = None, /) -> Prv_nextdoor_nextdoorCards_Out:
+        """Search posts by keyword as the signed-in caller."""
+
+    async def searchForSale(self, args: Prv_nextdoor_nextdoorCardSearchArgs_In, opts: ConnectionOption | None = None, /) -> Prv_nextdoor_nextdoorCards_Out:
+        """Search the caller's local For Sale & Free listings by keyword, with price."""
+
     async def findCity(self, args: Prv_nextdoor_nextdoorFindCityArgs_In, /) -> Prv_nextdoor_nextdoorCityRef_Out:
         """Resolve a US city name ('Austin, TX') to its Nextdoor city slug and confirm the city
         page exists.
@@ -186926,8 +186976,8 @@ class Prv_nyt_cooking(Protocol):
     """Recipe search, recipe detail and Recipe Box/grocery-list actions on NYT Cooking."""
 
     async def searchRecipes(self, args: Prv_nyt_cooking_NytCookingSearchArgs_In, /) -> Prv_nyt_cooking_NytCookingSearchResult_Out:
-        """Runs the site's own recipe search with query and optional cuisine/mealType/author
-        filters, returning recipe and collection rows.
+        """Runs the site's own recipe search with a query and optional cuisine, mealType and author
+        filters, 48 recipe and collection rows a page.
         """
 
     async def getRecipe(self, args: Prv_nyt_cooking_NytCookingGetRecipeArgs_In, /) -> Prv_nyt_cooking_NytCookingRecipe_Out:
