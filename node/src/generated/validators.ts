@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 18c57f59c7c7ca5fb8328c7f6285b85c30ffb026b569f82610d6858d4d2b724f
-// 8650 checked, 20 unchecked.
+// Manifest version: 79a2bc7ef8f3c99cb31839f2a9a8fc8e6dd860d0ab79f017aa80040564eb5b98
+// 8651 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "18c57f59c7c7ca5fb8328c7f6285b85c30ffb026b569f82610d6858d4d2b724f",
+  "version": "79a2bc7ef8f3c99cb31839f2a9a8fc8e6dd860d0ab79f017aa80040564eb5b98",
   "units": {
     "address_validation": {
       "defs": {
@@ -119407,6 +119407,49 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "FindRecentlyOpenedArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "lat",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "lng",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "radiusKm",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "since",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "terms",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            }
+          ]
+        },
         "GeocodeAddressArgs": {
           "k": "object",
           "props": [
@@ -119850,6 +119893,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "findRecentlyOpened": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FindRecentlyOpenedArgs"
+            },
+            "optional": false
+          }
+        ],
         "geocodeAddress": [
           {
             "name": "args",
@@ -120119,24 +120172,25 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "suggestPlaces": "a42bbc0937a46eed",
-        "searchPlaces": "032763d5d788c124",
-        "searchNearby": "5907be62e79d42ea",
-        "geocodeAddress": "e15978b2d5343a27",
-        "reverseGeocode": "249d2ab12b27e947",
-        "getPlace": "e6b8a08d84117fe0",
-        "listReviews": "430838f4b4735d47",
-        "listRelatedPlaces": "4650528dc9ce4475",
-        "getDirections": "ea48cf952d5b4458",
-        "resolvePlaceUrl": "497f987ff284a84b",
-        "listPhotos": "14ef3080530eee46",
-        "getPopularTimes": "0b2be37f8124ba87",
-        "listSavedPlaces": "27277aff7d0ead7e",
-        "listMyContributions": "257cf99c85779cb8",
-        "savePlace": "a094c512c553c35c",
-        "writeReview": "eb4219154c3b0701",
-        "suggestPlaceEdit": "244ad4c080975432",
-        "addMissingPlace": "37cfa0a609f94b65"
+        "suggestPlaces": "b4c1e73aa51af01b",
+        "searchPlaces": "c78e70062d63e2ac",
+        "searchNearby": "ba9590fde6812968",
+        "findRecentlyOpened": "6bab00644cb58bcc",
+        "geocodeAddress": "00e684e87cbab18c",
+        "reverseGeocode": "d66d7b570e336b85",
+        "getPlace": "ee876895ce0f416b",
+        "listReviews": "79c95793fc2a3dea",
+        "listRelatedPlaces": "c2c71ad72fa6a94b",
+        "getDirections": "ce57396742efe5bc",
+        "resolvePlaceUrl": "da29419b8ebc4abd",
+        "listPhotos": "a3285cc9ceefca4e",
+        "getPopularTimes": "a8520e1efe6369fb",
+        "listSavedPlaces": "8c29d53bedb00f7c",
+        "listMyContributions": "b731472f8918bcca",
+        "savePlace": "31e088ee5fcab5a8",
+        "writeReview": "c0a20087e8d38a25",
+        "suggestPlaceEdit": "f29846cd4d5b159a",
+        "addMissingPlace": "b834ded895b90d65"
       }
     },
     "providers.google_news": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 18c57f59c7c7ca5fb8328c7f6285b85c30ffb026b569f82610d6858d4d2b724f
-# 103 capabilities, 1352 providers, 8650 typed functions, 20 refused.
+# Manifest version: 79a2bc7ef8f3c99cb31839f2a9a8fc8e6dd860d0ab79f017aa80040564eb5b98
+# 103 capabilities, 1352 providers, 8651 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -58096,6 +58096,71 @@ class Prv_google_maps_SearchNearbyArgs_In(TypedDict):
     lng: float
     limit: NotRequired[float]
     after: NotRequired[str]
+
+class Prv_google_maps_FindRecentlyOpenedArgs_In(TypedDict):
+    lat: float
+    lng: float
+    radiusKm: NotRequired[float]
+    since: NotRequired[str]
+    terms: NotRequired[Sequence[str]]
+
+class Prv_google_maps_RecentlyOpenedResult_Out(TypedDict):
+    places: list[Prv_google_maps_RecentlyOpenedPlace_Out]
+    searched: float
+    checked: float
+    unreviewed: float
+    notDated: float
+    warnings: list[str]
+
+class Prv_google_maps_RecentlyOpenedPlace_Out(TypedDict):
+    featureId: str
+    name: str
+    url: str
+    address: str
+    coordinates: Prv_google_maps_RecentlyOpenedPlace_Out_coordinates_u0_Out | None
+    categories: list[str]
+    rating: NotRequired[float]
+    reviewCount: NotRequired[float]
+    hours: NotRequired[list[Prv_google_maps_RecentlyOpenedPlace_Out_hours_item_Out]]
+    openStatus: NotRequired[str]
+    placeId: NotRequired[str]
+    cid: NotRequired[str]
+    website: NotRequired[str]
+    phone: NotRequired[str]
+    description: NotRequired[str]
+    image: NotRequired[str]
+    reviewsUrl: NotRequired[str]
+    streetAddress: NotRequired[str]
+    borough: NotRequired[str]
+    city: NotRequired[str]
+    postalCode: NotRequired[str]
+    state: NotRequired[str]
+    countryCode: NotRequired[str]
+    timezone: NotRequired[str]
+    orderOnlineUrl: NotRequired[str]
+    businessStatus: NotRequired[Literal["closed"] | Literal["temporarily_closed"]]
+    claimed: bool
+    priceRange: str | None
+    orderUrls: list[Prv_google_maps_RecentlyOpenedPlace_Out_orderUrls_item_Out]
+    tags: list[str]
+    about: str | None
+    streetAddressSupplement: str | None
+    firstReviewDate: str
+    distanceKm: float
+
+class Prv_google_maps_RecentlyOpenedPlace_Out_coordinates_u0_Out(TypedDict):
+    lat: float
+    lng: float
+
+class Prv_google_maps_RecentlyOpenedPlace_Out_hours_item_Out(TypedDict):
+    day: str
+    hours: list[str]
+    date: NotRequired[str]
+    holidayNote: NotRequired[str]
+
+class Prv_google_maps_RecentlyOpenedPlace_Out_orderUrls_item_Out(TypedDict):
+    url: str
+    platform: str
 
 class Prv_google_maps_GeocodeAddressArgs_In(TypedDict):
     address: str
@@ -171158,6 +171223,19 @@ class Prv_google_maps(Protocol):
         openStatus included. Without this, a coordinate query has nowhere to go on searchPlaces
         and Google answers from whichever city the request happens to exit near. `limit` (1-200,
         default 20), `after` and `rows.coverage` work as in searchPlaces.
+        """
+
+    async def findRecentlyOpened(self, args: Prv_google_maps_FindRecentlyOpenedArgs_In, /) -> Prv_google_maps_RecentlyOpenedResult_Out:
+        """Which food and drink places near a point opened recently, anywhere in the world, told by
+        the date of their FIRST Google review (no public license feed needed). Takes { lat, lng,
+        radiusKm?, since?, terms? }: radiusKm defaults to 6 and is at most 10, since is
+        "YYYY-MM-DD" (default 45 days ago), terms are the words searched for (default
+        restaurant, coffee shop, bakery, bar and the like; pass local words such as "taquería"
+        where they are used). Returns { places, searched, checked, unreviewed, notDated,
+        warnings }: each place has searchNearby's fields (name, address, coordinates,
+        categories, phone, website, reviewCount) plus firstReviewDate and distanceKm, newest
+        first. It is a sample, not a register: a place with no review yet is not listed, an
+        older business only now being reviewed can be, and the call takes up to about a minute.
         """
 
     async def geocodeAddress(self, args: Prv_google_maps_GeocodeAddressArgs_In, /) -> Prv_google_maps_GeocodeAddressResult_Out:

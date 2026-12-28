@@ -21,7 +21,9 @@
 //                      month (vic.gov.au)
 //   New South Wales    new liquor licences with their licensee, and council applications to build or
 //                      fit out a cafe, restaurant or bar (nsw.gov.au)
-// Anywhere else is refused with that list.
+//
+// Anywhere else (Mexico City, say) no public record is read: the places are those Google Maps shows
+// within 10 km whose FIRST Google review is inside the window, with the listing's phone.
 //
 // With `find: "pest-citations"` it lists instead the open places inspectors cited for rats, mice,
 // roaches or flies (Chicago and New York City only).
@@ -67,7 +69,7 @@ if (lat === null || lon === null) {
   const near = text(input.near);
   if (!near) throw new Error('Say where: { "near": "7551 W 99th St, Bridgeview, IL" } or { "lat": 41.71, "lon": -87.81 }.');
   const ukPostcode = /\b([A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2})\s*(,\s*(uk|united kingdom|england|scotland|wales))?$/i.exec(near)?.[1];
-  const abroad = !!ukPostcode || /,\s*(uk|united kingdom|england|scotland|wales|northern ireland|canada|australia)\s*$|,\s*(AB|ON)(\s+[A-Z]\d[A-Z]\s*\d[A-Z]\d)?\s*$|,\s*(VIC|NSW)(\s+\d{4})?\s*$/i.test(near);
+  const abroad = !!ukPostcode || /,\s*(uk|united kingdom|england|scotland|wales|northern ireland|canada|australia|m[eé]xico)\s*$|,\s*(AB|ON)(\s+[A-Z]\d[A-Z]\s*\d[A-Z]\d)?\s*$|,\s*(VIC|NSW)(\s+\d{4})?\s*$/i.test(near);
   let hit = null;
   if (ukPostcode) hit = await bowmark.providers.postcodes_io.lookup(ukPostcode).catch(() => null);
   if (!hit && !abroad) hit = await bowmark.providers.census.geocodeAddress(near);
@@ -108,7 +110,7 @@ const inToronto = miles(43.7, -79.39) <= radiusMiles + 15;
 // The two states meet on the Murray, so a point near the river asks both registers.
 const nearVictoria = lat > -39.2 && lat < -33.9 && lon > 140.9 && lon < 150.1;
 const nearNsw = lat > -37.6 && lat < -28.1 && lon > 140.9 && lon < 153.7;
-if (!inChicago && !nearIllinois && !inNyc && !nearFlorida && !nearTexas && !nearUk && !inCalgary && !inToronto && !nearVictoria && !nearNsw) throw new Error("find-new-openings covers Chicago, the rest of Illinois (liquor licenses), New York City, Florida, Texas, the United Kingdom, Calgary, Toronto, Victoria and New South Wales today; this point is outside them.");
+const noRecords = !(inChicago || nearIllinois || inNyc || nearFlorida || nearTexas || nearUk || inCalgary || inToronto || nearVictoria || nearNsw);
 const meters = Math.round(radiusMiles * 1609.34);
 
 const jsonBody = (page) => page?.json ?? JSON.parse(String(page?.content ?? "").replace(/^```\w*\n?|```[\s\S]*$/g, "").trim() || "null");
@@ -116,7 +118,7 @@ const read = async (url) => jsonBody(await bowmark.read.page(url, { maxChars: 30
 const title = (s) => text(s).replace(/\s+/g, " ").toLowerCase().replace(/(^|[\s('&/-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/'(S|T)\b/g, (_, a) => `'${a.toLowerCase()}`).replace(/\b(Llc|Inc|Bbq|Ii|Iii)\b/g, (x) => x.toUpperCase());
 const person = (n) => !!text(n) && !/\b(llc|inc|corp|corporation|company|co|ltd|lp|llp|lllp|trust|holdings|group|entity|enterprises?|management|hospitality|minor|owners|unknown|trus|investors?|investments?|fund|attached)\b|\d/i.test(n) && text(n).split(/\s+/).length >= 2;
 // Brands no independent would trade under, matched at the start of the name.
-const CHAIN = /^(liquorland|bws|dan murphy'?s|first choice liquor|vintage cellars|woolworths|coles|hungry jack'?s|red rooster|guzman y gomez|grill'?d|betty'?s burgers|nando'?s|boost juice|greggs|costa coffee|pret a manger|tesco|sainsbury'?s|caff[eè] nero|german doner kebab|mcdonald'?s|starbucks|dunkin'?|chipotle|wingstop|popeyes|domino'?s|pizza hut|kfc|taco bell|burger king|chick-fil-a|jimmy john'?s|jersey mike'?s|potbelly|panera|sweetgreen|culver'?s|portillo'?s|walgreens|cvs|7-?eleven|dollar (general|tree)|sam'?s club|applebee'?s|olive garden|buffalo wild wings|hooters|sonic drive|little caesars|firehouse subs|seven brew|7 brew|tim hortons|jack in the box|subway|whataburger|raising cane'?s|dairy queen|five guys|panda express|in-n-out|zaxby'?s|smoothie king|papa john'?s|marco'?s pizza)\b/i;
+const CHAIN = /^(liquorland|bws|dan murphy'?s|first choice liquor|vintage cellars|woolworths|coles|hungry jack'?s|red rooster|guzman y gomez|grill'?d|betty'?s burgers|nando'?s|boost juice|greggs|costa coffee|pret a manger|tesco|sainsbury'?s|caff[eè] nero|german doner kebab|mcdonald'?s|starbucks|oxxo|c[ií]rculo k|dunkin'?|chipotle|wingstop|popeyes|domino'?s|pizza hut|kfc|taco bell|burger king|chick-fil-a|jimmy john'?s|jersey mike'?s|potbelly|panera|sweetgreen|culver'?s|portillo'?s|walgreens|cvs|7-?eleven|dollar (general|tree)|sam'?s club|applebee'?s|olive garden|buffalo wild wings|hooters|sonic drive|little caesars|firehouse subs|seven brew|7 brew|tim hortons|jack in the box|subway|whataburger|raising cane'?s|dairy queen|five guys|panda express|in-n-out|zaxby'?s|smoothie king|papa john'?s|marco'?s pizza)\b/i;
 // Brands that are also everyday words or names count only when they are the whole name.
 const BRAND_ONLY = /^(costa|pret|co-?op|asda|lidl|subway|wendy'?s|chili'?s|shell|bp|mobil|marathon|speedway|circle k|casey'?s( general store)?|jewel([- ]osco)?|target|walmart|costco|aldi|hampton inn|hilton|hyatt|marriott|holiday inn)( (gas|gas station|food ?mart|mart|store|supercenter|sandwiches))?( ?#? ?\d+)?$/i;
 const COMPANY = /\b(pty|ltd|limited|proprietary|club|inc|incorporated|association|society|trust|holdings|group|company|corporation|rsl|league|co-?operative|council|university|school|church|foundation)\b/i;
@@ -541,6 +543,27 @@ if (find === "openings" && inNyc) {
   });
 }
 
+// ---- Anywhere without a public record: places whose first Google review is recent -----------
+// The boxes above take in neighbors with no record read (Ciudad Juárez, Oklahoma City, New Jersey).
+// `null` is a point outside the US; `undefined` is a lookup that failed, which changes nothing.
+const usState = await (async () => bowmark.providers.census.geographiesAtPoint({ latitude: lat, longitude: lon }))().then((g) => g?.state?.name ?? null).catch(() => undefined);
+const outsideStates = !(nearUk || inCalgary || inToronto || nearVictoria || nearNsw) && usState !== undefined && !["Illinois", "New York", "Florida", "Texas"].includes(usState);
+if (find === "openings" && (noRecords || outsideStates)) {
+  const FOOD = /restaurant|caf[eé]|coffee|espresso|\bbar\b|\bpub\b|\bbrew|bakery|pastry|patisserie|cake|donut|doughnut|bagel|churr|tortill|dessert|chocolate|ice cream|gelato|yogurt|pizz|taco|taquer|food|snack|brunch|breakfast|juice|\btea\b|\bdeli\b|market$|grocery|butcher|sandwich|burger|steak|diner|bistro|creperie|confection/i;
+  const NOT_FOOD = /barber|nail|brow|beauty|salon|marketing|school|supplier|equipment|wholesal/i;
+  await source("google-maps-first-review", async () => {
+    const asked = radiusMiles * 1.609344;
+    const r = await bowmark.providers.google_maps.findRecentlyOpened({ lat, lng: lon, radiusKm: Math.min(10, asked), since });
+    warnings.push(...r.warnings);
+    if (asked > 10) warnings.push("Here only places within 10 km of the point are searched.");
+    for (const p of r.places) {
+      if (p.firstReviewDate > until || !p.categories.some((c) => FOOD.test(c) && !NOT_FOOD.test(c))) continue;
+      add({ name: p.name, address: p.streetAddress || p.address, city: p.city ?? "", region: p.state || p.countryCode || "", postalCode: p.postalCode ?? "", distanceMiles: Math.round((p.distanceKm / 1.609344) * 10) / 10, event: "First Google review", date: p.firstReviewDate, owner: null, ownerTitle: null, phone: p.phone ?? null, source: "Google Maps reviews" });
+    }
+  });
+  warnings.push("No public record of new businesses is read here: these are places Google Maps shows whose first review is inside the window. A place with no review yet is not listed, and an older business only now being reviewed can be.");
+}
+
 if (found.some((r) => r.region === "TX" || r.region === "FL")) warnings.push("Distances for Texas and Florida places are to the center of their ZIP code, so a radius of a few miles takes or leaves whole ZIP codes.");
 if (found.some((r) => r.region === "ON")) warnings.push("Distances for Toronto places are to the middle of their postal area.");
 if (found.some((r) => ["UK", "AB", "ON", "VIC", "NSW"].includes(r.region))) warnings.push("find-local-business-contacts reads US phone numbers only, so look these places up on a map for a phone.");
@@ -587,6 +610,5 @@ if (accounts.length) {
 out = out.map(({ chain, account, planned, ...r }) => (planned ? r : { ...r, contactsInput: { company: r.name, address: r.address, town: r.city, region: r.region, postalCode: r.postalCode } }));
 if (total > out.length) warnings.push(`${total} places matched; the newest ${out.length} are returned. Raise input.limit (at most 500) or narrow the dates.`);
 // A point near a state line is only half covered, and an empty list must not read as none opening.
-const state = await (async () => bowmark.providers.census.geographiesAtPoint({ latitude: lat, longitude: lon }))().then((g) => g?.state?.name).catch(() => null);
-if (state && !["Illinois", "New York", "Florida", "Texas"].includes(state)) warnings.push(`This point is in ${state}. Only records from Illinois, New York, Florida and Texas are read, so places in ${state} are not listed.`);
+if (find !== "openings" && usState && !["Illinois", "New York"].includes(usState)) warnings.push(`This point is in ${usState}. Pest citations are read for Chicago and New York City only.`);
 return { places: out, total, chainsLeftOut, since, until, radiusMiles, areas, warnings };

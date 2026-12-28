@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 18c57f59c7c7ca5fb8328c7f6285b85c30ffb026b569f82610d6858d4d2b724f
-// 103 capabilities, 1352 providers, 8678 typed functions, 20 refused.
+// Manifest version: 79a2bc7ef8f3c99cb31839f2a9a8fc8e6dd860d0ab79f017aa80040564eb5b98
+// 103 capabilities, 1352 providers, 8679 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,091 sites under bowmark.sites, 691,842 functions, sharing 6,976 interface(s).
 //
@@ -84880,6 +84880,23 @@ interface SearchNearbyArgs {
   after?: string; // `coverage.nextCursor` of the last answer to the same search: the places after it.
 }
 
+interface FindRecentlyOpenedArgs {
+  lat: number;
+  lng: number;
+  radiusKm?: number; // default 6, at most 10
+  since?: string; // YYYY-MM-DD; default 45 days ago
+  terms?: string[]; // what to search for, at most 12
+}
+
+interface RecentlyOpenedResult {
+  places: RecentlyOpenedPlace[];
+  searched: number;
+  checked: number;
+  unreviewed: number;
+  notDated: number;
+  warnings: string[];
+}
+
 interface GeocodeAddressArgs {
   address: string;
 }
@@ -85119,6 +85136,44 @@ interface AddMissingPlaceResult {
   submitted: boolean;
 }
 
+interface RecentlyOpenedPlace {
+  featureId: string;
+  name: string;
+  url: string;
+  address: string;
+  coordinates: { lat: number; lng: number } | null;
+  categories: string[];
+  rating?: number;
+  reviewCount?: number; // absent = Google left it out: unknown, not zero
+  hours?: { day: string; hours: string[]; date?: string /* YYYY-MM-DD; only with holidayNote */; holidayNote?: string /* Google's own line on a holiday: "New Year's Eve hours" (hours are for that date only) or "… might affect these hours" (unconfirmed). */ }[];
+  openStatus?: string;
+  placeId?: string; // Places API id, "ChIJ…"
+  cid?: string;
+  website?: string;
+  phone?: string;
+  description?: string;
+  image?: string;
+  reviewsUrl?: string;
+  streetAddress?: string;
+  borough?: string;
+  city?: string;
+  postalCode?: string;
+  state?: string;
+  countryCode?: string;
+  timezone?: string;
+  orderOnlineUrl?: string;
+  businessStatus?: "closed" | "temporarily_closed"; // "closed" is permanent; absence never means open
+    // Always present; null / [] when Google's record carries nothing.
+  claimed: boolean; // false when Google shows "Claim this business"
+  priceRange: string | null; // "$$"; not seen on the anonymous door yet
+  orderUrls: { url: string; platform: string }[]; // platform "Google" for Google's own link
+  tags: string[]; // "Dine-in", "Takeout", "Delivery", … positive evidence only
+  about: string | null; // "Accessibility: Wheelchair accessible entrance, …"
+  streetAddressSupplement: string | null; // "Ste 480", "#503"
+  firstReviewDate: string;
+  distanceKm: number;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -85188,6 +85243,20 @@ interface ListCoverage {
      * `after` and `rows.coverage` work as in searchPlaces.
      */
     searchNearby(args: SearchNearbyArgs): Promise<SearchPlacesResult[]>;
+
+    /**
+     * Which food and drink places near a point opened recently, anywhere in the world, told by the
+     * date of their FIRST Google review (no public license feed needed). Takes { lat, lng,
+     * radiusKm?, since?, terms? }: radiusKm defaults to 6 and is at most 10, since is "YYYY-MM-DD"
+     * (default 45 days ago), terms are the words searched for (default restaurant, coffee shop,
+     * bakery, bar and the like; pass local words such as "taquería" where they are used). Returns
+     * { places, searched, checked, unreviewed, notDated, warnings }: each place has searchNearby's
+     * fields (name, address, coordinates, categories, phone, website, reviewCount) plus
+     * firstReviewDate and distanceKm, newest first. It is a sample, not a register: a place with
+     * no review yet is not listed, an older business only now being reviewed can be, and the call
+     * takes up to about a minute.
+     */
+    findRecentlyOpened(args: FindRecentlyOpenedArgs): Promise<RecentlyOpenedResult>;
 
     /**
      * A street address, a city, or a business name in — the matching Google Maps place, its
