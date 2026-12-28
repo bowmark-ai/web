@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,154 sites, generated 2026-12-27.
+# Every website Bowmark covers and the functions it has: 186,152 sites, generated 2026-12-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1494,6 +1494,7 @@
 = 3dca4520 getEvent getSchedule getSignUpTarget getTeacher listEvents listTeachers searchSite
 = 3dd69010 getMpSmtpBestsellers#599bdbd9 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#b0e82fb4 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 3dd96666 query_docs_filesystem_tokenomist#1c279d62 search_tokenomist#58af85d0 submit_feedback#7fd329e5
+= 3ddef2d2 getEvent getImage getPricing getSimilarImages getVideo listCollections listEditorialEvents listMusicPlaylists listPopularSearches searchImages searchMusic searchVideos
 = 3df05688 bookClass bookPrivateSession cancelBooking findStudio getClass getMyProfile getPrivateSession getPrivateSessionAvailability joinWaitlist listClasses listInstructors listLocations listMyBookings listMyPasses listOnDemandVideos listPricing listPrivateSessions listProducts listReviews listScheduleFilters updateMyProfile
 = 3e0f5e6b compare_cruise_lines#a44a8fcc compare_cruises#da1122b6 compare_ships#62ae97cc find_back_to_back_cruises#128eb12d find_deals#3e4d29ce find_my_cruise#67d8dea2 get_cruise_details#4828da80 get_entry_requirements#b0eefba3 get_port_calls#b7d4e94b get_port_guide#955e6f53 get_price_history#84952ea7 list_search_options#d6d83979 search_cruises#364cadd0 send_feedback#3990ffd2
 = 3e157600 find_leagues#811ecf6d find_players#bc189ebe find_teams#70513388 get_head_to_head#40868b22 get_league#64b4ec34 get_live_matches#3aef6b59 get_match#3484d550 get_matches#c300eeac get_player#ee401deb get_player_match_stats#00901adb get_standings#64b4ec34 get_team#17904ca2 get_top_players#c940e14c
@@ -2569,7 +2570,6 @@
 = 6b1db980 astro_clock#7ce31f87 compare_moments#75d63b41 find_players#e0102651 find_venues#3d984e6a get_event#f824a14f get_event_chart#f60c8676 get_event_compare#f824a14f get_event_conditions#f824a14f get_event_moments#57cf4d36 get_event_personnel#f824a14f get_event_read#35b61c16 get_lab#a6449078 get_player#c685f2c6 get_team#f824a14f get_venue#c685f2c6 list_changed_games#7e5259c2 list_events#1ba11985 list_leagues#4b7d04fc list_sports#a6449078 list_teams#7e5259c2 sky_now#7e5259c2 venue_clock#f51875cd venue_conditions#f51875cd
 = 6b265825 excerpt_text#0303f0cd get_config#ba2d31a2 get_count#a8b87f16 get_metadata#b70dc87a get_testimonials#5966bae8 process_numbers#27b97445 render#c032b867 search_users#312c968a spawn_process#4508cbe3 update_user#162cc096
 = 6b4dbeaa search-circuits#ade34216 search-hotels#7b3c2e3a search-packages#66ee05d5
-= 6b5244f6 getEvent getImage getSimilarImages getVideo listEditorialEvents listPopularSearches searchImages searchVideos
 = 6b657db0 estimate_ai_footprint#e75eeaa4 make_ai_use_card#beea2351 read_ai_environment_guide#6772774e search_ai_environment_guides#c2966ba1
 = 6b78c7b4 browse_subject#e2d86ff0 get_chapter#dcfa0042 get_commentaries#8af633b8 get_plan#3b75b595 get_verse#b6436868 hebrew_word#dc540065 list_books#17f14ed5 list_subjects#8db60d25
 = 6b7e851c addToCart#b8392eb6 createCart#50771620 getCachedCurrency#36bfe66c getCheckAgeVerifiedOrNot#80bcc582 getInpostShippingMethodBadge#36bfe66c getMpBlogPostLikes#8e894db1 getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmMostviewedBundlePacks#0b657af3 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c listMpBlogComments#a3cbe3b1 listMpBlogMonthlyArchive#bc30c4cb listMpBlogProducts#606f7608 listMpBlogTags#d3c6efeb listMpBlogTopics#d3c6efeb listPickupLocations#c8bb71b4 listXsearchBestsellerProducts#5966bae8 read#dffc723c removeFromCart#8841f2c2 resolveUrl#2ae161e6 searchProducts#5ac04471 searchXsearchBlogs#c699f635 searchXsearchBrands#d4a10546
@@ -3745,7 +3745,6 @@
 = 9d072104 carrier_history#5cbe2936 lookup_carrier#6f0b25f4 recent_changes#fde4e059
 = 9d09f02d getProduct listCategory listReviews listShopProducts search
 = 9d0cd003 batchInfo#f35b40dd getAsn#a2640643 getDomains#d3911682 getInfo#c7b3424b getStatus#a6449078
-= 9d0f8cd7 get_author#b39b56fe get_paper#fe09d75b get_paper_key_findings#fe09d75b get_popular_papers#94cbb896 list_categories#a6449078 search_authors#50df3c3e search_papers#ed399f0d
 = 9d3e8057 getGame getRecommendations getUsersLibrary listPopularGames searchGames
 = 9d451b75 request_demo_927679_0#bfa45d1c watch_demo_935980_1#e9d9799d
 = 9d4bd9f0 checkSession findHotels getAccount getAwardAvailability getDeals getHonorsPrograms getHotel getHotelDetails getHotelReviews getLoyaltyAccount getOffer getProfile getReservation getRoomRates listActivity listCreditCards listMyOffers listMyStays listOffers quoteStay removeAddress removeEmail removePhone requestNameChange saveAddress saveEmail savePhone saveSpecialAccounts search searchHotels signIn suggestPlaces updateUsername
@@ -4143,7 +4142,6 @@
 = adde07cf getJobDetails searchJobs
 = ade7a4bb get_operator_monthly_invoice#e5a98304
 = ae01360a getBlock#d109f7d0 getInfo#36bfe66c listMenu#5ab5e3ec listRelatedByCategory#dfb1c97f read#17e7d2d8
-= ae0fd60e bilan_integration#99a57e5e chercher_creneaux_test#89d928b2 construire_lien_reservation#e46f7d67 demander_acces#a6449078 envoyer_webhook_test#f794213c guide_integration#765f090e lire_calendrier_test#9f59c7e6 pousser_creneaux_test#1d2183ef valider_creneaux#ec1d1ffb valider_signature#2d7ec14c
 = ae1326c6 conditions_compare_days#78898c54 conditions_get_day#b23c3c76 places_get_profile#5cfb32be places_search#3dab99ec spots_find_best#95047685 tides_get_table#83dabbb9
 = ae152d82 search_events#67ce2c48
 = ae29e85d browse_by_brand#c1babcec browse_by_category#8aaec1bd create_in_stock_alert#4d087584 create_price_alert#77a39cef get_price_drops#142891fa get_price_forecast#b9085858 get_price_history#aa93be9a get_price_statistics#b9085858 get_product#b9085858 get_similar_products#bd9070ef register_api_key#bd87384f search_products#121f13cf
@@ -54678,7 +54676,6 @@ amesworldwide.com	a8234137
 amet.com.au	bb34c1bd
 amethysthome.com	a8234137
 amethystmoon.com.au	bb34c1bd
-ametron.com	2964fd5f
 ameyalli.myshopify.com	a9af6443
 amezonco.com	a9af6443
 amfar.myshopify.com	a9af6443
@@ -55913,7 +55910,6 @@ anyandallgraphics.myshopify.com	a9af6443
 anyas-shop.com	bbc58b40
 anybody.hu	99ceb26b
 anybodycanbake.com	bb34c1bd
-anybuddyapp.com	ae0fd60e
 anycarmats.com	05a9bb9e
 anycubic.com	97e5c747
 anycubic.es	8b50d914
@@ -57795,7 +57791,6 @@ arweave.net	906581d5
 arwuk.com	05a9bb9e
 arxiv.gg	3eb5d4ad
 arxiv.org	922743a5
-arxivlens.com	9d0f8cd7
 arxsciences.com	bb34c1bd
 arya-clothing-store.myshopify.com	a9af6443
 aryaa-organic-9518.myshopify.com	a9af6443
@@ -63991,7 +63986,6 @@ bigshoes.com	a8234137
 bigskyentertainment.com.au	bb34c1bd
 bigskyorchestra.myshopify.com	a9af6443
 bigsonline.com	97e5c747
-bigstep.ro	357f4ac8
 bigstufftpm.com	bb34c1bd
 bigsupps.site	bbc58b40
 bigtags.myshopify.com	a9af6443
@@ -98335,7 +98329,7 @@ gettomncn.myshopify.com	a9af6443
 gettr.com	d2ef00be
 gettransfer.ca	bb34c1bd
 gettrumpwatches.com	bbc58b40
-gettyimages.com	6b5244f6
+gettyimages.com	3ddef2d2
 gettysburg-print-frame.myshopify.com	a9af6443
 getultimatenow.com	bbc58b40
 getuniqcli.com	ccc96706
@@ -113673,6 +113667,7 @@ jtekt-toyoda.co.id	bb34c1bd
 jtime.is	05a9bb9e
 jtimothys.com	bb34c1bd
 jtolliver.myshopify.com	a9af6443
+jtopia.co.jp	da39a3ee
 jtribble.com	bb34c1bd
 jtsouldesigns.com	bb34c1bd
 jtsoutdoorfabrics.com	a8234137
@@ -120526,6 +120521,7 @@ lemonade.com	25a98366
 lemonadedolls.com	bbc58b40
 lemondedubain.com	bbc58b40
 lemongrass-aubergine.myshopify.com	a9af6443
+lemongrassasianbistro.com	da39a3ee
 lemongrassdayspaonline.com	bb34c1bd
 lemonjoyclay.myshopify.com	a9af6443
 lemonlaine.myshopify.com	a9af6443

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: bce4b4ec88147bf131513f6d50b90cb7469565f39bb164b8d47d970e7ca6d0e3
-// 103 capabilities, 1346 providers, 8610 typed functions, 20 refused.
+// Manifest version: a3cf55514b5597d48c751e81dbdaa3e6d945e7c3547c1e460cb5caf6fb7e2519
+// 103 capabilities, 1346 providers, 8614 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,980 sites under bowmark.sites, 687,106 functions, sharing 6,902 interface(s).
 //
@@ -19323,6 +19323,7 @@ interface ArticleSearchArgs {
   query: string;
   limit?: number; // 1-48, default 24
   country?: "US" | "CA";
+  after?: string; // coverage.nextCursor of an earlier answer to the same search
 }
 
 interface ArticleSearchRow {
@@ -19337,8 +19338,9 @@ interface ArticleSearchRow {
 
 interface ArticleSearchResult {
   query: string;
-  totalGroups: number;
+  totalGroups: number; // designs that matched; one design is a row for each of its colourways
   products: ArticleSearchRow[];
+  coverage: ListCoverage; // available is null: Article counts designs (totalGroups), not rows
 }
 
 interface ArticlePrice {
@@ -19374,6 +19376,15 @@ interface ArticleProduct {
   assemblyInstructionsUrl: string | null;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Article (article.com) modern furniture: search the catalog, then read one product's price,
    * dimensions, materials, stock and colourways.
@@ -19389,7 +19400,8 @@ interface ArticleProduct {
 
     /**
      * Search Article's furniture catalog by free text (e.g. 'sofa', 'oak dining table'). Rows
-     * carry productId, title, current price (dollars) and url.
+     * carry productId, title, current price (dollars) and url. Pass `coverage.nextCursor` back as
+     * `after` for the next products, to the last design.
      */
     searchProducts(args: ArticleSearchArgs): Promise<ArticleSearchResult>;
 
@@ -61525,13 +61537,16 @@ interface ebayProfile {
      * buying option (auction/fixed-price/best-offer), seller and the item's own ebay.com URL. No
      * key needed: without one (or with a key eBay refuses) it reads eBay's own www.ebay.com pages
      * in a browser (slower, ~30-45 s; seller null on search rows); your eBay OAuth key uses the
-     * Browse API. `limit` caps the row count (default 20, ceiling 200). `marketplace: "DE"`
-     * searches the German marketplace, ebay.de, instead — euro prices and ebay.de URLs; with no
-     * key that reads ebay.de's own search page. `source` on each result says which door answered;
-     * `source: "api"` forces the Browse API (never falls back), `source: "site"` forces eBay's own
-     * page (never spends the key).
+     * Browse API. `limit` caps the row count (default 20, ceiling 200). The array also carries
+     * `coverage`: pass `rows.coverage?.nextCursor` back as `after`, with the same `query` and
+     * `marketplace`, for the next listings, as far as eBay lists them (about 10,000 of a search).
+     * `coverage` does not survive `JSON.stringify(rows)`, so read it before returning the rows.
+     * `marketplace: "DE"` searches the German marketplace, ebay.de, instead — euro prices and
+     * ebay.de URLs; with no key that reads ebay.de's own search page. `source` on each result says
+     * which door answered; `source: "api"` forces the Browse API (never falls back), `source:
+     * "site"` forces eBay's own page (never spends the key).
      */
-    search(args: string | {query: string, limit?: number, marketplace?: "US" | "DE", source?: "api" | "site"}): Promise<ebayItem[]>;
+    search(args: string | {query: string, limit?: number, marketplace?: "US" | "DE", source?: "api" | "site", after?: string /* coverage.nextCursor of an earlier answer to the same search */}): Promise<ebayItem[]>;
 
     /**
      * Reads one eBay listing through the documented Browse API by item id (`137474897118`, or
@@ -68806,6 +68821,7 @@ interface FareharborSearchItemsArgs {
   operator: string; // Operator shortname — the segment after /embeds/book/ in a FareHarbor url, e.g. "sail-nyc". A booking url is accepted too.
   query?: string; // Words that must all appear in the item name or headline.
   limit?: number; // Max items returned (default 50, max 200).
+  after?: string; // coverage.nextCursor of an earlier answer to the same search.
 }
 
 interface FareharborItemArgs {
@@ -68840,6 +68856,7 @@ interface FareharborItemSearch {
   operator: FareharborOperator;
   items: FareharborItem[];
   total: number;
+  coverage: ListCoverage;
 }
 
 interface FareharborLocation {
@@ -68965,6 +68982,15 @@ interface FareharborBookingResult {
   checkoutUrl: string; // Where a person pays, if the slot needs payment. This function never pays.
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * FareHarbor tour, activity and cruise booking pages: find an operator, list its tours, check
    * live availability by date, and book or cancel a reservation.
@@ -68973,7 +68999,8 @@ interface FareharborBookingResult {
     /**
      * Lists every tour, activity or rental a FareHarbor operator sells (e.g. { operator:
      * "sail-nyc" }), optionally filtered by words in the name. Returns each item's id, name,
-     * headline, image and booking url.
+     * headline, image and booking url. Pass `coverage.nextCursor` back as `after` for the next
+     * items, to the last one.
      */
     searchItems(args: FareharborSearchItemsArgs): Promise<FareharborItemSearch>;
 
@@ -78420,11 +78447,77 @@ interface GettyPopularSearches {
   results: { rank: number; query: string; url: string }[];
 }
 
+interface GettyCollectionsArgs {
+  query?: string;
+}
+
+interface GettyCollections {
+  results: { name: string; codes: string[]; description: string | null; url: string }[];
+  total: number;
+}
+
+interface GettyPricing {
+  plans: { name: string; audience: string | null; summary: string | null; monthlyPrice: number | null; priceText: string | null; pricePerImage: number | null; billing: string | null; highlights: string[]; url: string | null }[];
+}
+
+interface GettySearchMusicArgs {
+  query?: string;
+  genre?: string;
+  mood?: string;
+  page?: number;
+}
+
+interface GettyMusicPage {
+  results: { id: string; title: string; artist: string | null; durationSeconds: number | null; bpm: number | null; genres: string[]; moods: string[]; explicit: boolean }[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface GettyMusicPlaylistsArgs {
+  type?: "genre" | "mood" | "theme" | "decade";
+  query?: string;
+}
+
+interface GettyMusicPlaylists {
+  results: { id: string; name: string; type: string; trackCount: number | null; url: string }[];
+  total: number;
+}
+
   /**
    * Getty Images: search stock and editorial photos, illustrations and video clips, and read one
    * image's or clip's details.
    */
   interface Unit {
+    /**
+     * Searches the royalty-free music on Getty Images (by Triple Scoop Music) by phrase, genre or
+     * mood, 40 tracks a page with the site's total: id, title, artist, length, BPM, genre and mood
+     * ids and an explicit flag. results is [] when nothing matches.
+     */
+    searchMusic(args: GettySearchMusicArgs): Promise<GettyMusicPage>;
+
+    /**
+     * Lists Getty Images' music playlists by genre, mood, theme and decade: id, name, type, track
+     * count and url. A genre or mood id works as searchMusic's genre or mood.
+     */
+    listMusicPlaylists(args?: GettyMusicPlaylistsArgs): Promise<GettyMusicPlaylists>;
+
+    /**
+     * Lists Getty Images' editorial collections (agencies, clubs, publishers and archives, A-Z):
+     * name, collection codes, description and the search page url. Optional query filters by name,
+     * code or description.
+     */
+    listCollections(args?: GettyCollectionsArgs): Promise<GettyCollections>;
+
+    /**
+     * Reads Getty Images' published subscription plans: each plan's name, audience, monthly price
+     * and per-image price as shown (null where pricing is custom), billing term, highlights and
+     * purchase link. Reads only; buys nothing.
+     */
+    getPricing(): Promise<GettyPricing>;
+
     /**
      * Lists the images Getty shows as similar to one image (the 'more like this' strip on its
      * page): id, title, page url and preview.
@@ -113771,6 +113864,7 @@ declare namespace BowmarkProvider_lowes {
 interface LowesSearchArgs {
   query: string; // what a shopper types into Lowe's search, e.g. "cordless drill"
   limit?: number; // at most 24 (one results page)
+  after?: string; // coverage.nextCursor of an earlier answer to the same search
 }
 
 interface LowesProduct {
@@ -113792,6 +113886,7 @@ interface LowesSearchResult {
   query: string;
   totalResults: number | null;
   products: LowesProduct[];
+  coverage: ListCoverage;
 }
 
 interface LowesGetProductArgs {
@@ -113993,15 +114088,25 @@ interface LowesQuestionsResult {
   questions: LowesQuestion[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Search Lowe's (lowes.com) product catalog — tools, hardware, appliances, home improvement —
    * and get each listing's price, brand, model, item number, rating and link.
    */
   interface Unit {
     /**
-     * Searches Lowe's product catalog for a shopper's query (e.g. "cordless drill") and returns
-     * the first page of listings with price, was-price, brand, model, item number, rating, review
-     * count, image and product link. A real browser load, so expect 15-40 s.
+     * Searches Lowe's product catalog for a shopper's query (e.g. "cordless drill") and returns 24
+     * listings a page with price, was-price, brand, model, item number, rating, review count,
+     * image and product link. Pass `coverage.nextCursor` back as `after` for the next ones, to the
+     * last. A real browser load, so expect 15-40 s.
      */
     search(args: LowesSearchArgs): Promise<LowesSearchResult>;
 
@@ -114863,11 +114968,13 @@ interface LyrecoProduct {
   /** Lyreco's Swedish B2B office supplies webshop — search and per-product guest pricing. */
   interface Unit {
     /**
-     * Runs Lyreco's Swedish webshop search for office supplies and returns the first 12 matching
-     * product rows (product name, product URL, thumbnail image), dedup by URL. The array's
-     * `coverage.available` is how many products the search found.
+     * Runs Lyreco's Swedish webshop search for office supplies and returns 12 matching products a
+     * page (product name, product URL, thumbnail image), dedup by URL. `rows.coverage.available`
+     * is how many products the search found; pass `rows.coverage.nextCursor` back as `after`, with
+     * the same `query`, for the next 12: `search({ query: "penna", after })`. It is null on the
+     * last page.
      */
-    search(query: string): Promise<LyrecoSearchResult[]>;
+    search(query: string | {query: string, after?: string /* `coverage.nextCursor` of an earlier answer for the same query, unchanged */}): Promise<LyrecoSearchResult[]>;
 
     /**
      * Reads one product's detail page and returns its live guest pricing — every priced offer on
@@ -115116,9 +115223,15 @@ interface MagicMadhouseProduct {
      * stock — not prose scraped from a product page. availableToSell is the store's own inventory
      * count; its product page words stock differently ("10+ in stock" on the quantity picker) and
      * does not show this number, so say it is the store's count, not what the page shows. null
-     * means the store does not report a count for that product, not that it is out of stock.
+     * means the store does not report a count for that product, not that it is out of stock. Fifty
+     * products a page, best matches first: pass `rows.coverage.nextCursor` back as `after`, with
+     * the same `query`, for the next 50 (`searchProducts({ query: "pokemon", after })`); it is
+     * null at the end. A long walk can repeat a product (match on `id`) or run out before the
+     * count the store gives; its last answer then says `source-cap`, not `complete`, and a
+     * narrower query finds the rest. `rows.coverage.available` is how many the store counts, null
+     * for a search past the 10,000 where it stops counting.
      */
-    searchProducts(query: string): Promise<MagicMadhouseProduct[]>;
+    searchProducts(query: string | {query: string, after?: string /* `coverage.nextCursor` of an earlier answer for the same query, unchanged */}): Promise<MagicMadhouseProduct[]>;
   }
 }
 
@@ -135441,7 +135554,8 @@ declare namespace BowmarkProvider_open_library {
   // ── Open Library — the unit's own declarations, verbatim ──
 interface open_librarySearchOptions {
   limit?: number; // 1-100, default 10
-  page?: number; // 1-based, default 1
+  page?: number; // 1-based, default 1; not together with after
+  after?: string; // coverage.nextCursor of an earlier answer to the same search
 }
 
 interface open_librarySearchHit {
@@ -135465,6 +135579,7 @@ interface open_librarySearchResults {
   query: string;
   totalResults: number;
   works: open_librarySearchHit[];
+  coverage: ListCoverage;
 }
 
 interface open_libraryAuthorRef {
@@ -135489,6 +135604,15 @@ interface open_libraryWork {
   url: string;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Open Library (Internet Archive) books — search works by title, author or subject, and read
    * one work's description, authors, subjects and cover.
@@ -135497,7 +135621,8 @@ interface open_libraryWork {
     /**
      * Searches Open Library's book catalogue by title, author, subject or ISBN ("fantastic mr
      * fox", "roald dahl"), returning each work's id, authors, first publish year, edition count,
-     * subjects, ebook access and cover. Its `workId` goes to getWork.
+     * subjects, ebook access and cover. Its `workId` goes to getWork. Pass `coverage.nextCursor`
+     * back as `after` for the next works, to the last one.
      */
     search(query: string, opts?: open_librarySearchOptions): Promise<open_librarySearchResults>;
 
@@ -136126,8 +136251,8 @@ interface OpenTableBookingStatus {
      * `time` on `date` for `partySize`, with OpenTable's own booking link per time, plus the
      * restaurant's details. Each slot carries `checkout`, a handoff URL the person opens to
      * reserve that time themselves (Bowmark never books). `slots: []` is a real "nothing open",
-     * and `noTimes` says why (full, not on sale yet, party too big). A real browser load, so
-     * expect 15-40 s.
+     * and `noTimes` says why (full, not on sale yet, party too big, or a restaurant OpenTable
+     * lists but takes no bookings for). A real browser load, so expect 15-40 s.
      */
     checkAvailability(args: OpenTableAvailabilityArgs): Promise<OpenTableAvailability>;
 
@@ -136853,6 +136978,7 @@ interface ottoSearchResult {
 interface ottoSearchQuery {
   query: string;
   limit?: number;
+  after?: string; // coverage.nextCursor of an earlier answer to the same search
 }
 
   /** German online marketplace — fashion, furniture, electronics and more. */
@@ -136885,9 +137011,12 @@ interface ottoSearchQuery {
      * retrieval-type token, verbatim — observed "lexical" / "hybrid" / "lexicalSemantic" when the
      * row matched the query's words, and "semantic" when it did not and the site is showing
      * similar items instead (OTTO's engine almost never returns a hard empty result); "unknown" on
-     * a sponsored row, which carries none. Returns one page (up to ~120 rows); `totalCount` on
-     * each row is the site's own total match count across every page. Every row's `url` feeds
-     * `getProduct` directly, marketplace sellers' included.
+     * a sponsored row, which carries none. Returns one page (up to ~120 rows, sponsored ones among
+     * them); `totalCount` on each row is the site's own total match count across every page. The
+     * array also carries `coverage`: pass `rows.coverage?.nextCursor` back as `after`, with the
+     * same `query`, for the rows after these (without the sponsored ones), to OTTO's last.
+     * `coverage` does not survive `JSON.stringify(rows)`, so read it before returning the rows.
+     * Every row's `url` feeds `getProduct` directly, marketplace sellers' included.
      */
     search(query: ottoSearchQuery): Promise<ottoSearchResult[]>;
   }
@@ -149079,12 +149208,14 @@ interface RakutenStore {
 interface RakutenSearchArgs {
   query: string;
   limit?: number; // 1-50, default 10.
+  after?: string; // coverage.nextCursor of an earlier answer to the same search
 }
 
 interface RakutenSearchResult {
   query: string;
   totalCount: number | null;
   stores: RakutenStore[];
+  coverage: ListCoverage; // source-cap at the end: Rakuten lists fewer stores than it counts
 }
 
 interface RakutenStoreDetail {
@@ -149113,6 +149244,15 @@ interface RakutenStoreCoupons {
   warnings: string[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Rakuten (formerly Ebates), the US cash-back shopping portal — find which stores Rakuten pays
    * cash back at and the current rate for each, then read one store's offer.
@@ -149135,7 +149275,8 @@ interface RakutenStoreCoupons {
     /**
      * Searches Rakuten's store directory by store or brand name the way its search box does and
      * returns each matching store with its current cash-back rate, offer line, logo and Rakuten
-     * url.
+     * url. Pass `coverage.nextCursor` back as `after` for the next stores, as far as Rakuten lists
+     * them.
      */
     search(args: RakutenSearchArgs): Promise<RakutenSearchResult>;
   }
@@ -199617,6 +199758,7 @@ declare namespace BowmarkProvider_x {
 interface UserTimelineArgs {
   handle: string;
   limit?: number; // posts to collect, 1 or more; default 10
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same handle, unchanged
 }
 
 interface GetPostRepliesArgs {
@@ -199853,7 +199995,10 @@ interface XUploadProfilePictureResult {
      * Returns a public user's recent tweets from their timeline, paging until `limit` (default
      * 10). The array also carries `coverage` (how many came back and why it stopped; X states no
      * total): `source-failed` means X's public mirror stopped answering, with a warning, so fewer
-     * came back than the account has. There is no cursor: raise `limit` for more.
+     * came back than the account has. For older posts pass `rows.coverage?.nextCursor` back as
+     * `after`, with the same `handle` (the list is re-read and the posts already returned are
+     * skipped by id, up to 800 in all). `coverage` does not survive `JSON.stringify(rows)`, so
+     * read it before returning the rows.
      */
     userTimeline(args: UserTimelineArgs): Promise<XTweet[]>;
 
@@ -205067,6 +205212,7 @@ interface SearchHomesArgs {
   homeType?: string; // One of SINGLE_FAMILY, CONDO, TOWNHOUSE, MULTI_FAMILY, LOT, MANUFACTURED. On rentals Zillow only tells SINGLE_FAMILY and TOWNHOUSE apart.
   page?: number; // One-based results page, 41 homes per page. Default 1. Pass a result's nextPage here as it is: after `limit` cut a page it is a fraction (1.1 is page 1 after its 10th row).
   limit?: number; // 1-41, default 41. Larger values are clamped to 41.
+  after?: string; // coverage.nextCursor of an earlier answer to the same search. Not together with page.
 }
 
 interface ZillowHome {
@@ -205111,6 +205257,7 @@ interface ZillowHomeSearch {
   appliedLimit: number;
   source: string;
   notes: string[]; // What to know about these rows, e.g. a filter Zillow did not apply itself.
+  coverage: ListCoverage;
 }
 
 interface GetHomeArgs {
@@ -205429,6 +205576,15 @@ interface Affordability {
   assumptions: string[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
 interface ListSavedHomesResult {
   raw: Record<string, unknown>;
 }
@@ -205484,9 +205640,10 @@ interface ListSavedHomesResult {
      * York (real estate listings). Example: { location: 'Austin, TX', listingType: 'sale',
      * maxPrice: 600000, minBeds: 3 }. Each home has zpid, address, price, status, beds, baths,
      * living area, lot size, Zestimate, Rent Zestimate, broker, days on Zillow and the listing
-     * url. 41 homes a page; pass the result's nextPage back as page to go on where the rows
-     * stopped, also when limit cut the page. Price, bed, bath and homeType filters apply to the
-     * whole region, and totalInRegion counts the matches.
+     * url. 41 homes a page; pass coverage.nextCursor back as after (or nextPage as page) to go on
+     * where the rows stopped, also when limit cut the page. Zillow lists 20 pages of a search:
+     * coverage says source-cap when it holds more. Price, bed, bath and homeType filters apply to
+     * the whole region, and totalInRegion counts the matches.
      */
     searchHomes(args: SearchHomesArgs): Promise<ZillowHomeSearch>;
 

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: bce4b4ec88147bf131513f6d50b90cb7469565f39bb164b8d47d970e7ca6d0e3
-// 8582 checked, 20 unchecked.
+// Manifest version: a3cf55514b5597d48c751e81dbdaa3e6d945e7c3547c1e460cb5caf6fb7e2519
+// 8586 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "bce4b4ec88147bf131513f6d50b90cb7469565f39bb164b8d47d970e7ca6d0e3",
+  "version": "a3cf55514b5597d48c751e81dbdaa3e6d945e7c3547c1e460cb5caf6fb7e2519",
   "units": {
     "address_validation": {
       "defs": {
@@ -25295,6 +25295,13 @@ export const VALIDATORS: ValidatorTable = {
                 ]
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -25331,9 +25338,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "read": "e5a3775c4993a3a4",
-        "searchProducts": "cec720ad40a204aa",
-        "getProduct": "9d2b3c920324d29d"
+        "read": "2369e7e120e242e1",
+        "searchProducts": "9f9e70a4a324e497",
+        "getProduct": "3db5f3ce97c22239"
       }
     },
     "providers.artificialanalysis_ai": {
@@ -83635,6 +83642,13 @@ export const VALIDATORS: ValidatorTable = {
                         ]
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -84335,7 +84349,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "16eb613c6c1ca8ca",
+        "search": "9d6350c9e67732a9",
         "getItem": "a9437687cc431867",
         "searchByCategory": "3c23c35c12babdab",
         "getSellerListings": "f0bd5cf624737a87",
@@ -95271,6 +95285,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -95338,12 +95359,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchItems": "e83b960cd48dd758",
-        "getItem": "774e6c63fa17ad24",
-        "listAvailability": "0386506fb0096f09",
-        "getAvailabilitySlot": "cfc36eae6343bb1b",
-        "quoteBooking": "6dfeb7fe54d402bc",
-        "createBooking": "10b8725e6bfe3d9a"
+        "searchItems": "296471bd56a1c748",
+        "getItem": "63a558b42aaa6638",
+        "listAvailability": "a490245d80492cfa",
+        "getAvailabilitySlot": "dca8e845d58fee5e",
+        "quoteBooking": "cf3109d3d60d630d",
+        "createBooking": "193b5365230e1b3c"
       }
     },
     "providers.farmaciasdirect": {
@@ -109035,6 +109056,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GettyCollectionsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GettyEventArgs": {
           "k": "object",
           "props": [
@@ -109097,6 +109130,43 @@ export const VALIDATORS: ValidatorTable = {
               "name": "page",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GettyMusicPlaylistsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "genre"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "mood"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "theme"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "decade"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -109181,6 +109251,39 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GettySearchMusicArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "genre",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "mood",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GettySearchVideosArgs": {
           "k": "object",
           "props": [
@@ -109244,6 +109347,37 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "searchMusic": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GettySearchMusicArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listMusicPlaylists": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GettyMusicPlaylistsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listCollections": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GettyCollectionsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getPricing": [],
         "getSimilarImages": [
           {
             "name": "args",
@@ -109317,14 +109451,18 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getSimilarImages": "2d1924f81774a4e6",
-        "listPopularSearches": "a35fac1027a6e2f4",
-        "getEvent": "8b2c5815ed5f0c0e",
-        "listEditorialEvents": "01993bc2890e2231",
-        "getImage": "fd45e89f3d3f0706",
-        "getVideo": "855ebd2880b5fb50",
-        "searchImages": "4044834ea59fbf3b",
-        "searchVideos": "3286f5dc23654740"
+        "searchMusic": "021e5463d32d6c89",
+        "listMusicPlaylists": "bc8a3c37f9561ae3",
+        "listCollections": "8cfe3ba5f85f4f5c",
+        "getPricing": "9d49cc6d8cfd8180",
+        "getSimilarImages": "e78a1de909e7ef7d",
+        "listPopularSearches": "addc82ba703d9b2e",
+        "getEvent": "12dcfce2bb12d8e5",
+        "listEditorialEvents": "856dd8377351dd7e",
+        "getImage": "1d8f2fa9345df8d6",
+        "getVideo": "64803a80b25ff24d",
+        "searchImages": "353b33723ee9edd2",
+        "searchVideos": "e489802a3f154d9e"
       }
     },
     "providers.github": {
@@ -163738,6 +163876,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -163860,16 +164005,16 @@ export const VALIDATORS: ValidatorTable = {
         "listDeals": []
       },
       "digests": {
-        "search": "023efc25eaff8b53",
-        "getProduct": "05670fd44fdb6e02",
-        "getProductReviews": "6c7e5d7b408feda4",
-        "checkStoreInventory": "d5da207ab7f1bb93",
-        "findStores": "2c8455c5742c8b96",
-        "getStore": "76fd9c35b9fadf4b",
-        "listCategories": "67947c7e52336f9b",
-        "listCategoryProducts": "9c18686a4b166b11",
-        "getProductQuestions": "32dd3e038166d00a",
-        "listDeals": "9cbaf09f80110ae9"
+        "search": "ac33d0b588a40cb0",
+        "getProduct": "c9b04f7f31f347cc",
+        "getProductReviews": "01824becf77f3883",
+        "checkStoreInventory": "39a812c8768e563f",
+        "findStores": "c0c8cd99d0180792",
+        "getStore": "9306dc6d9f1a2333",
+        "listCategories": "19b41380d076b219",
+        "listCategoryProducts": "6ca15ccd06af5a26",
+        "getProductQuestions": "df115d3e6b52d120",
+        "listDeals": "84800c87e83093c6"
       }
     },
     "providers.lufthansa": {
@@ -164799,7 +164944,31 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "query",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
             },
             "optional": false
           }
@@ -164815,7 +164984,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "03f207835ea3c8f7",
+        "search": "e59728ec590acd21",
         "getProduct": "9e54e24e02bdb320"
       }
     },
@@ -165581,7 +165750,31 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "query",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
             },
             "optional": false
           }
@@ -165589,7 +165782,7 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "read": "d82264647454c0d9",
-        "searchProducts": "10cec69df32480a7"
+        "searchProducts": "92354d7ad24d9660"
       }
     },
     "providers.maidenhome": {
@@ -196678,6 +196871,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -196711,8 +196911,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "6820916da9b0eada",
-        "getWork": "b4360a7585cf661d"
+        "search": "db0bddb55cbd6745",
+        "getWork": "383399e6f4e717fd"
       }
     },
     "providers.openai": {
@@ -198312,6 +198512,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -198347,9 +198554,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getProduct": "21a21b35fcbc01b0",
-        "listSellerOffers": "dd6e580a84967729",
-        "search": "8a2aa32a91779219"
+        "getProduct": "bdd56c9258d7baac",
+        "listSellerOffers": "477beb482f9f6ea6",
+        "search": "f9d9c4d175641683"
       }
     },
     "providers.outdoorresearch": {
@@ -217020,6 +217227,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -217055,9 +217269,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getStore": "764874c6191f3cd2",
-        "listStoreCoupons": "eac474acc076a3be",
-        "search": "8fddb6384bd46696"
+        "getStore": "caa53eac2d26d061",
+        "listStoreCoupons": "76363c8e6f5f29b4",
+        "search": "d11d436f1b38a06c"
       }
     },
     "providers.rawstory_com": {
@@ -292234,6 +292448,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -293412,36 +293633,36 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "userTimeline": "8ddf94637ebcdeac",
-        "profile": "60b82fa0d95aa141",
-        "post": "ae7344fc6c8cc832",
-        "getPlayback": "3c13e2bbf1ce0b42",
-        "getPostReplies": "ffe12fd0c52fe71d",
-        "search": "bd566182663b3882",
-        "listHomeFeed": "223878ec98e0f7c0",
-        "listBookmarks": "223878ec98e0f7c0",
-        "getListPosts": "4d0d6dcab1a827f7",
-        "listLists": "03c5779a6d989c5b",
-        "listNotifications": "3149899375e1be9e",
-        "sendDirectMessage": "2a856eda3d5c7abd",
-        "listFollowers": "3e28eb6827568a9e",
-        "listFollowing": "3e28eb6827568a9e",
-        "listConversations": "8b3d1381bfc25cf5",
-        "getConversation": "53d9512d74d59b2b",
-        "createPost": "a1deefd12d4f6814",
-        "replyToPost": "39d2f5c591677a33",
-        "likePost": "30da71146674c0da",
-        "repost": "1d54aa4ecd269057",
-        "bookmarkPost": "09ae64cb2198704e",
-        "followUser": "6a5862bfc953ad74",
-        "blockUser": "73f3de7309a4ef45",
-        "muteUser": "fbe526463d4f9aac",
-        "listTrending": "73ddb0551b435a53",
-        "quotePost": "6839a637961abb62",
-        "deletePost": "160d3b16ca13c90f",
-        "updateProfile": "a07c393e4e7dbe62",
-        "uploadProfilePicture": "144be00ca7ca4250",
-        "login": "8942c689bb1c478d"
+        "userTimeline": "6fcc7eec7b2e3e9a",
+        "profile": "b0bb3d63a8001605",
+        "post": "bb21be25b847a157",
+        "getPlayback": "1b4df0b26ed6969f",
+        "getPostReplies": "8dd798edd06a8540",
+        "search": "3be8cf0c272bb6b7",
+        "listHomeFeed": "8cb5d8ddf142e307",
+        "listBookmarks": "8cb5d8ddf142e307",
+        "getListPosts": "bb1db69c1818fc91",
+        "listLists": "697eec245fc60598",
+        "listNotifications": "4f6544bae407595e",
+        "sendDirectMessage": "5de939310ae6870e",
+        "listFollowers": "61fd0ee74d29c5e2",
+        "listFollowing": "61fd0ee74d29c5e2",
+        "listConversations": "903ca7936ede3781",
+        "getConversation": "13c53fbd7a384b57",
+        "createPost": "e03de7f0e44edb43",
+        "replyToPost": "e9736eed90a881ee",
+        "likePost": "0b5b8bc9c0393800",
+        "repost": "21eb956372ee8e36",
+        "bookmarkPost": "9942c124526240f1",
+        "followUser": "a69212e416dd0ca1",
+        "blockUser": "80770195aa7716f6",
+        "muteUser": "1fc2d364624e8cdd",
+        "listTrending": "535243b6cd404483",
+        "quotePost": "886bfba7f8cc7f92",
+        "deletePost": "f1887634c2447528",
+        "updateProfile": "655b6b1415f67d82",
+        "uploadProfilePicture": "2dd2eef734699727",
+        "login": "3dbcc4bf2a515d73"
       }
     },
     "providers.x_ai": {
@@ -301481,6 +301702,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -301876,28 +302104,28 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "saveHome": "4252d39769c80094",
-        "unsaveHome": "4252d39769c80094",
-        "hideHome": "4252d39769c80094",
-        "updateProfile": "5b14331dd9ac0b5d",
-        "listSavedHomes": "ab066823b9b43208",
-        "getAccount": "ab066823b9b43208",
-        "listSavedSearches": "ab066823b9b43208",
-        "listConversations": "ab066823b9b43208",
-        "searchLocations": "2a98da2e35133ee8",
-        "searchHomes": "9c4e85607a913563",
-        "getHome": "9d77de81f354c563",
-        "getZestimate": "4f5078c62aa30323",
-        "getMarketOverview": "237c28418526a0b8",
-        "searchAgents": "f7db1492fc3cc054",
-        "getAgent": "df4eec34e2b8769a",
-        "getBuilding": "c13a1d1e199f1e6c",
-        "getNewConstructionCommunity": "a9f2b6f487732189",
-        "getMortgageRates": "50928288cceb9e7a",
-        "calculateMortgagePayment": "d0699881d7c91367",
-        "calculateAffordability": "64466bf6bf820a7f",
-        "signup": "640ca539fe8382f9",
-        "confirmSignup": "222fe3b8b3800c43"
+        "saveHome": "3dc094257dd58a6a",
+        "unsaveHome": "3dc094257dd58a6a",
+        "hideHome": "3dc094257dd58a6a",
+        "updateProfile": "671caff92613dcc5",
+        "listSavedHomes": "14c6bb4e2de030e5",
+        "getAccount": "14c6bb4e2de030e5",
+        "listSavedSearches": "14c6bb4e2de030e5",
+        "listConversations": "14c6bb4e2de030e5",
+        "searchLocations": "55d37d84aa8cb295",
+        "searchHomes": "852402c5cd6180c3",
+        "getHome": "8e0707b69a8ec4c4",
+        "getZestimate": "c6b402483d033b54",
+        "getMarketOverview": "138d9a71951b2774",
+        "searchAgents": "2208145c085d5dcb",
+        "getAgent": "d8709717329301a7",
+        "getBuilding": "1e82eb43be56fa28",
+        "getNewConstructionCommunity": "cfe9720f3598effa",
+        "getMortgageRates": "0776b970c16681fd",
+        "calculateMortgagePayment": "ef9cf1de6d0cd28c",
+        "calculateAffordability": "5dab1cf88a24ec1d",
+        "signup": "6cfa9cdb99261acc",
+        "confirmSignup": "32e1069f8661eec0"
       }
     },
     "providers.zoom": {

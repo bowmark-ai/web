@@ -7,6 +7,288 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.153.0 (2026-12-28)
+
+**Websites**
+
+- +3 websites, +2,676 functions, -5 websites, -979 functions. 186,152 websites and 2,124,748 functions in all.
+
+Added:
+
+- 3 websites, functions not listed yet:
+  - jtopia.co.jp
+  - lemongrassasianbistro.com
+  - tiendanapoli.com
+
+Changed:
+
+- 132 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 4endurance.es
+  - 5hourenergy.com
+  - adornthenorm.com
+  - aeonathletics.si
+  - akvaari.com
+  - aldoshoes.com.my
+  - aneelas.pk
+  - anfinite.com
+  - animemart.in
+  - anti.com
+  - basiclook.com
+  - bestherm.fr
+  - bigidesign.com
+  - blocskincare.com
+  - bodybuilding.com
+  - breyerhorses.com
+  - bricoandpool.com
+  - cacaoandcardamom.com
+  - calicocorners.com
+  - canalesfurniture.com
+  - capolavoro.com
+  - cottona.com
+  - darkroom.com
+  - deadishstudios.com
+  - decathlon.qa
+  - deltaroam.com
+  - deskhero.ca
+  - domwysocki.pl
+  - doncalzado.co
+  - elysewalker.com
+  - emilyspillow.com
+  - emsweets.ro
+  - enamor.co.in
+  - enbrightenme.com
+  - envisiontuning.com
+  - evobike.com.mx
+  - fathersonsclothing.com
+  - frg.com.eg
+  - gravel.mx
+  - hampmed.com
+  - hauck.de
+  - heevis.nl
+  - heritageofficial.com
+  - hiby.com
+  - iguanasell.com
+  - jadedldn.com
+  - jujubit.ai
+  - kewlioo.com
+  - khadlaj-perfumes.com
+  - kontrolfreek.com
+  - kulfibeauty.com
+  - latrinitaine.com
+  - lebenskompass.eu
+  - liberfashion.com
+  - lights4fun.de
+  - lilienthal.berlin
+  - lucybalu.com
+  - luminaid.com
+  - marlowmarketco.com
+  - medishop.pk
+  - memoi.com
+  - moirabeauty.com
+  - mrwonderful.com
+  - mylittlewardrobe.com.au
+  - mysexshop.co.za
+  - natalee.ro
+  - nealandwolf.com
+  - olivemypickle.com
+  - only.in
+  - openfarmpet.com
+  - ozmosis.com.au
+  - pikastore.hu
+  - pikastore.ro
+  - pinewood.eu
+  - plantingtree.com
+  - pluspoint.com.bd
+  - regenbogenkreis.de
+  - renuebyscience.com
+  - reptiletrade.mx
+  - republic-store.com
+  - republiccosmetics.com
+  - retro-revival.com
+  - rhhfabrics.com
+  - riarmart.com
+  - riozstore.com
+  - rippletea.com
+  - rosiecottage.uk
+  - rubatoandco.jp
+  - salwaartameez.com
+  - sebago.co.za
+  - shamtam.com
+  - shifanaturals.net
+  - shinwa-m.com
+  - shop-t1-eu.gg
+  - shopblissfulbeauty.com
+  - shopbrtv.com
+  - shopmtn.co.uk
+  - shoppstore.in
+  - shopthescrublife.com
+  - shriposhak.in
+  - simucube.com
+  - snowears.com
+  - sprattfireplaces.ie
+  - stilacosmetics.com
+  - suitsuit.com
+  - superstreusel.de
+  - switch.com.my
+  - swtantra.com
+  - sydneyrugsonline.com.au
+  - tellenzi.com
+  - terractive.in
+  - testicalm-dz.com
+  - texcomercial.com.co
+  - thebigbossstore.com
+  - thefashella.com
+  - theherbal.pk
+  - thehomegreens.com
+  - thelabeljenn.com
+  - thenomadvibes.com
+  - thetimegallery.pk
+  - thewatersportscentre.com
+  - tipitapi.lt
+  - toscablu.com
+  - traditionalmedicinals.com
+  - tuni-smart-innovation.com
+  - turaturi.com
+  - unicoukraine.com
+  - uniqly.in
+  - wallpics.com
+  - yourshopguide.com
+  - zafranhouse.com
+  - zagbijoux.fr
+- 38 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 4chef.co.il
+  - akubra.com.au
+  - aromeworld.com
+  - atlantacycling.com
+  - ballerette.com
+  - bems-home.de
+  - cosbar.com
+  - covercompany.com.uy
+  - deesse.ee
+  - drmartens.cl
+  - dubarry.com
+  - emmyundpepe.com
+  - fcz.ch
+  - frankandeileen.com
+  - hexclad.co.uk
+  - ictrainsandhobbies.com
+  - indiquehair.com
+  - istyle.ro
+  - knowherecomics.com
+  - maisondeladetection.com
+  - makemylemonade.com
+  - mcmhouse.com
+  - preen.co.nz
+  - salaishop.com
+  - shopdoen.com
+  - shopunrush.com
+  - sifa.pk
+  - sinnerup.dk
+  - snugglebugz.ca
+  - strange-ways.com
+  - surprise-paris.com
+  - tascon.es
+  - theacaciatree.com.au
+  - traskawatch.com
+  - traukochile.cl
+  - ultra-hing.com
+  - vutvs.com
+  - wildwestbootstore.com
+- 18 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 12baskets.com
+  - aerosoles.com
+  - autofxmart.com
+  - bonnemaniere.fr
+  - curtainsdirect2u.co.uk
+  - dualhome.ro
+  - dubaiperfumesa.co.za
+  - dvigi.com.ar
+  - govedia.com
+  - littlemuffet.in
+  - margotelena.com
+  - poedagar.co.in
+  - policlinicametropolitana.org
+  - sergent-major.be
+  - tetro.in
+  - truecitrus.com
+  - tvojsaner.com
+  - vardhmanknitworld.com
+- 10 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - behangwereld.nl
+  - bonnieclyde.la
+  - duckcamp.com
+  - kambukka.com
+  - no6store.com
+  - nuriacobo.com
+  - runnorthwest.co.uk
+  - studsociety.nl
+  - suhyn.com
+  - theiqcollection.com
+- 10 websites, each changed `addToCart`, `removeFromCart`:
+  - bathotileo.com
+  - blacksheep.io
+  - bluecollection.gifts
+  - dozapotek.se
+  - holity.de
+  - monumentmetals.com
+  - reallycheapfloors.com
+  - shop-traub.de
+  - sousvidetools.com
+  - wilsonatacado.com.br
+- 6 websites, each added `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`; removed `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - alshiaka.com
+  - arabianoud.com
+  - option-b.shop
+  - safwat-aljawf.com
+  - sahratec.com
+  - thnyan.com
+- 2 websites, each added `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`:
+  - daralamirat.com.sa
+  - sayadnajd.com
+- 2 websites, each added `cancel_cart`, `create_cart`, `get_cart`, `lookup_catalog`, `search_catalog`, `update_cart`; changed `get_product`; removed `get_category`, `get_store_info`, `list_categories`, `list_products`, `search_policies`, `search_products`:
+  - sairam.cl
+  - superwashchile.cl
+- 2 websites, each changed `addToCart`, `listBlogTags`:
+  - gsm55.com
+  - gsm55.it
+- whimsical.com: added `add_channel_members`, `create_channel`, `get_channel_members`; changed `add_board_content`, `arrange_objects`, `edit_doc`, `edit_flowchart`, `edit_mindmap`, `edit_sequence_diagram`, `edit_wireframe`, `layout_flowchart`
+- epstein-data.com: added `document_comments`
+- opentrain.ai: added `fetch`, `read_doc`, `search`, `search_docs`; removed `opentrain_activate_project_todo`, `opentrain_admin_work_email_delivery_check`, `opentrain_archive_project_todo`, `opentrain_assign_integration`, `opentrain_assign_project_availability`, `opentrain_assign_project_todo`, `opentrain_assign_project_todo_quiz`, `opentrain_audit_job_messages`, `opentrain_audit_notification_emails`, `opentrain_auth_status`, `opentrain_cancel_admin_balance_milestone`, `opentrain_capabilities`, `opentrain_catalog_health`, `opentrain_clear_contract_milestone_review_flag`, `opentrain_close_contract`, `opentrain_confirm_contract_offboarding`, `opentrain_confirm_quiz_rollout`, `opentrain_create_admin_balance_hire`, `opentrain_create_admin_balance_milestone`, `opentrain_create_admin_balance_rehire`, `opentrain_create_job_draft`, `opentrain_create_project_todo`, `opentrain_create_quiz_template`, `opentrain_cut_dataset_version`, `opentrain_delete_message`, `opentrain_diff_quiz`, `opentrain_discard_job_draft`, `opentrain_disposition_proposal`, `opentrain_edit_message`, `opentrain_enable_project_availability`, `opentrain_export_project_todos_csv`, `opentrain_export_quiz_code`, `opentrain_export_quiz_results`, `opentrain_fund_admin_balance_milestone`, `opentrain_get_approval`, `opentrain_get_candidate_dossier`, `opentrain_get_candidate_dossier_resume_link`, `opentrain_get_contract_history`, `opentrain_get_contract_lifecycle`, `opentrain_get_hire_batch`, `opentrain_get_hub_entry`, `opentrain_get_integration_status`, `opentrain_get_job`, `opentrain_get_job_configuration`, `opentrain_get_job_invitation`, `opentrain_get_job_time_reconciliation`, `opentrain_get_message_attachment`, `opentrain_get_message_thread`, `opentrain_get_messaging_member`, `opentrain_get_participant_work_email`, `opentrain_get_project_availability_status`, `opentrain_get_proposal_interview_recording`, `opentrain_get_robot_episodes`, `opentrain_hire_proposal`, `opentrain_hold_project_todo`, `opentrain_import_quiz_code`, `opentrain_import_robot_episodes`, `opentrain_instantiate_quiz_template`, `opentrain_job_instructions_apply_tree`, `opentrain_job_instructions_archive_page`, `opentrain_job_instructions_capabilities`, `opentrain_job_instructions_compliance`, `opentrain_job_instructions_compliance_remind`, `opentrain_job_instructions_create_page`, `opentrain_job_instructions_history_checkpoint`, `opentrain_job_instructions_history_compare`, `opentrain_job_instructions_history_list`, `opentrain_job_instructions_history_read`, `opentrain_job_instructions_history_restore`, `opentrain_job_instructions_inspect`, `opentrain_job_instructions_page_link`, `opentrain_job_instructions_patch_page`, `opentrain_job_instructions_plan_image`, `opentrain_job_instructions_preflight`, `opentrain_job_instructions_preflight_tree`, `opentrain_job_instructions_preview`, `opentrain_job_instructions_read_page`, `opentrain_job_instructions_release_prepare`, `opentrain_job_instructions_release_preview`, `opentrain_job_instructions_replace_page`, `opentrain_job_instructions_revision`, `opentrain_job_instructions_schema_upgrade`, `opentrain_job_instructions_search`, `opentrain_job_instructions_update_page`, `opentrain_job_instructions_upload_image`, `opentrain_job_instructions_verify`, `opentrain_job_instructions_visual_artifact_get`, `opentrain_job_instructions_visual_artifacts_list`, `opentrain_job_instructions_visual_capabilities`, `opentrain_job_instructions_visual_link_create`, `opentrain_job_instructions_visual_link_revoke`, `opentrain_job_instructions_visual_links_list`, `opentrain_job_instructions_visual_render`, `opentrain_job_instructions_visual_review`, `opentrain_job_instructions_visual_session_create`, `opentrain_job_instructions_visual_session_expire`, `opentrain_job_instructions_visual_session_get`, `opentrain_job_instructions_visual_session_mint_link`, `opentrain_job_instructions_visual_session_select`, `opentrain_job_instructions_youtube_node`, `opentrain_list_candidate_dossier_applications`, `opentrain_list_candidate_dossier_contract_history`, `opentrain_list_candidate_dossier_reviews`, `opentrain_list_contracts`, `opentrain_list_integrations`, `opentrain_list_job_conversations`, `opentrain_list_job_invitations`, `opentrain_list_job_shared_logins`, `opentrain_list_job_time_sessions`, `opentrain_list_managed_messaging_channels`, `opentrain_list_managed_messaging_threads`, `opentrain_list_messaging_members`, `opentrain_list_project_todos`, `opentrain_list_proposal_disposition_history`, `opentrain_list_quiz_templates`, `opentrain_manage_job_shared_logins`, `opentrain_manage_messaging`, `opentrain_manage_project_todo`, `opentrain_manage_project_todo_quiz`, `opentrain_people_agent_notes`, `opentrain_people_table_cells`, `opentrain_people_table_changes`, `opentrain_people_table_columns`, `opentrain_people_table_describe`, `opentrain_people_table_query`, `opentrain_people_table_views`, `opentrain_plan_quiz_rollout`, `opentrain_preflight_contract_offboarding`, `opentrain_preflight_project_availability_assignment`, `opentrain_preflight_project_todo`, `opentrain_preflight_project_todo_quiz_assignment`, `opentrain_preview_project_todo_activation`, `opentrain_preview_project_todo_hold`, `opentrain_propose_contract_rate`, `opentrain_quiz_authoring_capabilities`, `opentrain_quiz_coaching_accept`, `opentrain_quiz_coaching_cancel_draft`, `opentrain_quiz_coaching_capabilities`, `opentrain_quiz_coaching_comment`, `opentrain_quiz_coaching_comments`, `opentrain_quiz_coaching_cycles`, `opentrain_quiz_coaching_export`, `opentrain_quiz_coaching_image_delivery`, `opentrain_quiz_coaching_image_finalize`, `opentrain_quiz_coaching_image_prepare`, `opentrain_quiz_coaching_image_status`, `opentrain_quiz_coaching_queue`, `opentrain_quiz_coaching_redo_selection`, `opentrain_quiz_coaching_reopen_thread`, `opentrain_quiz_coaching_resolve_thread`, `opentrain_quiz_coaching_send_back_confirm`, `opentrain_quiz_coaching_send_back_plan`, `opentrain_quiz_coaching_state`, `opentrain_quiz_coaching_threads`, `opentrain_quiz_form_image_finalize`, `opentrain_quiz_form_image_prepare`, `opentrain_quiz_form_images_list`, `opentrain_quiz_grading_packet`, `opentrain_quiz_grounding_snapshot`, `opentrain_quiz_preview_artifact_get`, `opentrain_quiz_preview_artifacts_list`, `opentrain_quiz_preview_capabilities`, `opentrain_quiz_preview_link_create`, `opentrain_quiz_preview_link_revoke`, `opentrain_quiz_preview_links_list`, `opentrain_quiz_preview_render`, `opentrain_quiz_preview_session_create`, `opentrain_quiz_preview_session_expire`, `opentrain_quiz_preview_session_get`, `opentrain_quiz_preview_session_mint_link`, `opentrain_quiz_preview_session_select`, `opentrain_quiz_retake_apply`, `opentrain_quiz_retake_plan`, `opentrain_reactivate_contract`, `opentrain_read_project_availability_schedule`, `opentrain_read_project_todo_quizzes`, `opentrain_reconcile_integration`, `opentrain_release_project_todo_hold`, `opentrain_reorder_project_todo_items`, `opentrain_request_hire_batch`, `opentrain_request_milestone_approval`, `opentrain_request_milestone_funding`, `opentrain_resolve_candidate_message_route`, `opentrain_restore_quiz_form`, `opentrain_search_catalog`, `opentrain_search_hub`, `opentrain_search_jobs`, `opentrain_search_talent`, `opentrain_send_candidate_message`, `opentrain_send_managed_job_message`, `opentrain_send_message`, `opentrain_set_project_availability_timezone`, `opentrain_set_project_todo_future_assignment`, `opentrain_update_integration_config`, `opentrain_update_job_draft_fields`, `opentrain_validate_quiz_draft`, `opentrain_verify_batch_create`, `opentrain_verify_batch_results`, `opentrain_verify_integration`, `opentrain_verify_reward`
+- go2boat.com: added `find_calm_bays`; changed `search_boats`
+- suplementosbullchile.cl: added `get_category`, `get_store_info`, `list_categories`, `list_products`, `search_policies`, `search_products`; changed `get_product`; removed `cancel_cart`, `create_cart`, `get_cart`, `lookup_catalog`, `search_catalog`, `update_cart`
+- gettyimages.com: added `getPricing`, `listCollections`, `listMusicPlaylists`, `searchMusic`
+- abcnews.com: added `listAuthorArticles`
+- ilpasso.ro: added `removeFromCart`; changed `addToCart`
+- gluesticksuk.com: changed `addToCart`
+- mondoconv.es: changed `addToCart`, `getTrackingOrdini`, `listStoreList`, `removeFromCart`
+- cosmicjs.com: changed `cosmic_agent_status`, `cosmic_agent_verify`
+- creaticode.com: changed `create_demo_project`, `inspect_project`, `remix_project`, `update_demo_project`
+- pixly.gg: changed `createServer`, `refreshWorldUploadParts`, `startAssetUpload`, `startModpackUpload`, `startWorldUpload`, `updateServer`
+- montecarlosbm.com: changed `getLocator`, `getMeetingsHomepage`, `getMeteo`, `getNewsletter`, `listEvents`, `listUniverses`, `read`, `search`
+- gagnonfreres.com: changed `getMpGTMCodeHome`
+- themezer.net: changed `getSwitch`, `getThreeDs`, `getWiiu`, `searchTags`
+- materiel-de-pro.com: changed `listAmbrandlist`, `listAmbrandslider`
+- waves.tech: changed `listBlock`
+- construmarques.com.br: changed `listBrands`, `listCategories`, `listContents`, `listPartners`, `read`
+- solva.kz: changed `listBusinessCategories`, `listBusinessTags`, `listCategories`, `listContentNodes`
+- savemaxauto.com: changed `listCodeSnippets`
+- ossineshoes.com: changed `listFaqs`
+- sideshift.ai: changed `listLiquidityTasks`
+- trillboards.com: changed `optimize_sight_creative`, `predict_sight_director`, `predict_sight_map`, `predict_sight_score`
+- imgkits.com: changed `translate_document`, `translate_image`
+- zola.com: changed `zola_search_my_guests`
+- chainstack.com: removed `contact_chainstack`
+
+Removed:
+
+- anybuddyapp.com: `bilan_integration`, `chercher_creneaux_test`, `construire_lien_reservation`, `demander_acces`, `envoyer_webhook_test`, `guide_integration`, `lire_calendrier_test`, `pousser_creneaux_test`, `valider_creneaux`, `valider_signature`
+- arxivlens.com: `get_author`, `get_paper`, `get_paper_key_findings`, `get_popular_papers`, `list_categories`, `search_authors`, `search_papers`
+- impactbattery.com: `getBlogAuthor`, `getBlogCategory`, `getBlogPost`, `getBlogTag`, `getPage`, `getProduct`, `getStoreInfo`, `listBlogAuthors`, `listBlogCategories`, `listBlogComments`, `listBlogPosts`, `listBlogTags`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+- ametron.com: `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `read`, `resolveUrl`, `searchProducts`
+- bigstep.ro: `search_products`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.152.0 (2026-12-27)
 
 **Websites**
