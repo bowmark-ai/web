@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9e55838fda1e2750b2cd9b4523eecf12aaad6ecaa44b7eab08b917bbd676bb48
-# 103 capabilities, 1355 providers, 8689 typed functions, 20 refused.
+# Manifest version: 091ad2b7e8a7af56b0500a3ba7c624617476830b4ae93ad76e032223252562f7
+# 103 capabilities, 1357 providers, 8718 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -6879,6 +6879,83 @@ class Prv_affirm_affirmCardPage_Out_sections_item_Out(TypedDict):
 class Prv_affirm_affirmCardPage_Out_faqs_item_Out(TypedDict):
     question: str
     answer: str
+
+class Prv_affirm_listPromotions_args_In(TypedDict):
+    campaign: NotRequired[str]
+
+class Prv_affirm_affirmPromotionList_Out(TypedDict):
+    results: list[Prv_affirm_affirmPromotion_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    coverage: Prv_affirm_ListCoverage_Out
+
+class Prv_affirm_affirmPromotion_Out(TypedDict):
+    slug: str
+    url: str
+    title: str | None
+    description: str | None
+    stores: list[Prv_affirm_affirmPromotion_Out_stores_u0_item_Out] | None
+
+class Prv_affirm_affirmPromotion_Out_stores_u0_item_Out(TypedDict):
+    name: str
+    merchantId: str | None
+    zeroAprOffer: bool
+    merchantUrl: str | None
+
+class Prv_affirm_listCommercePartners_args_In(TypedDict):
+    partner: NotRequired[str]
+
+class Prv_affirm_affirmPartnerList_Out(TypedDict):
+    results: list[Prv_affirm_affirmPartner_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    coverage: Prv_affirm_ListCoverage_Out
+
+class Prv_affirm_affirmPartner_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    title: str | None
+    description: str | None
+    faqs: list[Prv_affirm_affirmPartner_Out_faqs_u0_item_Out] | None
+
+class Prv_affirm_affirmPartner_Out_faqs_u0_item_Out(TypedDict):
+    question: str
+    answer: str
+
+class Prv_affirm_searchHelpArticles_args_In(TypedDict):
+    query: str
+
+class Prv_affirm_affirmHelpResultList_Out(TypedDict):
+    results: list[Prv_affirm_affirmHelpResult_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    coverage: Prv_affirm_ListCoverage_Out
+
+class Prv_affirm_affirmHelpResult_Out(TypedDict):
+    slug: str
+    title: str
+    url: str
+    snippet: str
+    shopPayOnly: bool
+
+class Prv_affirm_getHelpArticle_args_In(TypedDict):
+    article: str
+
+class Prv_affirm_affirmHelpArticle_Out(TypedDict):
+    slug: str
+    title: str
+    url: str
+    text: str
 
 class Prv_agakhanhospitals_getHospitalInfo_location_u1_In(TypedDict):
     location: str
@@ -28934,7 +29011,7 @@ class Prv_claudemarketplaces_com_claudeMarketplacesListingLink_Out(TypedDict):
     kind: str
     publisher: str
     slug: str
-    lastUpdated: str
+    lastUpdated: str | None
 
 class Prv_clboyd_CLBoydSearchArgs_In(TypedDict):
     category: str
@@ -54469,6 +54546,213 @@ Prv_georgia_lottery_GeorgiaLotteryPastOptions_In = TypedDict(
     },
 )
 
+class Prv_getdeploying_GetDeployingSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_getdeploying_GetDeployingGpuPage_Out(TypedDict):
+    results: list[Prv_getdeploying_GetDeployingGpu_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_getdeploying_GetDeployingGpu_Out(TypedDict):
+    slug: str
+    name: str
+    architecture: str | None
+    releaseYear: float | None
+    segment: str | None
+    memoryGb: float | None
+    memoryType: str | None
+    cheapestUsdPerGpuHour: float | None
+    cheapestProvider: str | None
+    medianUsdPerGpuHour: float | None
+    providerCount: float | None
+    url: str
+
+class Prv_getdeploying_GetDeployingOfferArgs_In(TypedDict):
+    gpu: NotRequired[str]
+    provider: NotRequired[str]
+    billing: NotRequired[Literal["on_demand"] | Literal["spot"] | Literal["reserved"] | Literal["custom"]]
+    inStock: NotRequired[bool]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_getdeploying_GetDeployingOfferPage_Out(TypedDict):
+    results: list[Prv_getdeploying_GetDeployingOffer_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_getdeploying_GetDeployingOffer_Out(TypedDict):
+    provider: str
+    providerSlug: str | None
+    gpu: str | None
+    configuration: str
+    plan: str | None
+    gpuCount: float | None
+    billing: str
+    termMonths: float | None
+    vram: str | None
+    vcpus: float | None
+    ram: str | None
+    availability: str | None
+    usdPerGpuHour: float | None
+    usdPerHour: float | None
+    url: str | None
+
+class Prv_getdeploying_GetDeployingHistoryArgs_In(TypedDict):
+    gpu: str
+    billing: NotRequired[Literal["on_demand"] | Literal["spot"] | Literal["reserved"] | Literal["custom"]]
+
+class Prv_getdeploying_GetDeployingHistory_Out(TypedDict):
+    gpu: str
+    slug: str
+    billing: str
+    trackedSince: str | None
+    license: str | None
+    url: str
+    points: list[Prv_getdeploying_GetDeployingHistory_Out_points_item_Out]
+
+class Prv_getdeploying_GetDeployingHistory_Out_points_item_Out(TypedDict):
+    date: str
+    termMonths: float | None
+    minUsdPerGpuHour: float | None
+    medianUsdPerGpuHour: float | None
+    providerMedianUsdPerGpuHour: float | None
+    maxUsdPerGpuHour: float | None
+    providerCount: float | None
+    offerCount: float | None
+
+class Prv_getdeploying_GetDeployingProviderPage_Out(TypedDict):
+    results: list[Prv_getdeploying_GetDeployingProvider_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_getdeploying_GetDeployingProvider_Out(TypedDict):
+    slug: str
+    name: str
+    country: str | None
+    description: str | None
+    url: str
+
+class Prv_getdeploying_GetDeployingProviderArgs_In(TypedDict):
+    provider: str
+
+class Prv_getdeploying_GetDeployingProviderReview_Out(TypedDict):
+    slug: str
+    name: str
+    tagline: str | None
+    headquarters: str | None
+    founded: str | None
+    website: str | None
+    about: str | None
+    strengths: list[str]
+    billing: str | None
+    prices: list[Prv_getdeploying_GetDeployingProviderReview_Out_prices_item_Out]
+    services: list[str]
+    compliance: list[Prv_getdeploying_GetDeployingProviderReview_Out_compliance_item_Out]
+    locations: list[Prv_getdeploying_GetDeployingProviderReview_Out_locations_item_Out]
+    url: str
+
+class Prv_getdeploying_GetDeployingProviderReview_Out_prices_item_Out(TypedDict):
+    item: str
+    configuration: str | None
+    usd: float | None
+    per: str | None
+    displayed: str | None
+
+class Prv_getdeploying_GetDeployingProviderReview_Out_compliance_item_Out(TypedDict):
+    framework: str
+    level: str | None
+    source: str | None
+
+class Prv_getdeploying_GetDeployingProviderReview_Out_locations_item_Out(TypedDict):
+    country: str
+    location: str | None
+    regionCode: str | None
+
+class Prv_getdeploying_GetDeployingLlmListArgs_In(TypedDict):
+    query: NotRequired[str]
+    openWeights: NotRequired[bool]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_getdeploying_GetDeployingLlmPage_Out(TypedDict):
+    results: list[Prv_getdeploying_GetDeployingLlm_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_getdeploying_GetDeployingLlm_Out(TypedDict):
+    slug: str
+    name: str
+    maker: str | None
+    openWeights: bool
+    providerCount: float | None
+    inputs: list[str]
+    contextTokens: float | None
+    knowledgeCutoff: str | None
+    usdPerMillionInput: float | None
+    usdPerMillionOutput: float | None
+    url: str
+
+class Prv_getdeploying_GetDeployingLlmArgs_In(TypedDict):
+    model: str
+
+class Prv_getdeploying_GetDeployingLlmPrices_Out(TypedDict):
+    slug: str
+    name: str
+    description: str | None
+    parameters: str | None
+    context: str | None
+    maxOutput: str | None
+    released: str | None
+    license: str | None
+    hosts: list[Prv_getdeploying_GetDeployingLlmPrices_Out_hosts_item_Out]
+    url: str
+
+class Prv_getdeploying_GetDeployingLlmPrices_Out_hosts_item_Out(TypedDict):
+    provider: str
+    providerSlug: str | None
+    usdPerMillionInput: float | None
+    usdPerMillionOutput: float | None
+    usdPerMillionCachedInput: float | None
+    url: str | None
+
+class Prv_getdeploying_GetDeployingCloudArgs_In(TypedDict):
+    resource: NotRequired[Literal["small_vm"] | Literal["medium_vm"] | Literal["large_vm"] | Literal["object_storage"] | Literal["egress"]]
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_getdeploying_GetDeployingCloudPage_Out(TypedDict):
+    results: list[Prv_getdeploying_GetDeployingCloudPrice_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_getdeploying_GetDeployingCloudPrice_Out(TypedDict):
+    provider: str
+    providerSlug: str | None
+    country: str | None
+    detail: str | None
+    usd: float | None
+    per: str
+    url: str | None
+
 class Prv_gettyimages_GettySearchMusicArgs_In(TypedDict):
     query: NotRequired[str]
     genre: NotRequired[str]
@@ -76840,6 +77124,42 @@ class Prv_lego_LegoWishlists_Out_wishlists_item_Out_items_item_Out(TypedDict):
     price: str | None
     addedAt: str | None
 
+class Prv_lego_LegoWishlistChangeArgs_In(TypedDict):
+    product: str
+    wishlist: NotRequired[str]
+    locale: NotRequired[str]
+
+class Prv_lego_LegoGetInsidersPointsArgs_In(TypedDict):
+    locale: NotRequired[str]
+
+class Prv_lego_LegoInsidersPoints_Out(TypedDict):
+    redeemablePoints: float
+    totalPoints: float | None
+    isActive: bool | None
+    membershipId: str | None
+
+class Prv_lego_LegoGetOrderArgs_In(TypedDict):
+    orderId: str
+    locale: NotRequired[str]
+
+class Prv_lego_LegoOrder_Out(TypedDict):
+    orderId: str
+    orderNumber: str
+    createdAt: str | None
+    items: list[Prv_lego_LegoOrder_Out_items_item_Out]
+    subTotal: str | None
+    discount: str | None
+    shippingMethod: str | None
+    shippingCost: str | None
+    total: str | None
+    currency: str | None
+
+class Prv_lego_LegoOrder_Out_items_item_Out(TypedDict):
+    productCode: str
+    name: str
+    quantity: float
+    lineTotal: str | None
+
 class Prv_lemlist_LemlistCampaignList_Out(TypedDict):
     campaigns: list[Prv_lemlist_LemlistCampaign_Out]
 
@@ -91159,6 +91479,360 @@ class Prv_nhc_nhcReconObservation_Out(TypedDict):
     product: str
     title: str
     text: str
+
+class Prv_nhl_getPlayer_args_In(TypedDict):
+    name: NotRequired[str]
+    playerId: NotRequired[float]
+
+class Prv_nhl_NhlPlayer_Out(TypedDict):
+    playerId: float
+    name: str
+    active: bool
+    team: str | None
+    number: float | None
+    position: str
+    shoots: str | None
+    heightInches: float | None
+    weightPounds: float | None
+    birthDate: str | None
+    birthCity: str | None
+    birthCountry: str | None
+    draft: Prv_nhl_NhlPlayer_Out_draft_u0_Out | None
+    currentSeason: Prv_nhl_NhlStatLine_Out | None
+    career: Prv_nhl_NhlStatLine_Out | None
+    careerPlayoffs: Prv_nhl_NhlStatLine_Out | None
+    seasons: list[Prv_nhl_NhlSeasonLine_Out]
+    lastFiveGames: list[Prv_nhl_NhlGameLog_Out]
+    awards: list[Prv_nhl_NhlPlayer_Out_awards_item_Out]
+    headshot: str | None
+    url: str
+
+class Prv_nhl_NhlPlayer_Out_draft_u0_Out(TypedDict):
+    year: float
+    team: str
+    round: float
+    overallPick: float
+
+class Prv_nhl_NhlStatLine_Out(TypedDict):
+    season: NotRequired[float]
+    gamesPlayed: NotRequired[float]
+    goals: NotRequired[float]
+    assists: NotRequired[float]
+    points: NotRequired[float]
+    plusMinus: NotRequired[float]
+    pim: NotRequired[float]
+    powerPlayGoals: NotRequired[float]
+    powerPlayPoints: NotRequired[float]
+    shorthandedGoals: NotRequired[float]
+    shorthandedPoints: NotRequired[float]
+    gameWinningGoals: NotRequired[float]
+    otGoals: NotRequired[float]
+    shots: NotRequired[float]
+    shootingPctg: NotRequired[float]
+    faceoffWinningPctg: NotRequired[float]
+    gamesStarted: NotRequired[float]
+    wins: NotRequired[float]
+    losses: NotRequired[float]
+    ties: NotRequired[float]
+    otLosses: NotRequired[float]
+    shotsAgainst: NotRequired[float]
+    goalsAgainst: NotRequired[float]
+    goalsAgainstAvg: NotRequired[float]
+    savePctg: NotRequired[float]
+    shutouts: NotRequired[float]
+    avgToi: NotRequired[str]
+    timeOnIce: NotRequired[str]
+
+class Prv_nhl_NhlSeasonLine_Out(TypedDict):
+    season: float
+    gamesPlayed: NotRequired[float]
+    goals: NotRequired[float]
+    assists: NotRequired[float]
+    points: NotRequired[float]
+    plusMinus: NotRequired[float]
+    pim: NotRequired[float]
+    powerPlayGoals: NotRequired[float]
+    powerPlayPoints: NotRequired[float]
+    shorthandedGoals: NotRequired[float]
+    shorthandedPoints: NotRequired[float]
+    gameWinningGoals: NotRequired[float]
+    otGoals: NotRequired[float]
+    shots: NotRequired[float]
+    shootingPctg: NotRequired[float]
+    faceoffWinningPctg: NotRequired[float]
+    gamesStarted: NotRequired[float]
+    wins: NotRequired[float]
+    losses: NotRequired[float]
+    ties: NotRequired[float]
+    otLosses: NotRequired[float]
+    shotsAgainst: NotRequired[float]
+    goalsAgainst: NotRequired[float]
+    goalsAgainstAvg: NotRequired[float]
+    savePctg: NotRequired[float]
+    shutouts: NotRequired[float]
+    avgToi: NotRequired[str]
+    timeOnIce: NotRequired[str]
+    gameTypeId: float
+    gameType: Literal["regular"] | Literal["playoffs"]
+    team: str | None
+    leagueAbbrev: str
+    sequence: NotRequired[float]
+
+class Prv_nhl_NhlGameLog_Out(TypedDict):
+    gameDate: NotRequired[str]
+    homeRoadFlag: NotRequired[str]
+    opponentAbbrev: NotRequired[str]
+    teamAbbrev: NotRequired[str]
+    toi: NotRequired[str]
+    decision: NotRequired[str]
+    gameId: NotRequired[float]
+    gameTypeId: NotRequired[float]
+    goals: NotRequired[float]
+    assists: NotRequired[float]
+    points: NotRequired[float]
+    plusMinus: NotRequired[float]
+    pim: NotRequired[float]
+    powerPlayGoals: NotRequired[float]
+    shorthandedGoals: NotRequired[float]
+    shots: NotRequired[float]
+    shifts: NotRequired[float]
+    gamesStarted: NotRequired[float]
+    goalsAgainst: NotRequired[float]
+    shotsAgainst: NotRequired[float]
+    savePctg: NotRequired[float]
+    penaltyMins: NotRequired[float]
+
+class Prv_nhl_NhlPlayer_Out_awards_item_Out(TypedDict):
+    trophy: str
+    seasons: list[float]
+
+class Prv_nhl_getSchedule_args_In(TypedDict):
+    team: NotRequired[str]
+    date: NotRequired[str]
+    season: NotRequired[float | str]
+
+class Prv_nhl_getSchedule_return_Out(TypedDict):
+    team: str | None
+    games: list[Prv_nhl_NhlGame_Out]
+    previousDate: str | None
+    nextDate: str | None
+
+class Prv_nhl_NhlGame_Out(TypedDict):
+    id: float
+    season: float
+    gameType: Literal["preseason"] | Literal["regular"] | Literal["playoffs"]
+    date: str
+    startTimeUtc: str
+    status: str
+    venue: str | None
+    away: Prv_nhl_NhlSide_Out
+    home: Prv_nhl_NhlSide_Out
+    period: float | None
+    clock: str | None
+    endedIn: str | None
+    tv: list[str]
+    url: str | None
+
+class Prv_nhl_NhlSide_Out(TypedDict):
+    team: str
+    name: str | None
+    score: float | None
+    shotsOnGoal: float | None
+
+class Prv_nhl_getScores_args_In(TypedDict):
+    date: NotRequired[str]
+
+class Prv_nhl_getScores_return_Out(TypedDict):
+    date: str
+    games: list[Prv_nhl_NhlScoredGame_Out]
+
+class Prv_nhl_NhlScoredGame_Out(TypedDict):
+    id: float
+    season: float
+    gameType: Literal["preseason"] | Literal["regular"] | Literal["playoffs"]
+    date: str
+    startTimeUtc: str
+    status: str
+    venue: str | None
+    away: Prv_nhl_NhlSide_Out
+    home: Prv_nhl_NhlSide_Out
+    period: float | None
+    clock: str | None
+    endedIn: str | None
+    tv: list[str]
+    url: str | None
+    goals: list[Prv_nhl_NhlScoredGame_Out_goals_item_Out]
+
+class Prv_nhl_NhlScoredGame_Out_goals_item_Out(TypedDict):
+    period: float
+    time: str
+    team: str
+    scorer: str | None
+    assists: list[str]
+    strength: str | None
+
+class Prv_nhl_getStandings_args_In(TypedDict):
+    date: NotRequired[str]
+
+class Prv_nhl_getStandings_return_Out(TypedDict):
+    date: str
+    season: float | None
+    teams: list[Prv_nhl_NhlStanding_Out]
+
+class Prv_nhl_NhlStanding_Out(TypedDict):
+    team: str
+    name: str
+    conference: str | None
+    division: str | None
+    leagueRank: float
+    conferenceRank: float | None
+    divisionRank: float | None
+    wildCardRank: float | None
+    gamesPlayed: float
+    wins: float
+    losses: float
+    otLosses: float
+    points: float
+    pointPct: float | None
+    regulationWins: float | None
+    goalsFor: float
+    goalsAgainst: float
+    goalDifferential: float
+    home: str
+    road: str
+    lastTen: str
+    streak: str | None
+
+class Prv_nhl_getStatsLeaders_args_In(TypedDict):
+    category: NotRequired[Literal["points"] | Literal["goals"] | Literal["assists"] | Literal["plusMinus"] | Literal["powerPlayGoals"] | Literal["shorthandedGoals"] | Literal["penaltyMinutes"] | Literal["timeOnIce"] | Literal["faceoffPct"] | Literal["wins"] | Literal["shutouts"] | Literal["savePct"] | Literal["goalsAgainstAverage"]]
+    season: NotRequired[float | str]
+    gameType: NotRequired[Literal["regular"] | Literal["playoffs"]]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_nhl_getStatsLeaders_return_Out(TypedDict):
+    category: str
+    season: float | None
+    coverage: Prv_nhl_getStatsLeaders_return_Out_coverage_Out
+    leaders: list[Prv_nhl_getStatsLeaders_return_Out_leaders_item_Out]
+
+class Prv_nhl_getStatsLeaders_return_Out_coverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: str
+    nextCursor: str | None
+
+class Prv_nhl_getStatsLeaders_return_Out_leaders_item_Out(TypedDict):
+    rank: float
+    playerId: float
+    name: str
+    team: str
+    position: str
+    value: float
+
+class Prv_nhl_getTeamRoster_args_In(TypedDict):
+    team: str
+    season: NotRequired[float | str]
+
+class Prv_nhl_getTeamRoster_return_Out(TypedDict):
+    team: str
+    season: float | None
+    players: list[Prv_nhl_getTeamRoster_return_Out_players_item_Out]
+
+class Prv_nhl_getTeamRoster_return_Out_players_item_Out(TypedDict):
+    playerId: float
+    name: str
+    number: float | None
+    position: str
+    shoots: str | None
+    heightInches: float | None
+    weightPounds: float | None
+    birthDate: str | None
+    birthCountry: str | None
+
+class Prv_nhl_getTeamStats_args_In(TypedDict):
+    team: str
+    season: NotRequired[float | str]
+    gameType: NotRequired[Literal["regular"] | Literal["playoffs"]]
+
+class Prv_nhl_getTeamStats_return_Out(TypedDict):
+    team: str
+    season: float
+    gameType: Literal["regular"] | Literal["playoffs"]
+    skaters: list[Prv_nhl_NhlClubSkater_Out]
+    goalies: list[Prv_nhl_NhlClubGoalie_Out]
+
+class Prv_nhl_NhlClubSkater_Out(TypedDict):
+    name: str
+    playerId: float
+    gamesPlayed: float
+    goals: float
+    assists: float
+    points: float
+    penaltyMinutes: float
+    positionCode: str
+    plusMinus: NotRequired[float]
+    powerPlayGoals: NotRequired[float]
+    shorthandedGoals: NotRequired[float]
+    gameWinningGoals: NotRequired[float]
+    overtimeGoals: NotRequired[float]
+    shots: NotRequired[float]
+    shootingPctg: NotRequired[float]
+    avgTimeOnIcePerGame: NotRequired[float]
+    avgShiftsPerGame: NotRequired[float]
+    faceoffWinPctg: NotRequired[float]
+
+class Prv_nhl_NhlClubGoalie_Out(TypedDict):
+    name: str
+    playerId: float
+    gamesPlayed: float
+    goals: float
+    assists: float
+    points: float
+    penaltyMinutes: float
+    gamesStarted: NotRequired[float]
+    wins: NotRequired[float]
+    losses: NotRequired[float]
+    overtimeLosses: NotRequired[float]
+    goalsAgainstAverage: NotRequired[float]
+    savePercentage: NotRequired[float]
+    shotsAgainst: NotRequired[float]
+    saves: NotRequired[float]
+    goalsAgainst: NotRequired[float]
+    shutouts: NotRequired[float]
+    timeOnIce: NotRequired[float]
+
+class Prv_nhl_getTeams_return_item_Out(TypedDict):
+    team: str
+    name: str
+    conference: str | None
+    division: str | None
+
+class Prv_nhl_searchPlayers_args_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_nhl_NhlPlayerPage_Out(TypedDict):
+    results: list[Prv_nhl_NhlPlayerHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_nhl_NhlPlayerHit_Out(TypedDict):
+    playerId: float
+    name: str
+    position: str | None
+    team: str | None
+    lastTeam: str | None
+    number: float | None
+    active: bool
+    birthCity: str | None
+    birthCountry: str | None
 
 class Prv_nicholashumphreys_NicholasHumphreysSearchInput_In(TypedDict):
     location: NotRequired[str]
@@ -124204,6 +124878,53 @@ class Prv_thataicollection_com_searchTools_query_u1_In(TypedDict):
     category: NotRequired[str]
     limit: NotRequired[float]
 
+class Prv_theatlantic_postComment_request_In(TypedDict):
+    url: str
+    text: str
+
+class Prv_theatlantic_postComment_return_Out(TypedDict):
+    commentId: str
+    status: str
+    published: bool
+
+class Prv_theatlantic_replyToComment_request_In(TypedDict):
+    url: str
+    commentId: str
+    text: str
+
+class Prv_theatlantic_replyToComment_return_Out(TypedDict):
+    commentId: str
+    status: str
+    published: bool
+
+class Prv_theatlantic_listSharedMembers_return_Out(TypedDict):
+    results: list[Prv_theatlantic_listSharedMembers_return_Out_results_item_Out]
+    coverage: Prv_theatlantic_ListCoverage_Out
+
+class Prv_theatlantic_listSharedMembers_return_Out_results_item_Out(TypedDict):
+    sharingId: str
+    name: str | None
+    status: str | None
+    acceptedAt: str | None
+
+class Prv_theatlantic_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_theatlantic_shareSubscription_request_In(TypedDict):
+    email: str
+    firstName: str
+    lastName: str
+    message: NotRequired[str]
+
+class Prv_theatlantic_shareSubscription_return_Out(TypedDict):
+    invited: Literal[True]
+    email: str
+
 class Prv_theatlantic_listSavedArticles_request_In(TypedDict):
     limit: NotRequired[float]
     after: NotRequired[str]
@@ -124221,14 +124942,6 @@ class Prv_theatlantic_listSavedArticles_return_Out_articles_item_Out(TypedDict):
     dek: str | None
     datePublished: str | None
     savedAt: str
-
-class Prv_theatlantic_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_theatlantic_listFollowedTopics_return_Out(TypedDict):
     topics: list[Prv_theatlantic_listFollowedTopics_return_Out_topics_item_Out]
@@ -149420,6 +150133,18 @@ class Prv_affirm(Protocol):
     async def getAffirmCard(self, /) -> Prv_affirm_affirmCardPage_Out:
         """Read the Affirm Card's public page: how it works and its FAQ."""
 
+    async def listPromotions(self, args: Prv_affirm_listPromotions_args_In | None = None, /) -> Prv_affirm_affirmPromotionList_Out:
+        """List Affirm's shopping campaign pages, or one campaign's stores."""
+
+    async def listCommercePartners(self, args: Prv_affirm_listCommercePartners_args_In | None = None, /) -> Prv_affirm_affirmPartnerList_Out:
+        """List the e-commerce platforms Affirm has partner pages for, or read one."""
+
+    async def searchHelpArticles(self, args: Prv_affirm_searchHelpArticles_args_In, /) -> Prv_affirm_affirmHelpResultList_Out:
+        """Search Affirm's help center (returns, payments, disputes)."""
+
+    async def getHelpArticle(self, args: Prv_affirm_getHelpArticle_args_In, /) -> Prv_affirm_affirmHelpArticle_Out:
+        """Read one Affirm help center article's full text."""
+
 class Prv_agakhanhospitals(Protocol):
     """Reads the Aga Khan Hospital, Kisumu (AKHK)'s public contact info, department leadership
     and full specialty-clinic catalog straight off agakhanhospitals.org's own Next.js page
@@ -159741,8 +160466,9 @@ class Prv_claudemarketplaces_com(Protocol):
         """Finds MCP server listings whose publisher or slug matches every word in `query`
         (case-insensitive), e.g. "slack" or "github mcp" — parsed from the site's own sitemap
         index (no title in the sitemap; call getListing(url) for the listing's real
-        name/description). Returns at most 50 matches. THROWS ClaudeMarketplacesInputError on an
-        empty query.
+        name/description); when none is named so, the listings the site's own search matches by
+        description. Returns at most 50 matches. THROWS ClaudeMarketplacesInputError on an empty
+        query.
         """
 
 class Prv_clboyd(Protocol):
@@ -170519,10 +171245,11 @@ class Prv_gazelle(Protocol):
     """
 
     async def findDevices(self, query: str | None = None, /) -> list[Prv_gazelle_GazelleDevice_Out]:
-        """Every device gazelle.com takes in trade, off gazelle's own sitemap — name, brand, model
-        slug and the device's trade-in page URL. A query narrows it by words ("iphone 14", "ipad
-        pro"), shortest name first; no query at all returns the whole catalog. This is how a
-        caller who only knows what the device is CALLED gets the URL getTradeInQuote takes.
+        """Every iPhone and iPad gazelle.com takes in trade (its Samsung, Google and MacBook pages
+        are not read yet), off gazelle's own sitemap — name, brand, model slug and the device's
+        trade-in page URL. A query narrows it by words ("iphone 14", "ipad pro"), shortest name
+        first; no query at all returns the whole catalog. This is how a caller who only knows
+        what the device is CALLED gets the URL getTradeInQuote takes.
         """
 
     async def getTradeInQuote(self, device: str, selections: Prv_gazelle_getTradeInQuote_selections_In | None = None, /) -> Prv_gazelle_GazelleQuoteResult_Out:
@@ -170854,6 +171581,53 @@ class Prv_georgia_lottery(Protocol):
         """Past Georgia Lottery drawings for one game, newest first: getPastDrawings("Fantasy 5", {
         from: "2026-11-01", to: "2026-11-30", limit: 20 }). Dates are YYYY-MM-DD (Georgia time);
         limit 1-100, default 10.
+        """
+
+class Prv_getdeploying(Protocol):
+    """GetDeploying (getdeploying.com): compare cloud GPU rental prices across 100+ providers,
+    GPU price history, LLM API prices per token, and VPS, storage and egress costs by cloud
+    provider.
+    """
+
+    async def listGpus(self, args: Prv_getdeploying_GetDeployingSearchArgs_In | None = None, /) -> Prv_getdeploying_GetDeployingGpuPage_Out:
+        """Lists cloud GPU models with memory, cheapest and median on-demand price per GPU hour and
+        how many providers rent each: `{ query: "h100" }`. No arguments lists every model.
+        """
+
+    async def listGpuOffers(self, args: Prv_getdeploying_GetDeployingOfferArgs_In, /) -> Prv_getdeploying_GetDeployingOfferPage_Out:
+        """Lists every rentable offer for one GPU model or from one cloud provider, cheapest per
+        GPU hour first: billing (on demand, spot, reserved with its term), size, stock and link.
+        `{ gpu: "h100", billing: "spot" }` or `{ provider: "runpod" }`.
+        """
+
+    async def getGpuPriceHistory(self, args: Prv_getdeploying_GetDeployingHistoryArgs_In, /) -> Prv_getdeploying_GetDeployingHistory_Out:
+        """Reads one GPU model's weekly rental price history (min, median, max per GPU hour, about
+        a year) for one billing type: `{ gpu: "h100", billing: "on_demand" }`.
+        """
+
+    async def listProviders(self, args: Prv_getdeploying_GetDeployingSearchArgs_In | None = None, /) -> Prv_getdeploying_GetDeployingProviderPage_Out:
+        """Lists the cloud providers the site compares, with country and a one-line description: `{
+        query: "germany" }`.
+        """
+
+    async def getProvider(self, args: Prv_getdeploying_GetDeployingProviderArgs_In, /) -> Prv_getdeploying_GetDeployingProviderReview_Out:
+        """Reads one cloud provider's review: strengths, billing, VM, storage and egress prices,
+        services, compliance and datacenter locations: `{ provider: "hetzner" }`.
+        """
+
+    async def listLlmPrices(self, args: Prv_getdeploying_GetDeployingLlmListArgs_In | None = None, /) -> Prv_getdeploying_GetDeployingLlmPage_Out:
+        """Lists LLM API prices per million input and output tokens with context window and maker:
+        `{ query: "deepseek", openWeights: true }`.
+        """
+
+    async def getLlmPrices(self, args: Prv_getdeploying_GetDeployingLlmArgs_In, /) -> Prv_getdeploying_GetDeployingLlmPrices_Out:
+        """Compares every host's API price for one LLM per million tokens, cheapest first, with the
+        model's size, context and license: `{ model: "deepseek v4.1 flash" }`.
+        """
+
+    async def listCloudPrices(self, args: Prv_getdeploying_GetDeployingCloudArgs_In | None = None, /) -> Prv_getdeploying_GetDeployingCloudPage_Out:
+        """Ranks cloud providers by price for one resource: a small, medium or large VM per month,
+        1 TB of object storage per month, or 1 TB of data egress: `{ resource: "medium_vm" }`.
         """
 
 class Prv_gettyimages(Protocol):
@@ -180693,6 +181467,18 @@ class Prv_lego(Protocol):
     async def listWishlist(self, args: Prv_lego_GetBagArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lego_LegoWishlists_Out:
         """Read the caller's LEGO wishlists and their sets."""
 
+    async def addToWishlist(self, args: Prv_lego_LegoWishlistChangeArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lego_LegoWishlists_Out:
+        """Save a set to the caller's LEGO wishlist, creating one if none exists."""
+
+    async def removeFromWishlist(self, args: Prv_lego_LegoWishlistChangeArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lego_LegoWishlists_Out:
+        """Remove a set from the caller's LEGO wishlists."""
+
+    async def getInsidersPoints(self, args: Prv_lego_LegoGetInsidersPointsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lego_LegoInsidersPoints_Out:
+        """Read the caller's LEGO Insiders points balance."""
+
+    async def getOrder(self, args: Prv_lego_LegoGetOrderArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lego_LegoOrder_Out:
+        """Read one of the caller's LEGO orders by id: items, totals and shipping method."""
+
 class Prv_lemlist(Protocol):
     """List lemlist outreach campaigns and look up leads with the caller's own lemlist API key."""
 
@@ -187494,6 +188280,52 @@ class Prv_nhc(Protocol):
         """Get the latest Hurricane Hunter aircraft reconnaissance reports for the Atlantic (AL) or
         East Pacific (EP) basin: vortex data messages, flight-level (HDOB) observations and
         dropsonde soundings. NHC flies no Central Pacific missions.
+        """
+
+class Prv_nhl(Protocol):
+    """NHL.com (National Hockey League): hockey scores, schedule, standings, teams, rosters,
+    player search, player and team stats, and league leaders.
+    """
+
+    async def getPlayer(self, args: Prv_nhl_getPlayer_args_In, /) -> Prv_nhl_NhlPlayer_Out:
+        """Reads one player's nhl.com page by name or playerId: bio, draft, this season, career
+        totals, every NHL season, last five games and awards.
+        """
+
+    async def getSchedule(self, args: Prv_nhl_getSchedule_args_In | None = None, /) -> Prv_nhl_getSchedule_return_Out:
+        """NHL schedule: the week of games from a date across the league, or one team's whole
+        season (team name or code), with start times and TV.
+        """
+
+    async def getScores(self, args: Prv_nhl_getScores_args_In | None = None, /) -> Prv_nhl_getScores_return_Out:
+        """NHL scores for a day (today by default): each game's score, status, shots, clock and
+        goal scorers with assists.
+        """
+
+    async def getStandings(self, args: Prv_nhl_getStandings_args_In | None = None, /) -> Prv_nhl_getStandings_return_Out:
+        """NHL standings now or on a past date: points, record, division, conference and wild card
+        rank, goals, home, road, last ten and streak.
+        """
+
+    async def getStatsLeaders(self, args: Prv_nhl_getStatsLeaders_args_In | None = None, /) -> Prv_nhl_getStatsLeaders_return_Out:
+        """NHL league leaders for skaters (points, goals, assists and more) or goalies (wins, save
+        percentage, shutouts, GAA).
+        """
+
+    async def getTeamRoster(self, args: Prv_nhl_getTeamRoster_args_In, /) -> Prv_nhl_getTeamRoster_return_Out:
+        """A team's roster from nhl.com: every player's number, position, size, birth date and
+        playerId.
+        """
+
+    async def getTeamStats(self, args: Prv_nhl_getTeamStats_args_In, /) -> Prv_nhl_getTeamStats_return_Out:
+        """A team's player stats for a season or playoffs: every skater's and goalie's line."""
+
+    async def getTeams(self, /) -> list[Prv_nhl_getTeams_return_item_Out]:
+        """The current NHL teams with their three-letter codes, conference and division."""
+
+    async def searchPlayers(self, args: Prv_nhl_searchPlayers_args_In, /) -> Prv_nhl_NhlPlayerPage_Out:
+        """Finds NHL players, current and retired, by name, with playerId, position, team and
+        number.
         """
 
 class Prv_nicholashumphreys(Protocol):
@@ -201939,6 +202771,24 @@ class Prv_theatlantic(Protocol):
     comments and the subscription need the caller's own sign-in.
     """
 
+    async def postComment(self, request: Prv_theatlantic_postComment_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_postComment_return_Out:
+        """Posts the signed-in caller's public comment on one Atlantic article. Takes the article
+        URL and text.
+        """
+
+    async def replyToComment(self, request: Prv_theatlantic_replyToComment_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_replyToComment_return_Out:
+        """Publicly replies to a reader comment as the signed-in caller. Takes the article URL,
+        comment id and text.
+        """
+
+    async def listSharedMembers(self, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_listSharedMembers_return_Out:
+        """Lists the people the signed-in subscriber shares their Atlantic subscription with."""
+
+    async def shareSubscription(self, request: Prv_theatlantic_shareSubscription_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_shareSubscription_return_Out:
+        """Emails one person an invite to share the signed-in subscriber's Atlantic access. Takes
+        their email and name.
+        """
+
     async def listSavedArticles(self, request: Prv_theatlantic_listSavedArticles_request_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_listSavedArticles_return_Out:
         """Lists the stories the signed-in caller saved, newest first, with title, link and save
         date. Paged.
@@ -205993,8 +206843,8 @@ class Prv_usa_gov(Protocol):
 
     async def listPages(self, args: Prv_usa_gov_ListPagesArgs_In | None = None, /) -> list[Prv_usa_gov_usa_govPageLink_Out]:
         """Lists English USA.gov pages from the site's own sitemap; `query` keeps pages whose url
-        words contain every query word (e.g. { query: "passport" }). Pass a result's url to
-        getPage.
+        words contain every query word (e.g. { query: "passport" }), or the Spanish pages when
+        only they match ("pasaporte"). Pass a result's url to getPage.
         """
 
 class Prv_usatoday(Protocol):
@@ -212613,6 +213463,7 @@ class BowmarkProviders(Protocol):
     genius: Prv_genius
     geo_so_ch: Prv_geo_so_ch
     georgia_lottery: Prv_georgia_lottery
+    getdeploying: Prv_getdeploying
     gettyimages: Prv_gettyimages
     github: Prv_github
     gitlab: Prv_gitlab
@@ -212932,6 +213783,7 @@ class BowmarkProviders(Protocol):
     nfa_futures_org: Prv_nfa_futures_org
     nfl: Prv_nfl
     nhc: Prv_nhc
+    nhl: Prv_nhl
     nicholashumphreys: Prv_nicholashumphreys
     nike: Prv_nike
     nintendo: Prv_nintendo

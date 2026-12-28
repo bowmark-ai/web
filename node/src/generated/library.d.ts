@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9e55838fda1e2750b2cd9b4523eecf12aaad6ecaa44b7eab08b917bbd676bb48
-// 103 capabilities, 1355 providers, 8717 typed functions, 20 refused.
+// Manifest version: 091ad2b7e8a7af56b0500a3ba7c624617476830b4ae93ad76e032223252562f7
+// 103 capabilities, 1357 providers, 8746 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,099 sites under bowmark.sites, 691,134 functions, sharing 6,990 interface(s).
 //
@@ -11039,6 +11039,68 @@ interface affirmStoreSearch {
   coverage: ListCoverage;
 }
 
+interface affirmPromotion {
+  slug: string;
+  url: string;
+  title: string | null; // filled when a campaign is named
+  description: string | null;
+  stores: { name: string; merchantId: string | null; zeroAprOffer: boolean; merchantUrl: string | null }[] | null;
+}
+
+interface affirmPromotionList {
+  results: affirmPromotion[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  coverage: ListCoverage;
+}
+
+interface affirmPartner {
+  slug: string;
+  name: string;
+  url: string;
+  title: string | null; // filled when a partner is named
+  description: string | null;
+  faqs: { question: string; answer: string }[] | null;
+}
+
+interface affirmPartnerList {
+  results: affirmPartner[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  coverage: ListCoverage;
+}
+
+interface affirmHelpResult {
+  slug: string;
+  title: string;
+  url: string;
+  snippet: string;
+  shopPayOnly: boolean;
+}
+
+interface affirmHelpResultList {
+  results: affirmHelpResult[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  coverage: ListCoverage;
+}
+
+interface affirmHelpArticle {
+  slug: string;
+  title: string;
+  url: string;
+  text: string;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -11076,6 +11138,18 @@ interface ListCoverage {
 
     /** Read the Affirm Card's public page: how it works and its FAQ. */
     getAffirmCard(): Promise<affirmCardPage>;
+
+    /** List Affirm's shopping campaign pages, or one campaign's stores. */
+    listPromotions(args?: {campaign?: string}): Promise<affirmPromotionList>;
+
+    /** List the e-commerce platforms Affirm has partner pages for, or read one. */
+    listCommercePartners(args?: {partner?: string}): Promise<affirmPartnerList>;
+
+    /** Search Affirm's help center (returns, payments, disputes). */
+    searchHelpArticles(args: {query: string}): Promise<affirmHelpResultList>;
+
+    /** Read one Affirm help center article's full text. */
+    getHelpArticle(args: {article: string}): Promise<affirmHelpArticle>;
   }
 }
 
@@ -43706,7 +43780,7 @@ interface claudeMarketplacesListingLink {
   kind: string;
   publisher: string;
   slug: string;
-  lastUpdated: string;
+  lastUpdated: string | null;
 }
 
   /**
@@ -43730,8 +43804,9 @@ interface claudeMarketplacesListingLink {
     /**
      * Finds MCP server listings whose publisher or slug matches every word in `query`
      * (case-insensitive), e.g. "slack" or "github mcp" — parsed from the site's own sitemap index
-     * (no title in the sitemap; call getListing(url) for the listing's real name/description).
-     * Returns at most 50 matches. THROWS ClaudeMarketplacesInputError on an empty query.
+     * (no title in the sitemap; call getListing(url) for the listing's real name/description);
+     * when none is named so, the listings the site's own search matches by description. Returns at
+     * most 50 matches. THROWS ClaudeMarketplacesInputError on an empty query.
      */
     searchListings(query: string): Promise<claudeMarketplacesListingLink[]>;
   }
@@ -78918,10 +78993,11 @@ interface GazelleQuoteResult {
    */
   interface Unit {
     /**
-     * Every device gazelle.com takes in trade, off gazelle's own sitemap — name, brand, model slug
-     * and the device's trade-in page URL. A query narrows it by words ("iphone 14", "ipad pro"),
-     * shortest name first; no query at all returns the whole catalog. This is how a caller who
-     * only knows what the device is CALLED gets the URL getTradeInQuote takes.
+     * Every iPhone and iPad gazelle.com takes in trade (its Samsung, Google and MacBook pages are
+     * not read yet), off gazelle's own sitemap — name, brand, model slug and the device's trade-in
+     * page URL. A query narrows it by words ("iphone 14", "ipad pro"), shortest name first; no
+     * query at all returns the whole catalog. This is how a caller who only knows what the device
+     * is CALLED gets the URL getTradeInQuote takes.
      */
     findDevices(query?: string): Promise<GazelleDevice[]>;
 
@@ -79827,6 +79903,258 @@ interface GeorgiaLotteryPastOptions {
      * limit 1-100, default 10.
      */
     getPastDrawings(game: string, options?: GeorgiaLotteryPastOptions): Promise<GeorgiaLotteryDrawing[]>;
+  }
+}
+
+declare namespace BowmarkProvider_getdeploying {
+  // ── GetDeploying — the unit's own declarations, verbatim ──
+interface GetDeployingGpu {
+  slug: string;
+  name: string;
+  architecture: string | null;
+  releaseYear: number | null;
+  segment: string | null; // datacenter, workstation or consumer.
+  memoryGb: number | null;
+  memoryType: string | null;
+  cheapestUsdPerGpuHour: number | null; // Cheapest on demand; null when none is listed.
+  cheapestProvider: string | null;
+  medianUsdPerGpuHour: number | null; // Median on demand across providers.
+  providerCount: number | null;
+  url: string;
+}
+
+interface GetDeployingOffer {
+  provider: string;
+  providerSlug: string | null;
+  gpu: string | null; // GPU slug.
+  configuration: string; // e.g. "8x H100 SXM".
+  plan: string | null; // The provider's own plan or instance name.
+  gpuCount: number | null;
+  billing: string; // on_demand, spot, reserved or custom.
+  termMonths: number | null; // Reserved commitment; null when not stated.
+  vram: string | null; // Whole configuration, e.g. "640GB".
+  vcpus: number | null;
+  ram: string | null;
+  availability: string | null; // "In stock", "Out of stock", "Not reported"...
+  usdPerGpuHour: number | null; // null when the price is on request.
+  usdPerHour: number | null; // Whole configuration.
+  url: string | null;
+}
+
+interface GetDeployingProvider {
+  slug: string;
+  name: string;
+  country: string | null;
+  description: string | null;
+  url: string;
+}
+
+interface GetDeployingProviderReview {
+  slug: string;
+  name: string;
+  tagline: string | null;
+  headquarters: string | null;
+  founded: string | null;
+  website: string | null;
+  about: string | null;
+  strengths: string[];
+  billing: string | null;
+  prices: { item: string /* e.g. "Small VM", "Egress". */; configuration: string | null; usd: number | null; per: string | null /* "mo", "TB"... */; displayed: string | null }[];
+  services: string[];
+  compliance: { framework: string; level: string | null; source: string | null }[];
+  locations: { country: string; location: string | null; regionCode: string | null }[];
+  url: string;
+}
+
+interface GetDeployingLlm {
+  slug: string;
+  name: string;
+  maker: string | null;
+  openWeights: boolean;
+  providerCount: number | null;
+  inputs: string[]; // text, image, video...
+  contextTokens: number | null;
+  knowledgeCutoff: string | null;
+  usdPerMillionInput: number | null; // At the cheapest host.
+  usdPerMillionOutput: number | null;
+  url: string;
+}
+
+interface GetDeployingLlmPrices {
+  slug: string;
+  name: string;
+  description: string | null;
+  parameters: string | null;
+  context: string | null;
+  maxOutput: string | null;
+  released: string | null;
+  license: string | null;
+  hosts: { provider: string; providerSlug: string | null; usdPerMillionInput: number | null; usdPerMillionOutput: number | null; usdPerMillionCachedInput: number | null; url: string | null }[];
+  url: string;
+}
+
+interface GetDeployingCloudPrice {
+  provider: string;
+  providerSlug: string | null;
+  country: string | null;
+  detail: string | null; // Closest plan for a VM; the free allowance for egress.
+  usd: number | null; // 0 when free.
+  per: string; // "month" or "TB".
+  url: string | null;
+}
+
+interface GetDeployingHistory {
+  gpu: string;
+  slug: string;
+  billing: string;
+  trackedSince: string | null;
+  license: string | null;
+  url: string;
+  // One row per week, oldest first; reserved has one per term too.
+  points: { date: string; termMonths: number | null; minUsdPerGpuHour: number | null; medianUsdPerGpuHour: number | null; providerMedianUsdPerGpuHour: number | null /* Each provider counted once. */; maxUsdPerGpuHour: number | null; providerCount: number | null; offerCount: number | null }[];
+}
+
+interface GetDeployingSearchArgs {
+  query?: string; // Words to match.
+  page?: number;
+  limit?: number; // Rows per page, 1-200. Default 50.
+}
+
+interface GetDeployingOfferArgs {
+  gpu?: string; // Name or slug, e.g. "h100". gpu or provider.
+  provider?: string; // Name or slug, e.g. "runpod".
+  billing?: "on_demand" | "spot" | "reserved" | "custom";
+  inStock?: boolean; // true keeps offers seen in stock.
+  page?: number;
+  limit?: number; // Rows per page, 1-200. Default 50.
+}
+
+interface GetDeployingHistoryArgs {
+  gpu: string; // Name or slug, e.g. "h100".
+  billing?: "on_demand" | "spot" | "reserved" | "custom"; // Default on_demand.
+}
+
+interface GetDeployingProviderArgs {
+  provider: string; // Name or slug, e.g. "hetzner".
+}
+
+interface GetDeployingLlmListArgs {
+  query?: string; // Model or maker.
+  openWeights?: boolean;
+  page?: number;
+  limit?: number; // Rows per page, 1-200. Default 50.
+}
+
+interface GetDeployingLlmArgs {
+  model: string; // Name or slug, e.g. "glm-5.4".
+}
+
+interface GetDeployingCloudArgs {
+  resource?: "small_vm" | "medium_vm" | "large_vm" | "object_storage" | "egress"; // 1 vCPU/1 GB (default), 4/8, 8/16, 1 TB stored, 1 TB out.
+  query?: string; // Provider or country.
+  page?: number;
+  limit?: number; // Rows per page, 1-200. Default 50.
+}
+
+interface GetDeployingGpuPage {
+  results: GetDeployingGpu[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface GetDeployingOfferPage {
+  results: GetDeployingOffer[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface GetDeployingProviderPage {
+  results: GetDeployingProvider[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface GetDeployingLlmPage {
+  results: GetDeployingLlm[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface GetDeployingCloudPage {
+  results: GetDeployingCloudPrice[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * GetDeploying (getdeploying.com): compare cloud GPU rental prices across 100+ providers, GPU
+   * price history, LLM API prices per token, and VPS, storage and egress costs by cloud
+   * provider.
+   */
+  interface Unit {
+    /**
+     * Lists cloud GPU models with memory, cheapest and median on-demand price per GPU hour and how
+     * many providers rent each: `{ query: "h100" }`. No arguments lists every model.
+     */
+    listGpus(args?: GetDeployingSearchArgs): Promise<GetDeployingGpuPage>;
+
+    /**
+     * Lists every rentable offer for one GPU model or from one cloud provider, cheapest per GPU
+     * hour first: billing (on demand, spot, reserved with its term), size, stock and link. `{ gpu:
+     * "h100", billing: "spot" }` or `{ provider: "runpod" }`.
+     */
+    listGpuOffers(args: GetDeployingOfferArgs): Promise<GetDeployingOfferPage>;
+
+    /**
+     * Reads one GPU model's weekly rental price history (min, median, max per GPU hour, about a
+     * year) for one billing type: `{ gpu: "h100", billing: "on_demand" }`.
+     */
+    getGpuPriceHistory(args: GetDeployingHistoryArgs): Promise<GetDeployingHistory>;
+
+    /**
+     * Lists the cloud providers the site compares, with country and a one-line description: `{
+     * query: "germany" }`.
+     */
+    listProviders(args?: GetDeployingSearchArgs): Promise<GetDeployingProviderPage>;
+
+    /**
+     * Reads one cloud provider's review: strengths, billing, VM, storage and egress prices,
+     * services, compliance and datacenter locations: `{ provider: "hetzner" }`.
+     */
+    getProvider(args: GetDeployingProviderArgs): Promise<GetDeployingProviderReview>;
+
+    /**
+     * Lists LLM API prices per million input and output tokens with context window and maker: `{
+     * query: "deepseek", openWeights: true }`.
+     */
+    listLlmPrices(args?: GetDeployingLlmListArgs): Promise<GetDeployingLlmPage>;
+
+    /**
+     * Compares every host's API price for one LLM per million tokens, cheapest first, with the
+     * model's size, context and license: `{ model: "deepseek v4.1 flash" }`.
+     */
+    getLlmPrices(args: GetDeployingLlmArgs): Promise<GetDeployingLlmPrices>;
+
+    /**
+     * Ranks cloud providers by price for one resource: a small, medium or large VM per month, 1 TB
+     * of object storage per month, or 1 TB of data egress: `{ resource: "medium_vm" }`.
+     */
+    listCloudPrices(args?: GetDeployingCloudArgs): Promise<GetDeployingCloudPage>;
   }
 }
 
@@ -111855,6 +112183,41 @@ interface LegoWishlists {
   wishlists: { id: string; name: string; items: { lineId: string; productCode: string; name: string; url: string; price: string | null; addedAt: string | null }[] }[];
 }
 
+interface LegoWishlistChangeArgs {
+  product: string; // set number, slug or product URL
+  wishlist?: string; // wishlist id or name; add uses the first, remove searches all
+  locale?: string; // e.g. "en-US" (default)
+}
+
+interface LegoGetInsidersPointsArgs {
+  locale?: string; // e.g. "en-US" (default)
+}
+
+interface LegoInsidersPoints {
+  redeemablePoints: number;
+  totalPoints: number | null;
+  isActive: boolean | null;
+  membershipId: string | null;
+}
+
+interface LegoGetOrderArgs {
+  orderId: string; // the id in the order's confirmation link
+  locale?: string; // e.g. "en-US" (default)
+}
+
+interface LegoOrder {
+  orderId: string;
+  orderNumber: string;
+  createdAt: string | null;
+  items: { productCode: string; name: string; quantity: number; lineTotal: string | null }[];
+  subTotal: string | null;
+  discount: string | null;
+  shippingMethod: string | null;
+  shippingCost: string | null;
+  total: string | null;
+  currency: string | null;
+}
+
 interface GetIdeasProjectArgs {
   project: string; // an id or url from searchIdeas
 }
@@ -112000,6 +112363,18 @@ interface LegoIdea {
 
     /** Read the caller's LEGO wishlists and their sets. */
     listWishlist(args: GetBagArgs, opts?: ConnectionOption): Promise<LegoWishlists>;
+
+    /** Save a set to the caller's LEGO wishlist, creating one if none exists. */
+    addToWishlist(args: LegoWishlistChangeArgs, opts?: ConnectionOption): Promise<LegoWishlists>;
+
+    /** Remove a set from the caller's LEGO wishlists. */
+    removeFromWishlist(args: LegoWishlistChangeArgs, opts?: ConnectionOption): Promise<LegoWishlists>;
+
+    /** Read the caller's LEGO Insiders points balance. */
+    getInsidersPoints(args: LegoGetInsidersPointsArgs, opts?: ConnectionOption): Promise<LegoInsidersPoints>;
+
+    /** Read one of the caller's LEGO orders by id: items, totals and shipping method. */
+    getOrder(args: LegoGetOrderArgs, opts?: ConnectionOption): Promise<LegoOrder>;
   }
 }
 
@@ -132471,6 +132846,306 @@ interface nhcReconObservation {
      * dropsonde soundings. NHC flies no Central Pacific missions.
      */
     getReconObservations(args: {basin: "AL" | "EP"}): Promise<nhcReconObservation[]>;
+  }
+}
+
+declare namespace BowmarkProvider_nhl {
+  // ── NHL — the unit's own declarations, verbatim ──
+interface NhlSide {
+  team: string;
+  name: string | null;
+  score: number | null;
+  shotsOnGoal: number | null;
+}
+
+interface NhlGame {
+  id: number;
+  season: number;
+  gameType: "preseason" | "regular" | "playoffs";
+  date: string;
+  startTimeUtc: string;
+  status: string; // scheduled, pregame, live, final, postponed, cancelled
+  venue: string | null;
+  away: NhlSide;
+  home: NhlSide;
+  period: number | null;
+  clock: string | null;
+  endedIn: string | null; // REG, OT or SO
+  tv: string[];
+  url: string | null;
+}
+
+interface NhlScoredGame {
+  id: number;
+  season: number;
+  gameType: "preseason" | "regular" | "playoffs";
+  date: string;
+  startTimeUtc: string;
+  status: string; // scheduled, pregame, live, final, postponed, cancelled
+  venue: string | null;
+  away: NhlSide;
+  home: NhlSide;
+  period: number | null;
+  clock: string | null;
+  endedIn: string | null; // REG, OT or SO
+  tv: string[];
+  url: string | null;
+  goals: { period: number; time: string; team: string; scorer: string | null; assists: string[]; strength: string | null }[];
+}
+
+interface NhlStanding {
+  team: string;
+  name: string;
+  conference: string | null;
+  division: string | null;
+  leagueRank: number;
+  conferenceRank: number | null;
+  divisionRank: number | null;
+  wildCardRank: number | null;
+  gamesPlayed: number;
+  wins: number;
+  losses: number;
+  otLosses: number;
+  points: number;
+  pointPct: number | null;
+  regulationWins: number | null;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDifferential: number;
+  home: string;
+  road: string;
+  lastTen: string;
+  streak: string | null;
+}
+
+interface NhlPlayer {
+  playerId: number;
+  name: string;
+  active: boolean;
+  team: string | null;
+  number: number | null;
+  position: string;
+  shoots: string | null;
+  heightInches: number | null;
+  weightPounds: number | null;
+  birthDate: string | null;
+  birthCity: string | null;
+  birthCountry: string | null;
+  draft: { year: number; team: string; round: number; overallPick: number } | null;
+  currentSeason: NhlStatLine | null;
+  career: NhlStatLine | null;
+  careerPlayoffs: NhlStatLine | null;
+  seasons: NhlSeasonLine[];
+  lastFiveGames: NhlGameLog[];
+  awards: { trophy: string; seasons: number[] }[];
+  headshot: string | null;
+  url: string;
+}
+
+interface NhlPlayerHit {
+  playerId: number;
+  name: string;
+  position: string | null;
+  team: string | null;
+  lastTeam: string | null;
+  number: number | null;
+  active: boolean;
+  birthCity: string | null;
+  birthCountry: string | null;
+}
+
+interface NhlPlayerPage {
+  results: NhlPlayerHit[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface NhlStatLine {
+  season?: number;
+  gamesPlayed?: number;
+  goals?: number;
+  assists?: number;
+  points?: number;
+  plusMinus?: number;
+  pim?: number;
+  powerPlayGoals?: number;
+  powerPlayPoints?: number;
+  shorthandedGoals?: number;
+  shorthandedPoints?: number;
+  gameWinningGoals?: number;
+  otGoals?: number;
+  shots?: number;
+  shootingPctg?: number;
+  faceoffWinningPctg?: number;
+  gamesStarted?: number;
+  wins?: number;
+  losses?: number;
+  ties?: number;
+  otLosses?: number;
+  shotsAgainst?: number;
+  goalsAgainst?: number;
+  goalsAgainstAvg?: number;
+  savePctg?: number;
+  shutouts?: number;
+  avgToi?: string;
+  timeOnIce?: string;
+}
+
+interface NhlSeasonLine {
+  season: number;
+  gamesPlayed?: number;
+  goals?: number;
+  assists?: number;
+  points?: number;
+  plusMinus?: number;
+  pim?: number;
+  powerPlayGoals?: number;
+  powerPlayPoints?: number;
+  shorthandedGoals?: number;
+  shorthandedPoints?: number;
+  gameWinningGoals?: number;
+  otGoals?: number;
+  shots?: number;
+  shootingPctg?: number;
+  faceoffWinningPctg?: number;
+  gamesStarted?: number;
+  wins?: number;
+  losses?: number;
+  ties?: number;
+  otLosses?: number;
+  shotsAgainst?: number;
+  goalsAgainst?: number;
+  goalsAgainstAvg?: number;
+  savePctg?: number;
+  shutouts?: number;
+  avgToi?: string;
+  timeOnIce?: string;
+  gameTypeId: number;
+  gameType: "regular" | "playoffs";
+  team: string | null;
+  leagueAbbrev: string;
+  sequence?: number;
+}
+
+interface NhlGameLog {
+  gameDate?: string;
+  homeRoadFlag?: string;
+  opponentAbbrev?: string;
+  teamAbbrev?: string;
+  toi?: string;
+  decision?: string;
+  gameId?: number;
+  gameTypeId?: number;
+  goals?: number;
+  assists?: number;
+  points?: number;
+  plusMinus?: number;
+  pim?: number;
+  powerPlayGoals?: number;
+  shorthandedGoals?: number;
+  shots?: number;
+  shifts?: number;
+  gamesStarted?: number;
+  goalsAgainst?: number;
+  shotsAgainst?: number;
+  savePctg?: number;
+  penaltyMins?: number;
+}
+
+interface NhlClubSkater {
+  name: string;
+  playerId: number;
+  gamesPlayed: number;
+  goals: number;
+  assists: number;
+  points: number;
+  penaltyMinutes: number;
+  positionCode: string;
+  plusMinus?: number;
+  powerPlayGoals?: number;
+  shorthandedGoals?: number;
+  gameWinningGoals?: number;
+  overtimeGoals?: number;
+  shots?: number;
+  shootingPctg?: number;
+  avgTimeOnIcePerGame?: number;
+  avgShiftsPerGame?: number;
+  faceoffWinPctg?: number;
+}
+
+interface NhlClubGoalie {
+  name: string;
+  playerId: number;
+  gamesPlayed: number;
+  goals: number;
+  assists: number;
+  points: number;
+  penaltyMinutes: number;
+  gamesStarted?: number;
+  wins?: number;
+  losses?: number;
+  overtimeLosses?: number;
+  goalsAgainstAverage?: number;
+  savePercentage?: number;
+  shotsAgainst?: number;
+  saves?: number;
+  goalsAgainst?: number;
+  shutouts?: number;
+  timeOnIce?: number;
+}
+
+  /**
+   * NHL.com (National Hockey League): hockey scores, schedule, standings, teams, rosters, player
+   * search, player and team stats, and league leaders.
+   */
+  interface Unit {
+    /**
+     * Reads one player's nhl.com page by name or playerId: bio, draft, this season, career totals,
+     * every NHL season, last five games and awards.
+     */
+    getPlayer(args: {name?: string, playerId?: number}): Promise<NhlPlayer>;
+
+    /**
+     * NHL schedule: the week of games from a date across the league, or one team's whole season
+     * (team name or code), with start times and TV.
+     */
+    getSchedule(args?: {team?: string, date?: string, season?: number | string}): Promise<{ team: string | null; games: NhlGame[]; previousDate: string | null; nextDate: string | null }>;
+
+    /**
+     * NHL scores for a day (today by default): each game's score, status, shots, clock and goal
+     * scorers with assists.
+     */
+    getScores(args?: {date?: string}): Promise<{ date: string; games: NhlScoredGame[] }>;
+
+    /**
+     * NHL standings now or on a past date: points, record, division, conference and wild card
+     * rank, goals, home, road, last ten and streak.
+     */
+    getStandings(args?: {date?: string}): Promise<{ date: string; season: number | null; teams: NhlStanding[] }>;
+
+    /**
+     * NHL league leaders for skaters (points, goals, assists and more) or goalies (wins, save
+     * percentage, shutouts, GAA).
+     */
+    getStatsLeaders(args?: {category?: "points" | "goals" | "assists" | "plusMinus" | "powerPlayGoals" | "shorthandedGoals" | "penaltyMinutes" | "timeOnIce" | "faceoffPct" | "wins" | "shutouts" | "savePct" | "goalsAgainstAverage", season?: number | string, gameType?: "regular" | "playoffs", limit?: number, after?: string}): Promise<{ category: string; season: number | null; coverage: { returned: number; found: number; available: number | null; partial: boolean | null; stopReason: string; nextCursor: string | null }; leaders: { rank: number; playerId: number; name: string; team: string; position: string; value: number }[] }>;
+
+    /**
+     * A team's roster from nhl.com: every player's number, position, size, birth date and
+     * playerId.
+     */
+    getTeamRoster(args: {team: string, season?: number | string}): Promise<{ team: string; season: number | null; players: { playerId: number; name: string; number: number | null; position: string; shoots: string | null; heightInches: number | null; weightPounds: number | null; birthDate: string | null; birthCountry: string | null }[] }>;
+
+    /** A team's player stats for a season or playoffs: every skater's and goalie's line. */
+    getTeamStats(args: {team: string, season?: number | string, gameType?: "regular" | "playoffs"}): Promise<{ team: string; season: number; gameType: "regular" | "playoffs"; skaters: NhlClubSkater[]; goalies: NhlClubGoalie[] }>;
+
+    /** The current NHL teams with their three-letter codes, conference and division. */
+    getTeams(): Promise<{ team: string; name: string; conference: string | null; division: string | null }[]>;
+
+    /** Finds NHL players, current and retired, by name, with playerId, position, team and number. */
+    searchPlayers(args: {query: string, limit?: number, page?: number}): Promise<NhlPlayerPage>;
   }
 }
 
@@ -180574,6 +181249,27 @@ interface AtlanticComment {
    */
   interface Unit {
     /**
+     * Posts the signed-in caller's public comment on one Atlantic article. Takes the article URL
+     * and text.
+     */
+    postComment(request: {url: string, text: string}, opts?: ConnectionOption): Promise<{ commentId: string; status: string; published: boolean }>;
+
+    /**
+     * Publicly replies to a reader comment as the signed-in caller. Takes the article URL, comment
+     * id and text.
+     */
+    replyToComment(request: {url: string, commentId: string, text: string}, opts?: ConnectionOption): Promise<{ commentId: string; status: string; published: boolean }>;
+
+    /** Lists the people the signed-in subscriber shares their Atlantic subscription with. */
+    listSharedMembers(opts?: ConnectionOption): Promise<{ results: { sharingId: string; name: string | null; status: string | null; acceptedAt: string | null }[]; coverage: ListCoverage }>;
+
+    /**
+     * Emails one person an invite to share the signed-in subscriber's Atlantic access. Takes their
+     * email and name.
+     */
+    shareSubscription(request: {email: string, firstName: string, lastName: string, message?: string}, opts?: ConnectionOption): Promise<{ invited: true; email: string }>;
+
+    /**
      * Lists the stories the signed-in caller saved, newest first, with title, link and save date.
      * Paged.
      */
@@ -193087,7 +193783,8 @@ interface ListPagesArgs {
 
     /**
      * Lists English USA.gov pages from the site's own sitemap; `query` keeps pages whose url words
-     * contain every query word (e.g. { query: "passport" }). Pass a result's url to getPage.
+     * contain every query word (e.g. { query: "passport" }), or the Spanish pages when only they
+     * match ("pasaporte"). Pass a result's url to getPage.
      */
     listPages(args?: ListPagesArgs): Promise<usa_govPageLink[]>;
   }
@@ -1246762,6 +1247459,7 @@ interface BowmarkProviders {
   genius: BowmarkProvider_genius.Unit;
   geo_so_ch: BowmarkProvider_geo_so_ch.Unit;
   georgia_lottery: BowmarkProvider_georgia_lottery.Unit;
+  getdeploying: BowmarkProvider_getdeploying.Unit;
   gettyimages: BowmarkProvider_gettyimages.Unit;
   github: BowmarkProvider_github.Unit;
   gitlab: BowmarkProvider_gitlab.Unit;
@@ -1247081,6 +1247779,7 @@ interface BowmarkProviders {
   nfa_futures_org: BowmarkProvider_nfa_futures_org.Unit;
   nfl: BowmarkProvider_nfl.Unit;
   nhc: BowmarkProvider_nhc.Unit;
+  nhl: BowmarkProvider_nhl.Unit;
   nicholashumphreys: BowmarkProvider_nicholashumphreys.Unit;
   nike: BowmarkProvider_nike.Unit;
   nintendo: BowmarkProvider_nintendo.Unit;

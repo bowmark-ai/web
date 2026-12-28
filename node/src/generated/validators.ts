@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 9e55838fda1e2750b2cd9b4523eecf12aaad6ecaa44b7eab08b917bbd676bb48
-// 8689 checked, 20 unchecked.
+// Manifest version: 091ad2b7e8a7af56b0500a3ba7c624617476830b4ae93ad76e032223252562f7
+// 8718 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "9e55838fda1e2750b2cd9b4523eecf12aaad6ecaa44b7eab08b917bbd676bb48",
+  "version": "091ad2b7e8a7af56b0500a3ba7c624617476830b4ae93ad76e032223252562f7",
   "units": {
     "address_validation": {
       "defs": {
@@ -14056,16 +14056,92 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listWalletOptions": [],
-        "getAffirmCard": []
+        "getAffirmCard": [],
+        "listPromotions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "campaign",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listCommercePartners": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "partner",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "searchHelpArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getHelpArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "article",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
       },
       "digests": {
-        "listStoreCategories": "de1581f685352098",
-        "listStores": "1be3c4791e9d8bee",
-        "getStore": "ea4f3fc8aa7a9024",
-        "searchStores": "d6bab15d3e832564",
-        "estimatePayments": "38aea479329402b6",
-        "listWalletOptions": "b5c5fbdf955e91be",
-        "getAffirmCard": "b7426852569f19a2"
+        "listStoreCategories": "be605cda6a140afa",
+        "listStores": "9b21f8a798b866fd",
+        "getStore": "d9e51c296a73a70c",
+        "searchStores": "6f6c579df8398a67",
+        "estimatePayments": "9a685b60de7654bc",
+        "listWalletOptions": "6293152434a8e51f",
+        "getAffirmCard": "241513918cf46962",
+        "listPromotions": "50aa16cd7e592635",
+        "listCommercePartners": "315028a638f73050",
+        "searchHelpArticles": "c899ed017e0bf405",
+        "getHelpArticle": "b488260e99efa1cd"
       }
     },
     "providers.agakhanhospitals": {
@@ -57323,8 +57399,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getListing": "83f22616edba42d3",
-        "searchListings": "4546699b692061f2"
+        "getListing": "cbef6eecfc521eb8",
+        "searchListings": "ada5e9a10c7945fe"
       }
     },
     "providers.clboyd": {
@@ -111275,6 +111351,342 @@ export const VALIDATORS: ValidatorTable = {
         "getPastDrawings": "eb6a44cdaed4254e"
       }
     },
+    "providers.getdeploying": {
+      "defs": {
+        "GetDeployingCloudArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "resource",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "small_vm"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "medium_vm"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "large_vm"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "object_storage"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "egress"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GetDeployingHistoryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gpu",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "billing",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "on_demand"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "spot"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "reserved"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "custom"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GetDeployingLlmArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "model",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "GetDeployingLlmListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "openWeights",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GetDeployingOfferArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gpu",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "provider",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "billing",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "on_demand"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "spot"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "reserved"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "custom"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "inStock",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GetDeployingProviderArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "provider",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "GetDeployingSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listGpus": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetDeployingSearchArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listGpuOffers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetDeployingOfferArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getGpuPriceHistory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetDeployingHistoryArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listProviders": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetDeployingSearchArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getProvider": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetDeployingProviderArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listLlmPrices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetDeployingLlmListArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getLlmPrices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetDeployingLlmArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listCloudPrices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetDeployingCloudArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "listGpus": "161fe608d8a7782c",
+        "listGpuOffers": "daca95fcc93a8a09",
+        "getGpuPriceHistory": "6e83c78727636b60",
+        "listProviders": "739db0b31005148f",
+        "getProvider": "1fb0b9ea89cd24bd",
+        "listLlmPrices": "1ec19fd4e581b496",
+        "getLlmPrices": "5010528630461bc2",
+        "listCloudPrices": "d5ad5d545b47ed51"
+      }
+    },
     "providers.gettyimages": {
       "defs": {
         "GettyAssetArgs": {
@@ -159643,6 +160055,63 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "LegoGetInsidersPointsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "LegoGetOrderArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "orderId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "LegoWishlistChangeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "wishlist",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ListDealsArgs": {
           "k": "object",
           "props": [
@@ -160156,26 +160625,146 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "addToWishlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LegoWishlistChangeArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "removeFromWishlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LegoWishlistChangeArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getInsidersPoints": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LegoGetInsidersPointsArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getOrder": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LegoGetOrderArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "searchProducts": "0c1dd81a4ccb5f2f",
-        "getProduct": "e9a12e5c68492056",
-        "listThemes": "39e14f12d3859a68",
-        "listThemeProducts": "2ae96bbe95699424",
-        "listDeals": "230cb4683786a8ad",
-        "getBuildingInstructions": "7f1aef5a27e8f5ef",
-        "getProductReviews": "1b766fb510e84000",
-        "searchPickABrickParts": "c5ed08780e91b885",
-        "listNewAndRetiring": "56113dab285b74b0",
-        "listInsidersRewards": "82111b0c5579454d",
-        "findStores": "e87604515fbb1f57",
-        "getStore": "f82766d2526240a3",
-        "searchIdeas": "019eda205db4620e",
-        "getIdeasProject": "8fb4145d22a7a897",
-        "addToBag": "78d8dbd6b36a615a",
-        "getBag": "75032175ab975a19",
-        "listWishlist": "e809afda09f2c473"
+        "searchProducts": "060d17c43e8758a1",
+        "getProduct": "a5d858e49f157166",
+        "listThemes": "173e3808d9fdf045",
+        "listThemeProducts": "d19033b60bed3f15",
+        "listDeals": "797f1232de020782",
+        "getBuildingInstructions": "cf2e0e446ef415a4",
+        "getProductReviews": "4f4c10009021803b",
+        "searchPickABrickParts": "13ab03a838adcc7a",
+        "listNewAndRetiring": "65d9b5062cfd0ec9",
+        "listInsidersRewards": "387d6fc460e8b1a1",
+        "findStores": "9c724cd5e3316806",
+        "getStore": "46ca56827592a226",
+        "searchIdeas": "40a4bb49ab911f82",
+        "getIdeasProject": "34179f0daa0f6d28",
+        "addToBag": "263dbaa3903eaf0f",
+        "getBag": "2bc402328e62428a",
+        "listWishlist": "3ac982ad7759a1d3",
+        "addToWishlist": "30bcaf1d8b281da4",
+        "removeFromWishlist": "30bcaf1d8b281da4",
+        "getInsidersPoints": "115a09140bc0a22d",
+        "getOrder": "8e5b1d583b751307"
       }
     },
     "providers.lemlist": {
@@ -192692,6 +193281,357 @@ export const VALIDATORS: ValidatorTable = {
         "getTropicalCycloneReport": "87a92924df860550",
         "getSatelliteImagery": "98ff8fe0e90945a0",
         "getReconObservations": "31000a02c8102224"
+      }
+    },
+    "providers.nhl": {
+      "defs": {},
+      "functions": {
+        "getPlayer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "name",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "playerId",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getSchedule": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "team",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "date",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "season",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "string"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getScores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "date",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getStandings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "date",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getStatsLeaders": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "points"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "goals"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "assists"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "plusMinus"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "powerPlayGoals"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "shorthandedGoals"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "penaltyMinutes"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "timeOnIce"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "faceoffPct"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "wins"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "shutouts"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "savePct"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "goalsAgainstAverage"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "season",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "string"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "gameType",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "regular"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "playoffs"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getTeamRoster": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "team",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "season",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "string"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getTeamStats": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "team",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "season",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "string"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "gameType",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "regular"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "playoffs"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getTeams": [],
+        "searchPlayers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getPlayer": "cab380cff10fa618",
+        "getSchedule": "c1f0da7bd985e5d2",
+        "getScores": "f90ddb3f9d3e3f22",
+        "getStandings": "146634b846d3fabc",
+        "getStatsLeaders": "8fde5c1c98799b9e",
+        "getTeamRoster": "540d9d08587ed1f0",
+        "getTeamStats": "4a4328ddeb814a12",
+        "getTeams": "b95ba390248bb654",
+        "searchPlayers": "e0a215886894e779"
       }
     },
     "providers.nicholashumphreys": {
@@ -262467,6 +263407,180 @@ export const VALIDATORS: ValidatorTable = {
     "providers.theatlantic": {
       "defs": {},
       "functions": {
+        "postComment": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "text",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "replyToComment": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "commentId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "text",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listSharedMembers": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "shareSubscription": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "email",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "firstName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "lastName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "message",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listSavedArticles": [
           {
             "name": "request",
@@ -263957,6 +265071,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
+        "postComment": "013e08c4e93ea2e6",
+        "replyToComment": "d25e6cac574d8916",
+        "listSharedMembers": "efc5892bd2c182dd",
+        "shareSubscription": "ef56fa32eb8b266f",
         "listSavedArticles": "aa4bfbb3cdbc58ac",
         "listFollowedTopics": "979b0813f2cd9cce",
         "saveArticle": "f79821425fe11f72",
