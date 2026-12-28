@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6d789f479b8d7168db8015dc568862b2d0dd79d9a1c3cce051f9cb4955716079
-# 103 capabilities, 1349 providers, 8619 typed functions, 20 refused.
+# Manifest version: f121a18e4aee932023679e60bfe62b4b2b97338711d920a3d6717e42768d7c30
+# 103 capabilities, 1349 providers, 8620 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -44945,6 +44945,17 @@ class Prv_exhalespa_ExhaleLocation_Out(TypedDict):
     hours: Mapping[str, list[str]]
     mindbodyStudioId: str | None
     bookingUrl: str | None
+
+class Prv_expedia_ExpediaFindBookingArgs_In(TypedDict):
+    email: str
+    itineraryNumber: str
+
+class Prv_expedia_ExpediaBookingLookup_Out(TypedDict):
+    found: bool
+    itineraryNumber: str
+    title: str | None
+    details: list[str]
+    url: str
 
 Prv_expedia_ExpediaSearchPackagesArgs_In = TypedDict(
     "Prv_expedia_ExpediaSearchPackagesArgs_In",
@@ -164402,6 +164413,16 @@ class Prv_expedia(Protocol):
     each with its total price for the stay, nightly price, guest rating, review count,
     amenities and Expedia link.
     """
+
+    async def findBooking(self, args: Prv_expedia_ExpediaFindBookingArgs_In, /) -> Prv_expedia_ExpediaBookingLookup_Out:
+        """Looks up an Expedia booking by its booking email and itinerary number, signed out —
+        `bowmark.providers.expedia.findBooking({ email: "you@example.com", itineraryNumber:
+        "72000000000000" })` — the site's "Find your booking" form. `found: false` when Expedia
+        has no booking with those details. A found booking gives `title` and the page's text
+        lines in `details`; that half is unmeasured (no real booking to test with) and errors
+        rather than guesses if the answer does not name the number. A plain request, a second or
+        two. Never books or changes anything.
+        """
 
     async def searchPackages(self, args: Prv_expedia_ExpediaSearchPackagesArgs_In, /) -> Prv_expedia_ExpediaPackageSearch_Out:
         """Runs Expedia's own flight + hotel package search —

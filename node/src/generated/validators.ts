@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 6d789f479b8d7168db8015dc568862b2d0dd79d9a1c3cce051f9cb4955716079
-// 8619 checked, 20 unchecked.
+// Manifest version: f121a18e4aee932023679e60bfe62b4b2b97338711d920a3d6717e42768d7c30
+// 8620 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "6d789f479b8d7168db8015dc568862b2d0dd79d9a1c3cce051f9cb4955716079",
+  "version": "f121a18e4aee932023679e60bfe62b4b2b97338711d920a3d6717e42768d7c30",
   "units": {
     "address_validation": {
       "defs": {
@@ -90810,6 +90810,25 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.expedia": {
       "defs": {
+        "ExpediaFindBookingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "email",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "itineraryNumber",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "ExpediaGetActivityDetailsArgs": {
           "k": "object",
           "props": [
@@ -91234,6 +91253,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "findBooking": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ExpediaFindBookingArgs"
+            },
+            "optional": false
+          }
+        ],
         "searchPackages": [
           {
             "name": "args",
@@ -91575,25 +91604,26 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchPackages": "a30fa307aca5cc4a",
-        "searchFlights": "b6ff231d8efd81e8",
-        "suggestDestinations": "de1706ba90798d6c",
-        "getHotelDetails": "36a336410b5f0b9d",
-        "getHotelReviews": "e3f6b09b5abda84f",
-        "searchCars": "b20bc2c5c940bc62",
-        "searchActivities": "c1da8bfeca8da1e1",
-        "listDeals": "03cd0104646e729f",
-        "listTrips": "9a6e52883fc796a8",
-        "getTrip": "29d87550d8a9662c",
-        "listSavedLists": "68361acabca8dae2",
-        "getRewards": "255751f0d877757c",
-        "getProfile": "3fa30f9474f7cf4f",
-        "searchCruises": "9cf6d94d465f75fd",
-        "getActivityDetails": "cd8b9cd56c588d73",
-        "searchVacationRentals": "0b62c58badd404ed",
-        "searchHotels": "79bf858faab85ebb",
-        "signup": "09d0b93d3e4dfcbf",
-        "confirmSignup": "0ae87ad2f81731dc"
+        "findBooking": "acdc7ed2fc89d6aa",
+        "searchPackages": "926bb92a2d9c828b",
+        "searchFlights": "035c29cb55c75b4b",
+        "suggestDestinations": "6349ca2b4f622368",
+        "getHotelDetails": "d94ebce0bcdfaf47",
+        "getHotelReviews": "47ee5322984495c0",
+        "searchCars": "f2eb3d006d655ae8",
+        "searchActivities": "a1173a6840a6c3f1",
+        "listDeals": "997411a34c62b75f",
+        "listTrips": "ab7f6620212ad54c",
+        "getTrip": "0933283ddb1ad9f3",
+        "listSavedLists": "a34a5fd84eeb0a9b",
+        "getRewards": "69cc2b10fc41c34b",
+        "getProfile": "eeb3c450d4baf4c1",
+        "searchCruises": "7a46c224650cba37",
+        "getActivityDetails": "09aa4dbeef4ad61f",
+        "searchVacationRentals": "08687386f740be68",
+        "searchHotels": "bcc22db3c369e4ab",
+        "signup": "ca615e369227d5e5",
+        "confirmSignup": "d9d8ef50ad8f8870"
       }
     },
     "providers.expireddomains": {
