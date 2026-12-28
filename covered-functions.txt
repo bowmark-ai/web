@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,241 sites, generated 2026-12-28.
+# Every website Bowmark covers and the functions it has: 186,246 sites, generated 2026-12-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1372,7 +1372,6 @@
 = 385c7ba4 addToCart#f47bc994 createCart#50771620 getDataServicesMagentoExtensionContext#36bfe66c getDataServicesStoreConfigurationContext#36bfe66c getDataServicesStorefrontInstanceContext#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#dcd3df34 removeFromCart#4a1046d1 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 3869cdf4 get_article_detail#d774f901 search_articles#75541d8b
 = 38755b90 getAmGiftCardPreview#50771620 getAmGiftCardSetting#36bfe66c getAmRmaPolicy#36bfe66c getAmRmaReturnById#7cf4a350 getAmRmaReturnInstruction#16c48295 getCachedCurrency#36bfe66c getDependencyState#c486a81e getPage#2281b221 getProduct#1f2df331 getProductFinalPrice#d19a5075 getStoreInfo#36bfe66c getSwatchMediaData#d4c79257 listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#36a4c14e listAmbrandslider#3d4dc30e listCategories#36bfe66c listCategoryProducts#f692c99c read#7cf017b5 resolveUrl#6e9115c7 searchProducts#28889d32
-= 3879c0f0 compare_journals#5b06df43 find_by_subject#910708b2 find_journal#b50b3c08 journal_lookup#a3ac5e0b predatory_signals#a3ac5e0b
 = 3891a46c describe_dataset#c24e4bb7 fetch#cb1acc27 find_symbols#6a732503 get_data#d52a3cd2 list_datasets#daea6ffc live_feed#89ab72b2 search#720884fe summarize#ea6b9ef0
 = 3896595d getAllStores#5966bae8 getClickAndCollectStores#36bfe66c getDiscounts#7a408e32 getItemAvailability#2a885d15 getPage#2281b221 getProduct#1f2df331 getReturnPolicy#eee72443 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#2fc9a43d resolveUrl#2ae161e6 searchProducts#28889d32
 = 389c8293 compare_online_prices#f437839c get_product#3c2d1a7b list_answers#bff5052b list_locations#5ee97ebe search_products#c49fec24
@@ -90798,6 +90797,7 @@ extremeleadprogram.com	bb34c1bd
 extremelyrefined.com	a8234137
 extremeonlinestore.com	bbc58b40
 extremeperformance.nl	bbc58b40
+extremeperformancewpg.ca	da39a3ee
 extremerangeoutfitters.com	a8234137
 extremerate.com	bbc58b40
 extremerestraints.com	bbc58b40
@@ -91131,6 +91131,7 @@ fabfinches.co.uk	bb34c1bd
 fabfinds.co.uk	bbc58b40
 fabfoundry.co	a8234137
 fabfours.com	bbc58b40
+fabglassandmirror.com	da39a3ee
 fabheavyparts.com	bbc58b40
 fabia-2.myshopify.com	a9af6443
 fabian.fashion	bb34c1bd
@@ -105243,6 +105244,7 @@ hihva.myshopify.com	a9af6443
 hii-magazine-kiosk.myshopify.com	a9af6443
 hiiimag.myshopify.com	a9af6443
 hiiker.app	be78787a
+hiind.net	da39a3ee
 hijabcurl.in	97e5c747
 hijabi.pk	a9af6443
 hijabians.com	bbc58b40
@@ -114100,6 +114102,7 @@ just-traveling-thru.myshopify.com	a9af6443
 just-two-strokes-2.myshopify.com	a9af6443
 just-vertical.myshopify.com	a9af6443
 just-wrong-t-shirts.myshopify.com	a9af6443
+just4kira.com	da39a3ee
 just4petstore.com	bb34c1bd
 just4tennis.com	bb34c1bd
 justaballhop.ie	bb34c1bd
@@ -119134,6 +119137,7 @@ lamborghinistore.com	bbc58b40
 lamby.myshopify.com	a9af6443
 lamda-drama.myshopify.com	a9af6443
 lameda.cc	bbc58b40
+lameesoftware.com	da39a3ee
 lamejorfurniture.com	97e5c747
 lamellipodiumart.com	bb34c1bd
 lamerbaby.myshopify.com	a9af6443
@@ -132789,6 +132793,7 @@ movarekhpod.com	05a9bb9e
 movaroco.com	e029e283
 movashoes.com	bbc58b40
 move-to-wishlist.myshopify.com	61e64875
+moveadvisor.com	da39a3ee
 movebumpers.com	bbc58b40
 movel.in	05a9bb9e
 movelashop.myshopify.com	a9af6443
@@ -144314,7 +144319,6 @@ peerlessmusic.com.au	bb34c1bd
 peerlessumbrella.ca	05a9bb9e
 peermetals.com	37f2c368
 peerpush.com	7dc33935
-peerquantis.org	3879c0f0
 peerrx.myshopify.com	a9af6443
 peerspace.com	3836549e
 peerspot.com	a7bf6c5e
