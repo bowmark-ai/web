@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 57d581fb1af994b0af8846cf95f731f461aeb14e4ed9fe9af3779806e0940d5a
-# 103 capabilities, 1352 providers, 8630 typed functions, 20 refused.
+# Manifest version: 1c2dfad6e6610e34c03ebd0058b8357d4cefb720b4656c4fb458b2da9e418b45
+# 103 capabilities, 1352 providers, 8632 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -139780,6 +139780,48 @@ class Prv_x_ai_x_aiMediaPrice_Out(TypedDict):
     model: str
     cost: str
 
+class Prv_xfinity_checkMobileCoverage_arg_In(TypedDict):
+    address: str
+
+class Prv_xfinity_XfinityMobileCoverage_Out(TypedDict):
+    address: str
+    latitude: float
+    longitude: float
+    covered5gUltraWideband: bool
+    covered5g: bool
+    covered4gLte: bool
+    mapUrl: str
+
+class Prv_xfinity_findWifiHotspots_arg_In(TypedDict):
+    address: str
+    radiusMeters: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_xfinity_XfinityWifiHotspots_Out(TypedDict):
+    address: str
+    latitude: float
+    longitude: float
+    hotspotAtAddress: bool
+    areas: list[Prv_xfinity_XfinityWifiHotspots_Out_areas_item_Out]
+    total: float
+    page: float
+    hasMore: bool
+    coverage: Prv_xfinity_ListCoverage_Out
+    mapUrl: str
+
+class Prv_xfinity_XfinityWifiHotspots_Out_areas_item_Out(TypedDict):
+    latitude: float
+    longitude: float
+    distanceMeters: float
+
+class Prv_xfinity_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_xfinity_checkServiceAvailability_arg_In(TypedDict):
     address: str
 
@@ -140007,14 +140049,6 @@ class Prv_xfinity_XfinitySupportSearch_Out(TypedDict):
 class Prv_xfinity_XfinitySupportSearchRow_Out(TypedDict):
     url: str
     slug: str
-
-class Prv_xfinity_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_xfinity_getSupportArticle_arg_In(TypedDict):
     url: str
@@ -145297,10 +145331,10 @@ class Cap_products(Protocol):
 class Cap_promocodes(Protocol):
     """Looks up currently-known promo codes and checkout discounts for a merchant by domain —
     the code string (when one exists), human discount text, title, description, whether the
-    source verified it, and a link to redeem it. Fans out across coupon aggregators; direct
-    API, no browser. NOTE: `code` may be null for offers that require browser interaction
-    (e.g., clicking a reveal button) to access the code; these are returned as deal-only
-    listings instead.
+    source verified it, and a link to redeem it. Reads one coupon aggregator today
+    (CouponFollow); direct API, no browser. NOTE: `code` may be null for offers that require
+    browser interaction (e.g., clicking a reveal button) to access the code; these are
+    returned as deal-only listings instead.
     """
 
     async def search(self, domain: str, options: Cap_promocodes_CallOptions_In | None = None, /) -> Cap_promocodes_PromoCodeSearchResult_Out:
@@ -207484,6 +207518,17 @@ class Prv_xfinity(Protocol):
     logged out, and the caller's own bill, usage, equipment and appointments when they sign
     in.
     """
+
+    async def checkMobileCoverage(self, arg: Prv_xfinity_checkMobileCoverage_arg_In, /) -> Prv_xfinity_XfinityMobileCoverage_Out:
+        """Says whether Xfinity Mobile's coverage map shows 4G LTE, 5G and 5G Ultra Wideband at a
+        US address (`address`).
+        """
+
+    async def findWifiHotspots(self, arg: Prv_xfinity_findWifiHotspots_arg_In, /) -> Prv_xfinity_XfinityWifiHotspots_Out:
+        """Finds Xfinity WiFi hotspot areas near a US address (`address`, `radiusMeters` up to
+        2000, `page`), nearest first, from the coverage map: each area is a small map cell
+        (about 100 m), not a named venue.
+        """
 
     async def checkServiceAvailability(self, arg: Prv_xfinity_checkServiceAvailability_arg_In, /) -> Prv_xfinity_XfinityAvailability_Out:
         """Checks whether Xfinity serves a street address and lists the internet speed tiers

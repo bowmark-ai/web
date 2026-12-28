@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 57d581fb1af994b0af8846cf95f731f461aeb14e4ed9fe9af3779806e0940d5a
-// 8630 checked, 20 unchecked.
+// Manifest version: 1c2dfad6e6610e34c03ebd0058b8357d4cefb720b4656c4fb458b2da9e418b45
+// 8632 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "57d581fb1af994b0af8846cf95f731f461aeb14e4ed9fe9af3779806e0940d5a",
+  "version": "1c2dfad6e6610e34c03ebd0058b8357d4cefb720b4656c4fb458b2da9e418b45",
   "units": {
     "address_validation": {
       "defs": {
@@ -297152,6 +297152,56 @@ export const VALIDATORS: ValidatorTable = {
     "providers.xfinity": {
       "defs": {},
       "functions": {
+        "checkMobileCoverage": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "address",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "findWifiHotspots": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "address",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "radiusMeters",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "checkServiceAvailability": [
           {
             "name": "arg",
@@ -297399,22 +297449,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "checkServiceAvailability": "584af8044433f5fb",
-        "getBroadbandLabel": "f03bc69435e827d9",
-        "listHomeSecurityPlans": "c9713732cece54ee",
-        "searchDevices": "6e265f315f96043d",
-        "listDeals": "f8a8458fbbfbe70b",
-        "getChannelLineup": "d91e83c957a6ace2",
-        "listTvAddOns": "4febb9afb3a476f7",
-        "listTvPackages": "121ef083fcc674dd",
-        "listInternetPlans": "d78aeb6752667b91",
-        "listMobilePlans": "c01771f1d7edbd97",
-        "getInternationalCallingRates": "ed1450ab7ded9ece",
-        "getMobileRoamingRates": "e6e7f403fd54ee09",
-        "findStores": "8ab24b9b068d1132",
-        "getStore": "3fbc3b8ddc37a588",
-        "searchSupportArticles": "00d795010c6bdfad",
-        "getSupportArticle": "0bade3f71fba1257"
+        "checkMobileCoverage": "578b59415dcaffb4",
+        "findWifiHotspots": "1f176684e94c77a4",
+        "checkServiceAvailability": "132019e72672f72b",
+        "getBroadbandLabel": "381daae6a0a6ccef",
+        "listHomeSecurityPlans": "3d26e916c06deb75",
+        "searchDevices": "837d8a248d038481",
+        "listDeals": "fe4070c6ebdf66c1",
+        "getChannelLineup": "747469316262e124",
+        "listTvAddOns": "ff4377209b51381c",
+        "listTvPackages": "6a6680bf69180fb8",
+        "listInternetPlans": "e94c53ad7663fbeb",
+        "listMobilePlans": "7b474318bd389693",
+        "getInternationalCallingRates": "ff174ef282ccdf4b",
+        "getMobileRoamingRates": "548c30fb0b672389",
+        "findStores": "63374181d15a0048",
+        "getStore": "069774b003f92a03",
+        "searchSupportArticles": "e165bac0a1112bdf",
+        "getSupportArticle": "56691b06f719aea6"
       }
     },
     "providers.xola": {
