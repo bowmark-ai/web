@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 65266207878a0f0587e3ca9aa482d2ef9d15f278b579986158dd5ba482ac3d11
-// 103 capabilities, 1355 providers, 8715 typed functions, 20 refused.
+// Manifest version: 1bf69d065a6b4cbbb0c6876464d947854c8d8b60a36fb79ecadf1b14e627d383
+// 103 capabilities, 1355 providers, 8716 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,096 sites under bowmark.sites, 691,814 functions, sharing 6,983 interface(s).
 //
@@ -2842,6 +2842,7 @@ interface Hotel {
   city: string | null;
   distance: string | null; // "11.7 mi", as the site renders it
   distanceFrom: string | null; // what that distance is measured FROM
+  named?: true; // on the one hotel `location` names, which comes first whatever it costs
   url: string; // deep link to the property
     // The handoff: give the person checkout.url and checkout.account.hint, and stop.
     // They book the stay themselves; Bowmark never books.
@@ -2849,7 +2850,7 @@ interface Hotel {
 }
 
 interface HotelSearchResult {
-  hotels: Hotel[]; // cheapest TOTAL first; unpriced properties last
+  hotels: Hotel[]; // the hotel `location` names, if it names one; then cheapest TOTAL first, unpriced last
   warnings: string[]; // always present; empty when nothing was dropped. A site
     // named here returned NOTHING, which is a different fact
     // from a destination that is genuinely sold out
@@ -2878,25 +2879,27 @@ interface CallOptions {
      * from multiple agencies (default every one found; at most 300), cheapest TOTAL stay first,
      * with unpriced properties last. `location` takes an IATA airport code or a place as people
      * write it ("Chicago, IL", "Downtown Seattle", "Eiffel Tower", "Tuscany"); a note says which
-     * place was searched when that is not plain. Set `adults` for total guests and `rooms` when a
-     * party needs more than one — occupancy is a rating input, so it changes which rooms are
-     * quotable at all, and two rooms for four guests is not priced like one. THROWS on a malformed
-     * date or a `checkOut` that is not after `checkIn`, because these sites answer that by
-     * silently re-dating the search and returning real-looking rows for dates you never asked
-     * about. Each row names the cheapest SELLER and how many sellers quoted that property, so an
-     * agent can tell a genuinely cheap hotel from one nobody is competing on. `price` is the WHOLE
-     * booking — every night and every room — while `nightPrice` is per night per ROOM, so
-     * multiplying `nightPrice` by the night count on a multi-room search is out by a factor of
-     * `rooms`; compare on `price`. `warnings` is always present and names anything dropped or
-     * clamped — INCLUDING a site that timed out or failed, which returned nothing and is not the
-     * same as a sold-out destination. And when NO site answered at all this THROWS rather than
-     * returning `hotels: []`, because those two are the same value and only one of them means
-     * there is nowhere to stay. Kayak and Cheapflights are searched together and the same property
-     * is returned once, at its cheapest. This route drives a real browser and is the slowest thing
-     * in the library: 11-26s measured; each site is given at least 50000ms whatever
-     * `options.timeoutMs` says, because a refused exit costs a second browser session. Each hotel
-     * carries `checkout`, a handoff URL (the property page with the dates and guests in it) plus
-     * which account to use: give the person that and stop, Bowmark never books or pays.
+     * place was searched when that is not plain. One hotel by name ("Novotel Bangkok Sukhumvit
+     * 20") comes back as the first row, marked `named`, whatever it costs, before the stays around
+     * it. Set `adults` for total guests and `rooms` when a party needs more than one — occupancy
+     * is a rating input, so it changes which rooms are quotable at all, and two rooms for four
+     * guests is not priced like one. THROWS on a malformed date or a `checkOut` that is not after
+     * `checkIn`, because these sites answer that by silently re-dating the search and returning
+     * real-looking rows for dates you never asked about. Each row names the cheapest SELLER and
+     * how many sellers quoted that property, so an agent can tell a genuinely cheap hotel from one
+     * nobody is competing on. `price` is the WHOLE booking — every night and every room — while
+     * `nightPrice` is per night per ROOM, so multiplying `nightPrice` by the night count on a
+     * multi-room search is out by a factor of `rooms`; compare on `price`. `warnings` is always
+     * present and names anything dropped or clamped — INCLUDING a site that timed out or failed,
+     * which returned nothing and is not the same as a sold-out destination. And when NO site
+     * answered at all this THROWS rather than returning `hotels: []`, because those two are the
+     * same value and only one of them means there is nowhere to stay. Kayak and Cheapflights are
+     * searched together and the same property is returned once, at its cheapest. This route drives
+     * a real browser and is the slowest thing in the library: 11-26s measured; each site is given
+     * at least 50000ms whatever `options.timeoutMs` says, because a refused exit costs a second
+     * browser session. Each hotel carries `checkout`, a handoff URL (the property page with the
+     * dates and guests in it) plus which account to use: give the person that and stop, Bowmark
+     * never books or pays.
      */
     search(query: HotelQuery, limit?: number, options?: CallOptions): Promise<HotelSearchResult>;
   }
@@ -39462,6 +39465,7 @@ interface KayakHotel {
   city: string | null;
   distance: string | null; // "11.7 mi", as the site renders it
   distanceFrom: string | null; // what that distance is measured from
+  named?: true; // on the one hotel `location` names, which comes first whatever it costs
   url: string; // deep link to the property
     // The handoff: open checkout.url to pick a rate and book with the seller yourself.
     // Bowmark never books. Null when the row has no usable link.
@@ -39552,11 +39556,13 @@ interface CheapflightsMarketOption {
 
     /**
      * Runs the stays search on cheapflights.com and returns priced properties for a destination
-     * and date range, cheapest TOTAL first. Interaction-gated: the prices only exist after the
-     * site's own multi-phase supplier poll completes. Each row carries `checkout`, a handoff URL
-     * (the property page with the dates and guests in it) the person opens to book themselves:
-     * Bowmark never books or pays. `coverage.available` is how many the site has: only its first
-     * page can be read, so ask for a smaller place (a district, not the city) to see others.
+     * and date range, cheapest TOTAL first. `location` can be one hotel by name: that hotel is
+     * then the first row, marked `named`, before the stays around it. Interaction-gated: the
+     * prices only exist after the site's own multi-phase supplier poll completes. Each row carries
+     * `checkout`, a handoff URL (the property page with the dates and guests in it) the person
+     * opens to book themselves: Bowmark never books or pays. `coverage.available` is how many the
+     * site has: only its first page can be read, so ask for a smaller place (a district, not the
+     * city) to see others.
      */
     searchHotels(query: KayakHotelQuery & CheapflightsMarketOption): Promise<KayakHotel[]>;
 
@@ -67269,7 +67275,7 @@ interface ExpediaDestination {
 }
 
 interface ExpediaSearchHotelsArgs {
-  destination: string; // Free text, as typed into Expedia's search box: "Paris, France", "Austin".
+  destination: string; // Free text, as typed into Expedia's search box: "Paris, France", "Austin", or one hotel's name with its city: "Hotel Adlon, Berlin".
   checkIn?: string; // YYYY-MM-DD. Defaults to 14 days from today.
   checkOut?: string; // YYYY-MM-DD. Defaults to two nights after checkIn.
   adults?: number; // Adults in one room. Defaults to 2.
@@ -67850,10 +67856,11 @@ interface ExpediaProfile {
      * price for the stay with taxes, nightly price, guest rating out of 10, review count,
      * amenities, free cancellation and the property's Expedia link with the dates. `totalLabel` is
      * Expedia's own words for how many hotels matched ("300+ properties"); `totalResults` is that
-     * number, or null when Expedia states only "300+". Dates default to two nights starting 14
-     * days out. A page is 50 hotels, or `limit` up to 500, which holds all Expedia lists for one
-     * search; `coverage.nextCursor` goes back as `after` for the next page. One plain request, a
-     * second or two; a browser load (30-60 s) when Expedia walls it.
+     * number, or null when Expedia states only "300+". A hotel's name works as `destination` too:
+     * that hotel is the first row, then others of its city. Dates default to two nights starting
+     * 14 days out. A page is 50 hotels, or `limit` up to 500, which holds all Expedia lists for
+     * one search; `coverage.nextCursor` goes back as `after` for the next page. One plain request,
+     * a second or two; a browser load (30-60 s) when Expedia walls it.
      */
     searchHotels(args: string | ExpediaSearchHotelsArgs): Promise<ExpediaHotelSearch>;
 
@@ -106952,6 +106959,7 @@ interface KayakHotel {
   city: string | null;
   distance: string | null; // "11.7 mi", as the site renders it
   distanceFrom: string | null; // what that distance is measured from
+  named?: true; // on the one hotel `location` names, which comes first whatever it costs
   url: string; // deep link to the property
     // The handoff: open checkout.url to pick a rate and book with the seller yourself.
     // Bowmark never books. Null when the row has no usable link.
@@ -107042,11 +107050,13 @@ interface KayakMarketOption {
 
     /**
      * Runs the stays search on kayak.com and returns priced properties for a destination and date
-     * range, cheapest TOTAL first. Interaction-gated: the prices only exist after the site's own
-     * multi-phase supplier poll completes. Each row carries `checkout`, a handoff URL (the
-     * property page with the dates and guests in it) the person opens to book themselves: Bowmark
-     * never books or pays. `coverage.available` is how many the site has: only its first page can
-     * be read, so ask for a smaller place (a district, not the city) to see others.
+     * range, cheapest TOTAL first. `location` can be one hotel by name: that hotel is then the
+     * first row, marked `named`, before the stays around it. Interaction-gated: the prices only
+     * exist after the site's own multi-phase supplier poll completes. Each row carries `checkout`,
+     * a handoff URL (the property page with the dates and guests in it) the person opens to book
+     * themselves: Bowmark never books or pays. `coverage.available` is how many the site has: only
+     * its first page can be read, so ask for a smaller place (a district, not the city) to see
+     * others.
      */
     searchHotels(query: KayakHotelQuery & KayakMarketOption): Promise<KayakHotel[]>;
 
@@ -122553,8 +122563,8 @@ interface Product {
 }
 
   /**
-   * Latin America's largest marketplace: product search and full listing detail on its Mexican,
-   * Brazilian and Argentine sites.
+   * Latin America's largest marketplace: product search and full listing detail on its sites for
+   * Mexico, Brazil, Argentina, Colombia, Chile, Peru and Uruguay.
    */
   interface Unit {
     /**
@@ -152706,6 +152716,36 @@ interface RealtorHomeSummary {
   brokerage: string | null;
 }
 
+interface RealtorHome {
+  propertyId: string;
+  listingId: string | null;
+  status: string | null;
+  price: number | null;
+  listedAt: string | null;
+  url: string | null;
+  address: string | null;
+  city: string | null;
+  stateCode: string | null;
+  postalCode: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  beds: number | null;
+  baths: number | null;
+  sqft: number | null;
+  lotSqft: number | null;
+  yearBuilt: number | null;
+  propertyType: string | null;
+  garages: number | null;
+  stories: number | null;
+  description: string | null;
+  photoUrls: string[];
+  features: { category: string | null; parentCategory: string | null; lines: string[] }[];
+  hoaMonthlyFee: number | null;
+  priceHistory: { date: string | null; event: string | null; price: number | null; source: string | null }[];
+  taxHistory: { year: number | null; tax: number | null; assessedValue: number | null }[];
+  contacts: { type: string | null /* seller, agent, … */; name: string | null; email: string | null; office: string | null; phones: string[] }[];
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -152731,6 +152771,12 @@ interface ListCoverage {
      * pages.
      */
     searchHomes(args: {location: string /* "City, ST" or a 5-digit ZIP */, minPrice?: number, maxPrice?: number, minBeds?: number, minBaths?: number, sort?: "newest" | "priceAsc" | "priceDesc", page?: number, limit?: number /* 1-200, default 42 */, after?: string /* coverage.nextCursor of an earlier answer for the same search; wins over page */}): Promise<{ location: string; total: number; page: number; hasMore: boolean; homes: RealtorHomeSummary[]; coverage: ListCoverage /* Pass coverage.nextCursor back as after for the next page of the same search */ }>;
+
+    /**
+     * Read one property by id: price, status, beds, baths, size, year built, description, photos,
+     * features, HOA, price and tax history, and the listing agent and office.
+     */
+    getHome(args: {propertyId: string /* realtor.com's numeric id, from searchHomes' propertyId */}): Promise<RealtorHome>;
 
     /**
      * Makes a NEW Realtor.com account with the person's own email and password, in a session.

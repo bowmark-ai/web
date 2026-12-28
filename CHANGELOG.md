@@ -7,6 +7,255 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.161.0 (2026-12-28)
+
+**Websites**
+
+- +13 websites, +1,456 functions, -4 websites, -1,369 functions. 186,288 websites and 2,128,099 functions in all.
+
+Added:
+
+- 13 websites, functions not listed yet:
+  - agentejovemambientalpb.com.br
+  - ailabelcrop.com
+  - ascateringsupplies.com
+  - automotiveavenuesnj.com
+  - autopflege-shop.de
+  - mcauliffes.com
+  - mygeoli.com
+  - primeline.com
+  - psynet.co.kr
+  - sainthonore.es
+  - simpmusic.org
+  - umatechnology.org
+  - zaehlerschrank24.de
+
+Changed:
+
+- 56 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - ador.com
+  - allheart.com
+  - archiesonline.com
+  - ascendifytheme.com
+  - athenaclub.com
+  - banknotecoinstamp.com
+  - bookgrocer.com
+  - chantecaille.com
+  - chesscom.shop
+  - diyautotune.com
+  - dolitashoes.com
+  - elarohome.com
+  - embelleze.com
+  - eminent.com
+  - enjoytheriderecords.com
+  - eptummers.nl
+  - everstridesocks.com
+  - eyeons.com
+  - fewmoda.com
+  - foundco.com
+  - freakathlete.co
+  - gesund-vital-ratgeber.org
+  - gobiheat.com
+  - golfwarehouse.nz
+  - hemper.co
+  - hobbii.it
+  - hourloop.com
+  - internetwines.com
+  - italiancharms.co
+  - johnmalecki.com
+  - jwpei.co.uk
+  - latelierdesparfums.jp
+  - luxedh.com
+  - magcubic.com
+  - matchboxtwenty.com
+  - mcelhinneys.com
+  - movieposter.com
+  - my-bagfactory.com
+  - nestasia.in
+  - sagamorepub.com
+  - salty-crew.com
+  - sandshop.it
+  - sbxperformance.com
+  - skullandbones.com
+  - sneakersjoint.com
+  - theplantseed.com
+  - thrivin.com
+  - tiendaelibro.com
+  - tokichi.jp
+  - totaltunisia.com
+  - twc.health
+  - veganessentials.com
+  - viltrox.com
+  - viwoods.com
+  - wileyx.co.uk
+  - yeeps.com
+- 52 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 3t.bike
+  - adornmonde.com
+  - alephcontemporary.com
+  - animamundiherbals.com
+  - artoftea.com
+  - battlebornbatteries.com
+  - beeinspiredclothing.com
+  - braun-clocks.com
+  - chuug.com
+  - clearhalo.com
+  - cowaymega.com
+  - dndmini.com
+  - ecoins.com
+  - elfcosmetics.co.uk
+  - em-power.it
+  - femmeconnection.com.au
+  - fila.co.kr
+  - frenchcrown.in
+  - getnuzzle.com
+  - ghostpicnic.com
+  - halti.fi
+  - hotelproductsdirect.com.au
+  - juggyusa.com
+  - jumpshop-benelic.com
+  - justaddbuoy.com
+  - khadinatural.com
+  - luxefurnishes.com
+  - mathstackers.com
+  - mcbro.uz
+  - nitori.com.sg
+  - nowshopfun.com
+  - nunc.coffee
+  - nuwavehome.co
+  - oxensports.com
+  - padani.com
+  - pipoos.com
+  - pitayajoyeria.com
+  - redskins.fr
+  - royalcopenhagen.com
+  - shaktimat.co.jp
+  - shopsuki.ph
+  - stlocarina.com
+  - svsound.com
+  - theliquorbarn.com
+  - thisisunfolded.com
+  - tinyprotectors.com
+  - toolrebels.de
+  - tu-hacci.co.jp
+  - vexroan.com
+  - westengw.com
+  - worldsuperstorez.com
+  - yourlibaas.com
+- 27 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - atelierrebul.be
+  - byrna.com
+  - cowpokesonline.com
+  - doverjewelry.com
+  - dudesboutique.com
+  - florislondon.com
+  - happytailpuppies.com
+  - importatoy.co.za
+  - intimaly.com
+  - jmweston.com
+  - keepcup.com
+  - kurufootwear.com
+  - laeuropea.com.mx
+  - lebos.com
+  - lolablankets.com
+  - megamusiconline.com.au
+  - pvpshoppe.com
+  - rep.club
+  - riptonco.com
+  - sometime.asia
+  - suspiciousantwerp.com
+  - torontobrewing.ca
+  - uncommonjames.com
+  - wearechief.com
+  - worksitesafety.ca
+  - worldbalance.com.ph
+  - worldspice.com
+- 24 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - alemi-zurich.com
+  - beveragefactory.com
+  - bigyflyco.com
+  - bikehouse.co
+  - bintel.com.au
+  - close-up.be
+  - duckcommander.com
+  - harryhartog.com.au
+  - hoonigan.com
+  - pagnianimports.com.au
+  - paikka.pet
+  - pinkgellac.com
+  - samnailsupply.com
+  - serafina.com.au
+  - shopperslighting.com
+  - smythson.com
+  - sourcebmx.com
+  - spoon.com
+  - teradek.com
+  - thermoworks.com
+  - valextra.com
+  - vanness1938.com
+  - vasbutor.hu
+  - zoelu.com
+- 13 websites, each changed `addToCart`, `removeFromCart`:
+  - acheipneus.com.br
+  - coel.com.mx
+  - ditur.dk
+  - eurocapa.com
+  - foodservicedirect.com
+  - giantmicrobes.com
+  - ivpbooks.com
+  - naos.ru
+  - natchezss.com
+  - nlpg.com
+  - promusictools.com
+  - reatonfood.eu
+  - woolbox.co.uk
+- 3 websites, each changed `catalog_lookup`, `catalog_search`, `get_product`, `lookup_catalog`, `search_catalog`:
+  - alamalhadaf.com
+  - altuwijri.com
+  - candyniche.com
+- 3 websites, each removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - arome.pk
+  - merochar.com
+  - thehappywife.com
+- 2 websites, each added `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`; removed `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - alesaei-aes.com
+  - almas4perfumes.com
+- zenrows.com: added `account_usage`, `batch_cancel`, `batch_content`, `batch_create`, `batch_delete`, `batch_list`, `batch_pause`, `batch_rerun`, `batch_results`, `batch_resume`, `batch_status`, `batch_wait`, `browser_batch`, `browser_check`, `browser_clear_cookies`, `browser_clear_local_storage`, `browser_click`, `browser_close`, `browser_drag`, `browser_evaluate`, `browser_fill`, `browser_focus`, `browser_generate_pdf`, `browser_get_accessibility_tree`, `browser_get_attribute`, `browser_get_cookies`, `browser_get_html`, `browser_get_local_storage`, `browser_get_text`, `browser_get_title`, `browser_get_url`, `browser_go_back`, `browser_go_forward`, `browser_hover`, `browser_navigate`, `browser_new_tab`, `browser_press_key`, `browser_query_selector_all`, `browser_reload`, `browser_screenshot`, `browser_scroll`, `browser_select_option`, `browser_set_cookies`, `browser_set_local_storage`, `browser_switch_tab`, `browser_type`, `browser_uncheck`, `browser_wait`, `browser_wait_for_navigation`, `browser_wait_for_selector`, `crawl_content`, `crawl_create`, `crawl_download`, `crawl_get`, `crawl_list`, `crawl_results`, `crawl_stop`, `crawl_wait`, `extract`, `prepare_domain`, `prepared_domain_status`, `scrape`; removed `ask`, `request_capability`, `send_feedback`
+- greca.co: added `create_booking`, `get_booking`, `get_client`, `search_flights`
+- getlago.com: added `find_lago_resource`, `get_lago_capabilities`; removed `query_docs_filesystem_lago`, `search_lago`, `submit_feedback`
+- browser-use.com: added `get_session`, `get_session_messages`, `list_browser_profiles`, `list_sessions`, `run_session`, `send_task`, `stop_session`; removed `query_docs_filesystem_browser_use`, `search_browser_use`, `submit_feedback`
+- timeanddate.com: added `getClimate`, `getTimeZoneAbbreviation`, `listDstChanges`, `listTimeZoneAbbreviations`
+- realtor.com: added `getHome`
+- machinelibrary.ai: added `machinelibrary_search_figures`; changed `machinelibrary_fetch_figure`
+- wpnews.pro: added `news.changes`, `playbooks.recommendations`
+- brocard.ua: changed `addToCart`, `listBrandsList`, `removeFromCart`
+- bsc.com.do: changed `findAllTargets`
+- reputation.ru: changed `getArticle`, `getArticlesConnection`, `getCategoriesConnection`, `getSubcategoriesConnection`, `listSubcategories`
+- kortros.ru: changed `getBuildingCoordinates`
+- vocal.media: changed `getChannelsCount`, `getContentWarningTagsCount`, `listChannels`
+- topmusic.fr: changed `getDefaultZoneType`, `listFooterRadiosInfo`
+- me-ticket.com: changed `listCategories`, `listCategoriesProxy`, `listCity`
+- texmetals.com: changed `listCategoryCursorCollection`
+- bank.green: changed `listEmbraceCampaigns`, `listFeatures`
+- vestis.com: changed `listFilters`, `listGenders`
+- kinolavka.ru: changed `listGenres`, `read`
+- electricasbogota.com: changed `read`
+- restplass.no: changed `search_holidays`
+- rentoplan.com: changed `search_listings`
+- fashionunited.com: changed `searchAuFashionunitedComNewsArticlesMonthlyCount`, `searchAuFashionunitedComTags`, `searchAuFashionunitedComTagsCount`
+- opencollective.com: changed `searchExpenses`
+- tacdane.dk: removed `get_categories`, `get_menu`, `get_post`, `get_site_info`, `search_posts`, `woo_get_product`, `woo_get_product_categories`, `woo_search_products`
+- seez.dk: removed `getImageUploadUrl`
+
+Removed:
+
+- smartzer.com: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- superprecio.com.ar: `get_cart`, `get_free_shipping_promotions`, `get_payment_methods`, `get_promotions`, `get_shipping_methods`, `order_tracking`, `search_products`, `update_cart`
+- vtmarkets.com: `get_instrument_details`, `get_price_history`, `get_quote`, `get_top_bottom_movers`, `search_instruments`
+- tavily.com: `tavily_crawl`, `tavily_extract`, `tavily_map`, `tavily_research`, `tavily_search`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.160.0 (2026-12-28)
 
 **Websites**
