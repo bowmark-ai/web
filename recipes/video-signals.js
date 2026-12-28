@@ -5,7 +5,8 @@
 // Stateless: pass the returned `ignoreToken` back next run to skip videos already seen.
 //
 // Input (the `input` global):
-//   signals   object[]  1-20 of { id, kind, name, aliases?, context?, mustInclude?, exclude? }
+//   signals   object[]  1-20 of { id, kind, name, aliases?, context?, mustInclude?, exclude?,
+//                         alsoMentions? }
 //   platforms string[]? default ["youtube"]. YouTube, TikTok, Dailymotion,
 //                         Twitch, Kick and podcasts are supported
 //   match     string[]? any of "spoken", "title", "description", "comments"
@@ -21,7 +22,11 @@
 //   judge     boolean?  default false. One model call over the matched videos drops namesakes (a
 //                         different person or product sharing the name, told apart by each signal's
 //                         `context`). Costs a model call; counted in skipped.namesakes. If the
-//                         judge cannot run, every video is kept and trace says why.
+//                         judge cannot run, trace says why.
+//
+// `alsoMentions` tells a signal from its namesakes without a model: when no judge ran (off, or it
+// could not run), a video is kept for that signal only if its title, description, channel or
+// captions also name one of these. A judge that ran decides instead.
 
 const SUPPORTED = ["youtube", "tiktok", "dailymotion", "twitch", "kick", "podcasts"];
 const DAY = 86400;
@@ -90,6 +95,7 @@ const sigRes = signals.map((s) => ({
   terms: termsOf(s).map((t) => ({ t, re: wordRe(t) })),
   must: (s.mustInclude || []).map(wordRe),
   not: (s.exclude || []).map(wordRe),
+  also: (Array.isArray(s.alsoMentions) ? s.alsoMentions : []).filter((t) => typeof t === "string" && t.trim()).map((t) => wordRe(t.trim())),
 }));
 // A signal "hits" a piece of text when a term appears whole-word, every mustInclude does and no exclude does.
 const hitIn = (sr, raw) => {
@@ -258,6 +264,8 @@ const candidates = keep.sort((a, b) => a.r.rank - b.r.rank).slice(0, maxVideos *
 let taken = 0;
 
 const videos = [];
+// The signals a video matched by name without naming anything from their `alsoMentions`.
+const untied = new Map();
 for (const { r, key, publishedMs } of candidates) {
   if (taken >= maxVideos) break;
   const commentWatermark = Number.isFinite(commentWatermarks[key]) ? commentWatermarks[key] : null;
@@ -352,7 +360,8 @@ for (const { r, key, publishedMs } of candidates) {
     } catch (e) { trace.push({ step: `${r.platform}.listComments`, video: r.videoId, error: String(e?.message || e).slice(0, 120) }); }
   }
   if (!hits.length) continue;
-  videos.push({
+  const about = plain([r.title, r.description, r.channel, r.channelHandle, fullMetadata?.description, ...(transcript || []).map((x) => x.text)].filter(Boolean).join(" "));
+  const found = {
     video: {
       id: r.videoId, platform: r.platform, url: r.url, title: r.title,
       channel: { id: r.channelId, name: r.channel, handle: r.channelHandle },
@@ -364,8 +373,11 @@ for (const { r, key, publishedMs } of candidates) {
     hits,
     ...(commentsMode !== "none" || match.includes("comments") ? { comments, commentsLoaded: true, stoppedEarly: comments.length >= maxComments ? "cap" : null } : {}),
     ...(transcriptMode === "full" && transcript ? { transcript: transcript.map((x) => ({ start: x.startSeconds, text: x.text })) } : {}),
-  });
+  };
+  untied.set(found, new Set(sigRes.filter((sr) => sr.also.length && !sr.also.some((re) => re.test(about))).map((sr) => sr.s.id)));
+  videos.push(found);
 }
+let judged = false;
 if (input.judge === true && videos.length) {
   try {
     const sigById = new Map(signals.map((s) => [s.id, s]));
@@ -384,8 +396,20 @@ if (input.judge === true && videos.length) {
     });
     const drop = new Set((res.verdicts || []).filter((v) => v.hide).map((v) => Number(v.id)));
     trace.push({ step: "llm.judge", videos: videos.length, dropped: drop.size });
+    judged = true;
     for (let i = videos.length - 1; i >= 0; i--) if (drop.has(i)) { videos.splice(i, 1); skipped.namesakes++; }
   } catch (e) { trace.push({ step: "llm.judge", error: String(e?.message || e).slice(0, 160) }); }
+}
+if (!judged) {
+  for (let i = videos.length - 1; i >= 0; i--) {
+    const bad = untied.get(videos[i]);
+    if (!bad.size) continue;
+    const tied = (h) => !bad.has(h.signalId);
+    videos[i].hits = videos[i].hits.filter(tied);
+    for (const c of videos[i].comments || []) c.hits = c.hits.filter(tied);
+    if (commentsMode === "matching" && videos[i].comments) videos[i].comments = videos[i].comments.filter((c) => c.hits.length);
+    if (!videos[i].hits.length) { videos.splice(i, 1); skipped.namesakes++; }
+  }
 }
 if (sort === "newest") videos.sort((a, b) => (b.video.publishedAt || "").localeCompare(a.video.publishedAt || ""));
 else if (sort === "views") videos.sort((a, b) => (b.video.views || 0) - (a.video.views || 0));

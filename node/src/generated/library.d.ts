@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9db85530d5f7d07e7295aaff0a83961e846bdb6e05269eb7db02f6bc972e03c2
-// 103 capabilities, 1354 providers, 8691 typed functions, 20 refused.
+// Manifest version: 1b63cff7317333b9671da6f20bcf169b961b30e6498c889f31ef7dca303fce3d
+// 103 capabilities, 1355 providers, 8698 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,091 sites under bowmark.sites, 691,744 functions, sharing 6,977 interface(s).
 //
@@ -10718,12 +10718,23 @@ interface AdpRecruitingBoard {
   companyName: string | null;
   total: number; // jobs the site holds, before `query` filtered titles
   jobs: AdpRecruitingJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface AdpRecruitingListOptions {
   query?: string; // keeps jobs whose title has every word; ADP has no keyword search
   maxJobs?: number; // default 200, at most 1000
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -10736,14 +10747,16 @@ interface AdpRecruitingListOptions {
    */
   interface Unit {
     /**
-     * Open jobs on one ADP career site, live, until `maxJobs` (default 200, at most 1000).
-     * `company` is the career-site URL: a Workforce Now Career Center link
+     * Open jobs on one ADP career site, live, `maxJobs` at a time (default 200, at most 1000); go
+     * on with `after: coverage.nextCursor`. `company` is the career-site URL: a Workforce Now
+     * Career Center link
      * ("https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=a7d85d0d-fc6b-44ce-9b96-3bcf63b801e7";
      * a link with &jobId= works too) or a MyJobs link
      * ("https://myjobs.adp.com/huntregional/cx/job-listing"). `query` keeps jobs whose title has
-     * every word (ADP's APIs have no keyword search). `total` is the site's own count before that
-     * filter; an empty site is zero jobs, not an error. Errors start with a code word: not_found,
-     * rate_limited, captcha_gate, login_required, source_down, schema_drift.
+     * every word (ADP's APIs have no keyword search, so one call filters at most 1000 rows).
+     * `total` is the site's own count before that filter; an empty site is zero jobs, not an
+     * error. Errors start with a code word: not_found, rate_limited, captcha_gate, login_required,
+     * source_down, schema_drift.
      */
     listJobs(company: string, options?: AdpRecruitingListOptions): Promise<AdpRecruitingBoard>;
   }
@@ -18467,6 +18480,7 @@ interface ApplicantProBoard {
   companyName: string | null;
   total: number; // jobs the site holds for the query
   jobs: ApplicantProJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -18474,6 +18488,16 @@ interface ApplicantProListOptions {
   query?: string; // the site's own keyword filter
   maxJobs?: number; // default 200, at most 1000
   details?: boolean; // default true: also read each posting's page for its ZIP code
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -18485,13 +18509,14 @@ interface ApplicantProListOptions {
    */
   interface Unit {
     /**
-     * Open jobs on one ApplicantPro career site, live, until `maxJobs` (default 200, at most
-     * 1000). `company` is the career-site URL ("https://harneydh.applicantpro.com/jobs/"); `query`
-     * is the site's own keyword filter. The list is one request; `details` (default true) also
-     * reads each posting's page, four at a time, for its ZIP code — pass `details: false` for a
-     * faster list without it. `total` is the site's own count. No matching job returns `jobs: []`.
-     * Errors start with a code word: `not_found` (no career site at that address, caller-fixable),
-     * `source_down`, `rate_limited`, `captcha_gate`, `login_required`, `schema_drift`.
+     * Open jobs on one ApplicantPro career site, live, `maxJobs` at a time (default 200, at most
+     * 1000); go on with `after: coverage.nextCursor`. `company` is the career-site URL
+     * ("https://harneydh.applicantpro.com/jobs/"); `query` is the site's own keyword filter. The
+     * list is one request; `details` (default true) also reads each posting's page, four at a
+     * time, for its ZIP code — pass `details: false` for a faster list without it. `total` is the
+     * site's own count. No matching job returns `jobs: []`. Errors start with a code word:
+     * `not_found` (no career site at that address, caller-fixable), `source_down`, `rate_limited`,
+     * `captcha_gate`, `login_required`, `schema_drift`.
      */
     listJobs(company: string, options?: ApplicantProListOptions): Promise<ApplicantProBoard>;
   }
@@ -21472,12 +21497,23 @@ interface AvatureBoard {
   total: number; // the portal's own match count
   totalKnown: boolean; // false when the portal printed "999+" or no count: at least that
   jobs: AvatureJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface AvatureListOptions {
   query?: string; // the portal's keyword search
   maxJobs?: number; // default 500, at most 2000
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -21489,8 +21525,9 @@ interface AvatureListOptions {
     /**
      * Open jobs on one Avature career portal, live, up to `maxJobs` (default 500, at most 2000).
      * `company` is the portal's URL ("https://jobs.lenovo.com/en_US/careers"); `query` is the
-     * portal's own keyword search. Throws, caller-fixable, when the address is not an Avature
-     * portal.
+     * portal's own keyword search. `coverage` says when jobs were left, and `after:
+     * coverage.nextCursor` goes on from there. Throws, caller-fixable, when the address is not an
+     * Avature portal.
      */
     listJobs(company: string, options?: AvatureListOptions): Promise<AvatureBoard>;
   }
@@ -47103,7 +47140,17 @@ interface ComeetBoard {
   companyName: string | null;
   total: number;
   jobs: ComeetJob[];
+  coverage: ListCoverage;
   warnings: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -47241,6 +47288,127 @@ interface community_make_comGetTopicArgs {
      * 20 a page.
      */
     getTopic(args: community_make_comGetTopicArgs): Promise<community_make_comTopic>;
+  }
+}
+
+declare namespace BowmarkProvider_community_n8n_io {
+  // ── n8n Community — community.n8n.io, n8n's forum: search topics and read posts — the unit's own declarations, verbatim ──
+interface community_n8n_ioTopicRow {
+  topicId: number;
+  title: string;
+  url: string;
+  excerpt: string | null; // start of the matched or first post
+  category: string | null;
+  tags: string[];
+  postsCount: number | null;
+  views: number | null; // null in search results
+  likes: number | null; // null in search results
+  solved: boolean; // true when a post is marked as the accepted answer
+  createdAt: string | null;
+  lastPostedAt: string | null;
+}
+
+interface community_n8n_ioSearchRow {
+  topicId: number;
+  title: string;
+  url: string;
+  excerpt: string | null; // start of the matched or first post
+  category: string | null;
+  tags: string[];
+  postsCount: number | null;
+  views: number | null; // null in search results
+  likes: number | null; // null in search results
+  solved: boolean; // true when a post is marked as the accepted answer
+  createdAt: string | null;
+  lastPostedAt: string | null;
+  matchedPostNumber: number; // the post in the topic that matched
+  matchedAuthor: string | null;
+}
+
+interface community_n8n_ioSearchPage {
+  results: community_n8n_ioSearchRow[];
+  total: number | null; // the forum states none, so null
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // says when a later page exists
+}
+
+interface community_n8n_ioTopicPage {
+  results: community_n8n_ioTopicRow[];
+  total: number | null; // the forum states none, so null
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // says when a later page exists
+}
+
+interface community_n8n_ioPost {
+  postNumber: number;
+  author: string;
+  authorName: string | null;
+  createdAt: string | null;
+  text: string; // the post as plain text
+  likes: number;
+  replyToPostNumber: number | null;
+  acceptedAnswer: boolean;
+  url: string;
+}
+
+interface community_n8n_ioTopic {
+  topicId: number;
+  title: string;
+  url: string;
+  category: string | null;
+  tags: string[];
+  views: number | null;
+  likes: number | null;
+  createdAt: string | null;
+  solved: boolean;
+  closed: boolean;
+  totalPosts: number;
+  page: number;
+  pageCount: number;
+  posts: community_n8n_ioPost[]; // at most 20, oldest first
+}
+
+interface community_n8n_ioSearchArgs {
+  query: string; // words to find, at least 3 characters
+  category?: string; // category name or slug
+  solvedOnly?: boolean; // only topics with an accepted answer
+  order?: "relevance" | "latest" | "latest_topic" | "likes" | "views"; // default relevance
+  page?: number; // 1 to 10, up to 50 rows each
+}
+
+interface community_n8n_ioListArgs {
+  category?: string; // category name or slug; omit for the whole forum
+  page?: number; // 1-based, 30 topics each
+}
+
+interface community_n8n_ioGetTopicArgs {
+  topic: number | string; // topic id or topic url
+  page?: number; // 1-based, 20 posts each
+}
+
+  /**
+   * community.n8n.io, the n8n community forum — search questions and solved answers about
+   * workflows, nodes, webhooks and errors, list the latest topics, and read a topic's posts.
+   */
+  interface Unit {
+    /**
+     * Search n8n's community forum by words, optionally within a category or solved topics only;
+     * one row per matching topic.
+     */
+    searchTopics(args: community_n8n_ioSearchArgs): Promise<community_n8n_ioSearchPage>;
+
+    /** The forum's most recently active topics, 30 a page, for the whole forum or one category. */
+    listLatestTopics(args: community_n8n_ioListArgs): Promise<community_n8n_ioTopicPage>;
+
+    /**
+     * Read one forum topic: its posts as plain text with authors, likes and the accepted answer,
+     * 20 a page.
+     */
+    getTopic(args: community_n8n_ioGetTopicArgs): Promise<community_n8n_ioTopic>;
   }
 }
 
@@ -53818,13 +53986,24 @@ interface DayforceBoard {
   companyName: string | null; // the employer, as the site names it
   total: number; // jobs the site holds for the query
   jobs: DayforceJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface DayforceListOptions {
   query?: string; // the site's keyword search
   maxJobs?: number; // default 100, at most 1000
+  after?: string; // coverage.nextCursor of the last answer
   details?: boolean; // default true: also read each posting's page for pay and employment type
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -53841,7 +54020,8 @@ interface DayforceListOptions {
      * ("https://jobs.dayforcehcm.com/en-US/mchhs/CANDIDATEPORTAL"; a posting link or an older
      * usNN.dayforcehcm.com/CandidatePortal link works too); `query` is the site's keyword search.
      * `details` (default true) also reads each posting's page for its pay range, pay unit and
-     * employment type. `total` is the site's own count for the query; an empty board is zero jobs,
+     * employment type. `total` is the site's own count for the query; `coverage` says when jobs
+     * were left, and `after: coverage.nextCursor` goes on from there; an empty board is zero jobs,
      * not an error. Errors start with a code word: not_found, rate_limited, captcha_gate,
      * login_required, source_down, schema_drift.
      */
@@ -55853,6 +56033,7 @@ interface DeviantartSearchResult {
   estimatedTotal: number;
   hasMore: boolean;
   nextCursor?: string;
+  coverage: ListCoverage;
 }
 
 interface DeviantartDeviation {
@@ -55920,6 +56101,7 @@ interface DeviantartGalleryFolderList {
   folders: DeviantartGalleryFolder[];
   hasMore: boolean;
   nextOffset?: number;
+  coverage: ListCoverage;
 }
 
 interface DeviantartShopItem extends DeviantartGalleryItem {
@@ -55936,6 +56118,7 @@ interface DeviantartShopResult {
   estimatedTotal: number;
   hasMore: boolean;
   nextCursor?: string;
+  coverage: ListCoverage;
 }
 
 interface DeviantartRelatedResult {
@@ -55948,6 +56131,7 @@ interface DeviantartTagResult {
   results: DeviantartGalleryItem[];
   hasMore: boolean;
   nextCursor?: string;
+  coverage: ListCoverage;
 }
 
 interface DeviantartComment {
@@ -56084,11 +56268,21 @@ interface DeviantartNotesResult {
   threads: DeviantartNoteThread[];
   hasMore: boolean;
   cursor?: string;
+  coverage: ListCoverage;
 }
 
 interface DeviantartPostedComment {
   commentId: string;
   text: string;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -56099,10 +56293,10 @@ interface DeviantartPostedComment {
   interface Unit {
     /**
      * Searches DeviantArt for artwork by free text and returns each deviation's id, title, url,
-     * author, thumbnail, type and favourite/comment counts, a page at a time with the site's own
-     * cursor.
+     * author, thumbnail, type and favourite/comment counts; one page at a time, so pass
+     * coverage.nextCursor back as `after` for the next.
      */
-    searchDeviations(args: {query: string, cursor?: string}): Promise<DeviantartSearchResult>;
+    searchDeviations(args: {query: string, after?: string, cursor?: string}): Promise<DeviantartSearchResult>;
 
     /**
      * Reads one deviation in full — title, author, published time, description text, a poem or
@@ -56135,10 +56329,11 @@ interface DeviantartPostedComment {
     getUserGallery(args: {username: string, folderId?: string, offset?: number}): Promise<DeviantartGalleryResult>;
 
     /**
-     * Lists an artist's gallery folders — each folder's id, name, deviation count and cover image
-     * — so a caller can pass one folderId to getUserGallery.
+     * Lists an artist's gallery folders — each folder's id, name, deviation count and cover image,
+     * 24 at a time (pass coverage.nextCursor back as `after` for the rest) — so a caller can pass
+     * one folderId to getUserGallery.
      */
-    listGalleryFolders(args: {username: string, offset?: number}): Promise<DeviantartGalleryFolderList>;
+    listGalleryFolders(args: {username: string, after?: string, offset?: number}): Promise<DeviantartGalleryFolderList>;
 
     /**
      * Lists the deviations an artist has favourited — every public Favourites collection, or one
@@ -56174,10 +56369,11 @@ interface DeviantartPostedComment {
     /**
      * Searches the DeviantArt Shop's exclusives — one-of-a-kind artworks and adoptables an artist
      * sells to one buyer — returning each listing's id, title, url, artist, image, sale status,
-     * fixed price, any running discount and the minimum offer, in US dollars, 24 at a time via the
-     * site's cursor. Omit query to list the newest. Reads only; never buys.
+     * fixed price, any running discount and the minimum offer, in US dollars, 24 at a time; pass
+     * coverage.nextCursor back as `after` for the next. Omit query to list the newest. Reads only;
+     * never buys.
      */
-    searchShop(args: {query?: string, cursor?: string}): Promise<DeviantartShopResult>;
+    searchShop(args: {query?: string, after?: string, cursor?: string}): Promise<DeviantartShopResult>;
 
     /**
      * Autocompletes a partial tag ("lands" → landscape, landscapephotography …) the way
@@ -56187,9 +56383,10 @@ interface DeviantartPostedComment {
 
     /**
      * Lists the deviations filed under one tag, as deviantart.com/tag/<tag> shows them, with each
-     * deviation's id, title, url, author, image and stats, 24 at a time via the site's own cursor.
+     * deviation's id, title, url, author, image and stats, 24 at a time; pass coverage.nextCursor
+     * back as `after` for the next.
      */
-    browseTag(args: {tag: string, cursor?: string}): Promise<DeviantartTagResult>;
+    browseTag(args: {tag: string, after?: string, cursor?: string}): Promise<DeviantartTagResult>;
 
     /**
      * Reads a deviation's comment thread — each comment's author, posted time, plain text, reply
@@ -56244,10 +56441,10 @@ interface DeviantartPostedComment {
 
     /**
      * Reads the signed-in caller's Notes inbox — each conversation's other participants, latest
-     * message, its sender and time, newest first; pass the returned cursor for the next page.
-     * Needs a caller signed in to DeviantArt.
+     * message, its sender and time, newest first; pass coverage.nextCursor back as `after` for the
+     * next page. Needs a caller signed in to DeviantArt.
      */
-    listNotes(args?: {cursor?: string}, opts?: ConnectionOption): Promise<DeviantartNotesResult>;
+    listNotes(args?: {after?: string, cursor?: string}, opts?: ConnectionOption): Promise<DeviantartNotesResult>;
 
     /**
      * Sends a private note (DeviantArt's direct message, now a chat DM) from the signed-in caller
@@ -61694,13 +61891,15 @@ interface DuckDuckGoVideo {
 
 interface SearchVideosArgs {
   query: string;
-  cursor?: string; // The `next` value a previous call returned, to fetch the following page.
+  after?: string; // `coverage.nextCursor` of the previous answer.
+  cursor?: string; // The `next` value a previous call returned; the same as `after`.
 }
 
 interface SearchVideosResult {
   query: string;
   results: DuckDuckGoVideo[];
   next: string | null;
+  coverage: ListCoverage;
 }
 
 interface DuckDuckGoSearchWebArgs {
@@ -61727,6 +61926,7 @@ interface DuckDuckGoSearchWebResult {
   substituted: boolean; // True when these rows look like an answer to a different query than the one
     // asked, or no trustworthy answer at all — an empty page, no row sharing a query
     // word, or the query's identity words mostly absent.
+  coverage: ListCoverage;
 }
 
 interface DuckDuckGoPlace {
@@ -61743,13 +61943,15 @@ interface SearchPlacesArgs {
   query: string; // What you would type into a maps search box.
   near?: string; // A place name to search around, e.g. "Manhattan, New York". DuckDuckGo's
     // places search does not take coordinates — it ranks by a place named in the query.
-  cursor?: string; // The `next` value a previous call returned, to fetch the following page.
+  after?: string; // `coverage.nextCursor` of the previous answer.
+  cursor?: string; // The `next` value a previous call returned; the same as `after`.
 }
 
 interface SearchPlacesResult {
   query: string;
   results: DuckDuckGoPlace[];
   next: string | null; // Pass back as `cursor` for the next page; null on the last page.
+  coverage: ListCoverage;
 }
 
 interface DuckDuckGoImage {
@@ -61764,13 +61966,15 @@ interface DuckDuckGoImage {
 
 interface SearchImagesArgs {
   query: string;
-  cursor?: string; // The `next` value a previous call returned, to fetch the following page.
+  after?: string; // `coverage.nextCursor` of the previous answer.
+  cursor?: string; // The `next` value a previous call returned; the same as `after`.
 }
 
 interface SearchImagesResult {
   query: string;
   results: DuckDuckGoImage[];
   next: string | null; // Pass back as `cursor` for the next page; null on the last page.
+  coverage: ListCoverage;
 }
 
 interface GetInstantAnswerArgs {
@@ -61936,6 +62140,15 @@ interface DuckDuckGoTranslation {
   translatedText: string;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * DuckDuckGo (duckduckgo.com) — private web, image, video, news and maps search, Instant
    * Answers, autocomplete, the dictionary, currency, weather, time and translation answers,
@@ -61990,32 +62203,35 @@ interface DuckDuckGoTranslation {
      * with one more free request to this engine's own next page before answering. Optional
      * `region` ("us-en", "uk-en", "wt-wt"…), `safeSearch` and `time` filters; pass the returned
      * `next` back as `cursor` for the following page (DuckDuckGo mostly keeps later web pages for
-     * a real browser and then the call says so: for more rows use bowmark.search.web).
-     * `substituted` is true when these rows look like an answer to a different query than the one
-     * asked, or no trustworthy answer at all — an empty page, no row sharing a query word, or the
-     * query's identity words mostly absent.
+     * a real browser and then the call says so: for more rows use bowmark.search.web). `coverage`
+     * says whether DuckDuckGo holds more than these rows. `substituted` is true when these rows
+     * look like an answer to a different query than the one asked, or no trustworthy answer at all
+     * — an empty page, no row sharing a query word, or the query's identity words mostly absent.
      */
     searchWeb(args: DuckDuckGoSearchWebArgs): Promise<DuckDuckGoSearchWebResult>;
 
     /**
      * Searches DuckDuckGo's Videos vertical and returns each hit's title, page URL (usually
      * YouTube), description, duration, publisher, uploader, publish date, view count and thumbnail
-     * — about 60 per page. Pass the returned `next` back as `cursor` for the following page.
+     * — up to 60 per page. Pass `coverage.nextCursor` back as `after` for the following page; a
+     * later page can repeat some videos.
      */
     searchVideos(args: SearchVideosArgs): Promise<SearchVideosResult>;
 
     /**
      * Searches DuckDuckGo's Maps vertical for places and returns each location's name, URL,
-     * address, phone number, coordinates, rating and hours of operation — about 19 per page.
-     * Optional `near` (a place name such as `Manhattan, New York`) steers the results; coordinates
-     * are not accepted. Pass the returned `next` back as `cursor` for the following page.
+     * address, phone number, coordinates, rating and hours of operation — at most about 20,
+     * DuckDuckGo's one set with no further page, so ask about a smaller area (`coverage` says when
+     * it was full). Optional `near` (a place name such as `Manhattan, New York`) steers the
+     * results; coordinates are not accepted.
      */
     searchPlaces(args: SearchPlacesArgs): Promise<SearchPlacesResult>;
 
     /**
      * Searches DuckDuckGo's Images vertical and returns each result's title, page URL, direct
-     * image URL, thumbnail, dimensions, and source site. Pass the returned `next` back as `cursor`
-     * for the following page.
+     * image URL, thumbnail, dimensions, and source site, about 90 per page. Pass
+     * `coverage.nextCursor` back as `after` for the following page; a later page can repeat some
+     * images.
      */
     searchImages(args: SearchImagesArgs): Promise<SearchImagesResult>;
 
@@ -63201,12 +63417,23 @@ interface EightfoldBoard {
   boardUrl: string;
   total: number; // the site's own match count
   jobs: EightfoldJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface EightfoldListOptions {
   query?: string; // the site's keyword search
   maxJobs?: number; // default 500, at most 1000
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -63221,6 +63448,7 @@ interface EightfoldListOptions {
      * the site serves 10 at a time, so a `query` is much faster than a whole large board), newest
      * first. `company` is the site's URL ("https://jobs.circana.com/careers"); `query` is its own
      * keyword search. `domain` in the answer is the company's own domain as the site names it.
+     * `coverage` says when jobs were left, and `after: coverage.nextCursor` goes on from there.
      * Throws, caller-fixable, when the address is not an Eightfold careers site.
      */
     listJobs(company: string, options?: EightfoldListOptions): Promise<EightfoldBoard>;
@@ -66161,7 +66389,8 @@ interface EventbriteSearchResult {
   events: EventbriteEventRow[];
   page: number;
   pageCount: number;
-  totalCount: number; // for a keyword it can count events that only rank lower, not match
+  totalCount: number | null; // for a keyword it can count events that only rank lower, not match
+  coverage: ListCoverage;
 }
 
 interface EventbriteSearchArgs {
@@ -66171,6 +66400,7 @@ interface EventbriteSearchArgs {
   startDate?: string; // YYYY-MM-DD; alone, from this day on
   endDate?: string; // YYYY-MM-DD; alone, from today to this day
   page?: number;
+  after?: string; // `coverage.nextCursor` of the previous answer
 }
 
 interface EventbriteOrganizerRef {
@@ -66245,6 +66475,7 @@ interface EventbriteOrganizerEvents {
   page: number;
   total: number;
   hasMore: boolean;
+  coverage: ListCoverage;
 }
 
 interface EventbriteListNearbyCitiesArgs {
@@ -66254,6 +66485,15 @@ interface EventbriteListNearbyCitiesArgs {
 interface EventbriteListNearbyCitiesResult {
   buckets: { placeName: string /* The name of a nearby city. */; linkUrl: string /* The URL for events in that nearby city. */ }[];
   place: { name: string /* The name of the queried place. */ };
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -66267,8 +66507,9 @@ interface EventbriteListNearbyCitiesResult {
      * "science-and-tech", "music" or "food-and-drink", which filters; any other word is a keyword,
      * whose matches come first), an optional free: true (free events only) and an optional date
      * range ("startDate", "endDate" or both, YYYY-MM-DD; one alone leaves the other end open), and
-     * returns each match's id, title, url, start time, timezone and venue. Paged (20/page); call
-     * again with "page" incremented. Ticket price is NOT on this result — call getEvent for it.
+     * returns each match's id, title, url, start time, timezone and venue. Paged (20/page); pass
+     * `coverage.nextCursor` back as `after` for the next page (`coverage` says when there is
+     * none). Ticket price is NOT on this result — call getEvent for it.
      */
     searchEvents(args: EventbriteSearchArgs): Promise<EventbriteSearchResult>;
 
@@ -66299,10 +66540,10 @@ interface EventbriteListNearbyCitiesResult {
     /**
      * Lists an organizer's own events, 50 a page: every upcoming one, soonest first, or with when:
      * "past" the ones already held, latest first — each with id, title, url, start and venue, plus
-     * the total. Call again with "page" incremented while hasMore is true. Takes what getOrganizer
-     * takes: an organizer url, its numeric id, or an event url (its organizer).
+     * the total. Pass `coverage.nextCursor` back as `after` for the next 50. Takes what
+     * getOrganizer takes: an organizer url, its numeric id, or an event url (its organizer).
      */
-    listOrganizerEvents(args: {organizerIdOrUrl: string, when?: "upcoming" | "past" /* default upcoming */, page?: number}): Promise<EventbriteOrganizerEvents>;
+    listOrganizerEvents(args: {organizerIdOrUrl: string, when?: "upcoming" | "past" /* default upcoming */, page?: number, after?: string /* `coverage.nextCursor` of the previous answer */}): Promise<EventbriteOrganizerEvents>;
 
     /**
      * Reads the signed-in caller's saved ('liked') events — needs the caller signed in to
@@ -69858,6 +70099,7 @@ interface FareharborAvailability {
   itemId: number;
   date: string;
   slots: FareharborSlot[];
+  coverage: ListCoverage;
 }
 
 interface FareharborGetAvailabilitySlotArgs {
@@ -89941,12 +90183,23 @@ interface HealthcareSourceBoard {
   boardUrl: string; // e.g. "https://umcelpasocareers.hctsportals.com/jobs/search"
   total: number | null; // every match on the board, read or not; null = the portal did not say
   jobs: HealthcareSourceJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface HealthcareSourceListOptions {
   query?: string; // the portal's keyword search
-  maxJobs?: number; // default 500, at most 2000
+  maxJobs?: number; // default 500, at most 2000 (1000 a call on a Position Manager portal)
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -89957,11 +90210,11 @@ interface HealthcareSourceListOptions {
    */
   interface Unit {
     /**
-     * Open jobs on one HealthcareSource portal, live, until `maxJobs` (default 500). `company` is
-     * the portal URL: a {tenant}.hctsportals.com portal
-     * ("https://umcelpasocareers.hctsportals.com/jobs/search", 25 a page) or an older Position
-     * Manager one ("https://pm.healthcaresource.com/CS/caromont", one search call); `query` is the
-     * portal's keyword search. Throws, caller-fixable, when the URL is neither.
+     * Open jobs on one HealthcareSource portal, live, `maxJobs` at a time (default 500); go on
+     * with `after: coverage.nextCursor`. `company` is the portal URL: a {tenant}.hctsportals.com
+     * portal ("https://umcelpasocareers.hctsportals.com/jobs/search", 25 a page) or an older
+     * Position Manager one ("https://pm.healthcaresource.com/CS/caromont", one search call);
+     * `query` is the portal's keyword search. Throws, caller-fixable, when the URL is neither.
      */
     listJobs(company: string, options?: HealthcareSourceListOptions): Promise<HealthcareSourceBoard>;
   }
@@ -92947,6 +93200,67 @@ interface HomebayProjectDetail {
 
 declare namespace BowmarkProvider_homedepot {
   // ── The Home Depot — the unit's own declarations, verbatim ──
+interface HomeDepotFindStoresArgs {
+  zip?: string; // A US ZIP code, e.g. "10001". City names are not taken.
+  lat?: number; // Or coordinates, with lng.
+  lng?: number;
+  limit?: number; // Stores to return, default 5, max 20.
+  after?: string; // coverage.nextCursor of an earlier answer to the same question: the next rows
+}
+
+interface HomeDepotGetStoreArgs {
+  storeId: string; // Four digits, e.g. "3646", from findStores.
+}
+
+interface HomeDepotStore {
+  storeId: string;
+  name: string;
+  street: string | null;
+  city: string | null;
+  state: string | null;
+  postalCode: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  distanceMiles: number | null; // Null from getStore.
+  phone: string | null;
+  proDeskPhone: string | null;
+  toolRentalPhone: string | null;
+  url: string | null;
+  hours: { monday?: string; tuesday?: string; wednesday?: string; thursday?: string; friday?: string; saturday?: string; sunday?: string }; // Each day as "6:00-21:00", the store's local time.
+  services: string[]; // e.g. "toolRental", "keyCutting", "propane".
+}
+
+interface HomeDepotStoreList {
+  stores: HomeDepotStore[];
+  coverage: ListCoverage;
+}
+
+interface HomeDepotListBrandsArgs {
+  query?: string; // Words of a brand name.
+  after?: string; // coverage.nextCursor of an earlier answer to the same question: the next rows
+}
+
+interface HomeDepotBrandPage {
+  query: string | null;
+  totalBrands: number;
+  brands: { name: string; url: string }[];
+  coverage: ListCoverage;
+}
+
+interface HomeDepotListProductOffersArgs {
+  category?: string; // An id such as "N-5yc1vZc1xy" or a /b/ URL, from listCategories.
+  after?: string; // coverage.nextCursor of an earlier answer to the same question: the next rows
+}
+
+interface HomeDepotOfferPage {
+  category: { id: string; url: string };
+  page: number;
+  totalProducts: number;
+  hasMore: boolean;
+  products: HomeDepotSearchItem[];
+  coverage: ListCoverage;
+}
+
 interface HomeDepotGetProductArgs {
   itemId?: string; // The numeric item id, e.g. "204279858".
   url?: string; // A homedepot.com product URL.
@@ -92984,6 +93298,7 @@ interface HomeDepotSearchItem {
   name: string;
   url: string;
   imageUrl: string | null;
+  regularPrice: number | null; // Price before a markdown.
   price: number | null; // USD for one priceUnit: a whole case of flooring, not a square foot.
   priceUnit: string | null; // "each", "case", "square yard".
   priceNote: string | null; // Set where price is not final: "see final price in cart" (may be lower there), "Starting at".
@@ -93111,6 +93426,30 @@ interface ListCoverage {
    * guest cart, and the signed-in account's orders and lists.
    */
   interface Unit {
+    /**
+     * Finds the Home Depot stores nearest a ZIP code or coordinates, nearest first: store id,
+     * address, phones, hours, services and distance. A city name is not taken.
+     */
+    findStores(args: HomeDepotFindStoresArgs): Promise<HomeDepotStoreList>;
+
+    /**
+     * Reads one Home Depot store by its store id: address, phones, opening hours and services
+     * offered (tool rental, key cutting, propane).
+     */
+    getStore(args: HomeDepotGetStoreArgs): Promise<HomeDepotStore>;
+
+    /**
+     * Lists the brands Home Depot carries, or those whose name has the words of `query`, 200 at a
+     * time, each with its brand page's URL.
+     */
+    listBrands(args?: HomeDepotListBrandsArgs): Promise<HomeDepotBrandPage>;
+
+    /**
+     * Lists the products on Home Depot's Special Values pages, of everything or one category, a
+     * page at a time, with price and regular price (equal where an item is not marked down).
+     */
+    listProductOffers(args?: HomeDepotListProductOffersArgs): Promise<HomeDepotOfferPage>;
+
     /**
      * Lists Home Depot's departments, or with `category` the sub-categories of one, each with the
      * id and URL browseCategory takes.
@@ -96194,12 +96533,23 @@ interface IcimsBoard {
   boardUrl: string; // e.g. "https://careers-northside.icims.com/jobs/search"
   total: number; // jobs matching the query, counted off the last results page
   jobs: IcimsJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface IcimsListOptions {
   query?: string; // iCIMS's keyword search; every word must match
   maxJobs?: number; // default 500, at most 2000
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -96209,8 +96559,8 @@ interface IcimsListOptions {
    */
   interface Unit {
     /**
-     * Open jobs on one iCIMS career portal, live, read a results page at a time until `maxJobs`
-     * (default 500). `company` is the portal URL
+     * Open jobs on one iCIMS career portal, live, `maxJobs` at a time (default 500; go on with
+     * `after: coverage.nextCursor`). `company` is the portal URL
      * ("https://careers-northside.icims.com/jobs/search"); `query` is iCIMS's keyword search
      * (every word must match). Throws, caller-fixable, when the URL is not an iCIMS portal.
      */
@@ -99996,12 +100346,23 @@ interface InforCloudSuiteBoard {
   boardUrl: string; // the candidate job-search page
   total: number | null; // every job; null = the read stopped before the board's end
   jobs: InforCloudSuiteJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface InforCloudSuiteListOptions {
   query?: string; // the board's fuzzy keyword filter; also returns near titles
   maxJobs?: number; // default 200, at most 1000
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -100012,8 +100373,8 @@ interface InforCloudSuiteListOptions {
    */
   interface Unit {
     /**
-     * Open jobs on one Infor CloudSuite HCM job board, live, until `maxJobs` (default 200, at most
-     * 1000). `company` is the board URL
+     * Open jobs on one Infor CloudSuite HCM job board, live, `maxJobs` at a time (default 200, at
+     * most 1000); go on with `after: coverage.nextCursor`. `company` is the board URL
      * ("https://css-leememorial-prd.inforcloudsuite.com/hcm/Jobs/form/JobBoard(1000,EXTERNAL).JobSearchCompositeForm?csk.JobBoard=EXTERNAL&csk.HROrganization=1000");
      * `query` is the board's fuzzy keyword filter (it also returns near titles). The board sends
      * no count, so `total` is null unless the read reached its end. Throws, caller-fixable, when
@@ -100171,6 +100532,7 @@ interface InstacartListDealsArgs {
   latitude: number;
   longitude: number;
   maxDeals?: number; // Default 20, max 100.
+  after?: string; // `coverage.nextCursor` of the previous answer
 }
 
 interface InstacartDeal extends InstacartItem {
@@ -100690,7 +101052,8 @@ interface InstacartUpdateMyAccountResult {
      * Lists what is on sale at a store right now — its Sales collection, with each product's
      * regular and sale price and the coupon-style savings line Instacart shows. `maxDeals` up to
      * 100, about all Instacart lists; the array also carries `coverage`, which says whether
-     * `maxDeals` or Instacart cut it.
+     * `maxDeals` or Instacart cut it, and `coverage.nextCursor` passed back as `after` gives the
+     * next ones.
      */
     listDeals(args: InstacartListDealsArgs): Promise<InstacartDeal[]>;
 
@@ -103729,12 +104092,23 @@ interface JazzhrBoard {
   companyName: string | null;
   total: number; // open jobs on the board that match `query`
   jobs: JazzhrJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface JazzhrListOptions {
   query?: string; // every word must be in the title, department or place
   maxJobs?: number; // the whole board when left out
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -103746,8 +104120,8 @@ interface JazzhrListOptions {
     /**
      * Every open job on one company's JazzHR job board, live, with the company's name. `company`
      * is the board link ("https://aerotech.applytojob.com/apply") or the code in it ("aerotech").
-     * `query` keeps the jobs whose title, department or place has every word. Throws,
-     * caller-fixable, when JazzHR has no such board.
+     * `query` keeps the jobs whose title, department or place has every word. A `maxJobs` cut goes
+     * on with `after: coverage.nextCursor`. Throws, caller-fixable, when JazzHR has no such board.
      */
     listJobs(company: string, options?: JazzhrListOptions): Promise<JazzhrBoard>;
   }
@@ -104377,12 +104751,23 @@ interface JibeBoard {
   boardUrl: string; // e.g. "https://jobs.wakemed.org/careers-home/jobs"
   total: number; // jobs matching the query, as the site counts them
   jobs: JibeJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface JibeListOptions {
   query?: string; // the site's keyword search
   maxJobs?: number; // default 500, at most 2000
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -104392,10 +104777,10 @@ interface JibeListOptions {
    */
   interface Unit {
     /**
-     * Open jobs on one iCIMS Universal Careers site, live, 100 a page until `maxJobs` (default
-     * 500). `company` is the careers-site URL ("https://jobs.wakemed.org/careers-home/jobs");
-     * `query` is the site's keyword search. Throws, caller-fixable, when the host is not such a
-     * site.
+     * Open jobs on one iCIMS Universal Careers site, live, `maxJobs` at a time (default 500); go
+     * on with `after: coverage.nextCursor`. `company` is the careers-site URL
+     * ("https://jobs.wakemed.org/careers-home/jobs"); `query` is the site's keyword search.
+     * Throws, caller-fixable, when the host is not such a site.
      */
     listJobs(company: string, options?: JibeListOptions): Promise<JibeBoard>;
   }
@@ -104552,12 +104937,23 @@ interface JobviteBoard {
   companyName: string | null;
   total: number; // the board's own match count
   jobs: JobviteJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface JobviteListOptions {
   query?: string; // the board's keyword search
   maxJobs?: number; // default 500, at most 2000
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -104567,11 +104963,11 @@ interface JobviteListOptions {
    */
   interface Unit {
     /**
-     * Open jobs on one company's Jobvite job board, live, up to `maxJobs` (default 500, at most
-     * 2000), with the company's name. `company` is the board link
-     * ("https://jobs.jobvite.com/ziffdavis/jobs") or the code in it ("ziffdavis"); `query` is the
-     * board's own keyword search, which also reads descriptions, so filter titles after. Throws,
-     * caller-fixable, when Jobvite has no such board.
+     * Open jobs on one company's Jobvite job board, live, `maxJobs` at a time (default 500, at
+     * most 2000; go on with `after: coverage.nextCursor`), with the company's name. `company` is
+     * the board link ("https://jobs.jobvite.com/ziffdavis/jobs") or the code in it ("ziffdavis");
+     * `query` is the board's own keyword search, which also reads descriptions, so filter titles
+     * after. Throws, caller-fixable, when Jobvite has no such board.
      */
     listJobs(company: string, options?: JobviteListOptions): Promise<JobviteBoard>;
   }
@@ -121699,13 +122095,15 @@ interface MeetupEvent {
 interface SearchEventsArgs {
   query: string;
   location?: string; // meetup's location code "<country>--<state>--<City>", e.g. "us--ny--New York", "gb--17--London". Omit for meetup's default location.
+  after?: string; // `coverage.nextCursor` of the previous answer
 }
 
 interface MeetupEventSearch {
   query: string;
   location: string;
-  totalCount: number | null;
+  totalCount: number | null; // events listed on this page; meetup.com states no count of all matches
   events: MeetupEvent[];
+  coverage: ListCoverage;
 }
 
 interface GetGroupArgs {
@@ -121731,6 +122129,15 @@ interface MeetupGroup {
   pastEvents: MeetupEvent[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Meetup.com — search upcoming events by topic and location, and read a group's details and
    * events.
@@ -121738,8 +122145,9 @@ interface MeetupGroup {
   interface Unit {
     /**
      * Searches meetup.com for upcoming events matching a topic, optionally near a location code
-     * like "us--ny--New York". Returns the first page (~20) of events with time, venue, group and
-     * RSVP count.
+     * like "us--ny--New York". Returns a page of up to about 20 events with time, venue, group and
+     * RSVP count; pass `coverage.nextCursor` back as `after` (same query and location) for the
+     * next page.
      */
     searchEvents(args: SearchEventsArgs): Promise<MeetupEventSearch>;
 
@@ -138802,12 +139210,23 @@ interface OracleRecruitingBoard {
   boardUrl: string; // e.g. "https://eohh.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
   total: number; // jobs matching the query, as the site counts them
   jobs: OracleRecruitingJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface OracleRecruitingListOptions {
   query?: string; // Oracle's keyword search
   maxJobs?: number; // default 500, at most 2000
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -138817,8 +139236,8 @@ interface OracleRecruitingListOptions {
    */
   interface Unit {
     /**
-     * Open jobs on one Oracle Recruiting Cloud career site, live, 50 a page until `maxJobs`
-     * (default 500). `company` is the career-site URL
+     * Open jobs on one Oracle Recruiting Cloud career site, live, `maxJobs` at a time (default
+     * 500); go on with `after: coverage.nextCursor`. `company` is the career-site URL
      * ("https://eohh.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"); `query` is
      * Oracle's keyword search. Throws, caller-fixable, when the URL is not an Oracle Recruiting
      * host.
@@ -141801,13 +142220,24 @@ interface PaycomBoard {
   companyName: string | null;
   total: number; // jobs the board holds for the query
   jobs: PaycomJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface PaycomListOptions {
   query?: string; // the board's own keyword filter
   maxJobs?: number; // default 200, at most 1000
+  after?: string; // coverage.nextCursor of the last answer
   details?: boolean; // default true: also read each posting for pay, shift, category, address, posted day
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -141825,7 +142255,8 @@ interface PaycomListOptions {
      * or its /portal/<KEY>/career-page form); `query` is the board's own keyword filter. `details`
      * (default true) also reads each posting, four at a time, for its pay, shift, category, street
      * address and posted day — pass `details: false` for a faster list of title, facility, city,
-     * state, ZIP and position type. `total` is the board's own count. No matching job returns
+     * state, ZIP and position type. `total` is the board's own count; `coverage` says when jobs
+     * were left, and `after: coverage.nextCursor` goes on from there. No matching job returns
      * `jobs: []`. Errors start with a code word: `not_found` (no board for that client key,
      * caller-fixable), `source_down`, `rate_limited`, `captcha_gate`, `login_required`,
      * `schema_drift`.
@@ -141854,12 +142285,23 @@ interface PaylocityBoard {
   companyName: string | null;
   total: number; // open jobs on the board that match `query`
   jobs: PaylocityJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface PaylocityListOptions {
   query?: string; // every word must be in the title, department or place
   maxJobs?: number; // the whole board when left out
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -141874,7 +142316,9 @@ interface PaylocityListOptions {
      * ("https://recruiting.paylocity.com/recruiting/jobs/All/f263d6ee-3055-4d60-94ce-3c964d790daf");
      * a company NAME cannot be turned into one, so find the board with
      * `bowmark.job_search.atCompany`. `query` keeps the jobs whose title, department or place has
-     * every word. Throws, caller-fixable, when Paylocity has no such board.
+     * every word. The whole board comes back unless you set `maxJobs`; `coverage` then says when
+     * jobs were left, and `after: coverage.nextCursor` goes on. Throws, caller-fixable, when
+     * Paylocity has no such board.
      */
     listJobs(company: string, options?: PaylocityListOptions): Promise<PaylocityBoard>;
   }
@@ -143469,12 +143913,22 @@ interface PhenomBoard {
   companyName: string | null;
   total: number; // Phenom's own match count for the query
   jobs: PhenomJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface PhenomListOptions {
   query?: string; // Phenom's fuzzy keyword search
   maxJobs?: number; // default 500, at most 2000
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -143486,8 +143940,10 @@ interface PhenomListOptions {
     /**
      * Open jobs on one Phenom careers site, live, read 500 at a time (split by the board
      * categories when bigger, so no job is missed or repeated) until `maxJobs` (default 500, at
-     * most 2000). `company` is the careers-site URL ("https://jobs.bswhealth.com/us/en"); `query`
-     * is Phenom's own keyword search, which is fuzzy (it also matches skills), so filter titles
+     * most 2000). There is no cursor (the site keeps no stable order): the rest of a cut list is
+     * reached with a larger `maxJobs` or a narrower `query`, and `coverage` says whether it was
+     * cut. `company` is the careers-site URL ("https://jobs.bswhealth.com/us/en"); `query` is
+     * Phenom's own keyword search, which is fuzzy (it also matches skills), so filter titles
      * after. Throws, caller-fixable, when the host is not a Phenom careers site.
      */
     listJobs(company: string, options?: PhenomListOptions): Promise<PhenomBoard>;
@@ -144747,6 +145203,7 @@ interface pixabayRow {
 interface SearchImagesArgs {
   query: string;
   page?: number; // 1-based page of 100 hits
+  after?: string; // coverage.nextCursor of the last answer
 }
 
 interface ImageHit {
@@ -144775,6 +145232,7 @@ interface ImageSearchResult {
   page: number;
   pages: number;
   total: number;
+  coverage: ListCoverage;
 }
 
 interface GetImageArgs {
@@ -144814,6 +145272,7 @@ interface ListMediaCommentsArgs {
 interface MediaComments {
   total: number;
   items: { id: string | null; author: string; text: string; postedAt: string | null }[];
+  coverage: ListCoverage;
 }
 
 interface ImageDownload {
@@ -144830,6 +145289,7 @@ interface ImageDownload {
 interface SearchVideosArgs {
   query: string;
   page?: number; // 1-based page of 100 hits
+  after?: string; // coverage.nextCursor of the last answer
 }
 
 interface VideoHit {
@@ -144856,11 +145316,13 @@ interface VideoSearchResult {
   page: number;
   pages: number;
   total: number;
+  coverage: ListCoverage;
 }
 
 interface Search3dModelsArgs {
   query: string;
   page?: number; // 1-based page of hits
+  after?: string; // coverage.nextCursor of the last answer
 }
 
 interface Model3dHit {
@@ -144884,11 +145346,22 @@ interface Model3dSearchResult {
   page: number;
   pages: number;
   total: number;
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
 interface PopularSearchesResult {
   items: PopularSearch[];
   total: number;
+  coverage: ListCoverage;
 }
 
 interface PopularSearch {
@@ -144899,6 +145372,7 @@ interface PopularSearch {
 interface CollectionCardsResult {
   items: CollectionCard[];
   total: number;
+  coverage: ListCoverage;
 }
 
 interface CollectionCard {
@@ -144908,6 +145382,10 @@ interface CollectionCard {
   itemCount: number;
   url: string;
   thumbnailUrl: string | null;
+}
+
+interface ListCollectionsArgs {
+  after?: string; // coverage.nextCursor of the last answer
 }
 
 interface GetCollectionArgs {
@@ -144963,6 +145441,7 @@ interface VideoDetail {
 interface SearchAudioArgs {
   query: string;
   page?: number; // 1-based page of 20 hits
+  after?: string; // coverage.nextCursor of the last answer
 }
 
 interface AudioSearchResult {
@@ -144971,6 +145450,7 @@ interface AudioSearchResult {
   page: number;
   pages: number;
   total: number;
+  coverage: ListCoverage;
 }
 
 interface AudioHit {
@@ -145043,6 +145523,7 @@ interface AudioDownload {
 interface ListUserMediaArgs {
   url: string;
   page?: number;
+  after?: string; // coverage.nextCursor of the last answer
 }
 
 interface UserMediaPage {
@@ -145050,6 +145531,7 @@ interface UserMediaPage {
   pages: number;
   total: number;
   items: UserMediaItem[];
+  coverage: ListCoverage;
 }
 
 interface UserMediaItem {
@@ -145093,8 +145575,8 @@ interface UserProfile {
    */
   interface Unit {
     /**
-     * Searches Pixabay's free photos, illustrations, vectors and GIFs by keyword, returning each
-     * hit with its creator, tags and posting date, plus the page count.
+     * Searches Pixabay's free photos, illustrations, vectors and GIFs by keyword, 100 hits at a
+     * time, each with its creator, tags and posting date; go on with `after: coverage.nextCursor`.
      */
     searchImages(args: SearchImagesArgs): Promise<ImageSearchResult>;
 
@@ -145117,8 +145599,8 @@ interface UserProfile {
     downloadImage(args: GetImageArgs): Promise<ImageDownload>;
 
     /**
-     * Searches Pixabay's free stock videos by keyword, returning each clip with its size, length,
-     * creator and tags, plus the page count.
+     * Searches Pixabay's free stock videos by keyword, 100 clips at a time, each with its size,
+     * length, creator and tags; go on with `after: coverage.nextCursor`.
      */
     searchVideos(args: SearchVideosArgs): Promise<VideoSearchResult>;
 
@@ -145135,10 +145617,11 @@ interface UserProfile {
     listMyCollections(opts?: ConnectionOption): Promise<CollectionCardsResult>;
 
     /**
-     * Lists Pixabay's curated collections, each with its title, item count, thumbnail and page
-     * URL. Pass a collection's url to getCollection.
+     * Lists Pixabay's curated collections a page at a time, each with its title, item count,
+     * thumbnail and page URL; go on with `after: coverage.nextCursor`. Pass a collection's url to
+     * getCollection.
      */
-    listCollections(): Promise<CollectionCardsResult>;
+    listCollections(args?: ListCollectionsArgs): Promise<CollectionCardsResult>;
 
     /**
      * Reads one curated collection: its title, item count and the first page of its photos,
@@ -145148,7 +145631,7 @@ interface UserProfile {
 
     /**
      * Searches Pixabay's free 3D models by keyword, returning each model with its preview renders,
-     * creator and tags, plus the page count.
+     * creator and tags; `coverage` says whether there are more (`after: coverage.nextCursor`).
      */
     search3dModels(args: Search3dModelsArgs): Promise<Model3dSearchResult>;
 
@@ -145159,14 +145642,14 @@ interface UserProfile {
     getVideo(args: GetVideoArgs): Promise<VideoDetail>;
 
     /**
-     * Searches Pixabay's free music tracks by keyword, returning each track with its length,
-     * creator, tags and a playable preview, plus the page count.
+     * Searches Pixabay's free music tracks by keyword, 20 at a time, each with its length,
+     * creator, tags and a playable preview; go on with `after: coverage.nextCursor`.
      */
     searchMusic(args: SearchAudioArgs): Promise<AudioSearchResult>;
 
     /**
-     * Searches Pixabay's free sound effects by keyword, returning each clip with its length,
-     * creator, tags and a playable preview, plus the page count.
+     * Searches Pixabay's free sound effects by keyword, 20 at a time, each with its length,
+     * creator, tags and a playable preview; go on with `after: coverage.nextCursor`.
      */
     searchSoundEffects(args: SearchAudioArgs): Promise<AudioSearchResult>;
 
@@ -145189,8 +145672,8 @@ interface UserProfile {
     downloadAudio(args: GetAudioArgs): Promise<AudioDownload>;
 
     /**
-     * Lists one page (60 items) of a creator's uploads across media types, with paging counts.
-     * Pass `page` to walk on.
+     * Lists a creator's uploads across media types, 60 at a time; go on with `after:
+     * coverage.nextCursor`.
      */
     listUserMedia(args: ListUserMediaArgs): Promise<UserMediaPage>;
 
@@ -151538,12 +152021,23 @@ interface RadancyBoard {
   boardUrl: string; // e.g. "https://careers.akronchildrens.org/search-jobs"
   total: number; // the site's own match count, else the number read
   jobs: RadancyJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface RadancyListOptions {
   query?: string; // the site's keyword search
   maxJobs?: number; // default 1000, at most 2000
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -151554,8 +152048,9 @@ interface RadancyListOptions {
     /**
      * Open jobs on one TalentBrew careers site, live, up to `maxJobs` (default 1000, at most
      * 2000). `company` is the site URL ("https://careers.akronchildrens.org/search-jobs"); `query`
-     * is the site's keyword search. Throws, caller-fixable, when the host does not answer the
-     * TalentBrew search page.
+     * is the site's keyword search. `coverage` says when jobs were left, and `after:
+     * coverage.nextCursor` goes on from there. Throws, caller-fixable, when the host does not
+     * answer the TalentBrew search page.
      */
     listJobs(company: string, options?: RadancyListOptions): Promise<RadancyBoard>;
   }
@@ -168971,6 +169466,7 @@ interface SpotappsJobListing {
   contactPhone: string | null;
   positions: string[]; // The position titles the application form lets a candidate choose — SpotHopper
     // publishes no per-posting description or open-count here, only this category list.
+  coverage: ListCoverage;
   allowPhotoUpload: boolean;
 }
 
@@ -168985,6 +169481,15 @@ interface SpotappsCheckoutHandoff {
   account: { site: string; hint: string; signedInAs?: string };
   summary: { items: { title: string; variant: string | null; quantity: number; unitPrice: string | null; lineTotal: string | null; url?: string; id?: string }[]; total: string | null; currency: string } | null;
   warnings: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -174915,12 +175420,23 @@ interface SuccessFactorsBoard {
   total: number; // the site's own match count
   totalKnown: boolean; // false when jobs listed in the site's other languages were not read: at least that
   jobs: SuccessFactorsJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface SuccessFactorsListOptions {
   query?: string; // the site's keyword search
   maxJobs?: number; // default 500, at most 2000
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -174934,7 +175450,10 @@ interface SuccessFactorsListOptions {
      * 2000). `company` is the site's address or any link on it ("https://careers.ey.com"); a link
      * under a brand's own path ("https://careers.ebscoind.com/EXCO/search/") lists that brand
      * alone. `query` is the site's own keyword search, which also reads descriptions, so filter
-     * titles after. Throws, caller-fixable, when the address is not a SuccessFactors career site.
+     * titles after. `coverage` says when jobs were left, and `after: coverage.nextCursor` goes on
+     * from there; a list read in parts can repeat or miss a few, so a `maxJobs` of at least
+     * `total` is the sure way to all of it. Throws, caller-fixable, when the address is not a
+     * SuccessFactors career site.
      */
     listJobs(company: string, options?: SuccessFactorsListOptions): Promise<SuccessFactorsBoard>;
   }
@@ -176476,12 +176995,23 @@ interface TaleoBoard {
   boardUrl: string; // e.g. "https://utsw.taleo.net/careersection/2/jobsearch.ftl"
   total: number; // Taleo's own match count for the query
   jobs: TaleoJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface TaleoListOptions {
   query?: string; // Taleo's fuzzy keyword search
   maxJobs?: number; // default 500, at most 2000
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -176491,10 +177021,11 @@ interface TaleoListOptions {
    */
   interface Unit {
     /**
-     * Open jobs on one Taleo career section, live, paged 25 at a time until `maxJobs` (default
-     * 500). `company` is the section URL ("https://utsw.taleo.net/careersection/2/jobsearch.ftl");
-     * `query` is Taleo's own keyword search, which is fuzzy, so filter titles after. Throws,
-     * caller-fixable, when the URL is not a Taleo career section.
+     * Open jobs on one Taleo career section, live, `maxJobs` at a time (default 500; go on with
+     * `after: coverage.nextCursor`). `company` is the section URL
+     * ("https://utsw.taleo.net/careersection/2/jobsearch.ftl"); `query` is Taleo's own keyword
+     * search, which is fuzzy, so filter titles after. Throws, caller-fixable, when the URL is not
+     * a Taleo career section.
      */
     listJobs(company: string, options?: TaleoListOptions): Promise<TaleoBoard>;
   }
@@ -190502,12 +191033,23 @@ interface UkgRecruitingBoard {
   boardUrl: string; // the board's own page
   total: number; // jobs the board holds for the query
   jobs: UkgRecruitingJob[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface UkgRecruitingListOptions {
   query?: string; // the board's fuzzy keyword filter; also returns near titles
   maxJobs?: number; // default 200, at most 1000
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -190518,8 +191060,8 @@ interface UkgRecruitingListOptions {
    */
   interface Unit {
     /**
-     * Open jobs on one UKG Pro Recruiting job board, live, until `maxJobs` (default 200, at most
-     * 1000), 50 a request. `company` is the board URL
+     * Open jobs on one UKG Pro Recruiting job board, live, `maxJobs` at a time (default 200, at
+     * most 1000); go on with `after: coverage.nextCursor`. `company` is the board URL
      * ("https://recruiting.ultipro.com/MEA1004MEVM/JobBoard/d561e1d3-aa5e-4c1b-bcf5-5319c6abdcac");
      * `query` is the board's fuzzy keyword filter (it also returns near titles). `total` is the
      * board's own count for the query. Throws, caller-fixable, when the URL names no board.
@@ -201975,12 +202517,23 @@ interface WorkdayBoard {
   careerSiteUrl: string; // pass it back to skip discovery
   total: number; // Workday stops counting at 2000
   postings: WorkdayPosting[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
 interface WorkdayListOptions {
   query?: string; // Workday's own keyword search
   maxJobs?: number; // default 500, at most 2000
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -201991,8 +202544,9 @@ interface WorkdayListOptions {
    */
   interface Unit {
     /**
-     * Open jobs on one company's Workday careers site, live, paged until `maxJobs` (default 500).
-     * `company` is the careers-site URL the company links to
+     * Open jobs on one company's Workday careers site, live, `maxJobs` at a time (default 500); go
+     * on with `after: coverage.nextCursor` (Workday serves no posting past its 2000th). `company`
+     * is the careers-site URL the company links to
      * ("https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite") or the company's name
      * ("NVIDIA"); a name is resolved by asking every Workday pod for that tenant and trying the
      * site names Workday customers commonly use, so a company with an unusual site name needs its
@@ -207076,6 +207630,7 @@ interface YoutubeCommentPage {
   continuation: string | null; // pass back as { continuation } for the next page; null on the last
   commentsDisabled?: boolean; // true when the video's owner turned comments off: comments is empty and this is not a failure; absent otherwise
   warnings?: string[]; // plain-language notes; present only with commentsDisabled
+  coverage: ListCoverage;
 }
 
 interface YoutubeCommentReply {
@@ -207091,6 +207646,7 @@ interface YoutubeCommentReply {
 interface YoutubeCommentReplyPage {
   replies: YoutubeCommentReply[];
   continuation: string | null; // pass back as { continuation } for the next page; null on the last
+  coverage: ListCoverage;
 }
 
 interface FeedComment {
@@ -207147,6 +207703,7 @@ interface YoutubeChannelVideo {
 interface YoutubeChannelVideoPage {
   videos: YoutubeChannelVideo[];
   continuation: string | null; // pass back as { continuation } for the next page; null on the last
+  coverage: ListCoverage;
 }
 
 interface YoutubeChannelShort {
@@ -207160,6 +207717,7 @@ interface YoutubeChannelShort {
 interface YoutubeChannelShortPage {
   shorts: YoutubeChannelShort[];
   continuation: string | null; // pass back as { continuation } for the next page; null on the last
+  coverage: ListCoverage;
 }
 
 type YoutubeChannelLiveStreamStatus = "upcoming" | "live" | "ended";
@@ -207181,6 +207739,7 @@ interface YoutubeChannelLiveStream {
 interface YoutubeChannelLiveStreamPage {
   streams: YoutubeChannelLiveStream[];
   continuation: string | null; // pass back as { continuation } for the next page; null on the last
+  coverage: ListCoverage;
 }
 
 interface YoutubeChannelPlaylist {
@@ -207195,6 +207754,7 @@ interface YoutubeChannelPlaylist {
 interface YoutubeChannelPlaylistPage {
   playlists: YoutubeChannelPlaylist[];
   continuation: string | null; // pass back as { continuation } for the next page; null on the last
+  coverage: ListCoverage;
 }
 
 interface YoutubeChannelPostImage {
@@ -207230,11 +207790,13 @@ interface YoutubeChannelPost {
 interface YoutubeChannelPostPage {
   posts: YoutubeChannelPost[];
   continuation: string | null; // pass back as { continuation } for the next page; null on the last
+  coverage: ListCoverage;
 }
 
 interface YoutubeChannelSearchPage {
   videos: YoutubeSearchVideo[];
   continuation: string | null; // pass back as { continuation } for the next page; null on the last
+  coverage: ListCoverage;
 }
 
 interface YoutubeRelatedVideo {
@@ -207253,6 +207815,7 @@ interface YoutubeRelatedVideo {
 interface YoutubeRelatedVideoPage {
   videos: YoutubeRelatedVideo[];
   continuation: string | null; // pass back as { continuation } for the next page; null on the last
+  coverage: ListCoverage;
 }
 
 interface YoutubeChapter {
@@ -207363,6 +207926,7 @@ interface YoutubeMyVideoPage {
   videos: YoutubeMyVideo[];
   nextPageToken: string | null; // pass back as { pageToken } for the next page; null on the last
   total: number | null; // how many videos the channel has
+  coverage: ListCoverage;
 }
 
 interface YoutubeUploadedVideo {
@@ -207399,6 +207963,7 @@ interface YoutubeHomeFeedPage {
 interface YoutubePlaylistVideoPage {
   videos: YoutubePlaylistVideo[];
   continuation: string | null; // pass back as { continuation } for the next page; null on the last
+  coverage: ListCoverage;
 }
 
 interface YoutubeAccountVideoPage {
@@ -207564,22 +208129,24 @@ interface ListCoverage {
      * What people said under a video — each comment's author, text, like count (YouTube's own
      * abbreviated text, e.g. "316K"), how long ago it was posted, its reply count, and whether the
      * thread is pinned or was hearted by the creator. `sortBy` picks YouTube's own "Top" or
-     * "Newest" ordering (default Top) on the first call; pass back `continuation` alone — no
-     * `video` needed, it is self-contained — to read the next page. `continuation` is null once
-     * there are no more pages. A video whose owner turned comments off answers normally with
-     * `comments: []`, `commentsDisabled: true` and a `warnings` line, not an error.
+     * "Newest" ordering (default Top) on the first call; `coverage` says whether these comments
+     * are all of them: pass `coverage.nextCursor` back alone as `after` (no `video` needed, it is
+     * self-contained) for the next page; it is null when there is none (`continuation` is the same
+     * token). A video whose owner turned comments off answers normally with `comments: []`,
+     * `commentsDisabled: true` and a `warnings` line, not an error.
      */
-    listComments(input: {video: string, sortBy?: "top" | "newest"} | {continuation: string}): Promise<YoutubeCommentPage>;
+    listComments(input: {video: string, sortBy?: "top" | "newest", after?: string /* an earlier `coverage.nextCursor`, unchanged */} | {continuation: string} | {after: string}): Promise<YoutubeCommentPage>;
 
     /**
      * The replies under one comment thread, which YouTube hides behind a "N replies" button and
      * never ships with the thread itself. `continuation` is a thread's own `repliesContinuation`
-     * off a `listComments` row (null when it has no replies) for the first page, or this
-     * function's own returned `continuation` for the next one; it is null once there are no more
-     * pages. Each reply carries its author, text, like count and whether the creator hearted it —
-     * no reply count or pinned flag, since a reply cannot itself be a thread or be pinned.
+     * off a `listComments` row (null when it has no replies) for the first page. `coverage` says
+     * whether these replies are all of them: pass `coverage.nextCursor` back as `after` for the
+     * next page; it is null when there is none (`continuation` is the same token). Each reply
+     * carries its author, text, like count and whether the creator hearted it — no reply count or
+     * pinned flag, since a reply cannot itself be a thread or be pinned.
      */
-    listCommentReplies(input: {continuation: string}): Promise<YoutubeCommentReplyPage>;
+    listCommentReplies(input: {continuation: string, after?: string /* an earlier `coverage.nextCursor`, unchanged */} | {after: string}): Promise<YoutubeCommentReplyPage>;
 
     /**
      * A video's comments one page at a time in a site-neutral shape, for drawing a thread: each
@@ -207596,11 +208163,12 @@ interface ListCoverage {
      * The videos YouTube itself puts next to this one — the "up next" rail — each with its id,
      * title, channel, YouTube's own abbreviated view-count text (e.g. "206M", without the word
      * "views"), upload age, length and thumbnail. `video` is a bare 11-character video id or any
-     * watch/shorts/embed/live/youtu.be URL, exactly as `getTranscript` takes it. Pass back
-     * `continuation` alone — no `video` needed — to read the next page; it is null once YouTube
-     * offers no further "Show more", which some videos never do even on page 1.
+     * watch/shorts/embed/live/youtu.be URL, exactly as `getTranscript` takes it. `coverage` says
+     * whether these rows are the whole rail: pass `coverage.nextCursor` back alone as `after` (no
+     * `video` needed) for the next page; it is null once YouTube offers no further "Show more",
+     * which some videos never do even on page 1.
      */
-    listRelatedVideos(input: {video: string} | {continuation: string}): Promise<YoutubeRelatedVideoPage>;
+    listRelatedVideos(input: {video: string, after?: string /* an earlier `coverage.nextCursor`, unchanged */} | {continuation: string} | {after: string}): Promise<YoutubeRelatedVideoPage>;
 
     /**
      * A video's own chapter markers — the labelled sections YouTube shows on the scrub bar — each
@@ -207705,10 +208273,11 @@ interface ListCoverage {
      * length and thumbnail. Equal older `publishedAgeSeconds` values mean YouTube gave the same
      * rounded phrase, not the same upload time; call `getVideo` for its exact `uploadDate`.
      * `channel` takes a channel id, an @handle, or a channel URL, exactly as `getChannel` does —
-     * not a plain name, which `findChannel` resolves first. Pass back `continuation` alone — no
-     * `channel` needed — to read the next page; it is null once there are no more pages.
+     * not a plain name, which `findChannel` resolves first. `coverage` says whether these rows are
+     * the whole list: pass `coverage.nextCursor` back alone as `after` (no `channel` needed) for
+     * the next page; it is null when there is none (`continuation` is the same token).
      */
-    listChannelVideos(input: {channel: string} | {continuation: string}): Promise<YoutubeChannelVideoPage>;
+    listChannelVideos(input: {channel: string, after?: string /* an earlier `coverage.nextCursor`, unchanged */} | {continuation: string} | {after: string}): Promise<YoutubeChannelVideoPage>;
 
     /**
      * What a channel has published to its Shorts tab, in the site's own order and paged — each
@@ -207716,10 +208285,11 @@ interface ListCoverage {
      * (e.g. "13M views"). `channel` takes a channel id, an @handle, or a channel URL, exactly as
      * `listChannelVideos` does. A Short's own page carries no publish date and no length anywhere
      * in the site's data — YouTube does not publish either for this tab, so neither field exists
-     * on the row. Pass back `continuation` alone — no `channel` needed — to read the next page; it
-     * is null once there are no more pages.
+     * on the row. `coverage` says whether these rows are the whole list: pass
+     * `coverage.nextCursor` back alone as `after` (no `channel` needed) for the next page; it is
+     * null when there is none (`continuation` is the same token).
      */
-    listChannelShorts(input: {channel: string} | {continuation: string}): Promise<YoutubeChannelShortPage>;
+    listChannelShorts(input: {channel: string, after?: string /* an earlier `coverage.nextCursor`, unchanged */} | {continuation: string} | {after: string}): Promise<YoutubeChannelShortPage>;
 
     /**
      * A channel's Live tab, paged — upcoming, in-progress and past broadcasts, in the site's own
@@ -207730,10 +208300,11 @@ interface ListCoverage {
      * @handle, or a channel URL, exactly as `listChannelVideos` does. A channel that has never
      * streamed carries no Live tab at all — YouTube answers with its Home tab instead — which
      * reads back as `{ streams: [], continuation: null }`, the same empty page a channel with a
-     * Live tab and zero streams on it would return. Pass back `continuation` alone — no `channel`
-     * needed — to read the next page; it is null once there are no more pages.
+     * Live tab and zero streams on it would return. `coverage` says whether these rows are the
+     * whole list: pass `coverage.nextCursor` back alone as `after` (no `channel` needed) for the
+     * next page; it is null when there is none (`continuation` is the same token).
      */
-    listChannelLiveStreams(input: {channel: string} | {continuation: string}): Promise<YoutubeChannelLiveStreamPage>;
+    listChannelLiveStreams(input: {channel: string, after?: string /* an earlier `coverage.nextCursor`, unchanged */} | {continuation: string} | {after: string}): Promise<YoutubeChannelLiveStreamPage>;
 
     /**
      * The playlists a channel has published, in the site's own order and paged — each one's id,
@@ -207742,10 +208313,11 @@ interface ListCoverage {
      * stat with the prefix stripped ("today", "5 days ago") — null when a playlist carries no
      * update stat at all. `channel` takes a channel id, an @handle, or a channel URL, exactly as
      * `listChannelVideos` does. The door from a channel to `getPlaylist` and `listPlaylistVideos`.
-     * Pass back `continuation` alone — no `channel` needed — to read the next page; it is null
-     * once there are no more pages.
+     * `coverage` says whether these rows are the whole list: pass `coverage.nextCursor` back alone
+     * as `after` (no `channel` needed) for the next page; it is null when there is none
+     * (`continuation` is the same token).
      */
-    listChannelPlaylists(input: {channel: string} | {continuation: string}): Promise<YoutubeChannelPlaylistPage>;
+    listChannelPlaylists(input: {channel: string, after?: string /* an earlier `coverage.nextCursor`, unchanged */} | {continuation: string} | {after: string}): Promise<YoutubeChannelPlaylistPage>;
 
     /**
      * A channel's Community tab — the text, image and poll posts a creator writes between uploads,
@@ -207756,20 +208328,22 @@ interface ListCoverage {
      * text only, no vote counts — hidden from a logged-out viewer), `{ kind: "video", videoId,
      * title }` (a video the channel shared into the tab, which can belong to another channel
      * entirely) — or `null` for a text-only post. `channel` takes a channel id, an @handle, or a
-     * channel URL, exactly as `listChannelVideos` does. Pass back `continuation` alone — no
-     * `channel` needed — to read the next page; it is null once there are no more pages.
+     * channel URL, exactly as `listChannelVideos` does. `coverage` says whether these rows are the
+     * whole list: pass `coverage.nextCursor` back alone as `after` (no `channel` needed) for the
+     * next page; it is null when there is none (`continuation` is the same token).
      */
-    listChannelPosts(input: {channel: string} | {continuation: string}): Promise<YoutubeChannelPostPage>;
+    listChannelPosts(input: {channel: string, after?: string /* an earlier `coverage.nextCursor`, unchanged */} | {continuation: string} | {after: string}): Promise<YoutubeChannelPostPage>;
 
     /**
      * Search one channel's own videos rather than the whole site — the search box on a channel
      * page. Returns the same video rows `search` does (id, url, title, channel, upload age,
      * length, views), scoped to that channel and paged. `channel` takes a channel id, an @handle,
      * or a channel URL, exactly as `listChannelVideos` does. A channel with no match at all
-     * answers a real, honest empty page rather than throwing. Pass back `continuation` alone — no
-     * `channel`/`query` needed — to read the next page; it is null once there are no more pages.
+     * answers a real, honest empty page rather than throwing. `coverage` says whether these rows
+     * are the whole list: pass `coverage.nextCursor` back alone as `after` (no `channel`/`query`
+     * needed) for the next page; it is null when there is none (`continuation` is the same token).
      */
-    searchWithinChannel(input: {channel: string, query: string} | {continuation: string}): Promise<YoutubeChannelSearchPage>;
+    searchWithinChannel(input: {channel: string, query: string, after?: string /* an earlier `coverage.nextCursor`, unchanged */} | {continuation: string} | {after: string}): Promise<YoutubeChannelSearchPage>;
 
     /**
      * A playlist's own facts: title, description, the channel that owns it, exact video and view
@@ -207785,10 +208359,12 @@ interface ListCoverage {
      * title, the channel that PUBLISHED it (not necessarily the playlist owner), YouTube's own
      * abbreviated view-count text, upload age, length and thumbnail. `playlist` takes the same id
      * or URL `getPlaylist` does, including a channel's Uploads playlist (`"UU" +
-     * channelId.slice(2)`). Pass back `continuation` alone — no `playlist` needed — to read the
-     * next page; it is null once there are no more pages.
+     * channelId.slice(2)`). `coverage` says whether these rows are the whole list: pass
+     * `coverage.nextCursor` back alone as `after` (no `playlist` needed) for the next page; it is
+     * null when there is none (`continuation` is the same token). On the first page
+     * `coverage.available` is the playlist's own video count.
      */
-    listPlaylistVideos(input: {playlist: string} | {continuation: string}): Promise<YoutubePlaylistVideoPage>;
+    listPlaylistVideos(input: {playlist: string, after?: string /* an earlier `coverage.nextCursor`, unchanged */} | {continuation: string} | {after: string}): Promise<YoutubePlaylistVideoPage>;
 
     /**
      * The videos on the signed-in account's own YouTube home page — the personalized
@@ -207983,10 +208559,11 @@ interface ListCoverage {
     /**
      * The videos on the signed-in account's OWN channel, newest first, as YouTube Studio lists
      * them — private and unlisted ones included, each with its privacy and processing status.
-     * `limit` is 1-100 (default 30); pass `nextPageToken` back as `pageToken` for more. NEEDS A
+     * `limit` is 1-100 (default 30); `coverage` says whether these are all of them: pass
+     * `coverage.nextCursor` back as `after` for more (`nextPageToken` is the same token). NEEDS A
      * SIGN-IN — call `bowmark.video_library.myVideos` rather than this directly.
      */
-    listMyVideos(input?: {limit?: number, pageToken?: string}, opts?: ConnectionOption): Promise<YoutubeMyVideoPage>;
+    listMyVideos(input?: {limit?: number, pageToken?: string, after?: string /* an earlier `coverage.nextCursor`, unchanged */}, opts?: ConnectionOption): Promise<YoutubeMyVideoPage>;
 
     /**
      * Uploads a video file to the signed-in account's own channel. Pass exactly one of `file` (a
@@ -1243380,6 +1243957,7 @@ interface BowmarkProviders {
   collegeboard: BowmarkProvider_collegeboard.Unit;
   comeet: BowmarkProvider_comeet.Unit;
   community_make_com: BowmarkProvider_community_make_com.Unit;
+  community_n8n_io: BowmarkProvider_community_n8n_io.Unit;
   companies_house: BowmarkProvider_companies_house.Unit;
   compass_living: BowmarkProvider_compass_living.Unit;
   completehomewarranty_com: BowmarkProvider_completehomewarranty_com.Unit;

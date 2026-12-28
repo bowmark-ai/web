@@ -1134,7 +1134,7 @@ async function profile(row, known) {
           skippedBlocks.push({ block, reason: `${got.failed.join(", ")} did not answer` });
           return;
         }
-        out.filings = { entity: got.entity, candidates: got.candidates, sec: got.sec };
+        out.filings = { entity: got.entity, candidates: got.candidates, relatedCompanies: got.relatedCompanies, sec: got.sec };
         spent += COST.filings;
         for (const m of got.missing) missing.push(`filings.${m}`);
         blocksRun.push(block);
@@ -1177,9 +1177,22 @@ async function profile(row, known) {
         .split(",")
         .map((s) => s.trim());
       const where = town || (parts.length >= 3 ? parts[parts.length - 2] : "");
+      // A person shares their name with strangers: without the model check, a video of theirs must
+      // also name the business, in full, without its legal suffix, joined up as a handle, or by web
+      // address. Never a shorter cut of the name ("San Diego Plumbing" would tie on the city).
+      const ownName = company || basics.name ? nameForBlock : "";
+      const legalless = ownName.replace(/[,\s]+(l\.?l\.?c|p\.?l\.?l\.?c|l\.?l\.?p|inc|incorporated|corp|corporation|ltd|limited)\.?$/i, "").trim();
+      const written = [ownName, legalless].flatMap((n) => [n, n.replace(/\s*&\s*/g, " and "), n.replace(/\s+and\s+/gi, " & "), n.split(/\s+/).length > 1 ? n.replace(/[^\p{L}\p{N}]+/gu, "") : ""]);
+      const ownSite = basics.domain ?? domain;
+      if (ownSite && !SHARED_HOST.test(host(ownSite))) written.push(host(ownSite));
+      // A tie that is only the person's own name ("Robert Peters" of Robert Peters Electric) ties nothing.
+      const tiesFor = (person) => {
+        const them = nameTokens(person).join("");
+        return [...new Set(written.filter(Boolean))].filter((t) => !them.includes(nameTokens(t).join("")));
+      };
       const signals = [
         ...(nameForBlock ? [{ id: "business", kind: "business", name: nameForBlock, ...(where ? { context: where } : {}) }] : []),
-        ...namedPeople.map((name) => ({ id: `person:${name}`, kind: "person", name, context: nameForBlock })),
+        ...namedPeople.map((name) => ({ id: `person:${name}`, kind: "person", name, context: nameForBlock, alsoMentions: tiesFor(name) })),
       ];
       if (!signals.length && !options.signals) {
         skippedBlocks.push({ block, reason: "no business or person name to search videos for" });
@@ -1191,7 +1204,7 @@ async function profile(row, known) {
         trace.push({ key: `videos|${(nameForBlock || "signals").toLowerCase()}`, cached: false, ms: Date.now() - t0 });
         for (const [platform, why] of Object.entries(got.skipped.failedPlatforms)) warnings.push(`${platform} video search failed: ${why}`);
         const unjudged = got.trace.find((t) => t.step === "llm.judge" && t.error);
-        if (unjudged) warnings.push("Videos were not checked for namesakes: the model call could not run, so every video found is kept.");
+        if (unjudged) warnings.push("Videos were not checked for namesakes by a model (the call could not run): a named person's videos are kept only when they also name the business, and other matches are unchecked.");
         out.videos = { videos: got.videos, skipped: got.skipped, ignoreToken: got.ignoreToken };
         spent += COST.videos;
         if (!got.videos.length) missing.push("videos");
@@ -1339,6 +1352,9 @@ async function filingsRecipe(input) {
 //               that state's filing
 //   candidates  other registered entities with the same name (other states or countries), when the
 //               registered one could not be told from them by `state`
+//   relatedCompanies  Colorado only: other companies with the same registered agent at the same
+//               business address or under this business's name (name, status, formed, address),
+//               usually the owner's. null when not checked
 //   sec         { public: true, cik, ticker, name, filings: [...], annual: { revenue,
 //               netIncome, ... } } for a company listed with the SEC, else { public: false }
 //   missing     "entity" when no register holds it, "formed" when the register hides the date,
@@ -1524,6 +1540,71 @@ if (usState && (!entity || entity.jurisdictionCode === stateCode)) {
   }
 }
 
+// ── Colorado: the registered agent's other companies ────────────────────────────────────────
+// Colorado publishes its whole business register, and a small company's agent is usually its owner.
+// Another company with that agent AT THE SAME BUSINESS ADDRESS is theirs. A shared name alone is a
+// stranger, and a shared agent address alone is a lawyer's or accountant's client.
+const AGENT_FILES_FOR_OTHERS = 25;
+const PAGE = 500;
+const coRows = async (where) => {
+  const url = `https://data.colorado.gov/resource/4ykn-tg5h.json?$where=${encodeURIComponent(where)}&$order=${encodeURIComponent("entityformdate DESC")}&$limit=${PAGE}`;
+  const page = await bowmark.read.page(url);
+  const body = page?.json ?? JSON.parse(String(page?.content ?? "").replace(/^```\w*\n?|```[\s\S]*$/g, "").trim() || "null");
+  if (!Array.isArray(body)) throw new Error("the Colorado register did not return a list");
+  // A cut list cannot say a name is unique or that these are all of them.
+  if (body.length >= PAGE) throw new Error("too many rows to tell them apart");
+  return body;
+};
+const soql = (s) => text(s).toUpperCase().replace(/'/g, "''");
+// The register writes a lapsed company as "Acme LLC, Delinquent March 1, 2024".
+const registerName = (n) => text(n).replace(/,\s*(delinquent|dissolved)\b.*$/i, "");
+// "404 Ballard Cir", "Silt" -> one key. A first line with no number ("Attorney at Law") is a care-of
+// address, not the business's own. A second line that restates the first is dropped, a suite is kept.
+const businessAddress = (r) => {
+  const first = text(r.principaladdress1);
+  if (!/\d/.test(first) || !text(r.principalcity)) return "";
+  const second = text(r.principaladdress2);
+  const unit = second.split(/\s+/)[0] === first.split(/\s+/)[0] ? "" : second;
+  return `${first} ${unit} ${r.principalcity}`.toUpperCase().replace(/[.,#]/g, " ").replace(/\s+/g, " ").trim();
+};
+const sameMiddle = (a, b) => !text(a.agentmiddlename) || !text(b.agentmiddlename) || text(a.agentmiddlename)[0].toUpperCase() === text(b.agentmiddlename)[0].toUpperCase();
+let relatedCompanies = null;
+if ((entity ? entity.jurisdictionCode : stateCode) === "us_co") {
+  try {
+    const number = /^\d+$/.test(entity?.companyNumber ?? "") ? entity.companyNumber : "";
+    const legal = entity?.legalName || company;
+    const words = norm(legal).split(" ").filter(Boolean);
+    const rows = number ? await coRows(`entityid='${number}'`) : words.length ? await coRows(`upper(entityname) like '%${words.map(soql).join("%")}%'`) : [];
+    const own = rows.filter((r) => number || sameName(registerName(r.entityname), legal));
+    const mine = own.length === 1 ? own[0] : null;
+    const here = mine ? businessAddress(mine) : "";
+    if (here && text(mine.agentfirstname) && text(mine.agentlastname) && !text(mine.agentorganizationname)) {
+      const agent = `${text(mine.agentfirstname)} ${text(mine.agentlastname)}`;
+      // Or the same agent under this business's own name ("Tacos Los Rorros 2", a second location).
+      const tradeName = words.length > 1 ? ` ${words.join(" ")} ` : "";
+      const theirs = (await coRows(`upper(agentfirstname)='${soql(mine.agentfirstname)}' AND upper(agentlastname)='${soql(mine.agentlastname)}'`))
+        .filter((r) => r.entityid !== mine.entityid && sameMiddle(r, mine) && (businessAddress(r) === here || (tradeName && ` ${norm(registerName(r.entityname))} `.includes(tradeName))));
+      if (theirs.length > AGENT_FILES_FOR_OTHERS) {
+        warnings.push(`${agent} is the registered agent of ${theirs.length} companies at that address, too many to call them the owner's.`);
+      } else {
+        relatedCompanies = theirs.map((r) => ({
+          name: registerName(r.entityname),
+          companyNumber: text(r.entityid) || null,
+          status: text(r.entitystatus) || null,
+          active: /^(good standing|exists)$/i.test(text(r.entitystatus)),
+          formed: text(r.entityformdate).slice(0, 10) || null,
+          address: [r.principaladdress1, r.principaladdress2, r.principalcity].map(text).filter(Boolean).join(", "),
+          agent,
+          matchedBy: businessAddress(r) === here ? "same registered agent at the same business address" : "same registered agent, under this business's name",
+        }));
+      }
+    }
+  } catch (err) {
+    failed.push("related-companies");
+    warnings.push(`The Colorado register could not be read for related companies: ${why(err)}.`);
+  }
+}
+
 // ── SEC: public, or not ─────────────────────────────────────────────────────────────────────
 let sec = { public: false };
 if (secRes.status === "fulfilled") {
@@ -1560,7 +1641,7 @@ if (secRes.status === "fulfilled") {
   warnings.push(`SEC EDGAR did not answer: ${why(secRes.reason)}.`);
 }
 
-return { company, entity, candidates, sec, missing, failed, warnings };
+return { company, entity, candidates, relatedCompanies, sec, missing, failed, warnings };
 }
 
 // ── business-pricing.js, run here as pricingRecipe(input) ──
@@ -2031,7 +2112,8 @@ async function videoRecipe(input) {
 // Stateless: pass the returned `ignoreToken` back next run to skip videos already seen.
 //
 // Input (the `input` global):
-//   signals   object[]  1-20 of { id, kind, name, aliases?, context?, mustInclude?, exclude? }
+//   signals   object[]  1-20 of { id, kind, name, aliases?, context?, mustInclude?, exclude?,
+//                         alsoMentions? }
 //   platforms string[]? default ["youtube"]. YouTube, TikTok, Dailymotion,
 //                         Twitch, Kick and podcasts are supported
 //   match     string[]? any of "spoken", "title", "description", "comments"
@@ -2047,7 +2129,11 @@ async function videoRecipe(input) {
 //   judge     boolean?  default false. One model call over the matched videos drops namesakes (a
 //                         different person or product sharing the name, told apart by each signal's
 //                         `context`). Costs a model call; counted in skipped.namesakes. If the
-//                         judge cannot run, every video is kept and trace says why.
+//                         judge cannot run, trace says why.
+//
+// `alsoMentions` tells a signal from its namesakes without a model: when no judge ran (off, or it
+// could not run), a video is kept for that signal only if its title, description, channel or
+// captions also name one of these. A judge that ran decides instead.
 
 const SUPPORTED = ["youtube", "tiktok", "dailymotion", "twitch", "kick", "podcasts"];
 const DAY = 86400;
@@ -2116,6 +2202,7 @@ const sigRes = signals.map((s) => ({
   terms: termsOf(s).map((t) => ({ t, re: wordRe(t) })),
   must: (s.mustInclude || []).map(wordRe),
   not: (s.exclude || []).map(wordRe),
+  also: (Array.isArray(s.alsoMentions) ? s.alsoMentions : []).filter((t) => typeof t === "string" && t.trim()).map((t) => wordRe(t.trim())),
 }));
 // A signal "hits" a piece of text when a term appears whole-word, every mustInclude does and no exclude does.
 const hitIn = (sr, raw) => {
@@ -2284,6 +2371,8 @@ const candidates = keep.sort((a, b) => a.r.rank - b.r.rank).slice(0, maxVideos *
 let taken = 0;
 
 const videos = [];
+// The signals a video matched by name without naming anything from their `alsoMentions`.
+const untied = new Map();
 for (const { r, key, publishedMs } of candidates) {
   if (taken >= maxVideos) break;
   const commentWatermark = Number.isFinite(commentWatermarks[key]) ? commentWatermarks[key] : null;
@@ -2378,7 +2467,8 @@ for (const { r, key, publishedMs } of candidates) {
     } catch (e) { trace.push({ step: `${r.platform}.listComments`, video: r.videoId, error: String(e?.message || e).slice(0, 120) }); }
   }
   if (!hits.length) continue;
-  videos.push({
+  const about = plain([r.title, r.description, r.channel, r.channelHandle, fullMetadata?.description, ...(transcript || []).map((x) => x.text)].filter(Boolean).join(" "));
+  const found = {
     video: {
       id: r.videoId, platform: r.platform, url: r.url, title: r.title,
       channel: { id: r.channelId, name: r.channel, handle: r.channelHandle },
@@ -2390,8 +2480,11 @@ for (const { r, key, publishedMs } of candidates) {
     hits,
     ...(commentsMode !== "none" || match.includes("comments") ? { comments, commentsLoaded: true, stoppedEarly: comments.length >= maxComments ? "cap" : null } : {}),
     ...(transcriptMode === "full" && transcript ? { transcript: transcript.map((x) => ({ start: x.startSeconds, text: x.text })) } : {}),
-  });
+  };
+  untied.set(found, new Set(sigRes.filter((sr) => sr.also.length && !sr.also.some((re) => re.test(about))).map((sr) => sr.s.id)));
+  videos.push(found);
 }
+let judged = false;
 if (input.judge === true && videos.length) {
   try {
     const sigById = new Map(signals.map((s) => [s.id, s]));
@@ -2410,8 +2503,20 @@ if (input.judge === true && videos.length) {
     });
     const drop = new Set((res.verdicts || []).filter((v) => v.hide).map((v) => Number(v.id)));
     trace.push({ step: "llm.judge", videos: videos.length, dropped: drop.size });
+    judged = true;
     for (let i = videos.length - 1; i >= 0; i--) if (drop.has(i)) { videos.splice(i, 1); skipped.namesakes++; }
   } catch (e) { trace.push({ step: "llm.judge", error: String(e?.message || e).slice(0, 160) }); }
+}
+if (!judged) {
+  for (let i = videos.length - 1; i >= 0; i--) {
+    const bad = untied.get(videos[i]);
+    if (!bad.size) continue;
+    const tied = (h) => !bad.has(h.signalId);
+    videos[i].hits = videos[i].hits.filter(tied);
+    for (const c of videos[i].comments || []) c.hits = c.hits.filter(tied);
+    if (commentsMode === "matching" && videos[i].comments) videos[i].comments = videos[i].comments.filter((c) => c.hits.length);
+    if (!videos[i].hits.length) { videos.splice(i, 1); skipped.namesakes++; }
+  }
 }
 if (sort === "newest") videos.sort((a, b) => (b.video.publishedAt || "").localeCompare(a.video.publishedAt || ""));
 else if (sort === "views") videos.sort((a, b) => (b.video.views || 0) - (a.video.views || 0));

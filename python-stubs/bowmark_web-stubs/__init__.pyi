@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9db85530d5f7d07e7295aaff0a83961e846bdb6e05269eb7db02f6bc972e03c2
-# 103 capabilities, 1354 providers, 8663 typed functions, 20 refused.
+# Manifest version: 1b63cff7317333b9671da6f20bcf169b961b30e6498c889f31ef7dca303fce3d
+# 103 capabilities, 1355 providers, 8670 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -6597,6 +6597,7 @@ class Prv_adorama_AdoramaCategory_Out(TypedDict):
 class Prv_adp_recruiting_AdpRecruitingListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_adp_recruiting_AdpRecruitingBoard_Out(TypedDict):
     boardUrl: str
@@ -6604,6 +6605,7 @@ class Prv_adp_recruiting_AdpRecruitingBoard_Out(TypedDict):
     companyName: str | None
     total: float
     jobs: list[Prv_adp_recruiting_AdpRecruitingJob_Out]
+    coverage: Prv_adp_recruiting_ListCoverage_Out
     warnings: list[str]
 
 class Prv_adp_recruiting_AdpRecruitingJob_Out(TypedDict):
@@ -6627,6 +6629,14 @@ class Prv_adp_recruiting_AdpRecruitingJob_Out(TypedDict):
     postedAt: str | None
     url: str
     applyUrl: str
+
+class Prv_adp_recruiting_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_ads_google_GoogleAdsAccount_Out(TypedDict):
     customerId: str
@@ -12106,12 +12116,14 @@ class Prv_applicantpro_ApplicantProListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
     details: NotRequired[bool]
+    after: NotRequired[str]
 
 class Prv_applicantpro_ApplicantProBoard_Out(TypedDict):
     boardUrl: str
     companyName: str | None
     total: float
     jobs: list[Prv_applicantpro_ApplicantProJob_Out]
+    coverage: Prv_applicantpro_ListCoverage_Out
     warnings: list[str]
 
 class Prv_applicantpro_ApplicantProJob_Out(TypedDict):
@@ -12137,6 +12149,14 @@ class Prv_applicantpro_ApplicantProJob_Out(TypedDict):
     closesAt: str | None
     url: str
     applyUrl: str
+
+class Prv_applicantpro_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_apploi_ApploiSearchOptions_In(TypedDict):
     query: NotRequired[str]
@@ -14102,6 +14122,7 @@ class Prv_avantstay_AvantstayPricing_Out_checkout_u0_Out_summary_u0_Out_dates_Ou
 class Prv_avature_AvatureListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_avature_AvatureBoard_Out(TypedDict):
     boardUrl: str
@@ -14109,6 +14130,7 @@ class Prv_avature_AvatureBoard_Out(TypedDict):
     total: float
     totalKnown: bool
     jobs: list[Prv_avature_AvatureJob_Out]
+    coverage: Prv_avature_ListCoverage_Out
     warnings: list[str]
 
 class Prv_avature_AvatureJob_Out(TypedDict):
@@ -14120,6 +14142,14 @@ class Prv_avature_AvatureJob_Out(TypedDict):
     postedOn: str | None
     requisitionId: str | None
     url: str
+
+class Prv_avature_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_avenuehealthcare_SearchResult_Out(TypedDict):
     locations: list[str]
@@ -31498,6 +31528,7 @@ class Prv_comeet_ComeetBoard_Out(TypedDict):
     companyName: str | None
     total: float
     jobs: list[Prv_comeet_ComeetJob_Out]
+    coverage: Prv_comeet_ListCoverage_Out
     warnings: list[str]
 
 class Prv_comeet_ComeetJob_Out(TypedDict):
@@ -31513,6 +31544,14 @@ class Prv_comeet_ComeetJob_Out(TypedDict):
     updatedAt: str | None
     url: str
     companyPageUrl: str | None
+
+class Prv_comeet_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_community_make_com_community_make_comSearchArgs_In(TypedDict):
     query: str
@@ -31592,6 +31631,94 @@ class Prv_community_make_com_community_make_comTopic_Out(TypedDict):
     posts: list[Prv_community_make_com_community_make_comPost_Out]
 
 class Prv_community_make_com_community_make_comPost_Out(TypedDict):
+    postNumber: float
+    author: str
+    authorName: str | None
+    createdAt: str | None
+    text: str
+    likes: float
+    replyToPostNumber: float | None
+    acceptedAnswer: bool
+    url: str
+
+class Prv_community_n8n_io_community_n8n_ioSearchArgs_In(TypedDict):
+    query: str
+    category: NotRequired[str]
+    solvedOnly: NotRequired[bool]
+    order: NotRequired[Literal["relevance"] | Literal["latest"] | Literal["latest_topic"] | Literal["likes"] | Literal["views"]]
+    page: NotRequired[float]
+
+class Prv_community_n8n_io_community_n8n_ioSearchPage_Out(TypedDict):
+    results: list[Prv_community_n8n_io_community_n8n_ioSearchRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_community_n8n_io_community_n8n_ioSearchRow_Out(TypedDict):
+    topicId: float
+    title: str
+    url: str
+    excerpt: str | None
+    category: str | None
+    tags: list[str]
+    postsCount: float | None
+    views: float | None
+    likes: float | None
+    solved: bool
+    createdAt: str | None
+    lastPostedAt: str | None
+    matchedPostNumber: float
+    matchedAuthor: str | None
+
+class Prv_community_n8n_io_community_n8n_ioListArgs_In(TypedDict):
+    category: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_community_n8n_io_community_n8n_ioTopicPage_Out(TypedDict):
+    results: list[Prv_community_n8n_io_community_n8n_ioTopicRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_community_n8n_io_community_n8n_ioTopicRow_Out(TypedDict):
+    topicId: float
+    title: str
+    url: str
+    excerpt: str | None
+    category: str | None
+    tags: list[str]
+    postsCount: float | None
+    views: float | None
+    likes: float | None
+    solved: bool
+    createdAt: str | None
+    lastPostedAt: str | None
+
+class Prv_community_n8n_io_community_n8n_ioGetTopicArgs_In(TypedDict):
+    topic: float | str
+    page: NotRequired[float]
+
+class Prv_community_n8n_io_community_n8n_ioTopic_Out(TypedDict):
+    topicId: float
+    title: str
+    url: str
+    category: str | None
+    tags: list[str]
+    views: float | None
+    likes: float | None
+    createdAt: str | None
+    solved: bool
+    closed: bool
+    totalPosts: float
+    page: float
+    pageCount: float
+    posts: list[Prv_community_n8n_io_community_n8n_ioPost_Out]
+
+class Prv_community_n8n_io_community_n8n_ioPost_Out(TypedDict):
     postNumber: float
     author: str
     authorName: str | None
@@ -36053,6 +36180,7 @@ class Prv_davidsonhomes_DavidsonhomesHomeDetail_Out_coordinates_u0_Out(TypedDict
 class Prv_dayforce_DayforceListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
     details: NotRequired[bool]
 
 class Prv_dayforce_DayforceBoard_Out(TypedDict):
@@ -36060,6 +36188,7 @@ class Prv_dayforce_DayforceBoard_Out(TypedDict):
     companyName: str | None
     total: float
     jobs: list[Prv_dayforce_DayforceJob_Out]
+    coverage: Prv_dayforce_ListCoverage_Out
     warnings: list[str]
 
 class Prv_dayforce_DayforceJob_Out(TypedDict):
@@ -36082,6 +36211,14 @@ class Prv_dayforce_DayforceJob_Out(TypedDict):
     postedAt: str | None
     url: str
     applyUrl: str
+
+class Prv_dayforce_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_dblp_dblpPublicationOptions_In(TypedDict):
     limit: NotRequired[float]
@@ -37352,6 +37489,7 @@ class Prv_developersopenai_DevelopersOpenaiDocPage_Out(TypedDict):
 
 class Prv_deviantart_searchDeviations_args_In(TypedDict):
     query: str
+    after: NotRequired[str]
     cursor: NotRequired[str]
 
 class Prv_deviantart_DeviantartSearchResult_Out(TypedDict):
@@ -37359,6 +37497,7 @@ class Prv_deviantart_DeviantartSearchResult_Out(TypedDict):
     estimatedTotal: float
     hasMore: bool
     nextCursor: NotRequired[str]
+    coverage: Prv_deviantart_ListCoverage_Out
 
 class Prv_deviantart_DeviantartDeviationRow_Out(TypedDict):
     deviationId: str
@@ -37379,6 +37518,14 @@ class Prv_deviantart_DeviantartDeviationRow_Out_preview_Out(TypedDict):
 class Prv_deviantart_DeviantartDeviationRow_Out_stats_Out(TypedDict):
     favourites: NotRequired[float]
     comments: NotRequired[float]
+
+class Prv_deviantart_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_deviantart_getDeviation_args_u0_In(TypedDict):
     url: str
@@ -37493,12 +37640,14 @@ class Prv_deviantart_DeviantartGalleryResult_Out_locked_Out(TypedDict):
 
 class Prv_deviantart_listGalleryFolders_args_In(TypedDict):
     username: str
+    after: NotRequired[str]
     offset: NotRequired[float]
 
 class Prv_deviantart_DeviantartGalleryFolderList_Out(TypedDict):
     folders: list[Prv_deviantart_DeviantartGalleryFolder_Out]
     hasMore: bool
     nextOffset: NotRequired[float]
+    coverage: Prv_deviantart_ListCoverage_Out
 
 class Prv_deviantart_DeviantartGalleryFolder_Out(TypedDict):
     folderId: str
@@ -37586,6 +37735,7 @@ class Prv_deviantart_DeviantartRelatedResult_Out(TypedDict):
 
 class Prv_deviantart_searchShop_args_In(TypedDict):
     query: NotRequired[str]
+    after: NotRequired[str]
     cursor: NotRequired[str]
 
 class Prv_deviantart_DeviantartShopResult_Out(TypedDict):
@@ -37593,6 +37743,7 @@ class Prv_deviantart_DeviantartShopResult_Out(TypedDict):
     estimatedTotal: float
     hasMore: bool
     nextCursor: NotRequired[str]
+    coverage: Prv_deviantart_ListCoverage_Out
 
 class Prv_deviantart_DeviantartShopItem_Out(TypedDict):
     deviationId: str
@@ -37630,6 +37781,7 @@ class Prv_deviantart_suggestTags_return_Out(TypedDict):
 
 class Prv_deviantart_browseTag_args_In(TypedDict):
     tag: str
+    after: NotRequired[str]
     cursor: NotRequired[str]
 
 class Prv_deviantart_DeviantartTagResult_Out(TypedDict):
@@ -37637,6 +37789,7 @@ class Prv_deviantart_DeviantartTagResult_Out(TypedDict):
     results: list[Prv_deviantart_DeviantartGalleryItem_Out]
     hasMore: bool
     nextCursor: NotRequired[str]
+    coverage: Prv_deviantart_ListCoverage_Out
 
 class Prv_deviantart_getComments_args_In(TypedDict):
     url: NotRequired[str]
@@ -37723,12 +37876,14 @@ class Prv_deviantart_DeviantartNotification_Out(TypedDict):
     url: NotRequired[str]
 
 class Prv_deviantart_listNotes_args_In(TypedDict):
+    after: NotRequired[str]
     cursor: NotRequired[str]
 
 class Prv_deviantart_DeviantartNotesResult_Out(TypedDict):
     threads: list[Prv_deviantart_DeviantartNoteThread_Out]
     hasMore: bool
     cursor: NotRequired[str]
+    coverage: Prv_deviantart_ListCoverage_Out
 
 class Prv_deviantart_DeviantartNoteThread_Out(TypedDict):
     roomId: str
@@ -41709,6 +41864,7 @@ class Prv_duckduckgo_DuckDuckGoSearchWebResult_Out(TypedDict):
     results: list[Prv_duckduckgo_DuckDuckGoWebResult_Out]
     next: str | None
     substituted: bool
+    coverage: Prv_duckduckgo_ListCoverage_Out
 
 class Prv_duckduckgo_DuckDuckGoWebResult_Out(TypedDict):
     position: float
@@ -41718,14 +41874,24 @@ class Prv_duckduckgo_DuckDuckGoWebResult_Out(TypedDict):
     snippet: str
     date: str | None
 
+class Prv_duckduckgo_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_duckduckgo_SearchVideosArgs_In(TypedDict):
     query: str
+    after: NotRequired[str]
     cursor: NotRequired[str]
 
 class Prv_duckduckgo_SearchVideosResult_Out(TypedDict):
     query: str
     results: list[Prv_duckduckgo_DuckDuckGoVideo_Out]
     next: str | None
+    coverage: Prv_duckduckgo_ListCoverage_Out
 
 class Prv_duckduckgo_DuckDuckGoVideo_Out(TypedDict):
     title: str
@@ -41741,12 +41907,14 @@ class Prv_duckduckgo_DuckDuckGoVideo_Out(TypedDict):
 class Prv_duckduckgo_SearchPlacesArgs_In(TypedDict):
     query: str
     near: NotRequired[str]
+    after: NotRequired[str]
     cursor: NotRequired[str]
 
 class Prv_duckduckgo_SearchPlacesResult_Out(TypedDict):
     query: str
     results: list[Prv_duckduckgo_DuckDuckGoPlace_Out]
     next: str | None
+    coverage: Prv_duckduckgo_ListCoverage_Out
 
 class Prv_duckduckgo_DuckDuckGoPlace_Out(TypedDict):
     title: str
@@ -41763,12 +41931,14 @@ class Prv_duckduckgo_DuckDuckGoPlace_Out_coordinates_Out(TypedDict):
 
 class Prv_duckduckgo_SearchImagesArgs_In(TypedDict):
     query: str
+    after: NotRequired[str]
     cursor: NotRequired[str]
 
 class Prv_duckduckgo_SearchImagesResult_Out(TypedDict):
     query: str
     results: list[Prv_duckduckgo_DuckDuckGoImage_Out]
     next: str | None
+    coverage: Prv_duckduckgo_ListCoverage_Out
 
 class Prv_duckduckgo_DuckDuckGoImage_Out(TypedDict):
     title: str
@@ -42736,12 +42906,14 @@ class Prv_edmunds_EdmundsForumResult_Out(TypedDict):
 class Prv_eightfold_EightfoldListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_eightfold_EightfoldBoard_Out(TypedDict):
     domain: str
     boardUrl: str
     total: float
     jobs: list[Prv_eightfold_EightfoldJob_Out]
+    coverage: Prv_eightfold_ListCoverage_Out
     warnings: list[str]
 
 class Prv_eightfold_EightfoldJob_Out(TypedDict):
@@ -42753,6 +42925,14 @@ class Prv_eightfold_EightfoldJob_Out(TypedDict):
     postedAt: str | None
     requisitionId: str | None
     url: str
+
+class Prv_eightfold_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_elase_ElaseLocationLink_Out(TypedDict):
     slug: str
@@ -44700,12 +44880,14 @@ class Prv_eventbrite_EventbriteSearchArgs_In(TypedDict):
     startDate: NotRequired[str]
     endDate: NotRequired[str]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_eventbrite_EventbriteSearchResult_Out(TypedDict):
     events: list[Prv_eventbrite_EventbriteEventRow_Out]
     page: float
     pageCount: float
-    totalCount: float
+    totalCount: float | None
+    coverage: Prv_eventbrite_ListCoverage_Out
 
 class Prv_eventbrite_EventbriteEventRow_Out(TypedDict):
     id: str
@@ -44765,6 +44947,14 @@ class Prv_eventbrite_EventbriteCheckout_Out_summary_u0_Out_items_item_Out(TypedD
 class Prv_eventbrite_EventbriteCheckout_Out_summary_u0_Out_dates_Out(TypedDict):
     start: str
     end: NotRequired[str]
+
+class Prv_eventbrite_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_eventbrite_getEvent_args_In(TypedDict):
     eventIdOrUrl: str
@@ -44839,6 +45029,7 @@ class Prv_eventbrite_listOrganizerEvents_args_In(TypedDict):
     organizerIdOrUrl: str
     when: NotRequired[Literal["upcoming"] | Literal["past"]]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_eventbrite_EventbriteOrganizerEvents_Out(TypedDict):
     organizerId: str
@@ -44847,6 +45038,7 @@ class Prv_eventbrite_EventbriteOrganizerEvents_Out(TypedDict):
     page: float
     total: float
     hasMore: bool
+    coverage: Prv_eventbrite_ListCoverage_Out
 
 class Prv_eventbrite_getSavedEvents_return_Out(TypedDict):
     events: list[Prv_eventbrite_EventbriteEventRow_Out]
@@ -47345,6 +47537,7 @@ class Prv_fareharbor_FareharborAvailability_Out(TypedDict):
     itemId: float
     date: str
     slots: list[Prv_fareharbor_FareharborSlot_Out]
+    coverage: Prv_fareharbor_ListCoverage_Out
 
 class Prv_fareharbor_FareharborSlot_Out(TypedDict):
     id: float
@@ -60968,11 +61161,13 @@ class Prv_healthcare_gov_healthcare_govSepAssessment_Out_matches_item_Out(TypedD
 class Prv_healthcaresource_HealthcareSourceListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_healthcaresource_HealthcareSourceBoard_Out(TypedDict):
     boardUrl: str
     total: float | None
     jobs: list[Prv_healthcaresource_HealthcareSourceJob_Out]
+    coverage: Prv_healthcaresource_ListCoverage_Out
     warnings: list[str]
 
 class Prv_healthcaresource_HealthcareSourceJob_Out(TypedDict):
@@ -60982,6 +61177,14 @@ class Prv_healthcaresource_HealthcareSourceJob_Out(TypedDict):
     postedAt: str | None
     facility: str | None
     url: str
+
+class Prv_healthcaresource_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_heatherwood_HeatherwoodFloorplanSummary_Out(TypedDict):
     id: str
@@ -63402,6 +63605,98 @@ class Prv_homebay_HomebayProjectDetail_Out(TypedDict):
     url: str
     apartmentsUrl: str
 
+class Prv_homedepot_HomeDepotFindStoresArgs_In(TypedDict):
+    zip: NotRequired[str]
+    lat: NotRequired[float]
+    lng: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_homedepot_HomeDepotStoreList_Out(TypedDict):
+    stores: list[Prv_homedepot_HomeDepotStore_Out]
+    coverage: Prv_homedepot_ListCoverage_Out
+
+class Prv_homedepot_HomeDepotStore_Out(TypedDict):
+    storeId: str
+    name: str
+    street: str | None
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    latitude: float | None
+    longitude: float | None
+    distanceMiles: float | None
+    phone: str | None
+    proDeskPhone: str | None
+    toolRentalPhone: str | None
+    url: str | None
+    hours: Prv_homedepot_HomeDepotStore_Out_hours_Out
+    services: list[str]
+
+class Prv_homedepot_HomeDepotStore_Out_hours_Out(TypedDict):
+    monday: NotRequired[str]
+    tuesday: NotRequired[str]
+    wednesday: NotRequired[str]
+    thursday: NotRequired[str]
+    friday: NotRequired[str]
+    saturday: NotRequired[str]
+    sunday: NotRequired[str]
+
+class Prv_homedepot_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_homedepot_HomeDepotGetStoreArgs_In(TypedDict):
+    storeId: str
+
+class Prv_homedepot_HomeDepotListBrandsArgs_In(TypedDict):
+    query: NotRequired[str]
+    after: NotRequired[str]
+
+class Prv_homedepot_HomeDepotBrandPage_Out(TypedDict):
+    query: str | None
+    totalBrands: float
+    brands: list[Prv_homedepot_HomeDepotBrandPage_Out_brands_item_Out]
+    coverage: Prv_homedepot_ListCoverage_Out
+
+class Prv_homedepot_HomeDepotBrandPage_Out_brands_item_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_homedepot_HomeDepotListProductOffersArgs_In(TypedDict):
+    category: NotRequired[str]
+    after: NotRequired[str]
+
+class Prv_homedepot_HomeDepotOfferPage_Out(TypedDict):
+    category: Prv_homedepot_HomeDepotOfferPage_Out_category_Out
+    page: float
+    totalProducts: float
+    hasMore: bool
+    products: list[Prv_homedepot_HomeDepotSearchItem_Out]
+    coverage: Prv_homedepot_ListCoverage_Out
+
+class Prv_homedepot_HomeDepotOfferPage_Out_category_Out(TypedDict):
+    id: str
+    url: str
+
+class Prv_homedepot_HomeDepotSearchItem_Out(TypedDict):
+    itemId: str
+    name: str
+    url: str
+    imageUrl: str | None
+    regularPrice: float | None
+    price: float | None
+    priceUnit: str | None
+    priceNote: str | None
+    unitPrice: float | None
+    unitPriceUnit: str | None
+    rating: float | None
+    reviewCount: float | None
+
 class Prv_homedepot_HomeDepotListCategoriesArgs_In(TypedDict):
     category: NotRequired[str]
 
@@ -63428,19 +63723,6 @@ class Prv_homedepot_HomeDepotCategoryPage_Out(TypedDict):
 class Prv_homedepot_HomeDepotCategoryPage_Out_category_Out(TypedDict):
     id: str
     url: str
-
-class Prv_homedepot_HomeDepotSearchItem_Out(TypedDict):
-    itemId: str
-    name: str
-    url: str
-    imageUrl: str | None
-    price: float | None
-    priceUnit: str | None
-    priceNote: str | None
-    unitPrice: float | None
-    unitPriceUnit: str | None
-    rating: float | None
-    reviewCount: float | None
 
 class Prv_homedepot_HomeDepotReviewsArgs_In(TypedDict):
     itemId: NotRequired[str]
@@ -63567,14 +63849,6 @@ class Prv_homedepot_HomeDepotSearchResult_Out(TypedDict):
     products: list[Prv_homedepot_HomeDepotSearchItem_Out]
     coverage: Prv_homedepot_ListCoverage_Out
     warnings: list[str]
-
-class Prv_homedepot_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_homele_HomeleSearchInput_In(TypedDict):
     purpose: NotRequired[Literal["for-sale"] | Literal["for-rent"]]
@@ -65669,11 +65943,13 @@ class Prv_ibuypower_IbuypowerRecommendation_Out(TypedDict):
 class Prv_icims_IcimsListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_icims_IcimsBoard_Out(TypedDict):
     boardUrl: str
     total: float
     jobs: list[Prv_icims_IcimsJob_Out]
+    coverage: Prv_icims_ListCoverage_Out
     warnings: list[str]
 
 class Prv_icims_IcimsJob_Out(TypedDict):
@@ -65684,6 +65960,14 @@ class Prv_icims_IcimsJob_Out(TypedDict):
     employmentType: str | None
     shift: str | None
     url: str
+
+class Prv_icims_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_idealista_IdealistaSearchOptions_In(TypedDict):
     operation: NotRequired[Literal["rent"] | Literal["sale"]]
@@ -68597,11 +68881,13 @@ class Prv_indiegogo_IndiegogoProject_Out(TypedDict):
 class Prv_infor_cloudsuite_InforCloudSuiteListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_infor_cloudsuite_InforCloudSuiteBoard_Out(TypedDict):
     boardUrl: str
     total: float | None
     jobs: list[Prv_infor_cloudsuite_InforCloudSuiteJob_Out]
+    coverage: Prv_infor_cloudsuite_ListCoverage_Out
     warnings: list[str]
 
 class Prv_infor_cloudsuite_InforCloudSuiteJob_Out(TypedDict):
@@ -68612,6 +68898,14 @@ class Prv_infor_cloudsuite_InforCloudSuiteJob_Out(TypedDict):
     workType: str | None
     postedAt: str | None
     url: str
+
+class Prv_infor_cloudsuite_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_inspirecommunities_InspirecommunitiesSearchHomesArgs_In(TypedDict):
     state: NotRequired[str]
@@ -68755,6 +69049,7 @@ class Prv_instacart_InstacartListDealsArgs_In(TypedDict):
     latitude: float
     longitude: float
     maxDeals: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_instacart_InstacartDeal_Out(TypedDict):
     itemId: str
@@ -71026,12 +71321,14 @@ class Prv_jasmine_dilucci_FormField_Out(TypedDict):
 class Prv_jazzhr_JazzhrListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_jazzhr_JazzhrBoard_Out(TypedDict):
     boardUrl: str
     companyName: str | None
     total: float
     jobs: list[Prv_jazzhr_JazzhrJob_Out]
+    coverage: Prv_jazzhr_ListCoverage_Out
     warnings: list[str]
 
 class Prv_jazzhr_JazzhrJob_Out(TypedDict):
@@ -71040,6 +71337,14 @@ class Prv_jazzhr_JazzhrJob_Out(TypedDict):
     location: str | None
     department: str | None
     url: str
+
+class Prv_jazzhr_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_jcrew_ListCategoriesArgs_In(TypedDict):
     categoryId: NotRequired[str]
@@ -71429,11 +71734,13 @@ class Prv_jetblue_confirmSignup_return_u3_Out(TypedDict):
 class Prv_jibe_JibeListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_jibe_JibeBoard_Out(TypedDict):
     boardUrl: str
     total: float
     jobs: list[Prv_jibe_JibeJob_Out]
+    coverage: Prv_jibe_ListCoverage_Out
     warnings: list[str]
 
 class Prv_jibe_JibeJob_Out(TypedDict):
@@ -71444,6 +71751,14 @@ class Prv_jibe_JibeJob_Out(TypedDict):
     employmentType: str | None
     summary: str | None
     url: str
+
+class Prv_jibe_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_jlcpcb_jlcpcbSearchArgs_In(TypedDict):
     query: str
@@ -71533,12 +71848,14 @@ class Prv_job_posting_jobPostingPay_Out(TypedDict):
 class Prv_jobvite_JobviteListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_jobvite_JobviteBoard_Out(TypedDict):
     boardUrl: str
     companyName: str | None
     total: float
     jobs: list[Prv_jobvite_JobviteJob_Out]
+    coverage: Prv_jobvite_ListCoverage_Out
     warnings: list[str]
 
 class Prv_jobvite_JobviteJob_Out(TypedDict):
@@ -71547,6 +71864,14 @@ class Prv_jobvite_JobviteJob_Out(TypedDict):
     location: str | None
     department: str | None
     url: str
+
+class Prv_jobvite_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_joinhoney_HoneyGetStoreCouponsArgs_In(TypedDict):
     store: str
@@ -83304,12 +83629,14 @@ class Prv_meetings_hubspot_com_HubSpotMeetingsCandidate_Out(TypedDict):
 class Prv_meetup_SearchEventsArgs_In(TypedDict):
     query: str
     location: NotRequired[str]
+    after: NotRequired[str]
 
 class Prv_meetup_MeetupEventSearch_Out(TypedDict):
     query: str
     location: str
     totalCount: float | None
     events: list[Prv_meetup_MeetupEvent_Out]
+    coverage: Prv_meetup_ListCoverage_Out
 
 class Prv_meetup_MeetupEvent_Out(TypedDict):
     id: str
@@ -83329,6 +83656,14 @@ class Prv_meetup_MeetupEvent_Out_venue_u0_Out(TypedDict):
     city: str
     state: str
     country: str
+
+class Prv_meetup_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_meetup_GetGroupArgs_In(TypedDict):
     urlname: str
@@ -95267,11 +95602,13 @@ class Prv_ophanimus_com_ophanimus_comPage_Out(TypedDict):
 class Prv_oracle_recruiting_OracleRecruitingListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_oracle_recruiting_OracleRecruitingBoard_Out(TypedDict):
     boardUrl: str
     total: float
     jobs: list[Prv_oracle_recruiting_OracleRecruitingJob_Out]
+    coverage: Prv_oracle_recruiting_ListCoverage_Out
     warnings: list[str]
 
 class Prv_oracle_recruiting_OracleRecruitingJob_Out(TypedDict):
@@ -95282,6 +95619,14 @@ class Prv_oracle_recruiting_OracleRecruitingJob_Out(TypedDict):
     workplaceType: str | None
     summary: str | None
     url: str
+
+class Prv_oracle_recruiting_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_oreilly_getContentMetadata_args_In(TypedDict):
     ourns: Sequence[str]
@@ -97358,6 +97703,7 @@ class Prv_paya_realestate_PayaPropertyPage_Out(TypedDict):
 class Prv_paycom_PaycomListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
     details: NotRequired[bool]
 
 class Prv_paycom_PaycomBoard_Out(TypedDict):
@@ -97365,6 +97711,7 @@ class Prv_paycom_PaycomBoard_Out(TypedDict):
     companyName: str | None
     total: float
     jobs: list[Prv_paycom_PaycomJob_Out]
+    coverage: Prv_paycom_ListCoverage_Out
     warnings: list[str]
 
 class Prv_paycom_PaycomJob_Out(TypedDict):
@@ -97389,15 +97736,25 @@ class Prv_paycom_PaycomJob_Out(TypedDict):
     url: str
     applyUrl: str
 
+class Prv_paycom_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_paylocity_PaylocityListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_paylocity_PaylocityBoard_Out(TypedDict):
     boardUrl: str
     companyName: str | None
     total: float
     jobs: list[Prv_paylocity_PaylocityJob_Out]
+    coverage: Prv_paylocity_ListCoverage_Out
     warnings: list[str]
 
 class Prv_paylocity_PaylocityJob_Out(TypedDict):
@@ -97411,6 +97768,14 @@ class Prv_paylocity_PaylocityJob_Out(TypedDict):
     department: str | None
     postedDate: str | None
     url: str
+
+class Prv_paylocity_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_paypal_PaypalEstimateFeeArgs_In(TypedDict):
     amount: float
@@ -98442,6 +98807,7 @@ class Prv_phenom_PhenomBoard_Out(TypedDict):
     companyName: str | None
     total: float
     jobs: list[Prv_phenom_PhenomJob_Out]
+    coverage: Prv_phenom_ListCoverage_Out
     warnings: list[str]
 
 class Prv_phenom_PhenomJob_Out(TypedDict):
@@ -98454,6 +98820,14 @@ class Prv_phenom_PhenomJob_Out(TypedDict):
     postedDate: str | None
     url: str
     applyUrl: str | None
+
+class Prv_phenom_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_pike13_Pike13FindBusinessArgs_In(TypedDict):
     name: str
@@ -99471,6 +99845,7 @@ class Prv_pirateship_PirateshipRate_Out_surcharges_item_Out(TypedDict):
 class Prv_pixabay_SearchImagesArgs_In(TypedDict):
     query: str
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_pixabay_ImageSearchResult_Out(TypedDict):
     query: str
@@ -99478,6 +99853,7 @@ class Prv_pixabay_ImageSearchResult_Out(TypedDict):
     page: float
     pages: float
     total: float
+    coverage: Prv_pixabay_ListCoverage_Out
 
 class Prv_pixabay_ImageHit_Out(TypedDict):
     id: str
@@ -99503,12 +99879,21 @@ class Prv_pixabay_ImageHit_Out_creator_u0_Out(TypedDict):
     username: str
     profileUrl: str | None
 
+class Prv_pixabay_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_pixabay_ListMediaCommentsArgs_In(TypedDict):
     url: str
 
 class Prv_pixabay_MediaComments_Out(TypedDict):
     total: float
     items: list[Prv_pixabay_MediaComments_Out_items_item_Out]
+    coverage: Prv_pixabay_ListCoverage_Out
 
 class Prv_pixabay_MediaComments_Out_items_item_Out(TypedDict):
     id: str | None
@@ -99582,6 +99967,7 @@ class Prv_pixabay_ImageDownload_Out(TypedDict):
 class Prv_pixabay_SearchVideosArgs_In(TypedDict):
     query: str
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_pixabay_VideoSearchResult_Out(TypedDict):
     query: str
@@ -99589,6 +99975,7 @@ class Prv_pixabay_VideoSearchResult_Out(TypedDict):
     page: float
     pages: float
     total: float
+    coverage: Prv_pixabay_ListCoverage_Out
 
 class Prv_pixabay_VideoHit_Out(TypedDict):
     id: str
@@ -99615,6 +100002,7 @@ class Prv_pixabay_VideoHit_Out_creator_u0_Out(TypedDict):
 class Prv_pixabay_PopularSearchesResult_Out(TypedDict):
     items: list[Prv_pixabay_PopularSearch_Out]
     total: float
+    coverage: Prv_pixabay_ListCoverage_Out
 
 class Prv_pixabay_PopularSearch_Out(TypedDict):
     query: str
@@ -99623,6 +100011,7 @@ class Prv_pixabay_PopularSearch_Out(TypedDict):
 class Prv_pixabay_CollectionCardsResult_Out(TypedDict):
     items: list[Prv_pixabay_CollectionCard_Out]
     total: float
+    coverage: Prv_pixabay_ListCoverage_Out
 
 class Prv_pixabay_CollectionCard_Out(TypedDict):
     id: str
@@ -99631,6 +100020,9 @@ class Prv_pixabay_CollectionCard_Out(TypedDict):
     itemCount: float
     url: str
     thumbnailUrl: str | None
+
+class Prv_pixabay_ListCollectionsArgs_In(TypedDict):
+    after: NotRequired[str]
 
 class Prv_pixabay_GetCollectionArgs_In(TypedDict):
     url: str
@@ -99657,6 +100049,7 @@ class Prv_pixabay_CollectionItem_Out_creator_u0_Out(TypedDict):
 class Prv_pixabay_Search3dModelsArgs_In(TypedDict):
     query: str
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_pixabay_Model3dSearchResult_Out(TypedDict):
     query: str
@@ -99664,6 +100057,7 @@ class Prv_pixabay_Model3dSearchResult_Out(TypedDict):
     page: float
     pages: float
     total: float
+    coverage: Prv_pixabay_ListCoverage_Out
 
 class Prv_pixabay_Model3dHit_Out(TypedDict):
     id: str
@@ -99731,6 +100125,7 @@ class Prv_pixabay_VideoDetail_Out_relatedVideos_item_Out(TypedDict):
 class Prv_pixabay_SearchAudioArgs_In(TypedDict):
     query: str
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_pixabay_AudioSearchResult_Out(TypedDict):
     query: str
@@ -99738,6 +100133,7 @@ class Prv_pixabay_AudioSearchResult_Out(TypedDict):
     page: float
     pages: float
     total: float
+    coverage: Prv_pixabay_ListCoverage_Out
 
 class Prv_pixabay_AudioHit_Out(TypedDict):
     id: str
@@ -99828,12 +100224,14 @@ class Prv_pixabay_AudioDownload_Out(TypedDict):
 class Prv_pixabay_ListUserMediaArgs_In(TypedDict):
     url: str
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_pixabay_UserMediaPage_Out(TypedDict):
     page: float
     pages: float
     total: float
     items: list[Prv_pixabay_UserMediaItem_Out]
+    coverage: Prv_pixabay_ListCoverage_Out
 
 class Prv_pixabay_UserMediaItem_Out(TypedDict):
     id: str
@@ -103967,11 +104365,13 @@ class Prv_raadvanstate_nl_RaadvanstateRuling_Out(TypedDict):
 class Prv_radancy_RadancyListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_radancy_RadancyBoard_Out(TypedDict):
     boardUrl: str
     total: float
     jobs: list[Prv_radancy_RadancyJob_Out]
+    coverage: Prv_radancy_ListCoverage_Out
     warnings: list[str]
 
 class Prv_radancy_RadancyJob_Out(TypedDict):
@@ -103979,6 +104379,14 @@ class Prv_radancy_RadancyJob_Out(TypedDict):
     title: str
     location: str | None
     url: str
+
+class Prv_radancy_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_railway_railwaySearchArgs_In(TypedDict):
     query: str
@@ -116019,7 +116427,16 @@ class Prv_spotapps_SpotappsJobListing_Out(TypedDict):
     instructions: str | None
     contactPhone: str | None
     positions: list[str]
+    coverage: Prv_spotapps_ListCoverage_Out
     allowPhotoUpload: bool
+
+class Prv_spotapps_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_spotapps_SpotappsPrivatePartyArgs_In(TypedDict):
     spotId: str
@@ -120336,6 +120753,7 @@ class Prv_substack_SubstackPost_Out_authors_item_Out(TypedDict):
 class Prv_successfactors_SuccessFactorsListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_successfactors_SuccessFactorsBoard_Out(TypedDict):
     boardUrl: str
@@ -120343,6 +120761,7 @@ class Prv_successfactors_SuccessFactorsBoard_Out(TypedDict):
     total: float
     totalKnown: bool
     jobs: list[Prv_successfactors_SuccessFactorsJob_Out]
+    coverage: Prv_successfactors_ListCoverage_Out
     warnings: list[str]
 
 class Prv_successfactors_SuccessFactorsJob_Out(TypedDict):
@@ -120354,6 +120773,14 @@ class Prv_successfactors_SuccessFactorsJob_Out(TypedDict):
     requisitionId: str | None
     postedOn: str | None
     url: str
+
+class Prv_successfactors_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_suitsupply_SuitsupplyListArgs_In(TypedDict):
     cursor: NotRequired[str]
@@ -121387,11 +121814,13 @@ class Prv_talbots_TalbotsVariant_Out(TypedDict):
 class Prv_taleo_TaleoListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_taleo_TaleoBoard_Out(TypedDict):
     boardUrl: str
     total: float
     jobs: list[Prv_taleo_TaleoJob_Out]
+    coverage: Prv_taleo_ListCoverage_Out
     warnings: list[str]
 
 class Prv_taleo_TaleoJob_Out(TypedDict):
@@ -121401,6 +121830,14 @@ class Prv_taleo_TaleoJob_Out(TypedDict):
     department: str | None
     postedDate: str | None
     url: str
+
+class Prv_taleo_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_talkmezzo_revealContact_args_In(TypedDict):
     speakerId: str
@@ -131394,11 +131831,13 @@ class Prv_uhc_smallbusiness_UhcSmallbusinessPlan_Out(TypedDict):
 class Prv_ukg_recruiting_UkgRecruitingListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_ukg_recruiting_UkgRecruitingBoard_Out(TypedDict):
     boardUrl: str
     total: float
     jobs: list[Prv_ukg_recruiting_UkgRecruitingJob_Out]
+    coverage: Prv_ukg_recruiting_ListCoverage_Out
     warnings: list[str]
 
 class Prv_ukg_recruiting_UkgRecruitingJob_Out(TypedDict):
@@ -131410,6 +131849,14 @@ class Prv_ukg_recruiting_UkgRecruitingJob_Out(TypedDict):
     workType: str | None
     postedAt: str | None
     url: str
+
+class Prv_ukg_recruiting_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_ukstudenthouses_UkshCity_Out(TypedDict):
     name: str
@@ -139314,6 +139761,7 @@ class Prv_workable_ListCoverage_Out(TypedDict):
 class Prv_workday_WorkdayListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_workday_WorkdayBoard_Out(TypedDict):
     tenant: str
@@ -139322,6 +139770,7 @@ class Prv_workday_WorkdayBoard_Out(TypedDict):
     careerSiteUrl: str
     total: float
     postings: list[Prv_workday_WorkdayPosting_Out]
+    coverage: Prv_workday_ListCoverage_Out
     warnings: list[str]
 
 class Prv_workday_WorkdayPosting_Out(TypedDict):
@@ -139330,6 +139779,14 @@ class Prv_workday_WorkdayPosting_Out(TypedDict):
     postedOn: str | None
     requisitionId: str | None
     url: str
+
+class Prv_workday_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_wps_WpsListTemplateCategoriesResult_Out(TypedDict):
     categories: list[Prv_wps_WpsTemplateCategory_Out]
@@ -142854,15 +143311,20 @@ class Prv_youtube_YoutubeVideo_Out_thumbnails_item_Out(TypedDict):
 class Prv_youtube_listComments_input_u0_In(TypedDict):
     video: str
     sortBy: NotRequired[Literal["top"] | Literal["newest"]]
+    after: NotRequired[str]
 
 class Prv_youtube_listComments_input_u1_In(TypedDict):
     continuation: str
+
+class Prv_youtube_listComments_input_u2_In(TypedDict):
+    after: str
 
 class Prv_youtube_YoutubeCommentPage_Out(TypedDict):
     comments: list[Prv_youtube_YoutubeComment_Out]
     continuation: str | None
     commentsDisabled: NotRequired[bool]
     warnings: NotRequired[list[str]]
+    coverage: Prv_youtube_ListCoverage_Out
 
 class Prv_youtube_YoutubeComment_Out(TypedDict):
     commentId: str
@@ -142876,12 +143338,25 @@ class Prv_youtube_YoutubeComment_Out(TypedDict):
     isHeartedByCreator: bool
     repliesContinuation: str | None
 
-class Prv_youtube_listCommentReplies_input_In(TypedDict):
+class Prv_youtube_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_youtube_listCommentReplies_input_u0_In(TypedDict):
     continuation: str
+    after: NotRequired[str]
+
+class Prv_youtube_listCommentReplies_input_u1_In(TypedDict):
+    after: str
 
 class Prv_youtube_YoutubeCommentReplyPage_Out(TypedDict):
     replies: list[Prv_youtube_YoutubeCommentReply_Out]
     continuation: str | None
+    coverage: Prv_youtube_ListCoverage_Out
 
 class Prv_youtube_YoutubeCommentReply_Out(TypedDict):
     commentId: str
@@ -142923,13 +143398,18 @@ class Prv_youtube_FeedComment_Out_author_Out(TypedDict):
 
 class Prv_youtube_listRelatedVideos_input_u0_In(TypedDict):
     video: str
+    after: NotRequired[str]
 
 class Prv_youtube_listRelatedVideos_input_u1_In(TypedDict):
     continuation: str
 
+class Prv_youtube_listRelatedVideos_input_u2_In(TypedDict):
+    after: str
+
 class Prv_youtube_YoutubeRelatedVideoPage_Out(TypedDict):
     videos: list[Prv_youtube_YoutubeRelatedVideo_Out]
     continuation: str | None
+    coverage: Prv_youtube_ListCoverage_Out
 
 class Prv_youtube_YoutubeRelatedVideo_Out(TypedDict):
     videoId: str
@@ -143104,13 +143584,18 @@ class Prv_youtube_YoutubeChannelLink_Out(TypedDict):
 
 class Prv_youtube_listChannelVideos_input_u0_In(TypedDict):
     channel: str
+    after: NotRequired[str]
 
 class Prv_youtube_listChannelVideos_input_u1_In(TypedDict):
     continuation: str
 
+class Prv_youtube_listChannelVideos_input_u2_In(TypedDict):
+    after: str
+
 class Prv_youtube_YoutubeChannelVideoPage_Out(TypedDict):
     videos: list[Prv_youtube_YoutubeChannelVideo_Out]
     continuation: str | None
+    coverage: Prv_youtube_ListCoverage_Out
 
 class Prv_youtube_YoutubeChannelVideo_Out(TypedDict):
     videoId: str
@@ -143124,13 +143609,18 @@ class Prv_youtube_YoutubeChannelVideo_Out(TypedDict):
 
 class Prv_youtube_listChannelShorts_input_u0_In(TypedDict):
     channel: str
+    after: NotRequired[str]
 
 class Prv_youtube_listChannelShorts_input_u1_In(TypedDict):
     continuation: str
 
+class Prv_youtube_listChannelShorts_input_u2_In(TypedDict):
+    after: str
+
 class Prv_youtube_YoutubeChannelShortPage_Out(TypedDict):
     shorts: list[Prv_youtube_YoutubeChannelShort_Out]
     continuation: str | None
+    coverage: Prv_youtube_ListCoverage_Out
 
 class Prv_youtube_YoutubeChannelShort_Out(TypedDict):
     videoId: str
@@ -143141,13 +143631,18 @@ class Prv_youtube_YoutubeChannelShort_Out(TypedDict):
 
 class Prv_youtube_listChannelLiveStreams_input_u0_In(TypedDict):
     channel: str
+    after: NotRequired[str]
 
 class Prv_youtube_listChannelLiveStreams_input_u1_In(TypedDict):
     continuation: str
 
+class Prv_youtube_listChannelLiveStreams_input_u2_In(TypedDict):
+    after: str
+
 class Prv_youtube_YoutubeChannelLiveStreamPage_Out(TypedDict):
     streams: list[Prv_youtube_YoutubeChannelLiveStream_Out]
     continuation: str | None
+    coverage: Prv_youtube_ListCoverage_Out
 
 class Prv_youtube_YoutubeChannelLiveStream_Out(TypedDict):
     videoId: str
@@ -143164,13 +143659,18 @@ class Prv_youtube_YoutubeChannelLiveStream_Out(TypedDict):
 
 class Prv_youtube_listChannelPlaylists_input_u0_In(TypedDict):
     channel: str
+    after: NotRequired[str]
 
 class Prv_youtube_listChannelPlaylists_input_u1_In(TypedDict):
     continuation: str
 
+class Prv_youtube_listChannelPlaylists_input_u2_In(TypedDict):
+    after: str
+
 class Prv_youtube_YoutubeChannelPlaylistPage_Out(TypedDict):
     playlists: list[Prv_youtube_YoutubeChannelPlaylist_Out]
     continuation: str | None
+    coverage: Prv_youtube_ListCoverage_Out
 
 class Prv_youtube_YoutubeChannelPlaylist_Out(TypedDict):
     playlistId: str
@@ -143182,13 +143682,18 @@ class Prv_youtube_YoutubeChannelPlaylist_Out(TypedDict):
 
 class Prv_youtube_listChannelPosts_input_u0_In(TypedDict):
     channel: str
+    after: NotRequired[str]
 
 class Prv_youtube_listChannelPosts_input_u1_In(TypedDict):
     continuation: str
 
+class Prv_youtube_listChannelPosts_input_u2_In(TypedDict):
+    after: str
+
 class Prv_youtube_YoutubeChannelPostPage_Out(TypedDict):
     posts: list[Prv_youtube_YoutubeChannelPost_Out]
     continuation: str | None
+    coverage: Prv_youtube_ListCoverage_Out
 
 class Prv_youtube_YoutubeChannelPost_Out(TypedDict):
     postId: str
@@ -143217,13 +143722,18 @@ class Prv_youtube_YoutubeChannelPostVideo_Out(TypedDict):
 class Prv_youtube_searchWithinChannel_input_u0_In(TypedDict):
     channel: str
     query: str
+    after: NotRequired[str]
 
 class Prv_youtube_searchWithinChannel_input_u1_In(TypedDict):
     continuation: str
 
+class Prv_youtube_searchWithinChannel_input_u2_In(TypedDict):
+    after: str
+
 class Prv_youtube_YoutubeChannelSearchPage_Out(TypedDict):
     videos: list[Prv_youtube_YoutubeSearchVideo_Out]
     continuation: str | None
+    coverage: Prv_youtube_ListCoverage_Out
 
 class Prv_youtube_getPlaylist_input_In(TypedDict):
     playlist: str
@@ -143241,13 +143751,18 @@ class Prv_youtube_YoutubePlaylist_Out(TypedDict):
 
 class Prv_youtube_listPlaylistVideos_input_u0_In(TypedDict):
     playlist: str
+    after: NotRequired[str]
 
 class Prv_youtube_listPlaylistVideos_input_u1_In(TypedDict):
     continuation: str
 
+class Prv_youtube_listPlaylistVideos_input_u2_In(TypedDict):
+    after: str
+
 class Prv_youtube_YoutubePlaylistVideoPage_Out(TypedDict):
     videos: list[Prv_youtube_YoutubePlaylistVideo_Out]
     continuation: str | None
+    coverage: Prv_youtube_ListCoverage_Out
 
 class Prv_youtube_YoutubePlaylistVideo_Out(TypedDict):
     videoId: str
@@ -143284,14 +143799,6 @@ class Prv_youtube_YoutubeAccountVideoPage_Out(TypedDict):
     videos: list[Prv_youtube_YoutubePlaylistVideo_Out]
     continuation: str | None
     coverage: Prv_youtube_ListCoverage_Out
-
-class Prv_youtube_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_youtube_listLikedVideos_input_In(TypedDict):
     continuation: NotRequired[str]
@@ -143408,11 +143915,13 @@ class Prv_youtube_deleteComment_return_Out(TypedDict):
 class Prv_youtube_listMyVideos_input_In(TypedDict):
     limit: NotRequired[float]
     pageToken: NotRequired[str]
+    after: NotRequired[str]
 
 class Prv_youtube_YoutubeMyVideoPage_Out(TypedDict):
     videos: list[Prv_youtube_YoutubeMyVideo_Out]
     nextPageToken: str | None
     total: float | None
+    coverage: Prv_youtube_ListCoverage_Out
 
 class Prv_youtube_YoutubeMyVideo_Out(TypedDict):
     videoId: str
@@ -148189,14 +148698,16 @@ class Prv_adp_recruiting(Protocol):
     """
 
     async def listJobs(self, company: str, options: Prv_adp_recruiting_AdpRecruitingListOptions_In | None = None, /) -> Prv_adp_recruiting_AdpRecruitingBoard_Out:
-        """Open jobs on one ADP career site, live, until `maxJobs` (default 200, at most 1000).
-        `company` is the career-site URL: a Workforce Now Career Center link
+        """Open jobs on one ADP career site, live, `maxJobs` at a time (default 200, at most 1000);
+        go on with `after: coverage.nextCursor`. `company` is the career-site URL: a Workforce
+        Now Career Center link
         ("https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=a7d85d0d-fc6b-44ce-9b96-3bcf63b801e7";
         a link with &jobId= works too) or a MyJobs link
         ("https://myjobs.adp.com/huntregional/cx/job-listing"). `query` keeps jobs whose title
-        has every word (ADP's APIs have no keyword search). `total` is the site's own count
-        before that filter; an empty site is zero jobs, not an error. Errors start with a code
-        word: not_found, rate_limited, captcha_gate, login_required, source_down, schema_drift.
+        has every word (ADP's APIs have no keyword search, so one call filters at most 1000
+        rows). `total` is the site's own count before that filter; an empty site is zero jobs,
+        not an error. Errors start with a code word: not_found, rate_limited, captcha_gate,
+        login_required, source_down, schema_drift.
         """
 
 class Prv_ads_google(Protocol):
@@ -150642,14 +151153,14 @@ class Prv_applicantpro(Protocol):
     """
 
     async def listJobs(self, company: str, options: Prv_applicantpro_ApplicantProListOptions_In | None = None, /) -> Prv_applicantpro_ApplicantProBoard_Out:
-        """Open jobs on one ApplicantPro career site, live, until `maxJobs` (default 200, at most
-        1000). `company` is the career-site URL ("https://harneydh.applicantpro.com/jobs/");
-        `query` is the site's own keyword filter. The list is one request; `details` (default
-        true) also reads each posting's page, four at a time, for its ZIP code — pass `details:
-        false` for a faster list without it. `total` is the site's own count. No matching job
-        returns `jobs: []`. Errors start with a code word: `not_found` (no career site at that
-        address, caller-fixable), `source_down`, `rate_limited`, `captcha_gate`,
-        `login_required`, `schema_drift`.
+        """Open jobs on one ApplicantPro career site, live, `maxJobs` at a time (default 200, at
+        most 1000); go on with `after: coverage.nextCursor`. `company` is the career-site URL
+        ("https://harneydh.applicantpro.com/jobs/"); `query` is the site's own keyword filter.
+        The list is one request; `details` (default true) also reads each posting's page, four
+        at a time, for its ZIP code — pass `details: false` for a faster list without it.
+        `total` is the site's own count. No matching job returns `jobs: []`. Errors start with a
+        code word: `not_found` (no career site at that address, caller-fixable), `source_down`,
+        `rate_limited`, `captcha_gate`, `login_required`, `schema_drift`.
         """
 
 class Prv_apploi(Protocol):
@@ -151556,8 +152067,9 @@ class Prv_avature(Protocol):
     async def listJobs(self, company: str, options: Prv_avature_AvatureListOptions_In | None = None, /) -> Prv_avature_AvatureBoard_Out:
         """Open jobs on one Avature career portal, live, up to `maxJobs` (default 500, at most
         2000). `company` is the portal's URL ("https://jobs.lenovo.com/en_US/careers"); `query`
-        is the portal's own keyword search. Throws, caller-fixable, when the address is not an
-        Avature portal.
+        is the portal's own keyword search. `coverage` says when jobs were left, and `after:
+        coverage.nextCursor` goes on from there. Throws, caller-fixable, when the address is not
+        an Avature portal.
         """
 
 class Prv_avenuehealthcare(Protocol):
@@ -159689,6 +160201,24 @@ class Prv_community_make_com(Protocol):
         answer, 20 a page.
         """
 
+class Prv_community_n8n_io(Protocol):
+    """community.n8n.io, the n8n community forum — search questions and solved answers about
+    workflows, nodes, webhooks and errors, list the latest topics, and read a topic's posts.
+    """
+
+    async def searchTopics(self, args: Prv_community_n8n_io_community_n8n_ioSearchArgs_In, /) -> Prv_community_n8n_io_community_n8n_ioSearchPage_Out:
+        """Search n8n's community forum by words, optionally within a category or solved topics
+        only; one row per matching topic.
+        """
+
+    async def listLatestTopics(self, args: Prv_community_n8n_io_community_n8n_ioListArgs_In, /) -> Prv_community_n8n_io_community_n8n_ioTopicPage_Out:
+        """The forum's most recently active topics, 30 a page, for the whole forum or one category."""
+
+    async def getTopic(self, args: Prv_community_n8n_io_community_n8n_ioGetTopicArgs_In, /) -> Prv_community_n8n_io_community_n8n_ioTopic_Out:
+        """Read one forum topic: its posts as plain text with authors, likes and the accepted
+        answer, 20 a page.
+        """
+
 class Prv_companies_house(Protocol):
     """Companies House, the UK company register: search companies, officers and disqualified
     directors, and read a company's overview, filings, officers, owners, charges and
@@ -161644,7 +162174,8 @@ class Prv_dayforce(Protocol):
         ("https://jobs.dayforcehcm.com/en-US/mchhs/CANDIDATEPORTAL"; a posting link or an older
         usNN.dayforcehcm.com/CandidatePortal link works too); `query` is the site's keyword
         search. `details` (default true) also reads each posting's page for its pay range, pay
-        unit and employment type. `total` is the site's own count for the query; an empty board
+        unit and employment type. `total` is the site's own count for the query; `coverage` says
+        when jobs were left, and `after: coverage.nextCursor` goes on from there; an empty board
         is zero jobs, not an error. Errors start with a code word: not_found, rate_limited,
         captcha_gate, login_required, source_down, schema_drift.
         """
@@ -162246,8 +162777,8 @@ class Prv_deviantart(Protocol):
 
     async def searchDeviations(self, args: Prv_deviantart_searchDeviations_args_In, /) -> Prv_deviantart_DeviantartSearchResult_Out:
         """Searches DeviantArt for artwork by free text and returns each deviation's id, title,
-        url, author, thumbnail, type and favourite/comment counts, a page at a time with the
-        site's own cursor.
+        url, author, thumbnail, type and favourite/comment counts; one page at a time, so pass
+        coverage.nextCursor back as `after` for the next.
         """
 
     async def getDeviation(self, args: Prv_deviantart_getDeviation_args_u0_In | Prv_deviantart_getDeviation_args_u1_In, /) -> Prv_deviantart_DeviantartDeviation_Out:
@@ -162278,7 +162809,8 @@ class Prv_deviantart(Protocol):
 
     async def listGalleryFolders(self, args: Prv_deviantart_listGalleryFolders_args_In, /) -> Prv_deviantart_DeviantartGalleryFolderList_Out:
         """Lists an artist's gallery folders — each folder's id, name, deviation count and cover
-        image — so a caller can pass one folderId to getUserGallery.
+        image, 24 at a time (pass coverage.nextCursor back as `after` for the rest) — so a
+        caller can pass one folderId to getUserGallery.
         """
 
     async def getUserFavourites(self, args: Prv_deviantart_getUserFavourites_args_In, /) -> Prv_deviantart_DeviantartGalleryResult_Out:
@@ -162312,7 +162844,8 @@ class Prv_deviantart(Protocol):
         """Searches the DeviantArt Shop's exclusives — one-of-a-kind artworks and adoptables an
         artist sells to one buyer — returning each listing's id, title, url, artist, image, sale
         status, fixed price, any running discount and the minimum offer, in US dollars, 24 at a
-        time via the site's cursor. Omit query to list the newest. Reads only; never buys.
+        time; pass coverage.nextCursor back as `after` for the next. Omit query to list the
+        newest. Reads only; never buys.
         """
 
     async def suggestTags(self, args: Prv_deviantart_suggestTags_args_In, /) -> Prv_deviantart_suggestTags_return_Out:
@@ -162322,8 +162855,8 @@ class Prv_deviantart(Protocol):
 
     async def browseTag(self, args: Prv_deviantart_browseTag_args_In, /) -> Prv_deviantart_DeviantartTagResult_Out:
         """Lists the deviations filed under one tag, as deviantart.com/tag/<tag> shows them, with
-        each deviation's id, title, url, author, image and stats, 24 at a time via the site's
-        own cursor.
+        each deviation's id, title, url, author, image and stats, 24 at a time; pass
+        coverage.nextCursor back as `after` for the next.
         """
 
     async def getComments(self, args: Prv_deviantart_getComments_args_In, /) -> Prv_deviantart_DeviantartCommentThread_Out:
@@ -162371,8 +162904,8 @@ class Prv_deviantart(Protocol):
 
     async def listNotes(self, args: Prv_deviantart_listNotes_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_deviantart_DeviantartNotesResult_Out:
         """Reads the signed-in caller's Notes inbox — each conversation's other participants,
-        latest message, its sender and time, newest first; pass the returned cursor for the next
-        page. Needs a caller signed in to DeviantArt.
+        latest message, its sender and time, newest first; pass coverage.nextCursor back as
+        `after` for the next page. Needs a caller signed in to DeviantArt.
         """
 
     async def sendNote(self, args: Prv_deviantart_sendNote_args_In, opts: ConnectionOption | None = None, /) -> Prv_deviantart_DeviantartSentNote_Out:
@@ -164250,30 +164783,32 @@ class Prv_duckduckgo(Protocol):
         before answering. Optional `region` ("us-en", "uk-en", "wt-wt"…), `safeSearch` and
         `time` filters; pass the returned `next` back as `cursor` for the following page
         (DuckDuckGo mostly keeps later web pages for a real browser and then the call says so:
-        for more rows use bowmark.search.web). `substituted` is true when these rows look like
-        an answer to a different query than the one asked, or no trustworthy answer at all — an
-        empty page, no row sharing a query word, or the query's identity words mostly absent.
+        for more rows use bowmark.search.web). `coverage` says whether DuckDuckGo holds more
+        than these rows. `substituted` is true when these rows look like an answer to a
+        different query than the one asked, or no trustworthy answer at all — an empty page, no
+        row sharing a query word, or the query's identity words mostly absent.
         """
 
     async def searchVideos(self, args: Prv_duckduckgo_SearchVideosArgs_In, /) -> Prv_duckduckgo_SearchVideosResult_Out:
         """Searches DuckDuckGo's Videos vertical and returns each hit's title, page URL (usually
         YouTube), description, duration, publisher, uploader, publish date, view count and
-        thumbnail — about 60 per page. Pass the returned `next` back as `cursor` for the
-        following page.
+        thumbnail — up to 60 per page. Pass `coverage.nextCursor` back as `after` for the
+        following page; a later page can repeat some videos.
         """
 
     async def searchPlaces(self, args: Prv_duckduckgo_SearchPlacesArgs_In, /) -> Prv_duckduckgo_SearchPlacesResult_Out:
         """Searches DuckDuckGo's Maps vertical for places and returns each location's name, URL,
-        address, phone number, coordinates, rating and hours of operation — about 19 per page.
-        Optional `near` (a place name such as `Manhattan, New York`) steers the results;
-        coordinates are not accepted. Pass the returned `next` back as `cursor` for the
-        following page.
+        address, phone number, coordinates, rating and hours of operation — at most about 20,
+        DuckDuckGo's one set with no further page, so ask about a smaller area (`coverage` says
+        when it was full). Optional `near` (a place name such as `Manhattan, New York`) steers
+        the results; coordinates are not accepted.
         """
 
     async def searchImages(self, args: Prv_duckduckgo_SearchImagesArgs_In, /) -> Prv_duckduckgo_SearchImagesResult_Out:
         """Searches DuckDuckGo's Images vertical and returns each result's title, page URL, direct
-        image URL, thumbnail, dimensions, and source site. Pass the returned `next` back as
-        `cursor` for the following page.
+        image URL, thumbnail, dimensions, and source site, about 90 per page. Pass
+        `coverage.nextCursor` back as `after` for the following page; a later page can repeat
+        some images.
         """
 
     async def getInstantAnswer(self, args: Prv_duckduckgo_GetInstantAnswerArgs_In, /) -> Prv_duckduckgo_DuckDuckGoInstantAnswer_Out:
@@ -164721,7 +165256,8 @@ class Prv_eightfold(Protocol):
         1000; the site serves 10 at a time, so a `query` is much faster than a whole large
         board), newest first. `company` is the site's URL ("https://jobs.circana.com/careers");
         `query` is its own keyword search. `domain` in the answer is the company's own domain as
-        the site names it. Throws, caller-fixable, when the address is not an Eightfold careers
+        the site names it. `coverage` says when jobs were left, and `after: coverage.nextCursor`
+        goes on from there. Throws, caller-fixable, when the address is not an Eightfold careers
         site.
         """
 
@@ -165565,8 +166101,9 @@ class Prv_eventbrite(Protocol):
         word is a keyword, whose matches come first), an optional free: true (free events only)
         and an optional date range ("startDate", "endDate" or both, YYYY-MM-DD; one alone leaves
         the other end open), and returns each match's id, title, url, start time, timezone and
-        venue. Paged (20/page); call again with "page" incremented. Ticket price is NOT on this
-        result — call getEvent for it.
+        venue. Paged (20/page); pass `coverage.nextCursor` back as `after` for the next page
+        (`coverage` says when there is none). Ticket price is NOT on this result — call getEvent
+        for it.
         """
 
     async def getEvent(self, args: Prv_eventbrite_getEvent_args_In, /) -> Prv_eventbrite_EventbriteEventDetail_Out:
@@ -165595,7 +166132,7 @@ class Prv_eventbrite(Protocol):
     async def listOrganizerEvents(self, args: Prv_eventbrite_listOrganizerEvents_args_In, /) -> Prv_eventbrite_EventbriteOrganizerEvents_Out:
         """Lists an organizer's own events, 50 a page: every upcoming one, soonest first, or with
         when: "past" the ones already held, latest first — each with id, title, url, start and
-        venue, plus the total. Call again with "page" incremented while hasMore is true. Takes
+        venue, plus the total. Pass `coverage.nextCursor` back as `after` for the next 50. Takes
         what getOrganizer takes: an organizer url, its numeric id, or an event url (its
         organizer).
         """
@@ -173280,11 +173817,12 @@ class Prv_healthcaresource(Protocol):
     """
 
     async def listJobs(self, company: str, options: Prv_healthcaresource_HealthcareSourceListOptions_In | None = None, /) -> Prv_healthcaresource_HealthcareSourceBoard_Out:
-        """Open jobs on one HealthcareSource portal, live, until `maxJobs` (default 500). `company`
-        is the portal URL: a {tenant}.hctsportals.com portal
-        ("https://umcelpasocareers.hctsportals.com/jobs/search", 25 a page) or an older Position
-        Manager one ("https://pm.healthcaresource.com/CS/caromont", one search call); `query` is
-        the portal's keyword search. Throws, caller-fixable, when the URL is neither.
+        """Open jobs on one HealthcareSource portal, live, `maxJobs` at a time (default 500); go on
+        with `after: coverage.nextCursor`. `company` is the portal URL: a
+        {tenant}.hctsportals.com portal ("https://umcelpasocareers.hctsportals.com/jobs/search",
+        25 a page) or an older Position Manager one
+        ("https://pm.healthcaresource.com/CS/caromont", one search call); `query` is the
+        portal's keyword search. Throws, caller-fixable, when the URL is neither.
         """
 
 class Prv_heatherwood(Protocol):
@@ -174141,6 +174679,26 @@ class Prv_homedepot(Protocol):
     """The Home Depot: product search, product details and reviews, store stock and
     fulfillment, guest cart, and the signed-in account's orders and lists.
     """
+
+    async def findStores(self, args: Prv_homedepot_HomeDepotFindStoresArgs_In, /) -> Prv_homedepot_HomeDepotStoreList_Out:
+        """Finds the Home Depot stores nearest a ZIP code or coordinates, nearest first: store id,
+        address, phones, hours, services and distance. A city name is not taken.
+        """
+
+    async def getStore(self, args: Prv_homedepot_HomeDepotGetStoreArgs_In, /) -> Prv_homedepot_HomeDepotStore_Out:
+        """Reads one Home Depot store by its store id: address, phones, opening hours and services
+        offered (tool rental, key cutting, propane).
+        """
+
+    async def listBrands(self, args: Prv_homedepot_HomeDepotListBrandsArgs_In | None = None, /) -> Prv_homedepot_HomeDepotBrandPage_Out:
+        """Lists the brands Home Depot carries, or those whose name has the words of `query`, 200
+        at a time, each with its brand page's URL.
+        """
+
+    async def listProductOffers(self, args: Prv_homedepot_HomeDepotListProductOffersArgs_In | None = None, /) -> Prv_homedepot_HomeDepotOfferPage_Out:
+        """Lists the products on Home Depot's Special Values pages, of everything or one category,
+        a page at a time, with price and regular price (equal where an item is not marked down).
+        """
 
     async def listCategories(self, args: Prv_homedepot_HomeDepotListCategoriesArgs_In | None = None, /) -> Prv_homedepot_HomeDepotCategoryList_Out:
         """Lists Home Depot's departments, or with `category` the sub-categories of one, each with
@@ -175081,8 +175639,8 @@ class Prv_icims(Protocol):
     """
 
     async def listJobs(self, company: str, options: Prv_icims_IcimsListOptions_In | None = None, /) -> Prv_icims_IcimsBoard_Out:
-        """Open jobs on one iCIMS career portal, live, read a results page at a time until
-        `maxJobs` (default 500). `company` is the portal URL
+        """Open jobs on one iCIMS career portal, live, `maxJobs` at a time (default 500; go on with
+        `after: coverage.nextCursor`). `company` is the portal URL
         ("https://careers-northside.icims.com/jobs/search"); `query` is iCIMS's keyword search
         (every word must match). Throws, caller-fixable, when the URL is not an iCIMS portal.
         """
@@ -176116,8 +176674,8 @@ class Prv_infor_cloudsuite(Protocol):
     """
 
     async def listJobs(self, company: str, options: Prv_infor_cloudsuite_InforCloudSuiteListOptions_In | None = None, /) -> Prv_infor_cloudsuite_InforCloudSuiteBoard_Out:
-        """Open jobs on one Infor CloudSuite HCM job board, live, until `maxJobs` (default 200, at
-        most 1000). `company` is the board URL
+        """Open jobs on one Infor CloudSuite HCM job board, live, `maxJobs` at a time (default 200,
+        at most 1000); go on with `after: coverage.nextCursor`. `company` is the board URL
         ("https://css-leememorial-prd.inforcloudsuite.com/hcm/Jobs/form/JobBoard(1000,EXTERNAL).JobSearchCompositeForm?csk.JobBoard=EXTERNAL&csk.HROrganization=1000");
         `query` is the board's fuzzy keyword filter (it also returns near titles). The board
         sends no count, so `total` is null unless the read reached its end. Throws,
@@ -176173,7 +176731,8 @@ class Prv_instacart(Protocol):
         """Lists what is on sale at a store right now — its Sales collection, with each product's
         regular and sale price and the coupon-style savings line Instacart shows. `maxDeals` up
         to 100, about all Instacart lists; the array also carries `coverage`, which says whether
-        `maxDeals` or Instacart cut it.
+        `maxDeals` or Instacart cut it, and `coverage.nextCursor` passed back as `after` gives
+        the next ones.
         """
 
     async def listDepartments(self, args: Prv_instacart_InstacartListDepartmentsArgs_In, /) -> list[Prv_instacart_InstacartDepartment_Out]:
@@ -177342,8 +177901,9 @@ class Prv_jazzhr(Protocol):
     async def listJobs(self, company: str, options: Prv_jazzhr_JazzhrListOptions_In | None = None, /) -> Prv_jazzhr_JazzhrBoard_Out:
         """Every open job on one company's JazzHR job board, live, with the company's name.
         `company` is the board link ("https://aerotech.applytojob.com/apply") or the code in it
-        ("aerotech"). `query` keeps the jobs whose title, department or place has every word.
-        Throws, caller-fixable, when JazzHR has no such board.
+        ("aerotech"). `query` keeps the jobs whose title, department or place has every word. A
+        `maxJobs` cut goes on with `after: coverage.nextCursor`. Throws, caller-fixable, when
+        JazzHR has no such board.
         """
 
 class Prv_jcrew(Protocol):
@@ -177531,10 +178091,10 @@ class Prv_jibe(Protocol):
     """
 
     async def listJobs(self, company: str, options: Prv_jibe_JibeListOptions_In | None = None, /) -> Prv_jibe_JibeBoard_Out:
-        """Open jobs on one iCIMS Universal Careers site, live, 100 a page until `maxJobs` (default
-        500). `company` is the careers-site URL ("https://jobs.wakemed.org/careers-home/jobs");
-        `query` is the site's keyword search. Throws, caller-fixable, when the host is not such
-        a site.
+        """Open jobs on one iCIMS Universal Careers site, live, `maxJobs` at a time (default 500);
+        go on with `after: coverage.nextCursor`. `company` is the careers-site URL
+        ("https://jobs.wakemed.org/careers-home/jobs"); `query` is the site's keyword search.
+        Throws, caller-fixable, when the host is not such a site.
         """
 
 class Prv_jlcpcb(Protocol):
@@ -177583,11 +178143,11 @@ class Prv_jobvite(Protocol):
     """
 
     async def listJobs(self, company: str, options: Prv_jobvite_JobviteListOptions_In | None = None, /) -> Prv_jobvite_JobviteBoard_Out:
-        """Open jobs on one company's Jobvite job board, live, up to `maxJobs` (default 500, at
-        most 2000), with the company's name. `company` is the board link
-        ("https://jobs.jobvite.com/ziffdavis/jobs") or the code in it ("ziffdavis"); `query` is
-        the board's own keyword search, which also reads descriptions, so filter titles after.
-        Throws, caller-fixable, when Jobvite has no such board.
+        """Open jobs on one company's Jobvite job board, live, `maxJobs` at a time (default 500, at
+        most 2000; go on with `after: coverage.nextCursor`), with the company's name. `company`
+        is the board link ("https://jobs.jobvite.com/ziffdavis/jobs") or the code in it
+        ("ziffdavis"); `query` is the board's own keyword search, which also reads descriptions,
+        so filter titles after. Throws, caller-fixable, when Jobvite has no such board.
         """
 
 class Prv_joinhoney(Protocol):
@@ -183269,8 +183829,9 @@ class Prv_meetup(Protocol):
 
     async def searchEvents(self, args: Prv_meetup_SearchEventsArgs_In, /) -> Prv_meetup_MeetupEventSearch_Out:
         """Searches meetup.com for upcoming events matching a topic, optionally near a location
-        code like "us--ny--New York". Returns the first page (~20) of events with time, venue,
-        group and RSVP count.
+        code like "us--ny--New York". Returns a page of up to about 20 events with time, venue,
+        group and RSVP count; pass `coverage.nextCursor` back as `after` (same query and
+        location) for the next page.
         """
 
     async def getGroup(self, args: Prv_meetup_GetGroupArgs_In, /) -> Prv_meetup_MeetupGroup_Out:
@@ -188238,8 +188799,8 @@ class Prv_oracle_recruiting(Protocol):
     """
 
     async def listJobs(self, company: str, options: Prv_oracle_recruiting_OracleRecruitingListOptions_In | None = None, /) -> Prv_oracle_recruiting_OracleRecruitingBoard_Out:
-        """Open jobs on one Oracle Recruiting Cloud career site, live, 50 a page until `maxJobs`
-        (default 500). `company` is the career-site URL
+        """Open jobs on one Oracle Recruiting Cloud career site, live, `maxJobs` at a time (default
+        500); go on with `after: coverage.nextCursor`. `company` is the career-site URL
         ("https://eohh.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"); `query`
         is Oracle's keyword search. Throws, caller-fixable, when the URL is not an Oracle
         Recruiting host.
@@ -189034,10 +189595,11 @@ class Prv_paycom(Protocol):
         or its /portal/<KEY>/career-page form); `query` is the board's own keyword filter.
         `details` (default true) also reads each posting, four at a time, for its pay, shift,
         category, street address and posted day — pass `details: false` for a faster list of
-        title, facility, city, state, ZIP and position type. `total` is the board's own count.
-        No matching job returns `jobs: []`. Errors start with a code word: `not_found` (no board
-        for that client key, caller-fixable), `source_down`, `rate_limited`, `captcha_gate`,
-        `login_required`, `schema_drift`.
+        title, facility, city, state, ZIP and position type. `total` is the board's own count;
+        `coverage` says when jobs were left, and `after: coverage.nextCursor` goes on from
+        there. No matching job returns `jobs: []`. Errors start with a code word: `not_found`
+        (no board for that client key, caller-fixable), `source_down`, `rate_limited`,
+        `captcha_gate`, `login_required`, `schema_drift`.
         """
 
 class Prv_paylocity(Protocol):
@@ -189052,7 +189614,9 @@ class Prv_paylocity(Protocol):
         ("https://recruiting.paylocity.com/recruiting/jobs/All/f263d6ee-3055-4d60-94ce-3c964d790daf");
         a company NAME cannot be turned into one, so find the board with
         `bowmark.job_search.atCompany`. `query` keeps the jobs whose title, department or place
-        has every word. Throws, caller-fixable, when Paylocity has no such board.
+        has every word. The whole board comes back unless you set `maxJobs`; `coverage` then
+        says when jobs were left, and `after: coverage.nextCursor` goes on. Throws,
+        caller-fixable, when Paylocity has no such board.
         """
 
 class Prv_paypal(Protocol):
@@ -189527,9 +190091,12 @@ class Prv_phenom(Protocol):
     async def listJobs(self, company: str, options: Prv_phenom_PhenomListOptions_In | None = None, /) -> Prv_phenom_PhenomBoard_Out:
         """Open jobs on one Phenom careers site, live, read 500 at a time (split by the board
         categories when bigger, so no job is missed or repeated) until `maxJobs` (default 500,
-        at most 2000). `company` is the careers-site URL ("https://jobs.bswhealth.com/us/en");
-        `query` is Phenom's own keyword search, which is fuzzy (it also matches skills), so
-        filter titles after. Throws, caller-fixable, when the host is not a Phenom careers site.
+        at most 2000). There is no cursor (the site keeps no stable order): the rest of a cut
+        list is reached with a larger `maxJobs` or a narrower `query`, and `coverage` says
+        whether it was cut. `company` is the careers-site URL
+        ("https://jobs.bswhealth.com/us/en"); `query` is Phenom's own keyword search, which is
+        fuzzy (it also matches skills), so filter titles after. Throws, caller-fixable, when the
+        host is not a Phenom careers site.
         """
 
 class Prv_pike13(Protocol):
@@ -190131,8 +190698,9 @@ class Prv_pixabay(Protocol):
     """
 
     async def searchImages(self, args: Prv_pixabay_SearchImagesArgs_In, /) -> Prv_pixabay_ImageSearchResult_Out:
-        """Searches Pixabay's free photos, illustrations, vectors and GIFs by keyword, returning
-        each hit with its creator, tags and posting date, plus the page count.
+        """Searches Pixabay's free photos, illustrations, vectors and GIFs by keyword, 100 hits at
+        a time, each with its creator, tags and posting date; go on with `after:
+        coverage.nextCursor`.
         """
 
     async def listMediaComments(self, args: Prv_pixabay_ListMediaCommentsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_pixabay_MediaComments_Out:
@@ -190151,8 +190719,8 @@ class Prv_pixabay(Protocol):
         """
 
     async def searchVideos(self, args: Prv_pixabay_SearchVideosArgs_In, /) -> Prv_pixabay_VideoSearchResult_Out:
-        """Searches Pixabay's free stock videos by keyword, returning each clip with its size,
-        length, creator and tags, plus the page count.
+        """Searches Pixabay's free stock videos by keyword, 100 clips at a time, each with its
+        size, length, creator and tags; go on with `after: coverage.nextCursor`.
         """
 
     async def listPopularSearches(self, /) -> Prv_pixabay_PopularSearchesResult_Out:
@@ -190165,9 +190733,10 @@ class Prv_pixabay(Protocol):
         and page URL. Needs the caller signed in to Pixabay.
         """
 
-    async def listCollections(self, /) -> Prv_pixabay_CollectionCardsResult_Out:
-        """Lists Pixabay's curated collections, each with its title, item count, thumbnail and page
-        URL. Pass a collection's url to getCollection.
+    async def listCollections(self, args: Prv_pixabay_ListCollectionsArgs_In | None = None, /) -> Prv_pixabay_CollectionCardsResult_Out:
+        """Lists Pixabay's curated collections a page at a time, each with its title, item count,
+        thumbnail and page URL; go on with `after: coverage.nextCursor`. Pass a collection's url
+        to getCollection.
         """
 
     async def getCollection(self, args: Prv_pixabay_GetCollectionArgs_In, /) -> Prv_pixabay_CollectionDetail_Out:
@@ -190177,7 +190746,8 @@ class Prv_pixabay(Protocol):
 
     async def search3dModels(self, args: Prv_pixabay_Search3dModelsArgs_In, /) -> Prv_pixabay_Model3dSearchResult_Out:
         """Searches Pixabay's free 3D models by keyword, returning each model with its preview
-        renders, creator and tags, plus the page count.
+        renders, creator and tags; `coverage` says whether there are more (`after:
+        coverage.nextCursor`).
         """
 
     async def getVideo(self, args: Prv_pixabay_GetVideoArgs_In, /) -> Prv_pixabay_VideoDetail_Out:
@@ -190186,13 +190756,13 @@ class Prv_pixabay(Protocol):
         """
 
     async def searchMusic(self, args: Prv_pixabay_SearchAudioArgs_In, /) -> Prv_pixabay_AudioSearchResult_Out:
-        """Searches Pixabay's free music tracks by keyword, returning each track with its length,
-        creator, tags and a playable preview, plus the page count.
+        """Searches Pixabay's free music tracks by keyword, 20 at a time, each with its length,
+        creator, tags and a playable preview; go on with `after: coverage.nextCursor`.
         """
 
     async def searchSoundEffects(self, args: Prv_pixabay_SearchAudioArgs_In, /) -> Prv_pixabay_AudioSearchResult_Out:
-        """Searches Pixabay's free sound effects by keyword, returning each clip with its length,
-        creator, tags and a playable preview, plus the page count.
+        """Searches Pixabay's free sound effects by keyword, 20 at a time, each with its length,
+        creator, tags and a playable preview; go on with `after: coverage.nextCursor`.
         """
 
     async def getAudio(self, args: Prv_pixabay_GetAudioArgs_In, /) -> Prv_pixabay_AudioDetail_Out:
@@ -190211,8 +190781,8 @@ class Prv_pixabay(Protocol):
         """
 
     async def listUserMedia(self, args: Prv_pixabay_ListUserMediaArgs_In, /) -> Prv_pixabay_UserMediaPage_Out:
-        """Lists one page (60 items) of a creator's uploads across media types, with paging counts.
-        Pass `page` to walk on.
+        """Lists a creator's uploads across media types, 60 at a time; go on with `after:
+        coverage.nextCursor`.
         """
 
     async def getUser(self, args: Prv_pixabay_GetUserArgs_In, /) -> Prv_pixabay_UserProfile_Out:
@@ -192300,7 +192870,8 @@ class Prv_radancy(Protocol):
     async def listJobs(self, company: str, options: Prv_radancy_RadancyListOptions_In | None = None, /) -> Prv_radancy_RadancyBoard_Out:
         """Open jobs on one TalentBrew careers site, live, up to `maxJobs` (default 1000, at most
         2000). `company` is the site URL ("https://careers.akronchildrens.org/search-jobs");
-        `query` is the site's keyword search. Throws, caller-fixable, when the host does not
+        `query` is the site's keyword search. `coverage` says when jobs were left, and `after:
+        coverage.nextCursor` goes on from there. Throws, caller-fixable, when the host does not
         answer the TalentBrew search page.
         """
 
@@ -199418,7 +199989,10 @@ class Prv_successfactors(Protocol):
         ("https://careers.ey.com"); a link under a brand's own path
         ("https://careers.ebscoind.com/EXCO/search/") lists that brand alone. `query` is the
         site's own keyword search, which also reads descriptions, so filter titles after.
-        Throws, caller-fixable, when the address is not a SuccessFactors career site.
+        `coverage` says when jobs were left, and `after: coverage.nextCursor` goes on from
+        there; a list read in parts can repeat or miss a few, so a `maxJobs` of at least `total`
+        is the sure way to all of it. Throws, caller-fixable, when the address is not a
+        SuccessFactors career site.
         """
 
 class Prv_suitsupply(Protocol):
@@ -199882,8 +200456,8 @@ class Prv_taleo(Protocol):
     """
 
     async def listJobs(self, company: str, options: Prv_taleo_TaleoListOptions_In | None = None, /) -> Prv_taleo_TaleoBoard_Out:
-        """Open jobs on one Taleo career section, live, paged 25 at a time until `maxJobs` (default
-        500). `company` is the section URL
+        """Open jobs on one Taleo career section, live, `maxJobs` at a time (default 500; go on
+        with `after: coverage.nextCursor`). `company` is the section URL
         ("https://utsw.taleo.net/careersection/2/jobsearch.ftl"); `query` is Taleo's own keyword
         search, which is fuzzy, so filter titles after. Throws, caller-fixable, when the URL is
         not a Taleo career section.
@@ -204200,8 +204774,8 @@ class Prv_ukg_recruiting(Protocol):
     """
 
     async def listJobs(self, company: str, options: Prv_ukg_recruiting_UkgRecruitingListOptions_In | None = None, /) -> Prv_ukg_recruiting_UkgRecruitingBoard_Out:
-        """Open jobs on one UKG Pro Recruiting job board, live, until `maxJobs` (default 200, at
-        most 1000), 50 a request. `company` is the board URL
+        """Open jobs on one UKG Pro Recruiting job board, live, `maxJobs` at a time (default 200,
+        at most 1000); go on with `after: coverage.nextCursor`. `company` is the board URL
         ("https://recruiting.ultipro.com/MEA1004MEVM/JobBoard/d561e1d3-aa5e-4c1b-bcf5-5319c6abdcac");
         `query` is the board's fuzzy keyword filter (it also returns near titles). `total` is
         the board's own count for the query. Throws, caller-fixable, when the URL names no
@@ -207996,8 +208570,9 @@ class Prv_workday(Protocol):
     """
 
     async def listJobs(self, company: str, options: Prv_workday_WorkdayListOptions_In | None = None, /) -> Prv_workday_WorkdayBoard_Out:
-        """Open jobs on one company's Workday careers site, live, paged until `maxJobs` (default
-        500). `company` is the careers-site URL the company links to
+        """Open jobs on one company's Workday careers site, live, `maxJobs` at a time (default
+        500); go on with `after: coverage.nextCursor` (Workday serves no posting past its
+        2000th). `company` is the careers-site URL the company links to
         ("https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite") or the company's name
         ("NVIDIA"); a name is resolved by asking every Workday pod for that tenant and trying
         the site names Workday customers commonly use, so a company with an unusual site name
@@ -209750,22 +210325,25 @@ class Prv_youtube(Protocol):
         watch/shorts/embed/live/youtu.be URL, exactly as `getTranscript` takes it.
         """
 
-    async def listComments(self, input: Prv_youtube_listComments_input_u0_In | Prv_youtube_listComments_input_u1_In, /) -> Prv_youtube_YoutubeCommentPage_Out:
+    async def listComments(self, input: Prv_youtube_listComments_input_u0_In | Prv_youtube_listComments_input_u1_In | Prv_youtube_listComments_input_u2_In, /) -> Prv_youtube_YoutubeCommentPage_Out:
         """What people said under a video — each comment's author, text, like count (YouTube's own
         abbreviated text, e.g. "316K"), how long ago it was posted, its reply count, and whether
         the thread is pinned or was hearted by the creator. `sortBy` picks YouTube's own "Top"
-        or "Newest" ordering (default Top) on the first call; pass back `continuation` alone —
-        no `video` needed, it is self-contained — to read the next page. `continuation` is null
-        once there are no more pages. A video whose owner turned comments off answers normally
-        with `comments: []`, `commentsDisabled: true` and a `warnings` line, not an error.
+        or "Newest" ordering (default Top) on the first call; `coverage` says whether these
+        comments are all of them: pass `coverage.nextCursor` back alone as `after` (no `video`
+        needed, it is self-contained) for the next page; it is null when there is none
+        (`continuation` is the same token). A video whose owner turned comments off answers
+        normally with `comments: []`, `commentsDisabled: true` and a `warnings` line, not an
+        error.
         """
 
-    async def listCommentReplies(self, input: Prv_youtube_listCommentReplies_input_In, /) -> Prv_youtube_YoutubeCommentReplyPage_Out:
+    async def listCommentReplies(self, input: Prv_youtube_listCommentReplies_input_u0_In | Prv_youtube_listCommentReplies_input_u1_In, /) -> Prv_youtube_YoutubeCommentReplyPage_Out:
         """The replies under one comment thread, which YouTube hides behind a "N replies" button
         and never ships with the thread itself. `continuation` is a thread's own
         `repliesContinuation` off a `listComments` row (null when it has no replies) for the
-        first page, or this function's own returned `continuation` for the next one; it is null
-        once there are no more pages. Each reply carries its author, text, like count and
+        first page. `coverage` says whether these replies are all of them: pass
+        `coverage.nextCursor` back as `after` for the next page; it is null when there is none
+        (`continuation` is the same token). Each reply carries its author, text, like count and
         whether the creator hearted it — no reply count or pinned flag, since a reply cannot
         itself be a thread or be pinned.
         """
@@ -209780,13 +210358,14 @@ class Prv_youtube(Protocol):
         Comments that are turned off answer an empty page with `disabled: true`.
         """
 
-    async def listRelatedVideos(self, input: Prv_youtube_listRelatedVideos_input_u0_In | Prv_youtube_listRelatedVideos_input_u1_In, /) -> Prv_youtube_YoutubeRelatedVideoPage_Out:
+    async def listRelatedVideos(self, input: Prv_youtube_listRelatedVideos_input_u0_In | Prv_youtube_listRelatedVideos_input_u1_In | Prv_youtube_listRelatedVideos_input_u2_In, /) -> Prv_youtube_YoutubeRelatedVideoPage_Out:
         """The videos YouTube itself puts next to this one — the "up next" rail — each with its id,
         title, channel, YouTube's own abbreviated view-count text (e.g. "206M", without the word
         "views"), upload age, length and thumbnail. `video` is a bare 11-character video id or
-        any watch/shorts/embed/live/youtu.be URL, exactly as `getTranscript` takes it. Pass back
-        `continuation` alone — no `video` needed — to read the next page; it is null once
-        YouTube offers no further "Show more", which some videos never do even on page 1.
+        any watch/shorts/embed/live/youtu.be URL, exactly as `getTranscript` takes it.
+        `coverage` says whether these rows are the whole rail: pass `coverage.nextCursor` back
+        alone as `after` (no `video` needed) for the next page; it is null once YouTube offers
+        no further "Show more", which some videos never do even on page 1.
         """
 
     async def listChapters(self, input: Prv_youtube_listChapters_input_In, /) -> list[Prv_youtube_YoutubeChapter_Out]:
@@ -209880,28 +210459,30 @@ class Prv_youtube(Protocol):
         carries no panel at all they come back null/empty rather than throwing.
         """
 
-    async def listChannelVideos(self, input: Prv_youtube_listChannelVideos_input_u0_In | Prv_youtube_listChannelVideos_input_u1_In, /) -> Prv_youtube_YoutubeChannelVideoPage_Out:
+    async def listChannelVideos(self, input: Prv_youtube_listChannelVideos_input_u0_In | Prv_youtube_listChannelVideos_input_u1_In | Prv_youtube_listChannelVideos_input_u2_In, /) -> Prv_youtube_YoutubeChannelVideoPage_Out:
         """What a channel has published, newest first and paged — each video's id, url, title,
         YouTube's own abbreviated view-count text (e.g. "101M views"), rounded upload-age
         bucket, length and thumbnail. Equal older `publishedAgeSeconds` values mean YouTube gave
         the same rounded phrase, not the same upload time; call `getVideo` for its exact
         `uploadDate`. `channel` takes a channel id, an @handle, or a channel URL, exactly as
-        `getChannel` does — not a plain name, which `findChannel` resolves first. Pass back
-        `continuation` alone — no `channel` needed — to read the next page; it is null once
-        there are no more pages.
+        `getChannel` does — not a plain name, which `findChannel` resolves first. `coverage`
+        says whether these rows are the whole list: pass `coverage.nextCursor` back alone as
+        `after` (no `channel` needed) for the next page; it is null when there is none
+        (`continuation` is the same token).
         """
 
-    async def listChannelShorts(self, input: Prv_youtube_listChannelShorts_input_u0_In | Prv_youtube_listChannelShorts_input_u1_In, /) -> Prv_youtube_YoutubeChannelShortPage_Out:
+    async def listChannelShorts(self, input: Prv_youtube_listChannelShorts_input_u0_In | Prv_youtube_listChannelShorts_input_u1_In | Prv_youtube_listChannelShorts_input_u2_In, /) -> Prv_youtube_YoutubeChannelShortPage_Out:
         """What a channel has published to its Shorts tab, in the site's own order and paged — each
         short's id, its `/shorts/<id>` url, title, and YouTube's own abbreviated view-count text
         (e.g. "13M views"). `channel` takes a channel id, an @handle, or a channel URL, exactly
         as `listChannelVideos` does. A Short's own page carries no publish date and no length
         anywhere in the site's data — YouTube does not publish either for this tab, so neither
-        field exists on the row. Pass back `continuation` alone — no `channel` needed — to read
-        the next page; it is null once there are no more pages.
+        field exists on the row. `coverage` says whether these rows are the whole list: pass
+        `coverage.nextCursor` back alone as `after` (no `channel` needed) for the next page; it
+        is null when there is none (`continuation` is the same token).
         """
 
-    async def listChannelLiveStreams(self, input: Prv_youtube_listChannelLiveStreams_input_u0_In | Prv_youtube_listChannelLiveStreams_input_u1_In, /) -> Prv_youtube_YoutubeChannelLiveStreamPage_Out:
+    async def listChannelLiveStreams(self, input: Prv_youtube_listChannelLiveStreams_input_u0_In | Prv_youtube_listChannelLiveStreams_input_u1_In | Prv_youtube_listChannelLiveStreams_input_u2_In, /) -> Prv_youtube_YoutubeChannelLiveStreamPage_Out:
         """A channel's Live tab, paged — upcoming, in-progress and past broadcasts, in the site's
         own order. Each row carries `status` (`"upcoming" | "live" | "ended"`): upcoming carries
         `watching` as a waiting-room count and `scheduledFor`; live carries `watching` as a
@@ -209910,22 +210491,24 @@ class Prv_youtube(Protocol):
         @handle, or a channel URL, exactly as `listChannelVideos` does. A channel that has never
         streamed carries no Live tab at all — YouTube answers with its Home tab instead — which
         reads back as `{ streams: [], continuation: null }`, the same empty page a channel with
-        a Live tab and zero streams on it would return. Pass back `continuation` alone — no
-        `channel` needed — to read the next page; it is null once there are no more pages.
+        a Live tab and zero streams on it would return. `coverage` says whether these rows are
+        the whole list: pass `coverage.nextCursor` back alone as `after` (no `channel` needed)
+        for the next page; it is null when there is none (`continuation` is the same token).
         """
 
-    async def listChannelPlaylists(self, input: Prv_youtube_listChannelPlaylists_input_u0_In | Prv_youtube_listChannelPlaylists_input_u1_In, /) -> Prv_youtube_YoutubeChannelPlaylistPage_Out:
+    async def listChannelPlaylists(self, input: Prv_youtube_listChannelPlaylists_input_u0_In | Prv_youtube_listChannelPlaylists_input_u1_In | Prv_youtube_listChannelPlaylists_input_u2_In, /) -> Prv_youtube_YoutubeChannelPlaylistPage_Out:
         """The playlists a channel has published, in the site's own order and paged — each one's
         id, its `/playlist?list=<id>` url, title, YouTube's own badge text ("197 videos", or "20
         episodes" for a podcast the channel runs, which lives on this same tab), and its
         "Updated …" stat with the prefix stripped ("today", "5 days ago") — null when a playlist
         carries no update stat at all. `channel` takes a channel id, an @handle, or a channel
         URL, exactly as `listChannelVideos` does. The door from a channel to `getPlaylist` and
-        `listPlaylistVideos`. Pass back `continuation` alone — no `channel` needed — to read the
-        next page; it is null once there are no more pages.
+        `listPlaylistVideos`. `coverage` says whether these rows are the whole list: pass
+        `coverage.nextCursor` back alone as `after` (no `channel` needed) for the next page; it
+        is null when there is none (`continuation` is the same token).
         """
 
-    async def listChannelPosts(self, input: Prv_youtube_listChannelPosts_input_u0_In | Prv_youtube_listChannelPosts_input_u1_In, /) -> Prv_youtube_YoutubeChannelPostPage_Out:
+    async def listChannelPosts(self, input: Prv_youtube_listChannelPosts_input_u0_In | Prv_youtube_listChannelPosts_input_u1_In | Prv_youtube_listChannelPosts_input_u2_In, /) -> Prv_youtube_YoutubeChannelPostPage_Out:
         """A channel's Community tab — the text, image and poll posts a creator writes between
         uploads, never appearing on any video tab. Each post carries its author, plain text,
         YouTube's own relative age ("2 weeks ago", "(edited)" appended on an edited post),
@@ -209935,18 +210518,20 @@ class Prv_youtube(Protocol):
         viewer), `{ kind: "video", videoId, title }` (a video the channel shared into the tab,
         which can belong to another channel entirely) — or `null` for a text-only post.
         `channel` takes a channel id, an @handle, or a channel URL, exactly as
-        `listChannelVideos` does. Pass back `continuation` alone — no `channel` needed — to read
-        the next page; it is null once there are no more pages.
+        `listChannelVideos` does. `coverage` says whether these rows are the whole list: pass
+        `coverage.nextCursor` back alone as `after` (no `channel` needed) for the next page; it
+        is null when there is none (`continuation` is the same token).
         """
 
-    async def searchWithinChannel(self, input: Prv_youtube_searchWithinChannel_input_u0_In | Prv_youtube_searchWithinChannel_input_u1_In, /) -> Prv_youtube_YoutubeChannelSearchPage_Out:
+    async def searchWithinChannel(self, input: Prv_youtube_searchWithinChannel_input_u0_In | Prv_youtube_searchWithinChannel_input_u1_In | Prv_youtube_searchWithinChannel_input_u2_In, /) -> Prv_youtube_YoutubeChannelSearchPage_Out:
         """Search one channel's own videos rather than the whole site — the search box on a channel
         page. Returns the same video rows `search` does (id, url, title, channel, upload age,
         length, views), scoped to that channel and paged. `channel` takes a channel id, an
         @handle, or a channel URL, exactly as `listChannelVideos` does. A channel with no match
-        at all answers a real, honest empty page rather than throwing. Pass back `continuation`
-        alone — no `channel`/`query` needed — to read the next page; it is null once there are
-        no more pages.
+        at all answers a real, honest empty page rather than throwing. `coverage` says whether
+        these rows are the whole list: pass `coverage.nextCursor` back alone as `after` (no
+        `channel`/`query` needed) for the next page; it is null when there is none
+        (`continuation` is the same token).
         """
 
     async def getPlaylist(self, input: Prv_youtube_getPlaylist_input_In, /) -> Prv_youtube_YoutubePlaylist_Out:
@@ -209958,13 +210543,15 @@ class Prv_youtube(Protocol):
         channelId.slice(2)`.
         """
 
-    async def listPlaylistVideos(self, input: Prv_youtube_listPlaylistVideos_input_u0_In | Prv_youtube_listPlaylistVideos_input_u1_In, /) -> Prv_youtube_YoutubePlaylistVideoPage_Out:
+    async def listPlaylistVideos(self, input: Prv_youtube_listPlaylistVideos_input_u0_In | Prv_youtube_listPlaylistVideos_input_u1_In | Prv_youtube_listPlaylistVideos_input_u2_In, /) -> Prv_youtube_YoutubePlaylistVideoPage_Out:
         """The videos inside a playlist, in the playlist's own order and paged — each video's id,
         url, title, the channel that PUBLISHED it (not necessarily the playlist owner),
         YouTube's own abbreviated view-count text, upload age, length and thumbnail. `playlist`
         takes the same id or URL `getPlaylist` does, including a channel's Uploads playlist
-        (`"UU" + channelId.slice(2)`). Pass back `continuation` alone — no `playlist` needed —
-        to read the next page; it is null once there are no more pages.
+        (`"UU" + channelId.slice(2)`). `coverage` says whether these rows are the whole list:
+        pass `coverage.nextCursor` back alone as `after` (no `playlist` needed) for the next
+        page; it is null when there is none (`continuation` is the same token). On the first
+        page `coverage.available` is the playlist's own video count.
         """
 
     async def listHomeFeed(self, input: Prv_youtube_listHomeFeed_input_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_youtube_YoutubeSearchVideo_Out]:
@@ -210148,8 +210735,9 @@ class Prv_youtube(Protocol):
     async def listMyVideos(self, input: Prv_youtube_listMyVideos_input_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_youtube_YoutubeMyVideoPage_Out:
         """The videos on the signed-in account's OWN channel, newest first, as YouTube Studio lists
         them — private and unlisted ones included, each with its privacy and processing status.
-        `limit` is 1-100 (default 30); pass `nextPageToken` back as `pageToken` for more. NEEDS
-        A SIGN-IN — call `bowmark.video_library.myVideos` rather than this directly.
+        `limit` is 1-100 (default 30); `coverage` says whether these are all of them: pass
+        `coverage.nextCursor` back as `after` for more (`nextPageToken` is the same token).
+        NEEDS A SIGN-IN — call `bowmark.video_library.myVideos` rather than this directly.
         """
 
     async def uploadVideo(self, input: Prv_youtube_uploadVideo_input_In, opts: ConnectionOption | None = None, /) -> Prv_youtube_YoutubeUploadedVideo_Out:
@@ -211037,6 +211625,7 @@ class BowmarkProviders(Protocol):
     collegeboard: Prv_collegeboard
     comeet: Prv_comeet
     community_make_com: Prv_community_make_com
+    community_n8n_io: Prv_community_n8n_io
     companies_house: Prv_companies_house
     compass_living: Prv_compass_living
     completehomewarranty_com: Prv_completehomewarranty_com

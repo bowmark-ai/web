@@ -26,6 +26,9 @@
 //               that state's filing
 //   candidates  other registered entities with the same name (other states or countries), when the
 //               registered one could not be told from them by `state`
+//   relatedCompanies  Colorado only: other companies with the same registered agent at the same
+//               business address or under this business's name (name, status, formed, address),
+//               usually the owner's. null when not checked
 //   sec         { public: true, cik, ticker, name, filings: [...], annual: { revenue,
 //               netIncome, ... } } for a company listed with the SEC, else { public: false }
 //   missing     "entity" when no register holds it, "formed" when the register hides the date,
@@ -211,6 +214,71 @@ if (usState && (!entity || entity.jurisdictionCode === stateCode)) {
   }
 }
 
+// ── Colorado: the registered agent's other companies ────────────────────────────────────────
+// Colorado publishes its whole business register, and a small company's agent is usually its owner.
+// Another company with that agent AT THE SAME BUSINESS ADDRESS is theirs. A shared name alone is a
+// stranger, and a shared agent address alone is a lawyer's or accountant's client.
+const AGENT_FILES_FOR_OTHERS = 25;
+const PAGE = 500;
+const coRows = async (where) => {
+  const url = `https://data.colorado.gov/resource/4ykn-tg5h.json?$where=${encodeURIComponent(where)}&$order=${encodeURIComponent("entityformdate DESC")}&$limit=${PAGE}`;
+  const page = await bowmark.read.page(url);
+  const body = page?.json ?? JSON.parse(String(page?.content ?? "").replace(/^```\w*\n?|```[\s\S]*$/g, "").trim() || "null");
+  if (!Array.isArray(body)) throw new Error("the Colorado register did not return a list");
+  // A cut list cannot say a name is unique or that these are all of them.
+  if (body.length >= PAGE) throw new Error("too many rows to tell them apart");
+  return body;
+};
+const soql = (s) => text(s).toUpperCase().replace(/'/g, "''");
+// The register writes a lapsed company as "Acme LLC, Delinquent March 1, 2024".
+const registerName = (n) => text(n).replace(/,\s*(delinquent|dissolved)\b.*$/i, "");
+// "404 Ballard Cir", "Silt" -> one key. A first line with no number ("Attorney at Law") is a care-of
+// address, not the business's own. A second line that restates the first is dropped, a suite is kept.
+const businessAddress = (r) => {
+  const first = text(r.principaladdress1);
+  if (!/\d/.test(first) || !text(r.principalcity)) return "";
+  const second = text(r.principaladdress2);
+  const unit = second.split(/\s+/)[0] === first.split(/\s+/)[0] ? "" : second;
+  return `${first} ${unit} ${r.principalcity}`.toUpperCase().replace(/[.,#]/g, " ").replace(/\s+/g, " ").trim();
+};
+const sameMiddle = (a, b) => !text(a.agentmiddlename) || !text(b.agentmiddlename) || text(a.agentmiddlename)[0].toUpperCase() === text(b.agentmiddlename)[0].toUpperCase();
+let relatedCompanies = null;
+if ((entity ? entity.jurisdictionCode : stateCode) === "us_co") {
+  try {
+    const number = /^\d+$/.test(entity?.companyNumber ?? "") ? entity.companyNumber : "";
+    const legal = entity?.legalName || company;
+    const words = norm(legal).split(" ").filter(Boolean);
+    const rows = number ? await coRows(`entityid='${number}'`) : words.length ? await coRows(`upper(entityname) like '%${words.map(soql).join("%")}%'`) : [];
+    const own = rows.filter((r) => number || sameName(registerName(r.entityname), legal));
+    const mine = own.length === 1 ? own[0] : null;
+    const here = mine ? businessAddress(mine) : "";
+    if (here && text(mine.agentfirstname) && text(mine.agentlastname) && !text(mine.agentorganizationname)) {
+      const agent = `${text(mine.agentfirstname)} ${text(mine.agentlastname)}`;
+      // Or the same agent under this business's own name ("Tacos Los Rorros 2", a second location).
+      const tradeName = words.length > 1 ? ` ${words.join(" ")} ` : "";
+      const theirs = (await coRows(`upper(agentfirstname)='${soql(mine.agentfirstname)}' AND upper(agentlastname)='${soql(mine.agentlastname)}'`))
+        .filter((r) => r.entityid !== mine.entityid && sameMiddle(r, mine) && (businessAddress(r) === here || (tradeName && ` ${norm(registerName(r.entityname))} `.includes(tradeName))));
+      if (theirs.length > AGENT_FILES_FOR_OTHERS) {
+        warnings.push(`${agent} is the registered agent of ${theirs.length} companies at that address, too many to call them the owner's.`);
+      } else {
+        relatedCompanies = theirs.map((r) => ({
+          name: registerName(r.entityname),
+          companyNumber: text(r.entityid) || null,
+          status: text(r.entitystatus) || null,
+          active: /^(good standing|exists)$/i.test(text(r.entitystatus)),
+          formed: text(r.entityformdate).slice(0, 10) || null,
+          address: [r.principaladdress1, r.principaladdress2, r.principalcity].map(text).filter(Boolean).join(", "),
+          agent,
+          matchedBy: businessAddress(r) === here ? "same registered agent at the same business address" : "same registered agent, under this business's name",
+        }));
+      }
+    }
+  } catch (err) {
+    failed.push("related-companies");
+    warnings.push(`The Colorado register could not be read for related companies: ${why(err)}.`);
+  }
+}
+
 // ── SEC: public, or not ─────────────────────────────────────────────────────────────────────
 let sec = { public: false };
 if (secRes.status === "fulfilled") {
@@ -247,4 +315,4 @@ if (secRes.status === "fulfilled") {
   warnings.push(`SEC EDGAR did not answer: ${why(secRes.reason)}.`);
 }
 
-return { company, entity, candidates, sec, missing, failed, warnings };
+return { company, entity, candidates, relatedCompanies, sec, missing, failed, warnings };

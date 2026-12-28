@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,272 sites, generated 2026-12-28.
+# Every website Bowmark covers and the functions it has: 186,273 sites, generated 2026-12-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1057,7 +1057,6 @@
 = 2b5343a0 addToCart#e0bbdb92 createCart#50771620 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#809c29e8 removeFromCart#f614f8bb resolveUrl#2ae161e6 searchProducts#5ac04471
 = 2b5953df query_docs_filesystem_viggle_api#1c279d62 search_viggle_api#c9c7e4de submit_feedback#7fd329e5
 = 2b6644df account_connect#4682525a describe_tools#43651432 document_access_options#9af93903 document_create#63d70b7f document_delete#3f333e6c document_download_url#25a65bf5 document_editor_url#25a65bf5 document_fill#2b29dc6a document_get_design#25a65bf5 document_list#68283ddb document_remove_photo#3f333e6c document_remove_signature#3f333e6c document_render_preview#25a65bf5 document_set_design#021b0a30 document_set_locale#a81c3d72 document_set_photo#d9daf889 document_set_signature#d9daf889 document_set_template#debf23bd document_set_title#4963ddef record_add#2d89dea9 record_delete#2649145a record_move#c193f6cb record_update_field#a892982a section_add#d6509e4f section_add_field#ee19cf4f section_clear#c413f901 section_get#c603dda0 section_list#25a65bf5 section_move#2ec78b9e section_remove#c413f901 section_remove_field#5d024509 section_rename#95dabf4c section_rename_field#ce68ee25 section_schema#c603dda0 section_set_layout#2a5c3a63 start_session#d40a3078 template_list#25a65bf5
-= 2b699cba getCreator getIntegration getIntegrationCategory getIntegrationPairing getWorkflow listCreators listIntegrationCategories listWorkflowApps listWorkflowCategories searchIntegrationPairings searchIntegrations searchWorkflows
 = 2b84ceb9 getCachedCurrency#36bfe66c getHyvaCategoryAttribute#672dc9df getHyvaCmsBlock#98e3e79b getHyvaCmsPage#bc205981 getHyvaMenu#bad87508 getHyvaProductAttribute#cf9f10fe getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmMostviewedBundlePacks#0b657af3 listAmMostviewedGroups#9631576d listCategories#36bfe66c listCategoryProducts#f692c99c listHyvaCmsBlocks#bfbad757 listHyvaMenus#0bcea1f8 listPickupLocations#c8bb71b4 read#d168be43 resolveUrl#2ae161e6 searchAmFaqCategories#2c6d01bf searchAmFaqQuestions#adaff7e1 searchProducts#957dc5d9 searchViewMoreFilter#b5c6d43a
 = 2b85e0e0 dhi_create_mirror#76cd0616 dhi_get_image_attestations#1f55f81e dhi_get_image_cves#b5b66827 dhi_get_image_details#eb9d3b41 dhi_get_image_packages#9c4707dd dhi_get_repository#46cfdbaf dhi_get_tag_definition#ff6e383c dhi_list_mirrors#95ac369e dhi_list_repositories#f301d054 dhi_remove_mirror#4fca099d
 = 2b86a4dc create_envelope#1efe4fbe create_envelope_from_template#496d49a0 download_bundle_pdf#b0298a5b get_api_status#6579a11e get_bundle_files#69474cf0 get_envelope_details#a77dbf0d get_signer_status#a77dbf0d list_document_templates#6579a11e search_envelopes#2a7230fe
@@ -2967,6 +2966,7 @@
 = 7b58657e calculate_deposit_earnings_difference#0323eb24 check_auto_carrier_quality#8a9ef271 compare_auto_quotes#98eb2a85 compare_deposit_options#f5de2223 compare_home_equity_payments#e00c233c get_cd_rates#5c155824 get_mortgage_rates#9345f5a1 get_rate_watch_report#0c4ca3db get_reverse_mortgage_rates#c2ac73d0 get_savings_rates#48a8a57a get_state_auto_benchmarks#c51cfe38 match_live_offers#38b9f638
 = 7b61b1c6 page_search#ab7b689f site_search#ab7b689f
 = 7b674ac0 get_blog_post#cf4c0c44 get_certificate#18f7721b get_course#ff827d3d get_learning_path#65898666 get_lesson_written_content#08384f5a get_pricing#0ba0e4b5 list_blog_posts#eeac2b6e list_featured_blog_posts#daea6ffc list_featured_courses#daea6ffc list_learning_paths#daea6ffc list_lessons_with_written_content#e24c908c list_recent_blog_posts#2d3e1952 search_courses#001de94b
+= 7b6e6f91 getCreator getIntegration getIntegrationCategory getIntegrationPairing getTopic getWorkflow listCreators listIntegrationCategories listLatestTopics listWorkflowApps listWorkflowCategories searchIntegrationPairings searchIntegrations searchTopics searchWorkflows
 = 7b7a1909 batch_companies#aa2cae5a batch_properties#12039987 fetch#136c26d5 find_company#6552686b find_connections#b8da177a get_account_status#a6449078 get_auditor_portfolio#abac4373 get_company_annual_report#2d7fb12a get_company_benchmark#abac4373 get_company_current_management#5661a3d6 get_company_current_owners#5661a3d6 get_company_dossier#251a2a95 get_company_employment#85d7b4ed get_company_financials#9548650b get_company_history#074aa7a9 get_company_latest_financials#85f48d2d get_company_management#2fe1b90b get_company_ownership#abac4373 get_company_profile#abac4373 get_company_properties#497f2282 get_market_statistics#3240099c get_ownership_graph#36408116 get_person_network#5ad9f481 get_person_profile#d2773bc4 get_person_roles#e274cf81 get_property_bbr#0f6488fd get_property_dossier#0960652d get_property_owners#645e1f03 get_property_profile#0f6488fd get_property_trades#0f6488fd get_property_valuations#0f6488fd search#ab89bc2c search_addresses#97680a65 search_companies#ec43fb68 search_persons#c65e7283
 = 7b7eb322 compare#86f87b7c get_backdrop#c58345af get_collection#2579dd40 get_gift#f1cce4ce get_model#99ff0039 get_portfolio#4f5b5223 get_symbol#b210ab23 market_movers#e88f0683 market_overview#daea6ffc price_history#648bdd84 price_in#f74ceab3 recent_crafts#b8672174 recent_sales#4d16531e search#e2bc6b12 top_collections#cbf3b6eb where_to_buy#6507c529
 = 7b9d490c createRecord getRecord listBases listRecords listTables updateRecord
@@ -4925,7 +4925,6 @@
 = cb9e992a find_alternatives#9a0ff4a7 get_business_profile#b446a6a1 get_score_index#a6449078 scan_website#5ef41cf3 search_businesses#b21c7fe8
 = cbae7bbf getLiveMatches getMatch getMatches getPlayer getStandings getTeam search
 = cbcae6d4 get_instrument_details#af80ddf3 get_price_history#20c4a236 get_quote#923497a1 get_top_bottom_movers#07bda93b search_instruments#065c38fd
-= cbd4d172 addToCart browseCategory getCart getProduct getProductQuestions getProductReviews getStoreAvailability listCategories searchProducts
 = cbd861f4 getAccount getArticle getCelebrity getGallery getVideo listLatestNews listScoopFeed listSectionArticles listSections searchArticles searchCelebrities subscribeToNewsletter updateAccountProfile
 = cbdbec6a get_model#e0d24a5b get_profile#5967698b get_user_profile#52a556c5 list_spaces#fb9dcc9e reason#97cfd876 record#8e1c0727 retrieve#307c7f46
 = cbeae6e7 add_to_network#6ba91b5d configure_network_address#aaeff7a6 create_network#af7c4143 create_server#44597c54 delete_network#77deba2b delete_server#072ab32a get_account#837d35dc get_billing#76aa22fa get_server#8a65bf42 list_addresses#595edc0e list_networks#1f1febf8 list_plans#d41563a8 list_servers#2bf2fcb8 move_ip#f485a694 quote_server#2528077e reinstall_server#460bee89 remove_from_network#79205586 renew_server#cef163ce server_power#f59bf113 set_ipv6#1287a4e7 update_server#ce3e3330
@@ -5309,6 +5308,7 @@
 = dc6c869f request_callback#115ed2ba request_quote#115ed2ba
 = dc6db482 breed searchBreeds
 = dc7eaa47 search_site#2620c5b2
+= dc849677 addToCart browseCategory findStores getCart getProduct getProductQuestions getProductReviews getStore getStoreAvailability listBrands listCategories listProductOffers searchProducts
 = dc8cfe13 getContent#36bfe66c getItem#fb50ab43 getMedia#36bfe66c getNode#51fc9958 read#872feb83
 = dc957896 getContent#36bfe66c getItem#fb50ab43 getMedia#36bfe66c getNode#51fc9958 getProductCategoriesTaxonomy#5966bae8 getTagsTaxonomy#36bfe66c listSectors#5966bae8 read#bf478fdf
 = dc9fdbfa create_cart_link#3a02d7c7 get_faq#58a7fb6b get_product#62ef7bbb get_store_policies#d9ad6d33 list_brands#d9ad6d33 list_categories#d9ad6d33 search_products#84cc7e14
@@ -63155,7 +63155,7 @@ bergmanautocraft.com	bb34c1bd
 bergmann-koch.com	05a9bb9e
 bergmannmobel.de	bbc58b40
 bergmensch.de	a8234137
-bergnerhome.in	bbc58b40
+bergnerhome.in	61e64875
 bergonda-gourmet.myshopify.com	a9af6443
 bergoslo.com	bbc58b40
 bergstop.myshopify.com	a9af6443
@@ -67807,6 +67807,7 @@ brightbean.com	bbc58b40
 brightbearworkshop.com	05a9bb9e
 brightbox.org.uk	bb34c1bd
 brightcolors.com	bb34c1bd
+brightdata.com	da39a3ee
 brighteazy.com	bb34c1bd
 brighterwears.com	bb34c1bd
 brightflight.com.au	bb34c1bd
@@ -86050,6 +86051,7 @@ easternhall.com	bb34c1bd
 easternhifi.com	05a9bb9e
 easternlittleleague.myshopify.com	a9af6443
 easternmarble.com	bb34c1bd
+easternmarine.com	da39a3ee
 easternperformance.com	a8234137
 eastessence.com	bbc58b40
 eastfork.com	a8234137
@@ -98392,7 +98394,7 @@ getnovora.com	97e5c747
 getnow.pk	bb34c1bd
 getnpidata.com	c08acdf6
 getnrg.com	bbc58b40
-getnuzzle.com	bbc58b40
+getnuzzle.com	fc552df4
 getobdtool.com	bbc58b40
 getondown.com	2e2c1a57
 getonemorephoto.com	fc552df4
@@ -106229,7 +106231,7 @@ homedecor-1604.myshopify.com	a9af6443
 homedecorcompany.in	97e5c747
 homedefence-24.com	bbc58b40
 homedefensesitenj.com	bb34c1bd
-homedepot.com	cbd4d172
+homedepot.com	dc849677
 homedetail.co.uk	bbc58b40
 homedics.com	bbc58b40
 homediyer.com	97e5c747
@@ -134887,7 +134889,7 @@ n51mn0-gh.myshopify.com	a9af6443
 n5mmnq-bs.myshopify.com	a9af6443
 n5wrar-pr.myshopify.com	a9af6443
 n821gn-ec.myshopify.com	a9af6443
-n8n.io	2b699cba
+n8n.io	7b6e6f91
 na-mea-hawaii-1.myshopify.com	a9af6443
 na8dhb-dd.myshopify.com	a9af6443
 naacp-san-luis-obispo-county-branch.myshopify.com	a9af6443
@@ -186357,7 +186359,6 @@ watarlily.com	a9af6443
 watashow.myshopify.com	a9af6443
 watc-studio.com	bbc58b40
 watch-avenue.com	bbc58b40
-watch-connection.com	97e5c747
 watch-doctor.myshopify.com	a9af6443
 watch-galleria.com	bbc58b40
 watch-masters.com	bb34c1bd
