@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 091ad2b7e8a7af56b0500a3ba7c624617476830b4ae93ad76e032223252562f7
+// Manifest version: 57a7b78c5c6b972074581bb0c831856efceb70477902d78cf93f742d7bfb2b8b
 // 103 capabilities, 1357 providers, 8746 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,099 sites under bowmark.sites, 691,134 functions, sharing 6,990 interface(s).
@@ -91765,6 +91765,7 @@ interface HiltonHotelDetails {
   latitude: number | null;
   longitude: number | null;
   amenities: string[]; // The property's Hotel Info icon labels, e.g. Free WiFi.
+  warnings?: string[]; // Present when the amenities could not be read; `amenities` is then empty.
 }
 
 interface HiltonHotelDetailsArgs {

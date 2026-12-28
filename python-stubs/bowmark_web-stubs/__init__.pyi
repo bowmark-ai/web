@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 091ad2b7e8a7af56b0500a3ba7c624617476830b4ae93ad76e032223252562f7
+# Manifest version: 57a7b78c5c6b972074581bb0c831856efceb70477902d78cf93f742d7bfb2b8b
 # 103 capabilities, 1357 providers, 8718 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -62521,6 +62521,7 @@ class Prv_hilton_HiltonHotelDetails_Out(TypedDict):
     latitude: float | None
     longitude: float | None
     amenities: list[str]
+    warnings: NotRequired[list[str]]
 
 class Prv_hilton_HiltonHotelDetails_Out_address_Out(TypedDict):
     street: str

@@ -109786,7 +109786,7 @@ keyasethexclusive.myshopify.com	Keya Seth Aromatherapy	10
 keyboard-hire.co.uk	FX Keyboard Hire London	6
 keyboardco.com	The Keyboard Company	6
 keycept.in	Keycept	22
-keychron.co.th	keychron.co.th	14
+keychron.co.th	keychron.co.th	1
 keychron.com	Keychron	24
 keychron.de	keychron.de	14
 keychron.jp	keychron.jp	14
@@ -109951,7 +109951,7 @@ khoycompany.com	KHOY™ Company	24
 khpet.com	K&H Pet Products	22
 khrysco.com	Khrysco	22
 khs-pawtique.myshopify.com	KHS Pawtique	10
-khudabaksh.com	KhudaBaksh by Rashid Sidhu	22
+khudabaksh.com	KhudaBaksh by Rashid Sidhu	9
 khufu-enterprises-llc.myshopify.com	MALIK'S FIRST JOB	10
 khujo.com	khujo.com	14
 khulanathi.co.za	Khulanathi PPE Specialists	6
@@ -112427,7 +112427,7 @@ laazo80.com	Laazo80 Shop	22
 lab-antwerp.myshopify.com	Lab Antwerp Webshop	10
 lab-consignment.myshopify.com	LAB	10
 lab-rescue.myshopify.com	Lab Rescue LRCP	10
-lab20shop.com	Lab 2.0 Shop	9
+lab20shop.com	Lab 2.0 Shop	22
 lab23.it	LAB23	6
 lab401.com	Lab401	22
 lab65.fr	lab65.fr	25
@@ -112524,7 +112524,7 @@ labnutrition.com	Lab Nutrition	22
 labo-acm.com	Labo ACM	22
 labo.art	Labo.art	10
 labodegademariaa.com	Labodegademariaa	4
-labodegahyc.store	La Bodega HyC	22
+labodegahyc.store	La Bodega HyC	8
 laboiteacailloux.com	La Boite à Cailloux	22
 laboiteagrains.com	La Boite à Grains	22
 laboitedufromager.com	Laboitedufromager	4
@@ -112562,7 +112562,7 @@ labottegardiane.myshopify.com	La Botte Gardiane	10
 laboucherie.mt	La Boucherie	6
 labourandwait.co.uk	LABOUR AND WAIT	24
 labourseauxlivres.fr	Boutique La Bourse aux Livres	22
-laboutiqueaux2balais.com	La boutique Aux 2 Balais	22
+laboutiqueaux2balais.com	La boutique Aux 2 Balais	9
 laboutiquedebabette.myshopify.com	La boutique de Babette	10
 laboutiquedejuanasoto.com	La Boutique de Juana Soto	22
 laboutiquedeloseventos.com	La Boutique de los Eventos	22
@@ -113595,7 +113595,7 @@ laura-maureen-designs.myshopify.com	Laura Maureen Designs	10
 laura-pickett.myshopify.com	Laura Pickett	10
 laura-rizzotto.myshopify.com	Laura Rizzotto	10
 laura.ca	Laura	24
-laura.com.co	laura.com.co	1
+laura.com.co	laura.com.co	16
 lauraashleyusa.com	Laura Ashley	22
 laurabaldini.ro	Laura Baldini	22
 laurabasevi.co.uk	Laura Basevi	6
@@ -114240,7 +114240,7 @@ leedewyzemerch.myshopify.com	Lee DeWyze Fan Store	10
 leeds-castle.com	Leeds-castle	4
 leeds-flowers.myshopify.com	Alan Brown Flowers	10
 leef-eu.myshopify.com	Leef	10
-leefordortho.in	Leeford Ortho	9
+leefordortho.in	Leeford Ortho	22
 leehung.com	Lee Hung Scientific Pte Ltd	6
 leeings.com	Leeings	4
 leejeans.cl	Lee Jeans	22
@@ -114299,7 +114299,7 @@ legacyandlifestyledesigns.myshopify.com	Legacy and Lifestyle Designs	10
 legacyarchives.myshopify.com	LEGACY ARCHIVES	10
 legacyboutiques.co	Legacy Boutiques	22
 legacybox.com	Legacybox	22
-legacybyam.com	Legacy By AM	9
+legacybyam.com	Legacy By AM	22
 legacycheeranddance.myshopify.com	Legacy	10
 legacycomics.com	Legacy Comics and Cards Trading Card Games, Comic Books, and More!	6
 legacycomix.com	Legacy Comix	6
@@ -115489,7 +115489,7 @@ lignomatusa.com	Lignomat	6
 ligo.co.uk	liGo.co.uk	22
 ligumss.lv	Ligumss uzņēmumu grupa	6
 liguori-drag-racing.myshopify.com	Liguori Drag Racing LLC	10
-lihaaerosols.com	Liha Aerosols	9
+lihaaerosols.com	Liha Aerosols	22
 lihaonlineshop.myshopify.com	【公式】LiHAオンラインストア（KAIKA,HAIRDOLCE）	10
 liikenneturva.fi	Liikenneturva	4
 liiooraa.store	Liora	22
@@ -115760,7 +115760,7 @@ lineatre.cl	Lineatrē	24
 linedancingwithmisstee.myshopify.com	704 Soul Culture	10
 linedownco.myshopify.com	Line Down Co.	10
 linee-2311.myshopify.com	LINEE UAE	10
-linee.com.br	Linee	24
+linee.com.br	Linee	9
 linefriendssquare.com	LINE FRIENDS SQUARE	22
 linefriendssquare.jp	linefriendssquare.jp	14
 linefriendssquare.us	linefriendssquare.us	1
@@ -115952,7 +115952,7 @@ liquid-light-2481.myshopify.com	Liquid Light	10
 liquid-sound-tech.myshopify.com	Tonewings by Liquid Sound Technologies LLC	10
 liquid-stands.myshopify.com	Liquid Stands	10
 liquid-stranger.myshopify.com	WAKAAN Official Merch Store	10
-liquidalaces.com.br	Liquida Laces	24
+liquidalaces.com.br	Liquida Laces	9
 liquidasport.com	Liquida Sport	24
 liquidation.store	liquidation.store	22
 liquidaudio.com	liquidaudio.com	14
@@ -116842,7 +116842,7 @@ lojaaudacce.com.br	Audacce Intima	22
 lojaavante.com	Avante	8
 lojabasique.com.br	lojabasique.com.br	8
 lojaboaforma.com.br	lojaboaforma.com.br	8
-lojaboutiquedoboleiro.com.br	Boutique do Boleiro	9
+lojaboutiquedoboleiro.com.br	Boutique do Boleiro	22
 lojacasacriativa.com	lojacasacriativa.com	8
 lojacecconello.com.br	lojacecconello.com.br	8
 lojacoty.com.br	lojacoty.com.br	17
@@ -117092,7 +117092,7 @@ longtermmachine.com	Longterm Machinery	6
 longtimefrienddiscount.myshopify.com	LONG TIME FRIEND DISCOUNT	10
 longtrail.myshopify.com	Long Trail Brewing Co.	10
 longvie.com	longvie.com	8
-longwayindia.com	Longway India	22
+longwayindia.com	Longway India	9
 longwellco.com	Longwell & Co	22
 lonjew.com	Lonjew – Jewelry Making Supplier	6
 lonolife-v2.myshopify.com	LonoLife (DEPRECATED)	10
@@ -117644,7 +117644,7 @@ loveteak.myshopify.com	loveTEAK Furniture	10
 lovethatolive.com	Love That Olive	6
 lovetocreatee.myshopify.com	Love To Create	10
 lovetodream.co.uk	Love to Dream UK	22
-lovetodream.com	lovetodream.com	14
+lovetodream.com	lovetodream.com	1
 lovetodream.com.au	lovetodream.com.au	14
 lovetruthpoems.myshopify.com	LoveTruthPoems	10
 lovetuner.myshopify.com	Lovetuner	10
@@ -117667,7 +117667,7 @@ loveyourskinrx.myshopify.com	Love Your Skin LLC	10
 lovful.com	Lovful	22
 lovi.fi	Wooden Home Decor and Sustainable Gifts	6
 loving-libbie-pop-up-shop.myshopify.com	Libbie's Pop Up Shop	10
-lovingcrafts.in	Loving Crafts	22
+lovingcrafts.in	Loving Crafts	9
 lovingerie.com	Lovingerie	22
 lovingly-baked-by-anthea.myshopify.com	Lovingly Baked by Anthea	10
 lovingmemorialurns.com	Loving Memorial Urns	6
@@ -117689,7 +117689,7 @@ lovita.pl	Lovita.pl	22
 lovr4life.myshopify.com	lovr4life	10
 lovren.it	Lovrén	22
 lovskaoprema.si	Lovskaoprema	4
-lovst-tokyo.com	LOVST TOKYO	9
+lovst-tokyo.com	LOVST TOKYO	24
 lovuso.com	Lovuso	22
 low-stock-counter-2.myshopify.com	low-stock-counter	8
 low-stock-counter.myshopify.com	low-stock-counter	8
@@ -117781,7 +117781,7 @@ lrrhutah.myshopify.com	LRRHUtah	10
 lrtimelapse.com	Lrtimelapse	4
 ls-n-global.myshopify.com	The Future Laboratory Shop	10
 ls2helmetsindia.com	ls2helmetsindia	22
-ls2helmetspk.com	www.ls2helmetspk.com	32
+ls2helmetspk.com	www.ls2helmetspk.com	19
 lsa-conversion-store.myshopify.com	LSA CONVERSION STORE	10
 lsblparts.com	LSBL Parts	6
 lscontrol.dk	shop.lscontrol.dk	6
@@ -118026,7 +118026,7 @@ luis-barber-products.myshopify.com	Luis Classic Barbershop	10
 luisa-milano.it	Luisa Milano	22
 luisa-paixao.com	Luisa Paixao	22
 luisacerano.com	LUISA CERANO	22
-luisaviola.it	Luisa Viola	22
+luisaviola.it	Luisa Viola	9
 luisaworld.com	Luisa World	22
 luispalauassociation.myshopify.com	Palau	10
 luke-kidgell.myshopify.com	Luke Kidgell	10
@@ -118528,7 +118528,7 @@ luxzoa.com	Luxzoa	4
 luyenai.vn	luyenai.vn	6
 luzaka.com	luzaka.com	13
 luzdemar.com.ar	luzdemar.com.ar	8
-luzestilo.es	Luz & Estilo	22
+luzestilo.es	Luz & Estilo	9
 luzguru.com	LUZGURÚ	22
 luzibeauty.myshopify.com	LUZI / WAKANTO SHOP JAPAN	10
 luzonmart.com	Luzon Mart	6
@@ -121484,7 +121484,7 @@ mavnhair.com	Top Hair Care Brands	6
 mavoituresanspermis.com	Mavoituresanspermis	4
 mavon-dark-showcase.myshopify.com	Mavon Dark | Pass : 1	8
 mavon-rtl.myshopify.com	mavon-rtl	10
-mavosten.it	Mavosten	22
+mavosten.it	Mavosten	9
 mavpca.myshopify.com	MAV PCA Store	10
 mavresis.com	Mavresis - Innovative Mentalism	6
 mavriqio.com	My Store	22
@@ -124314,7 +124314,7 @@ miniongadgets.com	Minion Gadgets BD	6
 miniorange-social-login.myshopify.com	miniorange-social-login	8
 miniostoreplus.myshopify.com	miniostoreplus	8
 minipack.co.nz	Minipack Quickshrink Ltd	6
-minipattu.com	Minipattu	9
+minipattu.com	Minipattu	22
 minipealboards.co.uk	Mini Peal Boards	6
 minirainbow.com.pk	Mini Rainbow	22
 minirodini.com	MINI RODINI	22
@@ -124674,7 +124674,7 @@ misspolyplexi.com	Miss Polyplexi	6
 misspouty.myshopify.com	Miss Pouty	10
 missrose.com.pk	Miss Rose Com Pk	22
 missrose.pk	MISSROSE.PK	24
-missroseofficial.com.pk	Miss Rose® Official Store	22
+missroseofficial.com.pk	Miss Rose® Official Store	9
 missrosepk.com	Miss Rose	22
 missrosier.com	missrosier.com	1
 misssixty.com	MISS SIXTY	22
@@ -124701,7 +124701,7 @@ misterminit.co	Mister Minit	22
 mistermobile.com.sg	Mister Mobile	6
 mistermobile.lk	Mister Mobile	6
 mistermort.myshopify.com	MISTERMORT	10
-misterradio-gps.com	Mister Radio GPS	22
+misterradio-gps.com	Mister Radio GPS	9
 mistersafetyshoes.com	mistersafetyshoes.com	1
 mistersmoke.com	Mistersmoke	4
 mistertee.fr	mistertee.fr	8
@@ -124976,9 +124976,9 @@ mmrbikes.com	MMR Bikes	22
 mmsmedical.ie	MMS Medical	6
 mmtf.my	MMTF	6
 mmtrees.myshopify.com	M & M Tree Service	10
-mmwear.in	MMWEAR	24
+mmwear.in	MMWEAR	9
 mmwholesale.com	M&M Merchandisers	22
-mn-la.com	MN+LA	22
+mn-la.com	MN+LA	9
 mnemee.com	MNEMEE within	6
 mnf.de	Mike & Franks US-Equipment GmbH	22
 mnfurs.org	Mnfurs	4
@@ -125448,7 +125448,7 @@ mohsendoustali.ir	Mohsendoustali	4
 mohsinsaeedfabrics.pk	Mohsin Saeed Fabrics	22
 mohsintextiles.com	Mohsin Textiles	24
 mohtava20.ir	Mohtava20	4
-moi-et-marie.com	Moi et Marie	22
+moi-et-marie.com	Moi et Marie	9
 moi-ko.myshopify.com	MOIANDKO	10
 moiatakozmetika.com	moiatakozmetika.com	14
 moidaus.com	MOIDA	22
@@ -126706,7 +126706,7 @@ movesea.com	MOVESEA COM	22
 moveshootmove.com	Move Shoot Move	22
 movesme.myshopify.com	MOVESME	10
 movewater.ca	MoveWater	6
-movi.id	MOVI	22
+movi.id	MOVI	9
 movicenter.com.pa	Movicenter	4
 movie-reliquary.com	The Movie Reliquary	6
 movieglu.com	Movieglu	4
@@ -128185,7 +128185,7 @@ myhappybaby.pk	Pakistan No. 1 Baby Shop Toys Shop Kids Shop - myhappybaby.pk	6
 myhappyhelpers.com.au	My Happy Helpers	22
 myhappypetsboutique.com	My Happy Pets Boutique	6
 myharvestfarms.com	myHarvest Farms	22
-myhealinghands.in	Healing Hands	22
+myhealinghands.in	Healing Hands	9
 myhealthfoodshop.com.au	My Health Food Shop	6
 myhealthybeginning.myshopify.com	My Healthy Beginning	10
 myheartteddy.com	My Heart Teddy	6
@@ -130445,7 +130445,7 @@ newcloud.ca	Newcloud	4
 newcomfortlivingcalifornia.com	newcomfortlivingcalifornia.com	14
 newcoolmex.com	Newcoolmex	6
 newcop.com	Newcop	24
-newcossky.fr	Newcossky.fr	22
+newcossky.fr	Newcossky.fr	9
 newd-clothing-company.myshopify.com	NEWD Clothing Company	10
 newdawnmagazine.com	Newdawnmagazine	4
 newdaysports.myshopify.com	New Day Sports	10
@@ -130473,7 +130473,7 @@ neweracap.com	neweracap.com	16
 neweracap.com.au	neweracap.com.au	14
 neweracap.com.my	neweracap.com.my	14
 neweracap.eu	neweracap.eu	16
-neweracap.id	neweracap.id	16
+neweracap.id	neweracap.id	1
 neweracap.in	neweracap.in	14
 neweracap.jp	neweracap.jp	14
 neweracap.ph	neweracap.ph	1
@@ -131110,7 +131110,7 @@ nillarayeshi.com	Nillarayeshi	4
 nillkin.com	Nillkin Official	22
 nilooshop.com	Nilooshop	4
 nilotronic.com	Nilotronic	4
-nilsonline.lk	Nils Store	22
+nilsonline.lk	Nils Store	9
 nilsonreport.com	Nilsonreport	4
 nilufar.com	Nilufar	4
 niluscollection.com	Nilu's Collection	22
@@ -131250,7 +131250,6 @@ nirvana-imports.co.nz	Nirvana	6
 nirvanabotanics.com	Nirvana Botanics	22
 nirvanasound.com	Nirvana Sound	6
 nirvanjavan.com	Nirvanjavan	4
-nirveoina.com	nirveoina.com	14
 nis-ekspres.rs	Nis-ekspres	4
 nis-store.com	NIS Tech Store	22
 nisanaturals.pk	Nisa Naturals	22
@@ -132195,7 +132194,7 @@ novacentrix.com	Novacentrix	4
 novaceramics.co	Nova Ceramics	22
 novacia.com.ua	Novacia	24
 novaclothing.co.uk	Nova Clothing	22
-novaclubmx.com	NOVACLUB	22
+novaclubmx.com	NOVACLUB	9
 novacolorpaint.com	Nova Color	24
 novacustom.com	Novacustom	4
 novaekonomija.rs	Novaekonomija	4
@@ -132459,7 +132458,7 @@ nuansdesign.com	NUANS	6
 nuaquasystems.com	NU Aqua	22
 nubco.myshopify.com	NUBCO Online Store	10
 nubeautyy.com	NuBeautyy.com	10
-nubekids-barefoot.com	NUBE KIDS	9
+nubekids-barefoot.com	NUBE KIDS	22
 nubelle-shop.de	Nubelle	22
 nubeowatches.com	Nubeo Watches	22
 nubiantokyo.com	NUBIAN	22
@@ -132577,7 +132576,7 @@ nunabean.myshopify.com	nunabean	10
 nunalie.it	Nunalie	22
 nunar.myshopify.com	NUNAR	10
 nunc.coffee	nunc. GmbH	22
-nuncas.com	Nuncas	9
+nuncas.com	Nuncas	24
 nuneatonrawpetfood.co.uk	Nuneaton Raw Pet Food	6
 nunnas-farmhouse-estate-finds.myshopify.com	Nunnas Farmhouse Estate Finds	10
 nunndesign.com	Nunn Design	6
@@ -132708,7 +132707,7 @@ nutripetplan.com	NutriPetPlan	22
 nutripure.com	Nutripure	24
 nutriq.health	NUTRIQ	22
 nutrishoproseville.myshopify.com	Nutrishop Roseville	10
-nutrislife.com	Nutris Life	9
+nutrislife.com	Nutris Life	22
 nutrisnacks.net	Nutrisnacks	4
 nutrisolution.eu	de.nutrisolution.eu	10
 nutrisolution.fr	Nutrisolution.fr	22
@@ -133346,7 +133345,7 @@ off-my-head-hats.myshopify.com	Off My Head Hats	10
 off-road-skills.myshopify.com	Off Road Skills	10
 off-road-vixens-wholesale.myshopify.com	Off-Road Vixens Wholesale	10
 off-with-their-threads.myshopify.com	Off With Their Threads	10
-offamedellin.shop	Ofertas Medellín	9
+offamedellin.shop	Ofertas Medellín	22
 offbase.co	Offbase Supply Co.	24
 offcomfrt.in	offcomfrt	22
 offcourse.bike	Off Course Bike Shop Australia	6
@@ -133703,7 +133702,7 @@ okperfumes.com	okperfumes.com	14
 okriks.com	Okriks	4
 oksa.co.uk	OKSA Automation Limited	6
 oksgear.com	OKS GEAR	24
-okshopsa.com	okshopsa.com	17
+okshopsa.com	okshopsa.com	16
 oksirstore.myshopify.com	Ok Sir	10
 oksolar.asia	Oksolar	4
 oktoberfesthaus.com	Oktoberfest Haus	22
@@ -137685,7 +137684,7 @@ paulaschoice.com.au	Paula's Choice Australia	24
 paulaschoice.in	paulaschoice.in	14
 paulashop.no	Paulashop.no	10
 paulatorres.com.br	Paula Torres	24
-paulavelez.com.co	PAULA VELEZ	9
+paulavelez.com.co	PAULA VELEZ	24
 paulavicedo.myshopify.com	Paula Vicedo	10
 paulbhardware.com	paulbhardware.com	23
 paulcardall.myshopify.com	Paul Cardall Store	10
@@ -141816,7 +141815,7 @@ prairieunderground.myshopify.com	Prairie Underground	10
 prairieup.com	Prairie Up	6
 prairieviewpress.com	PrairieView Press	6
 praisemypet.com	Praise My Pet!	22
-prajaktaraj.in	Prajaktaraj	22
+prajaktaraj.in	Prajaktaraj	9
 prajnafungi.myshopify.com	Prajna Fungi	10
 prakash-lights.myshopify.com	Prakash Lights	10
 prakashkc.com	prakashkc.com	6
@@ -165503,6 +165502,7 @@ techbase.pk	Techbase.pk	10
 techbazar.com.bd	Tech Bazar টেক বাজার	6
 techbelt.com	Techbelt Conveyor Belts PTFE Teflon Tape PTFE Belting	6
 techbesb.in	Techbesb	4
+techbloat.com	techbloat.com	15
 techbold.at	Techbold	4
 techbrains.ru	Techbrains	4
 techbud-shop.myshopify.com	Techbuds Apparel	10
