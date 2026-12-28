@@ -51116,7 +51116,7 @@ armored-outdoor-gear-updated.myshopify.com	Armored Outdoor Gear	10
 armorlux.com	Armor-lux	22
 armorsil.com	Armorsil	6
 armortek.co.uk	armortek.co.uk	14
-armotechusa.shop	ARMOTECH USA	9
+armotechusa.shop	ARMOTECH USA	22
 armpack.com.au	Armpack Your Local Supplier of Quality Packaging and Sealants	6
 armra.com	ARMRA Colostrum	22
 armsa.academy	ARMSA Academy	6
@@ -62797,7 +62797,7 @@ bus-boxx.myshopify.com	BUS-BOXX	10
 bus-tracker.fr	bus-tracker.fr	21
 busannavi.net	Busannavi	4
 busboys-and-poets-store.myshopify.com	Busboys and Poets Store	10
-busbyandfox.com	Busby & Fox	9
+busbyandfox.com	Busby & Fox	24
 buschbeckoutdoorliving.co.uk	Buschbeck Outdoor Living	6
 busconversionmagazine.com	RV Conversions	6
 buseyisms.com	Buseyisms.com	10
@@ -75282,7 +75282,7 @@ delgado-stone.myshopify.com	Delgado Stone	10
 delhiwatchcompany.com	Delhi Watch Company	22
 deliacious.com	Deliacious	4
 deliacreates.com	Deliacreates	4
-deliawhisky.de	deliawhisky.de	24
+deliawhisky.de	deliawhisky.de	9
 delibrosafe.myshopify.com	DelibroSafe Shop Schädlingsfrei	10
 delicando.com	delicando	22
 delicate-leather.com	Delicate Leather	22
@@ -79800,7 +79800,7 @@ earthiebykate.myshopify.com	Earthie By Kate	10
 earthing-jp.myshopify.com	アーシングジャパン	10
 earthing-new-zealand.myshopify.com	Earthing New Zealand	10
 earthing.com	Earthing.com	22
-earthingharmony.com	Earthing Harmony	9
+earthingharmony.com	Earthing Harmony	22
 earthlets.ca	earthlets.ca	14
 earthlets.com	Earthlets	22
 earthlight-images.myshopify.com	Earthlight Images	10
@@ -95837,7 +95837,7 @@ guess.com.au	guess.com.au	16
 guess.id	guess.id	14
 guess.in	guess.in	27
 guesswhere.myshopify.com	Guess Where Trips®	10
-guesswheretrips.com	guesswheretrips.com	1
+guesswheretrips.com	guesswheretrips.com	16
 guestinresidence.com	Guest In Residence	24
 guestpix.com	Guestpix	4
 guestrar.com	Guestrar	4
@@ -98719,7 +98719,7 @@ hewittlearning.org	Hewitt Learning	6
 hewitts-of-muskoka.myshopify.com	Hewitt's Of Muskoka	10
 hewlettcomputersolution.co.ke	Hewlett Computer Solutions	6
 hewyn.com	Hewyn	22
-hex.store	HEX SHOP	22
+hex.store	HEX SHOP	9
 hexagona.com	Hexagona Paris	22
 hexagondigital.myshopify.com	hexagondigital	8
 hexagonmath.org	hexagonmath.org	4
@@ -105161,7 +105161,7 @@ ivanhoe-group.myshopify.com	Ivanhoe Group	10
 ivanhoecycles.com.au	Ivanhoe Cycles	22
 ivanhoeofsweden.myshopify.com	Ivanhoe of Sweden	10
 ivanko-barbell-company.myshopify.com	Ivanko Barbell Company	10
-ivapegreat.com	IVG	22
+ivapegreat.com	IVG	9
 ivapegreatshop.ie	IVG Ireland	22
 ivarclothing.com	Ivar Clothing	22
 ivario.com	IVARIO	22
@@ -110721,6 +110721,7 @@ kith.com	Kith	24
 kith2kin.com	kith2kin	6
 kithiv.ir	Kithiv	4
 kiticatsupplies.myshopify.com	Kiti Cat Pet Supplies	8
+kitjob.in	kitjob.in	1
 kitjobau.com	kitjobau.com	1
 kitkidsescolar.com.br	Kitkidsescolar	4
 kitking.co.uk	KitKing	22
@@ -113493,7 +113494,7 @@ latiendaatnif.myshopify.com	La Tienda @ The National Institute of Flamenco	10
 latiendadefrida.com	La Tienda de Frida & Chelsee	22
 latiendadelasgorras.com	latiendadelasgorras.com	16
 latigo-lights.myshopify.com	Alchemy Lights, LLC	10
-latimes.com	Los Angeles Times	24
+latimes.com	Los Angeles Times	27
 latin-accents.com	Traditional Artisan Tiles - Latin Accents	6
 latina.fr	latina.fr	25
 latinfinance.com	Latinfinance	4
@@ -115739,7 +115740,7 @@ linee-2311.myshopify.com	LINEE UAE	10
 linee.com.br	Linee	24
 linefriendssquare.com	LINE FRIENDS SQUARE	22
 linefriendssquare.jp	linefriendssquare.jp	14
-linefriendssquare.us	linefriendssquare.us	14
+linefriendssquare.us	linefriendssquare.us	1
 linegear.com	LineGear	6
 linehan-outfitting.myshopify.com	Linehan Outfitting	10
 linel.be	Linel	4
@@ -121776,7 +121777,6 @@ mc2saintbarth.com	MC2 Saint Barth	22
 mcaffeine.com	mCaffeine	22
 mcall.com	mcall.com	25
 mcalpinestudios.myshopify.com	McAlpine Studios	10
-mcaps-inc.com	mcaps-inc.com	25
 mcarpets.com	mcarpets.com	10
 mcautocenter.myshopify.com	MC Autocenter	10
 mcbazel.myshopify.com	mcbazel	10
@@ -122275,7 +122275,7 @@ medplus-more.myshopify.com	Medplus & More	10
 medplusnepal.com	Medplusnepal	4
 medpoint.ie	Medpoint	6
 medprice.ai	medprice.ai	29
-medrar.sa	medrar.sa	17
+medrar.sa	medrar.sa	16
 medrockpharmacy.com	Medrock Pharmacy	6
 meds4go.com	Meds4go	4
 medscape.com	Medscape	8
@@ -123093,7 +123093,7 @@ metal-worx-jewelry-designz.myshopify.com	Metal Worx Jewelry Designz	10
 metalandlacecrafts.com	metal and lace	6
 metalavenues.com	Metal Avenues	6
 metalbandt-shirt.com	Metalbandt-shirt	4
-metaldetectingstuff.com	Metal Detecting Stuff	22
+metaldetectingstuff.com	Metal Detecting Stuff	9
 metaldetector.com	MetalDetector.com	24
 metalesdeinversioncmc.com	Metalesdeinversioncmc	4
 metalexpressradio.com	Metalexpressradio	4
@@ -124298,7 +124298,7 @@ minisforum.uk	minisforum.uk	14
 minisforumpc.eu	minisforumpc.eu	14
 miniso-bh.com	Miniso-bh	4
 miniso-us.com	miniso-us.com	10
-miniso.pk	Miniso Pakistan	9
+miniso.pk	Miniso Pakistan	22
 minisplitsforless.com	MiniSplitsforLess	22
 minisport.com.au	Minisport	24
 ministerio-internacional-el-rey-jesus.myshopify.com	King Jesus Store	10
@@ -133631,7 +133631,7 @@ okaimono-snoopy.jp	おかいものSNOOPY	22
 okanagancardquest.com	Okanagan Card Quest	24
 okanaganlifestyle.ca	OKANAGAN LIFESTYLE APPAREL	24
 okanaganselect.ca	Okanagan Select	6
-okanui.com	Okanui	24
+okanui.com	Okanui	9
 okayamadenim.com	okayamadenim.com	14
 okaybulb.com	Okaybulb	4
 okayjersey.com	Okayjersey	4
@@ -138194,7 +138194,7 @@ peerpush.com	peerpush.com	9
 peerrx.myshopify.com	PeerRX	10
 peerspace.com	Peerspace	1
 peerspot.com	peerspot.com	6
-peesafe.com	Pee Safe	24
+peesafe.com	Pee Safe	9
 peets.com	Peet's Coffee	24
 peeweepump.com.au	PeeWee Pump	6
 peeweesdesign.myshopify.com	Peewee's Design LLC	10
@@ -144603,7 +144603,7 @@ qw7tdq-7f.myshopify.com	Sootheful Solutions	10
 qwabbit.myshopify.com	Qwabbit	10
 qware.myshopify.com	Qware	10
 qwerty-beer-box-2.myshopify.com	QWERTY Beer Box	8
-qwertycases.com	QWERTY CASES	9
+qwertycases.com	QWERTY CASES	22
 qwertykey.ro	QwertyKey	22
 qwertykeys.com	Qwertykeys	22
 qwetch.com	Qwetch	22
@@ -159681,7 +159681,7 @@ spathetics.com	Spathetics	6
 spavaldousa.myshopify.com	Spavaldo Group	10
 spawear.pl	Spawear	22
 spawlab.pl	Spawlab	4
-spawnradar.com	spawnradar.com	14
+spawnradar.com	spawnradar.com	15
 spazcycle.com	SpazCycle	24
 spazioil.com	spazioil	22
 spaziopritelli.com	Spazio Pritelli	24
@@ -165291,7 +165291,7 @@ teablessings.myshopify.com	TEAinTEXAS	10
 teabox.com	Teabox	22
 teacentre.ca	NETKENIC TEA CENTRE LTD	6
 teach-through-love.myshopify.com	Teach Through Love	10
-teachabags.com	Teachabags	9
+teachabags.com	Teachabags	22
 teachacademy.se	Teachacademy	4
 teachbesideme.com	Teachbesideme	4
 teacher-gems.myshopify.com	Teacher Gems	10
@@ -167722,7 +167722,7 @@ theartindustry.in	The Art Industry	4
 theartisanfoodcompany.com	The Artisan Food Company	6
 theartisanmarketca.myshopify.com	The Artisan Market	10
 theartlady.myshopify.com	The Art Lady	10
-theartment.com	The Artment	9
+theartment.com	The Artment	22
 theartneon.com	theartneon.com	14
 theartofbeauty.com	Theartofbeauty	4
 theartoflauren.myshopify.com	The Art of Lauren	10
@@ -169619,7 +169619,7 @@ thepremierstore.com	Premier	24
 thepremiumleather.com	The Premium Leather	6
 thepreparednest.com	Montessori at Home, Activities, Books, Blog	6
 thepreservationstation.com	The Preservation Station	6
-theprettyhotmess.com	The Pretty Hot Mess	24
+theprettyhotmess.com	The Pretty Hot Mess	9
 theprettylittlesunflower.com	The Pretty Little Sunflower	6
 theprettyplatterco.myshopify.com	THE PRETTY PLATTER + CO	10
 theprettytable.com.au	The Pretty Table	6
@@ -175441,7 +175441,7 @@ unicosmeticos.com	Unicosmeticos	4
 unicosmeticsnew.myshopify.com	UNICOSMETICS	10
 unicostarjetasbi.com	Unicostarjetasbi	4
 unicoukraine.com	UNICO	22
-unicpharma.com.br	Unic Pharma	24
+unicpharma.com.br	Unic Pharma	9
 unicum.gg	unicum.gg	148
 unicup.com	UNICUP custom disposable paper cups.	6
 unicutil.ro	unicutil.ro	1
@@ -176949,7 +176949,7 @@ vapeciga.com	vapeciga	22
 vapeclubth.org	Vapeclubth	4
 vapeconnect.co.uk	Vape Connect Online	22
 vaped4u.com	VAPED4U	6
-vapedinnerlady.com	Dinner Lady	9
+vapedinnerlady.com	Dinner Lady	22
 vapedropuk.com	Vapedrop Edinburgh	6
 vapedubailess.com	Vape For Less	24
 vapedubaisuae.com	Vape Dubai	6
@@ -179231,7 +179231,7 @@ volgersboost.com	VolgersBoost	22
 volitiv.com	Volitiv	6
 volkanica.cl	Volkanica Outdoors	22
 volksstorm.com	VolkSStorm.com	6
-volksusa.store	VOLKS USA, INC.	9
+volksusa.store	VOLKS USA, INC.	22
 vollebak.com	Vollebak	24
 volleyballjewels.myshopify.com	The Hang Loose Hut	10
 volleyllamapickleball.com	VolleyLlamaPickleball.com	10

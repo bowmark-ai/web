@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 90a0682b2b1e52ae25ef4a4d11bf6d83186b47e3572d6de558c746f001e825f9
-// 8625 checked, 20 unchecked.
+// Manifest version: 57d581fb1af994b0af8846cf95f731f461aeb14e4ed9fe9af3779806e0940d5a
+// 8630 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "90a0682b2b1e52ae25ef4a4d11bf6d83186b47e3572d6de558c746f001e825f9",
+  "version": "57d581fb1af994b0af8846cf95f731f461aeb14e4ed9fe9af3779806e0940d5a",
   "units": {
     "address_validation": {
       "defs": {
@@ -155615,6 +155615,32 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ListCommentsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ListHeadlinesArgs": {
           "k": "object",
           "props": [
@@ -155743,6 +155769,58 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listComments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListCommentsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getSubscription": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getPrivacySettings": [
           {
             "name": "opts",
             "schema": {
@@ -155910,33 +155988,56 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listMyNewsletters": "18e0634aa8ad0770",
-        "unsubscribeFromNewsletter": "e66c876a1db4408c",
-        "listSections": "8139e747f611844d",
-        "getAuthor": "54cca35987c0985f",
-        "listHeadlines": "ecf91883dc3592ea",
-        "browseSection": "c9a307404eb48293",
-        "searchArticles": "8bfd738ff9c163dd",
-        "getArticle": "a19110b89e142f73",
-        "listLatestArticles": "65d543d3e8434546",
-        "listTopics": "c97f86efbdc75240",
-        "browseTopic": "66e91ef8e8a7022d",
-        "searchRecipes": "8a3aaa505f19abed",
-        "getRecipe": "1c9f6aaa86f339a4",
-        "listGuides": "a0b34292f075c72b",
-        "getGuide": "66381cf6b458583f",
-        "listVideos": "48ea3c682a621edf",
-        "getVideo": "92f79e141030c99f",
-        "listPodcasts": "2756aa390773d3d0",
-        "getPodcast": "9fae30ba6b3153bf",
-        "listNewsletters": "80013e083fb7ab20",
-        "subscribeToNewsletter": "0708fa4778126aa9",
-        "listNewsroomContacts": "22da363840425a16",
-        "listPuzzles": "70307c51a233e7c0",
-        "getCrossword": "71def3217af8030d"
+        "listMyNewsletters": "aa57d89218a19d04",
+        "unsubscribeFromNewsletter": "bf8365f6b3551a93",
+        "listComments": "45eeb36d0f9c8d04",
+        "getSubscription": "1ab44e38873c3568",
+        "getPrivacySettings": "5159c952f8436c83",
+        "listSections": "18c00d20cbfceb9f",
+        "getAuthor": "2b7774e0dae9fd0a",
+        "listHeadlines": "548383e8bd73a822",
+        "browseSection": "dc35465812ed0352",
+        "searchArticles": "c613f92668f5f673",
+        "getArticle": "a0bcfd3f1282552a",
+        "listLatestArticles": "46228d47479e98e2",
+        "listTopics": "75577c88e1880b63",
+        "browseTopic": "db238c303627a61c",
+        "searchRecipes": "b6673e47f13766aa",
+        "getRecipe": "55585fcac6cb7e33",
+        "listGuides": "8467df111bde2ca3",
+        "getGuide": "c2dae80c242dd6d4",
+        "listVideos": "b9e02f3386f7ab7b",
+        "getVideo": "b3ba21a77dd46d4c",
+        "listPodcasts": "3d9c81a79b1e436f",
+        "getPodcast": "f372ec25894e0b39",
+        "listNewsletters": "e9345511378b4047",
+        "subscribeToNewsletter": "ed6fdfeac9fd94cd",
+        "listNewsroomContacts": "82fa2e8763e3a69b",
+        "listPuzzles": "7abdf991f4ddbea2",
+        "getCrossword": "5c14091e306845f8",
+        "signup": "6e9ade91f036198e",
+        "confirmSignup": "0de49565c914d9e9"
       }
     },
     "providers.launchpad": {

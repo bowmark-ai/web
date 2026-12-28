@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 90a0682b2b1e52ae25ef4a4d11bf6d83186b47e3572d6de558c746f001e825f9
-// 103 capabilities, 1352 providers, 8653 typed functions, 20 refused.
+// Manifest version: 57d581fb1af994b0af8846cf95f731f461aeb14e4ed9fe9af3779806e0940d5a
+// 103 capabilities, 1352 providers, 8658 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,067 sites under bowmark.sites, 691,189 functions, sharing 6,959 interface(s).
 //
@@ -108870,6 +108870,30 @@ interface Article {
   meteredByBrowser: boolean;
 }
 
+interface ListCommentsArgs {
+  url: string;
+  limit?: number; // top-level comments a page, 20 by default, up to 100
+  after?: string; // coverage.nextCursor of an earlier answer
+}
+
+interface Comment {
+  id: string;
+  author: string | null;
+  body: string;
+  createdAt: string | null;
+  likes: number;
+  replyCount: number; // can exceed replies.length: deeper replies are not fetched
+  replies: Comment[];
+}
+
+interface CommentList {
+  storyId: string;
+  closed: boolean;
+  totalPublished: number | null; // all published comments, replies included
+  comments: Comment[];
+  coverage: ListCoverage;
+}
+
 interface SearchRecipesArgs {
   query: string;
   page?: number;
@@ -108953,6 +108977,14 @@ interface NewsletterList {
 
 interface MyNewsletters {
   subscribed: { id: string; name: string | null }[];
+}
+
+interface MySubscriptions {
+  subscriptions: { id: string; attributes: Record<string, unknown> /* the billing service's own fields, not yet measured signed in */ }[];
+}
+
+interface PrivacySettings {
+  doNotSellOrShare: boolean;
 }
 
 interface UnsubscribeFromNewsletterArgs {
@@ -109160,6 +109192,15 @@ interface BrowseTopicArgs {
   cursor?: string;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Los Angeles Times news: headlines, sections, search, full articles, writers, recipes,
    * restaurant guides, crosswords, newsletters (browseSection, listSections, listHeadlines,
@@ -109177,6 +109218,24 @@ interface BrowseTopicArgs {
      * listMyNewsletters.
      */
     unsubscribeFromNewsletter(args: UnsubscribeFromNewsletterArgs, opts?: ConnectionOption): Promise<UnsubscribeResult>;
+
+    /**
+     * Reads the reader comments under one article, newest first with their replies and likes,
+     * logged out; pass coverage.nextCursor back as after for older ones.
+     */
+    listComments(args: ListCommentsArgs): Promise<CommentList>;
+
+    /**
+     * SIGNED IN: lists the subscriptions on the caller's own L.A. Times account, each with its id
+     * and the billing service's own attributes.
+     */
+    getSubscription(opts?: ConnectionOption): Promise<MySubscriptions>;
+
+    /**
+     * SIGNED IN: reads whether the caller's own L.A. Times account has opted out of the sale and
+     * sharing of personal information.
+     */
+    getPrivacySettings(opts?: ConnectionOption): Promise<PrivacySettings>;
 
     /**
      * Lists the site's navigation: every section and topic with its name and path (pass a path to
@@ -109311,6 +109370,20 @@ interface BrowseTopicArgs {
      * includeSolution:true for the filled grid.
      */
     getCrossword(args?: GetCrosswordArgs): Promise<Crossword>;
+
+    /**
+     * Makes a NEW Los Angeles Times account with the person's own email and password, in a
+     * session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+     * person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+     * login saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 90a0682b2b1e52ae25ef4a4d11bf6d83186b47e3572d6de558c746f001e825f9
-# 103 capabilities, 1352 providers, 8625 typed functions, 20 refused.
+# Manifest version: 57d581fb1af994b0af8846cf95f731f461aeb14e4ed9fe9af3779806e0940d5a
+# 103 capabilities, 1352 providers, 8630 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -74398,6 +74398,45 @@ class Prv_latimes_UnsubscribeResult_Out(TypedDict):
     id: str
     unsubscribed: bool
 
+class Prv_latimes_ListCommentsArgs_In(TypedDict):
+    url: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_latimes_CommentList_Out(TypedDict):
+    storyId: str
+    closed: bool
+    totalPublished: float | None
+    comments: list[Prv_latimes_Comment_Out]
+    coverage: Prv_latimes_ListCoverage_Out
+
+class Prv_latimes_Comment_Out(TypedDict):
+    id: str
+    author: str | None
+    body: str
+    createdAt: str | None
+    likes: float
+    replyCount: float
+    replies: list[Prv_latimes_Comment_Out]
+
+class Prv_latimes_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_latimes_MySubscriptions_Out(TypedDict):
+    subscriptions: list[Prv_latimes_MySubscriptions_Out_subscriptions_item_Out]
+
+class Prv_latimes_MySubscriptions_Out_subscriptions_item_Out(TypedDict):
+    id: str
+    attributes: Mapping[str, Any]
+
+class Prv_latimes_PrivacySettings_Out(TypedDict):
+    doNotSellOrShare: bool
+
 class Prv_latimes_SectionList_Out(TypedDict):
     sections: list[Prv_latimes_NavSection_Out]
 
@@ -74683,6 +74722,46 @@ class Prv_latimes_CrosswordClue_Out(TypedDict):
     length: float
     row: float
     col: float
+
+class Prv_latimes_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_latimes_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_latimes_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_latimes_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_latimes_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_latimes_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_latimes_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_latimes_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_launchpad_LaunchpadProject_Out(TypedDict):
     name: str
@@ -177876,6 +177955,21 @@ class Prv_latimes(Protocol):
         listMyNewsletters.
         """
 
+    async def listComments(self, args: Prv_latimes_ListCommentsArgs_In, /) -> Prv_latimes_CommentList_Out:
+        """Reads the reader comments under one article, newest first with their replies and likes,
+        logged out; pass coverage.nextCursor back as after for older ones.
+        """
+
+    async def getSubscription(self, opts: ConnectionOption | None = None, /) -> Prv_latimes_MySubscriptions_Out:
+        """SIGNED IN: lists the subscriptions on the caller's own L.A. Times account, each with its
+        id and the billing service's own attributes.
+        """
+
+    async def getPrivacySettings(self, opts: ConnectionOption | None = None, /) -> Prv_latimes_PrivacySettings_Out:
+        """SIGNED IN: reads whether the caller's own L.A. Times account has opted out of the sale
+        and sharing of personal information.
+        """
+
     async def listSections(self, /) -> Prv_latimes_SectionList_Out:
         """Lists the site's navigation: every section and topic with its name and path (pass a path
         to browseSection).
@@ -177989,6 +178083,18 @@ class Prv_latimes(Protocol):
         author, the blank grid, and the numbered across and down clues with lengths and start
         cells. Pass puzzle (daily, midi, mini), date (YYYY-MM-DD, default the latest) and
         includeSolution:true for the filled grid.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_latimes_signup_return_u0_Out | Prv_latimes_signup_return_u1_Out | Prv_latimes_signup_return_u2_Out | Prv_latimes_signup_return_u3_Out:
+        """Makes a NEW Los Angeles Times account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_latimes_confirmSignup_return_u0_Out | Prv_latimes_confirmSignup_return_u1_Out | Prv_latimes_confirmSignup_return_u2_Out | Prv_latimes_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_launchpad(Protocol):
