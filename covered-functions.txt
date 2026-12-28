@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,153 sites, generated 2026-12-28.
+# Every website Bowmark covers and the functions it has: 186,156 sites, generated 2026-12-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1576,7 +1576,6 @@
 = 40ca8c1b query_docs_filesystem_zeeg_developer_hub#1c279d62 search_zeeg_developer_hub#58af85d0 submit_feedback#7fd329e5
 = 40dd45a6 compare_card_values#5a627b57 get_card#648c2c31 get_expansion#b19bd567 list_chase_cards#6ffe7efc search_cards#f9ee4fe3 search_expansions#1d1c6720
 = 40e52dc2 getDiscussion getFeatures getPricing getProduct listCategory listReviews search
-= 40ebbc1d get_contact#a95f5222 get_product#097cc9fa list_product_series#0c89c2c8 search_products#7cd07f97
 = 40edc28b getAiTaskforce#36bfe66c getAwards#36bfe66c getBoxBar#5966bae8 getClimatePledge#36bfe66c getDiversityEquityInclusion#36bfe66c getEsomarStatutes#36bfe66c getFaqPage#36bfe66c getFinancialStatements#36bfe66c getGlobalDataQuality#5966bae8 getNavigation#5966bae8 getPrivacyPolicy#5966bae8 getRepresentative#5966bae8 getResearchGotTalent#5966bae8 getSiteAnnouncement#5966bae8 getTermsConditions#5966bae8 listArticles#36bfe66c listArticlesConnection#7bd4c812 listEvents#36bfe66c listEventsConnection#7bd4c812 listLandingPages#5966bae8 listReports#5966bae8 listReportsConnection#39c84b8e listTags#5966bae8 listTrainings#5966bae8 read#d1921f58
 = 40fd18b9 get_ai_tool#4c4a2921 get_tool#77816dd8 list_categories#daea6ffc search_ai_directory#20370fa4 search_tools#e3dadbac site_links#daea6ffc
 = 4107fe7c api_docs#a6449078 chain_advice#cff4ba92 day_review#12ca33ef edit_meal#29abe5c5 food_by_barcode#9bac36e1 get_foods#9c3a4898 get_job#56ba2d57 list_chains#a6449078 meal_plan#6c7a65bf parse_meal#de478f91 read_label#655e52ed search_foods#4ab8bce3 suggest_foods#c25706cd widget_session#562b0871
@@ -1603,6 +1602,7 @@
 = 41ccaed3 compare_properties#1638e7f6 get_area_statistics#b844a378 get_property#82068e23 search_properties#955b33e4
 = 41e8f480 getChatData#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c getTrackingData#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#775fa332 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 41efa31e search-car-hire#5b1685b2 search-holidays#3bf56e09
+= 41f66414 addToCart compareProducts findRetailer getCart getDevice getPlans getProduct getProductReviews getSupportArticle listCollection listCollections listDevices listEvents removeFromCart search searchSupport
 = 41feffa5 getCharity getFundraiser getProfile listCategories listFundraiserComments listFundraiserDonations listFundraiserUpdates listTrendingCities searchCharities searchCommunities searchFundraisers searchProfiles
 = 41ff26d9 my_account#baf429bf search_templates#ccb7c002
 = 42076321 getActionCenterTaskConfigsCount#fa5d1356 getActionCenterTasks#5966bae8 getActivitiesCount#fa5d1356 getAuthenticatedItem#5966bae8 getBackgroundTasksCount#fa5d1356 getBadgesCount#fa5d1356 getChallengeSubmissionsCount#fa5d1356 getChallengesCount#fa5d1356 getChannelsCount#fa5d1356 getContentWarningTagsCount#fa5d1356 getEngagementEventsCount#9ea1707b getFeatureFlagsCount#9ea1707b getGenerateStripeConnectUrl#564834f0 getHasDismissedStripeRestrictedBanner#5966bae8 listActivities#e722e943 listBackgroundTasks#e722e943 listBadges#4c9c4be5 listChallengeSubmissions#4c9c4be5 listChallenges#87b6b317 listChannels#4c9c4be5 listContentWarningTags#e722e943 listEngagementEvents#e722e943 listFeatureFlags#e722e943 listInterests#e722e943 read#78835055
@@ -5091,7 +5091,6 @@
 = d5e89bdf ping#fe90370d
 = d5e98d8b getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a071d1cd resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
 = d5e9cda0 getCabinDetail search
-= d61f39a9 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmMegaMenuAll#36bfe66c listAmMegaMenuTree#36bfe66c listAmMegaMenuWidget#8412a79e listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#60c7d2d4 resolveUrl#219acf1a searchProducts#df91222a
 = d62e8f45 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#5966bae8 listCategoryProducts#f692c99c read#2972cc01 resolveUrl#2ae161e6 searchProducts#5ac04471
 = d63ade1d describe_purple#daea6ffc search_purple_content#fc7262c1
 = d63de2a5 orca_tools_catalog#daea6ffc orca_tools_discover#4c3d2600 orca_tools_inspect#22137eb1
@@ -5186,6 +5185,7 @@
 = da25563f getBrand#8911497e getBrands#36bfe66c getCarrierServices#8baec2d0 getClosestCarrierLocation#8baec2d0 getClub#259c9116 getCompFacilities#5966bae8 getCountries#36bfe66c getCountry#78a7b2d6 getCutoffTimes#e0aed8d4 getDeliverByTransitRates#8baec2d0 getDropOffLocationTimeSlots#8baec2d0 getDropOffTimeSlotsEligibility#8baec2d0 getFacility#eebb93b9 getGeoZip#4fc1fd1d getLegPickupFees#8baec2d0 getMicroSite#eebb93b9 getNotes#cd6feb00 getPickupFees#26d700c9 getPickupFeesEligibility#8baec2d0 getPlaceDetails#8baec2d0 getPricingExperiments#36bfe66c getPricingRates#a23ba127 listAutoCompleteProFacilities#8baec2d0 listBlogFeed#36bfe66c read#28136f29
 = da2e5149 getMediaReviewsConnection#5966bae8 listMediaReviews#244eee01 read#a4385a3b
 = da2ea467 best_choice#4f863d3a best_deals#4cbb05a1 compare_pairs#cb0d324b compare_prices#2bd35976 compare_products#039c0ae0 find_by_code#d454e912 get_guide#0b35b755 get_product#2bd35976 get_toplist#2b1a10d2 list_brands#2aec111b list_categories#e65951d6 list_guides#e65951d6 list_shops#d9332b88 list_toplists#e65951d6 price_history#28c17741 search_products#8b5847d8 shop_products#37765a63
+= da39a3ee
 = da39bc82 ask#81f16268 capabilities#f00be131 get_conversation#40b1be7f
 = da3bb1de analytics#29f22649 automate_lane#3595c33f automation_receipts#d834f46b batch_book#0ba8519d batch_quote#2863860f book#7061ad28 box_truck_quote#7971f51b compare_freight_costs#f5891b86 compare_modes#5290c1bd consolidate#a568860d delete_load_template#bcdebc20 events#70effa51 freight_workflow#88fddca5 ftl_quote#b9e96415 get_documents#c2830088 get_invoice#5ab0b416 hs_code_search#e32c58bb international_book#c56e5f91 international_customs#30ad1702 international_duty_estimate#fd85cac1 international_quote#0ae4c448 international_settings#e85e40cf lane_history#99a82ecf list_bookings#091c6d1e load_templates#99a82ecf locations#99a82ecf ltl_market_options#b5a06b9e ltl_quote#b5a06b9e manage_automation#142d0e97 multistop_book#f50db5b7 multistop_quote#3e42cfe8 parcel_book#10c203ac parcel_quote#e61e2a59 payment_status#99a82ecf price_check#bb9552bf quote_history#99a82ecf report_issue#be7be16a save_load_template#02a012f1 shipper_profile#0b10ba2d status#99a82ecf track#8b92f6f1 van_quote#093aaeec
 = da3bb865 compare_developments#d90a3dae get_area_prices#ccc87eb5 get_development#46a30341 get_new_development#2e02af3b search_developments#4b26379d search_new_developments#cc1e604f
@@ -5592,7 +5592,6 @@
 = eb87f0c4 read_resource#b7bb1e82 search_curriculum#75f94048
 = eb92192d get_ball#43159774 get_club#43159774 get_course#43159774 get_range#43159774 get_shaft#43159774 search_ball#274395c6 search_club#274395c6 search_course#274395c6 search_range#274395c6 search_shaft#274395c6
 = ebab6c51 getFeeOptions#ec8419b2 getListFeeItems#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#17d1cd8a resolveUrl#2ae161e6 searchProducts#98310911
-= ebb0eb33 addToCart compareProducts findRetailer getCart getPlans getProduct getProductReviews getSupportArticle listCollection listCollections removeFromCart search searchSupport
 = ebb6a82d brand_offer_info#3a978410 get_center_list#a6449078 store_info#369cfc70
 = ebb9a0bb check_answers#941daec3 check_requirements#8abaa179 get_application_questions#b48beae8 get_order_status#5eb062be submit_application#77e8156a visa_availability#6b5ec969
 = ebc5c840 check_inventory#9048c846 get_policy#68b3b909 get_pricing#9048c846 get_product#10f221f4 lookup_catalog#d45e4b51 product_list_categories#daea6ffc product_lookup#481d38ae product_search#db6ed9d0 search_catalog#3c33c0b4 start_checkout#9b50a96b
@@ -60528,7 +60527,6 @@ bahamajoesuniforms.myshopify.com	a9af6443
 bahamasmed.com	bb34c1bd
 bahareman.com	05a9bb9e
 bahcehavuz.com	05a9bb9e
-bahdos.com	d61f39a9
 bahia-mala-collection.myshopify.com	a9af6443
 bahlt.org	d4328d3f
 bahn.de	1059f183
@@ -60595,6 +60593,7 @@ bakedbags.com	61e64875
 bakedbymelissa.com	a8234137
 bakedbyyael.myshopify.com	a9af6443
 bakeddx.myshopify.com	61e64875
+bakedtiles.co.uk	da39a3ee
 bakefromscratch.com	05a9bb9e
 bakeguru.co.in	bb34c1bd
 bakehouse.pk	bbc58b40
@@ -72493,7 +72492,6 @@ cfa703-f0.myshopify.com	a9af6443
 cfab.com	a8234137
 cfaiths.com	bbc58b40
 cfao.co.zm	bb34c1bd
-cfateamstyle.com	98b9795c
 cfb6de-2.myshopify.com	a9af6443
 cfca-uniforms.myshopify.com	a9af6443
 cfcf-music.myshopify.com	a9af6443
@@ -79627,6 +79625,7 @@ dadelskopen.nl	a9af6443
 dadevhoney.myshopify.com	a9af6443
 dadgang.co	97e5c747
 dadgar.ae	bb34c1bd
+dadiemattoncini.it	da39a3ee
 dadsthatcook.com	bbc58b40
 daebak.co	bbc58b40
 daecour.com	bb34c1bd
@@ -84753,6 +84752,7 @@ drivehimalaya.myshopify.com	a9af6443
 drivehud.com	05a9bb9e
 drivelinebaseball.com	a8234137
 drivenfitnessandperformance.myshopify.com	a9af6443
+drivenpowersports.ca	da39a3ee
 driveone.eu	bbc58b40
 driver.codes	db7803b2
 drivesandautomation.com	bb34c1bd
@@ -94899,6 +94899,7 @@ formula-printshop.myshopify.com	a9af6443
 formula-swiss-ag-de.myshopify.com	a9af6443
 formula-swiss-ag.myshopify.com	a9af6443
 formula.ir	05a9bb9e
+formulaclo.com	da39a3ee
 formulaenergy.myshopify.com	a9af6443
 formulamod.net	bbc58b40
 formulaswiss.com	bbc58b40
@@ -107116,7 +107117,6 @@ htpglit.myshopify.com	a9af6443
 htrk.myshopify.com	a9af6443
 htroad.myshopify.com	a9af6443
 htroadfr.myshopify.com	a9af6443
-htrobot.com	40ebbc1d
 htrzmodz.com	bbc58b40
 hts-scotland-ltd-t-a-sent2u.myshopify.com	a9af6443
 htsfarms.ng	05a9bb9e
@@ -110703,6 +110703,7 @@ isband.is	bb34c1bd
 isbshop.com	05a9bb9e
 isbusa.com	bb34c1bd
 isca-technologies.myshopify.com	a9af6443
+iscar.com.au	da39a3ee
 iscar.pl	d4328d3f
 iscatrade.com	bb34c1bd
 isccompanies.com	bb34c1bd
@@ -132833,6 +132834,7 @@ mr-riegillio.com	a8234137
 mr-smart-melbourne.myshopify.com	a9af6443
 mr-smokes.myshopify.com	a9af6443
 mr-thoms-finest-handmade-chocolate.myshopify.com	a9af6443
+mr-tronic.com	da39a3ee
 mr-vitamins-development-site.myshopify.com	a9af6443
 mr.ec	a9af6443
 mr.ru	a9af6443
@@ -153878,7 +153880,7 @@ ring-engineering-inc.myshopify.com	a9af6443
 ring-paare.de	991146f3
 ring-sa.myshopify.com	a9af6443
 ring-u.com	d4328d3f
-ring.com	ebb0eb33
+ring.com	41f66414
 ringaround.myshopify.com	a9af6443
 ringconcierge.com	99ceb26b
 ringconn.com	2e2c1a57

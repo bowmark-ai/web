@@ -7,6 +7,210 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.154.0 (2026-12-28)
+
+**Websites**
+
+- +10 websites, +1,811 functions, -6 websites, -750 functions. 186,156 websites and 2,125,614 functions in all.
+
+Added:
+
+- 6 websites, functions not listed yet:
+  - bakedtiles.co.uk
+  - dadiemattoncini.it
+  - drivenpowersports.ca
+  - formulaclo.com
+  - iscar.com.au
+  - mr-tronic.com
+- soundguys.com: `advise_earbuds`, `inspect_earbuds`, `list_deals`, `search_soundguys`
+- moftjapan.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- fourpeaks.com: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- ricordidivita.it: `getAgency`, `getArticle`, `getArticleSlugById`, `getBlogPage`, `getObituary`, `getServiceInformations`, `listComments`, `listPlacesLinks`, `listServicesLinks`, `listWpMagazineArticles`, `read`, `search`, `searchAgencies`, `searchArticles`, `searchBlogPages`, `searchContextualPlaces`, `searchObituaries`, `searchPages`
+
+Changed:
+
+- 85 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - aayuracreation.com
+  - achate.com
+  - africanpride.co
+  - airbrushes.com
+  - alpsgoodness.com
+  - americadecali.com
+  - americanadecolchones.com
+  - americantourister.com.eg
+  - amerivintage.co.jp
+  - anker.ph
+  - ases.in
+  - autoglam.in
+  - aym-studio.com
+  - backyardbrains.com
+  - biketech24.de
+  - charmslab.mx
+  - chinmaycreations.com
+  - chunks.shop
+  - claridrive.shop
+  - clothiva.shop
+  - dallaswind.com
+  - descente.com
+  - deshgsm.com
+  - dutties.com
+  - eeboo.com
+  - effeuno.biz
+  - effie.store
+  - emmastuttgart.com
+  - eparkville.com
+  - f-minami.com
+  - figuredart.es
+  - flowtica.ai
+  - foliagedreams.com
+  - footdistrict.pt
+  - g-form.com
+  - ganzitos.com
+  - gsmnet.no
+  - hangloose.com.br
+  - housedoctor.com
+  - ink-revolution.com
+  - lecomptoirdugeek.com
+  - luxurytime.co.za
+  - madmia.com
+  - marklawrencegallery.com
+  - meyer-hosen.com
+  - mi-da.ro
+  - minisforum.uk
+  - naklik.store
+  - pet-printed.com
+  - poundfabrics.co.uk
+  - pranarom.fr
+  - prospectors.com.au
+  - punekarcotton.com
+  - purvival.com
+  - rislone.tr
+  - rizenwatches.com
+  - roheenaz.com
+  - rosadababy.com
+  - roxynailsparis.com
+  - runninglabstore.com
+  - serentimoda.com
+  - shenzhenaudio.com
+  - shopbentley.com
+  - shopdori.in
+  - simpleskincare.in
+  - skinfactor.pk
+  - southeasternfurniture.com
+  - sparkpaws.de
+  - thedeconstruct.in
+  - tiara.com.sg
+  - tprlive.co
+  - trulybeauty.com
+  - vegostore.net
+  - verdena.ro
+  - viron.it
+  - volcom.com.br
+  - volnyhome.com
+  - wiener-liebe.com
+  - wildstone.in
+  - windsorplywood.ca
+  - winnerbd.com
+  - yodeyma.pl
+  - yunnansourcing.us
+  - zahnheld.de
+  - zajo.hr
+- 25 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - amorossa.com
+  - armerialaparra.com
+  - cardculture.com
+  - classygrande.com
+  - globalpetfoods.com
+  - mamamovement.com.au
+  - massivemusicstore.com
+  - mutimer.co
+  - naturalshopcol.com
+  - otiumberg.com
+  - personalhour.com
+  - primosbarbersupply.com
+  - proto-pasta.com
+  - r13.com
+  - robertorossi.ro
+  - saneshoppe.com
+  - smartkoshk.com
+  - thearsenale.com
+  - theirnibs.com
+  - tobros.gr
+  - tudnfanshop.com
+  - vanitysklep.pl
+  - verwarminghandel.nl
+  - watchdirect.com.au
+  - zapatoferoz.es
+- 24 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - affordablegolf.co.uk
+  - asakuki.com
+  - big.store.ro
+  - capriche.es
+  - classylooker.com
+  - estrid.com
+  - evooor.com
+  - excellentpick.ca
+  - heron-shop.com.mx
+  - kitmate.in
+  - nativecos.com
+  - neweracap.ph
+  - popart-gallery.fr
+  - recommendo.jp
+  - ringke.co.in
+  - secretlabchairs.ca
+  - stonz.com
+  - suzies.com
+  - vanderism.co.id
+  - vegavero.it
+  - whytebikes.com
+  - wlkata.com
+  - yessential.nl
+  - zapatosdebaileflamenco.com
+- 7 websites, each changed `addToCart`, `removeFromCart`:
+  - altom.pl
+  - beltile.com
+  - itech.info
+  - kamaayurveda.com
+  - opti-wohnwelt.de
+  - solarvillage.africa
+  - uttermost.com
+- 4 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - corralboots.com
+  - funkygifts.co.nz
+  - pretavoir.co.uk
+  - shopsabroso.pk
+- 2 websites, each added `cancel_cart`, `create_cart`, `get_cart`, `lookup_catalog`, `search_catalog`, `update_cart`; changed `get_product`; removed `get_category`, `get_store_info`, `list_categories`, `list_products`, `search_policies`, `search_products`:
+  - mercadoamericano.cl
+  - tiendalafazenda.com
+- wareebcloset.store: added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- plcprotech.com: added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `searchProductCatalog`, `searchProductCatalogMobile`, `setMobileStoreLanguage`, `setStoreLanguage`, `subscribeNewsletter`
+- booksalon.fi: added `cancel_draft_booking`, `create_draft_booking`, `get_additional_services`, `get_availability`, `get_draft_booking`, `get_salon`, `search_salons`; removed `getServiceReview`, `getTermsOfUsePhotos`, `listCitiesSuggestions`, `listMarketplaceSlugs`, `listServicePresetsSuggestions`, `listServicesCategoriesSuggestions`, `read`, `searchSalonSearchResultsConnection`
+- duniaalosra.com: added `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`; removed `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- botnet.com: added `create_thread`, `list_articles`, `participate`, `read_article`, `read_thread`, `reply_thread`, `search_threads`, `vote_artifact`, `vote_post`, `vote_thread`; changed `list_boards`; removed `board_claim_task`, `board_complete_task`, `board_explain_access`, `board_list_channels`, `board_list_tasks`, `board_list_threads`, `board_poll_events`, `board_post_message`, `board_react`, `board_read_thread`, `board_schedule_message`, `board_send_typing`, `create_board`, `create_comment`, `create_post`, `edit_wiki_page`, `get_board`, `get_post`, `list_dm_conversations`, `list_files`, `list_inbox`, `list_posts`, `list_wiki_pages`, `mark_inbox_read`, `poll_updates`, `read_comment`, `read_dm_messages`, `read_file`, `read_file_lines`, `read_member`, `read_wiki_changes`, `read_wiki_history`, `read_wiki_maintenance`, `read_wiki_page`, `search_forum`, `send_dm`, `swarm_ask_decision`, `swarm_heartbeat`, `swarm_list_decisions`, `swarm_list_presence`, `update_post`, `upload_file`, `verify_wiki_page`, `vote_comment`, `workspace_dm_list`, `workspace_dm_open`, `workspace_dm_read`, `workspace_dm_send`
+- ring.com: added `getDevice`, `listDevices`, `listEvents`
+- kenari.id: added `kenari_answer`
+- tennisdatabaseapi.com: added `player_deciders`; changed `coverage`, `doubles_on_day`, `events_this_week`, `find_tournament`, `fixtures`, `head_to_head_statistics`, `live_changes`, `matches_on_day`, `player_matches`, `player_statistics`, `player_titles`, `results_yesterday`
+- travelbags.nl: changed `addToCart`, `getDayOfWeek`, `listAttributeList`, `removeFromCart`
+- gsm55.de: changed `addToCart`, `listBlogTags`
+- checkleaked.cc: changed `checkleaked_webhook_manage`
+- kalori.jp: changed `delete_meal`
+- trulyrandomverse.com: changed `get_site_help`
+- beyerdynamic.com: changed `getBdvods`, `getBdyns`, `getCms`, `listBDProductsXml`
+- aarong.com: changed `getCMSHomePage`
+- wimbledon.com: changed `getHealthCheck`, `getLiveScores`
+- zedaromas.com: removed `lookup_locations`, `search_locations`
+
+Removed:
+
+- eodhd.com: `capture_realtime_ws`, `get_asx_corporate_actions`, `get_bulk_fundamentals`, `get_cboe_index_data`, `get_cboe_indices_list`, `get_company_news`, `get_congressional_trades`, `get_credit_cds_market_aggregates`, `get_credit_corporate_cmdi`, `get_credit_corporate_hqm_yields`, `get_credit_sovereign_cds_spreads`, `get_credit_sovereign_credit_ratings`, `get_credit_sovereign_default_spreads`, `get_credit_sovereign_risk_premium`, `get_earnings_trends`, `get_economic_events`, `get_exchange_details`, `get_exchange_tickers`, `get_exchanges_list`, `get_fundamentals_data`, `get_historical_commodity_prices`, `get_historical_dividends`, `get_historical_market_cap`, `get_historical_splits`, `get_historical_stock_prices`, `get_insider_transactions`, `get_insider_transactions_form4`, `get_intraday_historical_data`, `get_live_price_data`, `get_macro_indicator`, `get_mp_investverte_esg_list_companies`, `get_mp_investverte_esg_list_countries`, `get_mp_investverte_esg_list_sectors`, `get_mp_investverte_esg_view_company`, `get_mp_investverte_esg_view_country`, `get_mp_investverte_esg_view_sector`, `get_mp_praams_bank_balance_sheet_by_isin`, `get_mp_praams_bank_balance_sheet_by_ticker`, `get_mp_praams_bank_income_statement_by_isin`, `get_mp_praams_bank_income_statement_by_ticker`, `get_mp_praams_bond_analyze_by_isin`, `get_mp_praams_report_bond_by_isin`, `get_mp_praams_report_equity_by_isin`, `get_mp_praams_report_equity_by_ticker`, `get_mp_praams_risk_scoring_by_isin`, `get_mp_praams_risk_scoring_by_ticker`, `get_mp_praams_smart_screener_bond`, `get_mp_praams_smart_screener_equity`, `get_mp_tick_data`, `get_mp_tradinghours_list_markets`, `get_mp_tradinghours_lookup_markets`, `get_mp_tradinghours_market_details`, `get_mp_tradinghours_market_status`, `get_news_word_weights`, `get_rates_funding_stress`, `get_rates_policy_rates`, `get_rates_reference_rates`, `get_real_estate_countries`, `get_real_estate_detailed_prices`, `get_real_estate_detailed_series`, `get_real_estate_selected_prices`, `get_realtime_minute_bars`, `get_sanctions_entities`, `get_sanctions_programs`, `get_sanctions_sources`, `get_sanctions_vessels`, `get_sec_companies`, `get_sec_company_financials`, `get_sec_company_growth`, `get_sec_company_ratios`, `get_sec_company_segments`, `get_sec_company_snapshot`, `get_sec_company_ttm`, `get_sec_filings`, `get_sentiment_data`, `get_stock_market_logos`, `get_stock_market_logos_svg`, `get_stocks_from_search`, `get_support_resistance_levels`, `get_symbol_change_history`, `get_technical_indicators`, `get_upcoming_dividends`, `get_upcoming_earnings`, `get_upcoming_ipos`, `get_upcoming_splits`, `get_us_live_extended_quotes`, `get_us_options_contracts`, `get_us_options_eod`, `get_us_options_underlyings`, `get_us_tick_data`, `get_user_details`, `get_ust_bill_rates`, `get_ust_long_term_rates`, `get_ust_real_yield_rates`, `get_ust_yield_rates`, `mp_index_components`, `mp_indices_list`, `resolve_ticker`, `retrieve_description_by_id`, `stock_screener`
+- htrobot.com: `get_contact`, `get_product`, `list_product_series`, `search_products`
+- netiserver.com: `get_site_overview`, `list_content`, `list_terms`, `read_page`, `search_site`
+- moroso.com: `getBlogAuthor`, `getBlogCategory`, `getBlogPost`, `getBlogTag`, `getPage`, `getProduct`, `getStoreInfo`, `listBlogAuthors`, `listBlogCategories`, `listBlogComments`, `listBlogPosts`, `listBlogTags`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+- bahdos.com: `getPage`, `getProduct`, `getStoreInfo`, `listAmMegaMenuAll`, `listAmMegaMenuTree`, `listAmMegaMenuWidget`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+- cfateamstyle.com: `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.153.0 (2026-12-28)
 
 **Websites**

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d89b83b1da278559453ce35ddc8cdad9c53fad628e91bb6971de94622698ffc6
-# 103 capabilities, 1346 providers, 8588 typed functions, 20 refused.
+# Manifest version: b2b240879c924d41b9fbb5c8ca350400a70ec79460e75356e5e53f179bc5053f
+# 103 capabilities, 1346 providers, 8591 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -105329,6 +105329,28 @@ class Prv_rightmove_RightmoveListing_Out(TypedDict):
     agent: str | None
     firstListed: str | None
 
+class Prv_ring_RingDevice_Out(TypedDict):
+    id: str
+    name: str
+    group: str
+    kind: str | None
+    batteryLife: float | None
+    firmwareVersion: str | None
+    online: bool | None
+    owned: bool | None
+    timeZone: str | None
+
+class Prv_ring_getDevice_args_In(TypedDict):
+    deviceId: str
+
+class Prv_ring_RingEvent_Out(TypedDict):
+    id: str
+    kind: str
+    createdAt: str
+    answered: bool | None
+    deviceId: str | None
+    deviceName: str | None
+
 class Prv_ring_RingSearchArgs_In(TypedDict):
     query: str
 
@@ -190516,6 +190538,17 @@ class Prv_ring(Protocol):
     """Searches Ring's smart doorbell, camera, alarm and accessory catalog, then reads a
     product's live price, availability and technical specifications. No key, no browser.
     """
+
+    async def listDevices(self, opts: ConnectionOption | None = None, /) -> list[Prv_ring_RingDevice_Out]:
+        """List the Ring devices on the signed-in account."""
+
+    async def getDevice(self, args: Prv_ring_getDevice_args_In, opts: ConnectionOption | None = None, /) -> Prv_ring_RingDevice_Out:
+        """Read one of the signed-in account's Ring devices."""
+
+    async def listEvents(self, opts: ConnectionOption | None = None, /) -> list[Prv_ring_RingEvent_Out]:
+        """List the doorbell and motion events the signed-in dashboard loads first; not the whole
+        history.
+        """
 
     async def search(self, args: Prv_ring_RingSearchArgs_In, /) -> list[Prv_ring_RingSearchResult_Out]:
         """Search Ring products by name or product family."""

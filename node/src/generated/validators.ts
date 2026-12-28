@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: d89b83b1da278559453ce35ddc8cdad9c53fad628e91bb6971de94622698ffc6
-// 8588 checked, 20 unchecked.
+// Manifest version: b2b240879c924d41b9fbb5c8ca350400a70ec79460e75356e5e53f179bc5053f
+// 8591 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "d89b83b1da278559453ce35ddc8cdad9c53fad628e91bb6971de94622698ffc6",
+  "version": "b2b240879c924d41b9fbb5c8ca350400a70ec79460e75356e5e53f179bc5053f",
   "units": {
     "address_validation": {
       "defs": {
@@ -225580,6 +225580,85 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listDevices": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getDevice": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "deviceId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listEvents": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -225810,21 +225889,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "434729f0954d5ab9",
-        "getProduct": "4ac3f630ffced6f8",
-        "listCollections": "ea89548015a9448f",
-        "listCollection": "e183a6ee9acac89b",
-        "getPlans": "697de311ed32a8bd",
-        "compareProducts": "971281a4402531d5",
-        "addToCart": "aac6c69cfd118c95",
-        "getCart": "d856d8d7cabf08c2",
-        "removeFromCart": "28b3167c7ac2c39b",
-        "getProductReviews": "8df948ea79c63f0c",
-        "findRetailer": "cf85b03cc53adb33",
-        "searchSupport": "9f900fe3990bbc25",
-        "getSupportArticle": "cf782d0db4327fa8",
-        "signup": "c215a7cc81d641d9",
-        "confirmSignup": "24b92071de90908f"
+        "listDevices": "372aef41c77ac414",
+        "getDevice": "58e85ac21964cdaa",
+        "listEvents": "9149d0d8dcaf53e8",
+        "search": "b216195df0187706",
+        "getProduct": "d17793fdff2df3be",
+        "listCollections": "1ffe734d4df4f212",
+        "listCollection": "db9d3921bc36e074",
+        "getPlans": "dda5bb49503a7e6c",
+        "compareProducts": "4487c2408c7ea448",
+        "addToCart": "1b6ba0fe1d8fd1cf",
+        "getCart": "26423ef37e78de7e",
+        "removeFromCart": "8ffd8ada4dbca6ae",
+        "getProductReviews": "9ce5948771f07d42",
+        "findRetailer": "33f3fca086bbaefa",
+        "searchSupport": "0d85b648d74c7b22",
+        "getSupportArticle": "0b56770d5f4db0c1",
+        "signup": "b51c6a815334199e",
+        "confirmSignup": "b649d5490dc1620a"
       }
     },
     "providers.rippling": {

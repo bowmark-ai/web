@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: d89b83b1da278559453ce35ddc8cdad9c53fad628e91bb6971de94622698ffc6
-// 103 capabilities, 1346 providers, 8616 typed functions, 20 refused.
+// Manifest version: b2b240879c924d41b9fbb5c8ca350400a70ec79460e75356e5e53f179bc5053f
+// 103 capabilities, 1346 providers, 8619 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,980 sites under bowmark.sites, 688,105 functions, sharing 6,897 interface(s).
 //
@@ -153847,11 +153847,44 @@ interface RingProduct {
   specs: Record<string, string>;
 }
 
+interface RingDevice {
+  id: string;
+  name: string;
+  group: string;
+  kind: string | null;
+  batteryLife: number | null;
+  firmwareVersion: string | null;
+  online: boolean | null;
+  owned: boolean | null;
+  timeZone: string | null;
+}
+
+interface RingEvent {
+  id: string;
+  kind: string;
+  createdAt: string;
+  answered: boolean | null;
+  deviceId: string | null;
+  deviceName: string | null;
+}
+
   /**
    * Searches Ring's smart doorbell, camera, alarm and accessory catalog, then reads a product's
    * live price, availability and technical specifications. No key, no browser.
    */
   interface Unit {
+    /** List the Ring devices on the signed-in account. */
+    listDevices(opts?: ConnectionOption): Promise<RingDevice[]>;
+
+    /** Read one of the signed-in account's Ring devices. */
+    getDevice(args: {deviceId: string}, opts?: ConnectionOption): Promise<RingDevice>;
+
+    /**
+     * List the doorbell and motion events the signed-in dashboard loads first; not the whole
+     * history.
+     */
+    listEvents(opts?: ConnectionOption): Promise<RingEvent[]>;
+
     /** Search Ring products by name or product family. */
     search(args: RingSearchArgs): Promise<RingSearchResult[]>;
 
