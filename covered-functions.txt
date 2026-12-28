@@ -910,7 +910,6 @@
 = 25abf345 getSearchRules
 = 25b1daad getChapter listChapters
 = 25b97d69 addToCart#33e5fc3d createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#568db2d9 removeFromCart#f0e1ab4d resolveUrl#2ae161e6 search#5e152c22 searchProducts#18d3ffd9
-= 25c39bd3 search_kisure_news#5f397e61 subscribe_kisure_newsletter#0888457c
 = 25c876eb check_fitment#aadbcf9d search_products#a0436ff7
 = 25d33d2a askQuestion createAnnotation followArtist followUser getAlbum getAnnotation getArticle getArtist getCharts getLyrics getMyProfile getSong getUser listArticles listArtistAlbums listArtistSongs listSongAnnotations listSongComments listSongQuestions listUserAnnotations postComment searchAlbums searchArtists searchLyrics searchSongs suggestLyricsEdit updateProfile voteAnnotation
 = 25d85ad6 getBlog#aa4221f9 getBlogs#c0da0cc7 getEvent#aa4221f9 getEventInstances#d1174cc1 getEvents#211d6749 getOrganization#aa4221f9 getOrganizations#8d83527b getPage#21587a1c getPages#99808db4 getPost#aa4221f9 getPosts#e69370ce getRedirects#78e7fa7c getRoutes#24438c8c getSeason#aa4221f9 getSeasons#e69370ce getSeriesItem#aa4221f9 getSeriesList#e69370ce getSite#5966bae8 getSmartCollections#78e7fa7c listCategories#36bfe66c listCustomObjectDefinitions#36bfe66c listForms#36bfe66c listNavigation#91f97b26 listSmartCollection#aa4221f9 read#a509e884
@@ -90893,6 +90892,7 @@ ezcatalogsapp.myshopify.com	61e64875
 ezcomputers.com	05a9bb9e
 ezcustomize.com	bbc58b40
 ezdriveohio.com	05a9bb9e
+ezeep.com	da39a3ee
 ezeja.com	bb34c1bd
 ezell-barnes.myshopify.com	a9af6443
 ezellcompany.com	bb34c1bd
@@ -116777,7 +116777,6 @@ kissusa.com	bbc58b40
 kissykissy.com	97e5c747
 kissyourcrave.myshopify.com	a9af6443
 kistusako.myshopify.com	a9af6443
-kisure.co.ke	25c39bd3
 kisyuwarabe.myshopify.com	a9af6443
 kit-deliveroo-france.myshopify.com	a9af6443
 kit-deliveroo-italy.myshopify.com	a9af6443

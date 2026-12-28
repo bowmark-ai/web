@@ -440,14 +440,13 @@ if (find === "openings" && inToronto) {
       if (page.length < 1000 || !(page.at(-1).Issued >= since)) break;
     }
     // The licences carry no coordinates: the middle of the postal area (the first three characters).
+    // Toronto's areas do not change, so they are listed here (GeoNames, read 2026-12-28; longitude west).
     const code = (r) => text(r["Licence Address Line 3"]).slice(0, 3).toUpperCase();
-    const centers = new Map();
+    const centers = new Map("M1B:43.798,79.227 M1C:43.788,79.191 M1E:43.739,79.202 M1G:43.756,79.222 M1H:43.756,79.242 M1J:43.731,79.246 M1K:43.703,79.266 M1L:43.691,79.286 M1M:43.704,79.245 M1N:43.675,79.276 M1P:43.742,79.282 M1R:43.729,79.304 M1S:43.781,79.285 M1T:43.772,79.321 M1V:43.813,79.278 M1W:43.782,79.326 M1X:43.828,79.244 M2H:43.789,79.374 M2J:43.769,79.358 M2K:43.766,79.383 M2L:43.735,79.382 M2M:43.784,79.426 M2N:43.752,79.42 M2P:43.739,79.4 M2R:43.765,79.433 M3A:43.736,79.328 M3B:43.736,79.35 M3C:43.712,79.324 M3H:43.739,79.434 M3J:43.75,79.489 M3K:43.727,79.467 M3L:43.718,79.512 M3M:43.72,79.508 M3N:43.739,79.517 M4A:43.716,79.304 M4B:43.698,79.299 M4C:43.68,79.322 M4E:43.667,79.296 M4G:43.692,79.371 M4H:43.702,79.358 M4J:43.671,79.341 M4K:43.667,79.35 M4L:43.662,79.328 M4M:43.651,79.337 M4N:43.717,79.4 M4P:43.707,79.398 M4R:43.707,79.4 M4S:43.696,79.395 M4T:43.682,79.39 M4V:43.678,79.399 M4W:43.67,79.389 M4X:43.665,79.37 M4Y:43.662,79.385 M5A:43.637,79.35 M5B:43.654,79.38 M5C:43.687,79.532 M5E:43.639,79.45 M5G:43.652,79.387 M5H:43.649,79.378 M5J:43.644,79.38 M5K:43.647,79.382 M5L:43.649,79.382 M5M:43.725,79.403 M5N:43.704,79.409 M5P:43.698,79.399 M5R:43.67,79.39 M5S:43.662,79.395 M5T:43.65,79.395 M5V:43.653,79.369 M5W:43.644,79.379 M5X:43.649,79.382 M6A:43.719,79.43 M6B:43.705,79.427 M6C:43.683,79.418 M6E:43.68,79.436 M6G:43.657,79.408 M6H:43.654,79.426 M6J:43.644,79.406 M6K:43.639,79.406 M6L:43.71,79.471 M6M:43.681,79.467 M6N:43.668,79.451 M6P:43.656,79.466 M6R:43.64,79.437 M6S:43.636,79.467 M7A:43.664,79.389 M7Y:43.78,79.251 M8V:43.63,79.476 M8W:43.591,79.522 M8X:43.649,79.498 M8Y:43.618,79.497 M8Z:43.605,79.52 M9A:43.643,79.53 M9B:43.638,79.536 M9C:43.609,79.557 M9L:43.749,79.561 M9M:43.718,79.522 M9N:43.709,79.529 M9P:43.681,79.537 M9R:43.681,79.544 M9V:43.73,79.554 M9W:43.677,79.589".split(" ").map((e) => {
+      const [c, lat2, west] = e.split(/[:,]/);
+      return [c, miles(Number(lat2), -Number(west))];
+    }));
     let unread = 0;
-    await each([...new Set(rows.map(code).filter((c) => /^M\d[A-Z]$/.test(c)))], 4, async (c) => {
-      const body = await read(`https://api.zippopotam.us/ca/${c}`).catch(() => null);
-      const at = body?.places?.[0];
-      if (at) centers.set(c, miles(Number(at.latitude), Number(at.longitude)));
-    });
     for (const r of rows) {
       const d = centers.get(code(r));
       if (d === undefined) { unread++; continue; }

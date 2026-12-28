@@ -84754,6 +84754,7 @@ ezcatalogsapp.myshopify.com	ezcatalogsapp	8
 ezcomputers.com	Ezcomputers	4
 ezcustomize.com	Ezcustomize	22
 ezdriveohio.com	Ezdriveohio	4
+ezeep.com	ezeep.com	34
 ezeja.com	Ezeja	6
 ezell-barnes.myshopify.com	ezell.barnes	10
 ezellcompany.com	Ezell Company	6
@@ -110638,7 +110639,6 @@ kissusa.com	KISS USA	22
 kissykissy.com	kissykissy.com	14
 kissyourcrave.myshopify.com	kissyourcrave	10
 kistusako.myshopify.com	きつさこ	10
-kisure.co.ke	kisure.co.ke	2
 kisyuwarabe.myshopify.com	紀州童	10
 kit-deliveroo-france.myshopify.com	Kit Deliveroo France	10
 kit-deliveroo-italy.myshopify.com	Kit Deliveroo Italy	10
