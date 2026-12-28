@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1c2dfad6e6610e34c03ebd0058b8357d4cefb720b4656c4fb458b2da9e418b45
-// 103 capabilities, 1352 providers, 8660 typed functions, 20 refused.
+// Manifest version: 24b35225becea7d4b99410ef89a079bec3442a4247c2fca140d981a0a35e5786
+// 103 capabilities, 1352 providers, 8674 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,083 sites under bowmark.sites, 691,499 functions, sharing 6,968 interface(s).
 //
@@ -8058,6 +8058,88 @@ interface AarpOfferResults {
   categories: { name: string; count: number }[]; // pass a name back as category
 }
 
+interface AarpOfferDetail {
+  name: string; // the provider of the benefit
+  offer: string;
+  url: string;
+  description: string | null; // the discount and its terms
+  categories: string[];
+  redeemUrl: string | null; // where a member redeems it
+  howToRedeem: string | null;
+  image: string | null;
+}
+
+interface AarpEvent {
+  title: string;
+  url: string; // pass to getEvent
+  description: string | null;
+  online: boolean;
+  venue: string | null;
+  address: string | null;
+  city: string | null;
+  state: string | null;
+  zip: string | null;
+  start: string | null; // ISO time, UTC
+  end: string | null; // ISO time, UTC
+  latitude: number | null;
+  longitude: number | null;
+}
+
+interface AarpEventResults {
+  total: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
+  events: AarpEvent[];
+}
+
+interface AarpEventDetail {
+  title: string;
+  url: string; // pass to getEvent
+  description: string | null;
+  online: boolean;
+  venue: string | null;
+  address: string | null;
+  city: string | null;
+  state: string | null;
+  zip: string | null;
+  start: string | null; // ISO time, UTC
+  end: string | null; // ISO time, UTC
+  timezone: string | null;
+  organizer: string | null;
+  category: string | null;
+  status: string | null;
+  price: number | null;
+  currency: string | null;
+  registrationUrl: string | null; // where a person registers; null if on the page
+  image: string | null;
+  sessions: { title: string | null; description: string | null; start: string | null; end: string | null }[];
+}
+
+interface AarpScamReport {
+  id: string; // pass to getScamReport
+  source: "user" | "lawEnforcement";
+  headline: string | null;
+  description: string | null;
+  scamType: string | null;
+  zip: string | null;
+  occurred: string | null; // YYYY-MM-DD; null when the reporter typed a future date
+  amountLost: string | null;
+  contactedBy: string | null;
+  paymentMethod: string | null;
+  agency: string | null;
+  pdfUrl: string | null;
+}
+
+interface AarpScamResults {
+  total: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
+  reports: AarpScamReport[];
+  scamTypes: { name: string; count: number }[]; // pass a name back as scamType
+}
+
   /**
    * AARP (aarp.org) — search its articles, guides, events and member offers on Medicare, Social
    * Security, retirement, scams and caregiving, and read one article's full text, author and
@@ -8095,6 +8177,33 @@ interface AarpOfferResults {
      * cruises, …), with the count per category.
      */
     searchOffers(args?: {query?: string, category?: string, page?: number, pageSize?: number}): Promise<AarpOfferResults>;
+
+    /**
+     * Reads one AARP member benefit page: the discount and its terms, who gives it, and where and
+     * how to redeem it.
+     */
+    getOffer(args: {url: string}): Promise<AarpOfferDetail>;
+
+    /**
+     * Finds upcoming AARP events, in person or online, by keyword, state, city, zip or start date,
+     * soonest first.
+     */
+    searchEvents(args?: {query?: string, state?: string, city?: string, zip?: string, from?: string, online?: boolean, page?: number, pageSize?: number}): Promise<AarpEventResults>;
+
+    /**
+     * Reads one AARP event: full description, time and place, price, organizer, sessions and the
+     * registration link.
+     */
+    getEvent(args: {url: string}): Promise<AarpEventDetail>;
+
+    /**
+     * Searches AARP's scam-tracking map: reports from people and police by keyword, zip or scam
+     * type, newest first.
+     */
+    searchScamReports(args?: {query?: string, zip?: string, scamType?: string, page?: number, pageSize?: number}): Promise<AarpScamResults>;
+
+    /** Reads one report from AARP's scam-tracking map by its id. */
+    getScamReport(args: {id: string}): Promise<AarpScamReport>;
 
     /**
      * Makes a NEW AARP account with the person's own email and password, in a session. Pauses with
@@ -92070,6 +92179,67 @@ interface HmCategories {
   categories: HmCategory[];
 }
 
+interface HmBrowseArgs {
+  category?: string; // a page path from listCategories
+  page?: number; // from 1
+  after?: string; // a `coverage.nextCursor`
+  limit?: number; // rows per page, 1-72, default 36
+  sort?: "relevance" | "newest" | "price_asc" | "price_desc";
+  facets?: string[]; // "<facetId>:<valueId>"
+}
+
+interface HmBrowseResult {
+  total: number;
+  page: number;
+  totalPages: number;
+  coverage: ListCoverage;
+  items: HmProduct[];
+  facets: { id: string | null; name: string | null; values: { id: string | null; count: number | null }[] }[];
+}
+
+interface HmProductDetail {
+  id: string;
+  name: string;
+  brand: string | null;
+  color: string | null;
+  price: number | null;
+  regularPrice: number | null;
+  currency: string;
+  description: string | null;
+  composition: string[];
+  careInstructions: string[];
+  sizes: { size: string; sku: string; inStock: boolean; fewLeft: boolean }[];
+  colors: { id: string; name: string; url: string }[];
+  rating: number | null;
+  reviewCount: number | null;
+  images: string[];
+  url: string;
+}
+
+interface HmReviews {
+  id: string;
+  averageRating: number | null;
+  ratingCount: number;
+  coverage: ListCoverage;
+  reviews: { rating: number | null; text: string | null; date: string | null; fit: { label: string; value: string }[] }[];
+}
+
+interface HmStoreArgs {
+  query?: string; // city, state, ZIP or mall name
+  latitude?: number;
+  longitude?: number;
+  page?: number; // from 1
+  after?: string; // a `coverage.nextCursor`
+  limit?: number; // 1-100, default 10
+}
+
+interface HmStores {
+  total: number;
+  page: number;
+  coverage: ListCoverage;
+  stores: { id: string; name: string; street: string; city: string | null; state: string | null; postcode: string | null; phone: string | null; latitude: number | null; longitude: number | null; hours: { day: string | null; opens: string | null; closes: string | null }[]; distanceKm: number | null }[];
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -92102,6 +92272,30 @@ interface ListCoverage {
      * page path; pass a department name for its whole branch.
      */
     listCategories(args?: {department?: string} | string): Promise<HmCategories>;
+
+    /**
+     * Lists the products of one H&M US category page (a path from listCategories), 36 per page,
+     * with `sort` and `facets` filters; same rows as searchProducts.
+     */
+    browseCategory(args: HmBrowseArgs | string): Promise<HmBrowseResult>;
+
+    /**
+     * Reads one H&M US product by article code or URL: price, description, materials, care, each
+     * size's online stock, the other colors, rating and images.
+     */
+    getProduct(args: {id: string} | string): Promise<HmProductDetail>;
+
+    /**
+     * Returns a product's average rating, rating count and the first reviews H&M's page carries
+     * (about 10), with fit feedback.
+     */
+    getProductReviews(args: {id: string} | string): Promise<HmReviews>;
+
+    /**
+     * Finds H&M US stores by city, state, ZIP or mall name, or nearest a latitude and longitude,
+     * with address, phone and opening hours.
+     */
+    findStores(args: HmStoreArgs | string): Promise<HmStores>;
   }
 }
 
@@ -95138,6 +95332,19 @@ interface hunterDomainEmailCount {
   otherDomains: hunterDomainCandidate[]; // the other rows the search surfaced, Hunter's own order
 }
 
+interface hunterEmailMatch {
+  email: string | null; // null when Hunter holds no address; the request is charged either way
+  score: number | null; // Hunter's own 0-100 confidence
+  verification: string | null; // Hunter's own check of the address: "valid", "accept_all" or "unknown"
+  acceptAll: boolean | null;
+  domain: string | null;
+  firstName: string | null;
+  lastName: string | null;
+  position: string | null;
+  sources: string[]; // public pages Hunter saw the address on
+  optedOut: boolean; // true: this person asked Hunter not to hand their address out
+}
+
   /**
    * Work email addresses: the people at a given company and how to reach them, the address of
    * one named person at one employer, whether an address will actually accept mail, the company
@@ -95176,6 +95383,19 @@ interface hunterDomainEmailCount {
      * declared separately as `getEmailBreakdown`.
      */
     countEmails(domain: string): Promise<hunterDomainEmailCount>;
+
+    /**
+     * The work email address of ONE named person at one company: `findEmail({ fullName: "Jane
+     * Smith", domain: "acme.com" })` (`company` works when the domain is unknown). Returns `email`
+     * (null when Hunter holds none), Hunter's `score` and `verification` status, `acceptAll`, the
+     * job title it records and the public pages it saw the address on. Uses Hunter's documented
+     * API, so it needs a Hunter key: yours is used free of Bowmark charges, otherwise Bowmark's
+     * serves the call and each request is charged to your account. READ `verification` before
+     * writing to the address: `accept_all` means the mail server accepts anything, so the address
+     * is a guess that cannot be checked. `optedOut: true` means this person asked Hunter not to
+     * hand their address out.
+     */
+    findEmail(query: {fullName: string, domain?: string, company?: string}): Promise<hunterEmailMatch>;
   }
 }
 
@@ -112884,15 +113104,17 @@ interface LinkedinPeopleSearchCandidate {
    */
   interface Unit {
     /**
-     * Searches LinkedIn's public job board and returns matching postings — title, employer and
-     * employer page, location, and a real ISO posting date — each with the `id` that `getJob`
-     * takes, so a search feeds straight into reading the postings in full. Takes `{keywords,
-     * location, geoId, postedWithin, limit}`, or a bare string as the keywords, or no argument at
-     * all — a bare `searchJobs()` defaults `location` to "Worldwide" rather than throwing, since a
-     * caller's first call is often exactly this. Pages automatically to `limit` (default 10,
-     * capped at 1000, which is the deepest this surface serves). THREE THINGS IT DELIBERATELY DOES
-     * NOT PRETEND, each measured on the live surface rather than assumed. (1) It is a SAMPLE, not
-     * a ranking: LinkedIn rotates which slice it serves, and two identical requests seconds apart
+     * Pass `location` (e.g. "Sweden") or `geoId` for a country. Without either, a search with no
+     * keywords defaults to "Worldwide" and a keyword search has no explicit market. Searches
+     * LinkedIn's public job board and returns matching postings — title, employer and employer
+     * page, location, and a real ISO posting date — each with the `id` that `getJob` takes, so a
+     * search feeds straight into reading the postings in full. Takes `{keywords, location, geoId,
+     * postedWithin, limit}`, or a bare string as the keywords, or no argument at all — a bare
+     * `searchJobs()` defaults `location` to "Worldwide" rather than throwing, since a caller's
+     * first call is often exactly this. Pages automatically to `limit` (default 10, capped at
+     * 1000, which is the deepest this surface serves). THREE THINGS IT DELIBERATELY DOES NOT
+     * PRETEND, each measured on the live surface rather than assumed. (1) It is a SAMPLE, not a
+     * ranking: LinkedIn rotates which slice it serves, and two identical requests seconds apart
      * returned ten postings each with no id in common — so there is no stable "top 10" here and
      * calling twice legitimately returns different jobs. Within one result the rows are always in
      * a fixed order (newest `postedDate` first, undated last, then higher `id` first), so the
@@ -112923,24 +113145,25 @@ interface LinkedinPeopleSearchCandidate {
     searchJobs(query: LinkedinJobSearchQuery | string): Promise<LinkedinJobSearchResult[]>;
 
     /**
-     * Returns the open roles one named company is currently advertising — the hiring-signal read:
-     * what a company is building right now. Unlike `searchJobs`, this filters to that company; use
+     * Pass `location` (e.g. "Sweden") or `geoId` for a country. Without either, a search with no
+     * keywords defaults to "Worldwide" and a keyword search has no explicit market. Returns the
+     * open roles one named company is currently advertising — the hiring-signal read: what a
+     * company is building right now. Unlike `searchJobs`, this filters to that company; use
      * `searchJobs` for a keyword search, whose matches can broaden beyond the keywords. Returns 10
-     * rows by default. Pass `limit` to request more, up to 1000. Pass `location` for a market, for
-     * example `{ location: "Sweden" }`; when location, geoId and keywords are all absent, it
-     * searches "Worldwide". This is a current sample, not a stable snapshot, so repeated pulls are
-     * not reliable for a diff. Takes a company address or handle, or `{ name, website }` when you
-     * know neither: LinkedIn is asked which company of exactly that name gives that website, with
-     * no sign-in (`website` may be left out when one company holds the name). `searchJobs`
-     * filtered to that one employer, not a distinct surface: it resolves the company's numeric
-     * LinkedIn id off its public page (one `getCompany` call, no session) and adds LinkedIn's own
-     * `f_C=<id>` employer filter to the same guest job-search surface `searchJobs` uses, so every
-     * row, the paging, the empty-page retries and the 1000-row wall are identical. Takes the same
-     * second-argument shape as `searchJobs` (`{keywords, location, geoId, postedWithin, limit}`)
-     * for narrowing further — "this company's jobs in Iceland". Throws when the handle does not
-     * resolve to a public company page, with guidance to find the current handle. Pages on exactly
-     * as `searchJobs` does: pass `rows.coverage?.nextCursor` back as `after` in the second
-     * argument, with the same company and filters.
+     * rows by default. Pass `limit` to request more, up to 1000. This is a current sample, not a
+     * stable snapshot, so repeated pulls are not reliable for a diff. Takes a company address or
+     * handle, or `{ name, website }` when you know neither: LinkedIn is asked which company of
+     * exactly that name gives that website, with no sign-in (`website` may be left out when one
+     * company holds the name). `searchJobs` filtered to that one employer, not a distinct surface:
+     * it resolves the company's numeric LinkedIn id off its public page (one `getCompany` call, no
+     * session) and adds LinkedIn's own `f_C=<id>` employer filter to the same guest job-search
+     * surface `searchJobs` uses, so every row, the paging, the empty-page retries and the 1000-row
+     * wall are identical. Takes the same second-argument shape as `searchJobs` (`{keywords,
+     * location, geoId, postedWithin, limit}`) for narrowing further — "this company's jobs in
+     * Iceland". Throws when the handle does not resolve to a public company page, with guidance to
+     * find the current handle. Pages on exactly as `searchJobs` does: pass
+     * `rows.coverage?.nextCursor` back as `after` in the second argument, with the same company
+     * and filters.
      */
     listCompanyJobs(companyUrlOrHandle: string | {name: string, website?: string | string[]}, query?: LinkedinJobSearchQuery): Promise<LinkedinJobSearchResult[]>;
 
@@ -115083,6 +115306,7 @@ interface LowesSearchArgs {
   query: string; // what a shopper types into Lowe's search, e.g. "cordless drill"
   limit?: number; // at most 24 (one results page)
   after?: string; // coverage.nextCursor of an earlier answer to the same search
+  storeId?: string; // a store number from findStores, for that store's prices and range; one store's by default
 }
 
 interface LowesProduct {
@@ -115091,6 +115315,7 @@ interface LowesProduct {
   brand: string | null;
   title: string; // brand + Lowe's own description
   price: number | null; // current selling price, USD; null when Lowe's shows none
+  priceMax: number | null; // the top of the range when the row stands for several sizes; `price` is the bottom
   wasPrice: number | null; // the regular price, only when it is above the selling price
   rating: number | null; // out of 5
   reviewCount: number | null;
@@ -115104,6 +115329,7 @@ interface LowesSearchResult {
   query: string;
   totalResults: number | null;
   products: LowesProduct[];
+  store: { storeId: string; name: string | null; zip: string | null } | null; // whose prices these are; another store's can differ
   coverage: ListCoverage;
 }
 
@@ -178034,11 +178260,89 @@ interface texasGovTopic {
   tabs: { id?: string /* the #tabs-<id> anchor; absent with no tabs */; label?: string; blocks: texasGovTopicBlock[] }[];
 }
 
+interface texasGovLink {
+  text: string;
+  url: string;
+}
+
+interface texasGovFaq {
+  question: string;
+  answer: string; // the full answer, tags removed
+  links: texasGovLink[];
+  categories: string[];
+}
+
+interface texasGovFaqDetail {
+  question: string;
+  answer: string; // the full answer, tags removed
+  links: texasGovLink[];
+  categories: string[];
+  url: string;
+}
+
+interface texasGovFaqPage {
+  results: texasGovFaq[];
+  total: number | null; // the site's own count; null when it states none
+  page: number; // 1-based page this is
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface texasGovCountyTaxSite {
+  county: string;
+  url: string; // the county's Truth in Taxation site
+}
+
+interface texasGovCountyTaxPage {
+  results: texasGovCountyTaxSite[];
+  total: number | null; // the site's own count; null when it states none
+  page: number; // 1-based page this is
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface texasGovAlert {
+  id: string;
+  level: string; // banner severity, e.g. "warning"
+  text: string;
+  links: texasGovLink[];
+  updatedAt: string | null; // ISO 8601 time of the last edit
+  pages: string[]; // site paths the banner is limited to; empty = every page
+}
+
   /**
    * Texas.gov, the State of Texas portal: search the site, its services and agencies directory,
    * FAQs, topic guides, county property-tax links and the open data portal (public pages only).
    */
   interface Unit {
+    /**
+     * Lists Texas.gov FAQs with their full answers, links and categories, either one category
+     * (`categoryId` from listFaqCategories) or a keyword `query`. `perPage` 10, 15, 25, 50 or 100;
+     * `page` is 1-based. Public pages, no account.
+     */
+    listFaqs(args: {categoryId?: string, query?: string, page?: number, perPage?: number}): Promise<texasGovFaqPage>;
+
+    /**
+     * Returns one Texas.gov FAQ: question, answer, links and categories. Takes a www.texas.gov FAQ
+     * page URL (searchSite returns them) or its slug. Public page, no account.
+     */
+    getFaq(urlOrSlug: string): Promise<texasGovFaqDetail>;
+
+    /**
+     * Finds a Texas county's Truth in Taxation website (property tax rates) by `county` name, or
+     * lists all 254 counties. `perPage` 10, 15, 25, 50 or 100; `page` is 1-based. Public page, no
+     * account.
+     */
+    searchPropertyTaxDirectory(args?: {county?: string, page?: number, perPage?: number}): Promise<texasGovCountyTaxPage>;
+
+    /**
+     * Returns the alert banners Texas.gov is showing across the site, with text, links, level and
+     * last edit; an empty list when none is up. Public, no account.
+     */
+    getSitewideAlerts(): Promise<texasGovAlert[]>;
+
     /**
      * Returns one Texas state agency: description, categories, website, phone, addresses, contact
      * page and social accounts. Takes a www.texas.gov agency page URL or its slug. Public page, no
@@ -178064,7 +178368,7 @@ interface texasGovTopic {
     /**
      * Lists Texas state agencies and departments, all of them or those in one category
      * (`categoryId` from listAgencyCategories), with name, acronym, description, website, phone
-     * and addresses. `perPage` 10-100; `page` is 1-based. Public pages, no account.
+     * and addresses. `perPage` 10, 15, 25, 50 or 100; `page` is 1-based. Public pages, no account.
      */
     listAgencies(args?: {categoryId?: string, page?: number, perPage?: number}): Promise<texasGovDirectoryPage>;
 
@@ -178083,7 +178387,8 @@ interface texasGovTopic {
     /**
      * Lists the online state services in one services-directory category (`categoryId` from
      * listServiceCategories), with each service's name, description, owning agency and the link
-     * where it is done. `perPage` 10-100; `page` is 1-based. Public pages, no account.
+     * where it is done. `perPage` 10, 15, 25, 50 or 100; `page` is 1-based. Public pages, no
+     * account.
      */
     listServices(args: {categoryId: string, page?: number, perPage?: number}): Promise<texasGovDirectoryPage>;
 
@@ -178105,7 +178410,8 @@ interface texasGovTopic {
      * Searches the Texas.gov Services and Agencies Directory by name or keyword and returns
      * matching state services and agencies with categories, description, phone and addresses
      * (agencies) or the agency that runs it (services). `type` is 'services', 'agencies' or
-     * omitted for both; `perPage` 10-100; `page` is 1-based. Public pages, no account.
+     * omitted for both; `perPage` 10, 15, 25, 50 or 100; `page` is 1-based. Public pages, no
+     * account.
      */
     searchDirectory(args: {query: string, type?: "services" | "agencies", page?: number, perPage?: number}): Promise<texasGovDirectoryPage>;
 
@@ -190594,8 +190900,8 @@ interface UpsTimeAndCostQuote {
 
     /**
      * Tracks a shipment by its UPS tracking number and returns the current status, location, and
-     * estimated delivery date. Queries the public tracking page (www.ups.com/track) without
-     * authentication.
+     * estimated delivery date. Catch the error `UPS has no status for <number>` for an unknown
+     * tracking number. Nothing is guessed.
      */
     trackShipment(args: {trackingNumber: string}): Promise<upsTrackingResult>;
 

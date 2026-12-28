@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 1c2dfad6e6610e34c03ebd0058b8357d4cefb720b4656c4fb458b2da9e418b45
-// 8632 checked, 20 unchecked.
+// Manifest version: 24b35225becea7d4b99410ef89a079bec3442a4247c2fca140d981a0a35e5786
+// 8646 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "1c2dfad6e6610e34c03ebd0058b8357d4cefb720b4656c4fb458b2da9e418b45",
+  "version": "24b35225becea7d4b99410ef89a079bec3442a4247c2fca140d981a0a35e5786",
   "units": {
     "address_validation": {
       "defs": {
@@ -10194,6 +10194,173 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getOffer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchEvents": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "state",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "zip",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "from",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "online",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "pageSize",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getEvent": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchScamReports": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "zip",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "scamType",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "pageSize",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getScamReport": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -10214,13 +10381,18 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "9e4c8efe3c0ec8ae",
-        "getArticle": "142d555c5ed81027",
-        "listSections": "ae0c9bd4656b0f40",
-        "listSectionArticles": "fd1f609492bb080b",
-        "searchOffers": "e81be6431a9c9df6",
-        "signup": "c750f1bbb8551800",
-        "confirmSignup": "dba35a71bfeabe32"
+        "search": "ce9946a24716d107",
+        "getArticle": "de3f1ab7a236a2e1",
+        "listSections": "547c1a779386d0a7",
+        "listSectionArticles": "9eaf221c5e73efc5",
+        "searchOffers": "9d6d0cb532901742",
+        "getOffer": "c93143e473b95e63",
+        "searchEvents": "b3719e62483e0499",
+        "getEvent": "fdda128b9caa223e",
+        "searchScamReports": "7499f0b01a20cf4f",
+        "getScamReport": "cba17fc1d7fa1ee5",
+        "signup": "7324cf8edcba3a17",
+        "confirmSignup": "ca0b8ba308216488"
       }
     },
     "providers.aauto": {
@@ -128552,6 +128724,74 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.hm": {
       "defs": {
+        "HmBrowseArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_asc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_desc"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "facets",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            }
+          ]
+        },
         "HmSearchArgs": {
           "k": "object",
           "props": [
@@ -128622,6 +128862,53 @@ export const VALIDATORS: ValidatorTable = {
                 "of": {
                   "k": "string"
                 }
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HmStoreArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "latitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "longitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
               },
               "optional": true
             }
@@ -128698,12 +128985,104 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "browseCategory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "ref",
+                  "name": "HmBrowseArgs"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProductReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "findStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "ref",
+                  "name": "HmStoreArgs"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchProducts": "8f1867e6b444ee16",
-        "getSearchSuggestions": "b07e989a394805e5",
-        "listCategories": "10433cd77620dbdf"
+        "searchProducts": "031f969314ecc79a",
+        "getSearchSuggestions": "48acc47bb7ac1be9",
+        "listCategories": "38569d7e749efef5",
+        "browseCategory": "053c5d7ff4b31fe5",
+        "getProduct": "5d847dbdded0757a",
+        "getProductReviews": "63cf3797562bbc05",
+        "findStores": "0e8f04ae5e2c2516"
       }
     },
     "providers.hobbylobby": {
@@ -133625,11 +134004,44 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "findEmail": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "fullName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "domain",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "company",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "findDomain": "832312e979c50d2e",
-        "countEmails": "8fcadf73561d0fd4"
+        "findDomain": "678033e2e0e638c5",
+        "countEmails": "7647e186845a7311",
+        "findEmail": "6ea68259ed3e16e9"
       }
     },
     "providers.hustle": {
@@ -165950,6 +166362,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": true
+            },
+            {
+              "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -166093,19 +166512,19 @@ export const VALIDATORS: ValidatorTable = {
         "listDeals": []
       },
       "digests": {
-        "addToCart": "ee95e7a73e5adf98",
-        "getCart": "c60a570f963faccd",
-        "removeFromCart": "a325e129baa8f53a",
-        "search": "8bdc54ef3bd238da",
-        "getProduct": "5d7473e19904a4eb",
-        "getProductReviews": "69a49a7d8e85c390",
-        "checkStoreInventory": "e60a04b6c91d8fd5",
-        "findStores": "36b031f49e15c451",
-        "getStore": "3e01251739398bb9",
-        "listCategories": "7933465179139be0",
-        "listCategoryProducts": "3613e458bb72b2c3",
-        "getProductQuestions": "73d68ec3f826be04",
-        "listDeals": "b06d2af1260a29ff"
+        "addToCart": "a006884f086bc371",
+        "getCart": "75fdf14958ca6137",
+        "removeFromCart": "8ab5f72e9e7e7d45",
+        "search": "2ce05ad7d7f5de62",
+        "getProduct": "bacd20698040388a",
+        "getProductReviews": "7d27c10166c29bfa",
+        "checkStoreInventory": "8491eaeebee5c7d4",
+        "findStores": "467413a5ab8ecf7b",
+        "getStore": "fd539cd954db64d6",
+        "listCategories": "74b134fe327f0018",
+        "listCategoryProducts": "900c66d1fd449abd",
+        "getProductQuestions": "ba6de3bd4d4f6c77",
+        "listDeals": "80e2015adf4f60a6"
       }
     },
     "providers.lufthansa": {
@@ -258782,6 +259201,87 @@ export const VALIDATORS: ValidatorTable = {
     "providers.texas_gov": {
       "defs": {},
       "functions": {
+        "listFaqs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "categoryId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "perPage",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getFaq": [
+          {
+            "name": "urlOrSlug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "searchPropertyTaxDirectory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "county",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "perPage",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getSitewideAlerts": [],
         "getAgency": [
           {
             "name": "urlOrSlug",
@@ -258970,17 +259470,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getAgency": "8e5421f50d8c2ff6",
-        "getService": "f09a9a24ca56f7ad",
-        "getTopic": "e540bafd5fa2e594",
-        "listAgencies": "7bfbeef8da2530f8",
-        "listAgencyCategories": "a743bcfc3a823149",
-        "listFaqCategories": "a743bcfc3a823149",
-        "listServices": "34a4dc8d7431eec7",
-        "listServiceCategories": "a743bcfc3a823149",
-        "listTopics": "607a010c13a38071",
-        "searchDirectory": "e909e2bca50d915a",
-        "searchSite": "ee931c17632a2165"
+        "listFaqs": "7754260b402f4fdc",
+        "getFaq": "57d8cd57729faa8b",
+        "searchPropertyTaxDirectory": "db5044abb6947866",
+        "getSitewideAlerts": "9b3884c5bcdef937",
+        "getAgency": "79d3936f46c15c66",
+        "getService": "441a1558b6d84031",
+        "getTopic": "f595429533f506c8",
+        "listAgencies": "2f809aae28326140",
+        "listAgencyCategories": "5b9f29b090ff770b",
+        "listFaqCategories": "5b9f29b090ff770b",
+        "listServices": "2769ae4a6e8385ad",
+        "listServiceCategories": "5b9f29b090ff770b",
+        "listTopics": "501a4132728726a9",
+        "searchDirectory": "216df1f2fba46ab5",
+        "searchSite": "194a5be5060e2679"
       }
     },
     "providers.texas_lottery": {

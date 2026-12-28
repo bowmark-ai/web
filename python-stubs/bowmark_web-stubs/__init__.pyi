@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1c2dfad6e6610e34c03ebd0058b8357d4cefb720b4656c4fb458b2da9e418b45
-# 103 capabilities, 1352 providers, 8632 typed functions, 20 refused.
+# Manifest version: 24b35225becea7d4b99410ef89a079bec3442a4247c2fca140d981a0a35e5786
+# 103 capabilities, 1352 providers, 8646 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4847,6 +4847,122 @@ class Prv_aarp_AarpOffer_Out(TypedDict):
 class Prv_aarp_AarpOfferResults_Out_categories_item_Out(TypedDict):
     name: str
     count: float
+
+class Prv_aarp_getOffer_args_In(TypedDict):
+    url: str
+
+class Prv_aarp_AarpOfferDetail_Out(TypedDict):
+    name: str
+    offer: str
+    url: str
+    description: str | None
+    categories: list[str]
+    redeemUrl: str | None
+    howToRedeem: str | None
+    image: str | None
+
+Prv_aarp_searchEvents_args_In = TypedDict(
+    "Prv_aarp_searchEvents_args_In",
+    {
+    "query": NotRequired[str],
+    "state": NotRequired[str],
+    "city": NotRequired[str],
+    "zip": NotRequired[str],
+    "from": NotRequired[str],
+    "online": NotRequired[bool],
+    "page": NotRequired[float],
+    "pageSize": NotRequired[float],
+    },
+)
+
+class Prv_aarp_AarpEventResults_Out(TypedDict):
+    total: float
+    page: float
+    pageSize: float
+    pageCount: float
+    events: list[Prv_aarp_AarpEvent_Out]
+
+class Prv_aarp_AarpEvent_Out(TypedDict):
+    title: str
+    url: str
+    description: str | None
+    online: bool
+    venue: str | None
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    start: str | None
+    end: str | None
+    latitude: float | None
+    longitude: float | None
+
+class Prv_aarp_getEvent_args_In(TypedDict):
+    url: str
+
+class Prv_aarp_AarpEventDetail_Out(TypedDict):
+    title: str
+    url: str
+    description: str | None
+    online: bool
+    venue: str | None
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    start: str | None
+    end: str | None
+    timezone: str | None
+    organizer: str | None
+    category: str | None
+    status: str | None
+    price: float | None
+    currency: str | None
+    registrationUrl: str | None
+    image: str | None
+    sessions: list[Prv_aarp_AarpEventDetail_Out_sessions_item_Out]
+
+class Prv_aarp_AarpEventDetail_Out_sessions_item_Out(TypedDict):
+    title: str | None
+    description: str | None
+    start: str | None
+    end: str | None
+
+class Prv_aarp_searchScamReports_args_In(TypedDict):
+    query: NotRequired[str]
+    zip: NotRequired[str]
+    scamType: NotRequired[str]
+    page: NotRequired[float]
+    pageSize: NotRequired[float]
+
+class Prv_aarp_AarpScamResults_Out(TypedDict):
+    total: float
+    page: float
+    pageSize: float
+    pageCount: float
+    reports: list[Prv_aarp_AarpScamReport_Out]
+    scamTypes: list[Prv_aarp_AarpScamResults_Out_scamTypes_item_Out]
+
+class Prv_aarp_AarpScamReport_Out(TypedDict):
+    id: str
+    source: Literal["user"] | Literal["lawEnforcement"]
+    headline: str | None
+    description: str | None
+    scamType: str | None
+    zip: str | None
+    occurred: str | None
+    amountLost: str | None
+    contactedBy: str | None
+    paymentMethod: str | None
+    agency: str | None
+    pdfUrl: str | None
+
+class Prv_aarp_AarpScamResults_Out_scamTypes_item_Out(TypedDict):
+    name: str
+    count: float
+
+class Prv_aarp_getScamReport_args_In(TypedDict):
+    id: str
 
 class Prv_aarp_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -62771,6 +62887,115 @@ class Prv_hm_HmCategory_Out(TypedDict):
     url: str | None
     children: list[Prv_hm_HmCategory_Out]
 
+class Prv_hm_HmBrowseArgs_In(TypedDict):
+    category: NotRequired[str]
+    page: NotRequired[float]
+    after: NotRequired[str]
+    limit: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["newest"] | Literal["price_asc"] | Literal["price_desc"]]
+    facets: NotRequired[Sequence[str]]
+
+class Prv_hm_HmBrowseResult_Out(TypedDict):
+    total: float
+    page: float
+    totalPages: float
+    coverage: Prv_hm_ListCoverage_Out
+    items: list[Prv_hm_HmProduct_Out]
+    facets: list[Prv_hm_HmBrowseResult_Out_facets_item_Out]
+
+class Prv_hm_HmBrowseResult_Out_facets_item_Out(TypedDict):
+    id: str | None
+    name: str | None
+    values: list[Prv_hm_HmBrowseResult_Out_facets_item_Out_values_item_Out]
+
+class Prv_hm_HmBrowseResult_Out_facets_item_Out_values_item_Out(TypedDict):
+    id: str | None
+    count: float | None
+
+class Prv_hm_getProduct_args_u0_In(TypedDict):
+    id: str
+
+class Prv_hm_HmProductDetail_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    color: str | None
+    price: float | None
+    regularPrice: float | None
+    currency: str
+    description: str | None
+    composition: list[str]
+    careInstructions: list[str]
+    sizes: list[Prv_hm_HmProductDetail_Out_sizes_item_Out]
+    colors: list[Prv_hm_HmProductDetail_Out_colors_item_Out]
+    rating: float | None
+    reviewCount: float | None
+    images: list[str]
+    url: str
+
+class Prv_hm_HmProductDetail_Out_sizes_item_Out(TypedDict):
+    size: str
+    sku: str
+    inStock: bool
+    fewLeft: bool
+
+class Prv_hm_HmProductDetail_Out_colors_item_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+
+class Prv_hm_getProductReviews_args_u0_In(TypedDict):
+    id: str
+
+class Prv_hm_HmReviews_Out(TypedDict):
+    id: str
+    averageRating: float | None
+    ratingCount: float
+    coverage: Prv_hm_ListCoverage_Out
+    reviews: list[Prv_hm_HmReviews_Out_reviews_item_Out]
+
+class Prv_hm_HmReviews_Out_reviews_item_Out(TypedDict):
+    rating: float | None
+    text: str | None
+    date: str | None
+    fit: list[Prv_hm_HmReviews_Out_reviews_item_Out_fit_item_Out]
+
+class Prv_hm_HmReviews_Out_reviews_item_Out_fit_item_Out(TypedDict):
+    label: str
+    value: str
+
+class Prv_hm_HmStoreArgs_In(TypedDict):
+    query: NotRequired[str]
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_hm_HmStores_Out(TypedDict):
+    total: float
+    page: float
+    coverage: Prv_hm_ListCoverage_Out
+    stores: list[Prv_hm_HmStores_Out_stores_item_Out]
+
+class Prv_hm_HmStores_Out_stores_item_Out(TypedDict):
+    id: str
+    name: str
+    street: str
+    city: str | None
+    state: str | None
+    postcode: str | None
+    phone: str | None
+    latitude: float | None
+    longitude: float | None
+    hours: list[Prv_hm_HmStores_Out_stores_item_Out_hours_item_Out]
+    distanceKm: float | None
+
+class Prv_hm_HmStores_Out_stores_item_Out_hours_item_Out(TypedDict):
+    day: str | None
+    opens: str | None
+    closes: str | None
+
 class Prv_hobbylobby_HobbyLobbyProduct_Out(TypedDict):
     sku: str | None
     name: str
@@ -64850,6 +65075,23 @@ class Prv_hunter_hunterDomainEmailCount_Out(TypedDict):
     total: float | None
     name: str | None
     otherDomains: list[Prv_hunter_hunterDomainCandidate_Out]
+
+class Prv_hunter_findEmail_query_In(TypedDict):
+    fullName: str
+    domain: NotRequired[str]
+    company: NotRequired[str]
+
+class Prv_hunter_hunterEmailMatch_Out(TypedDict):
+    email: str | None
+    score: float | None
+    verification: str | None
+    acceptAll: bool | None
+    domain: str | None
+    firstName: str | None
+    lastName: str | None
+    position: str | None
+    sources: list[str]
+    optedOut: bool
 
 class Prv_hustle_listPages_args_In(TypedDict):
     query: NotRequired[str]
@@ -78718,11 +78960,13 @@ class Prv_lowes_LowesSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
     after: NotRequired[str]
+    storeId: NotRequired[str]
 
 class Prv_lowes_LowesSearchResult_Out(TypedDict):
     query: str
     totalResults: float | None
     products: list[Prv_lowes_LowesProduct_Out]
+    store: Prv_lowes_LowesSearchResult_Out_store_u0_Out | None
     coverage: Prv_lowes_ListCoverage_Out
 
 class Prv_lowes_LowesProduct_Out(TypedDict):
@@ -78731,6 +78975,7 @@ class Prv_lowes_LowesProduct_Out(TypedDict):
     brand: str | None
     title: str
     price: float | None
+    priceMax: float | None
     wasPrice: float | None
     rating: float | None
     reviewCount: float | None
@@ -78738,6 +78983,11 @@ class Prv_lowes_LowesProduct_Out(TypedDict):
     url: str
     sponsored: bool
     marketplace: bool
+
+class Prv_lowes_LowesSearchResult_Out_store_u0_Out(TypedDict):
+    storeId: str
+    name: str | None
+    zip: str | None
 
 class Prv_lowes_ListCoverage_Out(TypedDict):
     returned: float
@@ -122303,6 +122553,62 @@ class Prv_tesla_teslaVehicle_Out(TypedDict):
     isDemo: bool
     options: list[Prv_tesla_teslaOption_Out]
 
+class Prv_texas_gov_listFaqs_args_In(TypedDict):
+    categoryId: NotRequired[str]
+    query: NotRequired[str]
+    page: NotRequired[float]
+    perPage: NotRequired[float]
+
+class Prv_texas_gov_texasGovFaqPage_Out(TypedDict):
+    results: list[Prv_texas_gov_texasGovFaq_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_texas_gov_texasGovFaq_Out(TypedDict):
+    question: str
+    answer: str
+    links: list[Prv_texas_gov_texasGovLink_Out]
+    categories: list[str]
+
+class Prv_texas_gov_texasGovLink_Out(TypedDict):
+    text: str
+    url: str
+
+class Prv_texas_gov_texasGovFaqDetail_Out(TypedDict):
+    question: str
+    answer: str
+    links: list[Prv_texas_gov_texasGovLink_Out]
+    categories: list[str]
+    url: str
+
+class Prv_texas_gov_searchPropertyTaxDirectory_args_In(TypedDict):
+    county: NotRequired[str]
+    page: NotRequired[float]
+    perPage: NotRequired[float]
+
+class Prv_texas_gov_texasGovCountyTaxPage_Out(TypedDict):
+    results: list[Prv_texas_gov_texasGovCountyTaxSite_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_texas_gov_texasGovCountyTaxSite_Out(TypedDict):
+    county: str
+    url: str
+
+class Prv_texas_gov_texasGovAlert_Out(TypedDict):
+    id: str
+    level: str
+    text: str
+    links: list[Prv_texas_gov_texasGovLink_Out]
+    updatedAt: str | None
+    pages: list[str]
+
 class Prv_texas_gov_texasGovAgency_Out(TypedDict):
     name: str
     acronym: NotRequired[str]
@@ -146495,6 +146801,29 @@ class Prv_aarp(Protocol):
         """Finds AARP member discounts and benefits by keyword or category (hotels, restaurants,
         cruises, …), with the count per category.
         """
+
+    async def getOffer(self, args: Prv_aarp_getOffer_args_In, /) -> Prv_aarp_AarpOfferDetail_Out:
+        """Reads one AARP member benefit page: the discount and its terms, who gives it, and where
+        and how to redeem it.
+        """
+
+    async def searchEvents(self, args: Prv_aarp_searchEvents_args_In | None = None, /) -> Prv_aarp_AarpEventResults_Out:
+        """Finds upcoming AARP events, in person or online, by keyword, state, city, zip or start
+        date, soonest first.
+        """
+
+    async def getEvent(self, args: Prv_aarp_getEvent_args_In, /) -> Prv_aarp_AarpEventDetail_Out:
+        """Reads one AARP event: full description, time and place, price, organizer, sessions and
+        the registration link.
+        """
+
+    async def searchScamReports(self, args: Prv_aarp_searchScamReports_args_In | None = None, /) -> Prv_aarp_AarpScamResults_Out:
+        """Searches AARP's scam-tracking map: reports from people and police by keyword, zip or
+        scam type, newest first.
+        """
+
+    async def getScamReport(self, args: Prv_aarp_getScamReport_args_In, /) -> Prv_aarp_AarpScamReport_Out:
+        """Reads one report from AARP's scam-tracking map by its id."""
 
     async def signup(self, args: Any, /) -> Prv_aarp_signup_return_u0_Out | Prv_aarp_signup_return_u1_Out | Prv_aarp_signup_return_u2_Out | Prv_aarp_signup_return_u3_Out:
         """Makes a NEW AARP account with the person's own email and password, in a session. Pauses
@@ -173043,6 +173372,26 @@ class Prv_hm(Protocol):
         its page path; pass a department name for its whole branch.
         """
 
+    async def browseCategory(self, args: Prv_hm_HmBrowseArgs_In | str, /) -> Prv_hm_HmBrowseResult_Out:
+        """Lists the products of one H&M US category page (a path from listCategories), 36 per
+        page, with `sort` and `facets` filters; same rows as searchProducts.
+        """
+
+    async def getProduct(self, args: Prv_hm_getProduct_args_u0_In | str, /) -> Prv_hm_HmProductDetail_Out:
+        """Reads one H&M US product by article code or URL: price, description, materials, care,
+        each size's online stock, the other colors, rating and images.
+        """
+
+    async def getProductReviews(self, args: Prv_hm_getProductReviews_args_u0_In | str, /) -> Prv_hm_HmReviews_Out:
+        """Returns a product's average rating, rating count and the first reviews H&M's page
+        carries (about 10), with fit feedback.
+        """
+
+    async def findStores(self, args: Prv_hm_HmStoreArgs_In | str, /) -> Prv_hm_HmStores_Out:
+        """Finds H&M US stores by city, state, ZIP or mall name, or nearest a latitude and
+        longitude, with address, phone and opening hours.
+        """
+
 class Prv_hobbylobby(Protocol):
     """The arts-and-crafts retailer. Search hobbylobby.com for craft supplies, yarn, fabric,
     frames, home decor, seasonal and party goods with live prices, sale prices, stock and
@@ -173923,6 +174272,18 @@ class Prv_hunter(Protocol):
         2207 on both — but only the total: the personal/generic, department and seniority
         BREAKDOWN that endpoint also returns is not served on this route, and is declared
         separately as `getEmailBreakdown`.
+        """
+
+    async def findEmail(self, query: Prv_hunter_findEmail_query_In, /) -> Prv_hunter_hunterEmailMatch_Out:
+        """The work email address of ONE named person at one company: `findEmail({ fullName: "Jane
+        Smith", domain: "acme.com" })` (`company` works when the domain is unknown). Returns
+        `email` (null when Hunter holds none), Hunter's `score` and `verification` status,
+        `acceptAll`, the job title it records and the public pages it saw the address on. Uses
+        Hunter's documented API, so it needs a Hunter key: yours is used free of Bowmark
+        charges, otherwise Bowmark's serves the call and each request is charged to your
+        account. READ `verification` before writing to the address: `accept_all` means the mail
+        server accepts anything, so the address is a guess that cannot be checked. `optedOut:
+        true` means this person asked Hunter not to hand their address out.
         """
 
 class Prv_hustle(Protocol):
@@ -179113,7 +179474,9 @@ class Prv_linkedin(Protocol):
     """
 
     async def searchJobs(self, query: Prv_linkedin_LinkedinJobSearchQuery_In | str, /) -> list[Prv_linkedin_LinkedinJobSearchResult_Out]:
-        """Searches LinkedIn's public job board and returns matching postings — title, employer and
+        """Pass `location` (e.g. "Sweden") or `geoId` for a country. Without either, a search with
+        no keywords defaults to "Worldwide" and a keyword search has no explicit market.
+        Searches LinkedIn's public job board and returns matching postings — title, employer and
         employer page, location, and a real ISO posting date — each with the `id` that `getJob`
         takes, so a search feeds straight into reading the postings in full. Takes `{keywords,
         location, geoId, postedWithin, limit}`, or a bare string as the keywords, or no argument
@@ -179154,25 +179517,25 @@ class Prv_linkedin(Protocol):
         """
 
     async def listCompanyJobs(self, companyUrlOrHandle: str | Prv_linkedin_listCompanyJobs_companyUrlOrHandle_u1_In, query: Prv_linkedin_LinkedinJobSearchQuery_In | None = None, /) -> list[Prv_linkedin_LinkedinJobSearchResult_Out]:
-        """Returns the open roles one named company is currently advertising — the hiring-signal
-        read: what a company is building right now. Unlike `searchJobs`, this filters to that
-        company; use `searchJobs` for a keyword search, whose matches can broaden beyond the
-        keywords. Returns 10 rows by default. Pass `limit` to request more, up to 1000. Pass
-        `location` for a market, for example `{ location: "Sweden" }`; when location, geoId and
-        keywords are all absent, it searches "Worldwide". This is a current sample, not a stable
-        snapshot, so repeated pulls are not reliable for a diff. Takes a company address or
-        handle, or `{ name, website }` when you know neither: LinkedIn is asked which company of
-        exactly that name gives that website, with no sign-in (`website` may be left out when
-        one company holds the name). `searchJobs` filtered to that one employer, not a distinct
-        surface: it resolves the company's numeric LinkedIn id off its public page (one
-        `getCompany` call, no session) and adds LinkedIn's own `f_C=<id>` employer filter to the
-        same guest job-search surface `searchJobs` uses, so every row, the paging, the
-        empty-page retries and the 1000-row wall are identical. Takes the same second-argument
-        shape as `searchJobs` (`{keywords, location, geoId, postedWithin, limit}`) for narrowing
-        further — "this company's jobs in Iceland". Throws when the handle does not resolve to a
-        public company page, with guidance to find the current handle. Pages on exactly as
-        `searchJobs` does: pass `rows.coverage?.nextCursor` back as `after` in the second
-        argument, with the same company and filters.
+        """Pass `location` (e.g. "Sweden") or `geoId` for a country. Without either, a search with
+        no keywords defaults to "Worldwide" and a keyword search has no explicit market. Returns
+        the open roles one named company is currently advertising — the hiring-signal read: what
+        a company is building right now. Unlike `searchJobs`, this filters to that company; use
+        `searchJobs` for a keyword search, whose matches can broaden beyond the keywords.
+        Returns 10 rows by default. Pass `limit` to request more, up to 1000. This is a current
+        sample, not a stable snapshot, so repeated pulls are not reliable for a diff. Takes a
+        company address or handle, or `{ name, website }` when you know neither: LinkedIn is
+        asked which company of exactly that name gives that website, with no sign-in (`website`
+        may be left out when one company holds the name). `searchJobs` filtered to that one
+        employer, not a distinct surface: it resolves the company's numeric LinkedIn id off its
+        public page (one `getCompany` call, no session) and adds LinkedIn's own `f_C=<id>`
+        employer filter to the same guest job-search surface `searchJobs` uses, so every row,
+        the paging, the empty-page retries and the 1000-row wall are identical. Takes the same
+        second-argument shape as `searchJobs` (`{keywords, location, geoId, postedWithin,
+        limit}`) for narrowing further — "this company's jobs in Iceland". Throws when the
+        handle does not resolve to a public company page, with guidance to find the current
+        handle. Pages on exactly as `searchJobs` does: pass `rows.coverage?.nextCursor` back as
+        `after` in the second argument, with the same company and filters.
         """
 
     async def getCompany(self, urlOrHandle: str, /) -> Prv_linkedin_LinkedinCompany_Out:
@@ -199420,6 +199783,28 @@ class Prv_texas_gov(Protocol):
     (public pages only).
     """
 
+    async def listFaqs(self, args: Prv_texas_gov_listFaqs_args_In, /) -> Prv_texas_gov_texasGovFaqPage_Out:
+        """Lists Texas.gov FAQs with their full answers, links and categories, either one category
+        (`categoryId` from listFaqCategories) or a keyword `query`. `perPage` 10, 15, 25, 50 or
+        100; `page` is 1-based. Public pages, no account.
+        """
+
+    async def getFaq(self, urlOrSlug: str, /) -> Prv_texas_gov_texasGovFaqDetail_Out:
+        """Returns one Texas.gov FAQ: question, answer, links and categories. Takes a www.texas.gov
+        FAQ page URL (searchSite returns them) or its slug. Public page, no account.
+        """
+
+    async def searchPropertyTaxDirectory(self, args: Prv_texas_gov_searchPropertyTaxDirectory_args_In | None = None, /) -> Prv_texas_gov_texasGovCountyTaxPage_Out:
+        """Finds a Texas county's Truth in Taxation website (property tax rates) by `county` name,
+        or lists all 254 counties. `perPage` 10, 15, 25, 50 or 100; `page` is 1-based. Public
+        page, no account.
+        """
+
+    async def getSitewideAlerts(self, /) -> list[Prv_texas_gov_texasGovAlert_Out]:
+        """Returns the alert banners Texas.gov is showing across the site, with text, links, level
+        and last edit; an empty list when none is up. Public, no account.
+        """
+
     async def getAgency(self, urlOrSlug: str, /) -> Prv_texas_gov_texasGovAgency_Out:
         """Returns one Texas state agency: description, categories, website, phone, addresses,
         contact page and social accounts. Takes a www.texas.gov agency page URL or its slug.
@@ -199442,7 +199827,8 @@ class Prv_texas_gov(Protocol):
     async def listAgencies(self, args: Prv_texas_gov_listAgencies_args_In | None = None, /) -> Prv_texas_gov_texasGovDirectoryPage_Out:
         """Lists Texas state agencies and departments, all of them or those in one category
         (`categoryId` from listAgencyCategories), with name, acronym, description, website,
-        phone and addresses. `perPage` 10-100; `page` is 1-based. Public pages, no account.
+        phone and addresses. `perPage` 10, 15, 25, 50 or 100; `page` is 1-based. Public pages,
+        no account.
         """
 
     async def listAgencyCategories(self, /) -> list[Prv_texas_gov_texasGovCategory_Out]:
@@ -199458,7 +199844,8 @@ class Prv_texas_gov(Protocol):
     async def listServices(self, args: Prv_texas_gov_listServices_args_In, /) -> Prv_texas_gov_texasGovDirectoryPage_Out:
         """Lists the online state services in one services-directory category (`categoryId` from
         listServiceCategories), with each service's name, description, owning agency and the
-        link where it is done. `perPage` 10-100; `page` is 1-based. Public pages, no account.
+        link where it is done. `perPage` 10, 15, 25, 50 or 100; `page` is 1-based. Public pages,
+        no account.
         """
 
     async def listServiceCategories(self, /) -> list[Prv_texas_gov_texasGovCategory_Out]:
@@ -199477,7 +199864,8 @@ class Prv_texas_gov(Protocol):
         """Searches the Texas.gov Services and Agencies Directory by name or keyword and returns
         matching state services and agencies with categories, description, phone and addresses
         (agencies) or the agency that runs it (services). `type` is 'services', 'agencies' or
-        omitted for both; `perPage` 10-100; `page` is 1-based. Public pages, no account.
+        omitted for both; `perPage` 10, 15, 25, 50 or 100; `page` is 1-based. Public pages, no
+        account.
         """
 
     async def searchSite(self, args: Prv_texas_gov_searchSite_args_In, /) -> Prv_texas_gov_texasGovSearchPage_Out:
@@ -203411,8 +203799,8 @@ class Prv_ups(Protocol):
 
     async def trackShipment(self, args: Prv_ups_trackShipment_args_In, /) -> Prv_ups_upsTrackingResult_Out:
         """Tracks a shipment by its UPS tracking number and returns the current status, location,
-        and estimated delivery date. Queries the public tracking page (www.ups.com/track)
-        without authentication.
+        and estimated delivery date. Catch the error `UPS has no status for <number>` for an
+        unknown tracking number. Nothing is guessed.
         """
 
     async def estimateDeliveryDate(self, args: Prv_ups_estimateDeliveryDate_args_In, /) -> list[Prv_ups_upsDeliveryEstimate_Out]:

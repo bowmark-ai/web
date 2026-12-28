@@ -25,6 +25,11 @@
 //                        `named` people to look up by name, each with a work email when a free
 //                        source has one (a commit-proven pattern is status "pattern", unverified).
 //   sources   object?    { paid: "off" | "last-resort" }. Default "off": paid lookups never run.
+//                        "last-resort" asks Hunter for a `people.named` person's work email only
+//                        when no free source has one (needs `include: ["people"]`); each request
+//                        is charged to you, or uses your own Hunter key. On POST /v1/recipes send
+//                        `maxAdvancedRuns` with it (one lookup is 13 advanced runs, the default
+//                        cap is 10), or your own key in x-bowmark-vendor-key-hunter.
 //   budget    object?    { usd } stop starting new blocks once this much is spent
 //   known     object?    a previous business-profile or resolve-business result to reuse
 //   rows      object[]?  up to 25 { company, domain, address, town } rows, one profile each
@@ -58,8 +63,10 @@ if (rowsIn && rowsIn.length > 25) throw new Error("input.rows holds at most 25 r
 // pricing 0.011: one measured page read. reach: DNS only.
 // reviews 0.0035: Lou Malnati's with complaints read on 3 sites, run c5a8c661 vendorCostUsd $0.0038 (2026-12-22).
 const COST = { identity: 0.0002, socials: 0, people: 0.01, named: 0.002, tech: 0, news: 0, reviews: 0.0035, ads: 0.001, hiring: 0, locations: 0.001, filings: 0.003, pricing: 0.011, reach: 0, videos: 0.001 };
+// Hunter's email finder, USD a request (the rate card's api.hunter).
+const PAID_EMAIL_USD = 0.098;
 const namedIn = Array.isArray(input.people?.named)
-  ? [...new Set(input.people.named.map(text).filter(Boolean))].slice(0, 5)
+  ? [...new Set(input.people.named.map(text).filter(Boolean))]
   : [];
 
 // people.named: one person the caller names. Public people search for their title and profile
@@ -78,6 +85,15 @@ const samePerson = (a, b) => {
   const y = nameTokens(b);
   return x.length > 0 && y.length > 0 && x[0] === y[0] && x[x.length - 1] === y[y.length - 1];
 };
+// "Pat Kim", "pat kim" and "Pat A. Kim" are one person, looked up and paid for once.
+const namedPeople = namedIn.filter((n, i) => namedIn.findIndex((m) => m === n || samePerson(m, n)) === i).slice(0, 5);
+// A mailbox provider is nobody's company domain; a social or directory host is one only when the
+// caller named it (a map listing's "website" is often the business's Facebook page).
+const WEBMAIL = /^(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|aol|icloud|me|mac|proton|protonmail|comcast|att|sbcglobal|verizon)\.(com|net|me)$/i;
+const SHARED_HOST = /(^|\.)(facebook\.com|instagram\.com|linkedin\.com|x\.com|twitter\.com|tiktok\.com|youtube\.com|yelp\.com|google\.com|linktr\.ee|wixsite\.com|wordpress\.com|square\.site|toasttab\.com|godaddysites\.com)$/i;
+const host = (d) => text(d).toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+const payableDomain = (d) => !WEBMAIL.test(host(d)) && (!SHARED_HOST.test(host(d)) || host(input.domain) === host(d));
+
 async function lookupNamed(person, ctx) {
   const { company, domain, githubOrg, li, people, warnings, trace } = ctx;
   let row = people.find((p) => samePerson(p.name, person));
@@ -105,6 +121,16 @@ async function lookupNamed(person, ctx) {
   }
   row = { ...(row ?? { name: person, title: null, linkedin: null, linkedinState: "none", role: null }), named: true, email: null };
   if (!domain) return row;
+  const answered = await freeEmail(row, ctx);
+  if (row.email || !ctx.mayPay) return row;
+  // A free lookup that failed has not shown the field empty, so nothing is bought for it.
+  if (!answered) ctx.warnings.push(`No paid email lookup for ${row.name}: the free lookup failed.`);
+  else await paidEmail(row, ctx);
+  return row;
+}
+
+async function freeEmail(row, ctx) {
+  const { company, domain, githubOrg, warnings, trace } = ctx;
   const t0 = Date.now();
   try {
     const lead = await bowmark.leads.enrich(
@@ -130,10 +156,46 @@ async function lookupNamed(person, ctx) {
     }
     if (!row.title && typeof lead.title === "string") row.title = lead.title;
     if (!row.role) row.role = roleOf(row.title);
+    return true;
   } catch (e) {
     warnings.push(`Email lookup for ${row.name} failed: ${String(e?.message ?? e).slice(0, 160)}`);
+    return false;
   }
-  return row;
+}
+
+// The last resort: asked only for a named person every free source left without an email.
+async function paidEmail(row, ctx) {
+  const { domain, warnings, trace } = ctx;
+  if (!payableDomain(domain)) {
+    warnings.push(`No paid email lookup for ${row.name}: ${domain} is not the business's own mail domain.`);
+    return;
+  }
+  if (row.name.trim().split(/\s+/).length < 2) {
+    warnings.push(`No paid email lookup for ${row.name}: it needs a first and a last name.`);
+    return;
+  }
+  if (!ctx.reservePaid()) {
+    warnings.push(`No paid email lookup for ${row.name}: it would pass input.budget.usd.`);
+    return;
+  }
+  const t0 = Date.now();
+  try {
+    const got = await bowmark.providers.hunter.findEmail({ fullName: row.name, domain });
+    ctx.paidMade();
+    trace.push({ key: `paid-email|${row.name.toLowerCase()}|${domain.toLowerCase()}`, cached: false, paid: true, ms: Date.now() - t0 });
+    if (got.email) {
+      row.email = {
+        address: got.email,
+        status: got.verification === "valid" ? "verified" : (got.verification ?? "unverified"),
+        source: got.sources?.[0] ?? "hunter.io",
+      };
+      if (!row.title && got.position) row.title = got.position;
+      if (!row.role) row.role = roleOf(row.title);
+    }
+  } catch (e) {
+    ctx.paidFailed();
+    warnings.push(`Paid email lookup for ${row.name} failed: ${String(e?.message ?? e).slice(0, 160)}`);
+  }
 }
 
 // Leaders off public profile pages a web search lists: LinkedIn's own directory searches person
@@ -716,6 +778,19 @@ async function profile(row, known) {
   const town = text(row.town);
   const warnings = [];
   let spent = 0;
+  let paidCalls = 0;
+  // Reserved before the request, so named people looked up in turn cannot pass the budget together.
+  const reservePaid = () => {
+    if (budgetUsd !== null && spent + PAID_EMAIL_USD > budgetUsd) return false;
+    spent += PAID_EMAIL_USD;
+    return true;
+  };
+  const paidMade = () => {
+    paidCalls += 1;
+  };
+  const paidFailed = () => {
+    spent -= PAID_EMAIL_USD;
+  };
   const blocksRun = [];
 
   // A previous result's parked verdict still holds for the same domain, never for a different one.
@@ -852,20 +927,33 @@ async function profile(row, known) {
       people = (input.people?.roles ? keptRoles : people)
         .sort((a, b) => rankRole(a) - rankRole(b))
         .slice(0, peopleMax);
-      if (namedIn.length) {
+      if (namedPeople.length) {
         const domainForNamed = basics.domain ?? (domain || null);
         const ghSocial = (basics.social ?? []).find((s) => s.network === "github")?.handle;
         const companyForNamed = company || basics.name || "";
         // A guessed org is safe: an org whose commits carry no @domain address proves no format.
         const githubOrg = ghSocial || (/^[A-Za-z0-9-]{2,39}$/.test(companyForNamed.replace(/\s+/g, "")) ? companyForNamed.replace(/\s+/g, "") : "");
         const named = [];
-        for (const person of namedIn) {
+        // Counted first, so a paid lookup cannot pass the budget ahead of it.
+        spent += COST.named * namedPeople.length;
+        for (const person of namedPeople) {
           named.push(
-            await lookupNamed(person, { company: companyForNamed, domain: domainForNamed, githubOrg, li, people, warnings, trace }),
+            await lookupNamed(person, {
+              company: companyForNamed,
+              domain: domainForNamed,
+              githubOrg,
+              li,
+              people,
+              warnings,
+              trace,
+              mayPay: paid === "last-resort",
+              reservePaid,
+              paidMade,
+              paidFailed,
+            }),
           );
         }
         people = [...named, ...people.filter((p) => !named.some((n) => samePerson(n.name, p.name)))];
-        spent += COST.named * namedIn.length;
         if (named.some((n) => !n.email)) missing.push("people.named.email");
       }
       out.people = people;
@@ -1055,7 +1143,7 @@ async function profile(row, known) {
       const where = town || (parts.length >= 3 ? parts[parts.length - 2] : "");
       const signals = [
         ...(nameForBlock ? [{ id: "business", kind: "business", name: nameForBlock, ...(where ? { context: where } : {}) }] : []),
-        ...namedIn.map((name) => ({ id: `person:${name}`, kind: "person", name, context: nameForBlock })),
+        ...namedPeople.map((name) => ({ id: `person:${name}`, kind: "person", name, context: nameForBlock })),
       ];
       if (!signals.length && !options.signals) {
         skippedBlocks.push({ block, reason: "no business or person name to search videos for" });
@@ -1148,7 +1236,7 @@ async function profile(row, known) {
     skippedBlocks,
     missing: [...new Set(missing)],
     spent: { usd: Number(spent.toFixed(5)), estimated: true },
-    paid: { mode: paid, used: false },
+    paid: { mode: paid, used: paidCalls > 0 },
     trace,
     warnings,
   };
