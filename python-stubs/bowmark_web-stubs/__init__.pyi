@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9e911e8a0ce26b170bdec28429222e13ee8ad027777672cda433b63c291e6d94
+# Manifest version: 4da16759fae584079a099935990bfa4259630c00bf05b384251db479ad3ed514
 # 103 capabilities, 1347 providers, 8610 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -655,6 +655,7 @@ class Cap_business_resolve_business_In(TypedDict):
     address: NotRequired[str]
     checkAddress: NotRequired[str]
     domainIsGuess: NotRequired[bool]
+    town: NotRequired[str]
 
 class Cap_business_businessResolveResult_Out(TypedDict):
     basics: Cap_business_businessBasics_Out
@@ -89999,6 +90000,7 @@ class Prv_npi_registry_npiProvider_Out(TypedDict):
     addresses: list[Prv_npi_registry_npiAddress_Out]
     practiceLocations: list[Prv_npi_registry_npiAddress_Out]
     otherNames: list[str]
+    authorizedOfficial: Prv_npi_registry_npiOfficial_Out | None
 
 class Prv_npi_registry_npiTaxonomy_Out(TypedDict):
     code: str
@@ -90017,6 +90019,12 @@ class Prv_npi_registry_npiAddress_Out(TypedDict):
     country: str
     phone: str | None
     fax: str | None
+
+class Prv_npi_registry_npiOfficial_Out(TypedDict):
+    name: str
+    title: str | None
+    phone: str | None
+    credential: str | None
 
 class Prv_npi_registry_NpiSearchArgs_In(TypedDict):
     firstName: NotRequired[str]
@@ -184303,7 +184311,8 @@ class Prv_npi_registry(Protocol):
 
     async def lookup(self, npi: str, /) -> Prv_npi_registry_npiProvider_Out | None:
         """One clinician or organization by its 10-digit NPI: name, credential, specialties with
-        state licenses, addresses, practice locations. null when the number is not registered.
+        state licenses, addresses, practice locations, and for an organization its authorized
+        official (name, title, phone). null when the number is not registered.
         """
 
     async def search(self, args: Prv_npi_registry_NpiSearchArgs_In, /) -> list[Prv_npi_registry_npiProvider_Out]:

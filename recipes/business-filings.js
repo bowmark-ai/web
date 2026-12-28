@@ -20,14 +20,16 @@
 //
 // What comes back:
 //   entity      { legalName, jurisdiction, jurisdictionCode, companyNumber, status, active,
-//               companyType, formed, registeredAddress, agent, previousNames, officersListed, url }
-//               or null
+//               companyType, formed, registeredAddress, agent, previousNames, officersListed,
+//               officers: [{ name, title }] (from the state's own filing, US states only), url }
+//               or null. With a US `state`, a company too new for the open registers is read from
+//               that state's filing
 //   candidates  other registered entities with the same name (other states or countries), when the
 //               registered one could not be told from them by `state`
 //   sec         { public: true, cik, ticker, name, filings: [...], annual: { revenue,
 //               netIncome, ... } } for a company listed with the SEC, else { public: false }
 //   missing     "entity" when no register holds it, "formed" when the register hides the date,
-//               "officers" always: the open registers list how many officers, not who. Not being
+//               "officers" when no state filing named them: the open registers list only how many. Not being
 //               listed with the SEC is an answer (sec.public false), never a gap
 //   failed      sources that did not answer; a retry may help
 //   warnings
@@ -164,6 +166,49 @@ if (regRes.status === "fulfilled") {
 } else {
   failed.push("registry");
   warnings.push(`The company registers did not answer: ${why(regRes.reason)}.`);
+}
+
+// ── The state's own filing ─────────────────────────────────────────────────────────────────
+// The open registers above trail by months; a state's filing is there the week a company forms, and
+// names its people. Asked only when the caller's state says where to look.
+const usState = /^us_[a-z]{2}$/.test(stateCode) ? stateCode.slice(3).toUpperCase() : "";
+if (usState && (!entity || entity.jurisdictionCode === stateCode)) {
+  const base = company.replace(/[\s,.]+$/, "");
+  const tries = /\b(llc|inc|corp|corporation|company|co|ltd|lp|llp|pllc)$/i.test(base.replace(/\./g, "")) ? [base] : [`${base} LLC`, `${base} Inc`, base];
+  try {
+    for (const name of tries) {
+      const got = await bowmark.providers.bizapedia_com.lookupEntity({ name, state: usState });
+      const e = got?.found ? got.entity : null;
+      if (!e || !sameName(e.name, company)) continue;
+      // A same-named filing of another number is another company, so it adds no people to this one.
+      if (entity && entity.companyNumber && e.fileNumber && entity.companyNumber !== e.fileNumber) break;
+      const officers = (e.people ?? []).filter((x) => x.role !== "Registered Agent").map((x) => ({ name: x.name, title: x.role ?? null }));
+      const status = text(e.status) || entity?.status || null;
+      entity = {
+        legalName: entity?.legalName || text(e.name),
+        jurisdiction: entity?.jurisdiction ?? Object.keys(US_STATES).find((k) => US_STATES[k] === usState.toLowerCase())?.replace(/\b\w/g, (c) => c.toUpperCase()) ?? null,
+        jurisdictionCode: stateCode,
+        companyNumber: entity?.companyNumber ?? e.fileNumber ?? null,
+        status,
+        active: status ? /^(active|good standing|in good standing)$/i.test(status) : null,
+        companyType: entity?.companyType ?? null,
+        formed: entity?.formed ?? e.foundingDate ?? null,
+        registeredAddress: entity?.registeredAddress ?? e.address ?? null,
+        agent: entity?.agent ?? (e.registeredAgent ? { name: e.registeredAgent.name, address: e.registeredAgent.address ?? null } : null),
+        previousNames: entity?.previousNames ?? [],
+        officersListed: officers.length || (entity?.officersListed ?? null),
+        officers,
+        url: entity?.url ?? e.url ?? null,
+      };
+      for (const [field, value] of [["entity", true], ["formed", entity.formed], ["officers", officers.length]]) {
+        if (value && missing.includes(field)) missing.splice(missing.indexOf(field), 1);
+      }
+      break;
+    }
+  } catch (err) {
+    failed.push("state-filing");
+    warnings.push(`The ${usState} filing lookup did not answer: ${why(err)}.`);
+  }
 }
 
 // ── SEC: public, or not ─────────────────────────────────────────────────────────────────────

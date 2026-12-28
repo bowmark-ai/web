@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 9e911e8a0ce26b170bdec28429222e13ee8ad027777672cda433b63c291e6d94
+// Manifest version: 4da16759fae584079a099935990bfa4259630c00bf05b384251db479ad3ed514
 // 8610 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "9e911e8a0ce26b170bdec28429222e13ee8ad027777672cda433b63c291e6d94",
+  "version": "4da16759fae584079a099935990bfa4259630c00bf05b384251db479ad3ed514",
   "units": {
     "address_validation": {
       "defs": {
@@ -1001,6 +1001,13 @@ export const VALIDATORS: ValidatorTable = {
                     "k": "boolean"
                   },
                   "optional": true
+                },
+                {
+                  "name": "town",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -1187,7 +1194,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "resolve": "c527fd9bfdb0208d",
+        "resolve": "61ca0dc7f004b720",
         "findSocials": "b818805e97701c75",
         "techSignals": "7fec3655953dd915",
         "news": "6d25f43ba08121e7",
@@ -190569,8 +190576,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "lookup": "1912d5d6e527f198",
-        "search": "981f563d00b5b856"
+        "lookup": "9c297152cc78648c",
+        "search": "794c2bbd5a9cc8d9"
       }
     },
     "providers.npmjs": {

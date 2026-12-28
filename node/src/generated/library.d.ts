@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9e911e8a0ce26b170bdec28429222e13ee8ad027777672cda433b63c291e6d94
+// Manifest version: 4da16759fae584079a099935990bfa4259630c00bf05b384251db479ad3ed514
 // 103 capabilities, 1347 providers, 8638 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,984 sites under bowmark.sites, 689,213 functions, sharing 6,893 interface(s).
@@ -770,7 +770,7 @@ interface businessNewsResult {
      * through one per-run memo, so a later business.* call in the same run reuses the homepage
      * this read.
      */
-    resolve(business: {domain?: string, company?: string, address?: string, checkAddress?: string, domainIsGuess?: boolean}): Promise<businessResolveResult>;
+    resolve(business: {domain?: string, company?: string, address?: string, checkAddress?: string, domainIsGuess?: boolean, town?: string}): Promise<businessResolveResult>;
 
     /**
      * Social accounts for a business (from its own site) or a person (from profile URLs you pass).
@@ -131235,6 +131235,13 @@ interface npiTaxonomy {
   license: string | null;
 }
 
+interface npiOfficial {
+  name: string;
+  title: string | null;
+  phone: string | null;
+  credential: string | null;
+}
+
 interface npiProvider {
   npi: string;
   kind: "individual" | "organization";
@@ -131253,6 +131260,8 @@ interface npiProvider {
   otherNames: string[]; // Other names the registry holds (former, professional, doing-business-as).
     // A name search matches these too, which is why a "Smith" search can return a
     // row whose current lastName is not SMITH.
+  authorizedOfficial: npiOfficial | null; // Organizations only: the person the organization named as its official, with
+    // their title and direct phone. Null for an individual.
 }
 
 interface NpiSearchArgs {
@@ -131275,7 +131284,8 @@ interface NpiSearchArgs {
   interface Unit {
     /**
      * One clinician or organization by its 10-digit NPI: name, credential, specialties with state
-     * licenses, addresses, practice locations. null when the number is not registered.
+     * licenses, addresses, practice locations, and for an organization its authorized official
+     * (name, title, phone). null when the number is not registered.
      */
     lookup(npi: string): Promise<npiProvider | null>;
 
