@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,227 sites, generated 2026-12-28.
+# Every website Bowmark covers: 186,229 sites, generated 2026-12-28.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -54605,7 +54605,7 @@ baldwins.co.uk	G. Baldwin & Co	22
 baleaf.com	Baleaf Sports	22
 baleband-it.myshopify.com	BaleBand-It	10
 baledoneen.myshopify.com	baledoneen	10
-balega.com	Balega US	9
+balega.com	Balega US	22
 baleroproducciones.ar	Baleroproducciones	4
 balfre.in	Balfre	6
 balhamballers.myshopify.com	The Official Balham Ballers FC Store	10
@@ -65488,7 +65488,7 @@ castcray.com	Cast Cray Outdoors	6
 castelbel.com	Castelbel	22
 castellanocalzado.com	Castellano Calzado	9
 castellanojoyeros.com	Castellano Joyeros	22
-castellese.it	Castellese	9
+castellese.it	Castellese	22
 castelli-cycling.com	Castelli Cycling	10
 castelli1938.com	Castelli Milano 1938	4
 castelliinaria.info	Castelli in aria	6
@@ -71126,7 +71126,7 @@ costes-cirgues.myshopify.com	Costes-Cirgues	10
 costest123.myshopify.com	mediaxpo	10
 costlesslighting.com	Cost Less Lighting	6
 costlesswholesale.com	Costless Wholesale	6
-costosoitaliano.com	Costoso Italiano	9
+costosoitaliano.com	Costoso Italiano	22
 costpricesupplements.com.au	costpricesupplements.com.au	14
 costume-national.myshopify.com	Costume National Scents	10
 costume-world.com.au	Costume World	6
@@ -73353,7 +73353,7 @@ d-linkkenya.co.ke	Dlink Kenya	6
 d-louise.com	d-louise.com	14
 d-m-custom-baits.myshopify.com	D&M Custom Baits	10
 d-mop.com	D-mop	22
-d-more.in	dmore	8
+d-more.in	dmore	22
 d-o-m-i.myshopify.com	D o m i	10
 d-online-pf.com	DD	22
 d-pixx.de	D-pixx	4
@@ -76396,6 +76396,7 @@ dibarayan.ir	Dibarayan	4
 dibelleza.cl	DiBelleza	22
 diblephotography.myshopify.com	Dible Photography	10
 dibobodi.myshopify.com	Dibo Bodi	10
+dibor.co.uk	dibor.co.uk	14
 dibruno.com	Di Bruno Bros.	22
 dibsbeauty.com	DIBS Beauty	22
 dibu.cl	Dibu Chile	22
@@ -111797,7 +111798,7 @@ krisvanassche.com	KRIS VAN ASSCHE	22
 kritagna.in	Kritagna	4
 krithuscakehouse.com	Krithuscakehouse	4
 krizia-robustella.myshopify.com	Krizia Robustella	10
-krkmusic.com	krkmusic	9
+krkmusic.com	krkmusic	22
 krmixedmedia.com	KATRINA REVENAUGH	6
 krofektrading.com	KrofekTrading Shop	6
 kroger.com	Kroger	4
@@ -117452,7 +117453,7 @@ love2asl.org	Love 2 ASL	6
 love2bake-philippines.myshopify.com	Love2Bake Philippines	10
 love2recyclewales.co.uk	Love2recyclewales	4
 lovealeta-soulwear.myshopify.com	LoveAleta Soulwear	10
-loveamika.com	amika	11
+loveamika.com	amika	24
 loveandgreen.fr	Love & Green	22
 loveandlavender.com	Loveandlavender	4
 loveandlogic.com	Love and Logic Institute, Inc.	22
@@ -123299,7 +123300,7 @@ mgfineinlaid.com	Mastellone Giuseppe Inlaid Wood Works	6
 mgfntfbitz.co.uk	MGFnTFBITZ	6
 mgfra.org	Maple Grove Fire Relief Association	6
 mghgeneralstore.myshopify.com	MGH General Store & Flower Shop	10
-mgigolf.com	MGI Golf AUS	9
+mgigolf.com	MGI Golf AUS	22
 mgmimportaciones.cl	mgmimportaciones.cl	7
 mgmotor.gr	Mgmotor	4
 mgmtargets.com	Mgmtargets	4
@@ -132170,7 +132171,7 @@ novaquantifyhealth.com	novaquantifyhealth	22
 novaraparis.fr	NOVARA PARIS	22
 novareels.com	NovaReels	6
 novarelibrary.com	Novare Library Services	6
-novas-jewellery.com	Nova's Jewellery	9
+novas-jewellery.com	Nova's Jewellery	22
 novastarrnelsonshop.myshopify.com	Novastarr Nelson Shop	10
 novastoretienda.myshopify.com	COLOMBIA 🇨🇴	10
 novasub.com	Novasub	6
@@ -168479,7 +168480,7 @@ thefixers.gr	THEFIXERS	22
 theflairblonde.myshopify.com	The Flair Blonde	10
 theflamingcandle.com	The Flaming Candle	22
 theflashcentre.com	The Flash Centre	22
-thefleececompany.com	The Fleece Company	9
+thefleececompany.com	The Fleece Company	22
 theflexnest.com	Flexnest	22
 theflightwall.com	TheFlightWall	22
 theflirtyfemme.myshopify.com	The Flirty Femme	10
@@ -171105,7 +171106,7 @@ tilth.org	Tilth	4
 tiltnav.myshopify.com	TiltNav	10
 tilton-hollow-goat-milk-soap.myshopify.com	Tilton Hollow Goat Milk Soap	10
 tiltworx.myshopify.com	Tiltworx	10
-tilvalhallaproject.com	Til Valhalla Project	9
+tilvalhallaproject.com	Til Valhalla Project	22
 tilyexpress.ug	TilyExpress	6
 tim-biskup.myshopify.com	Face Guts	10
 tim-charron-store.myshopify.com	Tim Charron Store	10
@@ -172657,7 +172658,7 @@ toyvilleshop.co.uk	Toyville	6
 toyworld.co.nz	toyworld.co.nz	14
 toyworld.com.au	Toyworld Australia	22
 toyzbakery.com	Toyzbakery	4
-toyzone.pk	toyzone.pk	1
+toyzone.pk	toyzone.pk	14
 toyzzz.rs	Toyzzz	4
 tozandoshop.com	Tozando International	22
 tozostore.com	tozostore.com	14
@@ -183074,6 +183075,7 @@ workingentrepreneurs.myshopify.com	Working Entrepreneurs	10
 workingirlslingerie.com	workingirlslingerie.com	16
 workingpeopleunited.org	workingpeopleunited.org	10
 workingtontowncouncil.gov.uk	workingtontowncouncil.gov.uk	10
+workland.com.mx	workland.com.mx	14
 worklockerparkes.com.au	Worklocker Parkes	22
 workmatters.ie	WorkMatters	6
 workmsg.online	workmsg.online	6

@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 4da16759fae584079a099935990bfa4259630c00bf05b384251db479ad3ed514
+// Manifest version: e11c7e4c2ada6a4682ea14079b8ac55ebb77b011716c60e58edf5ad5d0c5ac70
 // 103 capabilities, 1347 providers, 8638 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,050 sites under bowmark.sites, 690,586 functions, sharing 6,949 interface(s).
@@ -9471,6 +9471,7 @@ declare namespace BowmarkProvider_acehardware {
 interface AcehardwareSearchArgs {
   query: string;
   limit?: number; // default 20, max 30
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface AcehardwareProductArgs {
@@ -9510,6 +9511,8 @@ interface AcehardwareSearchResult {
   query: string;
   totalCount: number;
   products: AcehardwareProduct[];
+  coverage: ListCoverage;
+  warnings: string[]; // what is missing from the answer; empty when nothing is
 }
 
 interface AcehardwareStore {
@@ -9532,6 +9535,15 @@ interface AcehardwareInventory {
   stockAvailable: number;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Ace Hardware (acehardware.com) — search the hardware catalog with live prices, read one
    * product, find Ace stores near a ZIP, and check a product's in-stock count at a specific
@@ -9540,7 +9552,8 @@ interface AcehardwareInventory {
   interface Unit {
     /**
      * Runs Ace Hardware's own product search and returns matching products with live list and sale
-     * price, product code, UPC, manufacturer part number and the product URL.
+     * price, product code, UPC, manufacturer part number and the product URL. 20 at a time
+     * (`limit` up to 30): pass `coverage.nextCursor` back as `after` for the rest.
      */
     searchProducts(args: AcehardwareSearchArgs): Promise<AcehardwareSearchResult>;
 
@@ -10478,20 +10491,26 @@ interface adoptapetPet {
 }
 
 interface adoptapetListPetsArgs {
-  state: string;
+  state?: string; // the newest few of a US state; or pass postalCode for every pet near it
+  postalCode?: string;
+  radius?: 35 | 50 | 75 | 100 | 250 | 500 | 3500; // miles around postalCode, default 50
+  sort?: "nearest" | "newest"; // around postalCode, default nearest; newest reads a long list without repeats
   species?: "dog" | "cat";
-  limit?: number;
+  limit?: number; // 1-50, default 20
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
   /**
-   * Adopt a Pet (adoptapet.com) — list public dog or cat adoption listings in a US state, with
-   * breed, age, shelter, location and listing URL.
+   * Adopt a Pet (adoptapet.com) — list public dog or cat adoption listings around a ZIP code or
+   * in a US state, with breed, age, shelter, location and listing URL.
    */
   interface Unit {
     /**
-     * Lists public dog or cat adoption listings in a US state (for example, { state: \"Texas\",
-     * species: \"dog\" }): name, breed, age, city, shelter, photo, description and listing URL.
-     * Default species is dog; default limit is 20.
+     * Lists public dog or cat adoption listings around a US ZIP code ({ postalCode: "77002",
+     * radius: 50, species: "dog" }), nearest or newest first (`sort`), or the few newest of a
+     * state ({ state: "Texas" }): name, breed, age, city, shelter, photo, description and listing
+     * URL. Default species is dog; 20 at a time (`limit` up to 50); pass `coverage.nextCursor`
+     * back as `after` for the rest.
      */
     listPets(args: adoptapetListPetsArgs): Promise<adoptapetPet[]>;
   }
@@ -12394,7 +12413,8 @@ declare namespace BowmarkProvider_ajmadison {
 interface AjmadisonSearchArgs {
   category: string; // the site's own category slug, e.g. "refrigerators"
   filters?: Record<string, string>; // the site's own facet query params, verbatim
-  limit?: number; // default 25, clamped to [1, 60]
+  limit?: number; // default 24, clamped to [1, 60]
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface AjmadisonSearchResult {
@@ -12414,7 +12434,8 @@ interface AjmadisonSearchResult {
     /**
      * Runs AJ Madison's own category + facet filter and returns real, currently-listed products
      * (name, real current price, the crossed-out 'was' price when shown, the product's own AJ
-     * Madison URL). Read-only — never adds to cart or checks out.
+     * Madison URL). Read-only — never adds to cart or checks out. 24 at a time (`limit` up to 60):
+     * pass `coverage.nextCursor` back as `after` for the rest.
      */
     search(args: AjmadisonSearchArgs): Promise<AjmadisonSearchResult[]>;
   }
@@ -24193,6 +24214,7 @@ declare namespace BowmarkProvider_bedbathandbeyond {
 interface BedBathAndBeyondSearchArgs {
   query: string;
   limit?: number; // 1-40, default 10.
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface BedBathAndBeyondProduct {
@@ -24205,8 +24227,20 @@ interface BedBathAndBeyondProduct {
 
 interface BedBathAndBeyondSearch {
   products: BedBathAndBeyondProduct[];
-  totalAcrossBrand: number; // Matches across the whole shared Beyond Inc. index (Bed Bath & Beyond +
+  totalAcrossBrand: number | null; // Matches across the whole shared Beyond Inc. index (Bed Bath & Beyond +
     // Overstock), before this provider's bedbathandbeyond.com-only filter.
+    // The site counts no further than 10,000. Null when it gives no count.
+  coverage: ListCoverage;
+  warnings: string[]; // what is missing from the answer; empty when nothing is
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -24220,7 +24254,8 @@ interface BedBathAndBeyondSearch {
      * "bath towel") and returns matching products with name, price and a product URL. The site
      * shares its Constructor.io search index with its sibling brand Overstock, so this only
      * returns rows whose URL is actually on bedbathandbeyond.com — a result never names a price
-     * that belongs to a different storefront.
+     * that belongs to a different storefront. 10 at a time (`limit` up to 40): pass
+     * `coverage.nextCursor` back as `after` for the rest.
      */
     search(args: BedBathAndBeyondSearchArgs): Promise<BedBathAndBeyondSearch>;
   }
@@ -26716,6 +26751,7 @@ interface BlueSignalSearchJobsArgs {
   location?: string; // Words of the job's location text, e.g. "California".
   remote?: boolean; // true keeps only postings the site marks "Remote"; false drops them.
   limit?: number; // Rows returned. Default 25, max 100.
+  after?: string; // coverage.nextCursor of an earlier answer for the same filters
 }
 
 interface BlueSignalGetJobArgs {
@@ -26749,8 +26785,9 @@ interface BlueSignalJobDetail extends BlueSignalJobSummary {
      * Searches Blue Signal's 270+ live job openings (bluesignal.com/search-jobs, backed by Loxo).
      * Filters honestly by `keywords` (words of the title), `location` (words of the location) and
      * `remote` (boolean) — the same combined filter the site's own widget offers only as manual UI
-     * controls it will not run for an agent. `limit` caps rows returned (default 25, max 100).
-     * Call with no args to browse the current board.
+     * controls it will not run for an agent. 25 jobs at a time (`limit` up to 100); pass
+     * `coverage.nextCursor` back as `after` for the rest. Call with no args to browse the current
+     * board.
      */
     searchJobs(args?: BlueSignalSearchJobsArgs): Promise<BlueSignalJobSummary[]>;
 
@@ -35128,6 +35165,7 @@ interface CapitalOneShoppingStoreRate {
 interface SearchStoresArgs {
   query: string;
   limit?: number;
+  after?: string;
 }
 
 interface GetStoreRateArgs {
@@ -35141,7 +35179,8 @@ interface GetStoreRateArgs {
   interface Unit {
     /**
      * Searches Capital One Shopping's stores by name and returns each match's domain and cash back
-     * reward.
+     * reward. The site lists at most 20 stores for a name: `rows.coverage` says when a longer name
+     * is needed, and its `nextCursor` passed back as `after` gives the ones your `limit` cut.
      */
     searchStores(args: SearchStoresArgs): Promise<CapitalOneShoppingStore[]>;
 
@@ -37673,6 +37712,8 @@ interface CensusTableSearch {
   total: number | null;
   tables: CensusTableHit[];
   trending: string[];
+  coverage: CensusCoverage;
+  warnings: string[]; // what is missing from this answer; empty when nothing is
 }
 
 interface CensusSuggestions {
@@ -37961,9 +38002,10 @@ interface CensusEconomicSeries {
     /**
      * Searches data.census.gov for Census data tables on a topic ("population", "median income"),
      * each with its dataset instances and table ids like "DECENNIALPL2020.P1". `limit` defaults to
-     * 10 (up to 100), `offset` skips that many; `total` is how many match.
+     * 10 (up to 100), `offset` skips that many; `total` is how many match. Pass
+     * `coverage.nextCursor` back as `after` for the next ones.
      */
-    searchTables(args: {query: string, limit?: number, offset?: number}): Promise<CensusTableSearch>;
+    searchTables(args: {query: string, limit?: number, offset?: number, after?: string}): Promise<CensusTableSearch>;
 
     /**
      * Typeahead suggestions for a partial Census search: matching topics and geography profiles
@@ -43459,6 +43501,7 @@ interface CleartripFlightSearchArgs {
   cabin?: "Economy" | "Premium Economy" | "Business" | "First";
   sort?: "price" | "departure" | "duration"; // default price
   limit?: number; // 1-100, default 25
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface CleartripFlightSearch {
@@ -43468,6 +43511,8 @@ interface CleartripFlightSearch {
   currency: "INR";
   totalFound: number;
   flights: CleartripFlight[];
+  coverage: ListCoverage;
+  warnings: string[]; // What is missing from this answer; empty when nothing is
   resultsUrl: string;
 }
 
@@ -43486,11 +43531,14 @@ interface CleartripHotelSearchArgs {
   name: string;
   city: string;
   limit?: number; // 1-25, default 10
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface CleartripHotelSearch {
   query: { name: string; city: string };
   hotels: CleartripHotel[];
+  coverage: ListCoverage;
+  warnings: string[]; // What is missing from this answer; empty when nothing is
 }
 
 interface CleartripRate {
@@ -43526,6 +43574,15 @@ interface CleartripHotelRates {
   hotelUrl: string;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Cleartrip (India), signed out: find a hotel's Cleartrip id by name and city, and search
    * one-way flights with fares in INR.
@@ -43544,14 +43601,16 @@ interface CleartripHotelRates {
     searchAirports(args: {query: string}): Promise<CleartripAirport[]>;
 
     /**
-     * Searches Cleartrip (India) for one-way flights on a date and returns every itinerary with
-     * airlines, times, stops and fares in INR, cheapest first.
+     * Searches Cleartrip (India) for one-way flights on a date and returns the itineraries with
+     * airlines, times, stops and fares in INR, cheapest first, 25 at a time (`limit` up to 100);
+     * pass `coverage.nextCursor` back as `after` for the rest of `totalFound`.
      */
     searchFlights(args: CleartripFlightSearchArgs): Promise<CleartripFlightSearch>;
 
     /**
      * Finds a hotel on Cleartrip (India) by its name and city and returns Cleartrip's hotel id,
-     * locality and public page, best match first.
+     * locality and public page, best match first, 10 at a time (`after` reads on). Cleartrip
+     * suggests a few hotels for a name, never a city's whole list.
      */
     searchHotels(args: CleartripHotelSearchArgs): Promise<CleartripHotelSearch>;
   }
@@ -45604,6 +45663,7 @@ interface SearchArgs {
   query: string;
   limit?: number; // results per page, default 10, max 100
   page?: number; // 1-based page, default 1
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface cnbc_comSearchResult {
@@ -45741,6 +45801,15 @@ interface cnbc_comSector extends cnbc_comRow {
   sector: string;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /** Stock quotes, market data, news, videos and analysis from CNBC. */
   interface Unit {
     /**
@@ -45803,10 +45872,10 @@ interface cnbc_comSector extends cnbc_comRow {
 
     /**
      * Searches CNBC's articles and videos for a keyword and returns them by relevance — title,
-     * link, summary, author, section, type and publication date — from the site's own search
-     * service.
+     * link, summary, author, section, type and publication date, 10 at a time (`limit` up to 100).
+     * `total` is CNBC's own count; pass `coverage.nextCursor` back as `after` for the rest.
      */
-    search(args: SearchArgs): Promise<{ total: number; results: cnbc_comSearchResult[]; warnings: string[] }>;
+    search(args: SearchArgs): Promise<{ total: number | null /* CNBC's own count; null when it gave none */; results: cnbc_comSearchResult[]; warnings: string[]; coverage: ListCoverage }>;
 
     /**
      * Returns a CNBC article by URL — headline, authors, publication and update dates, section,
@@ -48761,10 +48830,10 @@ interface ListCoverage {
     /**
      * Costco's discounted gift cards and eGift cards (restaurants, movies, games, travel) — each
      * card's brand, face value, the member price, and the savings. Optional `query` filters by
-     * brand or kind ("restaurant", "fandango"); `limit` defaults to 20. `coverage.partial` on the
-     * answer array is true when there may be more.
+     * brand or kind ("restaurant", "fandango"); `limit` defaults to 20. Costco lists about 100:
+     * pass `cards.coverage?.nextCursor` back as `after`, with the same `query`, for the next ones.
      */
-    listGiftCards(options?: {query?: string, limit?: number}): Promise<CostcoGiftCard[]>;
+    listGiftCards(options?: {query?: string, limit?: number, after?: string}): Promise<CostcoGiftCard[]>;
 
     /**
      * Costco warehouses nearest a latitude and longitude (decimal degrees): name, address, phone,
@@ -49416,6 +49485,7 @@ interface CrateAndBarrelSearchArgs {
   sort?: "relevance" | "price_ascending" | "price_descending" | "top_rated" | "best_selling" | "newest";
   page?: number; // from 1
   limit?: number; // 1-100, default 24
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface CrateAndBarrelProduct {
@@ -49442,10 +49512,21 @@ interface CrateAndBarrelProduct {
 
 interface CrateAndBarrelSearch {
   products: CrateAndBarrelProduct[];
-  total: number; // matches across all pages
+  total: number | null; // matches across all pages; null when `redirect` is set
   page: number;
   redirect: string | null; // Set when the store maps this term to a category page instead of searching it; the
-    // products then come from the store's own autocomplete and there is no next page.
+    // products then come from the store's own autocomplete, which gives 50 at most.
+  coverage: ListCoverage;
+  warnings: string[]; // what is missing from the answer; empty when nothing is
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -49457,7 +49538,8 @@ interface CrateAndBarrelSearch {
     /**
      * Searches Crate & Barrel's furniture, kitchen and decor catalog the way its own search box
      * does ("sofas") and returns products with current and regular price, sale/clearance flag,
-     * family price range, rating, stock status, width, image and product-page link.
+     * family price range, rating, stock status, width, image and product-page link. 24 at a time
+     * (`limit` up to 100): pass `coverage.nextCursor` back as `after` for the rest.
      */
     searchProducts(args: CrateAndBarrelSearchArgs): Promise<CrateAndBarrelSearch>;
   }
@@ -49696,11 +49778,23 @@ interface crtcListQuery {
   query?: string; // words in id, subject, applicant or city
   year?: number;
   limit?: number; // default 50, max 500
+  after?: string; // coverage.nextCursor of an earlier answer for the same filters
 }
 
 interface crtcListResult {
-  total: number;
+  total: number; // proceedings matching
   proceedings: crtcProceeding[];
+  coverage: ListCoverage;
+  warnings: string[]; // what is missing from this answer; empty when nothing is
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -49711,7 +49805,8 @@ interface crtcListResult {
     /**
      * List CRTC public proceedings newest first, as on
      * applications.crtc.gc.ca/portail-portal/eng/listes-lists/public-proceedings/18. Filter by {
-     * status: "open" | "closed", sector, type, query, year, limit }
+     * status: "open" | "closed", sector, type, query, year, limit, after }; pass
+     * `coverage.nextCursor` back as `after` for the next ones
      */
     listPublicProceedings(query?: crtcListQuery): Promise<crtcListResult>;
 
@@ -49818,6 +49913,7 @@ interface CrunchbaseNewsArticle {
 interface SearchNewsArgs {
   query: string; // a company or topic, e.g. "Supabase"
   limit?: number; // 1-20, default 10. Newest first.
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface CrunchbaseOrganizationProfile {
@@ -49880,7 +49976,8 @@ interface CrunchbaseOrganizationSearchHit {
 
     /**
      * Searches Crunchbase News for a company or topic, newest first — each article's title, date,
-     * excerpt and the Crunchbase organizations it links (with their slugs). When a hit is a weekly
+     * excerpt and the Crunchbase organizations it links (with their slugs), 10 at a time (`limit`
+     * up to 20). Pass `coverage.nextCursor` back as `after` for the rest. When a hit is a weekly
      * biggest-rounds column, `matchingRounds` carries that company's parsed round. Use it to see a
      * company's recent raises, layoffs, acquisitions or IPO coverage.
      */
@@ -50759,6 +50856,7 @@ interface dahlconsultingSearchFilters {
   query?: string;
   location?: string;
   limit?: number;
+  after?: string; // coverage.nextCursor of an earlier answer for the same filters
 }
 
   /**
@@ -50771,7 +50869,8 @@ interface dahlconsultingSearchFilters {
     /**
      * Searches Dahl Consulting's live job board — every open role, optionally narrowed by keyword
      * and/or city/state — off the site's own sitemap and each matching posting's structured data.
-     * Returns the url/postId getJob takes. No filter returns the most recently posted openings.
+     * Returns the url/postId getJob takes. No filter returns the most recently posted openings. 10
+     * jobs at a time (`limit` up to 25); pass `coverage.nextCursor` back as `after` for the rest.
      */
     searchJobs(filters?: dahlconsultingSearchFilters): Promise<dahlconsultingJobSummary[]>;
 
@@ -51254,15 +51353,17 @@ interface SearchVideosArgs {
   sort?: DailymotionSort;
   limit?: number;
   page?: number;
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface DailymotionSearchResult {
   query: string;
   sort: DailymotionSort;
   page: number;
-  total: number;
+  total: number; // Dailymotion never counts past 1000
   hasMore: boolean;
   videos: DailymotionVideo[];
+  coverage: ListCoverage;
 }
 
 interface ListChannelVideosArgs {
@@ -51645,16 +51746,27 @@ interface DailymotionListMyPlaylistsResult {
   playlists: DailymotionPlaylist[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Search Dailymotion videos by keyword and read one video's title, channel, duration, views
    * and watch URL — off Dailymotion's own keyless public API.
    */
   interface Unit {
     /**
-     * Search Dailymotion videos by keyword ("cats", "champions league highlights") — title,
+     * Search Dailymotion videos by keyword ("cats", "champions league highlights"): title,
      * uploader, duration, views, publish date and watch URL for each, sortable by relevance
-     * (default), recent or most viewed — Dailymotion matches the words only loosely under any sort
-     * but relevance.
+     * (default), recent, visited (most viewed), trending or old. 20 at a time (`limit` up to 100);
+     * pass `coverage.nextCursor` back as `after` for the rest, up to the 1,000 Dailymotion serves
+     * of a search. Any sort but relevance matches the words only loosely, and a long relevance
+     * list repeats some videos.
      */
     searchVideos(args: SearchVideosArgs): Promise<DailymotionSearchResult>;
 
@@ -52316,7 +52428,9 @@ interface data_cmsDataset {
 
 interface data_cmsSearchResult {
   datasets: data_cmsDataset[];
-  totalMatches: number | null;
+  totalMatches: number | null; // datasets matching, by the site's own count
+  coverage: ListCoverage;
+  warnings: string[]; // what is missing from this answer; empty when nothing is
 }
 
 interface data_cmsRowsResult {
@@ -52324,19 +52438,32 @@ interface data_cmsRowsResult {
   rows: Record<string, unknown>[]; // rows as CMS publishes them; keys are the dataset's own column headers
   totalMatching: number | null; // rows matching the filters across the whole dataset
   columns: string[];
+  coverage: ListCoverage;
+  warnings: string[]; // what is missing from this answer; empty when nothing is
 }
 
 interface SearchDatasetsArgs {
   query: string; // words to search the catalog for, e.g. "hospital enrollments"
   limit?: number; // default 10, max 50
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface GetRowsArgs {
   datasetId: string; // searchDatasets().datasets[].id, or a dataset's exact title
   limit?: number; // default 25, max 500
-  offset?: number;
+  offset?: number; // rows to skip; not together with `after`
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
   filters?: Record<string, string | number>; // exact-match column filters using the dataset's own headers, e.g. { STATE: "TX", CITY: "AUSTIN" }
   keyword?: string; // free-text match across the row
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -52347,13 +52474,15 @@ interface GetRowsArgs {
   interface Unit {
     /**
      * Search data.cms.gov's dataset catalog by keyword; returns each dataset's id (for getRows),
-     * title, summary, latest version, update frequency and size.
+     * title, summary, latest version, update frequency and size. Pass `coverage.nextCursor` back
+     * as `after` for the next ones.
      */
     searchDatasets(args: SearchDatasetsArgs): Promise<data_cmsSearchResult>;
 
     /**
      * Read rows from one data.cms.gov dataset (its latest version), optionally filtered by exact
-     * column values or a keyword, with the total number of matching rows.
+     * column values or a keyword, with the total number of matching rows. Pass
+     * `coverage.nextCursor` back as `after` for the next rows.
      */
     getRows(args: GetRowsArgs): Promise<data_cmsRowsResult>;
   }
@@ -53368,6 +53497,7 @@ interface DcMedicaidSearchArgs {
   zip?: string; // 5-digit ZIP, e.g. "20010". At least one of name/npi/city/zip.
   page?: number; // 1-based page. Default 1.
   pageSize?: number; // Rows per page, 1-100. Default 20.
+  after?: string; // coverage.nextCursor of an earlier answer for the same search; not together with `page`.
 }
 
 interface DcMedicaidProvider {
@@ -53393,7 +53523,17 @@ interface DcMedicaidProviderSearch {
   page: number;
   pageSize: number;
   providers: DcMedicaidProvider[];
-  warnings: string[]; // Rows whose contact details the site did not return, named.
+  coverage: ListCoverage;
+  warnings: string[]; // What is missing: rows whose contact details the site did not return, named, or rows not read.
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -53408,7 +53548,7 @@ interface DcMedicaidProviderSearch {
      * listed: "LAST, FIRST" or a clinic's full name), npi, city or zip (at least one). Returns
      * each provider's Medicaid provider ID, NPI, name, type, specialty, address, ZIP, phone, fax,
      * languages and whether they take new patients, paged (`page`, `pageSize` up to 100; the site
-     * caps a search at 500 matches).
+     * caps a search at 500 matches). Pass `coverage.nextCursor` back as `after` for the next ones.
      */
     searchProviders(args: DcMedicaidSearchArgs): Promise<DcMedicaidProviderSearch>;
   }
@@ -56239,6 +56379,7 @@ interface DignityMemorialSearchArgs {
   name?: string; // The deceased's name, e.g. "John Smith". Omit it for the most recently published obituaries.
   state?: string; // US state ("TX" or "Texas"), or a Canadian province as its two-letter code.
   limit?: number; // Max rows, 1-50. Default 20.
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface DignityMemorialObituaryHit {
@@ -56257,6 +56398,7 @@ interface DignityMemorialObituaryHit {
 interface DignityMemorialSearchResult {
   total: number;
   obituaries: DignityMemorialObituaryHit[];
+  coverage: ListCoverage;
 }
 
 interface DignityMemorialPlace {
@@ -56294,6 +56436,15 @@ interface DignityMemorialObituary {
   publishDate: string | null;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Dignity Memorial obituaries — list the latest published obituaries, search them by the
    * deceased's name (optionally by state) and read one in full: dates, places, obituary text,
@@ -56303,7 +56454,8 @@ interface DignityMemorialObituary {
     /**
      * Lists Dignity Memorial's most recently published obituaries (call with {}) or searches them
      * by the deceased's name, optionally narrowed to a state or province, returning name, birth
-     * and death dates, a text snippet and the obituary link.
+     * and death dates, a text snippet and the obituary link. 20 at a time (`limit` up to 50);
+     * `coverage.nextCursor` passed back as `after` gives the next, up to the first 10,000.
      */
     searchObituaries(args?: DignityMemorialSearchArgs): Promise<DignityMemorialSearchResult>;
 
@@ -57254,6 +57406,7 @@ interface DiscogsSearchArgs {
   type?: "release" | "master" | "artist" | "label"; // narrow to one kind of result
   page?: number;
   perPage?: number; // 1-100, default 50
+  after?: string; // coverage.nextCursor of an earlier answer for the same search; not with page
 }
 
 interface DiscogsArtistArgs {
@@ -57403,6 +57556,15 @@ interface DiscogsLabelReleasesArgs extends DiscogsLabelArgs {
   sortOrder?: "asc" | "desc";
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
 interface DiscogsMarketplaceSearchArgs {
   query: string; // free text: artist, title, label or catalogue number
   format?: string; // a Discogs format name such as Vinyl, CD, Cassette
@@ -57441,9 +57603,10 @@ interface DiscogsMarketplaceItem {
      * EPs) and masters by name or title, optionally narrowed to one type; returns each hit's
      * Discogs id, type, title, year, country, formats, labels and catalogue number. Pass the id to
      * getArtist, getLabel, getRelease (which has the genres) or getMaster. Slow (5-25 s): it loads
-     * the site's search page.
+     * the site's search page. `coverage.nextCursor` passed back as `after` gives the next hits;
+     * Discogs shows the first 10,000 of a search.
      */
-    searchDatabase(args: string | DiscogsSearchArgs): Promise<{ page: DiscogsPage; results: DiscogsSearchHit[] }>;
+    searchDatabase(args: string | DiscogsSearchArgs): Promise<{ page: DiscogsPage; results: DiscogsSearchHit[]; coverage: ListCoverage }>;
 
     /**
      * Read one Discogs artist's profile by id: name, real name, biography text, links, aliases,
@@ -61854,11 +62017,12 @@ interface ebayProfile {
      * listing title, price, condition, buying option, seller and item URL. No key needed: without
      * one (or with a key eBay refuses) it reads eBay's own www.ebay.com pages in a browser
      * (slower, ~30-45 s; seller null on search rows); your eBay OAuth key uses the Browse API.
-     * `limit` caps the row count (default 20, ceiling 200). `source` on each result says which
-     * door answered; `source: "api"` forces the Browse API (never falls back), `source: "site"`
-     * forces eBay's own page (never spends the key).
+     * `limit` caps the row count (default 20, ceiling 200). Pass `rows.coverage?.nextCursor` back
+     * as `after`, with the same category and `query`, for the next listings, as far as eBay lists
+     * them. `source` on each result says which door answered; `source: "api"` forces the Browse
+     * API (never falls back), `source: "site"` forces eBay's own page (never spends the key).
      */
-    searchByCategory(args: string | {categoryId: string, query?: string, limit?: number, source?: "api" | "site"}): Promise<ebayItem[]>;
+    searchByCategory(args: string | {categoryId: string, query?: string, limit?: number, after?: string, source?: "api" | "site"}): Promise<ebayItem[]>;
 
     /**
      * Lists one seller's own eBay listings, searched by `query` when given. `seller` is a
@@ -62543,7 +62707,8 @@ interface EdmundsDiscussion {
 
 interface EdmundsSearchArgs {
   query: string;
-  limit?: number;
+  limit?: number; // default 10, max 100
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface EdmundsPostSearchArgs {
@@ -62586,8 +62751,10 @@ interface EdmundsDiscussionArgs {
     searchForumPosts(args: EdmundsPostSearchArgs): Promise<EdmundsForumPost[]>;
 
     /**
-     * Full-text search of the Edmunds car forums, e.g. { query: "Honda Accord lease" }.
-     * `coverage.partial` on the answer array is true when there may be more.
+     * Full-text search of the Edmunds car forums (discussions and comments) with excerpts and
+     * breadcrumbs, e.g. { query: "Honda Accord lease" }: 10 rows, or `limit` up to 100. Pass
+     * `coverage.nextCursor` back as `after` for the rest; the forums serve the first 10,000
+     * matches.
      */
     searchForums(args: EdmundsSearchArgs): Promise<EdmundsForumResult[]>;
   }
@@ -63119,6 +63286,7 @@ interface ListCollectionResult {
   updatedAt: string | null; // Always null: the store does not say when it last ranked a chart.
   games: CollectionEntry[];
   total: number; // Rows the store publishes for this chart (15; 100 for top-demos), not this page.
+  coverage: ListCoverage;
 }
 
 interface NewsArticleSummary {
@@ -63336,6 +63504,15 @@ interface GetAchievementsResult {
   achievements: StoreAchievement[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * The Epic Games Store — catalogue search, game pages, prices, sales, the free-games rotation,
    * and the signed-in library and wishlist.
@@ -63418,9 +63595,11 @@ interface GetAchievementsResult {
      * or fewer for the last three). Charts: top-sellers, most-played, most-popular,
      * top-wishlisted, top-new-releases, top-player-reviewed, top-demos, top-free-to-play,
      * top-add-ons, trending (a display name like "Top Sellers" works too). Optional ISO country
-     * code (default US), limit (default 25, max 100) and page.
+     * code (default US), limit (default 25, max 100) and page. `coverage.nextCursor` passed back
+     * as `after` gives the next rows; at the end of what the store publishes `coverage` is
+     * `source-cap`.
      */
-    listCollection(args: {name: string, country?: string, limit?: number, page?: number}): Promise<ListCollectionResult>;
+    listCollection(args: {name: string, country?: string, limit?: number, page?: number, after?: string}): Promise<ListCollectionResult>;
 
     /**
      * The Epic Games Store's news articles, newest first — title, date, author, category, slug and
@@ -66930,6 +67109,7 @@ interface GetKnowledgebaseArticleArgs {
 
 interface SearchDomainsArgs {
   limit?: number;
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
   query?: string;
   tld?: string;
   source?: string;
@@ -66962,6 +67142,7 @@ interface DomainSearchResult {
   catalogueSize: number; // rows the site's table holds in total
   windowSize: number; // rows fetched, before the filters
   updatedAt: string | null;
+  coverage: ListCoverage;
 }
 
 interface GetDomainArgs {
@@ -66979,6 +67160,15 @@ interface DomainPage {
   url: string;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * ExpiredDomains.com, a search over expired, expiring and auction domains with a watchlist and
    * drop alerts for signed-in accounts. Its search and watchlist functions are not built yet; an
@@ -66987,7 +67177,9 @@ interface DomainPage {
   interface Unit {
     /**
      * Searches ExpiredDomains.com's table of expired, expiring and auction domains by name, TLD,
-     * source, length, price and age.
+     * source, length, price and age. The site gives the first 1,000 rows of its table
+     * (`catalogueSize`), so filters search those; 100 come at a time (`limit` up to 1000), and
+     * `coverage.nextCursor` passed back as `after` gives the next.
      */
     searchDomains(args: SearchDomainsArgs): Promise<DomainSearchResult>;
 
@@ -68595,7 +68787,8 @@ interface RecentChange {
 interface FindWikiArgs {
   query: string;
   language?: string;
-  limit?: number;
+  limit?: number; // 1-25, default 10.
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface FoundWiki {
@@ -68883,7 +69076,8 @@ interface WatchResult {
 
     /**
      * Find which Fandom wiki covers a topic — hand it "star wars" and get back matching wikis with
-     * the `wiki` subdomain every other function needs. `GET
+     * the `wiki` subdomain every other function needs. Best match first, 10 at a time (`limit` up
+     * to 25); pass `coverage.nextCursor` back as `after` for the rest. `GET
      * services.fandom.com/unified-search/community-search`.
      */
     findWiki(args: FindWikiArgs): Promise<FoundWiki[]>;
@@ -74948,6 +75142,7 @@ interface SearchArticlesArgs {
   query: string;
   limit?: number;
   offset?: number;
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface ListLatestArgs {
@@ -75263,6 +75458,15 @@ interface FoxnewsAccount {
   raw: Record<string, unknown>;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Fox News (foxnews.com) — search stories and clips, read an article in full, get the top
    * stories, the latest news and any section's front, look up authors and Fox News Channel
@@ -75271,10 +75475,12 @@ interface FoxnewsAccount {
    */
   interface Unit {
     /**
-     * Searches Fox News stories matching free text, returning each hit's title, description, url,
-     * section, publication date and image, newest first, up to 100 matches with paging.
+     * Searches Fox News stories matching free text, newest first: each hit's title, description,
+     * url, section, publication date and image, 10 at a time (`limit` up to 100). Pass
+     * `coverage.nextCursor` back as `after` for the rest. Fox serves the 100 newest matches of a
+     * search; more words reach older ones.
      */
-    searchArticles(args: SearchArticlesArgs): Promise<{ articles: FoxnewsArticleRow[] }>;
+    searchArticles(args: SearchArticlesArgs): Promise<{ articles: FoxnewsArticleRow[]; coverage: ListCoverage }>;
 
     /**
      * Reads one Fox News article in full — headline, description, the whole body text, authors
@@ -80334,6 +80540,7 @@ interface GitlabProjectWorkSearchArgs {
   project: string;
   query?: string;
   limit?: number;
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
   /**
@@ -80354,13 +80561,15 @@ interface GitlabProjectWorkSearchArgs {
 
     /**
      * Searches issues in one public GitLab project. project is a numeric id or path; query is
-     * optional.
+     * optional. Newest first, 20 at a time (`limit` up to 100); pass `coverage.nextCursor` back as
+     * `after` for the rest.
      */
     searchIssues(args: GitlabProjectWorkSearchArgs): Promise<GitlabWorkItem[]>;
 
     /**
      * Searches merge requests in one public GitLab project. project is a numeric id or path; query
-     * is optional.
+     * is optional. Newest first, 20 at a time (`limit` up to 100); pass `coverage.nextCursor` back
+     * as `after` for the rest.
      */
     searchMergeRequests(args: GitlabProjectWorkSearchArgs): Promise<GitlabWorkItem[]>;
   }
@@ -85499,11 +85708,13 @@ declare namespace BowmarkProvider_google_store {
   // ── Google Store — the unit's own declarations, verbatim ──
 interface GoogleStoreListArgs {
   limit?: number; // Max rows, default 200.
+  after?: string; // coverage.nextCursor of an earlier answer for the same list
 }
 
 interface GoogleStoreSearchArgs {
   query: string; // Product words, e.g. "pixel 10", "nest cam".
   limit?: number; // Max rows, default 20, clamped to [1, 200].
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface GoogleStoreGetArgs {
@@ -85538,15 +85749,16 @@ interface GoogleStoreProduct {
   interface Unit {
     /**
      * Lists every product page on the US Google Store (Pixel, Pixel Watch, Pixel Buds, Nest,
-     * Fitbit, accessories) from its own sitemap — slug, title and url. No prices; call getProduct
-     * for one.
+     * Fitbit, accessories) from its own sitemap — slug, title and url, 200 at a time: pass
+     * `coverage.nextCursor` back as `after` for the rest. No prices; call getProduct for one.
      */
     listProducts(args?: GoogleStoreListArgs): Promise<GoogleStoreProductRef[]>;
 
     /**
      * Finds Google Store products by name words (e.g. { query: "pixel 10" }, "nest cam", "pixel
-     * buds") — slug, title and url, tightest match first. Empty array when nothing matches. Pass a
-     * result's url to getProduct for its price.
+     * buds") — slug, title and url, tightest match first, 20 at a time: pass `coverage.nextCursor`
+     * back as `after` for the rest. Empty array when nothing matches. Pass a result's url to
+     * getProduct for its price.
      */
     searchProducts(args: GoogleStoreSearchArgs): Promise<GoogleStoreProductRef[]>;
 
@@ -87480,6 +87692,7 @@ interface GrubhubReviewsArgs {
   id: string;
   limit?: number; // 1-50, default 10.
   page?: number; // 1-based, default 1.
+  after?: string; // coverage.nextCursor of an earlier answer for the same restaurant; not with page.
 }
 
 interface GrubhubReview {
@@ -87498,6 +87711,8 @@ interface GrubhubReviews {
   page: number;
   totalPages: number;
   reviews: GrubhubReview[];
+  coverage: ListCoverage;
+  warnings: string[]; // why rows are missing, when a page failed
 }
 
 interface GrubhubCuisinesArgs {
@@ -87701,7 +87916,8 @@ interface ListCoverage {
 
     /**
      * A page of diner reviews for one Grubhub restaurant (search()'s id), newest first: star
-     * rating, text, date, sentiment and the items ordered, with the total review count.
+     * rating, text, date, sentiment and the items ordered, with the total review count. 10 at a
+     * time (`limit` up to 50); pass `coverage.nextCursor` back as `after` for the rest.
      */
     getRestaurantReviews(args: GrubhubReviewsArgs): Promise<GrubhubReviews>;
 
@@ -94797,11 +95013,11 @@ interface HustlePageContent {
   interface Unit {
     /**
      * Lists Hustle's public pages (products, pricing, customer stories, audience pages, guides,
-     * press) from its own llms.txt, optionally filtered by a query word and section. Called with
-     * no arguments it returns the whole list, so a bare site name such as hustle.com means
-     * listPages().
+     * press) from its own llms.txt, optionally filtered by a query word and section. 50 rows
+     * unless `limit` says otherwise; pass `coverage.nextCursor` back as `after` for the rest. A
+     * bare site name such as hustle.com means listPages().
      */
-    listPages(args?: {query?: string /* words matched against title, description, url */, section?: string /* words of a section name, e.g. stories */, limit?: number /* max rows, default 50 */}): Promise<HustlePage[]>;
+    listPages(args?: {query?: string /* words matched against title, description, url */, section?: string /* words of a section name, e.g. stories */, limit?: number /* max rows, default 50 */, after?: string /* coverage.nextCursor of an earlier answer for the same query and section */}): Promise<HustlePage[]>;
 
     /**
      * Reads one hustle.com page (pricing, a product or customer story): title, meta description,
@@ -106912,7 +107128,8 @@ declare namespace BowmarkProvider_kickstarter {
   // ── Kickstarter — the unit's own declarations, verbatim ──
 interface KickstarterSearchArgs {
   query: string;
-  limit?: number;
+  limit?: number; // 1-20, default 10
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface KickstarterProjectArgs {
@@ -106935,7 +107152,12 @@ interface KickstarterProject {
    * and deadline.
    */
   interface Unit {
-    /** Searches live Kickstarter projects by keyword and returns their titles and project URLs. */
+    /**
+     * Searches live Kickstarter projects by keyword and returns each one's title, URL, creator,
+     * goal, pledged USD, backers, deadline and state (the numbers and the deadline are null before
+     * its launch). 10 at a time (`limit` up to 20); `coverage.nextCursor` passed back as `after`
+     * gives the next. Kickstarter shows the first 2,400 of a search.
+     */
     search(args: KickstarterSearchArgs): Promise<KickstarterProject[]>;
 
     /**
@@ -110470,9 +110692,10 @@ interface LetterboxdMemberProfile {
     /**
      * Finds public lists by title words — { query: "david lynch" }, with `limit` capping rows
      * (default 20, max 100). Returns owner, slug, title, url, ownerDisplayName, filmCount and
-     * likeCount per list; `owner` and `slug` are what `getList` takes.
+     * likeCount per list; `owner` and `slug` are what `getList` takes. The answer carries
+     * `coverage`; `coverage.nextCursor` passed back as `after` gives the next ones.
      */
-    searchLists(args: {query: string, limit?: number}): Promise<{ results: LetterboxdListHit[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+    searchLists(args: {query: string, limit?: number, after?: string /* coverage.nextCursor of an earlier answer for the same query */}): Promise<{ results: LetterboxdListHit[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: ListCoverage }>;
 
     /**
      * Reads one list — { owner: "csking", slug: "david-lynch" } or { url }, with `limit` capping
@@ -110486,9 +110709,9 @@ interface LetterboxdMemberProfile {
      * Lists members' written reviews of one film — { slug: "parasite-2019" }, with `limit` capping
      * rows (default 24, max 300, 12 per page). Returns author (the username `memberFilms` takes),
      * displayName, star rating (0.5-5), liked, date, review text, likeCount and the review URL,
-     * newest first. A `warnings` entry says when more pages exist.
+     * newest first. `coverage.nextCursor` passed back as `after` gives the next ones.
      */
-    getFilmReviews(args: {slug: string, limit?: number}): Promise<{ results: LetterboxdFilmReview[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+    getFilmReviews(args: {slug: string, limit?: number, after?: string /* coverage.nextCursor of an earlier answer for the same film */}): Promise<{ results: LetterboxdFilmReview[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: ListCoverage }>;
 
     /**
      * Lists a member's written reviews, newest first — { member: "davidehrlich" }, with `limit`
@@ -113545,16 +113768,18 @@ interface LiquiddeathCheckoutHandoff {
      * Searches Liquid Death's live catalogue and returns matching products with their real
      * variants, current prices and per-variant stock. Matches whole words, so 'tee' finds tees and
      * not 'Steel'. Returns [] when nothing matches, which is an ordinary answer rather than an
-     * error.
+     * error. `limit` is 10 unless given, 50 at most; pass `rows.coverage?.nextCursor` back as
+     * `after`, with the same arguments, for the next ones.
      */
-    searchProducts(query: string, opts?: {productType?: string, inStockOnly?: boolean, limit?: number}): Promise<LiquiddeathProduct[]>;
+    searchProducts(query: string, opts?: {productType?: string, inStockOnly?: boolean, limit?: number, after?: string}): Promise<LiquiddeathProduct[]>;
 
     /**
      * Lists products from Liquid Death's live catalogue without a search term, supporting the same
      * filters as searchProducts (product type, stock, limit). Returns products in stored order.
-     * Returns [] if no products match the filters.
+     * Returns [] if no products match the filters. `limit` is 10 unless given, 50 at most; pass
+     * `rows.coverage?.nextCursor` back as `after`, with the same arguments, for the next ones.
      */
-    listProducts(opts?: {productType?: string, inStockOnly?: boolean, limit?: number}): Promise<LiquiddeathProduct[]>;
+    listProducts(opts?: {productType?: string, inStockOnly?: boolean, limit?: number, after?: string}): Promise<LiquiddeathProduct[]>;
 
     /**
      * Reads one product by its handle — every variant, its exact price and whether that specific
@@ -114565,12 +114790,14 @@ interface LowesStore {
 
 interface LowesFindStoresArgs {
   query: string; // a ZIP, "City, ST" or a store number, e.g. "89104"
-  limit?: number; // 1-20, default 5
+  limit?: number; // default 5
+  after?: string; // coverage.nextCursor of an earlier answer for the same place
 }
 
 interface LowesStoresResult {
   query: string;
   stores: LowesStore[];
+  coverage: ListCoverage;
 }
 
 interface LowesGetStoreArgs {
@@ -114767,9 +114994,10 @@ interface ListCoverage {
     checkStoreInventory(args: LowesStockArgs): Promise<LowesInventory>;
 
     /**
-     * Finds Lowe's stores near a ZIP, "City, ST" or store number (up to 20, default 5), nearest
-     * first, with address, phone, coordinates, weekly hours, services and distance in miles. Takes
-     * 3-40 s.
+     * Finds Lowe's stores near a ZIP, "City, ST" or store number (up to 10, default 5), nearest
+     * first, with address, phone, coordinates, weekly hours, services and distance in miles.
+     * Lowe's lists only the nearest 10 of a place: `coverage` says so, and its `nextCursor` passed
+     * back as `after` gives the ones your `limit` cut. Ask another place for others. Takes 3-40 s.
      */
     findStores(args: LowesFindStoresArgs): Promise<LowesStoresResult>;
 
@@ -116525,12 +116753,15 @@ interface ManufactSearchArgs {
   query?: string;
   category?: string;
   limit?: number;
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
   skip?: number;
 }
 
 interface ManufactSearchResult {
   total: number; // matches before limit
   servers: ManufactServerRow[];
+  coverage: ListCoverage;
+  warnings: string[];
 }
 
 interface ManufactTool {
@@ -116588,12 +116819,24 @@ interface ManufactPlansResult {
   plans: ManufactPlan[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Manufact (MCP hosting platform): search its public leaderboard of scored MCP servers, read
    * one server's quality audit and tools, and list its pricing plans.
    */
   interface Unit {
-    /** Search Manufact's public leaderboard of MCP servers by name or category, with quality score. */
+    /**
+     * Search Manufact's public leaderboard of MCP servers by name or category, with quality score.
+     * 20 at a time (`limit` up to 200); pass `coverage.nextCursor` back as `after` for the rest.
+     */
     searchServers(args: ManufactSearchArgs): Promise<ManufactSearchResult>;
 
     /** One MCP server's quality audit: score, tools, ChatGPT/Claude readiness, failed checks. */
@@ -119904,6 +120147,7 @@ interface medicareHospitalQuery {
   radiusMiles?: number; // Straight-line miles, default 25, max 100.
   limit?: number; // Max hospitals returned, default 20. `matchesInSearchedZips` reports the
     // unlimited-by-`limit` count for the ZIPs actually searched.
+  after?: string; // coverage.nextCursor of an earlier answer for the same search.
 }
 
 interface medicareHospitalSearch {
@@ -119911,14 +120155,16 @@ interface medicareHospitalSearch {
   radiusMiles: number;
   zipsInRadius: number; // ZIP Code Tabulation Areas the Census Bureau places inside the radius.
   zipsSearched: number; // How many of them this call actually queried, nearest-batch-first.
-  radiusFullyScanned: boolean; // FALSE when the walk stopped before every ranked ZIP was queried —
-    // normally because `limit` was already satisfied. Read it before describing
-    // the result as "every hospital in the radius".
+  radiusFullyScanned: boolean; // FALSE when the walk stopped before every ranked ZIP was queried, by this call
+    // or the ones before it — normally because `limit` was already satisfied. Read it
+    // before describing the result as "every hospital in the radius".
   matchesInSearchedZips: number; // Hospitals found in the ZIPs actually searched, before `limit` — NOT a
     // radius-wide total when `radiusFullyScanned` is false.
   dataAsOf: string | null; // CMS's own publication date for this extract. Not "today" — CMS refreshes
     // quarterly.
   hospitals: medicareHospital[]; // Nearest first.
+  coverage: ListCoverage;
+  warnings: string[]; // What is missing from this answer; empty when nothing is.
 }
 
 /** Whether a clinician takes Medicare's approved amount as payment in full.
@@ -119994,7 +120240,7 @@ interface medicareClinicianQuery {
 interface medicareClinicianSearch {
   origin: { zip: string | null; latitude: number; longitude: number; source: "zcta-centroid" | "caller" };
   radiusMiles: number;
-  zipsInRadius: number; // ZIP Code Tabulation Areas the Census Bureau places inside the radius.
+  zipsInRadius: number; // ZIPs inside the radius: the Census Bureau's areas, and the hospital ZIPs it has no area for (PO boxes, a single building).
   zipsSearched: number; // How many of them this call actually queried, nearest first.
   radiusFullyScanned: boolean; // FALSE when the search stopped early — normally because `limit` was already
     // satisfied, which in a city happens on the first ZIP of several hundred. Read
@@ -120242,7 +120488,8 @@ interface ListCoverage {
      * still carry an overall star from the groups it does report. (2) `distanceMiles` is to the
      * centroid of the hospital's own ZIP, not its street address — this dataset carries no
      * coordinates — so `radiusFullyScanned` and `matchesInSearchedZips` carry the same
-     * walked-radius honesty split `findDoctors` uses, for the identical reason.
+     * walked-radius honesty split `findDoctors` uses, for the identical reason. Pass
+     * `coverage.nextCursor` back as `after` for the next ones.
      */
     findHospitals(query: medicareHospitalQuery): Promise<medicareHospitalSearch>;
 
@@ -125101,6 +125348,7 @@ declare namespace BowmarkProvider_ms_now {
 interface MsNowSearchArgs {
   query: string;
   limit?: number; // 1-20, default 10
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface MsNowSearchHit {
@@ -125132,7 +125380,17 @@ interface MsNowSearchPage {
   page: number;
   pageCount: number | null;
   returned: number; // results.length
-  warnings: string[]; // empty when results is the whole answer; otherwise says how many matches were not returned
+  warnings: string[]; // what could not be read; empty when nothing is missing. A list your limit cut is in coverage
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -125141,8 +125399,9 @@ interface MsNowSearchPage {
    */
   interface Unit {
     /**
-     * Searches MS NOW (formerly MSNBC) articles by keyword. Returns one page of results (title,
-     * link, author, date, snippet each) with the site's total match count.
+     * Searches MS NOW (formerly MSNBC) articles and clips by keyword: title, link, author, date
+     * and snippet each, 10 at a time (`limit` up to 20). `total` is the site's own count; pass
+     * `coverage.nextCursor` back as `after` for the rest.
      */
     search(args: MsNowSearchArgs): Promise<MsNowSearchPage>;
 
@@ -130450,10 +130709,12 @@ interface NikeProductCard {
 interface NikeProductPage {
   title: string | null;
   path: string | null;
-  total: number; // Products on the whole wall. A product is one style; each of its colourways is its own card in products.
+  total: number | null; // Products on the whole wall; null when Nike sent no count. A product is one style; each of its colourways is its own card in products.
   offset: number; // Products skipped before this page.
   nextOffset: number | null; // Pass as offset for the next page; null on the last. Counts products, not cards.
   products: NikeProductCard[]; // One card per colourway, so usually more rows than limit. Group them by groupKey.
+  coverage: ListCoverage; // counts products, not cards
+  warnings: string[]; // What is missing; empty when nothing is.
 }
 
 interface NikeSearchArgs {
@@ -130461,12 +130722,14 @@ interface NikeSearchArgs {
   category?: string; // A category path from listCategories, e.g. "/w/mens-shoes-nik1zy7ok".
   limit?: number; // Products per page, 1-60, default 24. Every colourway of each product is returned.
   offset?: number;
+  after?: string; // coverage.nextCursor of an earlier answer for the same list
 }
 
 interface NikeCategoryArgs {
   category: string;
   limit?: number; // Products per page, 1-60, default 24. Every colourway of each product is returned.
   offset?: number;
+  after?: string; // coverage.nextCursor of an earlier answer for the same list
 }
 
 interface NikeCategoryOption {
@@ -130589,6 +130852,15 @@ interface NikeStoreAvailability {
   title: string;
   size: string;
   stores: { store: NikeStore; available: boolean; readyBy: string | null }[]; // Nearest first; readyBy is when Nike says a pickup order would be ready.
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -130737,14 +131009,16 @@ interface NikeStoreAvailability {
 
     /**
      * The products in one nike.com category, e.g. { category: "/w/mens-shoes-nik1zy7ok" } — name,
-     * colourway, price, sale price, style-colour code and URL, paged with limit/offset.
+     * colourway, price, sale price, style-colour code and URL, 24 products a page: pass
+     * `coverage.nextCursor` back as `after` for the rest.
      */
     listCategoryProducts(args: NikeCategoryArgs): Promise<NikeProductPage>;
 
     /**
      * Searches Nike's US store the way nike.com/w?q= does — every matching product with name,
      * colourway, price, sale price, style-colour code and URL. Optional category path (from
-     * listCategories) narrows it; paged with limit/offset.
+     * listCategories) narrows it. 24 products a page: pass `coverage.nextCursor` back as `after`
+     * for the rest.
      */
     searchProducts(args: NikeSearchArgs | string): Promise<NikeProductPage>;
   }
@@ -134667,10 +134941,11 @@ interface NytimesRecommendCommentResult {
     getArticleComments(path: string, sort?: "newest" | "oldest", limit?: number, offset?: number): Promise<NytimesArticleComments>;
 
     /**
-     * Lists the site's own trending articles from /trending/ — up to 20, the most the page itself
-     * renders.
+     * Lists the site's own trending articles from /trending/ in the page's order: 20, the whole
+     * list the page has. A smaller `limit` is read on by passing `coverage.nextCursor` back as
+     * `after`.
      */
-    listTrending(limit?: number, offset?: number): Promise<NytimesTrendingItem[]>;
+    listTrending(limit?: number, offset?: number, after?: string): Promise<NytimesTrendingItem[]>;
 
     /**
      * Gets one of the /trending/ page's own five OTHER popularity lists by name (default
@@ -134987,6 +135262,7 @@ interface OcadoSearchResult {
   url: string;
   total: number;
   products: OcadoProduct[];
+  coverage: ListCoverage; // of `products`
   warnings?: string[];
   retriedWith?: string;
 }
@@ -134994,6 +135270,16 @@ interface OcadoSearchResult {
 interface OcadoSearchProductsArgs {
   query: string;
   limit?: number;
+  after?: string; // `coverage.nextCursor` of an earlier answer to the same query
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -135004,13 +135290,15 @@ interface OcadoSearchProductsArgs {
   interface Unit {
     /**
      * Search ocado.com's groceries by term (`{ query: "oatly barista" }`; an ocado.com/search url
-     * works too, including an old `?entry=` link). Returns Ocado's total match count and its first
-     * page of products (up to ~50) in Ocado's own order — name, brand, size, current and was
-     * price, offer text, unit price, rating, availability, category path, image and exact product
-     * url (`sponsored: true` marks the paid "Featured" slots). Ocado matches every word, so when a
+     * works too, including an old `?entry=` link). Returns Ocado's total match count (it stops at
+     * 300) and up to ~50 products in Ocado's own order — name, brand, size, current and was price,
+     * offer text, unit price, rating, availability, category path, image and exact product url
+     * (`sponsored: true` marks the paid "Featured" slots). Ocado matches every word, so when a
      * long phrase matches nothing it retries with shorter forms (size dropped, then the first
      * three and two words) and says so in `retriedWith` and `warnings`; a zero always carries a
-     * warning. Use this rather than read.page on an ocado.com search url, which is walled.
+     * warning. `coverage` says how much of the list came back; pass `coverage.nextCursor` back as
+     * `after`, with the same query, for the next products. Use this rather than read.page on an
+     * ocado.com search url, which is walled.
      */
     searchProducts(args: OcadoSearchProductsArgs | string): Promise<OcadoSearchResult>;
   }
@@ -137920,6 +138208,7 @@ declare namespace BowmarkProvider_overstock {
 interface OverstockSearchArgs {
   query: string;
   limit?: number; // 1-40, default 10.
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface OverstockProduct {
@@ -137934,6 +138223,17 @@ interface OverstockProduct {
 interface OverstockSearch {
   products: OverstockProduct[];
   department: string | null; // the department page the site opened instead of a list for these words, or null
+  coverage: ListCoverage;
+  warnings: string[]; // what is missing from the answer; empty when nothing is
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -137947,7 +138247,8 @@ interface OverstockSearch {
      * site's order, with name, price and a product URL. `priceIsFrom` is true when the card says
      * "From": the price is the cheapest size or colour, not the only one. For some words ("runner
      * rug") the site opens a whole department instead of a list for those words; `department` then
-     * names that page and the products are that department's, so check the names.
+     * names that page and the products are that department's, so check the names. 10 at a time
+     * (`limit` up to 40): pass `coverage.nextCursor` back as `after` for the rest.
      */
     search(args: OverstockSearchArgs): Promise<OverstockSearch>;
   }
@@ -144915,6 +145216,7 @@ interface WsgcSearchArgs {
   sort?: "relevance" | "price_ascending" | "price_descending";
   page?: number; // from 1
   limit?: number; // 1-100, default 24
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface WsgcProduct {
@@ -144935,10 +145237,21 @@ interface WsgcProduct {
 
 interface WsgcSearch {
   products: WsgcProduct[];
-  total: number; // matches across all pages
+  total: number | null; // matches across all pages; null when `redirect` is set
   page: number;
   redirect: string | null; // Set when the store maps this term to a category page instead of searching it; the
-    // products then come from the store's own autocomplete and there is no next page.
+    // products then come from the store's own autocomplete, which gives 50 at most.
+  coverage: ListCoverage;
+  warnings: string[]; // what is missing from the answer; empty when nothing is
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -144949,7 +145262,8 @@ interface WsgcSearch {
     /**
      * Searches Pottery Barn the way its own search box does ("sofa") and returns products with
      * current and regular price, the price range across sizes and colours, an onSale flag,
-     * description, image and product-page link.
+     * description, image and product-page link. 24 at a time (`limit` up to 100): pass
+     * `coverage.nextCursor` back as `after` for the rest.
      */
     searchProducts(args: WsgcSearchArgs): Promise<WsgcSearch>;
   }
@@ -151700,8 +152014,9 @@ interface RedfinSoldSearch {
   regionId: number;
   regionType: number;
   scanned: number; // rows Redfin returned (max 5000) before filters
-  total: number; // sales after the window and filters
+  total: number; // sales after the window and filters, of the rows read
   homes: RedfinSoldHome[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -151733,8 +152048,9 @@ interface RedfinOpenHouseList {
   regionId: number;
   regionType: number;
   scanned: number; // rows Redfin returned (max 5000) before filters
-  total: number; // open houses after filters
+  total: number; // open houses after filters, of the rows read
   homes: RedfinOpenHouse[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -151879,9 +152195,12 @@ interface ListCoverage {
      * Homes with an upcoming open house on Redfin in one region, soonest first, with the
      * open-house start, end and Redfin's label, plus price, beds, baths and link. Takes the same
      * city / neighborhood / county URL or { regionId, regionType } as search, plus optional
-     * minPrice, maxPrice, minBeds, propertyType and limit.
+     * minPrice, maxPrice, minBeds, propertyType and limit. At most 350 at a time; pass
+     * `coverage.nextCursor` back as `after` for the rest. A region of more than 5,000 is read
+     * 5,000 at a time: the order holds within each, and a few homes may repeat or be missed
+     * between them.
      */
-    listOpenHouses(query: string | {url?: string, regionId?: number, regionType?: number, minBeds?: number, limit?: number, minPrice?: number, maxPrice?: number, propertyType?: string}): Promise<RedfinOpenHouseList>;
+    listOpenHouses(query: string | {url?: string, regionId?: number, regionType?: number, minBeds?: number, limit?: number, minPrice?: number, maxPrice?: number, propertyType?: string, after?: string /* coverage.nextCursor of an earlier answer for the same region and filters */}): Promise<RedfinOpenHouseList>;
 
     /**
      * A city's housing-market figures from its redfin.com housing-market page: median sale price
@@ -151896,9 +152215,12 @@ interface ListCoverage {
      * Homes that sold recently on Redfin in one region, newest sale first, with sale price, sale
      * date and link. Takes the same city / neighborhood / county URL or { regionId, regionType }
      * as search, plus optional soldWithinDays (1-90, default 90: Redfin serves no longer window),
-     * minPrice, maxPrice, minBeds, propertyType and limit.
+     * minPrice, maxPrice, minBeds, propertyType and limit. At most 350 at a time; pass
+     * `coverage.nextCursor` back as `after` for the rest. A region of more than 5,000 is read
+     * 5,000 at a time: the order holds within each, and a few homes may repeat or be missed
+     * between them.
      */
-    searchSold(query: string | {url?: string, regionId?: number, regionType?: number, minBeds?: number, limit?: number, soldWithinDays?: number, minPrice?: number, maxPrice?: number, propertyType?: string}): Promise<RedfinSoldSearch>;
+    searchSold(query: string | {url?: string, regionId?: number, regionType?: number, minBeds?: number, limit?: number, soldWithinDays?: number, minPrice?: number, maxPrice?: number, propertyType?: string, after?: string /* coverage.nextCursor of an earlier answer for the same region and filters */}): Promise<RedfinSoldSearch>;
 
     /**
      * Rental buildings and apartments on Redfin in one region: name, address, rent range, bed /
@@ -152510,8 +152832,10 @@ interface RentTheRunwayProduct {
 }
 
 interface RentTheRunwayResults {
-  total: number;
+  total: number; // every match, not just this page
   products: RentTheRunwayProduct[];
+  coverage: ListCoverage; // how much of the list `products` is
+  warnings?: string[];
 }
 
 interface CatalogFilters {
@@ -152522,7 +152846,17 @@ interface CatalogFilters {
   seasonality?: string;
   sort?: string;
   offset?: number;
+  after?: string; // coverage.nextCursor of an earlier answer to the same call; not with offset
   limit?: number;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -152534,18 +152868,24 @@ interface CatalogFilters {
     /**
      * Free-text search of the Rent the Runway rental catalog, e.g. "black tie gown" — product id,
      * designer, title, category, url, lead image, retail price, rental programs, seasonality.
+     * `coverage` says how much of the list came back; pass coverage.nextCursor back as `after`,
+     * with the same arguments, for the next products (`limit` 1-100, default 24).
      */
     search(query: string, filters?: CatalogFilters): Promise<RentTheRunwayResults>;
 
     /**
      * Browses one Rent the Runway catalog category ("dress", "CocktailDresses", "Gowns"),
-     * filterable by size, occasion, season and availability, paged by offset/limit.
+     * filterable by size, occasion, season and availability. `coverage` says how much of the list
+     * came back; pass coverage.nextCursor back as `after`, with the same arguments, for the next
+     * products (`limit` 1-100, default 24).
      */
     browseCategory(category: string, filters?: CatalogFilters): Promise<RentTheRunwayResults>;
 
     /**
      * Every Rent the Runway rental from one designer by its designerId (e.g. "jason_wu_x_rtr", as
-     * search returns it), with the same filters.
+     * search returns it), with the same filters. `coverage` says how much of the list came back;
+     * pass coverage.nextCursor back as `after`, with the same arguments, for the next products
+     * (`limit` 1-100, default 24).
      */
     browseDesigner(designerId: string, filters?: CatalogFilters): Promise<RentTheRunwayResults>;
   }
@@ -153241,12 +153581,13 @@ interface ReutersHeadline {
   summary?: string | null; // null if not available on the page
   url: string;
   section: string; // the section path, e.g. "world" or empty for home
-  publishedAt: string; // ISO timestamp or null
+  publishedAt: string | null; // ISO timestamp; null when the card shows none
 }
 
 interface ListHeadlinesArgs {
   section?: string; // a path from listSections (e.g. "/business/" or "business") or a section's exact name; omit for home page
-  limit?: number; // 1-1000, default 100
+  limit?: number; // 1-1000, default the whole front
+  after?: string; // coverage.nextCursor of an earlier answer for the same section
 }
 
 interface ReutersLatestStory {
@@ -153261,6 +153602,7 @@ interface ReutersLatestStory {
 interface ListLatestNewsArgs {
   section?: string; // a path from listSections, e.g. "/business/", or a section's exact name ("Middle East")
   limit?: number; // 1-500, default 50
+  after?: string; // coverage.nextCursor of an earlier answer for the same section
 }
 
 interface ReutersArchivedArticle {
@@ -153753,14 +154095,16 @@ interface GetMyNewsFeedArgs {
     /**
      * The stories a Reuters section front shows right now in the page's own order — headline,
      * summary, url, section and published time. Takes a section path from listSections (omit for
-     * the home page).
+     * the home page). The whole front comes back, about 60 stories; with a `limit`, pass
+     * `coverage.nextCursor` back as `after` for the rest. listLatestNews reads further back.
      */
     listHeadlines(args?: ListHeadlinesArgs): Promise<ReutersHeadline[]>;
 
     /**
      * The newest Reuters stories across the whole site, newest first — headline, url, section,
-     * published time, lead image and the stock tickers each story is tagged with — from the site's
-     * own news sitemap. Covers roughly the last two days; optional section filter.
+     * published time, lead image, and stock tickers where Reuters gives them. 50 at a time
+     * (`limit` up to 500), optional section filter; pass `coverage.nextCursor` back as `after` for
+     * older ones. listArticlesByDate reads one whole day.
      */
     listLatestNews(args?: ListLatestNewsArgs): Promise<ReutersLatestStory[]>;
 
@@ -156532,6 +156876,7 @@ interface SafewayStore {
 interface FindStoresResult {
   zipcode: string;
   stores: SafewayStore[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -156799,6 +157144,15 @@ interface SafewayRecipe {
   warnings: string[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Safeway grocery (US): find a store, browse its aisles, search products with store prices and
    * aisle locations, read the weekly ad, deals and recipes, and (signed in) manage the cart,
@@ -156809,11 +157163,13 @@ interface SafewayRecipe {
     /**
      * Finds Safeway stores near a ZIP code: store id, address, distance, timezone and whether each
      * offers Drive Up & Go pickup or is the single store the gateway names as nearest for
-     * delivery. The door every other store-scoped function's `storeId` comes from. THROWS rather
-     * than returning [] when the gateway answers without its store list — see findStores.ts's
-     * header on why an absent list must not read as an honest empty one.
+     * delivery. Nearest first, `limit` 5 unless given, 20 at most; pass `coverage.nextCursor` back
+     * as `after`, with the same ZIP and radius, for the next ones. The door every other
+     * store-scoped function's `storeId` comes from. THROWS rather than returning [] when the
+     * gateway answers without its store list — see findStores.ts's header on why an absent list
+     * must not read as an honest empty one.
      */
-    findStores(args: {zipcode: string, radiusMiles?: number, limit?: number}): Promise<FindStoresResult>;
+    findStores(args: {zipcode: string, radiusMiles?: number, limit?: number, after?: string}): Promise<FindStoresResult>;
 
     /**
      * Returns one Safeway store by id (from findStores): address, the rewards-program
@@ -158905,7 +159261,8 @@ interface SearchEventsArgs {
 
 interface FindPerformersArgs {
   q: string;
-  limit?: number;
+  limit?: number; // default 10, max 100
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface FindVenuesArgs {
@@ -159023,7 +159380,8 @@ interface seatgeekOrder {
     /**
      * Finds performers — artists, sports teams, comedians — by name. Returns performer id, name,
      * type and slug. Use when a caller names a performer rather than typing a free-text event
-     * query.
+     * query. 10 at a time (`limit` up to 100); pass `coverage.nextCursor` back as `after` for
+     * more. SeatGeek serves the first 10,000 of a name.
      */
     findPerformers(args: FindPerformersArgs): Promise<seatgeekPerformer[]>;
 
@@ -159296,6 +159654,7 @@ interface sec_edgarFilingsArgs {
   company: string; // ticker "AAPL", CIK "320193" or name "Apple"
   forms?: string[]; // e.g. ["10-K", "10-Q"]; "10-K/A" matches only when named
   limit?: number; // default 20, max 200
+  after?: string; // coverage.nextCursor of an earlier answer for the same company and forms
 }
 
 interface sec_edgarFiling {
@@ -159313,7 +159672,18 @@ interface sec_edgarFilings {
   name: string;
   tickers: string[];
   filings: sec_edgarFiling[]; // newest first
-  olderFilingsExist: boolean; // EDGAR has filings older than its ~1,000-row recent window
+  olderFilingsExist: boolean; // EDGAR has filings older than its ~1,000-row recent window; `after` reads on into them
+  coverage: ListCoverage;
+  warnings: string[]; // what is missing from this answer; empty when nothing is
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -159338,7 +159708,8 @@ interface sec_edgarFilings {
 
     /**
      * A company's SEC filings newest first, with dates and document links ({ company: "AAPL",
-     * forms: ["10-K"] }) — the latest 10-K, 10-Q, 8-K or proxy statement
+     * forms: ["10-K"] }) — the latest 10-K, 10-Q, 8-K or proxy statement. Pass
+     * `coverage.nextCursor` back as `after` for the older ones, back to the first
      */
     listFilings(args: sec_edgarFilingsArgs): Promise<sec_edgarFilings>;
   }
@@ -163774,6 +164145,7 @@ interface SmitheryServer {
 
 interface SmitherySearchOptions {
   page?: number;
+  after?: string; // coverage.nextCursor of an earlier answer for the same search; not with page
   pageSize?: number; // default 10, max 100
   verified?: true; // every listed server is on Smithery's verified list already
   namespace?: string;
@@ -163782,7 +164154,17 @@ interface SmitherySearchOptions {
 interface SmitherySearchResult {
   servers: SmitheryServer[];
   pagination: { currentPage: number; pageSize: number; totalPages: number; totalCount: number };
+  coverage: ListCoverage;
   warnings: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -163797,11 +164179,12 @@ interface SmitherySearchResult {
      * description (the site's own box looks for the whole phrase, so this can find more than it
      * shows), and an exact name comes first. Each row carries `qualifiedName`, `displayName`,
      * `description` and `homepage`, the server's Smithery page with its tools and its own MCP
-     * address. `options.namespace` keeps one owner's servers; `options.page`/`options.pageSize`
-     * page through (default 10, max 100). Smithery closed its registry API on 2026-10-31 and kept
-     * a curated list of about 200 verified servers, so use counts, hosting and the old filters are
-     * gone, and an empty `servers` array means nothing on that list matches or the page is past
-     * the end (`warnings` says which).
+     * address. `options.namespace` keeps one owner's servers; `options.pageSize` rows come at a
+     * time (default 10, max 100): pass `coverage.nextCursor` back as `after` for the next ones, or
+     * a `page` number. Smithery closed its registry API on 2026-10-31 and kept a curated list of
+     * about 200 verified servers, so use counts, hosting and the old filters are gone, and an
+     * empty `servers` array means nothing on that list matches or the page is past the end
+     * (`warnings` says which).
      */
     search(query: string | ({query: string} & SmitherySearchOptions), options?: SmitherySearchOptions): Promise<SmitherySearchResult>;
   }
@@ -174495,6 +174878,7 @@ interface TalbotsSearchResult {
   query: string;
   products: TalbotsProduct[];
   categories: { name: string; path: string }[]; // Matching category pages, as the site's own suggestions list them.
+  coverage: ListCoverage; // of `products`
 }
 
 interface TalbotsVariant {
@@ -174520,6 +174904,15 @@ interface TalbotsProductDetail {
   variants: TalbotsVariant[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Talbots women's clothing: search the catalog for products and categories, and read one
    * product's price range, colors, sizes and stock.
@@ -174528,9 +174921,11 @@ interface TalbotsProductDetail {
     /**
      * Searches Talbots' own search-suggestion endpoint for `query`: up to ~5 matching products
      * (title, from-price, url, image) plus matching category pages. This is the site's typeahead,
-     * not the full results grid.
+     * not the full results grid. `coverage` is `source-cap` when the site lists no more: use
+     * narrower words. `coverage.nextCursor` passed back as `after` gives the ones your `limit`
+     * cut.
      */
-    search(query: string, opts?: {limit?: number}): Promise<TalbotsSearchResult>;
+    search(query: string, opts?: {limit?: number, after?: string}): Promise<TalbotsSearchResult>;
 
     /**
      * Reads one Talbots product page by the url search() returns (absolute or site-relative):
@@ -181049,12 +181444,14 @@ interface ListFollowersArgs {
   username?: string; // A handle ("nasa"), "@nasa", or a tiktok.com/@nasa URL. Give this or secUid.
   secUid?: string; // The account's secUid (off getProfile or searchUsers); skips the profile page.
   limit?: number; // 1-200, default 30 (one page).
+  after?: string; // coverage.nextCursor of an earlier answer for the same account.
 }
 
 interface ListFollowingArgs {
   username?: string; // A handle ("nasa"), "@nasa", or a tiktok.com/@nasa URL. Give this or secUid.
   secUid?: string; // The account's secUid (off getProfile or searchUsers); skips the profile page.
   limit?: number; // 1-200, default 30 (one page).
+  after?: string; // coverage.nextCursor of an earlier answer for the same account.
 }
 
 interface SearchUsersArgs {
@@ -181362,8 +181759,9 @@ interface tiktokPlaybackFile {
      * The accounts that follow a TikTok creator, newest first, each in getProfile's shape (handle,
      * nickname, bio, secUid, avatar, verified/private flags, exact follower, following, video and
      * heart counts). Takes a username or a secUid; a username costs one profile page first to find
-     * the secUid. 30 per page, up to 200 with limit. No login. Takes 5-25 s: TikTok gives this
-     * list only to its own page, so a browser asks. Throws when the account is private.
+     * the secUid. 30 at a time (`limit` up to 200); pass `coverage.nextCursor` back as `after` for
+     * the rest. No login. Takes 5-25 s: TikTok gives this list only to its own page, so a browser
+     * asks. Throws when the account is private.
      */
     listFollowers(args: ListFollowersArgs): Promise<tiktokProfile[]>;
 
@@ -181371,9 +181769,9 @@ interface tiktokPlaybackFile {
      * The accounts a TikTok creator follows, each in getProfile's shape (handle, nickname, bio,
      * secUid, avatar, verified/private flags, exact follower, following, video and heart counts).
      * Takes a username or a secUid; a username costs one profile page first to find the secUid. 30
-     * per page, up to 200 with limit. No login. Takes 5-25 s: TikTok gives this list only to its
-     * own page, so a browser asks. Throws when the account is private or hides its following list,
-     * which many large creators do.
+     * at a time (`limit` up to 200); pass `coverage.nextCursor` back as `after` for the rest. No
+     * login. Takes 5-25 s: TikTok gives this list only to its own page, so a browser asks. Throws
+     * when the account is private or hides its following list, which many large creators do.
      */
     listFollowing(args: ListFollowingArgs): Promise<tiktokProfile[]>;
 
@@ -183882,8 +184280,9 @@ interface TomsGuideArticle {
 
 interface SearchArgs {
   query: string; // required article topic, e.g. "best vpn", "iphone 17 review"
-  page?: number; // 1-based, default 1
-  limit?: number; // default 20 (a page holds ~20)
+  page?: number; // the site's own page of 30, default 1
+  limit?: number; // default 20
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface ListLatestArgs {
@@ -183904,7 +184303,11 @@ interface ListLatestArgs {
      */
     listLatest(args?: ListLatestArgs): Promise<TomsGuideArticle[]>;
 
-    /** Searches Tom's Guide for a required article topic or keyword. */
+    /**
+     * Searches Tom's Guide for a required article topic or keyword, 20 results at a time. Pass
+     * `coverage.nextCursor` back as `after` for the rest. The site shows the first 120 results of
+     * a search, loose matches among them, and no count.
+     */
     search(args: SearchArgs): Promise<TomsGuideArticle[]>;
   }
 }
@@ -188252,6 +188655,7 @@ interface uhc_directoryCommercialSearch {
   providers: uhc_directoryCommercialProvider[];
   total: number | null;
   matchedSpecialties: string[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -188278,9 +188682,10 @@ interface ListCoverage {
      * (Choice / Choice Plus network), filtered by specialty ("cardiology", "family medicine"),
      * nearest first, with name, NPI, address, phone and distance. rows whose own specialties and
      * board do not say the asked specialty are dropped (a warning counts them). total sums several
-     * directory codes (not a headcount); each row lists its specialties and board
+     * directory codes (not a headcount); each row lists its specialties and board. Pass
+     * `coverage.nextCursor` back as `after` for the next ones
      */
-    findCommercialProviders(query: string | {zip: string, specialty?: string, limit?: number, radiusMiles?: number, page?: number, network?: "choice" | "choice_hmo"}): Promise<uhc_directoryCommercialSearch>;
+    findCommercialProviders(query: string | {zip: string, specialty?: string, limit?: number, radiusMiles?: number, page?: number, after?: string, network?: "choice" | "choice_hmo"}): Promise<uhc_directoryCommercialSearch>;
 
     /**
      * UnitedHealthcare Medicare Advantage in-network practitioners at offices in one ZIP code (CMS
@@ -189736,6 +190141,7 @@ interface SearchNewsArgs {
   query: string;
   limit?: number;
   page?: number; // the site's own page, up to about 17 stories
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface usatodayFullArticle {
@@ -189911,8 +190317,10 @@ interface usatodayVideoDetail {
     browseSection(args: BrowseSectionArgs): Promise<usatodayArticle[]>;
 
     /**
-     * Searches USA Today's news archive for articles matching a free-text query, returning
-     * headline, summary, URL, date and image. Paginated results sorted by relevance.
+     * Searches USA Today for articles matching a free-text query, by relevance: headline, summary,
+     * URL and date. Without `limit` it answers one page of the site, about 15 stories (its videos
+     * are left out); pass `coverage.nextCursor` back as `after` for the rest. The site shows at
+     * most 5 pages of a search.
      */
     searchNews(args: SearchNewsArgs): Promise<usatodayArticle[]>;
 
@@ -196571,6 +196979,7 @@ interface WsgcSearchArgs {
   sort?: "relevance" | "price_ascending" | "price_descending";
   page?: number; // from 1
   limit?: number; // 1-100, default 24
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface WsgcProduct {
@@ -196591,10 +197000,21 @@ interface WsgcProduct {
 
 interface WsgcSearch {
   products: WsgcProduct[];
-  total: number; // matches across all pages
+  total: number | null; // matches across all pages; null when `redirect` is set
   page: number;
   redirect: string | null; // Set when the store maps this term to a category page instead of searching it; the
-    // products then come from the store's own autocomplete and there is no next page.
+    // products then come from the store's own autocomplete, which gives 50 at most.
+  coverage: ListCoverage;
+  warnings: string[]; // what is missing from the answer; empty when nothing is
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -196605,7 +197025,8 @@ interface WsgcSearch {
     /**
      * Searches West Elm the way its own search box does ("dresser") and returns products with
      * current and regular price, the price range across sizes and colours, an onSale flag,
-     * description, image and product-page link.
+     * description, image and product-page link. 24 at a time (`limit` up to 100): pass
+     * `coverage.nextCursor` back as `after` for the rest.
      */
     searchProducts(args: WsgcSearchArgs): Promise<WsgcSearch>;
   }
@@ -198865,6 +199286,7 @@ interface WsgcSearchArgs {
   sort?: "relevance" | "price_ascending" | "price_descending";
   page?: number; // from 1
   limit?: number; // 1-100, default 24
+  after?: string; // coverage.nextCursor of an earlier answer for the same search
 }
 
 interface WsgcProduct {
@@ -198885,10 +199307,21 @@ interface WsgcProduct {
 
 interface WsgcSearch {
   products: WsgcProduct[];
-  total: number; // matches across all pages
+  total: number | null; // matches across all pages; null when `redirect` is set
   page: number;
   redirect: string | null; // Set when the store maps this term to a category page instead of searching it; the
-    // products then come from the store's own autocomplete and there is no next page.
+    // products then come from the store's own autocomplete, which gives 50 at most.
+  coverage: ListCoverage;
+  warnings: string[]; // what is missing from the answer; empty when nothing is
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -198899,7 +199332,8 @@ interface WsgcSearch {
     /**
      * Searches Williams Sonoma the way its own search box does ("stand mixer") and returns
      * products with current and regular price, the price range across sizes and colours, an onSale
-     * flag, description, image and product-page link.
+     * flag, description, image and product-page link. 24 at a time (`limit` up to 100): pass
+     * `coverage.nextCursor` back as `after` for the rest.
      */
     searchProducts(args: WsgcSearchArgs): Promise<WsgcSearch>;
   }
@@ -203361,6 +203795,7 @@ interface SearchArgs {
   dateTo?: string;
   page?: number; // 1-based page; the site serves at most 10 per page.
   limit?: number; // 1-10, default 10.
+  after?: string; // coverage.nextCursor of an earlier answer for the same search; not together with `page`.
 }
 
 interface TurkishCourtDecision {
@@ -203406,6 +203841,15 @@ interface TurkishLegislation {
   url: string | null;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Search Turkish court decisions (Yargıtay, Danıştay, regional appeal and first-instance
    * courts) and Turkish legislation (mevzuat), and read a decision's full text.
@@ -203418,9 +203862,10 @@ interface TurkishLegislation {
      * the same index karararama.yargitay.gov.tr and emsal.uyap.gov.tr search. Newest first, 10 per
      * page. Each row has the chamber, esas (docket) and karar (decision) numbers, date and
      * documentId; pass documentId to getDecision for the full text. `total` is the site's own
-     * match count.
+     * match count. Pass `coverage.nextCursor` back as `after` for the next ones. One search is
+     * read to its first 10,000 decisions; narrow a wider one with `dateFrom` and `dateTo`.
      */
-    search(args: SearchArgs): Promise<{ decisions: TurkishCourtDecision[]; total: number; page: number }>;
+    search(args: SearchArgs): Promise<{ decisions: TurkishCourtDecision[]; total: number | null /* the site's own match count; null when it sent none */; page: number; coverage: ListCoverage; warnings: string[] /* what is missing from this answer; empty when nothing is */ }>;
 
     /**
      * Reads one Turkish court decision's full text (plain text, Turkish) by the documentId

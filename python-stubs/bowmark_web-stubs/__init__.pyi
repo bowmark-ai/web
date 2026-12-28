@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 4da16759fae584079a099935990bfa4259630c00bf05b384251db479ad3ed514
+# Manifest version: e11c7e4c2ada6a4682ea14079b8ac55ebb77b011716c60e58edf5ad5d0c5ac70
 # 103 capabilities, 1347 providers, 8610 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -5796,11 +5796,14 @@ class Prv_accuweather_AccuweatherGetNearbyStationConditionsResult_Out_features_i
 class Prv_acehardware_AcehardwareSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_acehardware_AcehardwareSearchResult_Out(TypedDict):
     query: str
     totalCount: float
     products: list[Prv_acehardware_AcehardwareProduct_Out]
+    coverage: Prv_acehardware_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_acehardware_AcehardwareProduct_Out(TypedDict):
     productCode: str
@@ -5815,6 +5818,14 @@ class Prv_acehardware_AcehardwareProduct_Out(TypedDict):
     fulfillment: list[str]
     purchasable: bool
     description: NotRequired[str | None]
+
+class Prv_acehardware_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_acehardware_AcehardwareProductArgs_In(TypedDict):
     productCode: NotRequired[str]
@@ -6413,9 +6424,13 @@ class Prv_adobe_SignatureRequest_Out(TypedDict):
     webAccessPoint: str | None
 
 class Prv_adoptapet_adoptapetListPetsArgs_In(TypedDict):
-    state: str
+    state: NotRequired[str]
+    postalCode: NotRequired[str]
+    radius: NotRequired[Literal[35] | Literal[50] | Literal[75] | Literal[100] | Literal[250] | Literal[500] | Literal[3500]]
+    sort: NotRequired[Literal["nearest"] | Literal["newest"]]
     species: NotRequired[Literal["dog"] | Literal["cat"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_adoptapet_adoptapetPet_Out(TypedDict):
     id: str
@@ -7846,6 +7861,7 @@ class Prv_ajmadison_AjmadisonSearchArgs_In(TypedDict):
     category: str
     filters: NotRequired[Mapping[str, str]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_ajmadison_AjmadisonSearchResult_Out(TypedDict):
     sku: str
@@ -15881,10 +15897,13 @@ class Prv_beatthebomb_BeatthebombPriceQuote_Out(TypedDict):
 class Prv_bedbathandbeyond_BedBathAndBeyondSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_bedbathandbeyond_BedBathAndBeyondSearch_Out(TypedDict):
     products: list[Prv_bedbathandbeyond_BedBathAndBeyondProduct_Out]
-    totalAcrossBrand: float
+    totalAcrossBrand: float | None
+    coverage: Prv_bedbathandbeyond_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_bedbathandbeyond_BedBathAndBeyondProduct_Out(TypedDict):
     id: str
@@ -15892,6 +15911,14 @@ class Prv_bedbathandbeyond_BedBathAndBeyondProduct_Out(TypedDict):
     url: str
     price: float | None
     imageUrl: str | None
+
+class Prv_bedbathandbeyond_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_befrugal_SearchStoresArgs_In(TypedDict):
     query: str
@@ -17410,6 +17437,7 @@ class Prv_bluesignal_BlueSignalSearchJobsArgs_In(TypedDict):
     location: NotRequired[str]
     remote: NotRequired[bool]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_bluesignal_BlueSignalJobSummary_Out(TypedDict):
     id: str
@@ -23265,6 +23293,7 @@ class Prv_capitalone_CapitalOneAutoLoanRates_Out_rates_item_Out(TypedDict):
 class Prv_capitaloneshopping_SearchStoresArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_capitaloneshopping_CapitalOneShoppingStore_Out(TypedDict):
     name: str
@@ -25009,12 +25038,15 @@ class Prv_census_searchTables_args_In(TypedDict):
     query: str
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_census_CensusTableSearch_Out(TypedDict):
     query: str
     total: float | None
     tables: list[Prv_census_CensusTableHit_Out]
     trending: list[str]
+    coverage: Prv_census_CensusCoverage_Out
+    warnings: list[str]
 
 class Prv_census_CensusTableHit_Out(TypedDict):
     tableId: str | None
@@ -28668,6 +28700,7 @@ Prv_cleartrip_CleartripFlightSearchArgs_In = TypedDict(
     "cabin": NotRequired[Literal["Economy"] | Literal["Premium Economy"] | Literal["Business"] | Literal["First"]],
     "sort": NotRequired[Literal["price"] | Literal["departure"] | Literal["duration"]],
     "limit": NotRequired[float],
+    "after": NotRequired[str],
     },
 )
 
@@ -28680,6 +28713,8 @@ Prv_cleartrip_CleartripFlightSearch_Out = TypedDict(
     "currency": Literal["INR"],
     "totalFound": float,
     "flights": list[Prv_cleartrip_CleartripFlight_Out],
+    "coverage": Prv_cleartrip_ListCoverage_Out,
+    "warnings": list[str],
     "resultsUrl": str,
     },
 )
@@ -28718,14 +28753,25 @@ class Prv_cleartrip_CleartripFare_Out(TypedDict):
     seatsLeft: float | None
     checkInBaggageAllowed: bool | None
 
+class Prv_cleartrip_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_cleartrip_CleartripHotelSearchArgs_In(TypedDict):
     name: str
     city: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_cleartrip_CleartripHotelSearch_Out(TypedDict):
     query: Prv_cleartrip_CleartripHotelSearch_Out_query_Out
     hotels: list[Prv_cleartrip_CleartripHotel_Out]
+    coverage: Prv_cleartrip_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_cleartrip_CleartripHotelSearch_Out_query_Out(TypedDict):
     name: str
@@ -30410,11 +30456,13 @@ class Prv_cnbc_com_SearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_cnbc_com_search_return_Out(TypedDict):
-    total: float
+    total: float | None
     results: list[Prv_cnbc_com_cnbc_comSearchResult_Out]
     warnings: list[str]
+    coverage: Prv_cnbc_com_ListCoverage_Out
 
 class Prv_cnbc_com_cnbc_comSearchResult_Out(TypedDict):
     id: str | None
@@ -30426,6 +30474,14 @@ class Prv_cnbc_com_cnbc_comSearchResult_Out(TypedDict):
     type: str | None
     published: str | None
     image: str | None
+
+class Prv_cnbc_com_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_cnbc_com_GetArticleArgs_In(TypedDict):
     url: str
@@ -32623,6 +32679,7 @@ class Prv_costco_CostcoCategory_Out(TypedDict):
 class Prv_costco_listGiftCards_options_In(TypedDict):
     query: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_costco_CostcoGiftCard_Out(TypedDict):
     itemNumber: str
@@ -33114,12 +33171,15 @@ class Prv_crateandbarrel_CrateAndBarrelSearchArgs_In(TypedDict):
     sort: NotRequired[Literal["relevance"] | Literal["price_ascending"] | Literal["price_descending"] | Literal["top_rated"] | Literal["best_selling"] | Literal["newest"]]
     page: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_crateandbarrel_CrateAndBarrelSearch_Out(TypedDict):
     products: list[Prv_crateandbarrel_CrateAndBarrelProduct_Out]
-    total: float
+    total: float | None
     page: float
     redirect: str | None
+    coverage: Prv_crateandbarrel_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_crateandbarrel_CrateAndBarrelProduct_Out(TypedDict):
     sku: str
@@ -33141,6 +33201,14 @@ class Prv_crateandbarrel_CrateAndBarrelProduct_Out(TypedDict):
     widthInches: float | None
     description: str
     imageUrl: str | None
+
+class Prv_crateandbarrel_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_crates_io_crates_ioSearchPage_Out(TypedDict):
     results: list[Prv_crates_io_crates_ioCrate_Out]
@@ -33263,10 +33331,13 @@ class Prv_crtc_applications_crtcListQuery_In(TypedDict):
     query: NotRequired[str]
     year: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_crtc_applications_crtcListResult_Out(TypedDict):
     total: float
     proceedings: list[Prv_crtc_applications_crtcProceeding_Out]
+    coverage: Prv_crtc_applications_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_crtc_applications_crtcProceeding_Out(TypedDict):
     id: str
@@ -33291,6 +33362,14 @@ class Prv_crtc_applications_crtcProceeding_Out(TypedDict):
 class Prv_crtc_applications_crtcLink_Out(TypedDict):
     label: str
     url: str
+
+class Prv_crtc_applications_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_cruiselakegeneva_listTours_args_In(TypedDict):
     category: NotRequired[str]
@@ -33378,6 +33457,7 @@ class Prv_crunchbase_CrunchbaseOrgRef_Out(TypedDict):
 class Prv_crunchbase_SearchNewsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_crunchbase_CrunchbaseNewsArticle_Out(TypedDict):
     id: float
@@ -34041,6 +34121,7 @@ class Prv_dahlconsulting_dahlconsultingSearchFilters_In(TypedDict):
     query: NotRequired[str]
     location: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_dahlconsulting_dahlconsultingJobSummary_Out(TypedDict):
     title: str
@@ -34300,6 +34381,7 @@ class Prv_dailymotion_SearchVideosArgs_In(TypedDict):
     sort: NotRequired[Literal["relevance"] | Literal["recent"] | Literal["visited"] | Literal["trending"] | Literal["old"]]
     limit: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_dailymotion_DailymotionSearchResult_Out(TypedDict):
     query: str
@@ -34308,6 +34390,7 @@ class Prv_dailymotion_DailymotionSearchResult_Out(TypedDict):
     total: float
     hasMore: bool
     videos: list[Prv_dailymotion_DailymotionVideo_Out]
+    coverage: Prv_dailymotion_ListCoverage_Out
 
 class Prv_dailymotion_DailymotionVideo_Out(TypedDict):
     id: str
@@ -34329,6 +34412,14 @@ class Prv_dailymotion_DailymotionVideo_Out_owner_Out(TypedDict):
     id: str | None
     name: str | None
     username: str | None
+
+class Prv_dailymotion_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_dailymotion_DailymotionChannelSearchResult_Out(TypedDict):
     query: str
@@ -35005,10 +35096,13 @@ class Prv_data_cityofchicago_data_cityofchicagoQueryResult_Out(TypedDict):
 class Prv_data_cms_SearchDatasetsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_data_cms_data_cmsSearchResult_Out(TypedDict):
     datasets: list[Prv_data_cms_data_cmsDataset_Out]
     totalMatches: float | None
+    coverage: Prv_data_cms_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_data_cms_data_cmsDataset_Out(TypedDict):
     id: str
@@ -35022,10 +35116,19 @@ class Prv_data_cms_data_cmsDataset_Out(TypedDict):
     url: str | None
     dataDictionaryUrl: str | None
 
+class Prv_data_cms_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_data_cms_GetRowsArgs_In(TypedDict):
     datasetId: str
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
     filters: NotRequired[Mapping[str, str | float]]
     keyword: NotRequired[str]
 
@@ -35034,6 +35137,8 @@ class Prv_data_cms_data_cmsRowsResult_Out(TypedDict):
     rows: list[Mapping[str, Any]]
     totalMatching: float | None
     columns: list[str]
+    coverage: Prv_data_cms_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_data_ct_gov_SearchDatasetsArgs_In(TypedDict):
     query: str
@@ -35658,12 +35763,14 @@ class Prv_dc_medicaid_DcMedicaidSearchArgs_In(TypedDict):
     zip: NotRequired[str]
     page: NotRequired[float]
     pageSize: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_dc_medicaid_DcMedicaidProviderSearch_Out(TypedDict):
     total: float
     page: float
     pageSize: float
     providers: list[Prv_dc_medicaid_DcMedicaidProvider_Out]
+    coverage: Prv_dc_medicaid_ListCoverage_Out
     warnings: list[str]
 
 class Prv_dc_medicaid_DcMedicaidProvider_Out(TypedDict):
@@ -35682,6 +35789,14 @@ class Prv_dc_medicaid_DcMedicaidProvider_Out(TypedDict):
     fax: str | None
     languages: str | None
     acceptingNewPatients: bool | None
+
+class Prv_dc_medicaid_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_dcregs_DcmrSectionArgs_In(TypedDict):
     section: str
@@ -37611,10 +37726,12 @@ class Prv_dignitymemorial_DignityMemorialSearchArgs_In(TypedDict):
     name: NotRequired[str]
     state: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_dignitymemorial_DignityMemorialSearchResult_Out(TypedDict):
     total: float
     obituaries: list[Prv_dignitymemorial_DignityMemorialObituaryHit_Out]
+    coverage: Prv_dignitymemorial_ListCoverage_Out
 
 class Prv_dignitymemorial_DignityMemorialObituaryHit_Out(TypedDict):
     id: str
@@ -37627,6 +37744,14 @@ class Prv_dignitymemorial_DignityMemorialObituaryHit_Out(TypedDict):
     brand: str | None
     imageUrl: str | None
     url: str
+
+class Prv_dignitymemorial_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_dignitymemorial_DignityMemorialObituary_Out(TypedDict):
     id: str
@@ -38187,10 +38312,12 @@ class Prv_discogs_DiscogsSearchArgs_In(TypedDict):
     type: NotRequired[Literal["release"] | Literal["master"] | Literal["artist"] | Literal["label"]]
     page: NotRequired[float]
     perPage: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_discogs_searchDatabase_return_Out(TypedDict):
     page: Prv_discogs_DiscogsPage_Out
     results: list[Prv_discogs_DiscogsSearchHit_Out]
+    coverage: Prv_discogs_ListCoverage_Out
 
 class Prv_discogs_DiscogsPage_Out(TypedDict):
     page: float
@@ -38212,6 +38339,14 @@ class Prv_discogs_DiscogsSearchHit_Out(TypedDict):
     masterId: float | None
     url: str | None
     apiUrl: str | None
+
+class Prv_discogs_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_discogs_DiscogsArtistArgs_In(TypedDict):
     artistId: float | str
@@ -41563,6 +41698,7 @@ class Prv_ebay_searchByCategory_args_u1_In(TypedDict):
     categoryId: str
     query: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
     source: NotRequired[Literal["api"] | Literal["site"]]
 
 class Prv_ebay_getSellerListings_args_In(TypedDict):
@@ -42234,6 +42370,7 @@ class Prv_edmunds_EdmundsBreadcrumb_Out(TypedDict):
 class Prv_edmunds_EdmundsSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_edmunds_EdmundsForumResult_Out(TypedDict):
     recordType: str
@@ -42640,12 +42777,14 @@ class Prv_epicgames_listCollection_args_In(TypedDict):
     country: NotRequired[str]
     limit: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_epicgames_ListCollectionResult_Out(TypedDict):
     collection: str
     updatedAt: str | None
     games: list[Prv_epicgames_CollectionEntry_Out]
     total: float
+    coverage: Prv_epicgames_ListCoverage_Out
 
 class Prv_epicgames_CollectionEntry_Out(TypedDict):
     position: float
@@ -42658,6 +42797,14 @@ class Prv_epicgames_CollectionEntry_Out(TypedDict):
     originalPrice: float | None
     discountPercentage: float | None
     currencyCode: str | None
+
+class Prv_epicgames_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_epicgames_listNews_args_In(TypedDict):
     limit: NotRequired[float]
@@ -45276,6 +45423,7 @@ class Prv_expedia_confirmSignup_return_u3_Out(TypedDict):
 
 class Prv_expireddomains_SearchDomainsArgs_In(TypedDict):
     limit: NotRequired[float]
+    after: NotRequired[str]
     query: NotRequired[str]
     tld: NotRequired[str]
     source: NotRequired[str]
@@ -45288,6 +45436,7 @@ class Prv_expireddomains_DomainSearchResult_Out(TypedDict):
     catalogueSize: float
     windowSize: float
     updatedAt: str | None
+    coverage: Prv_expireddomains_ListCoverage_Out
 
 class Prv_expireddomains_DomainListing_Out(TypedDict):
     domain: str
@@ -45306,6 +45455,14 @@ class Prv_expireddomains_DomainListing_Out(TypedDict):
     referringDomains: float
     ahrefsDomainRating: float
     cpcUsd: float
+
+class Prv_expireddomains_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_expireddomains_GetDomainArgs_In(TypedDict):
     domain: str
@@ -46482,6 +46639,7 @@ class Prv_fandom_FindWikiArgs_In(TypedDict):
     query: str
     language: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_fandom_FoundWiki_Out(TypedDict):
     wiki: str
@@ -50702,9 +50860,11 @@ class Prv_foxnews_SearchArticlesArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_foxnews_searchArticles_return_Out(TypedDict):
     articles: list[Prv_foxnews_FoxnewsArticleRow_Out]
+    coverage: Prv_foxnews_ListCoverage_Out
 
 class Prv_foxnews_FoxnewsArticleRow_Out(TypedDict):
     id: str
@@ -50718,6 +50878,14 @@ class Prv_foxnews_FoxnewsArticleRow_Out(TypedDict):
     imageUrl: NotRequired[str]
     isBreaking: NotRequired[bool]
     duration: NotRequired[str]
+
+class Prv_foxnews_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_foxnews_getArticle_args_In(TypedDict):
     url: str
@@ -54525,6 +54693,7 @@ class Prv_gitlab_GitlabProjectWorkSearchArgs_In(TypedDict):
     project: str
     query: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_gitlab_GitlabWorkItem_Out(TypedDict):
     iid: float
@@ -58177,6 +58346,7 @@ class Prv_google_sheets_SheetValues_Out(TypedDict):
 
 class Prv_google_store_GoogleStoreListArgs_In(TypedDict):
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_google_store_GoogleStoreProductRef_Out(TypedDict):
     slug: str
@@ -58187,6 +58357,7 @@ class Prv_google_store_GoogleStoreProductRef_Out(TypedDict):
 class Prv_google_store_GoogleStoreSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_google_store_GoogleStoreGetArgs_In(TypedDict):
     url: str
@@ -59491,6 +59662,7 @@ class Prv_grubhub_GrubhubReviewsArgs_In(TypedDict):
     id: str
     limit: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_grubhub_GrubhubReviews_Out(TypedDict):
     restaurantId: str
@@ -59498,6 +59670,8 @@ class Prv_grubhub_GrubhubReviews_Out(TypedDict):
     page: float
     totalPages: float
     reviews: list[Prv_grubhub_GrubhubReview_Out]
+    coverage: Prv_grubhub_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_grubhub_GrubhubReview_Out(TypedDict):
     id: str
@@ -64543,6 +64717,7 @@ class Prv_hustle_listPages_args_In(TypedDict):
     query: NotRequired[str]
     section: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_hustle_HustlePage_Out(TypedDict):
     title: str
@@ -73071,6 +73246,7 @@ class Prv_kick_KickDeleteChatMessageResult_Out(TypedDict):
 class Prv_kickstarter_KickstarterSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_kickstarter_KickstarterProject_Out(TypedDict):
     title: str
@@ -75357,6 +75533,7 @@ class Prv_letterboxd_LetterboxdMemberHit_Out(TypedDict):
 class Prv_letterboxd_searchLists_args_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_letterboxd_searchLists_return_Out(TypedDict):
     results: list[Prv_letterboxd_LetterboxdListHit_Out]
@@ -75365,6 +75542,7 @@ class Prv_letterboxd_searchLists_return_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
+    coverage: Prv_letterboxd_ListCoverage_Out
 
 class Prv_letterboxd_LetterboxdListHit_Out(TypedDict):
     owner: str
@@ -75374,6 +75552,14 @@ class Prv_letterboxd_LetterboxdListHit_Out(TypedDict):
     ownerDisplayName: str | None
     filmCount: float | None
     likeCount: float | None
+
+class Prv_letterboxd_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_letterboxd_getList_args_In(TypedDict):
     owner: NotRequired[str]
@@ -75399,6 +75585,7 @@ class Prv_letterboxd_LetterboxdList_Out_films_item_Out(TypedDict):
 class Prv_letterboxd_getFilmReviews_args_In(TypedDict):
     slug: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_letterboxd_getFilmReviews_return_Out(TypedDict):
     results: list[Prv_letterboxd_LetterboxdFilmReview_Out]
@@ -75407,6 +75594,7 @@ class Prv_letterboxd_getFilmReviews_return_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
+    coverage: Prv_letterboxd_ListCoverage_Out
 
 class Prv_letterboxd_LetterboxdFilmReview_Out(TypedDict):
     author: str
@@ -75443,14 +75631,6 @@ class Prv_letterboxd_LetterboxdMemberReview_Out(TypedDict):
     truncated: bool
     likeCount: float | None
     url: str
-
-class Prv_letterboxd_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_letterboxd_listMemberLists_args_In(TypedDict):
     member: str
@@ -77529,6 +77709,7 @@ class Prv_liquiddeath_searchProducts_opts_In(TypedDict):
     productType: NotRequired[str]
     inStockOnly: NotRequired[bool]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_liquiddeath_LiquiddeathProduct_Out(TypedDict):
     handle: str
@@ -77560,6 +77741,7 @@ class Prv_liquiddeath_listProducts_opts_In(TypedDict):
     productType: NotRequired[str]
     inStockOnly: NotRequired[bool]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_liquiddeath_LiquiddeathCartItem_In(TypedDict):
     handle: str
@@ -78309,10 +78491,12 @@ class Prv_lowes_LowesFulfillment_Out(TypedDict):
 class Prv_lowes_LowesFindStoresArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_lowes_LowesStoresResult_Out(TypedDict):
     query: str
     stores: list[Prv_lowes_LowesStore_Out]
+    coverage: Prv_lowes_ListCoverage_Out
 
 class Prv_lowes_LowesStore_Out(TypedDict):
     storeId: str
@@ -79618,11 +79802,14 @@ class Prv_manufact_com_ManufactSearchArgs_In(TypedDict):
     query: NotRequired[str]
     category: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
     skip: NotRequired[float]
 
 class Prv_manufact_com_ManufactSearchResult_Out(TypedDict):
     total: float
     servers: list[Prv_manufact_com_ManufactServerRow_Out]
+    coverage: Prv_manufact_com_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_manufact_com_ManufactServerRow_Out(TypedDict):
     slug: str
@@ -79633,6 +79820,14 @@ class Prv_manufact_com_ManufactServerRow_Out(TypedDict):
     curated: bool
     claimed: bool
     lastReviewedAt: str | None
+
+class Prv_manufact_com_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_manufact_com_ManufactGetServerArgs_In(TypedDict):
     slug: str
@@ -82046,6 +82241,7 @@ class Prv_medicare_medicareHospitalQuery_In(TypedDict):
     longitude: NotRequired[float]
     radiusMiles: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_medicare_medicareHospitalSearch_Out(TypedDict):
     origin: Prv_medicare_medicareHospitalSearch_Out_origin_Out
@@ -82056,6 +82252,8 @@ class Prv_medicare_medicareHospitalSearch_Out(TypedDict):
     matchesInSearchedZips: float
     dataAsOf: str | None
     hospitals: list[Prv_medicare_medicareHospital_Out]
+    coverage: Prv_medicare_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_medicare_medicareHospitalSearch_Out_origin_Out(TypedDict):
     zip: str | None
@@ -85882,6 +86080,7 @@ class Prv_mqa_internet_doh_state_fl_us_ListCoverage_Out(TypedDict):
 class Prv_ms_now_MsNowSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_ms_now_MsNowSearchPage_Out(TypedDict):
     results: list[Prv_ms_now_MsNowSearchHit_Out]
@@ -85890,6 +86089,7 @@ class Prv_ms_now_MsNowSearchPage_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
+    coverage: Prv_ms_now_ListCoverage_Out
 
 class Prv_ms_now_MsNowSearchHit_Out(TypedDict):
     title: str
@@ -85897,6 +86097,14 @@ class Prv_ms_now_MsNowSearchHit_Out(TypedDict):
     author: str | None
     published: str | None
     snippet: str | None
+
+class Prv_ms_now_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_ms_now_MsNowGetArticleArgs_In(TypedDict):
     url: str
@@ -89699,14 +89907,17 @@ class Prv_nike_NikeCategoryArgs_In(TypedDict):
     category: str
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_nike_NikeProductPage_Out(TypedDict):
     title: str | None
     path: str | None
-    total: float
+    total: float | None
     offset: float
     nextOffset: float | None
     products: list[Prv_nike_NikeProductCard_Out]
+    coverage: Prv_nike_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_nike_NikeProductCard_Out(TypedDict):
     productCode: str
@@ -89723,11 +89934,20 @@ class Prv_nike_NikeProductCard_Out(TypedDict):
     url: str
     imageUrl: str | None
 
+class Prv_nike_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_nike_NikeSearchArgs_In(TypedDict):
     query: str
     category: NotRequired[str]
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_nintendo_NintendoProduct_Out(TypedDict):
     sku: str
@@ -92397,12 +92617,14 @@ Prv_oanda_OandaConversion_Out = TypedDict(
 class Prv_ocado_OcadoSearchProductsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_ocado_OcadoSearchResult_Out(TypedDict):
     query: str
     url: str
     total: float
     products: list[Prv_ocado_OcadoProduct_Out]
+    coverage: Prv_ocado_ListCoverage_Out
     warnings: NotRequired[list[str]]
     retriedWith: NotRequired[str]
 
@@ -92432,6 +92654,14 @@ class Prv_ocado_OcadoProduct_Out_unitPrice_u0_Out(TypedDict):
     amount: float
     currency: str
     per: str | None
+
+class Prv_ocado_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_officedepot_officedepotSearchArgs_In(TypedDict):
     query: str
@@ -94489,10 +94719,13 @@ class Prv_outdoorresearch_OutdoorResearchClaimEligibility_Out(TypedDict):
 class Prv_overstock_OverstockSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_overstock_OverstockSearch_Out(TypedDict):
     products: list[Prv_overstock_OverstockProduct_Out]
     department: str | None
+    coverage: Prv_overstock_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_overstock_OverstockProduct_Out(TypedDict):
     id: str
@@ -94501,6 +94734,14 @@ class Prv_overstock_OverstockProduct_Out(TypedDict):
     price: float | None
     priceIsFrom: bool
     imageUrl: str | None
+
+class Prv_overstock_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_overturemaps_PlacesNearArgs_In(TypedDict):
     latitude: float
@@ -99409,12 +99650,15 @@ class Prv_potterybarn_WsgcSearchArgs_In(TypedDict):
     sort: NotRequired[Literal["relevance"] | Literal["price_ascending"] | Literal["price_descending"]]
     page: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_potterybarn_WsgcSearch_Out(TypedDict):
     products: list[Prv_potterybarn_WsgcProduct_Out]
-    total: float
+    total: float | None
     page: float
     redirect: str | None
+    coverage: Prv_potterybarn_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_potterybarn_WsgcProduct_Out(TypedDict):
     id: str
@@ -99430,6 +99674,14 @@ class Prv_potterybarn_WsgcProduct_Out(TypedDict):
     description: str
     imageUrl: str | None
     flags: list[str]
+
+class Prv_potterybarn_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_powerball_PowerballDrawArgs_In(TypedDict):
     date: NotRequired[str]
@@ -104038,6 +104290,7 @@ class Prv_redfin_listOpenHouses_query_u1_In(TypedDict):
     minPrice: NotRequired[float]
     maxPrice: NotRequired[float]
     propertyType: NotRequired[str]
+    after: NotRequired[str]
 
 class Prv_redfin_RedfinOpenHouseList_Out(TypedDict):
     regionId: float
@@ -104045,6 +104298,7 @@ class Prv_redfin_RedfinOpenHouseList_Out(TypedDict):
     scanned: float
     total: float
     homes: list[Prv_redfin_RedfinOpenHouse_Out]
+    coverage: Prv_redfin_ListCoverage_Out
     warnings: list[str]
 
 class Prv_redfin_RedfinOpenHouse_Out(TypedDict):
@@ -104069,6 +104323,14 @@ class Prv_redfin_RedfinOpenHouse_Out(TypedDict):
     openHouseStart: str
     openHouseEnd: str | None
     openHouseText: str | None
+
+class Prv_redfin_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_redfin_getMarketData_query_u1_In(TypedDict):
     url: NotRequired[str]
@@ -104098,6 +104360,7 @@ class Prv_redfin_searchSold_query_u1_In(TypedDict):
     minPrice: NotRequired[float]
     maxPrice: NotRequired[float]
     propertyType: NotRequired[str]
+    after: NotRequired[str]
 
 class Prv_redfin_RedfinSoldSearch_Out(TypedDict):
     regionId: float
@@ -104105,6 +104368,7 @@ class Prv_redfin_RedfinSoldSearch_Out(TypedDict):
     scanned: float
     total: float
     homes: list[Prv_redfin_RedfinSoldHome_Out]
+    coverage: Prv_redfin_ListCoverage_Out
     warnings: list[str]
 
 class Prv_redfin_RedfinSoldHome_Out(TypedDict):
@@ -104168,14 +104432,6 @@ class Prv_redfin_RedfinRental_Out(TypedDict):
     latitude: float | None
     longitude: float | None
     url: str
-
-class Prv_redfin_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_redfin_search_query_u1_In(TypedDict):
     url: NotRequired[str]
@@ -104675,11 +104931,14 @@ class Prv_renttherunway_CatalogFilters_In(TypedDict):
     seasonality: NotRequired[str]
     sort: NotRequired[str]
     offset: NotRequired[float]
+    after: NotRequired[str]
     limit: NotRequired[float]
 
 class Prv_renttherunway_RentTheRunwayResults_Out(TypedDict):
     total: float
     products: list[Prv_renttherunway_RentTheRunwayProduct_Out]
+    coverage: Prv_renttherunway_ListCoverage_Out
+    warnings: NotRequired[list[str]]
 
 class Prv_renttherunway_RentTheRunwayProduct_Out(TypedDict):
     id: str
@@ -104696,6 +104955,14 @@ class Prv_renttherunway_RentTheRunwayProduct_Out(TypedDict):
     seasonality: str | None
     available: bool | None
     comingSoon: bool
+
+class Prv_renttherunway_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_resend_searchBlog_args_In(TypedDict):
     query: str
@@ -105134,17 +105401,19 @@ class Prv_reuters_ReutersSection_Out(TypedDict):
 class Prv_reuters_ListHeadlinesArgs_In(TypedDict):
     section: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_reuters_ReutersHeadline_Out(TypedDict):
     headline: str
     summary: NotRequired[str | None]
     url: str
     section: str
-    publishedAt: str
+    publishedAt: str | None
 
 class Prv_reuters_ListLatestNewsArgs_In(TypedDict):
     section: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_reuters_ReutersLatestStory_Out(TypedDict):
     headline: str
@@ -107446,10 +107715,12 @@ class Prv_safeway_findStores_args_In(TypedDict):
     zipcode: str
     radiusMiles: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_safeway_FindStoresResult_Out(TypedDict):
     zipcode: str
     stores: list[Prv_safeway_SafewayStore_Out]
+    coverage: Prv_safeway_ListCoverage_Out
     warnings: list[str]
 
 class Prv_safeway_SafewayStore_Out(TypedDict):
@@ -107467,6 +107738,14 @@ class Prv_safeway_SafewayStoreAddress_Out(TypedDict):
     state: str
     zipcode: str
     country: str
+
+class Prv_safeway_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_safeway_getStore_args_In(TypedDict):
     storeId: str
@@ -109057,6 +109336,7 @@ class Prv_seatgeek_seatgeekEvent_Out_stats_Out(TypedDict):
 class Prv_seatgeek_FindPerformersArgs_In(TypedDict):
     q: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_seatgeek_seatgeekPerformer_Out(TypedDict):
     id: float
@@ -109264,6 +109544,7 @@ class Prv_sec_edgar_sec_edgarFilingsArgs_In(TypedDict):
     company: str
     forms: NotRequired[Sequence[str]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_sec_edgar_sec_edgarFilings_Out(TypedDict):
     cik: str
@@ -109271,6 +109552,8 @@ class Prv_sec_edgar_sec_edgarFilings_Out(TypedDict):
     tickers: list[str]
     filings: list[Prv_sec_edgar_sec_edgarFiling_Out]
     olderFilingsExist: bool
+    coverage: Prv_sec_edgar_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_sec_edgar_sec_edgarFiling_Out(TypedDict):
     form: str
@@ -109280,6 +109563,14 @@ class Prv_sec_edgar_sec_edgarFiling_Out(TypedDict):
     primaryDocument: str | None
     description: str | None
     url: str
+
+class Prv_sec_edgar_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_secondswing_SecondswingSearchArgs_In(TypedDict):
     searchText: str
@@ -112299,12 +112590,14 @@ class Prv_smartwool_SmartwoolSockFinderResult_Out_shopLinks_item_Out(TypedDict):
 class Prv_smithery_search_query_u1_In(TypedDict):
     query: str
     page: NotRequired[float]
+    after: NotRequired[str]
     pageSize: NotRequired[float]
     verified: NotRequired[Literal[True]]
     namespace: NotRequired[str]
 
 class Prv_smithery_SmitherySearchOptions_In(TypedDict):
     page: NotRequired[float]
+    after: NotRequired[str]
     pageSize: NotRequired[float]
     verified: NotRequired[Literal[True]]
     namespace: NotRequired[str]
@@ -112312,6 +112605,7 @@ class Prv_smithery_SmitherySearchOptions_In(TypedDict):
 class Prv_smithery_SmitherySearchResult_Out(TypedDict):
     servers: list[Prv_smithery_SmitheryServer_Out]
     pagination: Prv_smithery_SmitherySearchResult_Out_pagination_Out
+    coverage: Prv_smithery_ListCoverage_Out
     warnings: list[str]
 
 class Prv_smithery_SmitheryServer_Out(TypedDict):
@@ -112327,6 +112621,14 @@ class Prv_smithery_SmitherySearchResult_Out_pagination_Out(TypedDict):
     pageSize: float
     totalPages: float
     totalCount: float
+
+class Prv_smithery_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_smry_ai_SmryDocLink_Out(TypedDict):
     title: str
@@ -119850,11 +120152,13 @@ class Prv_talabat_TalabatBrand_Out_best_sellers_item_Out(TypedDict):
 
 class Prv_talbots_search_opts_In(TypedDict):
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_talbots_TalbotsSearchResult_Out(TypedDict):
     query: str
     products: list[Prv_talbots_TalbotsProduct_Out]
     categories: list[Prv_talbots_TalbotsSearchResult_Out_categories_item_Out]
+    coverage: Prv_talbots_ListCoverage_Out
 
 class Prv_talbots_TalbotsProduct_Out(TypedDict):
     id: str
@@ -119866,6 +120170,14 @@ class Prv_talbots_TalbotsProduct_Out(TypedDict):
 class Prv_talbots_TalbotsSearchResult_Out_categories_item_Out(TypedDict):
     name: str
     path: str
+
+class Prv_talbots_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_talbots_TalbotsProductDetail_Out(TypedDict):
     id: str
@@ -124573,11 +124885,13 @@ class Prv_tiktok_ListFollowersArgs_In(TypedDict):
     username: NotRequired[str]
     secUid: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_tiktok_ListFollowingArgs_In(TypedDict):
     username: NotRequired[str]
     secUid: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_tiktok_GetHashtagArgs_In(TypedDict):
     name: str
@@ -126537,6 +126851,7 @@ class Prv_tomsguide_SearchArgs_In(TypedDict):
     query: str
     page: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_tomshardware_ListLatestArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -129657,12 +129972,14 @@ class Prv_uhc_directory_findCommercialProviders_query_u1_In(TypedDict):
     limit: NotRequired[float]
     radiusMiles: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
     network: NotRequired[Literal["choice"] | Literal["choice_hmo"]]
 
 class Prv_uhc_directory_uhc_directoryCommercialSearch_Out(TypedDict):
     providers: list[Prv_uhc_directory_uhc_directoryCommercialProvider_Out]
     total: float | None
     matchedSpecialties: list[str]
+    coverage: Prv_uhc_directory_ListCoverage_Out
     warnings: list[str]
 
 class Prv_uhc_directory_uhc_directoryCommercialProvider_Out(TypedDict):
@@ -129676,6 +129993,14 @@ class Prv_uhc_directory_uhc_directoryCommercialProvider_Out(TypedDict):
     distanceMiles: float | None
     networkStatus: str | None
     acceptingNewPatients: bool | None
+
+class Prv_uhc_directory_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_uhc_directory_findProviders_query_u1_In(TypedDict):
     zip: str
@@ -129698,14 +130023,6 @@ class Prv_uhc_directory_uhc_directoryProvider_Out(TypedDict):
     npi: str | None
     organization: str | None
     acceptingNewPatients: bool | None
-
-class Prv_uhc_directory_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_uhc_smallbusiness_UhcSmallbusinessQuote_Out(TypedDict):
     zip: str
@@ -130856,6 +131173,7 @@ class Prv_usatoday_SearchNewsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_usatoday_GetArticleArgs_In(TypedDict):
     url: str
@@ -135539,12 +135857,15 @@ class Prv_westelm_WsgcSearchArgs_In(TypedDict):
     sort: NotRequired[Literal["relevance"] | Literal["price_ascending"] | Literal["price_descending"]]
     page: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_westelm_WsgcSearch_Out(TypedDict):
     products: list[Prv_westelm_WsgcProduct_Out]
-    total: float
+    total: float | None
     page: float
     redirect: str | None
+    coverage: Prv_westelm_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_westelm_WsgcProduct_Out(TypedDict):
     id: str
@@ -135560,6 +135881,14 @@ class Prv_westelm_WsgcProduct_Out(TypedDict):
     description: str
     imageUrl: str | None
     flags: list[str]
+
+class Prv_westelm_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_whatnow_comingSoon_args_In(TypedDict):
     city: str
@@ -136961,12 +137290,15 @@ class Prv_williams_sonoma_WsgcSearchArgs_In(TypedDict):
     sort: NotRequired[Literal["relevance"] | Literal["price_ascending"] | Literal["price_descending"]]
     page: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_williams_sonoma_WsgcSearch_Out(TypedDict):
     products: list[Prv_williams_sonoma_WsgcProduct_Out]
-    total: float
+    total: float | None
     page: float
     redirect: str | None
+    coverage: Prv_williams_sonoma_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_williams_sonoma_WsgcProduct_Out(TypedDict):
     id: str
@@ -136982,6 +137314,14 @@ class Prv_williams_sonoma_WsgcProduct_Out(TypedDict):
     description: str
     imageUrl: str | None
     flags: list[str]
+
+class Prv_williams_sonoma_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_windscribe_getDedicatedIp_args_In(TypedDict):
     country: NotRequired[str]
@@ -140037,11 +140377,14 @@ class Prv_yargitay_SearchArgs_In(TypedDict):
     dateTo: NotRequired[str]
     page: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_yargitay_search_return_Out(TypedDict):
     decisions: list[Prv_yargitay_TurkishCourtDecision_Out]
-    total: float
+    total: float | None
     page: float
+    coverage: Prv_yargitay_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_yargitay_TurkishCourtDecision_Out(TypedDict):
     documentId: str
@@ -140052,6 +140395,14 @@ class Prv_yargitay_TurkishCourtDecision_Out(TypedDict):
     date: str | None
     finality: str | None
     url: str
+
+class Prv_yargitay_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_yargitay_GetDecisionArgs_In(TypedDict):
     documentId: str
@@ -145908,7 +146259,8 @@ class Prv_acehardware(Protocol):
 
     async def searchProducts(self, args: Prv_acehardware_AcehardwareSearchArgs_In, /) -> Prv_acehardware_AcehardwareSearchResult_Out:
         """Runs Ace Hardware's own product search and returns matching products with live list and
-        sale price, product code, UPC, manufacturer part number and the product URL.
+        sale price, product code, UPC, manufacturer part number and the product URL. 20 at a
+        time (`limit` up to 30): pass `coverage.nextCursor` back as `after` for the rest.
         """
 
     async def getProduct(self, args: Prv_acehardware_AcehardwareProductArgs_In, /) -> Prv_acehardware_AcehardwareProduct_Out:
@@ -146246,14 +146598,16 @@ class Prv_adobe(Protocol):
         """
 
 class Prv_adoptapet(Protocol):
-    """Adopt a Pet (adoptapet.com) — list public dog or cat adoption listings in a US state,
-    with breed, age, shelter, location and listing URL.
+    """Adopt a Pet (adoptapet.com) — list public dog or cat adoption listings around a ZIP code
+    or in a US state, with breed, age, shelter, location and listing URL.
     """
 
     async def listPets(self, args: Prv_adoptapet_adoptapetListPetsArgs_In, /) -> list[Prv_adoptapet_adoptapetPet_Out]:
-        """Lists public dog or cat adoption listings in a US state (for example, { state:
-        \\"Texas\\", species: \\"dog\\" }): name, breed, age, city, shelter, photo, description
-        and listing URL. Default species is dog; default limit is 20.
+        """Lists public dog or cat adoption listings around a US ZIP code ({ postalCode: "77002",
+        radius: 50, species: "dog" }), nearest or newest first (`sort`), or the few newest of a
+        state ({ state: "Texas" }): name, breed, age, city, shelter, photo, description and
+        listing URL. Default species is dog; 20 at a time (`limit` up to 50); pass
+        `coverage.nextCursor` back as `after` for the rest.
         """
 
 class Prv_adorama(Protocol):
@@ -146889,7 +147243,8 @@ class Prv_ajmadison(Protocol):
     async def search(self, args: Prv_ajmadison_AjmadisonSearchArgs_In, /) -> list[Prv_ajmadison_AjmadisonSearchResult_Out]:
         """Runs AJ Madison's own category + facet filter and returns real, currently-listed
         products (name, real current price, the crossed-out 'was' price when shown, the
-        product's own AJ Madison URL). Read-only — never adds to cart or checks out.
+        product's own AJ Madison URL). Read-only — never adds to cart or checks out. 24 at a
+        time (`limit` up to 60): pass `coverage.nextCursor` back as `after` for the rest.
         """
 
 class Prv_akc_org(Protocol):
@@ -150503,7 +150858,8 @@ class Prv_bedbathandbeyond(Protocol):
         set", "bath towel") and returns matching products with name, price and a product URL.
         The site shares its Constructor.io search index with its sibling brand Overstock, so
         this only returns rows whose URL is actually on bedbathandbeyond.com — a result never
-        names a price that belongs to a different storefront.
+        names a price that belongs to a different storefront. 10 at a time (`limit` up to 40):
+        pass `coverage.nextCursor` back as `after` for the rest.
         """
 
 class Prv_befrugal(Protocol):
@@ -151377,8 +151733,9 @@ class Prv_bluesignal(Protocol):
         """Searches Blue Signal's 270+ live job openings (bluesignal.com/search-jobs, backed by
         Loxo). Filters honestly by `keywords` (words of the title), `location` (words of the
         location) and `remote` (boolean) — the same combined filter the site's own widget offers
-        only as manual UI controls it will not run for an agent. `limit` caps rows returned
-        (default 25, max 100). Call with no args to browse the current board.
+        only as manual UI controls it will not run for an agent. 25 jobs at a time (`limit` up
+        to 100); pass `coverage.nextCursor` back as `after` for the rest. Call with no args to
+        browse the current board.
         """
 
     async def getJob(self, args: Prv_bluesignal_BlueSignalGetJobArgs_In, /) -> Prv_bluesignal_BlueSignalJobDetail_Out:
@@ -154010,7 +154367,9 @@ class Prv_capitaloneshopping(Protocol):
 
     async def searchStores(self, args: Prv_capitaloneshopping_SearchStoresArgs_In, /) -> list[Prv_capitaloneshopping_CapitalOneShoppingStore_Out]:
         """Searches Capital One Shopping's stores by name and returns each match's domain and cash
-        back reward.
+        back reward. The site lists at most 20 stores for a name: `rows.coverage` says when a
+        longer name is needed, and its `nextCursor` passed back as `after` gives the ones your
+        `limit` cut.
         """
 
     async def getStoreRate(self, args: Prv_capitaloneshopping_GetStoreRateArgs_In, /) -> Prv_capitaloneshopping_CapitalOneShoppingStoreRate_Out:
@@ -154815,6 +155174,7 @@ class Prv_census(Protocol):
         """Searches data.census.gov for Census data tables on a topic ("population", "median
         income"), each with its dataset instances and table ids like "DECENNIALPL2020.P1".
         `limit` defaults to 10 (up to 100), `offset` skips that many; `total` is how many match.
+        Pass `coverage.nextCursor` back as `after` for the next ones.
         """
 
     async def suggest(self, args: Prv_census_suggest_args_In, /) -> Prv_census_CensusSuggestions_Out:
@@ -156701,13 +157061,15 @@ class Prv_cleartrip(Protocol):
         """
 
     async def searchFlights(self, args: Prv_cleartrip_CleartripFlightSearchArgs_In, /) -> Prv_cleartrip_CleartripFlightSearch_Out:
-        """Searches Cleartrip (India) for one-way flights on a date and returns every itinerary
-        with airlines, times, stops and fares in INR, cheapest first.
+        """Searches Cleartrip (India) for one-way flights on a date and returns the itineraries
+        with airlines, times, stops and fares in INR, cheapest first, 25 at a time (`limit` up
+        to 100); pass `coverage.nextCursor` back as `after` for the rest of `totalFound`.
         """
 
     async def searchHotels(self, args: Prv_cleartrip_CleartripHotelSearchArgs_In, /) -> Prv_cleartrip_CleartripHotelSearch_Out:
         """Finds a hotel on Cleartrip (India) by its name and city and returns Cleartrip's hotel
-        id, locality and public page, best match first.
+        id, locality and public page, best match first, 10 at a time (`after` reads on).
+        Cleartrip suggests a few hotels for a name, never a city's whole list.
         """
 
 class Prv_cleveland_clinic(Protocol):
@@ -157371,8 +157733,9 @@ class Prv_cnbc_com(Protocol):
 
     async def search(self, args: Prv_cnbc_com_SearchArgs_In, /) -> Prv_cnbc_com_search_return_Out:
         """Searches CNBC's articles and videos for a keyword and returns them by relevance — title,
-        link, summary, author, section, type and publication date — from the site's own search
-        service.
+        link, summary, author, section, type and publication date, 10 at a time (`limit` up to
+        100). `total` is CNBC's own count; pass `coverage.nextCursor` back as `after` for the
+        rest.
         """
 
     async def getArticle(self, args: Prv_cnbc_com_GetArticleArgs_In, /) -> Prv_cnbc_com_cnbc_comArticle_Out:
@@ -158249,8 +158612,9 @@ class Prv_costco(Protocol):
     async def listGiftCards(self, options: Prv_costco_listGiftCards_options_In | None = None, /) -> list[Prv_costco_CostcoGiftCard_Out]:
         """Costco's discounted gift cards and eGift cards (restaurants, movies, games, travel) —
         each card's brand, face value, the member price, and the savings. Optional `query`
-        filters by brand or kind ("restaurant", "fandango"); `limit` defaults to 20.
-        `coverage.partial` on the answer array is true when there may be more.
+        filters by brand or kind ("restaurant", "fandango"); `limit` defaults to 20. Costco
+        lists about 100: pass `cards.coverage?.nextCursor` back as `after`, with the same
+        `query`, for the next ones.
         """
 
     async def findWarehouses(self, location: Prv_costco_findWarehouses_location_In, /) -> list[Prv_costco_CostcoWarehouse_Out]:
@@ -158536,7 +158900,8 @@ class Prv_crateandbarrel(Protocol):
     async def searchProducts(self, args: Prv_crateandbarrel_CrateAndBarrelSearchArgs_In, /) -> Prv_crateandbarrel_CrateAndBarrelSearch_Out:
         """Searches Crate & Barrel's furniture, kitchen and decor catalog the way its own search
         box does ("sofas") and returns products with current and regular price, sale/clearance
-        flag, family price range, rating, stock status, width, image and product-page link.
+        flag, family price range, rating, stock status, width, image and product-page link. 24
+        at a time (`limit` up to 100): pass `coverage.nextCursor` back as `after` for the rest.
         """
 
 class Prv_crates_io(Protocol):
@@ -158613,7 +158978,8 @@ class Prv_crtc_applications(Protocol):
     async def listPublicProceedings(self, query: Prv_crtc_applications_crtcListQuery_In | None = None, /) -> Prv_crtc_applications_crtcListResult_Out:
         """List CRTC public proceedings newest first, as on
         applications.crtc.gc.ca/portail-portal/eng/listes-lists/public-proceedings/18. Filter by
-        { status: "open" | "closed", sector, type, query, year, limit }
+        { status: "open" | "closed", sector, type, query, year, limit, after }; pass
+        `coverage.nextCursor` back as `after` for the next ones
         """
 
     async def getPublicProceeding(self, id: str, /) -> Prv_crtc_applications_crtcProceeding_Out:
@@ -158659,7 +159025,8 @@ class Prv_crunchbase(Protocol):
 
     async def searchNews(self, args: Prv_crunchbase_SearchNewsArgs_In | str, /) -> list[Prv_crunchbase_CrunchbaseNewsArticle_Out]:
         """Searches Crunchbase News for a company or topic, newest first — each article's title,
-        date, excerpt and the Crunchbase organizations it links (with their slugs). When a hit
+        date, excerpt and the Crunchbase organizations it links (with their slugs), 10 at a time
+        (`limit` up to 20). Pass `coverage.nextCursor` back as `after` for the rest. When a hit
         is a weekly biggest-rounds column, `matchingRounds` carries that company's parsed round.
         Use it to see a company's recent raises, layoffs, acquisitions or IPO coverage.
         """
@@ -158935,7 +159302,8 @@ class Prv_dahlconsulting(Protocol):
         """Searches Dahl Consulting's live job board — every open role, optionally narrowed by
         keyword and/or city/state — off the site's own sitemap and each matching posting's
         structured data. Returns the url/postId getJob takes. No filter returns the most
-        recently posted openings.
+        recently posted openings. 10 jobs at a time (`limit` up to 25); pass
+        `coverage.nextCursor` back as `after` for the rest.
         """
 
     async def getJob(self, url: str, /) -> Prv_dahlconsulting_dahlconsultingJob_Out:
@@ -159090,10 +159458,12 @@ class Prv_dailymotion(Protocol):
     """
 
     async def searchVideos(self, args: Prv_dailymotion_SearchVideosArgs_In, /) -> Prv_dailymotion_DailymotionSearchResult_Out:
-        """Search Dailymotion videos by keyword ("cats", "champions league highlights") — title,
+        """Search Dailymotion videos by keyword ("cats", "champions league highlights"): title,
         uploader, duration, views, publish date and watch URL for each, sortable by relevance
-        (default), recent or most viewed — Dailymotion matches the words only loosely under any
-        sort but relevance.
+        (default), recent, visited (most viewed), trending or old. 20 at a time (`limit` up to
+        100); pass `coverage.nextCursor` back as `after` for the rest, up to the 1,000
+        Dailymotion serves of a search. Any sort but relevance matches the words only loosely,
+        and a long relevance list repeats some videos.
         """
 
     async def getVideo(self, video: str, /) -> Prv_dailymotion_DailymotionVideo_Out:
@@ -159423,12 +159793,14 @@ class Prv_data_cms(Protocol):
 
     async def searchDatasets(self, args: Prv_data_cms_SearchDatasetsArgs_In, /) -> Prv_data_cms_data_cmsSearchResult_Out:
         """Search data.cms.gov's dataset catalog by keyword; returns each dataset's id (for
-        getRows), title, summary, latest version, update frequency and size.
+        getRows), title, summary, latest version, update frequency and size. Pass
+        `coverage.nextCursor` back as `after` for the next ones.
         """
 
     async def getRows(self, args: Prv_data_cms_GetRowsArgs_In, /) -> Prv_data_cms_data_cmsRowsResult_Out:
         """Read rows from one data.cms.gov dataset (its latest version), optionally filtered by
-        exact column values or a keyword, with the total number of matching rows.
+        exact column values or a keyword, with the total number of matching rows. Pass
+        `coverage.nextCursor` back as `after` for the next rows.
         """
 
 class Prv_data_ct_gov(Protocol):
@@ -159705,7 +160077,8 @@ class Prv_dc_medicaid(Protocol):
         as listed: "LAST, FIRST" or a clinic's full name), npi, city or zip (at least one).
         Returns each provider's Medicaid provider ID, NPI, name, type, specialty, address, ZIP,
         phone, fax, languages and whether they take new patients, paged (`page`, `pageSize` up
-        to 100; the site caps a search at 500 matches).
+        to 100; the site caps a search at 500 matches). Pass `coverage.nextCursor` back as
+        `after` for the next ones.
         """
 
 class Prv_dcregs(Protocol):
@@ -160564,7 +160937,9 @@ class Prv_dignitymemorial(Protocol):
     async def searchObituaries(self, args: Prv_dignitymemorial_DignityMemorialSearchArgs_In | None = None, /) -> Prv_dignitymemorial_DignityMemorialSearchResult_Out:
         """Lists Dignity Memorial's most recently published obituaries (call with {}) or searches
         them by the deceased's name, optionally narrowed to a state or province, returning name,
-        birth and death dates, a text snippet and the obituary link.
+        birth and death dates, a text snippet and the obituary link. 20 at a time (`limit` up to
+        50); `coverage.nextCursor` passed back as `after` gives the next, up to the first
+        10,000.
         """
 
     async def getObituary(self, idOrUrl: str, /) -> Prv_dignitymemorial_DignityMemorialObituary_Out:
@@ -160761,7 +161136,8 @@ class Prv_discogs(Protocol):
         EPs) and masters by name or title, optionally narrowed to one type; returns each hit's
         Discogs id, type, title, year, country, formats, labels and catalogue number. Pass the
         id to getArtist, getLabel, getRelease (which has the genres) or getMaster. Slow (5-25
-        s): it loads the site's search page.
+        s): it loads the site's search page. `coverage.nextCursor` passed back as `after` gives
+        the next hits; Discogs shows the first 10,000 of a search.
         """
 
     async def getArtist(self, args: Prv_discogs_DiscogsArtistArgs_In, /) -> Prv_discogs_DiscogsArtist_Out:
@@ -162433,9 +162809,11 @@ class Prv_ebay(Protocol):
         Returns listing title, price, condition, buying option, seller and item URL. No key
         needed: without one (or with a key eBay refuses) it reads eBay's own www.ebay.com pages
         in a browser (slower, ~30-45 s; seller null on search rows); your eBay OAuth key uses
-        the Browse API. `limit` caps the row count (default 20, ceiling 200). `source` on each
-        result says which door answered; `source: "api"` forces the Browse API (never falls
-        back), `source: "site"` forces eBay's own page (never spends the key).
+        the Browse API. `limit` caps the row count (default 20, ceiling 200). Pass
+        `rows.coverage?.nextCursor` back as `after`, with the same category and `query`, for the
+        next listings, as far as eBay lists them. `source` on each result says which door
+        answered; `source: "api"` forces the Browse API (never falls back), `source: "site"`
+        forces eBay's own page (never spends the key).
         """
 
     async def getSellerListings(self, args: Prv_ebay_getSellerListings_args_In, /) -> list[Prv_ebay_ebayItem_Out]:
@@ -162721,8 +163099,10 @@ class Prv_edmunds(Protocol):
         """Quick search of Edmunds forum posts (top matches, with author and thread id)."""
 
     async def searchForums(self, args: Prv_edmunds_EdmundsSearchArgs_In, /) -> list[Prv_edmunds_EdmundsForumResult_Out]:
-        """Full-text search of the Edmunds car forums, e.g. { query: "Honda Accord lease" }.
-        `coverage.partial` on the answer array is true when there may be more.
+        """Full-text search of the Edmunds car forums (discussions and comments) with excerpts and
+        breadcrumbs, e.g. { query: "Honda Accord lease" }: 10 rows, or `limit` up to 100. Pass
+        `coverage.nextCursor` back as `after` for the rest; the forums serve the first 10,000
+        matches.
         """
 
 class Prv_eightfold(Protocol):
@@ -162935,6 +163315,8 @@ class Prv_epicgames(Protocol):
         most-popular, top-wishlisted, top-new-releases, top-player-reviewed, top-demos,
         top-free-to-play, top-add-ons, trending (a display name like "Top Sellers" works too).
         Optional ISO country code (default US), limit (default 25, max 100) and page.
+        `coverage.nextCursor` passed back as `after` gives the next rows; at the end of what the
+        store publishes `coverage` is `source-cap`.
         """
 
     async def listNews(self, args: Prv_epicgames_listNews_args_In | None = None, /) -> Prv_epicgames_ListNewsResult_Out:
@@ -164074,7 +164456,9 @@ class Prv_expireddomains(Protocol):
 
     async def searchDomains(self, args: Prv_expireddomains_SearchDomainsArgs_In, /) -> Prv_expireddomains_DomainSearchResult_Out:
         """Searches ExpiredDomains.com's table of expired, expiring and auction domains by name,
-        TLD, source, length, price and age.
+        TLD, source, length, price and age. The site gives the first 1,000 rows of its table
+        (`catalogueSize`), so filters search those; 100 come at a time (`limit` up to 1000), and
+        `coverage.nextCursor` passed back as `after` gives the next.
         """
 
     async def getDomain(self, args: Prv_expireddomains_GetDomainArgs_In, /) -> Prv_expireddomains_DomainPage_Out:
@@ -164555,7 +164939,8 @@ class Prv_fandom(Protocol):
 
     async def findWiki(self, args: Prv_fandom_FindWikiArgs_In, /) -> list[Prv_fandom_FoundWiki_Out]:
         """Find which Fandom wiki covers a topic — hand it "star wars" and get back matching wikis
-        with the `wiki` subdomain every other function needs. `GET
+        with the `wiki` subdomain every other function needs. Best match first, 10 at a time
+        (`limit` up to 25); pass `coverage.nextCursor` back as `after` for the rest. `GET
         services.fandom.com/unified-search/community-search`.
         """
 
@@ -166457,8 +166842,10 @@ class Prv_foxnews(Protocol):
     """
 
     async def searchArticles(self, args: Prv_foxnews_SearchArticlesArgs_In, /) -> Prv_foxnews_searchArticles_return_Out:
-        """Searches Fox News stories matching free text, returning each hit's title, description,
-        url, section, publication date and image, newest first, up to 100 matches with paging.
+        """Searches Fox News stories matching free text, newest first: each hit's title,
+        description, url, section, publication date and image, 10 at a time (`limit` up to 100).
+        Pass `coverage.nextCursor` back as `after` for the rest. Fox serves the 100 newest
+        matches of a search; more words reach older ones.
         """
 
     async def getArticle(self, args: Prv_foxnews_getArticle_args_In, /) -> Prv_foxnews_FoxnewsArticle_Out:
@@ -168279,12 +168666,14 @@ class Prv_gitlab(Protocol):
 
     async def searchIssues(self, args: Prv_gitlab_GitlabProjectWorkSearchArgs_In, /) -> list[Prv_gitlab_GitlabWorkItem_Out]:
         """Searches issues in one public GitLab project. project is a numeric id or path; query is
-        optional.
+        optional. Newest first, 20 at a time (`limit` up to 100); pass `coverage.nextCursor`
+        back as `after` for the rest.
         """
 
     async def searchMergeRequests(self, args: Prv_gitlab_GitlabProjectWorkSearchArgs_In, /) -> list[Prv_gitlab_GitlabWorkItem_Out]:
         """Searches merge requests in one public GitLab project. project is a numeric id or path;
-        query is optional.
+        query is optional. Newest first, 20 at a time (`limit` up to 100); pass
+        `coverage.nextCursor` back as `after` for the rest.
         """
 
 class Prv_glama(Protocol):
@@ -170029,14 +170418,15 @@ class Prv_google_store(Protocol):
 
     async def listProducts(self, args: Prv_google_store_GoogleStoreListArgs_In | None = None, /) -> list[Prv_google_store_GoogleStoreProductRef_Out]:
         """Lists every product page on the US Google Store (Pixel, Pixel Watch, Pixel Buds, Nest,
-        Fitbit, accessories) from its own sitemap — slug, title and url. No prices; call
-        getProduct for one.
+        Fitbit, accessories) from its own sitemap — slug, title and url, 200 at a time: pass
+        `coverage.nextCursor` back as `after` for the rest. No prices; call getProduct for one.
         """
 
     async def searchProducts(self, args: Prv_google_store_GoogleStoreSearchArgs_In, /) -> list[Prv_google_store_GoogleStoreProductRef_Out]:
         """Finds Google Store products by name words (e.g. { query: "pixel 10" }, "nest cam",
-        "pixel buds") — slug, title and url, tightest match first. Empty array when nothing
-        matches. Pass a result's url to getProduct for its price.
+        "pixel buds") — slug, title and url, tightest match first, 20 at a time: pass
+        `coverage.nextCursor` back as `after` for the rest. Empty array when nothing matches.
+        Pass a result's url to getProduct for its price.
         """
 
     async def getProduct(self, args: Prv_google_store_GoogleStoreGetArgs_In, /) -> Prv_google_store_GoogleStoreProduct_Out:
@@ -170762,7 +171152,8 @@ class Prv_grubhub(Protocol):
 
     async def getRestaurantReviews(self, args: Prv_grubhub_GrubhubReviewsArgs_In, /) -> Prv_grubhub_GrubhubReviews_Out:
         """A page of diner reviews for one Grubhub restaurant (search()'s id), newest first: star
-        rating, text, date, sentiment and the items ordered, with the total review count.
+        rating, text, date, sentiment and the items ordered, with the total review count. 10 at
+        a time (`limit` up to 50); pass `coverage.nextCursor` back as `after` for the rest.
         """
 
     async def listCuisines(self, args: Prv_grubhub_GrubhubCuisinesArgs_In, /) -> Prv_grubhub_GrubhubCuisines_Out:
@@ -172848,8 +173239,8 @@ class Prv_hustle(Protocol):
     async def listPages(self, args: Prv_hustle_listPages_args_In | None = None, /) -> list[Prv_hustle_HustlePage_Out]:
         """Lists Hustle's public pages (products, pricing, customer stories, audience pages,
         guides, press) from its own llms.txt, optionally filtered by a query word and section.
-        Called with no arguments it returns the whole list, so a bare site name such as
-        hustle.com means listPages().
+        50 rows unless `limit` says otherwise; pass `coverage.nextCursor` back as `after` for
+        the rest. A bare site name such as hustle.com means listPages().
         """
 
     async def getPage(self, args: Prv_hustle_getPage_args_In, /) -> Prv_hustle_HustlePageContent_Out:
@@ -176455,7 +176846,11 @@ class Prv_kickstarter(Protocol):
     """
 
     async def search(self, args: Prv_kickstarter_KickstarterSearchArgs_In, /) -> list[Prv_kickstarter_KickstarterProject_Out]:
-        """Searches live Kickstarter projects by keyword and returns their titles and project URLs."""
+        """Searches live Kickstarter projects by keyword and returns each one's title, URL,
+        creator, goal, pledged USD, backers, deadline and state (the numbers and the deadline
+        are null before its launch). 10 at a time (`limit` up to 20); `coverage.nextCursor`
+        passed back as `after` gives the next. Kickstarter shows the first 2,400 of a search.
+        """
 
     async def project(self, args: Prv_kickstarter_KickstarterProjectArgs_In, /) -> Prv_kickstarter_KickstarterProject_Out:
         """Reads a Kickstarter project's creator, funding goal, pledged USD amount, backer count
@@ -177370,7 +177765,8 @@ class Prv_letterboxd(Protocol):
     async def searchLists(self, args: Prv_letterboxd_searchLists_args_In, /) -> Prv_letterboxd_searchLists_return_Out:
         """Finds public lists by title words — { query: "david lynch" }, with `limit` capping rows
         (default 20, max 100). Returns owner, slug, title, url, ownerDisplayName, filmCount and
-        likeCount per list; `owner` and `slug` are what `getList` takes.
+        likeCount per list; `owner` and `slug` are what `getList` takes. The answer carries
+        `coverage`; `coverage.nextCursor` passed back as `after` gives the next ones.
         """
 
     async def getList(self, args: Prv_letterboxd_getList_args_In, /) -> Prv_letterboxd_LetterboxdList_Out:
@@ -177384,8 +177780,8 @@ class Prv_letterboxd(Protocol):
         """Lists members' written reviews of one film — { slug: "parasite-2019" }, with `limit`
         capping rows (default 24, max 300, 12 per page). Returns author (the username
         `memberFilms` takes), displayName, star rating (0.5-5), liked, date, review text,
-        likeCount and the review URL, newest first. A `warnings` entry says when more pages
-        exist.
+        likeCount and the review URL, newest first. `coverage.nextCursor` passed back as `after`
+        gives the next ones.
         """
 
     async def listMemberReviews(self, args: Prv_letterboxd_listMemberReviews_args_In, /) -> Prv_letterboxd_listMemberReviews_return_Out:
@@ -179074,13 +179470,16 @@ class Prv_liquiddeath(Protocol):
         """Searches Liquid Death's live catalogue and returns matching products with their real
         variants, current prices and per-variant stock. Matches whole words, so 'tee' finds tees
         and not 'Steel'. Returns [] when nothing matches, which is an ordinary answer rather
-        than an error.
+        than an error. `limit` is 10 unless given, 50 at most; pass `rows.coverage?.nextCursor`
+        back as `after`, with the same arguments, for the next ones.
         """
 
     async def listProducts(self, opts: Prv_liquiddeath_listProducts_opts_In | None = None, /) -> list[Prv_liquiddeath_LiquiddeathProduct_Out]:
         """Lists products from Liquid Death's live catalogue without a search term, supporting the
         same filters as searchProducts (product type, stock, limit). Returns products in stored
-        order. Returns [] if no products match the filters.
+        order. Returns [] if no products match the filters. `limit` is 10 unless given, 50 at
+        most; pass `rows.coverage?.nextCursor` back as `after`, with the same arguments, for the
+        next ones.
         """
 
     async def getProduct(self, handle: str, /) -> Prv_liquiddeath_LiquiddeathProduct_Out:
@@ -179451,9 +179850,11 @@ class Prv_lowes(Protocol):
         """
 
     async def findStores(self, args: Prv_lowes_LowesFindStoresArgs_In, /) -> Prv_lowes_LowesStoresResult_Out:
-        """Finds Lowe's stores near a ZIP, "City, ST" or store number (up to 20, default 5),
+        """Finds Lowe's stores near a ZIP, "City, ST" or store number (up to 10, default 5),
         nearest first, with address, phone, coordinates, weekly hours, services and distance in
-        miles. Takes 3-40 s.
+        miles. Lowe's lists only the nearest 10 of a place: `coverage` says so, and its
+        `nextCursor` passed back as `after` gives the ones your `limit` cut. Ask another place
+        for others. Takes 3-40 s.
         """
 
     async def getStore(self, args: Prv_lowes_LowesGetStoreArgs_In, /) -> Prv_lowes_LowesStoreDetail_Out:
@@ -179955,7 +180356,8 @@ class Prv_manufact_com(Protocol):
 
     async def searchServers(self, args: Prv_manufact_com_ManufactSearchArgs_In, /) -> Prv_manufact_com_ManufactSearchResult_Out:
         """Search Manufact's public leaderboard of MCP servers by name or category, with quality
-        score.
+        score. 20 at a time (`limit` up to 200); pass `coverage.nextCursor` back as `after` for
+        the rest.
         """
 
     async def getServer(self, args: Prv_manufact_com_ManufactGetServerArgs_In, /) -> Prv_manufact_com_ManufactServer_Out:
@@ -181007,7 +181409,8 @@ class Prv_medicare(Protocol):
         still carry an overall star from the groups it does report. (2) `distanceMiles` is to
         the centroid of the hospital's own ZIP, not its street address — this dataset carries no
         coordinates — so `radiusFullyScanned` and `matchesInSearchedZips` carry the same
-        walked-radius honesty split `findDoctors` uses, for the identical reason.
+        walked-radius honesty split `findDoctors` uses, for the identical reason. Pass
+        `coverage.nextCursor` back as `after` for the next ones.
         """
 
     async def getPlan(self, arg0: Prv_medicare_medicareGetPlanQuery_In, /) -> Prv_medicare_medicarePlanDetail_Out:
@@ -182472,8 +182875,9 @@ class Prv_ms_now(Protocol):
     """
 
     async def search(self, args: Prv_ms_now_MsNowSearchArgs_In, /) -> Prv_ms_now_MsNowSearchPage_Out:
-        """Searches MS NOW (formerly MSNBC) articles by keyword. Returns one page of results
-        (title, link, author, date, snippet each) with the site's total match count.
+        """Searches MS NOW (formerly MSNBC) articles and clips by keyword: title, link, author,
+        date and snippet each, 10 at a time (`limit` up to 20). `total` is the site's own count;
+        pass `coverage.nextCursor` back as `after` for the rest.
         """
 
     async def getArticle(self, args: Prv_ms_now_MsNowGetArticleArgs_In, /) -> Prv_ms_now_MsNowArticle_Out:
@@ -184129,13 +184533,15 @@ class Prv_nike(Protocol):
 
     async def listCategoryProducts(self, args: Prv_nike_NikeCategoryArgs_In, /) -> Prv_nike_NikeProductPage_Out:
         """The products in one nike.com category, e.g. { category: "/w/mens-shoes-nik1zy7ok" } —
-        name, colourway, price, sale price, style-colour code and URL, paged with limit/offset.
+        name, colourway, price, sale price, style-colour code and URL, 24 products a page: pass
+        `coverage.nextCursor` back as `after` for the rest.
         """
 
     async def searchProducts(self, args: Prv_nike_NikeSearchArgs_In | str, /) -> Prv_nike_NikeProductPage_Out:
         """Searches Nike's US store the way nike.com/w?q= does — every matching product with name,
         colourway, price, sale price, style-colour code and URL. Optional category path (from
-        listCategories) narrows it; paged with limit/offset.
+        listCategories) narrows it. 24 products a page: pass `coverage.nextCursor` back as
+        `after` for the rest.
         """
 
 class Prv_nintendo(Protocol):
@@ -185188,9 +185594,10 @@ class Prv_nytimes(Protocol):
         orderings). Takes an article path like /2026/09/26/world/article-slug.html.
         """
 
-    async def listTrending(self, limit: float | None = None, offset: float | None = None, /) -> list[Prv_nytimes_NytimesTrendingItem_Out]:
-        """Lists the site's own trending articles from /trending/ — up to 20, the most the page
-        itself renders.
+    async def listTrending(self, limit: float | None = None, offset: float | None = None, after: str | None = None, /) -> list[Prv_nytimes_NytimesTrendingItem_Out]:
+        """Lists the site's own trending articles from /trending/ in the page's order: 20, the
+        whole list the page has. A smaller `limit` is read on by passing `coverage.nextCursor`
+        back as `after`.
         """
 
     async def getTrending(self, list: Literal["trending"] | Literal["recipes"] | Literal["videos"] | Literal["mostViewed"] | Literal["mostFacebooked"] | Literal["mostEmailed"] | None = None, limit: float | None = None, offset: float | None = None, /) -> list[Prv_nytimes_NytimesPopularItem_Out]:
@@ -185386,14 +185793,15 @@ class Prv_ocado(Protocol):
 
     async def searchProducts(self, args: Prv_ocado_OcadoSearchProductsArgs_In | str, /) -> Prv_ocado_OcadoSearchResult_Out:
         """Search ocado.com's groceries by term (`{ query: "oatly barista" }`; an ocado.com/search
-        url works too, including an old `?entry=` link). Returns Ocado's total match count and
-        its first page of products (up to ~50) in Ocado's own order — name, brand, size, current
+        url works too, including an old `?entry=` link). Returns Ocado's total match count (it
+        stops at 300) and up to ~50 products in Ocado's own order — name, brand, size, current
         and was price, offer text, unit price, rating, availability, category path, image and
         exact product url (`sponsored: true` marks the paid "Featured" slots). Ocado matches
         every word, so when a long phrase matches nothing it retries with shorter forms (size
         dropped, then the first three and two words) and says so in `retriedWith` and
-        `warnings`; a zero always carries a warning. Use this rather than read.page on an
-        ocado.com search url, which is walled.
+        `warnings`; a zero always carries a warning. `coverage` says how much of the list came
+        back; pass `coverage.nextCursor` back as `after`, with the same query, for the next
+        products. Use this rather than read.page on an ocado.com search url, which is walled.
         """
 
 class Prv_officedepot(Protocol):
@@ -186170,7 +186578,8 @@ class Prv_overstock(Protocol):
         when the card says "From": the price is the cheapest size or colour, not the only one.
         For some words ("runner rug") the site opens a whole department instead of a list for
         those words; `department` then names that page and the products are that department's,
-        so check the names.
+        so check the names. 10 at a time (`limit` up to 40): pass `coverage.nextCursor` back as
+        `after` for the rest.
         """
 
 class Prv_overturemaps(Protocol):
@@ -188394,7 +188803,8 @@ class Prv_potterybarn(Protocol):
     async def searchProducts(self, args: Prv_potterybarn_WsgcSearchArgs_In, /) -> Prv_potterybarn_WsgcSearch_Out:
         """Searches Pottery Barn the way its own search box does ("sofa") and returns products with
         current and regular price, the price range across sizes and colours, an onSale flag,
-        description, image and product-page link.
+        description, image and product-page link. 24 at a time (`limit` up to 100): pass
+        `coverage.nextCursor` back as `after` for the rest.
         """
 
 class Prv_powerball(Protocol):
@@ -190705,7 +191115,10 @@ class Prv_redfin(Protocol):
         """Homes with an upcoming open house on Redfin in one region, soonest first, with the
         open-house start, end and Redfin's label, plus price, beds, baths and link. Takes the
         same city / neighborhood / county URL or { regionId, regionType } as search, plus
-        optional minPrice, maxPrice, minBeds, propertyType and limit.
+        optional minPrice, maxPrice, minBeds, propertyType and limit. At most 350 at a time;
+        pass `coverage.nextCursor` back as `after` for the rest. A region of more than 5,000 is
+        read 5,000 at a time: the order holds within each, and a few homes may repeat or be
+        missed between them.
         """
 
     async def getMarketData(self, query: str | Prv_redfin_getMarketData_query_u1_In, /) -> Prv_redfin_RedfinMarket_Out:
@@ -190720,7 +191133,10 @@ class Prv_redfin(Protocol):
         """Homes that sold recently on Redfin in one region, newest sale first, with sale price,
         sale date and link. Takes the same city / neighborhood / county URL or { regionId,
         regionType } as search, plus optional soldWithinDays (1-90, default 90: Redfin serves no
-        longer window), minPrice, maxPrice, minBeds, propertyType and limit.
+        longer window), minPrice, maxPrice, minBeds, propertyType and limit. At most 350 at a
+        time; pass `coverage.nextCursor` back as `after` for the rest. A region of more than
+        5,000 is read 5,000 at a time: the order holds within each, and a few homes may repeat
+        or be missed between them.
         """
 
     async def searchRentals(self, query: str | Prv_redfin_searchRentals_query_u1_In, /) -> Prv_redfin_RedfinRentalSearch_Out:
@@ -190898,17 +191314,23 @@ class Prv_renttherunway(Protocol):
     async def search(self, query: str, filters: Prv_renttherunway_CatalogFilters_In | None = None, /) -> Prv_renttherunway_RentTheRunwayResults_Out:
         """Free-text search of the Rent the Runway rental catalog, e.g. "black tie gown" — product
         id, designer, title, category, url, lead image, retail price, rental programs,
-        seasonality.
+        seasonality. `coverage` says how much of the list came back; pass coverage.nextCursor
+        back as `after`, with the same arguments, for the next products (`limit` 1-100, default
+        24).
         """
 
     async def browseCategory(self, category: str, filters: Prv_renttherunway_CatalogFilters_In | None = None, /) -> Prv_renttherunway_RentTheRunwayResults_Out:
         """Browses one Rent the Runway catalog category ("dress", "CocktailDresses", "Gowns"),
-        filterable by size, occasion, season and availability, paged by offset/limit.
+        filterable by size, occasion, season and availability. `coverage` says how much of the
+        list came back; pass coverage.nextCursor back as `after`, with the same arguments, for
+        the next products (`limit` 1-100, default 24).
         """
 
     async def browseDesigner(self, designerId: str, filters: Prv_renttherunway_CatalogFilters_In | None = None, /) -> Prv_renttherunway_RentTheRunwayResults_Out:
         """Every Rent the Runway rental from one designer by its designerId (e.g. "jason_wu_x_rtr",
-        as search returns it), with the same filters.
+        as search returns it), with the same filters. `coverage` says how much of the list came
+        back; pass coverage.nextCursor back as `after`, with the same arguments, for the next
+        products (`limit` 1-100, default 24).
         """
 
 class Prv_resend(Protocol):
@@ -191238,13 +191660,15 @@ class Prv_reuters(Protocol):
     async def listHeadlines(self, args: Prv_reuters_ListHeadlinesArgs_In | None = None, /) -> list[Prv_reuters_ReutersHeadline_Out]:
         """The stories a Reuters section front shows right now in the page's own order — headline,
         summary, url, section and published time. Takes a section path from listSections (omit
-        for the home page).
+        for the home page). The whole front comes back, about 60 stories; with a `limit`, pass
+        `coverage.nextCursor` back as `after` for the rest. listLatestNews reads further back.
         """
 
     async def listLatestNews(self, args: Prv_reuters_ListLatestNewsArgs_In | None = None, /) -> list[Prv_reuters_ReutersLatestStory_Out]:
         """The newest Reuters stories across the whole site, newest first — headline, url, section,
-        published time, lead image and the stock tickers each story is tagged with — from the
-        site's own news sitemap. Covers roughly the last two days; optional section filter.
+        published time, lead image, and stock tickers where Reuters gives them. 50 at a time
+        (`limit` up to 500), optional section filter; pass `coverage.nextCursor` back as `after`
+        for older ones. listArticlesByDate reads one whole day.
         """
 
     async def listArticlesByDate(self, args: Prv_reuters_ListArticlesByDateArgs_In, /) -> list[Prv_reuters_ReutersArchivedArticle_Out]:
@@ -192182,9 +192606,11 @@ class Prv_safeway(Protocol):
     async def findStores(self, args: Prv_safeway_findStores_args_In, /) -> Prv_safeway_FindStoresResult_Out:
         """Finds Safeway stores near a ZIP code: store id, address, distance, timezone and whether
         each offers Drive Up & Go pickup or is the single store the gateway names as nearest for
-        delivery. The door every other store-scoped function's `storeId` comes from. THROWS
-        rather than returning [] when the gateway answers without its store list — see
-        findStores.ts's header on why an absent list must not read as an honest empty one.
+        delivery. Nearest first, `limit` 5 unless given, 20 at most; pass `coverage.nextCursor`
+        back as `after`, with the same ZIP and radius, for the next ones. The door every other
+        store-scoped function's `storeId` comes from. THROWS rather than returning [] when the
+        gateway answers without its store list — see findStores.ts's header on why an absent
+        list must not read as an honest empty one.
         """
 
     async def getStore(self, args: Prv_safeway_getStore_args_In, /) -> Prv_safeway_SafewayStoreDetail_Out:
@@ -192915,7 +193341,8 @@ class Prv_seatgeek(Protocol):
     async def findPerformers(self, args: Prv_seatgeek_FindPerformersArgs_In, /) -> list[Prv_seatgeek_seatgeekPerformer_Out]:
         """Finds performers — artists, sports teams, comedians — by name. Returns performer id,
         name, type and slug. Use when a caller names a performer rather than typing a free-text
-        event query.
+        event query. 10 at a time (`limit` up to 100); pass `coverage.nextCursor` back as
+        `after` for more. SeatGeek serves the first 10,000 of a name.
         """
 
     async def findVenues(self, args: Prv_seatgeek_FindVenuesArgs_In, /) -> list[Prv_seatgeek_seatgeekVenue_Out]:
@@ -193055,7 +193482,8 @@ class Prv_sec_edgar(Protocol):
 
     async def listFilings(self, args: Prv_sec_edgar_sec_edgarFilingsArgs_In, /) -> Prv_sec_edgar_sec_edgarFilings_Out:
         """A company's SEC filings newest first, with dates and document links ({ company: "AAPL",
-        forms: ["10-K"] }) — the latest 10-K, 10-Q, 8-K or proxy statement
+        forms: ["10-K"] }) — the latest 10-K, 10-Q, 8-K or proxy statement. Pass
+        `coverage.nextCursor` back as `after` for the older ones, back to the first
         """
 
 class Prv_secondswing(Protocol):
@@ -194382,10 +194810,11 @@ class Prv_smithery(Protocol):
         more than it shows), and an exact name comes first. Each row carries `qualifiedName`,
         `displayName`, `description` and `homepage`, the server's Smithery page with its tools
         and its own MCP address. `options.namespace` keeps one owner's servers;
-        `options.page`/`options.pageSize` page through (default 10, max 100). Smithery closed
-        its registry API on 2026-10-31 and kept a curated list of about 200 verified servers, so
-        use counts, hosting and the old filters are gone, and an empty `servers` array means
-        nothing on that list matches or the page is past the end (`warnings` says which).
+        `options.pageSize` rows come at a time (default 10, max 100): pass `coverage.nextCursor`
+        back as `after` for the next ones, or a `page` number. Smithery closed its registry API
+        on 2026-10-31 and kept a curated list of about 200 verified servers, so use counts,
+        hosting and the old filters are gone, and an empty `servers` array means nothing on that
+        list matches or the page is past the end (`warnings` says which).
         """
 
 class Prv_smry_ai(Protocol):
@@ -197522,7 +197951,9 @@ class Prv_talbots(Protocol):
     async def search(self, query: str, opts: Prv_talbots_search_opts_In | None = None, /) -> Prv_talbots_TalbotsSearchResult_Out:
         """Searches Talbots' own search-suggestion endpoint for `query`: up to ~5 matching products
         (title, from-price, url, image) plus matching category pages. This is the site's
-        typeahead, not the full results grid.
+        typeahead, not the full results grid. `coverage` is `source-cap` when the site lists no
+        more: use narrower words. `coverage.nextCursor` passed back as `after` gives the ones
+        your `limit` cut.
         """
 
     async def getProduct(self, url: str, /) -> Prv_talbots_TalbotsProductDetail_Out:
@@ -199590,18 +200021,19 @@ class Prv_tiktok(Protocol):
         """The accounts that follow a TikTok creator, newest first, each in getProfile's shape
         (handle, nickname, bio, secUid, avatar, verified/private flags, exact follower,
         following, video and heart counts). Takes a username or a secUid; a username costs one
-        profile page first to find the secUid. 30 per page, up to 200 with limit. No login.
-        Takes 5-25 s: TikTok gives this list only to its own page, so a browser asks. Throws
-        when the account is private.
+        profile page first to find the secUid. 30 at a time (`limit` up to 200); pass
+        `coverage.nextCursor` back as `after` for the rest. No login. Takes 5-25 s: TikTok gives
+        this list only to its own page, so a browser asks. Throws when the account is private.
         """
 
     async def listFollowing(self, args: Prv_tiktok_ListFollowingArgs_In, /) -> list[Prv_tiktok_tiktokProfile_Out]:
         """The accounts a TikTok creator follows, each in getProfile's shape (handle, nickname,
         bio, secUid, avatar, verified/private flags, exact follower, following, video and heart
         counts). Takes a username or a secUid; a username costs one profile page first to find
-        the secUid. 30 per page, up to 200 with limit. No login. Takes 5-25 s: TikTok gives this
-        list only to its own page, so a browser asks. Throws when the account is private or
-        hides its following list, which many large creators do.
+        the secUid. 30 at a time (`limit` up to 200); pass `coverage.nextCursor` back as `after`
+        for the rest. No login. Takes 5-25 s: TikTok gives this list only to its own page, so a
+        browser asks. Throws when the account is private or hides its following list, which many
+        large creators do.
         """
 
     async def getHashtag(self, args: Prv_tiktok_GetHashtagArgs_In, /) -> Prv_tiktok_tiktokHashtag_Out:
@@ -200423,7 +200855,10 @@ class Prv_tomsguide(Protocol):
         """
 
     async def search(self, args: Prv_tomsguide_SearchArgs_In, /) -> list[Prv_tomsguide_TomsGuideArticle_Out]:
-        """Searches Tom's Guide for a required article topic or keyword."""
+        """Searches Tom's Guide for a required article topic or keyword, 20 results at a time. Pass
+        `coverage.nextCursor` back as `after` for the rest. The site shows the first 120 results
+        of a search, loose matches among them, and no count.
+        """
 
 class Prv_tomshardware(Protocol):
     """Tom's Hardware (tomshardware.com) — for a bare site name, call listLatest to return the
@@ -201763,7 +202198,7 @@ class Prv_uhc_directory(Protocol):
         "family medicine"), nearest first, with name, NPI, address, phone and distance. rows
         whose own specialties and board do not say the asked specialty are dropped (a warning
         counts them). total sums several directory codes (not a headcount); each row lists its
-        specialties and board
+        specialties and board. Pass `coverage.nextCursor` back as `after` for the next ones
         """
 
     async def findProviders(self, query: str | Prv_uhc_directory_findProviders_query_u1_In, /) -> Prv_uhc_directory_uhc_directoryProviderSearch_Out:
@@ -202275,8 +202710,10 @@ class Prv_usatoday(Protocol):
         """
 
     async def searchNews(self, args: Prv_usatoday_SearchNewsArgs_In, /) -> list[Prv_usatoday_usatodayArticle_Out]:
-        """Searches USA Today's news archive for articles matching a free-text query, returning
-        headline, summary, URL, date and image. Paginated results sorted by relevance.
+        """Searches USA Today for articles matching a free-text query, by relevance: headline,
+        summary, URL and date. Without `limit` it answers one page of the site, about 15 stories
+        (its videos are left out); pass `coverage.nextCursor` back as `after` for the rest. The
+        site shows at most 5 pages of a search.
         """
 
     async def listHomepageHeadlines(self, /) -> list[Prv_usatoday_usatodayArticle_Out]:
@@ -204334,7 +204771,8 @@ class Prv_westelm(Protocol):
     async def searchProducts(self, args: Prv_westelm_WsgcSearchArgs_In, /) -> Prv_westelm_WsgcSearch_Out:
         """Searches West Elm the way its own search box does ("dresser") and returns products with
         current and regular price, the price range across sizes and colours, an onSale flag,
-        description, image and product-page link.
+        description, image and product-page link. 24 at a time (`limit` up to 100): pass
+        `coverage.nextCursor` back as `after` for the rest.
         """
 
 class Prv_whatnow(Protocol):
@@ -205311,7 +205749,8 @@ class Prv_williams_sonoma(Protocol):
     async def searchProducts(self, args: Prv_williams_sonoma_WsgcSearchArgs_In, /) -> Prv_williams_sonoma_WsgcSearch_Out:
         """Searches Williams Sonoma the way its own search box does ("stand mixer") and returns
         products with current and regular price, the price range across sizes and colours, an
-        onSale flag, description, image and product-page link.
+        onSale flag, description, image and product-page link. 24 at a time (`limit` up to 100):
+        pass `coverage.nextCursor` back as `after` for the rest.
         """
 
 class Prv_windscribe(Protocol):
@@ -206786,7 +207225,9 @@ class Prv_yargitay(Protocol):
         Disputes — the same index karararama.yargitay.gov.tr and emsal.uyap.gov.tr search.
         Newest first, 10 per page. Each row has the chamber, esas (docket) and karar (decision)
         numbers, date and documentId; pass documentId to getDecision for the full text. `total`
-        is the site's own match count.
+        is the site's own match count. Pass `coverage.nextCursor` back as `after` for the next
+        ones. One search is read to its first 10,000 decisions; narrow a wider one with
+        `dateFrom` and `dateTo`.
         """
 
     async def getDecision(self, args: Prv_yargitay_GetDecisionArgs_In, /) -> Prv_yargitay_TurkishCourtDecisionText_Out:
