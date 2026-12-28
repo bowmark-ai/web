@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 43a4a3abb8e5cd663cf00a1663609b1912c0d38a34fdc928f3dd9336ea4de98a
-// 103 capabilities, 1347 providers, 8633 typed functions, 20 refused.
+// Manifest version: 9e911e8a0ce26b170bdec28429222e13ee8ad027777672cda433b63c291e6d94
+// 103 capabilities, 1347 providers, 8638 typed functions, 20 refused.
 // 171,635 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 49,984 sites under bowmark.sites, 689,213 functions, sharing 6,893 interface(s).
 //
@@ -114634,6 +114634,57 @@ interface LowesDealsResult {
   deals: LowesProduct[];
 }
 
+interface LowesAddToCartArgs {
+  productId?: string; // e.g. "5014148635"
+  url?: string; // or the full lowes.com /pd/ link
+  quantity?: number; // 1 to 99, default 1
+  fulfillment?: "pickup" | "shipping"; // default "pickup"
+}
+
+interface LowesRemoveFromCartArgs {
+  productId: string; // an item's productId from the cart
+}
+
+interface LowesCartItem {
+  cartItemId: string;
+  productId: string;
+  title: string;
+  brand: string | null;
+  model: string | null;
+  itemNumber: string | null;
+  quantity: number;
+  unitPrice: number | null;
+  wasLineTotal: number | null; // the line before its reduction, whole quantity
+  lineTotal: number | null;
+  fulfillment: "pickup" | "shipping" | "delivery" | null;
+  url: string;
+}
+
+// The checkout handoff: where the PERSON finishes. Bowmark never pays, books or orders.
+// Switch on `status`; a status you do not recognise means "show the person `url` and stop".
+interface LowesCheckoutHandoff {
+  status: "ready_to_checkout" | "needs_login" | "unavailable";
+  url: string; // the https page to open on the site
+  urlKind?: "carries_items" | "signed_in_cart" | "product_page"; // ready_to_checkout only: does the link carry the items, or only open the item's page
+  reason?: string; // unavailable only: out_of_stock | not_available_for_dates | not_sold_online | region_not_served | quantity_unavailable | empty_cart
+  detail?: string; // unavailable only: one sentence saying why
+  account: { site: string; hint: string; signedInAs?: string };
+  summary: { items: { title: string; variant: string | null; quantity: number; unitPrice: string | null; lineTotal: string | null; url?: string; id?: string }[]; total: string | null; currency: string } | null;
+  warnings: string[];
+}
+
+interface LowesCart {
+  itemCount: number;
+  items: LowesCartItem[];
+  subtotal: number | null;
+  total: number | null;
+  currency: string;
+  store: { storeId: string; name: string | null } | null;
+  cartUrl: string;
+  checkout: LowesCheckoutHandoff;
+  warnings: string[];
+}
+
 interface LowesQuestionsArgs {
   productId: string; // e.g. "5014148635"
 }
@@ -114667,6 +114718,22 @@ interface ListCoverage {
    * and get each listing's price, brand, model, item number, rating and link.
    */
   interface Unit {
+    /**
+     * Adds one product to an anonymous Lowe's cart, for pickup or shipping, with a quantity, and
+     * returns the whole cart. The cart lasts for the script or session; nothing is bought. Takes
+     * 40-90 s.
+     */
+    addToCart(args: LowesAddToCartArgs): Promise<LowesCart>;
+
+    /**
+     * Reads the anonymous cart that addToCart filled in the same script or session: items,
+     * quantities, fulfillment, subtotal, total and the checkout handoff. Takes up to 40 s.
+     */
+    getCart(): Promise<LowesCart>;
+
+    /** Removes a product from that cart by product id and returns what is left. Takes 30-60 s. */
+    removeFromCart(args: LowesRemoveFromCartArgs): Promise<LowesCart>;
+
     /**
      * Searches Lowe's product catalog for a shopper's query (e.g. "cordless drill") and returns 24
      * listings a page with price, was-price, brand, model, item number, rating, review count,
@@ -122021,11 +122088,89 @@ interface MindbodyBooking {
   raw: string;
 }
 
+interface SearchStudiosArgs {
+  near?: string; // City, neighbourhood or ZIP.
+  latitude?: number;
+  longitude?: number;
+  radiusMiles?: number; // Default 10, at most 100.
+  query?: string;
+  category?: string; // e.g. "Yoga", "Pilates", "Barre".
+  page?: number;
+}
+
+interface SearchClassesArgs {
+  near?: string; // City, neighbourhood or ZIP.
+  latitude?: number;
+  longitude?: number;
+  radiusMiles?: number; // Default 10, at most 100.
+  query?: string;
+  category?: string; // e.g. "Yoga", "Pilates", "Barre".
+  page?: number;
+  studio?: string; // A studio slug from searchStudios.
+  date?: string; // YYYY-MM-DD in the studio's timezone.
+}
+
+interface DirectoryStudio {
+  id: string;
+  name: string;
+  slug: string;
+  url: string;
+  categories: string[];
+  address: string;
+  city: string;
+  state: string;
+  postalCode: string;
+  country: string;
+  phone: string;
+  distanceMiles: number | null;
+  rating: number | null;
+  ratingCount: number;
+  timezone: string;
+}
+
+interface DirectoryClass {
+  id: string;
+  name: string;
+  category: string | null;
+  startDateTime: string;
+  localDate: string;
+  localTime: string;
+  durationMinutes: number | null;
+  instructor: string | null;
+  spotsOpen: number | null;
+  dropInPrice: number | null;
+  currency: string | null;
+  studio: { name: string; slug: string; url: string; address: string; city: string; state: string; distanceMiles: number | null };
+}
+
   /**
-   * Studio schedules and bookings for fitness studios, yoga studios, and wellness centers using
-   * Mindbody.
+   * Mindbody (mindbody.com): find fitness, yoga and wellness studios and class times near a
+   * place, and read or book a studio's schedule.
    */
   interface Unit {
+    /**
+     * Finds fitness, yoga, pilates, wellness and beauty studios near a place in Mindbody's
+     * consumer directory (mindbody.com / mindbodyonline.com/explore), 20 per page. Pass `near`
+     * (city, neighbourhood or ZIP) or `latitude`+`longitude`; `category` (e.g. "Yoga", "Pilates",
+     * "Barre", "Massage") narrows exactly, `query` is the site's own text search (a studio or
+     * activity name), `radiusMiles` defaults to 10. Without `query`, rows are nearest first. Each
+     * row has the studio's `slug`, page url, address, phone, rating and distance. Example:
+     * `bowmark.providers.mindbodyonline.searchStudios({ near: "Austin, TX", category: "Yoga" })`.
+     */
+    searchStudios(args: SearchStudiosArgs): Promise<{ results: DirectoryStudio[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+
+    /**
+     * Finds upcoming class times near a place, or at one studio (`studio`: a `slug` from
+     * searchStudios), from Mindbody's consumer directory (mindbody.com), 20 per page in start-time
+     * order. Pass `near` (city or ZIP), `latitude`+`longitude`, or `studio`; `date` (YYYY-MM-DD,
+     * the studio's own day) narrows to one day, otherwise the next 7 days; `category` narrows
+     * exactly, `query` is the site's loose text search. Each row has local date and time,
+     * instructor, open spots, drop-in price when the studio publishes one, and the studio.
+     * Example: `bowmark.providers.mindbodyonline.searchClasses({ near: "Austin, TX", category:
+     * "Yoga" })`.
+     */
+    searchClasses(args: SearchClassesArgs): Promise<{ results: DirectoryClass[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+
     /**
      * Retrieves the list of upcoming classes for a studio location, including session details like
      * time, instructor, session type, and availability status. `widgetId` is the schedule widget's

@@ -321,6 +321,7 @@
 = 0dfe0380 calculate_order#046e7a0c check_delivery#4a58baa4 create_order#d3a39ceb get_menu#90dff0fb get_promotions#277c60dd list_cities#a6449078 search_menu#e85472c6
 = 0dfe6f52 apply_to_job#15fd74d8 ask_otto#91a7bcdf call_line#4fa984ec check_job_posting#74a9f2f9 delete_account#fe1cfaf1 get_account#3239c17f get_answers#db8aee81 get_applications#713e867b get_assistant#85a2fb88 get_auto_apply#f7a9cf27 get_calendar#653abefa get_company_jobs#39478684 get_connections#fd18a4c2 get_contacts#1ad98d24 get_insights#4e69d783 get_interview_practice#6c08ab00 get_interviews#aaee4d5f get_jobs#9e859273 get_line#0e51bcf9 get_mailbox#814be24b get_market#dba0bff6 get_membership#85e933b6 get_outreach#aeb0deaa get_profile#8cbfed11 get_profile_autopilot#37b78f67 get_resume_studio#a7fb3a91 get_setup#5d08e2c9 get_website#804b5dcb manage_answers#67b54915 manage_applications#ab13015c manage_assistant#34f1b99c manage_calendar#026d7034 manage_connections#60f2d0a6 manage_contacts#d76f8554 manage_interview_practice#b2a3affb manage_interviews#c9afe2b7 manage_line#96acc36e manage_mailbox#8a6c19ee manage_membership#e8d9108a manage_outreach#68134442 manage_profile_autopilot#8800ad35 manage_resume_studio#b3a9d396 manage_website#fc1d9d9d run_setup#73f7ab74 search_jobs#dcce243d send_email#50fef4e9 update_auto_apply#e84538da update_profile#a20c0892 update_settings#387f74eb whoami#daea6ffc
 = 0e00e3d9 directory_stats#fc4ff621 fetch#b9a9ff29 get_content#f2f50bfb get_provider#04972449 list_categories#7917daba search#c630d5e9 search_content#3385c3a7 search_providers#c3b3e6a9 similar_providers#49fad2ab site_guide#fc4ff621
+= 0e0c7c2a bookSession cancelSession getSchedule listSchedules myBookings searchClasses searchStudios waitlistSession
 = 0e1aeecb addToCart#ce76d8ca createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#1d3369aa removeFromCart#ac0c501a resolveUrl#2ae161e6 searchProducts#28889d32
 = 0e2ab341 submit_inquiry#c04c42b0
 = 0e31b73e compareCreditCards
@@ -3359,6 +3360,7 @@
 = 8d81a0fe getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#9df5611a resolveUrl#2ae161e6 searchProducts#5ac04471
 = 8d8b0ef4 fetch_droppy_page#841c77e1 list_droplets#7982be49 search_droppy_docs#997be5a7
 = 8d9cf316 get_job#675ff60d hiring_now#daea6ffc search_jobs#f7c10cc9
+= 8daa91f5 addToCart checkStoreInventory findStores getCart getProduct getProductQuestions getProductReviews getStore listCategories listCategoryProducts listDeals removeFromCart search
 = 8dab9476 cms.media.get#dd6de7eb cms.media.get_folder#e02206dc cms.media.search#1469f641 cms.media.upload#ff476d86 cms.news.create#9f6d5845 cms.news.get#1ccea4b1 cms.news.publish#8d0e8f7e cms.news.request_language_copies#1609cf99 cms.news.search#e668e45c cms.news.set_media#926a530a cms.news.translation_status#1ccea4b1 cms.news.update#1620e655 cms.pages.create#a6d69ae3 cms.pages.create_content#b565c9fe cms.pages.get#20d2df1b cms.pages.import_markdown#cb801a2e cms.pages.search#e668e45c cms.pages.update_content#0827c353 cms.templates.create#2b5cb106 cms.templates.get#4e4e7fd8 cms.templates.update#6f0c1feb
 = 8dabbce9 ask#617b2365
 = 8dabfde0 searchHolidays#a6449078 subscribeToNewsletter#7008ae5d
@@ -4250,7 +4252,6 @@
 = b29194d5 get_collection#d5cc7148 get_series#f8865589 list_chapters#c7c672d8 list_collections#3316c131 list_genres#4fa502ca list_tags#43dd1026 search_series#680c209a
 = b2a922a6 compressPdf convertPdfToWord findHelpArticle getAgreementStatus getCreativeCloudPlans getFont getStockAsset getTemplate licenseStockAsset mergePdfs saveAssetToCreativeCloud searchFonts searchStockAssets searchTemplates sendForSignature
 = b2b2fd1a findDestinations searchHotels
-= b2b4d168 checkStoreInventory findStores getProduct getProductQuestions getProductReviews getStore listCategories listCategoryProducts listDeals search
 = b2bd9675 get_fixtures#95f8d6b6 get_latest_news#24ea06a5 get_standings#5bb230dc get_transfers#e69a89d8 search_news#43548436
 = b2bdf3ef alertas#7ceeacb9 buscar#44dd3ce0 contrato#56ba2d57 perfil_contratista#699743ed perfil_entidad#699743ed senales#a6449078
 = b2be4b16 meli_category_detail#44ff5fce meli_category_explorer#e576eda8 meli_market_rankings#d6781f13 meli_publication_explorer#74a38f9c meli_search_trends_rankings#0858f904 nubi_category_forecast#c3d0c35a nubi_category_market_size#71bb4e06 nubi_category_market_structure#71bb4e06 nubi_competition_publication_detail#a4a2540b nubi_competition_publication_evolution#7d42c0a5 nubi_competition_publication_group_members#d7885e7d nubi_competition_publication_group_metrics#0018899d nubi_competition_publication_groups#3182fd08 nubi_competition_publication_log#f179489a nubi_competition_seller_evolution#d189db48 nubi_competition_seller_group_members#506dc059 nubi_competition_seller_group_metrics#1167c3cf nubi_competition_seller_groups#3182fd08 nubi_competition_seller_items#531d023d nubi_competition_seller_metrics#57595622 nubi_evaluate_categories#ab07374c nubi_seller_growth#2438b747 nubi_seller_info#e7d63dd6 nubi_seller_ranking#9c74cea8 nubi_user_feedback#6484771a nubi_user_info#baf82062
@@ -5392,7 +5393,6 @@
 = e2e95ce3 getCountry#36bfe66c getCrags#36bfe66c getEcho#09d81f9f read#1be512b9
 = e3150038 createCart#50771620 getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickUpStores#36bfe66c listPickupLocations#c8bb71b4 read#5b37d833 resolveUrl#2ae161e6 searchProducts#5ac04471
 = e315838d find_jobs#5223383c get_job#ab8db9d1 get_profile#9cf8b480 my_jobs#cd123f55 not_interested#94d376f3 remove_job#f6dbdb8c save_job#da5e0879 set_up_profile#35add9a5
-= e316b622 bookSession cancelSession getSchedule listSchedules myBookings waitlistSession
 = e337726b createCart#50771620 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#2de71608 resolveUrl#2ae161e6 searchProducts#5ac04471
 = e33821a1 ifixit.add_item#0e287a49 ifixit.add_note#ef6ffe01 ifixit.choose_device#b2f471da ifixit.create_task#f2864ada ifixit.get_device#b2f471da ifixit.get_device_parts#ab2c55c1 ifixit.get_guide#48dfc11d ifixit.get_history#8fcabc49 ifixit.get_item#88c21e11 ifixit.get_maintenance#b2f471da ifixit.get_task#a810202a ifixit.get_troubleshooting#149d59f4 ifixit.get_troubleshooting_by_id#9c84d950 ifixit.list_categories#bdb4a91f ifixit.list_items#5eb1ce9b ifixit.list_notes#8fcabc49 ifixit.list_pins#88c21e11 ifixit.list_problems#9faff742 ifixit.list_tasks#706cbcd0 ifixit.record_reading#d11416b2 ifixit.reorder_pins#9ddbbc74 ifixit.resolve_task#3ae39c75 ifixit.search#287faad9 ifixit.set_pin#6a8f0564 ifixit.update_item#12d820fa ifixit.update_note#2a2c17b7 ifixit.update_task#7f6d66a0
 = e3415c8a contact_smart_center#eac805c5
@@ -123741,7 +123741,7 @@ lowerclothing.com	97e5c747
 loweredlifestyle.com	a8234137
 lowerspendings.com	4d7b04a2
 loweryinstitute.myshopify.com	a9af6443
-lowes.com	b2b4d168
+lowes.com	8daa91f5
 lowestcostmattress.com	97e5c747
 lowestrate.in	05a9bb9e
 lowfi-steve.myshopify.com	a9af6443
@@ -130178,7 +130178,7 @@ mindbodybreakthrough.net	bb34c1bd
 mindbodyheal.co.uk	bb34c1bd
 mindbodyhealth.com	bb34c1bd
 mindbodyhealthsolutions.myshopify.com	a9af6443
-mindbodyonline.com	e316b622
+mindbodyonline.com	0e0c7c2a
 mindbodysoul.us	bb34c1bd
 mindenterprises.myshopify.com	a9af6443
 minders.com.mx	bbc58b40

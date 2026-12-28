@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 43a4a3abb8e5cd663cf00a1663609b1912c0d38a34fdc928f3dd9336ea4de98a
-# 103 capabilities, 1347 providers, 8605 typed functions, 20 refused.
+# Manifest version: 9e911e8a0ce26b170bdec28429222e13ee8ad027777672cda433b63c291e6d94
+# 103 capabilities, 1347 providers, 8610 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -78118,6 +78118,73 @@ class Prv_lovelybride_LovelybrideTimeSlot_Out(TypedDict):
     startDateTimeForView: str
     location: str | None
 
+class Prv_lowes_LowesAddToCartArgs_In(TypedDict):
+    productId: NotRequired[str]
+    url: NotRequired[str]
+    quantity: NotRequired[float]
+    fulfillment: NotRequired[Literal["pickup"] | Literal["shipping"]]
+
+class Prv_lowes_LowesCart_Out(TypedDict):
+    itemCount: float
+    items: list[Prv_lowes_LowesCartItem_Out]
+    subtotal: float | None
+    total: float | None
+    currency: str
+    store: Prv_lowes_LowesCart_Out_store_u0_Out | None
+    cartUrl: str
+    checkout: Prv_lowes_LowesCheckoutHandoff_Out
+    warnings: list[str]
+
+class Prv_lowes_LowesCartItem_Out(TypedDict):
+    cartItemId: str
+    productId: str
+    title: str
+    brand: str | None
+    model: str | None
+    itemNumber: str | None
+    quantity: float
+    unitPrice: float | None
+    wasLineTotal: float | None
+    lineTotal: float | None
+    fulfillment: Literal["pickup"] | Literal["shipping"] | Literal["delivery"] | None
+    url: str
+
+class Prv_lowes_LowesCart_Out_store_u0_Out(TypedDict):
+    storeId: str
+    name: str | None
+
+class Prv_lowes_LowesCheckoutHandoff_Out(TypedDict):
+    status: Literal["ready_to_checkout"] | Literal["needs_login"] | Literal["unavailable"]
+    url: str
+    urlKind: NotRequired[Literal["carries_items"] | Literal["signed_in_cart"] | Literal["product_page"]]
+    reason: NotRequired[str]
+    detail: NotRequired[str]
+    account: Prv_lowes_LowesCheckoutHandoff_Out_account_Out
+    summary: Prv_lowes_LowesCheckoutHandoff_Out_summary_u0_Out | None
+    warnings: list[str]
+
+class Prv_lowes_LowesCheckoutHandoff_Out_account_Out(TypedDict):
+    site: str
+    hint: str
+    signedInAs: NotRequired[str]
+
+class Prv_lowes_LowesCheckoutHandoff_Out_summary_u0_Out(TypedDict):
+    items: list[Prv_lowes_LowesCheckoutHandoff_Out_summary_u0_Out_items_item_Out]
+    total: str | None
+    currency: str
+
+class Prv_lowes_LowesCheckoutHandoff_Out_summary_u0_Out_items_item_Out(TypedDict):
+    title: str
+    variant: str | None
+    quantity: float
+    unitPrice: str | None
+    lineTotal: str | None
+    url: NotRequired[str]
+    id: NotRequired[str]
+
+class Prv_lowes_LowesRemoveFromCartArgs_In(TypedDict):
+    productId: str
+
 class Prv_lowes_LowesSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -83144,6 +83211,82 @@ class Prv_millisaraylar_MillisaraylarTicketPrices_Out(TypedDict):
     domesticStudent: float | None
     foreign: float | None
     url: str
+
+class Prv_mindbodyonline_SearchStudiosArgs_In(TypedDict):
+    near: NotRequired[str]
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+    radiusMiles: NotRequired[float]
+    query: NotRequired[str]
+    category: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_mindbodyonline_searchStudios_return_Out(TypedDict):
+    results: list[Prv_mindbodyonline_DirectoryStudio_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_mindbodyonline_DirectoryStudio_Out(TypedDict):
+    id: str
+    name: str
+    slug: str
+    url: str
+    categories: list[str]
+    address: str
+    city: str
+    state: str
+    postalCode: str
+    country: str
+    phone: str
+    distanceMiles: float | None
+    rating: float | None
+    ratingCount: float
+    timezone: str
+
+class Prv_mindbodyonline_SearchClassesArgs_In(TypedDict):
+    near: NotRequired[str]
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+    radiusMiles: NotRequired[float]
+    query: NotRequired[str]
+    category: NotRequired[str]
+    page: NotRequired[float]
+    studio: NotRequired[str]
+    date: NotRequired[str]
+
+class Prv_mindbodyonline_searchClasses_return_Out(TypedDict):
+    results: list[Prv_mindbodyonline_DirectoryClass_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_mindbodyonline_DirectoryClass_Out(TypedDict):
+    id: str
+    name: str
+    category: str | None
+    startDateTime: str
+    localDate: str
+    localTime: str
+    durationMinutes: float | None
+    instructor: str | None
+    spotsOpen: float | None
+    dropInPrice: float | None
+    currency: str | None
+    studio: Prv_mindbodyonline_DirectoryClass_Out_studio_Out
+
+class Prv_mindbodyonline_DirectoryClass_Out_studio_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+    address: str
+    city: str
+    state: str
+    distanceMiles: float | None
 
 class Prv_mindbodyonline_ListSchedulesArgs_In(TypedDict):
     widgetId: NotRequired[str]
@@ -179256,6 +179399,20 @@ class Prv_lowes(Protocol):
     improvement — and get each listing's price, brand, model, item number, rating and link.
     """
 
+    async def addToCart(self, args: Prv_lowes_LowesAddToCartArgs_In, /) -> Prv_lowes_LowesCart_Out:
+        """Adds one product to an anonymous Lowe's cart, for pickup or shipping, with a quantity,
+        and returns the whole cart. The cart lasts for the script or session; nothing is bought.
+        Takes 40-90 s.
+        """
+
+    async def getCart(self, /) -> Prv_lowes_LowesCart_Out:
+        """Reads the anonymous cart that addToCart filled in the same script or session: items,
+        quantities, fulfillment, subtotal, total and the checkout handoff. Takes up to 40 s.
+        """
+
+    async def removeFromCart(self, args: Prv_lowes_LowesRemoveFromCartArgs_In, /) -> Prv_lowes_LowesCart_Out:
+        """Removes a product from that cart by product id and returns what is left. Takes 30-60 s."""
+
     async def search(self, args: Prv_lowes_LowesSearchArgs_In, /) -> Prv_lowes_LowesSearchResult_Out:
         """Searches Lowe's product catalog for a shopper's query (e.g. "cordless drill") and
         returns 24 listings a page with price, was-price, brand, model, item number, rating,
@@ -181436,9 +181593,31 @@ class Prv_millisaraylar(Protocol):
         """
 
 class Prv_mindbodyonline(Protocol):
-    """Studio schedules and bookings for fitness studios, yoga studios, and wellness centers
-    using Mindbody.
+    """Mindbody (mindbody.com): find fitness, yoga and wellness studios and class times near a
+    place, and read or book a studio's schedule.
     """
+
+    async def searchStudios(self, args: Prv_mindbodyonline_SearchStudiosArgs_In, /) -> Prv_mindbodyonline_searchStudios_return_Out:
+        """Finds fitness, yoga, pilates, wellness and beauty studios near a place in Mindbody's
+        consumer directory (mindbody.com / mindbodyonline.com/explore), 20 per page. Pass `near`
+        (city, neighbourhood or ZIP) or `latitude`+`longitude`; `category` (e.g. "Yoga",
+        "Pilates", "Barre", "Massage") narrows exactly, `query` is the site's own text search (a
+        studio or activity name), `radiusMiles` defaults to 10. Without `query`, rows are
+        nearest first. Each row has the studio's `slug`, page url, address, phone, rating and
+        distance. Example: `bowmark.providers.mindbodyonline.searchStudios({ near: "Austin, TX",
+        category: "Yoga" })`.
+        """
+
+    async def searchClasses(self, args: Prv_mindbodyonline_SearchClassesArgs_In, /) -> Prv_mindbodyonline_searchClasses_return_Out:
+        """Finds upcoming class times near a place, or at one studio (`studio`: a `slug` from
+        searchStudios), from Mindbody's consumer directory (mindbody.com), 20 per page in
+        start-time order. Pass `near` (city or ZIP), `latitude`+`longitude`, or `studio`; `date`
+        (YYYY-MM-DD, the studio's own day) narrows to one day, otherwise the next 7 days;
+        `category` narrows exactly, `query` is the site's loose text search. Each row has local
+        date and time, instructor, open spots, drop-in price when the studio publishes one, and
+        the studio. Example: `bowmark.providers.mindbodyonline.searchClasses({ near: "Austin,
+        TX", category: "Yoga" })`.
+        """
 
     async def listSchedules(self, args: Prv_mindbodyonline_ListSchedulesArgs_In, /) -> Prv_mindbodyonline_listSchedules_return_Out:
         """Retrieves the list of upcoming classes for a studio location, including session details

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 43a4a3abb8e5cd663cf00a1663609b1912c0d38a34fdc928f3dd9336ea4de98a
-// 8605 checked, 20 unchecked.
+// Manifest version: 9e911e8a0ce26b170bdec28429222e13ee8ad027777672cda433b63c291e6d94
+// 8610 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "43a4a3abb8e5cd663cf00a1663609b1912c0d38a34fdc928f3dd9336ea4de98a",
+  "version": "9e911e8a0ce26b170bdec28429222e13ee8ad027777672cda433b63c291e6d94",
   "units": {
     "address_validation": {
       "defs": {
@@ -164634,6 +164634,49 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.lowes": {
       "defs": {
+        "LowesAddToCartArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "productId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "quantity",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "fulfillment",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "pickup"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "shipping"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "LowesCategoryProductsArgs": {
           "k": "object",
           "props": [
@@ -164704,6 +164747,18 @@ export const VALIDATORS: ValidatorTable = {
           ]
         },
         "LowesQuestionsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "productId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "LowesRemoveFromCartArgs": {
           "k": "object",
           "props": [
             {
@@ -164788,6 +164843,27 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "addToCart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LowesAddToCartArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCart": [],
+        "removeFromCart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LowesRemoveFromCartArgs"
+            },
+            "optional": false
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -164872,16 +164948,19 @@ export const VALIDATORS: ValidatorTable = {
         "listDeals": []
       },
       "digests": {
-        "search": "ac33d0b588a40cb0",
-        "getProduct": "c9b04f7f31f347cc",
-        "getProductReviews": "01824becf77f3883",
-        "checkStoreInventory": "39a812c8768e563f",
-        "findStores": "c0c8cd99d0180792",
-        "getStore": "9306dc6d9f1a2333",
-        "listCategories": "19b41380d076b219",
-        "listCategoryProducts": "6ca15ccd06af5a26",
-        "getProductQuestions": "df115d3e6b52d120",
-        "listDeals": "84800c87e83093c6"
+        "addToCart": "90f8d2e0c5de9312",
+        "getCart": "d26a7e7b63f16c7d",
+        "removeFromCart": "3416d5557976307e",
+        "search": "7b4692c00130a436",
+        "getProduct": "9fa765865eb50020",
+        "getProductReviews": "8a1767ec8af5f2b6",
+        "checkStoreInventory": "8c5f45fb17a75c4c",
+        "findStores": "7bf098689b49f065",
+        "getStore": "313c5690bac62349",
+        "listCategories": "432b07182157453b",
+        "listCategoryProducts": "7a552edb779daa79",
+        "getProductQuestions": "152c3af4656920f0",
+        "listDeals": "1291dc8e32af96df"
       }
     },
     "providers.lufthansa": {
@@ -176416,6 +176495,128 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "SearchClassesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "near",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "latitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "longitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "radiusMiles",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "studio",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchStudiosArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "near",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "latitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "longitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "radiusMiles",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "WaitlistSessionArgs": {
           "k": "object",
           "props": [
@@ -176451,6 +176652,26 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "searchStudios": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchStudiosArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchClasses": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchClassesArgs"
+            },
+            "optional": false
+          }
+        ],
         "listSchedules": [
           {
             "name": "args",
@@ -176607,14 +176828,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSchedules": "748eeda20a824a6b",
-        "getSchedule": "a7ecf73d0b1f07d0",
-        "bookSession": "65b71335bd838977",
-        "waitlistSession": "2870bc6ef741dfd0",
-        "cancelSession": "aeec10c8fdc7de52",
-        "myBookings": "8d3f0cd6f99e564d",
-        "signup": "81bb7eae5f2262c6",
-        "confirmSignup": "4be0af1239a75e29"
+        "searchStudios": "773ab4c1918640ef",
+        "searchClasses": "5f504c9afc34195f",
+        "listSchedules": "83164d2eeb805275",
+        "getSchedule": "693a61c85e8d087a",
+        "bookSession": "98a6a98b44703571",
+        "waitlistSession": "bfb677c6218a5204",
+        "cancelSession": "bc994757d3f5e5f4",
+        "myBookings": "8f782f395cf0b78f",
+        "signup": "11462a73438bfa6b",
+        "confirmSignup": "3ceecebe96ee3720"
       }
     },
     "providers.minimax": {
