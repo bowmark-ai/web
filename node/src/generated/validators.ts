@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 5c7d882f98c6588a1e610af7363ffeed3db374ec5e06d0f1a6595d842754bf87
+// Manifest version: dd48f365becbe599474e319027de46b7ec86800235bb733545444fad8c037594
 // 8763 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "5c7d882f98c6588a1e610af7363ffeed3db374ec5e06d0f1a6595d842754bf87",
+  "version": "dd48f365becbe599474e319027de46b7ec86800235bb733545444fad8c037594",
   "units": {
     "address_validation": {
       "defs": {
@@ -66533,7 +66533,7 @@ export const VALIDATORS: ValidatorTable = {
         "getMembership": "ce455b6553e6b70c",
         "listOrders": "772cafd267cfcf3a",
         "search": "819a133013bfd14d",
-        "findProducts": "c14bb2ba83c2bfa1",
+        "findProducts": "8bfb3af97b5b8a8a",
         "getProduct": "5718c195cbd08966",
         "listCategories": "a63e7d3c1fa4b6c2",
         "listGiftCards": "0ce1864e4eaac0f1",
@@ -221936,7 +221936,14 @@ export const VALIDATORS: ValidatorTable = {
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             },
             {
               "name": "limit",
@@ -222152,14 +222159,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "84a7cc30bc442198",
-        "getProduct": "3791b4f1af9b9802",
-        "listCategory": "128a7d861f82d475",
-        "getReviews": "9791bce76b507214",
-        "listNewProducts": "fee6c3c45e0c241d",
-        "listCountries": "928607bec9d556e1",
-        "listBlogPosts": "27cd65686bf86059",
-        "checkEmail": "7cfc0522ac986047"
+        "searchProducts": "e9fafd731639ff0c",
+        "getProduct": "26b4389154605bf3",
+        "listCategory": "90a8b45f491bb153",
+        "getReviews": "58a356e5cba676e9",
+        "listNewProducts": "559c5d4f4c1063e8",
+        "listCountries": "f81503e917559795",
+        "listBlogPosts": "1d4b4b2b455839e6",
+        "checkEmail": "c4093bd8a3fa3243"
       }
     },
     "providers.publix": {

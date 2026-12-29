@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5c7d882f98c6588a1e610af7363ffeed3db374ec5e06d0f1a6595d842754bf87
+# Manifest version: dd48f365becbe599474e319027de46b7ec86800235bb733545444fad8c037594
 # 103 capabilities, 1363 providers, 8763 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -33874,7 +33874,7 @@ class Prv_costco_findProducts_options_In(TypedDict):
     after: NotRequired[str]
 
 class Prv_costco_findProducts_return_Out(TypedDict):
-    results: list[Prv_costco_CostcoProductLink_Out]
+    results: list[Prv_costco_findProducts_return_Out_results_item_Out]
     total: float | None
     page: float
     pageCount: float | None
@@ -33882,10 +33882,11 @@ class Prv_costco_findProducts_return_Out(TypedDict):
     warnings: list[str]
     coverage: Prv_costco_ListCoverage_Out
 
-class Prv_costco_CostcoProductLink_Out(TypedDict):
+class Prv_costco_findProducts_return_Out_results_item_Out(TypedDict):
     itemNumber: str
     url: str
     slug: str
+    name: str
 
 class Prv_costco_ListCoverage_Out(TypedDict):
     returned: float
@@ -104662,7 +104663,8 @@ class Prv_prusa3d_PrusaVariant_Out(TypedDict):
 class Prv_prusa3d_PrusaCategoryArgs_In(TypedDict):
     currency: NotRequired[str]
     country: NotRequired[str]
-    slug: str
+    slug: NotRequired[str]
+    url: NotRequired[str]
     limit: NotRequired[float]
     cursor: NotRequired[str]
 
