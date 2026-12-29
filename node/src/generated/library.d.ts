@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 395b3f025ee1c940a0638cee2d6756d2c2647f29aec7e13b53aec1f59ef9ae7f
+// Manifest version: af00ee33fa398c55146a06f99ae38b9336804ad5ff140ca6aebcfb9800dfd48d
 // 103 capabilities, 1365 providers, 8807 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,179 sites under bowmark.sites, 691,223 functions, sharing 7,069 interface(s).
@@ -275,7 +275,7 @@ interface FindBookingLinksOptions {
 interface BookingLinkSearch {
   name: string;
   links: BookingLinkFinding[]; // published first, then archived, then name_match
-  checked: { pagesScanned: number; pagesUnreachable: string[]; archivedPagesRead: number; slugsChecked: string[] };
+  checked: { pagesScanned: number; pagesUnreachable: string[]; archivedPagesRead: number; slugsChecked: string[]; githubAccount?: string /* found by name and company when no `github` was given */; githubSite?: string };
   warnings: string[];
 }
 
@@ -347,22 +347,24 @@ interface CallOptions {
     /**
      * Finds a person's public booking links from their name. Runs four searches at once and merges
      * them, strongest evidence first: links PUBLISHED on their company's
-     * about/team/contact/services pages and homepage, their GitHub profile README, the website
-     * that profile lists and any `urls` of theirs (each with the page it was on and the words
-     * around it); links on ARCHIVED Wayback Machine captures of the company's about/team/contact
-     * pages, dated (catches a link since removed); Cal.com pages Google has INDEXED under their
-     * name (a `site:cal.com "<name>"` Google search through Serper — each search is charged to
-     * your account on Bowmark's key, or send your own as the `x-bowmark-vendor-key-serper` header;
-     * if no key can serve it, it is skipped and named in `warnings`); and their name as a slug on
-     * Calendly and Cal.com, including "first-company" shapes (NAME_MATCH — exists, but a namesake
-     * can own it, so check `ownerName` and tie it to the company). An `indexed` or `name_match`
-     * link is NOT confirmed to be this person, even with `nameConfirmed: true` — that field only
-     * says the page shows the same name. The caveat naming every such link is in `warnings` when
-     * nothing confirmed answered, or a non-moving note when a published/archived link also did —
-     * check each link's `method` either way. Rule one out by `read(url)` and comparing
-     * `ownerName`, `organization` and the event titles with what you know of them. Pass `company`
-     * and `domain` whenever known. Google does not index Calendly pages, so the slug check is the
-     * only way to find those. Never books.
+     * about/team/contact/services pages and homepage, their GitHub profile README (with no
+     * `github` given, and no page found under their name, their account is looked up by name and
+     * used only if it also shows their company), the website that profile lists and any `urls` of
+     * theirs (each with the page it was on and the words around it); links on ARCHIVED Wayback
+     * Machine captures of the company's about/team/contact pages, dated (catches a link since
+     * removed); Cal.com pages Google has INDEXED under their name (a `site:cal.com "<name>"`
+     * Google search through Serper — each search is charged to your account on Bowmark's key, or
+     * send your own as the `x-bowmark-vendor-key-serper` header; if no key can serve it, it is
+     * skipped and named in `warnings`); and their name as a slug on Calendly and Cal.com,
+     * including "first-company" shapes (NAME_MATCH — exists, but a namesake can own it, so check
+     * `ownerName` and tie it to the company). An `indexed` or `name_match` link is NOT confirmed
+     * to be this person, even with `nameConfirmed: true` — that field only says the page shows the
+     * same name. The caveat naming every such link is in `warnings` when nothing confirmed
+     * answered, or a non-moving note when a published/archived link also did — check each link's
+     * `method` either way. Rule one out by `read(url)` and comparing `ownerName`, `organization`
+     * and the event titles with what you know of them. Pass `company` and `domain` whenever known.
+     * Google does not index Calendly pages, so the slug check is the only way to find those. Never
+     * books.
      */
     find(person: FindBookingLinksInput, options?: FindBookingLinksOptions): Promise<BookingLinkSearch>;
 

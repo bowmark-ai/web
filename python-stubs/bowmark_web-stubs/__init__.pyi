@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 395b3f025ee1c940a0638cee2d6756d2c2647f29aec7e13b53aec1f59ef9ae7f
+# Manifest version: af00ee33fa398c55146a06f99ae38b9336804ad5ff140ca6aebcfb9800dfd48d
 # 103 capabilities, 1365 providers, 8779 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -400,6 +400,8 @@ class Cap_booking_links_BookingLinkSearch_Out_checked_Out(TypedDict):
     pagesUnreachable: list[str]
     archivedPagesRead: float
     slugsChecked: list[str]
+    githubAccount: NotRequired[str]
+    githubSite: NotRequired[str]
 
 class Cap_booking_links_CallOptions_In(TypedDict):
     timeoutMs: NotRequired[float]
@@ -148395,23 +148397,24 @@ class Cap_booking_links(Protocol):
     async def find(self, person: Cap_booking_links_FindBookingLinksInput_In, options: Cap_booking_links_FindBookingLinksOptions_In | None = None, /) -> Cap_booking_links_BookingLinkSearch_Out:
         """Finds a person's public booking links from their name. Runs four searches at once and
         merges them, strongest evidence first: links PUBLISHED on their company's
-        about/team/contact/services pages and homepage, their GitHub profile README, the website
-        that profile lists and any `urls` of theirs (each with the page it was on and the words
-        around it); links on ARCHIVED Wayback Machine captures of the company's
-        about/team/contact pages, dated (catches a link since removed); Cal.com pages Google has
-        INDEXED under their name (a `site:cal.com "<name>"` Google search through Serper — each
-        search is charged to your account on Bowmark's key, or send your own as the
-        `x-bowmark-vendor-key-serper` header; if no key can serve it, it is skipped and named in
-        `warnings`); and their name as a slug on Calendly and Cal.com, including "first-company"
-        shapes (NAME_MATCH — exists, but a namesake can own it, so check `ownerName` and tie it
-        to the company). An `indexed` or `name_match` link is NOT confirmed to be this person,
-        even with `nameConfirmed: true` — that field only says the page shows the same name. The
-        caveat naming every such link is in `warnings` when nothing confirmed answered, or a
-        non-moving note when a published/archived link also did — check each link's `method`
-        either way. Rule one out by `read(url)` and comparing `ownerName`, `organization` and
-        the event titles with what you know of them. Pass `company` and `domain` whenever known.
-        Google does not index Calendly pages, so the slug check is the only way to find those.
-        Never books.
+        about/team/contact/services pages and homepage, their GitHub profile README (with no
+        `github` given, and no page found under their name, their account is looked up by name
+        and used only if it also shows their company), the website that profile lists and any
+        `urls` of theirs (each with the page it was on and the words around it); links on
+        ARCHIVED Wayback Machine captures of the company's about/team/contact pages, dated
+        (catches a link since removed); Cal.com pages Google has INDEXED under their name (a
+        `site:cal.com "<name>"` Google search through Serper — each search is charged to your
+        account on Bowmark's key, or send your own as the `x-bowmark-vendor-key-serper` header;
+        if no key can serve it, it is skipped and named in `warnings`); and their name as a slug
+        on Calendly and Cal.com, including "first-company" shapes (NAME_MATCH — exists, but a
+        namesake can own it, so check `ownerName` and tie it to the company). An `indexed` or
+        `name_match` link is NOT confirmed to be this person, even with `nameConfirmed: true` —
+        that field only says the page shows the same name. The caveat naming every such link is
+        in `warnings` when nothing confirmed answered, or a non-moving note when a
+        published/archived link also did — check each link's `method` either way. Rule one out
+        by `read(url)` and comparing `ownerName`, `organization` and the event titles with what
+        you know of them. Pass `company` and `domain` whenever known. Google does not index
+        Calendly pages, so the slug check is the only way to find those. Never books.
         """
 
     async def scanPage(self, url: str, options: Cap_booking_links_CallOptions_In | None = None, /) -> Cap_booking_links_PageScan_Out:

@@ -14,9 +14,10 @@
 //                      did not pass them; gmail.com and the like are ignored
 //   x        string?   their X handle or profile URL — the bio and its website
 //                      are read for a booking link, and the handle is tried as a
-//                      calendar address
+//                      calendar address, alone and beside their first name
 //   github   string?   their GitHub handle — the profile README and the site it
-//                      lists are read
+//                      lists are read; without it, an account showing their name
+//                      and their company is looked up when nothing else is found
 //   urls     string[]? any page of theirs: personal site, speaker bio, blog post
 //   archive  boolean?  also read old Wayback copies of their company's pages, for
 //                      a link since removed; slower, often 10-30 s
@@ -39,6 +40,7 @@
 // first name at an address that spells the rest (/paraglastname, /isaiah-acme), or names
 // them and the company at the company's address ("Dex @ Acme" at /acme). At a company
 // address a first name is "unverified": two Isaiahs there look the same.
+// A first-name-only address (/yohei) counts only when the page shows their full name.
 // `best` is the strongest confirmed or likely link, their own page first, and is null
 // rather than a guess.
 
@@ -214,7 +216,8 @@ const theirPage = (url, owner) =>
       (addressCarries(url) || (namesCompany(owner) && atCompanyAddress(url))));
 
 const written = (l) => l.method === "published" || l.method === "archived";
-const supplied = urls.map((u) => parts(u)[0]);
+// The website of a GitHub account the search found by name is theirs, like a url given.
+const supplied = [...urls, ...(search.checked.githubSite ? [search.checked.githubSite] : [])].map((u) => parts(u)[0]);
 const onCompanySite = (l) => {
   if (!written(l)) return false;
   const host = parts(l.foundOn)[0];
@@ -225,19 +228,19 @@ const onCompanySite = (l) => {
   return !supplied.includes(host) && !github;
 };
 
-// Their X handle is often their calendar address too.
+// Addresses the search does not ask for. A guess is kept only when the page passes `accept`.
 const read = new Map();
-if (/^[\w-]{2,}$/.test(xHandle)) {
-  await Promise.all(
-    [`https://calendly.com/${xHandle}`, `https://cal.com/${xHandle}`].map(async (url) => {
+const guess = (slug, accept, fields = {}) =>
+  Promise.all(
+    [`https://calendly.com/${slug}`, `https://cal.com/${slug}`].map(async (url) => {
       const found = search.links.find((l) => parts(l.url).slice(0, 2).join("/").toLowerCase() === parts(url).join("/").toLowerCase());
       if (found) {
-        found.xAddress = true;
+        Object.assign(found, fields);
         return;
       }
       // No page at that address is the ordinary case.
       const page = await bowmark.booking_links.read(url, { urlIsGuess: true }).catch(() => null);
-      if (!page || !theirPage(url, page.ownerName ?? "")) return;
+      if (!page || !accept(url, page.ownerName ?? "")) return;
       read.set(url, page);
       search.links.push({
         url,
@@ -247,10 +250,27 @@ if (/^[\w-]{2,}$/.test(xHandle)) {
         archivedAt: null,
         ownerName: page.ownerName,
         nameConfirmed: true,
-        xAddress: true,
+        ...fields,
       });
     }),
   );
+const handle = /^[\w-]{2,}$/.test(xHandle) ? xHandle : "";
+// Their X handle is often their calendar address too.
+if (handle) await guess(handle, theirPage, { xAddress: true });
+// Still nothing under their name: their first name alone, or beside the X handle
+// (/sensho-om). Somebody else usually owns a first name, so only a page showing
+// their first AND last name counts.
+const first = people[0].first;
+// A surname in letters we cannot compare would leave the first name to match anyone's.
+const wholeName = words(bare).length > 1 && words(bare).length === split(bare).length;
+const found = (l) => ownsName(l.ownerName ?? "") || (written(l) && !onCompanySite(l));
+if (wholeName && !search.links.some(found)) {
+  const showsBoth = (url, owner) => ownsName(owner);
+  const mixed = handle && flat(handle) !== first ? [`${handle}-${first}`, `${first}-${handle}`] : [];
+  await Promise.all([
+    guess(first, showsBoth),
+    ...mixed.map((slug) => guess(slug, showsBoth, { xAddress: true })),
+  ]);
 }
 
 // Their own pages first, so the read limit never drops one behind colleagues' links.

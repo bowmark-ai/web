@@ -72362,7 +72362,7 @@ cruisebound.com	cruisebound.com	9
 cruisehub.com	cruisehub.com	1
 cruiselakegeneva.com	Cruise Lake Geneva	2
 cruiseline.com	Cruiseline.com	2
-cruisello.com	cruisello.com	14
+cruisello.com	cruisello.com	13
 cruiser-cult.myshopify.com	Cruiser Cult	10
 cruiseshipjemco.com	Cruiseshipjemco	4
 cruisin-kids.myshopify.com	Cruisin' Kids	10
@@ -75096,7 +75096,7 @@ decoratingcentreonline.co.uk	decoratingcentreonline.co.uk	16
 decoration-one.com	Decoration One	6
 decorationwala.com	Decorationwala.com	6
 decorativescreensdirect.com.au	Decorative Screens Direct	6
-decoratorsbest.com	DecoratorsBest	22
+decoratorsbest.com	DecoratorsBest	9
 decoratorshub.com	Decorators Hub	4
 decorbytheway.com	Decor By The Way	22
 decorcasa.it	Decorcasa	4
@@ -102419,7 +102419,7 @@ iglele.com	Buy Industrial Goods Mumbai	6
 iglo-indi.myshopify.com	iglo+indi	10
 iglobality.myshopify.com	Thundertouch Coffee	10
 igloo-drift.myshopify.com	Igloo Drift	10
-igloocoolers.com	Igloo	9
+igloocoolers.com	Igloo	22
 iglooflowers.com	iglooflowers.com	10
 igloosurfaces.com	Igloo Surfaces	6
 iglow.pk	iGlow Cosmetics	6
@@ -131869,7 +131869,7 @@ nootri.pl	nootri	22
 nooworks.com	NOOWORKS	9
 noozhawk.com	Noozhawk	4
 noozra.com	noozra.com	14
-nopalera.co	Nopalera Shop	9
+nopalera.co	Nopalera Shop	24
 nopedals.eu	noPedals.eu	6
 nopenintcustomproducts.myshopify.com	Template Toolkit	8
 noppensteinblog.myshopify.com	Noppensteinblog | Onlineshop	10
@@ -148932,7 +148932,7 @@ rojavakommitteerna.com	Rojavakommitteerna.com's webshop	10
 rojocharters.myshopify.com	Shop Rojo	10
 rok-kitchen-tools.myshopify.com	ROK kitchen tools	10
 roka.com	roka.com	14
-rokalondon.com	ROKA London	22
+rokalondon.com	ROKA London	9
 rokamultisport.com	ROKA Multisport	22
 rokblokz.com	RokBlokz	22
 roket-gear.myshopify.com	Roket Gear	10
