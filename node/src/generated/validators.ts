@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 8e28f80db4415478ce529a6df0e22d2c6c1a499a8b6fa9cde4d588c528eaf264
-// 8741 checked, 20 unchecked.
+// Manifest version: 99a1704a642834d844f2749e69859fe4df2d67951e46dfb12addb9286d8123b9
+// 8742 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "8e28f80db4415478ce529a6df0e22d2c6c1a499a8b6fa9cde4d588c528eaf264",
+  "version": "99a1704a642834d844f2749e69859fe4df2d67951e46dfb12addb9286d8123b9",
   "units": {
     "address_validation": {
       "defs": {
@@ -22767,6 +22767,27 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listLatestNews": [
           {
             "name": "args",
@@ -22920,22 +22941,23 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listLatestNews": "01c0a8d0acee91da",
-        "getArticle": "708f55e1c48c2b8b",
-        "searchArticles": "f8cb51943292b821",
-        "listSections": "1b3f99c96164f74d",
-        "listSectionArticles": "ba27bbbff273d382",
-        "listTopicArticles": "f5a63e51dfff1e4d",
-        "listFactChecks": "3e8458ac7c6f9655",
-        "listPodcasts": "3e8458ac7c6f9655",
-        "listPressReleases": "3e8458ac7c6f9655",
-        "listNewsletters": "a932d43718a98631",
-        "listVideos": "e849be62d698f38d",
-        "getVideo": "2d15f9ec61eebde9",
-        "getAuthor": "dfad05c903fe5f7b",
-        "getLiveUpdates": "3ff621ef9c9790ed",
-        "getPhotoGallery": "4ab95dfd96a08b0e",
-        "getTodayInHistory": "9ca20b11f802fbb0"
+        "getAccount": "03b69547d94dc017",
+        "listLatestNews": "1df9b8f17094d31a",
+        "getArticle": "c2e170a86066081c",
+        "searchArticles": "79edd84e6de1cd27",
+        "listSections": "a6df7388d93ed9bb",
+        "listSectionArticles": "3dc78a5b2ec18ad3",
+        "listTopicArticles": "a6c43fde78939f78",
+        "listFactChecks": "6197ece522be2c5c",
+        "listPodcasts": "6197ece522be2c5c",
+        "listPressReleases": "6197ece522be2c5c",
+        "listNewsletters": "1489e607550f2021",
+        "listVideos": "e47e4a5380746a85",
+        "getVideo": "5e9433f69091cbdc",
+        "getAuthor": "abc0d10994a145bd",
+        "getLiveUpdates": "75b2a16be8093d70",
+        "getPhotoGallery": "c0737755d4ed1e01",
+        "getTodayInHistory": "154550f52c0d17fb"
       }
     },
     "providers.apod_nasa_gov": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8e28f80db4415478ce529a6df0e22d2c6c1a499a8b6fa9cde4d588c528eaf264
-# 103 capabilities, 1361 providers, 8741 typed functions, 20 refused.
+# Manifest version: 99a1704a642834d844f2749e69859fe4df2d67951e46dfb12addb9286d8123b9
+# 103 capabilities, 1361 providers, 8742 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -11593,6 +11593,10 @@ class Prv_apkpure_ApkpureSearchRow_Out(TypedDict):
     icon: str | None
     version: str | None
     sizeBytes: float | None
+
+class Prv_apnews_ApAccount_Out(TypedDict):
+    email: str
+    trackingId: str | None
 
 class Prv_apnews_ListLatestNewsArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -153082,6 +153086,11 @@ class Prv_apnews(Protocol):
     """AP News: latest headlines, full articles, search, topic hubs, live blogs, video and
     newsletters from the Associated Press.
     """
+
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_apnews_ApAccount_Out:
+        """Reads the signed-in caller's AP News account: email address and AP's tracking id. Needs
+        the caller signed in to apnews.com.
+        """
 
     async def listLatestNews(self, args: Prv_apnews_ListLatestNewsArgs_In | None = None, /) -> Prv_apnews_ApLatestNews_Out:
         """Lists the stories on the apnews.com homepage right now (title, article url, last-updated

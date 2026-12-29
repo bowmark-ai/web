@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,403 sites, generated 2026-12-29.
+# Every website Bowmark covers: 186,407 sites, generated 2026-12-29.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45012,7 +45012,7 @@ active-image-media.myshopify.com	Active Image Media	10
 active-sport-club.eu	Active Sport Club	6
 active-techs.com	Active Tech Solutions Solar, Electrical and Lighting Solutions in Lebanon	6
 active.ir	Active	6
-active123.com	Active Tech Electronics	24
+active123.com	Active Tech Electronics	11
 activeaid.com	ActiveAid	6
 activealarm.ir	Activealarm	4
 activecycle.com.bd	Activecycle	4
@@ -50198,7 +50198,7 @@ apnafurniture.pk	Apnafurniture.pk (Pakistan)	22
 apnakolkatafashion.com	Apna Kolkata Fashion	6
 apnaphoto.in	Apna photo	6
 apnarecipe.com	apnarecipe.com	3
-apnews.com	AP News	16
+apnews.com	AP News	17
 apntools.com	Apntools	4
 apocalypsevinyl.com	Apocalypse Vinyl	22
 apocalyptic-witchcraft.myshopify.com	Apocalyptic Witchcraft	10
@@ -67216,6 +67216,7 @@ cherryaffairs.com	cherryaffairs.com	14
 cherryaffairs.sg	CherryAffairs.sg	22
 cherryblossomsquilting.com	cherry blossoms	6
 cherrybombfitness1.myshopify.com	Cherry Bomb Fitness shop	10
+cherrybox.gr	cherrybox.gr	9
 cherryclassics.com	Cherry Classics Music	22
 cherrycloset.in	Cherrycloset	4
 cherrycutlery.com	Cherry Cutlery	6
@@ -74286,6 +74287,7 @@ dartscorner.de	dartscorner.de	14
 dartscorner.eu	dartscorner.eu	16
 dartsilverltd.co.uk	Dart Silver Ltd	6
 dartsonline.com.au	dartsonline.com.au	14
+dartswarehouse.de	dartswarehouse.de	26
 darty.pt	Darty	22
 darujrastlinu.sk	Darujrastlinu	4
 darunet.com	Darunet	4
@@ -77552,7 +77554,7 @@ doaainspiringdesigns.com	Doaa inspiring Designs	6
 doabameatshop.ca	Doaba Meat Shop	6
 dobbersports.com	Dobbersports	4
 dobeikuchulu.com	Dobeikuchulu	4
-dobell.co.uk	dobell.co.uk	25
+dobell.co.uk	dobell.co.uk	28
 dobermancoaching.myshopify.com	Doberman Coaching	10
 dobettercollective.com	Dobettercollective	4
 dobi-smart-shop.myshopify.com	DOBI	10
@@ -78589,7 +78591,7 @@ drena-max.store	DrenaMax	22
 drenched-in-jewels.myshopify.com	DRENCHED IN JEWELS	10
 dreo.com	DREO	22
 dresden-titans-onlineshop.myshopify.com	Dresden Titans Onlineshop	10
-dresdendolls.com	The Dresden Dolls	22
+dresdendolls.com	The Dresden Dolls	9
 dress-for-less.de	dress-for-less.de	17
 dressbarn.com	Dressbarn	22
 dressbellhouse.myshopify.com	dressbellhouse	10
@@ -115016,6 +115018,7 @@ levinsonleathergoods.com	Levinson Leather Goods	22
 levis.co.nz	Levi’s® Australia & New Zealand	22
 levis.com.au	levis.com.au	14
 levisdiscountfurniture.com	levisdiscountfurniture.com	14
+levisons.co.za	levisons.co.za	14
 levitara.lt	Levitara	22
 levitara.lv	levitara.lv	14
 levitate-brand.myshopify.com	Levitate Brand	8
@@ -119802,7 +119805,7 @@ makeupbymario.com	MAKEUP BY MARIO	24
 makeupchari.com	Makeup Chari	6
 makeupcityshop.com	Makeup City Pakistan	22
 makeupden.net	Makeup Den	6
-makeuperaser.com	The Original MakeUp Eraser	22
+makeuperaser.com	The Original MakeUp Eraser	9
 makeupgallery.pk	Makeup gallery	22
 makeupgeek.com	Makeup Geek	22
 makeupkonna.com	Makeupkonna	4
@@ -120485,7 +120488,7 @@ march-lab.com	MARCH LA.B	22
 march-llc.myshopify.com	March,llc	10
 march16design-369.myshopify.com	March6teen	10
 marche-rue-dix.myshopify.com	Marche Rue Dix	10
-marche.com.br	marche.com.br	14
+marche.com.br	marche.com.br	1
 marchesgroup.co.uk	Marches Group	6
 marchesi-pancrazi.myshopify.com	Marchesi Pancrazi	10
 marchesi1824.com	Marchesi 1824	26
@@ -126339,6 +126342,7 @@ moroccoshoes.com	MoroccoShoes	6
 morochooaxaca.myshopify.com	MOROCHO	10
 morokosian.myshopify.com	唐土庵いさみや	10
 morongo-to-go.myshopify.com	Morongo-to-go	10
+moroso.com	moroso.com	18
 morph.com.ar	morph.com.ar	8
 morphe.com	Morphe US	22
 morpheabed.com	Morphea	24
@@ -140355,7 +140359,7 @@ planetpopworld.com	Planetpopworld	4
 planetrack.ai	planetrack.ai	10
 planetreed.london	PlanetReed.London	10
 planetrevive.com.au	Planet Revive	6
-planetrhinestone.com	Planet Rhinestone	24
+planetrhinestone.com	Planet Rhinestone	9
 planetshooters.com	Planet Shooters	24
 planetspick.com	Planet's Pick	6
 planeturf.com	Planet Urf Entertainment	6
@@ -141469,7 +141473,7 @@ portrait-memories-8339.myshopify.com	Portrait Memories	10
 portrait-sessions.myshopify.com	Portrait Sessions	10
 portretart.pl	👑 Portret Art	22
 portricheyfurnitureoutlet.com	portricheyfurnitureoutlet.com	14
-portronics.com	Portronics	22
+portronics.com	Portronics	8
 ports-and-company.myshopify.com	Ports and Company	10
 portsidepickle.myshopify.com	Portside Pickle	10
 portugalist.com	portugalist.com	1
@@ -141487,7 +141491,7 @@ poseidon-adventures-myscubashop.myshopify.com	Poseidon Adventures - MyScubaShop	
 poseidon-water-systems.myshopify.com	Poseidon Water Systems	10
 poseidonbogota.com	Poseidon Bike	24
 poseidonmarine.eu	Poseidon Marine	22
-poseidonstandup.com	POSEIDON SUP, SURF and FOIL BOARDS	24
+poseidonstandup.com	POSEIDON SUP, SURF and FOIL BOARDS	9
 posetefagaras.ro	posetefagaras.ro	1
 posey-and-pence.myshopify.com	Maple Street Press	10
 posh-as-cushions.myshopify.com	Posh As Cushions	10
@@ -144755,7 +144759,7 @@ r0vhtw-eq.myshopify.com	Essential Soaks Bath Bomb 🙂 LLC	10
 r0w7xr-em.myshopify.com	スリムパック｜テープゴミの出ないPP袋	10
 r13.com	R13	24
 r14z91-jw.myshopify.com	Re-Vibe Wellness	10
-r1industriesoffroad.com	R1 Industries	24
+r1industriesoffroad.com	R1 Industries	9
 r1pipy-tb.myshopify.com	Aneumi Publications - Ed4medprac	10
 r1s-test.com	r1s-test.com	6
 r22merch.myshopify.com	Shop Rescue22	10
@@ -164034,7 +164038,7 @@ swissbeauty.in	swissbeauty.in	14
 swissbedding.myshopify.com	Swiss Bedding	10
 swissbotanic.com	Swiss Botanic	6
 swisschems.is	Swisschems	4
-swisscorner.co	swisscorner.co	17
+swisscorner.co	swisscorner.co	16
 swissdiamond.com	Swiss Diamond	22
 swisse.co.in	Swisse India	22
 swisse.com.au	swisse.com.au	14

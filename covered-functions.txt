@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,403 sites, generated 2026-12-29.
+# Every website Bowmark covers and the functions it has: 186,407 sites, generated 2026-12-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3002,6 +3002,7 @@
 = 7c2c9b08 get_collections#cb00b1ff get_product#904cb0ac get_storefronts#99a82ecf resolve_storefront#2a9e0814 search_products#1328aa79
 = 7c2f9013 feedback_order#995f019e feedback_user#35b94e58 get_order_result#cbbf1338 get_user_result#a326c138 screen_order#0ceb0714 screen_user#dc95f3f7
 = 7c34cbc8 about#daea6ffc ad_settings#99d2115c application_status#f7b73a7a apply#9a4db063 integration#f7b73a7a
+= 7c38881f getAccount getArticle getAuthor getLiveUpdates getPhotoGallery getTodayInHistory getVideo listFactChecks listLatestNews listNewsletters listPodcasts listPressReleases listSectionArticles listSections listTopicArticles listVideos searchArticles
 = 7c3aa99f authenticate#6145939a get_alerts_config#969b880b get_antiddos_events#7eb17049 get_backend_histogram#1b1b9227 get_bot_mitigation_events#7f98a563 get_cdn_ip_ranges#a83617cd get_company_services#ef8e3ac0 get_consumption#c96be93f get_current_user#75fd59fe get_delivery_histogram#7c8eaad0 get_historic_traffic#45f5ecc9 get_ip_info#2099640b get_ja3_info#3b2607f0 get_purge_history#fa0f894e get_security_report#4ffe6aff get_site#2eb7a6e3 get_site_config#8bab3b66 get_waf_config#3dd69736 get_waf_events#47cadcb0 list_backends#d5b95255 list_sites#e5b1c3fd list_users#05e0f845 query_antiddos_stats#1dd5f9d2 query_backend_stats#f33c1a76 query_bot_mitigation_stats#a6a98fb8 query_delivery_stats#827ccbb4 query_waf_stats#22674b5b switch_company#d1c93334
 = 7c3d5c17 createCart#50771620 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmMostviewedBundlePacks#0b657af3 listAmMostviewedGroups#9631576d listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listPromoProducts#dc97b874 read#89fc1575 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 7c41f920 get_image#2992638e search_image_tools#f11d9a88 search_images#abe26af5
@@ -4788,7 +4789,6 @@
 = c4074c82 answer_editor_question#d668893d ask_research_question#0d3c6e87 create_document#a7de0355 detect_ai_text#65887a02 edit_document#87d7bcd5 export_citations#22dc192c export_document#95e82c5f find_documents#b9580240 find_related_papers#3e492a81 get_journal#32e584c0 get_paper#4c060f70 get_research_answer#d65c3e10 get_upload_link#a6449078 list_library#3f668f66 list_reports#d9ea28cf read_document#c09f599c recommend_journals#6180a5bf save_to_library#79e2fb31 search_papers#5067ebdf verify_references#0981a4f8
 = c4117bd6 getCachedCurrency#36bfe66c getDependencyState#c486a81e getPage#2281b221 getProduct#1f2df331 getProductFinalPrice#d19a5075 getStoreInfo#36bfe66c getSwatchMediaData#d4c79257 listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#36a4c14e listAmbrandslider#3d4dc30e listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#4d58e65d resolveUrl#2ae161e6 searchProducts#aa0971cf
 = c43330b5 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#a03a732a read#2de71608 resolveUrl#2ae161e6 searchProducts#a44252cf
-= c43826b2 getArticle getAuthor getLiveUpdates getPhotoGallery getTodayInHistory getVideo listFactChecks listLatestNews listNewsletters listPodcasts listPressReleases listSectionArticles listSections listTopicArticles listVideos searchArticles
 = c43e2f32 compare_products#8affa5ec scenario_products#756da4a5 search_products#cd3fb1aa select_products#ea1f2677
 = c442b69b getCategory#df8d5080 getComment#15b50bce getComponent#c9bd3d05 getContentNode#589a6dc4 getGlobalStylesheet#f5b318ac getNode#f25cfcc3 listCategories#b62a4dd8 listComponents#2ae9aadc listContentNodes#b62a4dd8 listContentTypes#53901ac2 listMediaItems#b62a4dd8 listMenuItems#b62a4dd8 listMenus#b62a4dd8 listPages#d4d83afd listPlugins#d4d83afd listPostFormats#d4d83afd listPosts#d4d83afd listRegisteredScripts#d4d83afd listRegisteredStylesheets#d4d83afd listRevisions#d4d83afd listTags#d4d83afd listTaxonomies#1b6b05a9 listTerms#d4d83afd listThemes#1b6b05a9 read#b45eeef1
 = c44fbb86 getChatData#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c getTrackingData#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#30abff65 resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
@@ -56395,7 +56395,7 @@ apnafurniture.pk	bbc58b40
 apnakolkatafashion.com	bb34c1bd
 apnaphoto.in	bb34c1bd
 apnarecipe.com	b91708a4
-apnews.com	c43826b2
+apnews.com	7c38881f
 apntools.com	05a9bb9e
 apocalypsevinyl.com	bbc58b40
 apocalyptic-witchcraft.myshopify.com	a9af6443
@@ -73413,6 +73413,7 @@ cherryaffairs.com	97e5c747
 cherryaffairs.sg	bbc58b40
 cherryblossomsquilting.com	bb34c1bd
 cherrybombfitness1.myshopify.com	a9af6443
+cherrybox.gr	da39a3ee
 cherryclassics.com	bbc58b40
 cherrycloset.in	05a9bb9e
 cherrycutlery.com	bb34c1bd
@@ -80483,6 +80484,7 @@ dartscorner.de	97e5c747
 dartscorner.eu	e6c30c75
 dartsilverltd.co.uk	bb34c1bd
 dartsonline.com.au	97e5c747
+dartswarehouse.de	da39a3ee
 darty.pt	bbc58b40
 darujrastlinu.sk	05a9bb9e
 darunet.com	05a9bb9e
@@ -121213,6 +121215,7 @@ levinsonleathergoods.com	bbc58b40
 levis.co.nz	bbc58b40
 levis.com.au	97e5c747
 levisdiscountfurniture.com	97e5c747
+levisons.co.za	da39a3ee
 levitara.lt	bbc58b40
 levitara.lv	97e5c747
 levitate-brand.myshopify.com	61e64875
@@ -132536,6 +132539,7 @@ moroccoshoes.com	bb34c1bd
 morochooaxaca.myshopify.com	a9af6443
 morokosian.myshopify.com	a9af6443
 morongo-to-go.myshopify.com	a9af6443
+moroso.com	da39a3ee
 morph.com.ar	06f08d57
 morphe.com	bbc58b40
 morpheabed.com	a8234137
@@ -147666,7 +147670,7 @@ portrait-memories-8339.myshopify.com	a9af6443
 portrait-sessions.myshopify.com	a9af6443
 portretart.pl	bbc58b40
 portricheyfurnitureoutlet.com	97e5c747
-portronics.com	bbc58b40
+portronics.com	61e64875
 ports-and-company.myshopify.com	a9af6443
 portsidepickle.myshopify.com	a9af6443
 portugalist.com	c96df784

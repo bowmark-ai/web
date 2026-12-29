@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8e28f80db4415478ce529a6df0e22d2c6c1a499a8b6fa9cde4d588c528eaf264
-// 103 capabilities, 1361 providers, 8769 typed functions, 20 refused.
+// Manifest version: 99a1704a642834d844f2749e69859fe4df2d67951e46dfb12addb9286d8123b9
+// 103 capabilities, 1361 providers, 8770 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,121 sites under bowmark.sites, 690,562 functions, sharing 7,010 interface(s).
 //
@@ -17428,6 +17428,11 @@ interface ListFactChecksArgs {
   limit?: number;
 }
 
+interface ApAccount {
+  email: string;
+  trackingId: string | null;
+}
+
 interface ApNewsletter {
   title: string;
   description: string | null;
@@ -17542,6 +17547,12 @@ interface ApHistoryEvent {
    * newsletters from the Associated Press.
    */
   interface Unit {
+    /**
+     * Reads the signed-in caller's AP News account: email address and AP's tracking id. Needs the
+     * caller signed in to apnews.com.
+     */
+    getAccount(opts?: ConnectionOption): Promise<ApAccount>;
+
     /**
      * Lists the stories on the apnews.com homepage right now (title, article url, last-updated
      * time), in page order. `limit` defaults to 30, max 200.
