@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 4204ed94cfdd5f1b41c16b64d1db5de83641f9855cc5284eda631717502c57dc
-// 8773 checked, 20 unchecked.
+// Manifest version: f5ca53126825203cd16b59973eebe5694cb294f85e6af156606d9e8e7331db9b
+// 8775 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "4204ed94cfdd5f1b41c16b64d1db5de83641f9855cc5284eda631717502c57dc",
+  "version": "f5ca53126825203cd16b59973eebe5694cb294f85e6af156606d9e8e7331db9b",
   "units": {
     "address_validation": {
       "defs": {
@@ -68493,6 +68493,92 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "listTours": "0b2c2a25add77f2a",
         "getTour": "61e4cd1e8e428537"
+      }
+    },
+    "providers.cruiseline_com": {
+      "defs": {
+        "ResolveShipArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ShipReviewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "ship",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "verified"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "recent"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "helpful"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "photos"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getShipReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ShipReviewsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "resolveShip": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ResolveShipArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getShipReviews": "1a45404472bf6204",
+        "resolveShip": "5a163699ed43c811"
       }
     },
     "providers.crunchbase": {

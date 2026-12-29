@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 4204ed94cfdd5f1b41c16b64d1db5de83641f9855cc5284eda631717502c57dc
-# 103 capabilities, 1364 providers, 8773 typed functions, 20 refused.
+# Manifest version: f5ca53126825203cd16b59973eebe5694cb294f85e6af156606d9e8e7331db9b
+# 103 capabilities, 1365 providers, 8775 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -34817,6 +34817,58 @@ class Prv_cruiselakegeneva_CruiseLakeGenevaTourDetail_Out_highlights_item_Out(Ty
 class Prv_cruiselakegeneva_CruiseLakeGenevaTourDetail_Out_faqs_item_Out(TypedDict):
     question: str
     answer: str
+
+class Prv_cruiseline_com_ShipReviewsArgs_In(TypedDict):
+    ship: str
+    page: NotRequired[float]
+    sort: NotRequired[Literal["verified"] | Literal["recent"] | Literal["helpful"] | Literal["photos"]]
+
+class Prv_cruiseline_com_ShipReviews_Out(TypedDict):
+    ship: str
+    rating: float | None
+    ratingCount: float | None
+    ratingBreakdown: list[Prv_cruiseline_com_ShipReviews_Out_ratingBreakdown_item_Out]
+    summary: str | None
+    total: float | None
+    reviews: list[Prv_cruiseline_com_Review_Out]
+    url: str
+    page: float
+    pageCount: float | None
+    returned: float
+    hasMore: bool
+    sort: Literal["verified"] | Literal["recent"] | Literal["helpful"] | Literal["photos"]
+
+class Prv_cruiseline_com_ShipReviews_Out_ratingBreakdown_item_Out(TypedDict):
+    stars: float
+    count: float
+
+class Prv_cruiseline_com_Review_Out(TypedDict):
+    id: str
+    url: str
+    rating: float | None
+    title: str
+    author: str | None
+    verified: bool
+    sailDate: str | None
+    traveledAs: str | None
+    destination: str | None
+    text: str
+    helpfulVotes: float | None
+    commentCount: float
+
+class Prv_cruiseline_com_ResolveShipArgs_In(TypedDict):
+    name: str
+
+class Prv_cruiseline_com_resolveShip_return_Out(TypedDict):
+    query: str
+    matches: list[Prv_cruiseline_com_Ship_Out]
+
+class Prv_cruiseline_com_Ship_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+    rating: float | None
+    reviewCount: float | None
 
 class Prv_crunchbase_RecentFundingRoundsArgs_In(TypedDict):
     weeks: NotRequired[float]
@@ -164416,6 +164468,20 @@ class Prv_cruiselakegeneva(Protocol):
         reserve. `slug` comes from listTours(). THROWS on an unknown slug.
         """
 
+class Prv_cruiseline_com(Protocol):
+    """Cruise ship ratings and traveler reviews from cruiseline.com: a ship's overall score,
+    star breakdown, review summary and the reviews themselves (sail date, traveler type,
+    verified flag), by ship name or url.
+    """
+
+    async def getShipReviews(self, args: Prv_cruiseline_com_ShipReviewsArgs_In, /) -> Prv_cruiseline_com_ShipReviews_Out:
+        """A cruise ship's cruiseline.com rating, star breakdown, review summary and 20 traveler
+        reviews per page, by ship name or ship/reviews url.
+        """
+
+    async def resolveShip(self, args: Prv_cruiseline_com_ResolveShipArgs_In, /) -> Prv_cruiseline_com_resolveShip_return_Out:
+        """Find cruiseline.com's ships by name, with each one's rating and review count."""
+
 class Prv_crunchbase(Protocol):
     """Crunchbase — which startups raised money this week (the week's biggest U.S. rounds with
     amount, round type, lead investors and the company's Crunchbase slug), Crunchbase News
@@ -215465,6 +215531,7 @@ class BowmarkProviders(Protocol):
     creditcards: Prv_creditcards
     crtc_applications: Prv_crtc_applications
     cruiselakegeneva: Prv_cruiselakegeneva
+    cruiseline_com: Prv_cruiseline_com
     crunchbase: Prv_crunchbase
     crunchyroll: Prv_crunchyroll
     crutchfield: Prv_crutchfield
