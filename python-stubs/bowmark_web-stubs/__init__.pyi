@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f5ca53126825203cd16b59973eebe5694cb294f85e6af156606d9e8e7331db9b
+# Manifest version: 7f69e7f2f6a5267bf6ddfffb729f4b69f346bb199bfe6f91286eb823fbd45d91
 # 103 capabilities, 1365 providers, 8775 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -9156,6 +9156,8 @@ class Prv_alibaba_alibabaOrder_Out(TypedDict):
     products: list[Prv_alibaba_alibabaOrderProduct_Out]
     productCount: float | None
     productsComplete: bool | None
+    paidAt: str | None
+    documents: list[Prv_alibaba_alibabaOrderDocument_Out]
     url: str | None
 
 class Prv_alibaba_alibabaOrder_Out_supplier_Out(TypedDict):
@@ -9172,6 +9174,11 @@ class Prv_alibaba_alibabaOrderProduct_Out(TypedDict):
     unit: str | None
     unitPrice: float | None
     imageUrl: str | None
+    url: str | None
+
+class Prv_alibaba_alibabaOrderDocument_Out(TypedDict):
+    kind: Literal["invoice"] | Literal["receipt"]
+    ready: bool
     url: str | None
 
 class Prv_alibaba_alibabaGetOrderArgs_In(TypedDict):
@@ -9244,15 +9251,84 @@ class Prv_alibaba_alibabaOrderDetail_Out_history_item_Out(TypedDict):
     at: str | None
     action: str | None
 
+class Prv_alibaba_alibabaSavedItems_Out(TypedDict):
+    url: str
+    title: str | None
+    products: list[Prv_alibaba_alibabaSavedItems_Out_products_u0_item_Out] | None
+    suppliers: list[Prv_alibaba_alibabaSavedItems_Out_suppliers_u0_item_Out] | None
+    totalProducts: float | None
+    totalSuppliers: float | None
+    coverage: Prv_alibaba_ListCoverage_Out
+    html: str
+
+class Prv_alibaba_alibabaSavedItems_Out_products_u0_item_Out(TypedDict):
+    productId: str | None
+    name: str | None
+    price: str | None
+    minOrder: str | None
+    imageUrl: str | None
+    url: str | None
+
+class Prv_alibaba_alibabaSavedItems_Out_suppliers_u0_item_Out(TypedDict):
+    companyId: str | None
+    companyName: str | None
+    url: str | None
+
 class Prv_alibaba_alibabaAccountPage_Out(TypedDict):
     url: str
     title: str | None
     html: str
 
+class Prv_alibaba_alibabaInvoiceList_Out(TypedDict):
+    url: str
+    title: str | None
+    orders: list[Prv_alibaba_alibabaInvoiceList_Out_orders_u0_item_Out] | None
+    totalCount: float | None
+    coverage: Prv_alibaba_ListCoverage_Out | None
+    html: str | None
+
+class Prv_alibaba_alibabaInvoiceList_Out_orders_u0_item_Out(TypedDict):
+    orderId: str
+    supplier: str | None
+    status: str | None
+    currency: str | None
+    total: float | None
+    paid: float | None
+    paidAt: str | None
+    documents: list[Prv_alibaba_alibabaOrderDocument_Out]
+
 class Prv_alibaba_alibabaCart_Out(TypedDict):
     itemCount: float | None
+    totalQuantity: float | None
+    currency: str | None
     totalProductPrice: str | None
-    groups: list[Any]
+    productsTotal: float | None
+    shippingFee: float | None
+    discount: float | None
+    total: float | None
+    groups: list[Prv_alibaba_alibabaCart_Out_groups_item_Out]
+
+class Prv_alibaba_alibabaCart_Out_groups_item_Out(TypedDict):
+    supplier: Prv_alibaba_alibabaCart_Out_groups_item_Out_supplier_Out
+    items: list[Prv_alibaba_alibabaCartItem_Out]
+
+class Prv_alibaba_alibabaCart_Out_groups_item_Out_supplier_Out(TypedDict):
+    aliId: str | None
+    companyName: str | None
+    url: str | None
+
+class Prv_alibaba_alibabaCartItem_Out(TypedDict):
+    productId: str | None
+    skuId: str | None
+    name: str | None
+    variant: str | None
+    quantity: float | None
+    unit: str | None
+    unitPrice: float | None
+    amount: float | None
+    available: bool
+    imageUrl: str | None
+    url: str | None
 
 class Prv_alibaba_alibabaGetThreadArgs_In(TypedDict):
     conversationId: str
@@ -26782,6 +26858,7 @@ class Prv_chatgpt_Conversation_Out(TypedDict):
     createTime: str | None
     updateTime: str | None
     gptId: str | None
+    projectId: str | None
     messages: list[Prv_chatgpt_ConversationMessage_Out]
 
 class Prv_chatgpt_ConversationMessage_Out(TypedDict):
@@ -26853,6 +26930,7 @@ class Prv_chatgpt_ScheduledTask_Out(TypedDict):
     schedule: str | None
     nextRun: str | None
     enabled: bool
+    conversationId: str | None
 
 class Prv_chatgpt_LibraryImage_Out(TypedDict):
     id: str
@@ -129625,6 +129703,7 @@ class Prv_tiktok_FollowUserArgs_In(TypedDict):
 
 class Prv_tiktok_followUser_return_Out(TypedDict):
     followed: bool
+    requested: bool
 
 class Prv_tiktok_UnfollowUserArgs_In(TypedDict):
     userId: str
@@ -152717,24 +152796,31 @@ class Prv_alibaba(Protocol):
         Pauses for sign-in when needed.
         """
 
-    async def listSavedItems(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaAccountPage_Out:
-        """The signed-in caller's saved (favourited) products page (raw). Pauses for sign-in when
-        the caller has none.
+    async def listSavedItems(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaSavedItems_Out:
+        """The signed-in caller's saved (favourited) products: how many, and the newest ones with
+        price, minimum order and link, plus the newest saved suppliers. alibaba.com names only
+        the newest few here; `url` opens the whole list. Pauses for sign-in when the caller has
+        none.
         """
 
     async def listRfqs(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaAccountPage_Out:
-        """The signed-in caller's requests for quotation (raw page). Pauses for sign-in when the
-        caller has none.
+        """The signed-in caller's requests for quotation: the site's own page, raw. Its list is
+        drawn by a script, so `html` may hold no rows; the answer says so. Pauses for sign-in
+        when the caller has none.
         """
 
-    async def listInvoices(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaAccountPage_Out:
-        """The signed-in caller's invoices for past orders (raw page). Pauses for sign-in when the
-        caller has none.
+    async def listInvoices(self, args: Prv_alibaba_alibabaListOrdersArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaInvoiceList_Out:
+        """Invoices and receipts of the signed-in caller's orders, ten orders at a time, newest
+        first: per order its number, supplier, status, amount paid, the day it was paid, and
+        each document with whether it is ready and the link that opens it signed in. Takes the
+        same `from`, `to`, `query` and `after` as listOrders. Pauses for sign-in when the caller
+        has none.
         """
 
     async def getCart(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaCart_Out:
-        """The signed-in caller's shopping cart: item count, total and the supplier groups. Pauses
-        for sign-in when the caller has none.
+        """The signed-in caller's shopping cart: line and piece counts, products total, shipping,
+        discount and total, and per supplier each product with variant, quantity and price.
+        Pauses for sign-in when the caller has none.
         """
 
     async def listConversations(self, args: Prv_alibaba_alibabaListConversationsArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaConversationList_Out:
@@ -160990,10 +161076,10 @@ class Prv_chatgpt(Protocol):
         """
 
     async def listProjects(self, opts: ConnectionOption | None = None, /) -> list[Prv_chatgpt_ProjectSummary_Out]:
-        """The caller's own ChatGPT projects — g-p-… id, name and the newest conversations filed
-        under each; pass an id to getProject. Needs the caller signed in to chatgpt.com through
-        the relay; the run pauses for a sign-in link when they are not. THROWS
-        `ChatGPTSessionError` when the saved sign-in has expired.
+        """The caller's ChatGPT projects, every one in the sidebar, shared ones included — g-p-…
+        id, name and the newest conversations filed under each; pass an id to getProject. Needs
+        the caller signed in to chatgpt.com through the relay; the run pauses for a sign-in link
+        when they are not. THROWS `ChatGPTSessionError` when the saved sign-in has expired.
         """
 
     async def getProject(self, idOrUrl: str, opts: Prv_chatgpt_getProject_opts_In | None = None, connectionOpts: ConnectionOption | None = None, /) -> Prv_chatgpt_ProjectDetail_Out:
@@ -206507,25 +206593,23 @@ class Prv_tiktok(Protocol):
 
     async def followUser(self, args: Prv_tiktok_FollowUserArgs_In, opts: ConnectionOption | None = None, /) -> Prv_tiktok_followUser_return_Out:
         """Follow a creator as the signed-in caller. Takes the userId and secUid off getProfile's
-        result, not a username — TikTok's follow endpoint keys on both. Writes via POST to
-        /api/follow/user/ with the caller's session cookies, no browser. The caller signs in
-        through the auth relay; Bowmark never signs up on this site. Returns a confirmation of
-        the follow.
+        result, not a username — TikTok's follow endpoint keys on both. Made with the caller's
+        own sign-in, and done only when TikTok says so. The caller signs in through the auth
+        relay; Bowmark never signs up on this site. Returns a confirmation of the follow.
         """
 
     async def unfollowUser(self, args: Prv_tiktok_UnfollowUserArgs_In, opts: ConnectionOption | None = None, /) -> Prv_tiktok_unfollowUser_return_Out:
         """Unfollow a creator as the signed-in caller, the reverse of followUser. Takes the userId
-        and secUid off getProfile's result, not a username. Writes via POST to /api/follow/user/
-        with type=0 (following uses type=1) and the caller's session cookies, no browser. The
-        caller signs in through the auth relay; Bowmark never signs up on this site. Returns a
-        confirmation of the unfollow.
+        and secUid off getProfile's result, not a username. Made with the caller's own sign-in,
+        and done only when TikTok says so. The caller signs in through the auth relay; Bowmark
+        never signs up on this site. Returns a confirmation of the unfollow.
         """
 
     async def bookmarkVideo(self, args: Prv_tiktok_BookmarkVideoArgs_In, opts: ConnectionOption | None = None, /) -> Prv_tiktok_bookmarkVideo_return_Out:
         """Save a video to the signed-in caller's own Favorites/bookmarks. Takes a video reference
-        — a full video URL or a bare video id. Writes via POST to /api/collect/item/ with the
-        caller's session cookies, no browser. The caller signs in through the auth relay;
-        Bowmark never signs up on this site. Returns a confirmation of the save.
+        — a full video URL or a bare video id. Made with the caller's own sign-in, and done only
+        when TikTok says so. The caller signs in through the auth relay; Bowmark never signs up
+        on this site. Returns a confirmation of the save.
         """
 
     async def deleteVideo(self, args: Prv_tiktok_DeleteVideoArgs_In, opts: ConnectionOption | None = None, /) -> Prv_tiktok_deleteVideo_return_Out:

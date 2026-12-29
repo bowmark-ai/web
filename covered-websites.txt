@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,463 sites, generated 2026-12-29.
+# Every website Bowmark covers: 186,464 sites, generated 2026-12-29.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -78898,7 +78898,7 @@ dropshipping-orange.myshopify.com	DropShipping Orange	10
 dropshipprint.com.au	Drop Ship Printing Australia	4
 dropsize.store	Dropsize	22
 drorthooil.com	Dr. Ortho	22
-drosiba.lv	Datu Drošība	22
+drosiba.lv	Datu Drošība	8
 drosolutions.com	Dr. O. Solutions for Natural Health	6
 drou-electronics-store.myshopify.com	Drou - Electronics Store Shopify 2.0 Theme	10
 drownedworldrecords.com	Drowned World Records	22
@@ -116560,7 +116560,7 @@ livingshapes.in	livingshapes.in	14
 livingskygrains.myshopify.com	Living Sky Grains	10
 livingspace.co.nz	Living Space NZ	6
 livingspaces.com	livingspaces.com	1
-livingstone.com.au	Livingstone	22
+livingstone.com.au	Livingstone	9
 livingstones.co.za	Livingstones Garden & Home	6
 livingthecurvylife.myshopify.com	Living The Curvy Life	10
 livingwaters.com	Livingwaters	4
@@ -119122,7 +119122,7 @@ madelinemacgregorart.com	Madeline MacGregor Art	6
 madelynann.myshopify.com	MADELYN ANN	10
 mademensgrooming-com.myshopify.com	Made™	10
 mademinimal.com.au	Made Minimal	4
-mademoisellechauvin.fr	MADEMOISELLE CHAUVIN	9
+mademoisellechauvin.fr	MADEMOISELLE CHAUVIN	22
 mademoiselleculotte.com	Mademoiselle Culotte	22
 mademoiselleculottee-com.myshopify.com	Mademoiselle Culottée	10
 mademoisellemacaron.co.uk	Mademoiselle Macaron	22
@@ -136882,6 +136882,7 @@ pangeareptile.com	Pangea Reptile LLC	24
 pangeia96.com.br	pangeia96.com.br	8
 panglobalplants.com	Pan Global Plants	6
 pangolin.com	pangolin.com	14
+pangolin.net	pangolin.net	6
 pangolincom.myshopify.com	Pangolin Laser Systems	10
 pangolinonline.com	Pangolin Online	6
 pangolinsecured.com	Pangolin Store	22

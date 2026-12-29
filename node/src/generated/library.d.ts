@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f5ca53126825203cd16b59973eebe5694cb294f85e6af156606d9e8e7331db9b
+// Manifest version: 7f69e7f2f6a5267bf6ddfffb729f4b69f346bb199bfe6f91286eb823fbd45d91
 // 103 capabilities, 1365 providers, 8803 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,179 sites under bowmark.sites, 691,223 functions, sharing 7,069 interface(s).
@@ -13636,6 +13636,12 @@ interface alibabaOrderProduct {
   url: string | null;
 }
 
+interface alibabaOrderDocument {
+  kind: "invoice" | "receipt";
+  ready: boolean; // false: the site names it but has not issued it yet
+  url: string | null; // opens it in a browser signed in as the buyer
+}
+
 interface alibabaOrder {
   orderId: string;
   status: string | null; // e.g. Waiting for supplier to ship
@@ -13653,6 +13659,8 @@ interface alibabaOrder {
   products: alibabaOrderProduct[];
   productCount: number | null; // products in the order; `products` has one line per variant
   productsComplete: boolean | null; // false when the list page left products or variants out; getOrder has them all
+  paidAt: string | null; // the first payment
+  documents: alibabaOrderDocument[];
   url: string | null;
 }
 
@@ -13663,6 +13671,26 @@ interface alibabaOrderList {
   totalCount: number | null;
   coverage: ListCoverage | null;
   html: string | null; // the page itself, only when its data could not be read in full; null otherwise
+}
+
+interface alibabaInvoiceList {
+  url: string;
+  title: string | null;
+  orders: { orderId: string; supplier: string | null; status: string | null; currency: string | null; total: number | null; paid: number | null; paidAt: string | null; documents: alibabaOrderDocument[] /* empty when the site offers none, e.g. an order not paid yet */ }[] | null;
+  totalCount: number | null; // orders, with documents or not
+  coverage: ListCoverage | null;
+  html: string | null; // the page itself, only when its data could not be read in full; null otherwise
+}
+
+interface alibabaSavedItems {
+  url: string;
+  title: string | null;
+  products: { productId: string | null; name: string | null; price: string | null; minOrder: string | null; imageUrl: string | null; url: string | null }[] | null; // the newest few; null when the site did not say
+  suppliers: { companyId: string | null; companyName: string | null; url: string | null }[] | null;
+  totalProducts: number | null;
+  totalSuppliers: number | null;
+  coverage: ListCoverage; // of the saved products
+  html: string;
 }
 
 interface alibabaOrderDetail {
@@ -13707,10 +13735,30 @@ interface alibabaGetOrderArgs {
   orderId: string;
 }
 
+interface alibabaCartItem {
+  productId: string | null;
+  skuId: string | null;
+  name: string | null;
+  variant: string | null; // e.g. "color: White, package: OPP Bag"
+  quantity: number | null;
+  unit: string | null;
+  unitPrice: number | null; // after a promotion, as charged
+  amount: number | null; // the line's total
+  available: boolean;
+  imageUrl: string | null;
+  url: string | null;
+}
+
 interface alibabaCart {
-  itemCount: number | null;
-  totalProductPrice: string | null;
-  groups: unknown[]; // purchaseItemGroupList, as the site sends it
+  itemCount: number | null; // lines, one per variant
+  totalQuantity: number | null; // pieces
+  currency: string | null;
+  totalProductPrice: string | null; // as the page shows it, "$37.50"
+  productsTotal: number | null;
+  shippingFee: number | null; // after its discount
+  discount: number | null; // already taken off the amounts here
+  total: number | null; // of the ticked lines, without tax
+  groups: { supplier: { aliId: string | null; companyName: string | null; url: string | null }; items: alibabaCartItem[] }[]; // one per supplier
 }
 
 interface alibabaConversation {
@@ -13982,26 +14030,31 @@ interface ListCoverage {
     getOrder(args: alibabaGetOrderArgs, opts?: ConnectionOption): Promise<alibabaOrderPage>;
 
     /**
-     * The signed-in caller's saved (favourited) products page (raw). Pauses for sign-in when the
-     * caller has none.
+     * The signed-in caller's saved (favourited) products: how many, and the newest ones with
+     * price, minimum order and link, plus the newest saved suppliers. alibaba.com names only the
+     * newest few here; `url` opens the whole list. Pauses for sign-in when the caller has none.
      */
-    listSavedItems(opts?: ConnectionOption): Promise<alibabaAccountPage>;
+    listSavedItems(opts?: ConnectionOption): Promise<alibabaSavedItems>;
 
     /**
-     * The signed-in caller's requests for quotation (raw page). Pauses for sign-in when the caller
-     * has none.
+     * The signed-in caller's requests for quotation: the site's own page, raw. Its list is drawn
+     * by a script, so `html` may hold no rows; the answer says so. Pauses for sign-in when the
+     * caller has none.
      */
     listRfqs(opts?: ConnectionOption): Promise<alibabaAccountPage>;
 
     /**
-     * The signed-in caller's invoices for past orders (raw page). Pauses for sign-in when the
-     * caller has none.
+     * Invoices and receipts of the signed-in caller's orders, ten orders at a time, newest first:
+     * per order its number, supplier, status, amount paid, the day it was paid, and each document
+     * with whether it is ready and the link that opens it signed in. Takes the same `from`, `to`,
+     * `query` and `after` as listOrders. Pauses for sign-in when the caller has none.
      */
-    listInvoices(opts?: ConnectionOption): Promise<alibabaAccountPage>;
+    listInvoices(args?: alibabaListOrdersArgs, opts?: ConnectionOption): Promise<alibabaInvoiceList>;
 
     /**
-     * The signed-in caller's shopping cart: item count, total and the supplier groups. Pauses for
-     * sign-in when the caller has none.
+     * The signed-in caller's shopping cart: line and piece counts, products total, shipping,
+     * discount and total, and per supplier each product with variant, quantity and price. Pauses
+     * for sign-in when the caller has none.
      */
     getCart(opts?: ConnectionOption): Promise<alibabaCart>;
 
@@ -39861,7 +39914,7 @@ interface ChatGPTAccount {
   id: string | null;
   email: string | null;
   name: string | null;
-  plan: string | null;
+  plan: string | null; // the site's word, e.g. "free", "plus", "pro"
 }
 
 interface GPTSummary {
@@ -39927,6 +39980,7 @@ interface Conversation {
   createTime: string | null;
   updateTime: string | null;
   gptId: string | null;
+  projectId: string | null; // g-p-… id; pass to getProject
   messages: ConversationMessage[]; // The visible thread, oldest first.
 }
 
@@ -39987,6 +40041,7 @@ interface ScheduledTask {
   schedule: string | null; // The recurrence the site stores, e.g. "FREQ=DAILY".
   nextRun: string | null;
   enabled: boolean;
+  conversationId: string | null; // the chat it writes to
 }
 
 interface LibraryImage {
@@ -40226,10 +40281,10 @@ interface ListCoverage {
     getConversation(idOrUrl: string, opts?: ConnectionOption): Promise<Conversation>;
 
     /**
-     * The caller's own ChatGPT projects — g-p-… id, name and the newest conversations filed under
-     * each; pass an id to getProject. Needs the caller signed in to chatgpt.com through the relay;
-     * the run pauses for a sign-in link when they are not. THROWS `ChatGPTSessionError` when the
-     * saved sign-in has expired.
+     * The caller's ChatGPT projects, every one in the sidebar, shared ones included — g-p-… id,
+     * name and the newest conversations filed under each; pass an id to getProject. Needs the
+     * caller signed in to chatgpt.com through the relay; the run pauses for a sign-in link when
+     * they are not. THROWS `ChatGPTSessionError` when the saved sign-in has expired.
      */
     listProjects(opts?: ConnectionOption): Promise<ProjectSummary[]>;
 
@@ -187432,26 +187487,25 @@ interface ListCoverage {
 
     /**
      * Follow a creator as the signed-in caller. Takes the userId and secUid off getProfile's
-     * result, not a username — TikTok's follow endpoint keys on both. Writes via POST to
-     * /api/follow/user/ with the caller's session cookies, no browser. The caller signs in through
-     * the auth relay; Bowmark never signs up on this site. Returns a confirmation of the follow.
+     * result, not a username — TikTok's follow endpoint keys on both. Made with the caller's own
+     * sign-in, and done only when TikTok says so. The caller signs in through the auth relay;
+     * Bowmark never signs up on this site. Returns a confirmation of the follow.
      */
-    followUser(args: FollowUserArgs, opts?: ConnectionOption): Promise<{ followed: boolean }>;
+    followUser(args: FollowUserArgs, opts?: ConnectionOption): Promise<{ followed: boolean; requested: boolean /* a private account was asked instead; followed once its owner accepts */ }>;
 
     /**
      * Unfollow a creator as the signed-in caller, the reverse of followUser. Takes the userId and
-     * secUid off getProfile's result, not a username. Writes via POST to /api/follow/user/ with
-     * type=0 (following uses type=1) and the caller's session cookies, no browser. The caller
-     * signs in through the auth relay; Bowmark never signs up on this site. Returns a confirmation
-     * of the unfollow.
+     * secUid off getProfile's result, not a username. Made with the caller's own sign-in, and done
+     * only when TikTok says so. The caller signs in through the auth relay; Bowmark never signs up
+     * on this site. Returns a confirmation of the unfollow.
      */
     unfollowUser(args: UnfollowUserArgs, opts?: ConnectionOption): Promise<{ unfollowed: boolean }>;
 
     /**
      * Save a video to the signed-in caller's own Favorites/bookmarks. Takes a video reference — a
-     * full video URL or a bare video id. Writes via POST to /api/collect/item/ with the caller's
-     * session cookies, no browser. The caller signs in through the auth relay; Bowmark never signs
-     * up on this site. Returns a confirmation of the save.
+     * full video URL or a bare video id. Made with the caller's own sign-in, and done only when
+     * TikTok says so. The caller signs in through the auth relay; Bowmark never signs up on this
+     * site. Returns a confirmation of the save.
      */
     bookmarkVideo(args: BookmarkVideoArgs, opts?: ConnectionOption): Promise<{ bookmarked: boolean }>;
 

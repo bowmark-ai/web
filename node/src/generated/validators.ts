@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: f5ca53126825203cd16b59973eebe5694cb294f85e6af156606d9e8e7331db9b
+// Manifest version: 7f69e7f2f6a5267bf6ddfffb729f4b69f346bb199bfe6f91286eb823fbd45d91
 // 8775 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "f5ca53126825203cd16b59973eebe5694cb294f85e6af156606d9e8e7331db9b",
+  "version": "7f69e7f2f6a5267bf6ddfffb729f4b69f346bb199bfe6f91286eb823fbd45d91",
   "units": {
     "address_validation": {
       "defs": {
@@ -17939,6 +17939,14 @@ export const VALIDATORS: ValidatorTable = {
         ],
         "listInvoices": [
           {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "alibabaListOrdersArgs"
+            },
+            "optional": true
+          },
+          {
             "name": "opts",
             "schema": {
               "k": "object",
@@ -18144,32 +18152,32 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "46d386723ec47d34",
-        "searchByImage": "3560d415d4eb7a8a",
-        "getProduct": "046fbe2fcfd2242e",
-        "listCategories": "bbc2aece3b642249",
-        "getSuggestions": "d5f7d39097451fd8",
-        "listSuppliers": "cf8832f098c17751",
-        "getSupplier": "037ffa68fa381a88",
-        "getSupplierProfile": "3a0171b0f7c64715",
-        "getSupplierReviews": "bd74734e2a8a4417",
-        "getProductReviews": "70ab771b2c14928e",
-        "listSupplierProducts": "34924384e9c3e618",
-        "getProfile": "06df44aa53ad9e19",
-        "listMessages": "7567d20cd37fc345",
-        "listOrders": "4640408467ce390b",
-        "getOrder": "8713d8fea5205fa1",
-        "listSavedItems": "b874d0139d717c30",
-        "listRfqs": "b874d0139d717c30",
-        "listInvoices": "b874d0139d717c30",
-        "getCart": "7325b518a8955fe0",
-        "listConversations": "7567d20cd37fc345",
-        "getThread": "b259ca09347582f9",
-        "getAttachment": "c7fec1e17bdd86c0",
-        "replyToThread": "c723070ec3b6e0e8",
-        "contactSupplier": "2bc0bbd52dde5606",
-        "signup": "69dbf175485327ae",
-        "confirmSignup": "e1c2c06147752d77"
+        "searchProducts": "003de09cb82fbf84",
+        "searchByImage": "e77a098b90bf49e2",
+        "getProduct": "a8cba4110324fb23",
+        "listCategories": "bfa3612ef0f0011d",
+        "getSuggestions": "ef3a0ee869e70cbd",
+        "listSuppliers": "906819b7bff89e51",
+        "getSupplier": "37c6ceaa8d794799",
+        "getSupplierProfile": "3cf7fad99d6da25e",
+        "getSupplierReviews": "5c84d615d41d0316",
+        "getProductReviews": "345770bb9ff41e85",
+        "listSupplierProducts": "d9bb0432ca4014ce",
+        "getProfile": "2d25180347c51d14",
+        "listMessages": "d211c7d719e37a2c",
+        "listOrders": "5879fb9a438db560",
+        "getOrder": "ac1ca4775eb0257c",
+        "listSavedItems": "1b80866f04a46e57",
+        "listRfqs": "64c09b04a1989afb",
+        "listInvoices": "191a7fa2f6c653a6",
+        "getCart": "7351292c0d897213",
+        "listConversations": "d211c7d719e37a2c",
+        "getThread": "9af9e9dfb911c7cd",
+        "getAttachment": "54d09ab710853c75",
+        "replyToThread": "8ff02f8472519901",
+        "contactSupplier": "4fab1b09136e9f6b",
+        "signup": "7fecfa894f617e04",
+        "confirmSignup": "efc63d62493d1522"
       }
     },
     "providers.alibaba_1688": {
@@ -52064,39 +52072,39 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "shareConversation": "146049e8f52232a0",
-        "createProject": "86abcdd4fd0d6e50",
-        "generateImage": "f5b545a9ec71ee55",
-        "uploadFile": "b6bbf99627b0f8b0",
-        "createGPT": "73e4df2137b22bd5",
-        "updateCustomInstructions": "6a0c1609489488d1",
-        "moveConversationToProject": "c982c24af59d1c81",
-        "sendMessage": "3ae26d0dfeec60e6",
-        "pinGPT": "3489182b28683b65",
-        "requestDataExport": "4afb7bd70926b75e",
-        "rateResponse": "69f8702e3ebda4bb",
-        "renameConversation": "dd7fb94220f29837",
-        "archiveConversation": "9b838f63d6f4e64f",
-        "deleteConversation": "52f12613065f4f70",
-        "deleteMemory": "ad681c00a8fe731a",
-        "deleteSharedLink": "cc46ba46e6536336",
-        "getSharedConversation": "7969da564bf25ef3",
-        "getAccount": "b08944ff2329a9c1",
-        "searchGPTs": "313008dc3844aa93",
-        "getGPT": "a1c0c44e15f5543e",
-        "browseGPTStore": "8e16469342a67667",
-        "listConversations": "d1c6948115644268",
-        "searchConversations": "c3b2af5efae7edd0",
-        "getConversation": "577e8bb5b3808a39",
-        "listProjects": "61823b4737873262",
-        "getProject": "eab4cd3bedb573f1",
-        "listSharedLinks": "86f86f9b1bc2d8a0",
-        "getMemories": "9bb29f89f5f05c84",
-        "getCustomInstructions": "960e054f0aaf864d",
-        "listModels": "ba452afcd0faf650",
-        "listScheduledTasks": "cc2156704c3d9f0d",
-        "listLibraryImages": "b6119d1f894aeeb6",
-        "listMyGPTs": "18cf0ffccba2f557"
+        "shareConversation": "3f7a640da0ba8905",
+        "createProject": "93946e5e7009056e",
+        "generateImage": "9b13b0ba900e2332",
+        "uploadFile": "5e57a02d2ba68ddc",
+        "createGPT": "36d2f4a2d00a568c",
+        "updateCustomInstructions": "2c379b47c5cbef59",
+        "moveConversationToProject": "8cc7746bb45b4e49",
+        "sendMessage": "0405662dc5f63573",
+        "pinGPT": "465cd3c3993ae8a4",
+        "requestDataExport": "a866470815ea14fb",
+        "rateResponse": "eb4d48513c7ce4e1",
+        "renameConversation": "9dad65cc76de7d86",
+        "archiveConversation": "fa7aa55bc6ce477b",
+        "deleteConversation": "b63bcc2d16b6e33e",
+        "deleteMemory": "6ed45da132daeddb",
+        "deleteSharedLink": "12dcbd12e3f28d8a",
+        "getSharedConversation": "19bd122a951f8b80",
+        "getAccount": "c2f220c950dcdf53",
+        "searchGPTs": "a8d87180886c8ed2",
+        "getGPT": "fcb8bcd0f56de221",
+        "browseGPTStore": "e67015d7f178fb49",
+        "listConversations": "e478782460596df0",
+        "searchConversations": "86e49127bf108182",
+        "getConversation": "4b4b2420fc226925",
+        "listProjects": "1cd162ea9e9738c1",
+        "getProject": "50e73a2d329462b9",
+        "listSharedLinks": "1c447738e2345c83",
+        "getMemories": "d6e33b2c4522856a",
+        "getCustomInstructions": "3446bf604dbec4ed",
+        "listModels": "c529b38f05f8f002",
+        "listScheduledTasks": "cd3f80aa898f5ebd",
+        "listLibraryImages": "cfc8cb9066c21843",
+        "listMyGPTs": "0b113becaa701c69"
       }
     },
     "providers.cheapflights": {
@@ -274128,7 +274136,7 @@ export const VALIDATORS: ValidatorTable = {
         "unlikeVideo": "e07194f9c46bd42c",
         "postComment": "8a01356da0fe58bc",
         "deleteComment": "9d9e6289973dbc54",
-        "followUser": "2d633c9f852d81e7",
+        "followUser": "ec7a92eb05e4bf91",
         "unfollowUser": "0904c6a2db27fae2",
         "bookmarkVideo": "a70285ed7b880a12",
         "deleteVideo": "9a506f729ec2ea9a",
