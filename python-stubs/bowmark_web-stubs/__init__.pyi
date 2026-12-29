@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c18946d82d85d667ab95dec94ba3cf2f9bc692552e7aea277b294fbfb77f7cca
-# 103 capabilities, 1372 providers, 8798 typed functions, 20 refused.
+# Manifest version: 921ee8150317c13c07e4c46a428bec0d62205bcc40e854ce1ccc44fc18144fdd
+# 103 capabilities, 1372 providers, 8805 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -65798,6 +65798,54 @@ class Prv_homebay_HomebayProjectDetail_Out(TypedDict):
     url: str
     apartmentsUrl: str
 
+class Prv_homedepot_HomeDepotSuggestArgs_In(TypedDict):
+    query: str
+
+class Prv_homedepot_HomeDepotSuggestions_Out(TypedDict):
+    query: str
+    suggestions: list[Prv_homedepot_HomeDepotSuggestions_Out_suggestions_item_Out]
+
+class Prv_homedepot_HomeDepotSuggestions_Out_suggestions_item_Out(TypedDict):
+    term: str
+    url: str
+    categories: list[Prv_homedepot_HomeDepotSuggestions_Out_suggestions_item_Out_categories_item_Out]
+
+class Prv_homedepot_HomeDepotSuggestions_Out_suggestions_item_Out_categories_item_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_homedepot_HomeDepotFulfillmentArgs_In(TypedDict):
+    itemId: str
+    storeId: str
+    zip: NotRequired[str]
+
+class Prv_homedepot_HomeDepotFulfillment_Out(TypedDict):
+    itemId: str
+    storeId: str
+    zip: str | None
+    options: list[Prv_homedepot_HomeDepotFulfillment_Out_options_item_Out]
+
+class Prv_homedepot_HomeDepotFulfillment_Out_options_item_Out(TypedDict):
+    method: str
+    available: bool
+    quantity: float | None
+    earliestDate: str | None
+    latestDate: str | None
+    charge: float | None
+
+class Prv_homedepot_HomeDepotAisleArgs_In(TypedDict):
+    itemId: str
+    storeId: str
+
+class Prv_homedepot_HomeDepotAisle_Out(TypedDict):
+    itemId: str
+    storeId: str
+    storeName: str | None
+    aisle: str | None
+    bay: str | None
+    pickupStatus: Literal["in_stock"] | Literal["out_of_stock"] | Literal["ship_to_store"] | Literal["unavailable"]
+    quantity: float | None
+
 class Prv_homedepot_HomeDepotFindStoresArgs_In(TypedDict):
     zip: NotRequired[str]
     lat: NotRequired[float]
@@ -68579,6 +68627,69 @@ class Prv_idme_IdmeOfferSearchRow_Out(TypedDict):
     cashBack: str | None
     url: str
 
+class Prv_ign_IgnNoArgs_In(TypedDict):
+    pass
+
+class Prv_ign_IgnNewsletterSubscriptions_Out(TypedDict):
+    items: list[Prv_ign_IgnNewsletterSubscriptions_Out_items_item_Out]
+    coverage: Prv_ign_ListCoverage_Out
+
+class Prv_ign_IgnNewsletterSubscriptions_Out_items_item_Out(TypedDict):
+    campaignerListId: float
+    title: str
+    description: str | None
+    cadence: str | None
+    subscribed: bool
+
+class Prv_ign_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_ign_IgnTierListArgs_In(TypedDict):
+    slug: str
+
+class Prv_ign_IgnTierList_Out(TypedDict):
+    slug: str
+    title: str
+    url: str
+    publishedAt: str | None
+    updatedAt: str | None
+    contributions: float | None
+    tiers: list[Prv_ign_IgnTierList_Out_tiers_item_Out]
+    unranked: list[Prv_ign_IgnTierItem_Out]
+
+class Prv_ign_IgnTierList_Out_tiers_item_Out(TypedDict):
+    title: str
+    items: list[Prv_ign_IgnTierItem_Out]
+
+class Prv_ign_IgnTierItem_Out(TypedDict):
+    id: str
+    caption: str | None
+    imageUrl: str | None
+
+class Prv_ign_IgnImportSteamArgs_In(TypedDict):
+    steamId: str
+    webApiKey: NotRequired[str]
+
+class Prv_ign_IgnSteamImport_Out(TypedDict):
+    steamId: str
+    imported: bool
+
+class Prv_ign_IgnLikeArgs_In(TypedDict):
+    targetId: str
+    targetType: NotRequired[Literal["content"] | Literal["object"]]
+    liked: NotRequired[bool]
+
+class Prv_ign_IgnLike_Out(TypedDict):
+    targetId: str
+    targetType: str
+    liked: bool
+    changed: bool
+
 class Prv_ign_IgnFollowListArgs_In(TypedDict):
     listId: float
     follow: NotRequired[bool]
@@ -68586,9 +68697,6 @@ class Prv_ign_IgnFollowListArgs_In(TypedDict):
 class Prv_ign_IgnListFollowed_Out(TypedDict):
     listId: float
     following: bool
-
-class Prv_ign_IgnNoArgs_In(TypedDict):
-    pass
 
 class Prv_ign_IgnAccount_Out(TypedDict):
     id: str
@@ -68620,14 +68728,6 @@ class Prv_ign_IgnMyLists_Out_items_item_Out(TypedDict):
     isPrivate: bool
     itemCount: float | None
     updatedAt: str | None
-
-class Prv_ign_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_ign_IgnCommentsArgs_In(TypedDict):
     slug: str
@@ -179319,6 +179419,22 @@ class Prv_homedepot(Protocol):
     fulfillment, guest cart, and the signed-in account's orders and lists.
     """
 
+    async def getSearchSuggestions(self, args: Prv_homedepot_HomeDepotSuggestArgs_In, /) -> Prv_homedepot_HomeDepotSuggestions_Out:
+        """The terms homedepot.com's search box suggests for a partial query, some with the
+        departments it offers them in.
+        """
+
+    async def getFulfillmentOptions(self, args: Prv_homedepot_HomeDepotFulfillmentArgs_In, /) -> Prv_homedepot_HomeDepotFulfillment_Out:
+        """Lists how one item can be had from a store and ZIP: shelf pickup, ship to store, ship to
+        home and delivery from a store, each with whether it is available, the date and the
+        delivery charge.
+        """
+
+    async def getAisleLocation(self, args: Prv_homedepot_HomeDepotAisleArgs_In, /) -> Prv_homedepot_HomeDepotAisle_Out:
+        """The aisle and bay where one item sits in a given store (null when Home Depot names
+        none), with that store's stock of it.
+        """
+
     async def findStores(self, args: Prv_homedepot_HomeDepotFindStoresArgs_In, /) -> Prv_homedepot_HomeDepotStoreList_Out:
         """Finds the Home Depot stores nearest a ZIP code or coordinates, nearest first: store id,
         address, phones, hours, services and distance. A city name is not taken.
@@ -180427,6 +180543,20 @@ class Prv_ign(Protocol):
     scores, reviews, news, upcoming releases, wiki guides and maps, videos, Playlist lists;
     the caller's Playlist library, lists and reviews.
     """
+
+    async def getNewsletterSubscriptions(self, args: Prv_ign_IgnNoArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnNewsletterSubscriptions_Out:
+        """Lists IGN's newsletters and whether the caller is subscribed to each."""
+
+    async def getTierList(self, args: Prv_ign_IgnTierListArgs_In, /) -> Prv_ign_IgnTierList_Out:
+        """Reads a public community tier list (/tierlists/<slug>): tiers and the items the
+        community ranked in each.
+        """
+
+    async def importSteamLibrary(self, args: Prv_ign_IgnImportSteamArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnSteamImport_Out:
+        """Imports the caller's Steam library into their Playlist library."""
+
+    async def likeContent(self, args: Prv_ign_IgnLikeArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnLike_Out:
+        """Likes or unlikes an IGN article, video or game page as the caller."""
 
     async def followList(self, args: Prv_ign_IgnFollowListArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnListFollowed_Out:
         """Follows or unfollows another user's public Playlist list."""

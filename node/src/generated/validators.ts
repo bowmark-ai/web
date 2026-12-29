@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c18946d82d85d667ab95dec94ba3cf2f9bc692552e7aea277b294fbfb77f7cca
-// 8798 checked, 20 unchecked.
+// Manifest version: 921ee8150317c13c07e4c46a428bec0d62205bcc40e854ce1ccc44fc18144fdd
+// 8805 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c18946d82d85d667ab95dec94ba3cf2f9bc692552e7aea277b294fbfb77f7cca",
+  "version": "921ee8150317c13c07e4c46a428bec0d62205bcc40e854ce1ccc44fc18144fdd",
   "units": {
     "address_validation": {
       "defs": {
@@ -133515,6 +133515,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HomeDepotAisleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "itemId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HomeDepotBrowseCategoryArgs": {
           "k": "object",
           "props": [
@@ -133567,6 +133586,32 @@ export const VALIDATORS: ValidatorTable = {
             },
             {
               "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HomeDepotFulfillmentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "itemId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "zip",
               "schema": {
                 "k": "string"
               },
@@ -133780,9 +133825,51 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             }
           ]
+        },
+        "HomeDepotSuggestArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
+        "getSearchSuggestions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HomeDepotSuggestArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getFulfillmentOptions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HomeDepotFulfillmentArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getAisleLocation": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HomeDepotAisleArgs"
+            },
+            "optional": false
+          }
+        ],
         "findStores": [
           {
             "name": "args",
@@ -133906,19 +133993,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findStores": "ccde03017ce13651",
-        "getStore": "1795c82103db5dee",
-        "listBrands": "2ede75bc84cebe97",
-        "listProductOffers": "44c849e1c93df74a",
-        "listCategories": "3f817be95bbe21d8",
-        "browseCategory": "d3d46b63ee0e6841",
-        "getProductReviews": "ad7bf463f203c137",
-        "getProductQuestions": "ec99d5e04e0fcf78",
-        "addToCart": "9df73086ee885f15",
-        "getCart": "2bc967a73b1aa237",
-        "getProduct": "163f0da3dc412c42",
-        "getStoreAvailability": "007a99c807b3c148",
-        "searchProducts": "129fee2fa29de49e"
+        "getSearchSuggestions": "00e5d1df3c77106a",
+        "getFulfillmentOptions": "8d786075965d3b48",
+        "getAisleLocation": "147ed3a7ef3d87e0",
+        "findStores": "b2601c113b7ae417",
+        "getStore": "505b71e50f50d61c",
+        "listBrands": "62c1297e52f148be",
+        "listProductOffers": "a5aec4d69aec3ed4",
+        "listCategories": "87bfbafb20c51033",
+        "browseCategory": "ba3a91d148761e59",
+        "getProductReviews": "e3c8793827151157",
+        "getProductQuestions": "ad274be3a933edf2",
+        "addToCart": "6c495955ffc3fad0",
+        "getCart": "f586b9a3951ab276",
+        "getProduct": "d3f345f29aa4a72c",
+        "getStoreAvailability": "cffe80d2e97b0f00",
+        "searchProducts": "1ff6287395a58bc0"
       }
     },
     "providers.homele": {
@@ -139659,6 +139749,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "IgnImportSteamArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "steamId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "webApiKey",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "IgnLibraryArgs": {
           "k": "object",
           "props": [
@@ -139680,6 +139789,42 @@ export const VALIDATORS: ValidatorTable = {
               "name": "after",
               "schema": {
                 "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "IgnLikeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "targetId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "targetType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "content"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "object"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "liked",
+              "schema": {
+                "k": "boolean"
               },
               "optional": true
             }
@@ -139781,6 +139926,18 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "boolean"
               },
               "optional": true
+            }
+          ]
+        },
+        "IgnTierListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
             }
           ]
         },
@@ -139888,6 +140045,103 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getNewsletterSubscriptions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnNoArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getTierList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnTierListArgs"
+            },
+            "optional": false
+          }
+        ],
+        "importSteamLibrary": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnImportSteamArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "likeContent": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnLikeArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "followList": [
           {
             "name": "args",
@@ -140409,37 +140663,41 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "followList": "13c3d05e2342cf03",
-        "getAccount": "2f463b77d198dd30",
-        "getMyLists": "e40e636efcd6d23b",
-        "getComments": "ff544bc7e639cd56",
-        "followGame": "a4fb5e3372f29812",
-        "deleteUserReview": "7737546e8e9e2eec",
-        "deleteList": "7b2648a6c88a11d0",
-        "writeUserReview": "0785cd2eddc7fb87",
-        "addToList": "4ca9578ffbf623ec",
-        "createList": "3d09770f1ef68372",
-        "getMyLibrary": "7794c55fc8fd10c2",
-        "setGameStatus": "cd0017db0c2cd516",
-        "listMaps": "560d4f4706924799",
-        "getMap": "fe6b9f721f59cf3a",
-        "listChecklists": "0229c4eabaa98bd7",
-        "getPlaylistProfile": "9331c5242d03793f",
-        "getPlaylistList": "1dbe94fb167e9aea",
-        "getVideo": "bda85c1c9ab06400",
-        "listVideos": "25870b167e61021d",
-        "getArticle": "e5266b6361abd813",
-        "getReview": "e5266b6361abd813",
-        "listReviews": "2a7610ba6a4da041",
-        "listNews": "2a7610ba6a4da041",
-        "listUpcomingReleases": "fabf80824eb4321b",
-        "getWiki": "2f3a6bb4be0287f5",
-        "getWikiPage": "05390e7bbb8c6ee0",
-        "search": "62736a0a4684db0c",
-        "getMovie": "8cfd73965f612cc3",
-        "getTvShow": "8cfd73965f612cc3",
-        "getGame": "8cfd73965f612cc3",
-        "listUserReviews": "aa76d10e974d5699"
+        "getNewsletterSubscriptions": "60042d76b2131b32",
+        "getTierList": "c39941a364716ba2",
+        "importSteamLibrary": "125539556a6d66c6",
+        "likeContent": "c9aa414b20bd73d4",
+        "followList": "a2baa703d62149ee",
+        "getAccount": "06c305653acb76da",
+        "getMyLists": "5c56974231c3892b",
+        "getComments": "cd8661cf8459a1d3",
+        "followGame": "13f35d0fe6038aa2",
+        "deleteUserReview": "c3032f6344a58f39",
+        "deleteList": "ba46525067871b9b",
+        "writeUserReview": "b929a2a89bca02ba",
+        "addToList": "d49cf76d96172c3f",
+        "createList": "91b5753f4368163b",
+        "getMyLibrary": "018a04a5b870f77a",
+        "setGameStatus": "03fddd262570b137",
+        "listMaps": "2e6a627b60bdd549",
+        "getMap": "3ea0312df8049e57",
+        "listChecklists": "66b809d1764ff350",
+        "getPlaylistProfile": "a5e2ec43c0c0a8f3",
+        "getPlaylistList": "ba00bd0e8ccc2309",
+        "getVideo": "829e9374bcdc3273",
+        "listVideos": "4113dcea43b01b22",
+        "getArticle": "b65e0269ad71dca0",
+        "getReview": "b65e0269ad71dca0",
+        "listReviews": "340cf7583b1b4025",
+        "listNews": "340cf7583b1b4025",
+        "listUpcomingReleases": "402f79cbd70d8488",
+        "getWiki": "3f8e881f9ff4a8e3",
+        "getWikiPage": "f1c85201aac813d0",
+        "search": "38fd45d69d513457",
+        "getMovie": "318650021a066d8c",
+        "getTvShow": "318650021a066d8c",
+        "getGame": "318650021a066d8c",
+        "listUserReviews": "23a85b1a1b89aff7"
       }
     },
     "providers.ihg": {
