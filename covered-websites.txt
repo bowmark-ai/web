@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,476 sites, generated 2026-12-29.
+# Every website Bowmark covers: 186,477 sites, generated 2026-12-29.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -62925,7 +62925,7 @@ butler-loftet.dk	Butler Loftet	22
 butler-serv.myshopify.com	BUTLER TOKYO	10
 butlerandland.com	Butler & Land Technologies, LLC	6
 butlerandwilson.co.uk	Butler & Wilson	24
-butlerhemp.co	Butler Hemp Co	9
+butlerhemp.co	Butler Hemp Co	22
 butlerprogym.com	Butler Pro Gym	6
 butlers.com	BUTLERS	22
 butlerschocolates.com	Butlers Chocolates	22
@@ -80971,7 +80971,7 @@ eg-smartshop.myshopify.com	EG SmartShop	8
 eg-wp.com	Eg Wordpress	6
 ega-beauty.myshopify.com	EGA Beauty	10
 ega-fashion-store.myshopify.com	ega-fashion-store	10
-egan.it	Egan Official	9
+egan.it	Egan Official	22
 egarden.store	Egarden	4
 egd29u-c0.myshopify.com	B2B Honey Co	10
 egdsk.ru	egdsk.ru	1
@@ -95074,7 +95074,7 @@ greatamericancookies.com	Great American Cookies	6
 greatamericansleepstore.com	Great American Sleep Store	22
 greataustralianstore.com	Great Australian Store	6
 greatbeanbags.com	GreatBeanBags	22
-greatbharatspares.com	Great Bharat Electronics	12
+greatbharatspares.com	Great Bharat Electronics	22
 greatbiblerace.myshopify.com	GreatBibleRace	10
 greatblueheronoutdoors.com	greatblueheronoutdoors.com	10
 greatbritishflorist.co.uk	Great British Florist	6
@@ -136228,7 +136228,7 @@ oxigo.co	Oxigo	24
 oxkids.sg	OX-KIDS	6
 oxknit.com	OXKnit	22
 oxquip.com.au	Oxquip	6
-oxsneakers.com.br	OX Sneakers	24
+oxsneakers.com.br	OX Sneakers	11
 oxum-fine-arts-jewellery.myshopify.com	Oxum Fine Arts & Jewellery	10
 oxva.com	OXVA	22
 oxva.id	oxva.id	14
@@ -139192,7 +139192,7 @@ petrune.myshopify.com	petrune	10
 petrusse.com	Petrusse	24
 pets-2951.myshopify.com	Pawviva	10
 pets-as-therapy.myshopify.com	Pets As Therapy Shop	10
-pets-dreams.uk	pets-dreams.uk	22
+pets-dreams.uk	pets-dreams.uk	9
 pets-of-the-homeless-australia.myshopify.com	Pets Of The Homeless Australia	10
 pets-store-premade.myshopify.com	Pets Store (Premade)	8
 petsandcare.co.uk	Pets and Care	6
@@ -160039,6 +160039,7 @@ speerise.com	Speerise	22
 speero.net	speero.net	3
 speidel.com	Speidel	24
 spejdersport.dk	Spejder Sport	22
+speko.ai	speko.ai	3
 spektakelstrik.myshopify.com	Spektakelstrik	10
 spelabautoparts.com	SPELAB	22
 spell.co	SPELL	24
