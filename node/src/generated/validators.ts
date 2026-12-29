@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 1e9feceadf4fe42560ae59f2e7a8589d9c854384ed7be91b9bb085a2ebda45ac
-// 8738 checked, 20 unchecked.
+// Manifest version: cee06ae52064c673a928b4a8cf5e317b341cd11c38fe8146f9b4c6514bf35a5e
+// 8741 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "1e9feceadf4fe42560ae59f2e7a8589d9c854384ed7be91b9bb085a2ebda45ac",
+  "version": "cee06ae52064c673a928b4a8cf5e317b341cd11c38fe8146f9b4c6514bf35a5e",
   "units": {
     "address_validation": {
       "defs": {
@@ -69411,6 +69411,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
             }
           ]
         },
@@ -69977,28 +69984,28 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSections": "43888ddd3629c5df",
-        "browseSection": "2da3fb7b0969ebcd",
-        "listLatest": "b02d0d57202398e8",
-        "getArticle": "ab24a7baee238e5b",
-        "getArticleComments": "1c115dec41507f64",
-        "getCommentReplies": "1a1abcad947a68a0",
-        "searchArticles": "77826714649d81a5",
-        "listVideos": "270cfb4219d0f0d1",
-        "getVideo": "3477fd9d81da3352",
-        "getAuthor": "f361d2fc5eb8165c",
-        "listTopics": "8efdb5630c45a8f8",
-        "browseTopic": "0829b45bf7c456c0",
-        "getHoroscope": "19d81ee9e6dae8d3",
-        "listGames": "addfa2daa5d7e3f1",
-        "getCurrentUser": "6d0350248967a9ea",
-        "listMyComments": "80d3a0ae25fdac46",
-        "listColumnists": "4a2fa827056cd720",
-        "listPodcasts": "14d5f8479901783b",
-        "listNewsletters": "c6fc8829d073f914",
-        "postComment": "35b53fa9a5e5931d",
-        "replyToComment": "be0c7e72df4aa821",
-        "voteOnComment": "5dece9204bc3122a"
+        "listSections": "8275d58f674101a4",
+        "browseSection": "682354c48db5e0a2",
+        "listLatest": "ef6b3a691c796cfe",
+        "getArticle": "a78f3184f3b5f700",
+        "getArticleComments": "4ed1b21bad435df5",
+        "getCommentReplies": "14fc77224965f695",
+        "searchArticles": "bff3728f33a6e663",
+        "listVideos": "46b48fe049f175c2",
+        "getVideo": "8c907e584f96ce4b",
+        "getAuthor": "13d0bc27a5812246",
+        "listTopics": "9410959c1d3df69c",
+        "browseTopic": "e94e5c9abb3c0fdf",
+        "getHoroscope": "056ecb1503486efa",
+        "listGames": "0b6073e9f351baf5",
+        "getCurrentUser": "cb2ffa82f4dbbc87",
+        "listMyComments": "9f48b3436a9bb138",
+        "listColumnists": "b11ad6e6b84f32d9",
+        "listPodcasts": "5e7b6844d8f90ded",
+        "listNewsletters": "55c88a2b82e312da",
+        "postComment": "5d0e3c117ebce747",
+        "replyToComment": "366dd13e1275b38d",
+        "voteOnComment": "e61b4116b25c9c6d"
       }
     },
     "providers.dailymotion": {
@@ -142717,6 +142724,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "SubscribeToNewsletterArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "newsletter",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "UnsubscribeFromNewsletterArgs": {
           "k": "object",
           "props": [
@@ -142873,6 +142892,35 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listNewsletterSubscriptions": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "subscribeToNewsletter": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SubscribeToNewsletterArgs"
+            },
+            "optional": false
+          },
           {
             "name": "opts",
             "schema": {
@@ -143170,38 +143218,39 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSections": "f139f2fead8b30a9",
-        "browseSection": "9b10d9ae49bafcb2",
-        "getHomepageHeadlines": "60664b792bb171a7",
-        "listLatestNews": "46c2c02f8b33392a",
-        "getArticle": "b6aaa9f36c57e064",
-        "getMostPopular": "b4ffcd32279cf48d",
-        "listArticlesByDate": "baf6c1a1bfa7ee77",
-        "getLiveBlog": "e90899ab1b774fe9",
-        "getArticleComments": "3499b99f2b3518a8",
-        "getVideo": "9b057389c15215ba",
-        "listVideos": "20653c532009afb7",
-        "listQuizzes": "1a9f25cb6b5c3865",
-        "searchArticles": "7c9246ec3fa6b290",
-        "getQuiz": "fcb98375c31c537c",
-        "listNewsletters": "69af2b7381c79f5b",
-        "listNewsletterSubscriptions": "7703a22094e7e985",
-        "unsubscribeFromNewsletter": "06a29b793e8cf6b4",
-        "getAccount": "fa247c532005cbe8",
-        "bookmarkArticle": "e4a5b140c945832b",
-        "removeBookmark": "e4a5b140c945832b",
-        "postComment": "cabcdfb5acd5471e",
-        "deleteComment": "7558e0c0812c4c09",
-        "listBookmarks": "646d41efe68a566a",
-        "listCompetitions": "575fc635506e139f",
-        "listVoucherStores": "5df8ae015c00e777",
-        "getVoucherCodes": "0179587bfb148d25",
-        "listTopics": "241f163dbed1c907",
-        "getTopicArticles": "3eb7c01d6298b055",
-        "listAuthors": "4cd9451b3a4e07fe",
-        "getAuthorArticles": "5807c92f0a2ba7ff",
-        "signup": "f4045f939097061f",
-        "confirmSignup": "93682d9506830763"
+        "listSections": "1f3d02e01251083c",
+        "browseSection": "c506a7b7e179e9bb",
+        "getHomepageHeadlines": "71c882a70dde94f8",
+        "listLatestNews": "7392ae4f364e97fa",
+        "getArticle": "4c5d67fcd8a8ee57",
+        "getMostPopular": "e8f396a93eb6d162",
+        "listArticlesByDate": "83877d1d78505c8a",
+        "getLiveBlog": "62c4ba13871c4f49",
+        "getArticleComments": "dbfa35d395e5142f",
+        "getVideo": "cb81b75895ca6c4e",
+        "listVideos": "ec1a068cbc142636",
+        "listQuizzes": "866c5bf90a6890ad",
+        "searchArticles": "1d2391723521965e",
+        "getQuiz": "a33626afc95866c2",
+        "listNewsletters": "3c8be739748210b3",
+        "listNewsletterSubscriptions": "467e5f6238f7a598",
+        "subscribeToNewsletter": "4a740fbca3e7e6d8",
+        "unsubscribeFromNewsletter": "24137a49729f6db2",
+        "getAccount": "96b52f72419e4f79",
+        "bookmarkArticle": "bd414bb406462274",
+        "removeBookmark": "bd414bb406462274",
+        "postComment": "9bbe1d03da542bfb",
+        "deleteComment": "25ef912e8c9b7f95",
+        "listBookmarks": "9542d47e9d3e2e43",
+        "listCompetitions": "167f3671a0109680",
+        "listVoucherStores": "e22fa50384369d25",
+        "getVoucherCodes": "a1162a70ea754eab",
+        "listTopics": "fa1156b8859fa1d7",
+        "getTopicArticles": "e509d64b7b27b5a1",
+        "listAuthors": "f4b9718c0a05ac29",
+        "getAuthorArticles": "bed61ab835e79bb8",
+        "signup": "8fa0047f19175f59",
+        "confirmSignup": "376f81268a205377"
       }
     },
     "providers.indiamart_com": {
@@ -205051,6 +205100,67 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "listPages": "ce4b18e95666af00",
         "getPage": "373e7a669af9ca72"
+      }
+    },
+    "providers.opticsplanet": {
+      "defs": {
+        "ProductArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "SearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ProductArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "5a665d292825cabd",
+        "getProduct": "7626ee1672ddf763"
       }
     },
     "providers.oracle_recruiting": {
@@ -292814,35 +292924,35 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchLocations": "1b1e1fe369b0c201",
-        "searchNews": "30d47c84b4312658",
-        "getCMSContent": "fe84d260be2329f9",
-        "getLiveBlog": "7314bd8d2ed8c77e",
-        "getLocation": "201e52854a4d1522",
-        "getCurrentConditions": "c5f1da74dde7af4f",
-        "getDailyForecast": "b5d000341ca27d89",
-        "getHourlyForecast": "2ea83c3acbfe56b9",
-        "listAlerts": "ff9ab0a4da751d94",
-        "getAlertDetails": "e1daccbca33b1e3c",
-        "getObservations": "61bc9b523fcb9b22",
-        "getFifteenMinuteForecast": "b7e40075949f4d3a",
-        "getAirQuality": "3148749f3dcf5432",
-        "getHourlyAirQuality": "601139cb54a94a4a",
-        "getAlmanac": "a5a0b66e29b304f2",
-        "getHistoricalHourly": "181f8bf86e22f4eb",
-        "getHistoricalDaily": "4ff1239a225fb7b3",
-        "getHistoricalDailySummary": "4ff1239a225fb7b3",
-        "getPollenForecast": "7b1fcb15e803aa60",
-        "getCurrentTropicalPosition": "c05a33aab339ad34",
-        "getTropicalCone": "42913ed902a0cfcc",
-        "getRadarTiles": "c281ff77bb6dc6ef",
-        "getMinutelyPrecipitation": "258ce77c2c445070",
-        "getPlayback": "3cd816e705e5cba2",
-        "getWeatherInsights": "8c410186d7790e38",
-        "getPollenHealth": "bc103458e6e5f5f4",
-        "getRainTiming": "f5096a6e55cf94a7",
-        "getTropicalForecastPath": "333d530ac3b6ca10",
-        "getTropicalTrack": "57e3e3e4b6809037"
+        "searchLocations": "31221de57bbe092a",
+        "searchNews": "3b292945432aed4b",
+        "getCMSContent": "480a6ec2c564f827",
+        "getLiveBlog": "6c4eff241abb0faf",
+        "getLocation": "6b4657a8a6cc88f8",
+        "getCurrentConditions": "4cbecb0d8ad2d329",
+        "getDailyForecast": "9dcf539966242c16",
+        "getHourlyForecast": "4264e06107fb8f19",
+        "listAlerts": "addef2b3982eb32b",
+        "getAlertDetails": "13964cbcb0ee7787",
+        "getObservations": "9074b5f30a49e281",
+        "getFifteenMinuteForecast": "ad2644eed3d9b1a3",
+        "getAirQuality": "1b9bb732d18a1557",
+        "getHourlyAirQuality": "3d6ca0975b681e8e",
+        "getAlmanac": "0b8faac092a84de0",
+        "getHistoricalHourly": "36c5ccaf47b2ec15",
+        "getHistoricalDaily": "a7cc3af624cd6501",
+        "getHistoricalDailySummary": "a7cc3af624cd6501",
+        "getPollenForecast": "88ace41054a54343",
+        "getCurrentTropicalPosition": "f37bddf11cba0d93",
+        "getTropicalCone": "94fa8ab42f49e581",
+        "getRadarTiles": "d99ea75bdbd2d64c",
+        "getMinutelyPrecipitation": "dab517b47fede12a",
+        "getPlayback": "132356e24368edca",
+        "getWeatherInsights": "462d1271cec5b3f8",
+        "getPollenHealth": "49efe32b50bb48bb",
+        "getRainTiming": "4af7bb016daf1293",
+        "getTropicalForecastPath": "bf4f5a63f64a47a1",
+        "getTropicalTrack": "157b2410cd5847fe"
       }
     },
     "providers.webpt": {

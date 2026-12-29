@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1e9feceadf4fe42560ae59f2e7a8589d9c854384ed7be91b9bb085a2ebda45ac
-# 103 capabilities, 1360 providers, 8738 typed functions, 20 refused.
+# Manifest version: cee06ae52064c673a928b4a8cf5e317b341cd11c38fe8146f9b4c6514bf35a5e
+# 103 capabilities, 1361 providers, 8741 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -35272,6 +35272,7 @@ class Prv_dailymail_DailymailVideoDetail_Out(TypedDict):
 
 class Prv_dailymail_GetAuthorArgs_In(TypedDict):
     url: str
+    page: NotRequired[float]
 
 class Prv_dailymail_DailymailAuthor_Out(TypedDict):
     id: str
@@ -35279,6 +35280,9 @@ class Prv_dailymail_DailymailAuthor_Out(TypedDict):
     url: str
     image: str | None
     articles: list[Prv_dailymail_DailymailArticle_Out]
+    page: float
+    pageCount: float | None
+    total: float | None
     warnings: list[str]
 
 class Prv_dailymail_ListTopicsArgs_In(TypedDict):
@@ -69641,6 +69645,15 @@ class Prv_independent_IndependentNewsletter_Out(TypedDict):
 class Prv_independent_ListNewsletterSubscriptionsResult_Out(TypedDict):
     raw: Any
 
+class Prv_independent_SubscribeToNewsletterArgs_In(TypedDict):
+    newsletter: str
+
+class Prv_independent_SubscribeToNewsletterResult_Out(TypedDict):
+    newsletter: str
+    status: float
+    subscribed: bool
+    message: str | None
+
 class Prv_independent_UnsubscribeFromNewsletterArgs_In(TypedDict):
     newsletter: str
 
@@ -97122,6 +97135,57 @@ class Prv_ophanimus_com_ophanimus_comPage_Out(TypedDict):
     title: str | None
     description: str | None
     text: str
+
+class Prv_opticsplanet_SearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_opticsplanet_SearchPage_Out(TypedDict):
+    results: list[Prv_opticsplanet_SearchRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_opticsplanet_SearchRow_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    category: str | None
+    url: str
+    price: float | None
+    listPrice: float | None
+    currency: Literal["USD"]
+    rating: float | None
+    reviewCount: float
+    modelCount: float
+
+class Prv_opticsplanet_ProductArgs_In(TypedDict):
+    url: str
+
+class Prv_opticsplanet_Product_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    url: str
+    description: str | None
+    image: str | None
+    price: float | None
+    currency: str | None
+    availability: str | None
+    rating: float | None
+    reviewCount: float
+    variants: list[Prv_opticsplanet_Variant_Out]
+
+class Prv_opticsplanet_Variant_Out(TypedDict):
+    sku: str
+    mpn: str | None
+    gtin: str | None
+    name: str | None
+    price: float | None
+    availability: str | None
+    url: str | None
 
 class Prv_oracle_recruiting_OracleRecruitingListOptions_In(TypedDict):
     query: NotRequired[str]
@@ -138908,12 +138972,16 @@ class Prv_weather_channel_FifteenMinuteForecastResult_Out(TypedDict):
 
 class Prv_weather_channel_FifteenMinuteForecast_Out(TypedDict):
     time: str
-    precipitation: float | None
-    precipType: str | None
-    cloudCover: float | None
-    qpfRain: float | None
-    qpfSnow: float | None
+    phrase: str | None
+    temperature: float | None
+    feelsLike: float | None
     chanceOfPrecipitation: float | None
+    precipType: str | None
+    precipitation: float | None
+    snowRate: float | None
+    humidity: float | None
+    windSpeed: float | None
+    windDirection: str | None
 
 class Prv_weather_channel_AirQuality_Out(TypedDict):
     location: Prv_weather_channel_WeatherLocation_Out | None
@@ -163724,7 +163792,8 @@ class Prv_dailymail(Protocol):
 
     async def getAuthor(self, args: Prv_dailymail_GetAuthorArgs_In, /) -> Prv_dailymail_DailymailAuthor_Out:
         """Reads one Daily Mail author or columnist's profile — name, photo and the stories the
-        profile lists — given a profile url from an article byline or listColumnists.
+        profile lists, newest first with their dates, 80 a page (`page`) — given a profile url
+        from an article byline or listColumnists.
         """
 
     async def listTopics(self, args: Prv_dailymail_ListTopicsArgs_In | None = None, /) -> list[Prv_dailymail_DailymailTopic_Out]:
@@ -178897,6 +178966,11 @@ class Prv_independent(Protocol):
         subscription-status endpoint returns them.
         """
 
+    async def subscribeToNewsletter(self, args: Prv_independent_SubscribeToNewsletterArgs_In, opts: ConnectionOption | None = None, /) -> Prv_independent_SubscribeToNewsletterResult_Out:
+        """Subscribes the signed-in caller to one Independent newsletter (a listNewsletters key)
+        through the site's own profile switch.
+        """
+
     async def unsubscribeFromNewsletter(self, args: Prv_independent_UnsubscribeFromNewsletterArgs_In, opts: ConnectionOption | None = None, /) -> Prv_independent_UnsubscribeFromNewsletterResult_Out:
         """Unsubscribes the signed-in caller from one Independent newsletter (a listNewsletters
         key) through the site's own profile switch.
@@ -191215,6 +191289,25 @@ class Prv_ophanimus_com(Protocol):
         and returns its title, meta description and visible text. A page with a language switch
         reads in Chinese with `?lang=zh-Hans` in its url. THROWS if the page does not exist
         (404) or names another host.
+        """
+
+class Prv_opticsplanet(Protocol):
+    """OpticsPlanet, the optics, shooting and tactical gear store: searchProducts finds
+    products with prices and ratings; getProduct reads one product's per-model price, stock,
+    part number and UPC.
+    """
+
+    async def searchProducts(self, args: Prv_opticsplanet_SearchArgs_In, /) -> Prv_opticsplanet_SearchPage_Out:
+        """Search OpticsPlanet (rifle scopes, binoculars, red dot sights, flashlights, tactical and
+        lab gear): 60 products per page in the site's order with current price, list price,
+        rating, review count, model count and URL.
+        `bowmark.providers.opticsplanet.searchProducts({ query: "rifle scope" })`.
+        """
+
+    async def getProduct(self, args: Prv_opticsplanet_ProductArgs_In, /) -> Prv_opticsplanet_Product_Out:
+        """One OpticsPlanet product from its URL: description, rating, and every model with its
+        price, stock status, manufacturer part number and UPC. `price` is the lowest model
+        price.
         """
 
 class Prv_oracle_recruiting(Protocol):
@@ -209524,8 +209617,8 @@ class Prv_weather_channel(Protocol):
     async def getFifteenMinuteForecast(self, location: str | Prv_weather_channel_Location_u1_In, options: Prv_weather_channel_ForecastOptions_In | None = None, /) -> Prv_weather_channel_FifteenMinuteForecastResult_Out:
         """Sub-hourly precipitation forecast for a place — e.g.
         `getFifteenMinuteForecast("Seattle")` — the same "next hour" minute-cast weather.com
-        shows on its home page. Each 15-minute step carries a precipitation phrase, type, cloud
-        cover, rain/snow QPF and chance of precipitation. Units default to metric.
+        shows on its home page. Each 15-minute step carries the conditions phrase, temperature,
+        chance, type and rate of rain or snow, humidity and wind. Units default to metric.
         """
 
     async def getAirQuality(self, location: str | Prv_weather_channel_Location_u1_In, /) -> Prv_weather_channel_AirQuality_Out:
@@ -214794,6 +214887,7 @@ class BowmarkProviders(Protocol):
     openstreetmap: Prv_openstreetmap
     opentable: Prv_opentable
     ophanimus_com: Prv_ophanimus_com
+    opticsplanet: Prv_opticsplanet
     oracle_recruiting: Prv_oracle_recruiting
     oreilly: Prv_oreilly
     originenergy_com_au: Prv_originenergy_com_au
