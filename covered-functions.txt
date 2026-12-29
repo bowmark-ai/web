@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,491 sites, generated 2026-12-29.
+# Every website Bowmark covers and the functions it has: 186,493 sites, generated 2026-12-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -575,7 +575,6 @@
 = 16f5e6b2 getAccess#36bfe66c getCookiesPolicies#db0b22f9 getCountCookiesPolicies#135e20b7 getCountExperiments#9b401575 getCountFaqCategories#135e20b7 getCountFaqItems#135e20b7 getCountFaqRedirects#135e20b7 getCountLegalArchives#9b401575 getCountPopularProducts#135e20b7 getCountPressCategories#135e20b7 getCountPressReleases#9b401575 getCountPrivacyPolicies#9b401575 getCountProductsDescriptions#2a98f455 getCountRegulationCategories#9b401575 getCountRegulations#9b401575 getCountTerms#9b401575 getCountallMedia#135e20b7 getDocAccessFaqCategoriesSort#5966bae8 getDocAccessMarketingBanner#5966bae8 getDocAccessPopularFaqItem#5966bae8 getExperiments#0bae63e1 getFaqCategories#0bae63e1 getFaqCategoriesSort#027bd6c6 listMedia#db0b22f9 read#6454efd4
 = 170ac538 article-search-tool#ba08eff1 content-detail-tool#48328e6d event-search-tool#8a0560f8 global-search-tool#c8e7e815 producer-search-tool#a2e4dc28 wine-search-tool#9e9ac55b
 = 1710d901 askQuestion#b5cac9ed getPage#f65a821c searchDocumentation#b2479050 sendFeedback#f2542997
-= 1712ace1 get_contacts#a6449078 get_process#a6449078 list_products#a6449078 list_services#a6449078 submit_request#d203f831
 = 171b6e17 check_ingredients#badf8f9e get_brand#9d571a0a get_categories#99a82ecf get_product#a9632ffd get_product_reviews#f9311c75 get_product_variants#44be7b06 get_rankings#2a0416ff render_product_carousel#ddeb2843 search_brands#c79f0a4c search_products#ee7ab312 search_reviews#f09a56bc
 = 1724f381 get_podcast#881f78d0 get_station#07dabe05 search_podcasts#2c9af8d5 search_stations#ea11d74c
 = 172635bd ir_para_checkout#a6449078
@@ -48832,7 +48831,7 @@
 4wdindustries.com.au	bbc58b40
 4wdsupacentre.com.au	a8234137
 4x4andcamping.com	bbc58b40
-4x4andcamping.com.au	97e5c747
+4x4andcamping.com.au	8b50d914
 4x4downunder.com.au	bbc58b40
 4x4extras.com.au	bb34c1bd
 4x4labs.myshopify.com	a9af6443
@@ -52559,7 +52558,6 @@ ai-leads.ru	2fda8180
 ai-mcdealz.myshopify.com	61e64875
 ai-personal-assistant.myshopify.com	61e64875
 ai-product-studio-0wo9kbhv.myshopify.com	61e64875
-ai-solutions.ru	1712ace1
 ai-speed-booster.myshopify.com	61e64875
 ai-store-launcher.myshopify.com	61e64875
 ai-wishlist-dotsquares.myshopify.com	61e64875
@@ -70480,6 +70478,7 @@ camprintables-com.myshopify.com	a9af6443
 camprobinhoodstore.myshopify.com	a9af6443
 campshopping.ir	05a9bb9e
 campsnapphoto.com	a8234137
+campspace.com	da39a3ee
 campspot.com	378fc693
 campstar.com	869d6ccf
 campstuffs.com	bb34c1bd
@@ -95852,6 +95851,7 @@ freedomandfaithstore.com	bbc58b40
 freedomatlantic.myshopify.com	a9af6443
 freedomblends.myshopify.com	a9af6443
 freedomchurch-la.myshopify.com	a9af6443
+freedomdebtrelief.com	da39a3ee
 freedome.eu	05a9bb9e
 freedomelectronics.com	bb34c1bd
 freedomfabrication.store	a9af6443
@@ -138515,6 +138515,7 @@ notedaromas.com	fc552df4
 noteforms.com	97fefbcb
 notekar.ir	05a9bb9e
 noteonline.pt	bbc58b40
+notesgallery.com	da39a3ee
 noteshobby.com	bbc58b40
 noteshop.co.uk	a8234137
 noteworthy-collectibles.com	bb34c1bd

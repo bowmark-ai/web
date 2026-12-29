@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f12c6fc942da867c6755bc27ae1079c54b068d174bec3cd471b1d4780689d56f
+# Manifest version: b1487dd42f162a6f6710e102b9903d0ba17f3e9d8d487704a692b4c832bbab3b
 # 103 capabilities, 1370 providers, 8776 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -76055,6 +76055,7 @@ class Prv_kick_KickListCategoriesResult_Out(TypedDict):
     hasMore: bool
 
 class Prv_kick_KickCategory_Out(TypedDict):
+    id: NotRequired[float]
     name: str
     slug: str
     parent: NotRequired[str]
@@ -76151,6 +76152,7 @@ class Prv_kick_KickGetCategoryArgs_In(TypedDict):
     category: str
 
 class Prv_kick_KickCategoryDetail_Out(TypedDict):
+    id: NotRequired[float]
     name: str
     slug: str
     parent: NotRequired[str]
@@ -139559,15 +139561,16 @@ class Prv_walmart_WalmartListDetails_Out(TypedDict):
     listId: str
     name: str
     items: list[Prv_walmart_WalmartListItem_Out]
+    warnings: list[str]
     coverage: Prv_walmart_ListCoverage_Out
 
 class Prv_walmart_WalmartListItem_Out(TypedDict):
-    itemId: str
+    itemId: str | None
     name: str | None
     quantity: float | None
     price: float | None
     availability: str | None
-    url: str
+    url: str | None
 
 class Prv_walmart_createList_args_In(TypedDict):
     name: str
@@ -180505,8 +180508,8 @@ class Prv_imgur(Protocol):
         """
 
     async def favoritePost(self, post: str, opts: ConnectionOption | None = None, /) -> Prv_imgur_ImgurWriteResult_Out:
-        """Favorites a post on the signed-in account. imgur toggles, so a second call removes the
-        favorite.
+        """Favorites a post on the signed-in account. Leaves it favorited whether or not it was
+        before.
         """
 
     async def addComment(self, input: Prv_imgur_addComment_input_In, opts: ConnectionOption | None = None, /) -> Prv_imgur_ImgurWriteResult_Out:
@@ -183285,7 +183288,7 @@ class Prv_kick(Protocol):
 
     async def updateProfile(self, args: Prv_kick_KickUpdateProfileArgs_In, opts: ConnectionOption | None = None, /) -> Prv_kick_KickUpdateProfileResult_Out:
         """Edits the signed-in caller's bio and social links (discord, twitter, instagram,
-        facebook, youtube, tiktok); only the fields given change.
+        facebook, youtube, tiktok; the handle, not a link); only the fields given change.
         """
 
     async def updateProfilePicture(self, args: Prv_kick_KickUpdateProfilePictureArgs_In, opts: ConnectionOption | None = None, /) -> Prv_kick_KickUpdateProfilePictureResult_Out:
@@ -188611,10 +188614,10 @@ class Prv_mindbodyonline(Protocol):
         redirects to Mindbody's own OIDC sign-in — so this call pauses the run for a caller
         sign-in when none is held. `sessionId` is a session's own `id`, from a row
         `listSchedules` or `getSchedule` returned for the same `widgetId`/`locationId`. Never
-        completes a paid booking on its own — `message` is the widget's own on-screen wording
-        after the attempt, which may itself be a payment step. Example:
-        `bowmark.providers.mindbodyonline.bookSession({ widgetId: "12345", locationId: "1",
-        sessionId: "cinst_…" })`.
+        completes a paid booking on its own: `booked` is true only when Mindbody says so, and
+        otherwise `message` holds what its page shows, with the address of the studio's checkout
+        when that is where it stopped. Example: `bowmark.providers.mindbodyonline.bookSession({
+        widgetId: "12345", locationId: "1", sessionId: "cinst_…" })`.
         """
 
     async def waitlistSession(self, args: Prv_mindbodyonline_WaitlistSessionArgs_In, opts: ConnectionOption | None = None, /) -> Prv_mindbodyonline_BookSessionResult_Out:

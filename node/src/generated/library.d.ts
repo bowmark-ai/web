@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f12c6fc942da867c6755bc27ae1079c54b068d174bec3cd471b1d4780689d56f
+// Manifest version: b1487dd42f162a6f6710e102b9903d0ba17f3e9d8d487704a692b4c832bbab3b
 // 103 capabilities, 1370 providers, 8804 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,200 sites under bowmark.sites, 691,492 functions, sharing 7,082 interface(s).
@@ -101594,10 +101594,7 @@ interface ImgurTagArgs {
      */
     votePost(input: {id: string, vote?: "up" | "down" | "clear"}, opts?: ConnectionOption): Promise<ImgurWriteResult>;
 
-    /**
-     * Favorites a post on the signed-in account. imgur toggles, so a second call removes the
-     * favorite.
-     */
+    /** Favorites a post on the signed-in account. Leaves it favorited whether or not it was before. */
     favoritePost(post: string, opts?: ConnectionOption): Promise<ImgurWriteResult>;
 
     /**
@@ -110145,6 +110142,7 @@ interface KickLivestream {
 }
 
 interface KickCategory {
+  id?: number; // updateStreamInfo's categoryId
   name: string;
   slug: string;
   parent?: string;
@@ -110461,7 +110459,7 @@ interface KickUpdateProfilePictureResult {
 interface KickUpdateStreamInfoArgs {
   channel: string;
   title?: string;
-  categoryId?: number; // the id listCategories returns
+  categoryId?: number; // the id listCategories or getCategory returns
 }
 
 interface KickUpdateStreamInfoResult {
@@ -110679,7 +110677,7 @@ interface KickMuteChatUserResult {
 
     /**
      * Edits the signed-in caller's bio and social links (discord, twitter, instagram, facebook,
-     * youtube, tiktok); only the fields given change.
+     * youtube, tiktok; the handle, not a link); only the fields given change.
      */
     updateProfile(args: KickUpdateProfileArgs, opts?: ConnectionOption): Promise<KickUpdateProfileResult>;
 
@@ -126474,10 +126472,11 @@ interface DirectoryClass {
      * action has no plain-HTTP door — it is a Next.js Server Action that, logged out, redirects to
      * Mindbody's own OIDC sign-in — so this call pauses the run for a caller sign-in when none is
      * held. `sessionId` is a session's own `id`, from a row `listSchedules` or `getSchedule`
-     * returned for the same `widgetId`/`locationId`. Never completes a paid booking on its own —
-     * `message` is the widget's own on-screen wording after the attempt, which may itself be a
-     * payment step. Example: `bowmark.providers.mindbodyonline.bookSession({ widgetId: "12345",
-     * locationId: "1", sessionId: "cinst_…" })`.
+     * returned for the same `widgetId`/`locationId`. Never completes a paid booking on its own:
+     * `booked` is true only when Mindbody says so, and otherwise `message` holds what its page
+     * shows, with the address of the studio's checkout when that is where it stopped. Example:
+     * `bowmark.providers.mindbodyonline.bookSession({ widgetId: "12345", locationId: "1",
+     * sessionId: "cinst_…" })`.
      */
     bookSession(args: BookSessionArgs, opts?: ConnectionOption): Promise<BookSessionResult>;
 
@@ -200473,18 +200472,19 @@ interface WalmartOrder {
 }
 
 interface WalmartListItem {
-  itemId: string;
+  itemId: string | null; // null for a line typed in by hand
   name: string | null;
   quantity: number | null;
   price: number | null;
   availability: string | null;
-  url: string;
+  url: string | null;
 }
 
 interface WalmartListDetails {
   listId: string;
   name: string;
   items: WalmartListItem[];
+  warnings: string[];
   coverage: ListCoverage;
 }
 

@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,491 sites, generated 2026-12-29.
+# Every website Bowmark covers: 186,493 sites, generated 2026-12-29.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -46287,7 +46287,6 @@ ai-leads.ru	ai-leads.ru	1
 ai-mcdealz.myshopify.com	AI McDealz	8
 ai-personal-assistant.myshopify.com	AI Personal Assistant	8
 ai-product-studio-0wo9kbhv.myshopify.com	AI Product Studio	8
-ai-solutions.ru	ai-solutions.ru	5
 ai-speed-booster.myshopify.com	AI-SPEED-OPTIMIZER	8
 ai-store-launcher.myshopify.com	ai-store-launcher	8
 ai-wishlist-dotsquares.myshopify.com	AI Wishlist Dotsquares	8
@@ -47805,7 +47804,7 @@ almudena-miliani-shop.myshopify.com	Almudena Miliani	10
 almuftahcenter.com	Almuftah Center	22
 almujahidprinting.com	Al Mujahid Printing Press	6
 almumtaz.com.pk	Al-Mumtaz	6
-almusbahperfume.com	almusbahperfume.com	16
+almusbahperfume.com	almusbahperfume.com	17
 almutalib.com	Al Mutalib	6
 almuttasil.co	almuttasil.co	17
 aln3n3.com	ALN3N3.com	10
@@ -48123,7 +48122,7 @@ altruan.world	Altruan	22
 altss.com	altss.com	3
 altsuperstore.com	Altsuperstore	4
 alturastores.com	Altura	22
-altuwijri.com	altuwijri.com	17
+altuwijri.com	altuwijri.com	16
 altuzarra.com	Altuzarra	24
 alua.nl	Alua™	22
 alubike.com.mx	Alubike	22
@@ -51424,7 +51423,7 @@ artemilo1941association.myshopify.com	artemilo1941association	10
 artemisiataos.myshopify.com	Artemisia Artwear	10
 artemlegrand.ch	artemlegrand.ch	14
 artemlegrand.co.uk	artemlegrand.co.uk	14
-artemlegrand.com	artemlegrand.com	1
+artemlegrand.com	artemlegrand.com	14
 artemlegrand.fi	Artem Legrand	22
 artemlegrand.pl	artemlegrand.pl	14
 artemob-international.myshopify.com	AGEKOM	10
@@ -64208,6 +64207,7 @@ camprintables-com.myshopify.com	camprintables-com.myshopify.com	10
 camprobinhoodstore.myshopify.com	Camp Robin Hood	10
 campshopping.ir	Campshopping	4
 campsnapphoto.com	Camp Snap Screen Free Digital Camera	24
+campspace.com	campspace.com	5
 campspot.com	Campspot	6
 campstar.com	campstar.com	3
 campstuffs.com	Camp Stuffs	6
@@ -72239,7 +72239,7 @@ croquetengland.org.uk	Croquet England	6
 croquettesbyhmc.myshopify.com	Croquettesbyhmc	10
 crosbybymollieburch.com	crosbybymollieburch.com	16
 crosbyholmegrown.uk	Crosby Holme Grown	6
-crosleyradio.com	Crosley Radio	9
+crosleyradio.com	Crosley Radio	22
 crosleyradio.eu	crosleyradio.eu	14
 cross-blend-v2.myshopify.com	CrossBlend V2	8
 cross-instruments.myshopify.com	Cross Instruments Inc.	10
@@ -89580,6 +89580,7 @@ freedomandfaithstore.com	Freedom and Faith Store	22
 freedomatlantic.myshopify.com	Freedom Atlantic Shop	10
 freedomblends.myshopify.com	freedomblends	10
 freedomchurch-la.myshopify.com	freedomchurch LA	10
+freedomdebtrelief.com	freedomdebtrelief.com	2
 freedome.eu	Freedome	4
 freedomelectronics.com	Freedom Electronics	6
 freedomfabrication.store	FreedomFabrication.store	10
@@ -114514,7 +114515,7 @@ lehsptso.myshopify.com	LEHSPTSO	10
 lehx-official.com	lehx-official.com	10
 lei-away-2.myshopify.com	Lei Away	10
 lei.online	lei.online	12
-leibish.com	LEIBISH	22
+leibish.com	LEIBISH	9
 leicester-print-workshop.myshopify.com	Leicester Print Workshop	10
 leidingreparaties.nl	Leidingreparaties.nl	10
 leif-nelson.de	Leif Nelson	22
@@ -116595,7 +116596,7 @@ livkart.shop	Livkart	22
 livloko.myshopify.com	Livloko London	10
 livmidnight.com	Live Like Liv	6
 livo.com.br	livo.com.br	17
-livom.de	Livom	9
+livom.de	Livom	22
 livonia-trophy.myshopify.com	Livonia Trophy	10
 livonlabs.com	livonlabs.com	14
 livora.co	Livora	22
@@ -119285,7 +119286,7 @@ magazinsiaitalia.ro	Magazinsiaitalia	4
 magazinuldefire.ro	magazinuldefire.ro	1
 magbak.com	magbak.com	14
 magcomsen.com	MAGCOMSEN	22
-magcubic.com	Magcubic™	9
+magcubic.com	Magcubic™	22
 magculture.com	magCulture	24
 magdala-gift-shop.myshopify.com	Magdala Gift Shop	10
 mageasy.tw	MAGEASY台灣官方網站	24
@@ -120433,7 +120434,7 @@ maplena.com	Maplena	22
 mapleprime.com	mapleprime.com	14
 maplereloadinghub.com	Maple Reloading Hub	6
 maplestore.com.au	maplestore.com.au	16
-maplestore.in	Maple Store	9
+maplestore.in	Maple Store	22
 maplestory.io	maplestory.io	4
 maplestorydb.wiki	maplestorydb.wiki	3
 maplesystems.com	Maplesystems	4
@@ -121222,7 +121223,7 @@ maskulo-com.myshopify.com	Maskulo EU Global Online Store	10
 maskulo-us.myshopify.com	Nolle Trading LLC - MSKL	10
 masltd.com	Masltd	4
 masmotos.co	Masmotos	4
-masmusculo.com	Masmusculo	11
+masmusculo.com	Masmusculo	24
 masmusculo.pt	masmusculo.pt	14
 masmusika.com	Masmusika	4
 masokala.com	Masokala	4
@@ -123749,7 +123750,7 @@ microfusa.com	microFusa	24
 microgenindia.co	Microgen Healthcare Pvt Ltd	6
 microidtechnologies.com	Micro ID Technologies Ltd	6
 microingredients.com	Micro Ingredients	22
-microkickboard.com	Micro Kickboard	9
+microkickboard.com	Micro Kickboard	22
 microlaunch.net	microlaunch.net	4
 microlectra.com	Microlectra	6
 microlife.com.vn	Microlife	4
@@ -129400,7 +129401,7 @@ natashadenona.eu	natashadenona.eu	14
 natashagan.com.au	Natasha Gan	22
 nataszko-art.myshopify.com	Nataszko	10
 natauraco.myshopify.com	NATAURAco	10
-natchezss.com	natchezss.com	28
+natchezss.com	natchezss.com	26
 naterro.com	Naterro-Santé, Pharma & Cie	22
 nates3dprints.myshopify.com	Nate’s 3D Prints	10
 natex.org	Natex	4
@@ -132243,6 +132244,7 @@ notedaromas.com	Noted Aromas	9
 noteforms.com	noteforms.com	23
 notekar.ir	Notekar	4
 noteonline.pt	note! Online	22
+notesgallery.com	notesgallery.com	2
 noteshobby.com	NotesHOBBY	22
 noteshop.co.uk	NOTE shop	24
 noteworthy-collectibles.com	noteworthy-collectibles	6
@@ -138575,7 +138577,7 @@ penup3d.com	PEN'UP 3D	22
 penworld.com.pk	PenWorld	6
 penwrapsofficesupplies.com	Gav & Sav	6
 penya-fcb-nyc.myshopify.com	Penya FCB NYC	10
-peonies.wedding	Peonies Wedding	9
+peonies.wedding	Peonies Wedding	24
 peoniycollection.ir	Peoniycollection	4
 peonlyshop.com	peonlyshop	22
 peonyandco-sa.com	Peony&co	4
