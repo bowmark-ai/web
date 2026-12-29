@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,441 sites, generated 2026-12-29.
+# Every website Bowmark covers and the functions it has: 186,445 sites, generated 2026-12-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2790,7 +2790,6 @@
 = 7254f73b area_stats#1a9e3af7 biggest_operators#d82bf35a data_status#99a82ecf fetch#8e4be0fd filing_watch#24aa908b get_company#8f2de9b9 get_licence#2aca855b insolvency_watch#24aa908b licences_ended#36c6d630 new_licences#36c6d630 recent_changes#53d1d17c search#1bed3403 search_operators#cbe41c69 tc_decisions#80a99728 upcoming_public_inquiries#b3b3cec9
 = 72551d05 get_faq#fb57d068 search_content#5e1aebb5
 = 7260b981 listCategories listCategoryDesigns searchDesigns
-= 726328c9 estimate_cost#62c37991 find_professionals#d9129b7c list_calculators#99a82ecf read_guide#5e0dd707 search_guides#68876a66 search_products#73d17add
 = 726d8357 getDefaultIpData#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#04fd9514 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 727dfe0b find_past_papers#0c5876c3 get_chapter_preview#54b76b90 get_course_units#97880a20 get_unit_outline#0c5876c3 list_courses#8aa10b69 search_topics#dd1b9797 search_units#15b6f8df
 = 72808281 get_space_detail#3e56ec99 search_spaces#ee5027bb
@@ -69372,6 +69371,7 @@ bvmtransport.com	bb34c1bd
 bvpundit.com	bb34c1bd
 bvshop.com	97e5c747
 bvshop.us	bbc58b40
+bw-online-shop.com	da39a3ee
 bw-plastic-surgery-and-dermatology-skin-store.myshopify.com	a9af6443
 bw-trophies.com	bbc58b40
 bwatch.mk	05a9bb9e
@@ -80518,6 +80518,7 @@ dartscorner.eu	e6c30c75
 dartsilverltd.co.uk	bb34c1bd
 dartsonline.com.au	97e5c747
 dartswarehouse.de	aa3a1cd8
+dartswarehouse.nl	da39a3ee
 darty.pt	bbc58b40
 darujrastlinu.sk	05a9bb9e
 darunet.com	05a9bb9e
@@ -80808,6 +80809,7 @@ daybreak.coffee	bb34c1bd
 daybreakauto.com	bbc58b40
 daybreakenterprises.myshopify.com	a9af6443
 daybydaynapoli.it	bbc58b40
+dayckm.com	da39a3ee
 daydesigner.com	bbc58b40
 daydongho.vn	05a9bb9e
 daydream-apothecary.myshopify.com	a9af6443
@@ -82101,7 +82103,6 @@ designingbackyards.com	bbc58b40
 designingdan.myshopify.com	a9af6443
 designingmedia.com	05a9bb9e
 designinitial.com.au	bb34c1bd
-designirl.in	726328c9
 designitaly.com	bbc58b40
 designitsignandprint.co.uk	bb34c1bd
 designix-lampen.de	bbc58b40
@@ -104579,6 +104580,7 @@ helloprint.com	1091cf83
 helloryse.com	bbc58b40
 hellosaxophone.com	bb34c1bd
 helloseen.com	bbc58b40
+hellosimply.com	da39a3ee
 helloslippers.com	bbc58b40
 hellosnippa.com	bb34c1bd
 hellostella.myshopify.com	a9af6443
@@ -124791,6 +124793,7 @@ luxurycosmetics.be	bb34c1bd
 luxuryescapes.com	ece0f98e
 luxuryevermore.com	bbc58b40
 luxuryeye.co.uk	bb34c1bd
+luxuryfabrics.com	da39a3ee
 luxuryforprincess.com	e6c30c75
 luxurygala.com	05a9bb9e
 luxuryhomefurniture.net	97e5c747

@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,441 sites, generated 2026-12-29.
+# Every website Bowmark covers: 186,445 sites, generated 2026-12-29.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -23388,7 +23388,7 @@
 260d81-45.myshopify.com	PUMPSHOT	10
 260e8f-3a.myshopify.com	MRO-PT	10
 260eb2.myshopify.com	slikk	10
-260samplesale.com	260samplesale.com	16
+260samplesale.com	260samplesale.com	14
 261-fearless.myshopify.com	261 Fearless	10
 2611f3-5.myshopify.com	Bully Boutique’s Natural Treats	10
 261253-3.myshopify.com	Sacred Weavings	10
@@ -55402,7 +55402,7 @@ batpower.com	BatPower	22
 batsfordbooks.com	Batsfordbooks	4
 batsok.no	Båtsøk.no	6
 batson-river-brewing-distilling.myshopify.com	Batson River Brewing & Distilling	10
-battalstore.com	battalstore.com	17
+battalstore.com	battalstore.com	16
 battat.com	MaisonBattat	22
 batterie-industrie-germany.de	Batterie-Industrie-Germany	22
 batteriesonline.co.za	Batteries Online	6
@@ -63156,6 +63156,7 @@ bvmtransport.com	BVM Transport	6
 bvpundit.com	B. V. Pundit's	6
 bvshop.com	bvshop.com	14
 bvshop.us	BVShop	22
+bw-online-shop.com	bw-online-shop.com	9
 bw-plastic-surgery-and-dermatology-skin-store.myshopify.com	BW Plastic Surgery and Dermatology Skin Store	10
 bw-trophies.com	BW Trophies	22
 bwatch.mk	Bwatch	4
@@ -74302,6 +74303,7 @@ dartscorner.eu	dartscorner.eu	16
 dartsilverltd.co.uk	Dart Silver Ltd	6
 dartsonline.com.au	dartsonline.com.au	14
 dartswarehouse.de	dartswarehouse.de	26
+dartswarehouse.nl	dartswarehouse.nl	26
 darty.pt	Darty	22
 darujrastlinu.sk	Darujrastlinu	4
 darunet.com	Darunet	4
@@ -74592,6 +74594,7 @@ daybreak.coffee	Day Break Coffee Roasters	6
 daybreakauto.com	Daybreak Auto Parts	22
 daybreakenterprises.myshopify.com	Daybreak Enterprises	10
 daybydaynapoli.it	Day by day	22
+dayckm.com	dayckm.com	14
 daydesigner.com	Day Designer	22
 daydongho.vn	Daydongho	4
 daydream-apothecary.myshopify.com	Daydream Apothecary	10
@@ -75885,7 +75888,6 @@ designingbackyards.com	Designing Backyards	22
 designingdan.myshopify.com	DesigningDan	10
 designingmedia.com	Designingmedia	4
 designinitial.com.au	Design Initial	6
-designirl.in	designirl.in	6
 designitaly.com	Design Italy	22
 designitsignandprint.co.uk	Design It: Sign & Print	6
 designix-lampen.de	Designix	22
@@ -85719,7 +85721,7 @@ farmacia.pt	farmacia.pt	11
 farmacia24.com	Farmácia 24	22
 farmaciadibettolle.it	Farmacia di Bettolle	22
 farmaciagaiajardim.com	Farmácia Gaia Jardim	24
-farmaciaherrera.com.mx	Farmacia Herrera	9
+farmaciaherrera.com.mx	Farmacia Herrera	24
 farmacialapaz.com.mx	Farmacia La Paz	22
 farmaciasanbernardo.mx	Farmacia Veterinaria San Bernardo	22
 farmaciasavefenix.gt	Farmaciasavefenix	4
@@ -86556,7 +86558,7 @@ fermini.rs	Fermini	4
 fermliving.com	Ferm Living - COM	24
 fermliving.us	fermliving.us	14
 fern-bicycles.myshopify.com	Fern Bicycles	10
-fernanda.jp	fernanda.jp	1
+fernanda.jp	fernanda.jp	16
 fernandoberlinboots.com	Fernando Berlin	24
 fernandoswinehouse.pt	fernandoswinehouse.pt	14
 fernfitness.co	Fern Fitness	9
@@ -87798,7 +87800,7 @@ flasharkracing.com	Flashark	22
 flashback.co.uk	Flashback Records	22
 flashdancersnyc.myshopify.com	FlashDancersNYC	10
 flashdetail.com	FLASH DETAIL	22
-flashdetail.it	flashdetail.it	1
+flashdetail.it	flashdetail.it	14
 flashdiscountstore.myshopify.com	Flash Discount UK	10
 flashecu.com	Flashecu	4
 flashed.com	Flashed	6
@@ -88427,7 +88429,7 @@ fmgreece.gr	Fmgreece	4
 fmhearingsystems.co.uk	FM Hearing Systems	6
 fmic.pl	fmic.pl	13
 fmnp-store.myshopify.com	Florida Master Naturalist Program Webstore	10
-fmpl.in	fmpl.in	1
+fmpl.in	fmpl.in	14
 fmrgold.com	Shop Precious Metals Online	6
 fms-websolutions.com	FMS - Web Solutions	6
 fmshobby.com	fmshobby.com	1
@@ -88688,7 +88690,7 @@ foothills-church-shop.myshopify.com	FC Shop	10
 foothillsbrewing.myshopify.com	Foothills Brewing	10
 foothillscustomgolfcarts.myshopify.com	FoothillsGolfCarts	10
 footini.ir	Footini	4
-footiqsports.com	FOOTIQ SPORTS	9
+footiqsports.com	FOOTIQ SPORTS	22
 footkorner.com	Footkorner	24
 footland.dz	Footland	4
 footlocker.co.il	FOOTLOCKER	22
@@ -98363,6 +98365,7 @@ helloprint.com	helloprint.com	7
 helloryse.com	RYSE	22
 hellosaxophone.com	Hello Saxophone	6
 helloseen.com	SEEN	22
+hellosimply.com	hellosimply.com	3
 helloslippers.com	Hello Slippers	22
 hellosnippa.com	Snippa	6
 hellostella.myshopify.com	Hello Stella Fibres	10
@@ -98657,7 +98660,7 @@ heritagehuesbyritika.com	Heritage Hues By Ritika	22
 heritagejewels.com.pk	Heritage	22
 heritagem.com	Heritagem	6
 heritagemalta.mt	Heritagemalta	4
-heritagemeat.co.nz	Heritage Meat	22
+heritagemeat.co.nz	Heritage Meat	9
 heritagemfg.com	Heritagemfg	4
 heritageofficial.com	Heritage India Official	22
 heritageofscotland.com	Heritage Of Scotland	22
@@ -106087,7 +106090,7 @@ javasenseapp.com	javasenseapp.com	4
 javinaok.com.ar	javinaok.com.ar	8
 javsh.com	Javsh Co	6
 javvycoffee.com	javvycoffee.com	14
-jawahir-ksa.com	jawahir-ksa.com	17
+jawahir-ksa.com	jawahir-ksa.com	16
 jawapaints.com	Jawa Paints	6
 jawayezdimotorcycles.com	jawayezdimotorcycles.com	14
 jawbreaker.se	Jawbreaker Records	6
@@ -118575,6 +118578,7 @@ luxurycosmetics.be	LXS Luxury Cosmetics	6
 luxuryescapes.com	luxuryescapes.com	7
 luxuryevermore.com	Luxury Evermore	22
 luxuryeye.co.uk	Luxury Eye	6
+luxuryfabrics.com	luxuryfabrics.com	14
 luxuryforprincess.com	luxuryforprincess.com	16
 luxurygala.com	Luxurygala	4
 luxuryhomefurniture.net	luxuryhomefurniture.net	14
@@ -128022,7 +128026,7 @@ mybasket.pk	My Basket	6
 mybatikshop.com	mybatikshop.com	10
 mybbaskincare.com	BBASkincare	22
 mybeautifulbottle.myshopify.com	My Beautiful Bottle	10
-mybeauty.sa	mybeauty.sa	16
+mybeauty.sa	mybeauty.sa	17
 mybeautyaffairs.com	Beauty Affairs	22
 mybeautyexchange.com	Beauty Exchange Beauty Supply	24
 mybeautysources.com	MyBeautySources	6
@@ -128461,7 +128465,7 @@ mynvfc.myshopify.com	MyNVFC	10
 mynx.nz	Mynx String Therapy	6
 myoasislabs.com	Oasis Labs	6
 myocosmeticcases.myshopify.com	M·Y·O Cosmetic Cases	10
-myoddballs.com	OddBalls	24
+myoddballs.com	OddBalls	9
 myofficemachines.com	My Office Machines	6
 myofficepod.co.uk	My office pod	6
 myoffthewallshop.co.uk	Myoffthewallshop	4
@@ -133689,7 +133693,7 @@ ohnaif.com	Oh! Naif	22
 ohneproject.com	OHNE PROJECT	22
 ohnuts.com	Oh! Nuts	22
 ohora.co.jp	ohora.co.jp	14
-ohora.com	ohora usa	9
+ohora.com	ohora usa	22
 ohora.com.tr	ohora.com.tr	14
 ohpolly.com	Oh Polly UK	22
 ohridskibiseri.hr	Royal Pearls	6
@@ -135145,7 +135149,7 @@ orbitonline.com	Orbit	22
 orbitopia-figures.com	OrbiTopia	22
 orbitresearch.com	Orbit Research	6
 orbitvu-shop.myshopify.com	Orbitvu shop	8
-orbtradingcards.com	orbtradingcards.com	16
+orbtradingcards.com	orbtradingcards.com	1
 orcaaglobal.com	O.R.C.A.A	6
 orcalayer.com	orcalayer.com	8
 orcarouter.ai	orcarouter.ai	3
@@ -143424,7 +143428,7 @@ psql.myshopify.com	Actian Corporation	10
 psr-parts.com	PSR Parts	22
 psrsilks.com	PSR Silks	22
 pssdirect.myshopify.com	PSSDIRECT	10
-psseasoning.com	PS Seasoning	9
+psseasoning.com	PS Seasoning	22
 psshops.com	Psshops	4
 pst.ag	pst.ag	10
 pstificio-chelucci.myshopify.com	Pastificio Chelucci	10
@@ -180698,7 +180702,7 @@ wcwcvs-ab.myshopify.com	WORLD AQUATICS ONLINE SHOP	10
 wcwpkj-vj.myshopify.com	My Store	10
 wday-smart-shopper.myshopify.com	WDAY Deals	10
 wddty.com	Wddty	4
-wdeftksa.com	wdeftksa.com	4
+wdeftksa.com	wdeftksa.com	6
 wdepartment.com	Wdepartment	4
 wdi-publishing.com	William Davidson Institute	4
 wdindonesia.com	Wdindonesia	4
@@ -181044,7 +181048,7 @@ weexbundle.myshopify.com	Weexbundle	10
 weezietowels.com	Weezie Towels	24
 wefincarrentals.co.za	WeFinCarRentals	6
 wefix.co.za	weFix	22
-wefixfast.com.bd	WeFixFast	9
+wefixfast.com.bd	WeFixFast	24
 weflaps.store	Weflaps.Store	10
 weflatables.com	WeFlatables	6
 weflow.com	weflow.com	10
