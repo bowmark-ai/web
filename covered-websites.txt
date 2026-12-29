@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,508 sites, generated 2026-12-29.
+# Every website Bowmark covers: 186,506 sites, generated 2026-12-29.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -56278,7 +56278,7 @@ beckermanstore.myshopify.com	Beckerman Store	10
 beckertime.com	Beckertime, LLC	6
 beckettcorp.com	Beckett Corporation	6
 becketts-tonics.myshopify.com	Beckett's™ Non-Alcoholic Cocktails & Spirits	10
-beckettsimonon.com	Beckett Simonon	22
+beckettsimonon.com	Beckett Simonon	9
 beckettsstore.com	Becketts	24
 beckind.com.ar	beckind.com.ar	8
 beckiowensliving.com	Becki Owens Living	22
@@ -76807,7 +76807,7 @@ dim.fr	dim.fr	14
 dimaccio-shop.myshopify.com	Di-Maccio SHOP	10
 dimaiolobiancheria.it	Di Maiolo Biancheria	26
 dimanche-matin.myshopify.com	Dimanche Matin	10
-dimebeautyco.com	dimebeautyco.com	16
+dimebeautyco.com	dimebeautyco.com	1
 dimebeautyco.myshopify.com	DIME® Beauty	10
 dimehouse.nl	Dimehouse	22
 dimeint.com	Dimeint.com	22
@@ -84240,7 +84240,7 @@ everydaymeds.co.uk	EveryDayMeds	22
 everydayoriginal.com	Every Day Original	6
 everydays.de	everydays	22
 everydaysupplies.com.au	Everyday Supplies	6
-everydayyoga.com	EverydayYoga.com	9
+everydayyoga.com	EverydayYoga.com	22
 everydejavu.myshopify.com	EveryDejaVu	10
 everyglow.com	EVERYGLOW ®	6
 everyhexcode.com	everyhexcode.com	9
@@ -85607,7 +85607,6 @@ fandom.tokyo	fandom.tokyo	1
 fandomlights.com	Ashish Electrical India	22
 fanfortress.com	Fan Fortress	6
 fanfreakz.com	FanFreakz	22
-fangamer.com	fangamer.com	14
 fangamer.eu	fangamer.eu	14
 fangamer.jp	fangamer.jp	14
 fangamer.myshopify.com	Fangamer	10
@@ -107096,7 +107095,7 @@ jobsnearme.career	jobsnearme.career	4
 jobspipe.dev	jobspipe.dev	3
 jobspresso.co	Jobspresso	4
 jobsrific.com	Jobsrific	4
-jobtoday.com	jobtoday.com	28
+jobtoday.com	jobtoday.com	29
 jobulls.myshopify.com	Jobulls	10
 joburgwear.com	Joburgwear	22
 jobvandenberg.myshopify.com	Job van den Berg	10
@@ -146699,7 +146698,7 @@ reginaldodecampinas.com.br	Reginaldodecampinas	4
 reginalingerie.gr	Reginalingerie	6
 reginapignatti.myshopify.com	reginapignatti	10
 reginarios.com.br	reginarios.com.br	8
-reginarisurre.com	レジーナ【神戸ワンピース専門店】	22
+reginarisurre.com	レジーナ【神戸ワンピース専門店】	9
 reginaromero.com	Regina Romero	24
 reginaspecialties.com	Regina Specialties	24
 reginawamba.myshopify.com	reginawamba	10
@@ -149176,7 +149175,7 @@ rootine.co.il	Rootine	22
 rootlab.co.nz	Rootlab	6
 rootlab.com.au	Rootlab	6
 rootlight.myshopify.com	Rootlight	10
-rootout.pk	RootOut Official	9
+rootout.pk	RootOut Official	22
 rootpile.myshopify.com	"Mobile 'Pile" Burning Man Mutant Vehicle Support Camp	10
 roots-and-posies-2129.myshopify.com	Roots and Posies	10
 roots-h-h.myshopify.com	Roots Herbal Healing	10
@@ -153888,7 +153887,7 @@ sfli.org	Special Forces Legacy Initiatives	6
 sflowers.com	sflowers.com	20
 sflteam.myshopify.com	Sport Fuels Life Shop	10
 sfmp.myshopify.com	Space Gear	10
-sfpanda.com.ar	sfpanda.com.ar	7
+sfpanda.com.ar	sfpanda.com.ar	8
 sfpc-nyc.myshopify.com	School for Poetic Computation	10
 sfq4er-ru.myshopify.com	Shama Perfume	10
 sfqfbr-0b.myshopify.com	Notre Dame de Sion Grade School Store	10
@@ -154086,7 +154085,7 @@ shanesmithmusic.myshopify.com	Shane Smith Store	10
 shanghaidoom.myshopify.com	Shanghai Doom	10
 shanghaikates.myshopify.com	Shanghai Kate's Tattoo Treasures	10
 shangmengnails.com	SHANGMENG nails	22
-shangrilachile.com	Shangrila	22
+shangrilachile.com	Shangrila	9
 shangrilaheritage.it	Shangri-la Heritage	6
 shanijacobi.co.il	Shanijacobi	4
 shanimpex.pk	Shan Impex	6
@@ -155151,7 +155150,7 @@ shopbutterflyskies.myshopify.com	Butterfly Skies Store	10
 shopbvv.com	BVV	22
 shopbw.co.bw	BW Shop	6
 shopbwa.com	Beautiful Wedding Announcements	6
-shopbygerda.lt	shopbygerda.lt	14
+shopbygerda.lt	shopbygerda.lt	1
 shopcabinwars.myshopify.com	Cabin Wars	10
 shopcalendars.com	Kalenderwinkel.nl	22
 shopcalishades.com	Shop Calishades Men's & Women's Sunglasses	6
@@ -156913,7 +156912,7 @@ sioux-center-warriors.myshopify.com	Sioux Center Warriors	10
 sioux-falls-fence-company.myshopify.com	America's Fence Store - Sioux Falls	10
 sioux.de	Sioux Online Shop	22
 siouxfallscityfc.myshopify.com	Sioux Falls City Football Club Fan Store	10
-siouxjeans.cl	siouxjeans.cl	7
+siouxjeans.cl	siouxjeans.cl	8
 sip-and-pour.myshopify.com	SIP&POUR	10
 sip-on.myshopify.com	sip-on	10
 sip-w-a-twist.myshopify.com	SIP - W - A TWIST	10
@@ -156925,7 +156924,7 @@ sipbysalt.myshopify.com	SIP. BY SALT.	10
 sipca.ro	www.sipca.ro	22
 sipkens.myshopify.com	Sipkens	10
 sipnbourbon.com	SIPN BOURBON	6
-sipoonline.cl	sipoonline.cl	7
+sipoonline.cl	sipoonline.cl	8
 sipseywilder.com	Sipsey Wilder	22
 sipsmith.com	Sipsmith	4
 siptequila.com	Sip Tequila	24
@@ -157336,7 +157335,7 @@ skincupid.co.uk	skincupid.co.uk	16
 skincupid.us	skincupid.us	16
 skincvre.com	SKINCVRE	6
 skincycles.com	SKIN CYCLES	22
-skindeepintl.com	Skin Deep	9
+skindeepintl.com	Skin Deep	22
 skindion.mx	Skindion MX	22
 skindynamics.in	Skindynamics	4
 skineco.de	Skineco	4
@@ -161098,7 +161097,7 @@ starkconde.myshopify.com	Stark-Condé Wines	10
 starkey-medical-esthetics.myshopify.com	Starkey Medical Esthetics	10
 starkford.com	starkford.com	10
 starkidsstore.co	Star Kids Store	22
-starkidsve.com	Starkids	22
+starkidsve.com	Starkids	9
 starkjiujitsu.myshopify.com	Stark Jiu-Jitsu	10
 starknightmt.com	StarknightMT	22
 starlabs.systems	Star Labs®	22
@@ -162477,7 +162476,7 @@ studiothari.in	Studio Thari	24
 studiotout.com	Studio Tout	6
 studious31.com	Studious31 Shop	6
 studiovault.co.uk	Studio Vault	6
-studiovirupa.com	Studio Virupa	22
+studiovirupa.com	Studio Virupa	9
 studiovog.com	Studio Vog	22
 studiowasabi-shop.com	スタジオわさびSHOP	22
 studiowass.myshopify.com	Studio Wass	10
@@ -165404,7 +165403,7 @@ tbm.com.my	tbm.com.my	16
 tbmx.org	tbmx.org	10
 tbnation.net	Tiny Boat Nation	22
 tboakmerch.myshopify.com	Tommee Profitt	10
-tboltusa.com	tboltusa.com	18
+tboltusa.com	tboltusa.com	17
 tbotech.com	TBOTECH	22
 tbparts.com	TBparts.com	6
 tbq.ca	TBQ.ca	10
@@ -170327,7 +170326,7 @@ thetablet.org	Thetablet	4
 thetabletcompany.myshopify.com	thetabletcompany	8
 thetacklestore.co.uk	The Tackle Store	6
 thetackstop.com	The Tack Stop	6
-thetaffy.in	thetaffy.in	1
+thetaffy.in	thetaffy.in	14
 thetailcompany.com	Tail Company	6
 thetaiwantimes.com	thetaiwantimes.com	6
 thetallowedtruth.com	TheTallowedTruth	24
@@ -170511,7 +170510,7 @@ thevitaminadvisor.myshopify.com	The Vitamin Advisor Shop	10
 thevoicebw.com	Thevoicebw	4
 thevou.com	Thevou	4
 thevrcollective.com	The VR Collective - VR Attractions and Arcade Games	6
-thevrepublic.com	THE V REPUBLIC	9
+thevrepublic.com	THE V REPUBLIC	22
 thewagyufactory.com.au	The Wagyu Factory	6
 thewaldockway.com	The Waldock Way	6
 thewalkingcompany.com	The Walking Company	24
@@ -175142,7 +175141,6 @@ ueducate.pk	ueducate.pk	6
 ueihc0-7g.myshopify.com	Elder Martin Publishing, LLC	10
 ueirorganic.com	Ueir Organic Foods	22
 uency1-e7.myshopify.com	Faulkner Plastic Surgery & Aesthetics	10
-ueni.com	ueni.com	3
 uenopy.myshopify.com	Fauno	10
 uextremo.com	Universo Extremo	22
 ufba-fire-shop.myshopify.com	UFBA Fire Shop	10
@@ -175307,7 +175305,7 @@ ukvitalityvitamins.co.uk	UkVitalityVitamins	22
 ukwazi.myshopify.com	UKWAZI Makadamia	10
 ulaanbaatar-ryogoku.myshopify.com	MON COST 通販サイト	10
 ulandka.com	Ulandka	4
-ulanka.com	Ulanka	22
+ulanka.com	Ulanka	9
 ulanzi.com	ulanzi.com	14
 uldshop.myshopify.com	ULD Shop	10
 ulduzcenter.com	Ulduzcenter	4
@@ -181383,7 +181381,7 @@ weprintminiatures.com	We Print Miniatures	41
 weprintupress.com	We Print U Press DTF Transfers	22
 weprintyourgift.com	We Print Your Gift - وي	22
 wequilt.com.au	wequilt.com.au	8
-weratedogs.com	WeRateDogs	22
+weratedogs.com	WeRateDogs	9
 werbeartikel-ebets.at	Werbeartikel-ebets	4
 werbeatelieroberdorf.myshopify.com	Werbe Atelier Onlineshop	10
 werchristmas.co.uk	We R Christmas	22
@@ -185165,7 +185163,7 @@ yourprojectstore.com.au	Blue Croc Shop	6
 yoursacredstore.org	Your Sacred Store - Live In Joy!	6
 yoursaddlery.com.au	Your Saddlery	6
 yourschoolmerch.myshopify.com	Therrell Uniform Store	10
-yourshopguide.com	ShopGuide	22
+yourshopguide.com	ShopGuide	9
 yoursmile.ir	Yoursmile	4
 yoursocialmediabestie.myshopify.com	Palmaris Collective	10
 yoursoultime.com	Your Soul Time®	24

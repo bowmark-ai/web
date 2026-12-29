@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,508 sites, generated 2026-12-29.
+# Every website Bowmark covers and the functions it has: 186,506 sites, generated 2026-12-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3376,7 +3376,6 @@
 = 89ab93c7 ask#d1240e67 await#a8197a2a get_merchant_config#9d3a0286 nlweb_ask#594304d6
 = 89c52d0b getBlockedSpotHostId#6df60119 getBlogAuthor#2b9dbe97 getBlogPage#2b9dbe97 getBlogPost#2b9dbe97 getBlogPostsPaged#761f6cfc getDogNamePage#5531a574 getDogRescuePage#2b9dbe97 getDogRescues#7f68dc15 getDogTrainerPage#2b9dbe97 getGoogleCalendarUrl#940f795b getHomePage#5966bae8 getHostVerification#5966bae8 getPlaymates#52ad51f6 getQnaAnswers#06f944a9 getQnaQuestions#4e50cff6 listAmenities#36bfe66c listAppPageReviews#5966bae8 listBlogCategories#35f35b1c listBlogPosts#73b028ba listDogNames#6acf6924 listDogParks#60cae8a8 listLocations#5966bae8 listProbabilities#c7abf748 listRecentReviews#afbc5b0f read#889f9f86
 = 89ca1009 add_domain#d7b70a48 agent_seats#e5e711e4 build_site#debfb20c buy_domain#51bba5a0 check_domain#5a7fc074 claim_share_credit#cd581ee0 create_webhook#cc476264 delete_site#96d224d4 delete_webhook#437e372b domain_order#e5f3ddc2 domain_status#79cc0462 finalize_upload#604c0345 form_submissions#69072c1d get_manifest#5f674c17 get_site#1773f208 get_upgrade_link#2858ed8e list_domains#389bdd5d list_owned_domains#91a69e5b list_sites#ce67c015 list_versions#96d224d4 list_webhooks#91a69e5b plan_upload#af9615aa publish_site#8a213994 remove_domain#ea4ee7db request_auth_code#f3a58621 restore_version#09df8ede revoke_token#d4e1d965 rotate_token#d4f50087 search_domains#01b4aa7c set_auto_renew#a765def7 set_badge#44cccc14 set_listing#3c25e424 set_site_access#871c7f08 site_analytics#a1d109c1 site_visits#107930e4 submit_feedback#d6f4c24c update_site#47b211f2 whoami#91a69e5b
-= 89d68b52 healthcheck#6a236781 query#997ea7ac schema#eaae3b79
 = 89dc2ea3 get_brand#c41eaf93 get_contact#daea6ffc get_site_overview#daea6ffc get_when_to_use#daea6ffc list_brands#0a50006c list_faqs#cd5f4651
 = 89dd2ee4 create_matter#82a817f1 draft_definitions#5918140d draft_double_patenting_chart#c27112e6 draft_ids#49c9ac92 find_in_patent#01c84be3 find_similar_figures#96c4bad3 find_similar_patents#538ce4fa get_article#470fc0e0 get_assignments#681740ed get_citations#1d64fbfd get_claim_chart#0b637709 get_document#98614e33 get_draft#abb343ba get_examiner_profile#8e397bda get_family#0356e036 get_figures#0a712ee3 get_file_history#be83e681 get_file_history_document#984cef17 get_judge_profile#63800d4c get_legal_activity#4ae39d1a get_opinion#92f1e9ba get_orange_book#7409121b get_owner_profile#66b41bd0 get_patent_analysis#4ae39d1a get_patent_record#a84fe62a get_research_run#08bac2b2 get_term_definitions#864df8b9 help#377ec703 list_annotations#1d085fde list_claim_charts#81889171 list_documents#d9be789d list_drafts#9e2a7285 list_matters#f74571fa list_notes#2366bf50 list_research_runs#560d5ad7 list_saved_patents#d4b42671 run_charting#a3d54462 run_citations#c2216897 run_clearance#9cd4e782 run_disclosure#dcc0e2ea run_forward_art#f3b29ac0 run_invention#3d20e226 run_prior_art#df72de5a save_claim_construction#2c011024 save_definitions#dca0b81c save_highlights#84741d9e save_opinion#cb45e9b0 save_opinion_highlights#2d02bee7 save_patent#c179199d save_patent_analysis#ca1d1a7e search_applications#1715c753 search_briefs#5ed2da89 search_literature#8eabe40e search_litigation#a4a5196d search_office_actions#911ff9d7 search_owners#22515046 search_patents#b6e2ec89 search_patents_bulk#7c3275ef search_sep_declarations#6b3cc924 search_sequences#d4f81d14 search_standards#22ff34fd search_structures#fc2e6061 write_note#9935ac54
 = 89de88d7 count_rows#065025f1 describe_table#45fb06ac export_query#6b3ecbb0 list_tables#25943ba6 overview#558157a3 run_sql#3a6dbd6e sample_rows#c59508de search_knowls#fed5f0e0 table_stats#936f5d1b
@@ -91891,7 +91890,6 @@ fandom.tokyo	8b50d914
 fandomlights.com	bbc58b40
 fanfortress.com	bb34c1bd
 fanfreakz.com	bbc58b40
-fangamer.com	97e5c747
 fangamer.eu	97e5c747
 fangamer.jp	97e5c747
 fangamer.myshopify.com	a9af6443
@@ -181426,7 +181424,6 @@ ueducate.pk	bb34c1bd
 ueihc0-7g.myshopify.com	a9af6443
 ueirorganic.com	bbc58b40
 uency1-e7.myshopify.com	a9af6443
-ueni.com	89d68b52
 uenopy.myshopify.com	a9af6443
 uextremo.com	bbc58b40
 ufba-fire-shop.myshopify.com	a9af6443
