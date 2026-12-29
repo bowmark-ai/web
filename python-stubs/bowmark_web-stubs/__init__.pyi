@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: abcba2eb3ed294048bb8d5b07a006e2e0bda3059fe8575b967bb8ce310f2a3c4
-# 103 capabilities, 1363 providers, 8762 typed functions, 20 refused.
+# Manifest version: 5c7d882f98c6588a1e610af7363ffeed3db374ec5e06d0f1a6595d842754bf87
+# 103 capabilities, 1363 providers, 8763 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -120564,6 +120564,22 @@ class Prv_ssa_ListCoverage_Out(TypedDict):
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
 
+class Prv_ssa_SsaGetStateBabyNamesArgs_In(TypedDict):
+    state: str
+    year: NotRequired[float]
+    after: NotRequired[str]
+    top: NotRequired[float]
+
+class Prv_ssa_SsaStateBabyNames_Out(TypedDict):
+    state: str
+    stateName: str
+    year: float
+    top: float
+    male: list[Prv_ssa_SsaPopularBabyName_Out]
+    female: list[Prv_ssa_SsaPopularBabyName_Out]
+    sourceUrl: str
+    coverage: Prv_ssa_ListCoverage_Out
+
 class Prv_ssa_SsaAnnualFigures_Out(TypedDict):
     colaPercent: float
     effectiveYear: float
@@ -202232,6 +202248,11 @@ class Prv_ssa(Protocol):
     async def getPopularBabyNames(self, args: Prv_ssa_SsaGetPopularBabyNamesArgs_In | None = None, /) -> Prv_ssa_SsaPopularBabyNames_Out:
         """SSA's most popular baby names for a birth year (1880 on): rank and number of births,
         boys and girls, top 20 up to top 1000.
+        """
+
+    async def getStateBabyNames(self, args: Prv_ssa_SsaGetStateBabyNamesArgs_In, /) -> Prv_ssa_SsaStateBabyNames_Out:
+        """SSA's most popular baby names in one state (two-letter code) for a birth year (1960 on):
+        rank and number of births, boys and girls, top 20, 50 or 100.
         """
 
     async def getAnnualFigures(self, /) -> Prv_ssa_SsaAnnualFigures_Out:

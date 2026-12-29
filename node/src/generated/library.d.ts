@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: abcba2eb3ed294048bb8d5b07a006e2e0bda3059fe8575b967bb8ce310f2a3c4
-// 103 capabilities, 1363 providers, 8790 typed functions, 20 refused.
+// Manifest version: 5c7d882f98c6588a1e610af7363ffeed3db374ec5e06d0f1a6595d842754bf87
+// 103 capabilities, 1363 providers, 8791 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,160 sites under bowmark.sites, 690,556 functions, sharing 7,050 interface(s).
 //
@@ -174378,6 +174378,24 @@ interface SsaPopularBabyNames {
   coverage: ListCoverage;
 }
 
+interface SsaGetStateBabyNamesArgs {
+  state: string; // a two-letter state or DC code, e.g. TX
+  year?: number; // birth year, 1960 on; default last year
+  after?: string; // unused: SSA's state table is one page of the top 100 (coverage.nextCursor is always null); raise nothing, pick `top` instead
+  top?: number; // 20, 50 or 100; default 20 (the state table holds the top 100)
+}
+
+interface SsaStateBabyNames {
+  state: string;
+  stateName: string;
+  year: number;
+  top: number;
+  male: SsaPopularBabyName[];
+  female: SsaPopularBabyName[];
+  sourceUrl: string;
+  coverage: ListCoverage;
+}
+
 interface SsaEstimateRetirementBenefitArgs {
   birthDate: string; // date of birth, YYYY-MM-DD
   earnings: number; // current yearly earnings in dollars, whole dollars, 0 or more
@@ -174500,6 +174518,12 @@ interface ListCoverage {
      * and girls, top 20 up to top 1000.
      */
     getPopularBabyNames(args?: SsaGetPopularBabyNamesArgs): Promise<SsaPopularBabyNames>;
+
+    /**
+     * SSA's most popular baby names in one state (two-letter code) for a birth year (1960 on):
+     * rank and number of births, boys and girls, top 20, 50 or 100.
+     */
+    getStateBabyNames(args: SsaGetStateBabyNamesArgs): Promise<SsaStateBabyNames>;
 
     /**
      * The latest Social Security cost-of-living adjustment (COLA) from SSA's fact sheet: the

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: abcba2eb3ed294048bb8d5b07a006e2e0bda3059fe8575b967bb8ce310f2a3c4
-// 8762 checked, 20 unchecked.
+// Manifest version: 5c7d882f98c6588a1e610af7363ffeed3db374ec5e06d0f1a6595d842754bf87
+// 8763 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "abcba2eb3ed294048bb8d5b07a006e2e0bda3059fe8575b967bb8ce310f2a3c4",
+  "version": "5c7d882f98c6588a1e610af7363ffeed3db374ec5e06d0f1a6595d842754bf87",
   "units": {
     "address_validation": {
       "defs": {
@@ -254484,6 +254484,39 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "SsaGetStateBabyNamesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "top",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SsaListHearingOfficesArgs": {
           "k": "object",
           "props": [
@@ -254685,6 +254718,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getStateBabyNames": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SsaGetStateBabyNamesArgs"
+            },
+            "optional": false
+          }
+        ],
         "getAnnualFigures": [],
         "getFullRetirementAge": [
           {
@@ -254738,26 +254781,27 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getFaq": "7a1319da95f764a6",
-        "searchFaqs": "182958ceab2915b3",
-        "getServicePerformance": "db781710b45ad80a",
-        "getLifeExpectancy": "11c220a2538d6cc5",
-        "getWageBaseHistory": "138ede79f73f5882",
-        "getColaHistory": "365ee0a169ecffc0",
-        "estimateRetirementBenefit": "31c2509f95e1b8cf",
-        "getPublication": "eaa9f41a88dd79da",
-        "searchPublications": "0f41c983be063923",
-        "getForm": "30dfbd6dd7ac95fc",
-        "searchForms": "37103808254bd2d1",
-        "searchSite": "c0fdf1fc6be6652b",
-        "getBabyNamePopularity": "767f1b39706cee2f",
-        "getPopularBabyNames": "904521190b8585c5",
-        "getAnnualFigures": "29dfc8598de94883",
-        "getFullRetirementAge": "bc5b24876eac9e37",
-        "getFieldOffice": "6b1132aacababb49",
-        "listHearingOffices": "9fde010f9462f1a5",
-        "offices": "f484fbb8fa2c6ea9",
-        "aljStats": "167884c10d66f14d"
+        "getFaq": "5974caaaf2c991d6",
+        "searchFaqs": "1060fd7d300f0845",
+        "getServicePerformance": "2e724a3488835222",
+        "getLifeExpectancy": "805ad8621401b078",
+        "getWageBaseHistory": "3d58d281f72f93b1",
+        "getColaHistory": "c3ea697344bc5fd2",
+        "estimateRetirementBenefit": "072eb68d729570a4",
+        "getPublication": "a577ef952a79503d",
+        "searchPublications": "2dd992f989cfe853",
+        "getForm": "0aba5c0acfbb8570",
+        "searchForms": "fe3dd0590ecb745a",
+        "searchSite": "1f6a86f8b48d830b",
+        "getBabyNamePopularity": "dfc673a0d24ac5e6",
+        "getPopularBabyNames": "5531b941f9cfdd36",
+        "getStateBabyNames": "3e0f039fb4e169f0",
+        "getAnnualFigures": "c413dc88bde8167e",
+        "getFullRetirementAge": "37f6504a778c3b96",
+        "getFieldOffice": "0a5fc1a32f0cb87a",
+        "listHearingOffices": "388ebc6e2cf6046f",
+        "offices": "310eebf94170ccad",
+        "aljStats": "b8e1bd202231d06f"
       }
     },
     "providers.stackexchange": {

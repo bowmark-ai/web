@@ -36,8 +36,9 @@
 //   "unverified" — found by name alone (a namesake can own it), or a company-site link
 //                  whose page shows somebody else
 // A booking page is theirs when it shows their first and last name, or shows only the
-// first name at an address that spells the rest (/paraglastname, /isaiah-acme). The
-// second kind is "unverified" at a company address: two Isaiahs there look the same.
+// first name at an address that spells the rest (/paraglastname, /isaiah-acme), or names
+// them and the company at the company's address ("Dex @ Acme" at /acme). At a company
+// address a first name is "unverified": two Isaiahs there look the same.
 // `best` is the strongest confirmed or likely link, their own page first, and is null
 // rather than a guess.
 
@@ -118,7 +119,11 @@ const bare = name.replace(/\([^)]*\)/g, " ")
 const people = spellings(bare).map((n, i) => {
   const w = words(n);
   const nick = words(spellings(/\(([^)]*)\)/.exec(name)?.[1] ?? "")[i]);
-  return { first: w[0], last: w[w.length - 1], all: w.join(""), given: [w[0], ...nick] };
+  const last = w[w.length - 1];
+  const particled = w.length > 2 && /^(de|da|del|di|du|la|le|van|von|mc|mac|st)$/.test(w[w.length - 2])
+    ? w[w.length - 2] + last
+    : null;
+  return { first: w[0], last, particled, all: w.join(""), given: [w[0], ...nick] };
 });
 
 // Words that tie a page to their company: "firecrawl" from "Firecrawl" or "firecrawl.dev".
@@ -143,31 +148,25 @@ const parts = (url) => {
   }
 };
 
-// Does a shown name carry their first and last name? (Mitch / Mitchell count.)
+// Surname particles, which some write joined to the name ("de Fitte" / "Defitte").
+const PARTICLE = /^(de|da|del|di|du|la|le|van|von|mc|mac|st)$/;
+// "Mitch" for Mitchell, "Jeff" for Jeffrey.
+const shortForm = (p, t) =>
+  t !== p.last &&
+  p.given.some((f) => f && Math.min(t.length, f.length) >= 3 && (t.startsWith(f) || f.startsWith(t)));
+// Only a shortening, for a page that shows no last name: "Christina" is not a way of writing Chris.
+const shortened = (p, t) => t !== p.last && t.length >= 3 && p.given.some((f) => f?.startsWith(t));
+// Does a shown name carry their first and last name? (Short first names count.)
 const ownsName = (owner) =>
   spellings(owner).some((o) => {
     const have = words(o);
     return people.some((p) =>
-      have.includes(p.last) &&
-      have.some((t) =>
-        p.given.some((f) =>
-          t === f || (t !== p.last && Math.min(t.length, f.length) >= 3 && (t.startsWith(f) || f.startsWith(t))),
-        ),
-      ),
+      (have.includes(p.last) ||
+        have.includes(p.particled) ||
+        have.some((t, i) => i > 0 && PARTICLE.test(t) && have[i + 1]?.length >= 3 && t + have[i + 1] === p.last)) &&
+      have.some((t) => p.given.includes(t) || shortForm(p, t)),
     );
   });
-// "Parag", "Omose O", "Mukunda NS": their first name, plus at most initials.
-const firstNameOnly = (owner) => {
-  const [head, ...others] = split(owner);
-  let rest = others.filter((t) => !brand.includes(flat(t)));
-  // "Andrey from dstack"
-  if (rest.length < others.length) rest = rest.filter((t) => !/^(from|at|of|with)$/i.test(t));
-  const initials = rest.every((t) => t.length === 1 || (t.length <= 3 && t === t.toUpperCase()));
-  return people.some((p) =>
-    p.given.includes(flat(head)) &&
-    (rest.length === 0 || (initials && flat(rest.join("")).endsWith(p.last[0]))),
-  );
-};
 // Does the address spell out who it is: first+last, or first+company?
 const seconds = [
   ...companyWords,
@@ -183,8 +182,36 @@ const addressHasLastName = (url) => {
 const addressCarries = (url) =>
   addressHasLastName(url) ||
   people.some((p) => p.given.some((f) => seconds.some((w) => flat(parts(url)[1]) === f + w)));
+// "Dex @ Acme" names a person and the company; "Acme Ventures" is only the company.
+const namesCompany = (owner) => {
+  const [head, ...others] = split(owner);
+  return !brand.includes(flat(head)) && others.some((t) => brand.includes(flat(t)));
+};
+const atCompanyAddress = (url) => seconds.includes(flat(parts(url)[1]));
+// "Parag", "Omose O", "Mukunda NS": their first name, plus at most initials. A short form
+// ("Jeff L") counts where the address carries their last name, or the page names the company
+// at the company's own address ("Dex @ HumanLayer" at /humanlayer).
+const firstNameOnly = (owner, url) => {
+  const [head, ...others] = split(owner);
+  let rest = others.filter((t) => !brand.includes(flat(t)));
+  // "Andrey from dstack"
+  if (rest.length < others.length) rest = rest.filter((t) => !/^(from|at|of|with)$/i.test(t));
+  const initials = rest.every((t) => t.length === 1 || (t.length <= 3 && t === t.toUpperCase()));
+  return people.some((p) =>
+    !!p.last &&
+    (rest.length === 0 || (initials && flat(rest.join("")).endsWith(p.last[0]))) &&
+    (p.given.includes(flat(head)) ||
+      (shortened(p, flat(head)) &&
+        (addressHasLastName(url) || (namesCompany(owner) && atCompanyAddress(url))))),
+  );
+};
+const givenNameShown = (owner) => people.some((p) => p.given.includes(flat(split(owner)[0] ?? "")));
 const theirPage = (url, owner) =>
-  ownsName(owner) || (addressCarries(url) && (!owner || firstNameOnly(owner)));
+  ownsName(owner) ||
+  (!owner
+    ? addressCarries(url)
+    : firstNameOnly(owner, url) &&
+      (addressCarries(url) || (namesCompany(owner) && atCompanyAddress(url))));
 
 const written = (l) => l.method === "published" || l.method === "archived";
 const supplied = urls.map((u) => parts(u)[0]);
@@ -203,7 +230,11 @@ const read = new Map();
 if (/^[\w-]{2,}$/.test(xHandle)) {
   await Promise.all(
     [`https://calendly.com/${xHandle}`, `https://cal.com/${xHandle}`].map(async (url) => {
-      if (search.links.some((l) => parts(l.url).slice(0, 2).join("/").toLowerCase() === parts(url).join("/").toLowerCase())) return;
+      const found = search.links.find((l) => parts(l.url).slice(0, 2).join("/").toLowerCase() === parts(url).join("/").toLowerCase());
+      if (found) {
+        found.xAddress = true;
+        return;
+      }
       // No page at that address is the ordinary case.
       const page = await bowmark.booking_links.read(url).catch(() => null);
       if (!page || !theirPage(url, page.ownerName ?? "")) return;
@@ -249,7 +280,9 @@ const judge = (l, owner, pageText) => {
       ? `written on ${l.foundOn}`
       : `written on an archived copy of ${l.foundOn} (${l.archivedAt})`;
     if (theirs) {
-      return { theirs, confidence: anyoneByThatName && onCompanySite(l) ? "likely" : "confirmed", evidence: where };
+      if (!anyoneByThatName || !onCompanySite(l)) return { theirs, confidence: "confirmed", evidence: where };
+      // A short form at the company's address could be a colleague with another first name.
+      return { theirs, confidence: owner && !givenNameShown(owner) ? "unverified" : "likely", evidence: where };
     }
     if (!onCompanySite(l)) {
       return { theirs, confidence: "confirmed", evidence: owner ? `${where}; the page shows "${owner}"` : where };

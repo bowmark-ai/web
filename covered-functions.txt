@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,446 sites, generated 2026-12-29.
+# Every website Bowmark covers and the functions it has: 186,452 sites, generated 2026-12-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -4164,7 +4164,6 @@
 = ab08ced1 about_onefirewall#a44f271b edit_ip_event_note#96d3d9f7 get_consensus_feed#b6de3f45 get_defense_summary#472aba50 get_indicator_blocklist#bb4bd2d8 get_indicator_record#8339c112 get_ip_history#fc6fcd53 get_ip_info#c53d47b9 get_ip_rule#d5979d07 get_ipv4_blocklist#6220dc88 get_malicious_traffic#179ca19e get_recent_traffic_events#3a72c594 get_server_version#88edd6da get_stix2#1234b4bb get_threat_overview#e4321b7f get_threat_updates#1cea7f6b get_traffic_ingest_summary#158c0280 get_traffic_timeseries#4b8e4b3c get_traffic_top_values#daa49517 ingest_traffic_events#30749343 ingest_traffic_logs#803ec960 list_connectors#ddef2c3d list_indicator_submissions#4c7dfb33 list_latest_indicators#1ee0e85e lookup_indicator#3e6e60c1 report_indicator#78ac611d report_ips#4bd3ef0e resolve_domain#1e409b9e search_ip_rules#a87a8ca8 set_connector_running#58a680b3 set_indicator_decision#6cb50741 set_ip_decision#ff0e1fff
 = ab0f298e getMpBlogPostLikes#8e894db1 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listMpBlogCategories#720373fa listMpBlogComments#d3c6efeb listMpBlogMonthlyArchive#5a457bd2 listMpBlogPosts#36bf9d13 listMpBlogProducts#606f7608 listMpBlogTags#d3c6efeb listMpBlogTopics#d3c6efeb listPickupLocations#aec09cb4 read#3c9a0333 resolveUrl#2ae161e6 searchProducts#6a4e1a9e
 = ab18e706 addToCart#4858c434 createCart#50771620 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#36a4c14e listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#2fce3856 removeFromCart#91679a3f resolveUrl#2ae161e6 searchProducts#72a582c2
-= ab211817 aljStats estimateRetirementBenefit getAnnualFigures getBabyNamePopularity getColaHistory getFaq getFieldOffice getForm getFullRetirementAge getLifeExpectancy getPopularBabyNames getPublication getServicePerformance getWageBaseHistory listHearingOffices offices searchFaqs searchForms searchPublications searchSite
 = ab26ce24 addToCart#7f6a0157 createCart#89f67694 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#b4012b27 removeFromCart#89ed1e51 resolveUrl#2ae161e6 searchProducts#5ac04471
 = ab2a80d1 getFreeform#5966bae8 getSeomatic#6cdf8e55 read#08e5f201 searchAsset#f56706e8 searchAssetCount#f56706e8 searchAssets#4db539bf searchBlogPostEntries#c205238e searchCategories#7d7b0186 searchCategory#aa4e952a searchCategoryCount#aa4e952a searchEntries#6177daf5 searchEntry#df226e18 searchEntryCount#90a457e2
 = ab38048a benchmark_role#1d9a6f79 connect_my_account#c6cdeaf2 finish_connecting#a25a4a60 get_application_method#e7b01778 get_job#6afd5575 get_my_answers#42775da4 get_my_applications#e7b01778 get_my_gaps#fe5ea607 get_my_profile#e7b01778 is_job_still_open#ab4a953a job_openings_index#d7045155 report_form_question#a4fa9384 report_problem#18662ba7 request_full_report#d86d5522 save_answer#41003103 save_application#c653787a save_search#714ee382 search_live_jobs#b7f8f8f4
@@ -4830,6 +4829,7 @@
 = c518ecd6 citefactor_stats#a6449078 get_article#11708541 get_journal#c4b57a5a list_journal_articles#19f5d83d search_articles#b9a84f2b search_journals#0b75714c
 = c531ae4b muse_config#bdba7f71 muse_mist_create#5a9a896d muse_mist_delete#5f748d96 muse_mist_embed#db1adfff muse_mist_fork#f66181c7 muse_mist_list#ce683132 muse_mist_list_forks#93cf978b muse_mist_raw#f23ea6a1 muse_mist_read#3142f1f7 muse_mist_update#84eb102b muse_pull#5f4ec3aa muse_push#f7dce597 muse_remote#54c00a54 musehub_accept_collaborator_invite#0774ade0 musehub_agent_broadcast#f6bd8b29 musehub_agent_notify#f8c1f193 musehub_assign_issue#6b694691 musehub_attach_release_asset#7a3bc61b musehub_ci_run#791bc293 musehub_claim_coord_task#3de77f30 musehub_close_issue#cfef4679 musehub_compare#5017f7d1 musehub_complete_coord_task#311c258c musehub_create_coord_reservation#9eb2e4f2 musehub_create_issue#38bb6b30 musehub_create_issue_comment#e52b45ca musehub_create_label#7cd1917d musehub_create_proposal#4febcef3 musehub_create_proposal_comment#0c7afcaa musehub_create_proposal_review#84e4bfad musehub_create_repo#c21c8d2d musehub_create_webhook#0ec0a8ed musehub_delete_coord_reservation#9ccae372 musehub_delete_issue#da3baeda musehub_delete_issue_comment#29a321cf musehub_delete_label#dfd03b9c musehub_delete_proposal#3ba5b0b9 musehub_delete_proposal_comment#41eac7e3 musehub_delete_release_asset#41a172e0 musehub_delete_repo#0774ade0 musehub_delete_user_account#db8019b4 musehub_delete_webhook#af062ceb musehub_enqueue_coord_task#6a66b07a musehub_extend_coord_reservation#4e3a60e3 musehub_fail_coord_task#6a713a6a musehub_fork_repo#de003bc7 musehub_get_fork_network#0774ade0 musehub_get_mpay_ledger#f1eea399 musehub_get_proposal#32c9652e musehub_get_proposal_simulation#0e684c1d musehub_get_repo#3d777e8f musehub_get_user_forks#0a13cc89 musehub_invite_collaborator#c8048b3b musehub_issue_attestation#f606df83 musehub_list_attestations#9ff602a9 musehub_list_branches#0774ade0 musehub_list_collaborators#0774ade0 musehub_list_commits#fd18bae6 musehub_list_coord_reservations#afd0ca7d musehub_list_coord_tasks#a997fb44 musehub_list_domains#6ee56e0f musehub_list_issue_comments#6c7ea6e6 musehub_list_issues#805e6235 musehub_list_labels#0774ade0 musehub_list_proposal_comments#dc4d492b musehub_list_proposal_reviews#fa236f46 musehub_list_proposal_simulations#32c9652e musehub_list_proposals#92eb91b5 musehub_list_proposals_context#5f1ddd21 musehub_list_release_assets#229e428a musehub_list_releases#7a1e40a3 musehub_list_repo_forks#0774ade0 musehub_list_repos#a2018536 musehub_list_symbols#3f6529ba musehub_list_topics#994f8a0a musehub_list_webhook_deliveries#ebe04293 musehub_list_webhooks#0774ade0 musehub_merge_proposal#b6afbd43 musehub_publish_domain#e969d28b musehub_read_ci_run#3e3b67d8 musehub_read_commit#06aaf733 musehub_read_context#0774ade0 musehub_read_coord_conflicts#9985e4a0 musehub_read_coord_swarm#0774ade0 musehub_read_cross_repo_impact#901935cc musehub_read_domain#b65980d3 musehub_read_domain_insights#c982413f musehub_read_file#c3635acb musehub_read_funnel#268f78ac musehub_read_intel_blast_risk#0774ade0 musehub_read_intel_dead#0774ade0 musehub_read_intel_entangle#c104218f musehub_read_intel_gravity#d7a5e394 musehub_read_intel_health_score#0774ade0 musehub_read_intel_hotspots#0774ade0 musehub_read_intel_index_status#0774ade0 musehub_read_issue#cfef4679 musehub_read_profile_manifest#9da67ba0 musehub_read_prompt#1b69ecb5 musehub_read_proposal#32c9652e musehub_read_proposal_breakage#32c9652e musehub_read_proposal_diff#32c9652e musehub_read_proposal_risk#32c9652e musehub_read_symbol#6ecd0b41 musehub_read_user_profile#e025c8fc musehub_read_workspace_intel#190cc31a musehub_record_mpay_claim#3e6b3d37 musehub_redeliver_webhook#268ff0fc musehub_remove_collaborator#b988b9a9 musehub_remove_issue_label#252e3054 musehub_remove_proposal_reviewer#6fb26b65 musehub_reopen_issue#cfef4679 musehub_request_proposal_reviewers#6aecddd8 musehub_restore_issue#24f840d0 musehub_restore_issue_comment#c45f8006 musehub_restore_proposal#32c9652e musehub_restore_proposal_comment#acea4568 musehub_review_proposal_interactive#91647c49 musehub_revoke_attestation#f4e8911d musehub_run_proposal_simulation#db36e93b musehub_search#125a6784 musehub_search_repos#d6949366 musehub_set_context#ccfd0319 musehub_set_repo_topics#24f5ed77 musehub_symbol_clones#6ecd0b41 musehub_symbol_impact#fb1aab48 musehub_transfer_repo_ownership#778cab4c musehub_update_collaborator_permission#2bc87636 musehub_update_issue#c9e66f06 musehub_update_issue_labels#0bc4c46e musehub_update_label#65740628 musehub_update_release#308d814b musehub_update_repo#fbc02422 musehub_update_user_profile#020bbb04 musehub_whoami#a95f5222
 = c539c408 career_guide#ba2c8d72 get_job#ebb56e22 salary_guide#5e63f0fb search_jobs#c9476496 similar_jobs#ebb56e22
+= c547d65c aljStats estimateRetirementBenefit getAnnualFigures getBabyNamePopularity getColaHistory getFaq getFieldOffice getForm getFullRetirementAge getLifeExpectancy getPopularBabyNames getPublication getServicePerformance getStateBabyNames getWageBaseHistory listHearingOffices offices searchFaqs searchForms searchPublications searchSite
 = c54a2285 fetch_page#f8d253a7 get_dorm#bdbae457 get_post#9f91d6d2 list_places#c4a2f568 list_sitemap_urls#a1f2dabb search_dorms#f32cd319 search_posts#36277b32 site_info#99a82ecf
 = c54ce3ba getEntry searchEntries
 = c55ce48e getEasyTab#392b4144 getMpStoreLocatorGetLocationId#5966bae8 getMpStoreLocatorMapTemplate#de3cb60d getMpStoreLocatorPickupData#176d29eb getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listEstimationForProduct#5ce772e3 listMpStoreLocatorLocations#58fbe2d6 listPickupLocations#c8bb71b4 read#2ab3f780 resolveUrl#2ae161e6 searchProducts#316aefe3
@@ -5982,7 +5982,6 @@
 = f578fe5b createCart#50771620 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listMfAlternateHreflang#846ce6dd listPickupLocations#c8bb71b4 read#350166b5 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
 = f5837179 query_docs_filesystem_sevalla_docs#1c279d62 search_sevalla_docs#58af85d0 submit_feedback#7fd329e5
 = f58b363d getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#26b461d5 resolveUrl#2ae161e6 search#5e152c22 searchProducts#28889d32
-= f58dad16 check_string#13054363 compare_inverters#58e55da2 compare_panels#bffc985e design_temperatures#13973f0e estimate_yield#0bc1e421 find_inverters_for_panel#be237a4c find_panels_for_inverter#a5da4daa find_replacement_panel#b85d833a get_battery#020e2273 get_inverter#7e07b3a8 get_panel#841285e1 pick_charge_controller#ece252a1 search_batteries#629052b4 search_inverters#e4edae24 search_panels#f0bec18e sign_in#bceba0e1 size_dc_cable#abd1c3ab suggest_string_length#8740d4ce
 = f5b4a35a get_market_info#daea6ffc get_product#2edc7e7f search_products#bba01e0c
 = f5b5dafb add_resume#c4ba90a5 get_application_status#aaa938c1 get_company_info#cfa1faf9 get_job#afa3608b list_job_fields#daea6ffc search_jobs#16ebb99d send_portal_link#aaf515ae start_application#18fb383d submit_application#af54f623
 = f5bb3d86 awesound_get_capabilities#c1f72b67 awesound_get_features#c1f72b67 awesound_get_pricing#c1f72b67 awesound_get_roadmap#c1f72b67 awesound_get_title#479d335f awesound_get_updates#35b82e27 awesound_search_catalogue#115d0bb3
@@ -79010,6 +79009,7 @@ cubos2.myshopify.com	a9af6443
 cubot.mx	bbc58b40
 cubrodesign.com	bbc58b40
 cucctv.co.uk	bb34c1bd
+cucetta.com	da39a3ee
 cuchillosdecampo.com.ar	06f08d57
 cucinamodernafl.com	97d08742
 cucinato-studio.myshopify.com	a9af6443
@@ -80603,6 +80603,7 @@ dataalchemy.com	0c4d5b10
 dataart.com	11a4026d
 databazaar.com	bbc58b40
 datablitz.com.ph	bbc58b40
+databook.nyc	da39a3ee
 databuddy.cc	6155e096
 datacamp.com	604f7953
 datacampus.fr	0b1027aa
@@ -89368,6 +89369,7 @@ ergolab.co	bbc58b40
 ergolash.myshopify.com	a9af6443
 ergoluxseating.com	a9af6443
 ergomounts.co.uk	bb34c1bd
+ergon.com	da39a3ee
 ergonbike.myshopify.com	a9af6443
 ergonomikliniken.se	bbc58b40
 ergonomist.co.uk	2e2c1a57
@@ -97453,6 +97455,7 @@ gap.com	fa32ea46
 gapfactory.com	fa32ea46
 gapgames.com.au	a8234137
 gapgolf-92ea.myshopify.com	a9af6443
+gaphaberleri.com	da39a3ee
 gappower.com	bbc58b40
 gappsi.com	bb34c1bd
 garabatospapeleria.com	06f08d57
@@ -106008,6 +106011,7 @@ hobo-harry-fragrances.myshopify.com	a9af6443
 hobo-head-wear.myshopify.com	a9af6443
 hobobags.com	e6c30c75
 hoby-s-honey-general-store.myshopify.com	a9af6443
+hochschule-ruhr-west.de	da39a3ee
 hochzeitseinladung.de	a9af6443
 hockey-authentic.myshopify.com	a9af6443
 hockey-heroes-memorabilia.myshopify.com	a9af6443
@@ -119490,7 +119494,7 @@ langfuse.com	e8ad8e63
 langham.org	bb34c1bd
 langhamhallestate.com	bb34c1bd
 langleydesign.co.uk	bb34c1bd
-langmuirsystems.com	bbc58b40
+langmuirsystems.com	61e64875
 langolo-calzature.it	bbc58b40
 langschocolates.com	bb34c1bd
 langshop.io	6e528511
@@ -123514,6 +123518,7 @@ lord-nelson-borkum.myshopify.com	a9af6443
 lord24.pl	05a9bb9e
 lordacres.myshopify.com	a9af6443
 lordandtaylor.com	bbc58b40
+lordcgame.com	da39a3ee
 lordhair.com	807916dc
 lordhobo.myshopify.com	a9af6443
 lordishbehavior.myshopify.com	a9af6443
@@ -130816,7 +130821,6 @@ mirayahthejewelstudio.com	bbc58b40
 mirayakraafts.com	05a9bb9e
 mircea.care	a9af6443
 mircoagequipment.com.au	bb34c1bd
-mirefaccion.com.mx	97e5c747
 mirego.gr	05a9bb9e
 mireia.co	bb34c1bd
 mires-elettrodomestici.myshopify.com	a9af6443
@@ -152056,6 +152060,7 @@ rdo.co.uk	bbc58b40
 rdoverseas.in	bbc58b40
 rdp24shop.com	05a9bb9e
 rdperez31.myshopify.com	61e64875
+rdr2.org	da39a3ee
 rdrgiftsdecor.com	a8234137
 rdsc.ca	e6c78772
 rdserviceonline.com	bbc58b40
@@ -155822,6 +155827,7 @@ rpafit-ce.myshopify.com	a9af6443
 rpbauelemente.de	9f4476bb
 rpbeat.com	05a9bb9e
 rpboutiqueba.com.ar	06f08d57
+rpcfast.com	da39a3ee
 rpcnode.dev	c09e486c
 rpcs-uniform-shop.myshopify.com	a9af6443
 rperfumes.com	bb34c1bd
@@ -164166,6 +164172,7 @@ smartland-tech.com	05a9bb9e
 smartless.com	d4328d3f
 smartline-shop24.myshopify.com	a9af6443
 smartliner-usa.com	bbc58b40
+smartly.com.ua	da39a3ee
 smartlysaves.com	05a9bb9e
 smartmarket-01.myshopify.com	a9af6443
 smartmoms.uk	61e64875
@@ -165036,7 +165043,6 @@ solar-europe.co.za	bb34c1bd
 solar-guitars.com	05a9bb9e
 solar-handel.de	a9af6443
 solar-n-sat.myshopify.com	a9af6443
-solar-stack.com	f58dad16
 solar-wilds.myshopify.com	a9af6443
 solar-xoxo.myshopify.com	a9af6443
 solar.com.bd	05a9bb9e
@@ -166060,7 +166066,6 @@ spartoo.com.hr	3fef4aaa
 spartoo.dk	3fef4aaa
 spartoo.eu	3fef4aaa
 spartoo.fi	3fef4aaa
-spartoo.gr	3fef4aaa
 spartoo.hu	3fef4aaa
 spartoo.nl	3fef4aaa
 spartoo.pt	3fef4aaa
@@ -166943,7 +166948,7 @@ ss-moto.myshopify.com	a9af6443
 ss-remos.myshopify.com	a9af6443
 ss-try-on.myshopify.com	61e64875
 ss.ge	f56c4299
-ssa.gov	ab211817
+ssa.gov	c547d65c
 ssaw-magazine.myshopify.com	a9af6443
 ssbalustrade.com	bb34c1bd
 ssbfactory.com	bb34c1bd
@@ -183511,6 +183516,7 @@ varmilo.com	bbc58b40
 varmlandcamper.myshopify.com	a9af6443
 varnashoe.com	bbc58b40
 varnatari.com	bb34c1bd
+varnatraffic.com	da39a3ee
 varonefragances.com	bbc58b40
 varoninc.com	2e2c1a57
 varozza-4x4-outfitters.myshopify.com	a9af6443
@@ -185899,7 +185905,6 @@ vsdoll.net	05a9bb9e
 vseafrica.com	05a9bb9e
 vsecart.myshopify.com	a9af6443
 vseeboxstream.com	e029e283
-vseeboxus.com	e029e283
 vseinstrumenti.ru	a4e38c35
 vseosvita.ua	8aaacbe4
 vsetkoprestrechu.sk	05a9bb9e
