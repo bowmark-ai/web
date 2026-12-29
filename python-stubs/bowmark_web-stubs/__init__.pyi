@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 99a1704a642834d844f2749e69859fe4df2d67951e46dfb12addb9286d8123b9
-# 103 capabilities, 1361 providers, 8742 typed functions, 20 refused.
+# Manifest version: 723a317c9077489acd0c01581284d31c04953cc8fab6b0e65024a46f91980edc
+# 103 capabilities, 1361 providers, 8746 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -9602,6 +9602,8 @@ class Prv_aliexpress_aliexpressProduct_Out(TypedDict):
     sold_count: NotRequired[float]
     url: str
     shipping_free: NotRequired[bool]
+    shipping: NotRequired[str]
+    delivery: NotRequired[str]
 
 class Prv_aliexpress_GetProductArgs_In(TypedDict):
     id: str
@@ -9743,11 +9745,18 @@ class Prv_aliexpress_ListCartArgs_In(TypedDict):
 
 class Prv_aliexpress_aliexpressCartItem_Out(TypedDict):
     product_id: str
+    sku_id: NotRequired[str]
+    variant: NotRequired[str]
     title: NotRequired[str]
     price: NotRequired[float]
+    original_price: NotRequired[float]
     currency: NotRequired[str]
-    quantity: float
+    quantity: NotRequired[float]
+    available: bool
+    unavailable_reason: NotRequired[str]
+    store: NotRequired[str]
     image_url: NotRequired[str]
+    cart_line_id: NotRequired[str]
 
 class Prv_aliexpress_AddToCartArgs_In(TypedDict):
     productId: str
@@ -9798,13 +9807,17 @@ class Prv_aliexpress_aliexpressOrder_Out(TypedDict):
     status: NotRequired[str]
     created_at: NotRequired[str]
     total: NotRequired[float]
+    total_text: NotRequired[str]
     currency: NotRequired[str]
     store_name: NotRequired[str]
+    url: NotRequired[str]
     items: list[Prv_aliexpress_aliexpressOrder_Out_items_item_Out]
 
 class Prv_aliexpress_aliexpressOrder_Out_items_item_Out(TypedDict):
     product_id: NotRequired[str]
     title: NotRequired[str]
+    variant: NotRequired[str]
+    price: NotRequired[float]
     quantity: NotRequired[float]
     image_url: NotRequired[str]
 
@@ -9823,10 +9836,14 @@ class Prv_aliexpress_ListWishlistArgs_In(TypedDict):
 
 class Prv_aliexpress_aliexpressWishlistItem_Out(TypedDict):
     product_id: str
+    sku_id: NotRequired[str]
     title: NotRequired[str]
     price: NotRequired[float]
+    price_text: NotRequired[str]
     currency: NotRequired[str]
     image_url: NotRequired[str]
+    url: NotRequired[str]
+    available: bool
 
 class Prv_allied_AlliedPackingCalculatorInput_In(TypedDict):
     yearsInHome: NotRequired[Literal["lessThan5"] | Literal["5to10"] | Literal["over10"]]
@@ -44433,7 +44450,7 @@ class Prv_equibase_EquibaseRace_Out(TypedDict):
     entries: list[Prv_equibase_EquibaseEntry_Out]
 
 class Prv_equibase_EquibaseEntry_Out(TypedDict):
-    programNumber: str
+    programNumber: str | None
     postPosition: str | None
     horse: str
     horseId: str | None
@@ -44442,6 +44459,7 @@ class Prv_equibase_EquibaseEntry_Out(TypedDict):
     claimPrice: str | None
     jockey: str | None
     weight: str | None
+    weightAllowance: str | None
     trainer: str | None
     morningLine: str | None
 
@@ -107056,24 +107074,24 @@ class Prv_reddit_searchUsers_query_u1_In(TypedDict):
 
 class Prv_reddit_RedditUserSearch_Out(TypedDict):
     query: str
-    users: list[Prv_reddit_RedditUserInfo_Out]
+    users: list[Prv_reddit_RedditFoundUser_Out]
     nextCursor: str | None
     coverage: Prv_reddit_ListCoverage_Out
 
-class Prv_reddit_RedditUserInfo_Out(TypedDict):
+class Prv_reddit_RedditFoundUser_Out(TypedDict):
     id: str
     name: str
-    createdAt: str
-    linkKarma: float
-    commentKarma: float
-    totalKarma: float
+    createdAt: str | None
+    linkKarma: float | None
+    commentKarma: float | None
+    totalKarma: float | None
     iconUrl: str | None
     description: str | None
-    isEmployee: bool
-    isModerator: bool
-    verified: bool
-    hasPremium: bool
-    suspended: bool
+    isEmployee: bool | None
+    isModerator: bool | None
+    verified: bool | None
+    hasPremium: bool | None
+    suspended: bool | None
     over18Profile: bool
     url: str
 
@@ -112222,6 +112240,65 @@ class Prv_schwab_SchwabArticleCard_Out(TypedDict):
     date: str | None
     summary: str | None
     url: str
+
+class Prv_schwab_searchArticles_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_schwab_SchwabArticleHitList_Out(TypedDict):
+    results: list[Prv_schwab_SchwabArticleHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_schwab_SchwabArticleHit_Out(TypedDict):
+    title: str
+    slug: str
+    lastModified: str | None
+    url: str
+
+class Prv_schwab_getArticle_args_In(TypedDict):
+    url: str
+
+class Prv_schwab_SchwabArticle_Out(TypedDict):
+    title: str
+    authors: list[str]
+    date: str | None
+    summary: str | None
+    body: str
+    url: str
+
+class Prv_schwab_getQuoteNews_args_In(TypedDict):
+    symbol: str
+
+class Prv_schwab_SchwabHeadlineList_Out(TypedDict):
+    results: list[Prv_schwab_SchwabHeadline_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_schwab_SchwabHeadline_Out(TypedDict):
+    title: str
+    section: str
+    source: str | None
+    date: str | None
+    time: str | None
+    excerpt: str | None
+
+class Prv_schwab_SchwabMarginRates_Out(TypedDict):
+    baseRatePercent: float
+    lastChanged: str | None
+    tiers: list[Prv_schwab_SchwabMarginRates_Out_tiers_item_Out]
+    url: str
+
+class Prv_schwab_SchwabMarginRates_Out_tiers_item_Out(TypedDict):
+    debitBalance: str
+    spreadPercent: float
+    effectiveRatePercent: float
 
 class Prv_scottfraser_co_uk_ScottFraserListing_Out(TypedDict):
     reference: str
@@ -152074,10 +152151,11 @@ class Prv_aliexpress(Protocol):
 
     async def search(self, args: Prv_aliexpress_SearchArgs_In, /) -> list[Prv_aliexpress_aliexpressProduct_Out]:
         """Searches AliExpress by keyword, up to 60 products a page: title, price, rating, review
-        count, sold count and link. Can sort by most ordered or by price, filter by price, list
-        what a shopper in another country can buy there in its own money (`country`,
-        `currency`), and turn pages: pass `coverage.nextCursor` back as `after` for the next, up
-        to page 60. The order moves between two asks, so drop repeats by `id`.
+        count, sold count, shipping line, delivery dates and link. Can sort by most ordered or
+        by price, filter by price, list what a shopper in another country can buy there in its
+        own money (`country`, `currency`), and turn pages: pass `coverage.nextCursor` back as
+        `after` for the next, up to page 60. The order moves between two asks, so drop repeats
+        by `id`.
         """
 
     async def getProduct(self, args: Prv_aliexpress_GetProductArgs_In, /) -> Prv_aliexpress_aliexpressProductDetail_Out:
@@ -152104,22 +152182,23 @@ class Prv_aliexpress(Protocol):
         """
 
     async def listCart(self, args: Prv_aliexpress_ListCartArgs_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_aliexpress_aliexpressCartItem_Out]:
-        """Lists items in the CALLER's own AliExpress shopping cart — product id, title, price,
-        quantity and image. `coverage` says whether AliExpress gave the whole cart. Needs the
-        caller signed in; the relay at aliexpress.com handles authentication.
+        """Lists everything in the CALLER's own AliExpress shopping cart: product id, sku id,
+        variant ("Black/1m"), title, price of one, currency, quantity, store and image, and
+        which items cannot be bought now and why. `coverage` says whether the list is whole.
+        Needs the caller signed in; the relay at aliexpress.com handles authentication.
         """
 
     async def addToCart(self, args: Prv_aliexpress_AddToCartArgs_In, opts: ConnectionOption | None = None, /) -> Prv_aliexpress_aliexpressAddToCartResult_Out:
         """Adds one variant (productId + skuId, both from getProduct) to the CALLER's own
-        AliExpress cart. Returns `checkout`: AliExpress's own cart page and which account to
-        sign in to (Bowmark never pays). Needs the caller signed in; the relay at aliexpress.com
-        handles authentication.
+        AliExpress cart. Returns `cart_count` (items now in the cart; listCart reads them) and
+        `checkout`: AliExpress's own cart page and which account to sign in to (Bowmark never
+        pays). Needs the caller signed in; the relay at aliexpress.com handles authentication.
         """
 
     async def listOrders(self, args: Prv_aliexpress_ListOrdersArgs_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_aliexpress_aliexpressOrder_Out]:
-        """Lists the CALLER's own AliExpress orders, 10 a page — order id, status, total, store and
-        the products in each. Needs the caller signed in; the relay at aliexpress.com handles
-        authentication.
+        """Lists the CALLER's own AliExpress orders, a page at a time: order id, date, status,
+        total, store, and each product with its title, variant, price and quantity. Needs the
+        caller signed in; the relay at aliexpress.com handles authentication.
         """
 
     async def listCategories(self, args: Prv_aliexpress_ListCategoriesArgs_In | None = None, /) -> list[Prv_aliexpress_aliexpressCategory_Out]:
@@ -152128,8 +152207,9 @@ class Prv_aliexpress(Protocol):
         """
 
     async def listWishlist(self, args: Prv_aliexpress_ListWishlistArgs_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_aliexpress_aliexpressWishlistItem_Out]:
-        """Lists products in the CALLER's own AliExpress wishlist. Needs the caller signed in; the
-        relay at aliexpress.com handles authentication.
+        """Lists the products in the CALLER's own AliExpress wishlist, a page at a time: product
+        and variant id, title, price, image, link, and whether it is still sold. Needs the
+        caller signed in; the relay at aliexpress.com handles authentication.
         """
 
 class Prv_allied(Protocol):
@@ -179402,8 +179482,8 @@ class Prv_instacart(Protocol):
 
     async def getProduct(self, args: Prv_instacart_InstacartGetProductArgs_In, /) -> Prv_instacart_InstacartProduct_Out:
         """Returns one product's detail page — name, brand, size, category, description,
-        ingredients, directions and warnings — and, given an itemId and shopId from
-        compareStores, that store's price, stock, dietary labels and nutrition facts.
+        ingredients, directions and warnings — and, given a shopId (from listStores or
+        compareStores), that store's price, stock, dietary labels and nutrition facts.
         """
 
     async def listDeals(self, args: Prv_instacart_InstacartListDealsArgs_In, /) -> list[Prv_instacart_InstacartDeal_Out]:
@@ -195995,9 +196075,10 @@ class Prv_reddit(Protocol):
 
     async def searchUsers(self, query: str | Prv_reddit_searchUsers_query_u1_In, /) -> Prv_reddit_RedditUserSearch_Out:
         """Finds redditors by name: a partial or remembered username goes in, matching accounts
-        come out with name, karma, account age, avatar and employee/moderator/verified flags —
-        the door to getUser, getUserPosts and getUserComments when you lack the exact handle.
-        `limit` up to 100 (default 25); pass `nextCursor` back as `after` for the next page.
+        come out with name, karma, account age, avatar and employee/moderator/verified flags
+        (null when reddit gave only its search page, which does not say them) — the door to
+        getUser, getUserPosts and getUserComments when you lack the exact handle. `limit` up to
+        100 (default 25); pass `nextCursor` back as `after` for the next page.
         """
 
     async def getUserPosts(self, user: str | Prv_reddit_getUserPosts_user_u1_In, /) -> Prv_reddit_RedditUserPosts_Out:
@@ -198315,6 +198396,22 @@ class Prv_schwab(Protocol):
     async def listMarketCommentary(self, /) -> Prv_schwab_SchwabArticleList_Out:
         """Lists the articles, podcasts and videos on Schwab's market commentary page: title,
         format, date and link.
+        """
+
+    async def searchArticles(self, args: Prv_schwab_searchArticles_args_In, /) -> Prv_schwab_SchwabArticleHitList_Out:
+        """Searches Schwab's Insights & Education and commentary articles by the words in their
+        address, newest first. The door for getArticle.
+        """
+
+    async def getArticle(self, args: Prv_schwab_getArticle_args_In, /) -> Prv_schwab_SchwabArticle_Out:
+        """Reads a Schwab article: title, authors, date, summary and full text."""
+
+    async def getQuoteNews(self, args: Prv_schwab_getQuoteNews_args_In, /) -> Prv_schwab_SchwabHeadlineList_Out:
+        """Lists the headlines, press releases and filing titles on a stock's Schwab research page."""
+
+    async def getMarginRates(self, /) -> Prv_schwab_SchwabMarginRates_Out:
+        """Reads Schwab's published margin interest rates: base rate and effective rate by debit
+        balance.
         """
 
 class Prv_scottfraser_co_uk(Protocol):

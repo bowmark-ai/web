@@ -1,5 +1,5 @@
 {
-  "version": "99a1704a642834d844f2749e69859fe4df2d67951e46dfb12addb9286d8123b9",
+  "version": "723a317c9077489acd0c01581284d31c04953cc8fab6b0e65024a46f91980edc",
   "units": {
     "address_validation": {
       "defs": {
@@ -18850,16 +18850,16 @@
         ]
       },
       "digests": {
-        "search": "4670110d638370a2",
-        "getProduct": "c8ee99672fd00566",
-        "listReviews": "7818c427c56815fa",
-        "getStore": "af0b8198ccc4154a",
-        "listStoreProducts": "4b4dcb07831fde81",
-        "listCart": "e7f6348e9d9ac7fc",
-        "addToCart": "607a9321bc8f5a8d",
-        "listOrders": "7065db55fd1dae25",
-        "listCategories": "bc0f7b3c94d025d4",
-        "listWishlist": "c3474db46e3fe257"
+        "search": "bf6393ea22ce3639",
+        "getProduct": "57a7ad92096ecf61",
+        "listReviews": "5d3519b144d9142e",
+        "getStore": "0ce3190224e42dc9",
+        "listStoreProducts": "e7900e9d730c1401",
+        "listCart": "722248224d0c2cd5",
+        "addToCart": "ba2c5210fce53a3f",
+        "listOrders": "dd3c2aa618bbf7b7",
+        "listCategories": "a5d41a5df0fb644b",
+        "listWishlist": "c460244d00f1640d"
       }
     },
     "providers.allied": {
@@ -89317,8 +89317,8 @@
         ]
       },
       "digests": {
-        "listRaceCards": "f75356138db26e9a",
-        "getRaceEntries": "b21fd1070174f18a"
+        "listRaceCards": "395cadc657717e92",
+        "getRaceEntries": "1bcdb1437b2ee911"
       }
     },
     "providers.equinox_hotels": {
@@ -145589,50 +145589,50 @@
         ]
       },
       "digests": {
-        "findLocation": "fc7220740942a83e",
-        "listStores": "f96ff235b6f6ccd2",
-        "getStore": "dcf686fa42225986",
-        "compareStores": "23f56aa5e2062714",
-        "getProduct": "93d22732267b6688",
-        "listDeals": "16dc182f58e50c8a",
-        "listDepartments": "9364c1968b9b84e9",
-        "listDepartmentProducts": "bd27c1f8094804e6",
-        "getDeliveryEstimate": "9536528e04849394",
-        "searchProducts": "a6ff28aa96344812",
-        "suggestSearches": "96eecf479fe82a20",
-        "getWeeklyAd": "926720ca45f000ee",
-        "getStoreHours": "f04e5c314e9ef468",
-        "getProductReviews": "2b3a99aee910c1af",
-        "getRecipe": "028f8336f6db3cc7",
-        "findRecipesForProduct": "187ace623b8db7a3",
-        "listDeliveryWindows": "15ac36c4e5cf6998",
-        "listOrders": "89c6205ae2c36896",
-        "listMyAddresses": "d6a7e1edc5111e93",
-        "listCarts": "e6b927acb0a7f785",
-        "getCart": "5c248d308675e7b4",
-        "getMyAccount": "8560327229dda804",
-        "listMyLists": "4e52a8d15debdc20",
-        "listFavorites": "afaeb7ca242ec892",
-        "listBuyItAgain": "58d8e0a1e1515c8e",
-        "getOrder": "1594e7e29d58d712",
-        "getList": "133bcc8aa0b44693",
-        "clipCoupon": "f453ad0aa5554a1e",
-        "messageShopper": "b04f9c8d56bc3323",
-        "addToCart": "d9d971dabd65dbd5",
-        "removeFromCart": "d9d971dabd65dbd5",
-        "reorder": "5761330251749cfb",
-        "deleteAddress": "b6d442050dce6c87",
-        "addAddress": "bc65b89e6c2e8547",
-        "updateAddress": "1246a4913425ccd8",
-        "createList": "3b84682c15f72a89",
-        "addToList": "f28ecd2f98deec36",
-        "linkLoyaltyCard": "4d5616a225dab606",
-        "updateMyAccount": "f6733b767c8d3e8a",
-        "favoriteProduct": "9850bea34a872933",
-        "listCoupons": "313e3e8c7c0237d6",
-        "getClosestStoreLocation": "21dfba01183f7402",
-        "getStoreLocation": "dcc91dd856d20741",
-        "searchHelpArticles": "7cf1f3634fdd2faa"
+        "findLocation": "678e11dd6d116435",
+        "listStores": "eeef311a40bf4fc2",
+        "getStore": "e41f9c06c237d7dc",
+        "compareStores": "e13e7688617c4e2c",
+        "getProduct": "8ee0b83a7b95b8c4",
+        "listDeals": "cba2d69d20daf01e",
+        "listDepartments": "1ef679d40eed4f04",
+        "listDepartmentProducts": "563459958aedc1f3",
+        "getDeliveryEstimate": "10c682c5eb6c1d40",
+        "searchProducts": "01b25db800b88d41",
+        "suggestSearches": "3545d8cb1d9512d5",
+        "getWeeklyAd": "b5bfd07719df21ba",
+        "getStoreHours": "53e127f05420fa48",
+        "getProductReviews": "a5a0dd4db594c4af",
+        "getRecipe": "d846ac08257d1932",
+        "findRecipesForProduct": "bd6efa69d31256bb",
+        "listDeliveryWindows": "c4a4abc5a58b2d8a",
+        "listOrders": "b7e9476cd0bc3a38",
+        "listMyAddresses": "8202631f80976496",
+        "listCarts": "94620b8d2b70524d",
+        "getCart": "b44ac74f0d4f9415",
+        "getMyAccount": "82af036435dd970b",
+        "listMyLists": "03ff788d7794e175",
+        "listFavorites": "1890c5d14ed3cd26",
+        "listBuyItAgain": "d1e284c1d8ab5221",
+        "getOrder": "1b92448df00356df",
+        "getList": "415526e9f38610a9",
+        "clipCoupon": "cda0dad4cb6a8aeb",
+        "messageShopper": "d1428246be727cd1",
+        "addToCart": "58f16928f6ae672b",
+        "removeFromCart": "58f16928f6ae672b",
+        "reorder": "5bce6e684a4482f5",
+        "deleteAddress": "84786c7934e78ae6",
+        "addAddress": "cf1ec44049edf7e8",
+        "updateAddress": "0c2780e7900a9f82",
+        "createList": "264c408162238273",
+        "addToList": "377fca6a5219b9bf",
+        "linkLoyaltyCard": "05d314e4e508f20b",
+        "updateMyAccount": "00901206f390ac85",
+        "favoriteProduct": "434c82686f8ed979",
+        "listCoupons": "90eb4f30d60fd252",
+        "getClosestStoreLocation": "c0910a8eb82afb2a",
+        "getStoreLocation": "ca542c912baf2122",
+        "searchHelpArticles": "c675ba7c27a30949"
       }
     },
     "providers.instagram": {
@@ -228081,50 +228081,50 @@
         ]
       },
       "digests": {
-        "search": "71d8ebd0aa6d1ec2",
-        "getPost": "5dc36764be2137fe",
-        "getSubredditPosts": "97c9ebd59097e743",
-        "getSubreddit": "853c909f60f93cdf",
-        "searchSubreddits": "d2e925b8ca464daa",
-        "getUser": "78b5af6338c4d8c9",
-        "searchUsers": "5849581342ffbce5",
-        "getUserPosts": "16d797946da146f9",
-        "getUserComments": "790add347370d6f9",
-        "findPostsByUrl": "1fcaff2dc616bfdb",
-        "listWikiPages": "9faf2c5824471f5e",
-        "getWikiPage": "7f49c8cdabc4a7b0",
-        "getSubredditRules": "e6d3cb712d6b32d2",
-        "browseSubreddits": "7b4cabd554bea2c1",
-        "getCommentReplies": "ff0ed4b8f9b8ffc8",
-        "searchComments": "65990ae85d7fab38",
-        "getMyAccount": "7d1ddfd070800115",
-        "getHomeFeed": "8e2dd3eeacd8ca54",
-        "listMySubscriptions": "528b2a321fc4bf92",
-        "listSaved": "71691c0eee070132",
-        "listInbox": "d74fa00db51067b4",
-        "listPostFlairs": "dd096a52843fe25d",
-        "joinSubreddit": "7355c90069049c2d",
-        "leaveSubreddit": "7355c90069049c2d",
-        "savePostOrComment": "05e888c3acc665fe",
-        "unsavePostOrComment": "05e888c3acc665fe",
-        "hidePost": "637ffb440db92725",
-        "vote": "b167af40b1ad5788",
-        "followUser": "f7cbcbf4c9cd550a",
-        "blockUser": "5826e8742ca7bf3d",
-        "createSubreddit": "ddbbe2563e50c4e0",
-        "submitPost": "45f8079b64f53e95",
-        "postComment": "edc61dfee9b36083",
-        "replyToComment": "5f88fc097d404faf",
-        "editPostOrComment": "546945df16ca1774",
-        "deletePostOrComment": "6141b8ea178bb76a",
-        "reportPostOrComment": "91b337e2b055d677",
-        "sendDirectMessage": "30f4e0345b4e6aa5",
-        "updateProfile": "9505ea5a50fca8f5",
-        "setProfilePicture": "494879f38d459a79",
-        "getPlayback": "d96eb06e1cafc4c8",
-        "login": "fe9e5ce4c85ce6e3",
-        "signup": "4248fd36094a576c",
-        "confirmSignup": "347f4da9484c2278"
+        "search": "b90c7b4548301588",
+        "getPost": "4785e4d174596b3a",
+        "getSubredditPosts": "d7286cbf70a47a4f",
+        "getSubreddit": "9351cf895c149201",
+        "searchSubreddits": "9e20b3d38dfc454c",
+        "getUser": "c6353fa7146ecb59",
+        "searchUsers": "210f9cf3ca074180",
+        "getUserPosts": "07923113ff18165e",
+        "getUserComments": "6f582e209c6a88da",
+        "findPostsByUrl": "c1a6a7e7f08b5deb",
+        "listWikiPages": "e392023003c0aced",
+        "getWikiPage": "8be8c33148f36715",
+        "getSubredditRules": "d67ac6795d1815e6",
+        "browseSubreddits": "c4325aa4f23a5d0f",
+        "getCommentReplies": "c2c7dd91b7a711e6",
+        "searchComments": "5f78d6520e259a20",
+        "getMyAccount": "e8f2d4292477dfc7",
+        "getHomeFeed": "cd8bb6e61dcc5a41",
+        "listMySubscriptions": "2138d715aedb85b7",
+        "listSaved": "3df580960d76bac1",
+        "listInbox": "d1254cb3c0e601a7",
+        "listPostFlairs": "e0a1cb679597de98",
+        "joinSubreddit": "527ec8b15573dda6",
+        "leaveSubreddit": "527ec8b15573dda6",
+        "savePostOrComment": "3659db3a967e36db",
+        "unsavePostOrComment": "3659db3a967e36db",
+        "hidePost": "3beb5d95b293d63c",
+        "vote": "b15f51b17de0de64",
+        "followUser": "2a2d2e7ba1aabbea",
+        "blockUser": "3dea5d785bbdb359",
+        "createSubreddit": "64f8fa449244c711",
+        "submitPost": "ca97101a74455eaa",
+        "postComment": "088ff6838ab712fc",
+        "replyToComment": "61aa8a4ff8734c5a",
+        "editPostOrComment": "b892216d9375826b",
+        "deletePostOrComment": "21796239c835999c",
+        "reportPostOrComment": "4fa0c3881cc0ff42",
+        "sendDirectMessage": "7c627b5e11d28501",
+        "updateProfile": "ebdc1ec3fff2ff98",
+        "setProfilePicture": "19a442e37e446189",
+        "getPlayback": "d0a28578f18193f6",
+        "login": "38599a6a5033df95",
+        "signup": "1e1d134827dba668",
+        "confirmSignup": "a6049fee87402b2a"
       }
     },
     "providers.redfin": {
@@ -237632,16 +237632,82 @@
         "getPricing": [],
         "listMoneyMarketFunds": [],
         "getCashRates": [],
-        "listMarketCommentary": []
+        "listMarketCommentary": [],
+        "searchArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getQuoteNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "symbol",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getMarginRates": []
       },
       "digests": {
-        "searchSymbols": "07d60a19aafc7d2e",
-        "getQuote": "e7b72da7ec223ab6",
-        "getFund": "667f39ed81cdffe0",
-        "getPricing": "72055ce5cc50cfe5",
-        "listMoneyMarketFunds": "9f36b9c1b81b6c1b",
-        "getCashRates": "7b55c3a5a2f097bb",
-        "listMarketCommentary": "fbc2113b0019bd68"
+        "searchSymbols": "414942b7f6ebf819",
+        "getQuote": "a92931ffb17a72e1",
+        "getFund": "f1911514da0b4a95",
+        "getPricing": "50f5b35b49c08e0c",
+        "listMoneyMarketFunds": "d0efc222a51fa124",
+        "getCashRates": "9ed6d26793367fbc",
+        "listMarketCommentary": "fe5edc28523d9548",
+        "searchArticles": "0a88cf57bf647c5b",
+        "getArticle": "20fa8524c94548f7",
+        "getQuoteNews": "2e1d97f7c10af156",
+        "getMarginRates": "d9dcb79a4afc7ba5"
       }
     },
     "providers.scottfraser_co_uk": {
