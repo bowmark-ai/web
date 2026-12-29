@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 63e2e68e02111448d3cd8277ca4afd77d3c25c4239632b21165514f28fc62099
+// Manifest version: c18946d82d85d667ab95dec94ba3cf2f9bc692552e7aea277b294fbfb77f7cca
 // 103 capabilities, 1372 providers, 8826 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,201 sites under bowmark.sites, 691,805 functions, sharing 7,084 interface(s).
@@ -82934,7 +82934,8 @@ interface ListCoverage {
      * Lists known security vulnerabilities — answers "does this package have known
      * vulnerabilities?". Pass `{ ecosystem: 'npm', package: 'axios' }` (or `package:
      * 'axios@1.6.0'` to keep only those affecting that version) to search GitHub's global advisory
-     * database, or `{ owner, repo }` for a repository's own published advisories. Each advisory's
+     * database, or `{ owner, repo }` for a repository's own published advisories. Check warnings
+     * on empty repository results and consult the project's own security notices. Each advisory's
      * GHSA id, CVE id, severity, summary, description, affected packages with vulnerable and
      * patched version ranges, published date and URL. `severity` (low/medium/high/critical)
      * filters. Keyless REST, shares the 60 requests/hour per IP ceiling. A package with no
@@ -82972,12 +82973,12 @@ interface ListCoverage {
      * page through history, newest first (GitHub's own ordering). Unauthenticated calls are capped
      * at 60 requests/hour per IP, the same shared ceiling `listCommits` spends against. THROWS on
      * an unknown owner/repo (404) or a rate limit (403/429); a repo with no releases yet returns
-     * `releases: []`, not a throw. For a package's LATEST changelog entry read this, not
-     * `getFileContents` on CHANGELOG.md: a committed changelog can lag the Releases feed by a
-     * release. `coverage` says how much of the list this page is (`stopReason`, and `nextCursor`
-     * while more remains); pass `coverage.nextCursor` back as `options.after` with the same other
-     * options to read the next page (a search stops at the 1,000-result cap GitHub sets and says
-     * so).
+     * `releases: []` with a warning about tags or other version channels. For a package's LATEST
+     * changelog entry read this, not `getFileContents` on CHANGELOG.md: a committed changelog can
+     * lag the Releases feed by a release. `coverage` says how much of the list this page is
+     * (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back as
+     * `options.after` with the same other options to read the next page (a search stops at the
+     * 1,000-result cap GitHub sets and says so).
      */
     listReleases(owner: string, repo: string, options?: GithubListReleasesOptions): Promise<GithubListReleasesResult>;
 
