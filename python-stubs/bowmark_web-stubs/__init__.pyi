@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: af00ee33fa398c55146a06f99ae38b9336804ad5ff140ca6aebcfb9800dfd48d
-# 103 capabilities, 1365 providers, 8779 typed functions, 20 refused.
+# Manifest version: 2d244e8a7fdbf52ddd31ea10ac647492d6c7ea50695b4e011bf8450153292206
+# 103 capabilities, 1365 providers, 8778 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -134320,9 +134320,6 @@ class Prv_twitch_TwitchChatMessage_Out(TypedDict):
     id: str
     body: str
 
-class Prv_twitch_ListWatchLaterArgs_In(TypedDict):
-    limit: NotRequired[float]
-
 class Prv_twitch_ListWatchHistoryArgs_In(TypedDict):
     limit: NotRequired[float]
     after: NotRequired[str]
@@ -142260,7 +142257,7 @@ class Prv_wikipedia_WikipediaCurrentUser_Out(TypedDict):
     id: float
     name: str
     editCount: float
-    registrationTime: str
+    registrationTime: str | None
     isBlocked: bool
 
 class Prv_wikipedia_listWatchlist_return_Out(TypedDict):
@@ -208490,12 +208487,6 @@ class Prv_twitch(Protocol):
         """Sends a chat message to a Twitch channel. NEEDS the viewer's Twitch sign-in. The channel
         is its numeric `channelId`, or its `login` (the `channel` createHighlight/followChannel
         return), which is resolved to the id first. Returns the message id and text.
-        """
-
-    async def listWatchLater(self, args: Prv_twitch_ListWatchLaterArgs_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_twitch_TwitchVideo_Out]:
-        """Lists videos the signed-in user has saved to watch later, newest saved first: id, title,
-        length in seconds, status, type, creation date and channel login. NEEDS the viewer's
-        Twitch sign-in. Returns one page — up to `limit`, default 20, max 100.
         """
 
     async def listWatchHistory(self, args: Prv_twitch_ListWatchHistoryArgs_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_twitch_TwitchVideo_Out]:

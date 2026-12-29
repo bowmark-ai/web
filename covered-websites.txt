@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,469 sites, generated 2026-12-29.
+# Every website Bowmark covers: 186,471 sites, generated 2026-12-29.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -105586,6 +105586,7 @@ jackyselectronics.com	jackyselectronics.com	20
 jackystoremain.myshopify.com	jackystoremain	8
 jacleen.com	Jacleen	4
 jacob-latimore.myshopify.com	Jacobs Ink Entertainment Merchandise	10
+jacob.de	jacob.de	8
 jacobandco.shop	Jacob & Co.	22
 jacobauctions.com	jacobauctions.com	10
 jacobbannon.com	Jacobbannon.com	10
@@ -116204,6 +116205,7 @@ litime.com	LiTime	22
 litime.de	litime.de	14
 litjoycrate.com	litjoycrate.com	14
 litjuelz.myshopify.com	litjuelz	10
+litko.net	litko.net	14
 litla-hestabudin.myshopify.com	Litla Hestabúðin @Sólvangur Icelandic Horse Center	10
 litlookzstudio.com	Litlookz Studio	22
 litmethod.com	LIT Method	22
@@ -162169,7 +162171,7 @@ streetlifestore.com.br	Street Life	22
 streetlulu.com	StreetLulu	22
 streetmachine.cl	StreetMachine	8
 streetmini-market.myshopify.com	STREET MINI PARTS MARKET	10
-streetorigins.co	SO UAE	22
+streetorigins.co	SO UAE	9
 streetparking.myshopify.com	Street Parking	10
 streetsanta.com	STREET SANTA	6
 streetslippers.com	Street Slippers	22
@@ -174792,7 +174794,7 @@ twistofnature.myshopify.com	Twist of Nature	10
 twistonline.com	TWISTonline	24
 twists-hair.co.uk	Twists Hair	6
 twistylocks.in	Twisty Locks	22
-twitch.tv	Twitch	25
+twitch.tv	Twitch	24
 twitoplast.co.il	טויטופלסט	6
 twitter-feed.myshopify.com	Twitter Feed	10
 twitterbikeusa.com	twitterbikeusa.com	14
@@ -176046,7 +176048,7 @@ upcycle.com.sg	Upcycle - By ROS	6
 upcyclethat.com	Upcycle That	6
 updogindustries.com	UpdogIndustries.com	10
 upenterprises.in	UP Enterprises	6
-uperfect.com	UPERFECT	22
+uperfect.com	UPERFECT	9
 upf.org	upf.org	10
 upfitsupply.com	Upfit Supply	22
 upfront.nl	Upfront	24
