@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: dd48f365becbe599474e319027de46b7ec86800235bb733545444fad8c037594
-// 8763 checked, 20 unchecked.
+// Manifest version: ed1d137b812e2a1f1331ff211ca4aad68afce71c135f3fba377c2e0fa61a4633
+// 8770 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "dd48f365becbe599474e319027de46b7ec86800235bb733545444fad8c037594",
+  "version": "ed1d137b812e2a1f1331ff211ca4aad68afce71c135f3fba377c2e0fa61a4633",
   "units": {
     "address_validation": {
       "defs": {
@@ -21298,6 +21298,107 @@ export const VALIDATORS: ValidatorTable = {
         "getQuote": "c513183a46ce4281"
       }
     },
+    "providers.annuaire_entreprises": {
+      "defs": {},
+      "functions": {
+        "searchCompanies": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "postalCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "department",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "activityCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "activeOnly",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "perPage",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getCompany": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "siren",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "siret",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchCompanies": "e6df57b62118eaa9",
+        "getCompany": "69143a803b0d7541"
+      }
+    },
     "providers.anthem_directory": {
       "defs": {},
       "functions": {
@@ -22404,6 +22505,18 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.apify": {
       "defs": {
+        "GetActorArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "actor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "StoreArgs": {
           "k": "object",
           "props": [
@@ -22434,10 +22547,21 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getActor": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetActorArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "store": "b105412577506df9"
+        "store": "0d60071cff538e34",
+        "getActor": "1e2152c0d5f921e8"
       }
     },
     "providers.apkmirror": {
@@ -130460,10 +130584,93 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getListing": [
+          {
+            "name": "listing",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getReviews": [
+          {
+            "name": "listing",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getAvailability": [
+          {
+            "name": "listing",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "stay",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "arrive",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "depart",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "adults",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "children",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "search": "d34cd8741eeeec90"
+        "search": "e49201d24787d12b",
+        "getListing": "8bb7c583f4ccf4ba",
+        "getReviews": "6002cab399ff60d7",
+        "getAvailability": "0d9eeb0ec9f80b8a"
       }
     },
     "providers.historymaker": {
@@ -157886,6 +158093,50 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "applyCoupon": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "code",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "pin",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "removeFromCart": [
           {
             "name": "args",
@@ -158162,6 +158413,7 @@ export const VALIDATORS: ValidatorTable = {
         "getProductReviews": "301295b1410b3ccf",
         "getCart": "0b92605451d8c35f",
         "addToCart": "0bb67ca7c0235b7f",
+        "applyCoupon": "fa47e3d5f3edb3d7",
         "removeFromCart": "f6caa08103a30476",
         "getRewards": "46381ea6f62f9cf1",
         "listWishlist": "c166168082ed02b5",

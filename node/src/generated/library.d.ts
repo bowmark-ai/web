@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: dd48f365becbe599474e319027de46b7ec86800235bb733545444fad8c037594
-// 103 capabilities, 1363 providers, 8791 typed functions, 20 refused.
+// Manifest version: ed1d137b812e2a1f1331ff211ca4aad68afce71c135f3fba377c2e0fa61a4633
+// 103 capabilities, 1364 providers, 8798 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,166 sites under bowmark.sites, 690,757 functions, sharing 7,057 interface(s).
 //
@@ -16359,6 +16359,93 @@ interface AndstrQuote {
   }
 }
 
+declare namespace BowmarkProvider_annuaire_entreprises {
+  // ── Annuaire des Entreprises — the unit's own declarations, verbatim ──
+interface FrenchEstablishment {
+  siret: string | null;
+  address: string | null;
+  postalCode: string | null;
+  city: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  activityCode: string | null; // NAF/APE
+  createdAt: string | null;
+  closedAt: string | null;
+  active: boolean;
+  headOffice: boolean;
+  tradeNames: string[];
+  url: string | null;
+}
+
+interface FrenchCompanySummary {
+  siren: string;
+  name: string;
+  active: boolean;
+  createdAt: string | null;
+  legalFormCode: string | null; // INSEE nature juridique code
+  activityCode: string | null; // NAF/APE
+  establishments: number | null;
+  openEstablishments: number | null;
+  headOffice: FrenchEstablishment;
+  url: string;
+}
+
+interface FrenchCompany {
+  siren: string;
+  name: string;
+  active: boolean;
+  createdAt: string | null;
+  legalFormCode: string | null; // INSEE nature juridique code
+  activityCode: string | null; // NAF/APE
+  establishments: number | null;
+  openEstablishments: number | null;
+  headOffice: FrenchEstablishment;
+  url: string;
+  legalName: string | null;
+  acronym: string | null;
+  closedAt: string | null;
+  updatedAt: string | null;
+  category: string | null; // PME, ETI or GE
+  sectionCode: string | null;
+  employeeBandCode: string | null; // INSEE band code, not a headcount
+  employeeBandYear: string | null;
+  collectiveAgreements: string[]; // IDCC numbers
+  labels: string[]; // register flags that are true, e.g. bio, rge
+  directors: { name: string | null; role: string | null; siren: string | null /* when the director is a company */; birthMonth: string | null; nationality: string | null }[];
+  finances: { year: number; revenueEur: number | null; netIncomeEur: number | null }[]; // newest first; empty when none are published
+  matchedEstablishment: FrenchEstablishment | null; // the establishment asked for, when given a SIRET
+}
+
+interface FrenchCompanyList {
+  results: FrenchCompanySummary[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * French company records from the government's Annuaire des Entreprises: search by name, then
+   * SIREN, address, directors, status and revenue.
+   */
+  interface Unit {
+    /**
+     * Search French companies (entreprises) by name, address or director on
+     * annuaire-entreprises.data.gouv.fr, filtered by postal code, department or activity (NAF/APE)
+     * code.
+     */
+    searchCompanies(args: {query?: string /* 3+ characters; optional with a filter */, postalCode?: string, department?: string, activityCode?: string, activeOnly?: boolean /* leave out ceased companies */, page?: number, perPage?: number /* 1-25, default 10 */}): Promise<FrenchCompanyList>;
+
+    /**
+     * Get one French company's record by SIREN, SIRET or
+     * annuaire-entreprises.data.gouv.fr/entreprise URL: status, head office address, activity
+     * code, directors, employee band, revenue and net income.
+     */
+    getCompany(args: {siren?: string /* one of siren, siret or url */, siret?: string, url?: string}): Promise<FrenchCompany>;
+  }
+}
+
 declare namespace BowmarkProvider_anthem_directory {
   // ── Anthem — find care (provider directory) — the unit's own declarations, verbatim ──
 interface anthem_directoryProvider {
@@ -17195,6 +17282,7 @@ interface ApifyActor {
   title: string;
   username: string;
   users: number | null;
+  users30Days: number | null;
   description: string | null;
   url: string;
 }
@@ -17208,16 +17296,75 @@ interface StoreArgs {
   limit?: number;
 }
 
+interface ApifyPriceEvent {
+  event: string;
+  title: string | null;
+  description?: string | null;
+  priceUsd: number | null;
+  priceByTierUsd: Record<string, number> | null;
+  isPrimary: boolean;
+  isOneTime: boolean;
+}
+
+interface ApifyPricing {
+  model: string;
+  status: "past" | "current" | "upcoming";
+  startedAt: string | null;
+  reasonForChange: string | null;
+  events: ApifyPriceEvent[];
+  unitName: string | null;
+  unitPriceUsd: number | null;
+  unitPriceByTierUsd: Record<string, number> | null;
+  trialMinutes: number | null;
+  minimumMaxChargeUsd: number | null;
+  userPaysPlatformUsage: boolean | null;
+}
+
+interface ApifyActorDetail {
+  id: string;
+  name: string;
+  title: string;
+  username: string;
+  url: string;
+  description: string | null;
+  users: number | null;
+  users7Days: number | null;
+  users30Days: number | null;
+  users90Days: number | null;
+  totalRuns: number | null;
+  runs30Days: number | null;
+  succeededRuns30Days: number | null;
+  rating: number | null;
+  reviewCount: number | null;
+  categories: string[];
+  isDeprecated: boolean;
+  createdAt: string | null;
+  modifiedAt: string | null;
+  pricing: ApifyPricing;
+  priceHistory: ApifyPricing[];
+}
+
+interface GetActorArgs {
+  actor: string;
+}
+
   /**
-   * Search the public Apify Store for actors by what they scrape or automate, including each
-   * actor's publisher and total user count.
+   * Search the public Apify Store for actors by what they scrape or automate, and read one
+   * Actor's users in the last 30 days, pay-per-event prices per plan tier, and price history.
    */
   interface Unit {
     /**
-     * Search Apify Store actors by what they scrape or automate. Returns the actor's publisher,
-     * description, Store URL, and total user count.
+     * Search Apify Store actors by what they scrape or automate. Returns the actor's id,
+     * publisher, description, Store URL, total users, and users in the last 30 days.
      */
     store(args: StoreArgs): Promise<ApifyStoreResult>;
+
+    /**
+     * Read one Actor: users in the last 7, 30 and 90 days, runs, rating, the price in force
+     * (pay-per-event prices per plan tier: FREE, BRONZE, SILVER, GOLD), and its full price history
+     * with dates. Takes an id, "username/name" or Store URL.
+     */
+    getActor(args: GetActorArgs): Promise<ApifyActorDetail>;
   }
 }
 
@@ -93281,12 +93428,65 @@ interface HipcampSearchResult {
   warnings: string[]; // Non-empty when the list is thinner than asked: Hipcamp's area pages show a curated top ~20-32, not every listing.
 }
 
+interface HipcampListingDetail {
+  url: string;
+  kind: "private" | "public";
+  name: string;
+  city: string | null;
+  county: string | null;
+  region: string | null;
+  country: string | null;
+  streetAddress: string | null;
+  postalCode: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  description: string | null;
+  recommendsPercentage: number | null;
+  recommendsCount: number | null;
+  bookingsCount: number | null;
+  campsiteCount: number | null;
+  maxSiteCapacity: number | null;
+  priceFrom: { amount: number; currency: string | null } | null;
+  amenities: string[];
+  activities: string[];
+  sites: { siteId: string; name: string; accommodationType: string | null; maxCapacity: number | null; description: string | null }[];
+  bookingUrl: string | null; // Set when the listing is booked somewhere else.
+}
+
+interface HipcampReviews {
+  name: string;
+  recommendsPercentage: number | null;
+  recommendsCount: number | null;
+  reviews: { reviewId: string; author: string | null; date: string | null; recommends: boolean | null; title: string | null; text: string | null; hostReply: string | null }[];
+  coverage: ListCoverage;
+}
+
+interface HipcampAvailability {
+  name: string;
+  url: string;
+  arrive: string;
+  depart: string;
+  nights: number;
+  adults: number;
+  children: number;
+  currency: string | null;
+  sites: { siteId: string; name: string; accommodationType: string | null; maxCapacity: number | null; available: boolean; restriction: string | null; openSpots: number | null; minNights: number | null; pricePerNight: number | null; nightsPrice: number | null; cleaningFee: number | null; serviceFee: number | null; tax: number | null; totalPrice: number | null /* The whole stay, fees and tax included. */ }[];
+  warnings: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
-   * Hipcamp listing directory — find campgrounds by destination (a national park, a region, or a
-   * city) and read their location and ratings from Hipcamp's own listing pages. Prices are
-   * UNDATED advertised ranges from the directory, not a rate for any stay, so do not compare
-   * them with another site's dated price. Hipcamp has no dated availability or nightly-rate
-   * function.
+   * Hipcamp campgrounds: search by destination, then read one listing's detail, its reviews, and
+   * each site's availability and total price for given dates. A search result's priceRange is an
+   * UNDATED advertised price; only getAvailability prices a stay.
    */
   interface Unit {
     /**
@@ -93295,6 +93495,24 @@ interface HipcampSearchResult {
      * a warning when Hipcamp has more listings in the area than its page shows.
      */
     search(destination: string): Promise<HipcampSearchResult>;
+
+    /**
+     * Given a listing (a detailPath from search, or its hipcamp.com address), returns its
+     * description, location, amenities, activities, sites, recommendation rate and from-price.
+     */
+    getListing(listing: string): Promise<HipcampListingDetail>;
+
+    /**
+     * Given a listing, returns its reviews newest first with the reviewer, date, verdict, text and
+     * host reply; pass coverage.nextCursor back as `after` for the next ones.
+     */
+    getReviews(listing: string, options?: {after?: string}): Promise<HipcampReviews>;
+
+    /**
+     * Given a Hipcamp-booked listing and arrive/depart dates, returns each site's availability and
+     * total price for the stay, with cleaning fee, service fee and tax.
+     */
+    getAvailability(listing: string, stay: {arrive: string, depart: string, adults?: number, children?: number}): Promise<HipcampAvailability>;
   }
 }
 
@@ -110513,6 +110731,12 @@ interface ListCoverage {
      * is the `sku` of a getProduct offer. Never checks out.
      */
     addToCart(args: {productId: string, skuId: string, quantity?: number}, opts?: ConnectionOption): Promise<KohlsCart>;
+
+    /**
+     * Applies a promo code, or a 15-digit Kohl's Cash number with its pin, to the signed-in
+     * shopper's Kohl's cart and returns the cart. getRewards lists saved codes. Never pays.
+     */
+    applyCoupon(args: {code: string, pin?: string}, opts?: ConnectionOption): Promise<KohlsCart>;
 
     /**
      * Removes one line, named by the cartItemId getCart returns, from the signed-in shopper's
@@ -1254848,6 +1255072,7 @@ interface BowmarkProviders {
   ancientnutrition: BowmarkProvider_ancientnutrition.Unit;
   andersenwindows: BowmarkProvider_andersenwindows.Unit;
   andstr: BowmarkProvider_andstr.Unit;
+  annuaire_entreprises: BowmarkProvider_annuaire_entreprises.Unit;
   anthem_directory: BowmarkProvider_anthem_directory.Unit;
   anthropic_com: BowmarkProvider_anthropic_com.Unit;
   antunes: BowmarkProvider_antunes.Unit;

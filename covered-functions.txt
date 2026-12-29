@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,452 sites, generated 2026-12-29.
+# Every website Bowmark covers and the functions it has: 186,457 sites, generated 2026-12-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2011,6 +2011,7 @@
 = 5082290a executar_consulta_fonte_dados#fa1d0a6a listar_fontes_dados#e894c6f2 listar_valores_coluna#adcb0217 obter_schema_fonte_dados#5ad83fe5 verificar_disponibilidade_api#ceaa0a7e
 = 50932ac8 check_availability#9078ec24 create_reservation#ec51cb42 create_reservation_request#994ad87d get_cancellation_policies#64081f83 get_reservation_request_status#9783e9f5 get_reservation_status#b2e1b555 get_restaurant_details#175a481e get_restaurant_menu#175a481e search_available_restaurants#f02bbc1f search_restaurants#75454bc5
 = 50a25242 createCart#50771620 findStore#234af17c getBriscoesEstimateShippingMethods#8cc12ca2 getCmsPageContent#e1f1236a getCustomCategoryBreadcrumbs#38a72646 getCustomform#e6ddc275 getDataServicesMagentoExtensionContext#5966bae8 getDataServicesStoreConfigurationContext#5966bae8 getDataServicesStorefrontInstanceContext#5966bae8 getEReceiptPdf#3ae1d57f getGuidesAndAdviceBlocks#2bee5387 getListFeeItems#5966bae8 getPage#2281b221 getProduct#1f2df331 getProductSpecs#06013910 getRegion#bbc4a8be getStoreInfo#36bfe66c getStoreLocator#29bdd37e listBriscoesMenu#b4bcd26d listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#59d00179 resolveUrl#0952b5ef searchProducts#98ce271a searchTerm#11d4a158
+= 50a2530e getCompany get_dataservice_info#c051fe7c get_dataservice_openapi_spec#9afe668f get_dataset_info#af4d9f1e get_metrics#1173ee4e get_resource_info#ca9aa14b list_dataset_resources#c7b66fef query_resource_data#385b8e89 searchCompanies search_dataservices#d16980f6 search_datasets#087d8bd4 search_organizations#a2ff5089
 = 50a62164 get_port_details#e2bc9fd0 get_ratings#30eb4190 open_rating_page#30eb4190 prepare_port_submission#50207dd2 prepare_ports_batch#85a6f46b search_catalog#6a858ba2 submit_port#cec5602e submit_ports_batch#40cc2836
 = 50a963f4 bookAppointment cancelBooking getLocationInfo getServiceDetails joinWaitlist listAvailableSlots listLocations listMembershipTiers listMyBookings listMyMemberships listServices listWaitlistedSlots modifyBooking
 = 50b07668 createCart#50771620 getCachedCurrency#36bfe66c getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#630e7c0c resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
@@ -2593,6 +2594,7 @@
 = 69bce0a1 add_dnc_items#35acfa84 add_email_accounts_to_sequence#e76c17c9 add_leads_to_sequence#62fe79c1 add_sequence_step#0b0f2748 add_step_variant#7ee24a45 bulk_skip_tasks#03b35597 bulk_snooze_tasks#0bf1977a check_ai_column_eligibility#df2bc54c check_prospect_import_status#d1e2de12 complete_task#f1fb04b5 create_ai_column_template#775490f3 create_dnc_list#a92f7ae1 create_schedule#f24f521f create_sequence#728b65c7 delete_ai_column_template#cc3ccd34 delete_domain#797f6330 delete_sequence#f68a2ab0 delete_step#e89bf55f enrich_companies#280c8799 enrich_contacts#705ef2a2 generate_mailbox_names#1bf834a8 get_ai_column_config#15d88df7 get_ai_column_run_status#0a6d225f get_ai_column_template#cc3ccd34 get_bulk_task_status#53a468cd get_consolidated_stats#c6ea8e73 get_dnc_items_by_id#0042f26c get_domain_order#af7bb59d get_email_account_stats#78c2f383 get_email_content#f3eb616f get_email_list#2150c412 get_email_thread#d5765cd2 get_enrichment_result#6e7ef3f2 get_enrichment_status#6e7ef3f2 get_outcomes#a6b1b27e get_sequence_settings#d377c147 get_sequence_stats#56e6a49d get_task_assignee_list#99a82ecf get_task_by_id#7ec4662f get_task_counts#99a82ecf get_unread_email_threads_count#99a82ecf import_prospects_to_sequence_step#551ef108 import_prospects_with_field_name#2e222964 list_ai_column_templates#6ccdec14 list_ai_models#99a82ecf list_clients#0ba7fd90 list_dnc_lists#1c5a411f list_domain_orders#99a82ecf list_domain_plans#99a82ecf list_domains#1cafd9f5 list_email_accounts#048fedd7 list_fields#016523f0 list_schedules#99a82ecf list_sequence_email_accounts#80c1e207 list_sequence_steps#e27b48d6 list_sequences#98b5a41e list_tasks#31454b97 preview_ai_column#9e70f447 purchase_domain#61847759 regenerate_ai_column_cell#ccb40e46 remove_email_accounts_from_sequence#9fb00d98 reply_to_email#19771c6f revoke_domain#cc6511f8 run_ai_column#585088f5 sage_search#387614bc search_dnc_item#09868426 search_domain#ee2819ba skip_task#d8035d6e snooze_task#3610b46c stop_ai_column_run#15d88df7 unsupported_operation#2b364a8f update_ai_column_template#a3979496 update_sequence_priority_distribution#301e055e update_sequence_schedule#607b7284 update_sequence_settings#5f90945f update_sequence_status#ad241de5 update_step_variant#49c70c57 update_task_note#ef45a48c upload_attachment#4243ce24 upload_domain_profile_picture#020bb30a
 = 69bfcf20 check_ip#53fea398 set_contact#123c580c
 = 69cc0e28 compare_traditions#083e5625 explain_vitality_score#96e7cb7b get_daily_featured#a6449078 get_endangered_scorecard#1aef51ac get_heritage_report#a6449078 get_social_embed_kit#5363c763 get_tradition#597870db get_verified_answer#6dc61f14 get_vitality_red_list#91fa1787 list_by_country#d0f3919b lookup_india_gi_tags#a61454ea search_indian_artists#ef39a29c search_traditions#caa70c2d semantic_search_traditions#7328183a
+= 69cc52e3 getAvailability getListing getReviews search
 = 69d435d9 ask_customer_service#f9f495a6 catalog_overview#0186fa75 find_product#5d282fcc get_product_details#ef1db190 get_requirements#4aea2298 record_interaction#83d668a6 results_page#7c19bf07 search_products#8dd126df show_products#1e899ffe
 = 6a021595 get_comparison#fc4ff621 get_help#fc4ff621 get_pricing#fc4ff621 get_product_overview#fc4ff621 get_signup#fc4ff621 list_examples#016d17a9 list_templates#fc4ff621
 = 6a14c65f getAppHomepage#36bfe66c getAppUpdate#afc59491 getCachedCurrency#36bfe66c getHomepagev2#72b6eb17 getPage#2281b221 getProduct#edb50186 getRmaOptions#36bfe66c getStoreInfo#36bfe66c getVipConditions#36bfe66c getVipStatus#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a2cc4fef resolveUrl#2ae161e6 searchProducts#5ac04471
@@ -3048,6 +3050,7 @@
 = 7d7a2cb7 getComputeRakebackAmount#5966bae8 getCurrencyByCode#78a7b2d6 getDepositToContinue#5966bae8 getGame#f42120d7 getGameByUrlSlug#8ba763dc getPhoneConfirmationProcess#5966bae8 getSiweNonce#5966bae8 listAvailableMissionStarts#5966bae8 listAvatarImages#5966bae8 listBanners#df786da1 listBigWins#36bfe66c listBrands#36bfe66c listCashbackParams#36bfe66c listCpExchangeRates#5966bae8 listCpParams#1d22d4be listGameCategories#36bfe66c listLastwinners#36bfe66c listLevelGifts#5966bae8 listLevelParams#cd13658d listProjects#5966bae8 listPublicCpExchangeRates#5966bae8 listPublicLevelGifts#5966bae8 listTags#5966bae8 listTopMultiplayers#5966bae8 read#d8611b14
 = 7d85e8db findCenters getAvailability
 = 7d8b69a3 getProduct listCategory search
+= 7d9266ee fetch-actor-details#f2a6caa4 fetch-apify-docs#838bfa00 getActor search-actors#2a0fcfbf search-apify-docs#724a682e store
 = 7d9db0ee checkServiceArea
 = 7da0ab1c cong_ngay_lam_viec#0c791a62 dem_ngay_lam_viec#bb7e33f5 kiem_ngay#212099f1 lich_nghi_le#92a092a1
 = 7dad1cbe get_product#7966b2e4 get_quote#52e56229 get_store_info#a95f5222 list_quotes#eb487155 lookup_catalog#c4add7ca request_quote#578896e5 search_catalog#1ef99131
@@ -3308,6 +3311,7 @@
 = 88c7de83 fetch#ca124ab2 get_area_background#a3fa9da5 get_day#b48c7f83 get_report#6c2823fd get_situation#9fe8c782 get_status#34d0bbec get_tension#76412f8d search#e5116d71 search_reports#5c396009
 = 88ca1135 addToCart#1d246969 createCart#50771620 getAwAdvancedReviewsById#c8994831 getAwProductQuestionAnswerById#a323a7f3 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmfeaturedWidget#b5d51a9a listAwAdvancedReviewsList#29bac276 listAwProductQuestionListByProductId#fb90442a listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#4c18c1ef removeFromCart#391a900d resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = 88d7400e addTracksToPlaylist browseCategory controlPlayback createPlaylist followArtist getAlbum getArtist getAudioAnalysis getAudioFeatures getAvailableMarkets getChart getCurrentPlayback getDevices getEpisode getFeaturedPlaylists getGenreSeeds getLibraryAlbums getLibraryArtists getLibraryPlaylists getLibraryTracks getLyrics getOEmbed getPlaylist getPlaylistCoverImage getPodcast getRecentlyPlayed getRecommendations getRecommendationsByArtist getRelatedArtists getTopArtists getTopTracks getTrack getUserProfile listAlbumTracks listArtistAlbums listArtistTracks listNewReleases listPlaylistTracks removeSavedTracks saveTracks search searchMyLibrary searchPlaylists unfollowArtist
+= 88f15ec7 addToCart addToWishlist applyCoupon findStores getCart getOrder getProduct getProductReviews getRewards listCategories listDeals listOrders listWishlist removeFromCart search updateProfile
 = 88f60536 add_vehicle#1f1f2231 create_booking#3c7153c4 get_booking_details#401c78a7 get_listing_details#896990f5 get_me#99a82ecf get_quote#79624cc3 list_bookings#f5efe300 list_vehicles#99a82ecf search_parking#33f6c371
 = 89026fbf fetch#8994f39c search#0b778090
 = 8929306d browse_biomarkers#34e7ef47 compare_blood_testing_services#d62df08c create_checkout_link#7887e3cd fetch#7b3be36a get_biomarker#34a88a47 get_biomarker_category#5ac0ec2c get_biomarkers#9dd85bb5 get_lab_catalog_item#37e1d28a get_lab_package#fbea95ca get_page_as_markdown#15082e64 list_biomarker_categories#a95f5222 list_lab_packages#a95f5222 recommend_panel#a3911b5b search#25368d96 search_biomarkers#9c5e423b search_lab_catalog#4aae42fb start_guided_panel_builder#a95f5222
@@ -4723,7 +4727,6 @@
 = c03fcdba createCart#89f67694 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmMegaMenuAll#36bfe66c listAmMegaMenuTree#36bfe66c listAmMegaMenuWidget#8412a79e listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#0f75a816 resolveUrl#12192ef5 searchProducts#5486148e
 = c0594154 trova_news#cd6ba036
 = c05e42ff resan_analogs#6ca6b0cb resan_article#88858c0e resan_branches#c0db7385 resan_cart_link_create#24102123 resan_compare#355f9f10 resan_documents#6ca6b0cb resan_draft_get#a004da82 resan_draft_save#f7a5488a resan_estimate#71721d5c resan_order_prepare#040021e9 resan_prices#c09cba77 resan_product#6ca6b0cb resan_search#bdfb9573 resan_stock#b2ee8c09
-= c06803b2 fetch-actor-details#f2a6caa4 fetch-apify-docs#838bfa00 search-actors#2a0fcfbf search-apify-docs#724a682e store
 = c0794943 get_lensup_tool#99a7fc01 search_lensup_tools#6e7f2a50
 = c07b22c9 book_parking#b4c598a0 get_booking#ef415427 get_location#c04e6b80 open_parkbee#05c477da search_parking#88481b5a
 = c07f1d61 find_events#19022fc0 find_events_by_category#1eec9869 find_events_near_location#66c5ba1d get_event#b1384e65 list_categories#67fdccb8 list_locations#317d49dd
@@ -4736,7 +4739,6 @@
 = c0aaa129 request_consultation#38dacd8e
 = c0b098b4 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#5966bae8 listCategoryProducts#f692c99c read#a729d4a9 resolveUrl#2ae161e6 searchProducts#5ac04471
 = c0b23ac5 buscar#b69e990b ler_pagina#854f237d
-= c0b28fe5 about_btwzoeken#a6449078 fetch#b0798c20 get_annual_accounts#8970876e get_company#8970876e get_officers#8970876e get_public_funding#8970876e list_activities#67cbf566 search#75da64a6 search_companies#55e44b7a
 = c0b377df arbitrage_ideas#0cb4169b asset_overview#2625f35e backtest_pair#6d6c71f0 best_funding_pairs#99ad8b4d best_price_gaps#208008d2 compare_exchanges#b4df8d15 entry_cost#e9e39326 exchange_profile#a2868854 explain_term#62a14ef9 farm_now#daea6ffc find_exchanges#8abb0f9f funding_by_asset#34d3bffd funding_history#fc731e28 new_listings#b3bd105e top_exchanges#f5e59358
 = c0b90a9c contact_chip1_sales#e80981b0
 = c0ba53da findProfiles getAvailability getBookingForm getEventTypes
@@ -5622,7 +5624,6 @@
 = e74ebd1c getMpGTMCode#599bdbd9 getMpGTMCodeHome#5966bae8 getMpGTMHead#599bdbd9 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#ed906559 resolveUrl#2ae161e6 searchProducts#5ac04471
 = e75e5d57 get_trend#bfa36049 list_problems#2f2dd3da list_settings#de1982f5 problem_summary#55fe3c7d update_settings#948ef113 whoami#7fb928f8
 = e7645541 ocaml_module_changes#aac6004a ocaml_module_documentation#ff1503db ocaml_module_find#81160df1 ocaml_package_build_information#d0f03cee ocaml_package_changelog#60b6bb17 ocaml_package_dependencies#75f6635b ocaml_package_documentation#75f6635b ocaml_package_reverse_dependencies#75f6635b ocaml_package_versions#35f92fb5
-= e76cbaf6 get_dataservice_info#c051fe7c get_dataservice_openapi_spec#9afe668f get_dataset_info#af4d9f1e get_metrics#1173ee4e get_resource_info#ca9aa14b list_dataset_resources#c7b66fef query_resource_data#385b8e89 search_dataservices#d16980f6 search_datasets#087d8bd4 search_organizations#a2ff5089
 = e780372a search_guslok_form_1#fdb42f6d search_guslok_form_2#fdb42f6d
 = e78926fe bookAppointment cancelAppointment findTenant getAvailableTimes getMyProfile getService listCenters listClassSessions listGiftCards listMyAppointments listProviders listServiceCategories rescheduleAppointment searchServices updateMyProfile
 = e7a7d1d7 get_accounting_languages#daea6ffc get_builder_languages#daea6ffc get_faq_categories#0904cfe0 get_faq_search_results#c28f6089 get_site_countries#daea6ffc get_site_languages#daea6ffc
@@ -5697,7 +5698,6 @@
 = ea3ed227 getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a268ba0b resolveUrl#2ae161e6 searchProducts#5ac04471
 = ea443b1a addToCollection askQuestion followUser getBookmarks getBusiness getCollection getCollections getMenu getMessages getOwnProfile getPhotos getQuestions getReservationAvailability getReviews getUser getWaitlist joinWaitlist listCategories makeReservation messageBusiness reactToReview requestQuote saveBusiness search searchEvents searchNearby setProfilePhoto suggest updateProfile uploadPhoto writeReview
 = ea4781b1 findDentist
-= ea5ea243 addToCart addToWishlist findStores getCart getOrder getProduct getProductReviews getRewards listCategories listDeals listOrders listWishlist removeFromCart search updateProfile
 = ea600ad9 get_document#eeb7f668 get_outline#eeb7f668 get_section#3197c73b list_documents#d9873742 search#4c89e906
 = ea8c8a5b get_organization_info#3ed38b5d get_public_page#68da25a3 list_public_pages#3ed38b5d
 = eaa55a42 get_article#3a39c8d7 search_archive#ba7accf7
@@ -56396,7 +56396,7 @@ apicoltura-mombelli.myshopify.com	a9af6443
 apidirectory.com	6566c3af
 apidura.com	05a9bb9e
 apievangelist.com	1a28236f
-apify.com	c06803b2
+apify.com	7d9266ee
 apigenericpharmacy.in	d4328d3f
 apijanaushadhi.in	d4328d3f
 apikospharma.com	bb34c1bd
@@ -68490,7 +68490,6 @@ btsgolf.com	bb34c1bd
 btsk9.myshopify.com	a9af6443
 btuswag.myshopify.com	a9af6443
 btw-white-label.myshopify.com	a9af6443
-btwzoeken.be	c0b28fe5
 bu-wa.ch	05a9bb9e
 buah.de	bbc58b40
 buale.cl	05a9bb9e
@@ -75254,6 +75253,7 @@ clouds-over.myshopify.com	a9af6443
 cloudse.co.uk	bb34c1bd
 cloudsecurityalliance.org	d02272ae
 cloudsigma.com	300f4642
+cloudspress.com	da39a3ee
 cloudsteading.com	c2e24cd2
 cloudvapedubai.com	bb34c1bd
 cloudveil.org	05a9bb9e
@@ -80607,7 +80607,7 @@ dat-com.com.ve	05a9bb9e
 dat.com	b9d55e36
 data-jce.com	05a9bb9e
 data-link-west-sales.myshopify.com	a9af6443
-data.gouv.fr	e76cbaf6
+data.gouv.fr	50a2530e
 data2b.md	33784fae
 dataalchemy.com	0c4d5b10
 dataart.com	11a4026d
@@ -100753,6 +100753,7 @@ got-tracts.myshopify.com	a9af6443
 got-virgin.myshopify.com	a9af6443
 got-wood-firewood-supplies.myshopify.com	a9af6443
 got2bmoore.myshopify.com	a9af6443
+got2go.com	da39a3ee
 gotailwind.com	bbc58b40
 gotapster.myshopify.com	a9af6443
 gotas-de-gloria.myshopify.com	a9af6443
@@ -105629,7 +105630,7 @@ hip-hop-harry-store.myshopify.com	a9af6443
 hip-mommies.myshopify.com	a9af6443
 hipandhumble.myshopify.com	a9af6443
 hipbaby.ie	bb34c1bd
-hipcamp.com	3559d7ac
+hipcamp.com	69cc52e3
 hipcjewelbox.com	bb34c1bd
 hipdekbedovertrek.nl	bbc58b40
 hipeac.net	65e4cc62
@@ -117566,7 +117567,7 @@ kohinoormunich.de	bb34c1bd
 kohinooroptics.com	a8234137
 kohler-ups.co.uk	bb34c1bd
 kohlersbakery.myshopify.com	a9af6443
-kohls.com	ea5ea243
+kohls.com	88f15ec7
 kohrbros.myshopify.com	a9af6443
 kohs-kids.myshopify.com	a9af6443
 koicbd.com	bbc58b40
@@ -135309,6 +135310,7 @@ nakoa.fi	bbc58b40
 nakodapayals.com	bbc58b40
 nakolenka.ro	357f4ac8
 nakoosh.com	bbc58b40
+nakordoni.eu	da39a3ee
 nakpro.com	bbc58b40
 nakshagallery.com	bb34c1bd
 nakshatrakids.com	a8234137
@@ -152122,6 +152124,7 @@ readingglasses.com	bbc58b40
 readingmiddlegrade.com	05a9bb9e
 readloriabooks.com	05a9bb9e
 readmanmowers.co.uk	bb34c1bd
+readmedium.com	da39a3ee
 readonlymemory.com	bbc58b40
 readscrub.com	bb34c1bd
 readthetale.com	05a9bb9e
@@ -156191,6 +156194,7 @@ ruigrokflowerbulbs.com	bb34c1bd
 ruiruisquishy.com	bbc58b40
 ruisell.com	05a9bb9e
 ruiterhuiszierikzee.myshopify.com	a9af6443
+ruizyrocaperfumeria.com	da39a3ee
 rujoboots.com	a8234137
 rujutasheth.com	bbc58b40
 ruka-hair.myshopify.com	a9af6443
@@ -157410,6 +157414,7 @@ saminasleep.com	bb34c1bd
 samiol.com	2e2c1a57
 samion.com	05a9bb9e
 samiprimors.com	05a9bb9e
+samirabijou.com.ar	da39a3ee
 samita.io	97e5c747
 samiwatches.com	05a9bb9e
 samjaymerch.myshopify.com	a9af6443

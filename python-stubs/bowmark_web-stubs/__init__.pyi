@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: dd48f365becbe599474e319027de46b7ec86800235bb733545444fad8c037594
-# 103 capabilities, 1363 providers, 8763 typed functions, 20 refused.
+# Manifest version: ed1d137b812e2a1f1331ff211ca4aad68afce71c135f3fba377c2e0fa61a4633
+# 103 capabilities, 1364 providers, 8770 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -10984,6 +10984,92 @@ class Prv_andstr_AndstrQuote_Out_checkout_u0_Out_summary_u0_Out_dates_Out(TypedD
     start: str
     end: NotRequired[str]
 
+class Prv_annuaire_entreprises_searchCompanies_args_In(TypedDict):
+    query: NotRequired[str]
+    postalCode: NotRequired[str]
+    department: NotRequired[str]
+    activityCode: NotRequired[str]
+    activeOnly: NotRequired[bool]
+    page: NotRequired[float]
+    perPage: NotRequired[float]
+
+class Prv_annuaire_entreprises_FrenchCompanyList_Out(TypedDict):
+    results: list[Prv_annuaire_entreprises_FrenchCompanySummary_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_annuaire_entreprises_FrenchCompanySummary_Out(TypedDict):
+    siren: str
+    name: str
+    active: bool
+    createdAt: str | None
+    legalFormCode: str | None
+    activityCode: str | None
+    establishments: float | None
+    openEstablishments: float | None
+    headOffice: Prv_annuaire_entreprises_FrenchEstablishment_Out
+    url: str
+
+class Prv_annuaire_entreprises_FrenchEstablishment_Out(TypedDict):
+    siret: str | None
+    address: str | None
+    postalCode: str | None
+    city: str | None
+    latitude: float | None
+    longitude: float | None
+    activityCode: str | None
+    createdAt: str | None
+    closedAt: str | None
+    active: bool
+    headOffice: bool
+    tradeNames: list[str]
+    url: str | None
+
+class Prv_annuaire_entreprises_getCompany_args_In(TypedDict):
+    siren: NotRequired[str]
+    siret: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_annuaire_entreprises_FrenchCompany_Out(TypedDict):
+    siren: str
+    name: str
+    active: bool
+    createdAt: str | None
+    legalFormCode: str | None
+    activityCode: str | None
+    establishments: float | None
+    openEstablishments: float | None
+    headOffice: Prv_annuaire_entreprises_FrenchEstablishment_Out
+    url: str
+    legalName: str | None
+    acronym: str | None
+    closedAt: str | None
+    updatedAt: str | None
+    category: str | None
+    sectionCode: str | None
+    employeeBandCode: str | None
+    employeeBandYear: str | None
+    collectiveAgreements: list[str]
+    labels: list[str]
+    directors: list[Prv_annuaire_entreprises_FrenchCompany_Out_directors_item_Out]
+    finances: list[Prv_annuaire_entreprises_FrenchCompany_Out_finances_item_Out]
+    matchedEstablishment: Prv_annuaire_entreprises_FrenchEstablishment_Out | None
+
+class Prv_annuaire_entreprises_FrenchCompany_Out_directors_item_Out(TypedDict):
+    name: str | None
+    role: str | None
+    siren: str | None
+    birthMonth: str | None
+    nationality: str | None
+
+class Prv_annuaire_entreprises_FrenchCompany_Out_finances_item_Out(TypedDict):
+    year: float
+    revenueEur: float | None
+    netIncomeEur: float | None
+
 class Prv_anthem_directory_findProviders_query_u1_In(TypedDict):
     zip: str
     specialty: NotRequired[str]
@@ -11512,8 +11598,57 @@ class Prv_apify_ApifyActor_Out(TypedDict):
     title: str
     username: str
     users: float | None
+    users30Days: float | None
     description: str | None
     url: str
+
+class Prv_apify_GetActorArgs_In(TypedDict):
+    actor: str
+
+class Prv_apify_ApifyActorDetail_Out(TypedDict):
+    id: str
+    name: str
+    title: str
+    username: str
+    url: str
+    description: str | None
+    users: float | None
+    users7Days: float | None
+    users30Days: float | None
+    users90Days: float | None
+    totalRuns: float | None
+    runs30Days: float | None
+    succeededRuns30Days: float | None
+    rating: float | None
+    reviewCount: float | None
+    categories: list[str]
+    isDeprecated: bool
+    createdAt: str | None
+    modifiedAt: str | None
+    pricing: Prv_apify_ApifyPricing_Out
+    priceHistory: list[Prv_apify_ApifyPricing_Out]
+
+class Prv_apify_ApifyPricing_Out(TypedDict):
+    model: str
+    status: Literal["past"] | Literal["current"] | Literal["upcoming"]
+    startedAt: str | None
+    reasonForChange: str | None
+    events: list[Prv_apify_ApifyPriceEvent_Out]
+    unitName: str | None
+    unitPriceUsd: float | None
+    unitPriceByTierUsd: Mapping[str, float] | None
+    trialMinutes: float | None
+    minimumMaxChargeUsd: float | None
+    userPaysPlatformUsage: bool | None
+
+class Prv_apify_ApifyPriceEvent_Out(TypedDict):
+    event: str
+    title: str | None
+    description: NotRequired[str | None]
+    priceUsd: float | None
+    priceByTierUsd: Mapping[str, float] | None
+    isPrimary: bool
+    isOneTime: bool
 
 class Prv_apkmirror_ApkmirrorSearchArgs_In(TypedDict):
     query: str
@@ -63834,6 +63969,102 @@ class Prv_hipcamp_HipcampSearchResult_Out_area_Out(TypedDict):
     name: str | None
     totalInArea: float | None
 
+class Prv_hipcamp_HipcampListingDetail_Out(TypedDict):
+    url: str
+    kind: Literal["private"] | Literal["public"]
+    name: str
+    city: str | None
+    county: str | None
+    region: str | None
+    country: str | None
+    streetAddress: str | None
+    postalCode: str | None
+    latitude: float | None
+    longitude: float | None
+    description: str | None
+    recommendsPercentage: float | None
+    recommendsCount: float | None
+    bookingsCount: float | None
+    campsiteCount: float | None
+    maxSiteCapacity: float | None
+    priceFrom: Prv_hipcamp_HipcampListingDetail_Out_priceFrom_u0_Out | None
+    amenities: list[str]
+    activities: list[str]
+    sites: list[Prv_hipcamp_HipcampListingDetail_Out_sites_item_Out]
+    bookingUrl: str | None
+
+class Prv_hipcamp_HipcampListingDetail_Out_priceFrom_u0_Out(TypedDict):
+    amount: float
+    currency: str | None
+
+class Prv_hipcamp_HipcampListingDetail_Out_sites_item_Out(TypedDict):
+    siteId: str
+    name: str
+    accommodationType: str | None
+    maxCapacity: float | None
+    description: str | None
+
+class Prv_hipcamp_getReviews_options_In(TypedDict):
+    after: NotRequired[str]
+
+class Prv_hipcamp_HipcampReviews_Out(TypedDict):
+    name: str
+    recommendsPercentage: float | None
+    recommendsCount: float | None
+    reviews: list[Prv_hipcamp_HipcampReviews_Out_reviews_item_Out]
+    coverage: Prv_hipcamp_ListCoverage_Out
+
+class Prv_hipcamp_HipcampReviews_Out_reviews_item_Out(TypedDict):
+    reviewId: str
+    author: str | None
+    date: str | None
+    recommends: bool | None
+    title: str | None
+    text: str | None
+    hostReply: str | None
+
+class Prv_hipcamp_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_hipcamp_getAvailability_stay_In(TypedDict):
+    arrive: str
+    depart: str
+    adults: NotRequired[float]
+    children: NotRequired[float]
+
+class Prv_hipcamp_HipcampAvailability_Out(TypedDict):
+    name: str
+    url: str
+    arrive: str
+    depart: str
+    nights: float
+    adults: float
+    children: float
+    currency: str | None
+    sites: list[Prv_hipcamp_HipcampAvailability_Out_sites_item_Out]
+    warnings: list[str]
+
+class Prv_hipcamp_HipcampAvailability_Out_sites_item_Out(TypedDict):
+    siteId: str
+    name: str
+    accommodationType: str | None
+    maxCapacity: float | None
+    available: bool
+    restriction: str | None
+    openSpots: float | None
+    minNights: float | None
+    pricePerNight: float | None
+    nightsPrice: float | None
+    cleaningFee: float | None
+    serviceFee: float | None
+    tax: float | None
+    totalPrice: float | None
+
 class Prv_historymaker_HistorymakerSearchFilters_In(TypedDict):
     minPrice: NotRequired[float]
     maxPrice: NotRequired[float]
@@ -75965,6 +76196,10 @@ class Prv_kohls_addToCart_args_In(TypedDict):
     productId: str
     skuId: str
     quantity: NotRequired[float]
+
+class Prv_kohls_applyCoupon_args_In(TypedDict):
+    code: str
+    pin: NotRequired[str]
 
 class Prv_kohls_removeFromCart_args_In(TypedDict):
     cartItemId: str
@@ -153131,6 +153366,23 @@ class Prv_andstr(Protocol):
         — or the site's own reason a stay isn't bookable.
         """
 
+class Prv_annuaire_entreprises(Protocol):
+    """French company records from the government's Annuaire des Entreprises: search by name,
+    then SIREN, address, directors, status and revenue.
+    """
+
+    async def searchCompanies(self, args: Prv_annuaire_entreprises_searchCompanies_args_In, /) -> Prv_annuaire_entreprises_FrenchCompanyList_Out:
+        """Search French companies (entreprises) by name, address or director on
+        annuaire-entreprises.data.gouv.fr, filtered by postal code, department or activity
+        (NAF/APE) code.
+        """
+
+    async def getCompany(self, args: Prv_annuaire_entreprises_getCompany_args_In, /) -> Prv_annuaire_entreprises_FrenchCompany_Out:
+        """Get one French company's record by SIREN, SIRET or
+        annuaire-entreprises.data.gouv.fr/entreprise URL: status, head office address, activity
+        code, directors, employee band, revenue and net income.
+        """
+
 class Prv_anthem_directory(Protocol):
     """In-network doctors near a US ZIP code for one Anthem plan from Anthem's public find-care
     directory: name, titles, specialties, NPI, office address, phone, distance and network
@@ -153435,13 +153687,20 @@ class Prv_apidirectory_com(Protocol):
         """
 
 class Prv_apify(Protocol):
-    """Search the public Apify Store for actors by what they scrape or automate, including each
-    actor's publisher and total user count.
+    """Search the public Apify Store for actors by what they scrape or automate, and read one
+    Actor's users in the last 30 days, pay-per-event prices per plan tier, and price
+    history.
     """
 
     async def store(self, args: Prv_apify_StoreArgs_In, /) -> Prv_apify_ApifyStoreResult_Out:
-        """Search Apify Store actors by what they scrape or automate. Returns the actor's
-        publisher, description, Store URL, and total user count.
+        """Search Apify Store actors by what they scrape or automate. Returns the actor's id,
+        publisher, description, Store URL, total users, and users in the last 30 days.
+        """
+
+    async def getActor(self, args: Prv_apify_GetActorArgs_In, /) -> Prv_apify_ApifyActorDetail_Out:
+        """Read one Actor: users in the last 7, 30 and 90 days, runs, rating, the price in force
+        (pay-per-event prices per plan tier: FREE, BRONZE, SILVER, GOLD), and its full price
+        history with dates. Takes an id, "username/name" or Store URL.
         """
 
 class Prv_apkmirror(Protocol):
@@ -177382,17 +177641,30 @@ class Prv_hilton(Protocol):
         """
 
 class Prv_hipcamp(Protocol):
-    """Hipcamp listing directory — find campgrounds by destination (a national park, a region,
-    or a city) and read their location and ratings from Hipcamp's own listing pages. Prices
-    are UNDATED advertised ranges from the directory, not a rate for any stay, so do not
-    compare them with another site's dated price. Hipcamp has no dated availability or
-    nightly-rate function.
+    """Hipcamp campgrounds: search by destination, then read one listing's detail, its reviews,
+    and each site's availability and total price for given dates. A search result's
+    priceRange is an UNDATED advertised price; only getAvailability prices a stay.
     """
 
     async def search(self, destination: str, /) -> Prv_hipcamp_HipcampSearchResult_Out:
         """Given a destination name (a national park, region, city, state or county in the US, UK,
         Canada, Australia or France), returns Hipcamp's curated top campground listings there,
         with a warning when Hipcamp has more listings in the area than its page shows.
+        """
+
+    async def getListing(self, listing: str, /) -> Prv_hipcamp_HipcampListingDetail_Out:
+        """Given a listing (a detailPath from search, or its hipcamp.com address), returns its
+        description, location, amenities, activities, sites, recommendation rate and from-price.
+        """
+
+    async def getReviews(self, listing: str, options: Prv_hipcamp_getReviews_options_In | None = None, /) -> Prv_hipcamp_HipcampReviews_Out:
+        """Given a listing, returns its reviews newest first with the reviewer, date, verdict, text
+        and host reply; pass coverage.nextCursor back as `after` for the next ones.
+        """
+
+    async def getAvailability(self, listing: str, stay: Prv_hipcamp_getAvailability_stay_In, /) -> Prv_hipcamp_HipcampAvailability_Out:
+        """Given a Hipcamp-booked listing and arrive/depart dates, returns each site's availability
+        and total price for the stay, with cleaning fee, service fee and tax.
         """
 
 class Prv_historymaker(Protocol):
@@ -182374,6 +182646,11 @@ class Prv_kohls(Protocol):
     async def addToCart(self, args: Prv_kohls_addToCart_args_In, opts: ConnectionOption | None = None, /) -> Prv_kohls_KohlsCart_Out:
         """Adds one SKU to the signed-in shopper's Kohl's cart for shipping and returns the cart.
         skuId is the `sku` of a getProduct offer. Never checks out.
+        """
+
+    async def applyCoupon(self, args: Prv_kohls_applyCoupon_args_In, opts: ConnectionOption | None = None, /) -> Prv_kohls_KohlsCart_Out:
+        """Applies a promo code, or a 15-digit Kohl's Cash number with its pin, to the signed-in
+        shopper's Kohl's cart and returns the cart. getRewards lists saved codes. Never pays.
         """
 
     async def removeFromCart(self, args: Prv_kohls_removeFromCart_args_In, opts: ConnectionOption | None = None, /) -> Prv_kohls_KohlsCart_Out:
@@ -214848,6 +215125,7 @@ class BowmarkProviders(Protocol):
     ancientnutrition: Prv_ancientnutrition
     andersenwindows: Prv_andersenwindows
     andstr: Prv_andstr
+    annuaire_entreprises: Prv_annuaire_entreprises
     anthem_directory: Prv_anthem_directory
     anthropic_com: Prv_anthropic_com
     antunes: Prv_antunes
