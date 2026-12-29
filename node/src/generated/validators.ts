@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 7f69e7f2f6a5267bf6ddfffb729f4b69f346bb199bfe6f91286eb823fbd45d91
+// Manifest version: 853a8add705608c7a0dc1a619b9fb2f9602e52154fc8bf088e572faa0caa1d9a
 // 8775 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "7f69e7f2f6a5267bf6ddfffb729f4b69f346bb199bfe6f91286eb823fbd45d91",
+  "version": "853a8add705608c7a0dc1a619b9fb2f9602e52154fc8bf088e572faa0caa1d9a",
   "units": {
     "address_validation": {
       "defs": {
@@ -366,6 +366,13 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
+              "name": "urlIsGuess",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
               "name": "timeoutMs",
               "schema": {
                 "k": "number"
@@ -430,9 +437,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "find": "b0bb9300116caffd",
-        "scanPage": "f4793c6cfb3fbf22",
-        "read": "0bc398952aad1338"
+        "find": "df03c59a583f61a4",
+        "scanPage": "0087f58eebc76404",
+        "read": "1371971c5ce99a36"
       }
     },
     "brand": {

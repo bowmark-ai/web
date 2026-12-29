@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,464 sites, generated 2026-12-29.
+# Every website Bowmark covers and the functions it has: 186,468 sites, generated 2026-12-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -54118,6 +54118,7 @@ alpaca-connection-imports.myshopify.com	a9af6443
 alpaca-onlineshop.com	bbc58b40
 alpaca-tracks.myshopify.com	a9af6443
 alpaca.ch	bbc58b40
+alpaca.markets	da39a3ee
 alpacaconceal-529.myshopify.com	a9af6443
 alpacainfo.com	05a9bb9e
 alpakagear.com	a8234137
@@ -56283,6 +56284,7 @@ ap-shoes-store.myshopify.com	a9af6443
 ap-shopping.myshopify.com	a9af6443
 ap-signme.myshopify.com	a9af6443
 ap-siviri.myshopify.com	a9af6443
+ap-story.jp	da39a3ee
 ap-strollik.myshopify.com	a9af6443
 ap-strollik2.myshopify.com	a9af6443
 ap-summer-store.myshopify.com	a9af6443
@@ -68952,6 +68954,7 @@ bunny-workshop.myshopify.com	a9af6443
 bunny.net	35194109
 bunnyapartment.com	05a9bb9e
 bunnybennett.com	a9af6443
+bunnycart.com	da39a3ee
 bunnyhop.de	a8234137
 bunnys-bite.myshopify.com	a9af6443
 bunnysbath.myshopify.com	a9af6443
@@ -143160,7 +143163,6 @@ pankratiushofladen.myshopify.com	a9af6443
 pannajewellers.com	bbc58b40
 pannet.com.br	d4328d3f
 pannsattlann.com	05a9bb9e
-panoartes.com.br	c32228dc
 panomed.vip	a9af6443
 panorama-helico.myshopify.com	a9af6443
 panoramadellasanita.it	05a9bb9e
@@ -185591,6 +185593,7 @@ vnz.su	bbc58b40
 vocal.media	6c4fe684
 vocalizeu-worldwide.myshopify.com	a9af6443
 vocaltutor.myshopify.com	a9af6443
+vocaneo.com	da39a3ee
 vocaracing.com	bb34c1bd
 vocatone-store.myshopify.com	a9af6443
 voceconcursado.com.br	05a9bb9e
@@ -185803,6 +185806,7 @@ vortoptfilter.com	bbc58b40
 vortrixe.com	bbc58b40
 vorwerk-benelux.myshopify.com	a9af6443
 vorwerk.com.tr	bbc58b40
+voscast.com	da39a3ee
 vosgeschocolate.com	bbc58b40
 voslee.com	bbc58b40
 vossberg.de	bbc58b40

@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7f69e7f2f6a5267bf6ddfffb729f4b69f346bb199bfe6f91286eb823fbd45d91
+# Manifest version: 853a8add705608c7a0dc1a619b9fb2f9602e52154fc8bf088e572faa0caa1d9a
 # 103 capabilities, 1365 providers, 8775 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -419,6 +419,7 @@ class Cap_booking_links_PublishedBookingLink_Out(TypedDict):
 
 class Cap_booking_links_ReadBookingPageOptions_In(TypedDict):
     event: NotRequired[str]
+    urlIsGuess: NotRequired[bool]
     timeoutMs: NotRequired[float]
 
 class Cap_booking_links_BookingPage_Out(TypedDict):
@@ -148354,7 +148355,7 @@ class Cap_booking_links(Protocol):
         site, a speaker bio or a newsletter footer.
         """
 
-    async def read(self, url: str, options: Cap_booking_links_ReadBookingPageOptions_In | None = None, /) -> Cap_booking_links_BookingPage_Out:
+    async def read(self, url: str, options: Cap_booking_links_ReadBookingPageOptions_In | None = None, /) -> Cap_booking_links_BookingPage_Out | None:
         """Reads a Calendly, Cal.com or HubSpot Meetings booking page without booking: who owns it,
         the events it offers, every question its form asks, `qualifyingQuestions` (anything
         beyond name/email/notes — a sales funnel asks for your company, a personal chat does

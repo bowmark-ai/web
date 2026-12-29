@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7f69e7f2f6a5267bf6ddfffb729f4b69f346bb199bfe6f91286eb823fbd45d91
+// Manifest version: 853a8add705608c7a0dc1a619b9fb2f9602e52154fc8bf088e572faa0caa1d9a
 // 103 capabilities, 1365 providers, 8803 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,179 sites under bowmark.sites, 691,223 functions, sharing 7,069 interface(s).
@@ -326,6 +326,8 @@ interface BookingPage {
 
 interface ReadBookingPageOptions {
   event?: string;
+  urlIsGuess?: boolean; // true when you built a calendly.com or cal.com profile address yourself (from a handle,
+    // a name): one with no profile there then answers null instead of failing
   timeoutMs?: number;
 }
 
@@ -384,7 +386,7 @@ interface CallOptions {
      * and descriptions with what you know of them — a Cal.com personal account usually has
      * `organization: null`, so its affiliation shows only in the event text.
      */
-    read(url: string, options?: ReadBookingPageOptions): Promise<BookingPage>;
+    read(url: string, options?: ReadBookingPageOptions): Promise<BookingPage | null>;
   }
 }
 

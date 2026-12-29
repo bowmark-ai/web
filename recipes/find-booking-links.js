@@ -236,7 +236,7 @@ if (/^[\w-]{2,}$/.test(xHandle)) {
         return;
       }
       // No page at that address is the ordinary case.
-      const page = await bowmark.booking_links.read(url).catch(() => null);
+      const page = await bowmark.booking_links.read(url, { urlIsGuess: true }).catch(() => null);
       if (!page || !theirPage(url, page.ownerName ?? "")) return;
       read.set(url, page);
       search.links.push({
