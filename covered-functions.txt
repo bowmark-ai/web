@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,504 sites, generated 2026-12-29.
+# Every website Bowmark covers and the functions it has: 186,501 sites, generated 2026-12-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3490,7 +3490,6 @@
 = 8f16b364 get_bracket_details#b6987ee6 get_content_item#f45f5491 get_contest_with_sources#c6cf04ed get_contests_with_streaming_links#5ddf1852 get_detailed_school_overview#c6c196c3 get_organization_schools#8fc754dc get_organization_standings#58979263 get_organization_teams#2a152844 get_school_overview#c6c196c3 get_school_stories#07ca1273 get_state_overview#71a28285 get_team_rankings#89d64a54 get_team_stories#8ef0e4dc health_check#6579a11e load_sblive_info#6579a11e search_brackets#525e46a2 search_content_items#5cc654a8 search_contests#f83a395a search_organizations#2d8bb44d search_rankings#f183a3af search_schools#4da86bce search_standings#94d640fe search_teams#ccdee0bf
 = 8f1c3182 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#0a6de613 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 8f20a488 cast#6d406aed
-= 8f21b3df search-trips#cc0dfe5a
 = 8f3c4ccf assinar_newsletter#9a071568
 = 8f472198 getCurrencyRates#36bfe66c getDesktop#36bfe66c getManager#5966bae8 getNode#eebb93b9 getPrismic#5966bae8 getPrismicSource#5966bae8 getProduct#d2a7823e getProductByHostAndApp#f55d0a3c getPromoCode#249c0a2b getStatistics#5966bae8 listFeatureFlags#36bfe66c listLicenses#5966bae8 listLocalizables#36bfe66c listPlugins#36bfe66c listProducts#04977c54 listProductsHosts#5966bae8 read#9cec8a61
 = 8f4f67df getAmGetSlider#b766b1cb getAmGetSliderWidget#03be48e2 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#5966bae8 getMpGTMCode#599bdbd9 getMpGTMCodeHome#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmMegaMenuAll#36bfe66c listAmMegaMenuTree#36bfe66c listAmMegaMenuWidget#8412a79e listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c read#a575cc8d resolveUrl#813c3008 searchProducts#6f5493f4
@@ -3857,7 +3856,6 @@
 = 9d4bd9f0 checkSession findHotels getAccount getAwardAvailability getDeals getHonorsPrograms getHotel getHotelDetails getHotelReviews getLoyaltyAccount getOffer getProfile getReservation getRoomRates listActivity listCreditCards listMyOffers listMyStays listOffers quoteStay removeAddress removeEmail removePhone requestNameChange saveAddress saveEmail savePhone saveSpecialAccounts search searchHotels signIn suggestPlaces updateUsername
 = 9d62ae5b getNode#eebb93b9 getPartnerByCoordinates#1611c258 getPartnerByRegion#267bba24 getShop#36bfe66c getShopSetting#5a3500ed listBrands#cb00cefe listCategories#cbee5036 listContents#c9add517 listDocumentsSearch#38e7f481 listEventListType#5966bae8 listEventLists#18de0845 listInformationGroupFields#59d4fbf1 listNodes#3e8935c9 listPartners#0c934110 listScripts#936ea569 listSellers#fe477ff8 read#b737c646
 = 9d71eb9f best_choice#4f863d3a best_deals#4cbb05a1 chooser#92d1f446 compare_pairs#cb0d324b compare_prices#70002105 compare_products#039c0ae0 find_by_code#d454e912 get_guide#0b35b755 get_product#70002105 get_toplist#2b1a10d2 list_brands#2aec111b list_categories#e65951d6 list_guides#e65951d6 list_shops#d9332b88 list_toplists#e65951d6 price_history#be57811e search_products#b8c88f13 shop_products#37765a63 tools#15776f07
-= 9d7cca51 addToCart#4abbb21e createCart#50771620 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listProductDeliveryDates#53d9d2ae listProductDeliveryDatesByIds#1eede22b read#15eaa833 removeFromCart#cb1f8754 resolveUrl#2ae161e6 searchProducts#28889d32 searchViewMoreFilter#b5c6d43a
 = 9d7e452d getBlocks#5966bae8 getContribution#36bfe66c getFaqcategory#5966bae8 getFaqhome#36bfe66c getFooter#36bfe66c getHomepage#5966bae8 getJob#506a2217 getMethodDeliveryDateInterval#5966bae8 getSellerContext#5966bae8 getSellerCurrentSalesperson#5966bae8 getSellerCurrentShop#5966bae8 getShop#5966bae8 getSlicesPage#5966bae8 listBrandsIndex#36bfe66c listBrandsSlices#36bfe66c listCountries#36bfe66c listCountryList#36bfe66c listMenu#5966bae8 listNavigationMenu#e1419597 listOpenedCategoriesIds#5966bae8 listRetrieveAllStore#5966bae8 listSellerSalespersons#5966bae8 read#b0d79bff searchEmptyState#5966bae8 searchPaginatedJobs#219672df
 = 9d887100 create_basket_link#66df7e39 find_display_products#35c18182 find_stand_kits#b67ef3ee getProduct get_product_details#bea15d62 listCategories listProducts order_by_date#ac779d72 plan_stand_by_budget#fdb92a44 searchProducts
 = 9da286a1 compare_copies#24204ee4 get_item#55e7b281 search_inventory#65a61680 search_titles#b11c9f0d
@@ -4603,7 +4601,6 @@
 = bb431fed apply_for_sulvo_account#fa2f344f attach_sulvo_revenue_audit#96deb9d1 check_crawler_blocks#2212d084 check_https_certificate#2212d084 connect_sulvo_backup_provider#96deb9d1 create_sulvo_ad_unit#49dcdcff create_sulvo_auto_sticky_units#138865ba create_sulvo_interstitial_units#40d77b0c create_sulvo_signup_account#f24538af delete_sulvo_ad_unit#655305ed delete_sulvo_advanced_report#cf3c8c72 get_publisher_monetization_benchmarks#8b8001e7 get_publisher_revenue_audit_checklist#99a82ecf get_sulvo_activation_smoke_status#96deb9d1 get_sulvo_boost_setup#3bd77d25 get_sulvo_installation_instructions#96deb9d1 get_sulvo_report#bb580a3e get_sulvo_revenue_onboarding_status#2a6d01eb get_sulvo_signup_ads_txt#5fc1a1b3 get_sulvo_signup_status#5fc1a1b3 import_sulvo_backup_units#96deb9d1 list_sulvo_advanced_reports#b66ad558 lock_sulvo_placement_revision#96deb9d1 map_sulvo_placement_backup#96deb9d1 review_sulvo_placement_recommendations#96deb9d1 rollback_sulvo_activation#96deb9d1 run_agentic_readiness_audit#2212d084 run_publisher_revenue_audit#02163728 run_sulvo_activation_preflight#96deb9d1 save_sulvo_advanced_report#f3100f7c save_sulvo_placement_plan#e2f40f83 set_sulvo_onboarding_journey#96deb9d1 start_sulvo_revenue_onboarding#15e489d3 start_sulvo_signup#cd990012 submit_sulvo_activation_workspace#96deb9d1 submit_sulvo_signup_documents#99a82ecf submit_sulvo_site_for_approval#96deb9d1 update_sulvo_signup_company#960c6d75 verify_sulvo_placement_installation#96deb9d1 verify_sulvo_signup_ads_txt#5fc1a1b3 verify_sulvo_site_ownership#96deb9d1
 = bb46a375 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#fc0bb933 resolveUrl#2ae161e6 searchProducts#5ac04471
 = bb711708 getPage#2281b221 getProduct#2a44983e getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#d1113ffc resolveUrl#2ae161e6 searchProducts#d19d5862
-= bb90981f add-document-sources#800d6bc9 agent-os-session#99a82ecf create-project#732d36a3 delete-memory#c921e069 get-context#812b6a32 get-course-mastery#5db8cd9e get-course-syllabus#953eef3d get-project-state#9bb971c9 list-course-recordings#5ce0e181 list-degrees#f026fc6f read-artifact#cb99a6cb read-detached-document#5fa2a4dd read-memory#f101b859 request-creation#6369e358 search-courses#6241dcda search-documents#93ca3aa3 search-institutions#3a29b9d5 update-project#ce588977 write-artifact#e3a999da write-memory#6014ecf8
 = bb96a586 calculate_take_home_salary#50a2d793 fetch#890e4c00 list_cities_and_categories#daea6ffc search#aec62cae search_jobs#b04aa3fb
 = bb981029 findSeoParams#aaf3a457 getAmCustomStockStatus#6dee7b5f getDefaultIpData#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listAmfeaturedWidget#b5d51a9a listCategories#36bfe66c listCategoryProducts#f692c99c listDefaultSorting#b66e790d read#5da13743 resolveUrl#2ae161e6 searchProducts#5ac04471
 = bb9ac689 lookup_building#3be1960c offmarket_market_this_week#a6449078 search_offmarket_deals#5825c136
@@ -66531,6 +66528,7 @@ bongojava-com.myshopify.com	a9af6443
 bongolipi.com	05a9bb9e
 bongopiran.com	bbc58b40
 bongoutlet.ca	bbc58b40
+bongs.ca	da39a3ee
 bongsnpipes.au	bb34c1bd
 bongstreet.in	bb34c1bd
 bongzaustralia.com	bb34c1bd
@@ -84320,7 +84318,7 @@ dope-lemon-usd.myshopify.com	a9af6443
 dope-lemon.myshopify.com	a9af6443
 dope-life-adventure.myshopify.com	a9af6443
 dope-panels.myshopify.com	a9af6443
-dopedeals.co.in	bbc58b40
+dopedeals.co.in	61e64875
 dopehouserecords.myshopify.com	a9af6443
 dopekings.myshopify.com	a9af6443
 dopemusicmarketing.com	bb34c1bd
@@ -106049,7 +106047,6 @@ hobbyofkings.com	bbc58b40
 hobbyofkings.eu	97e5c747
 hobbyoginteriorgleder.myshopify.com	a9af6443
 hobbyscan.com	3eb4a5ec
-hobbyshop-online.nl	9d7cca51
 hobbyshoppy.in	bbc58b40
 hobbyshopsolution.com	bbc58b40
 hobbytech.co.il	bb34c1bd
@@ -117714,7 +117711,6 @@ kombilife.com.au	a8234137
 kombina.pt	bb34c1bd
 kombinat-fuer-fleischkuchen.myshopify.com	a9af6443
 kombiparcadeposu.com.tr	d5c4b01a
-kombo.co	8f21b3df
 komerza.com	66ee0e3d
 kometsales.com	bbc58b40
 komfort-ufh.co.uk	bb34c1bd
@@ -168759,7 +168755,6 @@ studiozgart.myshopify.com	a9af6443
 studiozuiver.myshopify.com	a9af6443
 studley-personalizations-llc.myshopify.com	a9af6443
 studleys.com	bb34c1bd
-studocu.com	bb90981f
 studs.com	a8234137
 studsociety.nl	a8234137
 studweldprod.com	bb34c1bd
@@ -183097,7 +183092,6 @@ vagabond-clothing.myshopify.com	a9af6443
 vagabond-house.myshopify.com	a9af6443
 vagabondapparel.com	bbc58b40
 vagaro.com	1a5bff5f
-vagauto.ro	357f4ac8
 vagenari.vn	05a9bb9e
 vaggarage.com.au	97e5c747
 vagonka.kz	05a9bb9e
