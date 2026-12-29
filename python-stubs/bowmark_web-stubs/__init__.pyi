@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 853a8add705608c7a0dc1a619b9fb2f9602e52154fc8bf088e572faa0caa1d9a
-# 103 capabilities, 1365 providers, 8775 typed functions, 20 refused.
+# Manifest version: 395b3f025ee1c940a0638cee2d6756d2c2647f29aec7e13b53aec1f59ef9ae7f
+# 103 capabilities, 1365 providers, 8779 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -42273,6 +42273,72 @@ class Prv_doordash_SignedInOrder_Out(TypedDict):
     merchant: str | None
     itemCount: float | None
     url: str
+
+class Prv_doordash_DoordashAccount_Out(TypedDict):
+    id: str
+    firstName: str | None
+    lastName: str | None
+    email: str | None
+    phone: str | None
+    defaultAddressId: str | None
+    membershipStatus: str | None
+
+class Prv_doordash_DoordashAddressList_Out(TypedDict):
+    addresses: list[Prv_doordash_DoordashAddress_Out]
+    coverage: Prv_doordash_DoordashListCoverage_Out
+
+class Prv_doordash_DoordashAddress_Out(TypedDict):
+    id: str
+    address: str | None
+    street: str | None
+    apartment: str | None
+    city: str | None
+    state: str | None
+    zipCode: str | None
+    lat: float | None
+    lng: float | None
+    label: str | None
+    driverInstructions: str | None
+    isDefault: bool
+
+class Prv_doordash_DoordashListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: str
+    nextCursor: str | None
+
+class Prv_doordash_listSavedStores_args_In(TypedDict):
+    after: NotRequired[str]
+
+class Prv_doordash_DoordashSavedStores_Out(TypedDict):
+    stores: list[Prv_doordash_DoordashSavedStores_Out_stores_item_Out]
+    coverage: Prv_doordash_DoordashListCoverage_Out
+
+class Prv_doordash_DoordashSavedStores_Out_stores_item_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+
+class Prv_doordash_getOrder_args_In(TypedDict):
+    id: str
+
+class Prv_doordash_DoordashOrder_Out(TypedDict):
+    id: str
+    placedAt: str | None
+    status: str
+    pickup: bool
+    total: float | None
+    currency: str | None
+    merchant: str | None
+    items: list[Prv_doordash_DoordashOrder_Out_items_item_Out]
+    url: str
+
+class Prv_doordash_DoordashOrder_Out_items_item_Out(TypedDict):
+    name: str | None
+    quantity: float | None
+    instructions: str | None
 
 class Prv_doordash_getRetailStore_args_In(TypedDict):
     store: str
@@ -167746,6 +167812,30 @@ class Prv_doordash(Protocol):
         Pages with `nextCursor`. Reads the site's own getConsumerOrdersWithDetails through the
         caller's own browser via Bowmark Buddy; a guest (which DoorDash answers with an empty
         list) pauses the run for sign-in, never answers [].
+        """
+
+    async def getMyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_doordash_DoordashAccount_Out:
+        """The signed-in DoorDash customer's own account: name, email, phone, default address id
+        and DashPass subscription status. Read-only, through the caller's own browser via
+        Bowmark Buddy.
+        """
+
+    async def listMyAddresses(self, opts: ConnectionOption | None = None, /) -> Prv_doordash_DoordashAddressList_Out:
+        """The signed-in DoorDash customer's saved delivery addresses, with their ids and which one
+        is the default. Read-only, through the caller's own browser via Bowmark Buddy.
+        """
+
+    async def listSavedStores(self, args: Prv_doordash_listSavedStores_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_doordash_DoordashSavedStores_Out:
+        """The stores the signed-in DoorDash customer has saved: id, name and page URL, paged: pass
+        `coverage.nextCursor` back as `after`. Read-only, through the caller's own browser via
+        Bowmark Buddy.
+        """
+
+    async def getOrder(self, args: Prv_doordash_getOrder_args_In, opts: ConnectionOption | None = None, /) -> Prv_doordash_DoordashOrder_Out:
+        """One of the signed-in customer's DoorDash orders by id (from listOrders): when, status,
+        pickup or delivery, total, store and each item with its quantity and instructions. Looks
+        through the newest 100 orders. Read-only, through the caller's own browser via Bowmark
+        Buddy.
         """
 
     async def getRetailStore(self, args: Prv_doordash_getRetailStore_args_In, /) -> Prv_doordash_DoordashRetailStore_Out:

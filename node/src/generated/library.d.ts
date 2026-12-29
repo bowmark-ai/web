@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 853a8add705608c7a0dc1a619b9fb2f9602e52154fc8bf088e572faa0caa1d9a
-// 103 capabilities, 1365 providers, 8803 typed functions, 20 refused.
+// Manifest version: 395b3f025ee1c940a0638cee2d6756d2c2647f29aec7e13b53aec1f59ef9ae7f
+// 103 capabilities, 1365 providers, 8807 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,179 sites under bowmark.sites, 691,223 functions, sharing 7,069 interface(s).
 //
@@ -62015,6 +62015,62 @@ interface SignedInOrderPage {
   nextCursor: string | null; // pass back as { cursor } for older orders
 }
 
+interface DoordashAccount {
+  id: string;
+  firstName: string | null;
+  lastName: string | null;
+  email: string | null;
+  phone: string | null;
+  defaultAddressId: string | null;
+  membershipStatus: string | null; // DashPass subscription status
+}
+
+interface DoordashAddress {
+  id: string;
+  address: string | null;
+  street: string | null;
+  apartment: string | null;
+  city: string | null;
+  state: string | null;
+  zipCode: string | null;
+  lat: number | null;
+  lng: number | null;
+  label: string | null;
+  driverInstructions: string | null;
+  isDefault: boolean;
+}
+
+interface DoordashSavedStores {
+  stores: { id: string; name: string; url: string }[];
+  coverage: DoordashListCoverage;
+}
+
+interface DoordashListCoverage {
+  returned: number;
+  found: number;
+  available: number | null;
+  partial: boolean | null;
+  stopReason: string;
+  nextCursor: string | null;
+}
+
+interface DoordashAddressList {
+  addresses: DoordashAddress[];
+  coverage: DoordashListCoverage;
+}
+
+interface DoordashOrder {
+  id: string;
+  placedAt: string | null;
+  status: string;
+  pickup: boolean;
+  total: number | null;
+  currency: string | null;
+  merchant: string | null;
+  items: { name: string | null; quantity: number | null; instructions: string | null }[];
+  url: string;
+}
+
 interface DoordashGetMenuItemArgs {
   store: string; // store id or URL, same as getStore/getMenu
   item: string; // the item's name exactly as getMenu returned it
@@ -62169,6 +62225,33 @@ interface DoordashRetailSearch {
      * the run for sign-in, never answers [].
      */
     listOrders(args?: {limit?: number, cursor?: string}, opts?: ConnectionOption): Promise<SignedInOrderPage>;
+
+    /**
+     * The signed-in DoorDash customer's own account: name, email, phone, default address id and
+     * DashPass subscription status. Read-only, through the caller's own browser via Bowmark Buddy.
+     */
+    getMyAccount(opts?: ConnectionOption): Promise<DoordashAccount>;
+
+    /**
+     * The signed-in DoorDash customer's saved delivery addresses, with their ids and which one is
+     * the default. Read-only, through the caller's own browser via Bowmark Buddy.
+     */
+    listMyAddresses(opts?: ConnectionOption): Promise<DoordashAddressList>;
+
+    /**
+     * The stores the signed-in DoorDash customer has saved: id, name and page URL, paged: pass
+     * `coverage.nextCursor` back as `after`. Read-only, through the caller's own browser via
+     * Bowmark Buddy.
+     */
+    listSavedStores(args?: {after?: string}, opts?: ConnectionOption): Promise<DoordashSavedStores>;
+
+    /**
+     * One of the signed-in customer's DoorDash orders by id (from listOrders): when, status,
+     * pickup or delivery, total, store and each item with its quantity and instructions. Looks
+     * through the newest 100 orders. Read-only, through the caller's own browser via Bowmark
+     * Buddy.
+     */
+    getOrder(args: {id: string}, opts?: ConnectionOption): Promise<DoordashOrder>;
 
     /**
      * Returns a grocery, convenience or retail store on DoorDash (7-Eleven, CVS, ALDI…) by store

@@ -1,5 +1,5 @@
 {
-  "version": "853a8add705608c7a0dc1a619b9fb2f9602e52154fc8bf088e572faa0caa1d9a",
+  "version": "395b3f025ee1c940a0638cee2d6756d2c2647f29aec7e13b53aec1f59ef9ae7f",
   "units": {
     "address_validation": {
       "defs": {
@@ -83624,6 +83624,122 @@
             "optional": true
           }
         ],
+        "getMyAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listMyAddresses": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listSavedStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getOrder": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getRetailStore": [
           {
             "name": "args",
@@ -83683,18 +83799,22 @@
         ]
       },
       "digests": {
-        "findAddress": "1944bdccf917d932",
-        "search": "daf7b018638e8365",
-        "getStore": "ea0e3717a40714f8",
-        "getStoreReviews": "db3fa9a894004539",
-        "getMenu": "55bead3256c37998",
-        "getMenuItem": "5952f48679579ca5",
-        "browseStores": "c52b691d43cef6fa",
-        "listCuisines": "5da55d13a9c1ef88",
-        "searchDishes": "d8634806154586ab",
-        "listOrders": "31ee335629551d36",
-        "getRetailStore": "3518c205fabaaefa",
-        "searchStoreProducts": "999175875bc129b8"
+        "findAddress": "12c84df5bc008721",
+        "search": "a529b7bd07f23f33",
+        "getStore": "7304d35df4ab7f73",
+        "getStoreReviews": "078cba230fb185c9",
+        "getMenu": "9725bce1ab0f39ac",
+        "getMenuItem": "55f8024a0f9034f0",
+        "browseStores": "d40b76ffec954c51",
+        "listCuisines": "82e3d24d2d3e06db",
+        "searchDishes": "02211c7ef531c0d2",
+        "listOrders": "b8c3c2ba784eb1bb",
+        "getMyAccount": "db4b8e03d31dcb3b",
+        "listMyAddresses": "59c3d0c1e5de1b61",
+        "listSavedStores": "b98b591546d5eda0",
+        "getOrder": "4d521c6408008b91",
+        "getRetailStore": "7cc014a05aea2da2",
+        "searchStoreProducts": "9565600a640d17bd"
       }
     },
     "providers.dpd_co_uk": {
