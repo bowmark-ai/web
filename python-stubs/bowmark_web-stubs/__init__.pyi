@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b6913aa423971500b48499d2dcabe7bcd6537fca0c5c1b3a1fc4dc207be9a742
-# 103 capabilities, 1363 providers, 8757 typed functions, 20 refused.
+# Manifest version: abcba2eb3ed294048bb8d5b07a006e2e0bda3059fe8575b967bb8ce310f2a3c4
+# 103 capabilities, 1363 providers, 8762 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -103090,6 +103090,65 @@ class Prv_porkbun_porkbunTldPricePage_Out(TypedDict):
     returned: float
     warnings: list[str]
 
+class Prv_poshmark_PoshmarkSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["newest"] | Literal["price_asc"] | Literal["price_desc"]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    sold: NotRequired[bool]
+
+class Prv_poshmark_PoshmarkSearchPage_Out(TypedDict):
+    results: list[Prv_poshmark_PoshmarkListingSummary_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_poshmark_PoshmarkListingSummary_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    price: float | None
+    originalPrice: float | None
+    currency: str | None
+    brand: str | None
+    size: str | None
+    condition: str | None
+    availability: str | None
+    department: str | None
+    category: str | None
+    seller: str | None
+    likes: float | None
+    listedAt: str | None
+    image: str | None
+
+class Prv_poshmark_PoshmarkListingArgs_In(TypedDict):
+    url: str
+
+class Prv_poshmark_PoshmarkListing_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    price: float | None
+    originalPrice: float | None
+    currency: str | None
+    brand: str | None
+    size: str | None
+    condition: str | None
+    availability: str | None
+    department: str | None
+    category: str | None
+    seller: str | None
+    likes: float | None
+    listedAt: str | None
+    image: str | None
+    description: str
+    colors: list[str]
+    images: list[str]
+    comments: float | None
+
 class Prv_poshmark_PoshmarkSupportArticle_Out(TypedDict):
     url: str
     text: str
@@ -111099,9 +111158,32 @@ class Prv_rules_nebraska_gov_NeFilingDocument_Out(TypedDict):
     blobName: str
     uploadedOn: str
 
-class Prv_rumble_RumbleTrendingArgs_In(TypedDict):
-    period: NotRequired[Literal["today"] | Literal["week"] | Literal["month"]]
-    page: NotRequired[float]
+class Prv_rumble_RumbleLiveChatArgs_In(TypedDict):
+    video: str
+
+class Prv_rumble_RumbleLiveChat_Out(TypedDict):
+    videoId: str
+    messages: list[Prv_rumble_RumbleLiveChat_Out_messages_item_Out]
+    coverage: Prv_rumble_ListCoverage_Out
+
+class Prv_rumble_RumbleLiveChat_Out_messages_item_Out(TypedDict):
+    id: str
+    time: str
+    author: str | None
+    authorUrl: str | None
+    text: str
+
+class Prv_rumble_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_rumble_RumbleLibraryPage_Out(TypedDict):
+    videos: list[Prv_rumble_RumbleListedVideo_Out]
+    coverage: Prv_rumble_ListCoverage_Out
 
 class Prv_rumble_RumbleListedVideo_Out(TypedDict):
     title: str
@@ -111112,6 +111194,10 @@ class Prv_rumble_RumbleListedVideo_Out(TypedDict):
     views: float | None
     publishedAt: str | None
     thumbnailUrl: str | None
+
+class Prv_rumble_RumbleTrendingArgs_In(TypedDict):
+    period: NotRequired[Literal["today"] | Literal["week"] | Literal["month"]]
+    page: NotRequired[float]
 
 class Prv_rumble_RumbleChannelPlaylistsArgs_In(TypedDict):
     channel: str
@@ -194302,10 +194388,21 @@ class Prv_porkbun(Protocol):
         """
 
 class Prv_poshmark(Protocol):
-    """Poshmark's own support-center documentation (support.poshmark.com) for Bulk Upload — the
-    CSV/template format and the zip-of-photos requirements for sellers listing many items at
-    once.
+    """Poshmark, the secondhand fashion marketplace: search listings for sale or sold, read one
+    listing's price, description, size and seller, and read Poshmark's Bulk Upload support
+    articles.
     """
+
+    async def search(self, args: Prv_poshmark_PoshmarkSearchArgs_In, /) -> Prv_poshmark_PoshmarkSearchPage_Out:
+        """Search Poshmark marketplace listings for sale by keyword
+        (providers.poshmark.search({query})): price, brand, size, condition, seller and url, 48
+        rows a page, with sort, price range and sold-only filters.
+        """
+
+    async def getListing(self, args: Prv_poshmark_PoshmarkListingArgs_In, /) -> Prv_poshmark_PoshmarkListing_Out:
+        """Read one Poshmark listing by its url or id (providers.poshmark.getListing({url})):
+        price, description, size, brand, condition, availability, seller and photos.
+        """
 
     async def getBulkUploadTemplateGuide(self, /) -> Prv_poshmark_PoshmarkSupportArticle_Out:
         """Reads Poshmark's own 'How to use Bulk Upload Templates' support article — required
@@ -198086,6 +198183,21 @@ class Prv_rumble(Protocol):
     """Search Rumble videos, list a channel's uploads or the live streams on air, and look up a
     Rumble video by URL: title, channel, duration, thumbnail and embed player URL.
     """
+
+    async def getLiveChat(self, args: Prv_rumble_RumbleLiveChatArgs_In, /) -> Prv_rumble_RumbleLiveChat_Out:
+        """Reads the newest chat messages (about 50) on a Rumble live stream, given its watch URL
+        or numeric id: author, time and text.
+        """
+
+    async def listWatchLater(self, opts: ConnectionOption | None = None, /) -> Prv_rumble_RumbleLibraryPage_Out:
+        """Lists the videos in the signed-in caller's Rumble Watch Later (first page), and coverage
+        saying whether there are more.
+        """
+
+    async def listWatchHistory(self, opts: ConnectionOption | None = None, /) -> Prv_rumble_RumbleLibraryPage_Out:
+        """Lists the videos the signed-in caller watched recently on Rumble (first page), and
+        coverage saying whether there are more.
+        """
 
     async def trendingVideos(self, args: Prv_rumble_RumbleTrendingArgs_In | None = None, /) -> list[Prv_rumble_RumbleListedVideo_Out]:
         """Lists Rumble's most viewed videos for today, this week or this month, with title, watch

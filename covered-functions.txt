@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,445 sites, generated 2026-12-29.
+# Every website Bowmark covers and the functions it has: 186,446 sites, generated 2026-12-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1240,7 +1240,6 @@
 = 31fb21f9 getProduct get_content#ebb77e94 listCategories listProducts list_content#124fc537 search#969fa738 searchProducts
 = 32222638 ab_test_significance#bd9cbb12 calculate_arr#bacc8287 calculate_arr_bridge#d46302ae calculate_churn#b4e8d337 calculate_nps#d10b34ed calculate_nrr#f54ea193 check_backlink#d0060996 check_launch_readiness#7f4e019d find_alternatives#c3627198 find_launch_directories#224acc4b get_launch_directory#b0550192 get_launch_weeks#a6449078 get_leaderboard#26044184 get_listing#72bcb90f get_offers#a6449078 get_submission_status#6c124662 markup_margin#b9f64573 recommend_launch_directories#3a41efc2 rule_of_40#4596ea03 search_listings#7439911f submit_project#5337c386 uptime_downtime#860d8907
 = 3225ac03 buscarLicitacionesEstatales#03d9fa74 buscarLicitacionesInstitucionales#ce96cf82 buscarProcedimientos#de465846 buscarProveedores#84c75e43 cambiosLicitacionesEstatales#977fc65e coberturaEstatal#c1f72b67 coberturaInstitucional#c1f72b67 estadisticasContratacion#128dd842 facetasInstitucionales#13c561b4 historialProveedor#7a3949f6 listarAdjudicacionesProveedor#f6f2558b obtenerLicitacionEstatal#693e2d9d obtenerLicitacionInstitucional#af61fadd obtenerProcedimiento#1e2f01b0 perfilDependencia#e2fa617f preciosPorClaveCucop#c55d6417
-= 322a4c4a getBulkUploadTemplateGuide getZipFileGuide
 = 322e95c7 searchEntity
 = 3278bd84 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#50e4c63c resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = 328f30ca check_availability#a12893d9 complete_booking_payment#baa96212 create_booking_order#63bb2669 get_available_slots#b0a76d28 get_info#44e6ff4d get_my_orders#6fbac8eb get_my_profile#daea6ffc get_my_wallet#daea6ffc get_repair_pricing#f1ac4b83 get_services#d2d14007 request_nearby_mechanics#252bce6a search_products#9a7f2d53 top_up_wallet#3407ca01
@@ -3513,7 +3512,6 @@
 = 90e82d2b analyze_name#d42977d0 astro_chart#0d7aa483 bazi_chart#696d098f dream_lookup#d8135011 fengshui_zhai#433995bf hecai_score#56b50b62 hehun_score#51f3aebd huangli_day#969626a4 luban_ruler#496a65ab numerology_number#1987708e qimen_pan#692ef91f shengxiao_by_year#f3772b84 xingzuo_by_date#5bbe571a zeri_good_days#e2898f3b
 = 90ee68c3 listClusterPrices listInstancePrices
 = 90f18125 addToCart#eb0026a9 createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#415b3e5b removeFromCart#d4a153c1 resolveUrl#2ae161e6 searchProducts#976db662 searchViewMoreFilter#b5c6d43a
-= 9110cb69 categoryVideos channelVideos getChannel getPlaylist listCategories listChannelPlaylists liveStreams relatedVideos search trendingVideos video
 = 91141470 getWeeklyAd listFlyers searchDeals
 = 911ae02e getCategory#ade06cd9 getChat#e3e99ecd listCategories#36bfe66c listCategoryLeafs#36bfe66c listMainCategories#36bfe66c read#8b926dd8
 = 911c4670 get_agent_card#a6449078 get_profile#a6449078 list_capabilities#a6449078 registry_stats#a6449078
@@ -4120,6 +4118,7 @@
 = a8c4bcbd addToCart#934743ba createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a268ba0b removeFromCart#5826141e resolveUrl#2ae161e6 searchProducts#28889d32
 = a8e49a10 fetch#b3e3d049 get_dataset_status#daea6ffc get_legislation#d054fa7d get_provision#9c05ca6e list_effects#33479ca4 list_instruments#ef2fe370 list_legislation_types#daea6ffc list_provisions#0ff332e5 read_legislation#b2a3e804 search#bfb153cb search_legislation#987cc52d search_provisions#4af744cf send_feedback#10a2f11f
 = a8e6cad3 find_game_by_description#4258e372 game_facts#bea1a32a games_like#04774c39 library_recs#5a2576cf new_releases#fe884bdc rank_game_intent#5c8b242d recommend#c1f7309c search_games#7752395a trending#45264138
+= a9157a63 getBulkUploadTemplateGuide getListing getZipFileGuide search
 = a9347924 get_class#2172e887 get_team_event#4c423c7e list_categories#da6e21db list_cities#a6449078 search_classes#864a8edd search_team_events#944c6974
 = a948a240 get_calendar_prices#0b86e7a9 get_ouigoland_prices#caa435ee get_stations#a6449078 journey_search#7605dd70 open_ouigoland_map#25f0b76a
 = a9636290 accept-deploy#117d6f32 audit-database#9499f71d cancel-cloud-agent-task#d7a32ad8 check-cloud-agent-task#6a0f017b connect-service-source#3cde45d0 create-bucket#b741cb01 create-database-index#6c0db700 create-deployment#cfaed64e create-function#07f799f0 create-monitor#6d25c35d create-project#8c119f5a create-service#cf329461 create-service-backup#2fe0779c create-support-thread#fd97ab8d create-tcp-proxy#aab0a07c create-verifier#05735fd9 create-volume#f37da039 create-webhook#995eb9f6 delete-bucket#9d88c43c delete-domain#d4192c3f delete-feature-flag#d3cb96f2 delete-monitor#cf64dc23 delete-service#efd49261 delete-service-backup#b4acc873 delete-tcp-proxy#590d0aa5 delete-volume#7a902c01 delete-webhook#26a301a2 deploy-template#fc8c46e6 describe-database#fe2d4f0e describe-environment#bafe2a72 describe-service#9499f71d describe-template#2b80b962 disable-database-feature#6611c5bc discard-staged-changes#bff6864c domain-status#5e5ebb40 drop-database-index#20ef1c45 enable-database-feature#6e2374b7 environment-status#bf03496b fetch-docs#fde9d67d generate-domain#71aee02a get-bill#3a70baaf get-bucket-credentials#967afdba get-bucket-file#2eef97a6 get-changelog-entry#aecdc5a0 get-cloud-agent-transcript#1bb3de48 get-database-password-rotation-progress#9499f71d get-database-stats#9499f71d get-database-upgrade-status#9499f71d get-deployment-diagnosis#9aaf3719 get-feature-flag#1e52100e get-function-source-code#210a87c0 get-observability-dashboard#6317ec94 get-service-config#9499f71d get-staged-changes#54aad8af get-status#ef3ce7d0 get-support-thread#1c35f07c get-tracing#7d79b05a get-tracing-coverage#992e1188 get-verifier#71b69231 install-database-extension#d1da4039 list-beta-features#a6449078 list-bucket-files#8b61561a list-changelog-entries#8c6b735c list-cloud-agent-models#db556b33 list-cloud-agent-tasks#1a10b52b list-dashboard-items#3b3a5cc1 list-database-extensions#9499f71d list-database-indexes#d3f211a5 list-deployments#b9bf7099 list-domains#9499f71d list-feature-flags#1b138131 list-projects#a6449078 list-service-backups#9499f71d list-services#2083ae42 list-support-threads#d9bb7466 list-tcp-proxies#76d5a2d4 list-variables#9499f71d list-verifiers#9e7c9542 list-webhooks#0469b03a list-workspaces#a6449078 prepare-support-attachment#03f0308b purge-cdn-cache#8ed9a224 railql-query#e7c4a1ef railql-schema#6317ec94 railql-validate#e55c2e42 railway-agent#3700426a redeploy#3136b841 rename-service#7634566d reply-to-support-thread#eb9b0673 reset-bucket-credentials#8079dfbe reset-database-password#7e24a396 respond-cloud-agent-task#bdfb6835 restart-service#9bb98cb5 restore-database-to-time#aa22d4fb restore-service-backup#0bcfa899 retry-domain-certificate#943668f1 revert-database-major-upgrade#9499f71d run-cloud-agent-task#3b7e6d66 run-cron#8e231821 run-verifier#ea8c88bd search-docs#55baba37 search-templates#e7088f35 set-beta-feature#c1bce4a4 set-feature-flag#34106968 set-service-tracing#84ecb9f5 set-variables#796ade70 test-webhook#d0d34b49 uninstall-database-extension#d1da4039 update-bucket#30636a34 update-database-extension#d1da4039 update-domain#afbdc778 update-function-source-code#e9e1c6c8 update-monitor#a8a03f4d update-observability-dashboard#35a832d7 update-service#ff319e36 update-service-backup-schedule#ff483d7a update-volume#bfd2be84 update-webhook#b3a5d981 upgrade-database-major-version#eb854980 whoami#a6449078
@@ -6130,6 +6129,7 @@
 = fc30d86d getAnnouncement#5966bae8 getAwards#36bfe66c getCategory#36bfe66c getCommunity#36bfe66c getCreativeToolkit#5966bae8 getCurrentDailyPlay#36bfe66c getCurrentDesignChallenge#5966bae8 getDailyPlay#fcaef562 getDesignerColors#80f9dd70 getDesignerPatterns#80f9dd70 getFolderFeedback#368860d9 getGenerateNickname#12d5adf3 getGlobalSearch#5966bae8 listAesthetics#36bfe66c listClassmates#5966bae8 listCollections#16c4f3ec listDesignerBackgroundStacks#940df020 listDesignerImages#bb83c646 listDiscountList#84891f6a listFileViews#3c60112d listFiles#a0c3734c listFloorplanDetectors#5966bae8 listGiftCardOptions#5966bae8 read#6e39f305 searchBudgetThings#efc7a4d8
 = fc356317 check_dividend_safety#51e87fe2 get_dividend_profile#0102af1e list_ccc_overview#6cb517de screen_dividend_stocks#def14764 upcoming_ex_dividends#ccc9e1b5
 = fc42328d create_incorporation#ff6d1c7c create_tax_registration#34ffb97d
+= fc4888bb categoryVideos channelVideos getChannel getLiveChat getPlaylist listCategories listChannelPlaylists listWatchHistory listWatchLater liveStreams relatedVideos search trendingVideos video
 = fc552df4 getCollection getProduct getProducts getSetEvidence listCollections listProducts resolveProductUrl search search_shop_policies_and_faqs#42db55b0
 = fc5731db getEvent listEvents
 = fc62f325 getArchiveDayPages#b05491a5 getArchiveYears#36bfe66c getAuthor#3c2833c7 getBackground#eebb93b9 getCategoriesByIds#3e8935c9 getCategory#eebb93b9 getDefaultZoneType#5966bae8 getEpisode#90333b41 getEpisodes#90333b41 getHoroscopes#36bfe66c getInfos#5966bae8 getRadio#5966bae8 getRadioPreroll#0e094f38 getVast#e2c49527 getZonesByIds#aab4a497 listEventTypes#36bfe66c listFooterRadiosInfo#36bfe66c listLoginRadiosInfo#5966bae8 listPodcasts#36bfe66c listRadiosHosts#5966bae8 listRadiostreams#5966bae8 listSupervisionErrorCodes#5966bae8 listWebradios#5966bae8 listZones#5966bae8 read#42bfdcac
@@ -78575,6 +78575,7 @@ croyezhomme.com	2e2c1a57
 crrstorehouse.myshopify.com	a9af6443
 crs4rec.com	bb34c1bd
 crssoft.com	d4328d3f
+crt.name	da39a3ee
 crtc.gc.ca	347efc3b
 crtgrm.myshopify.com	a9af6443
 crucial-trading.com	bb34c1bd
@@ -147780,7 +147781,7 @@ poshbagboutique.myshopify.com	a9af6443
 poshet.com.tr	05a9bb9e
 poshhaus.com	97e5c747
 poshlife-hair-boutique.myshopify.com	a9af6443
-poshmark.com	322a4c4a
+poshmark.com	a9157a63
 poshpaint.com	bb34c1bd
 poshpeanut.com	bbc58b40
 poshpoos.myshopify.com	a9af6443
@@ -156190,7 +156191,7 @@ rum-baba-coffeeroasters.myshopify.com	a9af6443
 rumarcedeira.com	05a9bb9e
 rumarfarm.ca	bb34c1bd
 rumbahelguera.com.ar	06f08d57
-rumble.com	9110cb69
+rumble.com	fc4888bb
 rumblestore.nl	a8234137
 rumbos.cl	a8234137
 rumex.com	bbc58b40

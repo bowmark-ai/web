@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,445 sites, generated 2026-12-29.
+# Every website Bowmark covers: 186,446 sites, generated 2026-12-29.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45156,7 +45156,7 @@ adamtuned.myshopify.com	TunePlus, Inc	10
 adamwest.myshopify.com	Adam West Official Website	10
 adan.dk	adan.dk	17
 adanola.com	Adanola	24
-adanslibas.com	Adan's Libas	22
+adanslibas.com	Adan's Libas	9
 adaptable-desk.myshopify.com	Adaptable Desk	8
 adaptaust.com.au	Adapt Australia	6
 adapter3dmotorrad.it	Adapter 3D Motorrad Shop ⎜Vendita Accessori per Moto	6
@@ -54513,7 +54513,7 @@ bailey-bunch-designs.myshopify.com	Bailey Bunch Designs	10
 baileyhats.com	Bailey Hats	22
 baileysfuneralhome.org	Baileysfuneralhome	4
 baileysofsanibel.myshopify.com	Bailey's General Store	10
-baileysonline.com	baileysonline.com	20
+baileysonline.com	baileysonline.com	21
 baileywood.co.uk	Bailey Wood	6
 bailiwickexpress.com	Bailiwickexpress	4
 bailixin.com	Bailxin	6
@@ -59230,7 +59230,7 @@ blogfaspec.com.br	Blogfaspec	4
 blogsport.com	blogsport.com	10
 blogvault.net	blogvault.net	200
 blokees.cl	blokees.cl	7
-blokees.com	Blokees	22
+blokees.com	Blokees	9
 blokesofficial.myshopify.com	Blokes	10
 blokey.co.uk	Blokey	6
 blombrudenn.myshopify.com	Blombruden	10
@@ -72342,6 +72342,7 @@ croyezhomme.com	Croyez	24
 crrstorehouse.myshopify.com	CRR	10
 crs4rec.com	Commercial Recreation Specialists	6
 crssoft.com	crssoft.com	10
+crt.name	crt.name	1
 crtc.gc.ca	CRTC public proceedings (applications.crtc.gc.ca)	2
 crtgrm.myshopify.com	Regrow Communities CIC	10
 crucial-trading.com	Crucial Trading	6
@@ -83788,7 +83789,7 @@ etoilefilante.myshopify.com	Étoile Filante	10
 etoiletsales.co.uk	Etoilets	6
 etola.net	Etola	4
 etomei.com	Etomei	4
-etoncorp.com	Etón E-Commerce	9
+etoncorp.com	Etón E-Commerce	22
 etor-collections.myshopify.com	Etor Collections	10
 etq-amsterdam.com	ETQ Amsterdam	22
 etrains.com.au	e-Trains	6
@@ -127063,7 +127064,7 @@ mrs-robinsons-tea-shop.myshopify.com	Mrs. Robinson's Tea Shop	10
 mrs-space-cadet.myshopify.com	Mrs. Space Cadet	10
 mrsaker.com	mrsaker.com	14
 mrsale.hu	Mrsale	4
-mrsalice.com	Mrs. Alice	22
+mrsalice.com	Mrs. Alice	9
 mrsdoylesteashop.com	Mrs Doyle's Tea	22
 mrsfields.com	Mrs. Fields Cookies and Gifts	22
 mrsfox.co.uk	MRS FOX	6
@@ -132234,7 +132235,7 @@ noticiasparamunicipios.com	Noticiasparamunicipios	4
 notifications.myshopify.com	Fomo	10
 notion.com	Notion	13
 notjustapatch.com	Not Just a Patch	6
-notjustcollectibles.com	Not Just Collectibles, LLC	9
+notjustcollectibles.com	Not Just Collectibles, LLC	22
 notjustdolls.com	Not Just Dolls	6
 notoedinburgh.myshopify.com	Noto Shop	10
 noton.info	NOTON	6
@@ -136628,7 +136629,7 @@ pakwatchcollector.com	PakWC - Pakistani Watch Collector	6
 palaceofpossibilities.com	palaceofpossibilities.com	10
 palaceskateboards.com	palaceskateboards.com	14
 palacetee.com	PalaceTee	6
-palaciodaarte.com	Palácio da Arte	9
+palaciodaarte.com	Palácio da Arte	24
 palaciodelblumer.com	Palacio del Blumer	22
 palaciodigital.net	Palaciodigital	4
 paladin-logic.myshopify.com	Paladin Logic	10
@@ -141547,7 +141548,7 @@ poshbagboutique.myshopify.com	Poshbag Boutique	10
 poshet.com.tr	Poshet	4
 poshhaus.com	poshhaus.com	14
 poshlife-hair-boutique.myshopify.com	PoshLife Hair Boutique	10
-poshmark.com	Poshmark	2
+poshmark.com	Poshmark	4
 poshpaint.com	Posh Paint	6
 poshpeanut.com	Posh Peanut	22
 poshpoos.myshopify.com	Posh Poos	10
@@ -144479,7 +144480,7 @@ quantumupgrade.io	Quantumupgrade	4
 quantvue.myshopify.com	QuantVue	10
 quark-5.myshopify.com	quark	10
 quarkifimagiq.myshopify.com	QuarkifiMagIQ	10
-quarkshoes.com	quarkshoes.com	14
+quarkshoes.com	quarkshoes.com	1
 quarneti-it.myshopify.com	Azienda Agricola Quarneti	10
 quarry-oaks-golf-course.myshopify.com	Quarry Oaks Golf Course	10
 quarry.com.mx	Quarry	22
@@ -145686,7 +145687,7 @@ raymonds-quiet-press.myshopify.com	Raymond's Quiet Press	10
 raymondtognola.myshopify.com	The Bold Lipstick	10
 rayneo.com	RayNeo	22
 rayner-personnel.myshopify.com	Rayner Personnel	10
-raynerefillery.com	Rayne Refillery	9
+raynerefillery.com	Rayne Refillery	24
 raynessanalytica.com	RaYNESS ANALYTICA I Professional Services Marketplace	6
 rayonex-biomedical.de	Rayonex Biomedical GmbH	6
 rayonshine.com	Rayonshine	22
@@ -149957,7 +149958,7 @@ rum-baba-coffeeroasters.myshopify.com	Rum Baba Coffeeroasters	10
 rumarcedeira.com	Rumarcedeira	4
 rumarfarm.ca	Rumar Farm	6
 rumbahelguera.com.ar	rumbahelguera.com.ar	8
-rumble.com	Rumble	11
+rumble.com	Rumble	14
 rumblestore.nl	Rumble Store	24
 rumbos.cl	Rumbos	24
 rumex.com	Rumex.COM	22
@@ -165221,7 +165222,7 @@ tatming.com.sg	Tatming	4
 tatomifarm.myshopify.com	たとみ農園	10
 tatras-official.jp	タトラス公式オンラインストア	22
 tatry.co.uk	Tatry.co.uk	6
-tatseek.com	tatseek.com	19
+tatseek.com	tatseek.com	20
 tatsumura.myshopify.com	竜むらオンラインショップ	10
 tatteredcover.com	Tattered Cover	22
 tattersall-distilling.myshopify.com	Tattersall Distilling	10
@@ -178502,7 +178503,7 @@ villains-co.myshopify.com	Villains Co	10
 villainwrld.xyz	VILLAIN	22
 villathalgo.com.au	Villa Thalgo	6
 villavinifera.com	Villa Vinifera	6
-villohome.com	Villohome	22
+villohome.com	Villohome	9
 villoid.no	VILLOID	22
 vilniausginklai.lt	VilniausGinklai	6
 vilniaustureklai.lt	Vilniaus Turėklai	6

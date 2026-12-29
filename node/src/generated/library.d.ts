@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b6913aa423971500b48499d2dcabe7bcd6537fca0c5c1b3a1fc4dc207be9a742
-// 103 capabilities, 1363 providers, 8785 typed functions, 20 refused.
+// Manifest version: abcba2eb3ed294048bb8d5b07a006e2e0bda3059fe8575b967bb8ce310f2a3c4
+// 103 capabilities, 1363 providers, 8790 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,160 sites under bowmark.sites, 690,556 functions, sharing 7,050 interface(s).
 //
@@ -149168,12 +149168,89 @@ interface PoshmarkSupportArticle {
   text: string;
 }
 
+interface PoshmarkSearchArgs {
+  query: string; // words to search listings for
+  page?: number; // 1-based, 48 rows a page, default 1
+  sort?: "relevance" | "newest" | "price_asc" | "price_desc"; // default relevance
+  minPrice?: number; // US dollars, whole
+  maxPrice?: number; // US dollars, whole
+  sold?: boolean; // true: only SOLD listings (their asking price). Default: only available
+}
+
+interface PoshmarkSearchPage {
+  results: PoshmarkListingSummary[];
+  total: number | null; // Poshmark's own match count; it stops counting at 5000
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface PoshmarkListingSummary {
+  id: string;
+  title: string;
+  url: string; // pass to getListing
+  price: number | null; // asking price
+  originalPrice: number | null; // retail price the seller typed
+  currency: string | null;
+  brand: string | null;
+  size: string | null;
+  condition: string | null; // the site's code, e.g. 'nwt' (new with tags); null when unstated
+  availability: string | null; // 'available', 'sold_out', 'not_for_sale'
+  department: string | null;
+  category: string | null;
+  seller: string | null;
+  likes: number | null;
+  listedAt: string | null;
+  image: string | null;
+}
+
+interface PoshmarkListingArgs {
+  url: string; // a poshmark.com/listing/... url, or the 24-character id
+}
+
+interface PoshmarkListing {
+  id: string;
+  title: string;
+  url: string; // pass to getListing
+  price: number | null; // asking price
+  originalPrice: number | null; // retail price the seller typed
+  currency: string | null;
+  brand: string | null;
+  size: string | null;
+  condition: string | null; // the site's code, e.g. 'nwt' (new with tags); null when unstated
+  availability: string | null; // 'available', 'sold_out', 'not_for_sale'
+  department: string | null;
+  category: string | null;
+  seller: string | null;
+  likes: number | null;
+  listedAt: string | null;
+  image: string | null;
+  description: string;
+  colors: string[];
+  images: string[];
+  comments: number | null;
+}
+
   /**
-   * Poshmark's own support-center documentation (support.poshmark.com) for Bulk Upload — the
-   * CSV/template format and the zip-of-photos requirements for sellers listing many items at
-   * once.
+   * Poshmark, the secondhand fashion marketplace: search listings for sale or sold, read one
+   * listing's price, description, size and seller, and read Poshmark's Bulk Upload support
+   * articles.
    */
   interface Unit {
+    /**
+     * Search Poshmark marketplace listings for sale by keyword
+     * (providers.poshmark.search({query})): price, brand, size, condition, seller and url, 48 rows
+     * a page, with sort, price range and sold-only filters.
+     */
+    search(args: PoshmarkSearchArgs): Promise<PoshmarkSearchPage>;
+
+    /**
+     * Read one Poshmark listing by its url or id (providers.poshmark.getListing({url})): price,
+     * description, size, brand, condition, availability, seller and photos.
+     */
+    getListing(args: PoshmarkListingArgs): Promise<PoshmarkListing>;
+
     /**
      * Reads Poshmark's own 'How to use Bulk Upload Templates' support article — required columns,
      * SKU rules, the .csv file requirement, Excel-version caveats — straight off
@@ -160940,11 +161017,53 @@ interface RumblePlaylist {
   hasMore: boolean;
 }
 
+interface RumbleLiveChatArgs {
+  video: string;
+}
+
+interface RumbleLiveChat {
+  videoId: string;
+  messages: { id: string; time: string; author: string | null; authorUrl: string | null; text: string }[];
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+interface RumbleLibraryPage {
+  videos: RumbleListedVideo[];
+  coverage: ListCoverage;
+}
+
   /**
    * Search Rumble videos, list a channel's uploads or the live streams on air, and look up a
    * Rumble video by URL: title, channel, duration, thumbnail and embed player URL.
    */
   interface Unit {
+    /**
+     * Reads the newest chat messages (about 50) on a Rumble live stream, given its watch URL or
+     * numeric id: author, time and text.
+     */
+    getLiveChat(args: RumbleLiveChatArgs): Promise<RumbleLiveChat>;
+
+    /**
+     * Lists the videos in the signed-in caller's Rumble Watch Later (first page), and coverage
+     * saying whether there are more.
+     */
+    listWatchLater(opts?: ConnectionOption): Promise<RumbleLibraryPage>;
+
+    /**
+     * Lists the videos the signed-in caller watched recently on Rumble (first page), and coverage
+     * saying whether there are more.
+     */
+    listWatchHistory(opts?: ConnectionOption): Promise<RumbleLibraryPage>;
+
     /**
      * Lists Rumble's most viewed videos for today, this week or this month, with title, watch URL,
      * channel, views and publish time; paged with page.

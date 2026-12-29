@@ -1,5 +1,5 @@
 {
-  "version": "b6913aa423971500b48499d2dcabe7bcd6537fca0c5c1b3a1fc4dc207be9a742",
+  "version": "abcba2eb3ed294048bb8d5b07a006e2e0bda3059fe8575b967bb8ce310f2a3c4",
   "units": {
     "address_validation": {
       "defs": {
@@ -217331,14 +217331,114 @@
       }
     },
     "providers.poshmark": {
-      "defs": {},
+      "defs": {
+        "PoshmarkListingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "PoshmarkSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_asc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_desc"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "minPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sold",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PoshmarkSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getListing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PoshmarkListingArgs"
+            },
+            "optional": false
+          }
+        ],
         "getBulkUploadTemplateGuide": [],
         "getZipFileGuide": []
       },
       "digests": {
-        "getBulkUploadTemplateGuide": "d7faf4ce068fe3fd",
-        "getZipFileGuide": "d7faf4ce068fe3fd"
+        "search": "b62cba94a83c9770",
+        "getListing": "177fac960028d468",
+        "getBulkUploadTemplateGuide": "06beb63c8a8b4527",
+        "getZipFileGuide": "06beb63c8a8b4527"
       }
     },
     "providers.positivegrid": {
@@ -236196,6 +236296,18 @@
             }
           ]
         },
+        "RumbleLiveChatArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "video",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "RumblePlaylistArgs": {
           "k": "object",
           "props": [
@@ -236281,6 +236393,58 @@
         }
       },
       "functions": {
+        "getLiveChat": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RumbleLiveChatArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listWatchLater": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listWatchHistory": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "trendingVideos": [
           {
             "name": "args",
@@ -236402,19 +236566,22 @@
         ]
       },
       "digests": {
-        "trendingVideos": "b2eb7e39293d8964",
-        "listChannelPlaylists": "feec227b74ddd870",
-        "getPlaylist": "fc98d7970dfe5c4f",
-        "relatedVideos": "28cae68539bd2683",
-        "listCategories": "39088e8de34c765d",
-        "categoryVideos": "72222b24f8359bea",
-        "search": "0980b428ba674ecf",
-        "channelVideos": "e85f4adfd33e3048",
-        "liveStreams": "6fbdd2f4f6ce9da3",
-        "getChannel": "8d41fdcdb54062da",
-        "video": "3855d74d5bd828de",
-        "signup": "568807818668ad98",
-        "confirmSignup": "b3afb332edb2104f"
+        "getLiveChat": "f302eac223a93275",
+        "listWatchLater": "86e3bc1463e8d3e3",
+        "listWatchHistory": "86e3bc1463e8d3e3",
+        "trendingVideos": "a3a122fa7c75f385",
+        "listChannelPlaylists": "09f0bba0405c17e1",
+        "getPlaylist": "8d56dbce4dad6e5a",
+        "relatedVideos": "9098fbc3d82c4456",
+        "listCategories": "ea59930d6f17b957",
+        "categoryVideos": "86d0e2d6c8ac5eed",
+        "search": "49105faa5e8d97c7",
+        "channelVideos": "a6ca8c669e3fa327",
+        "liveStreams": "13c573efde9dd1c9",
+        "getChannel": "6cf906dbe62d80ba",
+        "video": "5242979289361766",
+        "signup": "f191442768abb43e",
+        "confirmSignup": "2945d9ec889da59a"
       }
     },
     "providers.runsignup": {

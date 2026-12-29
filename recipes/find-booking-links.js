@@ -57,7 +57,12 @@ const siteName = (host) => {
   return (l.length > 2 && l.at(-1).length === 2 && l.at(-2).length <= 3 ? l.at(-3) : l.at(-2)) ?? l[0];
 };
 const domain = hostName(text(input.domain) || workDomain);
-const company = text(input.company) || (workDomain ? siteName(workDomain) : "");
+// "Will Brown (Prime Intellect)" as a company is the person, then their company.
+const unnamed = (c) => {
+  const m = /^(.+?)\s*\(([^()]+)\)$/.exec(c);
+  return m && m[1].toLowerCase() === name.toLowerCase() ? m[2].split("/")[0].trim() : c;
+};
+const company = unnamed(text(input.company)) || (workDomain ? siteName(workDomain) : "");
 const github = text(input.github).replace(/^https?:\/\/(www\.)?github\.com\//i, "").replace(/\/.*$/, "");
 const xHandle = text(input.x).replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i, "").replace(/^@/, "").replace(/[/?].*$/, "");
 const urls = Array.isArray(input.urls) ? input.urls.filter((u) => typeof u === "string") : [];
@@ -154,7 +159,9 @@ const ownsName = (owner) =>
 // "Parag", "Omose O", "Mukunda NS": their first name, plus at most initials.
 const firstNameOnly = (owner) => {
   const [head, ...others] = split(owner);
-  const rest = others.filter((t) => !brand.includes(flat(t)));
+  let rest = others.filter((t) => !brand.includes(flat(t)));
+  // "Andrey from dstack"
+  if (rest.length < others.length) rest = rest.filter((t) => !/^(from|at|of|with)$/i.test(t));
   const initials = rest.every((t) => t.length === 1 || (t.length <= 3 && t === t.toUpperCase()));
   return people.some((p) =>
     p.given.includes(flat(head)) &&
