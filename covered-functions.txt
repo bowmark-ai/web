@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,429 sites, generated 2026-12-29.
+# Every website Bowmark covers and the functions it has: 186,430 sites, generated 2026-12-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -4510,7 +4510,6 @@
 = b91708a4 get_recipe#204414f1 list_recipe_filters#daea6ffc search_recipes#c397ff84
 = b925eb7f book_ai_strategy_call#fffcd14c email_me_the_report#7fcc2032 get_scan_results#f412d5a5 list_my_schedules#ff751200 run_ai_visibility_scan#136bf081 schedule_recheck#2f949276 update_schedule#a4439da6
 = b934b361 listAggregateCourseEasyBuckets#16cd994b listAggregateCourseEasyBucketsAggregate#16cd994b listAggregateCourseRating#1173202c listAggregateCourseRatingAggregate#1173202c listAggregateCourseReviewRating#ccddbccf listAggregateCourseReviewRatingAggregate#ccddbccf listAggregateCourseUsefulBuckets#16cd994b listAggregateCourseUsefulBucketsAggregate#16cd994b listAggregateProfClearBuckets#257fd582 listAggregateProfClearBucketsAggregate#257fd582 listAggregateProfEngagingBuckets#257fd582 listAggregateProfEngagingBucketsAggregate#257fd582 listAggregateProfRating#f529ff7d listAggregateProfRatingAggregate#f529ff7d listAggregateProfReviewRating#ccddbccf listAggregateProfReviewRatingAggregate#ccddbccf listCourse#37bbca7c listCourseAlias#0a6ba7cb listCourseAntirequisite#e8bfd3ba listCoursePostrequisite#36b08347 listCoursePrerequisite#57b2e8ab listCourseSearchIndex#7e564f3a listCourseSearchIndexAggregate#7e564f3a listCourseSection#7fde9ac8 read#42046c46
-= b9380331 get_company_profile#1ba1ede1 get_exam_insights#e51ce1f8 get_job_detail#6afade63 get_stats#5966bae8 list_urgent_deadlines#5df65580 search_campus_jobs#78d308ad
 = b946417a cancel_cart#525c41b4 create_cart#eb018ff2 get_cart#525c41b4 get_product#17370e62 lookup_catalog#ebf1c37e search_catalog#52575ae1 update_cart#057ffb46
 = b94c84c1 get_site_info#daea6ffc get_trending#daea6ffc list_communities#daea6ffc list_fantasy_sports#daea6ffc list_publishers#daea6ffc search_news#0d6fe229 top_fantasy_players#448bb14c
 = b94db12e getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a697b1bb resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
@@ -56083,6 +56082,7 @@ anything.com	d3c81376
 anythinggermanshepherd.com	bb34c1bd
 anythinginparticular.co.uk	bb34c1bd
 anytoys.com	bb34c1bd
+anyvan.com	da39a3ee
 anywhere-custom-forms.myshopify.com	a9af6443
 anyworkanywhere.com	05a9bb9e
 anz-official.myshopify.com	a9af6443
@@ -145572,6 +145572,7 @@ pharmika.co.in	bb34c1bd
 pharmznanie.ru	cec4ebe8
 pharo-sugaring.myshopify.com	a9af6443
 pharos.nl	05a9bb9e
+pharos.xyz	da39a3ee
 phase-converters.myshopify.com	a9af6443
 phasoncontrols.com	05a9bb9e
 phat-penguin.myshopify.com	a9af6443
@@ -190222,7 +190223,6 @@ xiaomistore.com.gt	e6c30c75
 xiaomistore.com.sv	e6c30c75
 xiaomistore.pt	e6c30c75
 xiaomistores.co.ke	bb34c1bd
-xiaozhaobao.com.cn	b9380331
 xidax.com	bbc58b40
 xidibeis.myshopify.com	a9af6443
 xiegu.eu	bb34c1bd

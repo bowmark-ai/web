@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,429 sites, generated 2026-12-29.
+# Every website Bowmark covers: 186,430 sites, generated 2026-12-29.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -49866,6 +49866,7 @@ anything.com	anything.com	25
 anythinggermanshepherd.com	Anything German Shepherd	6
 anythinginparticular.co.uk	Anything In Particular	6
 anytoys.com	AnyToys UK	6
+anyvan.com	anyvan.com	1
 anywhere-custom-forms.myshopify.com	anywhere-custom-forms	10
 anyworkanywhere.com	Anyworkanywhere	4
 anz-official.myshopify.com	ANZ SHOP	10
@@ -90548,7 +90549,7 @@ futurcellphone.com	futurcellphone	6
 future-classic-shop.myshopify.com	Future Classic Shop	10
 future-factory-store.myshopify.com	Future Factory Store	10
 future-stars-game.myshopify.com	Future Stars Game	10
-future.com.kw	future.com.kw	14
+future.com.kw	future.com.kw	1
 futurebandclothing.com	FutureBandClothing.com	10
 futurecellshop.com	Futurecell Shop	6
 futureclassiccoffee.myshopify.com	Future Classic Coffee	10
@@ -139355,6 +139356,7 @@ pharmika.co.in	PHARMIKA INDIA PVT LTD	6
 pharmznanie.ru	pharmznanie.ru	18
 pharo-sugaring.myshopify.com	Brand Value	10
 pharos.nl	Pharos	4
+pharos.xyz	pharos.xyz	14
 phase-converters.myshopify.com	Ryder Power Solutions	10
 phasoncontrols.com	Phasoncontrols	4
 phat-penguin.myshopify.com	Phat Penguin Records	10
@@ -184005,7 +184007,6 @@ xiaomistore.com.gt	xiaomistore.com.gt	16
 xiaomistore.com.sv	xiaomistore.com.sv	16
 xiaomistore.pt	xiaomistore.pt	16
 xiaomistores.co.ke	Xiaomi Store Kenya	6
-xiaozhaobao.com.cn	xiaozhaobao.com.cn	6
 xidax.com	Xidax Shop	22
 xidibeis.myshopify.com	XIDIBEI	10
 xiegu.eu	Xiegu.eu	6

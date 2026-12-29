@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 723a317c9077489acd0c01581284d31c04953cc8fab6b0e65024a46f91980edc
+// Manifest version: 826da5b4378d2bb932c5209362ef52a646cb74ce6039258849a6cb42e4f3eaf1
 // 103 capabilities, 1361 providers, 8774 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,144 sites under bowmark.sites, 690,295 functions, sharing 7,035 interface(s).
@@ -33806,9 +33806,10 @@ interface ca_govSearchPublicDataArgs {
 
     /**
      * Searches the Governor's newsroom (www.gov.ca.gov, where CA.gov's news links point) by
-     * keyword — newest first, up to 20 releases with title, link, date and excerpt.
+     * keyword — up to 20 releases with title, link, date and excerpt, those with your words in the
+     * title first (newest of them on top), or all newest first with { sort: "newest" }.
      */
-    searchNews(query: string): Promise<ca_govNewsItem[]>;
+    searchNews(query: string, opts?: {sort?: "relevance" | "newest"}): Promise<ca_govNewsItem[]>;
 
     /**
      * Lists datasets on data.ca.gov, California's open data portal, most recently updated first —
@@ -53607,8 +53608,8 @@ interface DangoteNewsPost {
     findDistributors(filters?: FindDistributorsFilters): Promise<DangoteDistributor[]>;
 
     /**
-     * Searches Dangote Cement's own news and press releases (newest first when no query) — title,
-     * date, link and excerpt. limit defaults to 10, max 50.
+     * Searches Dangote Cement's own news and press releases (best match first; newest first when
+     * no query) — title, date, link and excerpt. limit defaults to 10, max 50.
      */
     searchNews(query?: string, limit?: number): Promise<DangoteNewsPost[]>;
   }
@@ -77919,11 +77920,11 @@ interface FreelancerSkillPage {
   interface Unit {
     /**
      * Searches the OPEN projects (freelance jobs) on freelancer.com by `query`, `skills` (names,
-     * see listSkills) and `type` ("fixed" or "hourly"); with no argument, the newest ones. Takes
-     * the address of a project list too (https://www.freelancer.com/jobs/php/,
-     * /job-search/quote-calculator/), with its price filters (`?fixed_min=500`, `hourly_max=40`:
-     * average budget, in US dollars). Each row has budget, bid count, average bid, skills and
-     * description.
+     * see listSkills) and `type` ("fixed" or "hourly"); newest first. `query` finds the projects
+     * that hold every word of it (write OR between words for either). Takes the address of a
+     * project list too (https://www.freelancer.com/jobs/php/, /job-search/quote-calculator/), with
+     * its price filters (`?fixed_min=500`, `hourly_max=40`: average budget, in US dollars). Each
+     * row has budget, bid count, average bid, skills and description.
      */
     searchProjects(args?: {query?: string, url?: string /* A project list page, read in place of query and skills */, skills?: string | string[], type?: "fixed" | "hourly", page?: number, limit?: number}): Promise<FreelancerProjectPage>;
 
@@ -121166,6 +121167,12 @@ interface marketplaceSearchResult {
   ratingCount: number;
 }
 
+interface marketplaceSearchOptions {
+  sort?: "relevance" | "installs"; // Default "relevance".
+  limit?: number; // 1 to 100; default 20.
+  after?: string; // The coverage.nextCursor of the page before; it keeps that page's limit.
+}
+
   /**
    * The VS Code Marketplace — look up one extension by its publisher.name id and get its install
    * count, rating and latest version, the numbers the extension's own Marketplace page shows.
@@ -121184,11 +121191,13 @@ interface marketplaceSearchResult {
     /**
      * Full-text searches the VS Code Marketplace for extensions matching `query` (e.g. "python
      * linting" or "vim keybindings") — the same search the Marketplace's own search box runs — and
-     * returns up to 20 results ordered by install count, most popular first. Each result carries
-     * the "publisher.name" id to pass to getExtensionStats() for the latest version and
-     * last-updated date.
+     * returns 20 results, best match first ({ sort: "installs" } for the most installed first; it
+     * matches any one word, so popular extensions about something else then lead). { limit } up to
+     * 100; pass `coverage.nextCursor` back as `after` for the next ones. Each result carries the
+     * "publisher.name" id to pass to getExtensionStats() for the latest version and last-updated
+     * date.
      */
-    searchExtensions(query: string): Promise<marketplaceSearchResult[]>;
+    searchExtensions(query: string, opts?: marketplaceSearchOptions): Promise<marketplaceSearchResult[]>;
   }
 }
 
@@ -156895,6 +156904,7 @@ interface RentManagerArticle {
 interface SearchArticlesArgs {
   query?: string;
   limit?: number;
+  sort?: "relevance" | "newest"; // Default "relevance"; without a query always newest first.
 }
 
 interface SearchArticlesResult {
@@ -156926,8 +156936,9 @@ interface SearchArticlesResult {
     getIntegration(slug: string): Promise<RentManagerIntegration>;
 
     /**
-     * Searches the Rent Manager blog (property-management articles) by free text, newest first,
-     * returning title, URL, date and excerpt. `limit` default 10, max 100.
+     * Searches the Rent Manager blog (property-management articles) by free text, best match first
+     * (newest first with `sort: "newest"` or no query), returning title, URL, date and excerpt.
+     * `limit` default 10, max 100.
      */
     searchArticles(args?: SearchArticlesArgs): Promise<SearchArticlesResult>;
   }
@@ -196725,6 +196736,7 @@ interface VarietyArticlePage {
 
 interface VarietySearchArticlesArgs {
   query: string;
+  sort?: "relevance" | "newest"; // Default "relevance": titles that hold the words first; its pages can repeat a row, those of "newest" do not.
   page?: number; // 1-based; default 1.
   after?: string; // coverage.nextCursor from the previous answer, passed back unchanged; null there means the end.
   limit?: number; // 1 to 50; default 20.
@@ -196980,7 +196992,8 @@ interface VarietyHeadline {
   interface Unit {
     /**
      * Search variety.com for a query and return matching articles (title, URL, excerpt, byline,
-     * vertical, category, publish time), in the site's own relevance order. `page` reads deeper.
+     * vertical, category, publish time), best match first, or newest first with `sort: "newest"`.
+     * `page` reads deeper.
      */
     searchArticles(args: VarietySearchArticlesArgs): Promise<VarietyArticlePage>;
 

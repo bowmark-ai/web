@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 723a317c9077489acd0c01581284d31c04953cc8fab6b0e65024a46f91980edc
+# Manifest version: 826da5b4378d2bb932c5209362ef52a646cb74ce6039258849a6cb42e4f3eaf1
 # 103 capabilities, 1361 providers, 8746 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -22394,6 +22394,9 @@ class Prv_ca_gov_ca_govNewsItem_Out(TypedDict):
     url: str
     date: NotRequired[str]
     summary: NotRequired[str]
+
+class Prv_ca_gov_searchNews_opts_In(TypedDict):
+    sort: NotRequired[Literal["relevance"] | Literal["newest"]]
 
 class Prv_ca_gov_ca_govListPublicDataArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -83307,6 +83310,11 @@ class Prv_marketplace_visualstudio_marketplaceExtensionStats_Out(TypedDict):
     averageRating: float | None
     ratingCount: float
 
+class Prv_marketplace_visualstudio_marketplaceSearchOptions_In(TypedDict):
+    sort: NotRequired[Literal["relevance"] | Literal["installs"]]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
 class Prv_marketplace_visualstudio_marketplaceSearchResult_Out(TypedDict):
     extensionId: str
     displayName: str
@@ -108343,6 +108351,7 @@ class Prv_rentmanager_RentManagerIntegration_Out(TypedDict):
 class Prv_rentmanager_SearchArticlesArgs_In(TypedDict):
     query: NotRequired[str]
     limit: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["newest"]]
 
 class Prv_rentmanager_SearchArticlesResult_Out(TypedDict):
     articles: list[Prv_rentmanager_RentManagerArticle_Out]
@@ -136462,6 +136471,7 @@ class Prv_vagaro_VagaroClassDetail_Out_staff_item_Out(TypedDict):
 
 class Prv_variety_VarietySearchArticlesArgs_In(TypedDict):
     query: str
+    sort: NotRequired[Literal["relevance"] | Literal["newest"]]
     page: NotRequired[float]
     after: NotRequired[str]
     limit: NotRequired[float]
@@ -158301,9 +158311,10 @@ class Prv_ca_gov(Protocol):
         link (usually a Governor's office release on gov.ca.gov) and date.
         """
 
-    async def searchNews(self, query: str, /) -> list[Prv_ca_gov_ca_govNewsItem_Out]:
+    async def searchNews(self, query: str, opts: Prv_ca_gov_searchNews_opts_In | None = None, /) -> list[Prv_ca_gov_ca_govNewsItem_Out]:
         """Searches the Governor's newsroom (www.gov.ca.gov, where CA.gov's news links point) by
-        keyword — newest first, up to 20 releases with title, link, date and excerpt.
+        keyword — up to 20 releases with title, link, date and excerpt, those with your words in
+        the title first (newest of them on top), or all newest first with { sort: "newest" }.
         """
 
     async def listPublicData(self, args: Prv_ca_gov_ca_govListPublicDataArgs_In | None = None, /) -> Prv_ca_gov_listPublicData_return_Out:
@@ -164469,8 +164480,8 @@ class Prv_dangotecement(Protocol):
         """
 
     async def searchNews(self, query: str | None = None, limit: float | None = None, /) -> list[Prv_dangotecement_DangoteNewsPost_Out]:
-        """Searches Dangote Cement's own news and press releases (newest first when no query) —
-        title, date, link and excerpt. limit defaults to 10, max 50.
+        """Searches Dangote Cement's own news and press releases (best match first; newest first
+        when no query) — title, date, link and excerpt. limit defaults to 10, max 50.
         """
 
 class Prv_dansons(Protocol):
@@ -171958,8 +171969,9 @@ class Prv_freelancer(Protocol):
 
     async def searchProjects(self, args: Prv_freelancer_searchProjects_args_In | None = None, /) -> Prv_freelancer_FreelancerProjectPage_Out:
         """Searches the OPEN projects (freelance jobs) on freelancer.com by `query`, `skills`
-        (names, see listSkills) and `type` ("fixed" or "hourly"); with no argument, the newest
-        ones. Takes the address of a project list too (https://www.freelancer.com/jobs/php/,
+        (names, see listSkills) and `type` ("fixed" or "hourly"); newest first. `query` finds
+        the projects that hold every word of it (write OR between words for either). Takes the
+        address of a project list too (https://www.freelancer.com/jobs/php/,
         /job-search/quote-calculator/), with its price filters (`?fixed_min=500`,
         `hourly_max=40`: average budget, in US dollars). Each row has budget, bid count, average
         bid, skills and description.
@@ -185871,12 +185883,14 @@ class Prv_marketplace_visualstudio(Protocol):
         any published extension.
         """
 
-    async def searchExtensions(self, query: str, /) -> list[Prv_marketplace_visualstudio_marketplaceSearchResult_Out]:
+    async def searchExtensions(self, query: str, opts: Prv_marketplace_visualstudio_marketplaceSearchOptions_In | None = None, /) -> list[Prv_marketplace_visualstudio_marketplaceSearchResult_Out]:
         """Full-text searches the VS Code Marketplace for extensions matching `query` (e.g. "python
         linting" or "vim keybindings") — the same search the Marketplace's own search box runs —
-        and returns up to 20 results ordered by install count, most popular first. Each result
-        carries the "publisher.name" id to pass to getExtensionStats() for the latest version
-        and last-updated date.
+        and returns 20 results, best match first ({ sort: "installs" } for the most installed
+        first; it matches any one word, so popular extensions about something else then lead). {
+        limit } up to 100; pass `coverage.nextCursor` back as `after` for the next ones. Each
+        result carries the "publisher.name" id to pass to getExtensionStats() for the latest
+        version and last-updated date.
         """
 
 class Prv_marketwatch(Protocol):
@@ -196631,8 +196645,9 @@ class Prv_rentmanager(Protocol):
         """
 
     async def searchArticles(self, args: Prv_rentmanager_SearchArticlesArgs_In | None = None, /) -> Prv_rentmanager_SearchArticlesResult_Out:
-        """Searches the Rent Manager blog (property-management articles) by free text, newest
-        first, returning title, URL, date and excerpt. `limit` default 10, max 100.
+        """Searches the Rent Manager blog (property-management articles) by free text, best match
+        first (newest first with `sort: "newest"` or no query), returning title, URL, date and
+        excerpt. `limit` default 10, max 100.
         """
 
 class Prv_rentrightstudents_co_uk(Protocol):
@@ -208698,8 +208713,8 @@ class Prv_variety(Protocol):
 
     async def searchArticles(self, args: Prv_variety_VarietySearchArticlesArgs_In, /) -> Prv_variety_VarietyArticlePage_Out:
         """Search variety.com for a query and return matching articles (title, URL, excerpt,
-        byline, vertical, category, publish time), in the site's own relevance order. `page`
-        reads deeper.
+        byline, vertical, category, publish time), best match first, or newest first with `sort:
+        "newest"`. `page` reads deeper.
         """
 
     async def getArticle(self, args: Prv_variety_VarietyGetArticleArgs_In, /) -> Prv_variety_VarietyArticle_Out:

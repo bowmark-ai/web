@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 723a317c9077489acd0c01581284d31c04953cc8fab6b0e65024a46f91980edc
+// Manifest version: 826da5b4378d2bb932c5209362ef52a646cb74ce6039258849a6cb42e4f3eaf1
 // 8746 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "723a317c9077489acd0c01581284d31c04953cc8fab6b0e65024a46f91980edc",
+  "version": "826da5b4378d2bb932c5209362ef52a646cb74ce6039258849a6cb42e4f3eaf1",
   "units": {
     "address_validation": {
       "defs": {
@@ -44254,6 +44254,32 @@ export const VALIDATORS: ValidatorTable = {
               "k": "string"
             },
             "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "relevance"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
           }
         ],
         "listPublicData": [
@@ -44295,7 +44321,7 @@ export const VALIDATORS: ValidatorTable = {
         "searchServices": "034421aeb86c3538",
         "getDepartmentContact": "043097f9a9c8f580",
         "listNews": "517de9b8b52010d1",
-        "searchNews": "f64becdaa81af791",
+        "searchNews": "42058b39806ad57a",
         "listPublicData": "a2e25992cd446ff2",
         "searchPublicData": "eeed7da9e93bc827",
         "queryPublicData": "f7fd15774d135572"
@@ -175679,7 +175705,44 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "providers.marketplace_visualstudio": {
-      "defs": {},
+      "defs": {
+        "marketplaceSearchOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "installs"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
         "getExtensionStats": [
           {
@@ -175697,12 +175760,20 @@ export const VALIDATORS: ValidatorTable = {
               "k": "string"
             },
             "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "ref",
+              "name": "marketplaceSearchOptions"
+            },
+            "optional": true
           }
         ]
       },
       "digests": {
-        "getExtensionStats": "0c3e8abe633121bb",
-        "searchExtensions": "c21ff35ac7e48bdc"
+        "getExtensionStats": "865da4e341a78b83",
+        "searchExtensions": "2fb94fcd04f0143a"
       }
     },
     "providers.marketwatch": {
@@ -229598,6 +229669,23 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  }
+                ]
+              },
+              "optional": true
             }
           ]
         },
@@ -229674,9 +229762,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchIntegrations": "6f531b3aa36e168e",
-        "getIntegration": "5687b2572e5478ac",
-        "searchArticles": "189d8fe6ed8f900d"
+        "searchIntegrations": "ece8fa109d6ecfe2",
+        "getIntegration": "0fb35f23e700c5a5",
+        "searchArticles": "4f9824b42d6c67e6"
       }
     },
     "providers.rentrightstudents_co_uk": {
@@ -287551,6 +287639,23 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             },
             {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
               "name": "page",
               "schema": {
                 "k": "number"
@@ -287760,21 +287865,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchArticles": "a6c386d9a73cfacb",
-        "getArticle": "0c13902f54f3432b",
-        "listLatestArticles": "10572aa91583fc8e",
-        "listReviews": "838664f3ae816432",
-        "listSections": "b96d3bec291680d9",
-        "listHeadlines": "5461a2763d0a1609",
-        "getTopicArticles": "315a9ec6b0aeb4b4",
-        "getAuthor": "091148aee45ce1f8",
-        "listAwardsPredictions": "b30ff5d163f2c807",
-        "listLists": "6450302a0340ff8d",
-        "getList": "b49426e5a867ccfa",
-        "searchVariety500": "3191ace26d1bdd1d",
-        "getVariety500Profile": "960a7f316b9928d0",
-        "listNewsletters": "ec4c9968bb131699",
-        "listVideos": "6450302a0340ff8d"
+        "searchArticles": "42ae82bcb7ddcda9",
+        "getArticle": "16a37a1cbd827ba0",
+        "listLatestArticles": "fe6e72d45fcb39ce",
+        "listReviews": "db85b337047cbe9d",
+        "listSections": "738b4e324a833881",
+        "listHeadlines": "f9968d7be6b15f0b",
+        "getTopicArticles": "facb7c22ef1778cf",
+        "getAuthor": "41898c401b658067",
+        "listAwardsPredictions": "efcbf2d771c2f881",
+        "listLists": "1707e4e02b559c2e",
+        "getList": "fdf7389845c10655",
+        "searchVariety500": "afe812754c60e64d",
+        "getVariety500Profile": "de706b97575614d6",
+        "listNewsletters": "f6c0fcf3c6999820",
+        "listVideos": "1707e4e02b559c2e"
       }
     },
     "providers.vast_ai": {
