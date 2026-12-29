@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,468 sites, generated 2026-12-29.
+# Every website Bowmark covers: 186,469 sites, generated 2026-12-29.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -70226,7 +70226,7 @@ compucenter.com.mx	Compucenter	4
 compudent.myshopify.com	compudent	10
 compufig.myshopify.com	Compufig	10
 compugeeks.it	compugeeks.it	10
-compughana.com	CompuGhana	22
+compughana.com	CompuGhana	9
 compulago.com	compulago.com	16
 compumarts.com	compumarts.com	16
 compumax.ma	Compumax	6
@@ -103178,6 +103178,7 @@ independent-australia.myshopify.com	Independent Australia	10
 independent-vermont-clothing.myshopify.com	Independent Vermont Clothing	10
 independent.co.uk	The Independent	31
 independentpropagandastore.myshopify.com	The Independent Propaganda Store	10
+independenttradingco.com	independenttradingco.com	14
 independentwomenshop.myshopify.com	Independent Women	10
 indepthdivejewellery.com	Divesilver	6
 inderes.dk	inderes.dk	25
@@ -140904,7 +140905,7 @@ pndexam.ru	Pndexam	4
 pneeble.myshopify.com	Pneeble Ceramics	10
 pnemir.com	pnemir.com	16
 pneumaticsystems.co.uk	pneumaticsystems.co.uk	14
-pnevmatike.com	pnevmatike.com	10
+pnevmatike.com	pnevmatike.com	13
 pngate.com	PNGate	6
 pngjewellers.com	PNG Jewellers	24
 pnjakt.se	PN Jakt	22
