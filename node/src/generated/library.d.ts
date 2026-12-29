@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b1487dd42f162a6f6710e102b9903d0ba17f3e9d8d487704a692b4c832bbab3b
-// 103 capabilities, 1370 providers, 8804 typed functions, 20 refused.
+// Manifest version: b4fc6113c1c0f78868b2b454174125e8f4569107e8bdbe0564ad38b7e430333a
+// 103 capabilities, 1371 providers, 8816 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,200 sites under bowmark.sites, 691,492 functions, sharing 7,082 interface(s).
 //
@@ -5275,6 +5275,14 @@ type ReadFormat = "markdown" | "text" | "cleanHtml" | "html";
 
 type ReadStrategy = "auto" | "fetch" | "browser";
 
+interface ScanArea {
+  page?: number; // 1-based, default 1
+  left: number; // each side a share of the page's scan, 0 to 1
+  top: number;
+  right: number;
+  bottom: number;
+}
+
 interface ReadOptions {
   format?: ReadFormat; // default "markdown", which keeps every link's url.
     // "text" is visible words ONLY: a button or link
@@ -5345,6 +5353,10 @@ interface ReadOptions {
     // "<!-- page N -->" line, N = the page's own label
     // ("iv", "12") else its 1-based number, so you can cite
     // or split by page. Ignored on anything but a PDF
+  scanAreas?: ScanArea[]; // on a scanned PDF, OCR only these boxes (max 10), in
+    // order: a form's fields without its border, faster and
+    // more exact than the whole page. Pages with no box are
+    // not read. Ignored where the page has its own text
 }
 
 interface PageImage {
@@ -8430,6 +8442,70 @@ interface AarpScamResults {
   scamTypes: { name: string; count: number }[]; // pass a name back as scamType
 }
 
+interface AarpState {
+  name: string;
+  slug: string;
+  url: string;
+}
+
+interface AarpStatePage {
+  name: string;
+  url: string;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  offices: { name: string; url: string; details: string[] /* address, phone and hours lines */ }[];
+  news: AarpSectionArticle[];
+  events: AarpEvent[];
+}
+
+interface AarpVideo {
+  title: string;
+  url: string;
+  description: string | null;
+  category: string | null;
+  durationSeconds: number | null;
+  updated: string | null; // YYYY-MM-DD
+  thumbnail: string | null;
+  playerUrl: string | null;
+}
+
+interface AarpVideoResults {
+  query: string;
+  category: string | null;
+  total: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
+  videos: AarpVideo[];
+}
+
+interface AarpPodcastEpisode {
+  title: string;
+  url: string; // pass to getArticle
+  episode: number | null;
+  description: string | null;
+  playerUrl: string | null;
+}
+
+interface AarpPodcastEpisodes {
+  show: string;
+  total: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
+  episodes: AarpPodcastEpisode[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * AARP (aarp.org) — search its articles, guides, events and member offers on Medicare, Social
    * Security, retirement, scams and caregiving, and read one article's full text, author and
@@ -8494,6 +8570,27 @@ interface AarpScamResults {
 
     /** Reads one report from AARP's scam-tracking map by its id. */
     getScamReport(args: {id: string}): Promise<AarpScamReport>;
+
+    /** Lists AARP's state pages (states, DC, Puerto Rico, Virgin Islands) with their links. */
+    listStates(): Promise<{ states: AarpState[]; coverage: ListCoverage }>;
+
+    /**
+     * Reads one AARP state page: phone, email and address, offices, the newest local articles and
+     * upcoming events.
+     */
+    getStatePage(args: {state: string}): Promise<AarpStatePage>;
+
+    /**
+     * Finds AARP videos by keyword or category, newest first, with title, description, length and
+     * player link.
+     */
+    searchVideos(args?: {query?: string, category?: string, page?: number, pageSize?: number}): Promise<AarpVideoResults>;
+
+    /**
+     * Lists episodes of AARP's The Perfect Scam podcast, newest first, with summary, page and
+     * player links.
+     */
+    listPodcastEpisodes(args?: {query?: string, page?: number, pageSize?: number}): Promise<AarpPodcastEpisodes>;
 
     /**
      * Makes a NEW AARP account with the person's own email and password, in a session. Pauses with
@@ -34429,11 +34526,12 @@ interface ListCoverage {
     /**
      * Finds a person's own Cal.com page from their full name, and optionally their company (pass
      * it). Checks the slug shapes that measured reliable (first-last, firstlast, lastfirst,
-     * first-company, firstcompany, last-company, and the bare company slug — which often belongs
-     * to a stranger, so read `ownerName`) and returns each page that exists with its own title,
-     * the owner name the title states, `nameMatches`, and the page's own meta description (where a
-     * page names the owner's role and company). A match is a GUESS: a namesake passes, so tie the
-     * page to the company before relying on it. Works on pages no search engine has indexed.
+     * first-company, firstcompany, last-company, first-last-company, and the bare company slug —
+     * which often belongs to a stranger, so read `ownerName`) and returns each page that exists
+     * with its own title, the owner name the title states, `nameMatches`, and the page's own meta
+     * description (where a page names the owner's role and company). A match is a GUESS: a
+     * namesake passes, so tie the page to the company before relying on it. Works on pages no
+     * search engine has indexed.
      */
     findProfiles(name: string, company?: string): Promise<CalComFindProfilesResult>;
   }
@@ -38486,6 +38584,20 @@ interface CbsSportsGame {
      * status and broadcast.
      */
     scoreboard(args?: ScoreboardArgs): Promise<CbsSportsGame[]>;
+
+    /**
+     * Makes a NEW CBS Sports scores account with the person's own email and password, in a
+     * session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+     * person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+     * login saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -62670,11 +62782,20 @@ interface DriveExport {
   bytes: number;
 }
 
+interface DriveExportedFile {
+  fileId: string;
+  format: string | null; // null: an uploaded file with no extension
+  // saved to your Bowmark files; bowmark.files.url(id) mints a new link
+  file: { id: string; name: string; contentType: string; bytes: number; url: string /* download link, valid until expiresAt */; expiresAt: string };
+}
+
   /**
    * The caller's own Google Drive: account and quota, search files, read metadata and comments,
    * create folders and empty Docs/Sheets/Slides, rename, move, trash, restore, star, comment,
-   * and export Docs/Sheets/Slides as text. It creates an empty Google Sheet but does not write
-   * cells; getSheetCsv only reads one. Requires the caller signed in to Google.
+   * export Docs/Sheets/Slides as text, and export a Sheet as .xlsx (every tab), a Doc as .docx
+   * or PDF, Slides as .pptx, or download any uploaded file, as a file link. It creates an empty
+   * Google Sheet but does not write cells; getSheetCsv only reads one. Requires the caller
+   * signed in to Google.
    */
   interface Unit {
     /**
@@ -62769,6 +62890,13 @@ interface DriveExport {
      * in to Google.
      */
     getPresentationText(args: {fileId: string}, opts?: ConnectionOption): Promise<DriveExport>;
+
+    /**
+     * Exports a Google Sheet as .xlsx with every tab (or a Doc as .docx/PDF, Slides as .pptx/PDF),
+     * or downloads an uploaded file as it is, saved to the run's files with a download link (up to
+     * 50 MB). Requires the caller signed in to Google.
+     */
+    exportFile(args: {fileId: string, format?: string /* Sheet: xlsx (default), pdf, ods, csv, tsv. Doc: docx (default), pdf, txt, odt, rtf, epub, md. Slides: pptx (default), pdf, odp, txt. Omit for uploaded files; csv/tsv hold one tab */}, opts?: ConnectionOption): Promise<DriveExportedFile>;
   }
 }
 
@@ -79309,8 +79437,8 @@ interface G2Product {
 interface G2ReviewList {
   product: { slug: string; name: string; url: string };
   reviews: G2Review[];
-  newestProven?: number; // how many of `reviews`, from the first, are proven to be the product's newest (of the `stars` asked for). All of them unless a warning says why not
-  warnings?: string[]; // when G2 holds more than came back, a feed failed, or the list is not proven to be the newest `limit`
+  newestProven?: number; // how many of `reviews`, from the first, are proven to be the product's newest (of the `stars` asked for). Below the length of a full `limit`, the rest are recent reviews, not surely the exact newest
+  warnings?: string[]; // when fewer reviews came back than asked for or than G2 holds: a feed failed, the time ran out, or G2's feeds reach no further
   coverage?: ListCoverage; // how much of G2's list came back. `available` is G2's own review count, set only when the read had to ask G2 for it (to prove nothing is missing), otherwise null; it can lag the feeds by a few; `nextCursor` goes back in as `after` for the rest
 }
 
@@ -79443,26 +79571,27 @@ interface G2Category {
      * goes on until no unread feed can hold a newer review than the last one it returns, so
      * `limit: 5` is one request, 20 to 50 are 6 to 35 on a big product (Notion, Slack), and a few
      * hundred usually end before that: `newestProven` says how many of `reviews`, from the first,
-     * are proven to be the newest, and a warning says why it is not all of them. `newest: false`
-     * skips that proof: any recent `limit` reviews, after one to a few requests. One call reads
-     * feeds for 22-40 s, fitted to what its run has left (up to 45 s when it is the run's only G2
-     * call, has a `limit` and will finish by then; or for `timeoutMs` less 3 s) and returns
-     * `coverage.nextCursor` when feeds are left; pass it back as `{ after }` (alone, or with the
-     * same product) for the rest, which returns only reviews not returned before. A `limit` cut
-     * also carries a cursor. Takes a G2 product URL (product page, reviews page or a single review
-     * URL — `{ url }`) or `{ slug }`, an optional `stars` filter (whole stars 1-5, one number or
-     * an array; G2's own buckets, so 5 also returns 4.5-star reviews and 1 returns 0-1), an
-     * optional `limit` (1-500, default all), `newest`, `after` (a `coverage.nextCursor`) and
-     * `timeoutMs` (this call's deadline, 4000 or more). Returns `product` { slug, name, url } —
-     * the CURRENT slug, so a renamed product comes back under its new one — and `reviews`, each
-     * with id, url, title, rating (0-5, half stars), publishedAt (ISO), reviewer { name, role,
-     * companySize, industry } ("Verified User" when anonymous), likes, dislikes, problemsSolved,
-     * recommendations and every question/answer pair verbatim. `coverage` says whether the walk is
-     * complete (`stopReason: "complete"`); `warnings` names a feed that failed (the cursor reads
-     * it again), one still full after every filter, or that a full feed was split by company size,
-     * region or role, which can leave a few reviews out (`coverage.partial` is then true). Reviews
-     * are deduped on `id` and sorted by publishedAt, newest first. No aggregate rating here — that
-     * is `getProduct`.
+     * are proven to be the newest; when your `limit` comes back full, that field is the only
+     * mention of an order not fully proven (no warning). `newest: false` skips that proof: any
+     * recent `limit` reviews, after one to a few requests. One call reads feeds for 22-40 s,
+     * fitted to what its run has left (up to 45 s when it is the run's only G2 call, has a `limit`
+     * and will finish by then; or for `timeoutMs` less 3 s) and returns `coverage.nextCursor` when
+     * feeds are left; pass it back as `{ after }` (alone, or with the same product) for the rest,
+     * which returns only reviews not returned before. A `limit` cut also carries a cursor. Takes a
+     * G2 product URL (product page, reviews page or a single review URL — `{ url }`) or `{ slug
+     * }`, an optional `stars` filter (whole stars 1-5, one number or an array; G2's own buckets,
+     * so 5 also returns 4.5-star reviews and 1 returns 0-1), an optional `limit` (1-500, default
+     * all), `newest`, `after` (a `coverage.nextCursor`) and `timeoutMs` (this call's deadline,
+     * 4000 or more). Returns `product` { slug, name, url } — the CURRENT slug, so a renamed
+     * product comes back under its new one — and `reviews`, each with id, url, title, rating (0-5,
+     * half stars), publishedAt (ISO), reviewer { name, role, companySize, industry } ("Verified
+     * User" when anonymous), likes, dislikes, problemsSolved, recommendations and every
+     * question/answer pair verbatim. `coverage` says whether the walk is complete (`stopReason:
+     * "complete"`); `warnings` names a feed that failed (the cursor reads it again), one still
+     * full after every filter, or that a full feed was split by company size, region or role,
+     * which can leave a few reviews out (`coverage.partial` is then true). Reviews are deduped on
+     * `id` and sorted by publishedAt, newest first. No aggregate rating here — that is
+     * `getProduct`.
      */
     listReviews(args: {url?: string, slug?: string, stars?: number | number[], limit?: number, newest?: boolean, after?: string, timeoutMs?: number} | string): Promise<G2ReviewList>;
 
@@ -182983,11 +183112,100 @@ interface texasGovAlert {
   pages: string[]; // site paths the banner is limited to; empty = every page
 }
 
+interface texasGovSearchSummary {
+  answer: string | null; // the site's generated markdown answer; null when it declines
+  sources: { title: string; url: string }[];
+  results: texasGovSearchResult[];
+  skippedReasons: string[]; // why there is no answer
+}
+
+interface texasGovDataset {
+  id: string; // the id getDataset and queryOpenData take
+  name: string;
+  description: string | null;
+  category: string | null;
+  attribution: string | null;
+  updatedAt: string | null;
+  dataUpdatedAt: string | null;
+  columnNames: string[];
+  url: string;
+}
+
+interface texasGovDatasetSearch {
+  total: number | null;
+  datasets: texasGovDataset[];
+  coverage: ListCoverage; // pass `coverage.nextCursor` back as `after` for the next page
+}
+
+interface texasGovDatasetColumn {
+  fieldName: string; // the name SoQL select/where/order take
+  label: string | null;
+  type: string | null;
+  description: string | null;
+}
+
+interface texasGovDatasetDetail {
+  id: string;
+  name: string;
+  description: string | null;
+  category: string | null;
+  license: string | null;
+  attribution: string | null;
+  tags: string[];
+  createdAt: string | null;
+  dataUpdatedAt: string | null;
+  columns: texasGovDatasetColumn[];
+  url: string;
+}
+
+interface texasGovDatasetRows {
+  datasetId: string;
+  rows: Record<string, unknown>[]; // keys are column fieldNames; the portal serves values as strings
+  soql: Record<string, string>; // the SoQL clauses that ran
+  coverage: ListCoverage; // pass `coverage.nextCursor` back as `after` when more rows exist
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Texas.gov, the State of Texas portal: search the site, its services and agencies directory,
    * FAQs, topic guides, county property-tax links and the open data portal (public pages only).
    */
   interface Unit {
+    /**
+     * Asks Texas.gov's AI Summary search a plain question and returns the site's generated answer
+     * (markdown; null when it declines, with `skippedReasons`), the pages it cites and the
+     * matching search results. Public, no account.
+     */
+    getSearchSummary(args: {query: string}): Promise<texasGovSearchSummary>;
+
+    /**
+     * Searches the Texas Open Data Portal (data.texas.gov) for datasets by keyword, returning each
+     * dataset's id (for getDataset and queryOpenData), name, agency, description and column names.
+     * `limit` 1-50; pass `coverage.nextCursor` back as `after`. Public, no account.
+     */
+    searchOpenData(args: {query: string, limit?: number, offset?: number, after?: string}): Promise<texasGovDatasetSearch>;
+
+    /**
+     * Returns one data.texas.gov dataset by id or URL: description, publishing agency, licence,
+     * update dates and every column's SoQL field name and type. Public, no account.
+     */
+    getDataset(datasetId: string): Promise<texasGovDatasetDetail>;
+
+    /**
+     * Reads rows of one data.texas.gov table by dataset id with SoQL `select`, `where`, `group`,
+     * `order`, `q` full-text or exact-match `filters`; `limit` 1-5000, pass `coverage.nextCursor`
+     * back as `after`. Public, no account.
+     */
+    queryOpenData(args: {datasetId: string, select?: string, where?: string, group?: string, order?: string, q?: string, filters?: Record<string, string | number>, limit?: number, offset?: number, after?: string}): Promise<texasGovDatasetRows>;
+
     /**
      * Lists Texas.gov FAQs with their full answers, links and categories, either one category
      * (`categoryId` from listFaqCategories) or a keyword `query`. `perPage` 10, 15, 25, 50 or 100;
@@ -212604,6 +212822,52 @@ interface ListCoverage {
      * `bm.connections.update(id, …)`.
      */
     login(creds: LoginInput): Promise<{ connection: string; account: string; expiresAt: string; warnings?: string[] }>;
+  }
+}
+
+declare namespace BowmarkProvider_zapopan_gob_mx {
+  // ── Zapopan business licences (zapopan.gob.mx) — the unit's own declarations, verbatim ──
+interface zapopan_gob_mxLicence {
+  number: string; // licence number
+  activity: string; // line of business as the city words it ("CAFETERIA")
+  holder: string | null; // the person or company the licence is issued to; null where the city left it out
+  holderIsPerson: boolean;
+  issued: string; // YYYY-MM-DD
+  scanUrl: string; // the scanned licence (PDF): bowmark.read.page reads the street address,
+    // neighbourhood and approved signs off it
+}
+
+interface zapopan_gob_mxLicences {
+  licences: zapopan_gob_mxLicence[]; // newest first
+  total: number;
+  listedThrough: string | null; // last day the city's newest list covers; it is published 2 to 6
+    // weeks after the month ends, so later licences are not listed yet
+  coverage: ListCoverage; // pass `coverage.nextCursor` back as `after` for the next page (null at the end)
+}
+
+interface zapopan_gob_mxBusinessLicencesArgs {
+  since: string; // YYYY-MM-DD, first day of issue
+  until?: string; // YYYY-MM-DD, default today
+  limit?: number; // default 100, max 1000
+  after?: string; // `coverage.nextCursor` of the previous answer
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /** New business licences in Zapopan, Mexico, with the holder's name. */
+  interface Unit {
+    /**
+     * Lists the new business licences the city of Zapopan, Mexico issued between two dates, with
+     * the holder's name, the line of business and the scanned licence that shows the address.
+     */
+    businessLicences(args: zapopan_gob_mxBusinessLicencesArgs): Promise<zapopan_gob_mxLicences>;
   }
 }
 
@@ -1259210,6 +1259474,7 @@ interface BowmarkProviders {
   youku: BowmarkProvider_youku.Unit;
   yourarborhome: BowmarkProvider_yourarborhome.Unit;
   youtube: BowmarkProvider_youtube.Unit;
+  zapopan_gob_mx: BowmarkProvider_zapopan_gob_mx.Unit;
   zen_planner: BowmarkProvider_zen_planner.Unit;
   zennioptical: BowmarkProvider_zennioptical.Unit;
   zenoti: BowmarkProvider_zenoti.Unit;

@@ -1,5 +1,5 @@
 {
-  "version": "b1487dd42f162a6f6710e102b9903d0ba17f3e9d8d487704a692b4c832bbab3b",
+  "version": "b4fc6113c1c0f78868b2b454174125e8f4569107e8bdbe0564ad38b7e430333a",
   "units": {
     "address_validation": {
       "defs": {
@@ -6723,6 +6723,17 @@
                 "k": "boolean"
               },
               "optional": true
+            },
+            {
+              "name": "scanAreas",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "ref",
+                  "name": "ScanArea"
+                }
+              },
+              "optional": true
             }
           ]
         },
@@ -6740,6 +6751,46 @@
             {
               "k": "literal",
               "v": "browser"
+            }
+          ]
+        },
+        "ScanArea": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "left",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "top",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "right",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "bottom",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
             }
           ]
         },
@@ -6872,10 +6923,10 @@
         ]
       },
       "digests": {
-        "page": "7069c154eb307c66",
-        "pages": "007ef967d5c96e3a",
-        "contacts": "6b5ce92a4938dce4",
-        "urls": "91b1f4d6a41a0022"
+        "page": "eab91e3161168e61",
+        "pages": "3343cd4a9fe9d1a5",
+        "contacts": "6f4314237ca2c96b",
+        "urls": "0aba7284b7e6f827"
       }
     },
     "real_estate_listings": {
@@ -10562,6 +10613,96 @@
             "optional": false
           }
         ],
+        "listStates": [],
+        "getStatePage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "state",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchVideos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "pageSize",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listPodcastEpisodes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "pageSize",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -10582,18 +10723,22 @@
         ]
       },
       "digests": {
-        "search": "ce9946a24716d107",
-        "getArticle": "de3f1ab7a236a2e1",
-        "listSections": "547c1a779386d0a7",
-        "listSectionArticles": "9eaf221c5e73efc5",
-        "searchOffers": "9d6d0cb532901742",
-        "getOffer": "c93143e473b95e63",
-        "searchEvents": "b3719e62483e0499",
-        "getEvent": "fdda128b9caa223e",
-        "searchScamReports": "7499f0b01a20cf4f",
-        "getScamReport": "cba17fc1d7fa1ee5",
-        "signup": "7324cf8edcba3a17",
-        "confirmSignup": "ca0b8ba308216488"
+        "search": "da05094ed5c01822",
+        "getArticle": "c40c004092a7661d",
+        "listSections": "966fdb6ed66f73f1",
+        "listSectionArticles": "9f55df21efc3f87e",
+        "searchOffers": "814d6b61ae36868b",
+        "getOffer": "063a9ff0990ecd73",
+        "searchEvents": "f1e589e246e6eb81",
+        "getEvent": "71f6e49917a28e14",
+        "searchScamReports": "baeb469a2c122de4",
+        "getScamReport": "12a1fd2ea106618b",
+        "listStates": "0c146e434ec5070f",
+        "getStatePage": "d90480afe375daa9",
+        "searchVideos": "7d34ea22b1da9293",
+        "listPodcastEpisodes": "c2b0435449fde323",
+        "signup": "a0cc41e154d2a2ad",
+        "confirmSignup": "b4603bd0031715db"
       }
     },
     "providers.aauto": {
@@ -49373,10 +49518,30 @@
             },
             "optional": true
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "scoreboard": "c61cc7db55c86252"
+        "scoreboard": "c61cc7db55c86252",
+        "signup": "dc5810aa0190f0fb",
+        "confirmSignup": "9ee1c8475c63a5ad"
       }
     },
     "providers.cbsnews": {
@@ -84853,26 +85018,71 @@
             },
             "optional": true
           }
+        ],
+        "exportFile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "fileId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "format",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "getAccount": "e3a59d78fdad1001",
-        "listFiles": "f3d70ec2c00fc191",
-        "getFile": "33eceb846bb9412d",
-        "listComments": "f9c22399def7f3a0",
-        "createFolder": "9e0fff2eed6d21c3",
-        "createDocument": "9e0fff2eed6d21c3",
-        "createSpreadsheet": "9e0fff2eed6d21c3",
-        "createPresentation": "9e0fff2eed6d21c3",
-        "renameFile": "109e17b1d481dec0",
-        "moveFile": "c12a2cf7943eccf7",
-        "trashFile": "33eceb846bb9412d",
-        "restoreFile": "33eceb846bb9412d",
-        "setStarred": "516ce453e74312fb",
-        "addComment": "64ae65bf500da23a",
-        "getDocumentText": "70b0923f163d6b94",
-        "getSheetCsv": "70b0923f163d6b94",
-        "getPresentationText": "70b0923f163d6b94"
+        "getAccount": "bd14289060896a15",
+        "listFiles": "eb036cf32624e0d4",
+        "getFile": "888be5164a95ac6b",
+        "listComments": "b92081c77516e407",
+        "createFolder": "ada5706b2f332032",
+        "createDocument": "ada5706b2f332032",
+        "createSpreadsheet": "ada5706b2f332032",
+        "createPresentation": "ada5706b2f332032",
+        "renameFile": "6d884413a67ea4db",
+        "moveFile": "621e82f3ceecb7fa",
+        "trashFile": "888be5164a95ac6b",
+        "restoreFile": "888be5164a95ac6b",
+        "setStarred": "ddd4a6be50688d40",
+        "addComment": "dee2504bd83fed22",
+        "getDocumentText": "2f73c94370134ac2",
+        "getSheetCsv": "2f73c94370134ac2",
+        "getPresentationText": "2f73c94370134ac2",
+        "exportFile": "284de871652647b8"
       }
     },
     "providers.dropbox": {
@@ -110394,13 +110604,13 @@
         ]
       },
       "digests": {
-        "search": "172f24d157d51440",
-        "getProduct": "1142c109e11ceee1",
-        "listReviews": "3e25caa2c2341042",
-        "getDiscussion": "16ef706253e0793e",
-        "getPricing": "f825f4e3951ed66c",
-        "getFeatures": "fa7696726f05b225",
-        "listCategory": "850acdcea17a157c"
+        "search": "641163951f5245a6",
+        "getProduct": "7e5d91f0e68902eb",
+        "listReviews": "8e9f6dd23031ced4",
+        "getDiscussion": "babd122c338d081b",
+        "getPricing": "b5128af52f9893a1",
+        "getFeatures": "21019533f72445f6",
+        "listCategory": "d4e8cff213bdb022"
       }
     },
     "providers.gallup": {
@@ -265956,6 +266166,164 @@
     "providers.texas_gov": {
       "defs": {},
       "functions": {
+        "getSearchSummary": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchOpenData": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "offset",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getDataset": [
+          {
+            "name": "datasetId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "queryOpenData": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "datasetId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "select",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "where",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "group",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "order",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "q",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "filters",
+                  "schema": {
+                    "k": "record",
+                    "value": {
+                      "k": "union",
+                      "of": [
+                        {
+                          "k": "string"
+                        },
+                        {
+                          "k": "number"
+                        }
+                      ]
+                    }
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "offset",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listFaqs": [
           {
             "name": "args",
@@ -266225,21 +266593,25 @@
         ]
       },
       "digests": {
-        "listFaqs": "7754260b402f4fdc",
-        "getFaq": "57d8cd57729faa8b",
-        "searchPropertyTaxDirectory": "db5044abb6947866",
-        "getSitewideAlerts": "9b3884c5bcdef937",
-        "getAgency": "79d3936f46c15c66",
-        "getService": "441a1558b6d84031",
-        "getTopic": "f595429533f506c8",
-        "listAgencies": "2f809aae28326140",
-        "listAgencyCategories": "5b9f29b090ff770b",
-        "listFaqCategories": "5b9f29b090ff770b",
-        "listServices": "2769ae4a6e8385ad",
-        "listServiceCategories": "5b9f29b090ff770b",
-        "listTopics": "501a4132728726a9",
-        "searchDirectory": "216df1f2fba46ab5",
-        "searchSite": "194a5be5060e2679"
+        "getSearchSummary": "d7d02a2b178cd1b5",
+        "searchOpenData": "d6e9370667e597f9",
+        "getDataset": "5483b2aa73aef2cb",
+        "queryOpenData": "23c846643f4e2db5",
+        "listFaqs": "aaa8facefd078962",
+        "getFaq": "7b4dbac2fe01dcf6",
+        "searchPropertyTaxDirectory": "731f5da16a6e8d0d",
+        "getSitewideAlerts": "e8293bb442b794df",
+        "getAgency": "4bf05f92cd4dcded",
+        "getService": "64a375c5b7145b37",
+        "getTopic": "4488cb6ad518462f",
+        "listAgencies": "e0e6b3ad2ba47b71",
+        "listAgencyCategories": "5db8485b8a322403",
+        "listFaqCategories": "5db8485b8a322403",
+        "listServices": "a21d7371911edd0a",
+        "listServiceCategories": "5db8485b8a322403",
+        "listTopics": "32bd4ca686e3e464",
+        "searchDirectory": "c938379c38b03426",
+        "searchSite": "39f3395dabf7351a"
       }
     },
     "providers.texas_lottery": {
@@ -311696,6 +312068,58 @@
         "setThumbnail": "39713ce3383f70e4",
         "deleteVideo": "cf38e438c39223e1",
         "login": "7796fbe1517f4df6"
+      }
+    },
+    "providers.zapopan_gob_mx": {
+      "defs": {
+        "zapopan_gob_mxBusinessLicencesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "since",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "until",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "businessLicences": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "zapopan_gob_mxBusinessLicencesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "businessLicences": "5363c9538daec999"
       }
     },
     "providers.zen_planner": {

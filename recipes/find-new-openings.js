@@ -21,6 +21,9 @@
 //                      month (vic.gov.au)
 //   New South Wales    new liquor licences with their licensee, and council applications to build or
 //                      fit out a cafe, restaurant or bar (nsw.gov.au)
+//   Zapopan, Mexico    new licences for prepared food and drink, with the holder, the address and the
+//                      approved sign (zapopan.gob.mx). They state no business name, and each month
+//                      is published two to six weeks after it ends
 //
 // Anywhere else (Mexico City, say) no public record is read: the places are those Google Maps shows
 // within 10 km whose FIRST Google review is inside the window, with the listing's phone.
@@ -35,8 +38,8 @@
 // Outside the US, `contactsInput` is for reference: find-local-business-contacts reads US numbers.
 //
 // Output: `places` (newest first), each { name, address, city, region, postalCode, event, date,
-// distanceMiles, owner, ownerTitle, phone, email (Florida only), licensee (Australia), source,
-// contactsInput } (a planned NSW place has no name and no contactsInput) where `contactsInput` goes
+// distanceMiles, owner, ownerTitle, phone, email (Florida only), licensee (Australia, Zapopan), source,
+// contactsInput } (a planned NSW place or a Zapopan licence has no name and no contactsInput) where `contactsInput` goes
 // straight into find-local-business-contacts or business-profile `rows`; `total`, `areas` (one row
 // per source with its status), `chainsLeftOut` and `warnings`.
 
@@ -110,6 +113,7 @@ const inToronto = miles(43.7, -79.39) <= radiusMiles + 15;
 // The two states meet on the Murray, so a point near the river asks both registers.
 const nearVictoria = lat > -39.2 && lat < -33.9 && lon > 140.9 && lon < 150.1;
 const nearNsw = lat > -37.6 && lat < -28.1 && lon > 140.9 && lon < 153.7;
+const inZapopan = miles(20.7, -103.42) <= radiusMiles + 12;
 const noRecords = !(inChicago || nearIllinois || inNyc || nearFlorida || nearTexas || nearUk || inCalgary || inToronto || nearVictoria || nearNsw);
 const meters = Math.round(radiusMiles * 1609.34);
 
@@ -543,6 +547,123 @@ if (find === "openings" && inNyc) {
   });
 }
 
+// ---- Zapopan, Mexico: new business licences ------------------------------------------------
+// The city's list names the holder; the address is only on the scanned licence. Its form is always
+// the same, so only the boxes with the address, neighbourhood, line of business and signs are read.
+const LICENCE_BOXES = [
+  { left: 0.05, top: 0.305, right: 0.93, bottom: 0.375 },
+  { left: 0.455, top: 0.36, right: 0.93, bottom: 0.42 },
+  { left: 0.05, top: 0.45, right: 0.93, bottom: 0.575 },
+];
+const STREETS = { C: "Calle", AV: "Av.", BLVD: "Blvd.", CARR: "Carr.", CALZ: "Calz.", PROL: "Prol.", PRIV: "Priv.", CIR: "Cto.", PERIF: "Perif." };
+const KINDS = [[/para llevar/, "takeaway"], [/^alimentos/, "food place"], [/^cafeteria/, "café"], [/^restaurant/, "restaurant"], [/^bar\b/, "bar"], [/^rosticeria/, "roast chicken shop"], [/^(neveria|paleteria)/, "ice cream shop"], [/^(pasteleria|productos de reposteria)/, "cake shop"], [/^(panaderia|pan$)/, "bakery"], [/^carnitas/, "carnitas shop"], [/^bebidas sin/, "drinks shop"]];
+const unaccented = (v) => v.normalize("NFD").replace(/[̀-ͯ]/g, "");
+const squash = (v) => unaccented(text(v)).toLowerCase().replace(/[^a-z0-9]+/g, "");
+const capitals = (v) => text(v).toLowerCase().replace(/(^|[\s(.-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/\b(De|Del|La|Las|Los|Y|El|A)\b/g, (w, _, i) => (i ? w.toLowerCase() : w)).replace(/\bI{2,3}$/i, (w) => w.toUpperCase());
+const readLicence = (scan) => {
+  const lines = scan.split("\n").map((l) => l.trim()).filter(Boolean);
+  const plain = lines.map(unaccented);
+  const after = (label) => plain.findIndex((l) => label.test(l)) + 1 || lines.length;
+  const tidy = (v) => v.replace(/!/g, "I").replace(/¥/g, "Y").replace(/(\d),(?=\d)/g, "$1.").replace(/[|,>)~]/g, " ").replace(/\s+/g, " ").trim();
+  const colonia = after(/^coloni/i), kind = after(/^giro/i), extras = after(/^anexos/i);
+  // "AV. AV. PATRIA 862" and "C. C. MORELOS JOSE MARIA 29": the kind of street is often there twice.
+  const street = tidy(lines[after(/^ubicac/i)] ?? "").replace(/^([A-Z]+)\. ?(?:\1\b\.? ?)+/, "$1. ").replace(/^([A-Z]+)\. ?/, (all, k) => (STREETS[k] ? `${STREETS[k]} ` : all)).replace(/\. (?=\d)/g, " ").replace(/ Cc$/, " C");
+  // "PALMITA LA" is La Palmita. A first scrap with a digit in it ("3RE SANTA FE") is a misreading.
+  const area = tidy(lines.slice(colonia, Math.max(colonia, kind - 1)).join(" ")).replace(/^[^\p{L}\d]+|[.\s]+$/gu, "").replace(/^(?=\S*\d)\S{1,3} (?=\S{4})/, "").replace(/^(.+) (LA|EL|LAS|LOS)$/, "$2 $1");
+  const signs = [...lines.slice(extras).join(" ").toLowerCase().matchAll(/(?:gabinete|letra indiv|rotulad|lona|voladizo|toldo)[^()-]*?(?:x ?[.\d]+ ?m(?:ts)?|(?=[()-]| a{0,2}i?limentos|$))/g)].map((m) => tidy(m[0]));
+  return { street: /\p{L}{3}/u.test(street) ? street : "", area, signs };
+};
+// A street's own number is part of its name: 20 DE NOVIEMBRE, FEDERALISTAS DE 1823.
+const houseNumber = (street) => {
+  const m = [...street.matchAll(/\d+/g)].find((x) => !/^ DE /i.test(street.slice(x.index + x[0].length)) && !/ DE $/i.test(street.slice(0, x.index)));
+  if (!m) return { number: "", main: street, unit: "" };
+  const main = street.slice(0, m.index + m[0].length);
+  // What follows is the unit; one that does not look like a unit is a misreading.
+  const unit = /^[- ]+((?:(?:LOCAL|LOC|KIOSCO|INT|PISO) )?(?:[A-Z]|[A-Z]?-?\d+[A-Z]?)(?: Y \d+)?)$/i.exec(street.slice(main.length))?.[1] ?? "";
+  return { number: m[0], main, unit };
+};
+const readZapopan = async () => {
+  const stop = Date.now() + 50000;
+  const licences = [];
+  let after, answer;
+  do {
+    answer = await bowmark.providers.zapopan_gob_mx.businessLicences({ since, until, limit: 1000, ...(after ? { after } : {}) });
+    licences.push(...answer.licences);
+    after = answer.coverage.nextCursor;
+  } while (after && licences.length < CAP);
+  if (answer.listedThrough && answer.listedThrough < until) warnings.push(`Zapopan's newest licence list covers up to ${answer.listedThrough}, so licences issued after that day are not listed yet.${answer.listedThrough < since ? " Ask an earlier since for its holders and addresses." : ""}`);
+  const food = licences.map((l) => ({ ...l, kind: KINDS.find(([k]) => k.test(unaccented(l.activity).toLowerCase()))?.[1] })).filter((l) => l.kind && !/animal/i.test(l.activity));
+  let late = 0, unread = 0, unplaced = 0, unanswered = 0, rough = 0, unsure = 0;
+  // A neighbourhood is written long or short (EL COLLI URBANO 1A SECCION, Colli Urbano): the same
+  // one when every telling word of either is in the other.
+  const words = (v) => unaccented(text(v)).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w && !/^(de|del|la|las|los|el|y|col(onia)?|jard(in|ines)?|fracc(ionamiento)?|residencial)$/.test(w));
+  const names = (area, v) => { const a = words(area), b = words(v); return a.length > 0 && b.length > 0 && (a.every((w) => b.includes(w)) || b.every((w) => a.includes(w))); };
+  const mapHit = async (address) => {
+    const hit = await bowmark.providers.google_maps.geocodeAddress({ address: `${address}, Zapopan, Jalisco, Mexico` }).catch((e) => (/could not resolve|lists no|has no|does not have|no place/i.test(String(e?.message)) ? null : { failed: true }));
+    if (hit?.failed) return hit;
+    // Tesistán and other towns of the municipality stand in Zapopan's place in their addresses.
+    if (!hit?.coordinates || !/Zapopan|\b45[012]\d\d\b/.test(hit.formattedAddress) || /different place/.test((hit.warnings ?? []).join(" "))) return null;
+    return { ...hit.coordinates, at: hit.formattedAddress, zip: /\b(4\d{4}) \p{L}/u.exec(hit.formattedAddress)?.[1] ?? "" };
+  };
+  const areas = new Map();
+  const middleOf = (area) => {
+    if (!areas.has(area)) areas.set(area, mapHit(area));
+    return areas.get(area);
+  };
+  // Zapopan has the same street name in several neighbourhoods, so a place found by its street and
+  // number counts only in the licence's own neighbourhood, by name or within a mile and a half.
+  const locate = async (street, area) => {
+    const { number, main } = houseNumber(street);
+    const known = (line) => new RegExp(`(^|\\D)${number}(\\D|$)`).test(line);
+    let failed = false, guess = null;
+    if (number) {
+      const body = jsonBody(await bowmark.read.page(`https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?${new URLSearchParams({ f: "json", countryCode: "MEX", maxLocations: "1", outFields: "Postal,Nbrhd,City", SingleLine: `${main}, ${area}, Zapopan, Jalisco` })}`).catch(() => null));
+      const quick = body?.candidates?.[0], line = text(quick?.address).split(", ")[0];
+      if (quick?.score >= 95 && quick.attributes.City === "Zapopan" && known(line) && names(area, quick.attributes.Nbrhd)) return { lat: quick.location.y, lng: quick.location.x, line, zip: text(quick.attributes.Postal) };
+      const hit = await mapHit(`${main}, ${area}`);
+      failed = !!hit?.failed;
+      const at = text(hit?.at).split(", ").find((x) => /\p{L}/u.test(x) && !/^\d{5} /.test(x) && known(x));
+      if (at) {
+        if (!area || names(area, hit.at)) return { ...hit, line: at };
+        const middle = await middleOf(area);
+        if (!middle?.lat) guess = { ...hit, line: at, unsure: true };
+        else if (Math.hypot((middle.lat - hit.lat) * 69, (middle.lng - hit.lng) * 64.6) < 1.5) return { ...hit, line: at };
+      }
+    }
+    const middle = area ? await middleOf(area) : null;
+    return middle?.lat ? middle : guess ?? { failed: failed || !!middle?.failed };
+  };
+  const rows = await each(food, 10, async (l) => {
+    if (Date.now() > stop) { late++; return null; }
+    const scan = await bowmark.read.page(l.scanUrl, { scanAreas: LICENCE_BOXES }).catch(() => null);
+    const { street, area, signs } = readLicence(text(scan?.content));
+    if (!street && !area) { unread++; return null; }
+    const at = await locate(street, area);
+    if (at.lat === undefined) { if (at.failed) unanswered++; else unplaced++; return null; }
+    const d = miles(at.lat, at.lng);
+    if (d > radiusMiles) return null;
+    if (!at.line) rough++;
+    if (at.unsure) unsure++;
+    // The map often leaves out the unit.
+    const { number, unit } = houseNumber(street);
+    const rest = at.line ? squash(at.line.slice(at.line.search(new RegExp(`(?<!\\d)${number}(?!\\d)`)) + number.length)) : "";
+    const line = !at.line ? capitals(street) : unit && !rest.includes((/\d+/.exec(unit)?.[0] ?? unit).toLowerCase()) ? `${at.line} ${capitals(unit)}` : at.line;
+    const holder = l.holderIsPerson ? capitals(l.holder) : l.holder;
+    const sign = signs.length ? `; approved sign: ${signs.join("; ")}` : "";
+    return { name: `New ${l.kind} (the licence gives no name)`, planned: true, record: l.number, street: line, address: [line, capitals(area)].filter(Boolean).join(", "), city: "Zapopan", region: "Jalisco", postalCode: at.zip, distanceMiles: Math.round(d * 10) / 10, event: `New business licence: ${l.activity.toLowerCase()}${sign}`, date: l.issued, owner: l.holderIsPerson ? holder : null, ownerTitle: l.holderIsPerson ? "Licence holder" : null, licensee: holder, phone: null, chain: /\boxxo\b/i.test(l.holder ?? ""), source: "City of Zapopan business licences" };
+  });
+  if (late) warnings.push(`${late} of ${food.length} Zapopan food licences were not read in the time a run has, the oldest first; ask a shorter span for them.`);
+  if (unread) warnings.push(`${unread} Zapopan licences are left out because their scan could not be read.`);
+  if (unanswered) warnings.push(`${unanswered} Zapopan licences are left out because the map did not answer; run it again for them.`);
+  if (unplaced) warnings.push(`${unplaced} Zapopan licences are left out because the map knows neither their address nor their neighbourhood.`);
+  if (rough) warnings.push(`${rough} Zapopan places are measured from the middle of their neighbourhood, because the map does not show their street number there.`);
+  if (unsure) warnings.push(`${unsure} Zapopan places are placed by street and number alone, because the map does not know their neighbourhood; check the address on the licence.`);
+  return rows.filter(Boolean);
+};
+// Read beside the map search below: each takes most of a minute.
+const zapopan = find === "openings" && inZapopan ? readZapopan() : null;
+zapopan?.catch(() => {});
+
 // ---- Anywhere without a public record: places whose first Google review is recent -----------
 // The boxes above take in neighbors with no record read (Ciudad Juárez, Oklahoma City, New Jersey).
 // `null` is a point outside the US; `undefined` is a lookup that failed, which changes nothing.
@@ -561,7 +682,19 @@ if (find === "openings" && (noRecords || outsideStates)) {
       add({ name: p.name, address: p.streetAddress || p.address, city: p.city ?? "", region: p.state || p.countryCode || "", postalCode: p.postalCode ?? "", distanceMiles: Math.round((p.distanceKm / 1.609344) * 10) / 10, event: "First Google review", date: p.firstReviewDate, owner: null, ownerTitle: null, phone: p.phone ?? null, source: "Google Maps reviews" });
     }
   });
-  warnings.push("No public record of new businesses is read here: these are places Google Maps shows whose first review is inside the window. A place with no review yet is not listed, and an older business only now being reviewed can be.");
+  warnings.push(`${inZapopan ? "Outside Zapopan's licences, no" : "No"} public record of new businesses is read here: ${inZapopan ? "the others" : "these"} are places Google Maps shows whose first review is inside the window. A place with no review yet is not listed, and an older business only now being reviewed can be.`);
+}
+if (zapopan) {
+  await source("zapopan-business-licences", async () => {
+    for (const row of await zapopan) {
+      // A place Google already shows at that very number and unit brings its name and phone.
+      const door = (v) => /\d.*/.exec(unaccented(text(v)).toLowerCase())?.[0].replace(/\b(loc(al)?|int(erior)?|num)\b/g, "").replace(/[^a-z0-9]+/g, "");
+      const streetWords = unaccented(row.street).toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 4);
+      const same = found.findIndex((g) => g.source === "Google Maps reviews" && door(row.street) && g.postalCode === row.postalCode && door(g.address.split(",")[0]) === door(row.street) && streetWords.some((w) => unaccented(g.address).toLowerCase().includes(w)));
+      if (same < 0) add(row);
+      else found[same] = { ...row, planned: false, name: found[same].name, phone: found[same].phone };
+    }
+  });
 }
 
 if (found.some((r) => r.region === "TX" || r.region === "FL")) warnings.push("Distances for Texas and Florida places are to the center of their ZIP code, so a radius of a few miles takes or leaves whole ZIP codes.");
@@ -573,7 +706,8 @@ if (areas.every((a) => a.status === "failed")) throw new Error(`Every source fai
 // ---- One row per place: the newest record leads, the others fill its blanks ----------
 // Pest citations are of places already open, chains included: the list is who to sell to.
 const key = (r) => {
-  if (r.region === "VIC" || r.region === "NSW") return [r.region, r.postalCode, r.address, r.source === "NSW Planning Portal" ? "" : r.name].join("|").toLowerCase().replace(/[^a-z0-9|]+/g, "");
+  if (r.record) return `${r.source}|${r.record}`;
+  if (["VIC", "NSW"].includes(r.region)) return [r.region, r.postalCode, r.address, r.source === "NSW Planning Portal" ? "" : r.name].join("|").toLowerCase().replace(/[^a-z0-9|]+/g, "");
   const words = text(r.address).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w && !/^(n|s|e|w|north|south|east|west)$/.test(w));
   return `${r.region}|${r.postalCode || r.city.toLowerCase()}|${words.slice(0, 2).join(" ").replace(/(\d+)(st|nd|rd|th)\b/g, "$1")}|${r.name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 5)}`;
 };
@@ -607,7 +741,7 @@ if (accounts.length) {
   }
 }
 // A planned place has no name to look up.
-out = out.map(({ chain, account, planned, ...r }) => (planned ? r : { ...r, contactsInput: { company: r.name, address: r.address, town: r.city, region: r.region, postalCode: r.postalCode } }));
+out = out.map(({ chain, account, planned, record, street: _, ...r }) => (planned ? r : { ...r, contactsInput: { company: r.name, address: r.address, town: r.city, region: r.region, postalCode: r.postalCode } }));
 if (total > out.length) warnings.push(`${total} places matched; the newest ${out.length} are returned. Raise input.limit (at most 500) or narrow the dates.`);
 // A point near a state line is only half covered, and an empty list must not read as none opening.
 if (find !== "openings" && usState && !["Illinois", "New York"].includes(usState)) warnings.push(`This point is in ${usState}. Pest citations are read for Chicago and New York City only.`);

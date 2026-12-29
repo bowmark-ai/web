@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b1487dd42f162a6f6710e102b9903d0ba17f3e9d8d487704a692b4c832bbab3b
-# 103 capabilities, 1370 providers, 8776 typed functions, 20 refused.
+# Manifest version: b4fc6113c1c0f78868b2b454174125e8f4569107e8bdbe0564ad38b7e430333a
+# 103 capabilities, 1371 providers, 8788 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -3317,6 +3317,14 @@ class Cap_read_ReadOptions_In(TypedDict):
     headers: NotRequired[bool]
     images: NotRequired[bool]
     pageMarkers: NotRequired[bool]
+    scanAreas: NotRequired[Sequence[Cap_read_ScanArea_In]]
+
+class Cap_read_ScanArea_In(TypedDict):
+    page: NotRequired[float]
+    left: float
+    top: float
+    right: float
+    bottom: float
 
 class Cap_read_ReadResult_Out(TypedDict):
     url: str
@@ -5188,6 +5196,86 @@ class Prv_aarp_AarpScamResults_Out_scamTypes_item_Out(TypedDict):
 
 class Prv_aarp_getScamReport_args_In(TypedDict):
     id: str
+
+class Prv_aarp_listStates_return_Out(TypedDict):
+    states: list[Prv_aarp_AarpState_Out]
+    coverage: Prv_aarp_ListCoverage_Out
+
+class Prv_aarp_AarpState_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+
+class Prv_aarp_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_aarp_getStatePage_args_In(TypedDict):
+    state: str
+
+class Prv_aarp_AarpStatePage_Out(TypedDict):
+    name: str
+    url: str
+    phone: str | None
+    email: str | None
+    address: str | None
+    offices: list[Prv_aarp_AarpStatePage_Out_offices_item_Out]
+    news: list[Prv_aarp_AarpSectionArticle_Out]
+    events: list[Prv_aarp_AarpEvent_Out]
+
+class Prv_aarp_AarpStatePage_Out_offices_item_Out(TypedDict):
+    name: str
+    url: str
+    details: list[str]
+
+class Prv_aarp_searchVideos_args_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    page: NotRequired[float]
+    pageSize: NotRequired[float]
+
+class Prv_aarp_AarpVideoResults_Out(TypedDict):
+    query: str
+    category: str | None
+    total: float
+    page: float
+    pageSize: float
+    pageCount: float
+    videos: list[Prv_aarp_AarpVideo_Out]
+
+class Prv_aarp_AarpVideo_Out(TypedDict):
+    title: str
+    url: str
+    description: str | None
+    category: str | None
+    durationSeconds: float | None
+    updated: str | None
+    thumbnail: str | None
+    playerUrl: str | None
+
+class Prv_aarp_listPodcastEpisodes_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    pageSize: NotRequired[float]
+
+class Prv_aarp_AarpPodcastEpisodes_Out(TypedDict):
+    show: str
+    total: float
+    page: float
+    pageSize: float
+    pageCount: float
+    episodes: list[Prv_aarp_AarpPodcastEpisode_Out]
+
+class Prv_aarp_AarpPodcastEpisode_Out(TypedDict):
+    title: str
+    url: str
+    episode: float | None
+    description: str | None
+    playerUrl: str | None
 
 class Prv_aarp_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -25771,6 +25859,46 @@ class Prv_cbs_sports_CbsSportsTeam_Out(TypedDict):
     wins: float | None
     losses: float | None
 
+class Prv_cbs_sports_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_cbs_sports_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_cbs_sports_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_cbs_sports_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_cbs_sports_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_cbs_sports_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_cbs_sports_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_cbs_sports_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_cbsnews_getAccount_return_Out(TypedDict):
     url: str
     fields: list[Prv_cbsnews_CbsNewsFormField_Out]
@@ -42733,6 +42861,23 @@ class Prv_drive_google_getSheetCsv_args_In(TypedDict):
 
 class Prv_drive_google_getPresentationText_args_In(TypedDict):
     fileId: str
+
+class Prv_drive_google_exportFile_args_In(TypedDict):
+    fileId: str
+    format: NotRequired[str]
+
+class Prv_drive_google_DriveExportedFile_Out(TypedDict):
+    fileId: str
+    format: str | None
+    file: Prv_drive_google_DriveExportedFile_Out_file_Out
+
+class Prv_drive_google_DriveExportedFile_Out_file_Out(TypedDict):
+    id: str
+    name: str
+    contentType: str
+    bytes: float
+    url: str
+    expiresAt: str
 
 class Prv_dropbox_shareWithPeople_input_In(TypedDict):
     file: NotRequired[str]
@@ -126733,6 +126878,91 @@ class Prv_tesla_teslaVehicle_Out(TypedDict):
     isDemo: bool
     options: list[Prv_tesla_teslaOption_Out]
 
+class Prv_texas_gov_getSearchSummary_args_In(TypedDict):
+    query: str
+
+class Prv_texas_gov_texasGovSearchSummary_Out(TypedDict):
+    answer: str | None
+    sources: list[Prv_texas_gov_texasGovSearchSummary_Out_sources_item_Out]
+    results: list[Prv_texas_gov_texasGovSearchResult_Out]
+    skippedReasons: list[str]
+
+class Prv_texas_gov_texasGovSearchSummary_Out_sources_item_Out(TypedDict):
+    title: str
+    url: str
+
+class Prv_texas_gov_texasGovSearchResult_Out(TypedDict):
+    title: str
+    url: str
+    snippet: str
+
+class Prv_texas_gov_searchOpenData_args_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_texas_gov_texasGovDatasetSearch_Out(TypedDict):
+    total: float | None
+    datasets: list[Prv_texas_gov_texasGovDataset_Out]
+    coverage: Prv_texas_gov_ListCoverage_Out
+
+class Prv_texas_gov_texasGovDataset_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    attribution: str | None
+    updatedAt: str | None
+    dataUpdatedAt: str | None
+    columnNames: list[str]
+    url: str
+
+class Prv_texas_gov_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_texas_gov_texasGovDatasetDetail_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    license: str | None
+    attribution: str | None
+    tags: list[str]
+    createdAt: str | None
+    dataUpdatedAt: str | None
+    columns: list[Prv_texas_gov_texasGovDatasetColumn_Out]
+    url: str
+
+class Prv_texas_gov_texasGovDatasetColumn_Out(TypedDict):
+    fieldName: str
+    label: str | None
+    type: str | None
+    description: str | None
+
+class Prv_texas_gov_queryOpenData_args_In(TypedDict):
+    datasetId: str
+    select: NotRequired[str]
+    where: NotRequired[str]
+    group: NotRequired[str]
+    order: NotRequired[str]
+    q: NotRequired[str]
+    filters: NotRequired[Mapping[str, str | float]]
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_texas_gov_texasGovDatasetRows_Out(TypedDict):
+    datasetId: str
+    rows: list[Mapping[str, Any]]
+    soql: Mapping[str, str]
+    coverage: Prv_texas_gov_ListCoverage_Out
+
 class Prv_texas_gov_listFaqs_args_In(TypedDict):
     categoryId: NotRequired[str]
     query: NotRequired[str]
@@ -126895,11 +127125,6 @@ class Prv_texas_gov_texasGovSearchPage_Out(TypedDict):
     results: list[Prv_texas_gov_texasGovSearchResult_Out]
     totalResults: float | None
     nextPageToken: NotRequired[str]
-
-class Prv_texas_gov_texasGovSearchResult_Out(TypedDict):
-    title: str
-    url: str
-    snippet: str
 
 class Prv_texas_lottery_TexasLotteryDrawsArgs_In(TypedDict):
     game: Literal["powerball"] | Literal["megamillions"] | Literal["lottotexas"] | Literal["texastwostep"] | Literal["cashfive"]
@@ -147727,6 +147952,34 @@ class Prv_youtube_login_return_Out(TypedDict):
     expiresAt: str
     warnings: NotRequired[list[str]]
 
+class Prv_zapopan_gob_mx_zapopan_gob_mxBusinessLicencesArgs_In(TypedDict):
+    since: str
+    until: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_zapopan_gob_mx_zapopan_gob_mxLicences_Out(TypedDict):
+    licences: list[Prv_zapopan_gob_mx_zapopan_gob_mxLicence_Out]
+    total: float
+    listedThrough: str | None
+    coverage: Prv_zapopan_gob_mx_ListCoverage_Out
+
+class Prv_zapopan_gob_mx_zapopan_gob_mxLicence_Out(TypedDict):
+    number: str
+    activity: str
+    holder: str | None
+    holderIsPerson: bool
+    issued: str
+    scanUrl: str
+
+class Prv_zapopan_gob_mx_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_zen_planner_FindStudioArgs_In(TypedDict):
     query: str
 
@@ -151679,6 +151932,24 @@ class Prv_aarp(Protocol):
 
     async def getScamReport(self, args: Prv_aarp_getScamReport_args_In, /) -> Prv_aarp_AarpScamReport_Out:
         """Reads one report from AARP's scam-tracking map by its id."""
+
+    async def listStates(self, /) -> Prv_aarp_listStates_return_Out:
+        """Lists AARP's state pages (states, DC, Puerto Rico, Virgin Islands) with their links."""
+
+    async def getStatePage(self, args: Prv_aarp_getStatePage_args_In, /) -> Prv_aarp_AarpStatePage_Out:
+        """Reads one AARP state page: phone, email and address, offices, the newest local articles
+        and upcoming events.
+        """
+
+    async def searchVideos(self, args: Prv_aarp_searchVideos_args_In | None = None, /) -> Prv_aarp_AarpVideoResults_Out:
+        """Finds AARP videos by keyword or category, newest first, with title, description, length
+        and player link.
+        """
+
+    async def listPodcastEpisodes(self, args: Prv_aarp_listPodcastEpisodes_args_In | None = None, /) -> Prv_aarp_AarpPodcastEpisodes_Out:
+        """Lists episodes of AARP's The Perfect Scam podcast, newest first, with summary, page and
+        player links.
+        """
 
     async def signup(self, args: Any, /) -> Prv_aarp_signup_return_u0_Out | Prv_aarp_signup_return_u1_Out | Prv_aarp_signup_return_u2_Out | Prv_aarp_signup_return_u3_Out:
         """Makes a NEW AARP account with the person's own email and password, in a session. Pauses
@@ -159766,12 +160037,12 @@ class Prv_cal_com(Protocol):
     async def findProfiles(self, name: str, company: str | None = None, /) -> Prv_cal_com_CalComFindProfilesResult_Out:
         """Finds a person's own Cal.com page from their full name, and optionally their company
         (pass it). Checks the slug shapes that measured reliable (first-last, firstlast,
-        lastfirst, first-company, firstcompany, last-company, and the bare company slug — which
-        often belongs to a stranger, so read `ownerName`) and returns each page that exists with
-        its own title, the owner name the title states, `nameMatches`, and the page's own meta
-        description (where a page names the owner's role and company). A match is a GUESS: a
-        namesake passes, so tie the page to the company before relying on it. Works on pages no
-        search engine has indexed.
+        lastfirst, first-company, firstcompany, last-company, first-last-company, and the bare
+        company slug — which often belongs to a stranger, so read `ownerName`) and returns each
+        page that exists with its own title, the owner name the title states, `nameMatches`, and
+        the page's own meta description (where a page names the owner's role and company). A
+        match is a GUESS: a namesake passes, so tie the page to the company before relying on
+        it. Works on pages no search engine has indexed.
         """
 
 class Prv_calendly(Protocol):
@@ -160975,6 +161246,18 @@ class Prv_cbs_sports(Protocol):
     async def scoreboard(self, args: Prv_cbs_sports_ScoreboardArgs_In | None = None, /) -> list[Prv_cbs_sports_CbsSportsGame_Out]:
         """CBS Sports' current all-sports homepage scoreboard — each matchup's teams, records,
         current status and broadcast.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_cbs_sports_signup_return_u0_Out | Prv_cbs_sports_signup_return_u1_Out | Prv_cbs_sports_signup_return_u2_Out | Prv_cbs_sports_signup_return_u3_Out:
+        """Makes a NEW CBS Sports scores account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_cbs_sports_confirmSignup_return_u0_Out | Prv_cbs_sports_confirmSignup_return_u1_Out | Prv_cbs_sports_confirmSignup_return_u2_Out | Prv_cbs_sports_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_cbsnews(Protocol):
@@ -168424,9 +168707,10 @@ class Prv_drafthouse(Protocol):
 class Prv_drive_google(Protocol):
     """The caller's own Google Drive: account and quota, search files, read metadata and
     comments, create folders and empty Docs/Sheets/Slides, rename, move, trash, restore,
-    star, comment, and export Docs/Sheets/Slides as text. It creates an empty Google Sheet
-    but does not write cells; getSheetCsv only reads one. Requires the caller signed in to
-    Google.
+    star, comment, export Docs/Sheets/Slides as text, and export a Sheet as .xlsx (every
+    tab), a Doc as .docx or PDF, Slides as .pptx, or download any uploaded file, as a file
+    link. It creates an empty Google Sheet but does not write cells; getSheetCsv only reads
+    one. Requires the caller signed in to Google.
     """
 
     async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_drive_google_DriveAccount_Out:
@@ -168509,6 +168793,12 @@ class Prv_drive_google(Protocol):
     async def getPresentationText(self, args: Prv_drive_google_getPresentationText_args_In, opts: ConnectionOption | None = None, /) -> Prv_drive_google_DriveExport_Out:
         """Exports a Google Slides presentation as plain text (up to 2 MB). Requires the caller
         signed in to Google.
+        """
+
+    async def exportFile(self, args: Prv_drive_google_exportFile_args_In, opts: ConnectionOption | None = None, /) -> Prv_drive_google_DriveExportedFile_Out:
+        """Exports a Google Sheet as .xlsx with every tab (or a Doc as .docx/PDF, Slides as
+        .pptx/PDF), or downloads an uploaded file as it is, saved to the run's files with a
+        download link (up to 50 MB). Requires the caller signed in to Google.
         """
 
 class Prv_dropbox(Protocol):
@@ -173646,22 +173936,23 @@ class Prv_g2(Protocol):
         With a `limit` the read goes on until no unread feed can hold a newer review than the
         last one it returns, so `limit: 5` is one request, 20 to 50 are 6 to 35 on a big product
         (Notion, Slack), and a few hundred usually end before that: `newestProven` says how many
-        of `reviews`, from the first, are proven to be the newest, and a warning says why it is
-        not all of them. `newest: false` skips that proof: any recent `limit` reviews, after one
-        to a few requests. One call reads feeds for 22-40 s, fitted to what its run has left (up
-        to 45 s when it is the run's only G2 call, has a `limit` and will finish by then; or for
-        `timeoutMs` less 3 s) and returns `coverage.nextCursor` when feeds are left; pass it
-        back as `{ after }` (alone, or with the same product) for the rest, which returns only
-        reviews not returned before. A `limit` cut also carries a cursor. Takes a G2 product URL
-        (product page, reviews page or a single review URL — `{ url }`) or `{ slug }`, an
-        optional `stars` filter (whole stars 1-5, one number or an array; G2's own buckets, so 5
-        also returns 4.5-star reviews and 1 returns 0-1), an optional `limit` (1-500, default
-        all), `newest`, `after` (a `coverage.nextCursor`) and `timeoutMs` (this call's deadline,
-        4000 or more). Returns `product` { slug, name, url } — the CURRENT slug, so a renamed
-        product comes back under its new one — and `reviews`, each with id, url, title, rating
-        (0-5, half stars), publishedAt (ISO), reviewer { name, role, companySize, industry }
-        ("Verified User" when anonymous), likes, dislikes, problemsSolved, recommendations and
-        every question/answer pair verbatim. `coverage` says whether the walk is complete
+        of `reviews`, from the first, are proven to be the newest; when your `limit` comes back
+        full, that field is the only mention of an order not fully proven (no warning). `newest:
+        false` skips that proof: any recent `limit` reviews, after one to a few requests. One
+        call reads feeds for 22-40 s, fitted to what its run has left (up to 45 s when it is the
+        run's only G2 call, has a `limit` and will finish by then; or for `timeoutMs` less 3 s)
+        and returns `coverage.nextCursor` when feeds are left; pass it back as `{ after }`
+        (alone, or with the same product) for the rest, which returns only reviews not returned
+        before. A `limit` cut also carries a cursor. Takes a G2 product URL (product page,
+        reviews page or a single review URL — `{ url }`) or `{ slug }`, an optional `stars`
+        filter (whole stars 1-5, one number or an array; G2's own buckets, so 5 also returns
+        4.5-star reviews and 1 returns 0-1), an optional `limit` (1-500, default all), `newest`,
+        `after` (a `coverage.nextCursor`) and `timeoutMs` (this call's deadline, 4000 or more).
+        Returns `product` { slug, name, url } — the CURRENT slug, so a renamed product comes
+        back under its new one — and `reviews`, each with id, url, title, rating (0-5, half
+        stars), publishedAt (ISO), reviewer { name, role, companySize, industry } ("Verified
+        User" when anonymous), likes, dislikes, problemsSolved, recommendations and every
+        question/answer pair verbatim. `coverage` says whether the walk is complete
         (`stopReason: "complete"`); `warnings` names a feed that failed (the cursor reads it
         again), one still full after every filter, or that a full feed was split by company
         size, region or role, which can leave a few reviews out (`coverage.partial` is then
@@ -205417,6 +205708,30 @@ class Prv_texas_gov(Protocol):
     (public pages only).
     """
 
+    async def getSearchSummary(self, args: Prv_texas_gov_getSearchSummary_args_In, /) -> Prv_texas_gov_texasGovSearchSummary_Out:
+        """Asks Texas.gov's AI Summary search a plain question and returns the site's generated
+        answer (markdown; null when it declines, with `skippedReasons`), the pages it cites and
+        the matching search results. Public, no account.
+        """
+
+    async def searchOpenData(self, args: Prv_texas_gov_searchOpenData_args_In, /) -> Prv_texas_gov_texasGovDatasetSearch_Out:
+        """Searches the Texas Open Data Portal (data.texas.gov) for datasets by keyword, returning
+        each dataset's id (for getDataset and queryOpenData), name, agency, description and
+        column names. `limit` 1-50; pass `coverage.nextCursor` back as `after`. Public, no
+        account.
+        """
+
+    async def getDataset(self, datasetId: str, /) -> Prv_texas_gov_texasGovDatasetDetail_Out:
+        """Returns one data.texas.gov dataset by id or URL: description, publishing agency,
+        licence, update dates and every column's SoQL field name and type. Public, no account.
+        """
+
+    async def queryOpenData(self, args: Prv_texas_gov_queryOpenData_args_In, /) -> Prv_texas_gov_texasGovDatasetRows_Out:
+        """Reads rows of one data.texas.gov table by dataset id with SoQL `select`, `where`,
+        `group`, `order`, `q` full-text or exact-match `filters`; `limit` 1-5000, pass
+        `coverage.nextCursor` back as `after`. Public, no account.
+        """
+
     async def listFaqs(self, args: Prv_texas_gov_listFaqs_args_In, /) -> Prv_texas_gov_texasGovFaqPage_Out:
         """Lists Texas.gov FAQs with their full answers, links and categories, either one category
         (`categoryId` from listFaqCategories) or a keyword `query`. `perPage` 10, 15, 25, 50 or
@@ -215232,6 +215547,15 @@ class Prv_youtube(Protocol):
         and can be changed later with `bm.connections.update(id, …)`.
         """
 
+class Prv_zapopan_gob_mx(Protocol):
+    """New business licences in Zapopan, Mexico, with the holder's name."""
+
+    async def businessLicences(self, args: Prv_zapopan_gob_mx_zapopan_gob_mxBusinessLicencesArgs_In, /) -> Prv_zapopan_gob_mx_zapopan_gob_mxLicences_Out:
+        """Lists the new business licences the city of Zapopan, Mexico issued between two dates,
+        with the holder's name, the line of business and the scanned licence that shows the
+        address.
+        """
+
 class Prv_zen_planner(Protocol):
     """Zen Planner is fitness and yoga studio management software for scheduling classes and
     bookings.
@@ -217119,6 +217443,7 @@ class BowmarkProviders(Protocol):
     youku: Prv_youku
     yourarborhome: Prv_yourarborhome
     youtube: Prv_youtube
+    zapopan_gob_mx: Prv_zapopan_gob_mx
     zen_planner: Prv_zen_planner
     zennioptical: Prv_zennioptical
     zenoti: Prv_zenoti
