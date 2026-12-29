@@ -97,8 +97,8 @@ export interface LocalOptions {
   /** An HTTP proxy every request of the run leaves through, `http://user:pass@host:port`:
    * for a caller whose own address a site refuses (a cloud function's datacenter IP). HTTPS
    * goes as a CONNECT tunnel to the address this process checked, so the TLS handshake (the
-   * fingerprint) stays this process's own. Needs `@bowmark/fingerprint`; plain http is
-   * refused rather than sent around it. */
+   * fingerprint) stays this process's own: Chrome's with `@bowmark/fingerprint`, Node's
+   * without it. Plain http is refused rather than sent around it. */
   proxy?: string;
 }
 
@@ -948,12 +948,19 @@ async function pinnedAddresses(
  * deflate and br itself, and stops reading past the body cap. */
 export async function nodeSender(
   resolve?: Resolve,
-  /** Test seam: stand-ins for `node:http`, `node:https` and `node:zlib`. */
-  modules?: { http?: Any; https?: Any; zlib?: Any },
+  /** Test seam: stand-ins for `node:http`, `node:https`, `node:zlib`, `node:net`, `node:tls`. */
+  modules?: { http?: Any; https?: Any; zlib?: Any; net?: Any; tls?: Any },
+  /** HTTPS through the pinning proxy (and so through the caller's `proxy` chained behind it):
+   * the TLS handshake is still this process's own, end to end to the site. Plain http is the
+   * caller's to refuse (`refusePlainWithProxy`). */
+  opts: { via?: PinningProxy } = {},
 ): Promise<Sender> {
   const http = modules?.http ?? (await nodeModule("node:http"));
   const https = modules?.https ?? (await nodeModule("node:https"));
   const zlib = modules?.zlib ?? (await nodeModule("node:zlib"));
+  const via = opts.via;
+  const net = via ? (modules?.net ?? (await nodeModule("node:net"))) : null;
+  const tls = via ? (modules?.tls ?? (await nodeModule("node:tls"))) : null;
   const lookupAll = resolve ?? (await defaultResolve());
   return async (req) => {
     const literal = ipLiteral(req.url);
@@ -961,6 +968,52 @@ export async function nodeSender(
     const cap = req.maxBodyBytes ?? LOCAL_BODY_CAP_BYTES;
     const pinned = await pinnedAddresses(req.url, lookupAll, req.allow, req.scope);
     const lib = req.url.protocol === "https:" ? https : http;
+    const tunnelled = via && req.url.protocol === "https:";
+    const hostPort = `${host.includes(":") ? `[${host}]` : host}:${req.url.port || "443"}`;
+    const started = Date.now();
+    if (tunnelled) via.pin(hostPort, pinned);
+    // The connection: a CONNECT to the pinning proxy, then TLS over it to the site's name.
+    const createConnection = tunnelled
+      ? (_o: unknown, oncreate: (err: Error | null, sock?: Any) => void) => {
+          const proxyUrl = new URL(via.url);
+          const auth = `Basic ${btoa(`${decodeURIComponent(proxyUrl.username)}:${decodeURIComponent(proxyUrl.password)}`)}`;
+          const sock = net.connect({ host: "127.0.0.1", port: Number(proxyUrl.port) });
+          let buf = "";
+          const failed = (fallback: string) => {
+            sock.destroy();
+            const why = via.notSentSince(hostPort, started);
+            oncreate(
+              why && /^refused: /.test(why)
+                ? new RelayRefusal(why.replace(/^refused: /, ""))
+                : new RelayNotSent((why ?? fallback).replace(/^not sent: /, "")),
+            );
+          };
+          sock.once("connect", () =>
+            sock.write(
+              `CONNECT ${hostPort} HTTP/1.1\r\nHost: ${hostPort}\r\nProxy-Authorization: ${auth}\r\n\r\n`,
+            ),
+          );
+          const onData = (chunk: Uint8Array) => {
+            buf += new TextDecoder("latin1").decode(chunk);
+            const end = buf.indexOf("\r\n\r\n");
+            if (end < 0) {
+              if (buf.length > 16_384) {
+                sock.off("data", onData);
+                failed("the local tunnel sent no answer");
+              }
+              return;
+            }
+            sock.off("data", onData);
+            if (!/^HTTP\/1\.[01] 200[ \r]/.test(buf)) {
+              failed("the proxy did not open a tunnel");
+              return;
+            }
+            oncreate(null, tls.connect({ socket: sock, servername: literal ? undefined : host }));
+          };
+          sock.on("data", onData);
+          sock.on("error", () => failed("could not reach the local tunnel"));
+        }
+      : undefined;
     return new Promise<RawResponse>((resolveRes, reject) => {
       let settled = false;
       const done = (fn: () => void) => {
@@ -981,7 +1034,12 @@ export async function nodeSender(
             ...(req.body ? { "content-length": String(req.body.length) } : {}),
           },
           servername: literal ? undefined : host,
-          agent: false,
+          // Through the tunnel, a one-request agent whose only way to connect is the tunnel:
+          // `createConnection` on the request itself is ignored once any agent is set, and
+          // `agent: false` sets one, which would dial the site straight from this machine.
+          agent: createConnection
+            ? Object.assign(new https.Agent({ keepAlive: false }), { createConnection })
+            : false,
           // The connection's own lookup is answered from the checked addresses only.
           lookup: (_h: string, opts: { all?: boolean }, cb: (...a: unknown[]) => void) => {
             if (opts?.all) cb(null, pinned);
@@ -1551,9 +1609,11 @@ export async function openLocalRelay(opts: {
         plain: limits.proxy ? refusePlainWithProxy(limits.proxy) : plain,
       });
     } else if (limits.proxy) {
-      throw new LocalOptionError(
-        "local.proxy needs @bowmark/fingerprint installed (npm i @bowmark/fingerprint): without it requests would leave from this machine, not the proxy.",
-      );
+      // No add-on: plain Node, still through the address check and then the caller's proxy.
+      pinning = await startPinningProxy(resolve, undefined, limits.allow, limits.proxy);
+      const tunnelled = await nodeSender(resolve, undefined, { via: pinning });
+      const refusePlain = refusePlainWithProxy(limits.proxy);
+      send = (req) => (req.url.protocol === "http:" ? refusePlain(req) : tunnelled(req));
     } else send = plain;
   }
   // With no add-on, a request that expects a Chrome fingerprint gets a plain-Node answer

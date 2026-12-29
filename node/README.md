@@ -214,7 +214,8 @@ res.localClient; // "node-fetch", or "fingerprint" with the add-on below
   address first and then asks YOUR proxy to `CONNECT` to that checked address (never the name), so
   the site sees the proxy's address and `@bowmark/fingerprint`'s own TLS handshake end to end.
   Only `http://` proxies (the tunnel keeps the site's HTTPS encrypted); plain `http:` requests are
-  refused rather than sent around it, and without `@bowmark/fingerprint` the run refuses to open.
+  refused rather than sent around it. Without `@bowmark/fingerprint` the plain Node sender tunnels
+  through the same pinning proxy, so `https:` still reaches the site only through your proxy.
   Your proxy refusing the credential or not answering is `not sent:` (the site was never asked),
   named by `host:port` only. The URL never leaves your process. `diagnose()` still measures this
   machine's own address.
@@ -223,6 +224,22 @@ res.localClient; // "node-fetch", or "fingerprint" with the add-on below
   await run(`return await bowmark.providers.hilton.getHotel({ ctyhocn: "NYCMHHH" })`, {
     egress: "local",
     local: { proxy: process.env.RESIDENTIAL_PROXY_URL },
+  });
+  ```
+
+- **`run(script, { proxy })` sends every request of the run through your own proxy**, hosted or
+  local. With `egress: "local"` it is the same as `local.proxy` (an `http://` URL, kept in your
+  process). Without it, Bowmark's servers take the URL or a saved secret's name
+  (`{ secret: "MY_PROXY" }`), hold it for that run only, and reach your proxy from one of their
+  own fixed addresses, so your proxy never sees a Bowmark server. If your proxy fails, the run
+  fails and says so: nothing is sent any other way. Allowed proxy ports are 80, 443, 1080, 3128,
+  8000, 8080 and 8888. It cannot be combined with another `egress`, and `"local-first"` is refused
+  because it would fall back. The envelope carries `egressRoute: "caller-proxy"`; the proxy's
+  host and login never appear in it.
+
+  ```ts
+  await run(`return await bowmark.read.page({ url: "https://example.com" })`, {
+    proxy: { secret: "MY_PROXY" },
   });
   ```
 

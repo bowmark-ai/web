@@ -373,6 +373,27 @@ def _describe_value(value: object) -> str:
     return "a list" if isinstance(value, list) else f"a {type(value).__name__}"
 
 
+def _check_proxy_option(proxy: object, egress: str | None) -> None:
+    """Refuse ``proxy`` beside an option it cannot go with. Never quotes the value: it
+    holds a password."""
+    if egress is not None and egress != "default":
+        raise BowmarkError(
+            f'run() takes proxy only with egress "default" or none, and egress is "{egress}". '
+            "A run with your proxy sends every request through it and nothing else.",
+            code="run_proxy_option_invalid",
+        )
+    is_secret = (
+        isinstance(proxy, Mapping)
+        and set(proxy.keys()) == {"secret"}
+        and isinstance(proxy.get("secret"), str)
+    )
+    if not isinstance(proxy, str) and not is_secret:
+        raise BowmarkError(
+            'run() takes proxy as a URL ("http://user:pass@host:port") or {"secret": "<name>"}.',
+            code="run_proxy_option_invalid",
+        )
+
+
 async def run(
     script: str,
     *,
@@ -384,6 +405,7 @@ async def run(
     idempotent: bool = False,
     max_seconds: int | None = None,
     egress: str | None = None,
+    proxy: str | Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     """Run a SCRIPT, as a string, in our sandbox — the agent path.
 
@@ -408,10 +430,19 @@ async def run(
     ``running``. ``egress`` is the HTTP body's field: ``"default"``, ``"link"`` or
     ``"link-first"``, ``"rotating"``.
 
+    ``proxy`` is your own proxy: a URL ``"http://user:pass@host:port"`` (``http://``,
+    ``https://`` or ``socks5://``) or ``{"secret": "<name>"}`` naming a secret you saved
+    that holds one. Every request of the run goes through it, reached from one of Bowmark's
+    own fixed addresses, and if it fails the run fails: nothing is sent any other way. It is
+    refused beside an ``egress`` other than ``"default"``, before anything is sent. The
+    envelope then carries ``egressRoute: "caller-proxy"``.
+
     A NON-string is refused before anything is sent. A callable does not serialize, so
     it reached the server as a missing ``script`` and came back as an envelope telling
     you to send raw HTTP. A function belongs in ``session()``.
     """
+    if proxy is not None:
+        _check_proxy_option(proxy, egress)
     if not isinstance(script, str):
         raise BowmarkError(
             f"run() takes the script as a STRING, and got {_describe_value(script)}. "
@@ -435,6 +466,7 @@ async def run(
         idempotent=idempotent,
         max_seconds=max_seconds,
         egress=egress,
+        proxy=proxy,
     )
 
 

@@ -5636,6 +5636,7 @@
 = e5e3adc1 get_city_guide#c0e957e8 get_geographical_indications#1fac6d4b get_local_services_directory#70aed49c plan_trip_experience#b3821b95 search_events_and_tickets#4f0668c0 search_places#9ec95dba
 = e5e4fbe7 get_content#bae26b4c get_site_info#a6449078 search_content#d6191588
 = e5ebbe10 search-documentation#c3af5b54
+= e5ed2ee9 getForecast
 = e5fa0fca biz_address_companies#2c3c0954 biz_brand_companies#92427e40 biz_brand_get#2e2188d0 biz_brand_holders#6acbe244 biz_brand_patents#f8386d42 biz_changes_since#83cf520e biz_companies_by_okved#9158925a biz_company_founders#4996fff9 biz_company_history#8534422b biz_counterparty_risk#e97609c7 biz_enforcements#9f164ec2 biz_finances#e5d42234 biz_find_company#e20d0c6c biz_find_ie#d3a9d706 biz_find_person#94075295 biz_ie_brands#45293572 biz_inspections#076a0463 biz_licenses_for#5b26919f biz_msp_support#076a0463 biz_narrative#cf844e8c biz_patent_by_author#9bfa39dd biz_patent_get#2ced9c30 biz_patent_holder_resolve#2ac5d198 biz_patent_recent#acf3d1dd biz_patent_search#885fb1d1 biz_patents_for#c586456a biz_patents_in_ipc#ecadbdfd biz_recent_mna#b5a380f5 biz_reviews_for#a578e744 biz_reviews_recent#d73d1d79 biz_search#13d7acfd biz_segment_count#697bb180 biz_segment_preview#5a3257a1 biz_software_registry_for#ff56d4b6 biz_software_registry_get#5934419f biz_software_registry_search#f2326820
 = e609e15a createCart#50771620 getChatData#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c getTrackingData#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#a03a732a listProductBrands#8fdd49a8 read#e5f6a260 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
 = e60daa1e convert-base#48246d76 convert-numeral#63cc0eaf equation-image#2edb1f9d gcf-lcm#c0c6ad8e number-facts#4adae921 number-lists#90046465 number-properties#a99e0f16 number-theory-check#27b515ca pi-digits#d4ace590 spell-number#e81b4ed6
@@ -100833,7 +100834,6 @@ gotham-city-limit.myshopify.com	a9af6443
 gothamcentralcomics.com	a8234137
 gothic-grace.myshopify.com	a9af6443
 gothic-shop.net	05a9bb9e
-gothicfairy.ro	357f4ac8
 gothichoney.com	bb34c1bd
 gothichorrorstories.com	bb34c1bd
 gothlolibeauty.myshopify.com	a9af6443
@@ -129609,6 +129609,7 @@ methodracewheels.com	bbc58b40
 meticuloushome.com	bbc58b40
 metlife.com	3e2fd546
 metmo.co.uk	bbc58b40
+metoffice.gov.uk	e5ed2ee9
 metoliusclimbing.com	bbc58b40
 metoprint.com	bb34c1bd
 metoy.shop	05a9bb9e
@@ -184912,7 +184913,7 @@ vine-branchflorist.myshopify.com	a9af6443
 vine-wine.co.uk	05a9bb9e
 vineandbadger.com.au	05a9bb9e
 vineapparel.com	97e5c747
-vinegarsyndrome.com	a8234137
+vinegarsyndrome.com	61e64875
 vinelandgrowers.com	bb34c1bd
 vineleavespress.myshopify.com	a9af6443
 vinesmarket.com	bbc58b40

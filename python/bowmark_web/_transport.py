@@ -383,6 +383,7 @@ async def post_run(
     idempotent: bool = False,
     max_seconds: int | None = None,
     egress: str | None = None,
+    proxy: str | Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     """The string surface. Returns the ENVELOPE rather than raising, because a script
     is composite: a ``needs_user`` or an ``error`` is a fact about the run that a
@@ -396,6 +397,8 @@ async def post_run(
         body["maxSeconds"] = max_seconds
     if egress is not None:
         body["egress"] = egress
+    if proxy is not None:
+        body["proxy"] = proxy if isinstance(proxy, str) else dict(proxy)
     return await _post_run_body(client, body, retry_transport=idempotent)
 
 

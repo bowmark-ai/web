@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 921ee8150317c13c07e4c46a428bec0d62205bcc40e854ce1ccc44fc18144fdd
-// 8805 checked, 20 unchecked.
+// Manifest version: 5591b8b1e0e6fb8c878dcab2dc78cb196a5205654f50ef26bd4017108216793e
+// 8806 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "921ee8150317c13c07e4c46a428bec0d62205bcc40e854ce1ccc44fc18144fdd",
+  "version": "5591b8b1e0e6fb8c878dcab2dc78cb196a5205654f50ef26bd4017108216793e",
   "units": {
     "address_validation": {
       "defs": {
@@ -31421,11 +31421,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "02da82fa0e4004fd",
-        "listBaublebarCollections": "f69a92bb50484063",
-        "listBaublebarProducts": "0ec779700b0b321f",
-        "getBaublebarProduct": "abe324c550ae1b29",
-        "getBaublebarCheckoutLink": "34dd0427bac7a2e2"
+        "search": "c920b805752657bd",
+        "listBaublebarCollections": "bd57ab37c8c2cabe",
+        "listBaublebarProducts": "41284db7c62b7954",
+        "getBaublebarProduct": "2d84a16f029ae71d",
+        "getBaublebarCheckoutLink": "bf79e846bee505e3"
       }
     },
     "providers.bbc": {
@@ -181862,6 +181862,23 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "findDentists": "04bf27b7651b5d7f"
+      }
+    },
+    "providers.metoffice_gov_uk": {
+      "defs": {},
+      "functions": {
+        "getForecast": [
+          {
+            "name": "place",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getForecast": "cee4c8c600ac64f6"
       }
     },
     "providers.metricconversiontools": {

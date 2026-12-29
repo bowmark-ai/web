@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 921ee8150317c13c07e4c46a428bec0d62205bcc40e854ce1ccc44fc18144fdd
-// 103 capabilities, 1372 providers, 8833 typed functions, 20 refused.
+// Manifest version: 5591b8b1e0e6fb8c878dcab2dc78cb196a5205654f50ef26bd4017108216793e
+// 103 capabilities, 1373 providers, 8834 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,212 sites under bowmark.sites, 692,145 functions, sharing 7,088 interface(s).
 //
@@ -24512,17 +24512,6 @@ interface BaublebarProduct {
   shipBy: string | null; // The literal made-to-order ship-by date as rendered right now, e.g. "9/11/26", or null.
 }
 
-interface BaublebarSearchHit {
-  handle: string;
-  title: string;
-  vendor: string;
-  url: string;
-  optionNames: string[];
-  variants: BaublebarVariant[]; // Every variant with its id (what a cart permalink takes), price in cents and live stock.
-  inStock: boolean;
-  images: string[];
-}
-
 interface BaublebarCatalogueRow {
   handle: string;
   title: string;
@@ -24554,12 +24543,10 @@ interface BaublebarCheckoutLink {
    */
   interface Unit {
     /**
-     * Free-text product search on BaubleBar — "earrings", "gold hoops", "initial necklace" — in
-     * the store's own relevance order, each hit carrying every variant with its id, price and live
-     * stock. The entry door from a shopper's words straight to products; at most 10 hits (the
-     * storefront's own predictive-search cap).
+     * Search BaubleBar in relevance order for up to 10 products with stock, images and price
+     * ranges in USD. Call getBaublebarProduct(handle) for variants.
      */
-    search(query: string, opts?: {inStockOnly?: boolean, limit?: number}): Promise<BaublebarSearchHit[]>;
+    search(query: string, opts?: {inStockOnly?: boolean, limit?: number}): Promise<BaublebarCatalogueRow[]>;
 
     /**
      * The entry door: reads BaubleBar's own published list of collections — e.g. "Tennis
@@ -125867,6 +125854,42 @@ interface MetlifeDentistSearch {
      * practice `name`, `limit`, `offset`. Does not check a patient's eligibility or a claim.
      */
     findDentists(args: MetlifeFindDentistsArgs): Promise<MetlifeDentistSearch>;
+  }
+}
+
+declare namespace BowmarkProvider_metoffice_gov_uk {
+  // ── Met Office — the unit's own declarations, verbatim ──
+interface MetofficeDay {
+  date: string;
+  summary: string;
+  highC: number | null; // daytime maximum, Celsius
+  lowC: number | null; // night minimum, Celsius
+  feelsLikeC: number | null;
+  precipitation: string | null; // the site's words
+  maxGustMph: number | null;
+}
+
+interface MetofficeForecast {
+  place: string;
+  region: string; // the county or council area the site shows
+  url: string; // the Met Office forecast page
+  days: MetofficeDay[]; // today first
+  otherPlaces: string[]; // other places of this name; pass one as "Town, Region"
+}
+
+  /**
+   * Met Office (metoffice.gov.uk) — getForecast(town) returns the UK Met Office's own day-by-day
+   * weather forecast for a UK town: high, low, summary, chance of rain and gusts.
+   */
+  interface Unit {
+    /**
+     * Reads the Met Office's own forecast for a UK town: finds the town in metoffice.gov.uk's
+     * place search and returns one row a day (date, weather summary, day high and night low in
+     * Celsius, feels-like, chance of rain or snow with its time, strongest gust in mph) with the
+     * forecast page's link. A name shared by several places is refused with the choices; pass
+     * "Town, County".
+     */
+    getForecast(place: string): Promise<MetofficeForecast>;
   }
 }
 
@@ -1258713,6 +1258736,7 @@ interface BowmarkProviders {
   merriam_webster: BowmarkProvider_merriam_webster.Unit;
   meso_watch: BowmarkProvider_meso_watch.Unit;
   metlife: BowmarkProvider_metlife.Unit;
+  metoffice_gov_uk: BowmarkProvider_metoffice_gov_uk.Unit;
   metricconversiontools: BowmarkProvider_metricconversiontools.Unit;
   microcenter: BowmarkProvider_microcenter.Unit;
   microsoft_365: BowmarkProvider_microsoft_365.Unit;

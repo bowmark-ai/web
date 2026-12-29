@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 921ee8150317c13c07e4c46a428bec0d62205bcc40e854ce1ccc44fc18144fdd
-# 103 capabilities, 1372 providers, 8805 typed functions, 20 refused.
+# Manifest version: 5591b8b1e0e6fb8c878dcab2dc78cb196a5205654f50ef26bd4017108216793e
+# 103 capabilities, 1373 providers, 8806 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -215,6 +215,7 @@ async def run(
     idempotent: bool = ...,
     max_seconds: int | None = ...,
     egress: Literal["default", "link", "link-first"] | None = ...,
+    proxy: str | Mapping[str, str] | None = ...,
 ) -> RunEnvelope:
     """Run a SCRIPT, as a string, in our sandbox — the agent path.
 
@@ -16414,34 +16415,6 @@ class Prv_baublebar_search_opts_In(TypedDict):
     inStockOnly: NotRequired[bool]
     limit: NotRequired[float]
 
-class Prv_baublebar_BaublebarSearchHit_Out(TypedDict):
-    handle: str
-    title: str
-    vendor: str
-    url: str
-    optionNames: list[str]
-    variants: list[Prv_baublebar_BaublebarVariant_Out]
-    inStock: bool
-    images: list[str]
-
-class Prv_baublebar_BaublebarVariant_Out(TypedDict):
-    id: str
-    title: str
-    price: float | None
-    available: bool
-    options: list[str]
-
-class Prv_baublebar_listBaublebarCollections_opts_In(TypedDict):
-    limit: NotRequired[float]
-
-class Prv_baublebar_BaublebarCollectionRow_Out(TypedDict):
-    handle: str
-    title: str
-    productsCount: float
-
-class Prv_baublebar_listBaublebarProducts_opts_In(TypedDict):
-    limit: NotRequired[float]
-
 class Prv_baublebar_BaublebarCatalogueRow_Out(TypedDict):
     handle: str
     title: str
@@ -16455,6 +16428,17 @@ class Prv_baublebar_BaublebarCatalogueRow_Out_priceRange_u0_Out(TypedDict):
     min: float
     max: float
 
+class Prv_baublebar_listBaublebarCollections_opts_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_baublebar_BaublebarCollectionRow_Out(TypedDict):
+    handle: str
+    title: str
+    productsCount: float
+
+class Prv_baublebar_listBaublebarProducts_opts_In(TypedDict):
+    limit: NotRequired[float]
+
 class Prv_baublebar_BaublebarProduct_Out(TypedDict):
     handle: str
     title: str
@@ -16466,6 +16450,13 @@ class Prv_baublebar_BaublebarProduct_Out(TypedDict):
     images: list[str]
     personalization: Prv_baublebar_BaublebarPersonalization_Out | None
     shipBy: str | None
+
+class Prv_baublebar_BaublebarVariant_Out(TypedDict):
+    id: str
+    title: str
+    price: float | None
+    available: bool
+    options: list[str]
 
 class Prv_baublebar_BaublebarPersonalization_Out(TypedDict):
     fields: list[Prv_baublebar_BaublebarPersonalizationField_Out]
@@ -86884,6 +86875,22 @@ class Prv_metlife_MetlifeDentist_Out(TypedDict):
     licenseNumber: str | None
     officeHours: list[str]
 
+class Prv_metoffice_gov_uk_MetofficeForecast_Out(TypedDict):
+    place: str
+    region: str
+    url: str
+    days: list[Prv_metoffice_gov_uk_MetofficeDay_Out]
+    otherPlaces: list[str]
+
+class Prv_metoffice_gov_uk_MetofficeDay_Out(TypedDict):
+    date: str
+    summary: str
+    highC: float | None
+    lowC: float | None
+    feelsLikeC: float | None
+    precipitation: str | None
+    maxGustMph: float | None
+
 Prv_metricconversiontools_convert_args_In = TypedDict(
     "Prv_metricconversiontools_convert_args_In",
     {
@@ -157102,11 +157109,9 @@ class Prv_baublebar(Protocol):
     checkout handoff link carrying the personalization.
     """
 
-    async def search(self, query: str, opts: Prv_baublebar_search_opts_In | None = None, /) -> list[Prv_baublebar_BaublebarSearchHit_Out]:
-        """Free-text product search on BaubleBar — "earrings", "gold hoops", "initial necklace" —
-        in the store's own relevance order, each hit carrying every variant with its id, price
-        and live stock. The entry door from a shopper's words straight to products; at most 10
-        hits (the storefront's own predictive-search cap).
+    async def search(self, query: str, opts: Prv_baublebar_search_opts_In | None = None, /) -> list[Prv_baublebar_BaublebarCatalogueRow_Out]:
+        """Search BaubleBar in relevance order for up to 10 products with stock, images and price
+        ranges in USD. Call getBaublebarProduct(handle) for variants.
         """
 
     async def listBaublebarCollections(self, opts: Prv_baublebar_listBaublebarCollections_opts_In | None = None, /) -> list[Prv_baublebar_BaublebarCollectionRow_Out]:
@@ -188904,6 +188909,19 @@ class Prv_metlife(Protocol):
         eligibility or a claim.
         """
 
+class Prv_metoffice_gov_uk(Protocol):
+    """Met Office (metoffice.gov.uk) — getForecast(town) returns the UK Met Office's own
+    day-by-day weather forecast for a UK town: high, low, summary, chance of rain and gusts.
+    """
+
+    async def getForecast(self, place: str, /) -> Prv_metoffice_gov_uk_MetofficeForecast_Out:
+        """Reads the Met Office's own forecast for a UK town: finds the town in metoffice.gov.uk's
+        place search and returns one row a day (date, weather summary, day high and night low in
+        Celsius, feels-like, chance of rain or snow with its time, strongest gust in mph) with
+        the forecast page's link. A name shared by several places is refused with the choices;
+        pass "Town, County".
+        """
+
 class Prv_metricconversiontools(Protocol):
     """metricconversiontools.com's unit converter: metric and US/imperial length, weight,
     temperature, volume, area and speed (km to miles, kg to lb, °C to °F, liters to
@@ -217252,6 +217270,7 @@ class BowmarkProviders(Protocol):
     merriam_webster: Prv_merriam_webster
     meso_watch: Prv_meso_watch
     metlife: Prv_metlife
+    metoffice_gov_uk: Prv_metoffice_gov_uk
     metricconversiontools: Prv_metricconversiontools
     microcenter: Prv_microcenter
     microsoft_365: Prv_microsoft_365

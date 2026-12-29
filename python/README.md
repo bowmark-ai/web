@@ -190,6 +190,13 @@ A run longer than 90 seconds passes `max_seconds=` (100-900); it answers `runnin
 `runId`, and `collect(run_id)` fetches the rest. `egress=` is forwarded too. Before 2026-11-30
 neither existed, so the only way to a long run was raw HTTP.
 
+### `run(script, proxy=...)` — your own proxy
+
+`proxy` is a proxy URL (`http://`, `https://` or `socks5://`, ports 80, 443, 1080, 3128, 8000,
+8080 or 8888) or `{"secret": "<saved secret name>"}`. Every request of that run goes through it,
+and if it fails the run fails: nothing is sent any other way. The result says
+`egressRoute: "caller-proxy"` and never shows the proxy's host or login.
+
 ## `login()` is TYPED, but not yet wired here
 
 Multi-account connections' `packages/catalog/src/manifest.ts` synthesizes a `login()`

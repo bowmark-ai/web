@@ -94550,7 +94550,6 @@ gotham-city-limit.myshopify.com	Gotham City Limit	10
 gothamcentralcomics.com	Gotham Central	24
 gothic-grace.myshopify.com	Gothic Grace Inc	10
 gothic-shop.net	Gothic-shop	4
-gothicfairy.ro	gothicfairy.ro	1
 gothichoney.com	Gothic Honey	6
 gothichorrorstories.com	Witchery Art: A Gothic Cabinet of Curiosities and Mysteries	6
 gothlolibeauty.myshopify.com	Gothlolibeauty	10
@@ -102746,7 +102745,7 @@ ilustbeauty.myshopify.com	ilustbeauty	10
 iluvcolors.com	iluvcolors.com	9
 iluvlittlepeople.com	Iluvlittlepeople	22
 ilva.dk	ILVA DK	24
-ilva.se	ilva.se	1
+ilva.se	ilva.se	16
 ilverdemondo.it	IlVerdeMondo	22
 ilys-candles.myshopify.com	ÍLYS™	10
 im-board-games-family-fun.myshopify.com	I'm Board! Games & Family Fun	10
@@ -121838,7 +121837,7 @@ mayoclinic.org	Mayo Clinic	28
 mayomail.club	mayomail.club	10
 mayorausa.myshopify.com	Mayora USA	10
 mayoreoenlinea.mx	Mayoreo en Línea	22
-mayoristaragnar.cl	mayoristaragnar.cl	7
+mayoristaragnar.cl	mayoristaragnar.cl	8
 mayoristasstreaming.com	Mayoristasstreaming	4
 mayorpremium.co.za	Mayor Premium	6
 mayowmart.com	Mayowmart	4
@@ -123326,6 +123325,7 @@ methodracewheels.com	Method Race Wheels	22
 meticuloushome.com	Meticulous Home Inc.	22
 metlife.com	MetLife	1
 metmo.co.uk	MetMo	22
+metoffice.gov.uk	Met Office	1
 metoliusclimbing.com	Metolius Climbing	22
 metoprint.com	Meto Print	6
 metoy.shop	Metoy	4
@@ -126554,7 +126554,7 @@ mothersnutrition.com	Mother's Cupboard Nutrition	6
 mothersocker.myshopify.com	MOTHERSOCKER	10
 mothersofanarchy.myshopify.com	The Alt Market	10
 mothersoutfront.myshopify.com	MothersOutFront	10
-mothersparsh.com	Mother Sparsh	22
+mothersparsh.com	Mother Sparsh	9
 mothersprotect.com	Mother's Protect	9
 motherswork.com.sg	motherswork.com.sg	14
 mothertobaby.org	Mothertobaby	4
@@ -132342,7 +132342,7 @@ novacentrix.com	Novacentrix	4
 novaceramics.co	Nova Ceramics	22
 novacia.com.ua	Novacia	24
 novaclothing.co.uk	Nova Clothing	22
-novaclubmx.com	NOVACLUB	9
+novaclubmx.com	NOVACLUB	22
 novacolorpaint.com	Nova Color	24
 novacustom.com	Novacustom	4
 novaekonomija.rs	Novaekonomija	4
@@ -133167,7 +133167,7 @@ oatsome.myshopify.com	Oatsome GmbH	10
 oatsovernight.com	Oats Overnight	22
 oauth-sp.myshopify.com	OAUTH-SP	10
 oax-surf.myshopify.com	OAX Surf	10
-oazaplus.com	Oazaplus	9
+oazaplus.com	Oazaplus	22
 ob-watches.com	OBSYSS	22
 ob.org	Ob	4
 obadelekambon.com	Ɔbenfo Ọbádélé Bakari Kambon, PhD : Official Website	6
@@ -151972,7 +151972,7 @@ savi.shop	Savi	6
 savice.ir	Savice	4
 saviecuador.com	Savi	22
 savilerowco.com	Savile Row Company	22
-savillerow.cl	Saville Row	22
+savillerow.cl	Saville Row	9
 savimusic.myshopify.com	SAVI | Up All Night!	10
 savinelli.it	Savinelli	22
 saving-abel.myshopify.com	Saving Abel	10
@@ -178629,7 +178629,7 @@ vine-branchflorist.myshopify.com	Vine + Branch Florist	10
 vine-wine.co.uk	Vine-wine	4
 vineandbadger.com.au	Vineandbadger	4
 vineapparel.com	vineapparel.com	14
-vinegarsyndrome.com	Vinegar Syndrome	24
+vinegarsyndrome.com	Vinegar Syndrome	8
 vinelandgrowers.com	Vineland Growers	6
 vineleavespress.myshopify.com	Vine Leaves Press	10
 vinesmarket.com	The Vines Market for Inspired Living	22

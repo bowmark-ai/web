@@ -630,6 +630,36 @@ class RunLevelFields(unittest.TestCase):
             [("/v1/run", {"script": "return 1", "maxSeconds": 300, "egress": "default"})],
         )
 
+    def test_run_forwards_proxy(self) -> None:
+        url = "http://alice:pw-py-SEKRET@proxy.example.com:8080"
+        for proxy, sent in ((url, url), ({"secret": "my_proxy"}, {"secret": "my_proxy"})):
+            fake = FakeApi([ok(1)])
+
+            async def body(p: Any = proxy) -> Any:
+                with TransportPatch(fake):
+                    return await bowmark_web.run("return 1", api_key="bmk_test", proxy=p)
+
+            asyncio.run(body())
+            self.assertEqual(fake.requests, [("/v1/run", {"script": "return 1", "proxy": sent})])
+
+    def test_run_refuses_proxy_beside_another_egress_and_sends_nothing(self) -> None:
+        fake = FakeApi([ok(1)])
+
+        async def body() -> Any:
+            with TransportPatch(fake):
+                return await bowmark_web.run(
+                    "return 1",
+                    api_key="bmk_test",
+                    proxy="http://alice:pw-py-SEKRET@proxy.example.com:8080",
+                    egress="link",
+                )
+
+        with self.assertRaises(bowmark_web.BowmarkError) as caught:
+            asyncio.run(body())
+        self.assertEqual(caught.exception.code, "run_proxy_option_invalid")
+        self.assertNotIn("pw-py-SEKRET", str(caught.exception))
+        self.assertEqual(fake.requests, [])
+
     def test_collect_sends_run_id_alone(self) -> None:
         fake = FakeApi([ok(7)])
 

@@ -129,22 +129,75 @@ export function run<T = unknown>(script: string, opts: RunOptions = {}): Promise
       ),
     );
   }
+  if (opts.proxy !== undefined) {
+    const refused = refuseProxyOption(opts);
+    if (refused) return Promise.reject(refused);
+  }
   const resolved = resolveClient(opts);
   if (opts.egress === "local" || opts.egress === "local-first") {
     let limits: LocalLimits;
     try {
-      limits = resolveLocalOptions(opts.local, resolved.onLog);
+      // `proxy` with egress "local" is `local.proxy`: this process uses it, Bowmark never sees it.
+      const local =
+        opts.proxy !== undefined ? { ...opts.local, proxy: opts.proxy as string } : opts.local;
+      limits = resolveLocalOptions(local, resolved.onLog);
     } catch (err) {
       if (!(err instanceof LocalOptionError)) throw err;
       return Promise.reject(new BowmarkError(err.message, { code: "run_local_option_invalid" }));
     }
-    return runWithLocalRelay<T>(resolved, script, opts, opts.egress, limits);
+    const envelope = runWithLocalRelay<T>(resolved, script, opts, opts.egress, limits);
+    return limits.proxy
+      ? envelope.then((e) => ({ ...e, egressRoute: "caller-proxy" as const }))
+      : envelope;
   }
   return postRun<T>(resolved, script, {
     idempotent: opts.idempotent,
     maxSeconds: opts.maxSeconds,
     egress: opts.egress,
+    ...(opts.proxy !== undefined ? { proxy: opts.proxy } : {}),
   });
+}
+
+/** `proxy` beside an option it cannot go with: the sentence saying why, or null. Never quotes
+ * the value, which holds a password. */
+function refuseProxyOption(opts: RunOptions): BowmarkError | null {
+  const proxy = opts.proxy;
+  const code = "run_proxy_option_invalid";
+  if (opts.egress === "local") {
+    if (typeof proxy !== "string") {
+      return new BowmarkError(
+        'run() with egress "local" takes proxy as the URL itself ("http://user:pass@host:port"): this process uses it, and a saved secret is on Bowmark\'s side.',
+        { code },
+      );
+    }
+    if (opts.local?.proxy !== undefined && opts.local.proxy !== proxy) {
+      return new BowmarkError(
+        "run() got two different proxies, in proxy and local.proxy. Pass one.",
+        {
+          code,
+        },
+      );
+    }
+    return null;
+  }
+  if (opts.egress !== undefined && opts.egress !== "default") {
+    return new BowmarkError(
+      `run() takes proxy only with egress "local", "default" or none, and egress is "${opts.egress}". ` +
+        "A run with your proxy sends every request through it and nothing else.",
+      { code },
+    );
+  }
+  const isSecret =
+    typeof proxy === "object" &&
+    proxy !== null &&
+    typeof (proxy as { secret?: unknown }).secret === "string";
+  if (typeof proxy !== "string" && !isSecret) {
+    return new BowmarkError(
+      'run() takes proxy as a URL ("http://user:pass@host:port") or { secret: "<name>" }.',
+      { code },
+    );
+  }
+  return null;
 }
 
 /** The header naming the run's local relay channel. */
@@ -248,6 +301,7 @@ const RUN_OPTION_KEYS = new Set([
   "maxSeconds",
   "egress",
   "local",
+  "proxy",
 ]);
 
 /** Collect a run that answered `status: "running"` (a `run()` given `maxSeconds`).

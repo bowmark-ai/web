@@ -136,6 +136,9 @@ export interface RunEnvelope<T = unknown> {
    * `"fingerprint"` (the `@bowmark/fingerprint` add-on, a Chrome TLS fingerprint) or
    * `"node-fetch"` (plain Node). Absent when no local channel served the run. */
   localClient?: "fingerprint" | "node-fetch";
+  /** `"caller-proxy"` on a run given `proxy`: every request of it went through your own
+   * proxy, and nothing went any other way. Never the proxy's host or login. */
+  egressRoute?: "caller-proxy";
   /** With `egress: "local"` or `"local-first"`, after a failed run on which a site refused
    * this process: whether it was this machine's IP, its HTTP client, or the site for everyone.
    * On an `ip` verdict `error` starts with `egress_ip_blocked:`. See `diagnose()`. */
@@ -235,6 +238,13 @@ export interface RunOptions extends ClientOptions {
    * `cookieStore` keep credentials, cookies and session tokens on this machine: Bowmark sees
    * markers and stand-ins, never values. */
   local?: RunLocalOptions;
+  /** Your own proxy: every request of the run goes through it, and if it fails the run fails
+   * (nothing is sent any other way). On Bowmark's servers (no `egress`, or `"default"`): a URL
+   * `"http://user:pass@host:port"` (`http://`, `https://` or `socks5://`) or `{ secret: "<name>" }`
+   * naming a secret you saved that holds one; Bowmark reaches it from one of its own fixed
+   * addresses. With `egress: "local"`: a `http://` URL, used by this process, which never sends
+   * it to Bowmark (the same as `local.proxy`). Not taken with any other `egress`. */
+  proxy?: string | { secret: string };
 }
 
 /** `run()`'s `local` option. See `RunOptions.local`. */
@@ -259,7 +269,8 @@ export interface RunLocalOptions {
   /** An HTTP proxy the run's requests leave through, `"http://user:pass@host:port"`, for a
    * process whose own address a site refuses (a cloud function's datacenter IP). HTTPS is a
    * CONNECT tunnel, so TLS (and `@bowmark/fingerprint`'s handshake) stays this process's own;
-   * plain http is refused. Needs `@bowmark/fingerprint`. The URL never leaves this process. */
+   * plain http is refused. Works with and without `@bowmark/fingerprint`. The URL never
+   * leaves this process. */
   proxy?: string;
 }
 
@@ -282,6 +293,8 @@ export type RunEgress = "default" | "link" | "link-first" | "local" | "local-fir
 export interface RunBodyFields {
   maxSeconds?: number;
   egress?: RunEgress;
+  /** The caller's own proxy for a run on Bowmark's servers (`RunOptions.proxy`). */
+  proxy?: string | { secret: string };
 }
 
 /** Which (capability, provider) pair has no live grant. */
@@ -896,6 +909,7 @@ export async function postRun<T>(
   const body: Record<string, unknown> = { script };
   if (opts.maxSeconds !== undefined) body.maxSeconds = opts.maxSeconds;
   if (opts.egress !== undefined) body.egress = opts.egress;
+  if (opts.proxy !== undefined) body.proxy = opts.proxy;
   return postRunBody<T>(client, body, opts.idempotent === true, opts.extraHeaders);
 }
 
