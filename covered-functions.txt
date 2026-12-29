@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,457 sites, generated 2026-12-29.
+# Every website Bowmark covers and the functions it has: 186,459 sites, generated 2026-12-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -639,6 +639,7 @@
 = 1a5567cb get_university_info#a6449078 list_study_programs#70c247b2 search_uhb_news#b2d7d98e
 = 1a5bff5f findBusiness getAvailableDates getBusiness getCancellationPolicy getClass getOpenTimes getService getStaffMember listAddOns listCategories listClasses listGiftCardOptions listPhotos listProducts listPromotions listReviews listServices listStaff searchBusinesses
 = 1a635989 getChristmasState#5966bae8 getGameMeta#5966bae8 getLimitData#5966bae8 getMarketingContext#b11ac23b getMeta#5966bae8 getParentStudentStatistics#73443a5e getShopCatalog#5966bae8 getStudyPrograms#eb5ea19e getStudyingInfo#73443a5e listCatalogCategories#52bb63d7 listCategoryTags#36bfe66c listCourses#d82eb8db listFaqGroups#bae263f0 listFilterSubjects#599bdbd9 listGameHatQuestions#5966bae8 listGameLimitedItems#5966bae8 listGameSeasonList#5966bae8 listGiaLaunchChoices#36bfe66c listLinks#5bc3affc listPermissions#5966bae8 listPracticesDrafts#5966bae8 listRatingSchoolsByGlobal#5966bae8 listTask#c3bc1962 read#45485502 searchFsList#781280d6
+= 1a655ad4 getArticle getGame getReview listFranchises listGameContent listGenres listNews listPlatforms listPopular listReviews listVideos searchContent searchGames
 = 1a7a4467 download_file#a6d12a40 get_company#9038bb8a get_company_jobs#1b97e84d get_document#4504062d get_job#83962fbf get_workspace_profile#6579a11e list_applications#c407c532 list_archived_jobs#07f2842a list_documents#c407c532 list_experience#c407c532 list_saved_jobs#c407c532 save_application#4483cc44 save_experience#266489d2 save_job#ce5263e4 search_companies#38d21761 search_jobs#70c6fe48 update_workspace_profile#99dc895f upload_file#a0df2f6e
 = 1a7f1fdf get_page#bc43fd4c list_recent_posts#2c26bdb4 search_site#2af0be46
 = 1a813855 search#893eae23
@@ -968,7 +969,6 @@
 = 26dc59ae get_metal_prices#63397760 get_product#9a44965d get_shop_info#9a569b13 list_categories#911f2175 search_knowledge#5ffe7d3d search_products#1f185820
 = 26df911e getClassSchedule getLocations
 = 26e116d7 get_public_contact#daea6ffc
-= 26e9cf6e check_listings#cdbf84d9 compare_listings#ad0b66f3 convert_currency#47e24562 describe_area#d557f362 describe_surroundings#2410fc0d find_agents#9cc9e528 find_developments#d51fc645 get_agency#09d261e7 get_assistant_info#c1f72b67 get_branding#d8978085 get_comparables#dc28be64 get_guide#29d88d09 get_listing#02746f86 list_pois#50bd3012 list_sources#df8728ff listing_history#bea80e13 listing_photos#54607735 listing_source#230637fc lookup_code#ea11324e market_overview#7ae92f60 nearest_amenity#45ee2f39 price_check#ebae5113 rank_areas#886e6540 record_display_events#60545f93 refine_search#991f484c report_issue#e359b3a2 resolve_location#11cf6fc9 scout_status#4a9c1d32 screen_listings#8fa32fd1 search_listings#3a360c10 search_page_link#09f368f2 start_scout#5b1b57f6 viewing_request_link#4150ec94 whats_new#edd7b02b
 = 26f19718 austin_ai_overview#a6449078 get_company#85bff17c get_job#bd37757e list_jobs#5a5f3432 list_upcoming_events#497443f5 search_companies#24b9ebc2
 = 2702b6e9 getInsight listInsights listProjects runRetentionQuery
 = 270ce2a4 search_gamerzng#a097fcaa
@@ -3221,7 +3221,6 @@
 = 85472d28 addFavorite checkAvailability checkIn findLocation findStudio getBillingHistory getBookingQuote getClass getClassReviews getCreditBalance getMyProfile getMySubscription getReservation getSchedule getStudio getStudioReviews getVideo listCategories listFavorites listMarkets listMyReservations listOnDemandVideos listSimilarStudios listStudioBranches listStudioClasses removeFavorite search
 = 854a9474 careclinic_account#fc4ff621 careclinic_capabilities#fc4ff621 careclinic_commit_log#bf54a66f careclinic_get_insights#e2c4f50b careclinic_preview_log#61b16f81 careclinic_recent_wellness#52e92a3f careclinic_search_catalog#db550c1d careclinic_today_schedule#fc4ff621
 = 8551cde4 crewai_developer_resources#99a82ecf crewai_list_blog_posts#e20d3d64 crewai_list_case_studies#269b5904 crewai_list_events#e20d3d64 crewai_list_webinars#e20d3d64
-= 8555e512 getArticle getGame getReview listGameContent listNews listPlatforms listPopular listReviews searchContent searchGames
 = 85596c44 buildAndPrice compareModels findDealers getFinanceEstimate getMaintenanceSchedule getModelDetails getOffers getOwnerManual getRecalls getVehicle listColors listNameplates searchInventory
 = 855b4415 get_resource_sheet#a0d58c26 get_service#83f78670 get_whats_on#01ae693f list_categories#99a82ecf search_services#1cc3f0bb suggest_listing#ddcefdf4 suggest_source#335c4425
 = 8560cee1 get_about#a6449078 get_content#1e180903 list_centers#a6449078 list_offices#12fd2744 request_consultation#4327376d search_contents#6109e7f5 search_lawyers#a0ecdebf
@@ -52195,6 +52194,7 @@ afterprintltd.co.uk	bb34c1bd
 afterrainflorist.com	bb34c1bd
 aftership.com	a9af6443
 aftershockpc.com.au	97e5c747
+aftershokz.com	da39a3ee
 afterwards-consignment.myshopify.com	a9af6443
 aftpshop.myshopify.com	a9af6443
 afuarecordlabel.myshopify.com	a9af6443
@@ -82226,6 +82226,7 @@ despair-books.myshopify.com	a9af6443
 despair.com	bbc58b40
 despelletjesvrienden.nl	bbc58b40
 despetitshauts.com	bbc58b40
+desray.co.za	da39a3ee
 dessauhome.com	bb34c1bd
 dessert-ladies.myshopify.com	61e64875
 desserts-and-skirts.myshopify.com	a9af6443
@@ -83470,6 +83471,7 @@ divalighting.com	05a9bb9e
 divalingerie-swimwear.myshopify.com	a9af6443
 divan.by	ef38af1d
 divan.com.ua	35420b46
+divan.ru	da39a3ee
 divani.store	a8234137
 divaninr1.lv	05a9bb9e
 divanlito.com	bbc58b40
@@ -90466,7 +90468,6 @@ everyglow.com	bb34c1bd
 everyhexcode.com	6fa25b7f
 everylegend.com	97e5c747
 everyline-designs.myshopify.com	a9af6443
-everylisting.com	26e9cf6e
 everylot.com	bc481bd6
 everymanjack.com	a9af6443
 everymanracing.co.uk	bb34c1bd
@@ -97376,7 +97377,7 @@ gameskeys.net	05a9bb9e
 gamesncomps.com	bb34c1bd
 gamesplusmalta.com	05a9bb9e
 gamesportal.com.au	bbc58b40
-gamespot.com	8555e512
+gamespot.com	1a655ad4
 gamespot.pt	bb34c1bd
 gamespsn.com	bb34c1bd
 gamesq8.com	05a9bb9e
@@ -103394,7 +103395,7 @@ hara-ceramics-gr.myshopify.com	a9af6443
 hara.earth	bbc58b40
 haraer.com	fde950fe
 haraj.com.sa	79c2593e
-harajuku-fashion.com	bbc58b40
+harajuku-fashion.com	61e64875
 harakekeflorist.myshopify.com	a9af6443
 haramaki-love.myshopify.com	a9af6443
 haramball.in	bbc58b40
@@ -159718,7 +159719,7 @@ seota-metafields-import-export.myshopify.com	61e64875
 seothemesexpert.com	bbc58b40
 seoul-station-shop.myshopify.com	a9af6443
 seouloftokyo.co.za	bb34c1bd
-seoulsend.com	bbc58b40
+seoulsend.com	61e64875
 seoulskin.in	bbc58b40
 seoulstation-berlin.myshopify.com	a9af6443
 seovape.com	1f03521e

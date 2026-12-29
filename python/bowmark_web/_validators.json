@@ -1,5 +1,5 @@
 {
-  "version": "ed1d137b812e2a1f1331ff211ca4aad68afce71c135f3fba377c2e0fa61a4633",
+  "version": "4204ed94cfdd5f1b41c16b64d1db5de83641f9855cc5284eda631717502c57dc",
   "units": {
     "address_validation": {
       "defs": {
@@ -17192,6 +17192,13 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "sentAt",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -18125,32 +18132,32 @@
         ]
       },
       "digests": {
-        "searchProducts": "32b39d7c7e7dd246",
-        "searchByImage": "696200c0aa0e3c8a",
-        "getProduct": "75d7508395fcc016",
-        "listCategories": "15fae01f7194bd5a",
-        "getSuggestions": "96f4a2b377773835",
-        "listSuppliers": "a293638e20cbf668",
-        "getSupplier": "6464cd1ac3315bb8",
-        "getSupplierProfile": "f2cf9c936dd17756",
-        "getSupplierReviews": "d90f7ca7554b7dfd",
-        "getProductReviews": "b51c0b184df6aa80",
-        "listSupplierProducts": "8b2467a8040718ee",
-        "getProfile": "c5cf9b26bae2db86",
-        "listMessages": "69e165d6c3e3a570",
-        "listOrders": "234024e45de05c70",
-        "getOrder": "b30abcc9c61882a8",
-        "listSavedItems": "3b7468fb350e8aa1",
-        "listRfqs": "3b7468fb350e8aa1",
-        "listInvoices": "3b7468fb350e8aa1",
-        "getCart": "0a440ab5f15197a6",
-        "listConversations": "69e165d6c3e3a570",
-        "getThread": "039ab0a15858719d",
-        "getAttachment": "df3544f37d820c25",
-        "replyToThread": "41c242d2a99100fb",
-        "contactSupplier": "5e28ace42ac5405c",
-        "signup": "2f8c91f82eccfc6e",
-        "confirmSignup": "0c12f491fc760da3"
+        "searchProducts": "46d386723ec47d34",
+        "searchByImage": "3560d415d4eb7a8a",
+        "getProduct": "046fbe2fcfd2242e",
+        "listCategories": "bbc2aece3b642249",
+        "getSuggestions": "d5f7d39097451fd8",
+        "listSuppliers": "cf8832f098c17751",
+        "getSupplier": "037ffa68fa381a88",
+        "getSupplierProfile": "3a0171b0f7c64715",
+        "getSupplierReviews": "bd74734e2a8a4417",
+        "getProductReviews": "70ab771b2c14928e",
+        "listSupplierProducts": "34924384e9c3e618",
+        "getProfile": "06df44aa53ad9e19",
+        "listMessages": "7567d20cd37fc345",
+        "listOrders": "4640408467ce390b",
+        "getOrder": "8713d8fea5205fa1",
+        "listSavedItems": "b874d0139d717c30",
+        "listRfqs": "b874d0139d717c30",
+        "listInvoices": "b874d0139d717c30",
+        "getCart": "7325b518a8955fe0",
+        "listConversations": "7567d20cd37fc345",
+        "getThread": "b259ca09347582f9",
+        "getAttachment": "c7fec1e17bdd86c0",
+        "replyToThread": "c723070ec3b6e0e8",
+        "contactSupplier": "2bc0bbd52dde5606",
+        "signup": "69dbf175485327ae",
+        "confirmSignup": "e1c2c06147752d77"
       }
     },
     "providers.alibaba_1688": {
@@ -66636,24 +66643,24 @@
         ]
       },
       "digests": {
-        "listShoppingLists": "b80d685edf9076ff",
-        "addToList": "3222d7a848573b6d",
-        "addToCart": "ef26c295b12c7830",
-        "listAddresses": "1b8e4a287dcbc9c4",
-        "listWarehouseReceipts": "b5ebdb121abd6ed7",
-        "getOrder": "0d636f9d7b6af2d2",
-        "getMembership": "ce455b6553e6b70c",
-        "listOrders": "772cafd267cfcf3a",
-        "search": "819a133013bfd14d",
-        "findProducts": "8bfb3af97b5b8a8a",
-        "getProduct": "5718c195cbd08966",
-        "listCategories": "a63e7d3c1fa4b6c2",
-        "listGiftCards": "0ce1864e4eaac0f1",
-        "findWarehouses": "b0ba59a272d0e4d9",
-        "getGasPrices": "b004d738848013cf",
-        "getMembershipPlans": "800e5e48fa5591bc",
-        "signup": "96a333d057a16ee4",
-        "confirmSignup": "0944934905880f01"
+        "listShoppingLists": "e4f9f716cf346484",
+        "addToList": "1317f9f4e876dc08",
+        "addToCart": "ab1f7dc95ae8b8c1",
+        "listAddresses": "860b5facf3fed4ce",
+        "listWarehouseReceipts": "36cf7a8d8537b22a",
+        "getOrder": "4e15c4f6663143a1",
+        "getMembership": "cd7b921b8daa9f92",
+        "listOrders": "2d70d7faad63899c",
+        "search": "c9ff5a3bbe9f083e",
+        "findProducts": "d3596b5adeef8672",
+        "getProduct": "345d41e9bfe9b84b",
+        "listCategories": "99836f6983bb205d",
+        "listGiftCards": "92bca58feb1607c1",
+        "findWarehouses": "48b06df8d5adfe2d",
+        "getGasPrices": "990d5f16662b4633",
+        "getMembershipPlans": "4bb77fab240cfc0d",
+        "signup": "ddb7d5c38b224778",
+        "confirmSignup": "df68d88dea62760b"
       }
     },
     "providers.costco_ca": {
@@ -110242,6 +110249,39 @@
             }
           ]
         },
+        "GamespotListFranchisesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GamespotListGameContentArgs": {
           "k": "object",
           "props": [
@@ -110291,6 +110331,32 @@
               },
               "optional": true
             },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GamespotListGenresArgs": {
+          "k": "object",
+          "props": [
             {
               "name": "limit",
               "schema": {
@@ -110408,6 +110474,32 @@
               },
               "optional": true
             },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GamespotListVideosArgs": {
+          "k": "object",
+          "props": [
             {
               "name": "limit",
               "schema": {
@@ -110665,6 +110757,36 @@
             "optional": false
           }
         ],
+        "listGenres": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GamespotListGenresArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listVideos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GamespotListVideosArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listFranchises": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GamespotListFranchisesArgs"
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -110685,18 +110807,21 @@
         ]
       },
       "digests": {
-        "searchGames": "346cd48efcc592be",
-        "listReviews": "76ab84e63cf57847",
-        "getReview": "e6b5c588a28e7085",
-        "getGame": "240f6f74b52a7059",
-        "listNews": "44c7116525bd6816",
-        "getArticle": "e0bf5e6c9cdeaecb",
-        "searchContent": "ab1f8beeca1d5f37",
-        "listGameContent": "9d08a8790521c9ee",
-        "listPopular": "92c1c82993727e13",
-        "listPlatforms": "566fab7bbc91b833",
-        "signup": "2dffba2b2c007eab",
-        "confirmSignup": "4796fa5938a21806"
+        "searchGames": "1d253806068d3856",
+        "listReviews": "538e16f0c2309352",
+        "getReview": "a62c0fa8bc77c796",
+        "getGame": "57b1f95932eabf5b",
+        "listNews": "7e99d2c379cfb943",
+        "getArticle": "c432b5ab1b8f6d2f",
+        "searchContent": "c4dc3b5a30e4725b",
+        "listGameContent": "4005a1871d9ace65",
+        "listPopular": "4069fb0e9df44045",
+        "listPlatforms": "b139b9d9c605116d",
+        "listGenres": "8e06a897fa08efa4",
+        "listVideos": "f0cb22425eb4530a",
+        "listFranchises": "227ef4d9dbd09242",
+        "signup": "9237c3f4ee2a0e11",
+        "confirmSignup": "4167cda8cb8b42dc"
       }
     },
     "providers.gap": {

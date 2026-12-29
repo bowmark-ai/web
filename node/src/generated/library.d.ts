@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ed1d137b812e2a1f1331ff211ca4aad68afce71c135f3fba377c2e0fa61a4633
-// 103 capabilities, 1364 providers, 8798 typed functions, 20 refused.
+// Manifest version: 4204ed94cfdd5f1b41c16b64d1db5de83641f9855cc5284eda631717502c57dc
+// 103 capabilities, 1364 providers, 8801 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,166 sites under bowmark.sites, 690,757 functions, sharing 7,057 interface(s).
 //
@@ -13748,6 +13748,7 @@ interface alibabaMessage {
   type: "text" | "image" | "file" | "video" | "audio" | "card" | "other";
   text: string;
   attachments: alibabaAttachmentRef[];
+  removed: boolean;
   autoReply: boolean;
   system: boolean;
   rawContentType: number | null;
@@ -13827,6 +13828,7 @@ interface alibabaGetAttachmentArgs {
   conversationId: string;
   messageId: string;
   index?: number;
+  sentAt?: string;
 }
 
 interface alibabaSupplierFullProfile {
@@ -14022,7 +14024,9 @@ interface ListCoverage {
     /**
      * Saves one attachment (image, PDF, spreadsheet) of a thread message to the run's files and
      * returns the saved file link, plus a PDF's own text (`text`) so its contents can be read in
-     * the same call, given getThread's conversationId, messageId and attachment index.
+     * the same call, given getThread's conversationId, messageId and attachment index. In a
+     * conversation of more than a few hundred messages, pass the message's sentAt too, so it is
+     * read directly.
      */
     getAttachment(args: alibabaGetAttachmentArgs, opts?: ConnectionOption): Promise<alibabaSavedAttachment>;
 
@@ -50305,9 +50309,12 @@ interface CostcoSignedInOrderPage {
 
 interface CostcoMembership {
   tier: string;
+  type: string | null;
+  verified: boolean | null;
   memberNumberEnding: string | null;
   renewalDate: string | null;
   digitalCardActive: boolean | null;
+  warnings: string[];
 }
 
 interface CostcoOrderDetail {
@@ -79574,6 +79581,54 @@ interface GamespotListPlatformsResult {
   coverage: ListCoverage;
 }
 
+interface GamespotListGenresArgs {
+  limit?: number; // 1-100, default 100.
+  page?: number; // From 1.
+  after?: string; // coverage.nextCursor of an earlier answer.
+}
+
+interface GamespotListGenresResult {
+  page: number;
+  genres: { id: string; slug: string; name: string; postCount: number }[];
+  coverage: ListCoverage;
+}
+
+interface GamespotListFranchisesArgs {
+  query?: string; // Narrows to franchises whose name matches.
+  limit?: number; // 1-100, default 100.
+  page?: number; // From 1.
+  after?: string; // coverage.nextCursor of an earlier answer.
+}
+
+interface GamespotListFranchisesResult {
+  page: number;
+  franchises: { id: string; slug: string; name: string; postCount: number }[];
+  coverage: ListCoverage;
+}
+
+interface GamespotListVideosArgs {
+  limit?: number; // 1-100, default 10.
+  page?: number; // From 1.
+  after?: string; // coverage.nextCursor of an earlier answer.
+}
+
+interface GamespotVideoRow {
+  id: string;
+  title: string;
+  url: string;
+  date: string;
+  excerpt: string;
+  jwId: string | null; // JW Player media id; getPlayback takes it.
+  durationSeconds: number | null;
+  ageGate: boolean;
+}
+
+interface GamespotListVideosResult {
+  page: number;
+  videos: GamespotVideoRow[];
+  coverage: ListCoverage;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -79648,6 +79703,21 @@ interface ListCoverage {
      * first.
      */
     listPlatforms(args: GamespotListPlatformsArgs): Promise<GamespotListPlatformsResult>;
+
+    /** Lists GameSpot's game genres with their ids and slugs, most used first. */
+    listGenres(args: GamespotListGenresArgs): Promise<GamespotListGenresResult>;
+
+    /**
+     * Lists GameSpot videos (trailers, reviews, interviews) newest first with title, duration, the
+     * JW Player media id and whether an age gate applies, paged.
+     */
+    listVideos(args: GamespotListVideosArgs): Promise<GamespotListVideosResult>;
+
+    /**
+     * Lists or searches GameSpot's game franchises with their ids and slugs, most used first: the
+     * finder for a franchise filter.
+     */
+    listFranchises(args: GamespotListFranchisesArgs): Promise<GamespotListFranchisesResult>;
 
     /**
      * Makes a NEW GameSpot account with the person's own email and password, in a session. Pauses

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ed1d137b812e2a1f1331ff211ca4aad68afce71c135f3fba377c2e0fa61a4633
-# 103 capabilities, 1364 providers, 8770 typed functions, 20 refused.
+# Manifest version: 4204ed94cfdd5f1b41c16b64d1db5de83641f9855cc5284eda631717502c57dc
+# 103 capabilities, 1364 providers, 8773 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -9276,6 +9276,7 @@ Prv_alibaba_alibabaMessage_Out = TypedDict(
     "type": Literal["text"] | Literal["image"] | Literal["file"] | Literal["video"] | Literal["audio"] | Literal["card"] | Literal["other"],
     "text": str,
     "attachments": list[Prv_alibaba_alibabaAttachmentRef_Out],
+    "removed": bool,
     "autoReply": bool,
     "system": bool,
     "rawContentType": float | None,
@@ -9300,6 +9301,7 @@ class Prv_alibaba_alibabaGetAttachmentArgs_In(TypedDict):
     conversationId: str
     messageId: str
     index: NotRequired[float]
+    sentAt: NotRequired[str]
 
 class Prv_alibaba_alibabaSavedAttachment_Out(TypedDict):
     conversationId: str
@@ -33979,9 +33981,12 @@ class Prv_costco_CostcoOrderDetail_Out_tracking_item_Out(TypedDict):
 
 class Prv_costco_CostcoMembership_Out(TypedDict):
     tier: str
+    type: str | None
+    verified: bool | None
     memberNumberEnding: str | None
     renewalDate: str | None
     digitalCardActive: bool | None
+    warnings: list[str]
 
 class Prv_costco_listOrders_args_In(TypedDict):
     limit: NotRequired[float]
@@ -54540,6 +54545,59 @@ class Prv_gamespot_GamespotListPlatformsResult_Out(TypedDict):
     coverage: Prv_gamespot_ListCoverage_Out
 
 class Prv_gamespot_GamespotListPlatformsResult_Out_platforms_item_Out(TypedDict):
+    id: str
+    slug: str
+    name: str
+    postCount: float
+
+class Prv_gamespot_GamespotListGenresArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_gamespot_GamespotListGenresResult_Out(TypedDict):
+    page: float
+    genres: list[Prv_gamespot_GamespotListGenresResult_Out_genres_item_Out]
+    coverage: Prv_gamespot_ListCoverage_Out
+
+class Prv_gamespot_GamespotListGenresResult_Out_genres_item_Out(TypedDict):
+    id: str
+    slug: str
+    name: str
+    postCount: float
+
+class Prv_gamespot_GamespotListVideosArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_gamespot_GamespotListVideosResult_Out(TypedDict):
+    page: float
+    videos: list[Prv_gamespot_GamespotVideoRow_Out]
+    coverage: Prv_gamespot_ListCoverage_Out
+
+class Prv_gamespot_GamespotVideoRow_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    date: str
+    excerpt: str
+    jwId: str | None
+    durationSeconds: float | None
+    ageGate: bool
+
+class Prv_gamespot_GamespotListFranchisesArgs_In(TypedDict):
+    query: NotRequired[str]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_gamespot_GamespotListFranchisesResult_Out(TypedDict):
+    page: float
+    franchises: list[Prv_gamespot_GamespotListFranchisesResult_Out_franchises_item_Out]
+    coverage: Prv_gamespot_ListCoverage_Out
+
+class Prv_gamespot_GamespotListFranchisesResult_Out_franchises_item_Out(TypedDict):
     id: str
     slug: str
     name: str
@@ -152646,6 +152704,8 @@ class Prv_alibaba(Protocol):
         """Saves one attachment (image, PDF, spreadsheet) of a thread message to the run's files
         and returns the saved file link, plus a PDF's own text (`text`) so its contents can be
         read in the same call, given getThread's conversationId, messageId and attachment index.
+        In a conversation of more than a few hundred messages, pass the message's sentAt too, so
+        it is read directly.
         """
 
     async def replyToThread(self, args: Prv_alibaba_alibabaReplyArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaSentMessage_Out:
@@ -173029,6 +173089,19 @@ class Prv_gamespot(Protocol):
     async def listPlatforms(self, args: Prv_gamespot_GamespotListPlatformsArgs_In, /) -> Prv_gamespot_GamespotListPlatformsResult_Out:
         """Lists the platforms GameSpot files games and reviews under, with ids and slugs, most
         used first.
+        """
+
+    async def listGenres(self, args: Prv_gamespot_GamespotListGenresArgs_In, /) -> Prv_gamespot_GamespotListGenresResult_Out:
+        """Lists GameSpot's game genres with their ids and slugs, most used first."""
+
+    async def listVideos(self, args: Prv_gamespot_GamespotListVideosArgs_In, /) -> Prv_gamespot_GamespotListVideosResult_Out:
+        """Lists GameSpot videos (trailers, reviews, interviews) newest first with title, duration,
+        the JW Player media id and whether an age gate applies, paged.
+        """
+
+    async def listFranchises(self, args: Prv_gamespot_GamespotListFranchisesArgs_In, /) -> Prv_gamespot_GamespotListFranchisesResult_Out:
+        """Lists or searches GameSpot's game franchises with their ids and slugs, most used first:
+        the finder for a franchise filter.
         """
 
     async def signup(self, args: Any, /) -> Prv_gamespot_signup_return_u0_Out | Prv_gamespot_signup_return_u1_Out | Prv_gamespot_signup_return_u2_Out | Prv_gamespot_signup_return_u3_Out:
