@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: cee06ae52064c673a928b4a8cf5e317b341cd11c38fe8146f9b4c6514bf35a5e
+# Manifest version: 1de29061316d7122578521dcc58737954b7511779e1a1a3b7e75e3e1ec2fb620
 # 103 capabilities, 1361 providers, 8741 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -893,12 +893,14 @@ class Cap_cars_CarQuery_In(TypedDict):
     pickupHour: NotRequired[float]
     dropoffHour: NotRequired[float]
     driverAge: NotRequired[float]
+    after: NotRequired[str]
 
 class Cap_cars_CallOptions_In(TypedDict):
     timeoutMs: NotRequired[float]
 
 class Cap_cars_CarSearchResult_Out(TypedDict):
     cars: list[Cap_cars_Car_Out]
+    coverage: Cap_cars_ListCoverage_Out
     warnings: list[str]
 
 class Cap_cars_Car_Out(TypedDict):
@@ -952,6 +954,14 @@ class Cap_cars_Car_Out_checkout_u0_Out_summary_Out_items_item_Out(TypedDict):
 class Cap_cars_Car_Out_checkout_u0_Out_summary_Out_dates_Out(TypedDict):
     start: str
     end: NotRequired[str]
+
+class Cap_cars_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_concert_setlist_concert_setlistResult_Out(TypedDict):
     concerts: list[Cap_concert_setlist_Concert_Out]
@@ -1187,8 +1197,13 @@ class Cap_custom_packaging_quote_CustomPackagingQuote_Out_unitPrice_Out(TypedDic
     amount: float
     currency: str
 
+class Cap_custom_sofa_configurator_CallOptions_In(TypedDict):
+    after: NotRequired[str]
+    timeoutMs: NotRequired[float]
+
 class Cap_custom_sofa_configurator_CustomSofaListResult_Out(TypedDict):
     sofas: list[Cap_custom_sofa_configurator_CustomSofa_Out]
+    coverage: Cap_custom_sofa_configurator_ListCoverage_Out
     warnings: list[str]
 
 class Cap_custom_sofa_configurator_CustomSofa_Out(TypedDict):
@@ -1199,6 +1214,14 @@ class Cap_custom_sofa_configurator_CustomSofa_Out(TypedDict):
     url: str
     basePrice: float | None
     basePriceNote: str
+
+class Cap_custom_sofa_configurator_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_custom_sofa_configurator_CustomSofaConfigurator_Out(TypedDict):
     id: str
@@ -1580,12 +1603,14 @@ class Cap_event_tickets_EventTicketsArgs_In(TypedDict):
     location: NotRequired[str]
     startDate: NotRequired[str]
     endDate: NotRequired[str]
+    after: NotRequired[str]
 
 class Cap_event_tickets_CallOptions_In(TypedDict):
     timeoutMs: NotRequired[float]
 
 class Cap_event_tickets_event_ticketsResult_Out(TypedDict):
     events: list[Cap_event_tickets_EventListing_Out]
+    coverage: Cap_event_tickets_ListCoverage_Out
     warnings: list[str]
 
 class Cap_event_tickets_EventListing_Out(TypedDict):
@@ -1606,6 +1631,14 @@ class Cap_event_tickets_EventListing_Out_checkout_u0_Out(TypedDict):
     url: str
     reason: NotRequired[str]
 
+class Cap_event_tickets_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 Cap_flights_FlightQuery_In = TypedDict(
     "Cap_flights_FlightQuery_In",
     {
@@ -1621,6 +1654,7 @@ Cap_flights_FlightQuery_In = TypedDict(
     "currency": NotRequired[str],
     "source": NotRequired[Literal["tfs"] | Literal["q"]],
     "warnings": NotRequired[Sequence[str]],
+    "after": NotRequired[str],
     },
 )
 
@@ -1639,6 +1673,7 @@ class Cap_flights_search_options_In(TypedDict):
 
 class Cap_flights_FlightSearchResult_Out(TypedDict):
     flights: list[Cap_flights_FlightResult_Out]
+    coverage: Cap_flights_ListCoverage_Out
     warnings: list[str]
 
 class Cap_flights_FlightResult_Out(TypedDict):
@@ -1661,6 +1696,14 @@ class Cap_flights_FlightResult_Out(TypedDict):
     sites: list[str]
     sponsored: bool
     id: str
+
+class Cap_flights_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_flights_FlightResult_In(TypedDict):
     price: float | None
@@ -1848,9 +1891,11 @@ class Cap_game_soundtrack_composer_credits_SoundtrackCredits_Out_relations_item_
 class Cap_gas_prices_search_options_In(TypedDict):
     limit: NotRequired[float]
     fuelType: NotRequired[Literal["regular"] | Literal["midgrade"] | Literal["premium"] | Literal["diesel"]]
+    after: NotRequired[str]
 
 class Cap_gas_prices_gas_pricesResult_Out(TypedDict):
     stations: list[Cap_gas_prices_GasPriceResult_Out]
+    coverage: Cap_gas_prices_ListCoverage_Out
     warnings: list[str]
 
 class Cap_gas_prices_GasPriceResult_Out(TypedDict):
@@ -1860,16 +1905,26 @@ class Cap_gas_prices_GasPriceResult_Out(TypedDict):
     reportedAgo: str | None
     url: str
 
+class Cap_gas_prices_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Cap_git_commit_history_CommitHistoryOptions_In(TypedDict):
     ref: NotRequired[str]
     since: NotRequired[str]
     until: NotRequired[str]
     limit: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Cap_git_commit_history_CommitHistoryResult_Out(TypedDict):
     repo: str
     commits: list[Cap_git_commit_history_Commit_Out]
+    coverage: Cap_git_commit_history_ListCoverage_Out
     warnings: list[str]
 
 class Cap_git_commit_history_Commit_Out(TypedDict):
@@ -1881,13 +1936,23 @@ class Cap_git_commit_history_Commit_Out(TypedDict):
     message: str
     url: str
 
+class Cap_git_commit_history_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Cap_git_release_notes_ReleaseNotesOptions_In(TypedDict):
     limit: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Cap_git_release_notes_ReleaseNotesResult_Out(TypedDict):
     repo: str
     releases: list[Cap_git_release_notes_Release_Out]
+    coverage: Cap_git_release_notes_ListCoverage_Out
     warnings: list[str]
 
 class Cap_git_release_notes_Release_Out(TypedDict):
@@ -1899,6 +1964,14 @@ class Cap_git_release_notes_Release_Out(TypedDict):
     publishedAt: str | None
     notes: str
     url: str
+
+class Cap_git_release_notes_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_goal_diff_CallOptions_In(TypedDict):
     timeoutMs: NotRequired[float]
@@ -1917,12 +1990,18 @@ class Cap_goal_diff_StandingsRow_Out(TypedDict):
     goalDiff: float
     points: NotRequired[float]
 
+class Cap_google_searchShopping_query_u1_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
 class Cap_google_CallOptions_In(TypedDict):
     timeoutMs: NotRequired[float]
 
 class Cap_google_GoogleShoppingSearchResult_Out(TypedDict):
     query: str
     results: list[Cap_google_GoogleShoppingResult_Out]
+    coverage: Cap_google_ListCoverage_Out
     credits: float | None
     warnings: list[str]
 
@@ -1937,6 +2016,14 @@ class Cap_google_GoogleShoppingResult_Out(TypedDict):
     ratingCount: float | None
     productId: str | None
 
+class Cap_google_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Cap_gstin_verification_gstin_verificationResult_Out(TypedDict):
     gstin: str
     name: str
@@ -1950,12 +2037,14 @@ class Cap_hotels_HotelQuery_In(TypedDict):
     checkOut: str
     adults: NotRequired[float]
     rooms: NotRequired[float]
+    after: NotRequired[str]
 
 class Cap_hotels_CallOptions_In(TypedDict):
     timeoutMs: NotRequired[float]
 
 class Cap_hotels_HotelSearchResult_Out(TypedDict):
     hotels: list[Cap_hotels_Hotel_Out]
+    coverage: Cap_hotels_ListCoverage_Out
     warnings: list[str]
 
 class Cap_hotels_Hotel_Out(TypedDict):
@@ -2008,6 +2097,14 @@ class Cap_hotels_Hotel_Out_checkout_u0_Out_summary_Out_items_item_Out(TypedDict)
 class Cap_hotels_Hotel_Out_checkout_u0_Out_summary_Out_dates_Out(TypedDict):
     start: str
     end: NotRequired[str]
+
+class Cap_hotels_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_hvac_CallOptions_In(TypedDict):
     timeoutMs: NotRequired[float]
@@ -2191,12 +2288,14 @@ class Cap_job_search_JobSearchArgs_In(TypedDict):
     query: str
     location: NotRequired[str]
     country: NotRequired[str]
+    after: NotRequired[str]
 
 class Cap_job_search_job_searchResult_Out(TypedDict):
     query: str
     location: str | None
     country: str
     jobs: list[Cap_job_search_JobListing_Out]
+    coverage: Cap_job_search_ListCoverage_Out
     warnings: list[str]
 
 class Cap_job_search_JobListing_Out(TypedDict):
@@ -2212,6 +2311,14 @@ class Cap_job_search_JobListing_Out(TypedDict):
     snippet: str | None
     url: str
     source: str
+
+class Cap_job_search_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_job_search_AtCompanyArgs_In(TypedDict):
     url: NotRequired[str]
@@ -2587,10 +2694,12 @@ class Cap_mandi_prices_india_MandiPrice_Out(TypedDict):
     arrivals: str | None
 
 class Cap_mcp_registry_CallOptions_In(TypedDict):
+    after: NotRequired[str]
     timeoutMs: NotRequired[float]
 
 class Cap_mcp_registry_McpRegistrySearchResult_Out(TypedDict):
     servers: list[Cap_mcp_registry_McpRegistryEntry_Out]
+    coverage: Cap_mcp_registry_ListCoverage_Out
     warnings: list[str]
 
 class Cap_mcp_registry_McpRegistryEntry_Out(TypedDict):
@@ -2601,6 +2710,14 @@ class Cap_mcp_registry_McpRegistryEntry_Out(TypedDict):
     repositoryUrl: str | None
     remoteUrl: str | None
     status: str
+
+class Cap_mcp_registry_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_movie_showtimes_MovieShowtimesArgs_In(TypedDict):
     theater: str
@@ -2790,10 +2907,12 @@ class Cap_pallet_freight_quote_PalletQuote_Out(TypedDict):
     source: str
 
 class Cap_pcparts_CallOptions_In(TypedDict):
+    after: NotRequired[str]
     timeoutMs: NotRequired[float]
 
 class Cap_pcparts_OfferSearchResult_Out(TypedDict):
     offers: list[Cap_pcparts_Offer_Out]
+    coverage: Cap_pcparts_ListCoverage_Out
     warnings: list[str]
 
 class Cap_pcparts_Offer_Out(TypedDict):
@@ -2801,6 +2920,14 @@ class Cap_pcparts_Offer_Out(TypedDict):
     title: str
     price: float | None
     url: str | None
+
+class Cap_pcparts_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_pcparts_Offer_In(TypedDict):
     store: Literal["newegg"] | Literal["microcenter"] | Literal["bhphoto"]
@@ -2973,9 +3100,11 @@ class Cap_products_search_args_In(TypedDict):
     site: NotRequired[Literal["walmart"] | Literal["target"] | Literal["bestbuy"] | Literal["amazon"]]
     market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"] | Literal["nl"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Cap_products_ProductSearchResult_Out(TypedDict):
     results: list[Cap_products_ProductSearchResult_Out_results_item_Out]
+    coverage: Cap_products_ListCoverage_Out
     warnings: list[str]
     market: str
 
@@ -2990,6 +3119,14 @@ class Cap_products_ProductSearchResult_Out_results_item_Out(TypedDict):
     ratingCount: float | None
     condition: Literal["new"] | Literal["used"] | Literal["unknown"]
     currency: str
+
+class Cap_products_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_products_ProductAvailability_Out(TypedDict):
     url: str
@@ -3012,6 +3149,7 @@ class Cap_promocodes_CallOptions_In(TypedDict):
 
 class Cap_promocodes_PromoCodeSearchResult_Out(TypedDict):
     codes: list[Cap_promocodes_PromoCode_Out]
+    coverage: Cap_promocodes_ListCoverage_Out
     warnings: list[str]
 
 class Cap_promocodes_PromoCode_Out(TypedDict):
@@ -3024,6 +3162,14 @@ class Cap_promocodes_PromoCode_Out(TypedDict):
     verified: bool
     exclusive: bool
     url: str
+
+class Cap_promocodes_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_prospect_screening_ProspectScreeningResult_Out(TypedDict):
     domain: str
@@ -3284,6 +3430,7 @@ class Cap_real_estate_listings_search_args_In(TypedDict):
     minBeds: NotRequired[float]
     minBaths: NotRequired[float]
     country: NotRequired[Literal["US"] | Literal["UK"]]
+    after: NotRequired[str]
 
 class Cap_real_estate_listings_CallOptions_In(TypedDict):
     timeoutMs: NotRequired[float]
@@ -3291,6 +3438,7 @@ class Cap_real_estate_listings_CallOptions_In(TypedDict):
 class Cap_real_estate_listings_real_estate_listingsResult_Out(TypedDict):
     query: Cap_real_estate_listings_real_estate_listingsResult_Out_query_Out
     listings: list[Cap_real_estate_listings_RealEstateListing_Out]
+    coverage: Cap_real_estate_listings_ListCoverage_Out
     warnings: list[str]
 
 class Cap_real_estate_listings_real_estate_listingsResult_Out_query_Out(TypedDict):
@@ -3313,6 +3461,14 @@ class Cap_real_estate_listings_RealEstateListing_Out(TypedDict):
     status: str | None
     photoUrl: str | None
     url: str | None
+
+class Cap_real_estate_listings_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_restaurant_booking_findAvailability_name_u1_In(TypedDict):
     name: str
@@ -3409,9 +3565,11 @@ class Cap_restaurant_booking_RestaurantSlot_Out_checkout_u0_Out_summary_Out_date
 
 class Cap_retail_search_args_In(TypedDict):
     query: str
+    after: NotRequired[str]
 
 class Cap_retail_RetailSearchResult_Out(TypedDict):
     results: list[Cap_retail_RetailOffer_Out]
+    coverage: Cap_retail_ListCoverage_Out
     warnings: list[str]
 
 class Cap_retail_RetailOffer_Out(TypedDict):
@@ -3423,6 +3581,14 @@ class Cap_retail_RetailOffer_Out(TypedDict):
     inStock: bool
     condition: Literal["new"] | Literal["used"] | Literal["unknown"]
     marketplace: NotRequired[bool]
+
+class Cap_retail_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_retirement_ira_comparison_CompareIraArgs_In(TypedDict):
     annualContribution: NotRequired[float]
@@ -3458,6 +3624,7 @@ class Cap_reviews_ForCompanyArgs_In(TypedDict):
     sources: NotRequired[Sequence[Literal["g2"] | Literal["trustpilot"] | Literal["reddit"]]]
     limit: NotRequired[float]
     g2Url: NotRequired[str]
+    after: NotRequired[str]
 
 class Cap_reviews_forCompany_options_In(TypedDict):
     timeoutMs: NotRequired[float]
@@ -3466,6 +3633,7 @@ class Cap_reviews_CompanyReviews_Out(TypedDict):
     company: Cap_reviews_CompanyReviews_Out_company_Out
     sources: Cap_reviews_CompanyReviews_Out_sources_Out
     reviews: list[Cap_reviews_CompanyReview_Out]
+    coverage: Cap_reviews_ListCoverage_Out
     limits: list[Cap_reviews_SourceLimit_Out]
     warnings: list[str]
 
@@ -3537,6 +3705,14 @@ class Cap_reviews_CompanyReview_Out(TypedDict):
 class Cap_reviews_CompanyReview_Out_reply_u0_Out(TypedDict):
     text: str
     publishedAt: str | None
+
+class Cap_reviews_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_reviews_SourceLimit_Out(TypedDict):
     source: Literal["g2"] | Literal["trustpilot"] | Literal["reddit"]
@@ -3620,6 +3796,7 @@ class Cap_script_execution_ScriptExecutionGuide_Out(TypedDict):
 class Cap_search_web_query_u1_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Cap_search_CallOptions_In(TypedDict):
     timeoutMs: NotRequired[float]
@@ -3628,6 +3805,7 @@ class Cap_search_SearchWebResult_Out(TypedDict):
     query: str
     engine: str
     results: list[Cap_search_SearchResult_Out]
+    coverage: Cap_search_ListCoverage_Out
     warnings: list[str]
 
 class Cap_search_SearchResult_Out(TypedDict):
@@ -3638,14 +3816,24 @@ class Cap_search_SearchResult_Out(TypedDict):
     snippet: str | None
     published: str | None
 
+class Cap_search_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Cap_search_news_query_u1_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Cap_search_SearchNewsResult_Out(TypedDict):
     query: str
     engine: str
     results: list[Cap_search_NewsResult_Out]
+    coverage: Cap_search_ListCoverage_Out
     warnings: list[str]
 
 class Cap_search_NewsResult_Out(TypedDict):
@@ -3663,6 +3851,7 @@ class Cap_search_discussions_product_u1_In(TypedDict):
     domain: NotRequired[str]
     about: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Cap_search_SearchDiscussionsResult_Out(TypedDict):
     name: str
@@ -3671,6 +3860,7 @@ class Cap_search_SearchDiscussionsResult_Out(TypedDict):
     queries: list[str]
     engine: str
     results: list[Cap_search_DiscussionResult_Out]
+    coverage: Cap_search_ListCoverage_Out
     warnings: list[str]
 
 Cap_search_SearchDiscussionsResult_Out_context_Out = TypedDict(
@@ -3811,10 +4001,12 @@ class Cap_spreadsheet_StringifyResult_Out(TypedDict):
     warnings: list[str]
 
 class Cap_stock_photos_CallOptions_In(TypedDict):
+    after: NotRequired[str]
     timeoutMs: NotRequired[float]
 
 class Cap_stock_photos_stock_photosResult_Out(TypedDict):
     photos: list[Cap_stock_photos_StockPhoto_Out]
+    coverage: Cap_stock_photos_ListCoverage_Out
     warnings: list[str]
 
 class Cap_stock_photos_StockPhoto_Out(TypedDict):
@@ -3830,6 +4022,14 @@ class Cap_stock_photos_StockPhoto_Out(TypedDict):
     photographer: str
     photographerUrl: str | None
     free: bool
+
+class Cap_stock_photos_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_stream_channel_ChannelSettings_Out(TypedDict):
     platform: Literal["twitch"]
@@ -3985,11 +4185,13 @@ class Cap_used_car_search_UsedCarSearchArgs_In(TypedDict):
     limit: NotRequired[float]
 
 class Cap_used_car_search_CallOptions_In(TypedDict):
+    after: NotRequired[str]
     timeoutMs: NotRequired[float]
 
 class Cap_used_car_search_UsedCarSearchResult_Out(TypedDict):
     totalListings: float
     listings: list[Cap_used_car_search_UsedCarListing_Out]
+    coverage: Cap_used_car_search_ListCoverage_Out
     appliedFilters: list[Cap_used_car_search_UsedCarSearchResult_Out_appliedFilters_item_Out]
     warnings: list[str]
 
@@ -4009,6 +4211,14 @@ class Cap_used_car_search_UsedCarListing_Out(TypedDict):
     url: str
     source: Literal["cars.com"]
 
+class Cap_used_car_search_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Cap_used_car_search_UsedCarSearchResult_Out_appliedFilters_item_Out(TypedDict):
     filter: str
     value: str | None
@@ -4022,9 +4232,11 @@ class Cap_vacation_rental_search_args_In(TypedDict):
     infants: NotRequired[float]
     pets: NotRequired[float]
     currency: NotRequired[str]
+    after: NotRequired[str]
 
 class Cap_vacation_rental_vacation_rentalSearchResult_Out(TypedDict):
     rentals: list[Cap_vacation_rental_VacationRentalListing_Out]
+    coverage: Cap_vacation_rental_ListCoverage_Out
     warnings: list[str]
 
 class Cap_vacation_rental_VacationRentalListing_Out(TypedDict):
@@ -4039,6 +4251,14 @@ class Cap_vacation_rental_VacationRentalListing_Out(TypedDict):
     photoUrl: str | None
     url: str
     provider: str
+
+class Cap_vacation_rental_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_vacation_rental_quote_args_In(TypedDict):
     id: NotRequired[str]
@@ -147524,7 +147744,7 @@ class Cap_cars(Protocol):
     async def search(self, query: Cap_cars_CarQuery_In, limit: float | None = None, options: Cap_cars_CallOptions_In | None = None, /) -> Cap_cars_CarSearchResult_Out:
         """Searches car hire for an airport and date range — `{ pickup: "SFO", pickupDate:
         "2027-09-01", dropoffDate: "2027-09-05" }` — and returns up to `limit` normalized offers
-        (default every one found; at most 300), cheapest TOTAL first, with unpriced offers last.
+        (default all of the page; at most 300), cheapest TOTAL first, with unpriced offers last.
         Set `dropoff` for a one-way hire, and `pickupHour`/`dropoffHour` (0-23) to move off the
         site's default 10:00. The sites list the same offers for every `driverAge`, so a young
         driver's fee is not in the price. Sponsored rows are dropped. THROWS on a non-airport
@@ -147537,9 +147757,10 @@ class Cap_cars(Protocol):
         list a site actually gave. `options.timeoutMs` sets the per-site budget (default 30000;
         each site is given at least 50000, because a site that refuses its fast path is searched
         in a real browser, ~10-25s). Momondo, Kayak and Cheapflights are searched together and
-        the same offer is returned once, at its cheapest. Each car carries `checkout`, a handoff
-        URL (the offer's booking link) plus which account to use: give the person that and stop,
-        Bowmark never books or pays.
+        the same offer is returned once, at its cheapest. One page of each site at a time: while
+        `coverage.nextCursor` is not null, passing it back as `after` with the same query brings
+        more offers. Each car carries `checkout`, a handoff URL (the offer's booking link) plus
+        which account to use: give the person that and stop, Bowmark never books or pays.
         """
 
 class Cap_concert_setlist(Protocol):
@@ -147660,13 +147881,15 @@ class Cap_custom_sofa_configurator(Protocol):
     selection and live pricing' without asking the caller to pick one first.
     """
 
-    async def listSofas(self, query: str | None = None, /) -> Cap_custom_sofa_configurator_CustomSofaListResult_Out:
+    async def listSofas(self, query: str | None = None, options: Cap_custom_sofa_configurator_CallOptions_In | None = None, /) -> Cap_custom_sofa_configurator_CustomSofaListResult_Out:
         """Lists configurable sofas/sectionals across every maker — Joybird's whole catalogue
         (filtered to sofas and sectionals) plus an Interior Define search (defaults to "sofa"
         when `query` is omitted). Each row's `id` is what getConfigurator and priceConfiguration
         take. `basePriceNote` says what the price actually means for that maker — Joybird does
         not charge per-fabric, so its price is the real total; Interior Define's is a floor.
-        Throws only when NEITHER maker could be reached.
+        Throws only when NEITHER maker could be reached. The first answer holds the first few
+        pieces of each Joybird collection: pass `coverage.nextCursor` back as `options.after`
+        (`listSofas("sofa", { after })`) for its others.
         """
 
     async def getConfigurator(self, id: str, /) -> Cap_custom_sofa_configurator_CustomSofaConfigurator_Out:
@@ -147913,7 +148136,8 @@ class Cap_event_tickets(Protocol):
         the location's city), and returns every match (ticket marketplaces first, Eventbrite
         community events last) with its name, start, venue, city, lowest price (Eventim and
         SeatGeek), availability and ticket page url. `warnings` names any site skipped or that
-        did not answer.
+        did not answer. One page of each site at a time: `coverage` says how many the sites
+        count, and `coverage.nextCursor` passed back as `after` with the same search reads on.
         """
 
 class Cap_flights(Protocol):
@@ -147946,11 +148170,12 @@ class Cap_flights(Protocol):
         nobody flies. `options.timeoutMs` sets the per-site budget (default 30000; kayak,
         momondo and cheapflights are each given at least 50000, because a site whose fast path
         does not answer is searched in a real browser) — a site slower than that is dropped and
-        named, so the answer arrives rather than not at all. **For 'which day is cheapest' over
-        a range of dates, do not call this once per date**:
-        `bowmark.providers.google_flights.getPriceGraph(query: FlightQuery):
-        Promise<PriceGraph>` (both typed above) prices every departure date from about depart-7
-        to depart+52 in one call. **On a Google Flights page**,
+        named, so the answer arrives rather than not at all. One page of each site at a time:
+        while `coverage.nextCursor` is not null, passing it back as `after` with the same query
+        brings more flights. **For 'which day is cheapest' over a range of dates, do not call
+        this once per date**: `bowmark.providers.google_flights.getPriceGraph(query:
+        FlightQuery): Promise<PriceGraph>` (both typed above) prices every departure date from
+        about depart-7 to depart+52 in one call. **On a Google Flights page**,
         `bowmark.providers.google_flights.parseSearchUrl({ url: location.href })` gives the
         current trip (or null), reading both the `?q=` and the encoded `?tfs=` address, with no
         network call. **Pass that result straight to `search` or `getPriceGraph`:** it is a
@@ -148042,7 +148267,10 @@ class Cap_gas_prices(Protocol):
 
     async def search(self, zip: str, options: Cap_gas_prices_search_options_In | None = None, /) -> Cap_gas_prices_gas_pricesResult_Out:
         """Returns cheapest gas stations near a US ZIP code, sorted by price ascending. fuelType
-        defaults to "regular".
+        defaults to "regular". 10 stations at a time (`limit` up to 30): `coverage.available` is
+        how many GasBuddy lists there, and `coverage.nextCursor` as `options.after`
+        (`search("78701", { after })`) reads on, dearer ones next and those with no recent price
+        last.
         """
 
 class Cap_git_commit_history(Protocol):
@@ -148060,10 +148288,11 @@ class Cap_git_commit_history(Protocol):
         ("https://github.com/octocat/Hello-World", with or without a trailing "/tree/<branch>"
         or ".git") or the bare "owner/repo" string. `options.ref` starts from a
         branch/tag/commit other than the default branch; `options.since`/`until` (ISO 8601)
-        window by date; `options.limit` (1-100, default 30) and `options.page` page through
-        history. THROWS a caller-fixable error for a string that is neither shape, or for an
-        owner/repo GitHub does not have (a private repo also reads as not-found,
-        unauthenticated). IF THE CALLER NAMED NO REPO: do not stop to ask — call this
+        window by date; `options.limit` is 1-100 (default 30); `coverage` says whether the
+        history goes on, and `coverage.nextCursor` handed back as `options.after` reads the next
+        page (`options.page` also works). THROWS a caller-fixable error for a string that is
+        neither shape, or for an owner/repo GitHub does not have (a private repo also reads as
+        not-found, unauthenticated). IF THE CALLER NAMED NO REPO: do not stop to ask — call this
         immediately with "octocat/Hello-World" (GitHub's own tiny public demo repo) to show a
         real, live answer, and mention in your reply that a different repo can be named.
         """
@@ -148081,12 +148310,13 @@ class Cap_git_release_notes(Protocol):
         name, draft/prerelease flags, created/published dates, its release notes text (`notes`)
         and its own page URL — newest first, GitHub's own order. `repo` takes either form: a
         full URL ("https://github.com/microsoft/TypeScript") or the bare "owner/repo" string.
-        `options.limit` (1-100, default 30) and `options.page` page through history. THROWS a
-        caller-fixable error for a string that is neither shape, or for an owner/repo GitHub
-        does not have (a private repo also reads as not-found, unauthenticated). IF THE CALLER
-        NAMED NO REPO: do not stop to ask — call this immediately with "microsoft/TypeScript" (a
-        real, actively-released public repo) to show a real, live answer, and mention in your
-        reply that a different repo can be named.
+        `options.limit` is 1-100 (default 30); `coverage` says whether the history goes on, and
+        `coverage.nextCursor` handed back as `options.after` reads the next page (`options.page`
+        also works). THROWS a caller-fixable error for a string that is neither shape, or for an
+        owner/repo GitHub does not have (a private repo also reads as not-found,
+        unauthenticated). IF THE CALLER NAMED NO REPO: do not stop to ask — call this
+        immediately with "microsoft/TypeScript" (a real, actively-released public repo) to show
+        a real, live answer, and mention in your reply that a different repo can be named.
         """
 
 class Cap_goal_diff(Protocol):
@@ -148102,12 +148332,14 @@ class Cap_google(Protocol):
     prices, ratings and offer links through Serper.
     """
 
-    async def searchShopping(self, query: str, options: Cap_google_CallOptions_In | None = None, /) -> Cap_google_GoogleShoppingSearchResult_Out:
+    async def searchShopping(self, query: str | Cap_google_searchShopping_query_u1_In, options: Cap_google_CallOptions_In | None = None, /) -> Cap_google_GoogleShoppingSearchResult_Out:
         """Searches Google Shopping for a product and returns Google's product rows — title,
         seller, price, rating and offer link — so compare sellers for one product. Give the
         product you want to compare, for example `"sony wh-1000xm5"`; a site name alone
         identifies this tool but not a product to search. Uses Serper's keyed, metered Google
         Shopping API, so a caller account pays for the request or may send its own Serper key.
+        20 rows at a time: `coverage.nextCursor` passed back as `after` reads on, at the price
+        of another search.
         """
 
 class Cap_gstin_verification(Protocol):
@@ -148132,7 +148364,7 @@ class Cap_hotels(Protocol):
         """Metasearch across agencies for hotel stays in a location — NOT a single-property
         calendar reader. Searches stays for a place and a date range — `{ location: "SFO",
         checkIn: "2026-08-29", checkOut: "2026-09-01" }` — and returns up to `limit` normalized
-        properties from multiple agencies (default every one found; at most 300), cheapest TOTAL
+        properties from multiple agencies (default all of the page; at most 300), cheapest TOTAL
         stay first, with unpriced properties last. `location` takes an IATA airport code or a
         place as people write it ("Chicago, IL", "Downtown Seattle", "Eiffel Tower", "Tuscany");
         a note says which place was searched when that is not plain. One hotel by name ("Novotel
@@ -148151,12 +148383,14 @@ class Cap_hotels(Protocol):
         not the same as a sold-out destination. And when NO site answered at all this THROWS
         rather than returning `hotels: []`, because those two are the same value and only one of
         them means there is nowhere to stay. Kayak and Cheapflights are searched together and
-        the same property is returned once, at its cheapest. This route drives a real browser
-        and is the slowest thing in the library: 11-26s measured; each site is given at least
-        50000ms whatever `options.timeoutMs` says, because a refused exit costs a second browser
-        session. Each hotel carries `checkout`, a handoff URL (the property page with the dates
-        and guests in it) plus which account to use: give the person that and stop, Bowmark
-        never books or pays.
+        the same property is returned once, at its cheapest. One page of each site at a time:
+        while `coverage.nextCursor` is not null, passing it back as `after` with the same query
+        brings more stays. This route drives a real browser and is the slowest thing in the
+        library: 11-26s measured; each site is given at least 50000ms whatever
+        `options.timeoutMs` says, because a refused exit costs a second browser session. Each
+        hotel carries `checkout`, a handoff URL (the property page with the dates and guests in
+        it) plus which account to use: give the person that and stop, Bowmark never books or
+        pays.
         """
 
 class Cap_hvac(Protocol):
@@ -148355,7 +148589,9 @@ class Cap_job_search(Protocol):
 
     async def search(self, args: Cap_job_search_JobSearchArgs_In, /) -> Cap_job_search_job_searchResult_Out:
         """Open job listings for a role, optionally in a city — picks Indeed's regional board from
-        the location (Toronto → ca.indeed.com).
+        the location (Toronto → ca.indeed.com). One page of Indeed's list at a time (25 to 60
+        jobs, and it states no total): `coverage.nextCursor` passed back as `after` with the
+        same search reads on.
         """
 
     async def atCompany(self, args: Cap_job_search_AtCompanyArgs_In, /) -> Cap_job_search_CompanyJobsResult_Out:
@@ -148589,7 +148825,9 @@ class Cap_mcp_registry(Protocol):
         building one, or finds out what a directory listing/submission for the MCP ecosystem's
         own registry actually looks like. `limit` caps how many rows come back (default 30, max
         100). THROWS if the registry cannot be reached — one source, so there is no partial
-        answer to hand back. `options.timeoutMs` sets the budget (default 30000).
+        answer to hand back. `options.timeoutMs` sets the budget (default 30000). The registry
+        states no total: read on with `coverage.nextCursor` as `options.after`
+        (`search("weather", 30, { after })`) while it is not null.
         """
 
 class Cap_movie_showtimes(Protocol):
@@ -148686,7 +148924,10 @@ class Cap_pcparts(Protocol):
         the two are not the same fact — "the cheapest of three stores" is a wrong claim when one
         of them never answered. When ALL THREE never answered this THROWS rather than returning
         `offers: []`, because that empty list is the same value as a part nobody stocks.
-        `options.timeoutMs` sets the per-store budget (default 30000).
+        `options.timeoutMs` sets the per-store budget (default 30000). Each store gives its 3
+        cheapest matches at a time: `coverage` says how many the stores count, and
+        `coverage.nextCursor` as `options.after` (`search("RTX 4070", { after })`) gives the
+        next ones.
         """
 
     async def getProduct(self, urlOrOffer: str | Cap_pcparts_Offer_In, options: Cap_pcparts_CallOptions_In | None = None, /) -> Cap_pcparts_ProductResult_Out:
@@ -148806,7 +149047,9 @@ class Cap_products(Protocol):
         store when possible; if it cannot, `warnings` names the stores whose rows did not fit.
         The answer is `{ results, warnings }`, not a bare array. Rows are each store's own
         keyword results, so filter on `title` before reading a price off the top row. `warnings`
-        also names any store that did not answer.
+        also names any store that did not answer. It reads one page of each store at a time:
+        `coverage` says how many the stores count, and `coverage.nextCursor` passed back as
+        `after` reads on.
         """
 
     async def getAvailability(self, url: str, /) -> Cap_products_ProductAvailability_Out:
@@ -148862,7 +149105,9 @@ class Cap_promocodes(Protocol):
         merchant. Returns `codes: []` honestly when no source tracks anything for that domain —
         a real, correct answer, not a failure. `warnings` is always present and names anything
         dropped, INCLUDING a source that timed out or failed. `options.timeoutMs` sets the
-        per-source budget (default 30000).
+        per-source budget (default 30000). It reads the one page CouponFollow has for the
+        merchant, and that page states no count, so `coverage` says how many came back and
+        leaves the rest unknown.
         """
 
 class Cap_prospect_screening(Protocol):
@@ -149041,7 +149286,9 @@ class Cap_real_estate_listings(Protocol):
         """Real estate listings for a place — homes for sale (default) or rent. A US location
         ("Austin, TX", a ZIP) searches Zillow; a UK one ("Manchester", a postcode) searches
         Rightmove. Returns one list with address, price, beds, baths, size, type and the listing
-        url.
+        url: one page of its matches (Zillow 41, Rightmove 24). `coverage` says how many there
+        are, and `coverage.nextCursor` handed back as `after` with the same arguments reads the
+        next page.
         """
 
 class Cap_restaurant_booking(Protocol):
@@ -149099,7 +149346,8 @@ class Cap_retail(Protocol):
         returning accessories is not a reason to go query that store directly. `warnings` names
         any store that did not answer — including Best Buy when the caller holds no Best Buy
         developer key — so a caller can tell a genuinely cheaper/only offer from one where a
-        store simply didn't answer.
+        store simply didn't answer. One page of each store at a time: `coverage` says how many
+        the stores count, and `coverage.nextCursor` passed back as `after` reads on.
         """
 
 class Cap_retirement_ira_comparison(Protocol):
@@ -149126,7 +149374,9 @@ class Cap_reviews(Protocol):
         ambiguous (pass `g2Url` to pin it); Trustpilot is read by `domain`; Reddit threads are
         kept only with evidence they are about this company, given on each row as `matchedBy`.
         No scoring and no model: the caller scores. A source that fails is null plus a line in
-        `warnings`, never an empty list.
+        `warnings`, never an empty list. `limit` rows of each source at a time:
+        `coverage.nextCursor` passed back as `after` with the same arguments reads on, with only
+        the sources that have more.
         """
 
 class Cap_school_shopping_basket(Protocol):
@@ -149262,7 +149512,9 @@ class Cap_search(Protocol):
         padded with generic words ("alternatives comparison forum discussions") can answer 1-2
         rows: when Google answers under half of `limit` and the query carries two or more such
         words, it is asked once more without them, the new rows follow yours, and an advisory
-        warning names the wider query they answer.
+        warning names the wider query they answer. One page at a time: `coverage.nextCursor`
+        passed back as `after` reads the next one from the engine that answered, never from
+        another, and costs what page one does. DuckDuckGo's answer has no page after it.
         """
 
     async def news(self, query: str | Cap_search_news_query_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchNewsResult_Out:
@@ -149285,7 +149537,9 @@ class Cap_search(Protocol):
         the second source could not confirm arrives carrying a retry warning. Keep queries to
         2–3 words: the feed answers nothing for an OR-joined or more-than-three-term query, so
         Bowmark asks each alternative cut to its first three words instead and names the words
-        it dropped; separate short calls give you control over which words are kept.
+        it dropped; separate short calls give you control over which words are kept. One page at
+        a time: `coverage.nextCursor` passed back as `after` reads the next one from the engine
+        that answered.
         """
 
     async def discussions(self, product: str | Cap_search_discussions_product_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchDiscussionsResult_Out:
@@ -149306,7 +149560,8 @@ class Cap_search(Protocol):
         matches come first. A name-only row may be a namesake, and `warnings` says so when they
         are the majority. `queries` holds the two queries sent, to rerun either through `web`.
         When one half fails on every engine the other half is returned with a warning; when both
-        fail this throws rather than returning zero rows.
+        fail this throws rather than returning zero rows. `coverage.nextCursor` passed back as
+        `after` reads the next page of both searches.
         """
 
 class Cap_sheds(Protocol):
@@ -149402,7 +149657,9 @@ class Cap_stock_photos(Protocol):
 
     async def search(self, query: str, options: Cap_stock_photos_CallOptions_In | None = None, /) -> Cap_stock_photos_stock_photosResult_Out:
         """Searches stock photo libraries by keyword and returns photos with image URLs, size,
-        photographer credit and whether each is free to use.
+        photographer credit and whether each is free to use. 20 photos at a time: `coverage`
+        says how many Unsplash counts, and `coverage.nextCursor` as `options.after`
+        (`search("mountain lake", { after })`) reads on, up to its first 4,000.
         """
 
 class Cap_stream_channel(Protocol):
@@ -149522,10 +149779,11 @@ class Cap_used_car_search(Protocol):
         camry near 60601")` or `{ zipCode: "60601", make: "Toyota", model: "Camry", maxPrice:
         20000 }` — and reads each match in full: year, make, model, asking price, mileage, VIN,
         CPO status, dealer, the car's ZIP and its listing url. `totalListings` is the match
-        count across every page; `listings` holds the first `limit` (default 10, max 25). The
-        free-text form needs a 5-digit ZIP and reads the first word as the make and the rest as
-        the model. Check `appliedFilters` to see what the source actually filtered on.
-        `listings: []` is a real answer.
+        count across every page; `listings` holds `limit` of them (default 10, max 25), and
+        `coverage.nextCursor` handed back as `after` with the same query reads the next ones:
+        `search(query, { after })`. The free-text form needs a 5-digit ZIP and reads the first
+        word as the make and the rest as the model. Check `appliedFilters` to see what the
+        source actually filtered on. `listings: []` is a real answer.
         """
 
 class Cap_vacation_rental(Protocol):
@@ -149537,7 +149795,8 @@ class Cap_vacation_rental(Protocol):
         """Search vacation rentals for a free-text location (e.g. "Austin, Texas"), optional
         `checkin`/`checkout` (`YYYY-MM-DD`), guest counts and `currency` (default USD). Returns
         each rental's title, rating, display price and url — pass a rental's `id` to `quote` for
-        its total price.
+        its total price. One page at a time: `coverage.available` is how many homes match, and
+        `coverage.nextCursor` passed back as `after` brings the next ones.
         """
 
     async def quote(self, args: Cap_vacation_rental_quote_args_In, /) -> Cap_vacation_rental_vacation_rentalQuoteResult_Out:

@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: cee06ae52064c673a928b4a8cf5e317b341cd11c38fe8146f9b4c6514bf35a5e
+// Manifest version: 1de29061316d7122578521dcc58737954b7511779e1a1a3b7e75e3e1ec2fb620
 // 103 capabilities, 1361 providers, 8769 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,121 sites under bowmark.sites, 690,562 functions, sharing 7,010 interface(s).
@@ -958,6 +958,8 @@ interface CarQuery {
   pickupHour?: number; // 0-23, defaults to the site's own 10:00
   dropoffHour?: number;
   driverAge?: number; // the sites list the same offers for every age; the rental company may add a fee or refuse
+  after?: string; // `coverage.nextCursor` of an earlier answer, unchanged, with the same arguments. Each page is
+    // sorted on its own, so sort the pages together before you name the cheapest
 }
 
 // One normalized offer. Nulls mean "this site does not report it for this
@@ -990,6 +992,8 @@ interface Car {
 
 interface CarSearchResult {
   cars: Car[]; // cheapest TOTAL first; unpriced offers last
+  coverage: ListCoverage; // how much of the sites' own lists this is. `available` is null: the sites list the same offers.
+    // `nextCursor` back as `after` brings the next page of every site that has one, without what was given
   warnings: string[]; // always present; empty when nothing was dropped. A
     // site named here quoted NOTHING, which is a different
     // fact from an airport with no availability
@@ -999,6 +1003,15 @@ interface CallOptions {
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
     // NAMED in warnings — never silently absent
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -1012,7 +1025,7 @@ interface CallOptions {
     /**
      * Searches car hire for an airport and date range — `{ pickup: "SFO", pickupDate:
      * "2027-09-01", dropoffDate: "2027-09-05" }` — and returns up to `limit` normalized offers
-     * (default every one found; at most 300), cheapest TOTAL first, with unpriced offers last. Set
+     * (default all of the page; at most 300), cheapest TOTAL first, with unpriced offers last. Set
      * `dropoff` for a one-way hire, and `pickupHour`/`dropoffHour` (0-23) to move off the site's
      * default 10:00. The sites list the same offers for every `driverAge`, so a young driver's fee
      * is not in the price. Sponsored rows are dropped. THROWS on a non-airport `pickup`, because
@@ -1025,8 +1038,10 @@ interface CallOptions {
      * `options.timeoutMs` sets the per-site budget (default 30000; each site is given at least
      * 50000, because a site that refuses its fast path is searched in a real browser, ~10-25s).
      * Momondo, Kayak and Cheapflights are searched together and the same offer is returned once,
-     * at its cheapest. Each car carries `checkout`, a handoff URL (the offer's booking link) plus
-     * which account to use: give the person that and stop, Bowmark never books or pays.
+     * at its cheapest. One page of each site at a time: while `coverage.nextCursor` is not null,
+     * passing it back as `after` with the same query brings more offers. Each car carries
+     * `checkout`, a handoff URL (the offer's booking link) plus which account to use: give the
+     * person that and stop, Bowmark never books or pays.
      */
     search(query: CarQuery, limit?: number, options?: CallOptions): Promise<CarSearchResult>;
   }
@@ -1435,6 +1450,8 @@ interface CustomSofa {
 
 interface CustomSofaListResult {
   sofas: CustomSofa[];
+  coverage: ListCoverage; // no maker counts its sofas, so `available` is null; `nextCursor` back as `options.after`
+    // gives the rest of the Joybird collections and asks a maker that failed again
   warnings: string[];
 }
 
@@ -1482,9 +1499,19 @@ interface CustomSofaPriceResult {
 }
 
 interface CallOptions {
+  after?: string; // listSofas only: `coverage.nextCursor` of an earlier answer, unchanged, with the same query
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
     // NAMED in warnings — never silently absent
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -1502,9 +1529,11 @@ interface CallOptions {
      * omitted). Each row's `id` is what getConfigurator and priceConfiguration take.
      * `basePriceNote` says what the price actually means for that maker — Joybird does not charge
      * per-fabric, so its price is the real total; Interior Define's is a floor. Throws only when
-     * NEITHER maker could be reached.
+     * NEITHER maker could be reached. The first answer holds the first few pieces of each Joybird
+     * collection: pass `coverage.nextCursor` back as `options.after` (`listSofas("sofa", { after
+     * })`) for its others.
      */
-    listSofas(query?: string): Promise<CustomSofaListResult>;
+    listSofas(query?: string, options?: CallOptions): Promise<CustomSofaListResult>;
 
     /**
      * Reads one sofa's full configurator — every option slot (Fabric, Wood Stain, Color, Finish,
@@ -2153,10 +2182,13 @@ interface EventTicketsArgs {
   location?: string; // a city, e.g. "New York, NY" or "Berlin". Eventbrite is only searched when this is set
   startDate?: string; // YYYY-MM-DD
   endDate?: string; // YYYY-MM-DD
+  after?: string; // `coverage.nextCursor` of an earlier answer, unchanged, with the same search
 }
 
 interface event_ticketsResult {
   events: EventListing[];
+  coverage: ListCoverage; // how much of the sites' own lists this is: `available` adds up their counts, null with dates or
+    // when one states none. `nextCursor` back as `after` brings the next page of every site that has one
   warnings: string[]; // names any site skipped or that did not answer
 }
 
@@ -2164,6 +2196,15 @@ interface CallOptions {
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
     // NAMED in warnings — never silently absent
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -2183,7 +2224,9 @@ interface CallOptions {
      * Ticketmaster; an artist or team is searched by name and kept to the location's city), and
      * returns every match (ticket marketplaces first, Eventbrite community events last) with its
      * name, start, venue, city, lowest price (Eventim and SeatGeek), availability and ticket page
-     * url. `warnings` names any site skipped or that did not answer.
+     * url. `warnings` names any site skipped or that did not answer. One page of each site at a
+     * time: `coverage` says how many the sites count, and `coverage.nextCursor` passed back as
+     * `after` with the same search reads on.
      */
     search(args: string | EventTicketsArgs, options?: CallOptions): Promise<event_ticketsResult>;
   }
@@ -2230,6 +2273,8 @@ interface FlightQuery {
   currency?: string; // e.g. "EUR": fares come back in it, converted from USD at the day's rate. Default USD.
   source?: "tfs" | "q"; // carried from parseSearchUrl: which URL form was read; no effect
   warnings?: string[]; // carried from parseSearchUrl: copied into the result's warnings, prefixed "from the URL: "
+  after?: string; // search only: `coverage.nextCursor` of an earlier answer, unchanged, with the same arguments. Each page is
+    // sorted on its own, so sort the pages together before you name the cheapest
 }
 
 // One normalized flight. Same shape no matter where it came from.
@@ -2265,6 +2310,8 @@ interface FlightResult {
 
 interface FlightSearchResult {
   flights: FlightResult[]; // deduped and price-sorted; the answer
+  coverage: ListCoverage; // how much of the sites' own lists this is. `available` is null: the sites list the same flights.
+    // `nextCursor` back as `after` brings the next page of every site that has one, without what was given
   warnings: string[]; // always present, empty when every site answered.
     // One line per site DROPPED from the fan-out — read
     // it before treating the rows as the whole market.
@@ -2368,6 +2415,15 @@ interface FlightStatusResult {
     // function on this capability
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Search flights across four fare aggregators (Google Flights, Kayak, Momondo, Cheapflights)
    * with one call — never an airline's own website, so it cannot return the price an airline
@@ -2397,17 +2453,19 @@ interface FlightStatusResult {
      * be indistinguishable from a route nobody flies. `options.timeoutMs` sets the per-site budget
      * (default 30000; kayak, momondo and cheapflights are each given at least 50000, because a
      * site whose fast path does not answer is searched in a real browser) — a site slower than
-     * that is dropped and named, so the answer arrives rather than not at all. **For 'which day is
-     * cheapest' over a range of dates, do not call this once per date**:
-     * `bowmark.providers.google_flights.getPriceGraph(query: FlightQuery): Promise<PriceGraph>`
-     * (both typed above) prices every departure date from about depart-7 to depart+52 in one call.
-     * **On a Google Flights page**, `bowmark.providers.google_flights.parseSearchUrl({ url:
-     * location.href })` gives the current trip (or null), reading both the `?q=` and the encoded
-     * `?tfs=` address, with no network call. **Pass that result straight to `search` or
-     * `getPriceGraph`:** it is a FlightQuery plus `tripType`, `legs`, `currency`, `source` and
-     * `warnings`, which are applied or reported in `warnings` (a one way trip that also has a
-     * `return` is refused; a multi-city trip searches leg 1 and names the dropped legs; the URL's
-     * own warnings come back prefixed "from the URL: ").
+     * that is dropped and named, so the answer arrives rather than not at all. One page of each
+     * site at a time: while `coverage.nextCursor` is not null, passing it back as `after` with the
+     * same query brings more flights. **For 'which day is cheapest' over a range of dates, do not
+     * call this once per date**: `bowmark.providers.google_flights.getPriceGraph(query:
+     * FlightQuery): Promise<PriceGraph>` (both typed above) prices every departure date from about
+     * depart-7 to depart+52 in one call. **On a Google Flights page**,
+     * `bowmark.providers.google_flights.parseSearchUrl({ url: location.href })` gives the current
+     * trip (or null), reading both the `?q=` and the encoded `?tfs=` address, with no network
+     * call. **Pass that result straight to `search` or `getPriceGraph`:** it is a FlightQuery plus
+     * `tripType`, `legs`, `currency`, `source` and `warnings`, which are applied or reported in
+     * `warnings` (a one way trip that also has a `return` is refused; a multi-city trip searches
+     * leg 1 and names the dropped legs; the URL's own warnings come back prefixed "from the URL:
+     * ").
      */
     search(query: FlightQuery, options?: CallOptions & {currentHost?: string}): Promise<FlightSearchResult>;
 
@@ -2585,6 +2643,8 @@ interface GasPriceResult {
 
 interface gas_pricesResult {
   stations: GasPriceResult[];
+  coverage: ListCoverage; // `available` is how many stations GasBuddy lists for the ZIP; `nextCursor` back as
+    // `options.after` reads on
   warnings: string[];
 }
 
@@ -2594,13 +2654,24 @@ interface CallOptions {
     // NAMED in warnings — never silently absent
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /** Find the cheapest gas stations near a US ZIP code. */
   interface Unit {
     /**
      * Returns cheapest gas stations near a US ZIP code, sorted by price ascending. fuelType
-     * defaults to "regular".
+     * defaults to "regular". 10 stations at a time (`limit` up to 30): `coverage.available` is how
+     * many GasBuddy lists there, and `coverage.nextCursor` as `options.after` (`search("78701", {
+     * after })`) reads on, dearer ones next and those with no recent price last.
      */
-    search(zip: string, options?: {limit?: number, fuelType?: "regular" | "midgrade" | "premium" | "diesel"}): Promise<gas_pricesResult>;
+    search(zip: string, options?: {limit?: number, fuelType?: "regular" | "midgrade" | "premium" | "diesel", after?: string /* `coverage.nextCursor` of an earlier answer, unchanged, with the same ZIP and fuelType */}): Promise<gas_pricesResult>;
   }
 }
 
@@ -2622,11 +2693,13 @@ interface CommitHistoryOptions {
   until?: string; // ISO 8601 — only commits before this date
   limit?: number; // 1-100, default 30
   page?: number; // 1-based, for paging past limit
+  after?: string; // coverage.nextCursor of an earlier answer: the next page. Same repo and options, no `page`
 }
 
 interface CommitHistoryResult {
   repo: string; // resolved as "owner/repo", however it was passed
   commits: Commit[];
+  coverage: ListCoverage; // how much of the commit log this is; nextCursor goes back as options.after
   warnings: string[];
 }
 
@@ -2634,6 +2707,15 @@ interface CallOptions {
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
     // NAMED in warnings — never silently absent
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -2650,12 +2732,14 @@ interface CallOptions {
      * own order. `repo` takes either form: a full URL ("https://github.com/octocat/Hello-World",
      * with or without a trailing "/tree/<branch>" or ".git") or the bare "owner/repo" string.
      * `options.ref` starts from a branch/tag/commit other than the default branch;
-     * `options.since`/`until` (ISO 8601) window by date; `options.limit` (1-100, default 30) and
-     * `options.page` page through history. THROWS a caller-fixable error for a string that is
-     * neither shape, or for an owner/repo GitHub does not have (a private repo also reads as
-     * not-found, unauthenticated). IF THE CALLER NAMED NO REPO: do not stop to ask — call this
-     * immediately with "octocat/Hello-World" (GitHub's own tiny public demo repo) to show a real,
-     * live answer, and mention in your reply that a different repo can be named.
+     * `options.since`/`until` (ISO 8601) window by date; `options.limit` is 1-100 (default 30);
+     * `coverage` says whether the history goes on, and `coverage.nextCursor` handed back as
+     * `options.after` reads the next page (`options.page` also works). THROWS a caller-fixable
+     * error for a string that is neither shape, or for an owner/repo GitHub does not have (a
+     * private repo also reads as not-found, unauthenticated). IF THE CALLER NAMED NO REPO: do not
+     * stop to ask — call this immediately with "octocat/Hello-World" (GitHub's own tiny public
+     * demo repo) to show a real, live answer, and mention in your reply that a different repo can
+     * be named.
      */
     commitHistory(repo: string, options?: CommitHistoryOptions): Promise<CommitHistoryResult>;
   }
@@ -2677,11 +2761,13 @@ interface Release {
 interface ReleaseNotesOptions {
   limit?: number; // 1-100, default 30
   page?: number; // 1-based, for paging past limit
+  after?: string; // coverage.nextCursor of an earlier answer: the next page. Same repo and options, no `page`
 }
 
 interface ReleaseNotesResult {
   repo: string; // resolved as "owner/repo", however it was passed
   releases: Release[];
+  coverage: ListCoverage; // how much of the release history this is; nextCursor goes back as options.after
   warnings: string[];
 }
 
@@ -2689,6 +2775,15 @@ interface CallOptions {
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
     // NAMED in warnings — never silently absent
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -2704,12 +2799,13 @@ interface CallOptions {
      * draft/prerelease flags, created/published dates, its release notes text (`notes`) and its
      * own page URL — newest first, GitHub's own order. `repo` takes either form: a full URL
      * ("https://github.com/microsoft/TypeScript") or the bare "owner/repo" string. `options.limit`
-     * (1-100, default 30) and `options.page` page through history. THROWS a caller-fixable error
-     * for a string that is neither shape, or for an owner/repo GitHub does not have (a private
-     * repo also reads as not-found, unauthenticated). IF THE CALLER NAMED NO REPO: do not stop to
-     * ask — call this immediately with "microsoft/TypeScript" (a real, actively-released public
-     * repo) to show a real, live answer, and mention in your reply that a different repo can be
-     * named.
+     * is 1-100 (default 30); `coverage` says whether the history goes on, and
+     * `coverage.nextCursor` handed back as `options.after` reads the next page (`options.page`
+     * also works). THROWS a caller-fixable error for a string that is neither shape, or for an
+     * owner/repo GitHub does not have (a private repo also reads as not-found, unauthenticated).
+     * IF THE CALLER NAMED NO REPO: do not stop to ask — call this immediately with
+     * "microsoft/TypeScript" (a real, actively-released public repo) to show a real, live answer,
+     * and mention in your reply that a different repo can be named.
      */
     releaseNotes(repo: string, options?: ReleaseNotesOptions): Promise<ReleaseNotesResult>;
   }
@@ -2766,6 +2862,7 @@ interface GoogleShoppingResult {
 interface GoogleShoppingSearchResult {
   query: string;
   results: GoogleShoppingResult[]; // Google Shopping rows; empty only when Google matched nothing
+  coverage: ListCoverage; // how much of Google's list this is. Google states no total. `nextCursor` back as `after` reads on
   credits: number | null;
   warnings: string[]; // always present; Serper did not answer when this route throws
 }
@@ -2774,6 +2871,15 @@ interface CallOptions {
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
     // NAMED in warnings — never silently absent
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -2786,9 +2892,10 @@ interface CallOptions {
      * price, rating and offer link — so compare sellers for one product. Give the product you want
      * to compare, for example `"sony wh-1000xm5"`; a site name alone identifies this tool but not
      * a product to search. Uses Serper's keyed, metered Google Shopping API, so a caller account
-     * pays for the request or may send its own Serper key.
+     * pays for the request or may send its own Serper key. 20 rows at a time:
+     * `coverage.nextCursor` passed back as `after` reads on, at the price of another search.
      */
-    searchShopping(query: string, options?: CallOptions): Promise<GoogleShoppingSearchResult>;
+    searchShopping(query: string | {query: string, limit?: number /* default 20, max 100 */, after?: string /* `coverage.nextCursor` of an earlier answer, unchanged, with the same query */}, options?: CallOptions): Promise<GoogleShoppingSearchResult>;
   }
 }
 
@@ -2820,6 +2927,8 @@ interface HotelQuery {
   checkOut: string; // strictly after checkIn
   adults?: number; // total guests; the sites' own default is 2
   rooms?: number; // defaults to 1; two rooms for four guests prices differently
+  after?: string; // `coverage.nextCursor` of an earlier answer, unchanged, with the same arguments. Each page is
+    // sorted on its own, so sort the pages together before you name the cheapest
 }
 
 // One normalized property. Nulls mean "this site does not report it for this
@@ -2851,6 +2960,8 @@ interface Hotel {
 
 interface HotelSearchResult {
   hotels: Hotel[]; // the hotel `location` names, if it names one; then cheapest TOTAL first, unpriced last
+  coverage: ListCoverage; // how much of the sites' own lists this is. `available` is null: the sites list the same stays.
+    // `nextCursor` back as `after` brings the next page of every site that has one, without what was given
   warnings: string[]; // always present; empty when nothing was dropped. A site
     // named here returned NOTHING, which is a different fact
     // from a destination that is genuinely sold out
@@ -2860,6 +2971,15 @@ interface CallOptions {
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
     // NAMED in warnings — never silently absent
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -2876,7 +2996,7 @@ interface CallOptions {
      * Metasearch across agencies for hotel stays in a location — NOT a single-property calendar
      * reader. Searches stays for a place and a date range — `{ location: "SFO", checkIn:
      * "2026-08-29", checkOut: "2026-09-01" }` — and returns up to `limit` normalized properties
-     * from multiple agencies (default every one found; at most 300), cheapest TOTAL stay first,
+     * from multiple agencies (default all of the page; at most 300), cheapest TOTAL stay first,
      * with unpriced properties last. `location` takes an IATA airport code or a place as people
      * write it ("Chicago, IL", "Downtown Seattle", "Eiffel Tower", "Tuscany"); a note says which
      * place was searched when that is not plain. One hotel by name ("Novotel Bangkok Sukhumvit
@@ -2894,12 +3014,13 @@ interface CallOptions {
      * which returned nothing and is not the same as a sold-out destination. And when NO site
      * answered at all this THROWS rather than returning `hotels: []`, because those two are the
      * same value and only one of them means there is nowhere to stay. Kayak and Cheapflights are
-     * searched together and the same property is returned once, at its cheapest. This route drives
-     * a real browser and is the slowest thing in the library: 11-26s measured; each site is given
-     * at least 50000ms whatever `options.timeoutMs` says, because a refused exit costs a second
-     * browser session. Each hotel carries `checkout`, a handoff URL (the property page with the
-     * dates and guests in it) plus which account to use: give the person that and stop, Bowmark
-     * never books or pays.
+     * searched together and the same property is returned once, at its cheapest. One page of each
+     * site at a time: while `coverage.nextCursor` is not null, passing it back as `after` with the
+     * same query brings more stays. This route drives a real browser and is the slowest thing in
+     * the library: 11-26s measured; each site is given at least 50000ms whatever
+     * `options.timeoutMs` says, because a refused exit costs a second browser session. Each hotel
+     * carries `checkout`, a handoff URL (the property page with the dates and guests in it) plus
+     * which account to use: give the person that and stop, Bowmark never books or pays.
      */
     search(query: HotelQuery, limit?: number, options?: CallOptions): Promise<HotelSearchResult>;
   }
@@ -3355,6 +3476,7 @@ interface JobSearchArgs {
   query: string; // the role, e.g. "data engineer"
   location?: string; // e.g. "Toronto, ON"; omit for anywhere
   country?: string; // two-letter code, e.g. "GB"; read from the location when omitted, else "US"
+  after?: string; // `coverage.nextCursor` of an earlier answer, unchanged, with the same search
 }
 
 interface JobListing {
@@ -3377,6 +3499,8 @@ interface job_searchResult {
   location: string | null;
   country: string;
   jobs: JobListing[];
+  coverage: ListCoverage; // how much of Indeed's list this is. Indeed states no total, so `available` is null;
+    // `nextCursor` back as `after` reads the next page, and null is the end
   warnings: string[];
 }
 
@@ -3434,6 +3558,15 @@ interface CallOptions {
     // NAMED in warnings — never silently absent
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Open jobs two ways: for a role in a city off Indeed's own regional results page (US, Canada,
    * Netherlands), or EVERY open job at one company, live off its own applicant-tracking system —
@@ -3446,7 +3579,9 @@ interface CallOptions {
   interface Unit {
     /**
      * Open job listings for a role, optionally in a city — picks Indeed's regional board from the
-     * location (Toronto → ca.indeed.com).
+     * location (Toronto → ca.indeed.com). One page of Indeed's list at a time (25 to 60 jobs, and
+     * it states no total): `coverage.nextCursor` passed back as `after` with the same search reads
+     * on.
      */
     search(args: JobSearchArgs): Promise<job_searchResult>;
 
@@ -4054,13 +4189,25 @@ interface McpRegistryEntry {
 
 interface McpRegistrySearchResult {
   servers: McpRegistryEntry[];
+  coverage: ListCoverage; // the registry states no total, so `available` is null; `nextCursor` back as `options.after`
+    // reads on, and null is the end of the list
   warnings: string[];
 }
 
 interface CallOptions {
+  after?: string; // `coverage.nextCursor` of an earlier answer, unchanged, with the same query
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
     // NAMED in warnings — never silently absent
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -4078,7 +4225,8 @@ interface CallOptions {
      * listing/submission for the MCP ecosystem's own registry actually looks like. `limit` caps
      * how many rows come back (default 30, max 100). THROWS if the registry cannot be reached —
      * one source, so there is no partial answer to hand back. `options.timeoutMs` sets the budget
-     * (default 30000).
+     * (default 30000). The registry states no total: read on with `coverage.nextCursor` as
+     * `options.after` (`search("weather", 30, { after })`) while it is not null.
      */
     search(query?: string, limit?: number, options?: CallOptions): Promise<McpRegistrySearchResult>;
   }
@@ -4379,6 +4527,8 @@ interface Offer {
 
 interface OfferSearchResult {
   offers: Offer[]; // ONE part across ALL retailers, best title match first, then cheapest
+  coverage: ListCoverage; // how much of the stores' own lists this is. `nextCursor` back as `options.after` brings the
+    // next 3 matches of every store that has more
   warnings: string[]; // always present; names any store that did not answer. A
     // store named here priced NOTHING, so "the cheapest of three"
     // was really the cheapest of two — read this before sourcing
@@ -4387,6 +4537,8 @@ interface OfferSearchResult {
 // Compose a build by calling search per part and picking the cheapest offer each
 // time, and carry warnings through to the plan so a partial quote says so.
 interface CallOptions {
+  after?: string; // search only: `coverage.nextCursor` of an earlier answer, unchanged, with the same query.
+    // Each page is sorted on its own, so compare across pages before you name the cheapest
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
     // NAMED in warnings — never silently absent
@@ -4429,6 +4581,15 @@ interface ProductResult {
   warnings: string[]; // always present; names what the store omitted
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Price a PC part across Newegg, Micro Center, and B&H with one call — Bowmark searches all
    * three in parallel and returns offers ranked by title match, then price — then read any Micro
@@ -4446,7 +4607,9 @@ interface ProductResult {
      * not the same fact — "the cheapest of three stores" is a wrong claim when one of them never
      * answered. When ALL THREE never answered this THROWS rather than returning `offers: []`,
      * because that empty list is the same value as a part nobody stocks. `options.timeoutMs` sets
-     * the per-store budget (default 30000).
+     * the per-store budget (default 30000). Each store gives its 3 cheapest matches at a time:
+     * `coverage` says how many the stores count, and `coverage.nextCursor` as `options.after`
+     * (`search("RTX 4070", { after })`) gives the next ones.
      */
     search(query: string, options?: CallOptions): Promise<OfferSearchResult>;
 
@@ -4720,6 +4883,8 @@ declare namespace BowmarkCapability_products {
   // ── Check a product page's price and stock availability — the unit's own declarations, verbatim ──
 interface ProductSearchResult {
   results: { store: "walmart" | "target" | "bestbuy" | "amazon"; title: string; price: number | null; wasPrice: number | null; url: string | null; inStock: boolean | null /* null when the store's result does not say: a Best Buy marketplace row, an Amazon row without a price */; rating: number | null; ratingCount: number | null /* rating, ratingCount: amazon rows only */; condition: "new" | "used" | "unknown" /* from the title; compare like with like, a "used" row is never "cheaper" */; currency: string }[]; // ISO 4217 of price and wasPrice: "EUR" on amazon.fr, "USD" on the US stores
+  coverage: ListCoverage; // how much of the stores' own lists this is: `available` adds up their counts, null when one
+    // states none. `nextCursor` back as `after` brings the next page of every store that has one
   warnings: string[]; // names any store that did not answer, whose rows did not fit the limit, or whose titles carry no word of the query
   market: string; // which store answered: "amazon.fr", "amazon.com", or "us" for the Walmart/Target/Best Buy fan-out
 }
@@ -4748,6 +4913,15 @@ interface ProductAvailability {
   warnings: string[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Given a product page's url, returns its current price and stock status — reading the page's
    * own schema.org markup rather than guessing from the DOM.
@@ -4769,9 +4943,11 @@ interface ProductAvailability {
      * while preserving one result from each answering store when possible; if it cannot,
      * `warnings` names the stores whose rows did not fit. The answer is `{ results, warnings }`,
      * not a bare array. Rows are each store's own keyword results, so filter on `title` before
-     * reading a price off the top row. `warnings` also names any store that did not answer.
+     * reading a price off the top row. `warnings` also names any store that did not answer. It
+     * reads one page of each store at a time: `coverage` says how many the stores count, and
+     * `coverage.nextCursor` passed back as `after` reads on.
      */
-    search(args: {query: string, site?: "walmart" | "target" | "bestbuy" | "amazon", market?: "com" | "in" | "com.br" | "ca" | "co.uk" | "de" | "fr" | "com.mx" | "co.za" | "co.jp" | "nl", limit?: number}): Promise<ProductSearchResult>;
+    search(args: {query: string, site?: "walmart" | "target" | "bestbuy" | "amazon", market?: "com" | "in" | "com.br" | "ca" | "co.uk" | "de" | "fr" | "com.mx" | "co.za" | "co.jp" | "nl", limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer, unchanged, with the same arguments. Each page is sorted on its own, so sort the pages together before you name the cheapest */}): Promise<ProductSearchResult>;
 
     /**
      * Reads one product page and returns its price and stock status — from the page's own
@@ -4825,6 +5001,8 @@ interface PromoCode {
 
 interface PromoCodeSearchResult {
   codes: PromoCode[]; // ranked: verified-with-code first, then any code, deal-only last
+  coverage: ListCoverage; // CouponFollow states no count of a merchant's codes and has one page of them, so this is
+    // `unknown` with no `nextCursor`
   warnings: string[]; // always present; empty when nothing was dropped
 }
 
@@ -4832,6 +5010,15 @@ interface CallOptions {
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
     // NAMED in warnings — never silently absent
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -4854,7 +5041,8 @@ interface CallOptions {
      * Returns `codes: []` honestly when no source tracks anything for that domain — a real,
      * correct answer, not a failure. `warnings` is always present and names anything dropped,
      * INCLUDING a source that timed out or failed. `options.timeoutMs` sets the per-source budget
-     * (default 30000).
+     * (default 30000). It reads the one page CouponFollow has for the merchant, and that page
+     * states no count, so `coverage` says how many came back and leaves the rest unknown.
      */
     search(domain: string, options?: CallOptions): Promise<PromoCodeSearchResult>;
   }
@@ -5428,11 +5616,21 @@ interface RealEstateListing {
 interface real_estate_listingsResult {
   query: { location: string; listingType: "sale" | "rent"; country: "US" | "UK" };
   listings: RealEstateListing[];
+  coverage: ListCoverage; // how much of the site's matches this is; nextCursor goes back as after
   warnings: string[]; // a site that did not answer is named here
 }
 
 interface CallOptions {
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -5443,9 +5641,11 @@ interface CallOptions {
     /**
      * Real estate listings for a place — homes for sale (default) or rent. A US location ("Austin,
      * TX", a ZIP) searches Zillow; a UK one ("Manchester", a postcode) searches Rightmove. Returns
-     * one list with address, price, beds, baths, size, type and the listing url.
+     * one list with address, price, beds, baths, size, type and the listing url: one page of its
+     * matches (Zillow 41, Rightmove 24). `coverage` says how many there are, and
+     * `coverage.nextCursor` handed back as `after` with the same arguments reads the next page.
      */
-    search(args: {location: string, listingType?: "sale" | "rent", minPrice?: number, maxPrice?: number, minBeds?: number, minBaths?: number, country?: "US" | "UK"}, options?: CallOptions): Promise<real_estate_listingsResult>;
+    search(args: {location: string, listingType?: "sale" | "rent", minPrice?: number, maxPrice?: number, minBeds?: number, minBaths?: number, country?: "US" | "UK", after?: string /* coverage.nextCursor of an earlier answer: the next page. Same other arguments */}, options?: CallOptions): Promise<real_estate_listingsResult>;
   }
 }
 
@@ -5552,6 +5752,8 @@ interface RetailSearchResult {
     // Pro 3") matches as well as the product and, being cheaper,
     // sorts above it. FILTER ON title before reading a cheapest
     // price off the top row.
+  coverage: ListCoverage; // how much of the stores' own lists this is: `available` adds up their counts, null when one
+    // states none. `nextCursor` back as `after` brings the next page of every store that has one
   warnings: string[]; // always present; names any store that did not answer. A
     // store named here priced NOTHING, so read this before
     // concluding a store has no stock or a worse price
@@ -5561,6 +5763,15 @@ interface CallOptions {
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
     // NAMED in warnings — never silently absent
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -5587,8 +5798,10 @@ interface CallOptions {
      * accessories is not a reason to go query that store directly. `warnings` names any store that
      * did not answer — including Best Buy when the caller holds no Best Buy developer key — so a
      * caller can tell a genuinely cheaper/only offer from one where a store simply didn't answer.
+     * One page of each store at a time: `coverage` says how many the stores count, and
+     * `coverage.nextCursor` passed back as `after` reads on.
      */
-    search(args: {query: string}): Promise<RetailSearchResult>;
+    search(args: {query: string, after?: string /* `coverage.nextCursor` of an earlier answer, unchanged, with the same arguments. Each page is sorted on its own, so sort the pages together before you name the cheapest */}): Promise<RetailSearchResult>;
   }
 }
 
@@ -5699,6 +5912,7 @@ interface CompanyReviews {
   company: { name: string; domain: string };
   sources: { g2: G2Summary | null; trustpilot: TrustpilotSummary | null; reddit: RedditSummary | null };
   reviews: CompanyReview[];
+  coverage: ListCoverage;
   limits: SourceLimit[];
   warnings: string[];
 }
@@ -5709,6 +5923,16 @@ interface ForCompanyArgs {
   sources?: ReviewSource[];
   limit?: number;
   g2Url?: string;
+  after?: string;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -5724,7 +5948,8 @@ interface ForCompanyArgs {
      * `g2Url` to pin it); Trustpilot is read by `domain`; Reddit threads are kept only with
      * evidence they are about this company, given on each row as `matchedBy`. No scoring and no
      * model: the caller scores. A source that fails is null plus a line in `warnings`, never an
-     * empty list.
+     * empty list. `limit` rows of each source at a time: `coverage.nextCursor` passed back as
+     * `after` with the same arguments reads on, with only the sources that have more.
      */
     forCompany(args: ForCompanyArgs, options?: {timeoutMs?: number}): Promise<CompanyReviews>;
   }
@@ -5880,6 +6105,8 @@ interface SearchWebResult {
     // is the difference between the primary engine's
     // ranking and the standby's
   results: SearchResult[];
+  coverage: ListCoverage; // how much of that engine's list this is. Google states no total and no end, so a list that ran
+    // out reads "unknown". `nextCursor` back as `after` brings the engine's next page
   warnings: string[]; // always present. What the answering engine's own
     // results lack; an engine tried and FAILED before it is
     // named in the run's `notes` instead
@@ -5892,6 +6119,7 @@ interface SearchNewsResult {
   query: string;
   engine: string;
   results: NewsResult[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -5904,6 +6132,7 @@ interface SearchDiscussionsResult {
   queries: string[]; // the two queries sent; rerun either through `web`
   engine: string;
   results: DiscussionResult[];
+  coverage: ListCoverage; // of both searches together; rows past `limit` come with `nextCursor`, before any new page
   warnings: string[];
 }
 
@@ -5911,6 +6140,15 @@ interface CallOptions {
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
     // NAMED in warnings — never silently absent
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -5989,9 +6227,12 @@ interface CallOptions {
      * required, so a query padded with generic words ("alternatives comparison forum discussions")
      * can answer 1-2 rows: when Google answers under half of `limit` and the query carries two or
      * more such words, it is asked once more without them, the new rows follow yours, and an
-     * advisory warning names the wider query they answer.
+     * advisory warning names the wider query they answer. One page at a time:
+     * `coverage.nextCursor` passed back as `after` reads the next one from the engine that
+     * answered, never from another, and costs what page one does. DuckDuckGo's answer has no page
+     * after it.
      */
-    web(query: string | {query: string, limit?: number}, limit?: number, options?: CallOptions): Promise<SearchWebResult>;
+    web(query: string | {query: string, limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer, unchanged, with the same arguments (`limit` may differ) */}, limit?: number, options?: CallOptions): Promise<SearchWebResult>;
 
     /**
      * Searches news coverage and returns stories with the headline, the outlet's own article URL,
@@ -6013,9 +6254,10 @@ interface CallOptions {
      * warning. Keep queries to 2–3 words: the feed answers nothing for an OR-joined or
      * more-than-three-term query, so Bowmark asks each alternative cut to its first three words
      * instead and names the words it dropped; separate short calls give you control over which
-     * words are kept.
+     * words are kept. One page at a time: `coverage.nextCursor` passed back as `after` reads the
+     * next one from the engine that answered.
      */
-    news(query: string | {query: string, limit?: number}, limit?: number, options?: CallOptions): Promise<SearchNewsResult>;
+    news(query: string | {query: string, limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer, unchanged, with the same arguments (`limit` may differ) */}, limit?: number, options?: CallOptions): Promise<SearchNewsResult>;
 
     /**
      * Finds where people TALK about a product or company: Reddit threads, forums, community boards
@@ -6034,9 +6276,10 @@ interface CallOptions {
      * "neither"); context matches come first. A name-only row may be a namesake, and `warnings`
      * says so when they are the majority. `queries` holds the two queries sent, to rerun either
      * through `web`. When one half fails on every engine the other half is returned with a
-     * warning; when both fail this throws rather than returning zero rows.
+     * warning; when both fail this throws rather than returning zero rows. `coverage.nextCursor`
+     * passed back as `after` reads the next page of both searches.
      */
-    discussions(product: string | {name: string /* the product or company name */, domain?: string /* its own site, e.g. "dalet.com": left out of the results, and its titles give context */, about?: string /* what it is in a few words ("media asset management"); best for an ambiguous name */, limit?: number /* default 10, max 20 */}, limit?: number, options?: CallOptions): Promise<SearchDiscussionsResult>;
+    discussions(product: string | {name: string /* the product or company name */, domain?: string /* its own site, e.g. "dalet.com": left out of the results, and its titles give context */, about?: string /* what it is in a few words ("media asset management"); best for an ambiguous name */, limit?: number /* default 10, max 20 */, after?: string /* `coverage.nextCursor` of an earlier answer, unchanged, with the same arguments (`limit` may differ) */}, limit?: number, options?: CallOptions): Promise<SearchDiscussionsResult>;
   }
 }
 
@@ -6301,13 +6544,25 @@ interface StockPhoto {
 
 interface stock_photosResult {
   photos: StockPhoto[];
+  coverage: ListCoverage; // `available` is Unsplash's own count, which moves between pages; `nextCursor` back as
+    // `options.after` reads the next 20
   warnings: string[];
 }
 
 interface CallOptions {
+  after?: string; // `coverage.nextCursor` of an earlier answer, unchanged, with the same query
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
     // NAMED in warnings — never silently absent
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -6317,7 +6572,9 @@ interface CallOptions {
   interface Unit {
     /**
      * Searches stock photo libraries by keyword and returns photos with image URLs, size,
-     * photographer credit and whether each is free to use.
+     * photographer credit and whether each is free to use. 20 photos at a time: `coverage` says
+     * how many Unsplash counts, and `coverage.nextCursor` as `options.after` (`search("mountain
+     * lake", { after })`) reads on, up to its first 4,000.
      */
     search(query: string, options?: CallOptions): Promise<stock_photosResult>;
   }
@@ -6665,6 +6922,7 @@ interface UsedCarListing {
 interface UsedCarSearchResult {
   totalListings: number; // matches across every page, not just the rows returned
   listings: UsedCarListing[]; // [] when nothing matches — a real, complete answer
+  coverage: ListCoverage; // how much of the match list this is; nextCursor goes back as options.after
   appliedFilters: { filter: string; value: string | null }[]; // what the source actually applied
   warnings: string[]; // always present; e.g. a listing that sold between search and read
 }
@@ -6683,9 +6941,19 @@ interface UsedCarSearchArgs {
 }
 
 interface CallOptions {
+  after?: string; // coverage.nextCursor of an earlier answer: the next listings. Same query, same limit
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
     // NAMED in warnings — never silently absent
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -6699,10 +6967,11 @@ interface CallOptions {
      * near 60601")` or `{ zipCode: "60601", make: "Toyota", model: "Camry", maxPrice: 20000 }` —
      * and reads each match in full: year, make, model, asking price, mileage, VIN, CPO status,
      * dealer, the car's ZIP and its listing url. `totalListings` is the match count across every
-     * page; `listings` holds the first `limit` (default 10, max 25). The free-text form needs a
-     * 5-digit ZIP and reads the first word as the make and the rest as the model. Check
-     * `appliedFilters` to see what the source actually filtered on. `listings: []` is a real
-     * answer.
+     * page; `listings` holds `limit` of them (default 10, max 25), and `coverage.nextCursor`
+     * handed back as `after` with the same query reads the next ones: `search(query, { after })`.
+     * The free-text form needs a 5-digit ZIP and reads the first word as the make and the rest as
+     * the model. Check `appliedFilters` to see what the source actually filtered on. `listings:
+     * []` is a real answer.
      */
     search(query: string | UsedCarSearchArgs, options?: CallOptions): Promise<UsedCarSearchResult>;
   }
@@ -6742,6 +7011,8 @@ interface VacationRentalQuote {
 
 interface vacation_rentalSearchResult {
   rentals: VacationRentalListing[];
+  coverage: ListCoverage; // `available` is the site's own count of matching homes; `nextCursor` back as `after` brings the
+    // next page. The site links 15 pages at most and repeats a few homes, which are left out here
   warnings: string[];
 }
 
@@ -6754,6 +7025,15 @@ interface CallOptions {
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Find short-stay vacation rentals in a city and get the all-in total price for a stay, fees
    * included.
@@ -6763,9 +7043,10 @@ interface CallOptions {
      * Search vacation rentals for a free-text location (e.g. "Austin, Texas"), optional
      * `checkin`/`checkout` (`YYYY-MM-DD`), guest counts and `currency` (default USD). Returns each
      * rental's title, rating, display price and url — pass a rental's `id` to `quote` for its
-     * total price.
+     * total price. One page at a time: `coverage.available` is how many homes match, and
+     * `coverage.nextCursor` passed back as `after` brings the next ones.
      */
-    search(args: {location: string, checkin?: string, checkout?: string, adults?: number, children?: number, infants?: number, pets?: number, currency?: string}): Promise<vacation_rentalSearchResult>;
+    search(args: {location: string, checkin?: string, checkout?: string, adults?: number, children?: number, infants?: number, pets?: number, currency?: string, after?: string /* `coverage.nextCursor` of an earlier answer, unchanged, with the same arguments */}): Promise<vacation_rentalSearchResult>;
 
     /**
      * The total price for a stay at one vacation rental — `id` or `url` from `search`, plus

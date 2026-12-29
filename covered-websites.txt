@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,402 sites, generated 2026-12-29.
+# Every website Bowmark covers: 186,403 sites, generated 2026-12-29.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -68553,7 +68553,7 @@ classygrande.com	Classygrande	24
 classyguild.com	Classyguild	4
 classyhippie.myshopify.com	The Classy Hippie Company	10
 classyleatherbags.com	Classy Leather Bags	22
-classylooker.com	Classylooker	9
+classylooker.com	Classylooker	22
 classysculptures.com	ClassySculptures	6
 clast-inc.myshopify.com	Clast	10
 claude.ai	Claude	34
@@ -84337,7 +84337,7 @@ evolvingnation.com	Evolving Nation	6
 evomasher-s-trading-cards-collectibles-and-treasures.myshopify.com	EvoMasher	10
 evonicmedia.com	Evonicmedia	4
 evoon.store	Evoon	22
-evooor.com	evooor.com	1
+evooor.com	evooor.com	14
 evopowersports.com	Evolution Powersports	24
 evoq-beauty.myshopify.com	EVOQ Beauty	10
 evoqtech.myshopify.com	Evoq Technologies	10
@@ -84443,7 +84443,7 @@ excellenceorg.com	Excellenceorg	4
 excellencils.myshopify.com	Excellencils	10
 excellent247professionalcleaners.co.uk	Excellent247 Professional Cleaners	6
 excellentphoto.ca	ExcellentPhoto	22
-excellentpick.ca	Excellent Pick	9
+excellentpick.ca	Excellent Pick	22
 excellentpick.co.uk	excellentpick.co.uk	14
 excellentplastic.com	Excellent Plastic	6
 excelmasters.io	Excelmasters	4
@@ -85069,7 +85069,7 @@ fabianigioiellerie.com	fabianigioiellerie.com	14
 fabiano.bg	fabiano.bg	1
 fabidesignstudio.myshopify.com	Fabi Design Studio	10
 fabienne-rea-make-up-brushes.myshopify.com	Fabienne Rea Brushes	10
-fabiennechapot.com	Fabienne Chapot	22
+fabiennechapot.com	Fabienne Chapot	9
 fabiliciousfashion.com	Fabilicious Fashion	22
 fabindia.com	Fabindia	22
 fabindiamagic.myshopify.com	Smart Mobile App Banner	10
@@ -86364,7 +86364,7 @@ fehomeessentials.myshopify.com	Artellis	10
 fehrwayfeeds.com	Fehrway Feeds & Livestock Equipment	6
 feicewatch.com	feicewatch.com	1
 feichtinger-shop.com	Feichtinger-shop.com	22
-feidclothes.com	FEIDCLOTHES	9
+feidclothes.com	FEIDCLOTHES	22
 feinkost-kaefer.de	Feinkost Käfer	24
 feinschnitt-kreativ.de	Feinschnitt-kreativ	4
 feinternational.myshopify.com	feinternational	10
@@ -88599,7 +88599,7 @@ foodhome.com	FoodHome - Shipping to You	6
 foodhq.co.nz	FOODHQ	6
 foodi.de	foodi.de	2
 foodiepoint-1.myshopify.com	FoodiePoint_1	8
-foodiesinheels.com	FOODIES IN HEELS	24
+foodiesinheels.com	FOODIES IN HEELS	9
 foodiesintexas.com	Foodies In Texas	6
 foodify-3.myshopify.com	foodlify	10
 foodinstitute.com	Foodinstitute	4
@@ -108624,7 +108624,7 @@ kam.com.au	Rides By Kam	6
 kama-kosmic-krusader.myshopify.com	Kama Kosmic Krusader	10
 kama.co.za	Kama Industries	6
 kamaal-kadri.myshopify.com	Kamaal Kadri	8
-kamaayurveda.com	kamaayurveda.com	19
+kamaayurveda.com	kamaayurveda.com	17
 kamadojoe.com	Kamado Joe	22
 kamagra-apotheke.com	Kamagra-apotheke	4
 kamagra-usa.com	Kamagra usa	6
@@ -111477,7 +111477,7 @@ koochipoochi2.myshopify.com	koochi Poochi	10
 koochjewelry.myshopify.com	KoochJewelry	10
 koodak.com.au	Koodak Jeweller's Supplies	24
 koodakane24.ir	Koodakane24	4
-koodcbm.com	TrimEase USA	22
+koodcbm.com	TrimEase USA	9
 koodleart.myshopify.com	Koodle	10
 kooga.co.nz	Kooga	6
 koohbama.com	Koohbama	4
@@ -120396,7 +120396,7 @@ mapsinternational.co.uk	Maps International	22
 mapsofantiquity.com	Maps of Antiquity	24
 mapu-knoxville.myshopify.com	MAPU-Knoxville	10
 mapy.com	mapy.com	5
-mapyourdreams.com	mapyourdreams.com	14
+mapyourdreams.com	mapyourdreams.com	2
 maqadhe.com	maqadhe.com	8
 maqamcosmetics.com	Maqam Cosmetics	22
 maqio.com	Maqio	22
@@ -129680,7 +129680,7 @@ naturinbd.com	Naturinbd	4
 naturiou.fr	naturiou.fr	14
 naturise.de	NatuRise	22
 naturismecosmetics.com	Naturisme Cosmetics	22
-naturium.com	Naturium	26
+naturium.com	Naturium	11
 naturlich-steffi.myshopify.com	Natürlich Steffi	10
 naturlich.ro	Natürlich	22
 naturloop.myshopify.com	NaturLoop Samples - Cocoboard®	10
@@ -136465,7 +136465,7 @@ pagdandi.org	Pagdandi Bookstore & Coffee	6
 page-cxvi.myshopify.com	Page CXVI	10
 pageaday.com	Page-A-Day	22
 pageantgirl.co.uk	Pageant Girl	6
-pagefly.io	PageFly - Advanced Page Builder for	22
+pagefly.io	PageFly - Advanced Page Builder for	9
 pageflytemplateslibrary.myshopify.com	Pagefly Templates Library	8
 pageind.com	Page Industries Limited	22
 pagendeutschland.myshopify.com	Pågen Deutschland	10
@@ -163665,7 +163665,7 @@ suzettebray.com	Suzette Bray, LMFT	6
 suzhoudress.com	Suzhoudress	22
 suzieb-fitness.myshopify.com	SuzieB Fitness	10
 suziekondi.com	Suzie Kondi	24
-suzies.com	Suzies.com - Adult Superstore	9
+suzies.com	Suzies.com - Adult Superstore	22
 suzitee.com	Suzitee Store	22
 suziwong.co.uk	Suzi Wong Creations Ltd	6
 suzuki-diely.sk	Suzuki-diely	4
@@ -164396,6 +164396,7 @@ tabja.shop	Tabja Couture LLC	22
 tablarasatoys.com	Tabla Rasa Toy Store Cafe	6
 table-of-friends.myshopify.com	From the Table	10
 table87.myshopify.com	Table 87 Coal Oven Pizza	10
+tableall.com	tableall.com	10
 tableandkitchen.net	Table And Kitchen	22
 tableau.com	Tableau Public	5
 tableauproducts.com	Home Care Products from Tableau	6
@@ -165454,7 +165455,7 @@ teachmodellearn.com	Teachmodellearn	4
 teachpeaceofmind.org	Peace of Mind Program	6
 teachwithkellogg.com	Teachwithkellogg	4
 teachwithtina.com	Teach With Tina	6
-teacollection.com	Tea Collection	24
+teacollection.com	Tea Collection	9
 teacoup.com	Tea Coup	6
 teacups-3.myshopify.com	Teacups	10
 teacurry.com	TEACURRY	24
@@ -176952,7 +176953,7 @@ vandenbroeckbegrafenissen.be	Vandenbroeckbegrafenissen	4
 vanderbergfurniture.com	Vander Berg Furniture and Flooring	6
 vanderendegroup.com	Van der Ende Group	6
 vanderhoutjewelry.myshopify.com	VAN DER HOUT JEWELRY	10
-vanderism.co.id	vanderism	9
+vanderism.co.id	vanderism	22
 vandermeer-nursery-ltd.myshopify.com	Vandermeer Nursery Ltd	10
 vanderschueren.com	Van Der Schueren - Bouwen &	22
 vandijkenelektronica.nl	Van Dijken Elektronica	6
@@ -177469,7 +177470,7 @@ vegasimprint.myshopify.com	Vegas Imprint	10
 vegasmod.shop	Vegasmod	4
 vegasnearme.com	vegasnearme.com	13
 vegasteamstore.com	Vegas Team Store	22
-vegavero.it	vegavero.it	1
+vegavero.it	vegavero.it	14
 vegdog.de	VEGDOG DE	22
 vegemite.com.au	Vegemite	4
 vegetaryn.myshopify.com	Vegetaryn	10
@@ -178078,7 +178079,7 @@ viamaja.no	viamaja.no	14
 viamaja.se	VIAMAJA.SE	22
 viamalamavintage.myshopify.com	Viamalama Vintage	10
 viamar-jewelry.myshopify.com	Viamar Jewelry	10
-viamarstore.com.br	Via Mar Store	22
+viamarstore.com.br	Via Mar Store	9
 viana.lk	Viana	4
 vianelli.com.br	Vianelli	22
 vianido.com	vianido.com	12
@@ -178092,8 +178093,8 @@ viasox.com	Viasox	22
 viaterragear.com	ViaTerra Gear	22
 viatomtech.com	viatomtech.com	10
 viatravelers.com	viatravelers.com	1
-viauno.com.br	Via Uno	22
-viaunochile.cl	VIA UNO Chile	22
+viauno.com.br	Via Uno	9
+viaunochile.cl	VIA UNO Chile	9
 viavaishoes.com	VIA VAI	22
 viaverdifirenze.com	ViaVerdi Firenze	24
 viavini.com.br	Via Vini	22
@@ -179057,7 +179058,7 @@ vitatekuk.myshopify.com	VitatekUK	10
 vitaturbo.com	VitaTurbo	6
 vitavoice.myshopify.com	VitaVoice	10
 vitavon-racing.com	Vitavon-racing	4
-vitax.ro	Vitax.ro	82
+vitax.ro	Vitax.ro	22
 vitefama.com.ec	Vitefama	4
 vitellimoda.com	vitellimoda.com	14
 vitestyle.com	Vitestyle Store	6
@@ -182771,7 +182772,7 @@ wlctrl.myshopify.com	Wildlife Control Shop	10
 wldflrglutenfree.myshopify.com	WLDFLR	10
 wldofficialstore.myshopify.com	W!LD Official Store	10
 wlidaty.com	Wlidaty	24
-wlkata.com	WLKATA	9
+wlkata.com	WLKATA	22
 wll-perkscoffee.myshopify.com	Perks Coffee	8
 wlm-online.myshopify.com	WLM Online	10
 wlmementosco.myshopify.com	W.L Mementos Co.	10
@@ -182987,7 +182988,7 @@ wondertivity.com.au	wondertivity.com.au	14
 wonderwoods.myshopify.com	Wonderwoods	10
 wondolla.com	Wondolla	22
 wondra-4782.myshopify.com	Wondra	8
-wondrdiamonds.com	Wondr Diamonds	9
+wondrdiamonds.com	Wondr Diamonds	24
 woneclean.com	WONE	6
 wonhundred.com	Won Hundred Online Store	22
 wonky.com	Wonky Coffee	22
@@ -183066,7 +183067,7 @@ woodlander.com	Woodlander	6
 woodlandsradiance.myshopify.com	Radiance Medical Aesthetics and Wellness	10
 woodlandstore.in	Wood Land Furniture & Decor	6
 woodlandtoys.gr	Woodland Toys	6
-woodleindia.com	Woodle India	22
+woodleindia.com	Woodle India	9
 woodleo.com	WoodLeo	22
 woodlineparts.com	Woodline Parts	22
 woodman.pt	WOODMAN	6
@@ -184120,7 +184121,7 @@ xoxo-entertainment.myshopify.com	XOXO Entertainment	10
 xoxocolati.com	XO'Xocolati	6
 xoxostore.co	xoxostore.co	14
 xoxostore.pk	XOXO Store	22
-xoxostorehome.com	Xoxo Store Home	9
+xoxostorehome.com	Xoxo Store Home	22
 xoxowildhearts.com	xoxo Wildhearts	22
 xp-pen.co.in	XPPen India	22
 xpakr0-jj.myshopify.com	Bean and Brew Technologies	10
@@ -184636,7 +184637,7 @@ yespark.fr	yespark.fr	4
 yespleasepapercrafts.com	Home -	6
 yess-belgium.myshopify.com	Yess Belgium	10
 yess-tee-shirt.myshopify.com	Yess Imports / Action Uniform	10
-yessential.nl	yessential.nl	9
+yessential.nl	yessential.nl	22
 yesshop-home-1.myshopify.com	yesshop-home-1	10
 yesshop-home-10.myshopify.com	yesshop-home-10	10
 yesshop-home-2.myshopify.com	yesshop-home-2	10
@@ -185465,7 +185466,7 @@ zapatla.pk	Zapatla	22
 zapatoferoz.es	Feroz	24
 zapatos-obi-2.myshopify.com	Zapatos Obi | Obi Shoes	10
 zapatoscomodos.com.ar	Zapatoscomodos	4
-zapatosdebaileflamenco.com	Zapatos de Baile Roberto Garrudo	9
+zapatosdebaileflamenco.com	Zapatos de Baile Roberto Garrudo	22
 zapatosmayka.es	Mayka	22
 zapatosobi.com	Zapatos Obi Obi Shoes	22
 zaphire-kuranda.myshopify.com	zaphire_kuranda	10
