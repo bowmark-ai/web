@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1de29061316d7122578521dcc58737954b7511779e1a1a3b7e75e3e1ec2fb620
+// Manifest version: 8e28f80db4415478ce529a6df0e22d2c6c1a499a8b6fa9cde4d588c528eaf264
 // 103 capabilities, 1361 providers, 8769 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,121 sites under bowmark.sites, 690,562 functions, sharing 7,010 interface(s).
@@ -149547,6 +149547,7 @@ interface PricelineDestination {
   cityId: string;
   name: string;
   slug: string;
+  region: string; // US state, or the country outside the US
   url: string; // the city's hotel-deals page; pass it to searchHotels
 }
 
@@ -149576,11 +149577,12 @@ interface PricelineHotel {
 }
 
 interface SearchHotelsArgs {
-  city: string; // US city name ("Chicago", "Las Vegas, NV") or a priceline hotel-deals url
+  city: string; // city name, with its state or country when two share it ("Chicago", "Naples, FL", "London, UK"), or a priceline hotel-deals url
 }
 
 interface SearchHotelsResult {
   city: string;
+  region: string | null; // US state, or the country outside the US; null when not known
   cityId: string;
   pageUrl: string;
   fromPricePerNight: number | null;
@@ -149588,24 +149590,24 @@ interface SearchHotelsResult {
 }
 
   /**
-   * Priceline — hotel deals. searchHotels() lists available hotels in a US city with nightly
-   * price, stars, guest rating, reviews, neighborhood, amenities and booking link;
+   * Priceline — hotel deals. searchHotels() lists available hotels in a city with nightly price,
+   * stars, guest rating, reviews, neighborhood, amenities and booking link;
    * listHotelDestinations() lists the cities.
    */
   interface Unit {
     /**
-     * List the US cities priceline.com publishes hotel deals for (`{ query?: "vegas" }` filters by
-     * name). Returns `destinations`, each: cityId, name, slug and the deal-page url to pass to
-     * searchHotels.
+     * List the cities priceline.com publishes hotel deals for, in the US and abroad (`{ query?:
+     * "vegas" }` filters by name). Returns `destinations`, each: cityId, name, slug, region (state
+     * or country) and the deal-page url to pass to searchHotels.
      */
     listHotelDestinations(args: ListHotelDestinationsArgs): Promise<ListHotelDestinationsResult>;
 
     /**
-     * Search hotels on priceline.com in a US city (`{ city: "Chicago" }` or a hotel-deals url).
-     * Returns the city's from-price and its available hotels: name, address, stars, guest rating
-     * /10, review count, nightly price (USD, all fees, for the sample dates priceline shows as
-     * checkIn/checkOut), brand, neighborhood, amenities and the priceline booking link. A city
-     * priceline has no page for is an input error naming the ones it has.
+     * Search hotels on priceline.com in a city (`{ city: "Chicago" }`, `"Naples, FL"`, `"London,
+     * UK"` or a hotel-deals url). Returns the city's from-price and its available hotels: name,
+     * address, stars, guest rating /10, review count, nightly price (USD, all fees, for the sample
+     * dates priceline shows as checkIn/checkOut), brand, neighborhood, amenities and the priceline
+     * booking link. A city with no known page is an input error naming the nearest ones.
      */
     searchHotels(args: SearchHotelsArgs): Promise<SearchHotelsResult>;
   }
@@ -161850,7 +161852,7 @@ interface SamsclubSearchArgs {
      * Reads one page (47 rows) of samsclub.com's live Instant Savings promotional catalog —
      * was/now price, savings amount, expiry text and purchase limit — for every item currently on
      * the site's own rotating discount book. `page` is 1-based and defaults to 1; the catalog runs
-     * to roughly 700 items across ~15 pages.
+     * to roughly 800 items across ~19 pages, and a page past the last one is an empty list.
      */
     getInstantSavings(page?: number): Promise<SamsclubInstantSavingsItem[]>;
 
@@ -209002,7 +209004,7 @@ interface YardiArticle {
 declare namespace BowmarkProvider_yargitay {
   // ── Yargıtay Karar Arama · UYAP Emsal · Mevzuat — the unit's own declarations, verbatim ──
 interface SearchArgs {
-  query: string; // Words or numbers to search for, Turkish, e.g. "kira tespit". Punctuation is ignored.
+  query: string; // Words or numbers to search for, Turkish, e.g. "kira tespit": the decisions that hold every one, or any one (with a note) when none does. OR and NOT in capitals between words are read as such. Punctuation is ignored.
   court?: string | string[]; // "yargitay" (default) | "danistay" | "istinaf" | "yerel" | "kyb" | "anayasa" | "uyusmazlik" | "all", or an array of them.
   chamber?: string; // Exact chamber name, e.g. "3. Hukuk Dairesi".
   dateFrom?: string; // YYYY-MM-DD, inclusive, on the decision date.
@@ -209074,11 +209076,13 @@ interface ListCoverage {
      * Searches Turkish court decisions — Yargıtay (Court of Cassation, the default), Danıştay
      * (Council of State), regional appeal (istinaf) and first-instance (yerel) civil courts, kanun
      * yararına bozma (kyb), the Constitutional Court and the Court of Jurisdictional Disputes —
-     * the same index karararama.yargitay.gov.tr and emsal.uyap.gov.tr search. Newest first, 10 per
-     * page. Each row has the chamber, esas (docket) and karar (decision) numbers, date and
-     * documentId; pass documentId to getDecision for the full text. `total` is the site's own
-     * match count. Pass `coverage.nextCursor` back as `after` for the next ones. One search is
-     * read to its first 10,000 decisions; narrow a wider one with `dateFrom` and `dateTo`.
+     * the same index karararama.yargitay.gov.tr and emsal.uyap.gov.tr search. Finds the decisions
+     * that hold every word of `query`; write OR or NOT in capitals between words for the other
+     * kinds. Newest first, 10 per page. Each row has the chamber, esas (docket) and karar
+     * (decision) numbers, date and documentId; pass documentId to getDecision for the full text.
+     * `total` is the site's own match count. Pass `coverage.nextCursor` back as `after` for the
+     * next ones. One search is read to its first 10,000 decisions; narrow a wider one with
+     * `dateFrom` and `dateTo`.
      */
     search(args: SearchArgs): Promise<{ decisions: TurkishCourtDecision[]; total: number | null /* the site's own match count; null when it sent none */; page: number; coverage: ListCoverage; warnings: string[] /* what is missing from this answer; empty when nothing is */ }>;
 

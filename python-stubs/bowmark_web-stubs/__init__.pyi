@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1de29061316d7122578521dcc58737954b7511779e1a1a3b7e75e3e1ec2fb620
+# Manifest version: 8e28f80db4415478ce529a6df0e22d2c6c1a499a8b6fa9cde4d588c528eaf264
 # 103 capabilities, 1361 providers, 8741 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -103181,6 +103181,7 @@ class Prv_priceline_PricelineDestination_Out(TypedDict):
     cityId: str
     name: str
     slug: str
+    region: str
     url: str
 
 class Prv_priceline_SearchHotelsArgs_In(TypedDict):
@@ -103188,6 +103189,7 @@ class Prv_priceline_SearchHotelsArgs_In(TypedDict):
 
 class Prv_priceline_SearchHotelsResult_Out(TypedDict):
     city: str
+    region: str | None
     cityId: str
     pageUrl: str
     fromPricePerNight: float | None
@@ -194127,23 +194129,24 @@ class Prv_preppednplated(Protocol):
         """
 
 class Prv_priceline(Protocol):
-    """Priceline — hotel deals. searchHotels() lists available hotels in a US city with nightly
+    """Priceline — hotel deals. searchHotels() lists available hotels in a city with nightly
     price, stars, guest rating, reviews, neighborhood, amenities and booking link;
     listHotelDestinations() lists the cities.
     """
 
     async def listHotelDestinations(self, args: Prv_priceline_ListHotelDestinationsArgs_In, /) -> Prv_priceline_ListHotelDestinationsResult_Out:
-        """List the US cities priceline.com publishes hotel deals for (`{ query?: "vegas" }`
-        filters by name). Returns `destinations`, each: cityId, name, slug and the deal-page url
-        to pass to searchHotels.
+        """List the cities priceline.com publishes hotel deals for, in the US and abroad (`{
+        query?: "vegas" }` filters by name). Returns `destinations`, each: cityId, name, slug,
+        region (state or country) and the deal-page url to pass to searchHotels.
         """
 
     async def searchHotels(self, args: Prv_priceline_SearchHotelsArgs_In, /) -> Prv_priceline_SearchHotelsResult_Out:
-        """Search hotels on priceline.com in a US city (`{ city: "Chicago" }` or a hotel-deals
-        url). Returns the city's from-price and its available hotels: name, address, stars,
-        guest rating /10, review count, nightly price (USD, all fees, for the sample dates
-        priceline shows as checkIn/checkOut), brand, neighborhood, amenities and the priceline
-        booking link. A city priceline has no page for is an input error naming the ones it has.
+        """Search hotels on priceline.com in a city (`{ city: "Chicago" }`, `"Naples, FL"`,
+        `"London, UK"` or a hotel-deals url). Returns the city's from-price and its available
+        hotels: name, address, stars, guest rating /10, review count, nightly price (USD, all
+        fees, for the sample dates priceline shows as checkIn/checkOut), brand, neighborhood,
+        amenities and the priceline booking link. A city with no known page is an input error
+        naming the nearest ones.
         """
 
 class Prv_prime_video(Protocol):
@@ -198075,7 +198078,8 @@ class Prv_samsclub(Protocol):
         """Reads one page (47 rows) of samsclub.com's live Instant Savings promotional catalog —
         was/now price, savings amount, expiry text and purchase limit — for every item currently
         on the site's own rotating discount book. `page` is 1-based and defaults to 1; the
-        catalog runs to roughly 700 items across ~15 pages.
+        catalog runs to roughly 800 items across ~19 pages, and a page past the last one is an
+        empty list.
         """
 
     async def browseCategory(self, categoryId: str, /) -> list[Prv_samsclub_SamsclubCategoryItem_Out]:
@@ -212744,12 +212748,13 @@ class Prv_yargitay(Protocol):
         """Searches Turkish court decisions — Yargıtay (Court of Cassation, the default), Danıştay
         (Council of State), regional appeal (istinaf) and first-instance (yerel) civil courts,
         kanun yararına bozma (kyb), the Constitutional Court and the Court of Jurisdictional
-        Disputes — the same index karararama.yargitay.gov.tr and emsal.uyap.gov.tr search.
-        Newest first, 10 per page. Each row has the chamber, esas (docket) and karar (decision)
-        numbers, date and documentId; pass documentId to getDecision for the full text. `total`
-        is the site's own match count. Pass `coverage.nextCursor` back as `after` for the next
-        ones. One search is read to its first 10,000 decisions; narrow a wider one with
-        `dateFrom` and `dateTo`.
+        Disputes — the same index karararama.yargitay.gov.tr and emsal.uyap.gov.tr search. Finds
+        the decisions that hold every word of `query`; write OR or NOT in capitals between words
+        for the other kinds. Newest first, 10 per page. Each row has the chamber, esas (docket)
+        and karar (decision) numbers, date and documentId; pass documentId to getDecision for
+        the full text. `total` is the site's own match count. Pass `coverage.nextCursor` back as
+        `after` for the next ones. One search is read to its first 10,000 decisions; narrow a
+        wider one with `dateFrom` and `dateTo`.
         """
 
     async def getDecision(self, args: Prv_yargitay_GetDecisionArgs_In, /) -> Prv_yargitay_TurkishCourtDecisionText_Out:

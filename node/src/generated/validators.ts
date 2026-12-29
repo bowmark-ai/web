@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 1de29061316d7122578521dcc58737954b7511779e1a1a3b7e75e3e1ec2fb620
+// Manifest version: 8e28f80db4415478ce529a6df0e22d2c6c1a499a8b6fa9cde4d588c528eaf264
 // 8741 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "1de29061316d7122578521dcc58737954b7511779e1a1a3b7e75e3e1ec2fb620",
+  "version": "8e28f80db4415478ce529a6df0e22d2c6c1a499a8b6fa9cde4d588c528eaf264",
   "units": {
     "address_validation": {
       "defs": {
@@ -217286,8 +217286,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listHotelDestinations": "054471e04b073bec",
-        "searchHotels": "a642c5ce71373daa"
+        "listHotelDestinations": "89807c4896871b1a",
+        "searchHotels": "97854c0e749383ed"
       }
     },
     "providers.prime_video": {
@@ -306057,9 +306057,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "1fc795999d3ee370",
-        "getDecision": "6d31bae411b75694",
-        "searchLegislation": "d72a0f356098a39d"
+        "search": "35da2979c1aef5d9",
+        "getDecision": "df77a9a69f033860",
+        "searchLegislation": "58d4d56b33b31482"
       }
     },
     "providers.ycombinator": {
