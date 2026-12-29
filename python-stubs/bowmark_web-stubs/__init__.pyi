@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 826da5b4378d2bb932c5209362ef52a646cb74ce6039258849a6cb42e4f3eaf1
-# 103 capabilities, 1361 providers, 8746 typed functions, 20 refused.
+# Manifest version: b6913aa423971500b48499d2dcabe7bcd6537fca0c5c1b3a1fc4dc207be9a742
+# 103 capabilities, 1363 providers, 8757 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -16873,6 +16873,62 @@ class Prv_bennington_BenningtonModel_Out(TypedDict):
     availableLengths: str | None
     specText: str
 
+class Prv_bestbuy_bestbuyAccountProfile_Out(TypedDict):
+    firstName: str | None
+    lastName: str | None
+    email: str | None
+    phone: str | None
+    shippingAddress: Prv_bestbuy_bestbuyAccountProfile_Out_shippingAddress_u0_Out | None
+    membership: str | None
+
+class Prv_bestbuy_bestbuyAccountProfile_Out_shippingAddress_u0_Out(TypedDict):
+    line1: str | None
+    line2: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    country: str | None
+
+class Prv_bestbuy_bestbuySavedItemPage_Out(TypedDict):
+    items: list[Prv_bestbuy_bestbuySavedItem_Out]
+    coverage: Prv_bestbuy_ListCoverage_Out
+
+class Prv_bestbuy_bestbuySavedItem_Out(TypedDict):
+    listId: str
+    listType: str | None
+    savedItemId: str | None
+    sku: str | None
+    comboId: str | None
+    name: str | None
+    url: str | None
+    savedAt: str | None
+
+class Prv_bestbuy_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_bestbuy_bestbuyRewards_Out(TypedDict):
+    rewardPoints: float | None
+    certificatePoints: float | None
+
+class Prv_bestbuy_bestbuyCart_Out(TypedDict):
+    items: list[Prv_bestbuy_bestbuyCart_Out_items_item_Out]
+    itemCount: float
+    subtotal: float | None
+
+class Prv_bestbuy_bestbuyCart_Out_items_item_Out(TypedDict):
+    lineId: str
+    sku: str
+    name: str
+    quantity: float
+    unitPrice: float | None
+    fulfillmentType: str | None
+    url: str | None
+
 class Prv_bestbuy_bestbuyOrderDetail_Out(TypedDict):
     id: str
     placedAt: str | None
@@ -16917,14 +16973,6 @@ class Prv_bestbuy_bestbuyOrder_Out(TypedDict):
     merchant: str | None
     itemCount: float | None
     url: str
-
-class Prv_bestbuy_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_bestbuy_getTradeInQuote_args_u2_In(TypedDict):
     sku: str | float
@@ -41378,6 +41426,127 @@ class Prv_dollartree_dollartreeProduct_Out(TypedDict):
     description: str | None
     imageUrl: str | None
     url: str
+
+class Prv_domain_com_au_findSuburbs_return_Out(TypedDict):
+    results: list[Prv_domain_com_au_DomainSuburb_Out]
+    coverage: Prv_domain_com_au_findSuburbs_return_Out_coverage_Out
+
+class Prv_domain_com_au_DomainSuburb_Out(TypedDict):
+    suburb: str
+    name: str
+    state: str
+    postcode: str
+
+class Prv_domain_com_au_findSuburbs_return_Out_coverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: str
+    nextCursor: str | None
+
+class Prv_domain_com_au_searchRentals_args_In(TypedDict):
+    suburb: str
+    page: NotRequired[float]
+    min_price: NotRequired[float]
+    max_price: NotRequired[float]
+    min_bedrooms: NotRequired[float]
+    min_bathrooms: NotRequired[float]
+    min_parking: NotRequired[float]
+    property_type: NotRequired[Literal["house"] | Literal["apartment-unit-flat"] | Literal["town-house"] | Literal["villa"] | Literal["vacant-land"] | Literal["rural"]]
+    sort: NotRequired[Literal["newest"] | Literal["price_low"] | Literal["price_high"]]
+    surrounding_suburbs: NotRequired[bool]
+
+class Prv_domain_com_au_DomainResults_Out(TypedDict):
+    results: list[Prv_domain_com_au_DomainListingRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    url: str
+
+class Prv_domain_com_au_DomainListingRow_Out(TypedDict):
+    id: str
+    url: str
+    price: str | None
+    price_amount: float | None
+    address: str
+    suburb: str | None
+    state: str | None
+    postcode: str | None
+    latitude: float | None
+    longitude: float | None
+    bedrooms: float | None
+    bathrooms: float | None
+    parking: float | None
+    property_type: str | None
+    land_size_m2: float | None
+    status: str | None
+    agency: str | None
+    agents: list[str]
+    image: str | None
+
+class Prv_domain_com_au_searchSales_args_In(TypedDict):
+    suburb: str
+    page: NotRequired[float]
+    min_price: NotRequired[float]
+    max_price: NotRequired[float]
+    min_bedrooms: NotRequired[float]
+    min_bathrooms: NotRequired[float]
+    min_parking: NotRequired[float]
+    property_type: NotRequired[Literal["house"] | Literal["apartment-unit-flat"] | Literal["town-house"] | Literal["villa"] | Literal["vacant-land"] | Literal["rural"]]
+    sort: NotRequired[Literal["newest"] | Literal["price_low"] | Literal["price_high"]]
+    surrounding_suburbs: NotRequired[bool]
+
+class Prv_domain_com_au_searchSold_args_In(TypedDict):
+    suburb: str
+    page: NotRequired[float]
+    min_price: NotRequired[float]
+    max_price: NotRequired[float]
+    min_bedrooms: NotRequired[float]
+    min_bathrooms: NotRequired[float]
+    min_parking: NotRequired[float]
+    property_type: NotRequired[Literal["house"] | Literal["apartment-unit-flat"] | Literal["town-house"] | Literal["villa"] | Literal["vacant-land"] | Literal["rural"]]
+    sort: NotRequired[Literal["newest"] | Literal["price_low"] | Literal["price_high"]]
+    surrounding_suburbs: NotRequired[bool]
+
+class Prv_domain_com_au_getListing_args_In(TypedDict):
+    listing: str
+
+class Prv_domain_com_au_DomainListing_Out(TypedDict):
+    id: str
+    url: str
+    mode: str | None
+    price: str | None
+    price_amount: float | None
+    address: str | None
+    suburb: str | None
+    state: str | None
+    postcode: str | None
+    latitude: float | None
+    longitude: float | None
+    bedrooms: float | None
+    bathrooms: float | None
+    parking: float | None
+    property_type: str | None
+    land_size_m2: float | None
+    bond: float | None
+    headline: str | None
+    description: str
+    features: list[str]
+    photos: list[str]
+    agency: str | None
+    agency_phone: str | None
+    agents: list[Prv_domain_com_au_DomainListing_Out_agents_item_Out]
+    inspection: str | None
+    first_listed: str | None
+    updated: str | None
+
+class Prv_domain_com_au_DomainListing_Out_agents_item_Out(TypedDict):
+    name: str
+    phone: str | None
+    profile_url: str | None
 
 class Prv_domainregistrar_ai_listNames_args_In(TypedDict):
     query: NotRequired[str]
@@ -85584,6 +85753,43 @@ class Prv_metlife_MetlifeDentist_Out(TypedDict):
     licenseNumber: str | None
     officeHours: list[str]
 
+Prv_metricconversiontools_convert_args_In = TypedDict(
+    "Prv_metricconversiontools_convert_args_In",
+    {
+    "value": float,
+    "from": str,
+    "to": str,
+    },
+)
+
+Prv_metricconversiontools_metricconversiontoolsConversion_Out = TypedDict(
+    "Prv_metricconversiontools_metricconversiontoolsConversion_Out",
+    {
+    "category": str,
+    "value": float,
+    "from": Prv_metricconversiontools_metricconversiontoolsUnit_Out,
+    "to": Prv_metricconversiontools_metricconversiontoolsUnit_Out,
+    "result": float,
+    "formatted": str,
+    "sourceUrl": str,
+    },
+)
+
+class Prv_metricconversiontools_metricconversiontoolsUnit_Out(TypedDict):
+    unit: str
+    label: str
+    symbol: str
+
+class Prv_metricconversiontools_getUnits_args_In(TypedDict):
+    category: NotRequired[str]
+
+class Prv_metricconversiontools_metricconversiontoolsUnitList_Out(TypedDict):
+    categories: list[Prv_metricconversiontools_metricconversiontoolsUnitList_Out_categories_item_Out]
+
+class Prv_metricconversiontools_metricconversiontoolsUnitList_Out_categories_item_Out(TypedDict):
+    category: str
+    units: list[Prv_metricconversiontools_metricconversiontoolsUnit_Out]
+
 class Prv_microcenter_StoreSearchArgs_In(TypedDict):
     part: str
     after: NotRequired[str]
@@ -125580,6 +125786,7 @@ class Prv_tesla_teslaLocation_Out(TypedDict):
     id: str
     slug: str
     name: str | None
+    address: list[str]
     types: list[str]
     latitude: float
     longitude: float
@@ -155635,6 +155842,24 @@ class Prv_bestbuy(Protocol):
     (key required).
     """
 
+    async def getAccountProfile(self, opts: ConnectionOption | None = None, /) -> Prv_bestbuy_bestbuyAccountProfile_Out:
+        """The signed-in shopper's own name, email, phone, primary shipping address and paid
+        membership.
+        """
+
+    async def listSavedItems(self, opts: ConnectionOption | None = None, /) -> Prv_bestbuy_bestbuySavedItemPage_Out:
+        """Every product and bundle in the signed-in shopper's Saved Items and their own saved
+        lists.
+        """
+
+    async def getRewards(self, opts: ConnectionOption | None = None, /) -> Prv_bestbuy_bestbuyRewards_Out:
+        """The signed-in shopper's My Best Buy point totals: reward points and certificate points."""
+
+    async def getCart(self, opts: ConnectionOption | None = None, /) -> Prv_bestbuy_bestbuyCart_Out:
+        """The cart in the caller's own Best Buy session: each line's SKU, name, quantity, unit
+        price and fulfillment type, and the subtotal. Read only.
+        """
+
     async def getOrder(self, orderId: str, opts: ConnectionOption | None = None, /) -> Prv_bestbuy_bestbuyOrderDetail_Out:
         """One of the signed-in shopper's Best Buy orders, by the `id` from listOrders: status,
         totals, items and tracking.
@@ -166738,6 +166963,26 @@ class Prv_dollartree(Protocol):
         """Search Dollar Tree's catalog by words: name, brand, price, case price and size,
         category, stock, rating and product page
         """
+
+class Prv_domain_com_au(Protocol):
+    """Domain, Australia's property portal: homes for rent, for sale and sold by suburb, and
+    one listing in full.
+    """
+
+    async def findSuburbs(self, query: str, /) -> Prv_domain_com_au_findSuburbs_return_Out:
+        """Australian suburbs matching a name, with the slug the searches take."""
+
+    async def searchRentals(self, args: Prv_domain_com_au_searchRentals_args_In, /) -> Prv_domain_com_au_DomainResults_Out:
+        """Homes for rent in a suburb, 20 a page, with price, bedroom and type filters."""
+
+    async def searchSales(self, args: Prv_domain_com_au_searchSales_args_In, /) -> Prv_domain_com_au_DomainResults_Out:
+        """Homes for sale in a suburb, 20 a page, with price, bedroom and type filters."""
+
+    async def searchSold(self, args: Prv_domain_com_au_searchSold_args_In, /) -> Prv_domain_com_au_DomainResults_Out:
+        """Sold homes in a suburb with their prices and sale dates."""
+
+    async def getListing(self, args: Prv_domain_com_au_getListing_args_In, /) -> Prv_domain_com_au_DomainListing_Out:
+        """One listing in full: description, features, photos, agents, bond."""
 
 class Prv_domainregistrar_ai(Protocol):
     """The Domain Desk at domainregistrar.ai: list the domain names it has for sale with their
@@ -186883,6 +187128,25 @@ class Prv_metlife(Protocol):
         eligibility or a claim.
         """
 
+class Prv_metricconversiontools(Protocol):
+    """metricconversiontools.com's unit converter: metric and US/imperial length, weight,
+    temperature, volume, area and speed (km to miles, kg to lb, °C to °F, liters to
+    gallons), computed with the site's own factors.
+    """
+
+    async def convert(self, args: Prv_metricconversiontools_convert_args_In, /) -> Prv_metricconversiontools_metricconversiontoolsConversion_Out:
+        """Converts a value between two units of length, weight, temperature, volume, area or speed
+        (km to miles, cm to inches, kg to pounds, Celsius to Fahrenheit, liters to gallons),
+        with metricconversiontools.com's own factors. from/to take a unit id, name or symbol
+        (km, miles, lbs, °F, fl oz); cup and gallon are US customary.
+        """
+
+    async def getUnits(self, args: Prv_metricconversiontools_getUnits_args_In | None = None, /) -> Prv_metricconversiontools_metricconversiontoolsUnitList_Out:
+        """Lists the units metricconversiontools.com's converter has, by category (length, mass,
+        temperature, volume, area, speed), with the ids convert takes. category (optional)
+        narrows to one.
+        """
+
 class Prv_microcenter(Protocol):
     """Micro Center (microcenter.com) — live product search over this store's own catalogue,
     cheapest matching item first.
@@ -204020,8 +204284,8 @@ class Prv_tesla(Protocol):
 
     async def findLocations(self, args: Prv_tesla_teslaFindLocationsArgs_In, /) -> Prv_tesla_teslaLocations_Out:
         """Finds Tesla Superchargers, stores, service and delivery centers nearest a US ZIP (the
-        Find Us map's own get-locations list), with distance in miles. Filter by type, e.g.
-        supercharger, service, sales, delivery_center.
+        Find Us map's own get-locations list), with name, address and distance in miles. Filter
+        by type, e.g. supercharger, service, sales, delivery_center.
         """
 
     async def searchInventory(self, args: Prv_tesla_teslaSearchInventoryArgs_In, /) -> Prv_tesla_teslaInventory_Out:
@@ -214790,6 +215054,7 @@ class BowmarkProviders(Protocol):
     docs_github_com: Prv_docs_github_com
     doctorofcredit: Prv_doctorofcredit
     dollartree: Prv_dollartree
+    domain_com_au: Prv_domain_com_au
     domainregistrar_ai: Prv_domainregistrar_ai
     dominos: Prv_dominos
     domyr_com: Prv_domyr_com
@@ -215164,6 +215429,7 @@ class BowmarkProviders(Protocol):
     merriam_webster: Prv_merriam_webster
     meso_watch: Prv_meso_watch
     metlife: Prv_metlife
+    metricconversiontools: Prv_metricconversiontools
     microcenter: Prv_microcenter
     microsoft_365: Prv_microsoft_365
     microsoft_onedrive: Prv_microsoft_onedrive

@@ -1,5 +1,5 @@
 {
-  "version": "826da5b4378d2bb932c5209362ef52a646cb74ce6039258849a6cb42e4f3eaf1",
+  "version": "b6913aa423971500b48499d2dcabe7bcd6537fca0c5c1b3a1fc4dc207be9a742",
   "units": {
     "address_validation": {
       "defs": {
@@ -418,9 +418,9 @@
         ]
       },
       "digests": {
-        "find": "f88ba3344560c43b",
-        "scanPage": "52d16605b245bb8d",
-        "read": "6dd3816ddc114dba"
+        "find": "b0bb9300116caffd",
+        "scanPage": "f4793c6cfb3fbf22",
+        "read": "0bc398952aad1338"
       }
     },
     "brand": {
@@ -32306,6 +32306,90 @@
     "providers.bestbuy": {
       "defs": {},
       "functions": {
+        "getAccountProfile": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listSavedItems": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getRewards": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getCart": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getOrder": [
           {
             "name": "orderId",
@@ -32763,21 +32847,25 @@
         ]
       },
       "digests": {
-        "getOrder": "0fb6cfa12aabe5c4",
-        "listOrders": "49341fa931f73f36",
-        "getTradeInQuote": "44f5eeba391b776a",
-        "listOpenBoxOffers": "d4e7570f5e5771bd",
-        "browseCategory": "f3ee937c06215838",
-        "findStores": "a1953a3fb261490e",
-        "getProductQuestions": "8ffc8ff88a9ba8b1",
-        "getProductReviews": "d01e03fbe8e6bf5e",
-        "listCategories": "cf660b37eedaaee3",
-        "listDeals": "063e6cff59992389",
-        "getStore": "33c2df6d53a29833",
-        "search": "d557d84025e9819e",
-        "getProduct": "aa1dc9c0b3d0f8bc",
-        "signup": "4a262fd482ac1d1f",
-        "confirmSignup": "b76ef8392a2435a8"
+        "getAccountProfile": "f27b1f7ccec846c3",
+        "listSavedItems": "5b9fcb6b0721a816",
+        "getRewards": "d3bf91809a1346db",
+        "getCart": "bf42cfea5dcb7551",
+        "getOrder": "c6513fb79f30cfd6",
+        "listOrders": "005013c734cc7f1e",
+        "getTradeInQuote": "dc6be9ef36458049",
+        "listOpenBoxOffers": "6f2db19317bb22b5",
+        "browseCategory": "f55e84ea485d345f",
+        "findStores": "a5a1eb0d08d9addf",
+        "getProductQuestions": "cbcff3d18b5b9c2e",
+        "getProductReviews": "0066357adc694938",
+        "listCategories": "6565c937bc73ec73",
+        "listDeals": "eeae053cd8b0e61b",
+        "getStore": "d4480585c9689dee",
+        "search": "bc0afbc54ff3c0c0",
+        "getProduct": "51a85c616e2cdf7c",
+        "signup": "50494e79b1ddf799",
+        "confirmSignup": "df2f0ff64575e7ba"
       }
     },
     "providers.bestbuy_ca": {
@@ -82150,6 +82238,408 @@
       },
       "digests": {
         "searchProducts": "f341fbd330375f12"
+      }
+    },
+    "providers.domain_com_au": {
+      "defs": {},
+      "functions": {
+        "findSuburbs": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "searchRentals": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "suburb",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "min_price",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "max_price",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "min_bedrooms",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "min_bathrooms",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "min_parking",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "property_type",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "house"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "apartment-unit-flat"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "town-house"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "villa"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "vacant-land"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "rural"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_low"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_high"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "surrounding_suburbs",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchSales": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "suburb",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "min_price",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "max_price",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "min_bedrooms",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "min_bathrooms",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "min_parking",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "property_type",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "house"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "apartment-unit-flat"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "town-house"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "villa"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "vacant-land"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "rural"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_low"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_high"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "surrounding_suburbs",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchSold": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "suburb",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "min_price",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "max_price",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "min_bedrooms",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "min_bathrooms",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "min_parking",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "property_type",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "house"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "apartment-unit-flat"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "town-house"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "villa"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "vacant-land"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "rural"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_low"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_high"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "surrounding_suburbs",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getListing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "listing",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findSuburbs": "97829bbf5a08fb85",
+        "searchRentals": "4188bb6139909dc5",
+        "searchSales": "4188bb6139909dc5",
+        "searchSold": "4188bb6139909dc5",
+        "getListing": "106c2f66e41a14c1"
       }
     },
     "providers.domainregistrar_ai": {
@@ -179808,6 +180298,65 @@
         "findDentists": "04bf27b7651b5d7f"
       }
     },
+    "providers.metricconversiontools": {
+      "defs": {},
+      "functions": {
+        "convert": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "value",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "from",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "to",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getUnits": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "convert": "3283a298fc121863",
+        "getUnits": "ab8d2dd815391d85"
+      }
+    },
     "providers.microcenter": {
       "defs": {
         "StoreSearchArgs": {
@@ -264586,20 +265135,20 @@
         ]
       },
       "digests": {
-        "getConfiguratorOptions": "482d9f3c71a21ffc",
-        "estimatePrice": "8a6ad652f45085af",
-        "getInventoryVehicle": "f1f2db918678425e",
-        "searchSupport": "ff1e5e804dd746bf",
-        "listEvents": "365c95e6a1543acf",
-        "listShopProducts": "de7c30ee4ecb6833",
-        "getShopProduct": "3201ccedc0815481",
-        "planTrip": "5da4ac8845aad7b0",
-        "getSupportArticle": "b46e08221dbc2b60",
-        "listBlogPosts": "a6605da87a214388",
-        "listModels": "ca4e06f1c74c1c3e",
-        "getLocation": "aec478c1126b63a1",
-        "findLocations": "37d582ebadfcb7b3",
-        "searchInventory": "086ddaa043b5bffd"
+        "getConfiguratorOptions": "fd1fe99c7838dcfa",
+        "estimatePrice": "91f3595ad00f7dd7",
+        "getInventoryVehicle": "b21f18eb6ccc3c67",
+        "searchSupport": "b77af7b29abf1ded",
+        "listEvents": "b9249a31e01f520f",
+        "listShopProducts": "d1014e3b3e563236",
+        "getShopProduct": "2e80299f3255d79a",
+        "planTrip": "9e55e91259f6b36a",
+        "getSupportArticle": "f5ba04235d577ebb",
+        "listBlogPosts": "fb7382afe544480d",
+        "listModels": "e42e2bcac649961f",
+        "getLocation": "8f05037c42b5d49c",
+        "findLocations": "9c832c8a2d5a6dff",
+        "searchInventory": "5b6e85b877f9409c"
       }
     },
     "providers.texas_gov": {

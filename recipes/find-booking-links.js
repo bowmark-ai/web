@@ -13,7 +13,8 @@
 //   email    string?   a work email — fills in `domain` (and `company`) when you
 //                      did not pass them; gmail.com and the like are ignored
 //   x        string?   their X handle or profile URL — the bio and its website
-//                      are read for a booking link
+//                      are read for a booking link, and the handle is tried as a
+//                      calendar address
 //   github   string?   their GitHub handle — the profile README and the site it
 //                      lists are read
 //   urls     string[]? any page of theirs: personal site, speaker bio, blog post
@@ -27,11 +28,18 @@
 // Or run this exact file yourself: POST /v1/run with
 //   { "script": "const input = {\"name\":\"…\"};\n" + <this file> }
 //
-// Every link carries `confidence`:
-//   "confirmed"  — written on a page of theirs (company site, X bio, GitHub, a URL you gave)
-//   "likely"     — found by name, and the booking page or its URL names their company
-//   "unverified" — found by name alone; a namesake can own it
-// `best` is the strongest confirmed or likely link, and is null rather than a guess.
+// Every link carries `confidence`, and `evidence` saying why:
+//   "confirmed"  — written on a page of theirs (X bio, GitHub, a URL you gave), or on
+//                  their company's site AND shown to be their own page
+//   "likely"     — found by name, and the booking page or its URL names their company;
+//                  or a company calendar the company's site links
+//   "unverified" — found by name alone (a namesake can own it), or a company-site link
+//                  whose page shows somebody else
+// A booking page is theirs when it shows their first and last name, or shows only the
+// first name at an address that spells the rest (/paraglastname, /isaiah-acme). The
+// second kind is "unverified" at a company address: two Isaiahs there look the same.
+// `best` is the strongest confirmed or likely link, their own page first, and is null
+// rather than a guess.
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
 const name = text(input.name);
@@ -41,8 +49,15 @@ if (!name) throw new Error('input.name is required, e.g. { "name": "Caleb Peffer
 const FREE_MAIL = /^(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|mac|aol|proton|protonmail|pm|gmx|mail|yandex|zoho|fastmail|hey)\./i;
 const emailDomain = text(input.email).split("@")[1]?.toLowerCase() ?? "";
 const workDomain = emailDomain && !FREE_MAIL.test(emailDomain) ? emailDomain : "";
-const domain = text(input.domain) || workDomain;
-const company = text(input.company) || (workDomain ? workDomain.split(".")[0] : "");
+// "https://www.acme.com/about" and "acme.com" are one site; "acme" is its name.
+const hostName = (v) =>
+  v.toLowerCase().replace(/^[a-z]+:\/\//, "").replace(/^www\./, "").replace(/[/?#].*$/, "");
+const siteName = (host) => {
+  const l = host.split(".");
+  return (l.length > 2 && l.at(-1).length === 2 && l.at(-2).length <= 3 ? l.at(-3) : l.at(-2)) ?? l[0];
+};
+const domain = hostName(text(input.domain) || workDomain);
+const company = text(input.company) || (workDomain ? siteName(workDomain) : "");
 const github = text(input.github).replace(/^https?:\/\/(www\.)?github\.com\//i, "").replace(/\/.*$/, "");
 const xHandle = text(input.x).replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i, "").replace(/^@/, "").replace(/[/?].*$/, "");
 const urls = Array.isArray(input.urls) ? input.urls.filter((u) => typeof u === "string") : [];
@@ -81,62 +96,215 @@ for (const url of bioLinks) {
   });
 }
 
+const LETTERS = { ß: "ss", ł: "l", ø: "o", đ: "d", æ: "ae", œ: "oe" };
+const flat = (s) =>
+  (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[ßłøđæœ]/g, (c) => LETTERS[c]).replace(/[^a-z0-9]/g, "");
+// "Müller" is written both "Muller" and "Mueller".
+const spellings = (s) => [
+  s,
+  s.normalize("NFC").replace(/[äöü]/gi, (c) => ({ ä: "ae", ö: "oe", ü: "ue" })[c.toLowerCase()]),
+];
+const split = (s) => s.replace(/['’]/g, "").split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+const words = (s) => split(s).map(flat).filter(Boolean);
+// A bracketed nickname, "Jr." and "PhD" are not the last name.
+const bare = name.replace(/\([^)]*\)/g, " ")
+  .replace(/([\s,]+(jr|sr|ii|iii|iv|ph\.?d|m\.?d|mba|cpa|esq)\.?)+\s*$/i, "");
+const people = spellings(bare).map((n, i) => {
+  const w = words(n);
+  const nick = words(spellings(/\(([^)]*)\)/.exec(name)?.[1] ?? "")[i]);
+  return { first: w[0], last: w[w.length - 1], all: w.join(""), given: [w[0], ...nick] };
+});
+
 // Words that tie a page to their company: "firecrawl" from "Firecrawl" or "firecrawl.dev".
-const companyWords = [company, domain.split(".")[0]]
-  .map((w) => (w || "").toLowerCase().replace(/[^a-z0-9]/g, ""))
-  .filter((w) => w.length >= 3);
-const mentionsCompany = (s) => {
-  const flat = (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-  return companyWords.some((w) => flat.includes(w));
+const label = domain ? siteName(domain) : "";
+const companyWords = [company, label].map(flat).filter((w) => w.length >= 3);
+const mentionsCompany = (s) => companyWords.some((w) => flat(s).includes(w));
+// "Acme Sales" and "Vectara, Inc." are the company's; "Talha Nadeem - Vectara" is a person.
+const brand = [...companyWords, ...words(company)];
+const GENERIC = /^(the|team|sales|demo|demos|support|success|meet|meeting|meetings|book|booking|calendar|hello|info|inc|llc|ltd|hq|labs|ai|app|co|com|io|marketing|onboarding|partnerships|recruiting|talent|founders|solutions)$/;
+const companyCalendar = (owner) => {
+  const w = words(owner);
+  return companyWords.includes(flat(owner)) ||
+    (w.some((t) => brand.includes(t)) && w.every((t) => brand.includes(t) || GENERIC.test(t)));
 };
 
-// Read up to 4 pages at once: owner, organization, events, and whether it is open.
-const candidates = search.links.slice(0, 4);
+const parts = (url) => {
+  try {
+    const u = new URL(/^https?:/i.test(url) ? url : `https://${url}`);
+    return [u.host.replace(/^www\./, "").toLowerCase(), ...u.pathname.split("/").filter(Boolean)];
+  } catch {
+    return [url || ""];
+  }
+};
+
+// Does a shown name carry their first and last name? (Mitch / Mitchell count.)
+const ownsName = (owner) =>
+  spellings(owner).some((o) => {
+    const have = words(o);
+    return people.some((p) =>
+      have.includes(p.last) &&
+      have.some((t) =>
+        p.given.some((f) =>
+          t === f || (t !== p.last && Math.min(t.length, f.length) >= 3 && (t.startsWith(f) || f.startsWith(t))),
+        ),
+      ),
+    );
+  });
+// "Parag", "Omose O", "Mukunda NS": their first name, plus at most initials.
+const firstNameOnly = (owner) => {
+  const [head, ...others] = split(owner);
+  const rest = others.filter((t) => !brand.includes(flat(t)));
+  const initials = rest.every((t) => t.length === 1 || (t.length <= 3 && t === t.toUpperCase()));
+  return people.some((p) =>
+    p.given.includes(flat(head)) &&
+    (rest.length === 0 || (initials && flat(rest.join("")).endsWith(p.last[0]))),
+  );
+};
+// Does the address spell out who it is: first+last, or first+company?
+const seconds = [
+  ...companyWords,
+  flat(domain),
+  ...(/\s/.test(company) && words(company)[0] !== "the" ? [words(company)[0]] : []),
+].filter((w) => w && w.length >= 3);
+const addressHasLastName = (url) => {
+  const slug = flat(parts(url)[1]);
+  return people.some((p) =>
+    slug === p.all || slug === p.last + p.first || p.given.some((f) => slug === f + p.last),
+  );
+};
+const addressCarries = (url) =>
+  addressHasLastName(url) ||
+  people.some((p) => p.given.some((f) => seconds.some((w) => flat(parts(url)[1]) === f + w)));
+const theirPage = (url, owner) =>
+  ownsName(owner) || (addressCarries(url) && (!owner || firstNameOnly(owner)));
+
+const written = (l) => l.method === "published" || l.method === "archived";
+const supplied = urls.map((u) => parts(u)[0]);
+const onCompanySite = (l) => {
+  if (!written(l)) return false;
+  const host = parts(l.foundOn)[0];
+  if (/^(x|twitter|github)\.com$/.test(host)) return false;
+  if (!domain) return mentionsCompany(siteName(host));
+  if (host === domain || host.endsWith(`.${domain}`) || siteName(host) === label) return true;
+  // Neither a page the caller named nor a GitHub website: the company's site redirected there.
+  return !supplied.includes(host) && !github;
+};
+
+// Their X handle is often their calendar address too.
+const read = new Map();
+if (/^[\w-]{2,}$/.test(xHandle)) {
+  await Promise.all(
+    [`https://calendly.com/${xHandle}`, `https://cal.com/${xHandle}`].map(async (url) => {
+      if (search.links.some((l) => parts(l.url).slice(0, 2).join("/").toLowerCase() === parts(url).join("/").toLowerCase())) return;
+      // No page at that address is the ordinary case.
+      const page = await bowmark.booking_links.read(url).catch(() => null);
+      if (!page || !theirPage(url, page.ownerName ?? "")) return;
+      read.set(url, page);
+      search.links.push({
+        url,
+        platform: page.platform,
+        method: "name_match",
+        foundOn: null,
+        archivedAt: null,
+        ownerName: page.ownerName,
+        nameConfirmed: true,
+        xAddress: true,
+      });
+    }),
+  );
+}
+
+// Their own pages first, so the read limit never drops one behind colleagues' links.
+const early = (l) => {
+  if (l.nameConfirmed && l.method === "name_match") return 0;
+  if (theirPage(l.url, l.ownerName ?? "")) return 0;
+  if (people.some((p) => flat(parts(l.url)[1]).includes(p.first))) return 1;
+  if (written(l)) return onCompanySite(l) ? 3 : 1;
+  return mentionsCompany(l.url) ? 2 : 4;
+};
+const candidates = [...search.links].sort((a, b) => early(a) - early(b)).slice(0, 10);
+// Read them at once: owner, organization, events, and whether it is open.
 const pages = await Promise.allSettled(
   candidates.map((l) =>
-    l.platform === "calendly" || l.platform === "cal.com"
-      ? bowmark.booking_links.read(l.url)
-      : Promise.resolve(null),
+    read.has(l.url) ? Promise.resolve(read.get(l.url))
+    : ["calendly", "cal.com", "hubspot"].includes(l.platform) ? bowmark.booking_links.read(l.url)
+    : Promise.resolve(null),
   ),
 );
 
+const judge = (l, owner, pageText) => {
+  const theirs = (l.method === "name_match" && !!l.nameConfirmed) || theirPage(l.url, owner);
+  // A first name at a company address cannot tell two people of that name there apart.
+  const anyoneByThatName = theirs && !ownsName(owner) && !addressHasLastName(l.url);
+  if (written(l)) {
+    const where = l.method === "published"
+      ? `written on ${l.foundOn}`
+      : `written on an archived copy of ${l.foundOn} (${l.archivedAt})`;
+    if (theirs) {
+      return { theirs, confidence: anyoneByThatName && onCompanySite(l) ? "likely" : "confirmed", evidence: where };
+    }
+    if (!onCompanySite(l)) {
+      return { theirs, confidence: "confirmed", evidence: owner ? `${where}; the page shows "${owner}"` : where };
+    }
+    if (companyCalendar(owner)) {
+      return { theirs, confidence: "likely", evidence: `${where}; it is the calendar of "${owner}", not shown to be their own` };
+    }
+    return {
+      theirs,
+      confidence: "unverified",
+      evidence: owner
+        ? `${where}, but the booking page shows another name: ${owner}`
+        : `${where}, but nothing read off the booking page says whose it is`,
+    };
+  }
+  const otherName = !!owner && !theirs && !companyCalendar(owner);
+  const tied = !otherName && !anyoneByThatName && (mentionsCompany(l.url) || mentionsCompany(pageText));
+  if (l.xAddress && ownsName(owner)) {
+    return { theirs, confidence: "likely", evidence: `its address is their X handle @${xHandle} and the page shows their name` };
+  }
+  let evidence = l.method === "indexed" ? "Google lists it under their name" : "a booking page under their name exists";
+  if (theirs && owner && !ownsName(owner)) {
+    evidence = anyoneByThatName
+      ? `the page shows only "${owner}" and its address names the company, not their last name; anyone else there by that first name would match too`
+      : `the page shows only "${owner}"; its address carries their last name`;
+  }
+  if (otherName) evidence += `, but the page shows another name: ${owner}`;
+  return { theirs, confidence: tied ? "likely" : "unverified", evidence };
+};
+
+const own = new Set();
 const links = candidates.map((l, i) => {
   const page = pages[i].status === "fulfilled" ? pages[i].value : null;
   const pageText = page
     ? [page.ownerName, page.organization, ...page.events.map((e) => `${e.name} ${e.description ?? ""}`)].join(" ")
     : "";
-  let confidence = "unverified";
-  if (l.method === "published" || l.method === "archived") confidence = "confirmed";
-  else if (mentionsCompany(l.url) || mentionsCompany(pageText)) confidence = "likely";
-  return {
+  const owner = page?.ownerName ?? l.ownerName ?? null;
+  const { theirs, confidence, evidence } = judge(l, owner ?? "", pageText);
+  const link = {
     url: l.url,
     platform: l.platform,
     confidence,
-    evidence:
-      l.method === "published" ? `written on ${l.foundOn}`
-      : l.method === "archived" ? `written on an archived copy of ${l.foundOn} (${l.archivedAt})`
-      : l.method === "indexed" ? "Google lists it under their name"
-      : "a booking page under their name exists",
-    owner: page?.ownerName ?? l.ownerName ?? null,
+    evidence,
+    owner,
     organization: page?.organization ?? null,
     events: page ? page.events.map((e) => ({ name: e.name, url: e.url, minutes: e.durationMinutes })) : [],
     bookable: page?.bookable ?? "unknown",
     qualifyingQuestions: page?.qualifyingQuestions ?? [],
   };
+  if (theirs) own.add(link);
+  return link;
 });
 
 // One account can surface twice (its profile page and one of its events). Keep the
 // strongest finding per account: calendly.com/caleb-firecrawl and
 // calendly.com/caleb-firecrawl/30-minutes are the same calendar.
+// calendly.com/d/<code>/<event> is a one-off link, so its code is the account.
 const rank = { confirmed: 0, likely: 1, unverified: 2 };
-links.sort((a, b) => rank[a.confidence] - rank[b.confidence]);
+links.sort((a, b) => rank[a.confidence] - rank[b.confidence] || own.has(b) - own.has(a));
 const account = (url) => {
-  try {
-    const u = new URL(url);
-    return `${u.host}/${u.pathname.split("/").filter(Boolean)[0] ?? ""}`.toLowerCase();
-  } catch {
-    return url;
-  }
+  const p = parts(url);
+  return p.slice(0, p[1] === "d" ? 3 : 2).join("/").toLowerCase();
 };
 const seen = new Set();
 const unique = links.filter((l) => {
@@ -145,7 +313,8 @@ const unique = links.filter((l) => {
   seen.add(key);
   return true;
 });
-const best = unique.find((l) => l.confidence !== "unverified") ?? null;
+const usable = unique.filter((l) => l.confidence !== "unverified");
+const best = usable.find((l) => own.has(l)) ?? usable[0] ?? null;
 
 return {
   name,

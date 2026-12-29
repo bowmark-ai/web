@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 826da5b4378d2bb932c5209362ef52a646cb74ce6039258849a6cb42e4f3eaf1
-// 103 capabilities, 1361 providers, 8774 typed functions, 20 refused.
+// Manifest version: b6913aa423971500b48499d2dcabe7bcd6537fca0c5c1b3a1fc4dc207be9a742
+// 103 capabilities, 1363 providers, 8785 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,144 sites under bowmark.sites, 690,295 functions, sharing 7,035 interface(s).
 //
@@ -253,7 +253,7 @@ interface BookingLinkFinding {
   context: string | null; // the link's anchor text or the words around it
   ownerName: string | null; // the name the booking page itself shows (name_match)
     // The NAME matched, never "this is the person" — a namesake passes. name_match: the page
-    // owner carries both names. indexed: Google's result title/snippet carries the full name.
+    // owner carries both names, or the first name alone at an address that carries the rest. indexed: Google's result title/snippet carries the full name.
     // published/archived: the name is on the page the link was read off.
   nameConfirmed: boolean;
 }
@@ -25489,6 +25489,42 @@ interface BenningtonModel {
 
 declare namespace BowmarkProvider_bestbuy {
   // ── Best Buy — the unit's own declarations, verbatim ──
+interface bestbuyAccountProfile {
+  firstName: string | null;
+  lastName: string | null;
+  email: string | null;
+  phone: string | null;
+  shippingAddress: { line1: string | null; line2: string | null; city: string | null; state: string | null; zip: string | null; country: string | null } | null; // the primary shipping address
+  membership: string | null; // the paid membership plan, the site's label
+}
+
+interface bestbuySavedItem {
+  listId: string;
+  listType: string | null;
+  savedItemId: string | null;
+  sku: string | null;
+  comboId: string | null; // set for a saved bundle
+  name: string | null;
+  url: string | null;
+  savedAt: string | null;
+}
+
+interface bestbuySavedItemPage {
+  items: bestbuySavedItem[];
+  coverage: ListCoverage;
+}
+
+interface bestbuyRewards {
+  rewardPoints: number | null;
+  certificatePoints: number | null;
+}
+
+interface bestbuyCart {
+  items: { lineId: string; sku: string; name: string; quantity: number; unitPrice: number | null; fulfillmentType: string | null; url: string | null }[];
+  itemCount: number;
+  subtotal: number | null;
+}
+
 interface bestbuyOrder {
   id: string;
   placedAt: string | null;
@@ -25694,6 +25730,24 @@ interface bestbuyTradeInQuote {
    * when a key is available — and looks up one product by Best Buy's own SKU (key required).
    */
   interface Unit {
+    /**
+     * The signed-in shopper's own name, email, phone, primary shipping address and paid
+     * membership.
+     */
+    getAccountProfile(opts?: ConnectionOption): Promise<bestbuyAccountProfile>;
+
+    /** Every product and bundle in the signed-in shopper's Saved Items and their own saved lists. */
+    listSavedItems(opts?: ConnectionOption): Promise<bestbuySavedItemPage>;
+
+    /** The signed-in shopper's My Best Buy point totals: reward points and certificate points. */
+    getRewards(opts?: ConnectionOption): Promise<bestbuyRewards>;
+
+    /**
+     * The cart in the caller's own Best Buy session: each line's SKU, name, quantity, unit price
+     * and fulfillment type, and the subtotal. Read only.
+     */
+    getCart(opts?: ConnectionOption): Promise<bestbuyCart>;
+
     /**
      * One of the signed-in shopper's Best Buy orders, by the `id` from listOrders: status, totals,
      * items and tracking.
@@ -61119,6 +61173,99 @@ interface dollartreeSearchArgs {
      * stock, rating and product page
      */
     searchProducts(args: dollartreeSearchArgs): Promise<dollartreeSearchResult>;
+  }
+}
+
+declare namespace BowmarkProvider_domain_com_au {
+  // ── Domain — the unit's own declarations, verbatim ──
+interface DomainSuburb {
+  suburb: string;
+  name: string;
+  state: string;
+  postcode: string;
+}
+
+interface DomainListingRow {
+  id: string;
+  url: string;
+  price: string | null;
+  price_amount: number | null;
+  address: string;
+  suburb: string | null;
+  state: string | null;
+  postcode: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  bedrooms: number | null;
+  bathrooms: number | null;
+  parking: number | null;
+  property_type: string | null;
+  land_size_m2: number | null;
+  status: string | null;
+  agency: string | null;
+  agents: string[];
+  image: string | null;
+}
+
+interface DomainResults {
+  results: DomainListingRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  url: string;
+}
+
+interface DomainListing {
+  id: string;
+  url: string;
+  mode: string | null;
+  price: string | null;
+  price_amount: number | null;
+  address: string | null;
+  suburb: string | null;
+  state: string | null;
+  postcode: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  bedrooms: number | null;
+  bathrooms: number | null;
+  parking: number | null;
+  property_type: string | null;
+  land_size_m2: number | null;
+  bond: number | null;
+  headline: string | null;
+  description: string;
+  features: string[];
+  photos: string[];
+  agency: string | null;
+  agency_phone: string | null;
+  agents: { name: string; phone: string | null; profile_url: string | null }[];
+  inspection: string | null;
+  first_listed: string | null;
+  updated: string | null;
+}
+
+  /**
+   * Domain, Australia's property portal: homes for rent, for sale and sold by suburb, and one
+   * listing in full.
+   */
+  interface Unit {
+    /** Australian suburbs matching a name, with the slug the searches take. */
+    findSuburbs(query: string): Promise<{ results: DomainSuburb[]; coverage: { returned: number; found: number; available: number | null; partial: boolean | null; stopReason: string; nextCursor: string | null } }>;
+
+    /** Homes for rent in a suburb, 20 a page, with price, bedroom and type filters. */
+    searchRentals(args: {suburb: string, page?: number, min_price?: number, max_price?: number, min_bedrooms?: number, min_bathrooms?: number, min_parking?: number, property_type?: "house" | "apartment-unit-flat" | "town-house" | "villa" | "vacant-land" | "rural", sort?: "newest" | "price_low" | "price_high", surrounding_suburbs?: boolean}): Promise<DomainResults>;
+
+    /** Homes for sale in a suburb, 20 a page, with price, bedroom and type filters. */
+    searchSales(args: {suburb: string, page?: number, min_price?: number, max_price?: number, min_bedrooms?: number, min_bathrooms?: number, min_parking?: number, property_type?: "house" | "apartment-unit-flat" | "town-house" | "villa" | "vacant-land" | "rural", sort?: "newest" | "price_low" | "price_high", surrounding_suburbs?: boolean}): Promise<DomainResults>;
+
+    /** Sold homes in a suburb with their prices and sale dates. */
+    searchSold(args: {suburb: string, page?: number, min_price?: number, max_price?: number, min_bedrooms?: number, min_bathrooms?: number, min_parking?: number, property_type?: "house" | "apartment-unit-flat" | "town-house" | "villa" | "vacant-land" | "rural", sort?: "newest" | "price_low" | "price_high", surrounding_suburbs?: boolean}): Promise<DomainResults>;
+
+    /** One listing in full: description, features, photos, agents, bond. */
+    getListing(args: {listing: string}): Promise<DomainListing>;
   }
 }
 
@@ -124649,6 +124796,51 @@ interface MetlifeDentistSearch {
   }
 }
 
+declare namespace BowmarkProvider_metricconversiontools {
+  // ── Metric Conversion Tools — the unit's own declarations, verbatim ──
+interface metricconversiontoolsUnit {
+  unit: string; // the id convert takes, e.g. "kilometer"
+  label: string;
+  symbol: string;
+}
+
+interface metricconversiontoolsConversion {
+  category: string;
+  value: number;
+  from: metricconversiontoolsUnit;
+  to: metricconversiontoolsUnit;
+  result: number; // unrounded
+  formatted: string; // rounded as the site shows it, e.g. "6.213711922 mi"
+  sourceUrl: string; // the site's page for this pair, else its converter
+}
+
+interface metricconversiontoolsUnitList {
+  categories: { category: string; units: metricconversiontoolsUnit[] }[];
+}
+
+  /**
+   * metricconversiontools.com's unit converter: metric and US/imperial length, weight,
+   * temperature, volume, area and speed (km to miles, kg to lb, °C to °F, liters to gallons),
+   * computed with the site's own factors.
+   */
+  interface Unit {
+    /**
+     * Converts a value between two units of length, weight, temperature, volume, area or speed (km
+     * to miles, cm to inches, kg to pounds, Celsius to Fahrenheit, liters to gallons), with
+     * metricconversiontools.com's own factors. from/to take a unit id, name or symbol (km, miles,
+     * lbs, °F, fl oz); cup and gallon are US customary.
+     */
+    convert(args: {value: number, from: string, to: string}): Promise<metricconversiontoolsConversion>;
+
+    /**
+     * Lists the units metricconversiontools.com's converter has, by category (length, mass,
+     * temperature, volume, area, speed), with the ids convert takes. category (optional) narrows
+     * to one.
+     */
+    getUnits(args?: {category?: string}): Promise<metricconversiontoolsUnitList>;
+  }
+}
+
 declare namespace BowmarkProvider_microcenter {
   // ── Micro Center — the unit's own declarations, verbatim ──
 // Micro Center's OWN row shape — not the `pcparts` capability contract.
@@ -181593,6 +181785,7 @@ interface teslaLocation {
   id: string;
   slug: string;
   name: string | null;
+  address: string[];
   types: string[];
   latitude: number;
   longitude: number;
@@ -181854,8 +182047,8 @@ interface teslaConfigurator {
 
     /**
      * Finds Tesla Superchargers, stores, service and delivery centers nearest a US ZIP (the Find
-     * Us map's own get-locations list), with distance in miles. Filter by type, e.g. supercharger,
-     * service, sales, delivery_center.
+     * Us map's own get-locations list), with name, address and distance in miles. Filter by type,
+     * e.g. supercharger, service, sales, delivery_center.
      */
     findLocations(args: teslaFindLocationsArgs): Promise<teslaLocations>;
 
@@ -1253612,6 +1253805,7 @@ interface BowmarkProviders {
   docs_github_com: BowmarkProvider_docs_github_com.Unit;
   doctorofcredit: BowmarkProvider_doctorofcredit.Unit;
   dollartree: BowmarkProvider_dollartree.Unit;
+  domain_com_au: BowmarkProvider_domain_com_au.Unit;
   domainregistrar_ai: BowmarkProvider_domainregistrar_ai.Unit;
   dominos: BowmarkProvider_dominos.Unit;
   domyr_com: BowmarkProvider_domyr_com.Unit;
@@ -1253986,6 +1254180,7 @@ interface BowmarkProviders {
   merriam_webster: BowmarkProvider_merriam_webster.Unit;
   meso_watch: BowmarkProvider_meso_watch.Unit;
   metlife: BowmarkProvider_metlife.Unit;
+  metricconversiontools: BowmarkProvider_metricconversiontools.Unit;
   microcenter: BowmarkProvider_microcenter.Unit;
   microsoft_365: BowmarkProvider_microsoft_365.Unit;
   microsoft_onedrive: BowmarkProvider_microsoft_onedrive.Unit;
