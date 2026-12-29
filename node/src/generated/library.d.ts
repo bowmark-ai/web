@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2d244e8a7fdbf52ddd31ea10ac647492d6c7ea50695b4e011bf8450153292206
-// 103 capabilities, 1365 providers, 8806 typed functions, 20 refused.
+// Manifest version: 86c1d00cfb7eee944eb684ff8017015fd7d89696f02de3689c5ceb15f88ce22f
+// 103 capabilities, 1366 providers, 8816 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,184 sites under bowmark.sites, 691,273 functions, sharing 7,070 interface(s).
 //
@@ -36204,6 +36204,35 @@ interface CapitalOneAutoLoanRates {
   url: string;
 }
 
+interface CapitalOneCarSearchArgs {
+  city: string; // city name, e.g. "Washington"
+  state: string; // two-letter state or DC, e.g. "DC"
+  make?: string; // needs model too, e.g. "Honda"
+  model?: string; // needs make too, e.g. "Civic"
+  page?: number; // 1-based results page; about 21 cars a page
+  after?: string; // coverage.nextCursor of the last answer
+}
+
+interface CapitalOneCarListing {
+  vin: string;
+  year: number | null;
+  make: string;
+  model: string;
+  trim: string | null;
+  price: number | null; // asking price in dollars
+  mileage: number | null; // miles on the odometer
+  condition: string | null;
+  dealerId: string | null; // the selling dealer's id; the dealer's name is not on the card
+  url: string;
+}
+
+interface CapitalOneCarSearch {
+  cars: CapitalOneCarListing[];
+  page: number;
+  url: string;
+  coverage: ListCoverage;
+}
+
 interface CapitalOneFindLocationsArgs {
   near?: string; // a US ZIP or "City, ST"
   lat?: number;
@@ -36377,6 +36406,13 @@ interface CapitalOneDepositAccount {
      * month they apply to.
      */
     getAutoLoanRates(): Promise<CapitalOneAutoLoanRates>;
+
+    /**
+     * Used cars for sale on Auto Navigator in a city (optionally one make and model), one page at
+     * a time: each listing's VIN, year, make, model, trim, price, mileage, condition, dealer id
+     * and listing url; `coverage.nextCursor` goes back as `after` for the next page.
+     */
+    searchCars(args: CapitalOneCarSearchArgs): Promise<CapitalOneCarSearch>;
   }
 }
 
@@ -47515,25 +47551,29 @@ interface cnnNewsletterSubscription {
     listNewsletters(): Promise<cnnNewsletter[]>;
 
     /**
-     * Add a topic to the signed-in viewer's followed topics, so it appears in their personalized
-     * My News feed. Returns the followed topic details.
+     * Follow a topic on the signed-in viewer's CNN account, by its name or id from cnn.com/follow
+     * ("Climate change", "AI"); the topics already followed stay. Returns the topic's id and name.
      */
-    followTopic(topicId: string, opts?: ConnectionOption): Promise<cnnFollowedTopic>;
-
-    /** Remove a topic from the signed-in viewer's followed topics. Returns whether it was removed. */
-    unfollowTopic(topicId: string, opts?: ConnectionOption): Promise<cnnUnfollowResult>;
+    followTopic(topic: string, opts?: ConnectionOption): Promise<cnnFollowedTopic>;
 
     /**
-     * The signed-in viewer's personalized My News feed, built from their followed topics — up to
-     * `limit` items (default 10), newest/most relevant first. Also returns the followed topic ids
-     * the feed was built from. Empty if the viewer follows nothing.
+     * Stop following a topic on the signed-in viewer's CNN account, by its name or id.
+     * `unfollowed` is false, with a note naming the topics it does follow, when the account did
+     * not follow it.
+     */
+    unfollowTopic(topic: string, opts?: ConnectionOption): Promise<cnnUnfollowResult>;
+
+    /**
+     * The signed-in viewer's My News: the newest stories of the topics they follow — up to `limit`
+     * items (default 10), newest first, each with its topic in `section`. Also returns the
+     * followed topics' names. Empty if the viewer follows nothing.
      */
     listMyNews(limit?: number, opts?: ConnectionOption): Promise<cnnMyNewsResult>;
 
     /**
-     * Subscribe the signed-in viewer's account to one CNN newsletter by id (from
-     * `listNewsletters`, e.g. "five-things"). Returns the newsletter id and whether the
-     * subscription succeeded.
+     * Subscribe the signed-in viewer's own email address to one CNN newsletter by id (from
+     * `listNewsletters`, e.g. "five_things"). CNN may ask for a puzzle only a person can solve;
+     * then it refuses and says so.
      */
     subscribeToNewsletter(newsletterId: string, opts?: ConnectionOption): Promise<cnnNewsletterSubscription>;
   }
@@ -72761,6 +72801,32 @@ interface fedexProofOfDelivery {
      * key needed.
      */
     getTransitTime(args: {fromZip: string, toZip: string, shipDate?: string, weightLb?: number}): Promise<fedexTransitTimes>;
+
+    /**
+     * Adds a tracking number to the signed-in caller's FedEx watch list, so it shows in their
+     * shipment list. Needs a FedEx login; runs in a hosted browser, so expect 15-25 seconds.
+     */
+    watchShipment(args: {trackingNumber: string}, opts?: ConnectionOption): Promise<{ trackingNumber: string; watched: boolean }>;
+
+    /**
+     * Removes a tracking number from the signed-in caller's FedEx watch list. Needs a FedEx login;
+     * runs in a hosted browser, so expect 15-25 seconds.
+     */
+    unwatchShipment(args: {trackingNumber: string}, opts?: ConnectionOption): Promise<{ trackingNumber: string; watched: boolean }>;
+
+    /**
+     * Reads the signed-in caller's FedEx contact details: first and last name, email and phone.
+     * Needs a FedEx login; runs in a hosted browser, so expect 15-25 seconds.
+     */
+    getProfile(opts?: ConnectionOption): Promise<{ firstName: string | null; lastName: string | null; email: string | null; phone: string | null }>;
+
+    /**
+     * Lists the signed-in caller's FedEx shipments (incoming and outgoing): tracking number,
+     * status, parties, expected or actual delivery and whether it is watched. `limit` defaults to
+     * 30 (1-100); pass `coverage.nextCursor` back as `after` for the next page. Needs a FedEx
+     * login; runs in a hosted browser, so expect 15-25 seconds.
+     */
+    listShipments(args?: {limit?: number, after?: string}, opts?: ConnectionOption): Promise<{ shipments: { trackingNumber: string; status: string | null; direction: "incoming" | "outgoing" | null; nickname: string | null; shipper: string | null; recipient: string | null; estimatedDelivery: string | null; deliveredAt: string | null; watched: boolean }[]; coverage: { returned: number; found: number; available: number | null; partial: boolean | null; stopReason: string; nextCursor: string | null } }>;
 
     /**
      * **Needs your own FedEx developer API key, and US 5-digit ZIP Codes only** — this is FedEx's
@@ -170674,6 +170740,100 @@ interface SolostoveBundleCheck {
   }
 }
 
+declare namespace BowmarkProvider_songkick {
+  // ── Songkick — the unit's own declarations, verbatim ──
+interface songkickConcert {
+  id: string;
+  name: string; // e.g. "Radiohead @ RAC Arena"
+  date: string; // YYYY-MM-DD, at the venue
+  startDate: string; // local, with the time when listed
+  endDate: string | null;
+  status: "scheduled" | "cancelled" | "postponed" | "rescheduled";
+  type: "concert" | "festival";
+  lineup: string[];
+  venue: string | null;
+  city: string | null;
+  region: string | null;
+  country: string | null;
+  streetAddress: string | null;
+  url: string;
+}
+
+interface songkickArtist {
+  id: string;
+  name: string;
+  upcomingEvents: number | null;
+  url: string;
+}
+
+interface songkickVenue {
+  id: string;
+  name: string;
+  location: string | null;
+  url: string;
+}
+
+interface songkickArtistPage {
+  results: songkickArtist[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface songkickVenuePage {
+  results: songkickVenue[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface songkickConcertPage {
+  results: songkickConcert[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * songkick.com concert listings: find an artist or venue, then read upcoming concerts and tour
+   * dates (date, venue, city, lineup, link), an artist's past shows, or what is on at a venue.
+   */
+  interface Unit {
+    /**
+     * Finds artists and bands on songkick.com by name, with each one's count of upcoming concerts
+     * and the id the concert functions take.
+     */
+    searchArtists(args: {query: string, page?: number}): Promise<songkickArtistPage>;
+
+    /** Finds concert venues on songkick.com by name, with each one's city and id. */
+    searchVenues(args: {query: string, page?: number}): Promise<songkickVenuePage>;
+
+    /**
+     * An artist's upcoming concerts and tour dates from songkick.com: date, venue, city, country,
+     * lineup and event link. artist is a name, id or songkick.com artist address.
+     */
+    getArtistConcerts(args: {artist: string /* name, id or songkick.com artist address */, page?: number}): Promise<songkickConcertPage>;
+
+    /**
+     * An artist's past concerts (gigography) from songkick.com, newest first, 50 a page: date,
+     * venue, city, lineup and link.
+     */
+    getArtistPastConcerts(args: {artist: string /* name, id or songkick.com artist address */, page?: number}): Promise<songkickConcertPage>;
+
+    /**
+     * Upcoming concerts at a venue from songkick.com, 50 a page: date, lineup, status and link.
+     * venue is a name, id or songkick.com venue address.
+     */
+    getVenueConcerts(args: {venue: string /* name, id or songkick.com venue address */, page?: number}): Promise<songkickConcertPage>;
+  }
+}
+
 declare namespace BowmarkProvider_sos_ga_gov {
   // ── Georgia Secretary of State — Professional Licensing Boards — the unit's own declarations, verbatim ──
 interface GaNurseLicense {
@@ -180891,7 +181051,7 @@ interface TargetListItem {
 interface TargetWishlist {
   listId: string;
   listName: string;
-  listType: string | null; // "WISHLIST", "REGISTRY", etc.
+  listType: string | null; // Target's own kind of list, e.g. "CUSTOM" for one the caller made
   visibility: string | null; // "PUBLIC", "PRIVATE", "SHARED", etc.
   itemCount: number;
   items: TargetListItem[];
@@ -181036,8 +181196,8 @@ interface ListCoverage {
     listOrders(opts?: ConnectionOption): Promise<TargetOrdersHistory>;
 
     /**
-     * Reads the CALLER's own Target lists (wishlists) — the lists they have created, each list's
-     * items (with TCIN, title, quantity, added date and price), visibility and creation date.
+     * The CALLER's own Target lists — shopping list, usuals, favorites and the ones they made —
+     * each with its items: TCIN, title, quantity, today's price, image and the day it was added.
      * Needs the caller signed in.
      */
     listWishlists(opts?: ConnectionOption): Promise<TargetWishlistsHistory>;
@@ -181081,8 +181241,9 @@ interface ListCoverage {
 
     /**
      * Saves one product (by TCIN and optional quantity, defaulting to 1) to one of the CALLER's
-     * own Target Lists, by that list's `listId` (from `listWishlists`). Needs the caller signed
-     * in.
+     * own Target lists, by that list's `listId` (from `listWishlists`). The answer's `quantity` is
+     * how many the list now asks for: a product already on it goes up. Target takes no favorites
+     * this way. Needs the caller signed in.
      */
     addToList(args: {listId: string, tcin: string, quantity?: number}, opts?: ConnectionOption): Promise<TargetAddToListResult>;
 
@@ -1258365,6 +1258526,7 @@ interface BowmarkProviders {
   softwareadvice: BowmarkProvider_softwareadvice.Unit;
   solidcore: BowmarkProvider_solidcore.Unit;
   solostove: BowmarkProvider_solostove.Unit;
+  songkick: BowmarkProvider_songkick.Unit;
   sos_ga_gov: BowmarkProvider_sos_ga_gov.Unit;
   sos_ms_gov: BowmarkProvider_sos_ms_gov.Unit;
   sos_wa_gov: BowmarkProvider_sos_wa_gov.Unit;

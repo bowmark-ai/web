@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2d244e8a7fdbf52ddd31ea10ac647492d6c7ea50695b4e011bf8450153292206
-# 103 capabilities, 1365 providers, 8778 typed functions, 20 refused.
+# Manifest version: 86c1d00cfb7eee944eb684ff8017015fd7d89696f02de3689c5ceb15f88ce22f
+# 103 capabilities, 1366 providers, 8788 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -24409,6 +24409,32 @@ class Prv_capitalone_CapitalOneAutoLoanRates_Out_rates_item_Out(TypedDict):
     vehicle: Literal["new"] | Literal["used"]
     termMonths: float
     apr: float
+
+class Prv_capitalone_CapitalOneCarSearchArgs_In(TypedDict):
+    city: str
+    state: str
+    make: NotRequired[str]
+    model: NotRequired[str]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_capitalone_CapitalOneCarSearch_Out(TypedDict):
+    cars: list[Prv_capitalone_CapitalOneCarListing_Out]
+    page: float
+    url: str
+    coverage: Prv_capitalone_ListCoverage_Out
+
+class Prv_capitalone_CapitalOneCarListing_Out(TypedDict):
+    vin: str
+    year: float | None
+    make: str
+    model: str
+    trim: str | None
+    price: float | None
+    mileage: float | None
+    condition: str | None
+    dealerId: str | None
+    url: str
 
 class Prv_capitaloneshopping_SearchStoresArgs_In(TypedDict):
     query: str
@@ -49813,6 +49839,53 @@ class Prv_fedex_fedexTransitTimes_Out_services_item_Out(TypedDict):
     deliveryDate: str
     deliveryDay: str | None
     businessDays: float | None
+
+class Prv_fedex_watchShipment_args_In(TypedDict):
+    trackingNumber: str
+
+class Prv_fedex_watchShipment_return_Out(TypedDict):
+    trackingNumber: str
+    watched: bool
+
+class Prv_fedex_unwatchShipment_args_In(TypedDict):
+    trackingNumber: str
+
+class Prv_fedex_unwatchShipment_return_Out(TypedDict):
+    trackingNumber: str
+    watched: bool
+
+class Prv_fedex_getProfile_return_Out(TypedDict):
+    firstName: str | None
+    lastName: str | None
+    email: str | None
+    phone: str | None
+
+class Prv_fedex_listShipments_args_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_fedex_listShipments_return_Out(TypedDict):
+    shipments: list[Prv_fedex_listShipments_return_Out_shipments_item_Out]
+    coverage: Prv_fedex_listShipments_return_Out_coverage_Out
+
+class Prv_fedex_listShipments_return_Out_shipments_item_Out(TypedDict):
+    trackingNumber: str
+    status: str | None
+    direction: Literal["incoming"] | Literal["outgoing"] | None
+    nickname: str | None
+    shipper: str | None
+    recipient: str | None
+    estimatedDelivery: str | None
+    deliveredAt: str | None
+    watched: bool
+
+class Prv_fedex_listShipments_return_Out_coverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: str
+    nextCursor: str | None
 
 class Prv_fedex_getRate_args_In(TypedDict):
     fromZip: str
@@ -117830,6 +117903,78 @@ class Prv_solostove_SolostoveBundleComponent_Out(TypedDict):
     orderable: bool
     availableToSell: float
 
+class Prv_songkick_searchArtists_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_songkick_songkickArtistPage_Out(TypedDict):
+    results: list[Prv_songkick_songkickArtist_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_songkick_songkickArtist_Out(TypedDict):
+    id: str
+    name: str
+    upcomingEvents: float | None
+    url: str
+
+class Prv_songkick_searchVenues_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_songkick_songkickVenuePage_Out(TypedDict):
+    results: list[Prv_songkick_songkickVenue_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_songkick_songkickVenue_Out(TypedDict):
+    id: str
+    name: str
+    location: str | None
+    url: str
+
+class Prv_songkick_getArtistConcerts_args_In(TypedDict):
+    artist: str
+    page: NotRequired[float]
+
+class Prv_songkick_songkickConcertPage_Out(TypedDict):
+    results: list[Prv_songkick_songkickConcert_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_songkick_songkickConcert_Out(TypedDict):
+    id: str
+    name: str
+    date: str
+    startDate: str
+    endDate: str | None
+    status: Literal["scheduled"] | Literal["cancelled"] | Literal["postponed"] | Literal["rescheduled"]
+    type: Literal["concert"] | Literal["festival"]
+    lineup: list[str]
+    venue: str | None
+    city: str | None
+    region: str | None
+    country: str | None
+    streetAddress: str | None
+    url: str
+
+class Prv_songkick_getArtistPastConcerts_args_In(TypedDict):
+    artist: str
+    page: NotRequired[float]
+
+class Prv_songkick_getVenueConcerts_args_In(TypedDict):
+    venue: str
+    page: NotRequired[float]
+
 class Prv_sos_ga_gov_SearchNurseLicensesArgs_In(TypedDict):
     licenseNumber: NotRequired[str]
     lastName: NotRequired[str]
@@ -159888,6 +160033,12 @@ class Prv_capitalone(Protocol):
         the month they apply to.
         """
 
+    async def searchCars(self, args: Prv_capitalone_CapitalOneCarSearchArgs_In, /) -> Prv_capitalone_CapitalOneCarSearch_Out:
+        """Used cars for sale on Auto Navigator in a city (optionally one make and model), one page
+        at a time: each listing's VIN, year, make, model, trim, price, mileage, condition,
+        dealer id and listing url; `coverage.nextCursor` goes back as `after` for the next page.
+        """
+
 class Prv_capitaloneshopping(Protocol):
     """Read a store's Capital One Shopping reward rate, coupon codes (with success rates) and
     deals, and search its stores — no login needed.
@@ -163420,26 +163571,28 @@ class Prv_cnn(Protocol):
         Evening, and more — with newsletter id, name, frequency and description.
         """
 
-    async def followTopic(self, topicId: str, opts: ConnectionOption | None = None, /) -> Prv_cnn_cnnFollowedTopic_Out:
-        """Add a topic to the signed-in viewer's followed topics, so it appears in their
-        personalized My News feed. Returns the followed topic details.
+    async def followTopic(self, topic: str, opts: ConnectionOption | None = None, /) -> Prv_cnn_cnnFollowedTopic_Out:
+        """Follow a topic on the signed-in viewer's CNN account, by its name or id from
+        cnn.com/follow ("Climate change", "AI"); the topics already followed stay. Returns the
+        topic's id and name.
         """
 
-    async def unfollowTopic(self, topicId: str, opts: ConnectionOption | None = None, /) -> Prv_cnn_cnnUnfollowResult_Out:
-        """Remove a topic from the signed-in viewer's followed topics. Returns whether it was
-        removed.
+    async def unfollowTopic(self, topic: str, opts: ConnectionOption | None = None, /) -> Prv_cnn_cnnUnfollowResult_Out:
+        """Stop following a topic on the signed-in viewer's CNN account, by its name or id.
+        `unfollowed` is false, with a note naming the topics it does follow, when the account
+        did not follow it.
         """
 
     async def listMyNews(self, limit: float | None = None, opts: ConnectionOption | None = None, /) -> Prv_cnn_cnnMyNewsResult_Out:
-        """The signed-in viewer's personalized My News feed, built from their followed topics — up
-        to `limit` items (default 10), newest/most relevant first. Also returns the followed
-        topic ids the feed was built from. Empty if the viewer follows nothing.
+        """The signed-in viewer's My News: the newest stories of the topics they follow — up to
+        `limit` items (default 10), newest first, each with its topic in `section`. Also returns
+        the followed topics' names. Empty if the viewer follows nothing.
         """
 
     async def subscribeToNewsletter(self, newsletterId: str, opts: ConnectionOption | None = None, /) -> Prv_cnn_cnnNewsletterSubscription_Out:
-        """Subscribe the signed-in viewer's account to one CNN newsletter by id (from
-        `listNewsletters`, e.g. "five-things"). Returns the newsletter id and whether the
-        subscription succeeded.
+        """Subscribe the signed-in viewer's own email address to one CNN newsletter by id (from
+        `listNewsletters`, e.g. "five_things"). CNN may ask for a puzzle only a person can
+        solve; then it refuses and says so.
         """
 
 class Prv_coast(Protocol):
@@ -171065,6 +171218,28 @@ class Prv_fedex(Protocol):
         committed delivery date and time, weekday, and business days in transit where FedEx
         states them (Ground). `shipDate` (YYYY-MM-DD) defaults to tomorrow, `weightLb` to 1. No
         account or key needed.
+        """
+
+    async def watchShipment(self, args: Prv_fedex_watchShipment_args_In, opts: ConnectionOption | None = None, /) -> Prv_fedex_watchShipment_return_Out:
+        """Adds a tracking number to the signed-in caller's FedEx watch list, so it shows in their
+        shipment list. Needs a FedEx login; runs in a hosted browser, so expect 15-25 seconds.
+        """
+
+    async def unwatchShipment(self, args: Prv_fedex_unwatchShipment_args_In, opts: ConnectionOption | None = None, /) -> Prv_fedex_unwatchShipment_return_Out:
+        """Removes a tracking number from the signed-in caller's FedEx watch list. Needs a FedEx
+        login; runs in a hosted browser, so expect 15-25 seconds.
+        """
+
+    async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_fedex_getProfile_return_Out:
+        """Reads the signed-in caller's FedEx contact details: first and last name, email and
+        phone. Needs a FedEx login; runs in a hosted browser, so expect 15-25 seconds.
+        """
+
+    async def listShipments(self, args: Prv_fedex_listShipments_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_fedex_listShipments_return_Out:
+        """Lists the signed-in caller's FedEx shipments (incoming and outgoing): tracking number,
+        status, parties, expected or actual delivery and whether it is watched. `limit` defaults
+        to 30 (1-100); pass `coverage.nextCursor` back as `after` for the next page. Needs a
+        FedEx login; runs in a hosted browser, so expect 15-25 seconds.
         """
 
     async def getRate(self, args: Prv_fedex_getRate_args_In, /) -> list[Prv_fedex_fedexRatedShipment_Out]:
@@ -201587,6 +201762,35 @@ class Prv_solostove(Protocol):
         for one first.
         """
 
+class Prv_songkick(Protocol):
+    """songkick.com concert listings: find an artist or venue, then read upcoming concerts and
+    tour dates (date, venue, city, lineup, link), an artist's past shows, or what is on at a
+    venue.
+    """
+
+    async def searchArtists(self, args: Prv_songkick_searchArtists_args_In, /) -> Prv_songkick_songkickArtistPage_Out:
+        """Finds artists and bands on songkick.com by name, with each one's count of upcoming
+        concerts and the id the concert functions take.
+        """
+
+    async def searchVenues(self, args: Prv_songkick_searchVenues_args_In, /) -> Prv_songkick_songkickVenuePage_Out:
+        """Finds concert venues on songkick.com by name, with each one's city and id."""
+
+    async def getArtistConcerts(self, args: Prv_songkick_getArtistConcerts_args_In, /) -> Prv_songkick_songkickConcertPage_Out:
+        """An artist's upcoming concerts and tour dates from songkick.com: date, venue, city,
+        country, lineup and event link. artist is a name, id or songkick.com artist address.
+        """
+
+    async def getArtistPastConcerts(self, args: Prv_songkick_getArtistPastConcerts_args_In, /) -> Prv_songkick_songkickConcertPage_Out:
+        """An artist's past concerts (gigography) from songkick.com, newest first, 50 a page: date,
+        venue, city, lineup and link.
+        """
+
+    async def getVenueConcerts(self, args: Prv_songkick_getVenueConcerts_args_In, /) -> Prv_songkick_songkickConcertPage_Out:
+        """Upcoming concerts at a venue from songkick.com, 50 a page: date, lineup, status and
+        link. venue is a name, id or songkick.com venue address.
+        """
+
 class Prv_sos_ga_gov(Protocol):
     """Georgia nurse license lookup (goals.sos.ga.gov): find RN and LPN licenses by name or
     license number, with status, city and expiry.
@@ -204578,9 +204782,9 @@ class Prv_target(Protocol):
         """
 
     async def listWishlists(self, opts: ConnectionOption | None = None, /) -> Prv_target_TargetWishlistsHistory_Out:
-        """Reads the CALLER's own Target lists (wishlists) — the lists they have created, each
-        list's items (with TCIN, title, quantity, added date and price), visibility and creation
-        date. Needs the caller signed in.
+        """The CALLER's own Target lists — shopping list, usuals, favorites and the ones they made
+        — each with its items: TCIN, title, quantity, today's price, image and the day it was
+        added. Needs the caller signed in.
         """
 
     async def getRegistry(self, args: Prv_target_getRegistry_args_In, /) -> Prv_target_TargetRegistry_Out:
@@ -204618,8 +204822,9 @@ class Prv_target(Protocol):
 
     async def addToList(self, args: Prv_target_addToList_args_In, opts: ConnectionOption | None = None, /) -> Prv_target_TargetAddToListResult_Out:
         """Saves one product (by TCIN and optional quantity, defaulting to 1) to one of the
-        CALLER's own Target Lists, by that list's `listId` (from `listWishlists`). Needs the
-        caller signed in.
+        CALLER's own Target lists, by that list's `listId` (from `listWishlists`). The answer's
+        `quantity` is how many the list now asks for: a product already on it goes up. Target
+        takes no favorites this way. Needs the caller signed in.
         """
 
     async def writeReview(self, args: Prv_target_writeReview_args_In, opts: ConnectionOption | None = None, /) -> Prv_target_TargetWriteReviewResult_Out:
@@ -216474,6 +216679,7 @@ class BowmarkProviders(Protocol):
     softwareadvice: Prv_softwareadvice
     solidcore: Prv_solidcore
     solostove: Prv_solostove
+    songkick: Prv_songkick
     sos_ga_gov: Prv_sos_ga_gov
     sos_ms_gov: Prv_sos_ms_gov
     sos_wa_gov: Prv_sos_wa_gov

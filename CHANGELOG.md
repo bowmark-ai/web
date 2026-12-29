@@ -7,6 +7,157 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.167.0 (2026-12-29)
+
+**Websites**
+
+- +9 websites, +710 functions, -1 website, -701 functions. 186,476 websites and 2,130,408 functions in all.
+
+Added:
+
+- 7 websites, functions not listed yet:
+  - clickandboat.com
+  - close.com
+  - jacob.de
+  - litko.net
+  - schedjoules.com
+  - superprecio.com.ar
+  - velotax.com.br
+- independenttradingco.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- songkick.com: `getArtistConcerts`, `getArtistPastConcerts`, `getVenueConcerts`, `searchArtists`, `searchVenues`
+
+Changed:
+
+- 31 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 1p.sg
+  - actionheat.com
+  - antiquemapsandprints.com
+  - barcomade.com
+  - bengalloomsindia.com
+  - compughana.com
+  - decoratorsbest.com
+  - eshopelite.lt
+  - factoryx.pk
+  - flowry.store
+  - hokmakeup.com
+  - jisora.com
+  - koshertop.com
+  - kruciblekitchen.com
+  - livingstone.com.au
+  - malinandgoetz.com
+  - myvseebox.net
+  - neoprocycling.com
+  - outfitters.ca
+  - oway.com
+  - pellov.com
+  - plantsforallseasons.co.uk
+  - qidi3d.com
+  - reboxed.co
+  - rokalondon.com
+  - sharvvi.com
+  - sotamarketplace.co
+  - sweetapolita.com
+  - thedesigncart.com
+  - tribesigns.de
+  - vubiz.com
+- 23 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - baybridal.nz
+  - dardanos.com
+  - eventhorizonhobbies.com
+  - firelabel.co.uk
+  - foxbc.com
+  - hex.store
+  - igloocoolers.com
+  - ivapegreat.com
+  - kumaransilksonline.com
+  - kurlon.com
+  - linefriendssquare.us
+  - luviay.com
+  - mademoisellechauvin.fr
+  - maijabijoux.fr
+  - maisofertashop.com
+  - memphisdrumshop.com
+  - metaldetectingstuff.com
+  - midnightchhaya.com
+  - mygardenflag.com
+  - myjukebox.com
+  - nightcityclothing.com
+  - peakflowfitness.com
+  - zavonix.com
+- 14 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - aeropanda.com
+  - deliawhisky.de
+  - fantasiasmiguel.com
+  - mac-center.com
+  - nopalera.co
+  - odettecollective.com
+  - okanui.com
+  - peesafe.com
+  - playtrisarasota.com
+  - shadesbyerickuster.com
+  - theprettyhotmess.com
+  - tiacoral.com
+  - woodbrass.be
+  - woolyswheels.com.au
+- 7 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - 15e-organic.com
+  - colchonesatlas.com
+  - cycleexchange.co.uk
+  - heavenmayhem.com
+  - njswingsets.com
+  - summitmetals.com
+  - yankeedabbler.com
+- 7 websites, each changed `addToCart`, `removeFromCart`:
+  - bagageonline.nl
+  - bringit.com.br
+  - burdastyle.fr
+  - ditur.com
+  - ditur.no
+  - dnsmadeeasy.com
+  - topk.ro
+- 4 websites, each changed `catalog_lookup`, `catalog_search`, `get_product`, `lookup_catalog`, `search_catalog`:
+  - kulkasal.com
+  - kunoz.com.sa
+  - louisnice.sa
+  - malqurashisa.com
+- 2 websites, each added `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`; removed `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - ladoun.com
+  - masar-bicycle.com
+- yvex.de: added `add_12191857705224_system`, `add_12191969607944_system`, `add_5966215676099_buy`, `add_6735200747715_system`, `add_8442942325000_system`, `cart_discount_drawer`, `cart_drawer`, `shop_language_ancmt`, `shop_language_header`, `shop_search`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- pnevmatike.com: added `addToCart`, `createCart`, `removeFromCart`
+- convert3d.org: added `convert_3d_file`, `create_download`, `track_viewer_event`; removed `convert_3d_model`, `get_conversion_status`, `list_3d_formats`, `send_feedback`
+- shentonbrokers.com: added `get_private_hire_car_quote`; changed `explain_product`
+- fedex.com: added `getProfile`, `listShipments`, `unwatchShipment`, `watchShipment`
+- unicum.gg: added `players_coverage`
+- sqd.dev: added `query_docs_filesystem_sqd_documentation`, `search_sqd_documentation`, `submit_feedback`; removed `portal_bitcoin_get_analytics`, `portal_bitcoin_query_transactions`, `portal_debug_hyperliquid_query_replica_commands`, `portal_debug_query_blocks`, `portal_debug_resolve_time_to_block`, `portal_evm_get_analytics`, `portal_evm_get_contract_activity`, `portal_evm_get_contract_deployment`, `portal_evm_get_ohlc`, `portal_evm_query_logs`, `portal_evm_query_token_transfers`, `portal_evm_query_traces`, `portal_evm_query_transactions`, `portal_get_head`, `portal_get_network_info`, `portal_get_recent_activity`, `portal_get_time_series`, `portal_get_wallet_summary`, `portal_hyperliquid_get_analytics`, `portal_hyperliquid_get_ohlc`, `portal_hyperliquid_query_fills`, `portal_list_networks`, `portal_resolve_entity`, `portal_solana_get_analytics`, `portal_solana_query_instructions`, `portal_solana_query_transactions`, `portal_substrate_get_analytics`, `portal_substrate_query_calls`, `portal_substrate_query_events`, `portal_tron_query_logs`, `portal_tron_query_transactions`
+- audd.io: added `search_audd`; removed `add_stream`, `buy_bonus_requests`, `create_renewal_payment`, `delete_stream`, `get_account_status`, `get_amount_owed`, `get_api_docs`, `get_api_token`, `get_billing_history`, `get_profile`, `get_stream_callback_url`, `get_usage_stats`, `list_plans`, `list_streams`, `make_api_request`, `recognize_song_from_url`, `rotate_api_token`, `set_stream_callback_url`, `subscribe_to_plan`, `update_stream_url`
+- capitalone.com: added `searchCars`
+- veritahire.com: added `who_is_hiring`
+- 8a.is: changed `cheet_ask`, `mem8_anchor`, `mem8_recall`
+- cruisello.com: changed `compare_cruise_lines`, `compare_cruises`, `compare_ships`, `find_back_to_back_cruises`, `find_deals`, `find_my_cruise`, `get_cruise_details`, `get_entry_requirements`, `get_port_calls`, `get_port_guide`, `get_price_history`, `list_search_options`, `search_cruises`; removed `send_feedback`
+- faceless.so: changed `faceless_create_series`, `faceless_update_series`
+- mybestsim.com: changed `get_destination_overview`, `get_esim_plan`, `get_esim_provider`, `plan_trip_esim`, `search_esim_plans`
+- franksgreatoutdoors.com: changed `getAmGiftCardPreview`, `getAmGiftCardSetting`, `getAmRmaPolicy`, `getCachedCurrency`, `listAmbrandlist`, `listAmbrandslider`
+- dutyfree.co.il: changed `getBrandBoutique`; removed `addToCart`, `removeFromCart`
+- thecart.co.kr: changed `getCheckNewMagazineContent`, `listCommonCategories`, `listCommunitySubject`
+- deal.by: changed `getFavicon`, `getJoinNowData`, `getLongStub`, `getMegamenu`
+- esomar.org: changed `getGlobalDataQuality`, `getNavigation`, `getPrivacyPolicy`, `listLandingPages`
+- betterbaseball.com: changed `getInstallmentPlans`
+- petiteamelie.de: changed `getMoodboardAtmospheresImages`, `getMoodboardBackgrounds`
+- cartervintage.com: changed `listEntries`, `searchListingSearch`
+- sebastianfitzek.de: changed `listMenuItems`, `listMenus`, `listPages`
+- latina.fr: changed `listRadiostreams`, `listWebradios`, `listZones`
+- 247garden.com: changed `read`, `searchProducts`
+- suumer.com: changed `report_listing_problem`
+- emorahealth.com: changed `search_providers`
+- twitch.tv: removed `listWatchLater`
+
+Removed:
+
+- ketabejam.com: `bestsellers`, `browse_category`, `find_people`, `get_book`, `get_editions`, `get_person`, `list_categories`, `new_releases`, `search_books`, `similar_books`, `store_info`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.166.0 (2026-12-29)
 
 **Websites**

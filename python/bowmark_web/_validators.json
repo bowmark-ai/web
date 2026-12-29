@@ -1,5 +1,5 @@
 {
-  "version": "2d244e8a7fdbf52ddd31ea10ac647492d6c7ea50695b4e011bf8450153292206",
+  "version": "86c1d00cfb7eee944eb684ff8017015fd7d89696f02de3689c5ceb15f88ce22f",
   "units": {
     "address_validation": {
       "defs": {
@@ -46539,6 +46539,53 @@
             }
           ]
         },
+        "CapitalOneCarSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "make",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "model",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "CapitalOneFindLocationsArgs": {
           "k": "object",
           "props": [
@@ -46916,22 +46963,33 @@
         ],
         "getDepositRates": [],
         "listBankAccounts": [],
-        "getAutoLoanRates": []
+        "getAutoLoanRates": [],
+        "searchCars": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CapitalOneCarSearchArgs"
+            },
+            "optional": false
+          }
+        ]
       },
       "digests": {
-        "listCreditCards": "c54a19623076e436",
-        "getCreditCard": "6faa773428a8c39f",
-        "listAccounts": "5afa585760324b51",
-        "listTransactions": "13a37618eb104024",
-        "listOffers": "27b6bbb889625ecf",
-        "activateOffer": "fb660638ecf19753",
-        "findLocations": "a534b48d81e08765",
-        "getLocation": "8137c85d4252479e",
-        "listBankHolidays": "98f836fc742c7ea5",
-        "listCafeEvents": "1ae6fb8e5e15e5b6",
-        "getDepositRates": "7b8e3b324fd35cf3",
-        "listBankAccounts": "5f2652f730469192",
-        "getAutoLoanRates": "1010f6994d62565a"
+        "listCreditCards": "f34fb36ce09dc77f",
+        "getCreditCard": "c6d6e181e99cdfd5",
+        "listAccounts": "164a17c35493e8a3",
+        "listTransactions": "5c0fba9a73e3ea8c",
+        "listOffers": "9ae09190581a533a",
+        "activateOffer": "b98905908012a424",
+        "findLocations": "aaaf2fcfc43bb0cb",
+        "getLocation": "321b1248f77c1e19",
+        "listBankHolidays": "21a39d3172e0e96e",
+        "listCafeEvents": "f14daf3d1223a852",
+        "getDepositRates": "41c39f7fa610f9f5",
+        "listBankAccounts": "d480fa549d77b201",
+        "getAutoLoanRates": "a7378ea26c64fd0c",
+        "searchCars": "b68c1fbc958fe960"
       }
     },
     "providers.capitaloneshopping": {
@@ -62763,7 +62821,7 @@
         "listNewsletters": [],
         "followTopic": [
           {
-            "name": "topicId",
+            "name": "topic",
             "schema": {
               "k": "string"
             },
@@ -62791,7 +62849,7 @@
         ],
         "unfollowTopic": [
           {
-            "name": "topicId",
+            "name": "topic",
             "schema": {
               "k": "string"
             },
@@ -62885,8 +62943,8 @@
         "listTrendingTopics": "7a5dc755dcb05a73",
         "getMarketsData": "7d61e5302eacbe45",
         "listNewsletters": "00721fdd35fb4d67",
-        "followTopic": "2c782b2b0836906f",
-        "unfollowTopic": "f21e32541318b6a6",
+        "followTopic": "b9af76614b754120",
+        "unfollowTopic": "cb7f0fee33b20c77",
         "listMyNews": "812082dee1ec1175",
         "subscribeToNewsletter": "df42e65a709eb4f6"
       }
@@ -101316,6 +101374,145 @@
             "optional": false
           }
         ],
+        "watchShipment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "trackingNumber",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "unwatchShipment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "trackingNumber",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getProfile": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listShipments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getRate": [
           {
             "name": "args",
@@ -101386,6 +101583,10 @@
         "trackByReference": "23d1fd193e655f85",
         "subscribeTrackingNotifications": "dd9cce36b267f9a1",
         "getTransitTime": "22d9c527790b6bfa",
+        "watchShipment": "0f9b59099891bdb6",
+        "unwatchShipment": "0f9b59099891bdb6",
+        "getProfile": "82bc7f03525e1d62",
+        "listShipments": "5c14d5be5792b98b",
         "getRate": "d6d17e5ab0deaf3a",
         "signup": "7b80961a3eac818c",
         "confirmSignup": "21fbcc53a39fe701"
@@ -249284,6 +249485,143 @@
         "checkBundle": "4ca0928374c011b3"
       }
     },
+    "providers.songkick": {
+      "defs": {},
+      "functions": {
+        "searchArtists": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchVenues": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getArtistConcerts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "artist",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getArtistPastConcerts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "artist",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getVenueConcerts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "venue",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchArtists": "b81be61c6968fc36",
+        "searchVenues": "ebea9ba71a7e9548",
+        "getArtistConcerts": "ce9937c8eaece9cf",
+        "getArtistPastConcerts": "ce9937c8eaece9cf",
+        "getVenueConcerts": "fd60aafc11c13baf"
+      }
+    },
     "providers.sos_ga_gov": {
       "defs": {
         "SearchNurseLicensesArgs": {
@@ -263874,24 +264212,24 @@
         ]
       },
       "digests": {
-        "search": "dadbe02ac7d0c2cf",
-        "getProduct": "f2db04e705f1ae83",
-        "checkStock": "cec94229e85c0d14",
-        "findStore": "c275949c73f5026b",
-        "listCategories": "c5c0050ef8eb9d05",
-        "listCategoryProducts": "61dad1a8a3ca38b1",
-        "listDeals": "df300fb612cb9229",
-        "reviewPhotos": "17b314158163096f",
-        "listReviews": "c8b04913d2707e0b",
-        "listQuestions": "1515738280844fe6",
-        "listOrders": "b848012dda1321d5",
-        "listWishlists": "6b77ee7ff11f476e",
-        "getRegistry": "ad1d2b8944c90ac5",
-        "getCart": "90f9d06dc3b9f488",
-        "addToCart": "da52dff597e7b759",
-        "removeFromCart": "7f4791cfa9117c93",
-        "addToList": "9890a546ee8eb359",
-        "writeReview": "2532451bf2357faa"
+        "search": "a454cd07a9526aee",
+        "getProduct": "1ed2ff93b6aea50b",
+        "checkStock": "acf5ce384396ccb8",
+        "findStore": "dfd62dc219baa231",
+        "listCategories": "ff788a00e028a9c6",
+        "listCategoryProducts": "745678535b59690c",
+        "listDeals": "0c6f519052e3fe3c",
+        "reviewPhotos": "defcaf78608cf9ce",
+        "listReviews": "ff9997a3f9f5472d",
+        "listQuestions": "9efe8b734afabc8f",
+        "listOrders": "11ccbe2aa43e38f5",
+        "listWishlists": "ab15f3c208725d55",
+        "getRegistry": "28044dcd51521b22",
+        "getCart": "0aaef7f4c8a06a3f",
+        "addToCart": "79ec0c42aeafb9c3",
+        "removeFromCart": "809e045ebfd2cdc6",
+        "addToList": "95925543a7d43a2c",
+        "writeReview": "b7145317d82a153c"
       }
     },
     "providers.taskrabbit": {
