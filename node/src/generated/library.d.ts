@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5c5c95e6bd17090b2ed2bc2b3e2fb2dac0db0dad0e8da43ee2ab156e30c1e3b8
-// 103 capabilities, 1359 providers, 8757 typed functions, 20 refused.
+// Manifest version: 1e9feceadf4fe42560ae59f2e7a8589d9c854384ed7be91b9bb085a2ebda45ac
+// 103 capabilities, 1360 providers, 8766 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,110 sites under bowmark.sites, 690,680 functions, sharing 6,998 interface(s).
 //
@@ -7719,8 +7719,9 @@ interface a1storageMoveInCost {
   interface Unit {
     /**
      * Lists every A-1 Self Storage facility (50 on 2026-12-25), optionally narrowed by US state or
-     * city. Each row carries the facilityId getFacilityUnits/getMoveInCost take, plus address,
-     * phone, lat/lng and a public locationUrl.
+     * city. All of them come in one answer, and `coverage` says so. Each row carries the
+     * facilityId getFacilityUnits/getMoveInCost take, plus address, phone, lat/lng and a public
+     * locationUrl.
      */
     listFacilities(filters?: a1storageFacilitySearchFilters): Promise<a1storageFacility[]>;
 
@@ -14770,9 +14771,11 @@ interface ListCoverage {
      * What people in a department (the slug listBestSellerCategories returns, e.g. "kitchen") are
      * adding to wish lists and registries most — each row's ASIN, rank, title, price and rating.
      * Demand that has not turned into a purchase yet, which is a different signal from
-     * listBestSellers' sales rank. Page one only (up to 30 rows).
+     * listBestSellers' sales rank. Takes a bare department slug and returns ranks 1-30; pass
+     * `coverage.nextCursor` back as { department, after } for the next, up to 100, as
+     * listBestSellers does. Empty, and whole, while Amazon says it has none for the department.
      */
-    listMostWishedFor(department: string, options?: AmazonMarketOptions): Promise<AmazonBestSellerEntry[]>;
+    listMostWishedFor(args: string | ListBestSellersArgs, options?: AmazonMarketOptions): Promise<AmazonBestSellerEntry[]>;
 
     /**
      * Today's Deals — what is discounted right now: ASIN, title, the deal price, the price it was,
@@ -16871,9 +16874,11 @@ interface ApiDirectoryCategory {
     /**
      * Searches APIDirectory's public API registry by topic. Each result includes its registry ID
      * and slug, description, upstream URL, auth and spec labels, pricing/status labels, categories
-     * and detail-page URL.
+     * and detail-page URL. 15 a call, best match first; the array carries `coverage`: pass
+     * `coverage.nextCursor` back as `{ query, after }` for the next ones, up to the 60 the site
+     * lists for a search.
      */
-    search(query: string | {query: string}): Promise<ApiDirectoryApi[]>;
+    search(query: string | {query: string, after?: string /* `coverage.nextCursor` of the previous answer for the same query */}, options?: {after?: string /* `coverage.nextCursor` of the previous answer for the same query */}): Promise<ApiDirectoryApi[]>;
 
     /**
      * Lists APIDirectory's public API categories with each category's slug, displayed name and
@@ -17712,6 +17717,7 @@ interface ListVersionHistoryResult {
   country: string;
   url: string;
   versions: AppStoreVersionHistoryEntry[]; // newest first
+  coverage: ListCoverage;
 }
 
 interface ListAppEventsArgs {
@@ -17938,8 +17944,8 @@ interface ListCoverage {
     listTodayStories(args?: ListTodayStoriesArgs): Promise<ListTodayStoriesResult>;
 
     /**
-     * Read an app's update history the way its store page shows it — every recent release (about
-     * 25), newest first, each with its version number, release date and what the developer said
+     * Read an app's update history the way its store page shows it — its last 25 releases at most,
+     * newest first, each with its version number, release date and what the developer said
      * changed. The read behind "did the last update break this" and "when did they add X". Shares
      * getAppDetails' page cache, so calling both costs one fetch.
      */
@@ -19138,6 +19144,7 @@ interface archive_orgDownloadUrl {
 
 interface archive_orgScholarOptions {
   page?: number; // 1-based, 20 results a page; default 1
+  after?: string; // coverage.nextCursor of the previous answer, instead of `page`
 }
 
 interface archive_orgScholarResult {
@@ -19161,6 +19168,7 @@ interface archive_orgScholarResults {
   totalHits: string | null; // as the site prints it, e.g. "10,000+"
   hasNextPage: boolean;
   results: archive_orgScholarResult[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -19229,7 +19237,9 @@ interface ListCoverage {
      * Searches IA Scholar (scholar.archive.org) — the Internet Archive's full-text index of
      * open-access research papers, journal articles and preprints. Returns 20 results a page, each
      * with title, authors, year, venue, a full-text snippet, its DOI and other ids, and a link to
-     * the archived PDF. Page on with `page` while `hasNextPage` is true.
+     * the archived PDF. Pass `coverage.nextCursor` back as `after` for the next page, or page on
+     * with `page` while `hasNextPage` is true; the site stops after some 220 results of a search,
+     * whatever it counts.
      */
     searchScholar(query: string, opts?: archive_orgScholarOptions): Promise<archive_orgScholarResults>;
 
@@ -21055,6 +21065,10 @@ interface ListLinesArgs {
   after?: string; // `coverage.nextCursor` of an earlier answer.
 }
 
+interface ViewBillHistoryOptions {
+  after?: string; // `coverage.nextCursor` of an earlier answer.
+}
+
   /**
    * att.com's own phone catalog and device pricing — a phone's current full retail price and
    * AT&T Installment Plan financing (term, monthly payment, Next Up Anytime charge, trade-in and
@@ -21189,9 +21203,12 @@ interface ListLinesArgs {
     /**
      * The signed-in caller's past bills: month, amount due and payment date. Limit defaults to 12;
      * pass a larger number for more of what the page holds, a smaller one for the most recent N.
-     * CALLER-login function, declared in authFunctions.
+     * When it cut bills the page holds, `coverage.nextCursor` passed back as `{ after }` gives the
+     * next ones: viewBillHistory(12, { after }). Bills older than the page's own are not known
+     * about, so `coverage` never calls the list whole. CALLER-login function, declared in
+     * authFunctions.
      */
-    viewBillHistory(limit?: number, opts?: ConnectionOption): Promise<AttBillHistoryEntry[]>;
+    viewBillHistory(limit?: number, options?: ViewBillHistoryOptions, opts?: ConnectionOption): Promise<AttBillHistoryEntry[]>;
 
     /**
      * The signed-in caller's past device and accessory orders from AT&T: order date, tracking
@@ -22993,7 +23010,8 @@ interface BankmycellQuoteResult {
     /**
      * Searches BankMyCell's own device index by free text (e.g. "iPhone 14", "Galaxy S23") and
      * returns the matching devices with their deviceUrl — the entry point: it turns a shopper's
-     * own words into the deviceUrl getTradeInQuote needs.
+     * own words into the deviceUrl getTradeInQuote needs. The site gives its 5 closest devices and
+     * no more, which the array's `coverage` says: use a fuller name when yours is not among them.
      */
     searchDevices(term: string): Promise<BankmycellSearchResult[]>;
 
@@ -27099,7 +27117,8 @@ interface BlendersEyewearPriceResult {
      * Searches Blenders Eyewear's real Rx frame catalog (both men's and women's prescription
      * collections), optionally filtered by a free-text query matched against title, frame
      * collection family and frame shape. Returns real styles with a real base price range across
-     * every prescription/lens/upgrade combination.
+     * every prescription/lens/upgrade combination. All of them come in one answer, and `coverage`
+     * says so.
      */
     listRxFrameStyles(query?: string): Promise<BlendersEyewearStyle[]>;
 
@@ -30517,9 +30536,12 @@ interface PagedSearchArgs {
 
     /**
      * List the checkbox filter options (property rating, facilities, review score, meal plan, …) a
-     * search's own sidebar offers, with how many properties each currently narrows to.
+     * search's own sidebar offers, with how many properties each currently narrows to. The first
+     * call gives the ones the sidebar shows at first; a long group (facilities, neighborhoods,
+     * brands) folds the rest behind "Show all", and `coverage.nextCursor` passed back as `after`
+     * gives those.
      */
-    listFilterOptions(args: SearchArgs): Promise<{ filters: FilterOption[] }>;
+    listFilterOptions(args: PagedSearchArgs): Promise<{ filters: FilterOption[]; coverage: ListCoverage }>;
 
     /**
      * List the property page's own photo gallery — each photo's url and caption, and the site's
@@ -33250,9 +33272,11 @@ interface KoketCheckoutHandoff {
   interface Unit {
     /**
      * Searches KOKET's live public catalog (furniture, lighting, textiles) and returns each
-     * match's id, name, product URL, price and stock status.
+     * match's id, name, product URL, price and stock status, 24 a call. The array carries
+     * `coverage`; pass `coverage.nextCursor` back as `{ after }` in the second argument for the
+     * next products.
      */
-    searchProducts(query: string): Promise<KoketProductSummary[]>;
+    searchProducts(query: string, options?: {after?: string /* `coverage.nextCursor` of the previous answer */}): Promise<KoketProductSummary[]>;
 
     /**
      * Reads one KOKET product's live page — price (list and current, since KOKET runs promotions),
@@ -35416,6 +35440,7 @@ interface CapitalbrandsQuizQuestion {
 
 interface CapitalbrandsQuizQuestions {
   questions: CapitalbrandsQuizQuestion[];
+  coverage: ListCoverage;
 }
 
 interface CapitalbrandsRecommendedProduct {
@@ -35426,6 +35451,15 @@ interface CapitalbrandsRecommendedProduct {
 
 interface CapitalbrandsRecommendation {
   products: CapitalbrandsRecommendedProduct[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -39717,9 +39751,9 @@ interface ListCoverage {
 
     /**
      * The models the caller's plan can pick in the model menu — slug, title, description and token
-     * limit. Needs the caller signed in to chatgpt.com through the relay; the run pauses for a
-     * sign-in link when they are not. THROWS `ChatGPTSessionError` when the saved sign-in has
-     * expired.
+     * limit. All of them come in one answer, and `coverage` says so. Needs the caller signed in to
+     * chatgpt.com through the relay; the run pauses for a sign-in link when they are not. THROWS
+     * `ChatGPTSessionError` when the saved sign-in has expired.
      */
     listModels(opts?: ConnectionOption): Promise<ChatGPTModel[]>;
 
@@ -45396,6 +45430,16 @@ interface CloudflareSearchDomainAvailabilityResult {
   query: string;
   checkResult: CloudflareDomainCheckResult;
   suggestions: CloudflareDomainSuggestion[];
+  coverage: ListCoverage; // of `suggestions`
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -51392,6 +51436,47 @@ interface CrunchyrollWatchlistAdded {
   id: string;
 }
 
+interface CrunchyrollWatchlistRemoveArgs {
+  id: string; // series or movie id
+}
+
+interface CrunchyrollWatchlistRemoved {
+  removed: boolean;
+  id: string;
+}
+
+interface CrunchyrollCrunchylistCreateArgs {
+  title: string;
+}
+
+interface CrunchyrollCrunchylistCreated {
+  created: boolean;
+  id: string;
+  title: string;
+}
+
+interface CrunchyrollCrunchylistAddArgs {
+  listId: string; // from listCrunchylists or createCrunchylist
+  id: string; // series or movie id
+}
+
+interface CrunchyrollCrunchylistAdded {
+  added: boolean;
+  listId: string;
+  id: string;
+}
+
+interface CrunchyrollRateSeriesArgs {
+  seriesId: string;
+  stars: number; // whole number 1-5
+}
+
+interface CrunchyrollSeriesRated {
+  rated: boolean;
+  seriesId: string;
+  stars: number;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -51406,6 +51491,21 @@ interface ListCoverage {
    * and simulcast season; watchlist, history and lists for a signed-in caller.
    */
   interface Unit {
+    /**
+     * Gives a series a 1-5 star rating as the signed-in caller; it counts toward the public
+     * average.
+     */
+    rateSeries(args: CrunchyrollRateSeriesArgs, opts?: ConnectionOption): Promise<CrunchyrollSeriesRated>;
+
+    /** Adds a series or movie to one of the signed-in caller's Crunchylists. */
+    addToCrunchylist(args: CrunchyrollCrunchylistAddArgs, opts?: ConnectionOption): Promise<CrunchyrollCrunchylistAdded>;
+
+    /** Creates a private Crunchylist with a title on the signed-in caller's account. */
+    createCrunchylist(args: CrunchyrollCrunchylistCreateArgs, opts?: ConnectionOption): Promise<CrunchyrollCrunchylistCreated>;
+
+    /** Removes a series or movie from the signed-in caller's watchlist. */
+    removeFromWatchlist(args: CrunchyrollWatchlistRemoveArgs, opts?: ConnectionOption): Promise<CrunchyrollWatchlistRemoved>;
+
     /**
      * Reads the signed-in caller's account: id, email, whether the email is verified and when it
      * was created.
@@ -51639,6 +51739,7 @@ interface CuriocityEvent {
 
 interface CuriocityListEventsQuery {
   city: string; // curiocity's own city slug, e.g. "vancouver", "toronto"
+  after?: string; // `coverage.nextCursor` of the previous answer
 }
 
   /**
@@ -51652,7 +51753,9 @@ interface CuriocityListEventsQuery {
      * title, when, time, where, cost and a click-through link — parsed out of the site's roundup
      * posts instead of the raw RSS. `city` is curiocity's own slug (e.g. "vancouver", "toronto").
      * An empty array is the feed's own answer for a city curiocity does not cover, never invented
-     * here — a block page or a moved endpoint THROWS instead.
+     * here — a block page or a moved endpoint THROWS instead. Newest articles first, 100 of them a
+     * call: the array carries `coverage`, whose `nextCursor` passed back as `after`, with the same
+     * city, gives the events of the older ones.
      */
     listEvents(query: CuriocityListEventsQuery): Promise<CuriocityEvent[]>;
   }
@@ -57980,6 +58083,7 @@ interface DirectBookRoomType {
 interface DirectBookRoomTypeList {
   channelCode: string;
   roomTypes: DirectBookRoomType[];
+  coverage: ListCoverage;
 }
 
 interface CheckAvailabilityArgs {
@@ -58145,6 +58249,15 @@ interface DirectBookEnquiryResult {
     // solve for this door, so a real message has never been delivered through it.
   message: string | null;
   sent: boolean; // True only once a non-FAILED status has actually been observed; false today.
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -58975,6 +59088,13 @@ interface discordServerSearch {
   total: number | null;
   servers: discordDirectoryServer[];
   nextOffset: number | null;
+  coverage: ListCoverage;
+}
+
+interface discordDirectoryOptions {
+  category?: string;
+  offset?: number;
+  after?: string; // `coverage.nextCursor` of the previous answer; not with `offset`
 }
 
 interface discordServerCategory {
@@ -59336,6 +59456,15 @@ interface discordMessageSearch {
   messages: discordMessage[]; // this page's hits
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Discord, chat for communities. Built so far: the public server directory (browse, search,
    * categories, one server's page), invite lookup, and Discord's developer documentation
@@ -59361,9 +59490,10 @@ interface discordMessageSearch {
      * Searches Discord's public server directory (discord.com/servers) by keyword, optionally
      * inside one category ("gaming", "music", "entertainment", "education", "science & tech") —
      * each server's id, name, slug, description, badge, online and member counts, plus the
-     * directory's own total. Twelve a page; pass nextOffset back as `offset` for the next.
+     * directory's own total. Twelve a page; pass `coverage.nextCursor` back as `after`, with the
+     * same query and category, for the next (or nextOffset as `offset`).
      */
-    searchServers(query: string, opts?: {category?: string, offset?: number}): Promise<discordServerSearch>;
+    searchServers(query: string, opts?: discordDirectoryOptions): Promise<discordServerSearch>;
 
     /**
      * Lists the public server directory's categories (Gaming, Entertainment, Education, Music,
@@ -59375,9 +59505,9 @@ interface discordMessageSearch {
     /**
      * Browses Discord's public server directory with no keyword — the directory's own featured
      * order, all servers or one category — same rows as searchServers, twelve a page; pass
-     * nextOffset back as `offset`.
+     * `coverage.nextCursor` back as `after` for the next (or nextOffset as `offset`).
      */
-    listServers(opts?: {category?: string, offset?: number}): Promise<discordServerSearch>;
+    listServers(opts?: discordDirectoryOptions): Promise<discordServerSearch>;
 
     /**
      * Reads one server's public directory page (a slug-id from searchServers/listServers, a
@@ -67022,6 +67152,7 @@ interface EventbriteListNearbyCitiesArgs {
 interface EventbriteListNearbyCitiesResult {
   buckets: { placeName: string /* The name of a nearby city. */; linkUrl: string /* The URL for events in that nearby city. */ }[];
   place: { name: string /* The name of the queried place. */ };
+  coverage: ListCoverage; // `source-cap` at 30 cities, the most Eventbrite gives of one place
 }
 
 interface ListCoverage {
@@ -74382,6 +74513,105 @@ interface ListCoverage {
   }
 }
 
+declare namespace BowmarkProvider_flipp {
+  // ── Flipp — the unit's own declarations, verbatim ──
+interface FlippFlyer {
+  flyerId: number;
+  store: string;
+  storeId: number | null;
+  name: string | null;
+  validFrom: string | null;
+  validTo: string | null;
+  categories: string[];
+  imageUrl: string | null;
+}
+
+interface FlippItem {
+  itemId: number;
+  flyerId: number;
+  store: string;
+  name: string;
+  brand: string | null;
+  price: number | null; // for `quantity` of them; null for an offer without a price
+  quantity: number | null; // how many `price` buys: 2 for '2/$4.00'; null when Flipp gave no words
+  priceText: string | null;
+  originalPrice: number | null;
+  offer: string | null;
+  validFrom: string | null;
+  validTo: string | null;
+  imageUrl: string | null;
+}
+
+interface FlippFlyersArgs {
+  postalCode: string;
+  store?: string;
+  page?: number;
+}
+
+interface FlippFlyers {
+  results: FlippFlyer[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface FlippWeeklyAdArgs {
+  store: string;
+  postalCode: string;
+  flyerId?: number;
+}
+
+interface FlippWeeklyAd {
+  postalCode: string;
+  flyer: FlippFlyer | null; // null: the store has no flyer there
+  items: FlippItem[];
+  otherFlyers: FlippFlyer[];
+}
+
+interface FlippDealsArgs {
+  query: string;
+  postalCode: string;
+  store?: string;
+  limit?: number;
+  page?: number;
+}
+
+interface FlippDeals {
+  results: FlippItem[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Weekly ads and store flyers near a US ZIP code or Canadian postal code: which stores have
+   * one, every item in it with its sale price, and which store has a product on sale.
+   */
+  interface Unit {
+    /**
+     * The weekly ads and flyers live near a postal code, with each store, its dates and its flyer
+     * id; `store` keeps one store's.
+     */
+    listFlyers(args: FlippFlyersArgs): Promise<FlippFlyers>;
+
+    /**
+     * Every item in a store's current weekly ad near a postal code, with its sale price as printed
+     * and how many that price is for.
+     */
+    getWeeklyAd(args: FlippWeeklyAdArgs): Promise<FlippWeeklyAd>;
+
+    /**
+     * Which stores near a postal code have a product on sale this week, from the items printed in
+     * their flyers.
+     */
+    searchDeals(args: FlippDealsArgs): Promise<FlippDeals>;
+  }
+}
+
 declare namespace BowmarkProvider_floathelm {
   // ── FloatHelm — the unit's own declarations, verbatim ──
 interface FloathelmStudio {
@@ -79253,8 +79483,8 @@ declare namespace BowmarkProvider_gazelle {
   // ── Gazelle — the unit's own declarations, verbatim ──
 interface GazelleDevice {
   name: string; // "iPhone 14 Pro" — what a person would say
-  brand: string; // gazelle's own brand segment, e.g. "iphone"
-  model: string; // gazelle's own model slug, e.g. "iphone-14-pro"
+  brand: string; // gazelle's own segment: "iphone", "ipad", "samsung", "google", "macbook"
+  model: string; // the model as a slug, e.g. "iphone-14-pro", "galaxy-s25-ultra"
   url: string; // the device's trade-in page
 }
 
@@ -79262,7 +79492,7 @@ interface GazelleQuoteResult {
   deviceUrl: string;
   product: { id: string; name: string };
   selections: { capacity: string | null; carrier: string | null; condition: string | null };
-  estimatedValue: number;
+  estimatedValue: number; // US dollars. 0 is gazelle's own answer: it pays nothing for this device
   expirationDate: string | null;
 }
 
@@ -79273,11 +79503,12 @@ interface GazelleQuoteResult {
    */
   interface Unit {
     /**
-     * Every iPhone and iPad gazelle.com takes in trade (its Samsung, Google and MacBook pages are
-     * not read yet), off gazelle's own sitemap — name, brand, model slug and the device's trade-in
-     * page URL. A query narrows it by words ("iphone 14", "ipad pro"), shortest name first; no
-     * query at all returns the whole catalog. This is how a caller who only knows what the device
-     * is CALLED gets the URL getTradeInQuote takes.
+     * Every device gazelle.com lists for trade-in, off its own catalog: iPhone, iPad, Samsung
+     * Galaxy, Google Pixel and MacBook — name, brand, model slug and the device's trade-in page
+     * URL. A query narrows it by words ("iphone 14", "galaxy s25", "macbook air m2"), shortest
+     * name first; no query at all returns the whole catalog. A listed device may still be offered
+     * $0 (every MacBook read on 2026-12-28 was). This is how a caller who only knows what the
+     * device is CALLED gets the URL getTradeInQuote takes.
      */
     findDevices(query?: string): Promise<GazelleDevice[]>;
 
@@ -79285,10 +79516,13 @@ interface GazelleQuoteResult {
      * Reads gazelle.com's own current trade-in offer for a device, for the given
      * capacity/carrier/condition (each matched against that device's own option labels, e.g.
      * condition: "Good"). `device` is either the device's NAME ("iPhone 14 Pro", resolved against
-     * gazelle's own catalog) or its gazelle.com page URL. Capacity/carrier left out uses the
-     * catalog's own default listing (carrier prefers "Unlocked"); condition left out uses the
-     * offer page's own default answer. THROWS if a selection names an option this device does not
-     * offer, or if no device matches the name.
+     * gazelle's own catalog) or its gazelle.com page URL; an offer URL (…-gpid) prices exactly the
+     * size and carrier it names. Capacity/carrier left out uses the catalog's own default listing
+     * (carrier prefers "Unlocked"; outside iPhone and iPad, the smallest size); condition left out
+     * uses the offer page's own default answer. A MacBook is named by its exact model and has no
+     * capacity or carrier. estimatedValue 0 is gazelle's own answer that it pays nothing for the
+     * device. THROWS if a selection names an option this device does not offer, if the name fits
+     * several devices (it lists them), or if gazelle does not list the device.
      */
     getTradeInQuote(device: string, selections?: {capacity?: string, carrier?: string, condition?: string}): Promise<GazelleQuoteResult>;
   }
@@ -85700,14 +85934,15 @@ interface GoodreadsShelfBook {
     getMemberProfile(idOrUrl: string): Promise<GoodreadsMemberProfile>;
 
     /**
-     * Reads the newest 100 books on one of a member's shelves — title, book id, author, cover, the
-     * member's own rating, review snippet and tags. Takes the numeric id or the full user URL and
-     * the shelf's slug (from getMemberProfile's shelfCounts, e.g. 'read', 'currently-reading',
-     * 'to-read' — omit for every shelved book). Only page 1 exists: the public door serves the
-     * newest 100 and nothing older; `coverage` says whether the shelf goes on past them. Public —
-     * no sign-in needed, even for a member whose profile page is privacy-restricted.
+     * Reads one of a member's shelves, newest first — title, book id, author, cover, the member's
+     * own rating, review snippet and tags. Takes the numeric id or the full user URL and the
+     * shelf's slug (from getMemberProfile's shelfCounts, e.g. 'read', 'currently-reading',
+     * 'to-read' — omit for every shelved book). One call gives the newest 100; `{ after:
+     * coverage.nextCursor }` in place of the page number gives the oldest 100. Goodreads shows no
+     * book between those to the public, and `coverage` says when there are some. Public — no
+     * sign-in needed, even for a member whose profile page is privacy-restricted.
      */
-    getMemberShelf(idOrUrl: string, shelf?: string, pageNumber?: number): Promise<GoodreadsShelfBook[]>;
+    getMemberShelf(idOrUrl: string, shelf?: string, pageNumber?: number | {after?: string /* coverage.nextCursor of the answer before: the oldest 100 */}): Promise<GoodreadsShelfBook[]>;
 
     /**
      * Sets the signed-in caller's own star rating (1-5) on a book. Takes a book id, book URL, ISBN
@@ -86024,9 +86259,10 @@ interface GooglePriceGraph {
     /**
      * Runs the itinerary search and reads the rendered result rows. Interaction-gated: Google
      * renders prices only after its own live query resolves, so this is not reachable as static
-     * HTML. `coverage` on the array says whether Google holds more flights than it lists
-     * (`source-cap`: the ones behind its "more flights" button, which this does not open;
-     * `unknown`: the page did not say).
+     * HTML. The first answer is the short list Google shows first; `after:
+     * rows.coverage.nextCursor` gives the flights of its longer list that you were not given yet
+     * (often 30 to 130 more). The last answer has no cursor and says `source-cap`, never
+     * `complete`: Google gives no total and may hold more.
      */
     search(query: GoogleFlightSearch): Promise<GoogleFlight[]>;
 
@@ -87341,6 +87577,7 @@ interface SpreadsheetTabs {
   spreadsheetId: string;
   title: string;
   sheets: SheetTab[];
+  coverage: ListCoverage;
 }
 
 interface ReadSheetArgs {
@@ -87357,6 +87594,15 @@ interface SheetValues {
   rows: string[][];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Google Sheets spreadsheets, READ-ONLY: find public sheets by topic, list a spreadsheet's
    * tabs, and read a tab or an A1 range as rows. It cannot create a sheet or write cells; to
@@ -87371,7 +87617,7 @@ interface SheetValues {
 
     /**
      * Lists the tabs (sheets) of a public or link-shared Google Sheets spreadsheet, by URL or id,
-     * with the spreadsheet's title.
+     * with the spreadsheet's title: every tab its owner has not hidden.
      */
     listSheets(spreadsheet: string): Promise<SpreadsheetTabs>;
 
@@ -92098,6 +92344,7 @@ interface HiltonHotelSearch {
   matchedPlace: { city: string | null; state: string | null; country: string | null };
   hotels: HiltonHotelSummary[]; // The page's nearest properties, at most about 20; Hilton shows no further page here.
   returned: number;
+  coverage: ListCoverage;
 }
 
 interface HiltonLoyaltyAccount {
@@ -92386,8 +92633,9 @@ interface HiltonReservation {
     /**
      * Finds Hilton-family properties for a country, state or city from the site's own locations
      * pages (no browser): name, brand, address, coordinates, phone, guest rating, lowest
-     * advertised rate and the slug the other functions take. Returns the page's nearest ~20
-     * properties.
+     * advertised rate and the slug the other functions take. Returns the 20 properties nearest the
+     * place's centre at most: `coverage` says whether that is all of them, and searchHotels lists
+     * up to 150.
      */
     findHotels(args: HiltonFindHotelsArgs): Promise<HiltonHotelSearch>;
 
@@ -93658,12 +93906,19 @@ interface HmProductDetail {
   url: string;
 }
 
+interface HmReviewsArgs {
+  id: string; // an article code or product URL
+  limit?: number; // reviews per call, 1-100, default 10
+  after?: string; // a `coverage.nextCursor`
+}
+
 interface HmReviews {
   id: string;
   averageRating: number | null;
   ratingCount: number;
   coverage: ListCoverage;
   reviews: { rating: number | null; text: string | null; date: string | null; fit: { label: string; value: string }[] }[];
+  warnings?: string[];
 }
 
 interface HmStoreArgs {
@@ -93728,10 +93983,10 @@ interface ListCoverage {
     getProduct(args: {id: string} | string): Promise<HmProductDetail>;
 
     /**
-     * Returns a product's average rating, rating count and the first reviews H&M's page carries
-     * (about 10), with fit feedback.
+     * Returns a product's average rating, rating count and its reviews with fit feedback, the
+     * longest first; 10 per call, up to 100 with `limit`.
      */
-    getProductReviews(args: {id: string} | string): Promise<HmReviews>;
+    getProductReviews(args: HmReviewsArgs | string): Promise<HmReviews>;
 
     /**
      * Finds H&M US stores by city, state, ZIP or mall name, or nearest a latitude and longitude,
@@ -102617,6 +102872,11 @@ interface InstagramPlaybackFile {
   qualityLabel: string | null; // SHORT side of the post's frame
 }
 
+interface SearchAccountsOptions {
+  limit?: number; // At most this many accounts; all when omitted.
+  after?: string; // `coverage.nextCursor` of an earlier answer.
+}
+
   /**
    * Reads public Instagram (instagram.com) without a login: a profile with its bio, links,
    * follower and following counts and twelve latest posts; one post or reel by URL with its
@@ -102710,11 +102970,12 @@ interface InstagramPlaybackFile {
     /**
      * Searches Instagram for public accounts matching a query (username, full name, or display
      * name). Returns username, full name, follower count and verified/private flags for each
-     * match, ranked the way the site's own search box ranks them. Requires the caller to be signed
-     * in through the relay — the search endpoint answers a login wall for every logged-out
-     * request.
+     * match, ranked the way the site's own search box ranks them. They come from one answer of
+     * that search box, which takes no page, so `coverage` never calls them all the matches there
+     * are. Requires the caller to be signed in through the relay — the search endpoint answers a
+     * login wall for every logged-out request.
      */
-    searchAccounts(query: string, opts?: ConnectionOption): Promise<InstagramAccountSearchResult[]>;
+    searchAccounts(query: string, options?: SearchAccountsOptions, opts?: ConnectionOption): Promise<InstagramAccountSearchResult[]>;
 
     /**
      * Reads the signed-in user's home feed — the newest posts from accounts they follow, including
@@ -104149,8 +104410,8 @@ interface investopediaArticle {
    */
   interface Unit {
     /**
-     * Find Investopedia articles and terms whose url slug contains every word of the query (site
-     * search is walled); returns title, url and section.
+     * Find Investopedia articles and terms whose url slug contains every word of the query, the
+     * page named exactly so first (site search is walled); returns title, url and section.
      */
     findArticles(args: investopediaFindArgs): Promise<investopediaFindResult>;
 
@@ -114916,6 +115177,10 @@ interface LinkedinSearchPage<T> {
   warnings?: string[];
 }
 
+interface ListCompanyPostsOptions {
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same company
+}
+
 interface LinkedinMemberPostList {
   posts: LinkedinPost[];
   readAs: "anonymous" | "signed-in";
@@ -114938,6 +115203,11 @@ interface LinkedinPeopleSearchCandidate {
   name: string;
   location: string | null;
   snippet: string | null; // The card employers-and-schools line as LinkedIn writes it
+}
+
+interface ListPostCommentsOptions {
+  limit?: number; // at most this many comments; all when omitted
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same post
 }
 
   /**
@@ -115046,12 +115316,16 @@ interface LinkedinPeopleSearchCandidate {
      * no extra request. THIS IS A SAMPLE, NOT A FEED: LinkedIn embeds a short, uncontrolled set of
      * recent posts on the page itself (measured 2 to 10 across four companies, 0 for one that has
      * not posted), with no paging and no guarantee of completeness — the dedicated `/posts/` page
-     * that would list the rest answers a sign-in wall logged out. `imageUrl`, `videoUrl` and
-     * `commentCount` are always null on this surface, never a parse failure: call `getPost` with a
-     * row's `id` for the full post. An empty array means the company page published no posts,
-     * never that the read failed — `getCompany` is what throws if the page itself does not render.
+     * that would list the rest answers a sign-in wall logged out. `imageUrl` and `videoUrl` (and,
+     * on the company's own posts, `commentCount`) are always null on this surface, never a parse
+     * failure: call `getPost` with a row's `id` for the full post. These are the posts the company
+     * WROTE; its page also draws the ones it shared from others, and `coverage.nextCursor` passed
+     * back as `{ after }` gives those (their `authorUrl` is the author's, and they carry a comment
+     * count). Neither is a feed: the page draws ten or so. An empty array means the company page
+     * showed no post of its own, never that the read failed — `getCompany` is what throws if the
+     * page itself does not render.
      */
-    listCompanyPosts(companyUrlOrHandle: string): Promise<LinkedinPost[]>;
+    listCompanyPosts(companyUrlOrHandle: string, options?: ListCompanyPostsOptions): Promise<LinkedinPost[]>;
 
     /**
      * Lists a member's own recent posts and reposts, with each post's text, publication time and
@@ -115144,10 +115418,12 @@ interface LinkedinPeopleSearchCandidate {
      * THREAD, NOT THE FULL ONE: measured on a post whose own comment count (visible via `getPost`)
      * was 62, this surface rendered 10, with no pagination and no reply nesting at all across
      * every capture sampled — the rest of the thread, and any replies, load through a signed-in
-     * Voyager call this function does not make. An empty array means the page rendered no comments
-     * at all, never that the read failed.
+     * Voyager call this function does not make. `coverage.available` is LinkedIn's own count of
+     * the post's comments, replies included, so `coverage` says how many are left out; no later
+     * page is to be had. An empty array means the page rendered no comments at all, never that the
+     * read failed.
      */
-    listPostComments(urlOrId: string): Promise<LinkedinPostComment[]>;
+    listPostComments(urlOrId: string, options?: ListPostCommentsOptions): Promise<LinkedinPostComment[]>;
 
     /**
      * Reads one long-form LinkedIn Pulse article in full — title, author, a real ISO publish and
@@ -115379,19 +115655,20 @@ interface LinkedinPeopleSearchCandidate {
 
     /**
      * Lists the caller's 20 most recent LinkedIn message threads, newest first, with the other
-     * participants, unread count and the latest message in each. It does not reach older threads:
-     * to message a person, call sendMessage with `member`, which finds their thread at any age.
-     * Signed in: acts as the caller's own LinkedIn account; with no saved sign-in the run pauses
-     * and hands back a link where they sign in. Paced per LinkedIn account across runs to keep the
-     * account inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait
-     * randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100
-     * in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes
-     * after LinkedIn throttles it; a call over the pace waits its turn for as long as the run has
-     * time (start a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited
+     * participants, unread count and the latest message in each. It does not reach older threads,
+     * and `coverage.stopReason` is `source-cap` when there may be some: to message a person, call
+     * sendMessage with `member`, which finds their thread at any age. Signed in: acts as the
+     * caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a link
+     * where they sign in. Paced per LinkedIn account across runs to keep the account inside
+     * LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
+     * 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24
+     * hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
+     * LinkedIn throttles it; a call over the pace waits its turn for as long as the run has time
+     * (start a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited
      * saying when to retry only when its turn comes after the run ends. The account owner may opt
      * into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
      */
-    listConversations(opts?: ConnectionOption): Promise<{ conversations: LinkedinConversation[] }>;
+    listConversations(opts?: ConnectionOption): Promise<{ conversations: LinkedinConversation[]; coverage: ListCoverage }>;
 
     /**
      * Reads one LinkedIn message thread in order, oldest first — who sent each message, its text
@@ -126921,6 +127198,7 @@ interface MobileDeSearchInput {
   maxYear?: number;
   maxMileageKm?: number;
   page?: number;
+  after?: string; // coverage.nextCursor of the answer before, with the same search
 }
 
 interface MobileDeListing {
@@ -126942,7 +127220,7 @@ interface MobileDeSearchResult {
   url: string;
   total: number | null;
   listings: MobileDeListing[];
-  coverage: ListCoverage; // this one page against `total`: `source-cap` when more cars match. There is no cursor; ask for the next `page`
+  coverage: ListCoverage; // this one page against `total`: `source-cap` when more cars match. Pass `nextCursor` back as `after` for the next page; a call that names its `page` gets none
 }
 
 interface ListCoverage {
@@ -140300,9 +140578,46 @@ interface ReverseGeocodeArgs {
   zoom?: number; // detail 0-18: 3 country, 10 city, 18 building (default)
 }
 
+interface OsmFeature {
+  osmType: "node" | "way" | "relation";
+  osmId: number;
+  osmUrl: string; // openstreetmap.org page for the object
+  name: string | null;
+  lat: number;
+  lon: number;
+  distanceKm: number; // straight line from the point asked about
+  address: string | null; // built from the addr:* tags; null when none are mapped
+  tags: Record<string, string>; // every OSM tag: ref (often the chain's store number), phone, opening_hours, website, …
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+interface OsmFeatures {
+  features: OsmFeature[]; // nearest first
+  coverage: ListCoverage;
+  warnings: string[];
+}
+
+interface FindFeaturesArgs {
+  lat: number;
+  lon: number;
+  tags: Record<string, string | true>; // all must match; true means any value. { amenity: "pharmacy" }, { shop: true }, or a chain by its Wikidata id { "brand:wikidata": "Q483551" } (Walmart), which is surer than { brand: "Walmart" }
+  radiusKm?: number; // above 0, at most 100, default 10
+  limit?: number; // 1-1000, default 100
+  after?: string; // coverage.nextCursor of the answer before, for the next rows of the same search
+}
+
   /**
    * Search OpenStreetMap for a place, address or landmark and get its coordinates and address,
-   * or turn a latitude/longitude into the address there.
+   * turn a latitude/longitude into the address there, or list every mapped place of one kind or
+   * chain near a point.
    */
   interface Unit {
     /**
@@ -140316,6 +140631,14 @@ interface ReverseGeocodeArgs {
      * water.
      */
     reverseGeocode(args: ReverseGeocodeArgs): Promise<OsmPlace | null>;
+
+    /**
+     * Lists what OpenStreetMap has mapped with a given tag near a point, nearest first: every
+     * branch of a chain (`brand:wikidata`), or a kind of place (`amenity`: `pharmacy`). Rows carry
+     * position, distance, address and all tags (a chain's store number is often `ref`). Volunteers
+     * map it, so a place can be missing and opening hours can be old.
+     */
+    findFeatures(args: FindFeaturesArgs): Promise<OsmFeatures>;
   }
 }
 
@@ -140565,7 +140888,8 @@ interface ophanimus_comPage {
   interface Unit {
     /**
      * Lists every page ophanimus.com publishes (home, resources essays, lore), with its
-     * last-modified date, from the site's own /sitemap.xml.
+     * last-modified date, from the site's own /sitemap.xml. All of them come in one answer, and
+     * `coverage` says so.
      */
     listPages(): Promise<ophanimus_comPageLink[]>;
 
@@ -148760,6 +149084,8 @@ interface PreppednplatedSearchArgs {
 
 interface PreppednplatedPickupArgs {
   city?: string; // Exact city, e.g. "Chicago".
+  limit?: number; // default: all of them
+  after?: string; // `coverage.nextCursor` of the previous answer
 }
 
 interface PreppednplatedPickupWindow {
@@ -148818,7 +149144,8 @@ interface PreppednplatedDeliveryCheck {
 
     /**
      * Lists Prepped N Plated pickup locations with address, weekly pickup windows, which menus
-     * each serves and whether it is full this week. Optional exact city filter.
+     * each serves and whether it is full this week. Optional exact city filter. The array also
+     * carries `coverage`: every location, unless your own `limit` cuts it.
      */
     listPickupLocations(args?: PreppednplatedPickupArgs): Promise<PreppednplatedPickupLocation[]>;
 
@@ -156928,7 +157255,7 @@ interface RetailmenotStore {
 interface RetailmenotOffer {
   id: string; // RetailMeNot's offer id
   title: string;
-  code: string | null; // the promo code text; null for a sale or cash-back offer, and for a code offer past maxCodes
+  code: string | null; // the promo code text; null for a sale or cash-back offer, for a deal RetailMeNot opens without a code, and for a code offer past maxCodes
   description: string | null; // the text under "See Details"
   discountText: string | null; // the card headline, e.g. "25% Off", "Free Shipping", "10% Back"
   type: "code" | "sale" | "cashback";
@@ -156952,7 +157279,7 @@ interface RetailmenotSearchStoresArgs {
 
 interface RetailmenotGetStoreCouponsArgs {
   store: string; // the store domain ("target.com") or a retailmenot.com/view URL; a bare name is resolved with the site's search
-  maxCodes?: number; // how many code offers to open for their code text, default 8, max 30; each costs one page load (~3-8 s)
+  maxCodes?: number; // how many code offers to open for their code text, default 8, max 30; each costs one more request to RetailMeNot
 }
 
   /**
@@ -162268,6 +162595,11 @@ interface ScribdCreatedList {
   response?: unknown;
 }
 
+interface ListMyListsArgs {
+  limit?: number; // At most this many lists; all when omitted.
+  after?: string; // `coverage.nextCursor` of an earlier answer.
+}
+
   /**
    * Scribd, the document-sharing library: search user-uploaded documents, read a document's
    * metadata and full text, browse trending documents, lists and uploader profiles; signed in,
@@ -162362,9 +162694,10 @@ interface ScribdCreatedList {
     /**
      * Lists the signed-in caller's own Scribd lists (collections) — each with id, name, url,
      * privacy and document count where Scribd sends them, plus the raw row. Pass an id to
-     * addDocumentToList. Needs the caller signed in to Scribd.
+     * addDocumentToList. Scribd's answer has not been seen to say how many lists there are, so
+     * `coverage` never calls it whole. Needs the caller signed in to Scribd.
      */
-    listMyLists(opts?: ConnectionOption): Promise<ScribdMyList[]>;
+    listMyLists(args?: ListMyListsArgs, opts?: ConnectionOption): Promise<ScribdMyList[]>;
 
     /**
      * Adds a Scribd document to one of the signed-in caller's own lists, taking the list's
@@ -168644,6 +168977,8 @@ interface SolidcoreStudio {
 
 interface ListStudiosArgs {
   state?: string; // two-letter state code, e.g. "CA" — omit for every studio
+  limit?: number; // default: all of them
+  after?: string; // `coverage.nextCursor` of the previous answer
 }
 
 interface GetStudioArgs {
@@ -168822,7 +169157,8 @@ interface SolidcorePack extends SolidcorePass {
      * Lists [solidcore] studios from the chain's own booking backend (~197 rows total): name, full
      * address, state, siteId/locationId pair (what getSchedule and the booking functions key on),
      * phone, email, and whether the site marks it coming soon. Pass { state: "CA" } to narrow to
-     * one state; omit for every studio.
+     * one state; omit for every studio. The array also carries `coverage`: every studio of the
+     * chain or state, unless your own `limit` cuts it.
      */
     listStudios(args?: ListStudiosArgs): Promise<SolidcoreStudio[]>;
 
@@ -175589,9 +175925,10 @@ interface stubhubPerformerHit {
 interface stubhubSearchResult {
   site: stubhubSite;
   query: string;
-  totalCount: number; // matches the site reports; events is its first page of 20
+  totalCount: number; // matches the site reports; events is one page of 20 of them
   events: stubhubEvent[];
-  performers: stubhubPerformerHit[];
+  performers: stubhubPerformerHit[]; // on the first page only
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -175826,6 +176163,15 @@ interface stubhubFavoritesResult {
   warnings: string[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Secondary ticket marketplace for sports, concerts, theater and other live events — and
    * viagogo, its international brand, on the same inventory. search() finds events by name;
@@ -175836,10 +176182,12 @@ interface stubhubFavoritesResult {
     /**
      * Runs the site's own search for a performer, team, event or venue name and returns the
      * matching events (id, name, venue, city, start time, and whether anything is for sale), plus
-     * the performer pages it matched. Browserless and fast. `site: "viagogo"` searches viagogo.com
-     * — same inventory, its own prices. Pass an event's `id` to getEventListings for prices.
+     * the performer pages it matched. Twenty events a call, of `totalCount`: pass
+     * `coverage.nextCursor` back as `after`, with the same query and site, for the next ones.
+     * Browserless and fast. `site: "viagogo"` searches viagogo.com — same inventory, its own
+     * prices. Pass an event's `id` to getEventListings for prices.
      */
-    search(args: {query: string, site?: "stubhub" | "viagogo"} | string): Promise<stubhubSearchResult>;
+    search(args: {query: string, site?: "stubhub" | "viagogo", after?: string /* `coverage.nextCursor` of the previous answer */} | string): Promise<stubhubSearchResult>;
 
     /**
      * Returns an event's resale ticket listings, cheapest first: section, row, seats, all-in price
@@ -178503,7 +178851,7 @@ interface TalbotsProduct {
 interface TalbotsSearchResult {
   query: string;
   products: TalbotsProduct[];
-  categories: { name: string; path: string }[]; // Matching category pages, as the site's own suggestions list them.
+  categories: { name: string; path: string }[]; // Matching category pages, as the site's own suggestions list them; empty when read on with `after`.
   coverage: ListCoverage; // of `products`
 }
 
@@ -178545,13 +178893,13 @@ interface ListCoverage {
    */
   interface Unit {
     /**
-     * Searches Talbots' own search-suggestion endpoint for `query`: up to ~5 matching products
-     * (title, from-price, url, image) plus matching category pages. This is the site's typeahead,
-     * not the full results grid. `coverage` is `source-cap` when the site lists no more: use
-     * narrower words. `coverage.nextCursor` passed back as `after` gives the ones your `limit`
-     * cut.
+     * Searches Talbots for `query`. The first answer is the site's own search suggestions: up to
+     * ~5 products (title, from-price, url, image) plus matching category pages.
+     * `coverage.nextCursor` passed back as `after` reads on through the site's full results, 18
+     * products a call (`limit` up to 120), leaving out those already given; `coverage.available`
+     * is then the site's own count and `categories` is empty.
      */
-    search(query: string, opts?: {limit?: number, after?: string}): Promise<TalbotsSearchResult>;
+    search(query: string, opts?: {limit?: number, after?: string /* coverage.nextCursor of the previous answer to the same query */}): Promise<TalbotsSearchResult>;
 
     /**
      * Reads one Talbots product page by the url search() returns (absolute or site-relative):
@@ -184838,7 +185186,7 @@ interface TicketmasterPopularEvents {
 
 interface ListAttractionReviewsArgs {
   attraction: string; // An artist or team id such as "735295", or its url, from searchAttractions.
-  limit?: number; // Reviews to return, 1-10, default 10.
+  limit?: number; // Reviews to return, 1-50, default 10.
   after?: string; // coverage.nextCursor from the previous answer: reads the next rows of the same list
 }
 
@@ -184854,10 +185202,10 @@ interface TicketmasterReview {
 
 interface TicketmasterReviews {
   reviews: TicketmasterReview[];
-  total: number;
+  total: number | null; // The site's own count; null when it states none.
   averageRating: number | null;
   bestRating: number | null;
-  coverage: ListCoverage; // How much of the review list this answer is. The page state carries only the newest 10 reviews of a total that can be hundreds, so a longer list ends source-cap: coverage.nextCursor is null.
+  coverage: ListCoverage; // How much of the review list this answer is. Ticketmaster serves the newest 10,000 reviews of an attraction and counts no further, so a `total` of 10000 means that many or more and ends source-cap.
 }
 
 interface GetEventArgs {
@@ -184971,8 +185319,9 @@ interface ListCoverage {
     getAttraction(args: GetAttractionArgs): Promise<TicketmasterAttractionDetail>;
 
     /**
-     * Lists the newest fan reviews of an artist or team: star rating, title, text, date and the
-     * venue reviewed, with the overall average. The id comes from searchAttractions.
+     * Lists the fan reviews of an artist or team, newest first: star rating, title, text, date and
+     * the venue reviewed, with the overall average. `coverage.nextCursor` passed back as `after`
+     * reads on to the last one. The id comes from searchAttractions.
      */
     listAttractionReviews(args: ListAttractionReviewsArgs): Promise<TicketmasterReviews>;
 
@@ -188782,6 +189131,8 @@ interface ListModelsArgs {
   category?: string;
   year?: number;
   maxMsrp?: number;
+  limit?: number; // default: all of them
+  after?: string; // `coverage.nextCursor` of the previous answer
 }
 
 interface GetModelArgs {
@@ -188802,7 +189153,8 @@ interface GetModelArgs {
 
     /**
      * Toyota's current US lineup — cars, SUVs, trucks, hybrids and EVs — with starting MSRP and
-     * MPG, filterable by category, year and max price.
+     * MPG, filterable by category, year and max price. The array also carries `coverage`: every
+     * model that matches, unless your own `limit` cuts it.
      */
     listModels(args?: ListModelsArgs): Promise<ToyotaModel[]>;
   }
@@ -189919,10 +190271,12 @@ interface TripadvisorHotel {
 
 interface SearchArgs {
   query: string;
+  after?: string; // `coverage.nextCursor` of the previous answer
 }
 
 interface SearchResult {
   results: TripadvisorLocation[];
+  coverage: ListCoverage;
 }
 
 interface SearchHotelsArgs {
@@ -190194,7 +190548,9 @@ interface ListCoverage {
      * name — returning each match's id, type, name, parent place hierarchy and url. A
      * city/region/country match has placeType "CITY", "STATE" or "COUNTRY" (never "GEO"); pick one
      * of those three to get a geoId for
-     * searchHotels/searchRestaurants/searchAttractions/getDestination.
+     * searchHotels/searchRestaurants/searchAttractions/getDestination. The first answer is what
+     * the site's search box shows, about 4 to 10 places; pass `coverage.nextCursor` back as
+     * `after`, with the same query, for up to 20 more.
      */
     search(args: SearchArgs): Promise<SearchResult>;
 
@@ -190410,7 +190766,7 @@ interface TrophysignaturehomesComparison {
     /**
      * Searches Trophy Signature Homes' current live inventory (all metros) by city, community,
      * status, price range, min beds or min sqft. Real addresses, real prices, real availability —
-     * never a floor-plan brochure.
+     * never a floor-plan brochure. All that match come in one answer, and `coverage` says so.
      */
     searchHomes(filters?: TrophysignaturehomesSearchFilters): Promise<TrophysignaturehomesHomeSummary[]>;
 
@@ -191831,6 +192187,7 @@ interface ListWatchLaterArgs {
 
 interface ListWatchHistoryArgs {
   limit?: number; // Max videos to return, 1-100. Default 20.
+  after?: string; // `coverage.nextCursor` of an earlier answer.
 }
 
 interface TwitchSubscription {
@@ -192039,8 +192396,9 @@ interface TwitchFollowChannelResult {
     /**
      * Lists recently watched streams and VODs for the signed-in user, newest watched first: id,
      * title, length in seconds, status, type, creation date and channel login. NEEDS the viewer's
-     * Twitch sign-in. Up to `limit`, default 20, max 100: Twitch has no way to ask for older ones,
-     * and `coverage.stopReason` says when there may be more.
+     * Twitch sign-in. Up to `limit`, default 20, max 100: pass `coverage.nextCursor` back as
+     * `after` for the next ones. Twitch gives no more than the 100 watched last, and
+     * `coverage.stopReason` says when there may be more.
      */
     listWatchHistory(args?: ListWatchHistoryArgs, opts?: ConnectionOption): Promise<TwitchVideo[]>;
 
@@ -193233,6 +193591,7 @@ interface ultimate_guitarTabVersions {
   song: string | null;
   artist: string | null;
   versions: { tabId: number | null; url: string | null /* Tab page URL; pass it to getTab. */; artist: string | null; artistId: number | null; artistUrl: string | null /* Artist page URL; pass it to getArtist. */; song: string | null; type: string | null /* Chords, Tabs, Bass Tabs, Ukulele Chords, Drum Tabs, Power, Pro. */; version: number | null; rating: number | null /* Average stars, 0-5. */; votes: number | null; difficulty: string | null /* On search and list rows, the uploader's tag ("novice"); getTab has the one the sheet prints, which can differ. */; tuning: string | null; key: string | null; description: string | null; date: number | null /* Unix seconds. */ }[];
+  coverage: ListCoverage;
 }
 
 interface ultimate_guitarTabComments {
@@ -193272,6 +193631,7 @@ interface ultimate_guitarNews {
 interface ultimate_guitarFavorites {
   total: number;
   favorites: ultimate_guitarTabRow[];
+  coverage: ListCoverage;
 }
 
 interface ultimate_guitarFavoriteResult {
@@ -193343,8 +193703,10 @@ interface ultimate_guitarChordDiagrams {
     exploreTabs(args: {difficulty?: number | number[], type?: string | string[] /* chords, tabs, bass, drums, ukulele, official, pro, power, video or musescore */, tuning?: number | number[], decade?: number | number[], genres?: number | number[], subgenres?: number | number[], capo?: number, acoustic?: number, tonality?: number | number[], part?: string, live?: number, order?: string /* hitsdailygroup_desc, hitstotal_desc, date_desc, songname_asc, songname_desc, artistname_asc, artistname_desc, rating_desc */, page?: number}): Promise<ultimate_guitarExplore>;
 
     /**
-     * Lists every version of a song's tab (chords, tabs, pro, ukulele and numbered revisions) from
-     * any one tab URL, with rating, votes and key
+     * Lists the other versions a tab's page links to, from any one tab URL, with rating, votes and
+     * key: mostly the numbered versions of the same kind (chords beside chords, pro beside pro)
+     * and the official one. The tab itself is not among them, nor are all the song's other tabs:
+     * `search` with the artist and song finds those
      */
     listTabVersions(url: string | {url: string}): Promise<ultimate_guitarTabVersions>;
 
@@ -193365,7 +193727,8 @@ interface ultimate_guitarChordDiagrams {
 
     /**
      * Lists the signed-in caller's saved tabs (My Tabs) with artist, song, type, rating and tab
-     * URL. Pauses for sign-in when the caller has none
+     * URL. `total` counts the rows given: the page has not been seen to say how many tabs are
+     * saved, so `coverage` never calls the list whole. Pauses for sign-in when the caller has none
      */
     listFavorites(opts?: ConnectionOption): Promise<ultimate_guitarFavorites>;
 
@@ -197239,6 +197602,34 @@ interface VintedBrandResults {
   count: number;
 }
 
+interface VintedItemArgs {
+  itemId: string; // listing id or item URL, e.g. a searchItems row's id
+}
+
+interface VintedItemDetail {
+  id: string;
+  title: string;
+  url: string;
+  description: string | null;
+  price: number; // the seller's asking price
+  currency: string; // ISO code, "USD" on vinted.com
+  buyerProtectionFee: null; // not on the item page; searchItems carries it
+  totalPrice: null; // not on the item page; searchItems carries it
+  brand: string | null;
+  size: string | null;
+  condition: string | null; // Vinted's label, e.g. "Very good"
+  colour: string | null;
+  material: string | null;
+  uploadedAgo: string | null; // relative, e.g. "2 months ago"
+  category: string | null;
+  available: boolean; // false when the page does not show it for sale
+  photoUrl: string | null;
+  photos: string[];
+  favouriteCount: number | null;
+  seller: { id: string; username: string; business: boolean; feedbackCount: number | null; photoUrl: string | null };
+  warnings: string[];
+}
+
   /**
    * Vinted second-hand marketplace (US site): search listings by words with the site's sort,
    * price, condition, brand and category filters.
@@ -197276,6 +197667,14 @@ interface VintedBrandResults {
      * brand matches.
      */
     searchBrands(args: VintedBrandArgs): Promise<VintedBrandResults>;
+
+    /**
+     * Reads one listing from its item page by id or URL: title, description, price, brand, size,
+     * condition, colour, material, upload age, category, photos, favourite count and the seller
+     * (id, username, business flag, feedback count). The buyer-protection fee and total are null
+     * here; searchItems carries them.
+     */
+    getItem(args: VintedItemArgs): Promise<VintedItemDetail>;
   }
 }
 
@@ -197965,6 +198364,7 @@ interface ListLocationsArgs {
 
 interface WallaLocationList {
   locations: WallaLocation[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -197997,10 +198397,12 @@ interface ListClassesArgs {
   locationIds?: number[];
   instructorIds?: number[];
   search?: string;
+  after?: string; // coverage.nextCursor of the answer before, for the same schedule
 }
 
 interface WallaClassList {
   classes: WallaClass[];
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -198268,6 +198670,15 @@ interface WallaCancellationRequest {
   request: WallaRawRecord;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Walla studio booking widgets (yoga, pilates, sound baths): find a studio from its website,
    * read its locations, class schedule, pricing, private sessions and workshops, and (signed in)
@@ -198283,7 +198694,8 @@ interface WallaCancellationRequest {
 
     /**
      * Lists a studio's locations: id, name, street address, coordinates, phone, email, opening
-     * hours, rooms and time zone. A location id narrows listClasses to one studio location.
+     * hours, rooms and time zone. A location id narrows listClasses to one studio location. All of
+     * them come in one answer, and `coverage` says so.
      */
     listLocations(args: ListLocationsArgs): Promise<WallaLocationList>;
 
@@ -198291,7 +198703,8 @@ interface WallaCancellationRequest {
      * Lists a studio's class schedule for a date range (default 7 days), optionally narrowed to
      * locations, instructors or a search term: each class's id, name, start and end, instructor,
      * location, room, capacity, booked, spots left, waitlist, drop-in price and credit cost, and
-     * whether it is also on livestream.
+     * whether it is also on livestream. All of a range comes in one answer up to 2,000 classes;
+     * past that, `coverage.nextCursor` passed back as `after` gives the rest.
      */
     listClasses(args: ListClassesArgs): Promise<WallaClassList>;
 
@@ -198735,8 +199148,9 @@ interface ListCoverage {
     listReviews(args: {itemId: string, after?: string /* `coverage.nextCursor` of an earlier answer for the same item, unchanged */}): Promise<walmartProductReviews>;
 
     /**
-     * Lists every seller offering one item — Walmart itself and Marketplace sellers — with each
-     * one's price, shipping and condition.
+     * Lists the sellers Walmart's page names for one item — Walmart itself and Marketplace sellers
+     * — with each one's price, shipping and condition. The page names only the first few:
+     * `coverage.available` is how many offers Walmart counts, and the others cannot be read here.
      */
     listSellerOffers(args: {itemId: string}): Promise<walmartSellerOffer[]>;
 
@@ -204969,7 +205383,8 @@ interface ListCoverage {
     /**
      * Lists the major indices WSJ's own Markets front ships inline — Dow Jones Industrial Average,
      * S&P 500, Nasdaq Composite, Russell 2000 and the Dow Jones U.S. Total Stock Market Index —
-     * with price, net change and percent change.
+     * with price, net change and percent change. All of them come in one answer, and `coverage`
+     * says so.
      */
     listMarketIndices(): Promise<WsjMarketIndex[]>;
 
@@ -205051,7 +205466,8 @@ interface ListCoverage {
 
     /**
      * Lists WSJ's own Most Popular articles right now — the homepage's top news and top opinion
-     * lists, ranked, with headline, section and url.
+     * lists, ranked, with headline, section and url. All of them come in one answer, and
+     * `coverage` says so.
      */
     listTrending(): Promise<WsjTrendingArticle[]>;
   }
@@ -207444,9 +207860,10 @@ interface SendMessageArgs {
   interface Unit {
     /**
      * Lists the CALLER's own Yahoo Mail folders — Inbox, Sent, Drafts, Spam, Trash and custom
-     * folders — with message and unread counts. Takes the caller's Yahoo address and a Yahoo app
-     * password (made at help.yahoo.com/kb/SLN15241.html), passed as secrets. Each folder's `id` is
-     * what the other functions take as `folderId`.
+     * folders — with message and unread counts. All of them come in one answer, and `coverage`
+     * says so. Takes the caller's Yahoo address and a Yahoo app password (made at
+     * help.yahoo.com/kb/SLN15241.html), passed as secrets. Each folder's `id` is what the other
+     * functions take as `folderId`.
      */
     listFolders(args: ListFoldersArgs): Promise<YahooMailFolder[]>;
 
@@ -210130,11 +210547,12 @@ interface ListCoverage {
      * Which languages a video's captions are available in, whether each was written by a
      * human/uploader or generated by YouTube itself, and which one `getTranscript` reads by
      * default. `video` is a bare 11-character video id or any watch/shorts/embed/live/youtu.be
-     * URL, exactly as `getTranscript` takes it. `[]` when the video has no captions at all — a
-     * real, honest answer, not a failure. Does not itself return caption text or a language choice
-     * for `getTranscript`, which today always reads the default track.
+     * URL, exactly as `getTranscript` takes it. YouTube names every track at once, so `coverage`
+     * says complete. `[]` when the video has no captions at all — a real, honest answer, not a
+     * failure. Does not itself return caption text or a language choice for `getTranscript`, which
+     * today always reads the default track.
      */
-    listCaptionTracks(input: {video: string}): Promise<YoutubeCaptionTrack[]>;
+    listCaptionTracks(input: {video: string, limit?: number /* all of them when omitted */, after?: string /* `coverage.nextCursor` of an earlier answer for the same video */}): Promise<YoutubeCaptionTrack[]>;
 
     /**
      * The renditions a video is actually available in — resolution, frame rate, codec, bitrate,
@@ -210413,12 +210831,11 @@ interface ListCoverage {
      * one), title, subscriber count text and thumbnail, off YouTube's own Manage subscriptions
      * page (`browse` on `browseId: "FEchannels"`). An empty page is double-checked against the
      * guide sidebar: `[]` only when the guide also lists no subscriptions, otherwise an error,
-     * never a silent zero. NEEDS A SIGN-IN and exists nowhere else logged out. NOT paged —
-     * declared this way because the unsigned reach could not measure whether a very large
-     * subscription list continues, and no continuation renderer has been observed on this door
-     * yet.
+     * never a silent zero. NEEDS A SIGN-IN and exists nowhere else logged out. YouTube has been
+     * seen to give the whole list at once (171 channels, no further page); `coverage` says so, or
+     * that rows are missing if a page ever ends on a marker for more.
      */
-    listSubscriptions(opts?: ConnectionOption): Promise<YoutubeChannelRef[]>;
+    listSubscriptions(args?: {limit?: number /* all of them when omitted */, after?: string /* `coverage.nextCursor` of an earlier answer */}, opts?: ConnectionOption): Promise<YoutubeChannelRef[]>;
 
     /**
      * Subscribe the signed-in account to a channel (`subscribe: true`, the default) or unsubscribe
@@ -1248060,6 +1248477,7 @@ interface BowmarkProviders {
   flightradar24: BowmarkProvider_flightradar24.Unit;
   flightstats: BowmarkProvider_flightstats.Unit;
   flipkart: BowmarkProvider_flipkart.Unit;
+  flipp: BowmarkProvider_flipp.Unit;
   floathelm: BowmarkProvider_floathelm.Unit;
   fluencecorp: BowmarkProvider_fluencecorp.Unit;
   fmb_org_uk: BowmarkProvider_fmb_org_uk.Unit;
