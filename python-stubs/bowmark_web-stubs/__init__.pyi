@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a2f26cdc080d9f295af87b9fd9f98404ad43e718f14422efd5c5abfcbf739a6e
-# 103 capabilities, 1369 providers, 8804 typed functions, 20 refused.
+# Manifest version: f12c6fc942da867c6755bc27ae1079c54b068d174bec3cd471b1d4780689d56f
+# 103 capabilities, 1370 providers, 8776 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -8529,6 +8529,78 @@ class Prv_albertsons_AlbertsonsDeal_Out(TypedDict):
     imageUrl: str | None
     flyerName: str
     flyerId: float
+
+class Prv_aldi_searchProducts_args_In(TypedDict):
+    query: str
+    postalCode: str
+    serviceType: NotRequired[Literal["delivery"] | Literal["pickup"]]
+    page: NotRequired[float]
+    pageSize: NotRequired[float]
+
+class Prv_aldi_AldiSearch_Out(TypedDict):
+    results: list[Prv_aldi_AldiProductRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    postalCode: str
+    serviceType: str | None
+
+class Prv_aldi_AldiProductRow_Out(TypedDict):
+    productId: str
+    name: str
+    size: str | None
+    brand: str | None
+    price: str | None
+    fullPrice: str | None
+    priceCondition: str | None
+    pricePerUnit: str | None
+    available: bool | None
+    stockLevel: str | None
+    imageUrl: str | None
+    url: str
+
+class Prv_aldi_getProduct_args_In(TypedDict):
+    product: str
+    postalCode: str
+    serviceType: NotRequired[Literal["delivery"] | Literal["pickup"]]
+
+class Prv_aldi_AldiProduct_Out(TypedDict):
+    productId: str
+    name: str
+    size: str | None
+    brand: str | None
+    price: str | None
+    fullPrice: str | None
+    priceCondition: str | None
+    pricePerUnit: str | None
+    available: bool | None
+    stockLevel: str | None
+    imageUrl: str | None
+    url: str
+    postalCode: str
+    serviceType: str | None
+    category: str | None
+    description: str | None
+    sections: list[Prv_aldi_AldiProduct_Out_sections_item_Out]
+
+class Prv_aldi_AldiProduct_Out_sections_item_Out(TypedDict):
+    heading: str
+    text: str
+
+class Prv_aldi_getStore_args_In(TypedDict):
+    postalCode: str
+
+class Prv_aldi_AldiStore_Out(TypedDict):
+    postalCode: str
+    delivers: bool
+    pickup: bool
+    stores: list[Prv_aldi_AldiStore_Out_stores_item_Out]
+
+class Prv_aldi_AldiStore_Out_stores_item_Out(TypedDict):
+    shopId: str
+    serviceType: str
 
 class Prv_alexandria_firecrawl_dev_listProviders_args_In(TypedDict):
     query: NotRequired[str]
@@ -25714,12 +25786,6 @@ class Prv_cbsnews_listNewsletterSubscriptions_return_Out(TypedDict):
 class Prv_cbsnews_listNewsletterSubscriptions_return_Out_subscriptions_item_Out(TypedDict):
     name: str
     value: str
-
-class Prv_cbsnews_updateProfile_return_Out(TypedDict):
-    ok: bool
-
-class Prv_cbsnews_unsubscribeFromNewsletter_return_Out(TypedDict):
-    ok: bool
 
 class Prv_cbsnews_GetLiveUpdatesArgs_In(TypedDict):
     url: NotRequired[str]
@@ -47172,51 +47238,6 @@ class Prv_expedia_ExpediaDealHotel_Out(TypedDict):
     url: str
     savedAmount: float | None
 
-class Prv_expedia_ExpediaTripList_Out(TypedDict):
-    trips: list[Prv_expedia_ExpediaTrip_Out]
-
-class Prv_expedia_ExpediaTrip_Out(TypedDict):
-    itineraryNumber: str
-    title: str | None
-    startDate: str | None
-    endDate: str | None
-    status: str | None
-    url: str
-
-class Prv_expedia_ExpediaGetTripArgs_In(TypedDict):
-    itineraryNumber: str
-
-class Prv_expedia_ExpediaTripDetail_Out(TypedDict):
-    itineraryNumber: str
-    title: str | None
-    status: str | None
-    startDate: str | None
-    endDate: str | None
-    items: list[Prv_expedia_ExpediaTripDetail_Out_items_item_Out]
-    url: str
-
-class Prv_expedia_ExpediaTripDetail_Out_items_item_Out(TypedDict):
-    type: str | None
-    title: str | None
-
-class Prv_expedia_ExpediaSavedLists_Out(TypedDict):
-    lists: list[Prv_expedia_ExpediaSavedLists_Out_lists_item_Out]
-
-class Prv_expedia_ExpediaSavedLists_Out_lists_item_Out(TypedDict):
-    id: str
-    name: str
-    itemCount: float | None
-
-class Prv_expedia_ExpediaRewards_Out(TypedDict):
-    tier: str | None
-    pointsBalance: float | None
-    memberId: str | None
-
-class Prv_expedia_ExpediaProfile_Out(TypedDict):
-    name: str | None
-    email: str | None
-    memberId: str | None
-
 class Prv_expedia_ExpediaSearchCruisesArgs_In(TypedDict):
     destination: str
     limit: NotRequired[float]
@@ -61155,21 +61176,6 @@ class Prv_google_translate_GoogleTranslateImageResult_Out(TypedDict):
     mimeType: str
     sourceText: str
     translatedText: str
-
-Prv_google_translate_PhraseArgs_In = TypedDict(
-    "Prv_google_translate_PhraseArgs_In",
-    {
-    "text": str,
-    "from": str,
-    "to": str,
-    },
-)
-
-class Prv_google_translate_DeleteHistoryArgs_u0_In(TypedDict):
-    text: str
-
-class Prv_google_translate_DeleteHistoryArgs_u1_In(TypedDict):
-    all: Literal[True]
 
 class Prv_google_trends_GoogleTrendsArgs_In(TypedDict):
     geo: NotRequired[str]
@@ -77495,6 +77501,13 @@ class Prv_latimes_MySubscriptions_Out_subscriptions_item_Out(TypedDict):
 class Prv_latimes_PrivacySettings_Out(TypedDict):
     doNotSellOrShare: bool
 
+class Prv_latimes_Account_Out(TypedDict):
+    account: Prv_latimes_Account_Out_account_Out
+
+class Prv_latimes_Account_Out_account_Out(TypedDict):
+    id: str
+    attributes: Mapping[str, Any]
+
 class Prv_latimes_SectionList_Out(TypedDict):
     sections: list[Prv_latimes_NavSection_Out]
 
@@ -80964,9 +80977,6 @@ class Prv_linkedin_LinkedinPostResult_Out(TypedDict):
     shareUrn: str | None
     activityUrn: str | None
 
-class Prv_linkedin_deletePost_return_Out(TypedDict):
-    deleted: Literal[True]
-
 class Prv_linkedin_commentOnPost_input_In(TypedDict):
     post: str
     text: str
@@ -81038,9 +81048,6 @@ class Prv_linkedin_ignoreInvitation_input_In(TypedDict):
 class Prv_linkedin_ignoreInvitation_return_Out(TypedDict):
     ignored: Literal[True]
 
-class Prv_linkedin_removeConnection_return_Out(TypedDict):
-    removed: Literal[True]
-
 class Prv_linkedin_sendMessage_input_In(TypedDict):
     conversation: NotRequired[str]
     member: NotRequired[str]
@@ -81048,18 +81055,6 @@ class Prv_linkedin_sendMessage_input_In(TypedDict):
 
 class Prv_linkedin_sendMessage_return_Out(TypedDict):
     sent: Literal[True]
-
-class Prv_linkedin_joinGroup_group_u1_In(TypedDict):
-    group: str
-
-class Prv_linkedin_joinGroup_return_Out(TypedDict):
-    joined: Literal[True]
-
-class Prv_linkedin_leaveGroup_group_u1_In(TypedDict):
-    group: str
-
-class Prv_linkedin_leaveGroup_return_Out(TypedDict):
-    left: Literal[True]
 
 class Prv_linkedin_updateProfile_input_In(TypedDict):
     headline: NotRequired[str]
@@ -81098,13 +81093,6 @@ class Prv_linkedin_attendEvent_return_Out(TypedDict):
 class Prv_linkedin_createGroupPost_input_In(TypedDict):
     group: str
     text: str
-
-class Prv_linkedin_subscribeToNewsletter_input_u1_In(TypedDict):
-    newsletter: str
-    subscribe: NotRequired[bool]
-
-class Prv_linkedin_subscribeToNewsletter_return_Out(TypedDict):
-    subscribed: bool
 
 class Prv_linkedin_addProfileSkill_input_u1_In(TypedDict):
     skill: str
@@ -96613,9 +96601,6 @@ class Prv_nytimes_NytimesRssFeed_Out(TypedDict):
     title: str
     url: str
     group: str
-
-class Prv_nytimes_NytimesSavedArticlesResult_Out(TypedDict):
-    articles: list[Prv_nytimes_NytimesArticleSummary_Out]
 
 class Prv_nytimes_NytimesSaveArticleResult_Out(TypedDict):
     url: str
@@ -114132,55 +114117,6 @@ class Prv_seatgeek_seatgeekTaxonomy_Out(TypedDict):
     name: str
     parent_id: NotRequired[float | None]
 
-class Prv_seatgeek_seatgeekTrackedEvent_Out(TypedDict):
-    id: float
-    title: str
-    url: NotRequired[str]
-    performers: list[Prv_seatgeek_seatgeekTrackedEvent_Out_performers_item_Out]
-    venue: Prv_seatgeek_seatgeekTrackedEvent_Out_venue_Out
-    datetime_local: NotRequired[str]
-    stats: NotRequired[Prv_seatgeek_seatgeekTrackedEvent_Out_stats_Out]
-
-class Prv_seatgeek_seatgeekTrackedEvent_Out_performers_item_Out(TypedDict):
-    id: float
-    name: str
-    image: NotRequired[str | None]
-
-class Prv_seatgeek_seatgeekTrackedEvent_Out_venue_Out(TypedDict):
-    id: float
-    name: str
-    city: NotRequired[str]
-    state: NotRequired[str | None]
-
-class Prv_seatgeek_seatgeekTrackedEvent_Out_stats_Out(TypedDict):
-    lowest_price: NotRequired[float | None]
-    median_price: NotRequired[float | None]
-    listing_count: NotRequired[float | None]
-    ticket_count: NotRequired[float | None]
-
-class Prv_seatgeek_TrackEventArgs_In(TypedDict):
-    id: float
-
-class Prv_seatgeek_UntrackEventArgs_In(TypedDict):
-    id: float
-
-class Prv_seatgeek_PerformerFollowArgs_In(TypedDict):
-    id: float
-
-class Prv_seatgeek_seatgeekOrder_Out(TypedDict):
-    id: float
-    event: Prv_seatgeek_seatgeekOrder_Out_event_Out
-    seats: NotRequired[str]
-    price: NotRequired[float]
-    status: NotRequired[str]
-
-class Prv_seatgeek_seatgeekOrder_Out_event_Out(TypedDict):
-    id: float
-    title: str
-
-class Prv_seatgeek_GetOrderArgs_In(TypedDict):
-    id: float
-
 class Prv_seats_aero_GetRouteAvailabilityArgs_In(TypedDict):
     program: str
     origin: str
@@ -126276,43 +126212,6 @@ class Prv_temu_TemuCategoryLink_Out(TypedDict):
     id: str
     name: str
     url: str
-
-class Prv_temu_TemuCart_Out(TypedDict):
-    items: list[Prv_temu_TemuCartItem_Out]
-
-class Prv_temu_TemuCartItem_Out(TypedDict):
-    productId: str
-    quantity: float
-    price: NotRequired[str]
-
-class Prv_temu_TemuCheckout_Out(TypedDict):
-    total: str
-    checkoutUrl: str
-
-class Prv_temu_TemuOrder_Out(TypedDict):
-    orderId: str
-    placedAt: NotRequired[str]
-    total: NotRequired[str]
-    status: NotRequired[str]
-
-class Prv_temu_TrackOrderArgs_In(TypedDict):
-    orderId: str
-
-class Prv_temu_TemuTracking_Out(TypedDict):
-    orderId: str
-    packages: list[Prv_temu_TemuPackage_Out]
-
-class Prv_temu_TemuPackage_Out(TypedDict):
-    packageId: NotRequired[str]
-    carrier: NotRequired[str]
-    trackingNumber: NotRequired[str]
-    status: NotRequired[str]
-    expectedDelivery: NotRequired[str]
-    events: list[Prv_temu_TemuTrackingEvent_Out]
-
-class Prv_temu_TemuTrackingEvent_Out(TypedDict):
-    time: NotRequired[str]
-    description: str
 
 class Prv_temu_AddToWishlistArgs_In(TypedDict):
     productId: NotRequired[str]
@@ -139514,6 +139413,187 @@ class Prv_wallethub_WallethubCard_Out(TypedDict):
     highlights: list[str]
     drawbacks: list[str]
 
+class Prv_walmart_WalmartCart_Out(TypedDict):
+    items: list[Prv_walmart_WalmartCartItem_Out]
+    itemCount: float
+    subtotal: float | None
+    warnings: list[str]
+    checkout: NotRequired[Prv_walmart_WalmartCheckoutHandoff_Out]
+
+class Prv_walmart_WalmartCartItem_Out(TypedDict):
+    itemId: str
+    name: str | None
+    quantity: float
+    unitPrice: float | None
+    linePrice: float | None
+    imageUrl: str | None
+    url: str
+    problem: str | None
+
+class Prv_walmart_WalmartCheckoutHandoff_Out(TypedDict):
+    status: Literal["ready_to_checkout"] | Literal["needs_login"] | Literal["unavailable"]
+    url: str
+    urlKind: NotRequired[Literal["carries_items"] | Literal["signed_in_cart"] | Literal["product_page"]]
+    account: Prv_walmart_WalmartCheckoutHandoff_Out_account_Out
+    summary: Prv_walmart_WalmartCheckoutHandoff_Out_summary_u0_Out | None
+    reason: NotRequired[str]
+    detail: NotRequired[str]
+    expiresAt: NotRequired[str]
+    warnings: list[str]
+
+class Prv_walmart_WalmartCheckoutHandoff_Out_account_Out(TypedDict):
+    site: str
+    signedInAs: NotRequired[str]
+    hint: str
+
+class Prv_walmart_WalmartCheckoutHandoff_Out_summary_u0_Out(TypedDict):
+    items: list[Prv_walmart_WalmartCheckoutHandoff_Out_summary_u0_Out_items_item_Out]
+    total: str | None
+    currency: str
+
+class Prv_walmart_WalmartCheckoutHandoff_Out_summary_u0_Out_items_item_Out(TypedDict):
+    title: str
+    variant: str | None
+    quantity: float
+    unitPrice: str | None
+    lineTotal: str | None
+    url: NotRequired[str]
+    id: NotRequired[str]
+
+class Prv_walmart_addToCart_args_In(TypedDict):
+    itemId: str
+    quantity: NotRequired[float]
+
+class Prv_walmart_updateCartItem_args_In(TypedDict):
+    itemId: str
+    quantity: float
+
+class Prv_walmart_removeFromCart_args_In(TypedDict):
+    itemId: str
+
+class Prv_walmart_WalmartAccountProfile_Out(TypedDict):
+    firstName: str | None
+    lastName: str | None
+    email: str | None
+    phone: str | None
+
+class Prv_walmart_listAddresses_return_Out(TypedDict):
+    addresses: list[Prv_walmart_WalmartAddress_Out]
+    coverage: Prv_walmart_ListCoverage_Out
+
+class Prv_walmart_WalmartAddress_Out(TypedDict):
+    id: str
+    name: str | None
+    addressLineOne: str
+    addressLineTwo: str | None
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    phone: str | None
+    isDefault: bool
+
+class Prv_walmart_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_walmart_listOrders_args_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_walmart_listOrders_return_Out(TypedDict):
+    orders: list[Prv_walmart_WalmartOrder_Out]
+    coverage: Prv_walmart_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_walmart_WalmartOrder_Out(TypedDict):
+    orderId: str
+    inStore: bool
+    displayId: str | None
+    orderDate: str | None
+    title: str | None
+    total: float | None
+    itemCount: float | None
+    parts: list[Prv_walmart_WalmartOrderPart_Out]
+    url: str
+
+class Prv_walmart_WalmartOrderPart_Out(TypedDict):
+    status: str | None
+    fulfillment: str | None
+    deliveryMessage: str | None
+    seller: str | None
+    trackingNumber: str | None
+    trackingUrl: str | None
+    items: list[Prv_walmart_WalmartOrderItem_Out]
+
+class Prv_walmart_WalmartOrderItem_Out(TypedDict):
+    itemId: str | None
+    name: str
+    quantity: float | None
+    linePrice: float | None
+
+class Prv_walmart_getOrder_args_In(TypedDict):
+    orderId: str
+    inStore: NotRequired[bool]
+
+class Prv_walmart_listLists_return_Out(TypedDict):
+    lists: list[Prv_walmart_WalmartList_Out]
+    coverage: Prv_walmart_ListCoverage_Out
+
+class Prv_walmart_WalmartList_Out(TypedDict):
+    listId: str
+    name: str
+    type: str | None
+    itemCount: float | None
+    sharedBy: str | None
+    url: str
+
+class Prv_walmart_getList_args_In(TypedDict):
+    listId: str
+    after: NotRequired[str]
+
+class Prv_walmart_WalmartListDetails_Out(TypedDict):
+    listId: str
+    name: str
+    items: list[Prv_walmart_WalmartListItem_Out]
+    coverage: Prv_walmart_ListCoverage_Out
+
+class Prv_walmart_WalmartListItem_Out(TypedDict):
+    itemId: str
+    name: str | None
+    quantity: float | None
+    price: float | None
+    availability: str | None
+    url: str
+
+class Prv_walmart_createList_args_In(TypedDict):
+    name: str
+
+class Prv_walmart_addToList_args_In(TypedDict):
+    listId: str
+    itemId: str
+
+class Prv_walmart_addToList_return_Out(TypedDict):
+    listId: str
+    itemId: str
+    inList: Literal[True]
+
+class Prv_walmart_removeFromList_args_In(TypedDict):
+    listId: str
+    itemId: str
+
+class Prv_walmart_removeFromList_return_Out(TypedDict):
+    listId: str
+    itemId: str
+    inList: Literal[False]
+
+class Prv_walmart_updateProfile_args_In(TypedDict):
+    firstName: NotRequired[str]
+    lastName: NotRequired[str]
+
 class Prv_walmart_search_args_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -139675,14 +139755,6 @@ class Prv_walmart_walmartReview_Out(TypedDict):
     authorName: str | None
     helpfulVotes: float
 
-class Prv_walmart_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
-
 class Prv_walmart_listSellerOffers_args_In(TypedDict):
     itemId: str
 
@@ -139723,54 +139795,6 @@ class Prv_walmart_walmartSeller_Out(TypedDict):
 
 class Prv_walmart_getStore_args_In(TypedDict):
     storeId: str
-
-class Prv_walmart_getOrder_args_In(TypedDict):
-    orderId: str
-
-class Prv_walmart_getList_args_In(TypedDict):
-    listId: str
-
-class Prv_walmart_createList_args_In(TypedDict):
-    name: str
-
-class Prv_walmart_addToList_args_In(TypedDict):
-    listId: str
-    itemId: str
-
-class Prv_walmart_removeFromList_args_In(TypedDict):
-    listId: str
-    itemId: str
-
-class Prv_walmart_addToCart_args_In(TypedDict):
-    itemId: str
-    quantity: NotRequired[float]
-
-class Prv_walmart_updateCartItem_args_In(TypedDict):
-    itemId: str
-    quantity: float
-
-class Prv_walmart_removeFromCart_args_In(TypedDict):
-    itemId: str
-
-class Prv_walmart_setPreferredStore_args_In(TypedDict):
-    storeId: str
-
-class Prv_walmart_getPickupDeliverySlots_args_In(TypedDict):
-    storeId: NotRequired[str]
-
-class Prv_walmart_updateProfile_args_In(TypedDict):
-    firstName: NotRequired[str]
-    lastName: NotRequired[str]
-
-class Prv_walmart_addAddress_args_In(TypedDict):
-    firstName: str
-    lastName: str
-    addressLineOne: str
-    addressLineTwo: NotRequired[str]
-    city: str
-    state: str
-    postalCode: str
-    phone: NotRequired[str]
 
 class Prv_walmart_ca_SearchArgs_In(TypedDict):
     query: str
@@ -144734,6 +144758,61 @@ class Prv_x_ai_x_aiMediaPrice_Out(TypedDict):
     model: str
     cost: str
 
+class Prv_xfinity_XfinityBill_Out(TypedDict):
+    balanceDue: float
+    newCharges: float | None
+    pastDueBalance: float | None
+    dueDate: str | None
+    billDate: str | None
+    autoPayEnabled: bool | None
+    autoPayDate: str | None
+    status: str | None
+
+class Prv_xfinity_XfinityBillingHistory_Out(TypedDict):
+    statements: list[Prv_xfinity_XfinityBillingHistory_Out_statements_item_Out]
+    total: float
+    coverage: Prv_xfinity_ListCoverage_Out
+
+class Prv_xfinity_XfinityBillingHistory_Out_statements_item_Out(TypedDict):
+    id: str
+    statementDate: str
+
+class Prv_xfinity_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_xfinity_XfinityDataUsage_Out(TypedDict):
+    metered: bool
+    months: list[Prv_xfinity_XfinityDataUsage_Out_months_item_Out]
+    courtesyAllowed: float | None
+    courtesyUsed: float | None
+    courtesyRemaining: float | None
+
+class Prv_xfinity_XfinityDataUsage_Out_months_item_Out(TypedDict):
+    startDate: str | None
+    endDate: str | None
+    used: float
+    allowance: float | None
+    unit: str | None
+    policy: str | None
+
+class Prv_xfinity_XfinityAppointments_Out(TypedDict):
+    appointments: list[Prv_xfinity_XfinityAppointments_Out_appointments_item_Out]
+    total: float
+    coverage: Prv_xfinity_ListCoverage_Out
+
+class Prv_xfinity_XfinityAppointments_Out_appointments_item_Out(TypedDict):
+    type: str | None
+    jobType: str | None
+    status: str | None
+    date: str | None
+    windowStart: str | None
+    windowEnd: str | None
+
 class Prv_xfinity_checkMobileCoverage_arg_In(TypedDict):
     address: str
 
@@ -144767,14 +144846,6 @@ class Prv_xfinity_XfinityWifiHotspots_Out_areas_item_Out(TypedDict):
     latitude: float
     longitude: float
     distanceMeters: float
-
-class Prv_xfinity_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_xfinity_checkServiceAvailability_arg_In(TypedDict):
     address: str
@@ -145406,7 +145477,9 @@ class Prv_yahoo_finance_YahooFinanceWatchlists_Out(TypedDict):
     watchlists: list[Prv_yahoo_finance_YahooFinanceWatchlist_Out]
 
 class Prv_yahoo_finance_YahooFinanceWatchlist_Out(TypedDict):
+    id: str
     name: str
+    type: Literal["watchlist"] | Literal["portfolio"] | Literal["linked_brokerage"] | None
     items: list[Prv_yahoo_finance_YahooFinanceWatchlistItem_Out]
 
 class Prv_yahoo_finance_YahooFinanceWatchlistItem_Out(TypedDict):
@@ -153105,6 +153178,24 @@ class Prv_albertsons(Protocol):
         """Lists every deal across every live flyer at one Albertsons store, each tagged with its
         flyer: the broader sibling of getWeeklyAd.
         """
+
+class Prv_aldi(Protocol):
+    """ALDI US grocery stores (aldi.us): search products and read one product's price and stock
+    for a US ZIP code, delivery or pickup, no sign-in.
+    """
+
+    async def searchProducts(self, args: Prv_aldi_searchProducts_args_In, /) -> Prv_aldi_AldiSearch_Out:
+        """Searches the ALDI store serving a US ZIP, returning each product's online price, unit
+        price and stock, for delivery or pickup.
+        """
+
+    async def getProduct(self, args: Prv_aldi_getProduct_args_In, /) -> Prv_aldi_AldiProduct_Out:
+        """One ALDI product's price, unit price, stock, ingredients and details for a US ZIP, by
+        productId or aldi.us product url.
+        """
+
+    async def getStore(self, args: Prv_aldi_getStore_args_In, /) -> Prv_aldi_AldiStore_Out:
+        """Whether ALDI delivers to a US ZIP code or offers pickup near it."""
 
 class Prv_alexandria_firecrawl_dev(Protocol):
     """Firecrawl Alexandria (alexandria.firecrawl.dev), a library of data providers for AI
@@ -160897,16 +160988,6 @@ class Prv_cbsnews(Protocol):
     async def listNewsletterSubscriptions(self, opts: ConnectionOption | None = None, /) -> Prv_cbsnews_listNewsletterSubscriptions_return_Out:
         """Lists the newsletter checkboxes on the signed-in caller's CBS News settings page. NEEDS
         THE CALLER SIGNED IN to cbsnews.com; the run pauses for that sign-in.
-        """
-
-    async def updateProfile(self, opts: ConnectionOption | None = None, /) -> Prv_cbsnews_updateProfile_return_Out:
-        """Edits the signed-in caller's CBS News profile. NEEDS THE CALLER SIGNED IN; refuses with
-        a named error until the settings server action is captured.
-        """
-
-    async def unsubscribeFromNewsletter(self, opts: ConnectionOption | None = None, /) -> Prv_cbsnews_unsubscribeFromNewsletter_return_Out:
-        """Unsubscribes the signed-in caller from a CBS News newsletter. NEEDS THE CALLER SIGNED
-        IN; refuses with a named error until the settings server action is captured.
         """
 
     async def getLiveUpdates(self, args: Prv_cbsnews_GetLiveUpdatesArgs_In, /) -> Prv_cbsnews_CbsNewsLiveUpdates_Out:
@@ -170516,36 +170597,6 @@ class Prv_expedia(Protocol):
         `coverage.nextCursor` goes back as `after` for the next page. Never books.
         """
 
-    async def listTrips(self, opts: ConnectionOption | None = None, /) -> Prv_expedia_ExpediaTripList_Out:
-        """Lists the signed-in caller's Expedia trips, upcoming and past, with itinerary numbers —
-        `bowmark.providers.expedia.listTrips()`. Needs the caller signed in to Expedia; logged
-        out it pauses the run for a sign-in. Never books.
-        """
-
-    async def getTrip(self, args: str | Prv_expedia_ExpediaGetTripArgs_In, opts: ConnectionOption | None = None, /) -> Prv_expedia_ExpediaTripDetail_Out:
-        """Reads one of the signed-in caller's Expedia trips — `bowmark.providers.expedia.getTrip({
-        itineraryNumber: "72345" })`, the number `listTrips` returns — with its dates, status
-        and bookings. Needs the caller signed in to Expedia. Never books.
-        """
-
-    async def listSavedLists(self, opts: ConnectionOption | None = None, /) -> Prv_expedia_ExpediaSavedLists_Out:
-        """Lists the signed-in caller's Expedia saved lists —
-        `bowmark.providers.expedia.listSavedLists()` — with each list's id, name and item count.
-        Needs the caller signed in to Expedia. Never books.
-        """
-
-    async def getRewards(self, opts: ConnectionOption | None = None, /) -> Prv_expedia_ExpediaRewards_Out:
-        """Reads the signed-in caller's Expedia One Key tier and points balance —
-        `bowmark.providers.expedia.getRewards()`. Needs the caller signed in to Expedia. Never
-        books.
-        """
-
-    async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_expedia_ExpediaProfile_Out:
-        """Reads the signed-in caller's Expedia profile name and email —
-        `bowmark.providers.expedia.getProfile()`. Needs the caller signed in to Expedia. Never
-        books.
-        """
-
     async def searchCruises(self, args: str | Prv_expedia_ExpediaSearchCruisesArgs_In, /) -> Prv_expedia_ExpediaCruiseSearch_Out:
         """Reads Expedia's own cruise sailings for a destination —
         `bowmark.providers.expedia.searchCruises({ destination: "Bahamas" })`, one of Alaska,
@@ -176664,37 +176715,6 @@ class Prv_google_news(Protocol):
         has ever captured which section of that page lists saved articles.
         """
 
-    async def saveArticle(self, articleHandle: str, opts: ConnectionOption | None = None, /) -> Any:
-        """Save an article to the signed-in person's own reading list — the Google News equivalent
-        of a bookmark, and the write half of `listSavedArticles`. An authFunction, on the same
-        Google session `listEditions`, `getForYou`, `listFollowedTopics` and `listSavedArticles`
-        already work on. With no session, or a dead one, this refuses before returning, naming
-        the sign-in, the same 302 to `accounts.google.com/ServiceLogin` measured 2026-09-28
-        through CRAWLER_PROXY. **With a session it also refuses, always** (fixed 2026-10-04):
-        nobody here has found or captured the real "Save" request a signed-in click sends — the
-        only reachable door, `/my/library`, is read-only and GETting it changes nothing — so
-        this throws rather than reporting a save that never happened. See BUILD_QUEUE.md.
-        """
-
-    async def followTopic(self, topicId: str, opts: ConnectionOption | None = None, /) -> Any:
-        """Follow a topic, a place or a publisher as the signed-in person — the write half of
-        `listFollowedTopics`. An authFunction, on the same Google session `listEditions`,
-        `getForYou`, `listFollowedTopics`, `listSavedArticles` and `saveArticle` already work
-        on. This lands on our own account's own Following list, visible to nobody else and
-        undone by unfollowing, so it is honestly testable without touching a real person or
-        publisher. There is no separate follow endpoint reachable to probe logged out — measured
-        2026-09-27: a real topic page renders a real "Follow this topic" button for every
-        visitor, signed in or not, and its jsaction token names no `batchexecute` call site
-        anywhere in the 3.7 MB document — so this reuses the SAME `/my/library` door
-        `listFollowedTopics` and `saveArticle` already read, which refuses with the identical
-        302 to `accounts.google.com/ServiceLogin` measured 2026-09-28. With no session, or a
-        dead one, this refuses before returning, naming the sign-in. **With a session it also
-        refuses, always** (fixed 2026-10-04, same defect and fix as `saveArticle`): nobody here
-        has found or captured the real "Follow" request a signed-in click sends — the only
-        reachable door, `/my/library`, is read-only and GETting it changes nothing — so this
-        throws rather than reporting a follow that never happened. See BUILD_QUEUE.md.
-        """
-
 class Prv_google_play(Protocol):
     """Read any Android app's Google Play listing — ratings and their histogram, downloads,
     price, developer contact, permissions and the full data-safety form — and its newest
@@ -176768,8 +176788,7 @@ class Prv_google_translate(Protocol):
     """Translate text into any of 249 languages, in a batch if you have a list, and find out
     what language something already is — plus the dictionary underneath: senses,
     definitions, synonyms, alternative wordings, the romanization and the spoken audio.
-    Thirteen functions are built; the four account functions (saved phrases, history) take
-    the caller's own Google sign-in.
+    Thirteen functions are built; saved phrases and history are not among them.
     """
 
     async def translate(self, args: Prv_google_translate_TranslateArgs_In, /) -> list[Prv_google_translate_GoogleTranslateResult_Out]:
@@ -176907,41 +176926,6 @@ class Prv_google_translate(Protocol):
         browser) but its own rpcid (`WqWDPb`) and upload shape — measured 2026-09-16 uploading a
         real PNG with rendered glyphs, verified "Hola mundo" → "Bonjour le monde" (tl=fr) and →
         "Hello world" (tl=en).
-        """
-
-    async def listSavedPhrases(self, opts: ConnectionOption | None = None, /) -> Any:
-        """The signed-in caller's own saved phrases. Needs the CALLER's Google sign-in — a run
-        without one pauses for it. Reaches translate.google.com/saved, which 302s to
-        accounts.google.com logged out (measured 2026-09-15); a signed-in copy has never been
-        captured, so a signed-in run refuses honestly rather than inventing rows.
-        """
-
-    async def savePhrase(self, args: Prv_google_translate_PhraseArgs_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Star a phrase into the signed-in caller's saved phrases. Needs the caller's Google
-        sign-in. The star request has never been captured signed in, so this refuses without
-        writing anything rather than guessing a request.
-        """
-
-    async def unsavePhrase(self, args: Prv_google_translate_PhraseArgs_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Remove a phrase from the signed-in caller's saved phrases — savePhrase's undo. Needs the
-        caller's Google sign-in; refuses without writing anything for the same reason savePhrase
-        does.
-        """
-
-    async def listHistory(self, opts: ConnectionOption | None = None, /) -> Any:
-        """The signed-in caller's recent translation history. Needs the caller's Google sign-in.
-        Reaches translate.google.com/history, which 302s to accounts.google.com logged out
-        (measured 2026-09-15); a signed-in copy has never been captured, so a signed-in run
-        refuses honestly.
-        """
-
-    async def deleteHistory(self, args: Prv_google_translate_DeleteHistoryArgs_u0_In | Prv_google_translate_DeleteHistoryArgs_u1_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Delete from the signed-in caller's translation history — one entry by its source text
-        (`{ text }`, the History panel's ✕) or everything (`{ all: true }`, "Clear all
-        history"). Needs the caller's Google sign-in. Reaches the same
-        translate.google.com/history door as listHistory, which 302s to accounts.google.com
-        logged out; the delete request has never been captured signed in, so a signed-in run
-        refuses without deleting anything.
         """
 
 class Prv_google_trends(Protocol):
@@ -183805,6 +183789,11 @@ class Prv_latimes(Protocol):
         and sharing of personal information.
         """
 
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_latimes_Account_Out:
+        """SIGNED IN: reads the caller's own L.A. Times billing account: its id and the billing
+        service's own attributes. A 404 means the account has no billing record yet.
+        """
+
     async def listSections(self, /) -> Prv_latimes_SectionList_Out:
         """Lists the site's navigation: every section and topic with its name and path (pass a path
         to browseSection).
@@ -185531,20 +185520,19 @@ class Prv_linkedin(Protocol):
         """
 
     async def searchGroups(self, input: str | Prv_linkedin_searchGroups_input_u1_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Searches LinkedIn groups by keyword, 10 per page — each group's id (for getGroup and
-        joinGroup), name, member count, description and URL. For multiple queries, sample one
-        page each before paging deeper. By default the account shares a burst of 10 search pages
-        across queries and runs, then regains one page every 72 s. Signed in: acts as the
-        caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
-        link where they sign in. Paced per LinkedIn account across runs to keep the account
-        inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait
-        randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and
-        100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held 30
-        minutes after LinkedIn throttles it; a call over the pace waits its turn for as long as
-        the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
-        LinkedinRateLimited saying when to retry only when its turn comes after the run ends.
-        The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
-        argument; ask them first.
+        """Searches LinkedIn groups by keyword, 10 per page — each group's id (for getGroup), name,
+        member count, description and URL. For multiple queries, sample one page each before
+        paging deeper. By default the account shares a burst of 10 search pages across queries
+        and runs, then regains one page every 72 s. Signed in: acts as the caller's own LinkedIn
+        account; with no saved sign-in the run pauses and hands back a link where they sign in.
+        Paced per LinkedIn account across runs to keep the account inside LinkedIn's own limits
+        — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search
+        result pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a
+        reserve of 400 that refills about 17 an hour — and held 30 minutes after LinkedIn
+        throttles it; a call over the pace waits its turn for as long as the run has time (start
+        a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited saying
+        when to retry only when its turn comes after the run ends. The account owner may opt
+        into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
         """
 
     async def getGroup(self, input: str | Prv_linkedin_getGroup_input_u1_In, opts: ConnectionOption | None = None, /) -> Prv_linkedin_LinkedinGroupDetail_Out:
@@ -185629,33 +185617,17 @@ class Prv_linkedin(Protocol):
         """Publishes a text post to the caller's own feed, public by default (`visibility:
         "connections"` restricts it the way LinkedIn's own composer does). Returns its share
         urn, activity urn and public URL whenever LinkedIn returns them. Bowmark cannot delete
-        it afterwards (`deletePost` is not working), so publish only what the person approved.
-        Signed in: acts as the caller's own LinkedIn account; with no saved sign-in the run
-        pauses and hands back a link where they sign in. Paced per LinkedIn account across runs
-        to keep the account inside LinkedIn's own limits — 10 requests a minute after a burst of
-        5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a
-        burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills about 17 an hour
-        — and held 30 minutes after LinkedIn throttles it; a call over the pace waits its turn
-        for as long as the run has time (start a run of many LinkedIn calls with `maxSeconds`),
-        and throws LinkedinRateLimited saying when to retry only when its turn comes after the
-        run ends. The account owner may opt into faster pacing with { pacing: "fast" } as an
-        extra last argument; ask them first.
-        """
-
-    async def deletePost(self, post: str, opts: ConnectionOption | None = None, /) -> Prv_linkedin_deletePost_return_Out:
-        """Not working right now: LinkedIn serves nothing at the address this call uses (checked
-        2026-12-23), so it fails every time and changes nothing. Tell the person to do it on
-        linkedin.com. Deletes a post the caller owns, using the share urn or id createPost
-        returned — the clean-up half of createPost. Signed in: acts as the caller's own LinkedIn
-        account; with no saved sign-in the run pauses and hands back a link where they sign in.
-        Paced per LinkedIn account across runs to keep the account inside LinkedIn's own limits
-        — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search
-        result pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a
-        reserve of 400 that refills about 17 an hour — and held 30 minutes after LinkedIn
-        throttles it; a call over the pace waits its turn for as long as the run has time (start
-        a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited saying
-        when to retry only when its turn comes after the run ends. The account owner may opt
-        into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
+        it afterwards, so publish only what the person approved. Signed in: acts as the caller's
+        own LinkedIn account; with no saved sign-in the run pauses and hands back a link where
+        they sign in. Paced per LinkedIn account across runs to keep the account inside
+        LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait randomised
+        0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and 100 in any
+        24 hours, and a reserve of 400 that refills about 17 an hour — and held 30 minutes after
+        LinkedIn throttles it; a call over the pace waits its turn for as long as the run has
+        time (start a run of many LinkedIn calls with `maxSeconds`), and throws
+        LinkedinRateLimited saying when to retry only when its turn comes after the run ends.
+        The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
+        argument; ask them first.
         """
 
     async def commentOnPost(self, input: Prv_linkedin_commentOnPost_input_In, opts: ConnectionOption | None = None, /) -> Prv_linkedin_LinkedinPostResult_Out:
@@ -185838,23 +185810,6 @@ class Prv_linkedin(Protocol):
         into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
         """
 
-    async def removeConnection(self, member: str, opts: ConnectionOption | None = None, /) -> Prv_linkedin_removeConnection_return_Out:
-        """Not working right now: LinkedIn serves nothing at the address this call uses (checked
-        2026-12-23), so it fails every time and changes nothing. Tell the person to do it on
-        linkedin.com. Removes a member from the caller's connections, by the `publicIdentifier`
-        (the /in/<slug>) a member record carries. LinkedIn does not tell the other member.
-        Signed in: acts as the caller's own LinkedIn account; with no saved sign-in the run
-        pauses and hands back a link where they sign in. Paced per LinkedIn account across runs
-        to keep the account inside LinkedIn's own limits — 10 requests a minute after a burst of
-        5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a
-        burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills about 17 an hour
-        — and held 30 minutes after LinkedIn throttles it; a call over the pace waits its turn
-        for as long as the run has time (start a run of many LinkedIn calls with `maxSeconds`),
-        and throws LinkedinRateLimited saying when to retry only when its turn comes after the
-        run ends. The account owner may opt into faster pacing with { pacing: "fast" } as an
-        extra last argument; ask them first.
-        """
-
     async def sendMessage(self, input: Prv_linkedin_sendMessage_input_In, opts: ConnectionOption | None = None, /) -> Prv_linkedin_sendMessage_return_Out:
         """Sends a LinkedIn message as the caller — into an existing thread (`conversation`, the
         id/urn/`/messaging/thread/` URL listConversations or getConversation returns), or to a
@@ -185867,39 +185822,6 @@ class Prv_linkedin(Protocol):
         hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills about 17
         an hour — and held 30 minutes after LinkedIn throttles it; a call over the pace waits
         its turn for as long as the run has time (start a run of many LinkedIn calls with
-        `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn
-        comes after the run ends. The account owner may opt into faster pacing with { pacing:
-        "fast" } as an extra last argument; ask them first.
-        """
-
-    async def joinGroup(self, group: str | Prv_linkedin_joinGroup_group_u1_In, opts: ConnectionOption | None = None, /) -> Prv_linkedin_joinGroup_return_Out:
-        """Not working right now: LinkedIn serves nothing at the address this call uses (checked
-        2026-12-23), so it fails every time and changes nothing. Tell the person to do it on
-        linkedin.com. Joins a LinkedIn group as the caller, or asks to join one that needs
-        approval — from a group URL or the numeric id getGroup/searchGroups/listMyGroups return.
-        Signed in: acts as the caller's own LinkedIn account; with no saved sign-in the run
-        pauses and hands back a link where they sign in. Paced per LinkedIn account across runs
-        to keep the account inside LinkedIn's own limits — 10 requests a minute after a burst of
-        5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a
-        burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills about 17 an hour
-        — and held 30 minutes after LinkedIn throttles it; a call over the pace waits its turn
-        for as long as the run has time (start a run of many LinkedIn calls with `maxSeconds`),
-        and throws LinkedinRateLimited saying when to retry only when its turn comes after the
-        run ends. The account owner may opt into faster pacing with { pacing: "fast" } as an
-        extra last argument; ask them first.
-        """
-
-    async def leaveGroup(self, group: str | Prv_linkedin_leaveGroup_group_u1_In, opts: ConnectionOption | None = None, /) -> Prv_linkedin_leaveGroup_return_Out:
-        """Not working right now: LinkedIn serves nothing at the address this call uses (checked
-        2026-12-23), so it fails every time and changes nothing. Tell the person to do it on
-        linkedin.com. Leaves a LinkedIn group the caller belongs to — the clean-up half of
-        joinGroup. Signed in: acts as the caller's own LinkedIn account; with no saved sign-in
-        the run pauses and hands back a link where they sign in. Paced per LinkedIn account
-        across runs to keep the account inside LinkedIn's own limits — 10 requests a minute
-        after a burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in
-        any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills
-        about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over the pace
-        waits its turn for as long as the run has time (start a run of many LinkedIn calls with
         `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn
         comes after the run ends. The account owner may opt into faster pacing with { pacing:
         "fast" } as an extra last argument; ask them first.
@@ -185967,34 +185889,17 @@ class Prv_linkedin(Protocol):
     async def createGroupPost(self, input: Prv_linkedin_createGroupPost_input_In, opts: ConnectionOption | None = None, /) -> Prv_linkedin_LinkedinPostResult_Out:
         """Publishes a text post inside a group the caller belongs to. `group` is a group URL or
         the numeric id searchGroups/listMyGroups return. Returns the post's id where LinkedIn's
-        answer carries one. Bowmark cannot delete it afterwards (deletePost is not working), so
-        publish only what the person approved. Signed in: acts as the caller's own LinkedIn
-        account; with no saved sign-in the run pauses and hands back a link where they sign in.
-        Paced per LinkedIn account across runs to keep the account inside LinkedIn's own limits
-        — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search
-        result pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a
-        reserve of 400 that refills about 17 an hour — and held 30 minutes after LinkedIn
-        throttles it; a call over the pace waits its turn for as long as the run has time (start
-        a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited saying
-        when to retry only when its turn comes after the run ends. The account owner may opt
-        into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
-        """
-
-    async def subscribeToNewsletter(self, input: str | Prv_linkedin_subscribeToNewsletter_input_u1_In, opts: ConnectionOption | None = None, /) -> Prv_linkedin_subscribeToNewsletter_return_Out:
-        """Not working right now: LinkedIn serves nothing at the address this call uses (checked
-        2026-12-23), so it fails every time and changes nothing. Tell the person to do it on
-        linkedin.com. Subscribes the caller to a LinkedIn newsletter, or unsubscribes when
-        `subscribe: false`. Takes the newsletter URL or its numeric id. Signed in: acts as the
-        caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
-        link where they sign in. Paced per LinkedIn account across runs to keep the account
-        inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait
-        randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and
-        100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held 30
-        minutes after LinkedIn throttles it; a call over the pace waits its turn for as long as
-        the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
-        LinkedinRateLimited saying when to retry only when its turn comes after the run ends.
-        The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
-        argument; ask them first.
+        answer carries one. Bowmark cannot delete it afterwards, so publish only what the person
+        approved. Signed in: acts as the caller's own LinkedIn account; with no saved sign-in
+        the run pauses and hands back a link where they sign in. Paced per LinkedIn account
+        across runs to keep the account inside LinkedIn's own limits — 10 requests a minute
+        after a burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in
+        any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills
+        about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over the pace
+        waits its turn for as long as the run has time (start a run of many LinkedIn calls with
+        `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn
+        comes after the run ends. The account owner may opt into faster pacing with { pacing:
+        "fast" } as an extra last argument; ask them first.
         """
 
     async def addProfileSkill(self, input: str | Prv_linkedin_addProfileSkill_input_u1_In, opts: ConnectionOption | None = None, /) -> Prv_linkedin_addProfileSkill_return_Out:
@@ -192452,11 +192357,6 @@ class Prv_nytimes(Protocol):
         nav group ("News", "Opinion", "Culture & Lifestyle", "Marketplace", "Other"). A feed
         cross-listed under two titles (e.g. the Climate feed under both "Environment" and
         "Climate & Weather") is returned once per title.
-        """
-
-    async def listSavedArticles(self, opts: ConnectionOption | None = None, /) -> Prv_nytimes_NytimesSavedArticlesResult_Out:
-        """The signed-in reader's saved articles (Reading List), newest first. Needs the caller's
-        own NYT sign-in.
         """
 
     async def saveArticle(self, path: str, opts: ConnectionOption | None = None, /) -> Prv_nytimes_NytimesSaveArticleResult_Out:
@@ -200254,7 +200154,7 @@ class Prv_sears(Protocol):
 class Prv_seatgeek(Protocol):
     """A ticket marketplace for sports, concerts, comedy and theater — event search,
     performer/venue lookup and price stats, logged out, via SeatGeek's own public internal
-    API; one signed-in read (listTrackedEvents) via the caller's own relay session.
+    API.
     """
 
     async def searchEvents(self, args: Prv_seatgeek_SearchEventsArgs_In, /) -> list[Prv_seatgeek_seatgeekEvent_Out]:
@@ -200302,63 +200202,6 @@ class Prv_seatgeek(Protocol):
         """Returns the category taxonomy SeatGeek uses to classify events (e.g., music > rock,
         sports > basketball). Useful for a caller who wants to pass a valid category into
         searchEvents rather than guessing one.
-        """
-
-    async def listTrackedEvents(self, opts: ConnectionOption | None = None, /) -> list[Prv_seatgeek_seatgeekTrackedEvent_Out]:
-        """The signed-in caller's tracked (saved/followed) events, newest first. NEEDS THE CALLER'S
-        SEATGEEK SIGN-IN: with none saved the run pauses for one before any request. With one,
-        seatgeek.com's own login-state door (/data/users/me) confirms the session, but the
-        tracked-events listing itself has never been measured signed-in, so the call still
-        throws rather than guess.
-        """
-
-    async def trackEvent(self, args: Prv_seatgeek_TrackEventArgs_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Tracks (saves) an event to the signed-in caller's account. NEEDS THE CALLER'S SEATGEEK
-        SIGN-IN, same door as listTrackedEvents. With one, the sign-in is confirmed, but the
-        write itself has never been measured signed-in — no HTTP route or GraphQL mutation for
-        it survives a static read of the site's own JS, only version-stamped client analytics
-        with no network target — so the call still throws rather than guess.
-        """
-
-    async def untrackEvent(self, args: Prv_seatgeek_UntrackEventArgs_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Removes a tracked event from the signed-in caller's account. NEEDS THE CALLER'S SEATGEEK
-        SIGN-IN, same door as listTrackedEvents and trackEvent. With one, the sign-in is
-        confirmed, but the write itself has never been measured signed-in — same static-read
-        result as trackEvent, no HTTP route or GraphQL mutation survives, only client analytics
-        with no network target — so the call still throws rather than guess.
-        """
-
-    async def listFollowedPerformers(self, opts: ConnectionOption | None = None, /) -> list[Prv_seatgeek_seatgeekPerformer_Out]:
-        """The signed-in caller's followed performers. NEEDS THE CALLER'S SEATGEEK SIGN-IN, same
-        door as listTrackedEvents. With one, the sign-in is confirmed, but the
-        followed-performers listing has never been measured signed-in, so the call still throws
-        rather than guess.
-        """
-
-    async def followPerformer(self, args: Prv_seatgeek_PerformerFollowArgs_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Follows a performer on the signed-in caller's account. NEEDS THE CALLER'S SEATGEEK
-        SIGN-IN, same door as trackEvent. With one, the sign-in is confirmed, but the follow
-        write has never been measured signed-in, so the call still throws rather than guess.
-        """
-
-    async def unfollowPerformer(self, args: Prv_seatgeek_PerformerFollowArgs_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Unfollows a performer on the signed-in caller's account. NEEDS THE CALLER'S SEATGEEK
-        SIGN-IN, same door as trackEvent. With one, the sign-in is confirmed, but the unfollow
-        write has never been measured signed-in, so the call still throws rather than guess.
-        """
-
-    async def listMyOrders(self, opts: ConnectionOption | None = None, /) -> list[Prv_seatgeek_seatgeekOrder_Out]:
-        """The signed-in caller's "My Tickets" order history, newest first. NEEDS THE CALLER'S
-        SEATGEEK SIGN-IN, same door as listTrackedEvents. With one, the sign-in is confirmed,
-        but the order-history listing has never been measured signed-in, so the call still
-        throws rather than guess.
-        """
-
-    async def getOrder(self, args: Prv_seatgeek_GetOrderArgs_In, opts: ConnectionOption | None = None, /) -> Prv_seatgeek_seatgeekOrder_Out:
-        """Returns one order in full — event, seats, price paid and delivery/transfer status. NEEDS
-        THE CALLER'S SEATGEEK SIGN-IN, same door as listTrackedEvents. With one, the sign-in is
-        confirmed, but the order-detail read has never been measured signed-in, so the call
-        still throws rather than guess.
         """
 
 class Prv_seats_aero(Protocol):
@@ -205384,31 +205227,13 @@ class Prv_teladoc(Protocol):
         """
 
 class Prv_temu(Protocol):
-    """Shop Temu — search, product detail, cart and order functions on the marketplace app."""
+    """Shop Temu — search and product detail on the marketplace app, and cart, wishlist and
+    review writes on the caller's own account.
+    """
 
     async def listCategories(self, args: Prv_temu_ListCategoriesArgs_In | None = None, /) -> list[Prv_temu_TemuCategory_Out]:
         """Lists Temu's top-level shopping categories, each with its subcategories and the url that
         opens it; pass { parent } to read just one.
-        """
-
-    async def viewCart(self, opts: ConnectionOption | None = None, /) -> Prv_temu_TemuCart_Out:
-        """Reads the caller's current Temu cart. Needs the caller signed in to their own Temu
-        account.
-        """
-
-    async def checkout(self, opts: ConnectionOption | None = None, /) -> Prv_temu_TemuCheckout_Out:
-        """Reads the live order total for the caller's Temu cart and hands back Temu's own checkout
-        url; never submits payment. Needs the caller signed in.
-        """
-
-    async def listOrders(self, opts: ConnectionOption | None = None, /) -> list[Prv_temu_TemuOrder_Out]:
-        """Lists the caller's own Temu orders — what they bought, when, for how much, and where
-        each stands. Needs the caller signed in.
-        """
-
-    async def trackOrder(self, args: Prv_temu_TrackOrderArgs_In, opts: ConnectionOption | None = None, /) -> Prv_temu_TemuTracking_Out:
-        """Where each package of one of the caller's Temu orders is and when it is due; pass an
-        orderId from listOrders. Needs the caller signed in.
         """
 
     async def addToWishlist(self, args: Prv_temu_AddToWishlistArgs_In, opts: ConnectionOption | None = None, /) -> Prv_temu_TemuWishlistSave_Out:
@@ -205434,8 +205259,8 @@ class Prv_temu(Protocol):
 
     async def updateCart(self, args: Prv_temu_UpdateCartArgs_In, opts: ConnectionOption | None = None, /) -> Prv_temu_TemuCartChange_Out:
         """Sets one line of the caller's Temu cart to a new quantity; pass productId, skuId,
-        quantity and the line's current fromQuantity (from viewCart). Needs the caller signed
-        in.
+        quantity and the line's current fromQuantity (the number Temu's cart page shows). Needs
+        the caller signed in.
         """
 
     async def removeFromCart(self, args: Prv_temu_RemoveFromCartArgs_In, opts: ConnectionOption | None = None, /) -> Prv_temu_TemuCartChange_Out:
@@ -205445,8 +205270,8 @@ class Prv_temu(Protocol):
 
     async def writeReview(self, args: Prv_temu_WriteReviewArgs_In, opts: ConnectionOption | None = None, /) -> Prv_temu_TemuReview_Out:
         """Posts a 1-5 star review, with optional text, on a product from one of the caller's own
-        Temu orders (orderId from listOrders, productId the goods_id). Needs the caller signed
-        in.
+        Temu orders (orderId as Temu's order page shows it, productId the goods_id). Needs the
+        caller signed in.
         """
 
 class Prv_tenders_go_ke(Protocol):
@@ -211012,6 +210837,87 @@ class Prv_walmart(Protocol):
     word, and reading a product's customer reviews and rating breakdown.
     """
 
+    async def getCart(self, opts: ConnectionOption | None = None, /) -> Prv_walmart_WalmartCart_Out:
+        """The signed-in shopper's cart: each item with its quantity and price, the subtotal, and
+        `checkout`, the cart page of their own Walmart account with the items and total, where
+        they finish. Bowmark never checks out or pays. Needs the caller signed in.
+        """
+
+    async def addToCart(self, args: Prv_walmart_addToCart_args_In, opts: ConnectionOption | None = None, /) -> Prv_walmart_WalmartCart_Out:
+        """Puts an item (an id from `search` or `getProduct`) in the signed-in shopper's cart, on
+        top of what the cart already holds of it, and returns the whole cart as it stands. A
+        write. It stops there: `checkout` names the cart page where the person finishes; Bowmark
+        never checks out or pays. Fewer than asked for (Walmart limits some items) is said in
+        `warnings`. Needs the caller signed in.
+        """
+
+    async def updateCartItem(self, args: Prv_walmart_updateCartItem_args_In, opts: ConnectionOption | None = None, /) -> Prv_walmart_WalmartCart_Out:
+        """Sets the quantity of an item already in the signed-in shopper's cart (0 takes it out)
+        and returns the whole cart, with `checkout`, the cart page where the person finishes. A
+        write; Bowmark never checks out or pays. Needs the caller signed in.
+        """
+
+    async def removeFromCart(self, args: Prv_walmart_removeFromCart_args_In, opts: ConnectionOption | None = None, /) -> Prv_walmart_WalmartCart_Out:
+        """Takes an item out of the signed-in shopper's cart and returns what is left, with
+        `checkout`, the cart page where the person finishes. A write; Bowmark never checks out
+        or pays. Needs the caller signed in.
+        """
+
+    async def getAccountProfile(self, opts: ConnectionOption | None = None, /) -> Prv_walmart_WalmartAccountProfile_Out:
+        """The signed-in shopper's own name, email and phone number on Walmart. Needs the caller
+        signed in.
+        """
+
+    async def listAddresses(self, opts: ConnectionOption | None = None, /) -> Prv_walmart_listAddresses_return_Out:
+        """The delivery addresses saved on the signed-in shopper's account. Needs the caller signed
+        in.
+        """
+
+    async def listOrders(self, args: Prv_walmart_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_walmart_listOrders_return_Out:
+        """The signed-in shopper's orders, newest first: id, date, total, and each package or
+        pickup with its status, tracking and items. 10 at a time (`limit` up to 50); pass
+        `coverage.nextCursor` back as `after` for the next. Needs the caller signed in.
+        """
+
+    async def getOrder(self, args: Prv_walmart_getOrder_args_In, opts: ConnectionOption | None = None, /) -> Prv_walmart_WalmartOrder_Out:
+        """One of the signed-in shopper's orders in full: total, and each package or pickup with
+        its status, tracking and items, for an `orderId` that `listOrders` returned (pass its
+        `inStore` too: Walmart keeps orders bought at a till apart). Needs the caller signed in.
+        """
+
+    async def listLists(self, opts: ConnectionOption | None = None, /) -> Prv_walmart_listLists_return_Out:
+        """The signed-in shopper's saved lists: id, name, type, how many items, and whose a shared
+        one is. Needs the caller signed in.
+        """
+
+    async def getList(self, args: Prv_walmart_getList_args_In, opts: ConnectionOption | None = None, /) -> Prv_walmart_WalmartListDetails_Out:
+        """One of the signed-in shopper's saved lists: its items with price, quantity and whether
+        they are in stock, newest first, for a `listId` that `listLists` returned. 40 at a time:
+        pass `coverage.nextCursor` back as `after` for the next. Needs the caller signed in.
+        """
+
+    async def createList(self, args: Prv_walmart_createList_args_In, opts: ConnectionOption | None = None, /) -> Prv_walmart_WalmartList_Out:
+        """Makes a new saved list with a name on the signed-in shopper's account and returns it. A
+        write. A name the account already uses is refused, with that list's id. Needs the caller
+        signed in.
+        """
+
+    async def addToList(self, args: Prv_walmart_addToList_args_In, opts: ConnectionOption | None = None, /) -> Prv_walmart_addToList_return_Out:
+        """Puts an item (an id from `search` or `getProduct`) on one of the signed-in shopper's
+        saved lists (`listId` from `listLists`), and reads the list to see it there. A write. An
+        item already on it is left as it is. Needs the caller signed in.
+        """
+
+    async def removeFromList(self, args: Prv_walmart_removeFromList_args_In, opts: ConnectionOption | None = None, /) -> Prv_walmart_removeFromList_return_Out:
+        """Takes an item off one of the signed-in shopper's saved lists, and reads the list to see
+        it gone. A write. Needs the caller signed in.
+        """
+
+    async def updateProfile(self, args: Prv_walmart_updateProfile_args_In, opts: ConnectionOption | None = None, /) -> Prv_walmart_WalmartAccountProfile_Out:
+        """Changes the signed-in shopper's first and/or last name on Walmart and returns the
+        profile as it then is. A write. Needs the caller signed in.
+        """
+
     async def search(self, args: Prv_walmart_search_args_In, /) -> list[Prv_walmart_walmartSearchResult_Out]:
         """Searches walmart.com's catalog for a keyword and returns matching products — item id,
         name, brand, price (plus the pre-markdown price and the cheapest OTHER purchase option's
@@ -211109,103 +211015,6 @@ class Prv_walmart(Protocol):
     async def getStore(self, args: Prv_walmart_getStore_args_In, /) -> Prv_walmart_walmartStore_Out:
         """Reads one store's page — address, phone, opening hours, and which departments and
         services (pharmacy, auto care, pickup) it has — for a store id `findStores` returned.
-        """
-
-    async def getAccountProfile(self, opts: ConnectionOption | None = None, /) -> Any:
-        """Reads the signed-in shopper's profile — name, email, Walmart+ membership status. Needs
-        the caller signed in to their own Walmart account.
-        """
-
-    async def listOrders(self, opts: ConnectionOption | None = None, /) -> Any:
-        """Lists the signed-in shopper's orders — date, total, status and the items in each — the
-        door `getOrder` needs. Needs the caller signed in to their own Walmart account.
-        """
-
-    async def getOrder(self, args: Prv_walmart_getOrder_args_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Reads one of the signed-in shopper's orders in full — items, delivery or pickup status,
-        tracking — for an order id `listOrders` returned. Needs the caller signed in.
-        """
-
-    async def listPurchasedItems(self, opts: ConnectionOption | None = None, /) -> Any:
-        """Lists the items the signed-in shopper has bought before — Walmart's 'My Items' /
-        buy-again page. Needs the caller signed in.
-        """
-
-    async def listLists(self, opts: ConnectionOption | None = None, /) -> Any:
-        """Lists the signed-in shopper's saved lists — the door `getList` needs. Needs the caller
-        signed in.
-        """
-
-    async def getList(self, args: Prv_walmart_getList_args_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Reads one of the signed-in shopper's saved lists — its items and prices — for a list id
-        `listLists` returned. Needs the caller signed in.
-        """
-
-    async def createList(self, args: Prv_walmart_createList_args_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Creates a new saved list with a name on the signed-in shopper's account. A write. Needs
-        the caller signed in.
-        """
-
-    async def addToList(self, args: Prv_walmart_addToList_args_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Adds an item (an id from `search` or `getProduct`) to one of the signed-in shopper's
-        saved lists. A write. Needs the caller signed in.
-        """
-
-    async def removeFromList(self, args: Prv_walmart_removeFromList_args_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Removes an item from one of the signed-in shopper's saved lists. A write. Needs the
-        caller signed in.
-        """
-
-    async def getCart(self, opts: ConnectionOption | None = None, /) -> Any:
-        """Reads the signed-in shopper's cart — items, quantities, prices and the subtotal. Needs
-        the caller signed in. When built, it returns the checkout-handoff contract (a `checkout`
-        field with the cart page URL, which account to sign in as, and the items and total);
-        Bowmark never checks out or pays.
-        """
-
-    async def addToCart(self, args: Prv_walmart_addToCart_args_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Puts an item (an id from `search` or `getProduct`) in the signed-in shopper's cart.
-        Never checks out. A write. Needs the caller signed in. When built, it returns the
-        checkout-handoff contract (a `checkout` field with the cart page URL, which account to
-        sign in as, and the items and total); Bowmark never checks out or pays.
-        """
-
-    async def updateCartItem(self, args: Prv_walmart_updateCartItem_args_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Changes the quantity of an item already in the signed-in shopper's cart (0 removes it).
-        A write. Needs the caller signed in. When built, it returns the checkout-handoff
-        contract (a `checkout` field with the cart page URL, which account to sign in as, and
-        the items and total); Bowmark never checks out or pays.
-        """
-
-    async def removeFromCart(self, args: Prv_walmart_removeFromCart_args_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Takes an item out of the signed-in shopper's cart. A write. Needs the caller signed in.
-        When built, it returns the checkout-handoff contract (a `checkout` field with the cart
-        page URL, which account to sign in as, and the items and total); Bowmark never checks
-        out or pays.
-        """
-
-    async def setPreferredStore(self, args: Prv_walmart_setPreferredStore_args_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Sets the signed-in shopper's preferred store (a store id from `findStores`), so stock,
-        prices and pickup slots answer for that store. A write. Needs the caller signed in.
-        """
-
-    async def getPickupDeliverySlots(self, args: Prv_walmart_getPickupDeliverySlots_args_In | None = None, opts: ConnectionOption | None = None, /) -> Any:
-        """Reads the pickup or delivery time windows the signed-in shopper is offered — for their
-        preferred store, or a store id from `findStores`. A read; never books a slot. Needs the
-        caller signed in.
-        """
-
-    async def updateProfile(self, args: Prv_walmart_updateProfile_args_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Changes the signed-in shopper's first and/or last name. A write. Needs the caller signed
-        in.
-        """
-
-    async def listAddresses(self, opts: ConnectionOption | None = None, /) -> Any:
-        """Lists the delivery addresses saved on the signed-in account. Needs the caller signed in."""
-
-    async def addAddress(self, args: Prv_walmart_addAddress_args_In, opts: ConnectionOption | None = None, /) -> Any:
-        """Saves a new US delivery address on the signed-in account. A write. Needs the caller
-        signed in.
         """
 
 class Prv_walmart_ca(Protocol):
@@ -213816,6 +213625,26 @@ class Prv_xfinity(Protocol):
     in.
     """
 
+    async def getBill(self, opts: ConnectionOption | None = None, /) -> Prv_xfinity_XfinityBill_Out:
+        """Reads the signed-in caller's current Xfinity bill: balance due, new charges, past-due
+        amount, due date and autopay. Amounts are US dollars.
+        """
+
+    async def listBillingHistory(self, opts: ConnectionOption | None = None, /) -> Prv_xfinity_XfinityBillingHistory_Out:
+        """Lists the signed-in caller's past Xfinity bill statements: id and statement date, in the
+        site's order. Payments are not included.
+        """
+
+    async def getDataUsage(self, opts: ConnectionOption | None = None, /) -> Prv_xfinity_XfinityDataUsage_Out:
+        """Reads the signed-in caller's Xfinity Internet data usage by month against the plan's
+        allowance. `metered` false means Xfinity shows no usage meter for the account.
+        """
+
+    async def listServiceAppointments(self, opts: ConnectionOption | None = None, /) -> Prv_xfinity_XfinityAppointments_Out:
+        """Lists the signed-in caller's Xfinity technician appointments: type, status, date and
+        arrival window.
+        """
+
     async def checkMobileCoverage(self, arg: Prv_xfinity_checkMobileCoverage_arg_In, /) -> Prv_xfinity_XfinityMobileCoverage_Out:
         """Says whether Xfinity Mobile's coverage map shows 4G LTE, 5G and 5G Ultra Wideband at a
         US address (`address`).
@@ -214144,18 +213973,18 @@ class Prv_yahoo_finance(Protocol):
         """
 
     async def listWatchlists(self, opts: ConnectionOption | None = None, /) -> Prv_yahoo_finance_YahooFinanceWatchlists_Out:
-        """Reads the signed-in viewer's saved watchlists with their tickers and current quotes, the
-        way the site's own watchlists page does. NEEDS THE CALLER'S YAHOO SIGN-IN: with none
-        saved the run pauses for one before any request. With one, the watchlists page is
-        reached but its signed-in shape has never been measured, so the call still throws rather
-        than guess.
+        """Reads the signed-in viewer's saved watchlists and portfolios, each with its id, its type
+        and its tickers with price, change and percent change. NEEDS THE CALLER'S YAHOO SIGN-IN:
+        with none saved the run pauses for one before any request. Holdings (shares, cost) are
+        not returned.
         """
 
     async def addToWatchlist(self, watchlistName: str, symbol: str, opts: ConnectionOption | None = None, /) -> Any:
-        """Adds a ticker to one of the signed-in viewer's watchlists, for a caller managing their
-        own market watch. NEEDS THE CALLER'S YAHOO SIGN-IN: with none saved the run pauses for
-        one before any request. With one, the watchlists page is reached but its signed-in shape
-        has never been measured, so the call still throws rather than guess.
+        """Adds a ticker to the end of one of the signed-in viewer's watchlists or portfolios,
+        named as listWatchlists names it (or by its id). NEEDS THE CALLER'S YAHOO SIGN-IN: with
+        none saved the run pauses for one before any request. A ticker the list already holds is
+        left as it is, the list is read again to prove the add, and an unknown list is refused
+        with the names of the real ones.
         """
 
 class Prv_yahoo_mail(Protocol):
@@ -215971,6 +215800,7 @@ class BowmarkProviders(Protocol):
     akc_org: Prv_akc_org
     alaskaair: Prv_alaskaair
     albertsons: Prv_albertsons
+    aldi: Prv_aldi
     alexandria_firecrawl_dev: Prv_alexandria_firecrawl_dev
     algora: Prv_algora
     alibaba: Prv_alibaba

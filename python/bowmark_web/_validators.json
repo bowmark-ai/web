@@ -1,5 +1,5 @@
 {
-  "version": "a2f26cdc080d9f295af87b9fd9f98404ad43e718f14422efd5c5abfcbf739a6e",
+  "version": "f12c6fc942da867c6755bc27ae1079c54b068d174bec3cd471b1d4780689d56f",
   "units": {
     "address_validation": {
       "defs": {
@@ -16803,6 +16803,132 @@
         "findStores": "aa8fa48f64fe63bd",
         "getWeeklyAd": "871e011ec641a64e",
         "listDeals": "24d134c49ec8af51"
+      }
+    },
+    "providers.aldi": {
+      "defs": {},
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "postalCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "serviceType",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "delivery"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "pickup"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "pageSize",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "product",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "postalCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "serviceType",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "delivery"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "pickup"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getStore": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "postalCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "4e8ee730c2f681fa",
+        "getProduct": "b63e71946f017dce",
+        "getStore": "dd1d0e94d48b40e6"
       }
     },
     "providers.alexandria_firecrawl_dev": {
@@ -49552,48 +49678,6 @@
             "optional": true
           }
         ],
-        "updateProfile": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "unsubscribeFromNewsletter": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
         "getLiveUpdates": [
           {
             "name": "args",
@@ -49770,8 +49854,6 @@
       "digests": {
         "getAccount": "b73eee3709f3043e",
         "listNewsletterSubscriptions": "e057439217845266",
-        "updateProfile": "588d890be6c69abc",
-        "unsubscribeFromNewsletter": "588d890be6c69abc",
         "getLiveUpdates": "47320ff16d439913",
         "listVideos": "7aaae71e0dc526e7",
         "getVideo": "1374b41c9863cde7",
@@ -94120,18 +94202,6 @@
             }
           ]
         },
-        "ExpediaGetTripArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "itineraryNumber",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            }
-          ]
-        },
         "ExpediaListDealsArgs": {
           "k": "object",
           "props": [
@@ -94631,127 +94701,6 @@
             "optional": false
           }
         ],
-        "listTrips": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "getTrip": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "union",
-              "of": [
-                {
-                  "k": "string"
-                },
-                {
-                  "k": "ref",
-                  "name": "ExpediaGetTripArgs"
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "listSavedLists": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "getRewards": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "getProfile": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
         "searchCruises": [
           {
             "name": "args",
@@ -94844,26 +94793,21 @@
         ]
       },
       "digests": {
-        "findBooking": "68a6bab16f47b1a6",
-        "searchPackages": "dbe45ea2f548f089",
-        "searchFlights": "f26047fa99bd9a74",
-        "suggestDestinations": "3b5ab55bff8fa573",
-        "getHotelDetails": "d385383523306096",
-        "getHotelReviews": "9620da80e81ad5ca",
-        "searchCars": "9e93a696f5797d42",
-        "searchActivities": "13f032ccf43085c4",
-        "listDeals": "48ddd2b534b9c668",
-        "listTrips": "d0dce9c46c4115fb",
-        "getTrip": "08acea03b6a7789c",
-        "listSavedLists": "a99bb0f4d1b29496",
-        "getRewards": "c3ec9f1c02c1e195",
-        "getProfile": "93cbb0ab0ee3be98",
-        "searchCruises": "56628451dba6a38f",
-        "getActivityDetails": "ed1ac539a2ab14e3",
-        "searchVacationRentals": "63666275d3338dde",
-        "searchHotels": "099cbd0e1ae2d0a8",
-        "signup": "36255fd705e5f2fa",
-        "confirmSignup": "46173e3da2586d9c"
+        "findBooking": "0a4a96825b5b3f8f",
+        "searchPackages": "6b89b618a9eedb2e",
+        "searchFlights": "d739c751cb747f46",
+        "suggestDestinations": "83320f4e5f19857a",
+        "getHotelDetails": "11c765905ffd7046",
+        "getHotelReviews": "7d61355986eadc57",
+        "searchCars": "4adc483da2d20d1a",
+        "searchActivities": "0a09aca8b83113ad",
+        "listDeals": "575417f45ac9151f",
+        "searchCruises": "e84318386fd07de5",
+        "getActivityDetails": "3d94853e3f2dd3ad",
+        "searchVacationRentals": "6c6ea765e84b0dcd",
+        "searchHotels": "64274ff61e239513",
+        "signup": "f322e1d641bf554c",
+        "confirmSignup": "8d6c39614db11e80"
       }
     },
     "providers.expireddomains": {
@@ -124312,62 +124256,6 @@
             },
             "optional": true
           }
-        ],
-        "saveArticle": [
-          {
-            "name": "articleHandle",
-            "schema": {
-              "k": "string"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "followTopic": [
-          {
-            "name": "topicId",
-            "schema": {
-              "k": "string"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
         ]
       },
       "digests": {
@@ -124384,9 +124272,7 @@
         "listEditions": "37755874cb4120f1",
         "getForYou": "06ab23cef999acd5",
         "listFollowedTopics": "92a64f481ff5ebad",
-        "listSavedArticles": "bc66d0a97f272de4",
-        "saveArticle": "01555a894886bbef",
-        "followTopic": "343fab31aede713b"
+        "listSavedArticles": "bc66d0a97f272de4"
       }
     },
     "providers.google_play": {
@@ -124701,36 +124587,6 @@
             }
           ]
         },
-        "DeleteHistoryArgs": {
-          "k": "union",
-          "of": [
-            {
-              "k": "object",
-              "props": [
-                {
-                  "name": "text",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                }
-              ]
-            },
-            {
-              "k": "object",
-              "props": [
-                {
-                  "name": "all",
-                  "schema": {
-                    "k": "literal",
-                    "v": true
-                  },
-                  "optional": false
-                }
-              ]
-            }
-          ]
-        },
         "DetectLanguageArgs": {
           "k": "object",
           "props": [
@@ -124849,32 +124705,6 @@
                 "k": "string"
               },
               "optional": true
-            }
-          ]
-        },
-        "PhraseArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "text",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "from",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "to",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
             }
           ]
         },
@@ -125207,156 +125037,22 @@
             },
             "optional": false
           }
-        ],
-        "listSavedPhrases": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "savePhrase": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "PhraseArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "unsavePhrase": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "PhraseArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "listHistory": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "deleteHistory": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "DeleteHistoryArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
         ]
       },
       "digests": {
-        "translate": "7b5f7b2db40ff917",
-        "detectLanguage": "64ed0cf51bf614cd",
-        "listLanguages": "eac8365781dc622d",
-        "lookupWord": "379b3d20b6a35bf8",
-        "getDefinitions": "910ef452217ec7e1",
-        "getSynonyms": "739537561bb39eea",
-        "getAlternativeTranslations": "0843a6e4ef87badc",
-        "checkSpelling": "138ca5ad2dd2505d",
-        "romanize": "dd05ac461914efd8",
-        "speak": "ad545db86af02f26",
-        "translateWebPage": "0d9edfd2c69003a2",
-        "translateDocument": "0ae8053046552233",
-        "translateImage": "318f14f2c10b64ec",
-        "listSavedPhrases": "1c3f49e76829d98e",
-        "savePhrase": "92eea9475c70503b",
-        "unsavePhrase": "92eea9475c70503b",
-        "listHistory": "1c3f49e76829d98e",
-        "deleteHistory": "5cfa9d5b28d45911"
+        "translate": "feb435f36fbd0b88",
+        "detectLanguage": "578283190fc8c6ef",
+        "listLanguages": "2d2f6b176b9f4675",
+        "lookupWord": "ea366d33bbb58a95",
+        "getDefinitions": "27d6186630e8dc86",
+        "getSynonyms": "d65235a65d1f89bb",
+        "getAlternativeTranslations": "e4615e6a314af00a",
+        "checkSpelling": "978b98446ed0ba4b",
+        "romanize": "b5d1b1b1a98c42f4",
+        "speak": "608969ec936989b8",
+        "translateWebPage": "97b4dd8408f624dd",
+        "translateDocument": "378032487a958cbe",
+        "translateImage": "7cd8d92841b07bb6"
       }
     },
     "providers.google_trends": {
@@ -161271,6 +160967,27 @@
             "optional": true
           }
         ],
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listSections": [],
         "getAuthor": [
           {
@@ -161439,35 +161156,36 @@
         ]
       },
       "digests": {
-        "listMyNewsletters": "aa57d89218a19d04",
-        "unsubscribeFromNewsletter": "bf8365f6b3551a93",
-        "listComments": "45eeb36d0f9c8d04",
-        "getSubscription": "1ab44e38873c3568",
-        "getPrivacySettings": "5159c952f8436c83",
-        "listSections": "18c00d20cbfceb9f",
-        "getAuthor": "2b7774e0dae9fd0a",
-        "listHeadlines": "548383e8bd73a822",
-        "browseSection": "dc35465812ed0352",
-        "searchArticles": "c613f92668f5f673",
-        "getArticle": "a0bcfd3f1282552a",
-        "listLatestArticles": "46228d47479e98e2",
-        "listTopics": "75577c88e1880b63",
-        "browseTopic": "db238c303627a61c",
-        "searchRecipes": "b6673e47f13766aa",
-        "getRecipe": "55585fcac6cb7e33",
-        "listGuides": "8467df111bde2ca3",
-        "getGuide": "c2dae80c242dd6d4",
-        "listVideos": "b9e02f3386f7ab7b",
-        "getVideo": "b3ba21a77dd46d4c",
-        "listPodcasts": "3d9c81a79b1e436f",
-        "getPodcast": "f372ec25894e0b39",
-        "listNewsletters": "e9345511378b4047",
-        "subscribeToNewsletter": "ed6fdfeac9fd94cd",
-        "listNewsroomContacts": "82fa2e8763e3a69b",
-        "listPuzzles": "7abdf991f4ddbea2",
-        "getCrossword": "5c14091e306845f8",
-        "signup": "6e9ade91f036198e",
-        "confirmSignup": "0de49565c914d9e9"
+        "listMyNewsletters": "a97d9012077b2586",
+        "unsubscribeFromNewsletter": "757138eb9d30cc5e",
+        "listComments": "507ee29400576700",
+        "getSubscription": "a8e9bd13f8c3b17c",
+        "getPrivacySettings": "07b67afbd516f74b",
+        "getAccount": "6fa637da506c57fc",
+        "listSections": "6720f2e1f264c198",
+        "getAuthor": "a9d163bb244c77c3",
+        "listHeadlines": "76050dd4a46cdf3d",
+        "browseSection": "526730cb574259a8",
+        "searchArticles": "3e4ea1993ef57633",
+        "getArticle": "09358b64b876a082",
+        "listLatestArticles": "7dab633987f86559",
+        "listTopics": "db7043e5ecbf0b3d",
+        "browseTopic": "89f92559d3bb402a",
+        "searchRecipes": "bd6aa65af15a1485",
+        "getRecipe": "ec59d1765a2df667",
+        "listGuides": "d1d11e47a7a50c56",
+        "getGuide": "7b6d27914ccfec20",
+        "listVideos": "aebca2604f65f346",
+        "getVideo": "806f4d769e9f57a5",
+        "listPodcasts": "f2e51fd9b97f44c4",
+        "getPodcast": "e0f987d15aaa321b",
+        "listNewsletters": "bc6b0af5398ef4a5",
+        "subscribeToNewsletter": "973076a890f75fa2",
+        "listNewsroomContacts": "9d74beca45cb1f7b",
+        "listPuzzles": "01b4ce3f852ff8cd",
+        "getCrossword": "60fa5ea26afb5ab9",
+        "signup": "7b57b9dc0900ad2a",
+        "confirmSignup": "96feb5e33c18c0a3"
       }
     },
     "providers.launchpad": {
@@ -169140,34 +168858,6 @@
             "optional": true
           }
         ],
-        "deletePost": [
-          {
-            "name": "post",
-            "schema": {
-              "k": "string"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
         "commentOnPost": [
           {
             "name": "input",
@@ -169698,34 +169388,6 @@
             "optional": true
           }
         ],
-        "removeConnection": [
-          {
-            "name": "member",
-            "schema": {
-              "k": "string"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
         "sendMessage": [
           {
             "name": "input",
@@ -169752,96 +169414,6 @@
                     "k": "string"
                   },
                   "optional": false
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "joinGroup": [
-          {
-            "name": "group",
-            "schema": {
-              "k": "union",
-              "of": [
-                {
-                  "k": "string"
-                },
-                {
-                  "k": "object",
-                  "props": [
-                    {
-                      "name": "group",
-                      "schema": {
-                        "k": "string"
-                      },
-                      "optional": false
-                    }
-                  ]
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "leaveGroup": [
-          {
-            "name": "group",
-            "schema": {
-              "k": "union",
-              "of": [
-                {
-                  "k": "string"
-                },
-                {
-                  "k": "object",
-                  "props": [
-                    {
-                      "name": "group",
-                      "schema": {
-                        "k": "string"
-                      },
-                      "optional": false
-                    }
-                  ]
                 }
               ]
             },
@@ -170140,58 +169712,6 @@
             "optional": true
           }
         ],
-        "subscribeToNewsletter": [
-          {
-            "name": "input",
-            "schema": {
-              "k": "union",
-              "of": [
-                {
-                  "k": "string"
-                },
-                {
-                  "k": "object",
-                  "props": [
-                    {
-                      "name": "newsletter",
-                      "schema": {
-                        "k": "string"
-                      },
-                      "optional": false
-                    },
-                    {
-                      "name": "subscribe",
-                      "schema": {
-                        "k": "boolean"
-                      },
-                      "optional": true
-                    }
-                  ]
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
         "addProfileSkill": [
           {
             "name": "input",
@@ -170361,73 +169881,68 @@
         ]
       },
       "digests": {
-        "searchJobs": "2c3e973378a072b4",
-        "listCompanyJobs": "8ceedb15d980a2b1",
-        "getCompany": "dd8518161cfc6896",
-        "listCompanyPosts": "fea80e5d018ab8f9",
-        "listMemberPosts": "64e12df11e821406",
-        "getJob": "e53b42463a591ca1",
-        "getProfile": "f9ceda3af53f82e7",
-        "searchPeople": "1a61a1fa5d1f9926",
-        "getPost": "62d91df599c0fe28",
-        "listPostComments": "da21bb2c81f1b0b9",
-        "getArticle": "33fe034478fa71cd",
-        "getSchool": "14358effd25b86f0",
-        "searchServiceProviders": "9f466e54a79489f4",
-        "searchLearningCourses": "c99a41de089894b2",
-        "getLearningCourse": "b6bf49befc3b7373",
-        "getMyProfile": "2812dd762d972403",
-        "listConnections": "579946ecf5e8763f",
-        "getProfileDetails": "be47a46a02e1fd47",
-        "searchMembers": "552bb7854a22f479",
-        "searchCompanies": "5d27b974066ee07f",
-        "listCompanyEmployees": "2d3ac6dfd1a30427",
-        "searchPosts": "35d1e29d5cf5e660",
-        "getHomeFeed": "09ee3e0b4ff37754",
-        "listConversations": "d57c3fc8896a612e",
-        "getConversation": "10214cae1f43acec",
-        "listInvitations": "849a812dd8a33b68",
-        "listSentInvitations": "849a812dd8a33b68",
-        "getProfileViews": "c9af208cb9234827",
-        "listNotifications": "fa92d9f4a36cdd7e",
-        "listSuggestedConnections": "d03ddf488f3f0745",
-        "listFollowing": "d4d530174af2aff9",
-        "listSavedJobs": "42cb1b2681e819c9",
-        "listAppliedJobs": "42cb1b2681e819c9",
-        "listSavedPosts": "3c135b407ac658ff",
-        "searchGroups": "d7a64035dc080516",
-        "getGroup": "f60f0673742eeb01",
-        "listMyGroups": "0e13ab4beb35f0c4",
-        "searchSchools": "467849744a95eb81",
-        "searchEvents": "dc140ff5f934794f",
-        "getEvent": "52ef3fcda3311fdb",
-        "createPost": "9195fc23b03e1bb7",
-        "deletePost": "b6218d496fe73d30",
-        "commentOnPost": "46ea8ca09eecb54d",
-        "deleteComment": "991bc3a52d50f6de",
-        "reactToPost": "cd7664497b5f311c",
-        "repostPost": "0d666d3acea5c8a7",
-        "savePost": "6f24ac410af403a3",
-        "saveJob": "d59fee2d933dc965",
-        "followCompany": "ec2009d8aac79b6f",
-        "followMember": "3159ab3232154c0b",
-        "sendConnectionRequest": "794f4716e3beb98a",
-        "withdrawInvitation": "78a82f8c8887bd40",
-        "acceptInvitation": "ade17f187244babd",
-        "ignoreInvitation": "5fd3142d40cf9095",
-        "removeConnection": "bfec6bf527f79b34",
-        "sendMessage": "f13ddbcc84683548",
-        "joinGroup": "237cdd59753fdf05",
-        "leaveGroup": "fcab005b6aa8cc8e",
-        "updateProfile": "35d0d1cfc7efb6e3",
-        "setProfilePhoto": "594b25d2bead2770",
-        "applyToJob": "c0a2c24312d67e96",
-        "attendEvent": "b5cee84cf86330c8",
-        "createGroupPost": "3b5eb9fdff5e0f73",
-        "subscribeToNewsletter": "7e75799b9dc08228",
-        "addProfileSkill": "2593a0ceea6a901e",
-        "replyToComment": "0a195922b0143857",
-        "login": "390999a0eba15865"
+        "searchJobs": "6011515143a2875c",
+        "listCompanyJobs": "4aec4eabe989026d",
+        "getCompany": "02caa407d682c6a3",
+        "listCompanyPosts": "6ade924e3af6c8c8",
+        "listMemberPosts": "d03c6f778afd4af9",
+        "getJob": "8d4ba17a645f0280",
+        "getProfile": "3dba603ac98e7074",
+        "searchPeople": "7443ab86bcc76ec6",
+        "getPost": "6fb00cbb2636be87",
+        "listPostComments": "ba191d5038bc46d1",
+        "getArticle": "ee437781d836f522",
+        "getSchool": "934decc68c3abee7",
+        "searchServiceProviders": "ddd2f0bfdf7748fa",
+        "searchLearningCourses": "4e41d3e714f040a9",
+        "getLearningCourse": "034f6e451c95afe2",
+        "getMyProfile": "20500bc5f9bd9104",
+        "listConnections": "b7169d96aed01c04",
+        "getProfileDetails": "014a60310dfaf13f",
+        "searchMembers": "89e9e2590e395ed3",
+        "searchCompanies": "7e985f50ff496c9b",
+        "listCompanyEmployees": "6cb535ac2dc37235",
+        "searchPosts": "a29c506a1b2fee2d",
+        "getHomeFeed": "aa53655f7b37089d",
+        "listConversations": "70927a051dc68bd4",
+        "getConversation": "fc58915f62f9aaf6",
+        "listInvitations": "25fdb5825c35a8b4",
+        "listSentInvitations": "25fdb5825c35a8b4",
+        "getProfileViews": "4f45684a18baf89d",
+        "listNotifications": "47db43b31235d8aa",
+        "listSuggestedConnections": "47c9e6ddb17f00af",
+        "listFollowing": "d5d1b9f1a0694ebb",
+        "listSavedJobs": "240c3142f598138b",
+        "listAppliedJobs": "240c3142f598138b",
+        "listSavedPosts": "7b730d5323a926b1",
+        "searchGroups": "c3f20eef5a41f419",
+        "getGroup": "2f803c6ae4b16c1a",
+        "listMyGroups": "d17f9583091afa03",
+        "searchSchools": "243bb09b8e256fe7",
+        "searchEvents": "f69e77e992256619",
+        "getEvent": "044e38bbc07f81cb",
+        "createPost": "f7e519cdf19650c6",
+        "commentOnPost": "6252e30b76805701",
+        "deleteComment": "2c490dcc34e8181e",
+        "reactToPost": "d86f323385a25be0",
+        "repostPost": "5551b7cbd59c1a5b",
+        "savePost": "c53d4baa29d11595",
+        "saveJob": "6043d5baf5754026",
+        "followCompany": "cfc668ce24049194",
+        "followMember": "7bc445041c517138",
+        "sendConnectionRequest": "c70cac3122fb9411",
+        "withdrawInvitation": "71e793b795eab741",
+        "acceptInvitation": "503855512184b02b",
+        "ignoreInvitation": "2b7ef2cd799e5426",
+        "sendMessage": "4fad9d9d5dea9900",
+        "updateProfile": "5951edb1913a148b",
+        "setProfilePhoto": "105a91c38ee5a7de",
+        "applyToJob": "f5b0074b62c8e510",
+        "attendEvent": "b2c508f7885cdacb",
+        "createGroupPost": "059c95d1f93d9f50",
+        "addProfileSkill": "33a7d0deb00c006d",
+        "replyToComment": "9736f4747d596bd2",
+        "login": "b267ae47383322ba"
       }
     },
     "providers.liquiddeath": {
@@ -203492,27 +203007,6 @@
           }
         ],
         "listRSSFeeds": [],
-        "listSavedArticles": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
         "saveArticle": [
           {
             "name": "path",
@@ -203750,39 +203244,38 @@
         ]
       },
       "digests": {
-        "listSections": "d1c0731613ecdf93",
-        "listArticles": "837cfb870fb12d0f",
-        "getSection": "4a114fd4777c5bd3",
-        "getArticle": "96b205af6716cb25",
-        "searchArticles": "8bce593fb1ca471b",
-        "getArticleComments": "711eabcd7479466d",
-        "listTrending": "f15c4fbb9e9ba6c6",
-        "getTrending": "f4d456f91e206656",
-        "searchWriters": "fe422ea17ab155c9",
-        "getWriter": "d5a19fbe34f52e16",
-        "listWriterArticles": "2544d1dd524c9d32",
-        "listTopics": "51a9891f0418efe3",
-        "getTopicArticles": "87818ba16daf0eb9",
-        "getLiveBlog": "c4c9a065f70a7294",
-        "listNewsletters": "a9b374ccf50c67b8",
-        "getNewsletter": "e26902a865050765",
-        "listPodcasts": "4ba87c38b6f7a014",
-        "getPodcast": "d499e1f8f8d2c6ea",
-        "listEpisodes": "d269fdd1153e6e6b",
-        "getWordle": "05727a7a0ce22d06",
-        "getConnections": "5099e9c23b5bfe2d",
-        "getSpellingBee": "4ab233dac88e1261",
-        "listRSSFeeds": "ed939bc366be5847",
-        "listSavedArticles": "8d537a2c44a3424b",
-        "saveArticle": "f8dfc9a614c38f4c",
-        "unsaveArticle": "fcd60f76ff25f769",
-        "followWriter": "954abc9984cd52ec",
-        "unfollowWriter": "954abc9984cd52ec",
-        "listMyComments": "dc7afe6abc36719b",
-        "postComment": "6fefa8d9f6601d33",
-        "recommendComment": "ba785b2ed80022ec",
-        "signup": "4376257c8a2dfb51",
-        "confirmSignup": "a9f732a3f16325b3"
+        "listSections": "cb564408788c1bee",
+        "listArticles": "024c641663ba44f6",
+        "getSection": "b9b43e31967dece7",
+        "getArticle": "e5b6e9852968269f",
+        "searchArticles": "5ed51c38c67040f9",
+        "getArticleComments": "a61508610b516155",
+        "listTrending": "4e9b47e8c0c5a148",
+        "getTrending": "6c8516f95ba4aeac",
+        "searchWriters": "1ed61cad157f8d43",
+        "getWriter": "1bd60b150dd6270a",
+        "listWriterArticles": "1a2c733320eaddde",
+        "listTopics": "839fe0eec53e3c21",
+        "getTopicArticles": "935597f469e8b49e",
+        "getLiveBlog": "9371064ed1218bc4",
+        "listNewsletters": "ced7d0e80d47ff07",
+        "getNewsletter": "12af9b66f425d6fb",
+        "listPodcasts": "807bdc98a2024451",
+        "getPodcast": "5abe56f10d06e5a5",
+        "listEpisodes": "ef463ae9bcd21e9d",
+        "getWordle": "ebd20e3c915464af",
+        "getConnections": "8e8c124290200563",
+        "getSpellingBee": "b1272a71421bff50",
+        "listRSSFeeds": "38731879bd8bf040",
+        "saveArticle": "6ec988e0f21348d9",
+        "unsaveArticle": "6f9eb00693f3fbf9",
+        "followWriter": "990f77fc80315260",
+        "unfollowWriter": "990f77fc80315260",
+        "listMyComments": "c66c56df9ebc3bd0",
+        "postComment": "a380fca607f7f8df",
+        "recommendComment": "778e4e74569f6f15",
+        "signup": "d3c07e282ef414f0",
+        "confirmSignup": "7d07aad17616a380"
       }
     },
     "providers.nyulangone": {
@@ -241201,18 +240694,6 @@
             }
           ]
         },
-        "GetOrderArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "id",
-              "schema": {
-                "k": "number"
-              },
-              "optional": false
-            }
-          ]
-        },
         "GetPerformerArgs": {
           "k": "object",
           "props": [
@@ -241226,18 +240707,6 @@
           ]
         },
         "GetVenueArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "id",
-              "schema": {
-                "k": "number"
-              },
-              "optional": false
-            }
-          ]
-        },
-        "PerformerFollowArgs": {
           "k": "object",
           "props": [
             {
@@ -241351,30 +240820,6 @@
               "optional": true
             }
           ]
-        },
-        "TrackEventArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "id",
-              "schema": {
-                "k": "number"
-              },
-              "optional": false
-            }
-          ]
-        },
-        "UntrackEventArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "id",
-              "schema": {
-                "k": "number"
-              },
-              "optional": false
-            }
-          ]
         }
       },
       "functions": {
@@ -241438,232 +240883,16 @@
             "optional": false
           }
         ],
-        "listTaxonomies": [],
-        "listTrackedEvents": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "trackEvent": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "TrackEventArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "untrackEvent": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "UntrackEventArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "listFollowedPerformers": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "followPerformer": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "PerformerFollowArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "unfollowPerformer": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "PerformerFollowArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "listMyOrders": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "getOrder": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "GetOrderArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ]
+        "listTaxonomies": []
       },
       "digests": {
-        "searchEvents": "5fd15112004fb642",
-        "findPerformers": "74278fcd680956c9",
-        "findVenues": "7418815d44e31dac",
-        "getEvent": "a8aed87b9d9564fe",
-        "getPerformer": "d75702881c34ad61",
-        "getVenue": "76289f85e3667ac1",
-        "listTaxonomies": "8f0af59757eff38b",
-        "listTrackedEvents": "393060d618f4ec60",
-        "trackEvent": "2d51f8d6aebbef43",
-        "untrackEvent": "6f3bd91903b9a717",
-        "listFollowedPerformers": "37c84a50b93a15b5",
-        "followPerformer": "4437a6937d73fc5f",
-        "unfollowPerformer": "4437a6937d73fc5f",
-        "listMyOrders": "7a0986399467b5a7",
-        "getOrder": "fb3e33218796d7de"
+        "searchEvents": "4997b1229d685c9a",
+        "findPerformers": "ba747defbd0baa16",
+        "findVenues": "9266d4fcf428b360",
+        "getEvent": "6f892565b59bbb7f",
+        "getPerformer": "38d1ef2a9be7f842",
+        "getVenue": "3c751d1f179c3a11",
+        "listTaxonomies": "b79fac34bb535b8a"
       }
     },
     "providers.seats_aero": {
@@ -265768,18 +264997,6 @@
             }
           ]
         },
-        "TrackOrderArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "orderId",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            }
-          ]
-        },
         "UpdateCartArgs": {
           "k": "object",
           "props": [
@@ -265861,98 +265078,6 @@
             "schema": {
               "k": "ref",
               "name": "ListCategoriesArgs"
-            },
-            "optional": true
-          }
-        ],
-        "viewCart": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "checkout": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "listOrders": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "trackOrder": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "TrackOrderArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
             },
             "optional": true
           }
@@ -266162,18 +265287,14 @@
         ]
       },
       "digests": {
-        "listCategories": "f14a998c1c095bd1",
-        "viewCart": "129033e374d471a0",
-        "checkout": "fb9a717d6b9f6be9",
-        "listOrders": "3231e1b3cf36e2da",
-        "trackOrder": "3d338ab177f28c76",
-        "addToWishlist": "fa17cdb1b1be9e65",
-        "listWishlist": "656fd9f96e495525",
-        "removeFromWishlist": "588c825a5e82aca3",
-        "addToCart": "dd09f1f238e20fc1",
-        "updateCart": "cbcbb6161439836a",
-        "removeFromCart": "a07a262438edc70d",
-        "writeReview": "cd5aee80ca56a67c"
+        "listCategories": "c7e809f780d00c82",
+        "addToWishlist": "702dc2c6f4be0218",
+        "listWishlist": "15255f3660537a06",
+        "removeFromWishlist": "3db5f4fe78241785",
+        "addToCart": "983cd2f232d3a5ae",
+        "updateCart": "66e3d170579db9da",
+        "removeFromCart": "d2661625fd93453e",
+        "writeReview": "a349b633adb6ae74"
       }
     },
     "providers.tenders_go_ke": {
@@ -293048,6 +292169,516 @@
     "providers.walmart": {
       "defs": {},
       "functions": {
+        "getCart": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "addToCart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "itemId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "quantity",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "updateCartItem": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "itemId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "quantity",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "removeFromCart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "itemId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getAccountProfile": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listAddresses": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listOrders": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getOrder": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "orderId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "inStore",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listLists": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "listId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "createList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "name",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "addToList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "listId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "itemId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "removeFromList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "listId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "itemId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "updateProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "firstName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "lastName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -293317,695 +292948,37 @@
             },
             "optional": false
           }
-        ],
-        "getAccountProfile": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "listOrders": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "getOrder": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "orderId",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "listPurchasedItems": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "listLists": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "getList": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "listId",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "createList": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "name",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "addToList": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "listId",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "itemId",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "removeFromList": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "listId",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "itemId",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "getCart": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "addToCart": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "itemId",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "quantity",
-                  "schema": {
-                    "k": "number"
-                  },
-                  "optional": true
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "updateCartItem": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "itemId",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "quantity",
-                  "schema": {
-                    "k": "number"
-                  },
-                  "optional": false
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "removeFromCart": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "itemId",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "setPreferredStore": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "storeId",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "getPickupDeliverySlots": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "storeId",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ]
-            },
-            "optional": true
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "updateProfile": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "firstName",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                },
-                {
-                  "name": "lastName",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "listAddresses": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "addAddress": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "firstName",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "lastName",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "addressLineOne",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "addressLineTwo",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                },
-                {
-                  "name": "city",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "state",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "postalCode",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                },
-                {
-                  "name": "phone",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ]
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
         ]
       },
       "digests": {
-        "search": "fc8e8f5f6f105ae7",
-        "getWeeklyAd": "55c7e4d7562ead58",
-        "findStores": "35a84a639a0ac799",
-        "listDepartments": "17e0c8d2a7e54f21",
-        "browseCategory": "5b69e8cca4dcb3fb",
-        "findBrand": "0f91f5ad44c17c14",
-        "browseBrand": "a5ebd2117e68619c",
-        "listDeals": "ebe001782d83b535",
-        "suggestSearches": "a5235d0c6592d8e4",
-        "listReviews": "c9a34e8b7ca47fdd",
-        "listSellerOffers": "a504e5742af8c24b",
-        "getProduct": "f5513763f3cf92a5",
-        "getSeller": "8ce5cd2537bc20b2",
-        "getStore": "574ae9c8eb52ba4c",
-        "getAccountProfile": "4e8d4c09b07d5f69",
-        "listOrders": "4e8d4c09b07d5f69",
-        "getOrder": "766a052961673b4c",
-        "listPurchasedItems": "4e8d4c09b07d5f69",
-        "listLists": "4e8d4c09b07d5f69",
-        "getList": "86a5a63f2ed64eae",
-        "createList": "d7d334121946d294",
-        "addToList": "f5146bc1ad02bfaf",
-        "removeFromList": "f5146bc1ad02bfaf",
-        "getCart": "4e8d4c09b07d5f69",
-        "addToCart": "7e7e6da4cdf472a5",
-        "updateCartItem": "266f9ddf7da60d28",
-        "removeFromCart": "dcbd2e8a7b7a648b",
-        "setPreferredStore": "033262c3caa4f9b5",
-        "getPickupDeliverySlots": "0d9049aacca50234",
-        "updateProfile": "95944436fc5cd196",
-        "listAddresses": "4e8d4c09b07d5f69",
-        "addAddress": "c98faf3bdb161cf0"
+        "getCart": "54d309fe0623c113",
+        "addToCart": "0afd2f8c9ae66ea7",
+        "updateCartItem": "2994d05b2f9ffcaa",
+        "removeFromCart": "d3edf01b38e3fc65",
+        "getAccountProfile": "5eb131259ed2f55a",
+        "listAddresses": "607185eb67468a3d",
+        "listOrders": "0d9843ee79095480",
+        "getOrder": "c8cc47ba398f8398",
+        "listLists": "9ab333fb0e3d5b9b",
+        "getList": "a502b40b09a0b5d6",
+        "createList": "d537fa9e26bc871f",
+        "addToList": "f7f01f58c226cdee",
+        "removeFromList": "7c255a5dae2ffc8c",
+        "updateProfile": "dff21d069845a70f",
+        "search": "1cb9efa05e4d306b",
+        "getWeeklyAd": "4d1e0d6eaf619472",
+        "findStores": "bcf0cf041bd56463",
+        "listDepartments": "7cd20c361ab40c37",
+        "browseCategory": "9665b03078f0d14c",
+        "findBrand": "cb3cbb4f628ffd47",
+        "browseBrand": "069650fe1b9a34cb",
+        "listDeals": "ab246dc6b92adc02",
+        "suggestSearches": "12f04aab12c41a2d",
+        "listReviews": "8cde708da9b9b6d4",
+        "listSellerOffers": "4ddce639f34582a8",
+        "getProduct": "d24a94b736c90aaa",
+        "getSeller": "f36d37b523bf4706",
+        "getStore": "73e0ec45cce9a53e"
       }
     },
     "providers.walmart_ca": {
@@ -305973,6 +304946,90 @@
     "providers.xfinity": {
       "defs": {},
       "functions": {
+        "getBill": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listBillingHistory": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getDataUsage": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listServiceAppointments": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "checkMobileCoverage": [
           {
             "name": "arg",
@@ -306270,24 +305327,28 @@
         ]
       },
       "digests": {
-        "checkMobileCoverage": "578b59415dcaffb4",
-        "findWifiHotspots": "1f176684e94c77a4",
-        "checkServiceAvailability": "132019e72672f72b",
-        "getBroadbandLabel": "381daae6a0a6ccef",
-        "listHomeSecurityPlans": "3d26e916c06deb75",
-        "searchDevices": "837d8a248d038481",
-        "listDeals": "fe4070c6ebdf66c1",
-        "getChannelLineup": "747469316262e124",
-        "listTvAddOns": "ff4377209b51381c",
-        "listTvPackages": "6a6680bf69180fb8",
-        "listInternetPlans": "e94c53ad7663fbeb",
-        "listMobilePlans": "7b474318bd389693",
-        "getInternationalCallingRates": "ff174ef282ccdf4b",
-        "getMobileRoamingRates": "548c30fb0b672389",
-        "findStores": "63374181d15a0048",
-        "getStore": "069774b003f92a03",
-        "searchSupportArticles": "e165bac0a1112bdf",
-        "getSupportArticle": "56691b06f719aea6"
+        "getBill": "188ef9d262014766",
+        "listBillingHistory": "b5822d4f29160d13",
+        "getDataUsage": "c6bb05e953851ae0",
+        "listServiceAppointments": "d104e776697895ce",
+        "checkMobileCoverage": "bd7e2f91fcd503ba",
+        "findWifiHotspots": "a1620d1243b0af5c",
+        "checkServiceAvailability": "4084cf1160d436be",
+        "getBroadbandLabel": "8348d3278402ba42",
+        "listHomeSecurityPlans": "c0ba2560da72ad03",
+        "searchDevices": "713746e07b1b2be5",
+        "listDeals": "f971816817709060",
+        "getChannelLineup": "20c612eafa58e616",
+        "listTvAddOns": "423f757d26091bbb",
+        "listTvPackages": "8aa15cf6784a570e",
+        "listInternetPlans": "bf704d6421a66907",
+        "listMobilePlans": "279c2162c37148a6",
+        "getInternationalCallingRates": "02dd2de0328cc14b",
+        "getMobileRoamingRates": "790ccbbdf5ea514e",
+        "findStores": "fb6abc2cdf006d35",
+        "getStore": "9d3df722a3a7771e",
+        "searchSupportArticles": "b66c0dc9f8f9a335",
+        "getSupportArticle": "d071bfc565862804"
       }
     },
     "providers.xola": {
@@ -306769,22 +305830,22 @@
         ]
       },
       "digests": {
-        "searchSymbols": "0fbf981a65196ed5",
-        "getQuote": "0f7c20c778bef83a",
-        "getTrendingTickers": "3ca5663f6fa6e284",
-        "getMarketSummary": "9b594825a9bcfccd",
-        "getHistoricalPrices": "50543a39536716f0",
-        "getAnalystEstimates": "39b7d47911dbb3f9",
-        "getNews": "92dce7e31f933c60",
-        "getHolders": "568ad4b8e32c62b3",
-        "getFinancials": "a7f06475f8b2b100",
-        "listCryptoPrices": "c31586734aa026aa",
-        "getOptionsChain": "644f504d8a84fcff",
-        "getCompanyProfile": "f43afe96b3ef30fd",
-        "getKeyStatistics": "d7c7ef8893f1674c",
-        "getEarningsDates": "db354f6170a03005",
-        "listWatchlists": "25f8ae930a93e99f",
-        "addToWatchlist": "f61269e91c95b7e9"
+        "searchSymbols": "c7e8e68cb417a2ab",
+        "getQuote": "01e8471ef81ee16b",
+        "getTrendingTickers": "4306bf2022f659ee",
+        "getMarketSummary": "3838f376a3ea703b",
+        "getHistoricalPrices": "62eeb7ae9a41b2f7",
+        "getAnalystEstimates": "540544de33f76a33",
+        "getNews": "860c97408331fde6",
+        "getHolders": "0601d690da6466c6",
+        "getFinancials": "339dfe7f82572a31",
+        "listCryptoPrices": "bcbb773c7cf3fad3",
+        "getOptionsChain": "ab17cb5976c18e92",
+        "getCompanyProfile": "23e1a998a0465319",
+        "getKeyStatistics": "e5c7e9a3a6fa6ebb",
+        "getEarningsDates": "9f47e6fafad60132",
+        "listWatchlists": "41a7e107f6e26b3e",
+        "addToWatchlist": "3ac814eb10dde904"
       }
     },
     "providers.yahoo_mail": {
