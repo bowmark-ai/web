@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,486 sites, generated 2026-12-29.
+# Every website Bowmark covers and the functions it has: 186,487 sites, generated 2026-12-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1470,7 +1470,6 @@
 = 3b5cc5c5 addContactToSegment createContact createSegment createTopic deleteContact deleteDomain deleteSegment deleteTopic listApiKeys listContactProperties listContacts listDomains listEmails listLogs listSegments listTopics removeContactFromSegment searchBlog searchChangelog searchHandbook systemStatus updateContact updateContactTopics updateSegment updateTopic
 = 3b62c0a8 calc_signature#fb5c524f cancel_hold#d2bc2b22 check_payment_status#2f6784d9 confirm_hold#cffbadfb create_recurring_payment#57cac815 create_refund#1ca4c447 create_saved_card_payment#5c191c3b create_split_payment#436cc87a create_test_payment#b9d23d5d deactivate_invoice#96d84d67 get_payment_methods#b20f852d get_recipe#0cdd9960 get_refund_state#1ff29c45 list_invoices#1108b2f2 start_integration#afe9a4d7 validate_receipt#bb061c6f verify_result_signature#9e9e4038
 = 3b68114f browse_stirr#95c1b6d6 get_channel_lineup#7491402d get_local_news_stations#66885956 get_playback#72a71303 open_series#298e73ed play_title#7ed40e82 search_content#0633f754
-= 3b6ecd5d findSatTestCenters getApCourse getApCreditPolicy getCareer getCollege getMajor getScholarship listApCourses listApExamDates listMajors listSatScoreReleaseDates listSatTestCenterClosings listSatTestDates searchApCreditPolicies searchCareers searchColleges searchMajors searchScholarships suggestColleges
 = 3b6f2a0c getPage#2281b221 getProduct#9aa8e6e3 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#42aa7925 resolveUrl#2ae161e6 searchProducts#9ec0afd5
 = 3b764bc8 get_hotel#0094d640 hotels_near_landmark#55e92f9c hotels_near_location#7490fac7 search_hotels#2421cbec
 = 3b7b7490 buscar_imoveis#fee67dcb comparar_imoveis#656a80c9 detalhe_imovel#8735fe03 enviar_contato#b55cf838 identificar_imovel#b499e668 opcoes_de_busca#fc4ff621 preparar_contato#661cc58e
@@ -4994,6 +4993,7 @@
 = cb0f3021 browse_taxonomy#648726ba get_catalog_overview#daea6ffc get_indicator#407389d2 get_indicator_dimensions#407389d2 get_observations#4cba78c5 get_time_series#bc7c2b31 list_frequencies#daea6ffc list_units#daea6ffc search_indicators#f09734b3
 = cb0f6f15 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#c3d71644 resolveUrl#2ae161e6 search#5e152c22 searchProducts#28889d32
 = cb11d4e4 answer_french_property_question#34e97bcd find_french_address_from_listing#38f85ba1 get_french_address_facts#274402d5 get_french_building_permits#c2dc83c9 get_french_commune_facts#c2dc83c9 get_french_parcel#2e94a95c get_french_zoning_rules#2a4de584
+= cb1a457c findSatTestCenters getApCourse getApCreditPolicy getCareer getCareerList getCollege getMajor getSatFees getScholarship getScholarshipList listApCourses listApExamDates listMajors listSatPracticeTests listSatScoreReleaseDates listSatTestCenterClosings listSatTestDates searchApCreditPolicies searchCareers searchColleges searchMajors searchScholarships suggestColleges
 = cb1bb225 get_destination_info#3c34d413 get_plans#25ab52af list_destinations#67a39db3 search_help#a93e7607 suggest_destinations#3c34d413
 = cb45e0f2 getBoughtTransactionItems#60d60fde getBoxBreakListingSummary#5966bae8 getBoxBreakSpotPriceRecommendation#ba17478e getBoxBreakTypeCount#dc948516 getDashboardVisibility#5966bae8 getDefaultProductParams#5966bae8 getDiscordLink#5966bae8 listAccumulatingInstantPacks#5966bae8 listActiveInstantPacks#36bfe66c listActiveMultiEntryGiveaway#05a4ca5a listAvailableFeatures#f1e81dc1 listBoxBreaksAffiliatePendingRevealList#5966bae8 listBusinessStores#5966bae8 listCardPricingSourceHealth#5966bae8 listCommunityInstantPacks#5966bae8 read#0bf09f7f searchBoxBreakTemplates#ce1b3db9 searchBoxBreaksAccumulatingList#13ce63bd searchBoxBreaksActiveList#3ed5e63b searchBoxBreaksCompletedList#13ce63bd searchBulkOfferBuyerList#34fb4b05 searchBulkOfferList#75295063 searchBulkOfferSellerList#75295063 searchCompletedProductCount#0d6501d6 searchCompletedProducts#a4b2086e
 = cb47ff18 claim_existing_business#1396a9e2 create_business_listing#f0e4bffa get_business_profile#2ea3b4c3 get_my_businesses#daea6ffc get_publication_status#2ea3b4c3 prepare_business_listing#9a16552d search_business_listings#c81843ab update_business_listing#5cc85323
@@ -76017,7 +76017,7 @@ colleenrothschild.com	bbc58b40
 college-rifles-shop.myshopify.com	a9af6443
 college-savers.myshopify.com	a9af6443
 college-wall-art.myshopify.com	a9af6443
-collegeboard.org	3b6ecd5d
+collegeboard.org	cb1a457c
 collegecareersconsulting.com	bb34c1bd
 collegegrad.com	a8b93213
 collegelogostuff.com	bbc58b40
@@ -159060,6 +159060,7 @@ seal-1.myshopify.com	a9af6443
 seal-commerce-asia.myshopify.com	a9af6443
 seal-the-deal-au.myshopify.com	a9af6443
 seal-tight.com	bb34c1bd
+sealagom.com	da39a3ee
 sealandgov.org	bbc58b40
 sealaska-heritage-store.myshopify.com	a9af6443
 sealedbidder.com	361f078b

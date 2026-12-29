@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: b3d9573be3d173602ca1c04605b65a730d71beeb0d7e3987ed6b959f1f74b5bf
-// 8800 checked, 20 unchecked.
+// Manifest version: a2f26cdc080d9f295af87b9fd9f98404ad43e718f14422efd5c5abfcbf739a6e
+// 8804 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "b3d9573be3d173602ca1c04605b65a730d71beeb0d7e3987ed6b959f1f74b5bf",
+  "version": "a2f26cdc080d9f295af87b9fd9f98404ad43e718f14422efd5c5abfcbf739a6e",
   "units": {
     "address_validation": {
       "defs": {
@@ -63091,6 +63091,67 @@ export const VALIDATORS: ValidatorTable = {
     "providers.collegeboard": {
       "defs": {},
       "functions": {
+        "getCareerList": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getScholarshipList": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getSatFees": [],
+        "listSatPracticeTests": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "assessment",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "findSatTestCenters": [
           {
             "name": "args",
@@ -63531,27 +63592,31 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findSatTestCenters": "201757deb6987684",
-        "searchApCreditPolicies": "79ec29a250ad74c3",
-        "getApCreditPolicy": "f92043deb4f7115b",
-        "searchCareers": "398adffd98ae1ba8",
-        "getCareer": "5b48a85df099d33b",
-        "listSatTestCenterClosings": "fdaae1118656b118",
-        "searchScholarships": "3285bee7f03ecde2",
-        "getScholarship": "ba1342557a41e242",
-        "listMajors": "c051eab34853a900",
-        "searchMajors": "a3a0524ef498d6d1",
-        "getMajor": "d04726e59df2c3ba",
-        "suggestColleges": "57e09917cd748d0d",
-        "searchColleges": "7437a6bb2e33341b",
-        "getCollege": "5baef6c62e92f2bd",
-        "listSatTestDates": "edbe125f23794356",
-        "listSatScoreReleaseDates": "334d512ff16b54f4",
-        "listApCourses": "ce6c11d099941dad",
-        "getApCourse": "46227633c6e1d1a5",
-        "listApExamDates": "c1763fae8b3dadba",
-        "signup": "fdd0dccd4e831ded",
-        "confirmSignup": "ecae2fe2c84ef0e1"
+        "getCareerList": "aa3fc4a2e1bea8ac",
+        "getScholarshipList": "be0cc7626019e3d9",
+        "getSatFees": "57077bcc8259e4fb",
+        "listSatPracticeTests": "a3320d78c5e36d2b",
+        "findSatTestCenters": "b79e871b1ba78bfa",
+        "searchApCreditPolicies": "4afa59fcaf07d238",
+        "getApCreditPolicy": "b4de3fb58c3ae438",
+        "searchCareers": "0f7596e714bd54da",
+        "getCareer": "938130af8354adb7",
+        "listSatTestCenterClosings": "ae893edddf608e22",
+        "searchScholarships": "39487bae4dba265a",
+        "getScholarship": "857f2a65cfb2c6b3",
+        "listMajors": "4f1419e9701e2dbc",
+        "searchMajors": "8b0a63a2a7b59733",
+        "getMajor": "060aaef80502d539",
+        "suggestColleges": "71136181e7b38f53",
+        "searchColleges": "1c5951600001e611",
+        "getCollege": "7691109c59aa7c64",
+        "listSatTestDates": "0ecf77366512600e",
+        "listSatScoreReleaseDates": "c9220b0627a6a006",
+        "listApCourses": "b738ebbe56afdc2f",
+        "getApCourse": "803c29f09f54a2f4",
+        "listApExamDates": "abd1f7d7f4c8ea38",
+        "signup": "9b9e93767fb0fefe",
+        "confirmSignup": "27f513219251b8ac"
       }
     },
     "providers.comeet": {

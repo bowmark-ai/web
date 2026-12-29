@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,486 sites, generated 2026-12-29.
+# Every website Bowmark covers: 186,487 sites, generated 2026-12-29.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -47536,7 +47536,7 @@ allgoods.com.au	Allgoods	22
 allgoodsdirect.com.au	Allgoodsdirect	4
 allhallowshome.co.uk	All Hallows Home	6
 allhallowtide.myshopify.com	Allhallowtide	10
-allheart.com	AllHeart	9
+allheart.com	AllHeart	22
 allhearts-mall.jp	ALL HEARTS MALL	22
 allhiphop.shop	AllHipHop.Shop	10
 alli-walker.myshopify.com	Alli Walker	10
@@ -47767,7 +47767,7 @@ almaryum.com	Al Maryum	6
 almas-art-foundation.myshopify.com	Almas Art Foundation	10
 almas-chikan.myshopify.com	Almas Lifestyle	10
 almas.pk	Almas	22
-almas4perfumes.com	almas4perfumes.com	16
+almas4perfumes.com	almas4perfumes.com	17
 almascover.com	Almascover	4
 almasjewelers.com	Almas Jewellers	24
 almasnoon.in	Almasnoon	4
@@ -48903,7 +48903,7 @@ ana-marketing-agency.myshopify.com	ANA MARKETING AGENCY	10
 ana-seixas-shop.myshopify.com	Ana Seixas Shop	10
 ana-tichy.myshopify.com	Ana Tichy	10
 anabatlamart.com	anabatlamart	22
-anabei.com	Anabei	22
+anabei.com	Anabei	9
 anabel-lee.com	Anabel Lee	22
 anabeli.mx	Refaccionaria Anabeli	22
 anabiyahouseofbrands.com	Anabiyahouseofbrands	6
@@ -51807,7 +51807,7 @@ ascend-functional-health-store.myshopify.com	Ascend Functional Health Store	10
 ascendacoustics.com	Ascend Acoustics	22
 ascendbooks-2061.myshopify.com	Ascendbooks	10
 ascendeducation.com	Ascendeducation	4
-ascendifytheme.com	Ascendify Shopify Theme	9
+ascendifytheme.com	Ascendify Shopify Theme	22
 ascendlearning.com	ascendlearning.com	28
 asceno.com	ASCENO	22
 ascension-recreation.myshopify.com	Ascension - Recreation	10
@@ -69667,7 +69667,7 @@ colemans.com	colemans.com	8
 colemanstelecom.com	colemanstelecom.com	14
 colemere.co.uk	Colemere Vineyard Wine of England - Small Family Vineyard, Shropshire	6
 colenimo.myshopify.com	Colenimo	10
-colescomputers.com	Cole's Computers	22
+colescomputers.com	Cole's Computers	9
 colettasfurniture.com	colettasfurniture.com	1
 colettehayman.com.au	colette by colette hayman	22
 coleyes.com	coleyes.com	1
@@ -69749,7 +69749,7 @@ colleenrothschild.com	Colleen Rothschild Beauty	22
 college-rifles-shop.myshopify.com	College Rifles Shop	10
 college-savers.myshopify.com	College Savers	10
 college-wall-art.myshopify.com	College Wall Art	10
-collegeboard.org	College Board — SAT, AP and BigFuture college, major, career and scholarship sea	19
+collegeboard.org	College Board — SAT, AP and BigFuture college, major, career and scholarship sea	23
 collegecareersconsulting.com	College Careers Consulting	6
 collegegrad.com	collegegrad.com	5
 collegelogostuff.com	College Logo Stuff	22
@@ -77045,7 +77045,7 @@ discountfoodequipment.com.au	Discountfoodequipment	4
 discountforge-qa.myshopify.com	discountforge-qa	8
 discountfragrancessa.co.za	Discount Fragrances SA	6
 discountfurnacefilter.com	DiscountFurnaceFilter.com	22
-discountfurnitureburlington.com	discountfurnitureburlington.com	14
+discountfurnitureburlington.com	discountfurnitureburlington.com	1
 discountfurnitureofthecarolinas.com	Discount Furniture of the Carolinas	22
 discounthealthproducts.com	Discount Health Products	6
 discounthospitalityflooring.com	Discounthospitalityflooring	4
@@ -80786,7 +80786,7 @@ edizionilavoro.it	Edizioni Lavoro	24
 edizionilithos.it	Edizionilithos	4
 edjoin.org	EdJoin	1
 edjvntge.uk	EdJ VNTGE	22
-edjy.com	EDJY	22
+edjy.com	EDJY	9
 edkra.myshopify.com	EDKRA - Edmonton & District Kart Racing Association	10
 edleessfashions.com	EdleessFashion	22
 edlerwohnen.de	Edlerwohnen	22
@@ -82262,7 +82262,7 @@ eminence-organics-2.myshopify.com	Éminence Organic Skin Care	10
 eminence.com	Eminence Speaker, LLC	22
 eminence.fr	eminence.fr	14
 eminencegifts.co.in	Eminence Gifts	6
-eminent.com	eminent.com	1
+eminent.com	eminent.com	14
 eminent.pk	Eminent	22
 eminflex.it	Eminflex	4
 eminjaydesign.com	{eminjay design}	6
@@ -97348,7 +97348,7 @@ harpercollins.com.br	harpercollins.com.br	14
 harpercollins.de	harpercollins.de	14
 harpers-east-lansing.myshopify.com	Harper's Restaurant & Brewpub	10
 harpershill.co.uk	Harper's Hill	6
-harperwells-boston.com	Harper & Wells	22
+harperwells-boston.com	Harper & Wells	9
 harperwilde.com	Harper Wilde	22
 harpethconservancy.myshopify.com	Harpeth Conservancy	10
 harpfestival.nl	Dutch Harp Festival = 1000 Strings Festival	6
@@ -111583,7 +111583,7 @@ korallenableger.com	Korallenableger.com	10
 korallo.pl	korallo.pl	15
 koralls.de	KORALLS GmbH	24
 koranm.com	KoraNM	22
-koraorganics.com	KORA Organics	22
+koraorganics.com	KORA Organics	9
 koraskinlab.com	koraskinlab.com	8
 koratfitness.com	Korat Fitness	6
 korawearables.myshopify.com	Kora Wearables	10
@@ -131399,7 +131399,7 @@ nishatlinenbd.com	Nishat Bangladesh	24
 nishatlinenfps.com	Nishat FPS	22
 nishatlinenuae.com	NISHAT UAE	22
 nishatlinenuk.com	Nishat UK	22
-nishatlinenusa.com	NISHAT USA	24
+nishatlinenusa.com	NISHAT USA	9
 nishatstudio.pk	nishatstudio	22
 nishhair.com	Nish Hair	24
 nishihara-itoten.myshopify.com	西原糸店	10
@@ -132809,7 +132809,7 @@ nutreatlife.myshopify.com	Nutreatlife	10
 nutrebem.com.br	nutrebem.com.br	10
 nutrelanutrition.com	nutrelanutrition	22
 nutrex.com	Nutrex Research	22
-nutri-bay.com	Nutri-bay.com	22
+nutri-bay.com	Nutri-bay.com	24
 nutri-paw.com	NutriPaw	22
 nutriage.com.br	Nutriage	22
 nutriandco.com	Nutri&Co	22
@@ -152792,6 +152792,7 @@ seal-1.myshopify.com	SEAL 1	10
 seal-commerce-asia.myshopify.com	Seal Commerce ASIA	10
 seal-the-deal-au.myshopify.com	Seal the Deal	10
 seal-tight.com	Seal Tight	6
+sealagom.com	sealagom.com	33
 sealandgov.org	Principality of Sealand	22
 sealaska-heritage-store.myshopify.com	Sealaska Heritage Store	10
 sealedbidder.com	sealedbidder.com	1
@@ -174700,7 +174701,7 @@ tw.live	tw.live	3
 twacomm.com	Twacomm.com	22
 twansmitsracing.myshopify.com	Twan Smits Racing	10
 twc-collections.myshopify.com	TWC COLLECTIONS	10
-twc.health	The Wellness Company	9
+twc.health	The Wellness Company	22
 twd4x4.com.au	TWD 4x4	6
 twdc.com.sg	TWDC The Wine Distribution Co	6
 twdshop.co	Weed Delivery Toronto	6

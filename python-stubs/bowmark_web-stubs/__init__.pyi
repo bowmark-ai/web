@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b3d9573be3d173602ca1c04605b65a730d71beeb0d7e3987ed6b959f1f74b5bf
-# 103 capabilities, 1369 providers, 8800 typed functions, 20 refused.
+# Manifest version: a2f26cdc080d9f295af87b9fd9f98404ad43e718f14422efd5c5abfcbf739a6e
+# 103 capabilities, 1369 providers, 8804 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -32099,6 +32099,59 @@ class Prv_coinmarketcap_coinmarketcapCoin_Out(TypedDict):
     websites: list[str]
     url: str
 
+class Prv_collegeboard_collegeboardCareerListResult_Out(TypedDict):
+    careers: list[Prv_collegeboard_collegeboardCareerListResult_Out_careers_item_Out]
+    coverage: Prv_collegeboard_ListCoverage_Out
+
+class Prv_collegeboard_collegeboardCareerListResult_Out_careers_item_Out(TypedDict):
+    onetId: str
+
+class Prv_collegeboard_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_collegeboard_collegeboardScholarshipListResult_Out(TypedDict):
+    scholarships: list[Prv_collegeboard_collegeboardScholarshipListResult_Out_scholarships_item_Out]
+    coverage: Prv_collegeboard_ListCoverage_Out
+
+class Prv_collegeboard_collegeboardScholarshipListResult_Out_scholarships_item_Out(TypedDict):
+    cbScholarshipId: str
+
+class Prv_collegeboard_collegeboardSatFeesResult_Out(TypedDict):
+    registrationFeeUsd: float
+    sections: list[Prv_collegeboard_collegeboardSatFeesResult_Out_sections_item_Out]
+
+class Prv_collegeboard_collegeboardSatFeesResult_Out_sections_item_Out(TypedDict):
+    name: str
+    period: str | None
+    fees: list[Prv_collegeboard_collegeboardSatFeesResult_Out_sections_item_Out_fees_item_Out]
+
+class Prv_collegeboard_collegeboardSatFeesResult_Out_sections_item_Out_fees_item_Out(TypedDict):
+    service: str
+    fee: str
+    details: str | None
+
+class Prv_collegeboard_listSatPracticeTests_args_In(TypedDict):
+    assessment: NotRequired[str]
+
+class Prv_collegeboard_collegeboardSatPracticeTestsResult_Out(TypedDict):
+    coverage: Prv_collegeboard_ListCoverage_Out
+    tests: list[Prv_collegeboard_collegeboardSatPracticeTestsResult_Out_tests_item_Out]
+
+class Prv_collegeboard_collegeboardSatPracticeTestsResult_Out_tests_item_Out(TypedDict):
+    assessment: str
+    title: str
+    files: list[Prv_collegeboard_collegeboardSatPracticeTestsResult_Out_tests_item_Out_files_item_Out]
+
+class Prv_collegeboard_collegeboardSatPracticeTestsResult_Out_tests_item_Out_files_item_Out(TypedDict):
+    title: str
+    url: str
+    size: str | None
+
 class Prv_collegeboard_findSatTestCenters_args_In(TypedDict):
     zip: NotRequired[str]
     country: NotRequired[str]
@@ -32194,14 +32247,6 @@ class Prv_collegeboard_collegeboardCareerRef_Out(TypedDict):
     title: str
     onetId: str | None
     url: str
-
-class Prv_collegeboard_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_collegeboard_getCareer_args_In(TypedDict):
     career: str
@@ -163915,6 +163960,22 @@ class Prv_collegeboard(Protocol):
     """College Board: SAT test dates and test centers, AP courses and exam dates, and BigFuture
     college, major, career and scholarship search.
     """
+
+    async def getCareerList(self, opts: ConnectionOption | None = None, /) -> Prv_collegeboard_collegeboardCareerListResult_Out:
+        """The O*NET codes of the careers saved to the signed-in student's BigFuture list."""
+
+    async def getScholarshipList(self, opts: ConnectionOption | None = None, /) -> Prv_collegeboard_collegeboardScholarshipListResult_Out:
+        """The ids of the scholarships saved to the signed-in student's BigFuture list."""
+
+    async def getSatFees(self, /) -> Prv_collegeboard_collegeboardSatFeesResult_Out:
+        """US SAT fees: the registration fee plus change, cancel, late registration and
+        score-service charges.
+        """
+
+    async def listSatPracticeTests(self, args: Prv_collegeboard_listSatPracticeTests_args_In | None = None, /) -> Prv_collegeboard_collegeboardSatPracticeTestsResult_Out:
+        """Free full-length SAT and PSAT paper practice tests, with PDF links for the test, scoring
+        guide and answer explanations.
+        """
 
     async def findSatTestCenters(self, args: Prv_collegeboard_findSatTestCenters_args_In, /) -> Prv_collegeboard_collegeboardSatTestCentersResult_Out:
         """SAT test centers near a US ZIP (within radiusMiles, default 25) or in a country, for a

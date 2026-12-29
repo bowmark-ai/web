@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b3d9573be3d173602ca1c04605b65a730d71beeb0d7e3987ed6b959f1f74b5bf
-// 103 capabilities, 1369 providers, 8828 typed functions, 20 refused.
+// Manifest version: a2f26cdc080d9f295af87b9fd9f98404ad43e718f14422efd5c5abfcbf739a6e
+// 103 capabilities, 1369 providers, 8832 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,192 sites under bowmark.sites, 691,262 functions, sharing 7,077 interface(s).
 //
@@ -47917,6 +47917,26 @@ interface collegeboardSatClosingsResult {
   dates: { date: string; centers: { code: string; name: string; city: string | null; state: string | null; notes: string | null }[] }[];
 }
 
+interface collegeboardSatFeesResult {
+  registrationFeeUsd: number;
+  sections: { name: string; period: string | null; fees: { service: string; fee: string /* as printed, e.g. '$15 per report' */; details: string | null }[] }[];
+}
+
+interface collegeboardSatPracticeTestsResult {
+  coverage: ListCoverage;
+  tests: { assessment: string; title: string; files: { title: string; url: string; size: string | null }[] }[];
+}
+
+interface collegeboardScholarshipListResult {
+  scholarships: { cbScholarshipId: string /* the saved scholarship's id */ }[];
+  coverage: ListCoverage;
+}
+
+interface collegeboardCareerListResult {
+  careers: { onetId: string /* the saved career's O*NET code */ }[];
+  coverage: ListCoverage;
+}
+
 interface collegeboardScholarshipRow {
   id: string;
   slug: string; // pass to getScholarship
@@ -48156,6 +48176,24 @@ interface ListCoverage {
    * college, major, career and scholarship search.
    */
   interface Unit {
+    /** The O*NET codes of the careers saved to the signed-in student's BigFuture list. */
+    getCareerList(opts?: ConnectionOption): Promise<collegeboardCareerListResult>;
+
+    /** The ids of the scholarships saved to the signed-in student's BigFuture list. */
+    getScholarshipList(opts?: ConnectionOption): Promise<collegeboardScholarshipListResult>;
+
+    /**
+     * US SAT fees: the registration fee plus change, cancel, late registration and score-service
+     * charges.
+     */
+    getSatFees(): Promise<collegeboardSatFeesResult>;
+
+    /**
+     * Free full-length SAT and PSAT paper practice tests, with PDF links for the test, scoring
+     * guide and answer explanations.
+     */
+    listSatPracticeTests(args?: {assessment?: string}): Promise<collegeboardSatPracticeTestsResult>;
+
     /**
      * SAT test centers near a US ZIP (within radiusMiles, default 25) or in a country, for a test
      * date (default: the next one): code, name, address, distance and seat availability, 25 per
