@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b4fc6113c1c0f78868b2b454174125e8f4569107e8bdbe0564ad38b7e430333a
-// 103 capabilities, 1371 providers, 8816 typed functions, 20 refused.
+// Manifest version: 63e2e68e02111448d3cd8277ca4afd77d3c25c4239632b21165514f28fc62099
+// 103 capabilities, 1372 providers, 8826 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,201 sites under bowmark.sites, 691,805 functions, sharing 7,084 interface(s).
 //
@@ -63960,10 +63960,12 @@ interface ListCoverage {
      * with one more free request to this engine's own next page before answering. Optional
      * `region` ("us-en", "uk-en", "wt-wt"…), `safeSearch` and `time` filters; pass the returned
      * `next` back as `cursor` for the following page (DuckDuckGo mostly keeps later web pages for
-     * a real browser and then the call says so: for more rows use bowmark.search.web). `coverage`
-     * says whether DuckDuckGo holds more than these rows. `substituted` is true when these rows
-     * look like an answer to a different query than the one asked, or no trustworthy answer at all
-     * — an empty page, no row sharing a query word, or the query's identity words mostly absent.
+     * a real browser and then the call says so: for more rows use bowmark.search.web). Quotes,
+     * `site:`, `filetype:`, `intitle:` and `inurl:` are checked on the rows for the plain words,
+     * so such a search returns fewer. `coverage` says whether DuckDuckGo holds more than these
+     * rows. `substituted` is true when these rows look like an answer to a different query than
+     * the one asked, or no trustworthy answer at all — an empty page, no row sharing a query word,
+     * or the query's identity words mostly absent.
      */
     searchWeb(args: DuckDuckGoSearchWebArgs): Promise<DuckDuckGoSearchWebResult>;
 
@@ -98641,6 +98643,84 @@ interface ListCoverage {
   }
 }
 
+declare namespace BowmarkProvider_hypersolutions_co {
+  // ── Hyper Solutions — the unit's own declarations, verbatim ──
+interface hypersolutions_coDomain {
+  domain: string;
+  products: string[];
+}
+
+interface hypersolutions_coRequest {
+  id: string;
+  domain: string;
+  products: string[];
+  status: string; // pending, info_needed, approved, denied or revoked
+  grantedDomain: string | null;
+  approvedInstantly: boolean;
+  reason: string | null;
+  requestedAt: string | null;
+  decidedAt: string | null;
+}
+
+interface hypersolutions_coDomainList {
+  domains: hypersolutions_coDomain[];
+  requests: hypersolutions_coRequest[];
+  products: string[];
+  everySiteAllowed: boolean;
+  coverage: ListCoverage;
+}
+
+interface hypersolutions_coListDomainsArgs {
+  domain?: string;
+}
+
+interface hypersolutions_coRequestDomainArgs {
+  domain: string;
+  product: "akamai" | "datadome" | "incapsula" | "kasada";
+  useCase: "price_monitoring" | "travel_aggregation" | "ecommerce" | "scalping" | "market_research" | "personal_project" | "other";
+  notes?: string;
+}
+
+interface hypersolutions_coAsked {
+  domain: string;
+  product: string;
+  outcome: "allowed" | "in_review" | "already_allowed" | "already_asked" | "already_denied"; // the already_ ones sent nothing
+  grantedDomain: string | null;
+  reason: string | null;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Your Hyper Solutions account's allowed domains: list which sites its Akamai, DataDome,
+   * Incapsula and Kasada answers work on, and ask for a new one. Signed-in only.
+   */
+  interface Unit {
+    /**
+     * Lists the sites your Hyper Solutions account is allowed to answer bot checks on, with the
+     * check each covers, and every request made with its status (pending, info_needed, approved,
+     * denied, revoked) and the site's reason. { domain } narrows both to one site. Signed-in only.
+     */
+    listDomains(args?: hypersolutions_coListDomainsArgs, opts?: ConnectionOption): Promise<hypersolutions_coDomainList>;
+
+    /**
+     * Asks Hyper Solutions to allow one more site on your account: { domain, product: "akamai" |
+     * "datadome" | "incapsula" | "kasada", useCase, notes, again }. A well-known site is "allowed"
+     * at once; any other is "in_review" for about 12 hours. Reads the list first and sends nothing
+     * for a site already allowed, already asked for, or denied before (again: true asks once
+     * more). Signed-in only.
+     */
+    requestDomain(args: hypersolutions_coRequestDomainArgs, opts?: ConnectionOption): Promise<hypersolutions_coAsked>;
+  }
+}
+
 declare namespace BowmarkProvider_iberia {
   // ── Iberia — the unit's own declarations, verbatim ──
 // iberia.com's OWN shapes — not a capability contract.
@@ -105629,8 +105709,9 @@ interface investopediaArticle {
    */
   interface Unit {
     /**
-     * Find Investopedia articles and terms whose url slug contains every word of the query, the
-     * page named exactly so first (site search is walled); returns title, url and section.
+     * Find Investopedia articles and terms whose address holds every word of the query in any of
+     * its forms (trading, trade), the page named so first (site search is walled); returns title,
+     * url and section.
      */
     findArticles(args: investopediaFindArgs): Promise<investopediaFindResult>;
 
@@ -122374,6 +122455,60 @@ interface SymbolArgs {
   after?: string; // listSymbolNews: pass the previous answer's coverage.nextCursor to get the rows left.
 }
 
+interface SearchSymbolsArgs {
+  query: string; // A company name or ticker.
+  limit?: number; // Max rows, 1 to 50; default 10.
+  page?: number; // 1 to 10; default 1.
+}
+
+interface SymbolMatch {
+  symbol: string; // Ticker; a non-US listing carries a country prefix, e.g. UK:VUSA.
+  chartingSymbol: string | null;
+  name: string;
+  type: string;
+  exchange: string | null;
+  country: string | null;
+}
+
+interface SymbolMatchPage {
+  results: SymbolMatch[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface WatchlistItem {
+  key: string;
+  symbol: string | null;
+  chartingSymbol: string | null;
+  name: string | null;
+  type: string | null;
+  price: number | null;
+  change: number | null;
+  changePercent: number | null;
+  volume: number | null;
+}
+
+interface Watchlist {
+  id: string;
+  name: string;
+  items: WatchlistItem[];
+}
+
+interface WatchlistEditArgs {
+  symbol: string; // A ticker (US listing) or a chartingSymbol from searchSymbols.
+  watchlistId?: string; // An id from getWatchlist; default the first watchlist.
+}
+
+interface WatchlistChange {
+  watchlistId: string;
+  watchlistName: string;
+  symbol: string;
+  changed: boolean;
+}
+
 interface SymbolNewsPage {
   results: ArticleRow[];
   returned: number;
@@ -122461,11 +122596,23 @@ interface HistoricalPriceRow {
   volume: number | null;
 }
 
-  /**
-   * MarketWatch (Dow Jones) market news, headlines and stock quotes — surveyed, functions not
-   * yet built.
-   */
+  /** MarketWatch (Dow Jones) market news, stock quotes, symbol search and company financials. */
   interface Unit {
+    /** Reads the caller's own MarketWatch watchlists with the instruments in each. */
+    getWatchlist(opts?: ConnectionOption): Promise<Watchlist[]>;
+
+    /** Adds a symbol to the caller's own MarketWatch watchlist. */
+    addToWatchlist(args: WatchlistEditArgs, opts?: ConnectionOption): Promise<WatchlistChange>;
+
+    /** Removes a symbol from the caller's own MarketWatch watchlist. */
+    removeFromWatchlist(args: WatchlistEditArgs, opts?: ConnectionOption): Promise<WatchlistChange>;
+
+    /**
+     * Finds stocks, funds, ETFs and indexes by company name or ticker, with symbol, exchange and
+     * type.
+     */
+    searchSymbols(args: SearchSymbolsArgs): Promise<SymbolMatchPage>;
+
     /**
      * Reads a MarketWatch story with the caller's own sign-in; returns it only when the site marks
      * it unlocked.
@@ -134232,6 +134379,32 @@ interface nextdoorCards {
   coverage: ListCoverage;
 }
 
+interface nextdoorProfileArgs {
+  id: string;
+}
+
+interface nextdoorProfile {
+  id: string;
+  name: string;
+  url: string;
+  biography: string | null;
+  pronouns: string | null;
+  avatarUrl: string | null;
+  hometown: string | null;
+  residentSinceYear: string | null;
+  memberSince: string | null;
+}
+
+interface nextdoorNeighborhoodEventsArgs {
+  limit?: number;
+  after?: string;
+}
+
+interface nextdoorNeighborhoodEvents {
+  events: { id: string; title: string; startsAt: string | null; address: string | null; onlineLink: string | null; url: string | null }[];
+  coverage: ListCoverage;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -134246,6 +134419,12 @@ interface ListCoverage {
    * neighborhood feed, posts and messages through the caller's own sign-in.
    */
   interface Unit {
+    /** Read a neighbor's profile by id, as the signed-in caller. */
+    getProfile(args: nextdoorProfileArgs, opts?: ConnectionOption): Promise<nextdoorProfile>;
+
+    /** List the events in the signed-in caller's neighborhood. */
+    listNeighborhoodEvents(args: nextdoorNeighborhoodEventsArgs, opts?: ConnectionOption): Promise<nextdoorNeighborhoodEvents>;
+
     /** Read the signed-in caller's neighborhood feed as cards (title, text, link, image). */
     getFeed(args: nextdoorFeedArgs, opts?: ConnectionOption): Promise<nextdoorCards>;
 
@@ -157906,6 +158085,12 @@ interface AssembledApplication {
 
 declare namespace BowmarkProvider_rent_com {
   // ── Rent.com — the unit's own declarations, verbatim ──
+interface BedroomRent {
+  bedrooms: number; // 0 means studio
+  priceMin: number;
+  priceMax: number;
+}
+
 interface RentComListing {
   id: string;
   name: string;
@@ -157915,6 +158100,7 @@ interface RentComListing {
   state: string | null;
   zip: string | null;
   propertyType: string | null; // APARTMENTS, CONDOS, HOUSES…
+  rentByBedroom: BedroomRent[]; // Monthly floor plan ranges by bedroom count. Empty when no plans have complete monthly prices.
   priceText: string | null; // as shown, e.g. "$1,250+"
   priceMin: number | null;
   priceMax: number | null;
@@ -157957,8 +158143,9 @@ interface SearchListingsResult {
      * 2500 }`). Returns `total` matches for the city and one page (30; `page` to advance) of
      * listings: name, address, zip, property type, rent range, bed/bath/sqft text, units
      * available, amenities, phone, coordinates and the rent.com link. `bedrooms` is "studio" or
-     * 1-5 and is applied by rent.com; `minPrice`/`maxPrice` filter the returned page by rent
-     * range. An unknown city is an input error.
+     * 1-5 and is applied by rent.com; `minPrice`/`maxPrice` filter by property-wide priceMin and
+     * priceMax. Use rentByBedroom for monthly floor plan prices (0 = studio). An unknown city is
+     * an input error.
      */
     searchListings(args: SearchListingsArgs): Promise<SearchListingsResult>;
   }
@@ -182661,6 +182848,72 @@ interface teslaShopProductDetail {
   image: string | null;
 }
 
+interface teslaAddShopItemArgs {
+  url: string;
+  quantity?: number;
+  sku?: string;
+}
+
+interface teslaCheckoutHandoff {
+  status: "ready_to_checkout" | "needs_login" | "unavailable";
+  url: string; // the https page to open on the site
+  urlKind?: "carries_items" | "signed_in_cart" | "product_page";
+  reason?: string;
+  detail?: string;
+  account: { site: string; [key: string]: unknown };
+  summary?: Record<string, unknown> | null;
+  warnings: string[];
+}
+
+interface teslaCartLine {
+  sku: string;
+  name: string | null;
+  variant: string | null;
+  quantity: number;
+  unitPrice: number | null;
+}
+
+interface teslaShopCart {
+  items: teslaCartLine[];
+  subtotal: number | null;
+  currency: string | null;
+  checkout: teslaCheckoutHandoff;
+}
+
+interface teslaEstimateSolarArgs {
+  state: string;
+  monthlyBill?: number;
+  systemSizeKw?: number;
+}
+
+interface teslaSolarSystem {
+  sizeKw: number;
+  price: number;
+  pricePerWatt: number | null;
+  annualProductionKwh: number | null;
+}
+
+interface teslaPowerwallPrice {
+  powerwalls: number;
+  expansions: number;
+  battery: number | null;
+  gateway: number | null;
+  installation: number | null;
+  bundlingDiscount: number | null;
+  expansionHardware: number | null;
+}
+
+interface teslaSolarEstimate {
+  state: string;
+  currency: string;
+  averageEnergyRate: number | null;
+  annualKwhPerKw: number | null;
+  recommended: teslaSolarSystem | null;
+  systems: teslaSolarSystem[];
+  powerwallPriceParts: teslaPowerwallPrice[];
+  warnings: string[];
+}
+
 interface teslaPlanTripArgs {
   from: string;
   to: string;
@@ -182924,6 +183177,18 @@ interface teslaConfigurator {
      * stock status and image.
      */
     getShopProduct(args: teslaGetShopProductArgs): Promise<teslaShopProductDetail>;
+
+    /**
+     * Adds a shop.tesla.com product to an anonymous cart to check it can be bought, and returns
+     * the cart plus `checkout`: the product page where the person adds it and pays. Never pays.
+     */
+    addShopItemToCart(args: teslaAddShopItemArgs): Promise<teslaShopCart>;
+
+    /**
+     * Prices Tesla solar panels for a US state: each system size with its cash price and yearly
+     * output, Powerwall price parts, and a suggested size for a monthly bill. Before incentives.
+     */
+    estimateSolar(args: teslaEstimateSolarArgs): Promise<teslaSolarEstimate>;
 
     /**
      * Plans a Tesla road trip between two US ZIPs or coordinates for a chosen car: distance, drive
@@ -212185,14 +212450,16 @@ interface YoutubeStreamFormat {
 
 interface YoutubePlayableStream {
   videoId: string;
-  url: string; // signed googlevideo.com file, video + audio together; set it as a <video> src
-  itag: number; // 18 = 360p mp4, the one every ordinary upload carries
+  url: string; // signed googlevideo.com file, a <video> src; the picture alone when `audioUrl` is set
+  itag: number; // 18 = 360p mp4 with sound
   mimeType: string;
   width: number | null;
   height: number | null;
   qualityLabel: string | null;
   durationMs: number | null;
   expiresAt: string; // ISO; the URL stops working then, call again for a fresh one
+  audioUrl: string | null; // the sound, to play beside `url`; null when `url` carries its own
+  hlsUrl: string | null; // picture and sound in one HLS link, for a player that reads HLS
 }
 
 interface YoutubePlaybackFile {
@@ -212411,14 +212678,19 @@ interface ListCoverage {
     listStreamFormats(input: {video: string, limit?: number /* all of them when omitted */, after?: string}): Promise<YoutubeStreamFormat[]>;
 
     /**
-     * A link a plain HTML `<video>` element can play for one ordinary uploaded video: a signed
-     * googlevideo.com file carrying video and audio together (360p mp4 today), valid until
-     * `expiresAt` (about six hours) and playable from any address. `video` is a bare 11-character
-     * id or any watch/shorts/embed/youtu.be URL, as `getTranscript` takes it. The bytes stream
-     * from YouTube straight to whoever plays the link; the call itself moves about 2 KB. Throws
-     * for a video YouTube will not play to anyone, and when no exit was handed a playable file (a
-     * live stream, an age-gated video): fall back to YouTube's own embed player then. Not for
-     * downloading: the link is the stream, not a file Bowmark saves.
+     * Links a plain HTML `<video>` element can play for one ordinary uploaded video: signed
+     * googlevideo.com files, valid until `expiresAt` (about six hours) and playable from any
+     * address. For a few videos YouTube still hands out one file with picture and sound (360p):
+     * then `url` is all there is to play and `audioUrl` is null. For most it no longer does (since
+     * December 2026): then `url` is the picture alone (360p H.264) and `audioUrl` its sound,
+     * played together in a `<video>` and an `<audio>`, or joined by ffmpeg; `hlsUrl` has both in
+     * one link for a player that reads HLS. For a bigger picture take `getPlayback`. `video` is a
+     * bare 11-character id or any watch/shorts/embed/youtu.be URL, as `getTranscript` takes it.
+     * The bytes stream from YouTube straight to whoever plays the link; the call itself moves
+     * about 10 KB. Throws for a video YouTube will not play to anyone, and when YouTube hands out
+     * no whole file (a live stream, an age-gated video, one made for kids): fall back to YouTube's
+     * own embed player then. Not for downloading: the link is the stream, not a file Bowmark
+     * saves.
      */
     getPlayableStream(input: {video: string}): Promise<YoutubePlayableStream>;
 
@@ -212434,14 +212706,15 @@ interface ListCoverage {
      * `player.mount(box, menu, { mode, quality })` plays any of these and keeps a pair in sync (a
      * jig helper, not a library function). The file URLs play from any address, need no particular
      * Referer, and expire at `expiresAt` (about six hours). The bytes go from YouTube straight to
-     * the player; the call moves about 5 KB. A live, age-gated, region- or members-blocked video
+     * the player; the call moves about 12 KB. A live, age-gated, region- or members-blocked video
      * comes back with empty `files`, the embed, and a `warnings` line saying why. Throws only for
-     * a removed or private video. `getPlayableStream` is the one-call shortcut to the 360p muxed
-     * file. Without a token, `videoOnly` and `audioOnly` files stop after about the first minute
-     * of media (YouTube refuses later ranges); Bowmark Buddy passes `poToken` and `visitorData`, a
-     * proof-of-origin token minted in the person's own Chrome, and then every file plays whole,
-     * but only from that Chrome (the URLs are signed to its address). Anything wrong with the
-     * token falls back to the tokenless menu.
+     * a removed or private video. `getPlayableStream` is the one-call shortcut to one small
+     * picture (360p) with its sound. The files play whole for most videos; where YouTube hands out
+     * none that does (videos made for kids), a `warnings` line says that `videoOnly` and
+     * `audioOnly` may stop after about the first minute. Bowmark Buddy passes `poToken` and
+     * `visitorData`, a proof-of-origin token minted in the person's own Chrome, and its files play
+     * only from that Chrome (the URLs are signed to its address). Anything wrong with the token
+     * falls back to the menu without one.
      */
     getPlayback(input: {video: string, poToken?: string, visitorData?: string}): Promise<YoutubePlayback>;
 
@@ -1259491,6 +1259764,7 @@ interface BowmarkProviders {
   hunter: BowmarkProvider_hunter.Unit;
   hustle: BowmarkProvider_hustle.Unit;
   hyatt: BowmarkProvider_hyatt.Unit;
+  hypersolutions_co: BowmarkProvider_hypersolutions_co.Unit;
   iberia: BowmarkProvider_iberia.Unit;
   ibuypower: BowmarkProvider_ibuypower.Unit;
   icims: BowmarkProvider_icims.Unit;

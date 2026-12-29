@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: b4fc6113c1c0f78868b2b454174125e8f4569107e8bdbe0564ad38b7e430333a
-// 8788 checked, 20 unchecked.
+// Manifest version: 63e2e68e02111448d3cd8277ca4afd77d3c25c4239632b21165514f28fc62099
+// 8798 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "b4fc6113c1c0f78868b2b454174125e8f4569107e8bdbe0564ad38b7e430333a",
+  "version": "63e2e68e02111448d3cd8277ca4afd77d3c25c4239632b21165514f28fc62099",
   "units": {
     "address_validation": {
       "defs": {
@@ -138565,6 +138565,167 @@ export const VALIDATORS: ValidatorTable = {
         "confirmSignup": "4f9c7ed86aad8555"
       }
     },
+    "providers.hypersolutions_co": {
+      "defs": {
+        "hypersolutions_coListDomainsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "domain",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "hypersolutions_coRequestDomainArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "domain",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "product",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "akamai"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "datadome"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "incapsula"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "kasada"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "useCase",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "price_monitoring"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "travel_aggregation"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "ecommerce"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "scalping"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "market_research"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "personal_project"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "other"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "notes",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listDomains": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "hypersolutions_coListDomainsArgs"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "requestDomain": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "hypersolutions_coRequestDomainArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "listDomains": "4262db6cc3a1ff16",
+        "requestDomain": "34b94f100783689c"
+      }
+    },
     "providers.iberia": {
       "defs": {
         "SearchLocationsArgs": {
@@ -177512,6 +177673,32 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "SearchSymbolsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SymbolArgs": {
           "k": "object",
           "props": [
@@ -177537,9 +177724,117 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "WatchlistEditArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "symbol",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "watchlistId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "getWatchlist": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "addToWatchlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "WatchlistEditArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "removeFromWatchlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "WatchlistEditArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "searchSymbols": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchSymbolsArgs"
+            },
+            "optional": false
+          }
+        ],
         "getArticleFullText": [
           {
             "name": "args",
@@ -177743,28 +178038,32 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getArticleFullText": "98b01785686f173a",
-        "listArticlesByAuthor": "f97d062abdfc5b50",
-        "getAuthor": "5aa5c24349e1e86b",
-        "getEarningsCalendar": "6fa9f7b0e8c0802f",
-        "listSections": "9468a4812e645f3b",
-        "listArticles": "bfc10a7dd6dd2ee0",
-        "getArticle": "8b8c7f71b3f5c84f",
-        "listHeadlines": "2172c14735900019",
-        "getQuote": "44b686c527a0fe64",
-        "listQuotes": "6a412715d11c1ad5",
-        "listMarketIndices": "cc292060bb7ef373",
-        "searchArticles": "a0a18292890012a0",
-        "getMarketData": "74226f3809d5b351",
-        "getEconomicCalendar": "086ab6d1f67bbd9d",
-        "listMovers": "ee388081a49ee6d9",
-        "listSymbolNews": "6afe11a10af8f2d3",
-        "getStockProfile": "59a09a0388f39d0c",
-        "getFinancials": "c0a021ba1948c2ef",
-        "getHistoricalPrices": "52597470eaad7c84",
-        "getAnalystEstimates": "6565d4c91b2ea540",
-        "signup": "1351790b98e98eb2",
-        "confirmSignup": "af0983bb4da23928"
+        "getWatchlist": "f2238986870b2527",
+        "addToWatchlist": "b68ab84e1fbf5618",
+        "removeFromWatchlist": "b68ab84e1fbf5618",
+        "searchSymbols": "054eb3946362f759",
+        "getArticleFullText": "eab57853aa86169b",
+        "listArticlesByAuthor": "782000fba261b877",
+        "getAuthor": "681bf78e1ef44952",
+        "getEarningsCalendar": "b467ee6e6dc4e21f",
+        "listSections": "b5eac11935a37bea",
+        "listArticles": "a78aa1b87ee01d7d",
+        "getArticle": "0f9ab5c0cd2cebc3",
+        "listHeadlines": "17df8c038b5e13fc",
+        "getQuote": "358c8f3188d15698",
+        "listQuotes": "4a7df3009c039e48",
+        "listMarketIndices": "788a05dbe083edd5",
+        "searchArticles": "0548c81ac8ec1e0f",
+        "getMarketData": "5a3b066936e64025",
+        "getEconomicCalendar": "6bd67b3b14acf3ae",
+        "listMovers": "6eb213c20db839ba",
+        "listSymbolNews": "888747ef692a1fcb",
+        "getStockProfile": "6232befc075989f4",
+        "getFinancials": "631c2209d7e4520d",
+        "getHistoricalPrices": "41bae47a23d6c628",
+        "getAnalystEstimates": "f5af609800b090d2",
+        "signup": "db5f825a8e6b4e68",
+        "confirmSignup": "41324e20c6a49d3f"
       }
     },
     "providers.marks": {
@@ -195229,7 +195528,38 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "nextdoorNeighborhoodEventsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "nextdoorPostArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "nextdoorProfileArgs": {
           "k": "object",
           "props": [
             {
@@ -195288,6 +195618,64 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nextdoorProfileArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listNeighborhoodEvents": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nextdoorNeighborhoodEventsArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getFeed": [
           {
             "name": "args",
@@ -195497,20 +195885,22 @@ export const VALIDATORS: ValidatorTable = {
         "listDirectories": []
       },
       "digests": {
-        "getFeed": "8e58696096073c83",
-        "getPost": "2b76231e896e8e4e",
-        "searchPosts": "63e9e5c48567f22e",
-        "searchForSale": "63e9e5c48567f22e",
-        "findCity": "74ce46e13642f52f",
-        "getCity": "76a6b23cd4e8211f",
-        "listNeighborhoods": "a85d9ad2e1b26b51",
-        "getNeighborhood": "e178efc988df3a52",
-        "listRecommendationTopics": "09c2295aac7ad7ed",
-        "getLocalRecommendations": "faaa41ebbbf402d7",
-        "searchBusinesses": "d374221bf502b1da",
-        "getBusinessPage": "4dc1b2fc25f62157",
-        "listEvents": "53cb4818ff3f2502",
-        "listDirectories": "41d480e271f6595c"
+        "getProfile": "67c9c75ebeda3fc4",
+        "listNeighborhoodEvents": "231866a31d6509e5",
+        "getFeed": "cbb650e5a7adef1b",
+        "getPost": "9acc7c4c42bfa641",
+        "searchPosts": "085e2e4878b7f4b9",
+        "searchForSale": "085e2e4878b7f4b9",
+        "findCity": "ce15345fe69dd989",
+        "getCity": "67ce5788a31160d3",
+        "listNeighborhoods": "5dbca5ee5b014828",
+        "getNeighborhood": "70163f54344106fd",
+        "listRecommendationTopics": "b7fdb98cb5d9d416",
+        "getLocalRecommendations": "8a4ab553778ab674",
+        "searchBusinesses": "2c7c4c4d64eacc90",
+        "getBusinessPage": "63a316be934c6bb5",
+        "listEvents": "94a2cc9cf4b23a0f",
+        "listDirectories": "28c2cc761a047744"
       }
     },
     "providers.nfa_futures_org": {
@@ -231333,7 +231723,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchListings": "fb82bab9d79f345a"
+        "searchListings": "e761cbc5e15eb287"
       }
     },
     "providers.rentmanager": {
@@ -265678,6 +266068,32 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.tesla": {
       "defs": {
+        "teslaAddShopItemArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "quantity",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sku",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "teslaEstimatePriceArgs": {
           "k": "object",
           "props": [
@@ -265724,6 +266140,32 @@ export const VALIDATORS: ValidatorTable = {
                 "of": {
                   "k": "string"
                 }
+              },
+              "optional": true
+            }
+          ]
+        },
+        "teslaEstimateSolarArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "monthlyBill",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "systemSizeKw",
+              "schema": {
+                "k": "number"
               },
               "optional": true
             }
@@ -266087,6 +266529,26 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "addShopItemToCart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "teslaAddShopItemArgs"
+            },
+            "optional": false
+          }
+        ],
+        "estimateSolar": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "teslaEstimateSolarArgs"
+            },
+            "optional": false
+          }
+        ],
         "planTrip": [
           {
             "name": "args",
@@ -266159,20 +266621,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getConfiguratorOptions": "fd1fe99c7838dcfa",
-        "estimatePrice": "91f3595ad00f7dd7",
-        "getInventoryVehicle": "b21f18eb6ccc3c67",
-        "searchSupport": "b77af7b29abf1ded",
-        "listEvents": "b9249a31e01f520f",
-        "listShopProducts": "d1014e3b3e563236",
-        "getShopProduct": "2e80299f3255d79a",
-        "planTrip": "9e55e91259f6b36a",
-        "getSupportArticle": "f5ba04235d577ebb",
-        "listBlogPosts": "fb7382afe544480d",
-        "listModels": "e42e2bcac649961f",
-        "getLocation": "8f05037c42b5d49c",
-        "findLocations": "9c832c8a2d5a6dff",
-        "searchInventory": "5b6e85b877f9409c"
+        "getConfiguratorOptions": "b78ae657e7b9f454",
+        "estimatePrice": "95bb05a5d8363233",
+        "getInventoryVehicle": "1dea485b949bfcec",
+        "searchSupport": "7ef9d15a427f5d0d",
+        "listEvents": "a161a180a99e9a2e",
+        "listShopProducts": "2bf461166953eaec",
+        "getShopProduct": "9281039409ef14b5",
+        "addShopItemToCart": "f587ffd4ac2b9f04",
+        "estimateSolar": "cc590dff8f5b4fa4",
+        "planTrip": "3051efc60b3935bb",
+        "getSupportArticle": "0469bdb25687d940",
+        "listBlogPosts": "658faad2e62ef8c5",
+        "listModels": "5bb5f70ccf5899ee",
+        "getLocation": "0bab322488f2243a",
+        "findLocations": "bf9d1c277448f4f6",
+        "searchInventory": "c3cb058b222dbe48"
       }
     },
     "providers.texas_gov": {
@@ -312029,57 +312493,57 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "4ba74eb62e982538",
-        "suggestSearches": "eb28c942f4dae1b2",
-        "getDislikes": "c8e5be1431f44436",
-        "embeddable": "5f950c25f332ac50",
-        "getTranscript": "d38fc984071dcee5",
-        "findChannel": "a643138b1f138e9f",
-        "getVideo": "fef5c92175478865",
-        "listComments": "79e49797903c3839",
-        "listCommentReplies": "072585533e31ceeb",
-        "commentsPage": "036c7433d445a469",
-        "listRelatedVideos": "248f60f6a112122c",
-        "listChapters": "b7fcf2158fa575e8",
-        "getLiveChat": "3593e7417838acbf",
-        "listCaptionTracks": "61c44a1aadd8a9e8",
-        "listStreamFormats": "04b2029b0e1ee15f",
-        "getPlayableStream": "93e7a599d5c0adea",
-        "getPlayback": "49af5d5fde27c314",
-        "listHashtagVideos": "657bc0dc43ffe0a0",
-        "getChannel": "dbc352ef829fed5a",
-        "listChannelVideos": "02c054e888bdb794",
-        "listChannelShorts": "d9dcc2273737488d",
-        "listChannelLiveStreams": "66cdfb611fda8b54",
-        "listChannelPlaylists": "e8f3b342f1d0a9f4",
-        "listChannelPosts": "a46f3c64f585606e",
-        "searchWithinChannel": "2650f079ccb07bc4",
-        "getPlaylist": "f95d14e80d46e94b",
-        "listPlaylistVideos": "d3c28dd21165ac17",
-        "listHomeFeed": "c9b0d06720565b5c",
-        "homeFeedPage": "23edd584910d8598",
-        "listWatchLater": "96553a2e516812d7",
-        "listLikedVideos": "96553a2e516812d7",
-        "listWatchHistory": "96553a2e516812d7",
-        "createPlaylist": "01d6b822545b11eb",
-        "createChannel": "efa03da4203593dd",
-        "addToPlaylist": "c3131ed99524e629",
-        "removeFromPlaylist": "c3131ed99524e629",
-        "updatePlaylist": "a5727252489a3ee2",
-        "deletePlaylist": "e1a20a5336b96652",
-        "listSubscriptions": "b827b42d2803bd8e",
-        "subscribeToChannel": "59af71fda03bdab5",
-        "likeVideo": "e23a5d7abb38ad6e",
-        "markWatched": "db1e924aea3833e1",
-        "postComment": "d081204b2173ac10",
-        "replyToComment": "43ecb39aca535db4",
-        "deleteComment": "e7ba704f73653ec1",
-        "listMyVideos": "7609fba0ccbb3c95",
-        "uploadVideo": "8dd95c1a5f35c530",
-        "updateVideo": "05b51f38baca42b2",
-        "setThumbnail": "39713ce3383f70e4",
-        "deleteVideo": "cf38e438c39223e1",
-        "login": "7796fbe1517f4df6"
+        "search": "820834bf7d830d23",
+        "suggestSearches": "079cd86e287de62d",
+        "getDislikes": "d0f27169a1634275",
+        "embeddable": "84b4375210c62722",
+        "getTranscript": "115d237071d61aab",
+        "findChannel": "439a58dc92268d58",
+        "getVideo": "873d5b6fef3097fc",
+        "listComments": "5f28eb191449885a",
+        "listCommentReplies": "c00958baa253fa97",
+        "commentsPage": "12ed5ababec1f9bf",
+        "listRelatedVideos": "b2ccc39fdb8c5404",
+        "listChapters": "c74262e7e73c0930",
+        "getLiveChat": "fe405b65e123594a",
+        "listCaptionTracks": "7e99e75f4d291ea3",
+        "listStreamFormats": "84014dfffa50ce33",
+        "getPlayableStream": "35719dd428ebdfe3",
+        "getPlayback": "bf6cecc0e4a3480b",
+        "listHashtagVideos": "2bfb05e184e39636",
+        "getChannel": "000b8ede3e822a12",
+        "listChannelVideos": "51d3e75136900187",
+        "listChannelShorts": "323f4e46b069f676",
+        "listChannelLiveStreams": "98da359cd1091f49",
+        "listChannelPlaylists": "1b560633cbbbab29",
+        "listChannelPosts": "3db140e867dec700",
+        "searchWithinChannel": "ca43d3d12f2ed63e",
+        "getPlaylist": "48abbc77605b91c2",
+        "listPlaylistVideos": "0b05855bba112f7b",
+        "listHomeFeed": "329fbdac428a806a",
+        "homeFeedPage": "8150c75ab260ba59",
+        "listWatchLater": "b181c52b7812e965",
+        "listLikedVideos": "b181c52b7812e965",
+        "listWatchHistory": "b181c52b7812e965",
+        "createPlaylist": "b88119302fa1eb26",
+        "createChannel": "04a40fdefe2450cb",
+        "addToPlaylist": "b96e869a117ca1ce",
+        "removeFromPlaylist": "b96e869a117ca1ce",
+        "updatePlaylist": "82325980bd2b160a",
+        "deletePlaylist": "041d48aaea62cd43",
+        "listSubscriptions": "344dee0747ed61e5",
+        "subscribeToChannel": "4d031fb75b87ce85",
+        "likeVideo": "83f7336cf3dd6413",
+        "markWatched": "73637974ba33f1de",
+        "postComment": "1dc65413b7dc24b7",
+        "replyToComment": "629b81966e04aaf4",
+        "deleteComment": "e540964652a490f6",
+        "listMyVideos": "12ab200bc0111044",
+        "uploadVideo": "6abc621d50975ca5",
+        "updateVideo": "efb43b491f8eda39",
+        "setThumbnail": "92629464c930b280",
+        "deleteVideo": "58651f7c2faccb25",
+        "login": "37353b17381f9130"
       }
     },
     "providers.zapopan_gob_mx": {

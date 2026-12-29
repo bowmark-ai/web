@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b4fc6113c1c0f78868b2b454174125e8f4569107e8bdbe0564ad38b7e430333a
-# 103 capabilities, 1371 providers, 8788 typed functions, 20 refused.
+# Manifest version: 63e2e68e02111448d3cd8277ca4afd77d3c25c4239632b21165514f28fc62099
+# 103 capabilities, 1372 providers, 8798 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -68010,6 +68010,52 @@ class Prv_hyatt_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_hypersolutions_co_hypersolutions_coListDomainsArgs_In(TypedDict):
+    domain: NotRequired[str]
+
+class Prv_hypersolutions_co_hypersolutions_coDomainList_Out(TypedDict):
+    domains: list[Prv_hypersolutions_co_hypersolutions_coDomain_Out]
+    requests: list[Prv_hypersolutions_co_hypersolutions_coRequest_Out]
+    products: list[str]
+    everySiteAllowed: bool
+    coverage: Prv_hypersolutions_co_ListCoverage_Out
+
+class Prv_hypersolutions_co_hypersolutions_coDomain_Out(TypedDict):
+    domain: str
+    products: list[str]
+
+class Prv_hypersolutions_co_hypersolutions_coRequest_Out(TypedDict):
+    id: str
+    domain: str
+    products: list[str]
+    status: str
+    grantedDomain: str | None
+    approvedInstantly: bool
+    reason: str | None
+    requestedAt: str | None
+    decidedAt: str | None
+
+class Prv_hypersolutions_co_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_hypersolutions_co_hypersolutions_coRequestDomainArgs_In(TypedDict):
+    domain: str
+    product: Literal["akamai"] | Literal["datadome"] | Literal["incapsula"] | Literal["kasada"]
+    useCase: Literal["price_monitoring"] | Literal["travel_aggregation"] | Literal["ecommerce"] | Literal["scalping"] | Literal["market_research"] | Literal["personal_project"] | Literal["other"]
+    notes: NotRequired[str]
+
+class Prv_hypersolutions_co_hypersolutions_coAsked_Out(TypedDict):
+    domain: str
+    product: str
+    outcome: Literal["allowed"] | Literal["in_review"] | Literal["already_allowed"] | Literal["already_asked"] | Literal["already_denied"]
+    grantedDomain: str | None
+    reason: str | None
+
 class Prv_iberia_SearchLocationsArgs_In(TypedDict):
     query: NotRequired[str]
     country: NotRequired[str]
@@ -84431,6 +84477,53 @@ class Prv_marketplace_visualstudio_marketplaceSearchResult_Out(TypedDict):
     averageRating: float | None
     ratingCount: float
 
+class Prv_marketwatch_Watchlist_Out(TypedDict):
+    id: str
+    name: str
+    items: list[Prv_marketwatch_WatchlistItem_Out]
+
+class Prv_marketwatch_WatchlistItem_Out(TypedDict):
+    key: str
+    symbol: str | None
+    chartingSymbol: str | None
+    name: str | None
+    type: str | None
+    price: float | None
+    change: float | None
+    changePercent: float | None
+    volume: float | None
+
+class Prv_marketwatch_WatchlistEditArgs_In(TypedDict):
+    symbol: str
+    watchlistId: NotRequired[str]
+
+class Prv_marketwatch_WatchlistChange_Out(TypedDict):
+    watchlistId: str
+    watchlistName: str
+    symbol: str
+    changed: bool
+
+class Prv_marketwatch_SearchSymbolsArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_marketwatch_SymbolMatchPage_Out(TypedDict):
+    results: list[Prv_marketwatch_SymbolMatch_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_marketwatch_SymbolMatch_Out(TypedDict):
+    symbol: str
+    chartingSymbol: str | None
+    name: str
+    type: str
+    exchange: str | None
+    country: str | None
+
 class Prv_marketwatch_GetArticleArgs_In(TypedDict):
     url: str
 
@@ -92742,6 +92835,44 @@ class Prv_newyorkpost_NypostHoroscope_Out(TypedDict):
     today: str
     yesterday: NotRequired[str]
 
+class Prv_nextdoor_nextdoorProfileArgs_In(TypedDict):
+    id: str
+
+class Prv_nextdoor_nextdoorProfile_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    biography: str | None
+    pronouns: str | None
+    avatarUrl: str | None
+    hometown: str | None
+    residentSinceYear: str | None
+    memberSince: str | None
+
+class Prv_nextdoor_nextdoorNeighborhoodEventsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_nextdoor_nextdoorNeighborhoodEvents_Out(TypedDict):
+    events: list[Prv_nextdoor_nextdoorNeighborhoodEvents_Out_events_item_Out]
+    coverage: Prv_nextdoor_ListCoverage_Out
+
+class Prv_nextdoor_nextdoorNeighborhoodEvents_Out_events_item_Out(TypedDict):
+    id: str
+    title: str
+    startsAt: str | None
+    address: str | None
+    onlineLink: str | None
+    url: str | None
+
+class Prv_nextdoor_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_nextdoor_nextdoorFeedArgs_In(TypedDict):
     limit: NotRequired[float]
     after: NotRequired[str]
@@ -92761,14 +92892,6 @@ class Prv_nextdoor_nextdoorCard_Out(TypedDict):
     currency: str | None
     isFree: bool | None
     isSold: bool | None
-
-class Prv_nextdoor_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_nextdoor_nextdoorPostArgs_In(TypedDict):
     id: str
@@ -109546,6 +109669,7 @@ class Prv_rent_com_RentComListing_Out(TypedDict):
     state: str | None
     zip: str | None
     propertyType: str | None
+    rentByBedroom: list[Prv_rent_com_BedroomRent_Out]
     priceText: str | None
     priceMin: float | None
     priceMax: float | None
@@ -109559,6 +109683,11 @@ class Prv_rent_com_RentComListing_Out(TypedDict):
     phone: str | None
     lat: float | None
     lng: float | None
+
+class Prv_rent_com_BedroomRent_Out(TypedDict):
+    bedrooms: float
+    priceMin: float
+    priceMax: float
 
 class Prv_rentmanager_SearchIntegrationsArgs_In(TypedDict):
     query: NotRequired[str]
@@ -126714,6 +126843,64 @@ class Prv_tesla_teslaShopProductDetail_Out(TypedDict):
     currency: str | None
     inStock: bool | None
     image: str | None
+
+class Prv_tesla_teslaAddShopItemArgs_In(TypedDict):
+    url: str
+    quantity: NotRequired[float]
+    sku: NotRequired[str]
+
+class Prv_tesla_teslaShopCart_Out(TypedDict):
+    items: list[Prv_tesla_teslaCartLine_Out]
+    subtotal: float | None
+    currency: str | None
+    checkout: Prv_tesla_teslaCheckoutHandoff_Out
+
+class Prv_tesla_teslaCartLine_Out(TypedDict):
+    sku: str
+    name: str | None
+    variant: str | None
+    quantity: float
+    unitPrice: float | None
+
+class Prv_tesla_teslaCheckoutHandoff_Out(TypedDict):
+    status: Literal["ready_to_checkout"] | Literal["needs_login"] | Literal["unavailable"]
+    url: str
+    urlKind: NotRequired[Literal["carries_items"] | Literal["signed_in_cart"] | Literal["product_page"]]
+    reason: NotRequired[str]
+    detail: NotRequired[str]
+    account: Mapping[str, Any]
+    summary: NotRequired[Mapping[str, Any] | None]
+    warnings: list[str]
+
+class Prv_tesla_teslaEstimateSolarArgs_In(TypedDict):
+    state: str
+    monthlyBill: NotRequired[float]
+    systemSizeKw: NotRequired[float]
+
+class Prv_tesla_teslaSolarEstimate_Out(TypedDict):
+    state: str
+    currency: str
+    averageEnergyRate: float | None
+    annualKwhPerKw: float | None
+    recommended: Prv_tesla_teslaSolarSystem_Out | None
+    systems: list[Prv_tesla_teslaSolarSystem_Out]
+    powerwallPriceParts: list[Prv_tesla_teslaPowerwallPrice_Out]
+    warnings: list[str]
+
+class Prv_tesla_teslaSolarSystem_Out(TypedDict):
+    sizeKw: float
+    price: float
+    pricePerWatt: float | None
+    annualProductionKwh: float | None
+
+class Prv_tesla_teslaPowerwallPrice_Out(TypedDict):
+    powerwalls: float
+    expansions: float
+    battery: float | None
+    gateway: float | None
+    installation: float | None
+    bundlingDiscount: float | None
+    expansionHardware: float | None
 
 Prv_tesla_teslaPlanTripArgs_In = TypedDict(
     "Prv_tesla_teslaPlanTripArgs_In",
@@ -147444,6 +147631,8 @@ class Prv_youtube_YoutubePlayableStream_Out(TypedDict):
     qualityLabel: str | None
     durationMs: float | None
     expiresAt: str
+    audioUrl: str | None
+    hlsUrl: str | None
 
 class Prv_youtube_getPlayback_input_In(TypedDict):
     video: str
@@ -169157,10 +169346,12 @@ class Prv_duckduckgo(Protocol):
         before answering. Optional `region` ("us-en", "uk-en", "wt-wt"…), `safeSearch` and
         `time` filters; pass the returned `next` back as `cursor` for the following page
         (DuckDuckGo mostly keeps later web pages for a real browser and then the call says so:
-        for more rows use bowmark.search.web). `coverage` says whether DuckDuckGo holds more
-        than these rows. `substituted` is true when these rows look like an answer to a
-        different query than the one asked, or no trustworthy answer at all — an empty page, no
-        row sharing a query word, or the query's identity words mostly absent.
+        for more rows use bowmark.search.web). Quotes, `site:`, `filetype:`, `intitle:` and
+        `inurl:` are checked on the rows for the plain words, so such a search returns fewer.
+        `coverage` says whether DuckDuckGo holds more than these rows. `substituted` is true
+        when these rows look like an answer to a different query than the one asked, or no
+        trustworthy answer at all — an empty page, no row sharing a query word, or the query's
+        identity words mostly absent.
         """
 
     async def searchVideos(self, args: Prv_duckduckgo_SearchVideosArgs_In, /) -> Prv_duckduckgo_SearchVideosResult_Out:
@@ -179996,6 +180187,26 @@ class Prv_hyatt(Protocol):
         `code`, the email's verification `link`, or the person's `phone`.
         """
 
+class Prv_hypersolutions_co(Protocol):
+    """Your Hyper Solutions account's allowed domains: list which sites its Akamai, DataDome,
+    Incapsula and Kasada answers work on, and ask for a new one. Signed-in only.
+    """
+
+    async def listDomains(self, args: Prv_hypersolutions_co_hypersolutions_coListDomainsArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_hypersolutions_co_hypersolutions_coDomainList_Out:
+        """Lists the sites your Hyper Solutions account is allowed to answer bot checks on, with
+        the check each covers, and every request made with its status (pending, info_needed,
+        approved, denied, revoked) and the site's reason. { domain } narrows both to one site.
+        Signed-in only.
+        """
+
+    async def requestDomain(self, args: Prv_hypersolutions_co_hypersolutions_coRequestDomainArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hypersolutions_co_hypersolutions_coAsked_Out:
+        """Asks Hyper Solutions to allow one more site on your account: { domain, product: "akamai"
+        | "datadome" | "incapsula" | "kasada", useCase, notes, again }. A well-known site is
+        "allowed" at once; any other is "in_review" for about 12 hours. Reads the list first and
+        sends nothing for a site already allowed, already asked for, or denied before (again:
+        true asks once more). Signed-in only.
+        """
+
 class Prv_iberia(Protocol):
     """Iberia (iberia.com), the Spanish airline — look up the cities and airports Iberia flies
     from and to, with their IATA codes and countries.
@@ -182107,8 +182318,9 @@ class Prv_investopedia(Protocol):
     """
 
     async def findArticles(self, args: Prv_investopedia_investopediaFindArgs_In, /) -> Prv_investopedia_investopediaFindResult_Out:
-        """Find Investopedia articles and terms whose url slug contains every word of the query,
-        the page named exactly so first (site search is walled); returns title, url and section.
+        """Find Investopedia articles and terms whose address holds every word of the query in any
+        of its forms (trading, trade), the page named so first (site search is walled); returns
+        title, url and section.
         """
 
     async def getArticle(self, args: Prv_investopedia_investopediaGetArgs_In, /) -> Prv_investopedia_investopediaArticle_Out:
@@ -187559,9 +187771,21 @@ class Prv_marketplace_visualstudio(Protocol):
         """
 
 class Prv_marketwatch(Protocol):
-    """MarketWatch (Dow Jones) market news, headlines and stock quotes — surveyed, functions
-    not yet built.
-    """
+    """MarketWatch (Dow Jones) market news, stock quotes, symbol search and company financials."""
+
+    async def getWatchlist(self, opts: ConnectionOption | None = None, /) -> list[Prv_marketwatch_Watchlist_Out]:
+        """Reads the caller's own MarketWatch watchlists with the instruments in each."""
+
+    async def addToWatchlist(self, args: Prv_marketwatch_WatchlistEditArgs_In, opts: ConnectionOption | None = None, /) -> Prv_marketwatch_WatchlistChange_Out:
+        """Adds a symbol to the caller's own MarketWatch watchlist."""
+
+    async def removeFromWatchlist(self, args: Prv_marketwatch_WatchlistEditArgs_In, opts: ConnectionOption | None = None, /) -> Prv_marketwatch_WatchlistChange_Out:
+        """Removes a symbol from the caller's own MarketWatch watchlist."""
+
+    async def searchSymbols(self, args: Prv_marketwatch_SearchSymbolsArgs_In, /) -> Prv_marketwatch_SymbolMatchPage_Out:
+        """Finds stocks, funds, ETFs and indexes by company name or ticker, with symbol, exchange
+        and type.
+        """
 
     async def getArticleFullText(self, args: Prv_marketwatch_GetArticleArgs_In, opts: ConnectionOption | None = None, /) -> Prv_marketwatch_Article_Out:
         """Reads a MarketWatch story with the caller's own sign-in; returns it only when the site
@@ -191055,6 +191279,12 @@ class Prv_nextdoor(Protocol):
     """Nextdoor: public city, neighborhood, local-recommendation and business-page reads; the
     neighborhood feed, posts and messages through the caller's own sign-in.
     """
+
+    async def getProfile(self, args: Prv_nextdoor_nextdoorProfileArgs_In, opts: ConnectionOption | None = None, /) -> Prv_nextdoor_nextdoorProfile_Out:
+        """Read a neighbor's profile by id, as the signed-in caller."""
+
+    async def listNeighborhoodEvents(self, args: Prv_nextdoor_nextdoorNeighborhoodEventsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_nextdoor_nextdoorNeighborhoodEvents_Out:
+        """List the events in the signed-in caller's neighborhood."""
 
     async def getFeed(self, args: Prv_nextdoor_nextdoorFeedArgs_In, opts: ConnectionOption | None = None, /) -> Prv_nextdoor_nextdoorCards_Out:
         """Read the signed-in caller's neighborhood feed as cards (title, text, link, image)."""
@@ -198315,8 +198545,9 @@ class Prv_rent_com(Protocol):
         maxPrice: 2500 }`). Returns `total` matches for the city and one page (30; `page` to
         advance) of listings: name, address, zip, property type, rent range, bed/bath/sqft text,
         units available, amenities, phone, coordinates and the rent.com link. `bedrooms` is
-        "studio" or 1-5 and is applied by rent.com; `minPrice`/`maxPrice` filter the returned
-        page by rent range. An unknown city is an input error.
+        "studio" or 1-5 and is applied by rent.com; `minPrice`/`maxPrice` filter by
+        property-wide priceMin and priceMax. Use rentByBedroom for monthly floor plan prices (0
+        = studio). An unknown city is an input error.
         """
 
 class Prv_rentmanager(Protocol):
@@ -205659,6 +205890,18 @@ class Prv_tesla(Protocol):
     async def getShopProduct(self, args: Prv_tesla_teslaGetShopProductArgs_In, /) -> Prv_tesla_teslaShopProductDetail_Out:
         """Reads one Tesla Shop product by the url listShopProducts returns: name, description,
         price, stock status and image.
+        """
+
+    async def addShopItemToCart(self, args: Prv_tesla_teslaAddShopItemArgs_In, /) -> Prv_tesla_teslaShopCart_Out:
+        """Adds a shop.tesla.com product to an anonymous cart to check it can be bought, and
+        returns the cart plus `checkout`: the product page where the person adds it and pays.
+        Never pays.
+        """
+
+    async def estimateSolar(self, args: Prv_tesla_teslaEstimateSolarArgs_In, /) -> Prv_tesla_teslaSolarEstimate_Out:
+        """Prices Tesla solar panels for a US state: each system size with its cash price and
+        yearly output, Powerwall price parts, and a suggested size for a monthly bill. Before
+        incentives.
         """
 
     async def planTrip(self, args: Prv_tesla_teslaPlanTripArgs_In, /) -> Prv_tesla_teslaTrip_Out:
@@ -215158,15 +215401,19 @@ class Prv_youtube(Protocol):
         """
 
     async def getPlayableStream(self, input: Prv_youtube_getPlayableStream_input_In, /) -> Prv_youtube_YoutubePlayableStream_Out:
-        """A link a plain HTML `<video>` element can play for one ordinary uploaded video: a signed
-        googlevideo.com file carrying video and audio together (360p mp4 today), valid until
-        `expiresAt` (about six hours) and playable from any address. `video` is a bare
-        11-character id or any watch/shorts/embed/youtu.be URL, as `getTranscript` takes it. The
-        bytes stream from YouTube straight to whoever plays the link; the call itself moves
-        about 2 KB. Throws for a video YouTube will not play to anyone, and when no exit was
-        handed a playable file (a live stream, an age-gated video): fall back to YouTube's own
-        embed player then. Not for downloading: the link is the stream, not a file Bowmark
-        saves.
+        """Links a plain HTML `<video>` element can play for one ordinary uploaded video: signed
+        googlevideo.com files, valid until `expiresAt` (about six hours) and playable from any
+        address. For a few videos YouTube still hands out one file with picture and sound
+        (360p): then `url` is all there is to play and `audioUrl` is null. For most it no longer
+        does (since December 2026): then `url` is the picture alone (360p H.264) and `audioUrl`
+        its sound, played together in a `<video>` and an `<audio>`, or joined by ffmpeg;
+        `hlsUrl` has both in one link for a player that reads HLS. For a bigger picture take
+        `getPlayback`. `video` is a bare 11-character id or any watch/shorts/embed/youtu.be URL,
+        as `getTranscript` takes it. The bytes stream from YouTube straight to whoever plays the
+        link; the call itself moves about 10 KB. Throws for a video YouTube will not play to
+        anyone, and when YouTube hands out no whole file (a live stream, an age-gated video, one
+        made for kids): fall back to YouTube's own embed player then. Not for downloading: the
+        link is the stream, not a file Bowmark saves.
         """
 
     async def getPlayback(self, input: Prv_youtube_getPlayback_input_In, /) -> Prv_youtube_YoutubePlayback_Out:
@@ -215181,15 +215428,16 @@ class Prv_youtube(Protocol):
         page, the page kit's `player.mount(box, menu, { mode, quality })` plays any of these and
         keeps a pair in sync (a jig helper, not a library function). The file URLs play from any
         address, need no particular Referer, and expire at `expiresAt` (about six hours). The
-        bytes go from YouTube straight to the player; the call moves about 5 KB. A live,
+        bytes go from YouTube straight to the player; the call moves about 12 KB. A live,
         age-gated, region- or members-blocked video comes back with empty `files`, the embed,
         and a `warnings` line saying why. Throws only for a removed or private video.
-        `getPlayableStream` is the one-call shortcut to the 360p muxed file. Without a token,
-        `videoOnly` and `audioOnly` files stop after about the first minute of media (YouTube
-        refuses later ranges); Bowmark Buddy passes `poToken` and `visitorData`, a
-        proof-of-origin token minted in the person's own Chrome, and then every file plays
-        whole, but only from that Chrome (the URLs are signed to its address). Anything wrong
-        with the token falls back to the tokenless menu.
+        `getPlayableStream` is the one-call shortcut to one small picture (360p) with its sound.
+        The files play whole for most videos; where YouTube hands out none that does (videos
+        made for kids), a `warnings` line says that `videoOnly` and `audioOnly` may stop after
+        about the first minute. Bowmark Buddy passes `poToken` and `visitorData`, a
+        proof-of-origin token minted in the person's own Chrome, and its files play only from
+        that Chrome (the URLs are signed to its address). Anything wrong with the token falls
+        back to the menu without one.
         """
 
     async def listHashtagVideos(self, input: Prv_youtube_listHashtagVideos_input_In, /) -> list[Prv_youtube_YoutubeSearchVideo_Out]:
@@ -216706,6 +216954,7 @@ class BowmarkProviders(Protocol):
     hunter: Prv_hunter
     hustle: Prv_hustle
     hyatt: Prv_hyatt
+    hypersolutions_co: Prv_hypersolutions_co
     iberia: Prv_iberia
     ibuypower: Prv_ibuypower
     icims: Prv_icims
