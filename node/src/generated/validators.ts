@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 86c1d00cfb7eee944eb684ff8017015fd7d89696f02de3689c5ceb15f88ce22f
-// 8788 checked, 20 unchecked.
+// Manifest version: b3d9573be3d173602ca1c04605b65a730d71beeb0d7e3987ed6b959f1f74b5bf
+// 8800 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "86c1d00cfb7eee944eb684ff8017015fd7d89696f02de3689c5ceb15f88ce22f",
+  "version": "b3d9573be3d173602ca1c04605b65a730d71beeb0d7e3987ed6b959f1f74b5bf",
   "units": {
     "address_validation": {
       "defs": {
@@ -102951,6 +102951,159 @@ export const VALIDATORS: ValidatorTable = {
         "getListing": "b20cb6aca76ea317"
       }
     },
+    "providers.fipe": {
+      "defs": {
+        "FipeModelsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "brand",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "vehicleType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "cars"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "motorcycles"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "trucks"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "FipePriceArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "brand",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "model",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "modelCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "fipeCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "fuel",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "vehicleType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "cars"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "motorcycles"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "trucks"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getPrice": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FipePriceArgs"
+            },
+            "optional": false
+          }
+        ],
+        "findModels": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FipeModelsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getPrice": "e3a8055f915879b2",
+        "findModels": "53a49f91072f6fb5"
+      }
+    },
     "providers.firstamericahomes": {
       "defs": {
         "FirstamericahomesSearchFilters": {
@@ -126882,6 +127035,44 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "search": "e674517b0ac8dd3f",
         "getProduct": "148db519721efec7"
+      }
+    },
+    "providers.greatschools": {
+      "defs": {
+        "GreatschoolsSearchSchoolGuidesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchSchoolGuides": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GreatschoolsSearchSchoolGuidesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchSchoolGuides": "b0fbfe1304925471"
       }
     },
     "providers.greenhouse": {
@@ -151772,6 +151963,49 @@ export const VALIDATORS: ValidatorTable = {
         "listJobs": "7398ec7145d6c7be"
       }
     },
+    "providers.johnlewis": {
+      "defs": {},
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "urlOrId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "8b6a16f28d05ab0c",
+        "getProduct": "15264034b8a7fada"
+      }
+    },
     "providers.joinhoney": {
       "defs": {
         "HoneyGetStoreCouponsArgs": {
@@ -165379,6 +165613,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ListBookmarkedGamesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ListUserGamesArgs": {
           "k": "object",
           "props": [
@@ -166560,6 +166813,35 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listBookmarkedGames": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListBookmarkedGamesArgs"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "sendMessage": [
           {
             "name": "args",
@@ -167080,74 +167362,75 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getUserPerformance": "c48d0233b1c1c78f",
-        "getUserActivity": "3990421ecc1c0e1d",
-        "getCloudEval": "8e24076b7e8708e2",
-        "exploreMastersOpening": "681b8520a7ccf155",
-        "exploreLichessOpening": "f66d3cf6901e33de",
-        "explorePlayerOpenings": "e1c1e28ebae99e70",
-        "getTablebase": "9627ae043ef11697",
-        "listTournaments": "84b758f50c9802c4",
-        "getTournament": "80453fc5b0e740dc",
-        "getTournamentResults": "1d7bcb8a425e17bf",
-        "searchTeams": "41123d5106201c20",
-        "listTvChannels": "55821909095cb951",
-        "listSimuls": "98e342f38a6f4ecf",
-        "listLiveStreamers": "bd38ae18e3e323e6",
-        "listTeamTournaments": "8e906390b5010329",
-        "getSwissTournament": "1ec4fab9a7aa7f1a",
-        "getTeam": "b3c5ee6b76f5f074",
-        "getRandomPuzzle": "34df2655f998f3b5",
-        "getPuzzle": "0cc927249701a68c",
-        "getCurrentGame": "42de262ece588a11",
-        "getOnlineStatus": "fe394bf34b1d9d24",
-        "getUserRatingHistory": "3d0cb6c003a847d5",
-        "listUserGames": "f035672155a43806",
-        "searchPlayers": "c4259d6d5ae96c82",
-        "getUser": "59f068cb5de0782e",
-        "getAccount": "3d10dd0853f2994b",
-        "listUserTeams": "d51b8140ef8ec83d",
-        "listOngoingGames": "b63a033d78f02fe9",
-        "listChallenges": "72477bda19053c1f",
-        "followPlayer": "f37617acdd3e6fcf",
-        "unfollowPlayer": "f37617acdd3e6fcf",
-        "cancelChallenge": "5187fdf64929b87a",
-        "respondToChallenge": "e72cbc9ef299c4fa",
-        "joinTeam": "1abc0e41636037ef",
-        "leaveTeam": "9491b441f8c40ff9",
-        "seekGame": "9d6729fbbdd80a5f",
-        "listFollowing": "53b5a5608b43d119",
-        "sendMessage": "65cce4e0d11cbb3b",
-        "bookmarkGame": "8b814624a55af860",
-        "challengePlayer": "73abd33177047dd5",
-        "joinTournament": "cfd428050be36385",
-        "withdrawFromTournament": "6deb05959794120b",
-        "createStudy": "7e9cdb71d2c2b505",
-        "importPgnToStudy": "8983d7738e8fd1cb",
-        "challengeAi": "93a18ef9933bd9d7",
-        "makeMove": "66bebb6615f705a9",
-        "offerDraw": "89be29867b997df6",
-        "resignGame": "e703fdcd87649df1",
-        "getPuzzleDashboard": "877af6a58cd996c3",
-        "topPlayers": "2918c3e382a76c0f",
-        "exportGame": "d328a189a0920b00",
-        "getDailyPuzzle": "3bf4528e0223e567",
-        "listBroadcasts": "f37673a06d6b73aa",
-        "searchBroadcasts": "3eb4eca6fdc02093",
-        "getBroadcast": "3b9c316fd01b69ab",
-        "exportBroadcastGames": "4bf3a217b275fad1",
-        "searchFidePlayers": "64cc3d1e9b7bc394",
-        "getFidePlayer": "f7bcc0d9fa057bb4",
-        "listBroadcastPlayers": "09bb4fc460de6557",
-        "listTeamMembers": "58621cebb9f485c9",
-        "getTvGame": "e2d720db99ccd1f0",
-        "listUserStudies": "f1d3877a35024309",
-        "createOpenChallenge": "7389701d85c27a2d",
-        "exportStudy": "15204c75516aceba",
-        "importGame": "a3d4f1bca4c9cc6d",
-        "getCrosstable": "caeb9eb537632706",
-        "signup": "126bc3ef452bd0ff",
-        "confirmSignup": "9168f0614dfc0e63"
+        "getUserPerformance": "729c0edc9779c996",
+        "getUserActivity": "90e1b935749852fa",
+        "getCloudEval": "7b0f393763eff004",
+        "exploreMastersOpening": "2996066734cbc1ee",
+        "exploreLichessOpening": "96417a2d5a4c890b",
+        "explorePlayerOpenings": "b1380a784bfbc1be",
+        "getTablebase": "4a3d1a3c51cdc5f9",
+        "listTournaments": "1f28c96bfde0fcd2",
+        "getTournament": "9c528af300a039ec",
+        "getTournamentResults": "71794776edb4b3b7",
+        "searchTeams": "9fed9ed4dde60810",
+        "listTvChannels": "6bd552fb4bb02617",
+        "listSimuls": "86297b3d37430dfc",
+        "listLiveStreamers": "fb78614220d9d6d8",
+        "listTeamTournaments": "2f962c065ebcdfd8",
+        "getSwissTournament": "79623a9ecada059c",
+        "getTeam": "b88408fee2758445",
+        "getRandomPuzzle": "ae68fd175acef879",
+        "getPuzzle": "72931261e31cdb59",
+        "getCurrentGame": "1c19cea4aa265053",
+        "getOnlineStatus": "0326cba08ec79273",
+        "getUserRatingHistory": "e09fe4e14e70f8ae",
+        "listUserGames": "cd5b392619eb0569",
+        "searchPlayers": "38af99a04fabfa81",
+        "getUser": "3cd8bdfd67f7bdde",
+        "getAccount": "e1d7752852b9d031",
+        "listUserTeams": "51ad7e59a0c79d3f",
+        "listOngoingGames": "0656df09056a549a",
+        "listChallenges": "d69d1a94f787bd49",
+        "followPlayer": "58a2a7774eca5b78",
+        "unfollowPlayer": "58a2a7774eca5b78",
+        "cancelChallenge": "ad560deb32fd8500",
+        "respondToChallenge": "164751cedc7836d7",
+        "joinTeam": "aebcdf309f36da9e",
+        "leaveTeam": "af1d9987f7a781ca",
+        "seekGame": "e010f92f34bdb026",
+        "listFollowing": "f4a6395fb4437447",
+        "listBookmarkedGames": "d78f90f1df577e37",
+        "sendMessage": "253d1251c3f7926a",
+        "bookmarkGame": "b220dbcf2b0d0c24",
+        "challengePlayer": "99f16439773a3181",
+        "joinTournament": "d6fe1dd0bdb33400",
+        "withdrawFromTournament": "e028d8199afb6d40",
+        "createStudy": "305c0e379d54771a",
+        "importPgnToStudy": "ac2a16049cbb9f52",
+        "challengeAi": "0fbfeff0dda36e87",
+        "makeMove": "abc82919acbec964",
+        "offerDraw": "5217d3e4e949b0c0",
+        "resignGame": "b07b5d7bd88f2145",
+        "getPuzzleDashboard": "836419587460afb3",
+        "topPlayers": "0a093f077cddb45f",
+        "exportGame": "3246b1276a9485cb",
+        "getDailyPuzzle": "b9191f2797e42d35",
+        "listBroadcasts": "5c70c90bbb7bf6b4",
+        "searchBroadcasts": "1368c7657e2d013d",
+        "getBroadcast": "1e3deb6bbfb0988a",
+        "exportBroadcastGames": "1ad531b65ca274cd",
+        "searchFidePlayers": "728a49a84a8d5570",
+        "getFidePlayer": "97ec8b1c2ffb7ae8",
+        "listBroadcastPlayers": "ceac47d9b6c0ac8a",
+        "listTeamMembers": "b2502099b7692c4d",
+        "getTvGame": "0b6e6ce3e196c75e",
+        "listUserStudies": "6de57091c1a8e79a",
+        "createOpenChallenge": "2a758bdaf282ca14",
+        "exportStudy": "67bb17aeaeee3edf",
+        "importGame": "be50c6602f0b254d",
+        "getCrosstable": "6a5bc523a46b831d",
+        "signup": "c90ecbec3458febf",
+        "confirmSignup": "a9f84c1e876447ff"
       }
     },
     "providers.lime": {
@@ -171390,6 +171673,127 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listOrders": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "cursor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getOrder": [
+          {
+            "name": "orderNumber",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getRewards": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getMyProfile": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "addToCart": [
           {
             "name": "args",
@@ -171495,19 +171899,23 @@ export const VALIDATORS: ValidatorTable = {
         "listDeals": []
       },
       "digests": {
-        "addToCart": "a006884f086bc371",
-        "getCart": "75fdf14958ca6137",
-        "removeFromCart": "8ab5f72e9e7e7d45",
-        "search": "2ce05ad7d7f5de62",
-        "getProduct": "bacd20698040388a",
-        "getProductReviews": "7d27c10166c29bfa",
-        "checkStoreInventory": "8491eaeebee5c7d4",
-        "findStores": "467413a5ab8ecf7b",
-        "getStore": "fd539cd954db64d6",
-        "listCategories": "74b134fe327f0018",
-        "listCategoryProducts": "900c66d1fd449abd",
-        "getProductQuestions": "ba6de3bd4d4f6c77",
-        "listDeals": "80e2015adf4f60a6"
+        "listOrders": "2e86d517442155d0",
+        "getOrder": "b6f9ee8b335131f6",
+        "getRewards": "12ade2e9f5eed8ca",
+        "getMyProfile": "bec217b3ef26d77a",
+        "addToCart": "0750b88e78a03ba4",
+        "getCart": "f37156641dc2f704",
+        "removeFromCart": "874341018c1fbcf9",
+        "search": "c0aaae9918b664f4",
+        "getProduct": "95b31c6d20b62d77",
+        "getProductReviews": "3a5288d72ed2b685",
+        "checkStoreInventory": "0cef100be1bfcb82",
+        "findStores": "15217743cff1f5e2",
+        "getStore": "608b08071fcc7c41",
+        "listCategories": "ac143bec63a7dad6",
+        "listCategoryProducts": "a747058ffbadf197",
+        "getProductQuestions": "752aa402c308cfca",
+        "listDeals": "59ed6b7a19efcf6d"
       }
     },
     "providers.lufthansa": {
@@ -205689,6 +206097,38 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.open_library": {
       "defs": {
+        "Open_libraryGetBlogPostArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "post",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "Open_libraryListBlogUpdatesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "pageNumber",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "open_librarySearchOptions": {
           "k": "object",
           "props": [
@@ -205717,6 +206157,26 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getBlogPost": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "Open_libraryGetBlogPostArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listBlogUpdates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "Open_libraryListBlogUpdatesArgs"
+            },
+            "optional": false
+          }
+        ],
         "search": [
           {
             "name": "query",
@@ -205745,8 +206205,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "db0bddb55cbd6745",
-        "getWork": "383399e6f4e717fd"
+        "getBlogPost": "80992339c6a33310",
+        "listBlogUpdates": "d14a86ef3c8b7939",
+        "search": "e5403f63508fd31d",
+        "getWork": "a4ed07d5d60bca37"
       }
     },
     "providers.openai": {
@@ -234776,16 +235238,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findOperator": "f3cf8be8ebd44464",
-        "listProducts": "60f67cb78359f4b9",
-        "getProduct": "52a504f15cf370f9",
-        "listCatalogs": "b1bb98fa96a865ad",
-        "getAvailability": "f2a6299a27c00b2a",
-        "getPriceQuote": "b7c6a47594d58125",
-        "getPickupLocations": "60e131fd41af33de",
-        "bookSession": "9a1800739af0ec55",
-        "checkVoucher": "ccf73fd648b47d1d",
-        "sendEnquiry": "83dbd23b3f9e8ba8"
+        "findOperator": "39aa11481a419704",
+        "listProducts": "ff380ce994cd8fc5",
+        "getProduct": "52df7500789e58a5",
+        "listCatalogs": "4caee58134d491a2",
+        "getAvailability": "853772ada3b9a44a",
+        "getPriceQuote": "82a688f0eeb87ffa",
+        "getPickupLocations": "13069f0f2cce4f38",
+        "bookSession": "8a1f6e268bfc8dfe",
+        "checkVoucher": "7cee893359677631",
+        "sendEnquiry": "1dc612367538ea53"
       }
     },
     "providers.rightmove": {

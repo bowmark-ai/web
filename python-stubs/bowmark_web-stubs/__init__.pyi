@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 86c1d00cfb7eee944eb684ff8017015fd7d89696f02de3689c5ceb15f88ce22f
-# 103 capabilities, 1366 providers, 8788 typed functions, 20 refused.
+# Manifest version: b3d9573be3d173602ca1c04605b65a730d71beeb0d7e3987ed6b959f1f74b5bf
+# 103 capabilities, 1369 providers, 8800 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -50719,6 +50719,49 @@ class Prv_finn_no_FinnListing_Out_links_item_Out(TypedDict):
     title: str
     url: str
 
+class Prv_fipe_FipePriceArgs_In(TypedDict):
+    brand: NotRequired[str]
+    model: NotRequired[str]
+    modelCode: NotRequired[str]
+    fipeCode: NotRequired[str]
+    year: float | str
+    fuel: NotRequired[str]
+    vehicleType: NotRequired[Literal["cars"] | Literal["motorcycles"] | Literal["trucks"]]
+
+class Prv_fipe_FipePrice_Out(TypedDict):
+    brand: str
+    model: str
+    modelYear: float
+    zeroKm: bool
+    fuel: str
+    fipeCode: str
+    vehicleType: str
+    priceBrl: float
+    price: str
+    referenceMonth: str
+    referenceMonthLabel: str
+    sourceUrl: str
+
+class Prv_fipe_FipeModelsArgs_In(TypedDict):
+    brand: str
+    query: NotRequired[str]
+    vehicleType: NotRequired[Literal["cars"] | Literal["motorcycles"] | Literal["trucks"]]
+    page: NotRequired[float]
+
+class Prv_fipe_FipeModelPage_Out(TypedDict):
+    results: list[Prv_fipe_FipeModel_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_fipe_FipeModel_Out(TypedDict):
+    brand: str
+    brandCode: str
+    model: str
+    modelCode: str
+
 class Prv_firstamericahomes_FirstamericahomesSearchFilters_In(TypedDict):
     city: NotRequired[str]
     state: NotRequired[str]
@@ -61859,6 +61902,32 @@ class Prv_greatlakesdentaltech_GldtProduct_Out(TypedDict):
     inStock: bool
     stockMessage: str | None
     url: str
+
+class Prv_greatschools_GreatschoolsSearchSchoolGuidesArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_greatschools_GreatschoolsSearchSchoolGuidesResult_Out(TypedDict):
+    url: str
+    title: str
+    description: str | None
+    text: str
+    items: list[Prv_greatschools_GreatschoolsSearchSchoolGuidesResult_Out_items_item_Out]
+    data: list[Any]
+    coverage: Prv_greatschools_ListCoverage_Out
+
+class Prv_greatschools_GreatschoolsSearchSchoolGuidesResult_Out_items_item_Out(TypedDict):
+    title: str
+    url: str
+    text: str
+
+class Prv_greatschools_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_greenhouse_GreenhouseBoard_Out(TypedDict):
     board: str
@@ -73910,6 +73979,64 @@ class Prv_jobvite_ListCoverage_Out(TypedDict):
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
 
+class Prv_johnlewis_searchProducts_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_johnlewis_JohnLewisSearchResult_Out(TypedDict):
+    results: list[Prv_johnlewis_JohnLewisListRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_johnlewis_JohnLewisListRow_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    price: float | None
+    priceMax: float | None
+    wasPrice: float | None
+    currency: str
+    rating: float | None
+    reviewCount: float | None
+    inStock: bool | None
+    url: str
+    image: str | None
+
+class Prv_johnlewis_JohnLewisProduct_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    price: float | None
+    priceMax: float | None
+    wasPrice: float | None
+    currency: str
+    rating: float | None
+    reviewCount: float | None
+    inStock: bool | None
+    description: str | None
+    attributes: list[Prv_johnlewis_JohnLewisProduct_Out_attributes_item_Out]
+    variants: list[Prv_johnlewis_JohnLewisVariant_Out]
+    url: str
+    image: str | None
+
+class Prv_johnlewis_JohnLewisProduct_Out_attributes_item_Out(TypedDict):
+    name: str
+    value: str
+
+class Prv_johnlewis_JohnLewisVariant_Out(TypedDict):
+    sku: str | None
+    name: str
+    colour: str | None
+    size: str | None
+    price: float | None
+    wasPrice: float | None
+    inStock: bool | None
+    unavailableReason: str | None
+    url: str | None
+
 class Prv_joinhoney_HoneyGetStoreCouponsArgs_In(TypedDict):
     store: str
 
@@ -79791,6 +79918,14 @@ class Prv_lichess_ListCoverage_Out(TypedDict):
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
 
+class Prv_lichess_ListBookmarkedGamesArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_lichess_listBookmarkedGames_return_Out(TypedDict):
+    games: list[Prv_lichess_LichessGame_Out]
+    coverage: Prv_lichess_ListCoverage_Out
+
 class Prv_lichess_SendMessageArgs_In(TypedDict):
     username: str
     text: str
@@ -81599,6 +81734,71 @@ class Prv_lovelybride_LovelybrideTimeSlot_Out(TypedDict):
     startDateTimeForView: str
     location: str | None
 
+class Prv_lowes_listOrders_args_In(TypedDict):
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+    after: NotRequired[str]
+
+class Prv_lowes_LowesOrderPage_Out(TypedDict):
+    orders: list[Prv_lowes_LowesOrderPage_Out_orders_item_Out]
+    nextCursor: str | None
+    coverage: Prv_lowes_ListCoverage_Out
+
+class Prv_lowes_LowesOrderPage_Out_orders_item_Out(TypedDict):
+    id: str
+    placedAt: str | None
+    status: str
+    total: float | None
+    currency: str | None
+    merchant: str | None
+    itemCount: float | None
+    url: str
+
+class Prv_lowes_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_lowes_LowesOrderDetail_Out(TypedDict):
+    id: str
+    placedAt: str | None
+    total: float | None
+    items: list[Prv_lowes_LowesOrderDetail_Out_items_item_Out]
+    shipments: list[Prv_lowes_LowesOrderDetail_Out_shipments_item_Out]
+    url: str
+
+class Prv_lowes_LowesOrderDetail_Out_items_item_Out(TypedDict):
+    name: str
+    itemNumber: str | None
+    modelNumber: str | None
+    quantity: float | None
+
+class Prv_lowes_LowesOrderDetail_Out_shipments_item_Out(TypedDict):
+    status: str | None
+    trackingNumbers: list[str]
+
+class Prv_lowes_LowesRewards_Out(TypedDict):
+    membershipType: str | None
+    status: str
+    tier: str | None
+    spendToNextTier: float | None
+    rewardBalance: float | None
+    rewardThreshold: float | None
+
+class Prv_lowes_LowesProfile_Out(TypedDict):
+    addresses: list[Prv_lowes_LowesProfile_Out_addresses_item_Out]
+
+class Prv_lowes_LowesProfile_Out_addresses_item_Out(TypedDict):
+    id: str
+    line1: str
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    preferred: bool
+
 class Prv_lowes_LowesAddToCartArgs_In(TypedDict):
     productId: NotRequired[str]
     url: NotRequired[str]
@@ -81698,14 +81898,6 @@ class Prv_lowes_LowesSearchResult_Out_store_u0_Out(TypedDict):
     storeId: str
     name: str | None
     zip: str | None
-
-class Prv_lowes_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_lowes_LowesGetProductArgs_In(TypedDict):
     productId: NotRequired[str]
@@ -97609,6 +97801,47 @@ class Prv_op_nysed_gov_ListCoverage_Out(TypedDict):
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
 
+class Prv_open_library_Open_libraryGetBlogPostArgs_In(TypedDict):
+    post: str
+
+class Prv_open_library_Open_libraryGetBlogPostResult_Out(TypedDict):
+    url: str
+    title: str
+    description: str | None
+    text: str
+    items: list[Prv_open_library_Open_libraryGetBlogPostResult_Out_items_item_Out]
+    data: list[Any]
+
+class Prv_open_library_Open_libraryGetBlogPostResult_Out_items_item_Out(TypedDict):
+    title: str
+    url: str
+    text: str
+
+class Prv_open_library_Open_libraryListBlogUpdatesArgs_In(TypedDict):
+    pageNumber: NotRequired[str | float]
+
+class Prv_open_library_Open_libraryListBlogUpdatesResult_Out(TypedDict):
+    url: str
+    title: str
+    description: str | None
+    text: str
+    items: list[Prv_open_library_Open_libraryListBlogUpdatesResult_Out_items_item_Out]
+    data: list[Any]
+    coverage: Prv_open_library_ListCoverage_Out
+
+class Prv_open_library_Open_libraryListBlogUpdatesResult_Out_items_item_Out(TypedDict):
+    title: str
+    url: str
+    text: str
+
+class Prv_open_library_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_open_library_open_librarySearchOptions_In(TypedDict):
     limit: NotRequired[float]
     page: NotRequired[float]
@@ -97633,14 +97866,6 @@ class Prv_open_library_open_librarySearchHit_Out(TypedDict):
     archiveIds: list[str]
     coverUrl: str | None
     url: str
-
-class Prv_open_library_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_open_library_open_libraryWork_Out(TypedDict):
     workId: str
@@ -171497,6 +171722,22 @@ class Prv_finn_no(Protocol):
         project's units.
         """
 
+class Prv_fipe(Protocol):
+    """FIPE reference price (Tabela FIPE, Brazil) for a car, motorcycle or truck by brand,
+    model and model year, with its reference month. Current month only.
+    """
+
+    async def getPrice(self, args: Prv_fipe_FipePriceArgs_In, /) -> Prv_fipe_FipePrice_Out:
+        """Read the FIPE reference price (Tabela FIPE) for a car model and year, with its reference
+        month: `{ brand: "VW", model: "Amarok High CD 2.0", year: 2014 }` or `{ fipeCode:
+        "005340-6", year: 2014 }`.
+        """
+
+    async def findModels(self, args: Prv_fipe_FipeModelsArgs_In, /) -> Prv_fipe_FipeModelPage_Out:
+        """Lists the FIPE models (trims) of a car, motorcycle or truck brand, filtered by words: `{
+        brand: "Fiat", query: "uno" }`.
+        """
+
 class Prv_firstamericahomes(Protocol):
     """Reads First America Homes' own live community list across Houston and San Antonio — real
     address, real sales-office phone number, real starting price and every current floor
@@ -177084,6 +177325,12 @@ class Prv_greatlakesdentaltech(Protocol):
         plus the page's own URL — where the real Add to Cart action lives.
         """
 
+class Prv_greatschools(Protocol):
+    """GreatSchools' parenting and school articles, searched and read as typed pages."""
+
+    async def searchSchoolGuides(self, args: Prv_greatschools_GreatschoolsSearchSchoolGuidesArgs_In, /) -> Prv_greatschools_GreatschoolsSearchSchoolGuidesResult_Out:
+        """Searches GreatSchools parenting articles by words."""
+
 class Prv_greenhouse(Protocol):
     """Every open job on a company's Greenhouse job board — title, location, department,
     posting date and link — live off Greenhouse's own public job-board API.
@@ -182035,6 +182282,23 @@ class Prv_jobvite(Protocol):
         so filter titles after. Throws, caller-fixable, when Jobvite has no such board.
         """
 
+class Prv_johnlewis(Protocol):
+    """John Lewis (johnlewis.com), the UK department store: search its products and read one
+    product, with GBP price, was-price, stock, rating and, per colour/size, availability.
+    """
+
+    async def searchProducts(self, args: Prv_johnlewis_searchProducts_args_In, /) -> Prv_johnlewis_JohnLewisSearchResult_Out:
+        """Searches John Lewis for a product or brand (e.g. "kettle", "nike") and returns a page of
+        up to 72 products with GBP price, was-price, rating, stock and link. A very broad word
+        that opens a department page (e.g. "sofa") is refused; search something narrower.
+        """
+
+    async def getProduct(self, urlOrId: str, /) -> Prv_johnlewis_JohnLewisProduct_Out:
+        """Reads one John Lewis product by url or id: price, was-price, rating, description,
+        specifications and every colour/size variant with its price and whether it can be
+        ordered.
+        """
+
 class Prv_joinhoney(Protocol):
     """PayPal Honey's public store pages: the promo codes and sales Honey lists for a store,
     with how many members used each, plus the store's Honey Gold cash-back rate.
@@ -184412,6 +184676,12 @@ class Prv_lichess(Protocol):
         the caller's sign-in.
         """
 
+    async def listBookmarkedGames(self, args: Prv_lichess_ListBookmarkedGamesArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_listBookmarkedGames_return_Out:
+        """Lists the games the signed-in caller has bookmarked, newest first (limit 1-100, default
+        20). Pass coverage.nextCursor back as after for the next ones (newest 1000 only). Needs
+        the caller's sign-in.
+        """
+
     async def sendMessage(self, args: Prv_lichess_SendMessageArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_sendMessage_return_Out:
         """Sends a private message to a Lichess player by username. It reaches a real person's
         inbox. Needs the caller's sign-in.
@@ -186071,6 +186341,24 @@ class Prv_lowes(Protocol):
     """Search Lowe's (lowes.com) product catalog — tools, hardware, appliances, home
     improvement — and get each listing's price, brand, model, item number, rating and link.
     """
+
+    async def listOrders(self, args: Prv_lowes_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lowes_LowesOrderPage_Out:
+        """Lists the signed-in caller's Lowe's orders of the last two years, online and in store,
+        newest first. Pass `nextCursor` back as `cursor` for older ones.
+        """
+
+    async def getOrder(self, orderNumber: str, opts: ConnectionOption | None = None, /) -> Prv_lowes_LowesOrderDetail_Out:
+        """Reads one of the signed-in caller's Lowe's orders by number (from listOrders): items,
+        shipments and tracking numbers.
+        """
+
+    async def getRewards(self, opts: ConnectionOption | None = None, /) -> Prv_lowes_LowesRewards_Out:
+        """Reads the signed-in caller's MyLowe's Rewards status, tier and reward balance."""
+
+    async def getMyProfile(self, opts: ConnectionOption | None = None, /) -> Prv_lowes_LowesProfile_Out:
+        """Reads the signed-in caller's saved Lowe's addresses and which one is preferred. Name,
+        email and phone are not returned.
+        """
 
     async def addToCart(self, args: Prv_lowes_LowesAddToCartArgs_In, /) -> Prv_lowes_LowesCart_Out:
         """Adds one product to an anonymous Lowe's cart, for pickup or shipping, with a quantity,
@@ -192539,6 +192827,12 @@ class Prv_open_library(Protocol):
     """Open Library (Internet Archive) books — search works by title, author or subject, and
     read one work's description, authors, subjects and cover.
     """
+
+    async def getBlogPost(self, args: Prv_open_library_Open_libraryGetBlogPostArgs_In, /) -> Prv_open_library_Open_libraryGetBlogPostResult_Out:
+        """Reads one post of the Open Library blog by its date and slug."""
+
+    async def listBlogUpdates(self, args: Prv_open_library_Open_libraryListBlogUpdatesArgs_In, /) -> Prv_open_library_Open_libraryListBlogUpdatesResult_Out:
+        """Lists the Open Library blog's posts tagged updates, one page at a time."""
 
     async def search(self, query: str, opts: Prv_open_library_open_librarySearchOptions_In | None = None, /) -> Prv_open_library_open_librarySearchResults_Out:
         """Searches Open Library's book catalogue by title, author, subject or ISBN ("fantastic mr
@@ -216055,6 +216349,7 @@ class BowmarkProviders(Protocol):
     finders: Prv_finders
     findmcp_app: Prv_findmcp_app
     finn_no: Prv_finn_no
+    fipe: Prv_fipe
     firstamericahomes: Prv_firstamericahomes
     firstdibs: Prv_firstdibs
     fitdegree: Prv_fitdegree
@@ -216143,6 +216438,7 @@ class BowmarkProviders(Protocol):
     gravatar: Prv_gravatar
     greatlakesbrewing: Prv_greatlakesbrewing
     greatlakesdentaltech: Prv_greatlakesdentaltech
+    greatschools: Prv_greatschools
     greenhouse: Prv_greenhouse
     grok: Prv_grok
     grubhub: Prv_grubhub
@@ -216238,6 +216534,7 @@ class BowmarkProviders(Protocol):
     jlcpcb: Prv_jlcpcb
     job_posting: Prv_job_posting
     jobvite: Prv_jobvite
+    johnlewis: Prv_johnlewis
     joinhoney: Prv_joinhoney
     joybird: Prv_joybird
     joycefactorydirect: Prv_joycefactorydirect
