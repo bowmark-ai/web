@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,496 sites, generated 2026-12-29.
+# Every website Bowmark covers and the functions it has: 186,494 sites, generated 2026-12-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -580,7 +580,6 @@
 = 172635bd ir_para_checkout#a6449078
 = 17286781 estimate_shipping#b05212b3 get_product#ed5e07c1 get_store_policies#ecc13f99 list_brands#71aab0d0 list_categories#71aab0d0 search_products#5ed00537
 = 173e24ea available-categories-tool#0a59768c available-suppliers-tool#12f9d38b
-= 1749a885 add_to_blocklist#c3f88f1d add_user#ee5f20db archive_contact#ece2e64b archive_list#dfcd7dcc archive_sequence#fbfb6828 archive_template#ec609557 cancel_scheduled_reply#106b35c1 check_blocklist#b1c80b74 clone_sequence#77444248 create_folder#f041ad43 create_inbox_placement_test#c6fd8fbe create_reply_tag#ec17f1e0 create_sequence#38bd20d0 create_signature#ff1831d6 create_template#abb05bf7 create_workspace#b9d3998b delete_api_key#ed2d3c48 delete_blocklist_entry#afecb9e2 delete_inbox_placement_test#c660088e export_sequence_leads#ccaedc1e fetch_multiple_sender_messages#591f039b fetch_sender_messages#a4ce67c4 forward_inbox_message#85e3c0a6 generate_login_link#19798d46 get_account_usage#c063fb2b get_add_card_login_link#c063fb2b get_all_folders#f649bea2 get_all_lists#3f2c3d77 get_all_senders#fee284d8 get_all_sequences#f296ec1a get_all_templates#b8efd7d4 get_all_users#c063fb2b get_all_workspaces#c063fb2b get_analytics_daily#4eb7e18d get_analytics_lead_stats#fd55e778 get_analytics_mailbox_stats#fd55e778 get_analytics_overall#2c1035b7 get_api_key_page_link#c063fb2b get_api_keys#c063fb2b get_blocklist#a9622fa5 get_bulk_senders_upload_link#c063fb2b get_clicks_activity#c0cea56b get_contact_import_link#c063fb2b get_custom_domains#c063fb2b get_inbox_placement_tests#d5423b88 get_inbox_threads#ab2ebf41 get_invites#c063fb2b get_lead#0cfb3374 get_lead_activity_by_email#1b548cbe get_lead_activity_by_id#9dc755dc get_lead_by_email#36df1fdb get_lead_messages#2883cde2 get_leads#359e7157 get_list#5c93edab get_opens_activity#c0cea56b get_remove_card_login_link#c063fb2b get_replies_activity#c0cea56b get_reports#2eed493f get_sender#011ed49b get_sender_connect_link#c063fb2b get_sender_health#011ed49b get_sender_usage#011ed49b get_sender_warmup_stats#2b3fbb2b get_sent_activity#c0cea56b get_sequence#cd73eb3f get_sequence_leads#16e1372f get_sequence_sender_conflicts#cd73eb3f get_sequence_stats#cd73eb3f get_sequence_step_stats#cd73eb3f get_signatures#c063fb2b get_tasks#0bec5e94 get_template#db704172 get_thread_messages#f3092e2f get_user#0c6cc246 get_warmup_links#c063fb2b initialize_google_oauth#c063fb2b initialize_outlook_oauth#c063fb2b list_my_workspaces#c063fb2b list_reply_tags#c063fb2b move_lead#ee56266c reconnect_sender#011ed49b remove_contact#604414fc remove_from_blocklist#4dfe9690 rename_folder#5a11fa59 retry_sequence_scheduling#f1eb13e1 run_sender_domain_check#011ed49b select_workspace#c063fb2b send_reply#4e4504f6 send_template_test#0bc51890 signup#6579a11e stop_inbox_placement_test#7198470e unsubscribe_lead_from_sequence#2883cde2 unsubscribe_lead_globally#0cfb3374 update_lead#326bc78f update_list#28477fbb update_mail_state#c5b73702 update_reply_tag#05fcfbc5 update_sender#adf96c26 update_sequence#81e54380 update_sequence_status#723a7467 update_signature#c410ded7 update_template#f5170e10 update_user#8fbf4754 update_workspace#dd491d10 verify_account#c063fb2b
 = 17549f70 getDailyGame submitAnswer submitAnswers submitGame
 = 17884445 activateOffer findLocations getAutoLoanRates getCreditCard getDepositRates getLocation listAccounts listBankAccounts listBankHolidays listCafeEvents listCreditCards listOffers listTransactions searchCars
 = 17a2f06a getAmlanding#85733960 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listAmMostviewedBundlePacks#0b657af3 listAmMostviewedGroups#9631576d listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#7767bd1f resolveUrl#2ae161e6 searchAmastyLandingProducts#d9bea615 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -113966,7 +113965,6 @@ jplt-dialogplus.myshopify.com	a9af6443
 jplunet.myshopify.com	a9af6443
 jpmbrands.com.au	bb34c1bd
 jpms-it.myshopify.com	a9af6443
-jpmusical.shop	e029e283
 jpnetshop-ginza.myshopify.com	a9af6443
 jpress.com	a8234137
 jprrods.com	bb34c1bd
@@ -157231,7 +157229,6 @@ sales-box-fireapps.myshopify.com	a9af6443
 sales-gosimplified.myshopify.com	a9af6443
 sales-statistics.myshopify.com	61e64875
 sales4tails.co.uk	bb34c1bd
-salesblink.io	1749a885
 salesboost-ai.myshopify.com	61e64875
 salesforcedevops.net	6dad80cc
 saleshandy.com	69bce0a1
