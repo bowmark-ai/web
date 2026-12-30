@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 4b4cf29285a6a27f66373a6e85c6bfbc886bf503dfd727ac651d22d19b158963
-# 103 capabilities, 1380 providers, 8827 typed functions, 20 refused.
+# Manifest version: cc5955cfadd6a65d5ce9f5d518a40e238c0c2aa4d3e8ab487cb58466968ee9f7
+# 103 capabilities, 1381 providers, 8830 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -676,6 +676,7 @@ class Cap_business_businessBasics_Out(TypedDict):
     linkedin: str | None
     googleListing: str | None
     social: list[Cap_business_businessSocialLink_Out]
+    emailPage: NotRequired[str | None]
     addressOnSite: NotRequired[bool | None]
 
 class Cap_business_businessSocialLink_Out(TypedDict):
@@ -714,6 +715,7 @@ class Cap_business_businessBasics_In(TypedDict):
     linkedin: str | None
     googleListing: str | None
     social: Sequence[Cap_business_businessSocialLink_In]
+    emailPage: NotRequired[str | None]
     addressOnSite: NotRequired[bool | None]
 
 class Cap_business_businessSocialLink_In(TypedDict):
@@ -14243,6 +14245,7 @@ class Prv_ashby_ListCoverage_Out(TypedDict):
 class Prv_ashleyfurniture_AshleyFurnitureSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_ashleyfurniture_AshleyFurnitureSearchResult_Out(TypedDict):
     sku: str
@@ -20427,6 +20430,15 @@ class Prv_booker_BookerLocationSearchResult_Out(TypedDict):
     query: str
     totalResultsCount: float
     locations: list[Prv_booker_BookerLocation_Out]
+    coverage: Prv_booker_ListCoverage_Out
+
+class Prv_booker_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_booker_BookerListBrandLocationsArgs_In(TypedDict):
     brand: str
@@ -36307,7 +36319,7 @@ class Prv_cvs_CvsFindStoresArgs_In(TypedDict):
     after: NotRequired[str]
 
 class Prv_cvs_CvsStoreSearch_Out(TypedDict):
-    totalResults: float
+    totalResults: float | None
     stores: list[Prv_cvs_CvsStore_Out]
     coverage: Prv_cvs_ListCoverage_Out
 
@@ -51450,6 +51462,9 @@ class Prv_firstamericahomes_FirstamericahomesFloorPlan_Out(TypedDict):
 class Prv_firstamericahomes_FirstamericahomesFloorPlanRange_Out(TypedDict):
     min: float
     max: float
+
+class Prv_firstdibs_search_options_In(TypedDict):
+    after: NotRequired[str]
 
 class Prv_firstdibs_FirstdibsSearchResult_Out(TypedDict):
     name: str
@@ -68505,6 +68520,7 @@ class Prv_hyatt_HyattSearchResult_Out(TypedDict):
     url: str
     notice: str | None
     roomTypes: list[Prv_hyatt_HyattRoomType_Out]
+    coverage: Prv_hyatt_ListCoverage_Out
     warnings: list[str]
 
 class Prv_hyatt_HyattRoomType_Out(TypedDict):
@@ -94628,17 +94644,27 @@ class Prv_nike_NikeStoreAvailabilityArgs_In(TypedDict):
     limit: NotRequired[float]
     product: str
     size: str
+    after: NotRequired[str]
 
 class Prv_nike_NikeStoreAvailability_Out(TypedDict):
     styleColor: str
     title: str
     size: str
     stores: list[Prv_nike_NikeStoreAvailability_Out_stores_item_Out]
+    coverage: Prv_nike_ListCoverage_Out
 
 class Prv_nike_NikeStoreAvailability_Out_stores_item_Out(TypedDict):
     store: Prv_nike_NikeStore_Out
     available: bool
     readyBy: str | None
+
+class Prv_nike_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_nike_NikeProductReference_u1_In(TypedDict):
     url: str
@@ -94886,14 +94912,6 @@ class Prv_nike_NikeProductCard_Out(TypedDict):
     badge: str | None
     url: str
     imageUrl: str | None
-
-class Prv_nike_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_nike_NikeSearchArgs_In(TypedDict):
     query: str
@@ -133931,6 +133949,124 @@ class Prv_tradingview_TradingviewSearchScriptsResult_Out_results_item_Out_author
     id: float
     username: str
 
+class Prv_traktorpool_TraktorpoolSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    url: NotRequired[str]
+    category: NotRequired[str]
+    manufacturer: NotRequired[str]
+    model: NotRequired[str]
+    condition: NotRequired[Literal["used"] | Literal["new"] | Literal["demonstration"] | Literal["showroom_machine"] | Literal["accident_or_fire_damage"]]
+    sellerType: NotRequired[Literal["commercial"] | Literal["private"]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    minYear: NotRequired[float]
+    maxYear: NotRequired[float]
+    country: NotRequired[str]
+    zipCode: NotRequired[str]
+    radiusKm: NotRequired[float]
+    postedWithinDays: NotRequired[float]
+    withImages: NotRequired[bool]
+    sort: NotRequired[Literal["relevance"] | Literal["newest"] | Literal["price_low"] | Literal["price_high"] | Literal["year_old"] | Literal["year_new"]]
+    page: NotRequired[float]
+
+class Prv_traktorpool_TraktorpoolSearchPage_Out(TypedDict):
+    results: list[Prv_traktorpool_TraktorpoolListingRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    category: str | None
+    manufacturer: str | None
+    sort: str
+    searchUrl: str
+
+class Prv_traktorpool_TraktorpoolListingRow_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    manufacturer: str | None
+    model: str | None
+    category: str | None
+    condition: Literal["used"] | Literal["new"] | Literal["damaged"] | Literal["refurbished"] | None
+    price: float | None
+    currency: str | None
+    priceText: str | None
+    previousPrice: float | None
+    vatNote: str | None
+    isAuction: bool
+    year: float | None
+    powerKw: float | None
+    operatingHours: float | None
+    specs: str | None
+    postalCode: str | None
+    city: str | None
+    country: str | None
+    distanceKm: float | None
+    seller: str | None
+    imageUrl: str | None
+    promoted: bool
+
+class Prv_traktorpool_TraktorpoolGetArgs_In(TypedDict):
+    id: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_traktorpool_TraktorpoolListing_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    manufacturer: str | None
+    model: str | None
+    category: str | None
+    condition: str | None
+    price: float | None
+    currency: str | None
+    priceText: str | None
+    priceInclVat: float | None
+    vatNote: str | None
+    isAuction: bool
+    year: float | None
+    powerKw: float | None
+    operatingHours: float | None
+    postalCode: str | None
+    city: str | None
+    country: str | None
+    attributes: list[Prv_traktorpool_TraktorpoolListing_Out_attributes_item_Out]
+    features: list[str]
+    description: str | None
+    sellerType: Literal["commercial"] | Literal["private"] | None
+    seller: str | None
+    images: list[str]
+
+class Prv_traktorpool_TraktorpoolListing_Out_attributes_item_Out(TypedDict):
+    name: str
+    value: str
+
+class Prv_traktorpool_TraktorpoolCategoryList_Out(TypedDict):
+    results: list[Prv_traktorpool_TraktorpoolCategory_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    coverage: Prv_traktorpool_ListCoverage_Out
+
+class Prv_traktorpool_TraktorpoolCategory_Out(TypedDict):
+    id: str
+    name: str
+    group: str
+    groupId: str
+    count: float | None
+    url: str
+
+class Prv_traktorpool_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_travelers_TravelersAgentQuery_In(TypedDict):
     location: str
     lineOfBusiness: NotRequired[Literal["personal"] | Literal["business"]]
@@ -144770,6 +144906,7 @@ class Prv_wsj_WsjSection_Out(TypedDict):
 
 class Prv_wsj_ListArticlesArgs_In(TypedDict):
     section: str
+    after: NotRequired[str]
 
 class Prv_wsj_WsjArticleSummary_Out(TypedDict):
     headline: str
@@ -150231,10 +150368,10 @@ class Cap_business(Protocol):
     """
 
     async def resolve(self, business: Cap_business_resolve_business_In, /) -> Cap_business_businessResolveResult_Out:
-        """A business's canonical basics from its own homepage (and its contact page when the email
-        or address is not on it): name, phone, LinkedIn page and social links. Every lookup goes
-        through one per-run memo, so a later business.* call in the same run reuses the homepage
-        this read.
+        """A business's canonical basics from its own homepage (and its contact, privacy, FAQ,
+        location or careers page when the email is not on it): name, phone, LinkedIn page and
+        social links. Every lookup goes through one per-run memo, so a later business.* call in
+        the same run reuses the homepage this read.
         """
 
     async def findSocials(self, target: Cap_business_findSocials_target_In, /) -> Cap_business_businessFindSocialsResult_Out:
@@ -156777,7 +156914,9 @@ class Prv_ashleyfurniture(Protocol):
         """Searches Ashley's furniture and home-goods catalog by keyword/phrase, returning matching
         products (name, real price, thumbnail, orderable) ranked by the site's own relevance.
         Only real, individually-priced SKUs are returned — the site's own size/color GROUP rows
-        (always priced $0) are dropped rather than surfaced.
+        (always priced $0) are dropped rather than surfaced. One call reads 60 of the site's
+        rows at most; go on with `after: coverage.nextCursor`. `coverage.available` is the
+        site's own count, group rows included.
         """
 
     async def checkStock(self, args: Prv_ashleyfurniture_AshleyFurnitureStockArgs_In, /) -> Prv_ashleyfurniture_AshleyFurnitureStockResult_Out:
@@ -166042,7 +166181,8 @@ class Prv_costco(Protocol):
         Costco's search would suggest, not a product listing. The site's product-search and
         pricing door is Apigee-gated and 403s even with every header the homepage publishes for
         it (re-measured 2026-10-16); no item number, brand, image or price rides with a
-        suggestion. See the module header for what changed and why.
+        suggestion. At most 20 phrases a term, and `coverage` says when that cut the list: a
+        longer term brings others.
         """
 
     async def findProducts(self, query: str, options: Prv_costco_findProducts_options_In | None = None, /) -> Prv_costco_findProducts_return_Out:
@@ -173250,9 +173390,12 @@ class Prv_firstdibs(Protocol):
     concrete completing action (Make an Offer / Contact Seller) — no login.
     """
 
-    async def search(self, query: str, /) -> list[Prv_firstdibs_FirstdibsSearchResult_Out]:
+    async def search(self, query: str, options: Prv_firstdibs_search_options_In | None = None, /) -> list[Prv_firstdibs_FirstdibsSearchResult_Out]:
         """Runs 1stDibs' keyword search (or a category-facet URL) and returns real listings with
-        real price, currency, availability and url.
+        real price, currency, availability and url, 60 a call: pass `{ after:
+        coverage.nextCursor }` as the second argument for the next ones. Listings with no price
+        shown are left out, and 1stDibs serves the first 3,000 of a search: narrow it to reach
+        others.
         """
 
     async def getListing(self, url: str, /) -> Prv_firstdibs_FirstdibsListing_Out:
@@ -192523,7 +192666,8 @@ class Prv_nike(Protocol):
     async def checkStoreAvailability(self, args: Prv_nike_NikeStoreAvailabilityArgs_In, /) -> Prv_nike_NikeStoreAvailability_Out:
         """Whether one size of one nike.com product can be picked up at each of the nearest Nike
         stores (in-store pickup), with when it would be ready — e.g. { product: "DC0774-101",
-        size: "10", zip: "10001" }.
+        size: "10", zip: "10001" }. `coverage.available` is how many stores Nike has within
+        `radiusMiles`; go on with `after: coverage.nextCursor`.
         """
 
     async def getLaunch(self, slug: str, /) -> Prv_nike_NikeLaunch_Out:
@@ -193919,7 +194063,8 @@ class Prv_officedepot(Protocol):
 
     async def searchProducts(self, args: Prv_officedepot_officedepotSearchArgs_In, /) -> Prv_officedepot_officedepotSearchResult_Out:
         """Searches officedepot.com for products by keyword: sku, name, URL, sale and regular
-        price, unit price, review count and image.
+        price, unit price, review count and image. `coverage` holds Office Depot's own count; go
+        on with `after: coverage.nextCursor`.
         """
 
     async def getProduct(self, args: Prv_officedepot_officedepotGetProductArgs_In, /) -> Prv_officedepot_officedepotProductDetail_Out:
@@ -209644,6 +209789,28 @@ class Prv_tradingview(Protocol):
         details, plus pagination information and counts by script type.
         """
 
+class Prv_traktorpool(Protocol):
+    """traktorpool.de, the German market for used and new farm machinery (150,000+ ads):
+    tractors, combines, loaders, implements and parts. Search by words, maker, category,
+    price, year and place, and read one ad in full.
+    """
+
+    async def searchListings(self, args: Prv_traktorpool_TraktorpoolSearchArgs_In | None = None, /) -> Prv_traktorpool_TraktorpoolSearchPage_Out:
+        """Search farm machinery ads on traktorpool.de (used and new tractors, combines,
+        implements, parts) by words, maker, category, price, year, country or postcode radius,
+        newest or cheapest first. Also takes a traktorpool.de search link. 25 ads a page.
+        """
+
+    async def getListing(self, args: Prv_traktorpool_TraktorpoolGetArgs_In, /) -> Prv_traktorpool_TraktorpoolListing_Out:
+        """Read one traktorpool.de ad by number or link: price with and without VAT, year, power,
+        hours, place, equipment, full description, dealer and photos.
+        """
+
+    async def listCategories(self, /) -> Prv_traktorpool_TraktorpoolCategoryList_Out:
+        """List traktorpool.de's machine categories with their group and how many ads each holds; a
+        name goes into searchListings as category.
+        """
+
 class Prv_travelers(Protocol):
     """Travelers Insurance — home, auto, renters and business insurance sold through
     independent agents; find a Travelers agent near a ZIP.
@@ -214592,7 +214759,8 @@ class Prv_wsj(Protocol):
 
     async def listArticles(self, args: Prv_wsj_ListArticlesArgs_In, /) -> list[Prv_wsj_WsjArticleSummary_Out]:
         """Lists a section front's own article grid, newest first, with headline, byline, teaser
-        and url.
+        and url. Go on with `after: coverage.nextCursor`: the section's newest 1,000 articles,
+        50 at a time.
         """
 
     async def getArticle(self, args: Prv_wsj_GetArticleArgs_In, /) -> Prv_wsj_WsjArticle_Out:
@@ -218544,6 +218712,7 @@ class BowmarkProviders(Protocol):
     totalplastics: Prv_totalplastics
     toyota: Prv_toyota
     tradingview: Prv_tradingview
+    traktorpool: Prv_traktorpool
     travelers: Prv_travelers
     travelinsured: Prv_travelinsured
     travelodge: Prv_travelodge

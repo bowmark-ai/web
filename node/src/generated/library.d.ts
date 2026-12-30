@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 4b4cf29285a6a27f66373a6e85c6bfbc886bf503dfd727ac651d22d19b158963
-// 103 capabilities, 1380 providers, 8855 typed functions, 20 refused.
+// Manifest version: cc5955cfadd6a65d5ce9f5d518a40e238c0c2aa4d3e8ab487cb58466968ee9f7
+// 103 capabilities, 1381 providers, 8858 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,235 sites under bowmark.sites, 690,983 functions, sharing 7,101 interface(s).
 //
@@ -698,6 +698,7 @@ interface businessBasics {
   linkedin: string | null;
   googleListing: string | null;
   social: businessSocialLink[];
+  emailPage?: string | null;
   addressOnSite?: boolean | null;
 }
 
@@ -769,10 +770,10 @@ interface businessNewsResult {
    */
   interface Unit {
     /**
-     * A business's canonical basics from its own homepage (and its contact page when the email or
-     * address is not on it): name, phone, LinkedIn page and social links. Every lookup goes
-     * through one per-run memo, so a later business.* call in the same run reuses the homepage
-     * this read.
+     * A business's canonical basics from its own homepage (and its contact, privacy, FAQ, location
+     * or careers page when the email is not on it): name, phone, LinkedIn page and social links.
+     * Every lookup goes through one per-run memo, so a later business.* call in the same run
+     * reuses the homepage this read.
      */
     resolve(business: {domain?: string, company?: string, address?: string, checkAddress?: string, domainIsGuess?: boolean, town?: string}): Promise<businessResolveResult>;
 
@@ -21194,6 +21195,7 @@ declare namespace BowmarkProvider_ashleyfurniture {
 interface AshleyFurnitureSearchArgs {
   query: string; // keyword or phrase, e.g. "sofa", "bedroom set"
   limit?: number; // default 25, clamped to [1, 60]
+  after?: string; // coverage.nextCursor of the answer before, for the same query
 }
 
 interface AshleyFurnitureSearchResult {
@@ -21274,7 +21276,9 @@ interface AshleyFurnitureStore {
      * Searches Ashley's furniture and home-goods catalog by keyword/phrase, returning matching
      * products (name, real price, thumbnail, orderable) ranked by the site's own relevance. Only
      * real, individually-priced SKUs are returned — the site's own size/color GROUP rows (always
-     * priced $0) are dropped rather than surfaced.
+     * priced $0) are dropped rather than surfaced. One call reads 60 of the site's rows at most;
+     * go on with `after: coverage.nextCursor`. `coverage.available` is the site's own count, group
+     * rows included.
      */
     search(args: AshleyFurnitureSearchArgs): Promise<AshleyFurnitureSearchResult[]>;
 
@@ -30856,6 +30860,7 @@ interface BookerLocationSearchResult {
   query: string; // The business name or brand slug that was searched for.
   totalResultsCount: number; // How many locations matched — equal to `locations.length`; the door pages nothing.
   locations: BookerLocation[];
+  coverage: ListCoverage;
 }
 
 interface BookerLocation {
@@ -31103,6 +31108,15 @@ interface BookerGroupAvailability {
   serviceIds: number[];
   date: string; // Empty when nothing fits in the next 30 days.
   slots: { start: string; options: BookerGroupGuestOption[] }[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -51121,8 +51135,8 @@ interface ListCoverage {
      * Costco's own search-bar autocomplete suggestions for a typed term — real phrases Costco's
      * search would suggest, not a product listing. The site's product-search and pricing door is
      * Apigee-gated and 403s even with every header the homepage publishes for it (re-measured
-     * 2026-10-16); no item number, brand, image or price rides with a suggestion. See the module
-     * header for what changed and why.
+     * 2026-10-16); no item number, brand, image or price rides with a suggestion. At most 20
+     * phrases a term, and `coverage` says when that cut the list: a longer term brings others.
      */
     search(query: string): Promise<CostcoSearchSuggestion[]>;
 
@@ -53312,7 +53326,7 @@ interface CvsProductSearch {
 
 interface CvsFindStoresArgs {
   zip: string; // 5-digit US ZIP
-  limit?: number; // default 10, max 25
+  limit?: number; // default 10, max 100
   after?: string; // coverage.nextCursor of an earlier findStores answer for the same zip
 }
 
@@ -53337,7 +53351,7 @@ interface CvsStore {
 }
 
 interface CvsStoreSearch {
-  totalResults: number;
+  totalResults: number | null; // how many the locator lists for this ZIP: in a city only its nearest 50 to 75. null when it states none
   stores: CvsStore[];
   coverage: ListCoverage; // how much of the result list this answer is; nextCursor goes back as after
 }
@@ -74750,9 +74764,11 @@ interface FirstdibsListing {
   interface Unit {
     /**
      * Runs 1stDibs' keyword search (or a category-facet URL) and returns real listings with real
-     * price, currency, availability and url.
+     * price, currency, availability and url, 60 a call: pass `{ after: coverage.nextCursor }` as
+     * the second argument for the next ones. Listings with no price shown are left out, and
+     * 1stDibs serves the first 3,000 of a search: narrow it to reach others.
      */
-    search(query: string): Promise<FirstdibsSearchResult[]>;
+    search(query: string, options?: {after?: string /* coverage.nextCursor of the answer before, for the same query */}): Promise<FirstdibsSearchResult[]>;
 
     /**
      * Reads one listing's real price and its concrete completing action(s) — Make an Offer and/or
@@ -99316,6 +99332,7 @@ interface HyattSearchResult {
   url: string; // Hyatt's booking page for this stay
   notice: string | null; // Hyatt's own word when nothing is on sale, e.g. "soldOutHotel"
   roomTypes: HyattRoomType[]; // cheapest first
+  coverage: ListCoverage;
   warnings: string[]; // usually empty
 }
 
@@ -136423,8 +136440,10 @@ interface NikeStore {
 }
 
 interface NikeStoreAvailabilityArgs extends NikeStoreArgs {
+  limit?: number; // 1-10 stores a call, default 5.
   product: string; // URL or style-colour code.
   size: string; // The size label as Nike shows it, e.g. "10" or "M 10 / W 11.5".
+  after?: string; // coverage.nextCursor of the answer before: the next nearest stores
 }
 
 interface NikeStoreAvailability {
@@ -136432,6 +136451,7 @@ interface NikeStoreAvailability {
   title: string;
   size: string;
   stores: { store: NikeStore; available: boolean; readyBy: string | null }[]; // Nearest first; readyBy is when Nike says a pickup order would be ready.
+  coverage: ListCoverage; // counts the stores within radiusMiles
 }
 
 interface ListCoverage {
@@ -136467,7 +136487,8 @@ interface ListCoverage {
     /**
      * Whether one size of one nike.com product can be picked up at each of the nearest Nike stores
      * (in-store pickup), with when it would be ready — e.g. { product: "DC0774-101", size: "10",
-     * zip: "10001" }.
+     * zip: "10001" }. `coverage.available` is how many stores Nike has within `radiusMiles`; go on
+     * with `after: coverage.nextCursor`.
      */
     checkStoreAvailability(args: NikeStoreAvailabilityArgs): Promise<NikeStoreAvailability>;
 
@@ -141048,7 +141069,8 @@ interface ListCoverage {
   interface Unit {
     /**
      * Searches officedepot.com for products by keyword: sku, name, URL, sale and regular price,
-     * unit price, review count and image.
+     * unit price, review count and image. `coverage` holds Office Depot's own count; go on with
+     * `after: coverage.nextCursor`.
      */
     searchProducts(args: officedepotSearchArgs): Promise<officedepotSearchResult>;
 
@@ -192525,6 +192547,157 @@ interface TradingviewSearchScriptsResult {
   }
 }
 
+declare namespace BowmarkProvider_traktorpool {
+  // ── traktorpool — the unit's own declarations, verbatim ──
+interface TraktorpoolSearchArgs {
+  query?: string;
+  url?: string;
+  category?: string;
+  manufacturer?: string;
+  model?: string;
+  condition?: "used" | "new" | "demonstration" | "showroom_machine" | "accident_or_fire_damage";
+  sellerType?: "commercial" | "private";
+  minPrice?: number; // EUR, without VAT
+  maxPrice?: number; // EUR, without VAT
+  minYear?: number; // year built
+  maxYear?: number;
+  country?: string;
+  zipCode?: string;
+  radiusKm?: number; // 10, 25, 50, 100, 150, 200, 300, 400 or 500; default 50
+  postedWithinDays?: number; // 1, 2, 3, 7, 14, 30, 90, 365 or 730
+  withImages?: boolean;
+  sort?: "relevance" | "newest" | "price_low" | "price_high" | "year_old" | "year_new";
+  page?: number;
+}
+
+interface TraktorpoolListingRow {
+  id: string; // the ad number
+  url: string;
+  title: string;
+  manufacturer: string | null;
+  model: string | null;
+  category: string | null;
+  condition: "used" | "new" | "damaged" | "refurbished" | null;
+  price: number | null; // null for an auction or price on request; see vatNote
+  currency: string | null;
+  priceText: string | null;
+  previousPrice: number | null; // the struck-through price of a reduced ad
+  vatNote: string | null; // zzgl. = VAT comes on top
+  isAuction: boolean;
+  year: number | null; // year built
+  powerKw: number | null;
+  operatingHours: number | null;
+  specs: string | null; // the ad's own summary line, in German
+  postalCode: string | null;
+  city: string | null;
+  country: string | null; // German name
+  distanceKm: number | null; // only with zipCode
+  seller: string | null;
+  imageUrl: string | null;
+  promoted: boolean; // a paid Top-Angebot, shown first
+}
+
+interface TraktorpoolSearchPage {
+  results: TraktorpoolListingRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null; // 19 at most
+  returned: number;
+  warnings: string[];
+  category: string | null; // the category searched
+  manufacturer: string | null;
+  sort: string;
+  searchUrl: string;
+}
+
+interface TraktorpoolGetArgs {
+  id?: string; // the ad number; give id or url
+  url?: string;
+}
+
+interface TraktorpoolListing {
+  id: string;
+  url: string;
+  title: string;
+  manufacturer: string | null;
+  model: string | null;
+  category: string | null;
+  condition: string | null;
+  price: number | null; // null for an auction or price on request; see vatNote
+  currency: string | null;
+  priceText: string | null;
+  priceInclVat: number | null;
+  vatNote: string | null; // zzgl. = VAT comes on top
+  isAuction: boolean;
+  year: number | null;
+  powerKw: number | null;
+  operatingHours: number | null;
+  postalCode: string | null;
+  city: string | null;
+  country: string | null;
+  attributes: { name: string; value: string }[]; // every row of the ad's table, in German
+  features: string[];
+  description: string | null;
+  sellerType: "commercial" | "private" | null;
+  seller: string | null; // dealers only
+  images: string[];
+}
+
+interface TraktorpoolCategory {
+  id: string;
+  name: string;
+  group: string;
+  groupId: string;
+  count: number | null; // ads in it now
+  url: string;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+interface TraktorpoolCategoryList {
+  results: TraktorpoolCategory[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  coverage: ListCoverage;
+}
+
+  /**
+   * traktorpool.de, the German market for used and new farm machinery (150,000+ ads): tractors,
+   * combines, loaders, implements and parts. Search by words, maker, category, price, year and
+   * place, and read one ad in full.
+   */
+  interface Unit {
+    /**
+     * Search farm machinery ads on traktorpool.de (used and new tractors, combines, implements,
+     * parts) by words, maker, category, price, year, country or postcode radius, newest or
+     * cheapest first. Also takes a traktorpool.de search link. 25 ads a page.
+     */
+    searchListings(args?: TraktorpoolSearchArgs): Promise<TraktorpoolSearchPage>;
+
+    /**
+     * Read one traktorpool.de ad by number or link: price with and without VAT, year, power,
+     * hours, place, equipment, full description, dealer and photos.
+     */
+    getListing(args: TraktorpoolGetArgs): Promise<TraktorpoolListing>;
+
+    /**
+     * List traktorpool.de's machine categories with their group and how many ads each holds; a
+     * name goes into searchListings as category.
+     */
+    listCategories(): Promise<TraktorpoolCategoryList>;
+  }
+}
+
 declare namespace BowmarkProvider_travelers {
   // ── Travelers Insurance — the unit's own declarations, verbatim ──
 interface TravelersAgentQuery {
@@ -208040,6 +208213,7 @@ interface WsjArticleSummary {
 
 interface ListArticlesArgs {
   section: string; // a path from listSections, e.g. "/world" or "world"
+  after?: string; // coverage.nextCursor of the last answer for the same section
 }
 
 interface WsjArticle {
@@ -208278,7 +208452,8 @@ interface ListCoverage {
 
     /**
      * Lists a section front's own article grid, newest first, with headline, byline, teaser and
-     * url.
+     * url. Go on with `after: coverage.nextCursor`: the section's newest 1,000 articles, 50 at a
+     * time.
      */
     listArticles(args: ListArticlesArgs): Promise<WsjArticleSummary[]>;
 
@@ -1260075,6 +1260250,7 @@ interface BowmarkProviders {
   totalplastics: BowmarkProvider_totalplastics.Unit;
   toyota: BowmarkProvider_toyota.Unit;
   tradingview: BowmarkProvider_tradingview.Unit;
+  traktorpool: BowmarkProvider_traktorpool.Unit;
   travelers: BowmarkProvider_travelers.Unit;
   travelinsured: BowmarkProvider_travelinsured.Unit;
   travelodge: BowmarkProvider_travelodge.Unit;

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 4b4cf29285a6a27f66373a6e85c6bfbc886bf503dfd727ac651d22d19b158963
-// 8827 checked, 20 unchecked.
+// Manifest version: cc5955cfadd6a65d5ce9f5d518a40e238c0c2aa4d3e8ab487cb58466968ee9f7
+// 8830 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "4b4cf29285a6a27f66373a6e85c6bfbc886bf503dfd727ac651d22d19b158963",
+  "version": "cc5955cfadd6a65d5ce9f5d518a40e238c0c2aa4d3e8ab487cb58466968ee9f7",
   "units": {
     "address_validation": {
       "defs": {
@@ -916,6 +916,21 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             },
             {
+              "name": "emailPage",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
               "name": "addressOnSite",
               "schema": {
                 "k": "union",
@@ -1201,11 +1216,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "resolve": "61ca0dc7f004b720",
-        "findSocials": "b818805e97701c75",
-        "techSignals": "7fec3655953dd915",
-        "news": "6d25f43ba08121e7",
-        "checkEmailReach": "e301246ade620374"
+        "resolve": "b339f99795a2eb47",
+        "findSocials": "43d5076d5407e76d",
+        "techSignals": "2ee1b9a3606a3dd8",
+        "news": "739b7cfaa84c9f89",
+        "checkEmailReach": "5ff6794d2be1af59"
       }
     },
     "business_electricity_quote": {
@@ -27519,6 +27534,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -27585,10 +27607,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "70af4d9fc29a5147",
-        "checkStock": "38e51fd8ea1c95b5",
-        "getProduct": "4f7267355fa7c49e",
-        "findStore": "905b063c6aba6985"
+        "search": "76f39f22525a35ef",
+        "checkStock": "0f7d2bfcc48e53e0",
+        "getProduct": "ed89f6ffa89afbbc",
+        "findStore": "3f0e82aec3962358"
       }
     },
     "providers.askul": {
@@ -40575,23 +40597,23 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findLocation": "cdaaa22f64557f3c",
-        "searchLocations": "391a536cba35eb4f",
-        "listBrandLocations": "31e2f923f500e23b",
-        "getServiceMenu": "0de66a5352b9edd6",
-        "getService": "ac703efb933a934f",
-        "listStaff": "58b060c94b48117e",
-        "getAvailableDates": "f0516c9972080c1b",
-        "getAvailability": "794880cc507f25a9",
-        "getBookingPolicies": "cc336aaab3daffbd",
-        "getLocationHours": "2a4c20488b961b92",
-        "listGiftCertificates": "5a0f644f5c711434",
-        "getSpecial": "3131c84854687f03",
-        "listSeries": "43a795c0efac51d8",
-        "listMemberships": "29ca987a1134a0a7",
-        "listPackages": "a354d3580312c598",
-        "getMultiServiceAvailability": "bb846853217d2d0f",
-        "getGroupAvailability": "ba08077c040cfbb9"
+        "findLocation": "74458ee7c8778bfb",
+        "searchLocations": "570e9d3cbc4e6264",
+        "listBrandLocations": "8acadcbfb1179351",
+        "getServiceMenu": "002df9af7358d171",
+        "getService": "73b0f6dd467c1091",
+        "listStaff": "6efd0ae295fd62a0",
+        "getAvailableDates": "750c90977f83e23d",
+        "getAvailability": "f0b1056b920fb8cd",
+        "getBookingPolicies": "dd04c3775f4f3459",
+        "getLocationHours": "5d83dd3e42b8d55a",
+        "listGiftCertificates": "41571a62e7fd3524",
+        "getSpecial": "818802fb97e6ce83",
+        "listSeries": "caaa27d83a7bd842",
+        "listMemberships": "fae288411345a35b",
+        "listPackages": "3071ac498724d3d7",
+        "getMultiServiceAvailability": "13fba9faf39fd3c5",
+        "getGroupAvailability": "dc0fc52fa9795ee9"
       }
     },
     "providers.booking_com": {
@@ -70957,8 +70979,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "6d21db92d0c94e4e",
-        "findStores": "cb02ed826876dde0"
+        "searchProducts": "ab07a49ecfde8ea5",
+        "findStores": "f9eaf4bf86b7795e"
       }
     },
     "providers.cyberpowerpc": {
@@ -104206,6 +104228,22 @@ export const VALIDATORS: ValidatorTable = {
               "k": "string"
             },
             "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
           }
         ],
         "getListing": [
@@ -104219,7 +104257,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "f805647b948ad1cc",
+        "search": "3bb5c8d429dc1e08",
         "getListing": "995ed4a32de9ee4d"
       }
     },
@@ -139745,13 +139783,13 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findHotels": "bbca6b430e98c65b",
-        "getHotelDetails": "39d26c341af88063",
-        "search": "bfcb521cc043eb6c",
-        "getAwardChart": "5b4ec730ef1c523d",
-        "getLoyaltyAccount": "d5d502dcbe75969f",
-        "signup": "06aa407ec3cb692c",
-        "confirmSignup": "4f9c7ed86aad8555"
+        "findHotels": "19ad869add167bf3",
+        "getHotelDetails": "0671376a4d83a960",
+        "search": "e714bd694082caf6",
+        "getAwardChart": "0b7ff5c204359673",
+        "getLoyaltyAccount": "cd2720327c106a9f",
+        "signup": "c4be1b794787b547",
+        "confirmSignup": "6d94f80504971e29"
       }
     },
     "providers.hypersolutions_co": {
@@ -198037,6 +198075,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -198555,28 +198600,28 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "upcomingLaunches": "a9bc05cd09463b19",
-        "findStores": "1083ca31c9cb8116",
-        "checkStoreAvailability": "7f7ee37f8ab4b69f",
-        "getLaunch": "14a1b2188f6246ce",
-        "getProduct": "a4b4b3db6257ff15",
-        "getProductReviews": "71a43920d998823c",
-        "getSizeChart": "ced78706e8c56e37",
-        "getMemberProfile": "6e8f5afd20ad0b51",
-        "listFavorites": "6e8f5afd20ad0b51",
-        "addFavorite": "6bbde8e0928d7eff",
-        "removeFavorite": "9477e811d864c53c",
-        "addToCart": "6fa8d581714a9ce9",
-        "updateMemberProfile": "b516acf9a2d21ee8",
-        "removeFromCart": "b6228df73bad50e7",
-        "getCart": "6e8f5afd20ad0b51",
-        "listOrders": "fb7014caa8562b82",
-        "getOrder": "1a05713e8e4e4699",
-        "lookupGuestOrder": "bef3fcf0971b7603",
-        "checkSizeAvailability": "da17c6f821fd5fed",
-        "listCategories": "0d8927f85ea14286",
-        "listCategoryProducts": "7b50cd978d6f115f",
-        "searchProducts": "2e140a4c3fe47b97"
+        "upcomingLaunches": "2e5d9440cb459483",
+        "findStores": "0a6a1653c5743a64",
+        "checkStoreAvailability": "5efa4fb874e068f2",
+        "getLaunch": "4e4fc7045c904d79",
+        "getProduct": "cf52059d38c226b4",
+        "getProductReviews": "3a3af6953101c18f",
+        "getSizeChart": "33f3f97090676645",
+        "getMemberProfile": "caaa8e7a526a96df",
+        "listFavorites": "caaa8e7a526a96df",
+        "addFavorite": "3983a6b33445054b",
+        "removeFavorite": "d800d0c6f37cbc1d",
+        "addToCart": "75138f384fc11ffe",
+        "updateMemberProfile": "d6ec5be4df1dcea2",
+        "removeFromCart": "002dc3634a038d58",
+        "getCart": "caaa8e7a526a96df",
+        "listOrders": "6ce75d1594b5cdf7",
+        "getOrder": "4bdf4ffa8ac344e3",
+        "lookupGuestOrder": "9b6894eef2493ee8",
+        "checkSizeAvailability": "49a92c1d01f25245",
+        "listCategories": "cce8a804a8459997",
+        "listCategoryProducts": "950171f6bc9d9ef8",
+        "searchProducts": "756dab5f52f0dfce"
       }
     },
     "providers.nintendo": {
@@ -280346,6 +280391,246 @@ export const VALIDATORS: ValidatorTable = {
         "searchScripts": "a85884d84e7ef872"
       }
     },
+    "providers.traktorpool": {
+      "defs": {
+        "TraktorpoolGetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TraktorpoolSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "manufacturer",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "model",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "condition",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "used"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "new"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "demonstration"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "showroom_machine"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "accident_or_fire_damage"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "sellerType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "commercial"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "private"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "minPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "minYear",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxYear",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "zipCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "radiusKm",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "postedWithinDays",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "withImages",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_low"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_high"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "year_old"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "year_new"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchListings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TraktorpoolSearchArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getListing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TraktorpoolGetArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listCategories": []
+      },
+      "digests": {
+        "searchListings": "29af178e4f0230e4",
+        "getListing": "2d69974434993600",
+        "listCategories": "ae784d4298d17b8a"
+      }
+    },
     "providers.travelers": {
       "defs": {
         "TravelersAgentQuery": {
@@ -304236,6 +304521,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -304634,31 +304926,31 @@ export const VALIDATORS: ValidatorTable = {
         "listTrending": []
       },
       "digests": {
-        "listSections": "763d7de0c4f7e7dc",
-        "listArticles": "9614493c9c3a15e4",
-        "getArticle": "e93bc1ee99b2db4a",
-        "getArticleFullText": "5944b2d28d1aeef3",
-        "listSavedArticles": "0b48601d62b327a3",
-        "getWatchlist": "017434da36f5484d",
-        "addToWatchlist": "f01357881c625f9a",
-        "removeFromWatchlist": "f01357881c625f9a",
-        "saveArticle": "b125a6510b179cfb",
-        "unsaveArticle": "b125a6510b179cfb",
-        "searchArticles": "ed16e481625b89de",
-        "listMarketIndices": "2f4172a30ae7772f",
-        "listCommodities": "2a66784637747bf3",
-        "listTreasuryYields": "0f526b6af25f5a1f",
-        "listCurrencies": "2a66784637747bf3",
-        "getQuote": "3507c172cb24e785",
-        "listQuotes": "9151ec1a1be5521a",
-        "listPodcasts": "0f3118aaf149686b",
-        "getPodcast": "fd33a04a6fd25348",
-        "listEpisodes": "86961d6bbd8b30a6",
-        "getAuthor": "0f4db659f58add34",
-        "listArticlesByAuthor": "d1248ae6c5bf9fec",
-        "listNewsletters": "9a9942ac947c8683",
-        "getNewsletter": "437605b54a2f6689",
-        "listTrending": "1caa437814b00aea"
+        "listSections": "46cfa930ac8aefe6",
+        "listArticles": "dffb4c1f0a90dbd5",
+        "getArticle": "3453b1c8363e0515",
+        "getArticleFullText": "ef6e607ee1b3cde5",
+        "listSavedArticles": "af7d146c377f7849",
+        "getWatchlist": "13fb517d83aa2a5f",
+        "addToWatchlist": "cd4dcabe89263ff5",
+        "removeFromWatchlist": "cd4dcabe89263ff5",
+        "saveArticle": "147859cfdbda9349",
+        "unsaveArticle": "147859cfdbda9349",
+        "searchArticles": "8d3b4f3ab8ed8ed9",
+        "listMarketIndices": "67b6bea6a805ac69",
+        "listCommodities": "36ae6da782224bed",
+        "listTreasuryYields": "970d7487d85d96a7",
+        "listCurrencies": "36ae6da782224bed",
+        "getQuote": "9d5350f5e3d2579f",
+        "listQuotes": "77af1f962f63c0f3",
+        "listPodcasts": "40f500db85f215da",
+        "getPodcast": "48d0dbb03f3bedd9",
+        "listEpisodes": "2c953bfc1e0dd5bb",
+        "getAuthor": "f0bcfaef680a15fd",
+        "listArticlesByAuthor": "ac2f46a92b870dbb",
+        "listNewsletters": "a594ad9f56785fd8",
+        "getNewsletter": "594708023f8e8687",
+        "listTrending": "0a139e66760c5a03"
       }
     },
     "providers.wunderflats": {

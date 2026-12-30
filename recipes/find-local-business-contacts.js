@@ -2113,6 +2113,11 @@ if ((!email || !phone || phone.confidence === "low") && parts?.street && Date.no
 const NOT_OWN_SITE = /(^|\.)(facebook|instagram|tiktok|x|twitter|linktr|linkin|doordash|ubereats|grubhub|toasttab|square|squareup|clover|yelp|opentable|resy|tock|exploretock|chownow|menufy|slicelife|beyondmenu|seamless|google|business\.site|wixsite|sites\.google)\.(com|ee|bio|site|io)$/i;
 // The map listing's site, else the one the open-data record at this address links.
 const hostOf = (u) => String(u ?? "").replace(/^https?:\/\//i, "").split(/[/?#]/)[0].replace(/^www\./i, "").toLowerCase();
+// "acme.com homepage", or "acme.com/privacy-policy" when another page of the site names the email.
+const mailPage = (r, host) => {
+  const at = String(r?.basics?.emailPage ?? "").replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
+  return at.includes("/") ? at : `${host} homepage`;
+};
 const ownSite = !!listingSite && !NOT_OWN_SITE.test(hostOf(listingSite.url));
 const site = !ownSite && openPlace?.website && !NOT_OWN_SITE.test(hostOf(openPlace.website))
   ? { url: openPlace.website, by: `the Overture Maps record "${openPlace.name}"` }
@@ -2127,14 +2132,14 @@ if ((!email || !phone || phone.confidence === "low") && site) {
       const found = email ? null : (r?.basics?.email ?? null);
       // A new place's listing often links a site before it prints a number ("Cowloon", 2026-12-30).
       const printed = validPhone(r?.basics?.phone) && (!phone || phone.confidence === "low") ? phoneDigits(r.basics.phone) : "";
-      if (!email) step("website-email", found ? "ok" : "no-match", found ? `${host} homepage` : `${host} homepage names no email on its own domain`);
+      if (!email) step("website-email", found ? "ok" : "no-match", found ? mailPage(r, host) : `${host} names no email of its own`);
       if (printed) {
         step("website-phone", "ok", `${host} homepage prints a number`);
         pickPhone({ number: printed, confidence: "medium", contactType: "business", source: `${host} homepage (the site ${site.by} links)`, flags: ["own-site"] });
       }
       if (found) {
         const free = !found.endsWith(`@${host}`) && !found.endsWith(`.${host}`);
-        email = { address: found, confidence: "medium", contactType: "business", source: `${host} homepage (the site ${site.by} links)`, flags: free ? ["free-mailbox"] : [] };
+        email = { address: found, confidence: "medium", contactType: "business", source: `${mailPage(r, host)} (the site ${site.by} links)`, flags: free ? ["free-mailbox"] : [] };
       }
     } catch (e) {
       step("website-email", "failed", String(e?.message ?? e).slice(0, 160));
@@ -2228,10 +2233,10 @@ if (!email && !listingOwnSite && !personalName) {
         else {
           const { host, basics, by } = confirmed;
           const found = basics.email ?? null;
-          step("own-site-search", "ok", `${host} prints this ${by}${found ? " and names an email" : ", no email on its homepage"}${basics.phone ? "; homepage phone present" : ""}`);
+          step("own-site-search", "ok", `${host} prints this ${by}${found ? " and names an email" : ", no email on its site"}${basics.phone ? "; homepage phone present" : ""}`);
           if (found) {
             const free = !found.endsWith(`@${host}`) && !found.endsWith(`.${host}`);
-            email = { address: found, confidence: "medium", contactType: "business", source: `${host} homepage (it prints this ${by})`, flags: free ? ["free-mailbox", "own-site-search"] : ["own-site-search"] };
+            email = { address: found, confidence: "medium", contactType: "business", source: `${mailPage(confirmed, host)} (the site prints this ${by})`, flags: free ? ["free-mailbox", "own-site-search"] : ["own-site-search"] };
           }
           if (basics.phone && validPhone(basics.phone) && !phone)
             pickPhone({ number: phoneDigits(basics.phone), confidence: "medium", contactType: "business", source: `${host} homepage (it prints this ${by})`, flags: ["own-site-search"] });
