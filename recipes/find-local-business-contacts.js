@@ -26,6 +26,7 @@
 //           activity and reassignment read "not-checked" (they need a paid lookup this recipe never makes)
 //   email   { address, confidence, contactType, source, flags }
 //   entityEdges  DBA/trade-name -> legal-name links, including stale or ambiguous aliases
+//           "named-by-web-page": no register names an owner, a news story, profile or its own site does
 //   others  every other person or phone the sources named, so a human can overrule the pick
 //   trace   one line per source: ran, skipped or failed, and why
 //
@@ -2116,15 +2117,21 @@ const ownSite = !!listingSite && !NOT_OWN_SITE.test(hostOf(listingSite.url));
 const site = !ownSite && openPlace?.website && !NOT_OWN_SITE.test(hostOf(openPlace.website))
   ? { url: openPlace.website, by: `the Overture Maps record "${openPlace.name}"` }
   : listingSite && { url: listingSite.url, by: `the map listing "${listingSite.listing}"` };
-if (!email && site) {
+if ((!email || !phone || phone.confidence === "low") && site) {
   const host = String(site.url).replace(/^https?:\/\//i, "").split(/[/?#]/)[0].replace(/^www\./i, "").toLowerCase();
   if (!host || NOT_OWN_SITE.test(host)) step("website-email", "skipped", `${site.by} links ${host || "no site"}, not the business's own site`);
   else {
     try {
       // A record links this site and the caller never named it: parked or silent is not a shortfall.
       const r = await bowmark.business.resolve({ domain: host, domainIsGuess: true });
-      const found = r?.basics?.email ?? null;
-      step("website-email", found ? "ok" : "no-match", found ? `${host} homepage` : `${host} homepage names no email on its own domain`);
+      const found = email ? null : (r?.basics?.email ?? null);
+      // A new place's listing often links a site before it prints a number ("Cowloon", 2026-12-30).
+      const printed = validPhone(r?.basics?.phone) && (!phone || phone.confidence === "low") ? phoneDigits(r.basics.phone) : "";
+      if (!email) step("website-email", found ? "ok" : "no-match", found ? `${host} homepage` : `${host} homepage names no email on its own domain`);
+      if (printed) {
+        step("website-phone", "ok", `${host} homepage prints a number`);
+        pickPhone({ number: printed, confidence: "medium", contactType: "business", source: `${host} homepage (the site ${site.by} links)`, flags: ["own-site"] });
+      }
       if (found) {
         const free = !found.endsWith(`@${host}`) && !found.endsWith(`.${host}`);
         email = { address: found, confidence: "medium", contactType: "business", source: `${host} homepage (the site ${site.by} links)`, flags: free ? ["free-mailbox"] : [] };
@@ -2306,7 +2313,8 @@ if (state === "IL" && !agentOffice(company, "")) {
       const pick = { name: named[0].name, title: named[0].role ?? "Member, manager or officer (state filing)", confidence: ((hit || tied) && active) || only ? "medium" : "low", contactType: "personal", source: src, flags: [...(hit ? [] : tied ? ["filing-address-elsewhere"] : only ? ["filing-address-elsewhere", ...(cityLegal && sameLegal(cityLegal, ent.name) ? [] : ["matched-by-name-only"])] : ["address-not-this-business"]), ...(active ? [] : ["entity-not-active"]), ...(named.length > 1 ? ["several-owners"] : []), ...(ents.length > 1 ? ["several-filings-same-name"] : [])] };
       if (owner) others.push({ kind: "owner", ...pick });
       else owner = pick;
-      for (const x of named.slice(1)) others.push({ kind: "owner", name: x.name, title: x.role ?? "Member, manager or officer", source: src });
+      // A filing refused for its address names no rival either: "The Bagelers, LLC" (dissolved, elsewhere) hid Bagels on Logan's owner.
+      for (const x of named.slice(1)) others.push({ kind: "owner", name: x.name, title: x.role ?? "Member, manager or officer", source: src, ...(hit || tied || only ? {} : { flags: ["address-not-this-business"] }) });
     }
   } catch (e) {
     step("illinois-filing", "failed", String(e?.message ?? e).slice(0, 160));
@@ -2319,6 +2327,11 @@ if (state === "IL" && ilFiled) step("illinois-sos", "skipped", "the Illinois fil
 const ilSosBudgetMs = Math.min(68000, 68000 - (Date.now() - runStartedMs));
 const ilSosLate = state === "IL" && !ilFiled && ilSosBudgetMs < 25000;
 if (ilSosLate) step("illinois-sos", "skipped", `${Math.round((Date.now() - runStartedMs) / 1000)} s into the run: the search could not finish before the run ceiling, so the answer so far is returned`);
+// The Illinois search below can use up the run, so the web search for a named owner starts beside it.
+const webOwnerQuery = `"${company}" ${isNyc ? "New York" : titled(town)} owner`;
+const webOwnerAsked = state === "IL" && !ilFiled && !ilSosLate && !owner && town
+  ? spend("search", "search.web", () => bowmark.search.web(webOwnerQuery, { limit: 10 })).catch((e) => ({ failed: e }))
+  : null;
 if (state === "IL" && !ilFiled && !ilSosLate) {
   try {
     // The provider owns one deadline across browser acquisition, search, retry and detail reads;
@@ -3173,6 +3186,223 @@ if (!owner && !franchiseGraph && !trace.some((t) => t.source === "identity-graph
     owner = { ...rest, confidence: "medium", contactType: "personal", flags: [...c.flags.filter((f) => f !== "address-not-this-business"), flag], alsoNamedBy: [by] };
     others.splice(others.indexOf(c), 1);
     if (flag === "confirmed-by-city-record") step("second-record", "ok", `${by} registers this address in the filing's person's own name`);
+  }
+}
+
+// ---- Every city: an owner the press or the business's own pages name -------------------------
+// Older places and owner-run new ones are often in no register under their sign's name, but a local
+// paper, their own site or a profile says "owner Omar Emera". One or two web searches, reading only
+// each result's title and blurb. A person counts when the role word sits beside their name, the whole
+// business name is in the same text, and that text prints this street, or this town while no result
+// puts the name at another address here (Chicago has a second "Nutrition House" with another owner).
+// With such a namesake the page itself must print this address and say who OWNS it, not who founded
+// the brand. Measured 2026-12-30: 97 unseen businesses whose owner a record names gave 9 web owners,
+// 7 the same person and 2 the owner the press names; 73 with no owner on record gave 15.
+const WEB_NOT_PERSON = new RegExp(`\\b(${(
+  "new york city east west north south street avenue village square heights side beach island bronx brooklyn queens manhattan chicago miami san santa los las fort saint park hill hills club house hall room building " +
+  "brand brands website address name names instagram facebook linkedin tiktok yelp google trademark review reviews menu photo photos united states american italian mexican indian chinese japanese korean french greek " +
+  "january february march april may june july august september october november december monday tuesday wednesday thursday friday saturday sunday " +
+  "chef owner owners founder founders operator manager ceo president partner partners experience education location contact contacts details info information data record records profile team staff diner steakhouse pizzeria trattoria gelato creamery " +
+  "news times register herald tribune post journal magazine eater axios guide daily weekly chronicle gazette report scene media press observer patch collective license licensed verified login claim listing spotlight series response business family local black women woman men veteran minority " +
+  "opens plans buys launches seek seeks says faces wins gets makes takes expands adds brings sells closes announces talks shares tells returns moves hopes wants looks turns expansion second spot " +
+  "table group hospitality mr mrs ms dr said told he she they his her this that we our you your it who when with from in on at as is was has"
+).split(" ").join("|")})\\b`, "i");
+const LINKEDIN = /(^|\.)linkedin\.com$/;
+// Who the results name as owner or founder of this business. `place` holds what ties a text to it: this
+// street address, this road, the town. Written against 60 invented and 30 live traps (2026-12-30): photo
+// credits, news outlets, a neighbour's owner, an investor who founded something else, the dead and the bought out.
+const webOwners = (results, place) => {
+  const W = "\\p{Lu}[\\p{L}'\\u2019-]*\\p{Ll}";
+  const PERSON = `${W}(?:\\s+(?:\\p{Lu}\\.|de|del|la|el|van|von|di|da))?(?:\\s+${W}){1,2}`;
+  const ROLE = "(?:[Cc]o-?\\s?)?(?:[Oo]wners?|[Ff]ounders?|[Pp]roprietors?)";
+  const JOB = "(?:[Hh]ead\\s+|[Ee]xecutive\\s+)?(?:[Cc]hef|[Oo]perator|[Oo]wner|[Cc]o-?[Oo]wner|[Ff]ounder|[Cc]o-?[Ff]ounder|CEO|[Pp]resident|[Bb]aker|[Pp]artner|[Mm]anager)";
+  const TIE = "\\s*(?:and|&|/|,)\\s*";
+  // Only plain words may stand between a name and its role: "Ronald Li, a Chicago native and co-owner".
+  const MID = `(?:(?:${JOB}|(?!(?:not|no|never|son|daughter|wife|husband|widow|brother|sister|friend|nephew|cousin|of|former|late|then|once|was|prospective|would|by|from|for|with|dog|pet|home|building|property|land)\\b)[a-z-]+|\\p{Lu}\\p{L}+\\s+(?:native|resident)|&)[,/]?[\\s/]*){0,6}?`;
+  const roleThenName = new RegExp(`(?<![\\p{L}\\p{N}-])(?:${JOB}${TIE})?${ROLE}(?:${TIE}${JOB})*\\s*(?:,|\\bis\\b)?\\s+(?:${JOB}\\s+)?(${PERSON})`, "gu");
+  const nameThenRole = new RegExp(`(${PERSON})(,\\s+|\\s+[-\\u2013|]\\s+|\\s+is\\s+)${MID}${ROLE}(?![\\p{L}])([^.;|]{0,60})`, "gu");
+  const startedBy = new RegExp(`(?:[Ff]ounded|[Oo]wned|[Oo]pened|[Ss]tarted|[Ll]aunched)(?:\\s+and\\s+(?:operated|run|owned))?\\s+by\\s+(?:[a-z-]+\\s+){0,4}(?:Chef\\s+)?(${PERSON})`, "gu");
+  const PAST = /\b(former|formerly|previous|previously|late|ex|then|under|past|original|originally|once|first|initially|until|whose|one-?time)\b/i;
+  const CHANGED = /\b(sold|sells|selling|bought|buys|buyers?|acquired|acquires|acquisition|purchased|takes? over|took over|taken over|chang(?:es|ed|ing) hands|new owners?|new ownership|current owners?|currently owned|former owners?|previous owners?|original owners?|originally owned|formerly owned|retire[sd]?|retiring|dies|died|death|dead|obituary|passed away|late owner|late founder)\b/i;
+  const OLD = /\b(founded|opened|established|est\.?|since|started|began|dating|from|in)\b[^.]{0,40}\b(1[89]\d\d|200\d)\b/i;
+  const name = words(company).join("");
+  const mine = company.split(/\s+/).map((w) => ({ w: words(w.replace(/['\u2019]s$/i, "")).join(""), own: /['\u2019]s$/i.test(w) }));
+  const foreign = Object.entries(STATES).filter(([, code]) => code !== state).flat();
+  const awayRe = new RegExp(`\\b(?:${place.towns.map((t) => t.replace(/ /g, "\\s+")).join("|")}),\\s+(?:${foreign.map((n) => (n.length === 2 ? n.toUpperCase() : n)).join("|")})\\b`, "i");
+  // The whole name, wherever its spaces fall ("FH JerkGOD"), as its own words.
+  const spotsIn = (seg) => {
+    const toks = [...seg.matchAll(/[\p{L}\p{N}'\u2019]+/gu)].map((m) => ({ at: m.index, end: m.index + m[0].length, w: words(m[0]).join("") }));
+    const spots = [];
+    for (let i = 0; i < toks.length; i++) {
+      if (!toks[i].w) continue;
+      for (let j = i, run = ""; j < toks.length && run.length < name.length; j++) {
+        run += toks[j].w;
+        if (run === name) spots.push([toks[i].at, toks[j].end]);
+      }
+    }
+    return spots;
+  };
+  const STREET_LINE = /\b\d{1,5}(?:-\d{1,4})?\s+(?:[NSEW]\.?\s+|(?:North|South|East|West)\s+)?(?:\d{1,3}(?:st|nd|rd|th)|\p{Lu}[\p{L}'.]+(?:\s\p{Lu}[\p{L}'.]+){0,2})\s+(?:St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Pl|Place|Dr|Drive|Ln|Lane|Pkwy|Parkway|Hwy|Highway|Broadway)\b/gu;
+  const byPerson = new Map();
+  let namesakes = false, changed = false, old = false, chain = false;
+  for (const r of (results ?? []).filter(Boolean)) {
+    const url = String(r.link ?? r.url ?? "");
+    const host = hostOf(url);
+    if (!host || FILING_COPY.test(host)) continue;
+    const segs = [r.title, r.snippet].map((x) => String(x ?? "").replace(/\s+/g, " ").trim().slice(0, 600));
+    const said = segs.join(" \u2014 ");
+    const flat = ` ${fold(said).replace(/[^a-z0-9]+/g, " ").trim()} `;
+    const spots = segs.map(spotsIn);
+    if (!spots.some((x) => x.length)) continue;
+    const onStreet = place.street.test(flat);
+    const inTown = place.towns.some((t) => flat.includes(` ${t} `)) && !awayRe.test(said);
+    if (!onStreet && !(place.strong && (place.road.test(flat) || inTown))) continue;
+    const lines = said.match(STREET_LINE) ?? [];
+    if (inTown && lines.length && !lines.some((l) => sameAddress(l, address)) && !onStreet) namesakes = true;
+    if (CHANGED.test(said)) changed = true;
+    if (OLD.test(said)) old = true;
+    if (/\bfranchis|\bnationwide\b|\blocations (?:across|in \d+ states)/i.test(said)) chain = true;
+    segs.forEach((seg, title) => {
+      const isTitle = title === 0;
+      const add = (raw, m, owns) => {
+        const parts = raw.replace(/['\u2019]s$/, "").trim().split(" ");
+        const who = (parts.length === 3 && parts[0] === parts[2] ? parts.slice(1) : parts).join(" "); // "Dave Rizo Dave Rizo is"
+        const at = m.index + m[0].indexOf(raw);
+        const after = seg.slice(at + raw.length, at + raw.length + 50);
+        if (!personShape(who) || WEB_NOT_PERSON.test(who)) return;
+        // A word of the shop's own name or of the town is not a person's, unless the shop is called after them ("Ray's").
+        if (words(who).some((w) => mine.some((x) => x.w === w && !x.own) || place.towns.some((t) => t.split(" ").includes(w)))) return;
+        if (/\b(?:the|photo|photos|by|credit)[:\s]+$/i.test(seg.slice(0, at)) && !/\bby\s+(?:[a-z-]+\s+){0,4}(?:Chef\s+)?$/.test(m[0].slice(0, m[0].indexOf(raw)))) return;
+        if (/^\W*(?:(?:has|have|had|who|later|since|then|recently)\s+)*(?:sold|retired|died|dies|withdrew|left|closed)\b/i.test(after)) return;
+        if (place.towns.some((t) => new RegExp(`^\\W*(?:[a-z]+\\s+){0,2}from\\s+${t}\\b`, "i").test(after))) return; // "moved from Portland to open it in Seattle"
+        const all = spots.flat();
+        const near = isTitle || !spots[title].length ? all.length > 0 : spots[title].some(([x, y]) => Math.min(Math.abs(at - y), Math.abs(x - at - raw.length)) <= 170);
+        if (!near) return;
+        const key = words(who).sort().join(" ");
+        const p = byPerson.get(key) ?? { name: who, pages: new Map(), onStreet: false, owns: false, now: false };
+        p.pages.set(host, url);
+        p.owns ||= owns;
+        p.now ||= /\b(new|current)\s+(?:co-?)?owners?\b|\bcurrently owned\b/i.test(seg.slice(Math.max(0, m.index - 12), at));
+        p.onStreet ||= onStreet || place.road.test(flat);
+        byPerson.set(key, p);
+      };
+      const ownWord = (m, raw) => /own|propriet/i.test(m[0].replace(raw, ""));
+      if (!LINKEDIN.test(host)) {
+        for (const m of seg.matchAll(roleThenName)) {
+          const before = seg.slice(0, m.index).trimEnd();
+          const last = /([\p{L}'\u2019-]+)(,?)$/u.exec(before)?.[1] ?? "";
+          const afterMine = spots[title].some(([, y]) => y <= m.index && /^\s*(?:['\u2019]s?)?\s*,?\s*$/.test(seg.slice(y, m.index)));
+          // "Bean Hall owner", "building owner", "Blackbaud founder": the role is somebody else's.
+          const townWord = place.towns.some((t) => t.split(" ").includes(words(last).join("")));
+          const plain = /^(its|the|and|with|says|said|as|where|when|which|new|current|longtime|local|now|here|restaurant|cafe|shop|bar|bakery|that|because|for|to|from|by|is|of|usa)$/i.test(last);
+          if (last && !afterMine && !plain && !(/,$/.test(before) && (townWord || /^\p{Ll}/u.test(last)))) continue;
+          if (/:$/.test(before) || PAST.test(seg.slice(Math.max(0, m.index - 22), m.index).split(/[.!?]/).pop())) continue;
+          const lead = m[0].slice(0, m[0].indexOf(m[1]));
+          const next = seg.slice(m.index + m[0].length);
+          if (isTitle && !/,\s*$/.test(lead) && !/^\s*,/.test(next)) continue; // a headline capitalises everything
+          if (/s\s*$/i.test(lead.replace(/\s*(?:,|is)?\s*$/, "")) && !/^\s*(?:,|and|&)\s*\p{Lu}/u.test(next)) continue; // "Owners Seek To Expand"
+          if (/^\s*(?:,\s*)?(?:of|at|from|behind)\s+\p{Lu}/u.test(next) && !spots[title].some(([x]) => x >= m.index + m[0].length && x - m.index - m[0].length <= 20)) continue;
+          add(m[1], m, ownWord(m, m[1]));
+        }
+        for (const m of seg.matchAll(startedBy)) {
+          const sentence = seg.slice(0, m.index).split(/[.!?|\u2014]\s*/).pop();
+          if (PAST.test(sentence) || /\b(?:trademark|building|property)\b/i.test(sentence)) continue;
+          const from = m.index - sentence.length;
+          const spot = spots[title].filter(([x, y]) => x >= from && y <= m.index).pop();
+          const gap = spot ? seg.slice(spot[1], m.index) : "";
+          const bound = !/[\p{L}\p{N}]/u.test(sentence) || /^\s*(?:it|we|this [a-z ]{0,25}|the [a-z ]{0,25})\s*(?:is|was|were|has been)?\s*(?:co-)?$/i.test(sentence) ||
+            (spot && !(gap.match(/\p{Lu}[\p{L}]+/gu) ?? []).some((w) => !place.towns.some((t) => t.split(" ").includes(words(w).join("")))));
+          if (bound) add(m[1], m, /^owned/i.test(m[0]));
+        }
+      }
+      for (const m of seg.matchAll(nameThenRole)) {
+        const profile = LINKEDIN.test(host);
+        // A profile's headline names its person first; the rest of it lists other firms. Elsewhere a dash is a headline's.
+        if (profile ? !(isTitle && m.index === 0) : /[-\u2013|]/.test(m[2])) continue;
+        if (PAST.test(m[0].slice(m[1].length, m[0].length - m[3].length)) || PAST.test(m[3].slice(0, 20)) || (m[2].startsWith(",") && /^\s+(?:is|was|are|were)\b/.test(m[3]))) continue; // "Super Friendly, owner is nice"
+        // "owner of X" and "founder at X" must mean this business.
+        const of = (profile ? /^\s*(?:of|at|[,|\u2013-])\s*(.*)$/ : /^\s*(?:of|at|behind)\s+(.*)$/).exec(m[3] ?? "");
+        if (of) {
+          const start = m.index + m[0].length - of[1].length;
+          if (!spots[title].some(([x]) => x >= start && (profile ? /^(the )?$/i.test(seg.slice(start, x)) : x - start <= 30) && !/\p{Lu}/u.test(seg.slice(start, x).replace(/^The /, "")))) continue;
+        } else if (profile || (/^\s*,\s+\p{Lu}/u.test(m[3]) && !spots[title].some(([x]) => x >= m.index + m[0].length - m[3].length && x <= m.index + m[0].length - m[3].length + 6))) continue; // "CEO and founder, Toastly"
+        add(m[1], m, ownWord(m, m[1]));
+      }
+    });
+  }
+  // Sold, inherited or mourned: only a page that says who owns it NOW counts. An old place's or a chain's founder is history.
+  return [...byPerson.values()]
+    .filter((p) => (p.owns || (!old && !chain)) && (!changed || p.now))
+    .map((p) => ({ ...p, sure: p.onStreet || !namesakes }))
+    .sort((x, y) => Number(y.now) - Number(x.now) || Number(y.owns) - Number(x.owns) || Number(y.sure) - Number(x.sure) || Number(y.onStreet) - Number(x.onStreet) || y.pages.size - x.pages.size);
+};
+// A low-confidence owner (a permit in the business's own name, an agent of unclear role) is only a lead: a named owner replaces it.
+if ((!owner || owner.confidence === "low") && !franchiseGraph && !trace.some((t) => t.source === "identity-graph" && t.status === "ambiguous") && !agentOffice(company, "")) {
+  const spoken = words(company);
+  const strong = spoken.join("").length >= 4 && spoken.some((w) => w.length >= 4 && !TRADE.has(w));
+  const at = addrParts(address);
+  const cityName = isNyc ? "New York" : titled(town);
+  if (!at?.street || !cityName) step("web-named-owner", "skipped", "no street or town to tell this business from another in a web page");
+  else if (Date.now() - runStartedMs > (webOwnerAsked ? 70000 : 60000)) step("web-named-owner", "skipped", "no time left in this run");
+  else {
+    try {
+      const spelled = Object.entries(ORDINAL_WORDS).find(([, n]) => n === at.street)?.[0];
+      const street = `(?:${at.street}(?:st|nd|rd|th)?${spelled ? `|${spelled}` : ""})`;
+      const place = {
+        strong, // a thin name ("The 290 Grill") counts only beside this street address
+        street: new RegExp(` ${at.lo}(?: ${at.hi})?(?: (?:n|s|e|w|north|south|east|west))? ${street} `),
+        road: new RegExp(` ${street} (?:ave|avenue|st|street|blvd|boulevard|rd|road|pl|place|dr|drive) `),
+        towns: [...new Set([town, givenTown, ...(isNyc ? ["new york", "nyc", "manhattan", "brooklyn", "queens", "bronx", "staten island"] : [])].filter(Boolean).map((t) => fold(t).replace(/[^a-z0-9]+/g, " ").trim()))],
+      };
+      const seen = [];
+      let people = [];
+      for (const q of [webOwnerQuery, `"${company}" ${address.replace(/^\S+\s+/, "")} opened by founder chef`]) {
+        const early = q === webOwnerQuery ? await webOwnerAsked : null;
+        if (early?.failed) throw early.failed;
+        const res = early ?? (await spend("search", "search.web", () => bowmark.search.web(q, { limit: 10 })));
+        seen.push(...(res?.results ?? []));
+        people = webOwners(seen, place);
+        if (people.some((p) => p.sure) || Date.now() - runStartedMs > 62000) break;
+      }
+      // LinkedIn prints no address, and a chain's franchisees and founder all list its name there: another page has
+      // to name the same person with this business.
+      const alsoSaid = (p) => {
+        const last = words(p.name).pop();
+        return seen.some((r) => !LINKEDIN.test(hostOf(r.url)) && [last, words(company).join(" ")].every((x) => ` ${words(`${r.title ?? ""} ${r.snippet ?? ""}`).join(" ")} `.includes(` ${x} `)));
+      };
+      const leads = people.filter((p) => p.onStreet || ![...p.pages.keys()].every((h) => LINKEDIN.test(h)) || alsoSaid(p));
+      let found = leads.filter((p) => p.onStreet);
+      // Tied by town alone: the map says whether the town has another place of this name. Another site is a
+      // namesake; the same site at up to four more addresses is one small operator, at more it is a chain.
+      if (leads.length && !found.length && Date.now() - runStartedMs < 70000) {
+        const hits = await spend("maps", "maps.google", () => bowmark.providers.google_maps.searchPlaces({ query: `${company} ${cityName} ${state}` }));
+        const named = (Array.isArray(hits) ? hits : []).filter((h) => h.businessStatus !== "closed" && (sameName(h.name, company) || sameNameHere(h.name, company, address, town)));
+        const elsewhere = named.filter((h) => !sameAddress(h.address, address));
+        const site = hostOf(listingSite?.url);
+        const sameSite = elsewhere.filter((h) => site && hostOf(h.website) === site);
+        // Nothing on the map to rule a chain out: a founder is no lead then, only an owner.
+        if (elsewhere.length === sameSite.length && elsewhere.length <= 4) found = leads.filter((p) => (p.sure || sameSite.length) && (p.owns || named.length));
+      }
+      if (!found.length) {
+        for (const p of leads.filter((x) => x.owns).slice(0, 3)) {
+          const url = [...p.pages].find(([h]) => !/(^|\.)(linkedin|instagram|facebook|tiktok|x|twitter)\.com$/.test(h))?.[1];
+          if (!url || Date.now() - runStartedMs > 62000) continue;
+          const page = await readPage(url, { allowBrowser: false }).catch(() => null);
+          if (place.street.test(` ${fold(page?.content ?? "").replace(/[^a-z0-9]+/g, " ")} `)) { found = [p]; break; }
+        }
+      }
+      if (!found.length) step("web-named-owner", people.length ? "unconfirmed" : "no-match", people.length ? `${people.length} person(s) named as owner of a business of this name, none tied to this address` : `${seen.length} results, none names an owner of this business`);
+      else {
+        const [top, ...rest] = found;
+        const [host, url] = [...top.pages][0];
+        if (owner) others.push({ kind: "owner", ...owner });
+        owner = { name: top.name, title: top.owns ? "Owner (named by a web page)" : "Founder (named by a web page)", confidence: "medium", contactType: "personal", source: url, flags: ["named-by-web-page", ...(rest.length ? ["several-owners"] : [])], ...(top.pages.size > 1 ? { alsoNamedBy: [...top.pages.values()].slice(1, 4) } : {}) };
+        for (const p of rest.slice(0, 4)) others.push({ kind: "owner", name: p.name, title: p.owns ? "Owner (named by a web page)" : "Founder (named by a web page)", source: [...p.pages.values()][0], flags: ["named-by-web-page"] });
+        step("web-named-owner", "ok", `${host} names ${top.owns ? "an owner" : "a founder"} of this business${top.onStreet ? " on this street" : " in this town"}`);
+      }
+    } catch (e) {
+      step("web-named-owner", "failed", String(e?.message ?? e).slice(0, 160));
+    }
   }
 }
 

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3681dec4607e548881b6e5226d643882ceb378099f51f26b127e0cac7d78d0ce
-# 103 capabilities, 1379 providers, 8819 typed functions, 20 refused.
+# Manifest version: a963a2315ed4aedfee73d565dfb3ab7199686abd399d19e222a68337f0643172
+# 103 capabilities, 1379 providers, 8820 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4726,6 +4726,7 @@ class Cap_web_form_fields_ReadFailure_Out(TypedDict):
 
 class Cap_web_form_fields_FormFillOptions_In(TypedDict):
     open: NotRequired[str]
+    form: NotRequired[str]
     strategy: NotRequired[Literal["browser"]]
     timeoutMs: NotRequired[float]
     egress: NotRequired[Literal["default"] | Literal["direct"] | Literal["us-datacenter"] | Literal["static-residential"]]
@@ -9456,12 +9457,12 @@ class Prv_alibaba_alibabaAccountPage_Out(TypedDict):
 class Prv_alibaba_alibabaInvoiceList_Out(TypedDict):
     url: str
     title: str | None
-    orders: list[Prv_alibaba_alibabaInvoiceList_Out_orders_u0_item_Out] | None
+    orders: list[Prv_alibaba_alibabaOrderInvoice_Out] | None
     totalCount: float | None
     coverage: Prv_alibaba_ListCoverage_Out | None
     html: str | None
 
-class Prv_alibaba_alibabaInvoiceList_Out_orders_u0_item_Out(TypedDict):
+class Prv_alibaba_alibabaOrderInvoice_Out(TypedDict):
     orderId: str
     supplier: str | None
     status: str | None
@@ -35227,6 +35228,11 @@ class Prv_create_roblox_com_CreatorStoreAsset_Out_creator_Out(TypedDict):
     name: str
     type: Literal["user"] | Literal["group"]
     verified: bool
+
+class Prv_create_roblox_com_searchDocs_query_u1_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_create_roblox_com_CreatorDocsSearch_Out(TypedDict):
     results: list[Prv_create_roblox_com_CreatorDocHit_Out]
@@ -152494,13 +152500,13 @@ class Cap_web_form_fields(Protocol):
         destination page or widget and capped at 4000 characters; `null` when neither `submit`
         nor `advance` was requested or the click never registered. **Two ways it falls short,
         and neither is fixed by calling again with the same values.** On a page with several
-        forms, keys are matched against every field on the page, so a key can land in a
-        DIFFERENT form than the one you meant (a site search, a tracking-number box) and still
-        be listed in `filled`, and a submit then answers for that form: check `resultContent`
-        reads like the answer you asked for. And a calculator `getFields` listed may still
-        refuse values (fields built from custom controls, or swapped out as you type): those
-        keys come back in `notFound` or a warning. For either, `bowmark.browser_agent` (billed)
-        operates the page like a person.
+        forms, pass `form` (the name or label of a field only the form you mean has, or its
+        `action`) and only that form is filled and submitted. Without it a key two forms share
+        goes to the form that matches the most of your keys, and a tie goes to the first with a
+        warning, so check `resultContent` reads like the answer you asked for. And a calculator
+        `getFields` listed may still refuse values (fields built from custom controls, or
+        swapped out as you type): those keys come back in `notFound` or a warning. For either,
+        `bowmark.browser_agent` (billed) operates the page like a person.
         """
 
 class Cap_wireless(Protocol):
@@ -154439,6 +154445,12 @@ class Prv_alibaba(Protocol):
         each document with whether it is ready and the link that opens it signed in. Takes the
         same `from`, `to`, `query` and `after` as listOrders. Pauses for sign-in when the caller
         has none.
+        """
+
+    async def getInvoice(self, args: Prv_alibaba_alibabaGetOrderArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaOrderInvoice_Out:
+        """The receipt and invoice of one of the signed-in caller's orders, by order number:
+        supplier, status, amount paid, the day it was paid, and each document with whether it is
+        ready and the link that opens it signed in. Pauses for sign-in when the caller has none.
         """
 
     async def getCart(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaCart_Out:
@@ -166187,10 +166199,11 @@ class Prv_create_roblox_com(Protocol):
         US dollars, votes, script and triangle counts, audio length and artist, and dates.
         """
 
-    async def searchDocs(self, query: str, /) -> Prv_create_roblox_com_CreatorDocsSearch_Out:
+    async def searchDocs(self, query: str | Prv_create_roblox_com_searchDocs_query_u1_In, /) -> Prv_create_roblox_com_CreatorDocsSearch_Out:
         """Searches Roblox's creator documentation and engine API reference with a question or
-        topic and returns the ten best pages, each with a title, summary and link to pass to
-        getDocPage. The site offers no further results; ask a narrower question instead.
+        topic and returns the best pages, each with a title, summary and link to pass to
+        getDocPage. Ten unless you give `limit`; the site gives 50 at most, and `after` reads on
+        to them.
         """
 
     async def getDocPage(self, page: str, /) -> Prv_create_roblox_com_CreatorDocPage_Out:
@@ -190836,7 +190849,7 @@ class Prv_msn(Protocol):
         files, one per rendition, in the site's muxed menu. The files play without MSN's player
         chrome or ads and the model can choose the resolution; MSN's iframe embed is not
         included yet because its embed URL has not been measured. `video` is an MSN `/vi-<id>`
-        URL or the id from getVideoFeed.
+        URL or the id from any getVideoFeed or searchVideos row.
         """
 
     async def searchVideos(self, query: str, options: Prv_msn_MsnVideoFeedOptions_In | None = None, /) -> Prv_msn_MsnVideoFeed_Out:

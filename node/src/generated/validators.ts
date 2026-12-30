@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 3681dec4607e548881b6e5226d643882ceb378099f51f26b127e0cac7d78d0ce
-// 8819 checked, 20 unchecked.
+// Manifest version: a963a2315ed4aedfee73d565dfb3ab7199686abd399d19e222a68337f0643172
+// 8820 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "3681dec4607e548881b6e5226d643882ceb378099f51f26b127e0cac7d78d0ce",
+  "version": "a963a2315ed4aedfee73d565dfb3ab7199686abd399d19e222a68337f0643172",
   "units": {
     "address_validation": {
       "defs": {
@@ -9803,6 +9803,13 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
+              "name": "form",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "strategy",
               "schema": {
                 "k": "literal",
@@ -9985,8 +9992,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getFields": "07dc839eaf787bce",
-        "fillForm": "c87f3851607c3452"
+        "getFields": "e8cd5117ca619c23",
+        "fillForm": "783621b71322c418"
       }
     },
     "wireless": {
@@ -18244,6 +18251,35 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getInvoice": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "alibabaGetOrderArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getCart": [
           {
             "name": "opts",
@@ -18430,32 +18466,33 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "003de09cb82fbf84",
-        "searchByImage": "e77a098b90bf49e2",
-        "getProduct": "a8cba4110324fb23",
-        "listCategories": "bfa3612ef0f0011d",
-        "getSuggestions": "ef3a0ee869e70cbd",
-        "listSuppliers": "906819b7bff89e51",
-        "getSupplier": "37c6ceaa8d794799",
-        "getSupplierProfile": "3cf7fad99d6da25e",
-        "getSupplierReviews": "5c84d615d41d0316",
-        "getProductReviews": "345770bb9ff41e85",
-        "listSupplierProducts": "d9bb0432ca4014ce",
-        "getProfile": "2d25180347c51d14",
-        "listMessages": "d211c7d719e37a2c",
-        "listOrders": "5879fb9a438db560",
-        "getOrder": "ac1ca4775eb0257c",
-        "listSavedItems": "1b80866f04a46e57",
-        "listRfqs": "64c09b04a1989afb",
-        "listInvoices": "191a7fa2f6c653a6",
-        "getCart": "7351292c0d897213",
-        "listConversations": "d211c7d719e37a2c",
-        "getThread": "9af9e9dfb911c7cd",
-        "getAttachment": "54d09ab710853c75",
-        "replyToThread": "8ff02f8472519901",
-        "contactSupplier": "4fab1b09136e9f6b",
-        "signup": "7fecfa894f617e04",
-        "confirmSignup": "efc63d62493d1522"
+        "searchProducts": "4676388c740e87d5",
+        "searchByImage": "08f466f3bd281a98",
+        "getProduct": "3c620eff571b15cf",
+        "listCategories": "c21d1aa6bc821cf5",
+        "getSuggestions": "da7ed1d48a0cd479",
+        "listSuppliers": "71cbd29a52323265",
+        "getSupplier": "e40f8dd5c3c49290",
+        "getSupplierProfile": "cc5592db9af03184",
+        "getSupplierReviews": "9c3e9d12034abc0f",
+        "getProductReviews": "d705def5d2b4e4e3",
+        "listSupplierProducts": "b6431710df82d1c4",
+        "getProfile": "8bade715def4d271",
+        "listMessages": "f381e7050eed45f8",
+        "listOrders": "2c8af55b06e78059",
+        "getOrder": "e069930c93e58021",
+        "listSavedItems": "6f4b1671bf148fd8",
+        "listRfqs": "769f87b3021fc530",
+        "listInvoices": "1df8c9e14dcd5b13",
+        "getInvoice": "5aa412df999761b7",
+        "getCart": "abdfc6ce7f03d59d",
+        "listConversations": "f381e7050eed45f8",
+        "getThread": "9bfff3f63ef4a456",
+        "getAttachment": "d86c882b74b28209",
+        "replyToThread": "3c974027c9609451",
+        "contactSupplier": "c4d73faec46fbc1e",
+        "signup": "56886f2dca0b4107",
+        "confirmSignup": "944d1c0aaf3984dd"
       }
     },
     "providers.alibaba_1688": {
@@ -68999,7 +69036,38 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "query",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "limit",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
             },
             "optional": false
           }
@@ -69017,7 +69085,7 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "searchCreatorStore": "c2b874a8684233fe",
         "getCreatorStoreAsset": "92bed0be4023f260",
-        "searchDocs": "8b4ea8daf1b859e2",
+        "searchDocs": "94846b468d7e1776",
         "getDocPage": "329392278e79e5e7"
       }
     },

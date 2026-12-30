@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3681dec4607e548881b6e5226d643882ceb378099f51f26b127e0cac7d78d0ce
-// 103 capabilities, 1379 providers, 8847 typed functions, 20 refused.
+// Manifest version: a963a2315ed4aedfee73d565dfb3ab7199686abd399d19e222a68337f0643172
+// 103 capabilities, 1379 providers, 8848 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,213 sites under bowmark.sites, 690,766 functions, sharing 7,085 interface(s).
 //
@@ -7730,6 +7730,8 @@ interface FormInspectionResult {
 
 interface FormFillOptions {
   open?: string; // the control that opens the form, if you already know it; pass the SAME value to getFields and fillForm
+  form?: string; // which form to fill and submit, when the page has several: the name or
+    // label of a field only that form has, or its action
   strategy?: "browser"; // fillForm always does the full page load; accepted for symmetry with getFields so both can be called the same way
   timeoutMs?: number; // default 60000
   egress?: "default" | "direct" | "us-datacenter" | "static-residential"; // same meaning as
@@ -7846,13 +7848,13 @@ interface FormFillResult {
      * matched branch, a calculated price, a stock status — read off the destination page or widget
      * and capped at 4000 characters; `null` when neither `submit` nor `advance` was requested or
      * the click never registered. **Two ways it falls short, and neither is fixed by calling again
-     * with the same values.** On a page with several forms, keys are matched against every field
-     * on the page, so a key can land in a DIFFERENT form than the one you meant (a site search, a
-     * tracking-number box) and still be listed in `filled`, and a submit then answers for that
-     * form: check `resultContent` reads like the answer you asked for. And a calculator
-     * `getFields` listed may still refuse values (fields built from custom controls, or swapped
-     * out as you type): those keys come back in `notFound` or a warning. For either,
-     * `bowmark.browser_agent` (billed) operates the page like a person.
+     * with the same values.** On a page with several forms, pass `form` (the name or label of a
+     * field only the form you mean has, or its `action`) and only that form is filled and
+     * submitted. Without it a key two forms share goes to the form that matches the most of your
+     * keys, and a tie goes to the first with a warning, so check `resultContent` reads like the
+     * answer you asked for. And a calculator `getFields` listed may still refuse values (fields
+     * built from custom controls, or swapped out as you type): those keys come back in `notFound`
+     * or a warning. For either, `bowmark.browser_agent` (billed) operates the page like a person.
      */
     fillForm(url: string, values: Record<string, string>, options?: FormFillOptions): Promise<FormFillResult>;
   }
@@ -13875,10 +13877,21 @@ interface alibabaOrderList {
   html: string | null; // the page itself, only when its data could not be read in full; null otherwise
 }
 
+interface alibabaOrderInvoice {
+  orderId: string;
+  supplier: string | null;
+  status: string | null;
+  currency: string | null;
+  total: number | null;
+  paid: number | null;
+  paidAt: string | null;
+  documents: alibabaOrderDocument[]; // empty when the site offers none, e.g. an order not paid yet
+}
+
 interface alibabaInvoiceList {
   url: string;
   title: string | null;
-  orders: { orderId: string; supplier: string | null; status: string | null; currency: string | null; total: number | null; paid: number | null; paidAt: string | null; documents: alibabaOrderDocument[] /* empty when the site offers none, e.g. an order not paid yet */ }[] | null;
+  orders: alibabaOrderInvoice[] | null;
   totalCount: number | null; // orders, with documents or not
   coverage: ListCoverage | null;
   html: string | null; // the page itself, only when its data could not be read in full; null otherwise
@@ -14252,6 +14265,13 @@ interface ListCoverage {
      * `query` and `after` as listOrders. Pauses for sign-in when the caller has none.
      */
     listInvoices(args?: alibabaListOrdersArgs, opts?: ConnectionOption): Promise<alibabaInvoiceList>;
+
+    /**
+     * The receipt and invoice of one of the signed-in caller's orders, by order number: supplier,
+     * status, amount paid, the day it was paid, and each document with whether it is ready and the
+     * link that opens it signed in. Pauses for sign-in when the caller has none.
+     */
+    getInvoice(args: alibabaGetOrderArgs, opts?: ConnectionOption): Promise<alibabaOrderInvoice>;
 
     /**
      * The signed-in caller's shopping cart: line and piece counts, products total, shipping,
@@ -51856,10 +51876,10 @@ interface ListCoverage {
 
     /**
      * Searches Roblox's creator documentation and engine API reference with a question or topic
-     * and returns the ten best pages, each with a title, summary and link to pass to getDocPage.
-     * The site offers no further results; ask a narrower question instead.
+     * and returns the best pages, each with a title, summary and link to pass to getDocPage. Ten
+     * unless you give `limit`; the site gives 50 at most, and `after` reads on to them.
      */
-    searchDocs(query: string): Promise<CreatorDocsSearch>;
+    searchDocs(query: string | {query: string, limit?: number /* 1 to 50, default 10 */, after?: string /* `coverage.nextCursor` */}): Promise<CreatorDocsSearch>;
 
     /**
      * Reads one Roblox creator documentation page as Markdown, by link or path. A link with an
@@ -130908,8 +130928,8 @@ interface MsnStandings {
      * Returns every measured way to play one MSN video: all of MSN's direct progressive MP4 files,
      * one per rendition, in the site's muxed menu. The files play without MSN's player chrome or
      * ads and the model can choose the resolution; MSN's iframe embed is not included yet because
-     * its embed URL has not been measured. `video` is an MSN `/vi-<id>` URL or the id from
-     * getVideoFeed.
+     * its embed URL has not been measured. `video` is an MSN `/vi-<id>` URL or the id from any
+     * getVideoFeed or searchVideos row.
      */
     getPlayback(args: MsnGetPlaybackArgs): Promise<MsnPlayback>;
 
