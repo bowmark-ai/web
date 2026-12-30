@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a49554b8df356a5dcd748cd17d8a7e9aab017f15659582b420b0957c8a1c1c19
-# 103 capabilities, 1378 providers, 8815 typed functions, 20 refused.
+# Manifest version: 3681dec4607e548881b6e5226d643882ceb378099f51f26b127e0cac7d78d0ce
+# 103 capabilities, 1379 providers, 8819 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -10499,6 +10499,46 @@ class Prv_amazon_AmazonWishListItem_Out(TypedDict):
     price: float | None
     currency: str | None
     url: str | None
+
+class Prv_amazon_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_amazon_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_amazon_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_amazon_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_amazon_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_amazon_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_amazon_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_amazon_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_amazon_br_searchProducts_args_In(TypedDict):
     keywords: NotRequired[str]
@@ -89658,6 +89698,82 @@ class Prv_modularclosets_ModularClosetsPriceResult_Out(TypedDict):
     price: float
     available: bool
 
+class Prv_moglix_searchProducts_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["price_asc"] | Literal["price_desc"]]
+
+class Prv_moglix_MoglixSearchResult_Out(TypedDict):
+    query: str
+    searchedAs: str | None
+    results: list[Prv_moglix_MoglixSearchRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_moglix_MoglixSearchRow_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    url: str
+    price: float | None
+    priceExclTax: float | None
+    mrp: float | None
+    currency: str
+    packSize: str | None
+    minOrderQuantity: float | None
+    stockQuantity: float | None
+    inStock: bool
+    category: str | None
+    rating: float | None
+    ratingCount: float | None
+    attributes: Mapping[str, str]
+    imageUrl: str | None
+
+class Prv_moglix_getProduct_args_In(TypedDict):
+    id: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_moglix_MoglixProduct_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    url: str
+    price: float | None
+    priceExclTax: float | None
+    taxPercent: float | None
+    mrp: float | None
+    currency: str
+    packSize: str | None
+    minOrderQuantity: float | None
+    orderIncrement: float | None
+    stockQuantity: float | None
+    inStock: bool
+    bulkPrices: list[Prv_moglix_MoglixProduct_Out_bulkPrices_item_Out]
+    deliveryEstimate: str | None
+    returnDays: float | None
+    categories: list[str]
+    attributes: Mapping[str, str]
+    keyFeatures: list[str]
+    description: str | None
+    variants: list[Prv_moglix_MoglixProduct_Out_variants_item_Out]
+    rating: float | None
+    ratingCount: float
+    imageUrls: list[str]
+
+class Prv_moglix_MoglixProduct_Out_bulkPrices_item_Out(TypedDict):
+    minQuantity: float
+    maxQuantity: float | None
+    price: float
+    priceExclTax: float | None
+
+class Prv_moglix_MoglixProduct_Out_variants_item_Out(TypedDict):
+    attribute: str
+    value: str
+    id: str
+
 class Prv_momence_MomenceStudioMatch_Out(TypedDict):
     hostId: float
     name: str
@@ -109890,6 +110006,7 @@ class Prv_rei_ReiProductDetails_Out(TypedDict):
     rating: float | None
     reviewCount: float | None
     imageUrl: str | None
+    specs: NotRequired[list[Prv_rei_ReiProductDetails_Out_specs_item_Out]]
 
 class Prv_rei_ReiStockVariant_Out(TypedDict):
     sku: str
@@ -109897,6 +110014,10 @@ class Prv_rei_ReiStockVariant_Out(TypedDict):
     size: str | None
     inStock: Literal[True]
     lowStock: bool | None
+
+class Prv_rei_ReiProductDetails_Out_specs_item_Out(TypedDict):
+    name: str
+    value: str
 
 class Prv_reichelt_de_ReicheltSearchArgs_In(TypedDict):
     query: str
@@ -154737,6 +154858,18 @@ class Prv_amazon(Protocol):
         one, never answers [].
         """
 
+    async def signup(self, args: Any, /) -> Prv_amazon_signup_return_u0_Out | Prv_amazon_signup_return_u1_Out | Prv_amazon_signup_return_u2_Out | Prv_amazon_signup_return_u3_Out:
+        """Makes a NEW Amazon account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_amazon_confirmSignup_return_u0_Out | Prv_amazon_confirmSignup_return_u1_Out | Prv_amazon_confirmSignup_return_u2_Out | Prv_amazon_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_amazon_br(Protocol):
     """Search products and check prices (BRL) on Amazon Brazil (amazon.com.br)"""
 
@@ -190242,6 +190375,23 @@ class Prv_modularclosets(Protocol):
         exist.
         """
 
+class Prv_moglix(Protocol):
+    """Moglix (moglix.com), India's industrial supplies shop: search product listings by
+    keyword with price, pack size, minimum order and stock per product, and read one product
+    with its bulk prices.
+    """
+
+    async def searchProducts(self, args: Prv_moglix_searchProducts_args_In, /) -> Prv_moglix_MoglixSearchResult_Out:
+        """Searches Moglix listings by keyword, 40 per `page` up to `pageCount`, with INR price,
+        pack size, minimum order quantity and stock per product. Best matches come first and
+        later pages hold looser ones; a price `sort` puts sold-out items last.
+        """
+
+    async def getProduct(self, args: Prv_moglix_getProduct_args_In, /) -> Prv_moglix_MoglixProduct_Out:
+        """Reads one Moglix product by id or url: price with and without GST, bulk prices, pack
+        size, minimum order, stock, delivery estimate, specifications and variants.
+        """
+
 class Prv_momence(Protocol):
     """Booking platform for fitness studios — schedules, sessions, memberships and bookings."""
 
@@ -199059,12 +199209,14 @@ class Prv_rei(Protocol):
         sale.
         """
 
-    async def getProduct(self, args: Prv_rei_ReiGetProductArgs_In, /) -> Prv_rei_ReiProductDetails_Out:
-        """Reads one REI product by name or keyword: its price, product-level availability and
-        which sizes and colours are in stock online right now (one row per in-stock SKU, with
-        REI's own Low-stock flag). Pass the name and, from search(), the id. A size that is not
-        listed is sold out; a listed one may be backordered, which REI's grid does not mark. REI
-        exposes a Low flag, not a quantity, and says nothing about in-store stock.
+    async def getProduct(self, args: str | Prv_rei_ReiGetProductArgs_In, /) -> Prv_rei_ReiProductDetails_Out:
+        """Reads one REI product by its page's URL or its name: its price, product-level
+        availability and which sizes and colours are in stock online right now (one row per
+        in-stock SKU, with REI's own Low-stock flag). By URL it takes a second and adds REI's
+        specs, with no rating; by name, pass the id from search() too, for two products can
+        share one. A size that is not listed is sold out; a listed one may be backordered, which
+        REI's grid does not mark. REI exposes a Low flag, not a quantity, and says nothing about
+        in-store stock.
         """
 
 class Prv_reichelt_de(Protocol):
@@ -205434,8 +205586,10 @@ class Prv_successfactors(Protocol):
         """Open jobs on one SAP SuccessFactors career site, live, up to `maxJobs` (default 500, at
         most 2000). `company` is the site's address or any link on it
         ("https://careers.ey.com"); a link under a brand's own path
-        ("https://careers.ebscoind.com/EXCO/search/") lists that brand alone. `query` is the
-        site's own keyword search, which also reads descriptions, so filter titles after.
+        ("https://careers.ebscoind.com/EXCO/search/") lists that brand alone; an application
+        portal's address with its `company`
+        ("https://career2.successfactors.eu/career?company=southafr01") works too. `query` is
+        the site's own keyword search, which also reads descriptions, so filter titles after.
         `coverage` says when jobs were left, and `after: coverage.nextCursor` goes on from
         there; a list read in parts can repeat or miss a few, so a `maxJobs` of at least `total`
         is the sure way to all of it. Throws, caller-fixable, when the address is not a
@@ -217737,6 +217891,7 @@ class BowmarkProviders(Protocol):
     mobygames: Prv_mobygames
     modernize_com: Prv_modernize_com
     modularclosets: Prv_modularclosets
+    moglix: Prv_moglix
     momence: Prv_momence
     momondo: Prv_momondo
     monotaro: Prv_monotaro

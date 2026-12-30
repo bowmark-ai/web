@@ -1959,7 +1959,7 @@ if (fitoutCity && houseNumber) {
     const atAddr = permits.filter((p) => sameAddress(p.addr, address));
     // "No change in use" is the opposite of a change of use.
     const work = (p) => `${p.kind} ${p.desc}`.replace(/\bno change (of|in) (use|occupancy)\b/gi, " ");
-    const fitouts = atAddr.filter((p) => !p.upkeep && FITOUT_WORK.test(work(p)) && !(UPKEEP_WORK.test(p.desc) && !/\b(tenant|build-?out|fit-?out|change (of|in) use|restaurant|bakery|eating|store)\b/i.test(work(p))));
+    const fitouts = atAddr.filter((p) => FITOUT_WORK.test(work(p)) && !(UPKEEP_WORK.test(p.desc) && !/\b(tenant|build-?out|fit-?out|change (of|in) use|restaurant|bakery|eating|store)\b/i.test(work(p))));
     const usable = [], rivals = [];
     for (const p of fitouts) {
       const u = unitOf(p.desc) || unitOf(p.addr);

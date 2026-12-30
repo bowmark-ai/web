@@ -211,7 +211,7 @@ if (sites.includes("yelp")) {
         if (depth) {
           try {
             const page = await bowmark.providers.yelp.getReviews({ business: biz.alias ?? biz.url, sort: "lowest", stars: [1, 2], limit: depth });
-            lowOf("yelp", (page?.reviews ?? []).map((r) => ({ rating: r.rating, text: r.text, url: r.url ?? biz.url })));
+            lowOf("yelp", (page?.reviews ?? []).map((r) => ({ rating: r.rating, text: r.text, url: biz.url })));
           } catch (err) {
             warnings.push(`Yelp reviews could not be read: ${why(err)}.`);
           }

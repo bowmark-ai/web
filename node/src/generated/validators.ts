@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: a49554b8df356a5dcd748cd17d8a7e9aab017f15659582b420b0957c8a1c1c19
-// 8815 checked, 20 unchecked.
+// Manifest version: 3681dec4607e548881b6e5226d643882ceb378099f51f26b127e0cac7d78d0ce
+// 8819 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "a49554b8df356a5dcd748cd17d8a7e9aab017f15659582b420b0957c8a1c1c19",
+  "version": "3681dec4607e548881b6e5226d643882ceb378099f51f26b127e0cac7d78d0ce",
   "units": {
     "address_validation": {
       "defs": {
@@ -20343,6 +20343,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -20366,7 +20384,9 @@ export const VALIDATORS: ValidatorTable = {
         "getCart": "2f9edda1382ff73a",
         "addToCart": "fc7d90717cba928b",
         "listOrders": "92203c8ccebc9720",
-        "listWishLists": "7151d21036a1b2bd"
+        "listWishLists": "7151d21036a1b2bd",
+        "signup": "bab7323e060d4fda",
+        "confirmSignup": "7fc4fdb2dc1d39fc"
       }
     },
     "providers.amazon_br": {
@@ -188636,6 +188656,86 @@ export const VALIDATORS: ValidatorTable = {
         "priceKitConfiguration": "be7225d7b82eca97"
       }
     },
+    "providers.moglix": {
+      "defs": {},
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "relevance"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_asc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_desc"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "8cd35494fa76df18",
+        "getProduct": "38f06871d8d68fd2"
+      }
+    },
     "providers.momence": {
       "defs": {
         "MomenceSessionLimitOptions": {
@@ -228167,7 +228267,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listJobs": "891fcc7c983bf749"
+        "listJobs": "b09d225960fc451d"
       }
     },
     "providers.redbull": {
@@ -231538,17 +231638,25 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "args",
             "schema": {
-              "k": "ref",
-              "name": "ReiGetProductArgs"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "ReiGetProductArgs"
+                }
+              ]
             },
             "optional": false
           }
         ]
       },
       "digests": {
-        "search": "651d03232fbf60b7",
-        "getSku": "d2dac9348eb34ae7",
-        "getProduct": "562ff02cbf47de47"
+        "search": "9a337782da4fb57f",
+        "getSku": "8e057e85cf09823b",
+        "getProduct": "adde1be400e2a11d"
       }
     },
     "providers.reichelt_de": {

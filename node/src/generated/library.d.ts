@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a49554b8df356a5dcd748cd17d8a7e9aab017f15659582b420b0957c8a1c1c19
-// 103 capabilities, 1378 providers, 8843 typed functions, 20 refused.
+// Manifest version: 3681dec4607e548881b6e5226d643882ceb378099f51f26b127e0cac7d78d0ce
+// 103 capabilities, 1379 providers, 8847 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,213 sites under bowmark.sites, 690,766 functions, sharing 7,085 interface(s).
 //
@@ -15443,6 +15443,20 @@ interface ListCoverage {
      * or with their saved Amazon login; with no sign-in the run pauses for one, never answers [].
      */
     listWishLists(args?: {listId?: string, limit?: number, cursor?: string}, opts?: ConnectionOption): Promise<AmazonWishListPage>;
+
+    /**
+     * Makes a NEW Amazon account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -129387,6 +129401,88 @@ interface ModularClosetsPriceResult {
   }
 }
 
+declare namespace BowmarkProvider_moglix {
+  // ── Moglix — the unit's own declarations, verbatim ──
+interface MoglixSearchRow {
+  id: string;
+  name: string;
+  brand: string | null;
+  url: string;
+  price: number | null; // for one pack, GST included
+  priceExclTax: number | null;
+  mrp: number | null;
+  currency: string;
+  packSize: string | null; // e.g. "20 Pairs"
+  minOrderQuantity: number | null; // in packs
+  stockQuantity: number | null;
+  inStock: boolean;
+  category: string | null;
+  rating: number | null;
+  ratingCount: number | null;
+  attributes: Record<string, string>;
+  imageUrl: string | null;
+}
+
+interface MoglixSearchResult {
+  query: string;
+  searchedAs: string | null; // the spelling Moglix searched instead, if it changed yours
+  results: MoglixSearchRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface MoglixProduct {
+  id: string;
+  name: string;
+  brand: string | null;
+  url: string;
+  price: number | null; // for one pack, GST included
+  priceExclTax: number | null;
+  taxPercent: number | null;
+  mrp: number | null;
+  currency: string;
+  packSize: string | null;
+  minOrderQuantity: number | null; // in packs
+  orderIncrement: number | null;
+  stockQuantity: number | null;
+  inStock: boolean;
+  bulkPrices: { minQuantity: number; maxQuantity: number | null; price: number; priceExclTax: number | null }[];
+  deliveryEstimate: string | null;
+  returnDays: number | null;
+  categories: string[];
+  attributes: Record<string, string>;
+  keyFeatures: string[];
+  description: string | null;
+  variants: { attribute: string; value: string; id: string }[];
+  rating: number | null;
+  ratingCount: number;
+  imageUrls: string[];
+}
+
+  /**
+   * Moglix (moglix.com), India's industrial supplies shop: search product listings by keyword
+   * with price, pack size, minimum order and stock per product, and read one product with its
+   * bulk prices.
+   */
+  interface Unit {
+    /**
+     * Searches Moglix listings by keyword, 40 per `page` up to `pageCount`, with INR price, pack
+     * size, minimum order quantity and stock per product. Best matches come first and later pages
+     * hold looser ones; a price `sort` puts sold-out items last.
+     */
+    searchProducts(args: {query: string, page?: number, sort?: "relevance" | "price_asc" | "price_desc"}): Promise<MoglixSearchResult>;
+
+    /**
+     * Reads one Moglix product by id or url: price with and without GST, bulk prices, pack size,
+     * minimum order, stock, delivery estimate, specifications and variants.
+     */
+    getProduct(args: {id?: string, url?: string}): Promise<MoglixProduct>;
+  }
+}
+
 declare namespace BowmarkProvider_momence {
   // ── Momence — the unit's own declarations, verbatim ──
 interface MomenceStudioMatch {
@@ -156729,7 +156825,7 @@ interface RecruiteeOffer {
   hybrid: boolean | null;
   onSite: boolean | null;
   employmentType: string | null; // "fulltime_permanent", …
-  publishedAt: string | null; // ISO
+  publishedAt: string | null; // ISO; null when the company's API is off
   url: string;
   salary: RecruiteeSalary | null;
 }
@@ -158414,6 +158510,7 @@ interface ReiProductDetails {
   rating: number | null;
   reviewCount: number | null;
   imageUrl: string | null;
+  specs?: { name: string; value: string }[]; // REI's spec table ("Weight", "288 grams"); read by URL only, as rating is by name only
 }
 
 interface ListCoverage {
@@ -158448,13 +158545,14 @@ interface ListCoverage {
     getSku(args: ReiGetSkuArgs): Promise<ReiSku>;
 
     /**
-     * Reads one REI product by name or keyword: its price, product-level availability and which
-     * sizes and colours are in stock online right now (one row per in-stock SKU, with REI's own
-     * Low-stock flag). Pass the name and, from search(), the id. A size that is not listed is sold
-     * out; a listed one may be backordered, which REI's grid does not mark. REI exposes a Low
-     * flag, not a quantity, and says nothing about in-store stock.
+     * Reads one REI product by its page's URL or its name: its price, product-level availability
+     * and which sizes and colours are in stock online right now (one row per in-stock SKU, with
+     * REI's own Low-stock flag). By URL it takes a second and adds REI's specs, with no rating; by
+     * name, pass the id from search() too, for two products can share one. A size that is not
+     * listed is sold out; a listed one may be backordered, which REI's grid does not mark. REI
+     * exposes a Low flag, not a quantity, and says nothing about in-store stock.
      */
-    getProduct(args: ReiGetProductArgs): Promise<ReiProductDetails>;
+    getProduct(args: string | ReiGetProductArgs): Promise<ReiProductDetails>;
   }
 }
 
@@ -179775,11 +179873,12 @@ interface ListCoverage {
      * Open jobs on one SAP SuccessFactors career site, live, up to `maxJobs` (default 500, at most
      * 2000). `company` is the site's address or any link on it ("https://careers.ey.com"); a link
      * under a brand's own path ("https://careers.ebscoind.com/EXCO/search/") lists that brand
-     * alone. `query` is the site's own keyword search, which also reads descriptions, so filter
-     * titles after. `coverage` says when jobs were left, and `after: coverage.nextCursor` goes on
-     * from there; a list read in parts can repeat or miss a few, so a `maxJobs` of at least
-     * `total` is the sure way to all of it. Throws, caller-fixable, when the address is not a
-     * SuccessFactors career site.
+     * alone; an application portal's address with its `company`
+     * ("https://career2.successfactors.eu/career?company=southafr01") works too. `query` is the
+     * site's own keyword search, which also reads descriptions, so filter titles after. `coverage`
+     * says when jobs were left, and `after: coverage.nextCursor` goes on from there; a list read
+     * in parts can repeat or miss a few, so a `maxJobs` of at least `total` is the sure way to all
+     * of it. Throws, caller-fixable, when the address is not a SuccessFactors career site.
      */
     listJobs(company: string, options?: SuccessFactorsListOptions): Promise<SuccessFactorsBoard>;
   }
@@ -1255065,6 +1255164,7 @@ interface BowmarkProviders {
   mobygames: BowmarkProvider_mobygames.Unit;
   modernize_com: BowmarkProvider_modernize_com.Unit;
   modularclosets: BowmarkProvider_modularclosets.Unit;
+  moglix: BowmarkProvider_moglix.Unit;
   momence: BowmarkProvider_momence.Unit;
   momondo: BowmarkProvider_momondo.Unit;
   monotaro: BowmarkProvider_monotaro.Unit;

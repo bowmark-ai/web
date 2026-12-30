@@ -414,7 +414,7 @@ async function readReviews(name, domain, address, town) {
           if (reviewDepth) {
             try {
               const page = await bowmark.providers.yelp.getReviews({ business: biz.alias ?? biz.url, sort: "lowest", stars: [1, 2], limit: reviewDepth });
-              lowOf("yelp", (page?.reviews ?? []).map((r) => ({ rating: r.rating, text: r.text, url: r.url ?? biz.url })));
+              lowOf("yelp", (page?.reviews ?? []).map((r) => ({ rating: r.rating, text: r.text, url: biz.url })));
             } catch (e) {
               warnings.push(`Yelp reviews could not be read: ${err1(e)}.`);
             }
@@ -1226,7 +1226,7 @@ async function profile(row, known) {
           }
           const key = `tech|${domainForBlock.toLowerCase()}`;
           const got = await bowmark.business.techSignals({ domain: domainForBlock });
-          out.tech = got.result ?? got;
+          out.tech = got;
           for (const m of got.missing ?? []) missing.push(`tech.${typeof m === "string" ? m : m.field ?? "field"}`);
           for (const w of got.warnings ?? []) warnings.push(w);
           trace.push({ key, cached: false, ms: Date.now() - t0 });
@@ -1237,7 +1237,7 @@ async function profile(row, known) {
           }
           const key = `news|${nameForBlock.toLowerCase()}`;
           const got = await bowmark.business.news({ name: nameForBlock, ...(domainForBlock ? { domain: domainForBlock } : {}) });
-          out.news = got.result ?? got;
+          out.news = got;
           for (const w of got.warnings ?? []) warnings.push(w);
           trace.push({ key, cached: false, ms: Date.now() - t0 });
         }
