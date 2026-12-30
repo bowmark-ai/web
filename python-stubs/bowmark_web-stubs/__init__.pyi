@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ff6ea489086cd3f11e9e0febcc041f9ffdc09c702e5109f1b38e0254cc7d2ade
-# 103 capabilities, 1384 providers, 8843 typed functions, 20 refused.
+# Manifest version: d873ba78df2f16c780679eda8c6aaa31c9ccdc9565aaaf490b67586bbd40fb87
+# 103 capabilities, 1385 providers, 8845 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -98534,6 +98534,72 @@ class Prv_olo_OloOrderStatus_Out_items_item_Out(TypedDict):
     name: str
     quantity: float
 
+class Prv_olx_br_search_args_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    state: NotRequired[str]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["newest"] | Literal["cheapest"]]
+    page: NotRequired[float]
+
+class Prv_olx_br_OlxSearchResults_Out(TypedDict):
+    results: list[Prv_olx_br_OlxAdRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    url: str
+
+class Prv_olx_br_OlxAdRow_Out(TypedDict):
+    ad_id: str
+    title: str
+    price: float | None
+    old_price: float | None
+    currency: str
+    posted_at: str | None
+    state: str | None
+    city: str | None
+    neighbourhood: str | None
+    category: str | None
+    professional_seller: bool
+    attributes: Mapping[str, str]
+    url: str
+    featured: bool
+    image: str | None
+    image_count: float | None
+
+class Prv_olx_br_getAd_args_In(TypedDict):
+    ad: str
+
+class Prv_olx_br_OlxAd_Out(TypedDict):
+    ad_id: str
+    title: str
+    price: float | None
+    old_price: float | None
+    currency: str
+    posted_at: str | None
+    state: str | None
+    city: str | None
+    neighbourhood: str | None
+    category: str | None
+    professional_seller: bool
+    attributes: Mapping[str, str]
+    url: str
+    description: str
+    zipcode: str | None
+    seller_name: str | None
+    images: list[str]
+    fipe_price: float | None
+    market_price: Prv_olx_br_OlxAd_Out_market_price_u0_Out | None
+
+class Prv_olx_br_OlxAd_Out_market_price_u0_Out(TypedDict):
+    median: float | None
+    min: float | None
+    max: float | None
+    vehicle_count: float | None
+
 class Prv_on3_On3FindTeamsArgs_In(TypedDict):
     query: str
     page: NotRequired[float]
@@ -151124,12 +151190,12 @@ class Cap_email(Protocol):
 
     async def findDomain(self, company: str, limit: float | None = None, options: Cap_email_CallOptions_In | None = None, /) -> Cap_email_DomainMatch_Out:
         """Turns a company NAME into the domain it sends mail from — findDomain("Basecamp LLC")
-        resolves to basecamp.com. Returns up to `limit` candidates (default 5, max 10 — the
+        resolves to basecamp.com. Returns up to `limit` candidates (default and max 10 — the
         sources' own ceiling) in the sources' ranking order, each with the company name as
         recorded, its email domain, and how many addresses the source holds there. READ
         `bestMatch` FIRST: it is the one domain worth acting on, and it is deliberately null
         when the best candidate is NOT the company you asked for, because these sources never
-        admit they do not know a company — ask for a firm that does not exist and you get five
+        admit they do not know a company — ask for a firm that does not exist and you get
         confident rows matched on a substring. Legal suffixes are handled, so "Basecamp LLC"
         resolves, while "Tamarack Fabricating" (the source knows only a "Tamarack") yields
         bestMatch null and leaves the judgement to you. `emailCount` is how many addresses exist
@@ -194712,6 +194778,21 @@ class Prv_olo(Protocol):
         items, total and pickup time.
         """
 
+class Prv_olx_br(Protocol):
+    """Search OLX Brasil classified ads (used cars, motorcycles, property, phones, anything) by
+    keyword, category, state and price, newest or cheapest first, and read one ad in full.
+    """
+
+    async def search(self, args: Prv_olx_br_search_args_In, /) -> Prv_olx_br_OlxSearchResults_Out:
+        """Search OLX Brasil ads by keyword, category, state and price, sorted by relevance, newest
+        or cheapest, 50 a page with the site's total.
+        """
+
+    async def getAd(self, args: Prv_olx_br_getAd_args_In, /) -> Prv_olx_br_OlxAd_Out:
+        """Read one OLX ad in full: description, price, attributes, photos, and for cars the FIPE
+        and market prices.
+        """
+
 class Prv_on3(Protocol):
     """On3 and Rivals (on3.com): look up a college team or player and read their latest results
     or stats. Schedules, scores, box scores, player game logs, rosters, AP and playoff
@@ -213355,7 +213436,8 @@ class Prv_wayfair(Protocol):
         name, brand, price, was-price, rating, review count, image and product link. Up to 48 at
         a time; `coverage.available` is Wayfair's own count, and `coverage.nextCursor` passed
         back as `after` gives the next ones. It serves 200 pages of 48 of a search;
-        `coverage.stopReason` is then "source-cap". A real browser load, so expect 15-40 s.
+        `coverage.stopReason` is then "source-cap". The first 30 or so answer in seconds,
+        whatever `limit` asks for; the rest of a page take a browser, 15-40 s.
         """
 
 class Prv_wealthbox(Protocol):
@@ -218840,6 +218922,7 @@ class BowmarkProviders(Protocol):
     olimpica: Prv_olimpica
     oliverwinery: Prv_oliverwinery
     olo: Prv_olo
+    olx_br: Prv_olx_br
     on3: Prv_on3
     onlyfans: Prv_onlyfans
     onthemarket: Prv_onthemarket

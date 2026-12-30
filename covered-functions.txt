@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,618 sites, generated 2026-12-30.
+# Every website Bowmark covers and the functions it has: 186,619 sites, generated 2026-12-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3665,6 +3665,7 @@
 = 94eda442 countEmails findDomain findEmail
 = 94f6f41a richiedi_richiamata#629c6294
 = 94f76fb8 account_overview#5a1cff56 add_datasphere_document#92cdca45 ai_chat#351f3a50 assign_e911_address#d74604fc buy_phone_number#70d7efc1 configure_application#44893068 create_ai_agent#13f9de26 create_room_token#6349ce5f create_whatsapp_template#bf7c6a4a get_ai_agent#db052cc1 get_brand#8304596e get_campaign#011e690e get_datasphere_document#5706798c get_document_chunk#abd36a69 get_fax_log#c6592a14 get_message_log#86035a3a get_verified_caller_id#d867cad8 get_video_room#50720aa6 get_voice_log#bebdb187 get_whatsapp_template#812936d6 health#fc4ff621 list_ai_agents#1025f563 list_applications#4c21bd4a list_brands#f53968b9 list_campaigns#cc508c91 list_datasphere_documents#7a759baf list_document_chunks#b60fcb04 list_fax_logs#fd393e29 list_message_logs#fd393e29 list_phone_numbers#b6ede094 list_recent_activity#a580eac9 list_registry_assignments#075f5211 list_room_recordings#f2bdb305 list_room_sessions#ce1957f8 list_short_codes#d3d04d6a list_sip_resources#b4a483fa list_verified_caller_ids#7b38b2f1 list_video_rooms#6f82a1b8 list_voice_logs#fd393e29 list_whatsapp_businesses#7e632442 list_whatsapp_numbers#b6ede094 list_whatsapp_templates#9607dd57 lookup_available_number#c7ad1b2d orient#fc4ff621 place_test_call#ccca6f40 recommend#957f29ff reference#2caf0d17 request_cnam#c380bcc4 scaffold#52967d0d search#b3b4a967 search_datasphere#6f21c2cc send_fax#d2fac633 send_message#89439d06 send_test_sms#e78d946c troubleshoot#9da5d421 update_ai_agent#2fb7813a update_datasphere_document#12fec064 update_phone_number#8e9ab8ec update_short_code#b9ae811a update_whatsapp_template#d4cde7cc
+= 94fa8bca getAd search
 = 94fb7b7b check_price#f8c14141 compare_cruise_lines#1237ecb6 cruise_options#a6449078 fare_index#8ab52f8d get_cruise#4127231b last_minute_cruise_deals#557a494a port_guide#5f0ba416 report_problem#ac108dba request_trip_help#59413e90 search_cruises#b0eb2350
 = 950b23a5 search_vehicles#fed34735
 = 95101ea4 find_city#f841e83b get_listing#5d788ac5 request_callback#8ba506ea search_used_cars#31f16a58
@@ -4472,7 +4473,6 @@
 = b55f7005 energy_analytics#3e1e0bf0 energy_compare#e6717556 energy_drilling#7e25b77c energy_fuel_surcharge#553f584a energy_futures_curve#868c7d8b energy_get_latest#a69e2738 energy_get_price#93a47ece energy_history#dca6d135 energy_manage_alerts#12994b99 energy_manage_watches#8fafca91 energy_marine_fuels#e9b7b349 energy_market_brief#a2fb7dd6 energy_market_overview#241053d1 energy_product_facts#6579a11e energy_search_catalog#f834aa48 energy_supply_intelligence#0c3928f9
 = b568c0f5 find_matches#3ddf19b5 get_league_averages#d7c96057 get_league_referees#c38f5557 get_league_stats#9795836e get_league_team_table#eb8b4930 get_match_stats#099e6723 get_referee_stats#bcc2ab35 get_team_stats#af552c8c
 = b56eacfe apropos#91cae295 c_function_defs#44abd73d c_grep#f85e966f explain#2e2008f7 file_autoload#cde2f18a file_check#eda7f4ab file_xref#eda7f4ab git_blame#e300beba git_diff#d39f1ddf git_grep#6a07ced1 git_log#cec0362f git_show#8be60ebb locate_source#07e1ef69 manual_section#8895a172 module_exports#e2578a95 pack_info#52154676 pldoc_signature#ca8af130 predicate_callers#78e70650 predicate_examples#3fa1b3fe predicate_help#6359a031 predicate_info#b1255017 predicate_listing#7d87d982 predicate_property_summary#b1255017 source_list#69804d59 source_read#6c9c6ff7 source_roots#a6449078 source_search#978f95d0
-= b58018e5 brawler_info#5a92deef current_rotation#d9873742 map_info#58cc70b3 meta_changes#14255f8c player_profile#5f8a7b45 player_recent_battles#94ac736c tier_list#ab26610a
 = b58d3637 getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listAmfeaturedWidget#b5d51a9a listCategories#36bfe66c listCategoryProducts#f692c99c listDefaultSorting#b66e790d read#840c9887 resolveUrl#2ae161e6 searchProducts#5ac04471
 = b59de9fd browseDirectory getDonationPage searchDirectory
 = b5a19d2c compute_paid#bd4c180c execute_calculation#27a53f8a inspect_capability#d5d67ad8 search_capabilities#895b9e70
@@ -84747,7 +84747,6 @@ dradamslaboratories.com	bb34c1bd
 draffanwellness.com	bbc58b40
 draftbotpro.com	d4328d3f
 drafthouse.com	734a7bf8
-draftmeta.com	b58018e5
 draftsy.myshopify.com	a9af6443
 drag2zero.co.uk	bb34c1bd
 draganfly.co.uk	05a9bb9e
@@ -100182,6 +100181,7 @@ goehsto-com-3166.myshopify.com	a9af6443
 goelia1995.com	bbc58b40
 goelworld.com	bb34c1bd
 goemotion.bg	05a9bb9e
+goenhance.ai	da39a3ee
 goenkajewellers.com	bbc58b40
 goenkizuna.myshopify.com	a9af6443
 goenrgy.de	97e5c747
@@ -131689,7 +131689,6 @@ modal-wines.myshopify.com	a9af6443
 modalai.com	bbc58b40
 modaleo.co.uk	bb34c1bd
 modamarepositano.com	bbc58b40
-modamax.com.br	c32228dc
 modani.com	a8234137
 modapersonalizadard.myshopify.com	a9af6443
 modareultraconforto.com.br	05a9bb9e
@@ -140517,6 +140516,7 @@ olson-kustom-works.myshopify.com	a9af6443
 oltursa.pe	e5c92bec
 olu.co.jp	97e5c747
 olukai.com	a8234137
+olx.com.br	94fa8bca
 olx.in	9c615130
 olylifeglobal.com	bb34c1bd
 olylist.com	bbc58b40
@@ -164390,6 +164390,7 @@ smartnovapk.shop	bbc58b40
 smarto.ee	05a9bb9e
 smartora.co.uk	bb34c1bd
 smartoys.co.uk	bb34c1bd
+smartpastrychef.com	da39a3ee
 smartphones24.org	05a9bb9e
 smartphoneskenya.co.ke	bb34c1bd
 smartphonesnairobi.co.ke	bb34c1bd
@@ -168629,6 +168630,7 @@ stretchwell-pt-products.myshopify.com	a9af6443
 stretta-music.be	97e5c747
 stretta-music.de	97e5c747
 stretta-music.es	97e5c747
+stretta-music.it	da39a3ee
 stretta-music.se	97e5c747
 stretta.org	bbc58b40
 stretto-cl.myshopify.com	a9af6443
@@ -168765,7 +168767,6 @@ studentchristiancenter.com	d4328d3f
 studentdevos.com	bb34c1bd
 studenthomes.net	401adf0e
 studentknight.de	05a9bb9e
-studentqr.com	d4328d3f
 students-golf.myshopify.com	a9af6443
 studentstore.pk	bbc58b40
 studia3d.com	05a9bb9e

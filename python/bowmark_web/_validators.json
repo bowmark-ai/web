@@ -1,5 +1,5 @@
 {
-  "version": "ff6ea489086cd3f11e9e0febcc041f9ffdc09c702e5109f1b38e0254cc7d2ade",
+  "version": "d873ba78df2f16c780679eda8c6aaa31c9ccdc9565aaaf490b67586bbd40fb87",
   "units": {
     "address_validation": {
       "defs": {
@@ -39462,8 +39462,8 @@
         ]
       },
       "digests": {
-        "getProcessingTimeframe": "dd16a10dcb7fde35",
-        "searchNurseLicenses": "45d1eeae6e75f671"
+        "getProcessingTimeframe": "c120d052fac0a03a",
+        "searchNurseLicenses": "95756444e3c2bbc4"
       }
     },
     "providers.bookedin": {
@@ -207010,6 +207010,107 @@
         "startCheckout": "99e5d51e5625dc91",
         "startGroupOrder": "36f8e3769104e79e",
         "getOrderStatus": "76fe33220038f1ce"
+      }
+    },
+    "providers.olx_br": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "state",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "relevance"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "cheapest"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getAd": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "ad",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "6dbb1970861d648e",
+        "getAd": "8ebbb34f4cf6bc9e"
       }
     },
     "providers.on3": {

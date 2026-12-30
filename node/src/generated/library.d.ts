@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ff6ea489086cd3f11e9e0febcc041f9ffdc09c702e5109f1b38e0254cc7d2ade
-// 103 capabilities, 1384 providers, 8871 typed functions, 20 refused.
+// Manifest version: d873ba78df2f16c780679eda8c6aaa31c9ccdc9565aaaf490b67586bbd40fb87
+// 103 capabilities, 1385 providers, 8873 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,242 sites under bowmark.sites, 688,246 functions, sharing 7,104 interface(s).
 //
@@ -2013,12 +2013,12 @@ interface CallOptions {
   interface Unit {
     /**
      * Turns a company NAME into the domain it sends mail from — findDomain("Basecamp LLC")
-     * resolves to basecamp.com. Returns up to `limit` candidates (default 5, max 10 — the sources'
-     * own ceiling) in the sources' ranking order, each with the company name as recorded, its
-     * email domain, and how many addresses the source holds there. READ `bestMatch` FIRST: it is
-     * the one domain worth acting on, and it is deliberately null when the best candidate is NOT
-     * the company you asked for, because these sources never admit they do not know a company —
-     * ask for a firm that does not exist and you get five confident rows matched on a substring.
+     * resolves to basecamp.com. Returns up to `limit` candidates (default and max 10 — the
+     * sources' own ceiling) in the sources' ranking order, each with the company name as recorded,
+     * its email domain, and how many addresses the source holds there. READ `bestMatch` FIRST: it
+     * is the one domain worth acting on, and it is deliberately null when the best candidate is
+     * NOT the company you asked for, because these sources never admit they do not know a company
+     * — ask for a firm that does not exist and you get confident rows matched on a substring.
      * Legal suffixes are handled, so "Basecamp LLC" resolves, while "Tamarack Fabricating" (the
      * source knows only a "Tamarack") yields bestMatch null and leaves the judgement to you.
      * `emailCount` is how many addresses exist on that domain and is NOT a confidence score — do
@@ -30153,7 +30153,7 @@ interface TxNurseLicense {
   name: string;
   ncsbnId: string | null;
   licenseType: string; // The board's text: "RN", "LVN/LPN", "APRN-CNP".
-  licenseNumber: string; // e.g. "674156".
+  licenseNumber: string; // e.g. "674156"; an APRN's "AP100036"; a temporary one "T207240".
   status: string | null; // e.g. "Current", "Delinquent", "Retired-Inactive within 4 years"; null beyond the detailLimit people.
   originalIssued: string | null; // MM/DD/YYYY.
   currentIssued: string | null; // MM/DD/YYYY.
@@ -30170,7 +30170,7 @@ interface SearchNurseLicensesArgs {
 }
 
 interface TxNurseLicenseSearch {
-  total: number; // People the board matched.
+  total: number; // People the board shows. It stops at 20, and `coverage` then says "source-cap".
   licenses: TxNurseLicense[];
   coverage: ListCoverage; // whether `licenses` is every match (it counts licenses, `total` people). There is no second page: narrow the names when it is not `complete`
 }
@@ -142115,6 +142115,78 @@ interface OloCheckoutHandoff {
   }
 }
 
+declare namespace BowmarkProvider_olx_br {
+  // ── OLX Brasil — the unit's own declarations, verbatim ──
+interface OlxAdRow {
+  ad_id: string;
+  title: string;
+  price: number | null;
+  old_price: number | null;
+  currency: string;
+  posted_at: string | null;
+  state: string | null;
+  city: string | null;
+  neighbourhood: string | null;
+  category: string | null;
+  professional_seller: boolean;
+  attributes: Record<string, string>;
+  url: string;
+  featured: boolean;
+  image: string | null;
+  image_count: number | null;
+}
+
+interface OlxSearchResults {
+  results: OlxAdRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null; // OLX serves no page past 100
+  returned: number;
+  warnings: string[];
+  url: string;
+}
+
+interface OlxAd {
+  ad_id: string;
+  title: string;
+  price: number | null;
+  old_price: number | null;
+  currency: string;
+  posted_at: string | null;
+  state: string | null;
+  city: string | null;
+  neighbourhood: string | null;
+  category: string | null;
+  professional_seller: boolean;
+  attributes: Record<string, string>;
+  url: string;
+  description: string;
+  zipcode: string | null;
+  seller_name: string | null;
+  images: string[];
+  fipe_price: number | null;
+  market_price: { median: number | null; min: number | null; max: number | null; vehicle_count: number | null } | null;
+}
+
+  /**
+   * Search OLX Brasil classified ads (used cars, motorcycles, property, phones, anything) by
+   * keyword, category, state and price, newest or cheapest first, and read one ad in full.
+   */
+  interface Unit {
+    /**
+     * Search OLX Brasil ads by keyword, category, state and price, sorted by relevance, newest or
+     * cheapest, 50 a page with the site's total.
+     */
+    search(args: {query?: string, category?: string, state?: string, minPrice?: number, maxPrice?: number, sort?: "relevance" | "newest" | "cheapest", page?: number}): Promise<OlxSearchResults>;
+
+    /**
+     * Read one OLX ad in full: description, price, attributes, photos, and for cars the FIPE and
+     * market prices.
+     */
+    getAd(args: {ad: string}): Promise<OlxAd>;
+  }
+}
+
 declare namespace BowmarkProvider_on3 {
   // ── On3 — the unit's own declarations, verbatim ──
 type On3Stats = Record<string, Record<string, string>>;
@@ -203323,7 +203395,8 @@ interface ListCoverage {
      * brand, price, was-price, rating, review count, image and product link. Up to 48 at a time;
      * `coverage.available` is Wayfair's own count, and `coverage.nextCursor` passed back as
      * `after` gives the next ones. It serves 200 pages of 48 of a search; `coverage.stopReason` is
-     * then "source-cap". A real browser load, so expect 15-40 s.
+     * then "source-cap". The first 30 or so answer in seconds, whatever `limit` asks for; the rest
+     * of a page take a browser, 15-40 s.
      */
     search(args: WayfairSearchArgs): Promise<WayfairSearchResult>;
   }
@@ -1259824,6 +1259897,7 @@ interface BowmarkProviders {
   olimpica: BowmarkProvider_olimpica.Unit;
   oliverwinery: BowmarkProvider_oliverwinery.Unit;
   olo: BowmarkProvider_olo.Unit;
+  olx_br: BowmarkProvider_olx_br.Unit;
   on3: BowmarkProvider_on3.Unit;
   onlyfans: BowmarkProvider_onlyfans.Unit;
   onthemarket: BowmarkProvider_onthemarket.Unit;
