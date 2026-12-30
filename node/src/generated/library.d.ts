@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7b133ed42018e5a9fa9a3bde141fb624ff44acb72fe717e51f0786cf7c6d7693
-// 103 capabilities, 1375 providers, 8828 typed functions, 20 refused.
+// Manifest version: b91623e29c16415447895a2177401d4424d6ec0a6c23f047f39dbacc685db47c
+// 103 capabilities, 1376 providers, 8833 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,215 sites under bowmark.sites, 690,748 functions, sharing 7,089 interface(s).
 //
@@ -15177,7 +15177,8 @@ interface ListCoverage {
      * across pages some rows repeat (drop them by `asin`) and others are missed. Optionally
      * narrowed to a department, a brand, a price range (in the store's own currency), a sort
      * order. A department, a sort or a price window Amazon would ignore is refused, naming what it
-     * takes. THE provider's door: every function below that takes an ASIN is fed by this one.
+     * takes. Amazon's price sort is approximate, so rank on `price` yourself to find the cheapest
+     * row. THE provider's door: every function below that takes an ASIN is fed by this one.
      */
     searchProducts(args: SearchProductsArgs): Promise<AmazonSearchPage>;
 
@@ -116412,7 +116413,7 @@ interface LinkedinCompany {
   website: string | null; // whatever the company linked, not always its front door
   industry: string | null; // ONE value — LinkedIn lets a company pick exactly one
   companySize: string | null; // the site's own BAND, e.g. "10,001+ employees"
-  employeesOnLinkedin: number | null; // MEMBERS claiming this employer — not a headcount
+  memberProfilesListingEmployer: number | null; // LinkedIn profiles listing this employer, not employee headcount
   headquarters: string | null; // as displayed, e.g. "Redmond, Washington"
   address: LinkedinCompanyAddress | null; // the ld+json block, where one was published
   organizationType: string | null; // "Public Company", "Privately Held", "Nonprofit"
@@ -116821,27 +116822,22 @@ interface ListPostCommentsOptions {
     listCompanyJobs(companyUrlOrHandle: string | {name: string, website?: string | string[]}, query?: LinkedinJobSearchQuery): Promise<LinkedinJobSearchResult[]>;
 
     /**
-     * Reads one company's public LinkedIn page — name, tagline, the self-written description,
-     * industry, headcount band, headquarters, company type, founding year, specialties, website
-     * and logo. Takes the company URL, the `companyUrl` a `searchJobs` row or a `getJob` posting
-     * carries (the `?trk=` suffix is fine), or the bare handle ("microsoft"). The cheapest read on
-     * this site and the one that stays anonymous: measured on the live surface, the company page
-     * carries ZERO authwall fragments where a profile page carries 29. TWO SIZE FIELDS, because
-     * LinkedIn publishes two different facts and conflating them would be wrong. `companySize` is
-     * the BAND the company itself asserted ("10,001+ employees", "5,001-10,000 employees") and is
-     * kept as the site's own phrase, because "10,001+" has no ceiling to parse into.
-     * `employeesOnLinkedin` counts MEMBER PROFILES listing this employer — it is not a headcount
-     * and drifts from one: Microsoft's page says 233,327 while its own description on the same
-     * page says "approximately 228,000". Every about-us field is optional and null means the
-     * company published nothing there, never that the read failed — Microsoft publishes
-     * specialties and no founding year, Stripe the reverse. `website` is whatever link the company
-     * chose, which is not always its front door (Microsoft publishes news.microsoft.com), so it is
-     * reported rather than interpreted. Specialties arrive as one string that LinkedIn writes as
-     * an ENGLISH LIST rather than a CSV — Oxford "and" before the last item — so they are split on
-     * commas with that "and" stripped; the residual limit is the site's own, in that a specialty
-     * containing a comma cannot be told from two. Throws rather than returning a company of nulls
-     * when the page does not render, because "this company has no name" and "we could not read it"
-     * are opposite answers.
+     * Reads a public LinkedIn company page. No exact employee headcount or hiring trend is
+     * available. `memberProfilesListingEmployer` counts LinkedIn profiles that list this employer.
+     * `companySize` is the size range the company reports (for example, "10,001+ employees").
+     * Takes the company URL, the `companyUrl` a `searchJobs` row or a `getJob` posting carries
+     * (the `?trk=` suffix is fine), or the bare handle ("microsoft"). The cheapest read on this
+     * site and the one that stays anonymous: measured on the live surface, the company page
+     * carries ZERO authwall fragments where a profile page carries 29. Every about-us field is
+     * optional and null means the company published nothing there, never that the read failed —
+     * Microsoft publishes specialties and no founding year, Stripe the reverse. `website` is
+     * whatever link the company chose, which is not always its front door (Microsoft publishes
+     * news.microsoft.com), so it is reported rather than interpreted. Specialties arrive as one
+     * string that LinkedIn writes as an ENGLISH LIST rather than a CSV — Oxford "and" before the
+     * last item — so they are split on commas with that "and" stripped; the residual limit is the
+     * site's own, in that a specialty containing a comma cannot be told from two. Throws rather
+     * than returning a company of nulls when the page does not render, because "this company has
+     * no name" and "we could not read it" are opposite answers.
      */
     getCompany(urlOrHandle: string): Promise<LinkedinCompany>;
 
@@ -118678,6 +118674,100 @@ interface LonelyPlanetSearchResult {
      * entry point for a caller who does not yet know which destination page or guide they want.
      */
     search(query: string): Promise<LonelyPlanetSearchResult[]>;
+  }
+}
+
+declare namespace BowmarkProvider_loopnet_fr {
+  // ── LoopNet France (BureauxLocaux) — the unit's own declarations, verbatim ──
+interface LoopnetFrLocation {
+  location: string; // pass to searchListings
+  name: string;
+  within: string | null; // its département, or its town and département
+  kind: "region" | "department" | "city" | "neighborhood";
+}
+
+interface LoopnetFrPlaces {
+  results: LoopnetFrLocation[];
+  total: number | null; // null when the site only says "750+"
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface LoopnetFrCard {
+  id: string;
+  title: string; // the building's name, or its street
+  address: string;
+  city: string | null;
+  postalCode: string | null;
+  transaction: "rent" | "sale" | null;
+  propertyType: string | null; // in French, e.g. Bureau
+  price: string | null; // as printed: "190,00 € m²/an", "349 000 €", "Prix sur demande"
+  surface: string | null;
+  units: string | null; // spaces, lots or desks
+  summary: string | null;
+  broker: string | null;
+  agency: string | null;
+  url: string;
+  imageUrl: string | null;
+}
+
+interface LoopnetFrPage {
+  results: LoopnetFrCard[];
+  total: number | null; // null when the site only says "750+"
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface LoopnetFrSpace {
+  name: string;
+  details: Record<string, string>; // keyed by the site's French labels
+  description: string | null;
+}
+
+interface LoopnetFrListing {
+  id: string;
+  title: string;
+  address: string;
+  headline: string | null;
+  price: string | null;
+  description: string | null;
+  highlights: string[];
+  spaces: LoopnetFrSpace[]; // one per floor or lot
+  building: Record<string, string>; // keyed by the site's French labels
+  amenities: string[];
+  agency: string | null;
+  brokers: { name: string; phone: string | null }[];
+  documents: { name: string; url: string }[];
+  imageUrls: string[];
+  imageCount: number | null; // the site's own count; its page may carry fewer
+  listedOn: string | null; // YYYY-MM-DD
+  updatedOn: string | null; // YYYY-MM-DD
+  url: string;
+}
+
+  /**
+   * French commercial property (immobilier d'entreprise), formerly bureauxlocaux.com: offices,
+   * shops, warehouses, land and coworking to rent or buy, with prices, surfaces and agents.
+   */
+  interface Unit {
+    /** French towns, départements, regions and business districts with a search page. */
+    findLocations(args: {query: string, page?: number}): Promise<LoopnetFrPlaces>;
+
+    /**
+     * DEFAULT for a bare "bureauxlocaux.com" or "loopnet.fr": call searchListings({}) at once.
+     * Offices, shops, warehouses, land or coworking to rent or buy, by town.
+     */
+    searchListings(args: {location?: string /* town, département or region name, "Lyon 69003", or a location from findLocations; omit for all France */, propertyType?: "all" | "offices" | "retail" | "industrial" | "activity" | "land" | "labs" | "coworking" /* default all; industrial is warehouses and logistics, activity is locaux d'activités, coworking is rent only */, transaction?: "rent" | "sale" /* default rent */, page?: number /* from 1, 40 per page */}): Promise<LoopnetFrPage>;
+
+    /**
+     * One listing's price, each space's rent, charges and lease, building facts, agents, photos
+     * and dates.
+     */
+    getListing(listing: string): Promise<LoopnetFrListing>;
   }
 }
 
@@ -189894,6 +189984,20 @@ interface TmzNewsSidebar {
      * page at a time.
      */
     search(args: {query: string, page?: number}): Promise<TmzSearchResult>;
+
+    /**
+     * Makes a NEW TMZ account with the person's own email and password, in a session. Pauses with
+     * `needs_code` / `needs_phone` whenever the site wants something only the person has; continue
+     * with `confirmSignup` in the same session. Ends `signed_up` with the login saved and the
+     * credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -1257740,6 +1257844,7 @@ interface BowmarkProviders {
   loc_gov: BowmarkProvider_loc_gov.Unit;
   loft_com: BowmarkProvider_loft_com.Unit;
   lonelyplanet: BowmarkProvider_lonelyplanet.Unit;
+  loopnet_fr: BowmarkProvider_loopnet_fr.Unit;
   lotteryusa: BowmarkProvider_lotteryusa.Unit;
   louvershop: BowmarkProvider_louvershop.Unit;
   lovelybride: BowmarkProvider_lovelybride.Unit;

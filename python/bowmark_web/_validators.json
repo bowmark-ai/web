@@ -1,5 +1,5 @@
 {
-  "version": "7b133ed42018e5a9fa9a3bde141fb624ff44acb72fe717e51f0786cf7c6d7693",
+  "version": "b91623e29c16415447895a2177401d4424d6ec0a6c23f047f39dbacc685db47c",
   "units": {
     "address_validation": {
       "defs": {
@@ -170007,68 +170007,68 @@
         ]
       },
       "digests": {
-        "searchJobs": "6011515143a2875c",
-        "listCompanyJobs": "4aec4eabe989026d",
-        "getCompany": "02caa407d682c6a3",
-        "listCompanyPosts": "6ade924e3af6c8c8",
-        "listMemberPosts": "d03c6f778afd4af9",
-        "getJob": "8d4ba17a645f0280",
-        "getProfile": "3dba603ac98e7074",
-        "searchPeople": "7443ab86bcc76ec6",
-        "getPost": "6fb00cbb2636be87",
-        "listPostComments": "ba191d5038bc46d1",
-        "getArticle": "ee437781d836f522",
-        "getSchool": "934decc68c3abee7",
-        "searchServiceProviders": "ddd2f0bfdf7748fa",
-        "searchLearningCourses": "4e41d3e714f040a9",
-        "getLearningCourse": "034f6e451c95afe2",
-        "getMyProfile": "20500bc5f9bd9104",
-        "listConnections": "b7169d96aed01c04",
-        "getProfileDetails": "014a60310dfaf13f",
-        "searchMembers": "89e9e2590e395ed3",
-        "searchCompanies": "7e985f50ff496c9b",
-        "listCompanyEmployees": "6cb535ac2dc37235",
-        "searchPosts": "a29c506a1b2fee2d",
-        "getHomeFeed": "aa53655f7b37089d",
-        "listConversations": "70927a051dc68bd4",
-        "getConversation": "fc58915f62f9aaf6",
-        "listInvitations": "25fdb5825c35a8b4",
-        "listSentInvitations": "25fdb5825c35a8b4",
-        "getProfileViews": "4f45684a18baf89d",
-        "listNotifications": "47db43b31235d8aa",
-        "listSuggestedConnections": "47c9e6ddb17f00af",
-        "listFollowing": "d5d1b9f1a0694ebb",
-        "listSavedJobs": "240c3142f598138b",
-        "listAppliedJobs": "240c3142f598138b",
-        "listSavedPosts": "7b730d5323a926b1",
-        "searchGroups": "c3f20eef5a41f419",
-        "getGroup": "2f803c6ae4b16c1a",
-        "listMyGroups": "d17f9583091afa03",
-        "searchSchools": "243bb09b8e256fe7",
-        "searchEvents": "f69e77e992256619",
-        "getEvent": "044e38bbc07f81cb",
-        "createPost": "f7e519cdf19650c6",
-        "commentOnPost": "6252e30b76805701",
-        "deleteComment": "2c490dcc34e8181e",
-        "reactToPost": "d86f323385a25be0",
-        "repostPost": "5551b7cbd59c1a5b",
-        "savePost": "c53d4baa29d11595",
-        "saveJob": "6043d5baf5754026",
-        "followCompany": "cfc668ce24049194",
-        "followMember": "7bc445041c517138",
-        "sendConnectionRequest": "c70cac3122fb9411",
-        "withdrawInvitation": "71e793b795eab741",
-        "acceptInvitation": "503855512184b02b",
-        "ignoreInvitation": "2b7ef2cd799e5426",
-        "sendMessage": "4fad9d9d5dea9900",
-        "updateProfile": "5951edb1913a148b",
-        "setProfilePhoto": "105a91c38ee5a7de",
-        "applyToJob": "f5b0074b62c8e510",
-        "attendEvent": "b2c508f7885cdacb",
-        "createGroupPost": "059c95d1f93d9f50",
-        "addProfileSkill": "33a7d0deb00c006d",
-        "replyToComment": "9736f4747d596bd2",
-        "login": "b267ae47383322ba"
+        "searchJobs": "b95da5d4729415eb",
+        "listCompanyJobs": "f0ee089eb5ae8e1b",
+        "getCompany": "858fbdd158ddbdef",
+        "listCompanyPosts": "03d8c8ee8f83a7fc",
+        "listMemberPosts": "17d445e9ef6fd81e",
+        "getJob": "07232d67964be061",
+        "getProfile": "a77a049db5605caf",
+        "searchPeople": "fb5ddf6673923796",
+        "getPost": "6dc373f467d0c2c2",
+        "listPostComments": "ef7396e322ff38b6",
+        "getArticle": "44fb50bb79d4df61",
+        "getSchool": "a78ceea3a1d05002",
+        "searchServiceProviders": "d71d3eeb55259d26",
+        "searchLearningCourses": "1cea06f731612b21",
+        "getLearningCourse": "bc3548c5410e3de8",
+        "getMyProfile": "ab6413300d181187",
+        "listConnections": "c744c1d56c024afe",
+        "getProfileDetails": "e3bf2cd10aa6f711",
+        "searchMembers": "7c2164c987d4685a",
+        "searchCompanies": "a1e1845cdcbc9ec8",
+        "listCompanyEmployees": "51fdade56ee1b44d",
+        "searchPosts": "1bb95f023c559883",
+        "getHomeFeed": "39283b8385161fda",
+        "listConversations": "8ed027aa0bf0f886",
+        "getConversation": "c5383597fec229aa",
+        "listInvitations": "36eb63ebe14aab0d",
+        "listSentInvitations": "36eb63ebe14aab0d",
+        "getProfileViews": "989f2493dd9d2856",
+        "listNotifications": "d65e01de4d6d1774",
+        "listSuggestedConnections": "1e8939c09cc3d292",
+        "listFollowing": "11d117fb04d1210a",
+        "listSavedJobs": "fc7dcb4dab88cfd0",
+        "listAppliedJobs": "fc7dcb4dab88cfd0",
+        "listSavedPosts": "0e8e3215f10814e7",
+        "searchGroups": "27c36dd5881833c9",
+        "getGroup": "f5ae3a751150cbda",
+        "listMyGroups": "431d61222cfd7aef",
+        "searchSchools": "568315f5a3ada35f",
+        "searchEvents": "9a32b8766670981c",
+        "getEvent": "e1d1b7b091144582",
+        "createPost": "65485bddfb22aa4f",
+        "commentOnPost": "497baffe4526cbd8",
+        "deleteComment": "3fe50fe69aa90ea6",
+        "reactToPost": "1106fd7aa8fa761e",
+        "repostPost": "3be029deeaa418ea",
+        "savePost": "b290b9070d6deb77",
+        "saveJob": "85e6572981f8d93d",
+        "followCompany": "f4b795477d3c3b9f",
+        "followMember": "76a7e64d5056bbf0",
+        "sendConnectionRequest": "cf8bbfa9dadd1bd5",
+        "withdrawInvitation": "71bd7ffa6f2db11b",
+        "acceptInvitation": "4be32f4805448e91",
+        "ignoreInvitation": "75f3afb8848e5186",
+        "sendMessage": "9cdeee2b6a9c02cc",
+        "updateProfile": "1bee2c46154aaea5",
+        "setProfilePhoto": "13f56b96d30f5e65",
+        "applyToJob": "604fe2d3caa4608d",
+        "attendEvent": "75297906cc910e44",
+        "createGroupPost": "e8efc614eef5deb6",
+        "addProfileSkill": "329b2562c24d65ad",
+        "replyToComment": "7eb0a3e854c48ccc",
+        "login": "d2baa138af5fbd31"
       }
     },
     "providers.liquiddeath": {
@@ -171003,6 +171003,133 @@
       },
       "digests": {
         "search": "c735061113b5fe1f"
+      }
+    },
+    "providers.loopnet_fr": {
+      "defs": {},
+      "functions": {
+        "findLocations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchListings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "location",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "propertyType",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "all"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "offices"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "retail"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "industrial"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "activity"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "land"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "labs"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "coworking"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "transaction",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "rent"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "sale"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getListing": [
+          {
+            "name": "listing",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findLocations": "c252dc4ad00c775c",
+        "searchListings": "62a0bdf86e3d3826",
+        "getListing": "be3d393f95688c94"
       }
     },
     "providers.lotteryusa": {
@@ -276363,11 +276490,31 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
         "newsSidebar": "3140b310050d693c",
-        "search": "71d0c37efe96daac"
+        "search": "71d0c37efe96daac",
+        "signup": "4799400e999e2933",
+        "confirmSignup": "1029c3b837130647"
       }
     },
     "providers.toast": {

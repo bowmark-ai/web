@@ -28,12 +28,15 @@
 // Anywhere else (Mexico City, say) no public record is read: the places are those Google Maps shows
 // within 10 km whose FIRST Google review is inside the window, with the listing's phone.
 //
+// With `maps: true` those Google Maps places are listed beside the public records too (not
+// inside the city of Chicago, whose licences cover every food business; no chains).
+//
 // With `find: "pest-citations"` it lists instead the open places inspectors cited for rats, mice,
 // roaches or flies (Chicago and New York City only).
 //
 // Input (the `input` global): `near` (an address) or `lat` + `lon`; optional `find` ("openings",
 // the default, or "pest-citations"), `radiusMiles` (default 5, at most 100), `since` and `until` ("YYYY-MM-DD", default the last 30 days), `limit` (default
-// 100, at most 500), `includeChains` (default false).
+// 100, at most 500), `includeChains` (default false), `maps` (default false).
 //
 // Outside the US, `contactsInput` is for reference: find-local-business-contacts reads US numbers.
 //
@@ -67,6 +70,7 @@ const warnings = [], areas = [];
 const includeChains = input.includeChains === true;
 const find = text(input.find) || "openings";
 if (find !== "openings" && find !== "pest-citations") throw new Error(`input.find is "${find}"; it takes "openings" or "pest-citations".`);
+const maps = find === "openings" && input.maps === true;
 let lat = number("lat", null, -90, 90), lon = number("lon", null, -180, 180);
 if (lat === null || lon === null) {
   const near = text(input.near);
@@ -152,6 +156,11 @@ const source = async (name, run) => {
     warnings.push(`${name} could not be read, so places only it lists are missing: ${String(e?.message ?? e).slice(0, 160)}`);
   }
 };
+
+// Started now so it runs beside the record reads: it takes about half a minute.
+const askMaps = () => bowmark.providers.google_maps.findRecentlyOpened({ lat, lng: lon, radiusKm: Math.min(10, radiusMiles * 1.609344), since });
+const mapsAsked = maps ? askMaps() : null;
+mapsAsked?.catch(() => {});
 
 // ---- Chicago ------------------------------------------------------------------------
 const C = (args) => bowmark.providers.data_cityofchicago.queryDataset(args).then((r) => r.rows);
@@ -670,25 +679,37 @@ const readZapopan = async () => {
 const zapopan = find === "openings" && inZapopan ? readZapopan() : null;
 zapopan?.catch(() => {});
 
-// ---- Anywhere without a public record: places whose first Google review is recent -----------
+// ---- Google Maps: places whose first review is recent. The only source where no public record
+// is read, and beside the records when `maps` is asked for. -----------
 // The boxes above take in neighbors with no record read (Ciudad Juárez, Oklahoma City, New Jersey).
 // `null` is a point outside the US; `undefined` is a lookup that failed, which changes nothing.
 const usState = await (async () => bowmark.providers.census.geographiesAtPoint({ latitude: lat, longitude: lon }))().then((g) => g?.state?.name ?? null).catch(() => undefined);
 const outsideStates = !(nearUk || inCalgary || inToronto || nearVictoria || nearNsw) && usState !== undefined && !["Illinois", "New York", "Florida", "Texas"].includes(usState);
-if (find === "openings" && (noRecords || outsideStates)) {
+const unrecorded = noRecords || outsideStates;
+// A chain's or a supermarket counter's first review is nearly always an old store listed late.
+const OLD_LISTING = /^(jewel[- ]?osco|farmer'?s fridge|auntie anne'?s|chili'?s|mariano'?s|meijer|kroger|walmart|costco|sam'?s club|target|whole foods|aldi|trader joe'?s|7-?eleven)\b/i;
+const STATE_CODES = { Illinois: "IL", "New York": "NY", Florida: "FL", Texas: "TX" };
+const doorOf = (address) => text(address).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w && !/^(n|s|e|w|north|south|east|west)$/.test(w)).slice(0, 2).join(" ").replace(/(\d+)(st|nd|rd|th)\b/g, "$1");
+const plain = (n) => text(n).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const nameStart = (n) => plain(n).replace(/^the /, "").replace(/[^a-z0-9]+/g, "").slice(0, 5);
+const nameWords = (n) => plain(n).replace(/['\u2019]s\b/g, "s").split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !/^(the|and|restaurant|cafe|bar|grill|food|foods|llc|inc|corp)$/.test(w));
+const onRecord = (p, address) => found.some((g) => g.source !== "Google Maps reviews" && doorOf(g.address) === doorOf(address) && (nameStart(g.name) === nameStart(p.name) || nameWords(g.name).some((w) => nameWords(p.name).includes(w))));
+if (find === "openings" && (unrecorded || maps)) {
   const FOOD = /restaurant|caf[eé]|coffee|espresso|\bbar\b|\bpub\b|\bbrew|bakery|pastry|patisserie|cake|donut|doughnut|bagel|churr|tortill|dessert|chocolate|ice cream|gelato|yogurt|pizz|taco|taquer|food|snack|brunch|breakfast|juice|\btea\b|\bdeli\b|market$|grocery|butcher|sandwich|burger|steak|diner|bistro|creperie|confection/i;
   const NOT_FOOD = /barber|nail|brow|beauty|salon|marketing|school|supplier|equipment|wholesal/i;
   await source("google-maps-first-review", async () => {
-    const asked = radiusMiles * 1.609344;
-    const r = await bowmark.providers.google_maps.findRecentlyOpened({ lat, lng: lon, radiusKm: Math.min(10, asked), since });
+    const r = await (mapsAsked ?? askMaps());
     warnings.push(...r.warnings);
-    if (asked > 10) warnings.push("Here only places within 10 km of the point are searched.");
+    if (radiusMiles * 1.609344 > 10) warnings.push(`${unrecorded ? "Here only places" : "Google Maps places are searched only"} within 10 km of the point${unrecorded ? " are searched" : ""}.`);
     for (const p of r.places) {
       if (p.firstReviewDate > until || !p.categories.some((c) => FOOD.test(c) && !NOT_FOOD.test(c))) continue;
-      add({ name: p.name, address: p.streetAddress || p.address, city: p.city ?? "", region: p.state || p.countryCode || "", postalCode: p.postalCode ?? "", distanceMiles: Math.round((p.distanceKm / 1.609344) * 10) / 10, event: "First Google review", date: p.firstReviewDate, owner: null, ownerTitle: null, phone: p.phone ?? null, source: "Google Maps reviews" });
+      const address = p.streetAddress || p.address;
+      // Chicago licenses every food business, so a place there with no record is an older one.
+      if (!unrecorded && ((inChicago && p.city === "Chicago") || CHAIN.test(p.name) || BRAND_ONLY.test(p.name) || OLD_LISTING.test(p.name) || onRecord(p, address))) continue;
+      add({ name: p.name, address, city: p.city ?? "", region: (!unrecorded && STATE_CODES[p.state]) || p.state || p.countryCode || "", postalCode: p.postalCode ?? "", distanceMiles: Math.round((p.distanceKm / 1.609344) * 10) / 10, event: "First Google review", date: p.firstReviewDate, owner: null, ownerTitle: null, phone: p.phone ?? null, source: "Google Maps reviews" });
     }
   });
-  warnings.push(`${inZapopan ? "Outside Zapopan's licences, no" : "No"} public record of new businesses is read here: ${inZapopan ? "the others" : "these"} are places Google Maps shows whose first review is inside the window. A place with no review yet is not listed, and an older business only now being reviewed can be.`);
+  warnings.push(!unrecorded ? `Places marked "Google Maps reviews" are not from a public record: their first review is inside the window, so an older business only now being reviewed can be among them.${inChicago ? " In the city of Chicago only the city's own records are listed." : ""}` : `${inZapopan ? "Outside Zapopan's licences, no" : "No"} public record of new businesses is read here: ${inZapopan ? "the others" : "these"} are places Google Maps shows whose first review is inside the window. A place with no review yet is not listed, and an older business only now being reviewed can be.`);
 }
 if (zapopan) {
   await source("zapopan-business-licences", async () => {

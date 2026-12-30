@@ -358,6 +358,14 @@ const registrantsHere = []; // people a city record registers at this exact addr
 // A phone the owner gave a city office (license, permit) outranks a map listing's, which may be a
 // chain's or an old tenant's. But a permit filer's
 // line (on 3 or more addresses under other names), or a chain's office line, loses to the listing at this address. When two disagree the winner is kept but flagged and capped at medium.
+// A number on a New York permit or application, a Florida one or an Illinois liquor license is whoever filed it: of 19 businesses
+// whose own site printed one of the two, 17 printed their listing's and 1 the filed one (2026-12-29).
+const applicantLine = (p) => /^(NYC restaurant permit|NYC DCWP|Florida restaurant)/.test(p.source ?? "") || (p.flags ?? []).includes("license-filed");
+const publishedHere = (p) => (p.flags ?? []).includes("listing-same-name") && p.confidence !== "low";
+// A same-name listing that is temporarily closed, prints a toll-free line, or is not a food or drink business (a
+// laundromat sharing the restaurant's words) does not displace the number filed for the restaurant.
+const FOOD_PLACE = /restaurant|food|caf[eé]|coffee|\bbar\b|\bpub\b|bakery|deli|pizz|grill|kitchen|grocer|market|liquor|wine|brew|dessert|ice cream|\btea\b|juice|diner|bistro|steak|sushi|taco|sandwich|burger|chicken|seafood|noodle|bagel|donut|cater/i;
+const speaksForIt = (p) => p.businessStatus !== "temporarily_closed" && !/^8(00|33|44|55|66|77|88)/.test(phoneDigits(p.phone)) && (!p.categories?.length || p.categories.some((c) => FOOD_PLACE.test(c)));
 const fromMap = (p) => /^Map listing/.test(p.source ?? "");
 // A state license's contact number is sometimes a corporate or agent line: a map listing's number keeps the place.
 const stateLine = (p) => (p.flags ?? []).includes("state-contact-number");
@@ -371,7 +379,7 @@ const pickPhone = (found) => {
   const flagged = (p.flags ?? []).includes("shared-phone");
   if (flagged) sharedLines.add(phoneDigits(p.number));
   else if (sharedLines.has(phoneDigits(p.number))) p = { ...p, confidence: "low", flags: [...(p.flags ?? []), "shared-phone"] };
-  const better = !phone || (fromMap(p) && outbid(phone, p) && p.confidence !== "low") || (/permit-filer-phone|shared-phone/.test((phone.flags ?? []).join()) && phone.confidence === "low" && p.confidence !== "low") || ((phone.flags ?? []).includes("permit-filer-phone") && p.confidence !== "low") || (fromMap(phone) && !fromMap(p) && !outbid(p, phone) && p.confidence !== "low") || (fromMap(phone) === fromMap(p) && p.confidence === "high" && phone.confidence !== "high");
+  const better = !phone || (fromMap(p) && outbid(phone, p) && p.confidence !== "low") || (/permit-filer-phone|shared-phone/.test((phone.flags ?? []).join()) && phone.confidence === "low" && p.confidence !== "low") || ((phone.flags ?? []).includes("permit-filer-phone") && p.confidence !== "low") || (publishedHere(p) && applicantLine(phone) && p.number !== phone.number) || (fromMap(phone) && !fromMap(p) && !(publishedHere(phone) && applicantLine(p) && p.number !== phone.number) && !outbid(p, phone) && p.confidence !== "low") || (fromMap(phone) === fromMap(p) && p.confidence === "high" && phone.confidence !== "high");
   const [win, lose] = better ? [p, phone] : [phone, p];
   if (lose) {
     others.push({ kind: "phone", ...lose });
@@ -1995,7 +2003,7 @@ try {
     // site still feeds website-email. 18 benchmark rows read "other-name" for the same name (2026-12-22).
     const ph = validPhone(mine.phone);
     step("map-listing", "ok", ph ? `listing "${mine.name}"` : `listing "${mine.name}" matches; it prints no usable phone${mine.website ? "" : " or site"}`);
-    if (ph) pickPhone({ number: phoneDigits(mine.phone), confidence: "medium", contactType: "business", source: `Map listing "${mine.name}" at ${mine.address}`, flags: [] });
+    if (ph) pickPhone({ number: phoneDigits(mine.phone), confidence: "medium", contactType: "business", source: `Map listing "${mine.name}" at ${mine.address}`, flags: speaksForIt(mine) ? ["listing-same-name"] : [] });
   } else if (here.length) {
     const p = here[0];
     step("map-listing", "other-name", `the listing at this address is "${p.name}", not this business`);

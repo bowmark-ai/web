@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7b133ed42018e5a9fa9a3bde141fb624ff44acb72fe717e51f0786cf7c6d7693
-# 103 capabilities, 1375 providers, 8800 typed functions, 20 refused.
+# Manifest version: b91623e29c16415447895a2177401d4424d6ec0a6c23f047f39dbacc685db47c
+# 103 capabilities, 1376 providers, 8805 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -80706,7 +80706,7 @@ class Prv_linkedin_LinkedinCompany_Out(TypedDict):
     website: str | None
     industry: str | None
     companySize: str | None
-    employeesOnLinkedin: float | None
+    memberProfilesListingEmployer: float | None
     headquarters: str | None
     address: Prv_linkedin_LinkedinCompanyAddress_Out | None
     organizationType: str | None
@@ -81942,6 +81942,88 @@ class Prv_lonelyplanet_LonelyPlanetSearchResult_Out(TypedDict):
     title: str
     subtitle: str | None
     collection: str
+    url: str
+
+class Prv_loopnet_fr_findLocations_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_loopnet_fr_LoopnetFrPlaces_Out(TypedDict):
+    results: list[Prv_loopnet_fr_LoopnetFrLocation_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_loopnet_fr_LoopnetFrLocation_Out(TypedDict):
+    location: str
+    name: str
+    within: str | None
+    kind: Literal["region"] | Literal["department"] | Literal["city"] | Literal["neighborhood"]
+
+class Prv_loopnet_fr_searchListings_args_In(TypedDict):
+    location: NotRequired[str]
+    propertyType: NotRequired[Literal["all"] | Literal["offices"] | Literal["retail"] | Literal["industrial"] | Literal["activity"] | Literal["land"] | Literal["labs"] | Literal["coworking"]]
+    transaction: NotRequired[Literal["rent"] | Literal["sale"]]
+    page: NotRequired[float]
+
+class Prv_loopnet_fr_LoopnetFrPage_Out(TypedDict):
+    results: list[Prv_loopnet_fr_LoopnetFrCard_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_loopnet_fr_LoopnetFrCard_Out(TypedDict):
+    id: str
+    title: str
+    address: str
+    city: str | None
+    postalCode: str | None
+    transaction: Literal["rent"] | Literal["sale"] | None
+    propertyType: str | None
+    price: str | None
+    surface: str | None
+    units: str | None
+    summary: str | None
+    broker: str | None
+    agency: str | None
+    url: str
+    imageUrl: str | None
+
+class Prv_loopnet_fr_LoopnetFrListing_Out(TypedDict):
+    id: str
+    title: str
+    address: str
+    headline: str | None
+    price: str | None
+    description: str | None
+    highlights: list[str]
+    spaces: list[Prv_loopnet_fr_LoopnetFrSpace_Out]
+    building: Mapping[str, str]
+    amenities: list[str]
+    agency: str | None
+    brokers: list[Prv_loopnet_fr_LoopnetFrListing_Out_brokers_item_Out]
+    documents: list[Prv_loopnet_fr_LoopnetFrListing_Out_documents_item_Out]
+    imageUrls: list[str]
+    imageCount: float | None
+    listedOn: str | None
+    updatedOn: str | None
+    url: str
+
+class Prv_loopnet_fr_LoopnetFrSpace_Out(TypedDict):
+    name: str
+    details: Mapping[str, str]
+    description: str | None
+
+class Prv_loopnet_fr_LoopnetFrListing_Out_brokers_item_Out(TypedDict):
+    name: str
+    phone: str | None
+
+class Prv_loopnet_fr_LoopnetFrListing_Out_documents_item_Out(TypedDict):
+    name: str
     url: str
 
 class Prv_lotteryusa_LotteryUsaResultsArgs_In(TypedDict):
@@ -131782,6 +131864,46 @@ class Prv_tmz_TmzSearchResult_Out(TypedDict):
     results: list[Prv_tmz_TmzItem_Out]
     hasMore: bool
 
+class Prv_tmz_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_tmz_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_tmz_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_tmz_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_tmz_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_tmz_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_tmz_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_tmz_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_toast_ToastSiteReadInput_u0_In(TypedDict):
     thing: Literal["restaurantV2"]
     where: Prv_toast_ToastSiteRestaurantV2Where_In
@@ -154178,8 +154300,9 @@ class Prv_amazon(Protocol):
         reorders them between asks, so across pages some rows repeat (drop them by `asin`) and
         others are missed. Optionally narrowed to a department, a brand, a price range (in the
         store's own currency), a sort order. A department, a sort or a price window Amazon would
-        ignore is refused, naming what it takes. THE provider's door: every function below that
-        takes an ASIN is fed by this one.
+        ignore is refused, naming what it takes. Amazon's price sort is approximate, so rank on
+        `price` yourself to find the cheapest row. THE provider's door: every function below
+        that takes an ASIN is fed by this one.
         """
 
     async def searchWholeFoods(self, args: Prv_amazon_SearchWholeFoodsArgs_In, /) -> Prv_amazon_AmazonSearchResult_Out:
@@ -185612,22 +185735,17 @@ class Prv_linkedin(Protocol):
         """
 
     async def getCompany(self, urlOrHandle: str, /) -> Prv_linkedin_LinkedinCompany_Out:
-        """Reads one company's public LinkedIn page — name, tagline, the self-written description,
-        industry, headcount band, headquarters, company type, founding year, specialties,
-        website and logo. Takes the company URL, the `companyUrl` a `searchJobs` row or a
-        `getJob` posting carries (the `?trk=` suffix is fine), or the bare handle ("microsoft").
-        The cheapest read on this site and the one that stays anonymous: measured on the live
+        """Reads a public LinkedIn company page. No exact employee headcount or hiring trend is
+        available. `memberProfilesListingEmployer` counts LinkedIn profiles that list this
+        employer. `companySize` is the size range the company reports (for example, "10,001+
+        employees"). Takes the company URL, the `companyUrl` a `searchJobs` row or a `getJob`
+        posting carries (the `?trk=` suffix is fine), or the bare handle ("microsoft"). The
+        cheapest read on this site and the one that stays anonymous: measured on the live
         surface, the company page carries ZERO authwall fragments where a profile page carries
-        29. TWO SIZE FIELDS, because LinkedIn publishes two different facts and conflating them
-        would be wrong. `companySize` is the BAND the company itself asserted ("10,001+
-        employees", "5,001-10,000 employees") and is kept as the site's own phrase, because
-        "10,001+" has no ceiling to parse into. `employeesOnLinkedin` counts MEMBER PROFILES
-        listing this employer — it is not a headcount and drifts from one: Microsoft's page says
-        233,327 while its own description on the same page says "approximately 228,000". Every
-        about-us field is optional and null means the company published nothing there, never
-        that the read failed — Microsoft publishes specialties and no founding year, Stripe the
-        reverse. `website` is whatever link the company chose, which is not always its front
-        door (Microsoft publishes news.microsoft.com), so it is reported rather than
+        29. Every about-us field is optional and null means the company published nothing there,
+        never that the read failed — Microsoft publishes specialties and no founding year,
+        Stripe the reverse. `website` is whatever link the company chose, which is not always
+        its front door (Microsoft publishes news.microsoft.com), so it is reported rather than
         interpreted. Specialties arrive as one string that LinkedIn writes as an ENGLISH LIST
         rather than a CSV — Oxford "and" before the last item — so they are split on commas with
         that "and" stripped; the residual limit is the site's own, in that a specialty
@@ -186863,6 +186981,25 @@ class Prv_lonelyplanet(Protocol):
         site's own result-type tag, e.g. "destinationAssemblies", "products") and a resolvable
         url. This is the entry point for a caller who does not yet know which destination page
         or guide they want.
+        """
+
+class Prv_loopnet_fr(Protocol):
+    """French commercial property (immobilier d'entreprise), formerly bureauxlocaux.com:
+    offices, shops, warehouses, land and coworking to rent or buy, with prices, surfaces and
+    agents.
+    """
+
+    async def findLocations(self, args: Prv_loopnet_fr_findLocations_args_In, /) -> Prv_loopnet_fr_LoopnetFrPlaces_Out:
+        """French towns, départements, regions and business districts with a search page."""
+
+    async def searchListings(self, args: Prv_loopnet_fr_searchListings_args_In, /) -> Prv_loopnet_fr_LoopnetFrPage_Out:
+        """DEFAULT for a bare "bureauxlocaux.com" or "loopnet.fr": call searchListings({}) at once.
+        Offices, shops, warehouses, land or coworking to rent or buy, by town.
+        """
+
+    async def getListing(self, listing: str, /) -> Prv_loopnet_fr_LoopnetFrListing_Out:
+        """One listing's price, each space's rent, charges and lease, building facts, agents,
+        photos and dates.
         """
 
 class Prv_lotteryusa(Protocol):
@@ -208245,6 +208382,18 @@ class Prv_tmz(Protocol):
         one page at a time.
         """
 
+    async def signup(self, args: Any, /) -> Prv_tmz_signup_return_u0_Out | Prv_tmz_signup_return_u1_Out | Prv_tmz_signup_return_u2_Out | Prv_tmz_signup_return_u3_Out:
+        """Makes a NEW TMZ account with the person's own email and password, in a session. Pauses
+        with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+        continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved
+        and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_tmz_confirmSignup_return_u0_Out | Prv_tmz_confirmSignup_return_u1_Out | Prv_tmz_confirmSignup_return_u2_Out | Prv_tmz_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_toast(Protocol):
     """Toast, the restaurant platform behind Toast Local (toast.app), Toast online ordering and
     Toast Tables: find restaurants near a place or in a city, a restaurant's details, menu,
@@ -217218,6 +217367,7 @@ class BowmarkProviders(Protocol):
     loc_gov: Prv_loc_gov
     loft_com: Prv_loft_com
     lonelyplanet: Prv_lonelyplanet
+    loopnet_fr: Prv_loopnet_fr
     lotteryusa: Prv_lotteryusa
     louvershop: Prv_louvershop
     lovelybride: Prv_lovelybride
