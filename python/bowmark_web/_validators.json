@@ -1,5 +1,5 @@
 {
-  "version": "833ede161773293013e33f83e8a661f5f60608cfa91db557903ca0859b082462",
+  "version": "a1013f4d07cd69a57f874b84864017e931d8448c5038cd91de329f069272b87a",
   "units": {
     "address_validation": {
       "defs": {
@@ -20280,29 +20280,81 @@
             },
             "optional": true
           }
+        ],
+        "listWishLists": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "listId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "cursor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "searchProducts": "f77b2e37e3f47315",
-        "searchWholeFoods": "268f8282e938b0c1",
-        "listCategoryProducts": "d688fb01b7de023d",
-        "suggestKeywords": "2c9b812fa75471de",
-        "listBestSellerCategories": "2eecae1f80929cd6",
-        "getProduct": "756b7d8f0981386d",
-        "listVariations": "2e8e3e38df10134b",
-        "listReviews": "c2a14383fc66c6be",
-        "getReviewSummary": "f350c22449b35be8",
-        "listRelatedProducts": "7d098aaa3e4dfa38",
-        "listBestSellers": "f1d90c3fd64772b1",
-        "listNewReleases": "f1d90c3fd64772b1",
-        "listMostWishedFor": "f1d90c3fd64772b1",
-        "listDeals": "aa650bba5b0e1b7d",
-        "getSeller": "175eb0243be5bfd0",
-        "getDeliveryEstimate": "87a5083f168da9ae",
-        "listSellerOffers": "69c872d49a84efc3",
-        "getCart": "a783ea1c71af0498",
-        "addToCart": "9e22805bd852bc64",
-        "listOrders": "67e83488b1c0bb57"
+        "searchProducts": "9a608705e5744d7e",
+        "searchWholeFoods": "e5c3011b94cefbad",
+        "listCategoryProducts": "d6807a7378c92ab6",
+        "suggestKeywords": "bfca69f63ed58201",
+        "listBestSellerCategories": "a5be7972ca679cf5",
+        "getProduct": "9c03ff21ba1b1c13",
+        "listVariations": "7cb3b5d38f20b0bf",
+        "listReviews": "aade6ba38d8f6ad0",
+        "getReviewSummary": "7f49b66bd65f54f0",
+        "listRelatedProducts": "840b009097184b36",
+        "listBestSellers": "e4335bb1fb7e52a5",
+        "listNewReleases": "e4335bb1fb7e52a5",
+        "listMostWishedFor": "e4335bb1fb7e52a5",
+        "listDeals": "0c838ab6e80345ca",
+        "getSeller": "d5e2e0d3d33774aa",
+        "getDeliveryEstimate": "f805c081e93bd3cf",
+        "listSellerOffers": "38d29adc0f4a8d53",
+        "getCart": "2f9edda1382ff73a",
+        "addToCart": "fc7d90717cba928b",
+        "listOrders": "92203c8ccebc9720",
+        "listWishLists": "7151d21036a1b2bd"
       }
     },
     "providers.amazon_br": {
@@ -34739,6 +34791,65 @@
         "search": "40a8007be9528fd8",
         "getEquipment": "a2dbf7266f571b9a",
         "listCategories": "c6908144fff9b7c9"
+      }
+    },
+    "providers.bike24": {
+      "defs": {},
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "faa68c303c6ab464",
+        "getProduct": "bb5f0e247b52a145"
       }
     },
     "providers.bing": {

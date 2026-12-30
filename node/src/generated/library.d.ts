@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 833ede161773293013e33f83e8a661f5f60608cfa91db557903ca0859b082462
-// 103 capabilities, 1377 providers, 8840 typed functions, 20 refused.
+// Manifest version: a1013f4d07cd69a57f874b84864017e931d8448c5038cd91de329f069272b87a
+// 103 capabilities, 1378 providers, 8843 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,213 sites under bowmark.sites, 690,766 functions, sharing 7,085 interface(s).
 //
@@ -6232,7 +6232,10 @@ interface ListCoverage {
      * against these three). (1) The engine NEVER returns an empty list, so results are its best
      * offer rather than proof anything matched — a long-tail query (an obscure company name plus
      * "pricing", say) can come back with ten confident rows about something else entirely. (2) It
-     * IGNORES operators — a `site:example.com` query is not scoped to that site. (3) MEASURED
+     * IGNORES operators. Rows that break a `site:` or `-site:` of yours are taken off here and
+     * DuckDuckGo, which can keep to them, is asked instead. When none of a Bing page's rows shows
+     * a phrase you quoted (in its title, snippet or address), DuckDuckGo is asked too; if it has
+     * none either, Bing's rows come back with a warning naming the phrase. (3) MEASURED
      * 2026-09-11, AND THE ONE THAT HITS ORDINARY RESEARCH: it answers a MULTI-WORD query by
      * reducing it to the single most popular word in it and returning that word's results. "React
      * useEffect dependency array" comes back as React's own homepage, and a nine-word query naming
@@ -6261,7 +6264,8 @@ interface ListCoverage {
      * required, so a query padded with generic words ("alternatives comparison forum discussions")
      * can answer 1-2 rows: when Google answers under half of `limit` and the query carries two or
      * more such words, it is asked once more without them, the new rows follow yours, and an
-     * advisory warning names the wider query they answer. One page at a time:
+     * advisory warning names the wider query they answer. A DuckDuckGo page has no second page
+     * behind it, so one short of `limit` is filled the same way. One page at a time:
      * `coverage.nextCursor` passed back as `after` reads the next one from the engine that
      * answered, never from another, and costs what page one does. DuckDuckGo's answer has no page
      * after it.
@@ -15156,6 +15160,23 @@ interface SignedInOrderPage {
   warnings?: string[]; // only when an order the site listed could not be read
 }
 
+interface AmazonWishListItem {
+  itemId: string;
+  asin: string | null; // null for an item saved from another website
+  title: string;
+  price: number | null; // null when Amazon prints none (unavailable, or several options)
+  currency: string | null;
+  url: string | null;
+}
+
+interface AmazonWishListPage {
+  list: { id: string; name: string | null; url: string };
+  items: AmazonWishListItem[]; // in the list's own order
+  nextCursor: string | null; // pass back as { cursor } for more items
+  coverage: ListCoverage;
+  warnings?: string[]; // only when an item the site listed could not be read
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -15173,10 +15194,10 @@ interface ListCoverage {
    * anonymous guest cart, which a caller can now add to. searchProducts, searchWholeFoods,
    * suggestKeywords, listBestSellerCategories, getProduct, listVariations, listReviews,
    * getReviewSummary, listRelatedProducts, listBestSellers, listNewReleases, listMostWishedFor,
-   * listDeals, getSeller, getDeliveryEstimate, listSellerOffers, getCart and addToCart are
-   * built; everything else is still a declared stub. Also answers for Amazon's country stores:
-   * pass `market` ('in', 'com.br', 'ca', 'co.uk', 'de', 'fr', 'com.mx', 'co.za', 'co.jp', 'nl')
-   * or a URL on that store, and prices come back in its own currency.
+   * listDeals, getSeller, getDeliveryEstimate, listSellerOffers, getCart, addToCart, listOrders
+   * and listWishLists are built; everything else is still a declared stub. Also answers for
+   * Amazon's country stores: pass `market` ('in', 'com.br', 'ca', 'co.uk', 'de', 'fr', 'com.mx',
+   * 'co.za', 'co.jp', 'nl') or a URL on that store, and prices come back in its own currency.
    */
   interface Unit {
     /**
@@ -15411,6 +15432,15 @@ interface ListCoverage {
      * no sign-in the run pauses for one, never answers [].
      */
     listOrders(args?: {limit?: number, cursor?: string}, opts?: ConnectionOption): Promise<SignedInOrderPage>;
+
+    /**
+     * Amazon.com only — a signed-in person's wish list and what is on it: each item's title, ASIN,
+     * price and link, and the list's name. Reads the list Amazon opens by default, or the one
+     * `listId` names (the code at the end of its address); it does not list the person's other
+     * lists. Pages with `nextCursor`. Reads it through the caller's own browser via Bowmark Buddy,
+     * or with their saved Amazon login; with no sign-in the run pauses for one, never answers [].
+     */
+    listWishLists(args?: {listId?: string, limit?: number, cursor?: string}, opts?: ConnectionOption): Promise<AmazonWishListPage>;
   }
 }
 
@@ -27316,6 +27346,68 @@ interface BigrentzRentalPricing {
      * URL. Pass `parentSlug` to list a category's children.
      */
     listCategories(options?: {parentSlug?: string}): Promise<BigrentzCategoryRow[]>;
+  }
+}
+
+declare namespace BowmarkProvider_bike24 {
+  // ── BIKE24 — the unit's own declarations, verbatim ──
+interface Bike24SearchRow {
+  id: string;
+  name: string;
+  brand: string | null;
+  url: string;
+  price: number | null; // delivery to the US, excl. VAT
+  onSale: boolean;
+  currency: string;
+  rating: number | null;
+  ratingCount: number | null;
+  imageUrl: string | null;
+}
+
+interface Bike24SearchResult {
+  query: string;
+  results: Bike24SearchRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface Bike24Product {
+  id: string;
+  name: string;
+  brand: string | null;
+  url: string;
+  price: number | null;
+  currency: string;
+  priceNote: string | null; // VAT and shipping line the page prints
+  availability: string | null;
+  description: string | null;
+  rating: number | null;
+  ratingCount: number | null;
+  sizes: { label: string; orderable: boolean }[];
+  stock: { size: string | null; stock: string | null; delivery: string | null }[];
+  variants: { id: string; name: string; url: string; price: number | null; availability: string | null }[];
+  imageUrls: string[];
+}
+
+  /**
+   * BIKE24 (bike24.com), a bicycle and sports-gear shop: search products and read one product's
+   * price, sizes, colours and stock.
+   */
+  interface Unit {
+    /**
+     * Searches BIKE24's catalogue and returns 30 products a page with name, brand, rating, sale
+     * flag and EUR price for US delivery (excl. VAT).
+     */
+    searchProducts(args: {query: string, page?: number}): Promise<Bike24SearchResult>;
+
+    /**
+     * Reads one BIKE24 product page: price, stock and delivery per size, sizes, colour variants,
+     * rating and description.
+     */
+    getProduct(args: {id?: string, url?: string}): Promise<Bike24Product>;
   }
 }
 
@@ -161744,14 +161836,16 @@ interface RtWatchOption {
    */
   interface Unit {
     /**
-     * Search Rotten Tomatoes for movies and TV series by title — the site's own search. Each
-     * result carries its Tomatometer, year, top cast and the path getTitle takes. `totals` is each
-     * kind's match count and `coverage` says how much of the list the answer is; pass
-     * `coverage.nextCursor` back as `after` (same query and type) for the next `limit` rows of
-     * each kind, read from RT's own search index in the same order, null at the end. The index
-     * serves at most 1,000 rows a kind (`source-cap` past it); when it says its count is an
-     * estimate, `totals` and `available` are null and the end of a walk says `unknown`, never
-     * `complete`. Rows past the page's first 10 carry `endYear: null`: the index has no end year.
+     * Search Rotten Tomatoes for movies and TV series by title — the site's own search; a title
+     * typed as another country calls it ("La casa de papel") is found under its English name and
+     * comes first. Each result carries its Tomatometer, year, top cast and the path getTitle
+     * takes. `totals` is each kind's match count and `coverage` says how much of the list the
+     * answer is; pass `coverage.nextCursor` back as `after` (same query and type) for the next
+     * `limit` rows of each kind, read from RT's own search index in the same order, null at the
+     * end. The index serves at most 1,000 rows a kind (`source-cap` past it); when it says its
+     * count is an estimate, `totals` and `available` are null and the end of a walk says
+     * `unknown`, never `complete`. Rows past the page's first 10 carry `endYear: null`: the index
+     * has no end year.
      */
     search(args: RtSearchArgs): Promise<RtSearchResponse>;
 
@@ -1254311,6 +1254405,7 @@ interface BowmarkProviders {
   bigairusa: BowmarkProvider_bigairusa.Unit;
   bigjoeforklifts: BowmarkProvider_bigjoeforklifts.Unit;
   bigrentz: BowmarkProvider_bigrentz.Unit;
+  bike24: BowmarkProvider_bike24.Unit;
   bing: BowmarkProvider_bing.Unit;
   bionicpo: BowmarkProvider_bionicpo.Unit;
   bishops: BowmarkProvider_bishops.Unit;

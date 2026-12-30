@@ -2181,7 +2181,7 @@ if (!email && !listingOwnSite && !personalName) {
         }
         return hosts;
       };
-      const search = (name) => spend("search", "google.serper.dev", () => bowmark.providers.serper.search(`${name} ${where}`.trim(), { num: 10 }));
+      const search = (name) => spend("search", "search.web", () => bowmark.search.web(`${name} ${where}`.trim(), { limit: 10 }));
       const res = await search(siteName);
       const hosts = hostsNamed(res?.results, nameKeys);
       // A site weeks old is often not in the search yet: the name itself as a .com is tried too, when
@@ -3150,7 +3150,7 @@ if (!owner && !franchiseGraph && !trace.some((t) => t.source === "identity-graph
   const lead = refusedForAddress[0];
   if (!confirmed.length && lead && town && keys.join("").length >= 5 && Date.now() - runStartedMs < 70000) { // the run is killed near 82 s; this search takes about 2
     try {
-      const res = await spend("search", "google.serper.dev", () => bowmark.providers.serper.search(`"${company}" "${titled(lead.name)}" ${town}`, { num: 10 }));
+      const res = await spend("search", "search.web", () => bowmark.search.web(`"${company}" "${titled(lead.name)}" ${town}`, { limit: 10 }));
       const spaced = (v) => ` ${fold(v).replace(/[^a-z0-9]+/g, " ").trim()} `;
       const parts = nameWords(lead.name);
       const person = new RegExp(` ${parts[0]} (?:[a-z]+ )?${parts[parts.length - 1]} `);
@@ -3224,7 +3224,7 @@ const fbTail = new RegExp(`^(${["official", "llc", "inc", "co", "restaurant", sq
 const ownHandle = (own) => own === fbName || (ownName(company) && fbName.length >= 5 && own.startsWith(fbName) && fbTail.test(own.slice(fbName.length)));
 if (!email && fbNamed && address && Date.now() - runStartedMs < 40000) {
   try {
-    const res = await spend("search", "google.serper.dev", () => bowmark.providers.serper.search(`${company} ${address} ${town} facebook`, { num: 10 }));
+    const res = await spend("search", "search.web", () => bowmark.search.web(`${company} ${address} ${town} facebook`, { limit: 10 }));
     // Only a result that already names this town, street number or phone is read: a namesake across the
     // country is not worth a page load, and Facebook serves many such loads its login page.
     const places = town === "new york city" ? ["new york", "brooklyn", "queens", "bronx", "staten island", "manhattan"] : town ? [fold(town)] : [];

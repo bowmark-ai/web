@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 833ede161773293013e33f83e8a661f5f60608cfa91db557903ca0859b082462
-# 103 capabilities, 1377 providers, 8812 typed functions, 20 refused.
+# Manifest version: a1013f4d07cd69a57f874b84864017e931d8448c5038cd91de329f069272b87a
+# 103 capabilities, 1378 providers, 8815 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -10475,6 +10475,31 @@ class Prv_amazon_SignedInOrder_Out(TypedDict):
     items: list[str]
     url: str
 
+class Prv_amazon_listWishLists_args_In(TypedDict):
+    listId: NotRequired[str]
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+
+class Prv_amazon_AmazonWishListPage_Out(TypedDict):
+    list: Prv_amazon_AmazonWishListPage_Out_list_Out
+    items: list[Prv_amazon_AmazonWishListItem_Out]
+    nextCursor: str | None
+    coverage: Prv_amazon_ListCoverage_Out
+    warnings: NotRequired[list[str]]
+
+class Prv_amazon_AmazonWishListPage_Out_list_Out(TypedDict):
+    id: str
+    name: str | None
+    url: str
+
+class Prv_amazon_AmazonWishListItem_Out(TypedDict):
+    itemId: str
+    asin: str | None
+    title: str
+    price: float | None
+    currency: str | None
+    url: str | None
+
 class Prv_amazon_br_searchProducts_args_In(TypedDict):
     keywords: NotRequired[str]
     query: NotRequired[str]
@@ -18239,6 +18264,68 @@ class Prv_bigrentz_BigrentzCategoryRow_Out(TypedDict):
     slug: str
     count: float
     permalink: str
+
+class Prv_bike24_searchProducts_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_bike24_Bike24SearchResult_Out(TypedDict):
+    query: str
+    results: list[Prv_bike24_Bike24SearchRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_bike24_Bike24SearchRow_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    url: str
+    price: float | None
+    onSale: bool
+    currency: str
+    rating: float | None
+    ratingCount: float | None
+    imageUrl: str | None
+
+class Prv_bike24_getProduct_args_In(TypedDict):
+    id: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_bike24_Bike24Product_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    url: str
+    price: float | None
+    currency: str
+    priceNote: str | None
+    availability: str | None
+    description: str | None
+    rating: float | None
+    ratingCount: float | None
+    sizes: list[Prv_bike24_Bike24Product_Out_sizes_item_Out]
+    stock: list[Prv_bike24_Bike24Product_Out_stock_item_Out]
+    variants: list[Prv_bike24_Bike24Product_Out_variants_item_Out]
+    imageUrls: list[str]
+
+class Prv_bike24_Bike24Product_Out_sizes_item_Out(TypedDict):
+    label: str
+    orderable: bool
+
+class Prv_bike24_Bike24Product_Out_stock_item_Out(TypedDict):
+    size: str | None
+    stock: str | None
+    delivery: str | None
+
+class Prv_bike24_Bike24Product_Out_variants_item_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    price: float | None
+    availability: str | None
 
 class Prv_bing_searchWeb_args_In(TypedDict):
     query: str
@@ -151684,8 +151771,11 @@ class Cap_search(Protocol):
         ranking and is not measured against these three). (1) The engine NEVER returns an empty
         list, so results are its best offer rather than proof anything matched — a long-tail
         query (an obscure company name plus "pricing", say) can come back with ten confident
-        rows about something else entirely. (2) It IGNORES operators — a `site:example.com`
-        query is not scoped to that site. (3) MEASURED 2026-09-11, AND THE ONE THAT HITS
+        rows about something else entirely. (2) It IGNORES operators. Rows that break a `site:`
+        or `-site:` of yours are taken off here and DuckDuckGo, which can keep to them, is asked
+        instead. When none of a Bing page's rows shows a phrase you quoted (in its title,
+        snippet or address), DuckDuckGo is asked too; if it has none either, Bing's rows come
+        back with a warning naming the phrase. (3) MEASURED 2026-09-11, AND THE ONE THAT HITS
         ORDINARY RESEARCH: it answers a MULTI-WORD query by reducing it to the single most
         popular word in it and returning that word's results. "React useEffect dependency array"
         comes back as React's own homepage, and a nine-word query naming a company, a job and a
@@ -151715,9 +151805,11 @@ class Cap_search(Protocol):
         padded with generic words ("alternatives comparison forum discussions") can answer 1-2
         rows: when Google answers under half of `limit` and the query carries two or more such
         words, it is asked once more without them, the new rows follow yours, and an advisory
-        warning names the wider query they answer. One page at a time: `coverage.nextCursor`
-        passed back as `after` reads the next one from the engine that answered, never from
-        another, and costs what page one does. DuckDuckGo's answer has no page after it.
+        warning names the wider query they answer. A DuckDuckGo page has no second page behind
+        it, so one short of `limit` is filled the same way. One page at a time:
+        `coverage.nextCursor` passed back as `after` reads the next one from the engine that
+        answered, never from another, and costs what page one does. DuckDuckGo's answer has no
+        page after it.
         """
 
     async def news(self, query: str | Cap_search_news_query_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchNewsResult_Out:
@@ -154411,10 +154503,10 @@ class Prv_amazon(Protocol):
     to. searchProducts, searchWholeFoods, suggestKeywords, listBestSellerCategories,
     getProduct, listVariations, listReviews, getReviewSummary, listRelatedProducts,
     listBestSellers, listNewReleases, listMostWishedFor, listDeals, getSeller,
-    getDeliveryEstimate, listSellerOffers, getCart and addToCart are built; everything else
-    is still a declared stub. Also answers for Amazon's country stores: pass `market` ('in',
-    'com.br', 'ca', 'co.uk', 'de', 'fr', 'com.mx', 'co.za', 'co.jp', 'nl') or a URL on that
-    store, and prices come back in its own currency.
+    getDeliveryEstimate, listSellerOffers, getCart, addToCart, listOrders and listWishLists
+    are built; everything else is still a declared stub. Also answers for Amazon's country
+    stores: pass `market` ('in', 'com.br', 'ca', 'co.uk', 'de', 'fr', 'com.mx', 'co.za',
+    'co.jp', 'nl') or a URL on that store, and prices come back in its own currency.
     """
 
     async def searchProducts(self, args: Prv_amazon_SearchProductsArgs_u0_In | Prv_amazon_SearchProductsArgs_u1_In, /) -> Prv_amazon_AmazonSearchPage_Out:
@@ -154634,6 +154726,15 @@ class Prv_amazon(Protocol):
         read order history from another Amazon storefront such as amazon.com.br or amazon.in.
         Reads Your Orders through the caller's own browser via Bowmark Buddy, or with their
         saved Amazon login; with no sign-in the run pauses for one, never answers [].
+        """
+
+    async def listWishLists(self, args: Prv_amazon_listWishLists_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_amazon_AmazonWishListPage_Out:
+        """Amazon.com only — a signed-in person's wish list and what is on it: each item's title,
+        ASIN, price and link, and the list's name. Reads the list Amazon opens by default, or
+        the one `listId` names (the code at the end of its address); it does not list the
+        person's other lists. Pages with `nextCursor`. Reads it through the caller's own browser
+        via Bowmark Buddy, or with their saved Amazon login; with no sign-in the run pauses for
+        one, never answers [].
         """
 
 class Prv_amazon_br(Protocol):
@@ -158254,6 +158355,21 @@ class Prv_bigrentz(Protocol):
     async def listCategories(self, options: Prv_bigrentz_listCategories_options_In | None = None, /) -> list[Prv_bigrentz_BigrentzCategoryRow_Out]:
         """Lists BigRentz's equipment categories — id, name, slug, live listing count, category
         page URL. Pass `parentSlug` to list a category's children.
+        """
+
+class Prv_bike24(Protocol):
+    """BIKE24 (bike24.com), a bicycle and sports-gear shop: search products and read one
+    product's price, sizes, colours and stock.
+    """
+
+    async def searchProducts(self, args: Prv_bike24_searchProducts_args_In, /) -> Prv_bike24_Bike24SearchResult_Out:
+        """Searches BIKE24's catalogue and returns 30 products a page with name, brand, rating,
+        sale flag and EUR price for US delivery (excl. VAT).
+        """
+
+    async def getProduct(self, args: Prv_bike24_getProduct_args_In, /) -> Prv_bike24_Bike24Product_Out:
+        """Reads one BIKE24 product page: price, stock and delivery per size, sizes, colour
+        variants, rating and description.
         """
 
 class Prv_bing(Protocol):
@@ -199977,15 +200093,16 @@ class Prv_rottentomatoes(Protocol):
     """
 
     async def search(self, args: Prv_rottentomatoes_RtSearchArgs_In, /) -> Prv_rottentomatoes_RtSearchResponse_Out:
-        """Search Rotten Tomatoes for movies and TV series by title — the site's own search. Each
-        result carries its Tomatometer, year, top cast and the path getTitle takes. `totals` is
-        each kind's match count and `coverage` says how much of the list the answer is; pass
-        `coverage.nextCursor` back as `after` (same query and type) for the next `limit` rows of
-        each kind, read from RT's own search index in the same order, null at the end. The index
-        serves at most 1,000 rows a kind (`source-cap` past it); when it says its count is an
-        estimate, `totals` and `available` are null and the end of a walk says `unknown`, never
-        `complete`. Rows past the page's first 10 carry `endYear: null`: the index has no end
-        year.
+        """Search Rotten Tomatoes for movies and TV series by title — the site's own search; a
+        title typed as another country calls it ("La casa de papel") is found under its English
+        name and comes first. Each result carries its Tomatometer, year, top cast and the path
+        getTitle takes. `totals` is each kind's match count and `coverage` says how much of the
+        list the answer is; pass `coverage.nextCursor` back as `after` (same query and type) for
+        the next `limit` rows of each kind, read from RT's own search index in the same order,
+        null at the end. The index serves at most 1,000 rows a kind (`source-cap` past it); when
+        it says its count is an estimate, `totals` and `available` are null and the end of a
+        walk says `unknown`, never `complete`. Rows past the page's first 10 carry `endYear:
+        null`: the index has no end year.
         """
 
     async def getTitle(self, path: str, /) -> Prv_rottentomatoes_RtTitle_Out:
@@ -216962,6 +217079,7 @@ class BowmarkProviders(Protocol):
     bigairusa: Prv_bigairusa
     bigjoeforklifts: Prv_bigjoeforklifts
     bigrentz: Prv_bigrentz
+    bike24: Prv_bike24
     bing: Prv_bing
     bionicpo: Prv_bionicpo
     bishops: Prv_bishops

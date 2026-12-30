@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,593 sites, generated 2026-12-30.
+# Every website Bowmark covers and the functions it has: 186,591 sites, generated 2026-12-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -138,7 +138,6 @@
 = 05edfb28 followPodcast getArticle getCurrentWeather getFixtures getForecast getLivePage getMatch getPodcast getPodcastEpisode getStandings getTeam getVideo getWeatherWarnings listCompetitions listFollowedPodcasts listHeadlines listMostRead listNewsletters listPodcasts listSavedArticles listSections listSports listTopicStories listVideos removeSavedArticle saveArticle searchArticles searchWeatherLocations subscribeNewsletter unfollowPodcast unsubscribeNewsletter
 = 05f34dc6 getAffiliatePartner#5966bae8 getHotelRatesFilters#ddce61ed getHotelRatesMapInit#ddce61ed getHotelsByGeo#def7ad36 getHotelsByUrl#dc81fde7 getHotelsGeoArea#def7ad36 getUrlsChain#32058e07 listActualHotelRatingTypes#6ebe41ac listAffiliateBalanceWithdraws#2431ef34 listAffiliateBanks#5966bae8 listAffiliateWidgets#1945d85c listCitiesForGlobalPromotion#5966bae8 listCompetitorRates#99858e05 listHotelRates#2eb0a34c listHotelReviews#af56d842 listHotelTypes#5966bae8 listHotels#f1df6890 listPopularDestinations#5966bae8 listSimilarHotels#6ebe41ac listSimilarHotelsRates#e7862e1c listStaticPagePathList#5966bae8 read#d2ea1756 searchDestinationAutocomplete#ae1f4d2b searchHotelLocations#5e152c22 searchHotelsForProposal#367e52ed
 = 05f8dd43 checkServiceArea#2b613951 generatePackages#4109dfb2 getAvailability#0ccd1387 getCancellationPolicy#1c7b5150 getCheckoutStatus#a273a110 getCustomerInfo#fc4ff621 getOrderDetails#1c7b5150 getOrderMedia#1c7b5150 getOrderStatus#1c7b5150 holdOrder#4c6da363 listHomeServicePackages#fc4ff621 listOrders#c1c5d9f9 listPaymentMethods#fc4ff621 placeOrder#56d98df4 prepareReorder#1c7b5150 rescheduleOrder#7918d6c3 startCheckout#ad4c656a startPayAtClosing#48aefc7e updateOrderAdditionalInformation#8bb0cb07 updateOrderNotes#b3116800 updateOwnerInformation#6c669061
-= 05fb4c54 read#ecbecf50
 = 065ccbdc compare_properties#d7d7650f get_locality_insights#7211cc29 get_property#ee5651d1 get_submission_status#879cb8d1 preview_enquiry#c4b9ef3f preview_listing_request#f52265d7 request_viewing#b6f5203f search_properties#8899b1c1 submit_enquiry#52b5d896 submit_listing_request#23b1f791
 = 06626469 basket_watch#10788214 category_trends#9b4318e8 chain_mom_movers#148a681c compare_prices#e840e0a3 fama_margin#6a403e0f fama_price_history#063eff86 fama_top_movers#b826f64f find_cheapest#d98ee6cd list_chains#c382e197 nearby_premises#508ac2bf price_change#6d6a8801 price_history#6fc1013f region_gap#54127c46 search_items#8ae8f040 top_movers#a2a2ce01
 = 0667716a kerfscript_docs#5533714d kerfscript_examples#b7886438 kerfscript_parameters#0c9e52af kerfscript_render#d046dc57
@@ -1390,7 +1389,6 @@
 = 37444ed9 get_version#fc4ff621 list_pages#9646a845 read_page#86f336fc search_docs#049021b5
 = 37509623 askQuestion getAnswer getAnswers getHomeFeed getOwnProfile getProfile getProfileAnswers getQuestion getSpace getSpacePosts getTopic getTopicFeed postComment searchQuestions upvoteAnswer writeAnswer
 = 37519f91 check_domain_dns#655ed03b check_mcp_server#71b40e9b claim_application#bba3aaeb clerk_sdk_snippet#832bf0ea configure_mcp_server#770c9910 create_android_application#2a10ca7f create_application#38995293 create_browser_session#71cd9694 create_ios_application#5bd788a6 create_production_instance#42eb5895 create_redirect_url#aad2b7cc create_support_ticket#9717aa34 create_test_session#c890274a create_user#3a20f1ed enable_native_api#aed49543 get_agent_activity#a8730b6b get_application#9e4ee21a get_application_branding#54f06fff get_deploy_oauth_providers#9e4ee21a get_domain_status#655ed03b get_instance_config#c924f021 get_instance_config_schema#c924f021 get_mcp_analytics_report#ce99b72b get_organization#39d2926f get_organization_activity#a8730b6b get_support_ticket#9020bd79 get_user#70c9cbac get_user_activity#a8730b6b list_application_feedback#349c4ce0 list_applications#45dd5c26 list_clerk_sdk_snippets#79b2005d list_domains#9e4ee21a list_log_group_events#0b67486e list_logs#1380c97e list_mcp_analytics_events#50de3545 list_native_applications#aed49543 list_organization_memberships#cb3dab0a list_organizations#d97d26db list_redirect_urls#e09fd553 list_support_tickets#5b67965a list_user_organization_memberships#d1f9ebef list_users#9a4177f5 patch_instance_config#a5f378fe put_instance_config#a5f378fe reply_to_support_ticket#98c6b2dc revoke_client#0b692101 submit_feedback#800bacc9 update_application#ca91155f update_user#b707ab1c update_user_metadata#8ca5c19e whoami#45dd5c26
-= 3754e244 addToCart getCart getDeliveryEstimate getProduct getReviewSummary getSeller listBestSellerCategories listBestSellers listCategoryProducts listDeals listMostWishedFor listNewReleases listOrders listPricedServices listRegions listRelatedProducts listReviews listSellerOffers listVariations retrieve_doc#562e75ce searchBlogPosts searchEc2Prices searchProducts searchServicePrices searchWhatsNew searchWholeFoods search_dev_portal#ca990da6 suggestKeywords
 = 375751c8 best_for#75528596 category_landscape#05113e3d check_mcp_server#ff2e8261 check_tool_status#251321e3 compare_tools#ff5d9937 deadpool_digest#c0398ce9 find_alternatives#fbf57aa3 market_sentiment#2e96e93b pricing_reality#7c0fc547 recommend_tools#1db1f160 stack_overlap#85351fef viability_score#3976bd1a whats_changed#d5bb3ecd
 = 37628878 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#b6e80321 resolveUrl#2ae161e6 search#5e152c22 searchProducts#28889d32
 = 37639ca5 get_blog_post#5e8fa4af get_profile#daea6ffc list_blog_posts#3691692f search_blog_posts#2e9f4aca
@@ -2054,7 +2052,6 @@
 = 518b98d1 getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listAmfeaturedWidget#b5d51a9a listCategories#36bfe66c listCategoryProducts#f692c99c listDefaultSorting#b66e790d read#275768ff resolveUrl#2ae161e6 searchProducts#5ac04471
 = 519a61bf getProduct getProductAttributes getProducts getReviews getSimilarProducts getSizeGuide search
 = 519fa55c createDocument deleteDocument getDocument getDocumentContent getQuestion getServicePricing listDocumentVersions listDocuments listRecentDocuments listServices microsoft_code_sample_search#a0b08a40 microsoft_docs_fetch#1c463feb microsoft_docs_search#000044c2 readPage restoreDocumentVersion searchArchitectures searchCodeSamples searchCredentials searchDocuments searchEpisodes searchKnownIssues searchLifecycleProducts searchReference searchShows searchSite searchTraining shareDocument
-= 51a99262 compare_lots#dd771bd6 get_event#244449f3 get_lot#35f0d18f get_profile#244449f3 get_sale_conditions#ed4fccfb prepare_lot#af184a09 search_events#c041f521 search_lots#3a56493c show_lots_map#976a92be
 = 51cbb13a getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#c9607a40 resolveUrl#2ae161e6 searchProducts#28889d32
 = 51ed3884 compare_providers#bdb6794f get_provider#ee401deb get_seedbox#ee401deb list_providers#a6449078 search_channels#7e05742e search_iptv#ef0313dd search_seedboxes#e596ab71 search_streaming#1ffa6b7f
 = 5209fbe8 getCandidate getCommitteeFinancials listCandidates listCommittees listDisbursements listFilings
@@ -4967,6 +4964,7 @@
 = c8d121d9 get_fix_suggestions#e06ce9dd get_issue#5248e5b2 get_plan_summary#a1fc30b2 get_solution_status#3f9be23a get_trend#2bb629ed list_issues#23864eb7 list_occurrences#c9769265 list_pages#c2ba9a2d list_plans#fa78c692 submit_solution#95daddaa
 = c8d22fda accesorios_y_compatibilidad#45cc4db1 buscar_catalogo_publico#980632c5 detalle_producto_publico#07682ded informacion_syscom#6579a11e listar_categorias_y_marcas#be76e427
 = c8d3067d list_services#a6449078 show_case_studies#97c24883 show_contact_form#a6449078 show_services#a6449078
+= c8e86107 addToCart getCart getDeliveryEstimate getProduct getReviewSummary getSeller listBestSellerCategories listBestSellers listCategoryProducts listDeals listMostWishedFor listNewReleases listOrders listPricedServices listRegions listRelatedProducts listReviews listSellerOffers listVariations listWishLists retrieve_doc#562e75ce searchBlogPosts searchEc2Prices searchProducts searchServicePrices searchWhatsNew searchWholeFoods search_dev_portal#ca990da6 suggestKeywords
 = c8f89978 getForums getRecentThreads getThread listThreads
 = c8fed9d9 ask_guide#83d3a095 audio_convert#1b2545a9 background_remove#9dc5340e cancel_run#fa3b580a compare_options#724da1b0 create_topup_link#8d05c17d describe_tool#f79415d4 get_account#daea6ffc get_agent_card#daea6ffc get_run#a1f081f7 image_convert#51a5b547 media_dub#cd9dca67 ocr#d25ad003 pdf_compress#50a31d14 pdf_merge#b5a02b3f pdf_to_docx#50a31d14 photo_upscale#08090d3f run_account_tool#dfd22d2f run_tool#a1e0d0bc search_tools#1b701a41 send_feedback#1e09e804 speech_enhance#10ed969f ssl_checker#8b7f0083 stage_file#9bfac751 text_to_speech#188c7e10 transcribe#c6932b29 translate_document#de3064a4 update_agent_card#cfa3e050 video_captions#022b0e25 video_compress#7511dd2c video_convert#0e71c159 vocal_separate#da50cbf1
 = c9062aa2 estimate_sales_tax#c41286f2 estimate_sell#f0cf331f find_bullion#e1f15d6f find_gift#3be99ca7 get_buyback_price#b9b02850 get_deals#f8f52e56 get_market_news#24a8b68a get_mint_info#666465b4 get_policies#dafe75dc get_premiums#c3c7656a get_price_history#8f53ec31 get_product#466db10c get_spot_prices#7e50c2de get_store_info#c1f72b67 list_best_sellers#f8f52e56 list_new_arrivals#f8f52e56 plan_budget#fc4ef9b5 prepare_checkout_link#a165bf3d ratio_swap#fcd8ed62 search_products#d1951d14
@@ -5344,7 +5342,6 @@
 = d8e8d112 browse_apps#500ceefd compare_apps#1cbde302 connect_my_account#daea6ffc find_my_setup#4fe10e07 get_doc#e6eb8780 how_the_trial_works#daea6ffc platform_status#daea6ffc save_me_money#aa1d3026 search_docs#ffa5c112 second_breakfast#dd6f4478
 = d8eba2b3 build_agent#c1e5f70f build_connector#12df4d2d build_mcp_server#d833eeb8 cancel_schedule#15a5edec chat_agent#89735d6f copy_agent#403d3941 delete_agent#97269de1 delete_connector#a776e19e delete_session#f34d940e delete_webhook#fa55231e find_agents#8ee35588 forget_all_memories#d4740358 generate_session_id#615ca19a get_agent#692bf40f get_agent_reply#c5213228 get_schedule#15a5edec list_agents#daea6ffc list_completed_schedules#5f747b72 list_connectors#daea6ffc list_schedules#5223f173 list_sessions#3d209405 list_webhooks#daea6ffc pause_schedule#15a5edec register_webhook#44f244c1 resume_schedule#15a5edec search_documentation#f3628d98 test_webhook#548a828f update_agent#49b41f5f update_schedule#3bc0dbb1
 = d8f64c76 solidity-account#805e722f solidity-custom#e19fb3d3 solidity-erc1155#cde51d65 solidity-erc20#6f26fdc8 solidity-erc721#d1018772 solidity-governor#042fd030 solidity-rwa#3183fc3f solidity-stablecoin#3183fc3f
-= d91ba4d4 compare_core_web_vitals#cdb9676a get_core_web_vitals#e9f510a3 get_core_web_vitals_history#45ec589b
 = d9225494 convert_date_to_timestamp#ece03d0f get_candlestick_data#40e483b9 get_historical_price#ab6e0ba0 get_latest_price#19331499 get_price_range#44bd914e get_symbols#0f81099c send_feedback#1278b6f4
 = d9236430 createCart#89f67694 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getBusInfo#36bfe66c getCurrencyData#5966bae8 getGdpr#5966bae8 getGdprAllowedGroups#5966bae8 getGtm#5966bae8 getManualConsentDataToDelete#5966bae8 getPage#2281b221 getPostViewCount#52e177a9 getProduct#1f2df331 getStoreInfo#36bfe66c getStores#fd5df82e listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listCmsPageExcerpts#c6a32b77 read#80bb2bd1 resolveUrl#2ae161e6 searchProducts#5ac04471
 = d93a4d59 assembleApplication getApplicationSchema getJob getJobCategories searchJobs
@@ -54631,7 +54628,7 @@ amazitshop.com	bbc58b40
 amazon-forest-store2.myshopify.com	a9af6443
 amazon-pools-and-spas-inc.myshopify.com	a9af6443
 amazon-product-reviews.myshopify.com	a9af6443
-amazon.com	3754e244
+amazon.com	c8e86107
 amazon.com.br	fa32ea46
 amazonflowers.us	bb34c1bd
 amazonfoods.ae	bb34c1bd
@@ -56203,7 +56200,6 @@ aoostar.com	bbc58b40
 aop-clothing-ltd.myshopify.com	a9af6443
 aop.com	bbc58b40
 aoracingstore.myshopify.com	a9af6443
-aoriginalmx.shop	e029e283
 aos.cc	abaf60cd
 aosom.com	fa32ea46
 aosulife.com	bbc58b40
@@ -64320,6 +64316,7 @@ bike-boom.myshopify.com	a9af6443
 bike-mailorder.com	bbc58b40
 bike-plus.com	bbc58b40
 bike-room.com	bbc58b40
+bike24.com	fa32ea46
 bikeaparts.com	bb34c1bd
 bikeathletic.com	bbc58b40
 bikeberry.com	bbc58b40
@@ -88839,7 +88836,6 @@ enchantedforest.org.uk	05a9bb9e
 enchantingcrownco.myshopify.com	a9af6443
 enchantmentessentials.com	bb34c1bd
 enchantmentsnj.myshopify.com	a9af6443
-encheres-publiques.com	51a99262
 enchroma.com	2e2c1a57
 enci-sweets.myshopify.com	a9af6443
 encinofireplace.com	bb34c1bd
@@ -94668,6 +94664,7 @@ fluxdefense.com	05a9bb9e
 fluxe-and-co.com	bbc58b40
 fluxfootwear.com	bbc58b40
 fluxjetkayaks.myshopify.com	a9af6443
+fluxlabs.net	da39a3ee
 fluxsage.com	bb34c1bd
 fluxson-music.myshopify.com	a9af6443
 fluxstays.com	4b1f5688
@@ -99840,7 +99837,6 @@ glowmedspa.myshopify.com	a9af6443
 glowmi.myshopify.com	a9af6443
 glowmonk.myshopify.com	a9af6443
 glownar.com	a8234137
-glownaturenook.com	e029e283
 glowora.nl	97e5c747
 glowpaperco.myshopify.com	a9af6443
 glowrecipe.com	2e2c1a57
@@ -102090,6 +102086,7 @@ grunt.com	bbc58b40
 gruntix.com	bbc58b40
 gruntstyle.com	a8234137
 grupafachowiec.eu	05a9bb9e
+grupanya.com	da39a3ee
 grupdzc.ro	c5d7f8ef
 grupo-adesa.myshopify.com	a9af6443
 grupo-azero.myshopify.com	61e64875
@@ -122835,7 +122832,6 @@ liveloveposh.com	bbc58b40
 livelovespa.com	bbc58b40
 livelovespashop.myshopify.com	a9af6443
 livelustlove.com	bb34c1bd
-lively.com	05fb4c54
 livelybottle.com	bb34c1bd
 livelydayin.com	bbc58b40
 livelyroot.com	bbc58b40
@@ -185480,7 +185476,6 @@ vitalnutritionals.com	bb34c1bd
 vitalpetsolutions.myshopify.com	a9af6443
 vitalplus.com.co	bbc58b40
 vitalproteins.com	2e2c1a57
-vitalsignstracker.com	d91ba4d4
 vitalsol.myshopify.com	a9af6443
 vitalsvault.com	8929306d
 vitalvarkovic.myshopify.com	a9af6443
