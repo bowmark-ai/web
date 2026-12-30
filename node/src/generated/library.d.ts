@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ec70305dc0f1d8917de1a633994d5a898b8b0d0c1ae23d3f4df1eee1ab091bd4
+// Manifest version: 062791e369f797ee5ff111b5506f8f991600bad175ce5ecf4d949aa02f227574
 // 103 capabilities, 1384 providers, 8870 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,242 sites under bowmark.sites, 688,246 functions, sharing 7,104 interface(s).
@@ -117619,13 +117619,15 @@ interface ListPostCommentsOptions {
      * rather than returning an empty list when the surface fails, retries a page that came back
      * undelivered once (a route refusal is not retried, because a retry reuses the same exit), and
      * if a page still fails after rows were read returns those rows with a warning naming the
-     * failed page and the reason (the run comes back partial), and re-asks an empty page before
-     * believing it, because this endpoint returns empty bodies for pages that do have results. The
-     * array also carries `coverage` (how many came back and why it stopped; LinkedIn states no
-     * total): pass `rows.coverage?.nextCursor` back as `after`, with the same search, for the next
-     * postings, skipping any already returned; null once LinkedIn serves an empty page or at its
-     * 1000-row wall. After a failed page it points at that page, so the same call tries it again.
-     * `coverage` does not survive `JSON.stringify(rows)`, so read it before returning the rows.
+     * failed page and the reason (the run comes back partial), and never takes an empty page for
+     * an answer, because this endpoint returns empty bodies for searches that do have results:
+     * LinkedIn's own results page is asked, and an empty array with no warning, on a call without
+     * `after`, means that page said it found no match. The array also carries `coverage` (how many
+     * came back and why it stopped; LinkedIn states no total): pass `rows.coverage?.nextCursor`
+     * back as `after`, with the same search, for the next postings, skipping any already returned;
+     * null once LinkedIn serves an empty page or at its 1000-row wall. After a failed page it
+     * points at that page, so the same call tries it again. `coverage` does not survive
+     * `JSON.stringify(rows)`, so read it before returning the rows.
      */
     searchJobs(query: LinkedinJobSearchQuery | string): Promise<LinkedinJobSearchResult[]>;
 
@@ -117645,10 +117647,11 @@ interface ListPostCommentsOptions {
      * surface `searchJobs` uses, so every row, the paging, the empty-page retries and the 1000-row
      * wall are identical. Takes the same second-argument shape as `searchJobs` (`{keywords,
      * location, geoId, postedWithin, limit}`) for narrowing further — "this company's jobs in
-     * Iceland". Throws when the handle does not resolve to a public company page, with guidance to
-     * find the current handle. Pages on exactly as `searchJobs` does: pass
-     * `rows.coverage?.nextCursor` back as `after` in the second argument, with the same company
-     * and filters.
+     * Iceland". An empty array with no warning, on a call without `after`, means LinkedIn's own
+     * page says the company has no jobs there. Throws when the handle does not resolve to a public
+     * company page, with guidance to find the current handle. Pages on exactly as `searchJobs`
+     * does: pass `rows.coverage?.nextCursor` back as `after` in the second argument, with the same
+     * company and filters.
      */
     listCompanyJobs(companyUrlOrHandle: string | {name: string, website?: string | string[]}, query?: LinkedinJobSearchQuery): Promise<LinkedinJobSearchResult[]>;
 

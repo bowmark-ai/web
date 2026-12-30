@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,617 sites, generated 2026-12-30.
+# Every website Bowmark covers: 186,619 sites, generated 2026-12-30.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -54776,7 +54776,7 @@ bambaswim.com.au	BĀMBA SWIM AUS	22
 bambibaby.com	Bambi Baby	24
 bambibeautsa.myshopify.com	Bambï Beauty	10
 bambini-babyfachmarkt.myshopify.com	Bambini Babyfachmarkt	10
-bambinijo.com	BambiniJO	22
+bambinijo.com	BambiniJO	9
 bambino-diapers.myshopify.com	Bambino Diapers	10
 bambinobazaar.com	bambinobazaar.com	6
 bambirdboutique.com	Bam Bird Boutique	24
@@ -62980,7 +62980,7 @@ butterflynailssupply.myshopify.com	YVG Butterfly Nails	10
 butterflyrelease.com	Butterfly Release	6
 butterflyworld.com	Butterflyworld	4
 buttergoods.com	Butter Goods	22
-butterlondon.com	butter LONDON	22
+butterlondon.com	butter LONDON	9
 buttermaidbakery.com	Butter Maid Bakery	24
 butternutbakery.myshopify.com	Butternut Bakery	10
 butterpudding.myshopify.com	Butter Pudding	10
@@ -63905,7 +63905,7 @@ california-arts.com	California Arts	22
 california-bicycle-coalition.myshopify.com	California Bicycle Coalition	10
 california-design-den.myshopify.com	California Design Den	10
 california-legion-team-shop.myshopify.com	California Legion Shop	10
-california-motorcycles.com	California Motorcycles	9
+california-motorcycles.com	California Motorcycles	22
 california-motorcycles.shop	california-motorcycles.shop	14
 california-tow-truck-association.myshopify.com	California Tow Truck Association	10
 california-yimby.myshopify.com	California YIMBY	10
@@ -74762,7 +74762,7 @@ dcfix.myshopify.com	dcfix	10
 dcflesupply.myshopify.com	DCFLE. Supply	10
 dcfmodeling.com	dcfmodeling.com	14
 dcfridge.myshopify.com	DC Fridge	10
-dchica.in	D'chica	22
+dchica.in	D'chica	9
 dci-central.myshopify.com	DCI-Central Online Store	10
 dciron.co.uk	DC Iron	22
 dckm.myshopify.com	Kingdom Superstore	10
@@ -89212,6 +89212,7 @@ fourpeaks.com	fourpeaks.com	10
 fourseasons.com	Four Seasons At Home	10
 fourseasonsgc.myshopify.com	Four Seasons Garden Centre	10
 fourseasonsyachts.com	Four Seasons Yachts	3
+foursigmatic.com	foursigmatic.com	14
 foursoul.pt	FOURSOUL	22
 fourteentwentyfour.myshopify.com	My Store	10
 fourth-element.co.nz	Fourth Element	6
@@ -91606,7 +91607,7 @@ gbwear.com.br	GB Wear Brasil	22
 gbxtreme.com	GBXtreme	6
 gc.ai	gc.ai	3
 gc1q3k-u1.myshopify.com	G.L.M. sp. z o.o.	10
-gc2b.co	gc2b	22
+gc2b.co	gc2b	9
 gca-mobile.myshopify.com	Gulf Coast Auctions Buy Now	10
 gcaja.com	GC & Associates Ltd	6
 gcbiotech.com	GC biotech webshop	6
@@ -92561,7 +92562,7 @@ ghewarsweets.com	Ghewar Sweets	24
 ghgcorp.com	ghgcorp.com	10
 ghiahis.ir	Ghiahis	4
 ghibta.org	Ghibta	4
-ghidossiwine.com	Ghidossi Wine Group	22
+ghidossiwine.com	Ghidossi Wine Group	9
 ghigomedical.com	Ghigo Medical	6
 ghirardi.it	Ghirardi	4
 ghisa.com	Ghisa	22
@@ -94444,7 +94445,7 @@ googoohair.com	GOO GOO Hair	22
 googplace.ch	googplace.ch	10
 googplace.com	googplace.com	10
 gooleys.com.au	Gooleys	6
-gooliart.com	gooliart.com	1
+gooliart.com	gooliart.com	14
 gooloo.com	GOOLOO	22
 goombara.com	Goombara	4
 goona-snack.myshopify.com	GOONA(グーナ)	10
@@ -103477,7 +103478,7 @@ infamous-us.myshopify.com	Infamous Swim US	10
 infamousjt.com	Infamous JT	6
 infamouspaintball.com	infamouspaintball.com	14
 infamouspaintball.myshopify.com	Infamous Paintball	10
-infanti.cl	Infanti Chile	22
+infanti.cl	Infanti Chile	9
 infanti.com.pe	infanti.com.pe	14
 infantino.com	Infantino	22
 infanziababy.it	Infanziababy	4
@@ -111907,7 +111908,7 @@ kratkithess.gr	Kratki Thessaloniki	6
 kratomkafeusa.com	Kratom Kafe USA	6
 kratossafety.com	Kratos Safety	22
 krauff.com	Krauff	22
-krausjeans.com	www.krausjeans.com	9
+krausjeans.com	www.krausjeans.com	22
 krav-maga-raleigh.myshopify.com	Krav Maga Raleigh	10
 krav-shop.myshopify.com	KRAV-shop	10
 kraveautomotive.ca	KRAVE Automotive	22
@@ -119476,7 +119477,7 @@ magistra.lt	Magistra.lt	6
 magjewellery.gr	Mag Jewellery	6
 maglfell.com	MAGLFELL	22
 maglificioannamaria.it	Maglificioannamaria	4
-maglite.com	Maglite	9
+maglite.com	Maglite	22
 magly.com.tr	Magly	22
 magnaflow.com	MagnaFlow Exhaust, Mufflers & Cat Converters	22
 magnaready.com	MagnaReady	22
@@ -130210,7 +130211,7 @@ neillsmaterials.co.uk	Neill's Materials	6
 neils-donuts-ct.myshopify.com	Neil's Donuts CT	10
 neilsentools.com	Neilsen Tools	24
 neirs-tavern.myshopify.com	Neirs Tavern	10
-neiwai.life	NEIWAI	9
+neiwai.life	NEIWAI	22
 nejcs-garage.myshopify.com	Nejc's Garage	10
 nekavo.com	Nekavo	10
 nekiafoxxandco.myshopify.com	Nekiafoxxandco	10
@@ -130524,7 +130525,7 @@ neurotoys.co.za	Neurotoys.co.za	10
 neurovirtual.myshopify.com	Neurovirtual	10
 neurovision.ru	neurovision.ru	4
 neuspeed-flow-form.myshopify.com	NEUSPEED RS Wheels	10
-neuspeed.com	NEUSPEED	22
+neuspeed.com	NEUSPEED	9
 neutonic.com	neutonic.com	14
 neutraglow.com	NeutraGlow	22
 neutralcurtains.com	neutralcurtains.com	14
@@ -131352,7 +131353,7 @@ nimcoinc.com	Prevention Awareness Promotional Products & Supplies - NIMCO, Inc.	
 nimofan.com	NIMOFAN Katana	22
 nimots.com	Nimots	4
 nimrahcomputers.myshopify.com	Nimrahcomputers	10
-nimrod.co.il	נעלי נמרוד	22
+nimrod.co.il	נעלי נמרוד	9
 nimrodderringer.hu	Nimrodderringer	4
 nimton.in	Nimton Sales and Distribution Pvt Ltd	6
 nimy.co.uk	Nimy	4
@@ -137365,7 +137366,7 @@ paris-poster.fr	paris-poster.fr	1
 paris-store.com	Paris-store	4
 paris64.com	PARIS/64	24
 parisamakeup.com	Parisamakeup	4
-parisawang.com	Parisa Wang New York	22
+parisawang.com	Parisa Wang New York	9
 parisazoghi.com	Parisazoghi	4
 parisbasketball.com	Parisbasketball	4
 pariscorner.ae	Paris Corner	6
@@ -140341,7 +140342,7 @@ pixelcraft360.com	PixelCraft360	22
 pixelfactorydc.com	pixelfactorydc.com	10
 pixelfilmstudios.com	Pixel Film Studios - All-in-One Membership for Video Creators	6
 pixelforgestudios-addons-smart-filters.myshopify.com	PFS Smart Filters	10
-pixelgames.io	Pixel Games	9
+pixelgames.io	Pixel Games	22
 pixelgipfel.ch	Pixelgipfel AG	22
 pixelgrade.com	Pixelgrade	4
 pixelgrew.myshopify.com	PixelGrew Store	10
@@ -140577,7 +140578,7 @@ planters.com	Planters	4
 plantersetcetera.com	Plantersetcetera	4
 plantes-et-cie.com	Plantes-et-cie	4
 plantes.ae	Plantes.ae	10
-plantespourtous.co	Plantes Pour Tous	22
+plantespourtous.co	Plantes Pour Tous	9
 plantex.in	Plantex E-Commerce Private Limited	24
 plantextracts.co.uk	The Natural Perfumist	6
 plantgt.myshopify.com	PLANT GT	10
@@ -149049,7 +149050,7 @@ rokblokz.com	RokBlokz	22
 roket-gear.myshopify.com	Roket Gear	10
 rokfit.ca	rokfit.ca	14
 rokfit.com	rokfit.com	14
-rokform.com	Rokform	24
+rokform.com	Rokform	9
 rokhardware.com	ROK Hardware & Cabinets	22
 rokit.co.uk	Rokit	24
 rokkaku-futaba.myshopify.com	ROKKAKU	10
@@ -166056,6 +166057,7 @@ tegn-forlag.myshopify.com	Tegn Forlag	10
 tego.fit	TEGO	22
 tegznu-gy.myshopify.com	田辺漢方オンラインストア	10
 tehanis.myshopify.com	Tehani & Noah's First Store	10
+tehnoconstruct.ro	tehnoconstruct.ro	1
 tehnofavorit.myshopify.com	TEHNOFAVORIT	10
 tehnokrug.rs	tehnokrug.rs	10
 tehnoprometst.rs	Tehnoprometst	4
@@ -183958,7 +183960,7 @@ www-us-thesportsedit-com.myshopify.com	The Sports Edit US	10
 www-valepay-com-mx.myshopify.com	Vale Pay	10
 www-waterboysshop-com.myshopify.com	Waterboys	10
 wwwavintl.myshopify.com	WWWAV INTL	10
-wwwcollections.in	wwwcollections	9
+wwwcollections.in	wwwcollections	24
 wx07vs-d0.myshopify.com	My Store	10
 wxfront.com	wxfront.com	10
 wxy1vb-xk.myshopify.com	Nee Mo Fashion	10
@@ -184452,7 +184454,7 @@ xvzjgg-k1.myshopify.com	Lilli's Coaching	10
 xwine.club	엑스와인	22
 xwrapshop.myshopify.com	XWrap	10
 xwxvvm-zd.myshopify.com	System Leveling	10
-xx-xyathletics.com	XX-XY Athletics	24
+xx-xyathletics.com	XX-XY Athletics	9
 xxheartyou.myshopify.com	Heart You	10
 xxlfashion.ro	xxlfashion.ro	1
 xxlgastro.pl	XXLgastro	22

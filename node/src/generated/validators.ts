@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: ec70305dc0f1d8917de1a633994d5a898b8b0d0c1ae23d3f4df1eee1ab091bd4
+// Manifest version: 062791e369f797ee5ff111b5506f8f991600bad175ce5ecf4d949aa02f227574
 // 8842 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "ec70305dc0f1d8917de1a633994d5a898b8b0d0c1ae23d3f4df1eee1ab091bd4",
+  "version": "062791e369f797ee5ff111b5506f8f991600bad175ce5ecf4d949aa02f227574",
   "units": {
     "address_validation": {
       "defs": {
