@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,619 sites, generated 2026-12-30.
+# Every website Bowmark covers: 186,616 sites, generated 2026-12-30.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -46012,7 +46012,7 @@ agcce.org	AGC Of Utah Continuing Education Services	6
 agceducation.com	AGC Education	6
 agcscapacitaciones.cl	Agcscapacitaciones	4
 age-lobster.myshopify.com	AGE LOBSTER	10
-age-of-innocence.com	Age of Innocence	24
+age-of-innocence.com	Age of Innocence	9
 age-of-madness.myshopify.com	Age of Madness	10
 age-official-store.myshopify.com	マブラヴ公式通販	10
 age-restore.myshopify.com	Age Restore	8
@@ -50607,7 +50607,7 @@ arabianhomecare.com	arabianhomecare.com	14
 arabianhomehealthcare.ae	Arabian Home Health Care	22
 arabianoud.com	arabianoud.com	16
 arabicompany.shop	ArabiCompany Online Store	6
-arabicparfums.com	Arabic Parfums	9
+arabicparfums.com	Arabic Parfums	24
 arabicperfume.lt	Arabic Perfume - RYHANA	6
 arabicperfumeshop.ie	Arabic Perfume Shop	6
 arablit.org	Arablit	4
@@ -73669,7 +73669,6 @@ daddarioyachtshoponline.it	Daddarioyachtshoponline	4
 daddiesboardshop.com	Daddies Board Shop	22
 daddybutter.com	Daddybutter	4
 daddyhinkles.com	Daddy Hinkles	6
-daddyjo.com	daddyjo.com	14
 daddyofficial.in	Daddy Official	22
 daddyshackgolf.myshopify.com	Daddy Shack Golf	10
 dade-design.com	dade design – concrete works. Betonküchen und Betonwaschbecken made in Switzerla	6
@@ -85587,7 +85586,6 @@ famousjackets.co.uk	Famous Leather Jackets	6
 famouspopartgallery.co.uk	Famous Pop Art Gallery Shop	6
 famousroses.myshopify.com	Famous Roses	10
 famprints.de	famprints	22
-famproperties.com	famproperties.com	25
 famsafurniture.com	FAMSA Furniture (TX)	22
 famwalls.com	Famwalls	22
 famyo.in	Famyo	24
@@ -85846,7 +85844,7 @@ farmhouse-artisan-market.myshopify.com	Farmhouse Artisan Market	10
 farmhouse-fibers.myshopify.com	Farmhouse Fibers	10
 farmhouse-fudge.myshopify.com	Farmhouse Fudge	10
 farmhousefreshgoods.com	FarmHouse Fresh	24
-farmhousekitchenandbath.com	Farmhouse Kitchen and Bath	9
+farmhousekitchenandbath.com	Farmhouse Kitchen and Bath	24
 farmhousepottery.com	Farmhouse Pottery	24
 farmhousetack.com	Farm House Tack	24
 farminbroome.myshopify.com	Farm in Broome	10
@@ -88171,7 +88169,6 @@ floraurbana420.com.br	Floraurbana420	4
 flordeasoka.com	flordeasoka	22
 flordeazar.myshopify.com	Flor de Azar	10
 flordecactoconcept.com.br	flordecactoconcept.com.br	8
-flordelisa.com.br	flordelisa.com.br	8
 floreagarden.com	Florea Garden	22
 florealbangladesh.com	Floreal Bangladesh	6
 florealmalta.com	Florealmalta	4
@@ -88635,7 +88632,7 @@ fonsvinum.com	Fons Vinum	6
 fonsvitae.com	Fons Vitae Publishing	6
 fontaine-cards.myshopify.com	Fontaine Cards	10
 fontainedarethuse.com	Fontainedarethuse	4
-fontainesdc.com	Fontaines D.C.	22
+fontainesdc.com	Fontaines D.C.	9
 fontanacandlecompany.com	Fontana Candle Co	22
 fontesdeparis.fr	Fontes de Paris	6
 fonteyn.nl	Fonteyn	24
@@ -97467,7 +97464,7 @@ hart-stone.myshopify.com	Emily Hartwell	10
 hart300.myshopify.com	Magasins Hart | Hart Stores	10
 hartandsoulretreat.com	Hart and Soul Retreat	6
 hartbeach.nl	Hart Beach	24
-hartford.fr	Hartford	24
+hartford.fr	Hartford	11
 hartico.ee	Hartico	6
 hartkorn-gewuerze.de	Hartkorn Gewürze	22
 hartleygroup.co	Hartley Group	6
@@ -104150,7 +104147,7 @@ integrahris365.com	IntegraHRIS 365	6
 integrain.myshopify.com	Integrain	10
 integralcomm.co.uk	Integral Communications	6
 integrallife.com	Integrallife	4
-integralmedica.com.br	Integralmedica	9
+integralmedica.com.br	Integralmedica	22
 integralrelationship.com	Integral Relationship	6
 integralseniorliving.com	Integral Senior Living	1
 integraltruck.com	Integral Truck	22
@@ -122601,6 +122598,7 @@ mega-cli.myshopify.com	テラクリニックオンラインストア	10
 mega-com.ru	Mega-com	4
 mega-holz.de	Mega-holz	4
 mega-shine.myshopify.com	Manetts LLC	10
+megabanana.mx	megabanana.mx	1
 megabuys.com.au	MegaBuys	24
 megacatstudios.com	Mega Cat Studios, Inc.	22
 megachomplureco.com	Megachomp Lure Company	6
@@ -123491,7 +123489,7 @@ meyer-stuttgart.com	meyer-stuttgart.com	14
 meyer-trousers.com	MEYER-HOSEN	22
 meyercanada.ca	Meyer Canada	22
 meyers-catering.myshopify.com	Meyers-catering	10
-meyrakipatternshop.com	Meyraki Pattern Shop	9
+meyrakipatternshop.com	Meyraki Pattern Shop	22
 meyton.eu	meyton.eu	10
 mezaldy.com	Mezaldy	22
 mezaldy.de	mezaldy.de	14
@@ -136496,7 +136494,7 @@ pacific-standard-time.myshopify.com	PSTGEARCLOTHING	10
 pacificabeauty.com	Pacifica Beauty	15
 pacificaradioarchives.org	Pacificaradioarchives	4
 pacificbasin.myshopify.com	PacificBasin Communications, LLC	10
-pacificboarder.com	Pacific Boarder	22
+pacificboarder.com	Pacific Boarder	24
 pacificcenterforlifelonglearning.com	Pacific Center for Lifelong Learning	6
 pacificcoast.com	Pacific Coast	22
 pacificcoastcandy.myshopify.com	Pacific Coast Candy	10
@@ -147343,7 +147341,6 @@ reservadirecto.com	reservadirecto.com	1
 reservecattleco.myshopify.com	Reserve Cattle Company	10
 reserved-stock-goods.myshopify.com	Reserved Stock Goods	10
 reservewheels.com	Reserve Wheels	22
-reservo.cl	reservo.cl	15
 reservoir-distillery.myshopify.com	Reservoir Distillery	10
 resetrt.myshopify.com	ReSeT Store	10
 resetter.net	resetter	6
@@ -151852,7 +151849,6 @@ sas-eagle-store.myshopify.com	Singapore American School Ltd.	10
 sasa.com	Sasa Global eShop	22
 sasaki-sports-store.com	【公式】ささきスポーツストア	22
 sasawashi.myshopify.com	SASAWASHI ONLINE SHOP	10
-sasco.com	sasco.com	10
 sascoachingbd.com	Sascoachingbd	4
 sascrapbook.co.za	SA Scrapbook	6
 sasewing.myshopify.com	SA Sewing	10
@@ -152171,6 +152167,7 @@ sbaik.sa	sbaik.sa	16
 sballiance.sg	SB Alliance	6
 sbarba.it	Sbarba	22
 sbb.com.br	sbb.com.br	17
+sbc.org.pl	sbc.org.pl	3
 sbcc-patterns.myshopify.com	SBCC Patterns	10
 sbcollection.co.in	SB COLLECTION	22
 sbcompletelabsolution.com	Sunil Brothers	6
@@ -156640,7 +156637,7 @@ simetrisasiarotan.com	Simetris Asia Rotan	6
 simfinland.co.uk	Sim Finland UK	6
 simfoniya.az	Simfoniya	6
 simgasm.com	SIMGASM	24
-simhq.com	SIM HQ	24
+simhq.com	SIM HQ	9
 simhub.pro	SIMHUB.PRO	22
 simify.com	simify.com	14
 similar-images.myshopify.com	Similar Images	10
@@ -160287,7 +160284,7 @@ spinningdiscssheffield.co.uk	Spinningdiscssheffield	4
 spinnradio.com	spinnradio.com	16
 spinny.com	spinny.com	3
 spinola-farm-co.myshopify.com	Spinola Farm & Co	10
-spintend.com	Spintend	22
+spintend.com	Spintend	9
 spintimerecords.com	Spin Time Records	24
 spioenkop-wines.myshopify.com	Spioenkop Wines	10
 spionescu.ro	Spionescu	22
@@ -168030,7 +168027,6 @@ theaoi.com	Theaoi	4
 theapertureclub.com.au	The Aperture Club	6
 theappgeeks.myshopify.com	The App Geeks	8
 theaquavault.com	AquaVault Inc.	22
-thearabianpost.com	thearabianpost.com	2
 thearcanelibrary.com	The Arcane Library	24
 thearcbedford.co.uk	The Arc	6
 theardant.com	ARDANT	22
@@ -177061,6 +177057,7 @@ valleygirlhairco.myshopify.com	Valley Girl Hair Co	10
 valleygirlzine.myshopify.com	Cyn de la Cour	10
 valleyintegrative.myshopify.com	Valley Integrative Pharmacy	10
 valleylitho.com	Valley Litho Supply Company	6
+valleymetro.org	valleymetro.org	14
 valleyoftea.com	Valley of Tea	22
 valleyrosestudio.com	Valley Rose	22
 valleyroyale.myshopify.com	Valley Royale	10
@@ -182524,7 +182521,7 @@ wilson-fairchild.myshopify.com	Wilson Fairchild	10
 wilson-libita-art.myshopify.com	Wilson Libita ART	10
 wilson.com	Wilson Sporting Goods	24
 wilsonandhunter.myshopify.com	Wilson and Hunter	10
-wilsonatacado.com.br	wilsonatacado.com.br	13
+wilsonatacado.com.br	wilsonatacado.com.br	14
 wilsoncarter-london.com	Wilson & Carter	22
 wilsoncarter.co.uk	Wilson & Carter	22
 wilsoncraig.com	wilsoncraig.com	14
