@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: e496a079615a28f7b8f52e944eda29ac8d967974043ce484816621f58d2e8a1f
-// 8836 checked, 20 unchecked.
+// Manifest version: ec70305dc0f1d8917de1a633994d5a898b8b0d0c1ae23d3f4df1eee1ab091bd4
+// 8842 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "e496a079615a28f7b8f52e944eda29ac8d967974043ce484816621f58d2e8a1f",
+  "version": "ec70305dc0f1d8917de1a633994d5a898b8b0d0c1ae23d3f4df1eee1ab091bd4",
   "units": {
     "address_validation": {
       "defs": {
@@ -18483,6 +18483,27 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getSearchHistory": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getCart": [
           {
             "name": "opts",
@@ -18689,6 +18710,7 @@ export const VALIDATORS: ValidatorTable = {
         "listRfqs": "76896c659c21324c",
         "listInvoices": "ffb2c48eaf2da462",
         "getInvoice": "b04e0c6fe1c0e99d",
+        "getSearchHistory": "91e0b9b6100b4bd1",
         "getCart": "66a448c0a0ac2cc1",
         "listConversations": "494dd722ac5c588e",
         "getThread": "aa74d0e48d210bf5",
@@ -45830,6 +45852,37 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "CalendlyContactsOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CalendlyPageOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "CalendlyRescheduleBookingArgs": {
           "k": "object",
           "props": [
@@ -46298,6 +46351,114 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listContacts": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "ref",
+              "name": "CalendlyContactsOptions"
+            },
+            "optional": true
+          },
+          {
+            "name": "connectionOpts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listRoutingForms": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "ref",
+              "name": "CalendlyPageOptions"
+            },
+            "optional": true
+          },
+          {
+            "name": "connectionOpts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listWorkflows": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listOrganizationMembers": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "ref",
+              "name": "CalendlyPageOptions"
+            },
+            "optional": true
+          },
+          {
+            "name": "connectionOpts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -46318,26 +46479,30 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getEventTypes": "8a37eaf8b872206d",
-        "getAvailability": "6bfdb2387877da17",
-        "getBookingForm": "eb6110ffa81e9f89",
-        "getBooking": "6c7698f68f34d5d6",
-        "bookMeeting": "7a8dfaf449bb932a",
-        "rescheduleBooking": "5dc3e4d2750eede5",
-        "cancelBooking": "43c26b9342cd219e",
-        "getRoutingForm": "1155c63a1e1719b1",
-        "submitRoutingForm": "6cb65cd215d0d8c1",
-        "voteOnMeetingPoll": "f0c06506f12eac79",
-        "listPackages": "a7d24568c6d8845e",
-        "findProfiles": "ebcce0593581d7f9",
-        "getMyAccount": "80db14a78f5f340d",
-        "listMyEventTypes": "71a97505a4de7872",
-        "listScheduledEvents": "5e195c7c46261145",
-        "getScheduledEvent": "c7792b42c511b947",
-        "listAvailabilitySchedules": "2f3a36ce674a71ca",
-        "listConnectedCalendars": "3fb850f960a7eea7",
-        "signup": "b4f00b0e4347984a",
-        "confirmSignup": "572a85b8458fb097"
+        "getEventTypes": "52277216307446fc",
+        "getAvailability": "5c27768138e82318",
+        "getBookingForm": "31dbbdb054cfae33",
+        "getBooking": "8a460607e24a5956",
+        "bookMeeting": "a1c5cf4b1088b177",
+        "rescheduleBooking": "09def261188eea35",
+        "cancelBooking": "6e249651b1edc7f3",
+        "getRoutingForm": "d1546b12563df436",
+        "submitRoutingForm": "e1d77f4d45ec15b3",
+        "voteOnMeetingPoll": "21f63b4789f3b7f5",
+        "listPackages": "a36756016b8ae0f8",
+        "findProfiles": "bc82f640a39b8edf",
+        "getMyAccount": "8d52bd5828e6bc28",
+        "listMyEventTypes": "8eeda4d28bf23f06",
+        "listScheduledEvents": "7b83b4b934abeff8",
+        "getScheduledEvent": "f9125078c3d3dae2",
+        "listAvailabilitySchedules": "3c261e4282712ad9",
+        "listConnectedCalendars": "27c27d77748e7de8",
+        "listContacts": "e5889d6879603168",
+        "listRoutingForms": "569dadbcd5268dd5",
+        "listWorkflows": "f770cc76472e727c",
+        "listOrganizationMembers": "a4bffb817312bfca",
+        "signup": "b9cf9108b967e410",
+        "confirmSignup": "86107c805bc2493b"
       }
     },
     "providers.caliberhealth": {
@@ -124356,6 +124521,16 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             },
             {
+              "name": "flightNumbers",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
               "name": "url",
               "schema": {
                 "k": "string"
@@ -124778,10 +124953,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "parseSearchUrl": "b81592b4670d14da",
-        "search": "da048696d4f7bf0b",
-        "getBookingOptions": "44f55b33f76f39a7",
-        "getPriceGraph": "46bbdf3c7e7d3b67"
+        "parseSearchUrl": "f80862f3c0fe2783",
+        "search": "3b41b38d329156ce",
+        "getBookingOptions": "6a9edb18f801ac01",
+        "getPriceGraph": "47aa96eaeb01d7ed"
       }
     },
     "providers.google_maps": {
@@ -258131,6 +258306,44 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "searchTournaments": "2b0844269896feed",
         "findVideogames": "f81570efe44c1be7"
+      }
+    },
+    "providers.startpage": {
+      "defs": {
+        "StartpageSearchWebArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchWeb": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "StartpageSearchWebArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchWeb": "37b5c2fe5b6cd782"
       }
     },
     "providers.statcan_gc_ca": {

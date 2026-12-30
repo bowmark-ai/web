@@ -13,7 +13,8 @@
 //   town      string?    where it is, picks the right LinkedIn page
 //   include   string[]?  blocks to turn on: "contacts" (fills a missing phone or email in `basics`
 //                        from the business's open map listing in its town; a phone with
-//                        `office` is the company's "head-office" or its one listing "elsewhere"), "socials", "people", "tech", "news", "reviews", "ads", "hiring",
+//                        `office` is not the town's: "head-office", or "elsewhere" for the company's
+//                        main line or the one its other website prints), "socials", "people", "tech", "news", "reviews", "ads", "hiring",
 //                        "locations", "filings", "pricing", "reach", "videos". Default none.
 //   filings   object?    { state }: picks the registered entity among same-named ones
 //   videos    object?    video-signals options (platforms, filters, limit, ignore, judge, comments);
@@ -64,7 +65,7 @@ if (rowsIn && rowsIn.length > 25) throw new Error("input.rows holds at most 25 r
 // Rough vendor cost per block, USD (measured page reads dominate); `spent` adds what ran.
 // pricing 0.011: one measured page read. reach: DNS only.
 // reviews 0.0035: Lou Malnati's with complaints read on 3 sites, run c5a8c661 vendorCostUsd $0.0038 (2026-12-22).
-const COST = { identity: 0.0002, contacts: 0.001, socials: 0, people: 0.01, named: 0.002, tech: 0, news: 0, reviews: 0.0035, ads: 0.001, hiring: 0, locations: 0.001, filings: 0.003, pricing: 0.011, reach: 0, videos: 0.001 };
+const COST = { identity: 0.0002, page: 0.01, contacts: 0.001, socials: 0, people: 0.01, named: 0.002, tech: 0, news: 0, reviews: 0.0035, ads: 0.001, hiring: 0, locations: 0.001, filings: 0.003, pricing: 0.011, reach: 0, videos: 0.001 };
 // Hunter's email finder, USD a request (the rate card's api.hunter).
 const PAID_EMAIL_USD = 0.098;
 const namedIn = Array.isArray(input.people?.named)
@@ -848,17 +849,81 @@ async function readContacts(name, dom, where, address) {
 // No phone in town: the company's main line, from a map listing elsewhere that links this same website. A plant or a
 // warehouse is often listed without a number (Turano's Bolingbrook bakery, 2026-12-30). Only in the US, and only one
 // number: branches with numbers of their own do not say which is the main one, and a shop is not one. It is called
-// the head office only when Google does ("Corporate office", or "Headquarters" in the name).
-async function readHeadOffice(name, dom) {
-  if (!dom) return null;
-  const rows = await bowmark.providers.google_maps.searchPlaces({ query: `${name} headquarters` });
-  const own = (Array.isArray(rows) ? rows : []).filter(
-    (p) => p?.phone && p.businessStatus !== "closed" && locHost(p.website) === dom && /^\(\d{3}\) \d{3}-\d{4}$/.test(text(p.phone)) && (!text(p.address) || Object.values(REV_STATES).includes(revState(p.address))) && (locSame(p.name, name) || /\b(head ?quarters|corporate office)\b/i.test(p.name)),
+// the head office only when Google does ("Corporate office", or "Headquarters" in the name). Of several numbers, the
+// one toll-free number, or the one printed in two or more towns, is the company's and not a
+// branch's (Nexeo Plastics). Google lists different branches on each call and favours one near whoever asks, so two
+// searches are read together, and a lone number the headquarters search did not give must be in the asked state.
+const hqWords = (v) => /\b(head ?quarters|corporate office)\b/i.test(v);
+const tollFree = (v) => /^\(8(00|33|44|55|66|77|88)\)/.test(v);
+function mainLine(own, name, loneCounts) {
+  const usable = own.filter(
+    (p) => p?.phone && p.businessStatus !== "closed" && /^\(\d{3}\) \d{3}-\d{4}$/.test(text(p.phone)) && (!text(p.address) || Object.values(REV_STATES).includes(revState(p.address))) && (locSame(p.name, name) || hqWords(p.name)),
   );
-  const said = own.filter((p) => /\b(head ?quarters|corporate office)\b/i.test(`${p.name} ${(p.categories ?? []).join(" ")}`));
-  const picked = said.length ? said : own.filter((p) => !(p.categories ?? []).some((c) => /\b(store|shop|restaurant)\b/i.test(c)));
-  if (new Set(picked.map((p) => text(p.phone).replace(/\D/g, ""))).size !== 1) return null;
+  const said = usable.filter((p) => hqWords(`${p.name} ${(p.categories ?? []).join(" ")}`));
+  let picked = said.length ? said : usable.filter((p) => !(p.categories ?? []).some((c) => /\b(store|shop|restaurant)\b/i.test(c)));
+  // By town, not street: Google keeps a branch's old address beside its new one (ProLogistix, Ogden).
+  const towns = new Map();
+  for (const p of picked) {
+    const town = locNorm(text(p.address).split(",").slice(-2).join(" ").replace(/\d{5}(-\d{4})?/, ""));
+    const seen = towns.get(text(p.phone)) ?? new Set();
+    towns.set(text(p.phone), town ? seen.add(town) : seen);
+  }
+  const wide = (p) => tollFree(text(p.phone)) || towns.get(text(p.phone)).size > 1;
+  picked = picked.filter((p) => wide(p) || (towns.size === 1 && (said.length || loneCounts(p))));
+  if (new Set(picked.map((p) => text(p.phone))).size !== 1) return null;
   return { number: text(picked[0].phone), source: "google_maps", url: picked[0].url ?? null, office: said.length ? "head-office" : "elsewhere", address: text(picked[0].address) || null };
+}
+// A division often has a website of its own: Google's listing under exactly the asked name links finlays-solutions.com
+// while the company was given as finlays.net. It is the same company when that site links back to the asked one and its
+// domain spells the start of the asked name (a dealer links to its brand too, but adds its own town or name:
+// carpetonefloorfarmington.com). Then the phone and general mailbox it prints, on its homepage or contact page, are
+// the division's. Two such sites are two dealers, so neither is taken.
+async function readSisterSite(rows, name, dom, mayRead) {
+  const flat = (v) => locNorm(v).replace(/ /g, "");
+  const spelled = (host) => {
+    const label = flat(host.split(".").slice(-2)[0]);
+    return label.length >= 4 && flat(name).startsWith(label);
+  };
+  const shop = (p) => (p.categories ?? []).some((c) => /\b(store|shop|restaurant)\b/i.test(c));
+  const named = rows.filter((p) => p?.phone && p.businessStatus !== "closed" && !shop(p) && locNorm(p.name) === locNorm(name));
+  const sites = [...new Set(named.map((p) => locHost(p.website)))].filter((h) => h && h !== dom && !h.endsWith(`.${dom}`));
+  if (sites.length === 1 && spelled(sites[0])) {
+    const [site] = sites;
+    const read = async (url) => (mayRead() ? bowmark.read.contacts(url, { timeoutMs: 15000 }).catch(() => null) : null);
+    const home = await read(`https://${site}/`);
+    const links = (home?.links ?? []).map((l) => text(l?.url));
+    if (!links.some((u) => locHost(u) === dom)) return null;
+    const contactUrl = links.find((u) => locHost(u) === site && /\/contact[^/]*\/?$/i.test(u.split(/[?#]/)[0]));
+    const contact = contactUrl ? await read(contactUrl) : null;
+    let phone = null;
+    let email = null;
+    for (const [page, url] of [[home, `https://${site}/`], [contact, contactUrl]]) {
+      const numbers = [...new Set((page?.phones ?? []).map((p) => /^\+1(\d{3})(\d{3})(\d{4})$/.exec(text(p?.phone))).filter(Boolean).map((m) => `(${m[1]}) ${m[2]}-${m[3]}`))];
+      const free = numbers.filter(tollFree);
+      const number = free.length === 1 ? free[0] : numbers.length === 1 ? numbers[0] : null;
+      if (!phone && number) phone = { number, source: site, url, office: "elsewhere", address: null };
+      const mail = (page?.emails ?? [])
+        .map((e) => text(e?.email).toLowerCase())
+        .find((e) => /^(info|contact|contactus|office|hello|sales)@/.test(e) && (contactMail(e, site) || site.endsWith(`.${e.split("@")[1]}`)));
+      if (!email && mail) email = { address: mail, source: site };
+    }
+    return { phone, email };
+  }
+  return null;
+}
+async function readHeadOffice(name, dom, where, mayRead) {
+  if (!dom) return null;
+  const ask = async (query) => {
+    const rows = await bowmark.providers.google_maps.searchPlaces({ query });
+    return Array.isArray(rows) ? rows : [];
+  };
+  const [first, second] = await Promise.all([ask(`${name} headquarters`), ask(name).catch(() => [])]);
+  const all = [...first, ...second];
+  const own = all.filter((p) => locHost(p?.website) === dom);
+  if (!own.length) return readSisterSite(all, name, dom, mayRead);
+  const state = revState(where);
+  const phone = mainLine(own, name, (p) => first.some((q) => q.phone === p.phone) || (!!state && revState(p.address) === state));
+  return { phone, email: null };
 }
 
 async function profile(row, known) {
@@ -953,9 +1018,17 @@ async function profile(row, known) {
         trace.push({ key: `contacts|${name.toLowerCase()}|${where.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
         spent += COST.contacts;
         let found = got?.phone;
+        let mail = got?.email;
         if (!basics.phone && !found) {
-          found = await readHeadOffice(name, basics.domain || domain ? hostOf(basics.domain || domain) : "").catch(() => null);
-          if (found) warnings.push(`the phone is the company's ${found.office === "head-office" ? "head office" : "listing"}${found.address ? ` at ${found.address}` : ""}: no listing in ${where} prints one`);
+          const main = await readHeadOffice(name, basics.domain || domain ? hostOf(basics.domain || domain) : "", where, () => {
+            if (overBudget(COST.page)) return false;
+            spent += COST.page;
+            return true;
+          }).catch(() => null);
+          found = main?.phone;
+          mail ??= main?.email;
+          if (found?.source === "google_maps") warnings.push(`the phone is the company's ${found.office === "head-office" ? "head office" : "listing"}${found.address ? ` at ${found.address}` : ""}: no listing in ${where} prints one`);
+          else if (found) warnings.push(`the phone is from ${found.source}, a website of ${name} that links to the asked one: no listing in ${where} prints one`);
         }
         if (!basics.phone && found) {
           out.contacts.phone = found;
@@ -963,9 +1036,9 @@ async function profile(row, known) {
           out.identity.phone = found.number;
           if (missing.includes("phone")) missing.splice(missing.indexOf("phone"), 1);
         }
-        if (!basics.email && got?.email) {
-          out.contacts.email = got.email;
-          basics.email = got.email.address;
+        if (!basics.email && mail) {
+          out.contacts.email = mail;
+          basics.email = mail.address;
         }
         if (!out.contacts.phone && !out.contacts.email) missing.push("contacts");
         blocksRun.push(block);

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e496a079615a28f7b8f52e944eda29ac8d967974043ce484816621f58d2e8a1f
-# 103 capabilities, 1383 providers, 8836 typed functions, 20 refused.
+# Manifest version: ec70305dc0f1d8917de1a633994d5a898b8b0d0c1ae23d3f4df1eee1ab091bd4
+# 103 capabilities, 1384 providers, 8842 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -9492,6 +9492,9 @@ class Prv_alibaba_alibabaOrderInvoice_Out(TypedDict):
     paid: float | None
     paidAt: str | None
     documents: list[Prv_alibaba_alibabaOrderDocument_Out]
+
+class Prv_alibaba_getSearchHistory_return_Out(TypedDict):
+    terms: list[str]
 
 class Prv_alibaba_alibabaCart_Out(TypedDict):
     itemCount: float | None
@@ -23652,6 +23655,58 @@ class Prv_calendly_CalendlyConnectedCalendarsResult_Out(TypedDict):
 class Prv_calendly_CalendlyConnectedCalendar_Out(TypedDict):
     provider: str
     connected: bool
+
+class Prv_calendly_CalendlyContactsOptions_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_calendly_CalendlyContactsResult_Out(TypedDict):
+    contacts: list[Prv_calendly_CalendlyContact_Out]
+    coverage: Prv_calendly_ListCoverage_Out
+
+class Prv_calendly_CalendlyContact_Out(TypedDict):
+    id: str
+    name: str | None
+    email: str | None
+    company: str | None
+    jobTitle: str | None
+    phone: str | None
+    timezone: str | None
+    firstMeeting: str | None
+    lastMeeting: str | None
+    nextMeeting: str | None
+
+class Prv_calendly_CalendlyPageOptions_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_calendly_CalendlyHostRoutingFormsResult_Out(TypedDict):
+    forms: list[Prv_calendly_CalendlyHostRoutingForm_Out]
+    coverage: Prv_calendly_ListCoverage_Out
+
+class Prv_calendly_CalendlyHostRoutingForm_Out(TypedDict):
+    id: str
+    uuid: str | None
+    name: str
+
+class Prv_calendly_CalendlyWorkflowsResult_Out(TypedDict):
+    workflows: list[Prv_calendly_CalendlyWorkflow_Out]
+    coverage: Prv_calendly_ListCoverage_Out
+
+class Prv_calendly_CalendlyWorkflow_Out(TypedDict):
+    id: str
+    name: str
+
+class Prv_calendly_CalendlyOrganizationMembersResult_Out(TypedDict):
+    members: list[Prv_calendly_CalendlyOrganizationMember_Out]
+    coverage: Prv_calendly_ListCoverage_Out
+
+class Prv_calendly_CalendlyOrganizationMember_Out(TypedDict):
+    id: str
+    userId: str | None
+    name: str
+    email: str | None
+    role: str | None
+    bookingUrl: str | None
 
 class Prv_calendly_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -60925,6 +60980,7 @@ class Prv_google_flights_GoogleFlight_Out(TypedDict):
     depart: str
     arrive: str
     durationMinutes: float | None
+    flightNumbers: NotRequired[list[str]]
     url: NotRequired[str]
 
 class Prv_google_flights_GoogleFlight_In(TypedDict):
@@ -60937,6 +60993,7 @@ class Prv_google_flights_GoogleFlight_In(TypedDict):
     depart: str
     arrive: str
     durationMinutes: float | None
+    flightNumbers: NotRequired[Sequence[str]]
     url: NotRequired[str]
 
 class Prv_google_flights_GoogleBookingOption_Out(TypedDict):
@@ -123017,6 +123074,33 @@ class Prv_start_gg_FindVideogamesArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
 
+class Prv_startpage_StartpageSearchWebArgs_In(TypedDict):
+    query: str
+    after: NotRequired[str]
+
+class Prv_startpage_StartpageSearchWebResult_Out(TypedDict):
+    query: str
+    results: list[Prv_startpage_StartpageWebResult_Out]
+    index: str | None
+    suggestion: str | None
+    coverage: Prv_startpage_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_startpage_StartpageWebResult_Out(TypedDict):
+    position: float
+    title: str
+    url: str
+    snippet: str
+    date: str | None
+
+class Prv_startpage_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_statcan_gc_ca_StatcanSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -152381,21 +152465,20 @@ class Cap_script_execution(Protocol):
 class Cap_search(Protocol):
     """Find pages on the web when you do not already know the URL — the step before read.page.
     Returns ranked results with title, destination URL and snippet. `news` is the same read
-    over news coverage, with real publication dates and the outlet's name. `web` tries Bing
-    first, then a free keyless second opinion (DuckDuckGo), and falls back to Google
-    (through Serper, a metered key charged to your account) only when nothing free answered
-    or every free engine answered a different query; `engine` says which answered. `news` is
-    Bing, with DuckDuckGo's news search asked only to confirm a zero. When every engine
-    fails it throws, and never reports an outage as zero results. Two things Bing cannot do,
-    measured on `web`: it never returns an empty list even when nothing matches — including
-    for a long-tail query it has nothing confident to say about, e.g. an obscure company
-    name plus "pricing" — and it ignores search operators like site:. `warnings` now flags
-    the extreme case of the first — every returned row sharing not one word with the query,
-    or every row matching only a generic word like "pricing" while the name you searched for
-    is absent from all of them — but a partially-relevant substitution is not caught. A
-    THIRD limit, measured 2026-09-11 and the one that hits ordinary research: it answers a
-    MULTI-WORD query by reducing it to the single most popular word in it and returning that
-    word's results — "React useEffect dependency array" comes back as React's homepage — and
+    over news coverage, with real publication dates and the outlet's name. `web` asks Google
+    first (through Serper, a metered key charged to your account, then through Startpage,
+    free), then Bing, then DuckDuckGo; `engine` says which answered. `news` is Bing, with
+    DuckDuckGo's news search asked only to confirm a zero. When every engine fails it
+    throws, and never reports an outage as zero results. Two things Bing cannot do, measured
+    on `web`: it never returns an empty list even when nothing matches — including for a
+    long-tail query it has nothing confident to say about, e.g. an obscure company name plus
+    "pricing" — and it ignores search operators like site:. `warnings` now flags the extreme
+    case of the first — every returned row sharing not one word with the query, or every row
+    matching only a generic word like "pricing" while the name you searched for is absent
+    from all of them — but a partially-relevant substitution is not caught. A THIRD limit,
+    measured 2026-09-11 and the one that hits ordinary research: it answers a MULTI-WORD
+    query by reducing it to the single most popular word in it and returning that word's
+    results — "React useEffect dependency array" comes back as React's homepage — and
     quoting, shortening or site-scoping the query does not change it. `warnings` now flags
     five shapes. Four read the words: no returned row sharing a word with the query, every
     row matching only a generic word like "pricing", or fewer than half the query's subject
@@ -152417,50 +152500,51 @@ class Cap_search(Protocol):
     async def web(self, query: str | Cap_search_web_query_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchWebResult_Out:
         """Searches the web and returns ranked results — title, destination URL, snippet — from the
         first engine in the chain that answers: Google through Serper first (it keeps quotes and
-        `site:` intact; metered, charged to your account), then Bing, then DuckDuckGo (both
-        keyless) when Google is unreachable. `engine` names which one that was, and the run's
+        `site:` intact; metered, charged to your account), then Google again through Startpage
+        (no key, no charge, the same operators, ten rows a page) when Serper cannot answer, then
+        Bing, then DuckDuckGo (both keyless). `engine` names which one that was, and the run's
         `notes` names any that were tried and failed first (a note, not a warning: the answering
         engine's results are whole). Feed a result's `url` straight to bowmark.read.page to
-        actually read it. When Google could not answer, THREE THINGS TO KNOW BEFORE YOU TRUST A
-        BING ROW (engine "bing"; a "duckduckgo" or "serper" answer is a different engine's own
-        ranking and is not measured against these three). (1) The engine NEVER returns an empty
-        list, so results are its best offer rather than proof anything matched — a long-tail
-        query (an obscure company name plus "pricing", say) can come back with ten confident
-        rows about something else entirely. (2) It IGNORES operators. Rows that break a `site:`
-        or `-site:` of yours are taken off here and DuckDuckGo, which can keep to them, is asked
-        instead. A Bing page those rows leave short is filled from its next page, and one with
-        no next page from DuckDuckGo (a warning names the shorter query those rows answer). When
-        none of a Bing page's rows shows a phrase you quoted (in its title, snippet or address),
-        DuckDuckGo is asked too; if it has none either, Bing's rows come back with a warning
-        naming the phrase. Where Bing had no row at all (every one off your `site:`), the rows
-        for the same words without quotes are given, with the same warning. (3) MEASURED
-        2026-09-11, AND THE ONE THAT HITS ORDINARY RESEARCH: it answers a MULTI-WORD query by
-        reducing it to the single most popular word in it and returning that word's results.
-        "React useEffect dependency array" comes back as React's own homepage, and a nine-word
-        query naming a company, a job and a protocol came back as the results for the one
-        two-letter acronym in it. Quoting the proper noun, shortening the query and site-scoping
-        it were all tried on the same queries and all returned the identical substituted set, so
-        rewriting the query does not help — search the ONE thing you most need, or read a URL
-        you already know. `warnings` flags five shapes. Four read the words: no row sharing a
-        single word with the query, every row matching only a generic word like "pricing" while
-        the subject you named is absent, or fewer than half the query's subject words appearing
-        anywhere in the results, or a NAME you gave (a place, a person, a brand) that no row
-        carries — "coffee shops in Lisbon" comes back as coffee shops wherever the exit is
-        (measured 2026-10-27). The fifth reads the engine's own behaviour and is the reliable
-        one: the query is asked TWICE down the same exit, and an answer that comes back
+        actually read it. When neither door to Google could answer, THREE THINGS TO KNOW BEFORE
+        YOU TRUST A BING ROW (engine "bing"; a "duckduckgo", "startpage" or "serper" answer is a
+        different engine's own ranking and is not measured against these three). (1) The engine
+        NEVER returns an empty list, so results are its best offer rather than proof anything
+        matched — a long-tail query (an obscure company name plus "pricing", say) can come back
+        with ten confident rows about something else entirely. (2) It IGNORES operators. Rows
+        that break a `site:` or `-site:` of yours are taken off here and DuckDuckGo, which can
+        keep to them, is asked instead. A Bing page those rows leave short is filled from its
+        next page, and one with no next page from DuckDuckGo (a warning names the shorter query
+        those rows answer). When none of a Bing page's rows shows a phrase you quoted (in its
+        title, snippet or address), DuckDuckGo is asked too; if it has none either, Bing's rows
+        come back with a warning naming the phrase. Where Bing had no row at all (every one off
+        your `site:`), the rows for the same words without quotes are given, with the same
+        warning. (3) MEASURED 2026-09-11, AND THE ONE THAT HITS ORDINARY RESEARCH: it answers a
+        MULTI-WORD query by reducing it to the single most popular word in it and returning that
+        word's results. "React useEffect dependency array" comes back as React's own homepage,
+        and a nine-word query naming a company, a job and a protocol came back as the results
+        for the one two-letter acronym in it. Quoting the proper noun, shortening the query and
+        site-scoping it were all tried on the same queries and all returned the identical
+        substituted set, so rewriting the query does not help — search the ONE thing you most
+        need, or read a URL you already know. `warnings` flags five shapes. Four read the words:
+        no row sharing a single word with the query, every row matching only a generic word like
+        "pricing" while the subject you named is absent, or fewer than half the query's subject
+        words appearing anywhere in the results, or a NAME you gave (a place, a person, a brand)
+        that no row carries — "coffee shops in Lisbon" comes back as coffee shops wherever the
+        exit is (measured 2026-10-27). The fifth reads the engine's own behaviour and is the
+        reliable one: the query is asked TWICE down the same exit, and an answer that comes back
         different the second time is a random decoy rather than a bad ranking — measured
         2026-09-12, an answerable query repeats identically while an unanswerable one returns a
         fresh unrelated set every time. A partially-relevant substitution is still not caught.
         When every engine fails this THROWS rather than returning zero rows, because no engine
         reached is not the same as nothing found. A Google zero is asked twice before it is
-        believed, then Bing and DuckDuckGo are asked; zero rows that still stand carry a warning
-        saying to retry, because a Google zero has been measured to be transient. Google often
-        serves only 7 rows on its first page: when it answers fewer than `limit` but at least
-        half a page, its second page is read too (one more metered ask, and one for its third
-        when `limit` is over 10: a page holds at most 10) and its new rows are appended, and the
-        run's `notes` say how many came from it. An empty second page is asked once more before
-        it is believed, and a page still short of `limit` says so, and why, in `notes`. Google
-        reads every word as required, so a query padded with generic words ("alternatives
+        believed, then the engines behind it are asked; zero rows that still stand carry a
+        warning saying to retry, because a Google zero has been measured to be transient. Google
+        often serves only 7 rows on its first page: when it answers fewer than `limit` but at
+        least half a page, its second page is read too (one more metered ask, and one for its
+        third when `limit` is over 10: a page holds at most 10) and its new rows are appended,
+        and the run's `notes` say how many came from it. An empty second page is asked once more
+        before it is believed, and a page still short of `limit` says so, and why, in `notes`.
+        Google reads every word as required, so a query padded with generic words ("alternatives
         comparison forum discussions") can answer 1-2 rows: when Google answers under half of
         `limit` and the query carries two or more such words, it is asked once more without
         them, the new rows follow yours, and an advisory warning names the wider query they
@@ -152502,20 +152586,21 @@ class Cap_search(Protocol):
         words like "users problems workarounds discussion community forum" is read by Google as
         ALL required and returns pages that happen to contain every word (measured 2026-12-12
         over 11 products: 49 discussion pages that way against 80 here). It runs two Google
-        searches (through Serper, metered, charged to your account; when Google cannot answer,
-        the Reddit one goes to Reddit's own search and `warnings` says so, with Bing and
-        DuckDuckGo behind both), a Reddit-scoped one and a forum and review one, and blends
-        them. Pass `domain` (the product's own site, left out of the results) and, when the name
-        is ambiguous, `about` (a few words saying what the product is): those words keep other
-        things with the same name out of the Reddit half, and without `about` they are read off
-        the product's own pages (`context` says which). Every row says what it is (`kind`:
-        reddit, forum, review-site, q-and-a, other) and whether its title or snippet carries the
-        name AND a context word (`matches`: "name+context", "name" or "neither"); context
-        matches come first. A name-only row may be a namesake, and `warnings` says so when they
-        are the majority. `queries` holds the two queries sent, to rerun either through `web`.
-        When one half fails on every engine the other half is returned with a warning; when both
-        fail this throws rather than returning zero rows. `coverage.nextCursor` passed back as
-        `after` reads the next page of both searches.
+        searches (through Serper, metered, charged to your account, or Startpage, free, when
+        Serper cannot answer; when neither can, the Reddit one goes to Reddit's own search and
+        `warnings` says so, with Bing and DuckDuckGo behind both), a Reddit-scoped one and a
+        forum and review one, and blends them. Pass `domain` (the product's own site, left out
+        of the results) and, when the name is ambiguous, `about` (a few words saying what the
+        product is): those words keep other things with the same name out of the Reddit half,
+        and without `about` they are read off the product's own pages (`context` says which).
+        Every row says what it is (`kind`: reddit, forum, review-site, q-and-a, other) and
+        whether its title or snippet carries the name AND a context word (`matches`:
+        "name+context", "name" or "neither"); context matches come first. A name-only row may be
+        a namesake, and `warnings` says so when they are the majority. `queries` holds the two
+        queries sent, to rerun either through `web`. When one half fails on every engine the
+        other half is returned with a warning; when both fail this throws rather than returning
+        zero rows. `coverage.nextCursor` passed back as `after` reads the next page of both
+        searches.
         """
 
 class Cap_sheds(Protocol):
@@ -152974,8 +153059,10 @@ class Cap_web_form_fields(Protocol):
     'Next'/'Continue' to advance a multi-step flow, or the control that finally commits it —
     one call, one step; call it again for the next step. When a CAPTCHA appears, common
     kinds are solved automatically (reCAPTCHA v2/v3, Cloudflare, Turnstile, hCaptcha,
-    DataDome, AWS WAF, image); unsupported kinds return `needs_input` and wait for a person
-    to solve at `watchUrl`. **This is for a form — a booking widget, a quote calculator, an
+    DataDome, AWS WAF, image); a form whose CAPTCHA was not passed comes back `submitted:
+    false` with the CAPTCHA named in `wall` or `warnings`. There is no link here for a
+    person to solve it: open the form with `bowmark.browser_agent`, whose `watchUrl` lets
+    your user answer it. **This is for a form — a booking widget, a quote calculator, an
     application — not for reading a static page.** A product listing, a search-results page,
     an article: those already show what you need, so `bowmark.read.page` is the right call,
     not this one.
@@ -154995,6 +155082,11 @@ class Prv_alibaba(Protocol):
         """The receipt and invoice of one of the signed-in caller's orders, by order number:
         supplier, status, amount paid, the day it was paid, and each document with whether it is
         ready and the link that opens it signed in. Pauses for sign-in when the caller has none.
+        """
+
+    async def getSearchHistory(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_getSearchHistory_return_Out:
+        """The words the signed-in caller recently searched, as alibaba.com's request-for-quotation
+        box suggests them. Pauses for sign-in when the caller has none.
         """
 
     async def getCart(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaCart_Out:
@@ -161581,6 +161673,28 @@ class Prv_calendly(Protocol):
     async def listConnectedCalendars(self, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyConnectedCalendarsResult_Out:
         """Which calendar services (Google, Office 365, Outlook, iCloud, Exchange) the signed-in
         caller's Calendly is connected to. Needs the caller signed in to Calendly.
+        """
+
+    async def listContacts(self, opts: Prv_calendly_CalendlyContactsOptions_In | None = None, connectionOpts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyContactsResult_Out:
+        """The people in the signed-in caller's Calendly contacts, with email, company and last and
+        next meeting. Page with coverage.nextCursor passed as after. Needs the caller signed in
+        to Calendly.
+        """
+
+    async def listRoutingForms(self, opts: Prv_calendly_CalendlyPageOptions_In | None = None, connectionOpts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyHostRoutingFormsResult_Out:
+        """The routing forms on the signed-in caller's Calendly organization, by id and name, one
+        page at a time (page: 2 for the next). Needs the caller signed in to Calendly.
+        """
+
+    async def listWorkflows(self, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyWorkflowsResult_Out:
+        """The signed-in caller's own workflows (the automatic reminders and follow-ups around
+        their meetings), by id and name. Needs the caller signed in to Calendly.
+        """
+
+    async def listOrganizationMembers(self, opts: Prv_calendly_CalendlyPageOptions_In | None = None, connectionOpts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyOrganizationMembersResult_Out:
+        """Everyone in the signed-in caller's Calendly organization with name, email, role and
+        booking page, one page at a time (page: 2 for the next). Needs the caller signed in to
+        Calendly.
         """
 
     async def signup(self, args: Any, /) -> Prv_calendly_signup_return_u0_Out | Prv_calendly_signup_return_u1_Out | Prv_calendly_signup_return_u2_Out | Prv_calendly_signup_return_u3_Out:
@@ -177918,11 +178032,12 @@ class Prv_google_flights(Protocol):
         """
 
     async def getBookingOptions(self, row: Prv_google_flights_GoogleFlight_In, /) -> list[Prv_google_flights_GoogleBookingOption_Out]:
-        """Selects one result from the same search and reads its booking panel — who actually sells
-        the fare, at what fare type and price. This is a second interaction (click into the
-        row), not a field on the search result. A seller with a real link carries `checkout`, a
-        handoff URL on that seller's own site the person opens to book themselves: Bowmark never
-        books or pays.
+        """Who sells one row of `search`, at what fare type and price: every seller Google lists,
+        the airline's own fares first. About 3 s a row, and rows can be asked for together. A
+        round trip is priced with the cheapest return flight, which a note names. `checkout`
+        opens Google's page of this very flight, where the person presses Continue beside a
+        seller and books themselves (the same page for every seller, so only the 12 cheapest
+        carry it): Bowmark never books or pays.
         """
 
     async def getPriceGraph(self, query: Prv_google_flights_GoogleFlightQuery_In, /) -> Prv_google_flights_GooglePriceGraph_Out:
@@ -205303,6 +205418,17 @@ class Prv_start_gg(Protocol):
         searchTournaments' videogameIds.
         """
 
+class Prv_startpage(Protocol):
+    """Google's web results without a key, through startpage.com: ranked rows, operators kept."""
+
+    async def searchWeb(self, args: Prv_startpage_StartpageSearchWebArgs_In, /) -> Prv_startpage_StartpageSearchWebResult_Out:
+        """Searches the web on startpage.com, which hands on Google's results, and returns the
+        ranked rows (ads left out): title, destination url, snippet and the date printed beside
+        it, ten to a page. No key and no charge. Quotes, `site:`, `-word`, `OR` and `after:`
+        work as on Google. Pass `coverage.nextCursor` back as `after` for the next page. An
+        empty `results` is Startpage saying that nothing matches.
+        """
+
 class Prv_statcan_gc_ca(Protocol):
     """Statistics Canada open data (Web Data Service): find a table (population, CPI, labour
     force, trade), list its dimensions, read the latest values of a series.
@@ -218914,6 +219040,7 @@ class BowmarkProviders(Protocol):
     stackoverflow: Prv_stackoverflow
     starlighthomes: Prv_starlighthomes
     start_gg: Prv_start_gg
+    startpage: Prv_startpage
     statcan_gc_ca: Prv_statcan_gc_ca
     state_gov: Prv_state_gov
     statefarm: Prv_statefarm
