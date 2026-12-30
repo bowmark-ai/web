@@ -77802,7 +77802,6 @@ dokidokifursuit.com	DokiDoki FurryStudio	22
 dokkansharabat.com	دكان شرابات	22
 dokterservaas.myshopify.com	Dokter Servaas' Webshop	10
 doktuz.com	doktuz.com	10
-doku.com	doku.com	35
 dolada.myshopify.com	Dolada	10
 dolan-tools.myshopify.com	Dolan Tools	10
 dolce-oro.co	Dolce-Oro	22
@@ -93250,6 +93249,7 @@ glenviewproducts.com.au	Glenview Products	6
 glerups.com	glerups.com	22
 glesilver.com	GLE-Good Living Essentials	6
 gletiere.ro	Gletiere	4
+gletus.com	gletus.com	5
 glevato.com	glevato.com	14
 glevoa.com	Glevoa Store	22
 glhair.uk	GL Hair Extensions	22
@@ -147061,7 +147061,7 @@ renovationinsider.com.au	Renovation Insider	6
 renovationkingdom.com.au	Renovation Kingdom	22
 renovelo.com	Renovelo	4
 renovo-equine.myshopify.com	Renovo Official Shop	10
-renox.cl	Renox Chile	9
+renox.cl	Renox Chile	24
 renpho.com	RENPHO US	22
 renpho.eu	renpho.eu	14
 renrayhealthcare.com	Renray Healthcare	6
@@ -169879,7 +169879,7 @@ theprogrm.myshopify.com	TheProgrm	10
 theprojectpat.myshopify.com	PROJECT PAT | OFFICIAL STORE	10
 thepromisedcookies.myshopify.com	The Promised Cookies	10
 thepropaffair.in	The Prop Affair	6
-theproscloset.com	The Pro's Closet	24
+theproscloset.com	The Pro's Closet	33
 theproteinfactory.pk	Theproteinfactory	4
 theprothots.com	Theprothots	4
 theproudtrust.org	Theproudtrust	4
@@ -186279,7 +186279,7 @@ zoodopia.com	Zoodopia	4
 zoodpack.com	Zoodpack	4
 zoofashions.com	Zoo Fashions	24
 zoogidas.lt	zoogidas.lt	2
-zoogiganten.dk	Zoogiganten	22
+zoogiganten.dk	Zoogiganten	9
 zooinform.ru	Zooinform	4
 zooinfotech.com	Premium Subscriptions & Digital Goods	6
 zookcabins.com	Zookcabins	4
