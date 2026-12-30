@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: fab7ac435643328736dc33b61bd8ff92aecfb1b9bc03f5599979eb022a355ba4
+// Manifest version: 37a857ed7d09ba13f3911db34e3d604ee0e371626e224f43dd1c0b18ce5c46fc
 // 103 capabilities, 1386 providers, 8874 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,243 sites under bowmark.sites, 686,548 functions, sharing 7,106 interface(s).
@@ -7852,26 +7852,28 @@ interface FormFillResult {
      * the click, or a value written with no control to click (a dropdown whose choice renders the
      * next step), moved the page to a different step — its fields or step label changed, or the
      * URL changed with new text — and a click that left the same form showing comes back
-     * `advanced: false` with a warning naming the step it is still on. Each call opens the page
-     * afresh, so a step held only by an earlier call's session does not carry over: on one
-     * checkout (measured 2026-11-11) the next call read the blank address form again on a new
-     * token. The `url` the call returned is the only state it hands back, so check `advanced`
-     * before reading a later step as the answer. `notFound` names any `values` key that was not
-     * set, so a caller who guessed a label wrong sees that rather than silence; when the key DID
-     * match a field that could not be set (disabled until an earlier choice, no option matching
-     * the value), a warning names the field and the reason. A pop-up menu with no text box (a
-     * select-only combobox) is opened and the option matching the value is clicked — never a
-     * default one. When a click registers, `resultContent` carries what the site answered back — a
-     * matched branch, a calculated price, a stock status — read off the destination page or widget
-     * and capped at 4000 characters; `null` when neither `submit` nor `advance` was requested or
-     * the click never registered. **Two ways it falls short, and neither is fixed by calling again
-     * with the same values.** On a page with several forms, pass `form` (the name or label of a
-     * field only the form you mean has, or its `action`) and only that form is filled and
-     * submitted. Without it a key two forms share goes to the form that matches the most of your
-     * keys, and a tie goes to the first with a warning, so check `resultContent` reads like the
-     * answer you asked for. And a calculator `getFields` listed may still refuse values (fields
-     * built from custom controls, or swapped out as you type): those keys come back in `notFound`
-     * or a warning. For either, `bowmark.browser_agent` (billed) operates the page like a person.
+     * `advanced: false` with a warning naming the step it is still on. A one-page checkout has no
+     * next step: `advanced` stays false, and text the values made appear (a shipping rate) is in
+     * `resultContent`. Each call opens the page afresh, so a step held only by an earlier call's
+     * session does not carry over: on one checkout (measured 2026-11-11) the next call read the
+     * blank address form again on a new token. The `url` the call returned is the only state it
+     * hands back, so check `advanced` before reading a later step as the answer. `notFound` names
+     * any `values` key that was not set, so a caller who guessed a label wrong sees that rather
+     * than silence; when the key DID match a field that could not be set (disabled until an
+     * earlier choice, no option matching the value), a warning names the field and the reason. A
+     * pop-up menu with no text box (a select-only combobox) is opened and the option matching the
+     * value is clicked — never a default one. When a click registers, `resultContent` carries what
+     * the site answered back — a matched branch, a calculated price, a stock status — read off the
+     * destination page or widget and capped at 4000 characters; `null` when neither `submit` nor
+     * `advance` was requested or the click never registered. **Two ways it falls short, and
+     * neither is fixed by calling again with the same values.** On a page with several forms, pass
+     * `form` (the name or label of a field only the form you mean has, or its `action`) and only
+     * that form is filled and submitted. Without it a key two forms share goes to the form that
+     * matches the most of your keys, and a tie goes to the first with a warning, so check
+     * `resultContent` reads like the answer you asked for. And a calculator `getFields` listed may
+     * still refuse values (fields built from custom controls, or swapped out as you type): those
+     * keys come back in `notFound` or a warning. For either, `bowmark.browser_agent` (billed)
+     * operates the page like a person.
      */
     fillForm(url: string, values: Record<string, string>, options?: FormFillOptions): Promise<FormFillResult>;
   }
@@ -154396,7 +154398,7 @@ interface PullAndBearSize {
 
 interface PullAndBearColor {
   colorId: string;
-  label: string; // The site's own Spanish colour name — no English label exists on this door.
+  label: string; // The site's own colour name, e.g. "Green marl".
   price: number | null;
   compareAtPrice: number | null; // Pull&Bear's previous price when the colour is marked down; null when it is not.
   discountPercent: number | null;
@@ -154406,6 +154408,7 @@ interface PullAndBearColor {
 
 interface PullAndBearProduct {
   productId: string;
+  reference: string | null; // The style number the shop prints, e.g. "7720/509".
   name: string;
   url: string;
   gender: "men" | "women";
@@ -154444,8 +154447,7 @@ interface PullAndBearSearchResult {
 
     /**
      * Reads one Pull&Bear product's colours and sizes with each colour's price, compare-at price
-     * and live per-size stock, so a sold-out size is never shown. Gender is optional — omitted, it
-     * tries both stores.
+     * and live per-size stock, so a sold-out size is never shown.
      */
     getProduct(arg: string | {productId: string, gender?: "men" | "women"}): Promise<PullAndBearProduct>;
   }

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,617 sites, generated 2026-12-30.
+# Every website Bowmark covers and the functions it has: 186,616 sites, generated 2026-12-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3070,7 +3070,6 @@
 = 7d118e26 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#a03a732a read#aab31911 resolveUrl#2ae161e6 search#5e152c22 searchProducts#64c726a6
 = 7d36c7ee getDomain getKnowledgebaseArticle listKnowledgebaseArticles searchDomains
 = 7d47790d addRecipeToFolder addToGroceryList clearGroceryList createRecipeBoxFolder createRecipeNote deleteRecipeBoxFolder deleteRecipeNote followWriter getAccountProfile getArticle getArticleComments getAuthorRecipes getCollection getConnections getCookedRecipes getCrosswordArchive getCrosswordDaily getCrosswordMidi getCrosswordMini getGroceryList getLetterBoxed getLiveBlog getMyNotes getMyRating getNewsletter getPips getPodcast getRecipe getRecipeNotes getRelatedRecipes getSavedRecipes getSeasonalGuide getSection getSpellingBee getSportsConnections getStrands getSudoku getTiles getTopic getTopicArticles getTrending getTrendingArticles getWordle getWriter listArticles listBonusPuzzles listCrosswordPuzzles listEpisodes listFeaturedCollections listMyComments listNewsletters listPodcasts listRSSFeeds listRecipeBoxFolders listSections listTopics listTrending listWriterArticles markRecipeCooked postComment rateRecipe recommendComment removeFromGroceryList removeRecipeFromFolder renameRecipeBoxFolder saveArticle saveRecipe saveWordleGame searchArticles searchMyRecipeBox searchRecipes searchWriters unfollowWriter unsaveArticle unsaveRecipe updateRecipeNote
-= 7d485bad choose_location#c1f72b67 display_events#70500975 get_event#dcd56f81 resolve_location#253944aa resolve_location_from_picker#9eff04a5 search_events#bcaa3d56
 = 7d4a1996 compare_skills#e5692d0f get_certification#a73c291a get_job#11e2e60a get_job_pathways#288a81b5 get_similar_jobs#d927f2be get_training#f438d2b6 get_training_center#beb68c8d list_job_sectors#99a82ecf resolve_location#92e3ee6a search_certifications#f72ba91c search_jobs#92fb3f2d search_training_centers#4d45029b search_trainings#93e975ea
 = 7d4aa35e getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#0d535472 resolveUrl#2ae161e6 searchProducts#4252be68
 = 7d60fece createCart#50771620 getChatData#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c getTrackingData#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductBrands#8fdd49a8 read#7e0bd5f4 resolveUrl#2ae161e6 searchProducts#30197357
@@ -4707,7 +4706,6 @@
 = bd7911a5 getDoc listDocs
 = bd91d582 check_domain_availability#8b27cea4 get_reseller_info#d9873742 get_tld_price#8f06fff3 whois_lookup#42e9aa66
 = bd9852d0 getAmGetSlider#b766b1cb getAmGetSliderWidget#03be48e2 getAmLabelSetting#36bfe66c getCachedCurrency#5966bae8 getExpiringData#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmLabelProvider#757fa662 listAmMostviewedBundlePacks#0b657af3 listAmMostviewedGroups#9631576d listAmbrandlist#36a4c14e listAmbrandslider#8d121501 listAmfeaturedWidget#b5d51a9a listCategories#36bfe66c listCategoryProducts#f692c99c listDefaultSorting#b66e790d listPickupLocations#c8bb71b4 listPromoProducts#dc97b874 read#a8b3e760 resolveUrl#2ae161e6 searchProducts#257110e8
-= bd9a78a3 check_nis2_scope#0b13beb0 draft_owner_message#6ebd9ad5 find_owner_contacts#0b6e74d8 get_country#3c9c852c get_guide#fdc571e3 get_market_stats#daea6ffc get_owner_report#42df970f get_platform_info#daea6ffc get_project#c198c848 get_provider_coverage#2d1323e0 get_request_status#2c852a5a get_service#5cc1a7d4 get_vulnerability#cd249387 list_countries#daea6ffc list_guides#418dddd4 list_services#daea6ffc register_provider_interest#4df0e484 run_domain_check#b96ecc9a search_projects#184d46f2 search_vulnerabilities#6365549c submit_project_request#b5e9a1ec
 = bda02b59 code_execution#0e1f98eb connect_mcp_server#7ee893d3 delete_agent#b83bb268 delete_agent_skill#8af67662 delete_credential#b88ad4d3 delete_private_mcp_server#cc26c4e2 describe_tool#928b03f8 discover_mcp_servers#266da01f get_agents#9b7b501a get_workspace_usage#5966bae8 health_check#c63168c1 list_agent_runs#4c8646aa list_connected_mcp_servers#54701efc list_credentials#235bcd37 list_tool_executions#90661f32 remove_mcp_server_from_workspace#cc26c4e2 test_connected_mcp_server#ac5f5402 trigger_agent_run#ccd28303 turn_off_mcp_server#cc26c4e2 upsert_agent#3317e6d9 upsert_agent_skill#7eb881fc upsert_credential#4f33cf95
 = bda395da addToCart#15e703a6 createCart#50771620 findSeoParams#aaf3a457 getAmRmaPolicy#5966bae8 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#5966bae8 getCategoryFilters#a49b062d getPage#2281b221 getProduct#1f2df331 getSearchFilters#a49b062d getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c read#5c17f077 removeFromCart#15ba9c8b resolveUrl#2ae161e6 searchProducts#3f13e5d3
 = bdc89afb getAmGetSlider#b766b1cb getAmGetSliderWidget#03be48e2 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#f5d99fd6 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -76887,7 +76885,6 @@ content-bridge-2.myshopify.com	61e64875
 content-protection.myshopify.com	a9af6443
 contented.myshopify.com	a9af6443
 contentiongames.myshopify.com	a9af6443
-contentum.com	bd9a78a3
 contescarpemoda.it	a8234137
 contessafashion.gr	05a9bb9e
 contessamoda.shop	bbc58b40
@@ -136385,7 +136382,6 @@ nealsyardremedies.com	a8234137
 neam.org	bbc58b40
 neant-glass.myshopify.com	a9af6443
 nearfuturelaboratory.myshopify.com	a9af6443
-nearhere.events	7d485bad
 nearlynatural.com	bbc58b40
 nearlynewcashmere.co.uk	a8234137
 nearlynewkids.co.za	05a9bb9e
@@ -138174,6 +138170,7 @@ nomads.com	58a751d3
 nomadvisuals.co	bb34c1bd
 nomakeupmakeup.com	bbc58b40
 nomanwalksalone.com	a8234137
+nomasei.com	da39a3ee
 nomaste-2.myshopify.com	a9af6443
 nomatic.com	bbc58b40
 nomax.no	8b50d914
