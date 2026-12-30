@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: cc8f58c11cdc1bc5af2596396595add0a7a18da6f8a9368b6f9674a7eb2a1fb7
-// 103 capabilities, 1381 providers, 8859 typed functions, 20 refused.
+// Manifest version: be2c63d6febecd2a48a257f8e9836a4c94047c85b44146ad0670977b1e5038a0
+// 103 capabilities, 1382 providers, 8862 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,235 sites under bowmark.sites, 690,983 functions, sharing 7,101 interface(s).
 //
@@ -548,8 +548,9 @@ interface OpenBrowserOptions {
 interface FinishBrowserResult {
   id: string;
   status: BrowserAgentStatus;
-  found: boolean; // false when `result` was empty or null
+  found: boolean; // whether the caller supplied a non-empty result; not page-verified
   result: unknown; // the result you passed, unchanged
+  verified: false; // Bowmark does not verify caller-provided results against page content
   warnings: string[];
 }
 
@@ -608,11 +609,12 @@ interface CallOptions {
     act(id: string, action?: BrowserAction): Promise<ActBrowserResult>;
 
     /**
-     * Ends a browser from `open` with what it got: `finish(id, result)` closes the browser (same
-     * as `stop`) and records against the failed run whether the browser got it (`found`: any
-     * non-empty `result`; pass `null` when it did not). The failed run itself still reads as it
-     * did: present `result` as what the Bowmark browser found after the function fell short, never
-     * as the function's own answer. Returns `result` unchanged.
+     * Ends a browser from `open` with the caller's result: `finish(id, result)` closes the browser
+     * (same as `stop`) and records whether the caller supplied a non-empty result (`found`). It
+     * returns `verified: false` because Bowmark does not check that result against the page. Treat
+     * it as caller-reported data; inspect the page text or other evidence before relying on it.
+     * Pass `null` when the browser did not get an answer. The failed run itself still reads as it
+     * did.
      */
     finish(id: string, result?: unknown): Promise<FinishBrowserResult>;
 
@@ -5329,7 +5331,7 @@ interface ReadOptions {
     // Exits are US; no option picks another country.
     // Set this when you need a specific exit IP for a domain that
     // refuses our default route every time. It is where the read
-    // starts: refused there by DataDome, it goes on over our other
+    // starts: refused there by a bot wall, it goes on over our other
     // routes and a note says so. "direct" is accepted and read as
     // "static-residential": a read never leaves from our own
     // server's IP. Routes not configured on this deployment are
@@ -6237,41 +6239,44 @@ interface ListCoverage {
      * "pricing", say) can come back with ten confident rows about something else entirely. (2) It
      * IGNORES operators. Rows that break a `site:` or `-site:` of yours are taken off here and
      * DuckDuckGo, which can keep to them, is asked instead. A Bing page those rows leave short is
-     * filled from its next page. When none of a Bing page's rows shows a phrase you quoted (in its
-     * title, snippet or address), DuckDuckGo is asked too; if it has none either, Bing's rows come
-     * back with a warning naming the phrase. (3) MEASURED 2026-09-11, AND THE ONE THAT HITS
-     * ORDINARY RESEARCH: it answers a MULTI-WORD query by reducing it to the single most popular
-     * word in it and returning that word's results. "React useEffect dependency array" comes back
-     * as React's own homepage, and a nine-word query naming a company, a job and a protocol came
-     * back as the results for the one two-letter acronym in it. Quoting the proper noun,
-     * shortening the query and site-scoping it were all tried on the same queries and all returned
-     * the identical substituted set, so rewriting the query does not help — search the ONE thing
-     * you most need, or read a URL you already know. `warnings` flags five shapes. Four read the
-     * words: no row sharing a single word with the query, every row matching only a generic word
-     * like "pricing" while the subject you named is absent, or fewer than half the query's subject
-     * words appearing anywhere in the results, or a NAME you gave (a place, a person, a brand)
-     * that no row carries — "coffee shops in Lisbon" comes back as coffee shops wherever the exit
-     * is (measured 2026-10-27). The fifth reads the engine's own behaviour and is the reliable
-     * one: the query is asked TWICE down the same exit, and an answer that comes back different
-     * the second time is a random decoy rather than a bad ranking — measured 2026-09-12, an
-     * answerable query repeats identically while an unanswerable one returns a fresh unrelated set
-     * every time. A partially-relevant substitution is still not caught. When every engine fails
-     * this THROWS rather than returning zero rows, because no engine reached is not the same as
-     * nothing found. A Google zero is asked twice before it is believed, then Bing and DuckDuckGo
-     * are asked; zero rows that still stand carry a warning saying to retry, because a Google zero
-     * has been measured to be transient. Google often serves only 7 rows on its first page: when
-     * it answers fewer than `limit` but at least half a page, its second page is read too (one
-     * more metered ask, and one for its third when `limit` is over 10: a page holds at most 10)
-     * and its new rows are appended, and the run's `notes` say how many came from it. An empty
-     * second page is asked once more before it is believed, and a page still short of `limit` says
-     * so, and why, in `notes`. Google reads every word as required, so a query padded with generic
-     * words ("alternatives comparison forum discussions") can answer 1-2 rows: when Google answers
-     * under half of `limit` and the query carries two or more such words, it is asked once more
-     * without them, the new rows follow yours, and an advisory warning names the wider query they
-     * answer. A DuckDuckGo page has no second page behind it, so one short of `limit` is filled
-     * the same way. One page at a time: `coverage.nextCursor` passed back as `after` reads the
-     * next one from the engine that answered, never from another, and costs what page one does.
-     * DuckDuckGo's answer has no page after it.
+     * filled from its next page, and one with no next page from DuckDuckGo (a warning names the
+     * shorter query those rows answer). When none of a Bing page's rows shows a phrase you quoted
+     * (in its title, snippet or address), DuckDuckGo is asked too; if it has none either, Bing's
+     * rows come back with a warning naming the phrase. Where Bing had no row at all (every one off
+     * your `site:`), the rows for the same words without quotes are given, with the same warning.
+     * (3) MEASURED 2026-09-11, AND THE ONE THAT HITS ORDINARY RESEARCH: it answers a MULTI-WORD
+     * query by reducing it to the single most popular word in it and returning that word's
+     * results. "React useEffect dependency array" comes back as React's own homepage, and a
+     * nine-word query naming a company, a job and a protocol came back as the results for the one
+     * two-letter acronym in it. Quoting the proper noun, shortening the query and site-scoping it
+     * were all tried on the same queries and all returned the identical substituted set, so
+     * rewriting the query does not help — search the ONE thing you most need, or read a URL you
+     * already know. `warnings` flags five shapes. Four read the words: no row sharing a single
+     * word with the query, every row matching only a generic word like "pricing" while the subject
+     * you named is absent, or fewer than half the query's subject words appearing anywhere in the
+     * results, or a NAME you gave (a place, a person, a brand) that no row carries — "coffee shops
+     * in Lisbon" comes back as coffee shops wherever the exit is (measured 2026-10-27). The fifth
+     * reads the engine's own behaviour and is the reliable one: the query is asked TWICE down the
+     * same exit, and an answer that comes back different the second time is a random decoy rather
+     * than a bad ranking — measured 2026-09-12, an answerable query repeats identically while an
+     * unanswerable one returns a fresh unrelated set every time. A partially-relevant substitution
+     * is still not caught. When every engine fails this THROWS rather than returning zero rows,
+     * because no engine reached is not the same as nothing found. A Google zero is asked twice
+     * before it is believed, then Bing and DuckDuckGo are asked; zero rows that still stand carry
+     * a warning saying to retry, because a Google zero has been measured to be transient. Google
+     * often serves only 7 rows on its first page: when it answers fewer than `limit` but at least
+     * half a page, its second page is read too (one more metered ask, and one for its third when
+     * `limit` is over 10: a page holds at most 10) and its new rows are appended, and the run's
+     * `notes` say how many came from it. An empty second page is asked once more before it is
+     * believed, and a page still short of `limit` says so, and why, in `notes`. Google reads every
+     * word as required, so a query padded with generic words ("alternatives comparison forum
+     * discussions") can answer 1-2 rows: when Google answers under half of `limit` and the query
+     * carries two or more such words, it is asked once more without them, the new rows follow
+     * yours, and an advisory warning names the wider query they answer. A DuckDuckGo page has no
+     * second page behind it, so one short of `limit` is filled the same way. One page at a time:
+     * `coverage.nextCursor` passed back as `after` reads the next one from the engine that
+     * answered, never from another, and costs what page one does. DuckDuckGo's answer has no page
+     * after it.
      */
     web(query: string | {query: string, limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer, unchanged, with the same arguments (`limit` may differ) */}, limit?: number, options?: CallOptions): Promise<SearchWebResult>;
 
@@ -6779,12 +6784,13 @@ interface TariffEntry {
   specialRate: string; // Column 1 Special — preferential/FTA rates
   otherRate: string; // Column 2 — non-NTR countries
   units: string[]; // e.g. ["doz.", "kg"]
+  footnotes: string[]; // the line's own notes, e.g. "See 9903.90.08."
 }
 
 interface TariffLookupResult {
   code: string; // as passed, trimmed
-  entry: TariffEntry | null; // exact htsno match, or null
-  children: TariffEntry[]; // statistical-suffix rows nested under entry
+  entry: TariffEntry | null; // the code's own line, or the one line that stands for it ("0306.17" is "0306.17.00"); null when there is none, or several (in children)
+  children: TariffEntry[]; // the lines under the code
   warnings: string[];
 }
 
@@ -6794,9 +6800,11 @@ interface TariffLookupResult {
    */
   interface Unit {
     /**
-     * Looks up an HS/HTS code (e.g. "6109.10.00") and returns its description, Column 1
-     * General/Special and Column 2 duty rates, plus any statistical-suffix breakouts nested under
-     * it. `entry: null` means the code matched nothing in the published schedule.
+     * Looks up an HS/HTS code, with or without its dots ("6109.10.00", "030617"), and returns its
+     * description, Column 1 General/Special and Column 2 duty rates, and the lines nested under
+     * it. The rates are those of the line itself: extra duties by country or product (chapter 99)
+     * are not in them, and `footnotes` names the heading that adds one. `entry: null` means the
+     * schedule has no single line for the code.
      */
     lookup(code: string): Promise<TariffLookupResult>;
   }
@@ -14658,6 +14666,7 @@ interface ListStoreProductsArgs {
   query?: string; // Only this store's products matching these words.
   sort?: "best_match" | "top_sales" | "price_low" | "price_high"; // Default best_match. AliExpress sorts within a page, not the whole store: a cheaper product can be on a later one.
   page?: number; // From 1 to 60, 50 products each. Default 1.
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same store, instead of `page`.
 }
 
 interface aliexpressStoreProduct {
@@ -14681,6 +14690,7 @@ interface aliexpressStorePage {
   pageCount: number | null;
   returned: number;
   warnings: string[];
+  coverage: ListCoverage;
 }
 
 interface ListCartArgs {
@@ -14763,6 +14773,15 @@ interface aliexpressWishlistItem {
   available: boolean; // False for a product that is no longer sold.
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /** AliExpress product search — a keyword in, priced product rows out. */
   interface Unit {
     /**
@@ -14796,7 +14815,8 @@ interface aliexpressWishlistItem {
 
     /**
      * Lists what one AliExpress store sells, 50 a page, by the store's address or seller id:
-     * title, price in US dollars, rating, sold count and link. Takes a keyword and a sort. Also
+     * title, price in US dollars, rating, sold count and link. Takes a keyword and a sort, and
+     * turns pages: pass `coverage.nextCursor` back as `after` for the next, up to page 60. Also
      * returns the store's name and followers.
      */
     listStoreProducts(args: ListStoreProductsArgs): Promise<aliexpressStorePage>;
@@ -27511,7 +27531,7 @@ interface BingSearchResult {
   substituted: boolean; // true when any of the four checks below judged these
     // rows to answer a DIFFERENT query. The machine-readable
     // form of the verdict warnings states in prose
-  coverage: ListCoverage; // How much of Bing's ranking this is. Bing states no count, so `available` is null. Pass `coverage.nextCursor` back as `after` (same query) for the rows after these, leaving out every row already returned; null when Bing ran out of pages or only repeated rows already returned, the rows were substituted, or the walk reached the first 50 results.
+  coverage: ListCoverage; // How much of Bing's ranking this is. Bing states no count, so `available` is null. Pass `coverage.nextCursor` back as `after` (same query) for the rows after these, leaving out every row already returned; null when Bing ran out of pages, only repeated rows already returned, or the rows were substituted. It goes on past the first 50 results too, hundreds deep for most queries.
 }
 
 interface BingNewsSearchResult {
@@ -27671,15 +27691,15 @@ interface ListCoverage {
      * four it also replays page 1 — so a `limit` over 10 can still come back short, with a warning
      * saying whether the browser call failed or bing genuinely ran out of pages; never read a
      * short answer as a cap. `coverage.nextCursor` passed back as `after` reads on to the next
-     * rows of Bing's ranking, leaving out every row already returned, up to the first 50 results.
-     * THREE FURTHER LIMITS, present whatever `limit` is. (1) It NEVER returns an empty list — a
-     * query of three invented words came back with ten confident, unrelated rows, and a long-tail
-     * query (an obscure company name plus "pricing", say) can get the same substituted treatment.
-     * (2) It IGNORES search operators, so `site:reddit.com …` is not scoped to reddit. (3)
-     * MEASURED 2026-09-11, and the one that hits ordinary research: it answers a MULTI-WORD query
-     * by reducing it to the single most popular word in it and returning that word's results —
-     * "React useEffect dependency array" comes back as React's own homepage, and a nine-word query
-     * naming a company, a job and a protocol came back as the results for the one two-letter
+     * rows of Bing's ranking, leaving out every row already returned, the first 50 and those past
+     * them. THREE FURTHER LIMITS, present whatever `limit` is. (1) It NEVER returns an empty list
+     * — a query of three invented words came back with ten confident, unrelated rows, and a
+     * long-tail query (an obscure company name plus "pricing", say) can get the same substituted
+     * treatment. (2) It IGNORES search operators, so `site:reddit.com …` is not scoped to reddit.
+     * (3) MEASURED 2026-09-11, and the one that hits ordinary research: it answers a MULTI-WORD
+     * query by reducing it to the single most popular word in it and returning that word's results
+     * — "React useEffect dependency array" comes back as React's own homepage, and a nine-word
+     * query naming a company, a job and a protocol came back as the results for the one two-letter
      * acronym in it. Quoting the proper noun, shortening the query and site-scoping it were all
      * tried and all returned the identical substituted set, so rewriting the query does not help.
      * `warnings` flags five shapes. Four read the words: no row sharing a single word with the
@@ -37645,6 +37665,136 @@ interface GetListingArgs {
      * price badge, accident/owner history, dealer. Nationwide, first 24.
      */
     searchUsedCars(args: SearchUsedCarsArgs): Promise<CarfaxSearchResult>;
+  }
+}
+
+declare namespace BowmarkProvider_cargurus {
+  // ── CarGurus — the unit's own declarations, verbatim ──
+interface CargurusSearchArgs {
+  make?: string;
+  model?: string;
+  zip?: string;
+  distanceMiles?: number; // needs zip; default 50
+  minPrice?: number; // USD
+  maxPrice?: number; // USD
+  minYear?: number;
+  maxYear?: number;
+  maxMileage?: number;
+  sort?: "best" | "price_low" | "price_high" | "mileage_low" | "nearest" | "year_new";
+  page?: number;
+}
+
+interface CargurusListingRow {
+  id: string; // listing number
+  url: string;
+  title: string;
+  year: number | null;
+  make: string | null;
+  model: string | null;
+  trim: string | null;
+  price: number | null; // USD, before dealer fees
+  priceWithFees: number | null;
+  marketPrice: number | null; // what CarGurus reckons the car is worth
+  dealRating: string | null;
+  mileageMiles: number | null;
+  vin: string | null;
+  exteriorColor: string | null;
+  transmission: string | null;
+  drivetrain: string | null;
+  fuelType: string | null;
+  city: string | null;
+  state: string | null;
+  sellerName: string | null;
+  sellerType: string | null;
+  daysOnMarket: number | null;
+  distanceMiles: number | null; // from zip
+  imageUrl: string | null;
+  sponsored: boolean; // a paid placement, listed after the sorted rows
+}
+
+interface CargurusSearchPage {
+  results: CargurusListingRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  sort: string;
+}
+
+interface CargurusGetArgs {
+  id?: string; // listing number; give id or url
+  url?: string;
+}
+
+interface CargurusListing {
+  id: string; // listing number
+  url: string;
+  title: string;
+  year: number | null;
+  make: string | null;
+  model: string | null;
+  trim: string | null;
+  price: number | null; // USD, before dealer fees
+  priceWithFees: number | null;
+  marketPrice: number | null; // what CarGurus reckons the car is worth
+  dealRating: string | null;
+  mileageMiles: number | null;
+  vin: string | null;
+  exteriorColor: string | null;
+  transmission: string | null;
+  drivetrain: string | null;
+  fuelType: string | null;
+  city: string | null;
+  state: string | null;
+  sellerName: string | null;
+  sellerType: string | null;
+  daysOnMarket: number | null;
+  status: string | null;
+  bodyType: string | null;
+  condition: string | null;
+  certified: boolean;
+  msrp: number | null; // the trim's price when new
+  stockNumber: string | null;
+  interiorColor: string | null;
+  engine: string | null;
+  mpgCity: number | null;
+  mpgHighway: number | null;
+  accidentCount: number | null;
+  ownerCount: number | null;
+  salvage: boolean;
+  theftTitle: boolean;
+  lemon: boolean;
+  frameDamaged: boolean;
+  rentalFleet: boolean;
+  features: string[];
+  description: string | null;
+  images: string[];
+  sellerPhone: string | null; // dealers only
+  sellerStreet: string | null; // dealers only
+  zip: string | null;
+  sellerRating: number | null;
+  sellerReviewCount: number | null;
+}
+
+  /**
+   * CarGurus (cargurus.com), US used and new cars for sale: search by make, model, ZIP, price,
+   * year and mileage, with CarGurus's deal rating, and read one listing with its history, price
+   * and dealer.
+   */
+  interface Unit {
+    /**
+     * Search cars for sale on cargurus.com by make, model, ZIP and radius, price, year and
+     * mileage; sort by best deal match, price, mileage, distance or year. Gives price, CarGurus
+     * deal rating, mileage, VIN and dealer.
+     */
+    searchListings(args?: CargurusSearchArgs): Promise<CargurusSearchPage>;
+
+    /**
+     * Read one cargurus.com car listing by number or link: price with and without fees, deal
+     * rating, accident and owner history, features, description, photos and seller.
+     */
+    getListing(args: CargurusGetArgs): Promise<CargurusListing>;
   }
 }
 
@@ -47699,6 +47849,7 @@ interface ListArticlesByAuthorArgs {
 interface ListVideosByCategoryArgs {
   category?: string; // a video page slug or URL: "video" (default, the video hub), "latest-video", "video-ceo-interviews", "digital-original"
   limit?: number; // newest first; default every video CNBC serves for the page, ~200
+  after?: string; // coverage.nextCursor of an earlier answer for the same category
 }
 
 interface GetVideoArgs {
@@ -47922,7 +48073,9 @@ interface ListCoverage {
      * Lists CNBC videos from a video page (the video hub by default, or latest video, CEO
      * interviews, digital originals), newest first — title, link, description, duration in
      * seconds, show and thumbnail. Every video CNBC serves for the page (its newest ~200) unless
-     * `limit` asks for fewer.
+     * `limit` asks for fewer. The array also carries `coverage`: pass `coverage.nextCursor` back
+     * as `after` for the older ones, up to the 229th, where CNBC's own list ends; `search` finds
+     * older videos.
      */
     listVideosByCategory(args?: ListVideosByCategoryArgs): Promise<cnbc_comListItem[]>;
 
@@ -52248,7 +52401,7 @@ interface crtcListQuery {
   status?: "open" | "closed";
   sector?: string; // "telecom", "broadcasting"
   type?: string; // "Part 1", "tariff", "notice of consultation"
-  query?: string; // words in id, subject, applicant or city
+  query?: string; // all whole words in id, title, subject, applicant, city or province
   year?: number;
   limit?: number; // default 50, max 500
   after?: string; // coverage.nextCursor of an earlier answer for the same filters
@@ -52279,7 +52432,9 @@ interface ListCoverage {
      * List CRTC public proceedings newest first, as on
      * applications.crtc.gc.ca/portail-portal/eng/listes-lists/public-proceedings/18. Filter by {
      * status: "open" | "closed", sector, type, query, year, limit, after }; pass
-     * `coverage.nextCursor` back as `after` for the next ones
+     * `coverage.nextCursor` back as `after` for the next ones. The feed often leaves province,
+     * city, applicant and licenceCategory empty. Use query for province mentions (BC or British
+     * Columbia) and exact decimals in listing text, not linked documents.
      */
     listPublicProceedings(query?: crtcListQuery): Promise<crtcListResult>;
 
@@ -62977,9 +63132,9 @@ interface DoordashRetailSearch {
      * and why it stopped; DoorDash states no total): an address-scoped search pages DoorDash's own
      * feed, so pass `rows.coverage?.nextCursor` back as `after`, with the same query and address,
      * for the next stores, none repeated; null at the feed's end. A search with no delivery place
-     * reads one results page, so a short list there is DoorDash's first screen and has no cursor.
-     * `coverage` does not survive `JSON.stringify(rows)`, so read it before returning the rows.
-     * Read-only.
+     * reads the results page in the caller's own Chrome: its first answer is the page's first
+     * screen, and the same cursor gives the rest of its list. `coverage` does not survive
+     * `JSON.stringify(rows)`, so read it before returning the rows. Read-only.
      */
     search(args: DoordashSearchArgs): Promise<DoordashSearchResult[]>;
 
@@ -70769,6 +70924,7 @@ interface FacebookEventSummary {
 interface GetMarketplaceListingsArgs {
   query: string;
   city?: string; // same as browseMarketplace's
+  after?: string; // coverage.nextCursor of an earlier answer for the same query and city
 }
 
 interface FacebookMarketplaceListing {
@@ -71112,8 +71268,9 @@ interface ListCoverage {
 
     /**
      * Search Facebook Marketplace listings by keyword — logged out when a city is given, otherwise
-     * the caller's own session. With a city it reads the first page of the search, and `coverage`
-     * on the array says whether Facebook has more.
+     * the caller's own signed-in session. With a city it gives the first page of the search (about
+     * 15 listings); pass `coverage.nextCursor` back as `after`, with the same query and city, for
+     * the 25 or so after them, and so on until it is null.
      */
     getMarketplaceListings(args: GetMarketplaceListingsArgs): Promise<FacebookMarketplaceListing[]>;
 
@@ -94060,8 +94217,9 @@ interface HiltonSearchHotelsArgs {
   rooms?: HiltonRoomGuests[]; // Default one room, 1 adult.
   specialRates?: HiltonSpecialRates;
   currency?: string; // ISO 4217 for prices, default "USD".
-  sort?: "distance" | "priceLow" | "priceHigh" | "pointsLow" | "pointsHigh" | "rating" | "brand"; // Default distance (Hilton's own order).
+  sort?: "distance" | "priceLow" | "priceHigh" | "pointsLow" | "pointsHigh" | "rating" | "brand"; // Default distance (Hilton's own order). Orders the hotels of one answer: past 150 the next answer is sorted by itself.
   filters?: { brands?: string[] /* Brand names ("Hampton") or codes ("HP"). */; amenities?: string[] /* Facet ids ("freeBreakfast", "pool"…) or names. */; price?: { min?: number; max?: number } /* On fromPrice; a hotel with no price is filtered out. */; maxPoints?: number /* Upper bound on fromPoints. */; experiences?: ("allInclusive" | "beach" | "boutique" | "golf" | "luxury" | "resort")[] };
+  after?: string; // coverage.nextCursor of an earlier answer, with the same other arguments: the next hotels out from the place.
 }
 
 interface HiltonHotelCard {
@@ -94085,9 +94243,9 @@ interface HiltonHotelCard {
 
 interface HiltonSearchHotelsResult {
   query: { place: string | null /* The place Hilton matched. */; dates: { checkIn: string; checkOut: string } | null; currency: string };
-  totalCount: number; // Hotels Hilton lists for the place, before filters.
+  totalCount: number; // Hotels Hilton lists for the place, before filters. The first answer counts to 150; one read by `after` gives Hilton's whole count where it has one, else the hotels read so far.
   hotels: HiltonHotelCard[];
-  facets: { group: "amenities" | "brands" | "experiences"; id: string; label: string; count: number }[];
+  facets: { group: "amenities" | "brands" | "experiences"; id: string; label: string; count: number }[]; // Counted over the up to 150 hotels of this answer, before filters.
   warnings: string[];
   coverage: ListCoverage;
 }
@@ -94397,12 +94555,12 @@ interface HiltonReservation {
 
     /**
      * Searches Hilton hotels around a place (text or a suggestPlaces id) the way hilton.com's
-     * "Where to?" search does: every hotel in the place's bounds, nearest first (up to 150, with
-     * no page after them: `coverage` says when there are more, so narrow the place), with brand,
-     * address, distance, Hilton guest rating, amenities, Points Explorer's lowest points per
-     * night, and for dates the lowest nightly price with taxes, the stay total, the rate's name
-     * and availability; rooms/guests, special rates (AAA, senior, government, travel agent,
-     * points, promo/group/corporate codes), currency, sort and
+     * "Where to?" search does: every hotel in the place's bounds, nearest first, 150 an answer (a
+     * state or a country has more: pass `coverage.nextCursor` back as `after` with the same
+     * arguments for the next ones), with brand, address, distance, Hilton guest rating, amenities,
+     * Points Explorer's lowest points per night, and for dates the lowest nightly price with
+     * taxes, the stay total, the rate's name and availability; rooms/guests, special rates (AAA,
+     * senior, government, travel agent, points, promo/group/corporate codes), currency, sort and
      * brand/amenity/price/points/experience filters, plus facet counts.
      */
     searchHotels(args: HiltonSearchHotelsArgs): Promise<HiltonSearchHotelsResult>;
@@ -94462,7 +94620,7 @@ interface HiltonReservation {
      * pages (no browser): name, brand, address, coordinates, phone, guest rating, lowest
      * advertised rate and the slug the other functions take. Returns the 20 properties nearest the
      * place's centre at most: `coverage` says whether that is all of them, and searchHotels lists
-     * up to 150.
+     * every one.
      */
     findHotels(args: HiltonFindHotelsArgs): Promise<HiltonHotelSearch>;
 
@@ -102761,6 +102919,7 @@ interface GetJobDetailsArgs {
 
 interface IndeedSearchCompaniesArgs {
   query: string;
+  location?: string; // a city, state or ZIP code ("Chicago, IL"); Indeed ignores a place it does not know
   limit?: number; // default: all Indeed shows, at most 50
   after?: string; // `coverage.nextCursor` of an earlier answer cut by `limit`
 }
@@ -102940,8 +103099,8 @@ interface IndeedSalaryDetails {
      * Searches Indeed's own company directory by name or keyword and returns each match's rating,
      * review count, sectors and its own `/cmp/…` page URLs (jobs, reviews, salaries), off the
      * site's own results page. `sectors` is `[]` when the site's own card carries none. Indeed
-     * shows the first 50 matches and no page after them; `coverage` on the array says when it
-     * stopped there.
+     * shows the first 50 matches and no page after them: `coverage` on the array says when it
+     * stopped there, and a `location` brings the companies of that place.
      */
     searchCompanies(args: IndeedSearchCompaniesArgs): Promise<IndeedCompanyResult[]>;
 
@@ -143093,7 +143252,7 @@ interface OpenTableSearchArgs {
   partySize?: number; // 1-20, default 2
   latitude?: number; // where to search around, needed for a cuisine or dish; orders same-name restaurants nearest first
   longitude?: number;
-  after?: string; // coverage.nextCursor of the answer before, for the same search with the same latitude and longitude
+  after?: string; // coverage.nextCursor of the answer before, with the same arguments; without a point it goes on in the city OpenTable picked
 }
 
 interface OpenTableSearchResult {
@@ -143187,11 +143346,11 @@ interface ListCoverage {
      * and party limit are null there; `checkAvailability` returns them). A query that names no
      * restaurant (a cuisine, a dish) is answered from OpenTable's search page, with those fields
      * filled. That page holds 50 restaurants: `coverage` says how many OpenTable counts, and
-     * `coverage.nextCursor` passed back as `after`, with the same point, gives the next 50. It
-     * returns no times; pass a row's `restaurantId` to `checkAvailability` for those. Pass
-     * `latitude`/`longitude` to put the restaurants nearest that point first: without them a
-     * cuisine or dish is searched in a city OpenTable picks, named in `warnings`. A real browser
-     * load, so expect 10-30 s.
+     * `coverage.nextCursor` passed back as `after`, with the same arguments, gives the next 50
+     * (around the same point, given or not). It returns no times; pass a row's `restaurantId` to
+     * `checkAvailability` for those. Pass `latitude`/`longitude` to put the restaurants nearest
+     * that point first: without them a cuisine or dish is searched in a city OpenTable picks,
+     * named in `warnings`. A real browser load, so expect 10-30 s.
      */
     search(args: string | OpenTableSearchArgs): Promise<OpenTableSearchResult>;
 
@@ -148163,6 +148322,7 @@ interface PhenomBoard {
 interface PhenomListOptions {
   query?: string; // Phenom's fuzzy keyword search
   maxJobs?: number; // default 500, at most 2000
+  after?: string; // coverage.nextCursor of the last answer
 }
 
 interface ListCoverage {
@@ -148181,13 +148341,12 @@ interface ListCoverage {
    */
   interface Unit {
     /**
-     * Open jobs on one Phenom careers site, live, read 500 at a time (split by the board
-     * categories when bigger, so no job is missed or repeated) until `maxJobs` (default 500, at
-     * most 2000). There is no cursor (the site keeps no stable order): the rest of a cut list is
-     * reached with a larger `maxJobs` or a narrower `query`, and `coverage` says whether it was
-     * cut. `company` is the careers-site URL ("https://jobs.bswhealth.com/us/en"); `query` is
-     * Phenom's own keyword search, which is fuzzy (it also matches skills), so filter titles
-     * after. Throws, caller-fixable, when the host is not a Phenom careers site.
+     * Open jobs on one Phenom careers site, live, `maxJobs` at a time (default 500, at most 2000);
+     * go on with `after: coverage.nextCursor`, which repeats no job. The site serves the first
+     * 9,500 jobs of a list: a narrower `query` reaches the others of a bigger one. `company` is
+     * the careers-site URL ("https://jobs.bswhealth.com/us/en"); `query` is Phenom's own keyword
+     * search, which is fuzzy (it also matches skills), so filter titles after. Throws,
+     * caller-fixable, when the host is not a Phenom careers site.
      */
     listJobs(company: string, options?: PhenomListOptions): Promise<PhenomBoard>;
   }
@@ -156072,6 +156231,12 @@ interface QuoraPostedComment {
   commentId: string;
 }
 
+interface QuoraFollow {
+  kind: "person" | "space" | "topic";
+  id: string;
+  following: boolean;
+}
+
 interface QuoraUpvote {
   answerId: string;
   upvoted: boolean;
@@ -156192,6 +156357,13 @@ interface QuoraUpvote {
      * caller signed in to Quora.
      */
     postComment(args: {url: string, text: string}, opts?: ConnectionOption): Promise<QuoraPostedComment>;
+
+    /**
+     * Follows a person, topic or Space as the signed-in caller, taking { url }: a profile url, a
+     * topic url or a Space's home url. A followed person is notified. Needs the caller signed in
+     * to Quora.
+     */
+    followEntity(args: {url: string}, opts?: ConnectionOption): Promise<QuoraFollow>;
 
     /**
      * Upvotes an answer as the signed-in caller, taking { url }, the answer's own link. The
@@ -168561,6 +168733,7 @@ interface ShopAppStore {
   rating: number | null;
   reviewCount: number | null;
   followerCount: number | null;
+  collections: { id: string; title: string; url: string }[];
   warnings: string[];
 }
 
@@ -169313,8 +169486,8 @@ interface ShopAppSharedList {
 
     /**
      * One store's Shop page by its handle (shop.app/m/<handle>) or a product id from that store:
-     * name, logo, description, rating, follower count, and the collection titles the store
-     * publishes.
+     * name, logo, description, rating, follower count, and the collections the store lists with
+     * their ids.
      */
     getStore(input: string): Promise<ShopAppStore>;
 
@@ -169348,7 +169521,7 @@ interface ShopAppSharedList {
 
     /**
      * The products in one of a store's named collections ("Best Sellers", "Sugar-Free") — pass a
-     * store handle plus the collection id from getStore's collection titles, or the full
+     * store handle plus an id from getStore's collections, or the full
      * shop.app/m/<handle>/collections/<id>/<slug> url.
      */
     getStoreCollection(handleOrUrl: string, collectionId?: string): Promise<ShopAppStoreCollection>;
@@ -188912,9 +189085,9 @@ interface ListCoverage {
      * unsigned `/api/comment/list/` endpoint straight off the video id, no page fetch and no
      * request signature. 20 at a time (`limit` up to 100); pass `coverage.nextCursor` back as
      * `after`, with the same video, for the next ones. `coverage.available` is TikTok's own count,
-     * replies included, and TikTok stops listing a video with thousands of comments long before
-     * it. Returns { comments, warnings, coverage }; a warning says when the answer came back short
-     * or from a fallback.
+     * replies included; it leaves some comments out of the list, so the list can end short of it.
+     * Returns { comments, warnings, coverage }; a warning says when the answer came back short or
+     * from a fallback.
      */
     listComments(args: ListCommentsArgs): Promise<tiktokCommentList>;
 
@@ -212157,8 +212330,8 @@ interface YelpNearbyArgs {
   term?: string; // e.g. "coffee" — Yelp's own find_desc
   sortBy?: "distance" | "best_match"; // default "distance", or "best_match" when a term is given. "distance" returns the businesses Yelp itself lists for that distance (the square its own Distance filter searches, about 0.68 of the radius each side), each page sorted nearest first; offset pages through Yelp's own positions
   limit?: number; // default 10, clamped to [1, 20] (20 reads two Yelp pages together)
-  offset?: number; // pass nextOffset for the next page. Yelp reorders its list a little between calls, so a later page can repeat a few rows of an earlier one (measured 5-11 of 60 over 3 pages): dedupe by id. Yelp lists at most 240 positions, so an offset of 240 or more answers an empty page. Several categories (or food, searched as its subcategories) page together, the offset counting rows served, to about offset 100 for two categories (40 for food) at a limit of 20; deeper, page each category with its own call
-  after?: string; // `coverage.nextCursor` from the previous page, passed back unchanged (the next page's offset; same as passing offset)
+  offset?: number; // pass nextOffset for the next page. Yelp reorders its list a little between calls, so a later page can repeat a few rows of an earlier one (measured 5-11 of 60 over 3 pages): dedupe by id. Yelp lists at most 238 positions, so an offset past them answers an empty page. Several categories (or food, searched as its subcategories) page together, the offset counting rows served, to about offset 100 for two categories (40 for food) at a limit of 20; `after` goes on deeper
+  after?: string; // `coverage.nextCursor` from the previous page, passed back unchanged with the same arguments; reads on where no offset does
   details?: boolean; // default true. false answers faster (~1 s) from Yelp's search alone: rows keep id, name, categories (alias + title), coordinates, distance, rating, reviewCount, city and photo, with null phone and street address. Only the rare browser fallback also leaves coordinates and distance null
 }
 
@@ -212186,7 +212359,7 @@ interface YelpNearbyPage {
   nextOffset: number | null;
   region: { center: YelpCoordinates };
   warnings: string[];
-  coverage: ListCoverage; // how much of Yelp's list this page is: `nextCursor` (pass back as `after`) while Yelp has more; `stopReason: "source-cap"` with no cursor when Yelp's 240-position cap ends the list before its total (narrow the radius or categories); `complete` when Yelp listed everything it counted
+  coverage: ListCoverage; // how much of Yelp's list this page is: `nextCursor` (pass back as `after`) while Yelp has more; `stopReason: "source-cap"` with no cursor when Yelp's cap of 238 positions ends the list before its total (narrow the radius or categories); `complete` when Yelp listed everything it counted
 }
 
 interface YelpBusiness {
@@ -212555,12 +212728,13 @@ interface YelpReviewPosted {
      * within a radius in meters, optionally narrowed by category aliases (e.g. pizza, thai) and a
      * search term, sorted by distance or Yelp's best match, up to 20 per call (two Yelp pages read
      * together), paged by passing `coverage.nextCursor` back as `after` (or `offset`;
-     * `coverage.stopReason` says whether Yelp listed everything, or hit its own 240-result cap),
-     * and `details: false` for a lighter, faster answer (~1 s) that keeps coordinates and distance
-     * but drops phone and street address. Every row carries Yelp's own business id (getBusiness
-     * takes it), alias, name, categories (alias and title), coordinates, address (street, city,
-     * state, ZIP, country, display lines), distance in meters from the point, a closed flag,
-     * rating, review count, price, phone, photo and url, all from one call. Read-only.
+     * `coverage.stopReason` says whether Yelp listed everything, or hit its own cap of 238 results
+     * a search), and `details: false` for a lighter, faster answer (~1 s) that keeps coordinates
+     * and distance but drops phone and street address. Every row carries Yelp's own business id
+     * (getBusiness takes it), alias, name, categories (alias and title), coordinates, address
+     * (street, city, state, ZIP, country, display lines), distance in meters from the point, a
+     * closed flag, rating, review count, price, phone, photo and url, all from one call.
+     * Read-only.
      */
     searchNearby(args: YelpNearbyArgs): Promise<YelpNearbyPage>;
 
@@ -1259263,6 +1259437,7 @@ interface BowmarkProviders {
   careem: BowmarkProvider_careem.Unit;
   carepatrol: BowmarkProvider_carepatrol.Unit;
   carfax: BowmarkProvider_carfax.Unit;
+  cargurus: BowmarkProvider_cargurus.Unit;
   carlsgolfland: BowmarkProvider_carlsgolfland.Unit;
   carmax: BowmarkProvider_carmax.Unit;
   carmelrealtycompany: BowmarkProvider_carmelrealtycompany.Unit;

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: cc8f58c11cdc1bc5af2596396595add0a7a18da6f8a9368b6f9674a7eb2a1fb7
-# 103 capabilities, 1381 providers, 8831 typed functions, 20 refused.
+# Manifest version: be2c63d6febecd2a48a257f8e9836a4c94047c85b44146ad0670977b1e5038a0
+# 103 capabilities, 1382 providers, 8834 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -571,6 +571,7 @@ class Cap_browser_agent_FinishBrowserResult_Out(TypedDict):
     status: Literal["running"] | Literal["needs_input"] | Literal["idle"] | Literal["failed"] | Literal["stopped"] | Literal["closed"]
     found: bool
     result: Any
+    verified: Literal[False]
     warnings: list[str]
 
 class Cap_browser_agent_StopBrowserAgentResult_Out(TypedDict):
@@ -4132,6 +4133,7 @@ class Cap_tariff_TariffEntry_Out(TypedDict):
     specialRate: str
     otherRate: str
     units: list[str]
+    footnotes: list[str]
 
 class Cap_text_to_speech_SynthesizeOptions_In(TypedDict):
     voiceId: NotRequired[str]
@@ -9989,6 +9991,7 @@ class Prv_aliexpress_ListStoreProductsArgs_In(TypedDict):
     query: NotRequired[str]
     sort: NotRequired[Literal["best_match"] | Literal["top_sales"] | Literal["price_low"] | Literal["price_high"]]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_aliexpress_aliexpressStorePage_Out(TypedDict):
     store: Prv_aliexpress_aliexpressStoreInfo_Out | None
@@ -9998,6 +10001,7 @@ class Prv_aliexpress_aliexpressStorePage_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
+    coverage: Prv_aliexpress_ListCoverage_Out
 
 class Prv_aliexpress_aliexpressStoreProduct_Out(TypedDict):
     id: str
@@ -10010,6 +10014,14 @@ class Prv_aliexpress_aliexpressStoreProduct_Out(TypedDict):
     free_shipping: NotRequired[bool]
     image: NotRequired[str]
     url: str
+
+class Prv_aliexpress_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_aliexpress_ListCartArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -25358,6 +25370,108 @@ class Prv_carfax_CarfaxSearchResult_Out(TypedDict):
     searchUrl: str
     listings: list[Prv_carfax_CarfaxListing_Out]
 
+class Prv_cargurus_CargurusSearchArgs_In(TypedDict):
+    make: NotRequired[str]
+    model: NotRequired[str]
+    zip: NotRequired[str]
+    distanceMiles: NotRequired[float]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    minYear: NotRequired[float]
+    maxYear: NotRequired[float]
+    maxMileage: NotRequired[float]
+    sort: NotRequired[Literal["best"] | Literal["price_low"] | Literal["price_high"] | Literal["mileage_low"] | Literal["nearest"] | Literal["year_new"]]
+    page: NotRequired[float]
+
+class Prv_cargurus_CargurusSearchPage_Out(TypedDict):
+    results: list[Prv_cargurus_CargurusListingRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    sort: str
+
+class Prv_cargurus_CargurusListingRow_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    year: float | None
+    make: str | None
+    model: str | None
+    trim: str | None
+    price: float | None
+    priceWithFees: float | None
+    marketPrice: float | None
+    dealRating: str | None
+    mileageMiles: float | None
+    vin: str | None
+    exteriorColor: str | None
+    transmission: str | None
+    drivetrain: str | None
+    fuelType: str | None
+    city: str | None
+    state: str | None
+    sellerName: str | None
+    sellerType: str | None
+    daysOnMarket: float | None
+    distanceMiles: float | None
+    imageUrl: str | None
+    sponsored: bool
+
+class Prv_cargurus_CargurusGetArgs_In(TypedDict):
+    id: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_cargurus_CargurusListing_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    year: float | None
+    make: str | None
+    model: str | None
+    trim: str | None
+    price: float | None
+    priceWithFees: float | None
+    marketPrice: float | None
+    dealRating: str | None
+    mileageMiles: float | None
+    vin: str | None
+    exteriorColor: str | None
+    transmission: str | None
+    drivetrain: str | None
+    fuelType: str | None
+    city: str | None
+    state: str | None
+    sellerName: str | None
+    sellerType: str | None
+    daysOnMarket: float | None
+    status: str | None
+    bodyType: str | None
+    condition: str | None
+    certified: bool
+    msrp: float | None
+    stockNumber: str | None
+    interiorColor: str | None
+    engine: str | None
+    mpgCity: float | None
+    mpgHighway: float | None
+    accidentCount: float | None
+    ownerCount: float | None
+    salvage: bool
+    theftTitle: bool
+    lemon: bool
+    frameDamaged: bool
+    rentalFleet: bool
+    features: list[str]
+    description: str | None
+    images: list[str]
+    sellerPhone: str | None
+    sellerStreet: str | None
+    zip: str | None
+    sellerRating: float | None
+    sellerReviewCount: float | None
+
 class Prv_carlsgolfland_CglProductSummary_Out(TypedDict):
     urlKey: str
     sku: str
@@ -32374,6 +32488,7 @@ class Prv_cnbc_com_cnbc_comVideo_Out_mp4_item_Out(TypedDict):
 class Prv_cnbc_com_ListVideosByCategoryArgs_In(TypedDict):
     category: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_cnbc_com_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -48682,6 +48797,7 @@ class Prv_facebook_FacebookEventSummary_Out(TypedDict):
 class Prv_facebook_GetMarketplaceListingsArgs_In(TypedDict):
     query: str
     city: NotRequired[str]
+    after: NotRequired[str]
 
 class Prv_facebook_FacebookMarketplaceListing_Out(TypedDict):
     id: str
@@ -64380,6 +64496,7 @@ class Prv_hilton_HiltonSearchHotelsArgs_In(TypedDict):
     currency: NotRequired[str]
     sort: NotRequired[Literal["distance"] | Literal["priceLow"] | Literal["priceHigh"] | Literal["pointsLow"] | Literal["pointsHigh"] | Literal["rating"] | Literal["brand"]]
     filters: NotRequired[Prv_hilton_HiltonSearchHotelsArgs_In_filters_In]
+    after: NotRequired[str]
 
 class Prv_hilton_HiltonSearchHotelsArgs_In_dates_In(TypedDict):
     checkIn: str
@@ -71277,6 +71394,7 @@ class Prv_indeed_IndeedJobDetails_Out(TypedDict):
 
 class Prv_indeed_IndeedSearchCompaniesArgs_In(TypedDict):
     query: str
+    location: NotRequired[str]
     limit: NotRequired[float]
     after: NotRequired[str]
 
@@ -102669,6 +102787,7 @@ class Prv_pgatour_PgaTourPlayerHit_Out(TypedDict):
 class Prv_phenom_PhenomListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_phenom_PhenomBoard_Out(TypedDict):
     boardUrl: str
@@ -108169,6 +108288,14 @@ class Prv_quora_postComment_args_In(TypedDict):
 class Prv_quora_QuoraPostedComment_Out(TypedDict):
     answerId: str
     commentId: str
+
+class Prv_quora_followEntity_args_In(TypedDict):
+    url: str
+
+class Prv_quora_QuoraFollow_Out(TypedDict):
+    kind: Literal["person"] | Literal["space"] | Literal["topic"]
+    id: str
+    following: bool
 
 class Prv_quora_upvoteAnswer_args_In(TypedDict):
     url: str
@@ -117128,7 +117255,13 @@ class Prv_shop_app_ShopAppStore_Out(TypedDict):
     rating: float | None
     reviewCount: float | None
     followerCount: float | None
+    collections: list[Prv_shop_app_ShopAppStore_Out_collections_item_Out]
     warnings: list[str]
+
+class Prv_shop_app_ShopAppStore_Out_collections_item_Out(TypedDict):
+    id: str
+    title: str
+    url: str
 
 class Prv_shop_app_listStoreProducts_options_In(TypedDict):
     first: NotRequired[float]
@@ -150334,11 +150467,12 @@ class Cap_browser_agent(Protocol):
         """
 
     async def finish(self, id: str, result: Any | None = None, /) -> Cap_browser_agent_FinishBrowserResult_Out:
-        """Ends a browser from `open` with what it got: `finish(id, result)` closes the browser
-        (same as `stop`) and records against the failed run whether the browser got it (`found`:
-        any non-empty `result`; pass `null` when it did not). The failed run itself still reads
-        as it did: present `result` as what the Bowmark browser found after the function fell
-        short, never as the function's own answer. Returns `result` unchanged.
+        """Ends a browser from `open` with the caller's result: `finish(id, result)` closes the
+        browser (same as `stop`) and records whether the caller supplied a non-empty result
+        (`found`). It returns `verified: false` because Bowmark does not check that result
+        against the page. Treat it as caller-reported data; inspect the page text or other
+        evidence before relying on it. Pass `null` when the browser did not get an answer. The
+        failed run itself still reads as it did.
         """
 
     async def stop(self, id: str, /) -> Cap_browser_agent_StopBrowserAgentResult_Out:
@@ -152214,44 +152348,46 @@ class Cap_search(Protocol):
         query (an obscure company name plus "pricing", say) can come back with ten confident
         rows about something else entirely. (2) It IGNORES operators. Rows that break a `site:`
         or `-site:` of yours are taken off here and DuckDuckGo, which can keep to them, is asked
-        instead. A Bing page those rows leave short is filled from its next page. When none of a
-        Bing page's rows shows a phrase you quoted (in its title, snippet or address),
+        instead. A Bing page those rows leave short is filled from its next page, and one with
+        no next page from DuckDuckGo (a warning names the shorter query those rows answer). When
+        none of a Bing page's rows shows a phrase you quoted (in its title, snippet or address),
         DuckDuckGo is asked too; if it has none either, Bing's rows come back with a warning
-        naming the phrase. (3) MEASURED 2026-09-11, AND THE ONE THAT HITS ORDINARY RESEARCH: it
-        answers a MULTI-WORD query by reducing it to the single most popular word in it and
-        returning that word's results. "React useEffect dependency array" comes back as React's
-        own homepage, and a nine-word query naming a company, a job and a protocol came back as
-        the results for the one two-letter acronym in it. Quoting the proper noun, shortening
-        the query and site-scoping it were all tried on the same queries and all returned the
-        identical substituted set, so rewriting the query does not help — search the ONE thing
-        you most need, or read a URL you already know. `warnings` flags five shapes. Four read
-        the words: no row sharing a single word with the query, every row matching only a
-        generic word like "pricing" while the subject you named is absent, or fewer than half
-        the query's subject words appearing anywhere in the results, or a NAME you gave (a
-        place, a person, a brand) that no row carries — "coffee shops in Lisbon" comes back as
-        coffee shops wherever the exit is (measured 2026-10-27). The fifth reads the engine's
-        own behaviour and is the reliable one: the query is asked TWICE down the same exit, and
-        an answer that comes back different the second time is a random decoy rather than a bad
-        ranking — measured 2026-09-12, an answerable query repeats identically while an
-        unanswerable one returns a fresh unrelated set every time. A partially-relevant
-        substitution is still not caught. When every engine fails this THROWS rather than
-        returning zero rows, because no engine reached is not the same as nothing found. A
-        Google zero is asked twice before it is believed, then Bing and DuckDuckGo are asked;
-        zero rows that still stand carry a warning saying to retry, because a Google zero has
-        been measured to be transient. Google often serves only 7 rows on its first page: when
-        it answers fewer than `limit` but at least half a page, its second page is read too (one
-        more metered ask, and one for its third when `limit` is over 10: a page holds at most
-        10) and its new rows are appended, and the run's `notes` say how many came from it. An
-        empty second page is asked once more before it is believed, and a page still short of
-        `limit` says so, and why, in `notes`. Google reads every word as required, so a query
-        padded with generic words ("alternatives comparison forum discussions") can answer 1-2
-        rows: when Google answers under half of `limit` and the query carries two or more such
-        words, it is asked once more without them, the new rows follow yours, and an advisory
-        warning names the wider query they answer. A DuckDuckGo page has no second page behind
-        it, so one short of `limit` is filled the same way. One page at a time:
-        `coverage.nextCursor` passed back as `after` reads the next one from the engine that
-        answered, never from another, and costs what page one does. DuckDuckGo's answer has no
-        page after it.
+        naming the phrase. Where Bing had no row at all (every one off your `site:`), the rows
+        for the same words without quotes are given, with the same warning. (3) MEASURED
+        2026-09-11, AND THE ONE THAT HITS ORDINARY RESEARCH: it answers a MULTI-WORD query by
+        reducing it to the single most popular word in it and returning that word's results.
+        "React useEffect dependency array" comes back as React's own homepage, and a nine-word
+        query naming a company, a job and a protocol came back as the results for the one
+        two-letter acronym in it. Quoting the proper noun, shortening the query and site-scoping
+        it were all tried on the same queries and all returned the identical substituted set, so
+        rewriting the query does not help — search the ONE thing you most need, or read a URL
+        you already know. `warnings` flags five shapes. Four read the words: no row sharing a
+        single word with the query, every row matching only a generic word like "pricing" while
+        the subject you named is absent, or fewer than half the query's subject words appearing
+        anywhere in the results, or a NAME you gave (a place, a person, a brand) that no row
+        carries — "coffee shops in Lisbon" comes back as coffee shops wherever the exit is
+        (measured 2026-10-27). The fifth reads the engine's own behaviour and is the reliable
+        one: the query is asked TWICE down the same exit, and an answer that comes back
+        different the second time is a random decoy rather than a bad ranking — measured
+        2026-09-12, an answerable query repeats identically while an unanswerable one returns a
+        fresh unrelated set every time. A partially-relevant substitution is still not caught.
+        When every engine fails this THROWS rather than returning zero rows, because no engine
+        reached is not the same as nothing found. A Google zero is asked twice before it is
+        believed, then Bing and DuckDuckGo are asked; zero rows that still stand carry a warning
+        saying to retry, because a Google zero has been measured to be transient. Google often
+        serves only 7 rows on its first page: when it answers fewer than `limit` but at least
+        half a page, its second page is read too (one more metered ask, and one for its third
+        when `limit` is over 10: a page holds at most 10) and its new rows are appended, and the
+        run's `notes` say how many came from it. An empty second page is asked once more before
+        it is believed, and a page still short of `limit` says so, and why, in `notes`. Google
+        reads every word as required, so a query padded with generic words ("alternatives
+        comparison forum discussions") can answer 1-2 rows: when Google answers under half of
+        `limit` and the query carries two or more such words, it is asked once more without
+        them, the new rows follow yours, and an advisory warning names the wider query they
+        answer. A DuckDuckGo page has no second page behind it, so one short of `limit` is
+        filled the same way. One page at a time: `coverage.nextCursor` passed back as `after`
+        reads the next one from the engine that answered, never from another, and costs what
+        page one does. DuckDuckGo's answer has no page after it.
         """
 
     async def news(self, query: str | Cap_search_news_query_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchNewsResult_Out:
@@ -152454,9 +152590,11 @@ class Cap_tariff(Protocol):
     """
 
     async def lookup(self, code: str, /) -> Cap_tariff_TariffLookupResult_Out:
-        """Looks up an HS/HTS code (e.g. "6109.10.00") and returns its description, Column 1
-        General/Special and Column 2 duty rates, plus any statistical-suffix breakouts nested
-        under it. `entry: null` means the code matched nothing in the published schedule.
+        """Looks up an HS/HTS code, with or without its dots ("6109.10.00", "030617"), and returns
+        its description, Column 1 General/Special and Column 2 duty rates, and the lines nested
+        under it. The rates are those of the line itself: extra duties by country or product
+        (chapter 99) are not in them, and `footnotes` names the heading that adds one. `entry:
+        null` means the schedule has no single line for the code.
         """
 
 class Cap_text_to_speech(Protocol):
@@ -154895,7 +155033,8 @@ class Prv_aliexpress(Protocol):
 
     async def listStoreProducts(self, args: Prv_aliexpress_ListStoreProductsArgs_In, /) -> Prv_aliexpress_aliexpressStorePage_Out:
         """Lists what one AliExpress store sells, 50 a page, by the store's address or seller id:
-        title, price in US dollars, rating, sold count and link. Takes a keyword and a sort.
+        title, price in US dollars, rating, sold count and link. Takes a keyword and a sort, and
+        turns pages: pass `coverage.nextCursor` back as `after` for the next, up to page 60.
         Also returns the store's name and followers.
         """
 
@@ -158867,22 +159006,22 @@ class Prv_bing(Protocol):
         still come back short, with a warning saying whether the browser call failed or bing
         genuinely ran out of pages; never read a short answer as a cap. `coverage.nextCursor`
         passed back as `after` reads on to the next rows of Bing's ranking, leaving out every
-        row already returned, up to the first 50 results. THREE FURTHER LIMITS, present whatever
-        `limit` is. (1) It NEVER returns an empty list — a query of three invented words came
-        back with ten confident, unrelated rows, and a long-tail query (an obscure company name
-        plus "pricing", say) can get the same substituted treatment. (2) It IGNORES search
-        operators, so `site:reddit.com …` is not scoped to reddit. (3) MEASURED 2026-09-11, and
-        the one that hits ordinary research: it answers a MULTI-WORD query by reducing it to the
-        single most popular word in it and returning that word's results — "React useEffect
-        dependency array" comes back as React's own homepage, and a nine-word query naming a
-        company, a job and a protocol came back as the results for the one two-letter acronym in
-        it. Quoting the proper noun, shortening the query and site-scoping it were all tried and
-        all returned the identical substituted set, so rewriting the query does not help.
-        `warnings` flags five shapes. Four read the words: no row sharing a single word with the
-        query, every row matching only a generic word like "pricing" while the thing you named
-        is absent, or fewer than half the query's subject words appearing anywhere in the
-        results, or a NAME you gave — a place, a person, a brand, capitalised or after
-        "in"/"near" — that no row carries (measured 2026-10-27: "coffee shops in Lisbon"
+        row already returned, the first 50 and those past them. THREE FURTHER LIMITS, present
+        whatever `limit` is. (1) It NEVER returns an empty list — a query of three invented
+        words came back with ten confident, unrelated rows, and a long-tail query (an obscure
+        company name plus "pricing", say) can get the same substituted treatment. (2) It IGNORES
+        search operators, so `site:reddit.com …` is not scoped to reddit. (3) MEASURED
+        2026-09-11, and the one that hits ordinary research: it answers a MULTI-WORD query by
+        reducing it to the single most popular word in it and returning that word's results —
+        "React useEffect dependency array" comes back as React's own homepage, and a nine-word
+        query naming a company, a job and a protocol came back as the results for the one
+        two-letter acronym in it. Quoting the proper noun, shortening the query and site-scoping
+        it were all tried and all returned the identical substituted set, so rewriting the query
+        does not help. `warnings` flags five shapes. Four read the words: no row sharing a
+        single word with the query, every row matching only a generic word like "pricing" while
+        the thing you named is absent, or fewer than half the query's subject words appearing
+        anywhere in the results, or a NAME you gave — a place, a person, a brand, capitalised or
+        after "in"/"near" — that no row carries (measured 2026-10-27: "coffee shops in Lisbon"
         answered coffee shops in Nashville, localised to the exit). The fifth reads Bing's own
         behaviour and is the reliable one — the query is asked TWICE down the same exit, and an
         answer that differs the second time is a random decoy, because a query Bing can actually
@@ -162049,6 +162188,23 @@ class Prv_carfax(Protocol):
     async def searchUsedCars(self, args: Prv_carfax_SearchUsedCarsArgs_In, /) -> Prv_carfax_CarfaxSearchResult_Out:
         """Searches carfax.com used cars for sale by make and optional model: price, mileage,
         CARFAX price badge, accident/owner history, dealer. Nationwide, first 24.
+        """
+
+class Prv_cargurus(Protocol):
+    """CarGurus (cargurus.com), US used and new cars for sale: search by make, model, ZIP,
+    price, year and mileage, with CarGurus's deal rating, and read one listing with its
+    history, price and dealer.
+    """
+
+    async def searchListings(self, args: Prv_cargurus_CargurusSearchArgs_In | None = None, /) -> Prv_cargurus_CargurusSearchPage_Out:
+        """Search cars for sale on cargurus.com by make, model, ZIP and radius, price, year and
+        mileage; sort by best deal match, price, mileage, distance or year. Gives price,
+        CarGurus deal rating, mileage, VIN and dealer.
+        """
+
+    async def getListing(self, args: Prv_cargurus_CargurusGetArgs_In, /) -> Prv_cargurus_CargurusListing_Out:
+        """Read one cargurus.com car listing by number or link: price with and without fees, deal
+        rating, accident and owner history, features, description, photos and seller.
         """
 
 class Prv_carlsgolfland(Protocol):
@@ -165339,7 +165495,9 @@ class Prv_cnbc_com(Protocol):
         """Lists CNBC videos from a video page (the video hub by default, or latest video, CEO
         interviews, digital originals), newest first — title, link, description, duration in
         seconds, show and thumbnail. Every video CNBC serves for the page (its newest ~200)
-        unless `limit` asks for fewer.
+        unless `limit` asks for fewer. The array also carries `coverage`: pass
+        `coverage.nextCursor` back as `after` for the older ones, up to the 229th, where CNBC's
+        own list ends; `search` finds older videos.
         """
 
     async def signup(self, args: Any, /) -> Prv_cnbc_com_signup_return_u0_Out | Prv_cnbc_com_signup_return_u1_Out | Prv_cnbc_com_signup_return_u2_Out | Prv_cnbc_com_signup_return_u3_Out:
@@ -166638,7 +166796,9 @@ class Prv_crtc_applications(Protocol):
         """List CRTC public proceedings newest first, as on
         applications.crtc.gc.ca/portail-portal/eng/listes-lists/public-proceedings/18. Filter by
         { status: "open" | "closed", sector, type, query, year, limit, after }; pass
-        `coverage.nextCursor` back as `after` for the next ones
+        `coverage.nextCursor` back as `after` for the next ones. The feed often leaves province,
+        city, applicant and licenceCategory empty. Use query for province mentions (BC or
+        British Columbia) and exact decimals in listing text, not linked documents.
         """
 
     async def getPublicProceeding(self, id: str, /) -> Prv_crtc_applications_crtcProceeding_Out:
@@ -169806,9 +169966,10 @@ class Prv_doordash(Protocol):
         `coverage` (how many stores came back and why it stopped; DoorDash states no total): an
         address-scoped search pages DoorDash's own feed, so pass `rows.coverage?.nextCursor`
         back as `after`, with the same query and address, for the next stores, none repeated;
-        null at the feed's end. A search with no delivery place reads one results page, so a
-        short list there is DoorDash's first screen and has no cursor. `coverage` does not
-        survive `JSON.stringify(rows)`, so read it before returning the rows. Read-only.
+        null at the feed's end. A search with no delivery place reads the results page in the
+        caller's own Chrome: its first answer is the page's first screen, and the same cursor
+        gives the rest of its list. `coverage` does not survive `JSON.stringify(rows)`, so read
+        it before returning the rows. Read-only.
         """
 
     async def getStore(self, args: Prv_doordash_getStore_args_In, /) -> Prv_doordash_DoordashStore_Out:
@@ -172434,8 +172595,9 @@ class Prv_facebook(Protocol):
 
     async def getMarketplaceListings(self, args: Prv_facebook_GetMarketplaceListingsArgs_In, /) -> list[Prv_facebook_FacebookMarketplaceListing_Out]:
         """Search Facebook Marketplace listings by keyword — logged out when a city is given,
-        otherwise the caller's own session. With a city it reads the first page of the search,
-        and `coverage` on the array says whether Facebook has more.
+        otherwise the caller's own signed-in session. With a city it gives the first page of the
+        search (about 15 listings); pass `coverage.nextCursor` back as `after`, with the same
+        query and city, for the 25 or so after them, and so on until it is null.
         """
 
     async def browseMarketplace(self, args: Prv_facebook_BrowseMarketplaceArgs_In, /) -> list[Prv_facebook_FacebookMarketplaceListing_Out]:
@@ -179805,13 +179967,14 @@ class Prv_hilton(Protocol):
 
     async def searchHotels(self, args: Prv_hilton_HiltonSearchHotelsArgs_In, /) -> Prv_hilton_HiltonSearchHotelsResult_Out:
         """Searches Hilton hotels around a place (text or a suggestPlaces id) the way hilton.com's
-        "Where to?" search does: every hotel in the place's bounds, nearest first (up to 150,
-        with no page after them: `coverage` says when there are more, so narrow the place), with
-        brand, address, distance, Hilton guest rating, amenities, Points Explorer's lowest
-        points per night, and for dates the lowest nightly price with taxes, the stay total, the
-        rate's name and availability; rooms/guests, special rates (AAA, senior, government,
-        travel agent, points, promo/group/corporate codes), currency, sort and
-        brand/amenity/price/points/experience filters, plus facet counts.
+        "Where to?" search does: every hotel in the place's bounds, nearest first, 150 an answer
+        (a state or a country has more: pass `coverage.nextCursor` back as `after` with the same
+        arguments for the next ones), with brand, address, distance, Hilton guest rating,
+        amenities, Points Explorer's lowest points per night, and for dates the lowest nightly
+        price with taxes, the stay total, the rate's name and availability; rooms/guests,
+        special rates (AAA, senior, government, travel agent, points, promo/group/corporate
+        codes), currency, sort and brand/amenity/price/points/experience filters, plus facet
+        counts.
         """
 
     async def getDeals(self, /) -> list[Prv_hilton_HiltonDeal_Out]:
@@ -179862,7 +180025,7 @@ class Prv_hilton(Protocol):
         locations pages (no browser): name, brand, address, coordinates, phone, guest rating,
         lowest advertised rate and the slug the other functions take. Returns the 20 properties
         nearest the place's centre at most: `coverage` says whether that is all of them, and
-        searchHotels lists up to 150.
+        searchHotels lists every one.
         """
 
     async def getHotelReviews(self, args: Prv_hilton_HiltonHotelDetailsArgs_In, /) -> Prv_hilton_HiltonHotelReviews_Out:
@@ -182262,8 +182425,8 @@ class Prv_indeed(Protocol):
         """Searches Indeed's own company directory by name or keyword and returns each match's
         rating, review count, sectors and its own `/cmp/…` page URLs (jobs, reviews, salaries),
         off the site's own results page. `sectors` is `[]` when the site's own card carries
-        none. Indeed shows the first 50 matches and no page after them; `coverage` on the array
-        says when it stopped there.
+        none. Indeed shows the first 50 matches and no page after them: `coverage` on the array
+        says when it stopped there, and a `location` brings the companies of that place.
         """
 
     async def getCompanyDetails(self, args: Prv_indeed_GetCompanyDetailsArgs_In, /) -> Prv_indeed_IndeedCompanyDetails_Out:
@@ -194585,10 +194748,11 @@ class Prv_opentable(Protocol):
         them). A query that names no restaurant (a cuisine, a dish) is answered from OpenTable's
         search page, with those fields filled. That page holds 50 restaurants: `coverage` says
         how many OpenTable counts, and `coverage.nextCursor` passed back as `after`, with the
-        same point, gives the next 50. It returns no times; pass a row's `restaurantId` to
-        `checkAvailability` for those. Pass `latitude`/`longitude` to put the restaurants
-        nearest that point first: without them a cuisine or dish is searched in a city OpenTable
-        picks, named in `warnings`. A real browser load, so expect 10-30 s.
+        same arguments, gives the next 50 (around the same point, given or not). It returns no
+        times; pass a row's `restaurantId` to `checkAvailability` for those. Pass
+        `latitude`/`longitude` to put the restaurants nearest that point first: without them a
+        cuisine or dish is searched in a city OpenTable picks, named in `warnings`. A real
+        browser load, so expect 10-30 s.
         """
 
     async def checkAvailability(self, args: Prv_opentable_OpenTableAvailabilityArgs_In, /) -> Prv_opentable_OpenTableAvailability_Out:
@@ -195997,14 +196161,12 @@ class Prv_phenom(Protocol):
     """
 
     async def listJobs(self, company: str, options: Prv_phenom_PhenomListOptions_In | None = None, /) -> Prv_phenom_PhenomBoard_Out:
-        """Open jobs on one Phenom careers site, live, read 500 at a time (split by the board
-        categories when bigger, so no job is missed or repeated) until `maxJobs` (default 500,
-        at most 2000). There is no cursor (the site keeps no stable order): the rest of a cut
-        list is reached with a larger `maxJobs` or a narrower `query`, and `coverage` says
-        whether it was cut. `company` is the careers-site URL
-        ("https://jobs.bswhealth.com/us/en"); `query` is Phenom's own keyword search, which is
-        fuzzy (it also matches skills), so filter titles after. Throws, caller-fixable, when the
-        host is not a Phenom careers site.
+        """Open jobs on one Phenom careers site, live, `maxJobs` at a time (default 500, at most
+        2000); go on with `after: coverage.nextCursor`, which repeats no job. The site serves
+        the first 9,500 jobs of a list: a narrower `query` reaches the others of a bigger one.
+        `company` is the careers-site URL ("https://jobs.bswhealth.com/us/en"); `query` is
+        Phenom's own keyword search, which is fuzzy (it also matches skills), so filter titles
+        after. Throws, caller-fixable, when the host is not a Phenom careers site.
         """
 
 class Prv_pike13(Protocol):
@@ -198739,6 +198901,12 @@ class Prv_quora(Protocol):
         """Posts a comment on an answer as the signed-in caller, taking { url, text } where url is
         the answer's own link (the `url` on an answer row). The answer's author is notified.
         Needs the caller signed in to Quora.
+        """
+
+    async def followEntity(self, args: Prv_quora_followEntity_args_In, opts: ConnectionOption | None = None, /) -> Prv_quora_QuoraFollow_Out:
+        """Follows a person, topic or Space as the signed-in caller, taking { url }: a profile url,
+        a topic url or a Space's home url. A followed person is notified. Needs the caller
+        signed in to Quora.
         """
 
     async def upvoteAnswer(self, args: Prv_quora_upvoteAnswer_args_In, opts: ConnectionOption | None = None, /) -> Prv_quora_QuoraUpvote_Out:
@@ -202780,8 +202948,8 @@ class Prv_shop_app(Protocol):
 
     async def getStore(self, input: str, /) -> Prv_shop_app_ShopAppStore_Out:
         """One store's Shop page by its handle (shop.app/m/<handle>) or a product id from that
-        store: name, logo, description, rating, follower count, and the collection titles the
-        store publishes.
+        store: name, logo, description, rating, follower count, and the collections the store
+        lists with their ids.
         """
 
     async def listStoreProducts(self, handle: str, options: Prv_shop_app_listStoreProducts_options_In | None = None, /) -> Prv_shop_app_ShopAppStoreProductList_Out:
@@ -202810,7 +202978,7 @@ class Prv_shop_app(Protocol):
 
     async def getStoreCollection(self, handleOrUrl: str, collectionId: str | None = None, /) -> Prv_shop_app_ShopAppStoreCollection_Out:
         """The products in one of a store's named collections ("Best Sellers", "Sugar-Free") — pass
-        a store handle plus the collection id from getStore's collection titles, or the full
+        a store handle plus an id from getStore's collections, or the full
         shop.app/m/<handle>/collections/<id>/<slug> url.
         """
 
@@ -208570,8 +208738,8 @@ class Prv_tiktok(Protocol):
         it. Reads the unsigned `/api/comment/list/` endpoint straight off the video id, no page
         fetch and no request signature. 20 at a time (`limit` up to 100); pass
         `coverage.nextCursor` back as `after`, with the same video, for the next ones.
-        `coverage.available` is TikTok's own count, replies included, and TikTok stops listing a
-        video with thousands of comments long before it. Returns { comments, warnings, coverage
+        `coverage.available` is TikTok's own count, replies included; it leaves some comments
+        out of the list, so the list can end short of it. Returns { comments, warnings, coverage
         }; a warning says when the answer came back short or from a fallback.
         """
 
@@ -216092,13 +216260,13 @@ class Prv_yelp(Protocol):
         does: within a radius in meters, optionally narrowed by category aliases (e.g. pizza,
         thai) and a search term, sorted by distance or Yelp's best match, up to 20 per call (two
         Yelp pages read together), paged by passing `coverage.nextCursor` back as `after` (or
-        `offset`; `coverage.stopReason` says whether Yelp listed everything, or hit its own
-        240-result cap), and `details: false` for a lighter, faster answer (~1 s) that keeps
-        coordinates and distance but drops phone and street address. Every row carries Yelp's
-        own business id (getBusiness takes it), alias, name, categories (alias and title),
-        coordinates, address (street, city, state, ZIP, country, display lines), distance in
-        meters from the point, a closed flag, rating, review count, price, phone, photo and url,
-        all from one call. Read-only.
+        `offset`; `coverage.stopReason` says whether Yelp listed everything, or hit its own cap
+        of 238 results a search), and `details: false` for a lighter, faster answer (~1 s) that
+        keeps coordinates and distance but drops phone and street address. Every row carries
+        Yelp's own business id (getBusiness takes it), alias, name, categories (alias and
+        title), coordinates, address (street, city, state, ZIP, country, display lines),
+        distance in meters from the point, a closed flag, rating, review count, price, phone,
+        photo and url, all from one call. Read-only.
         """
 
     async def suggest(self, args: Prv_yelp_YelpSuggestArgs_In, /) -> list[Prv_yelp_YelpSuggestion_Out]:
@@ -217732,6 +217900,7 @@ class BowmarkProviders(Protocol):
     careem: Prv_careem
     carepatrol: Prv_carepatrol
     carfax: Prv_carfax
+    cargurus: Prv_cargurus
     carlsgolfland: Prv_carlsgolfland
     carmax: Prv_carmax
     carmelrealtycompany: Prv_carmelrealtycompany

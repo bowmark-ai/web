@@ -41,6 +41,7 @@
 // "state-contact-number" (the contact number on a state license; a map listing's number wins), "out-of-state-number", "permit-filer-phone" (one number on permits for unrelated businesses), "several-businesses" (a person who
 // holds licenses for three or more), "many-locations" (a chain's
 // officer), "files-for-many" (a lawyer, accountant or filing clerk), "several-owners", "not-yet-issued", "franchisor-entity" (the brand's own company, not this storefront's operator).
+// "listing-other-food-word" (the listing at this address leads with the same name but sells under another food word).
 // "stockholder-not-manager" (a shareholder on a California alcohol license, a lead, not the person who runs it).
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
@@ -263,6 +264,39 @@ const sameNameHere = (listing, company, address, town) => {
   // Both names must LEAD with the same real name word ("Bujio" / "Bujio Cake & Cafe"), not merely share one.
   const dx = distinct(x), dy = distinct(y);
   return s.every((w) => longer.has(w)) && dx.length > 0 && dx[0] === dy[0];
+};
+// One food shop under two trade words ("Lex Chinese Food" / "Lex Wok Chinese Kitchen", "Omar's Wholesale Foods" /
+// "Omar's Wholesale Meat Distribution"): both lead with the same word, every other word is a food or filler word,
+// and they share at least one of them. For a map listing at this address only. Measured 2026-12-30 on New York's
+// 86,542 food and shop licenses against the map records at their addresses: 68 pairs, 32 with the same phone and none of
+// the rest a different business by eye.
+// Without the shared word it was wrong ("Whitepoint Diner" / "Whitepoint Pizza"), and so was any trade
+// ("Glendale Pizza" / "Glendale Dental"). It is weaker than a same-name listing: the phone fills only a gap
+// (see "the listing under another food word"), because a tenant can follow another in the same line of food.
+const unplural = (x) => (x.length > 3 ? x.replace(/s$/, "") : x);
+const FOOD_WORD = new Set(("market marketplace cafe kitchen grill deli bar food pizza taco bakery coffee noodle chicken burger sushi tea boba wing " +
+  "grocery pho ramen thai chinese mexican indian italian halal donut bagel juice smoothie restaurant cuisine eatery bistro lounge pub brewery " +
+  "tavern meat fish seafood produce wok steak steakhouse bbq barbecue diner buffet dessert gelato creamery bakeshop pastry catering caterer " +
+  "sandwich salad soup dumpling sub wrap falafel gyro kebab kabob shawarma fried curry empanada arepa crepe waffle breakfast brunch gourmet " +
+  "japanese korean vietnamese greek mediterranean spanish dominican cuban peruvian colombian jamaican caribbean african ethiopian turkish " +
+  "french latin asian szechuan sichuan cantonese hibachi izakaya rotisserie poultry butcher delicatessen supermarket minimart").split(" "));
+const FOOD_FILLER = new Set("house shop store new best super express company service the wholesale distribution distributor supply american international big royal golden".split(" "));
+// A diet, a cuisine or a neighbourhood is no shop's own name: "Kosher Deli Market" is not "Kosher Pizza Market".
+const NO_LEAD = new Set(("kosher vegan vegetarian fresh organic natural healthy hot sweet spicy happy lucky fast quick corner local downtown uptown midtown " +
+  "afghan persian pakistani lebanese israeli arab arabic russian polish ukrainian german irish british hawaiian filipino malaysian indonesian nepali " +
+  "tibetan bangladeshi bengali moroccan egyptian yemeni southern soul cajun creole haitian brazilian salvadoran ecuadorian venezuelan argentine " +
+  "harlem chelsea soho tribeca astoria flushing jamaica bushwick williamsburg greenpoint ridgewood sunnyside woodside elmhurst bayside flatbush " +
+  "bensonhurst brighton canarsie glendale maspeth corona inwood tremont fordham riverdale park lake river side north south east west central main").split(" "));
+const sameFoodShop = (listing, company, address, town) => {
+  const drop = new Set([...(addrParts(address)?.street ?? "").split(" "), ...words(town)].filter(Boolean).map(unplural));
+  const [x, y] = [listing, company].map((n) => looseWords(n, drop).core.filter((w) => !/^\d+$/.test(w)));
+  // "Union Deli Grocery 1" is not "Union Deli Grocery 2".
+  const [m, n] = [listing, company].map((v) => words(v).filter((w) => /^\d+$/.test(w) && !drop.has(w)).join(" "));
+  if (m && n && m !== n) return false;
+  const kind = (w) => FOOD_WORD.has(w) || (w.length >= 6 && [...FOOD_WORD].some((f) => oneSlip(w, f)));
+  if (!x.length || x[0] !== y[0] || x[0].length < 3 || TRADE.has(x[0]) || kind(x[0]) || FOOD_FILLER.has(x[0]) || NO_LEAD.has(x[0]) || CHICAGO_AREAS.has(x[0])) return false;
+  const [a, b] = [x.slice(1), y.slice(1)];
+  return a.some(kind) && b.some(kind) && [...a, ...b].every((w) => kind(w) || FOOD_FILLER.has(w)) && a.some((w) => b.includes(w));
 };
 // Same street address: house number (first of a range) and first street word, ignoring direction.
 // Two-letter directions (Miami's "NE 2nd Ave", Seattle's "NE 45th St") are directions too, never the street.
@@ -2000,6 +2034,7 @@ if (fitoutCity && houseNumber) {
 
 // ---- Every city: its map listing, only when the listing sits at the same address ---------
 let listingSite = null;
+let foodListing = null; // the one listing here under another food word: its phone fills a gap at the end
 let mapPoint = null; // where the listing at this address sits, for the open-data lookup below
 try {
   const hits = await spend("maps", "maps.google", () => bowmark.providers.google_maps.searchPlaces({ query: `${company} ${address} ${input.town ?? ""} ${state}`.trim() }));
@@ -2016,7 +2051,11 @@ try {
   const here = list.filter((p) => p.businessStatus !== "closed" && sameAddress(p.address, address) && inPlace(p.address));
   // A loose name counts only when exactly one listing at the address passes it: two means a shared building.
   const loose = here.filter((p) => sameNameHere(p.name, company, address, town));
-  const mine = here.find((p) => sameName(p.name, company)) ?? (new Set(loose.map((p) => fold(p.name))).size === 1 ? loose[0] : undefined);
+  const only = (hits) => (new Set(hits.map((p) => fold(p.name))).size === 1 ? hits[0] : undefined);
+  // "Sweet Pineapple (opening as YOUK)": the name on the door is the one in brackets.
+  const doorName = /\((?:re)?opening as ([^()]{2,})\)/i.exec(company)?.[1] ?? "";
+  const mine = here.find((p) => sameName(p.name, company) || (doorName && sameName(p.name, doorName))) ?? only(loose);
+  if (!mine) foodListing = only(here.filter((p) => validPhone(p.phone) && speaksForIt(p) && sameFoodShop(p.name, company, address, town))) ?? null;
   if (mine?.website) listingSite = { url: mine.website, listing: mine.name };
   mapPoint = (mine ?? here[0])?.coordinates ?? null;
   if (mine) {
@@ -2025,6 +2064,8 @@ try {
     const ph = validPhone(mine.phone);
     step("map-listing", "ok", ph ? `listing "${mine.name}"` : `listing "${mine.name}" matches; it prints no usable phone${mine.website ? "" : " or site"}`);
     if (ph) pickPhone({ number: phoneDigits(mine.phone), confidence: "medium", contactType: "business", source: `Map listing "${mine.name}" at ${mine.address}`, flags: speaksForIt(mine) ? ["listing-same-name"] : [] });
+  } else if (foodListing) {
+    step("map-listing", "other-food-word", `the listing at this address is "${foodListing.name}": the same lead name under another food word; its phone is used only when no other source has one`);
   } else if (here.length) {
     const p = here[0];
     step("map-listing", "other-name", `the listing at this address is "${p.name}", not this business`);
@@ -3744,6 +3785,14 @@ const reviewPhone = (p) => {
   if ((reserved || tollFree) && out.confidence !== "low") out.confidence = "low";
   return out;
 };
+// ---- the listing under another food word: only when nothing closer gave a usable phone ----------
+if (foodListing) {
+  const p = { number: phoneDigits(foodListing.phone), contactType: "business", source: `Map listing "${foodListing.name}" at ${foodListing.address}`, flags: ["listing-other-food-word"] };
+  if (!phone || phone.confidence === "low") {
+    if (phone) others.push({ kind: "phone", ...phone });
+    phone = { ...p, confidence: sharedLines.has(p.number) ? "low" : "medium" };
+  } else if (phoneDigits(phone.number) !== p.number) others.push({ kind: "phone", ...p, confidence: "low" });
+}
 if (phone) {
   const reviewed = reviewPhone(phone);
   if (reviewed.revalidation.lineType === "not-a-working-line") {
