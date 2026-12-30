@@ -15,8 +15,8 @@
 //   United Kingdom     restaurants, pubs and takeaways new on the official food hygiene register
 //                      (Food Standards Agency): not yet inspected (no date) or just first rated
 //   Calgary            first-time food and drink business licences (data.calgary.ca)
-//   Toronto            new food business licences, with the business phone and a person who holds
-//                      the licence (open.toronto.ca)
+//   Toronto            new food business licences, with the business phone and who holds the
+//                      licence, a person or a company (open.toronto.ca)
 //   Victoria, AU       new and transferred liquor licences, with the licensee, as of the end of each
 //                      month (vic.gov.au)
 //   New South Wales    new liquor licences with their licensee, and council applications to build or
@@ -38,7 +38,7 @@
 // Outside the US, `contactsInput` is for reference: find-local-business-contacts reads US numbers.
 //
 // Output: `places` (newest first), each { name, address, city, region, postalCode, event, date,
-// distanceMiles, owner, ownerTitle, phone, email (Florida only), licensee (Australia, Zapopan), source,
+// distanceMiles, owner, ownerTitle, phone, email (Florida only), licensee (Australia, Toronto, Zapopan), source,
 // contactsInput } (a planned NSW place or a Zapopan licence has no name and no contactsInput) where `contactsInput` goes
 // straight into find-local-business-contacts or business-profile `rows`; `total`, `areas` (one row
 // per source with its status), `chainsLeftOut` and `warnings`.
@@ -460,7 +460,7 @@ if (find === "openings" && inToronto) {
       const holder = text(r["Client Name"]);
       const owner = person(holder) && !/\b(ontario|canada)\b/i.test(holder) ? title(holder) : null;
       const phone = text(r["Business Phone"]).replace(/\D/g, "");
-      add({ name: title(text(r["Operating Name"]) || holder), address: title(r["Licence Address Line 1"]), city: "Toronto", region: "ON", postalCode: text(r["Licence Address Line 3"]), distanceMiles: Math.round(d * 10) / 10, event: "New food business licence", date: r.Issued, owner, ownerTitle: owner ? "Licence holder" : null, phone: phone.length === 10 ? phone : null, source: "City of Toronto business licences" });
+      add({ name: title(text(r["Operating Name"]) || holder), address: title(r["Licence Address Line 1"]), city: "Toronto", region: "ON", postalCode: text(r["Licence Address Line 3"]), distanceMiles: Math.round(d * 10) / 10, event: "New food business licence", date: r.Issued, owner, ownerTitle: owner ? "Licence holder" : null, licensee: holder ? title(holder) : null, phone: phone.length === 10 ? phone : null, source: "City of Toronto business licences" });
     }
     if (unread) warnings.push(`${unread} Toronto licences have no postal area on the map and are left out.`);
   });
