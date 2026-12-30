@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,591 sites, generated 2026-12-30.
+# Every website Bowmark covers: 186,593 sites, generated 2026-12-30.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -44993,7 +44993,7 @@ actionfirearmsflorida.com	Actionfirearmsflorida	4
 actionforgreyhounds.co.uk	Action For Greyhounds	6
 actionhealth.com	Action Health	6
 actionheat.ca	actionheat.ca	14
-actionheat.com	ActionHeat Heated Apparel	9
+actionheat.com	ActionHeat Heated Apparel	22
 actionmachineinc.com	Action Machine Inc	22
 actionmining.com	Action Mining Services Inc.	6
 actionoutdoors.kiwi	Action Outdoors Limited	22
@@ -47597,6 +47597,7 @@ alliwant.es	Alliwant	22
 alljigsawpuzzles.co.uk	alljigsawpuzzles.co.uk	14
 alljigsawpuzzles.com	All Jigsaw Puzzles	22
 allkeys.in	Allkeys	6
+allkeyshop.com	allkeyshop.com	1
 allkpopmag.com	Allkmag	24
 allmakeuperm.com	www.allmakeuperm.com	10
 allman-family-revival.myshopify.com	Allman Betts Family Revival	10
@@ -51148,7 +51149,7 @@ armored-outdoor-gear-updated.myshopify.com	Armored Outdoor Gear	10
 armorlux.com	Armor-lux	22
 armorsil.com	Armorsil	6
 armortek.co.uk	armortek.co.uk	14
-armotechusa.shop	ARMOTECH USA	22
+armotechusa.shop	ARMOTECH USA	9
 armpack.com.au	Armpack Your Local Supplier of Quality Packaging and Sealants	6
 armra.com	ARMRA Colostrum	22
 armsa.academy	ARMSA Academy	6
@@ -64893,7 +64894,7 @@ cardthartic.com	Cardthartic	4
 cardtreasure.ch	Cardtreasure.ch	10
 cardwell-garden-centre.myshopify.com	Cardwell Garden Centre	10
 cardyx.sk	CardyX	24
-cardzone.es	CardZone	24
+cardzone.es	CardZone	9
 care-warriors.myshopify.com	Care Warriors	10
 care4carsdk.myshopify.com	Care 4 Cars	10
 care4thecaregivers.org	Care 4 the Caregivers	6
@@ -70639,7 +70640,7 @@ converse.rs	converse.rs	9
 conversifi.com	conversifi.com	10
 conversionproplus.myshopify.com	conversionproplus	8
 conversiotechsoulutions.myshopify.com	Conversio TechSolutions	10
-convert3d.org	convert3d.org	3
+convert3d.org	convert3d.org	6
 converted.co.nz	Converted Makes your bike electric.	6
 converter.app	converter.app	8
 convertiblecenter.fr	Convertible Center	22
@@ -73357,7 +73358,7 @@ cycle-buddy.myshopify.com	Cycle Buddy	10
 cycle-core.myshopify.com	Cycle Core	10
 cycle.in	Cycle.in	22
 cycleafricabikes.com	Cycleafricabikes	4
-cycleexchange.co.uk	Cycle Exchange	9
+cycleexchange.co.uk	Cycle Exchange	24
 cyclelimited.com	cyclelimited.com	14
 cyclepunks.cc	Cyclepunks.cc	6
 cyclerie.net	cyclerie.net	16
@@ -84383,6 +84384,7 @@ evolutionbikes.it	Evolution Bikes	8
 evolutioncraftbrewing.myshopify.com	Evolution Craft Brewing	10
 evolutionmilano.com	Evolution Milano	22
 evolutionofsmooth.com	eos Products	16
+evolutionsessa.com	evolutionsessa.com	16
 evolutionvaping.co.uk	Evolution Vaping	9
 evolutionwheelandtyre.com	Evolution Wheel & Tyre Online Store	22
 evolutzia.com	Welcome to Evolutzia	6
@@ -90818,6 +90820,7 @@ gacoinsandcollectibles.com	Home of the GA Silver Hunter	6
 gad-hub.com	Gad Hub	6
 gadcet.com	Gadcet UK	22
 gaddbetak.com	Gaddbetak.com جدد بيتك	6
+gaddisny.com	gaddisny.com	14
 gadgetace.zone	gadgetace.zone	10
 gadgetbazar.pk	GadgetBazar.pk	6
 gadgetbd.com	Gadget BD	6
@@ -100584,7 +100587,7 @@ hoophello.com	hoop	22
 hoopmaster.com	HoopMaster by Midwest Products, Inc.	6
 hoopshoes.net	hoopshoes.net	8
 hoopsking.com	HoopsKing	22
-hoopsnightly.com	hoopsnightly.com	25
+hoopsnightly.com	hoopsnightly.com	118
 hooraindesignerwear.com	Hoorain Designer Wear	22
 hooraintrading.com	Hooraintrading	4
 hoorayheroes.com	Hooray Heroes	22
@@ -111713,7 +111716,7 @@ kose.com.my	KOSE Malaysia	22
 koselimoment.com	koselimoment.com	22
 kosessence.com	KOS Essence	9
 kosher-wine-direct.myshopify.com	Kosher Wine Direct	10
-koshertop.com	KOSHERTOP	9
+koshertop.com	KOSHERTOP	22
 koshielectronics.in	Koshi Electronics	24
 kosinerjewelry.com	Kosinerjewelry	24
 kosiski.com	Kosiski	4
@@ -118108,7 +118111,7 @@ luckyfours.com	luckyfours.com	14
 luckygardenfloristnursery.sg	Landscape Services & Supplies Singapore Lucky Garden Florist & Nursery	6
 luckygirlphonecases.com	Lucky Girl Phone Cases	8
 luckygoldbuyers.com	luckygoldbuyers.com	10
-luckyhemp.de	Lucky Hemp	22
+luckyhemp.de	Lucky Hemp	9
 luckyhoney.nyc	Lucky Honey	24
 luckyinlovecrystals.myshopify.com	Lucky In Love Crystals	10
 luckykiddo.hu	luckykiddo.hu	14
@@ -138518,7 +138521,7 @@ pelletteriaveneta.com	Pelletteria Veneta	6
 pellicanomenswear.com	Pellicano Menswear	6
 pelligra-cakes.myshopify.com	Pelligra Cakes	10
 pellisistemas.com	Pellisistemas	4
-pellov.com	Pellov	9
+pellov.com	Pellov	22
 pelly.se	Pelly®	6
 pelmareng.com	Pelmar Engineering	6
 pelniamody.com	Pełnia Mody	22
@@ -154299,7 +154302,7 @@ sharriavantgarde.com	Sharriavantgarde	4
 shars-henna.myshopify.com	ASH KUMAR PRODUCTS CANADA	10
 sharsheret.org	Sharsheret	4
 shartruese.myshopify.com	Shartruese	10
-sharvvi.com	Sharvvi	9
+sharvvi.com	Sharvvi	22
 shasa.com	Shasa	22
 shascollections.com	Shas Jewelry Supplies	22
 shashikala.in	shashikala	22
@@ -159878,7 +159881,7 @@ sparklealleyboutique.myshopify.com	Sparkle Alley Boutique	10
 sparkleanddream.nl	Sparkle&Dream	24
 sparkleandglow.co.in	Sparkle and Glow	22
 sparklebeauty.ie	Sparkle Beauty Salon	6
-sparklecastle.com	sparklecastle.com	16
+sparklecastle.com	sparklecastle.com	1
 sparkleinpink.com	Sparkle In Pink	22
 sparklelaser.com	sparkle	6
 sparklemonde.com	sparklemonde.com	24
@@ -174161,7 +174164,6 @@ trusted-tabletss.com	Trusted-tabletss	4
 trustedlaptoppk.com	Trustedlaptoppk	4
 trustedtechteam.com	TrustedTech	22
 trustfire.myshopify.com	TrustFire®	10
-trustguruglobal.com	trustguruglobal.com	2
 trusthealth.myshopify.com	Trust	10
 trustherb.com	Trustherb	4
 trustico.com	Trustico® Online Security	22
@@ -175760,7 +175762,7 @@ unicosmeticos.com	Unicosmeticos	4
 unicosmeticsnew.myshopify.com	UNICOSMETICS	10
 unicostarjetasbi.com	Unicostarjetasbi	4
 unicoukraine.com	UNICO	22
-unicpharma.com.br	Unic Pharma	9
+unicpharma.com.br	Unic Pharma	24
 unicum.gg	unicum.gg	149
 unicup.com	UNICUP custom disposable paper cups.	6
 unicutil.ro	unicutil.ro	1
@@ -175926,7 +175928,7 @@ united-monograms.com	United Monograms	22
 united-rides.com	United Rides	6
 united-states-flag.com	United States Flag Store	22
 united-steel-workers-usw-local-1944.myshopify.com	United Steel Workers (USW) Local 1944	10
-united-vintage.com	United Vintage	22
+united-vintage.com	United Vintage	9
 united-way-winnipeg.myshopify.com	United Way Winnipeg	10
 united.com	United Airlines	2
 united4respect.myshopify.com	united4respect	10

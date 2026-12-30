@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,591 sites, generated 2026-12-30.
+# Every website Bowmark covers and the functions it has: 186,593 sites, generated 2026-12-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -5333,7 +5333,6 @@
 = d896515e get_weather_forecast#6cb3b7d8 show_weather_map#09ab08bd
 = d8967ab1 getAd#d26760bb getAnekdot#d26760bb getAnekdotesPagination#d26760bb getBlog#d26760bb getBlogsPagination#d26760bb getCurrent#36bfe66c getEvent#d26760bb getEventsPagination#d26760bb getHub#36bfe66c getHubById#d26760bb getLatestTvProgram#36bfe66c getMainPageForPagination#d26760bb getNewspaper#d26760bb listAds#d26760bb listAnekdotes#d26760bb listBlogs#d26760bb listCities#36bfe66c listEtypes#36bfe66c listEvents#d26760bb listHubs#5966bae8 listMainPage#d26760bb listMainPageFor#d26760bb listMainVideos#d26760bb listSections#36bfe66c read#2b41d3a4
 = d8a736c0 get_listings#cba6ca04
-= d8a94172 calculate_rollover#7dfe4105 calculate_rtp#b25bc70b
 = d8ace293 get_agent_guide#daea6ffc get_integration#d50de0dd get_page_markdown#51a0a8bd search_integrations#4a168822
 = d8b79475 add_to_cart#7248590b card_add_to_cart#81dc03d8 card_update_cart_quantity#f2858fba check_return_eligibility#e497e846 create_checkout_order#34885f1f find_book#1ab442ba get_book_details#1109f680 get_cart#828bc640 get_categories#54620897 get_delivery_options#bd8ff1da get_order_status#e497e846 get_payment_options#8ddd46da get_payment_status#9f6553e2 list_customer_orders#81fe3a54 preview_checkout_order#e731ae5b refresh_payment_card#e9df9e81 search_books#1fef8cca send_otp#0403e9cb update_cart_quantity#eef56432 verify_otp#10c9e820
 = d8c34375 createCart#50771620 getAppSearchSkuDetails#4b224ec5 getApplicationSearch#36bfe66c getBomDetails#44a4351a getGeoip#5966bae8 getMegaMenu#36bfe66c getMpBlogPostLikes#8e894db1 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBannerSections#36bfe66c listBomFullDetails#4529b3e5 listCategories#36bfe66c listCategoryProducts#f692c99c listDetails#d169344b listMpBlogComments#d3c6efeb listMpBlogMonthlyArchive#5a457bd2 listMpBlogProducts#606f7608 listMpBlogTags#d3c6efeb listMpBlogTopics#d3c6efeb listProductNotes#39f50630 listRmaReview#5966bae8 read#8c16a710 resolveUrl#2ae161e6 searchProducts#5ac04471 searchTerm#11d4a158
@@ -53883,6 +53882,7 @@ alliwant.es	bbc58b40
 alljigsawpuzzles.co.uk	97e5c747
 alljigsawpuzzles.com	bbc58b40
 allkeys.in	bb34c1bd
+allkeyshop.com	da39a3ee
 allkpopmag.com	a8234137
 allmakeuperm.com	a9af6443
 allman-family-revival.myshopify.com	a9af6443
@@ -90669,6 +90669,7 @@ evolutionbikes.it	61e64875
 evolutioncraftbrewing.myshopify.com	a9af6443
 evolutionmilano.com	bbc58b40
 evolutionofsmooth.com	a0280a1a
+evolutionsessa.com	da39a3ee
 evolutionvaping.co.uk	fc552df4
 evolutionwheelandtyre.com	bbc58b40
 evolutzia.com	bb34c1bd
@@ -97104,6 +97105,7 @@ gacoinsandcollectibles.com	bb34c1bd
 gad-hub.com	bb34c1bd
 gadcet.com	bbc58b40
 gaddbetak.com	bb34c1bd
+gaddisny.com	da39a3ee
 gadgetace.zone	a9af6443
 gadgetbazar.pk	bb34c1bd
 gadgetbd.com	bb34c1bd
@@ -180447,7 +180449,6 @@ trusted-tabletss.com	05a9bb9e
 trustedlaptoppk.com	05a9bb9e
 trustedtechteam.com	bbc58b40
 trustfire.myshopify.com	a9af6443
-trustguruglobal.com	d8a94172
 trusthealth.myshopify.com	a9af6443
 trustherb.com	05a9bb9e
 trustico.com	bbc58b40

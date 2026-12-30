@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a1013f4d07cd69a57f874b84864017e931d8448c5038cd91de329f069272b87a
+// Manifest version: a49554b8df356a5dcd748cd17d8a7e9aab017f15659582b420b0957c8a1c1c19
 // 103 capabilities, 1378 providers, 8843 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,213 sites under bowmark.sites, 690,766 functions, sharing 7,085 interface(s).
@@ -5327,7 +5327,9 @@ interface ReadOptions {
     // proxy vendor, "static-residential" a dedicated static exit.
     // Exits are US; no option picks another country.
     // Set this when you need a specific exit IP for a domain that
-    // refuses our default route every time. "direct" is accepted and read as
+    // refuses our default route every time. It is where the read
+    // starts: refused there by DataDome, it goes on over our other
+    // routes and a note says so. "direct" is accepted and read as
     // "static-residential": a read never leaves from our own
     // server's IP. Routes not configured on this deployment are
     // rejected with a friendly explanation naming available routes.
