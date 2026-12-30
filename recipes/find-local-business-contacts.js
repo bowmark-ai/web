@@ -833,6 +833,10 @@ if (isOrlando && houseNumber) {
   }
 } else step("orlando-tax-receipts", "skipped", isOrlando ? "no house number in the address" : "not in Orlando");
 
+// A Florida licensee field often holds a second sign name instead of a person ("Pronto Pups", "Golden
+// Scoop"). No word here is a surname, so a "Vanessa Sweet" or a "Scott Link" still counts.
+const TRADE_NAME = /\b(scoops?|pups?|snacks?|sweets|s'?mores?|smoothies?|paradise|frooty|casa|nonna|taquitos?|tacos?|taqueria|loco|catering|dreams|bagels?|cuppa|farmer|nation|flea|hotel|entrees?|uncle|frenchy|creamery|bakeshop|eats|bites|treats|delights?|empanadas?|arepas?|cuisine|flavou?rs?|truck|wings|bbq|seafood|juice|bro|bros|italian|caribbean)\b/i;
+
 // ---- Florida: the restaurant division's plan reviews and new licenses, statewide -------------
 // A plan review carries the applicant's phone and email before the place opens; a new license names
 // the licensee. Applications are often filed by permit expediters, so a number or mailbox listed for
@@ -851,7 +855,7 @@ if (state === "FL" && houseNumber) {
         const holder = String(r.legalName ?? "").trim();
         // The company's own full legal name is what ties its state filing to this address.
         if (!holder || (sameName(holder, company) && !legalKey(holder))) continue;
-        if (!ENTITY_WORDS.test(holder) && personShape(holder) && !sameName(holder, company)) {
+        if (!ENTITY_WORDS.test(holder) && personShape(holder) && !TRADE_NAME.test(holder) && !sameName(holder, company)) {
           const cand = { name: holder, title: r.list === "license" ? "Licensee on the restaurant license" : "Applicant on the kitchen plan review", confidence: "medium", contactType: "personal", source: src(r), flags: [] };
           if (!owner || owner.confidence === "low") {
             if (owner) others.push({ kind: "owner", ...owner });
