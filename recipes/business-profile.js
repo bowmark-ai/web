@@ -207,8 +207,26 @@ async function paidEmail(row, ctx) {
 // "Owner at X Catering" do not.
 const LEADER = "(?:(?:co-?)?founder|(?:co-?)?owner|chief [a-z]+ officer|c[efmortp]o|[se]?vp|vice president|president|managing director|managing partner|general manager|director|principal|proprietor|partner|head|manager)";
 const QUALIFIER = "(?:(?:senior|sr|regional|area|district|general|executive|managing|assistant|marketing|sales|operations|product|store|kitchen)\\s+){0,2}";
+// The name people write on a profile: "Daubert Chemical Company, Inc." is "Daubert Chemical" there.
+// What is left keeps two words, or one long one ("Metraflex Company"): "The Morey Corporation" is
+// "Morey Corporation", for "Morey" is anybody.
+function plainName(company) {
+  let name = company.replace(/\s+/g, " ").trim();
+  // Only at the end, and never after "&": "Johnson & Co. Hardware" and "Smith & Co" are said in full.
+  const legal = /(?:,| ,?)\s?(?:inc|llc|ltd|corp|co)\.?$/i;
+  while (legal.test(name) && !/(?:&|\band),?\s\S+$/i.test(name)) name = name.replace(legal, "");
+  for (const extra of [/,?\s(?:company|corporation|incorporated|limited)$/i, /^the\s/i]) {
+    const shorter = name.replace(extra, "");
+    if (/(?:&|\band)$/i.test(shorter)) continue;
+    const left = shorter.split(" ").filter((w) => !/^the$/i.test(w));
+    if (left.length >= 2 || (left[0] ?? "").length >= 8) name = shorter;
+  }
+  return name || company;
+}
 function leadersFrom(results, company) {
-  const words = company.replace(/\b(inc|llc|ltd|corp|co)\b\.?/gi, " ").match(/[\p{L}\p{N}]+/gu) ?? [];
+  const words = (plainName(company).replace(/\b(inc|llc|ltd|corp|co)\b\.?/gi, " ").match(/[\p{L}\p{N}]+/gu) ?? [])
+    // "Pures Food" and "Pure's Food" are one name.
+    .map((w) => (w.length > 3 ? w.replace(/s$/i, "['’]?s") : w));
   if (!words.length) return [];
   const one = `${QUALIFIER}${LEADER}(?:\\s*\\([a-z]{2,8}\\))?`;
   const roles = `${one}(?:\\s*(?:&|and|,|/)\\s*${one})*(?:\\s+(?:of|for)\\s+[a-z&]+(?:\\s+[a-z&]+){0,2}?)??`;
@@ -1118,12 +1136,13 @@ async function profile(row, known) {
           return found.results ?? [];
         };
         const key = `people|search:${name.toLowerCase()}`;
+        const asked = plainName(name);
         try {
-          people = leadersFrom(await searchRows(`site:linkedin.com/in "${name}" ${town} owner OR founder OR CEO OR president`, key), name);
+          people = leadersFrom(await searchRows(`site:linkedin.com/in "${asked}" ${town} owner OR founder OR CEO OR president`, key), name);
         } catch (e) {
           // Not every search source takes site:, quotes or OR: ask again in plain words, the town still in.
           const again = await Promise.all(
-            ["president", "founder owner"].map((role) => searchRows(`${name} ${town} ${role} LinkedIn`, `${key}|${role}`).catch(() => null)),
+            ["president", "founder owner"].map((role) => searchRows(`${asked} ${town} ${role} LinkedIn`, `${key}|${role}`).catch(() => null)),
           );
           people = leadersFrom(again.flatMap((rows) => rows ?? []), name);
           if (!people.length && again.some((rows) => !rows)) warnings.push(`Public people search failed: ${String(e?.message ?? e)}`);

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: d873ba78df2f16c780679eda8c6aaa31c9ccdc9565aaaf490b67586bbd40fb87
-// 8845 checked, 20 unchecked.
+// Manifest version: fab7ac435643328736dc33b61bd8ff92aecfb1b9bc03f5599979eb022a355ba4
+// 8846 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "d873ba78df2f16c780679eda8c6aaa31c9ccdc9565aaaf490b67586bbd40fb87",
+  "version": "fab7ac435643328736dc33b61bd8ff92aecfb1b9bc03f5599979eb022a355ba4",
   "units": {
     "address_validation": {
       "defs": {
@@ -240875,6 +240875,50 @@ export const VALIDATORS: ValidatorTable = {
         "addToCart": "ea6ef171034add83",
         "updateCartItem": "a169ec8b17fd49ea",
         "removeFromCart": "1be3b6dfe30bee89"
+      }
+    },
+    "providers.saia": {
+      "defs": {
+        "SaiaChargesQuery": {
+          "k": "object",
+          "props": [
+            {
+              "name": "services",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "items",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getAccessorialCharges": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SaiaChargesQuery"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "getAccessorialCharges": "89406050f6a28d7a"
       }
     },
     "providers.saltandstone": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: d873ba78df2f16c780679eda8c6aaa31c9ccdc9565aaaf490b67586bbd40fb87
-// 103 capabilities, 1385 providers, 8873 typed functions, 20 refused.
+// Manifest version: fab7ac435643328736dc33b61bd8ff92aecfb1b9bc03f5599979eb022a355ba4
+// 103 capabilities, 1386 providers, 8874 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,243 sites under bowmark.sites, 686,548 functions, sharing 7,106 interface(s).
 //
@@ -164199,6 +164199,54 @@ interface ListCoverage {
      * See cartEdits.ts's header.
      */
     removeFromCart(args: RemoveFromCartArgs, opts?: ConnectionOption): Promise<RemoveFromCartResult>;
+  }
+}
+
+declare namespace BowmarkProvider_saia {
+  // ── Saia LTL Freight — the unit's own declarations, verbatim ──
+interface SaiaChargesQuery {
+  services?: string[];
+  items?: string[];
+}
+
+interface SaiaCharge {
+  item: string;
+  name: string;
+  rate: number | null;
+  rateUnit: string | null;
+  minimum: number | null;
+  maximum: number | null;
+  statements: string[];
+  page: number;
+  url: string;
+  text?: string;
+  textTruncated?: boolean;
+}
+
+interface SaiaAccessorialCharges {
+  tariff: string;
+  effectiveDate: string | null;
+  tariffUrl: string;
+  pageUrl: string;
+  charges: SaiaCharge[];
+  unmatched: string[];
+}
+
+  /**
+   * Saia LTL Freight (saia.com), a US less-than-truckload carrier: the accessorial charges in
+   * its public rules tariff (lift gate, residential, limited access, inside delivery,
+   * notification and the rest) with rate, minimum, maximum, item number, effective date and PDF
+   * link.
+   */
+  interface Unit {
+    /**
+     * Reads Saia's public rules tariff (the PDF linked on saia.com's Rules and Special Charges
+     * page): accessorial charges such as lift gate, residential pickup or delivery and limited
+     * access, each with rate, unit, minimum, maximum, item number, effective date and link to the
+     * page. { services: ["lift gate", "residential"] } or { items: ["575"] } adds each item's own
+     * wording; with no argument, every item that states a dollar amount.
+     */
+    getAccessorialCharges(args?: SaiaChargesQuery): Promise<SaiaAccessorialCharges>;
   }
 }
 
@@ -1258217,6 +1258265,7 @@ interface BowmarkProviders {
   saatva: BowmarkProvider_saatva.Unit;
   safetywing: BowmarkProvider_safetywing.Unit;
   safeway: BowmarkProvider_safeway.Unit;
+  saia: BowmarkProvider_saia.Unit;
   saltandstone: BowmarkProvider_saltandstone.Unit;
   sam_gov: BowmarkProvider_sam_gov.Unit;
   sameday_costco: BowmarkProvider_sameday_costco.Unit;

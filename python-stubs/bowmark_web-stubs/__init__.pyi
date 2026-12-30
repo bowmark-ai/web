@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d873ba78df2f16c780679eda8c6aaa31c9ccdc9565aaaf490b67586bbd40fb87
-# 103 capabilities, 1385 providers, 8845 typed functions, 20 refused.
+# Manifest version: fab7ac435643328736dc33b61bd8ff92aecfb1b9bc03f5599979eb022a355ba4
+# 103 capabilities, 1386 providers, 8846 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -114046,6 +114046,31 @@ class Prv_safeway_RemoveFromCartResult_Out(TypedDict):
     cart: Prv_safeway_SafewayCart_Out | None
     checkout: NotRequired[Prv_safeway_SafewayCheckoutHandoff_Out]
 
+class Prv_saia_SaiaChargesQuery_In(TypedDict):
+    services: NotRequired[Sequence[str]]
+    items: NotRequired[Sequence[str]]
+
+class Prv_saia_SaiaAccessorialCharges_Out(TypedDict):
+    tariff: str
+    effectiveDate: str | None
+    tariffUrl: str
+    pageUrl: str
+    charges: list[Prv_saia_SaiaCharge_Out]
+    unmatched: list[str]
+
+class Prv_saia_SaiaCharge_Out(TypedDict):
+    item: str
+    name: str
+    rate: float | None
+    rateUnit: str | None
+    minimum: float | None
+    maximum: float | None
+    statements: list[str]
+    page: float
+    url: str
+    text: NotRequired[str]
+    textTruncated: NotRequired[bool]
+
 class Prv_saltandstone_ScentFamily_Out(TypedDict):
     handle: str
     name: str
@@ -201665,6 +201690,21 @@ class Prv_safeway(Protocol):
         in). See cartEdits.ts's header.
         """
 
+class Prv_saia(Protocol):
+    """Saia LTL Freight (saia.com), a US less-than-truckload carrier: the accessorial charges
+    in its public rules tariff (lift gate, residential, limited access, inside delivery,
+    notification and the rest) with rate, minimum, maximum, item number, effective date and
+    PDF link.
+    """
+
+    async def getAccessorialCharges(self, args: Prv_saia_SaiaChargesQuery_In | None = None, /) -> Prv_saia_SaiaAccessorialCharges_Out:
+        """Reads Saia's public rules tariff (the PDF linked on saia.com's Rules and Special Charges
+        page): accessorial charges such as lift gate, residential pickup or delivery and limited
+        access, each with rate, unit, minimum, maximum, item number, effective date and link to
+        the page. { services: ["lift gate", "residential"] } or { items: ["575"] } adds each
+        item's own wording; with no argument, every item that states a dollar amount.
+        """
+
 class Prv_saltandstone(Protocol):
     """Salt & Stone's own Scent Quiz, reimplemented over its real six named scent families:
     list every family's real fragrance notes, compute a real ranked match against a
@@ -219091,6 +219131,7 @@ class BowmarkProviders(Protocol):
     saatva: Prv_saatva
     safetywing: Prv_safetywing
     safeway: Prv_safeway
+    saia: Prv_saia
     saltandstone: Prv_saltandstone
     sam_gov: Prv_sam_gov
     sameday_costco: Prv_sameday_costco

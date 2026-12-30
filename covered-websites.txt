@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,616 sites, generated 2026-12-30.
+# Every website Bowmark covers: 186,617 sites, generated 2026-12-30.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -62561,7 +62561,7 @@ bukumusik.com	BUKUMUSIK.COM	10
 bulangandsons.com	bulangandsons.com	14
 bulangandsons.nl	Bulang and Sons NL	22
 bulbamerica.com	BulbAmerica	24
-bulbhead.com	BulbHead	9
+bulbhead.com	BulbHead	22
 bulbophyllums.com	Bulbophyllums.com	10
 bulbs.ie	Beechill Bulbs	6
 bulbsdepot.com	bulbsdepot.com	20
@@ -73379,7 +73379,6 @@ cyclicalind.myshopify.com	cyclicalind	10
 cycling-frog-wholesale.myshopify.com	Cycling Frog Wholesale	8
 cyclingboutique.in	Cycling Boutique	24
 cyclingfabro.com.tw	Cycling FABRO 頂級車衣專賣店	24
-cyclingfactory.be	cyclingfactory.be	10
 cyclingfrog.com	cyclingfrog.com	14
 cyclinghouse.myshopify.com	The Cycling House	10
 cyclingpros.myshopify.com	CyclingPros	10
@@ -78535,7 +78534,7 @@ drboz.com	Drboz	4
 drbrandtskincare.com	drbrandtskincare.com	14
 drbrianscott.com	Neuropathy Relief™	6
 drbronner.com	Dr. Bronner's	24
-drbrownsbaby.com	Dr. Brown's	22
+drbrownsbaby.com	Dr. Brown's	9
 drc-fly-shop.myshopify.com	Delaware River Club Online Fly Shop	10
 drc-showroom.myshopify.com	DRC Showroom	10
 drcatherinemurphy.com	Dr. Catherine Murphy	6
@@ -89610,6 +89609,7 @@ freedom-movement-shop.myshopify.com	Freedom Movement	10
 freedom-press-store.myshopify.com	Store – Freedom of the Press Foundation	10
 freedom-ramen.myshopify.com	freedom.ramen	10
 freedom-univ.myshopify.com	freedom-univ	10
+freedom251.com	freedom251.com	15
 freedomacresscreenprinting.myshopify.com	Freedom Acres Company	10
 freedomactivewear.com.au	Freedom Activewear	22
 freedomandfaithstore.com	Freedom and Faith Store	22
@@ -97593,7 +97593,7 @@ hatti24.com	Hatti24 - Online Shopping Platform In Pakistan	6
 hattipattisson.myshopify.com	Hatti Pattisson	10
 hattonsumhlanga.co.za	Hattons Umhlanga	6
 hatzzi.com	Hatzzi	6
-hauck.de	hauck.de	14
+hauck.de	hauck.de	1
 haudenschild-racing-93.myshopify.com	Shop Haud	10
 haufsonstore.myshopify.com	Haufson	8
 haugerudhage.myshopify.com	Haugerud Hage	10
@@ -98582,7 +98582,7 @@ heoupet.com	HEOU	6
 hepha.com	HEPHA E-Bike	22
 hephaisteion.com	Hephaisteion	4
 heppie-gifts.myshopify.com	Heppie Gifts	10
-heppo.com	Heppo.com	22
+heppo.com	Heppo.com	9
 hepworth-wakefield-shop.myshopify.com	The Hepworth Wakefield Enterprises	10
 hepzi-tex-styles.myshopify.com	Brooke of Life's Hepzi Uniforms	10
 heqiangmachine.com	heqiangmachine.com	10
@@ -149582,7 +149582,7 @@ roxontool.com	ROXON	22
 roxsen.com	Roxsen.com	10
 roxy-lentz-jewelry.myshopify.com	Roxy Lentz Jewelry	10
 roxy.com	ROXY	22
-roxyaustralia.com.au	Roxy	24
+roxyaustralia.com.au	Roxy	11
 roxybarber.myshopify.com	roxybarber	10
 roxyhairextensions.com	Roxy Hair Extensions	6
 roxynailsparis.com	ROXY NAILS PARIS	22
@@ -150877,6 +150877,7 @@ sahoco.com	SÉCULO XXI, LDA (Sahoco.com)	22
 sahomashop.com	Sahomashop	4
 sahratec.com	sahratec.com	16
 sai-zen-international.myshopify.com	Sai Zen, International	10
+saia.com	Saia LTL Freight	1
 saicreationswatches.com	Sai Creations Watches	22
 saicstore.myshopify.com	SAIC Store	10
 saidagustoespresso.com	saidagustoespresso.com	8
@@ -156427,7 +156428,7 @@ silaikarhai.pk	Silai Karhai	22
 silamp.fr	Silamp France	22
 silanspa.it	silanspa.it	16
 silarius.com	Silarius	22
-silayipret.com	Silayi Pret	22
+silayipret.com	Silayi Pret	9
 silberara.com	silberara.com	1
 silberkraft.com	silberkraft.com	14
 silbermond-lueneburg.myshopify.com	Silbermond	10
@@ -161376,7 +161377,7 @@ stayfi.myshopify.com	StayFi	10
 staygoldenboutique.shop	Stay Golden Boutique	6
 staygoldenhi.com	Stay Golden HI Jewelry	22
 staygoldtoronto.myshopify.com	StayGoldToronto	10
-stayhard.com	Stayhard.com	22
+stayhard.com	Stayhard.com	9
 stayhealthybelmont.com.au	Stay Healthy Belmont	6
 stayhome.se	stayhome.se	8
 staylyfted.myshopify.com	Free My Weedman	10
@@ -161761,7 +161762,7 @@ stilettopiercingsupplyaustralia.myshopify.com	Stiletto Piercing Supply Australia
 stilfishing.myshopify.com	Stil Fishing	10
 still-standing-spray.myshopify.com	Still Standing® Spray	10
 stillampcollection.myshopify.com	Stil Lamp Collection	10
-stillandslow.com	Still&Slow	22
+stillandslow.com	Still&Slow	9
 stillarchive.com	Still Archive	22
 stillen.com	STILLEN	22
 stillhere.nyc	Still Here New York	24
@@ -185572,7 +185573,7 @@ zafranhouse.com	Zafran House	22
 zafyleather.com	Zafy Leather	6
 zag-store.com	Zag Store	22
 zaga.co.il	Zaga	4
-zagbijoux.fr	Zag Bijoux	22
+zagbijoux.fr	Zag Bijoux	9
 zagg.com	ZAGG	22
 zagli.it	Zagli	4
 zagozen.si	Zagozen	4
