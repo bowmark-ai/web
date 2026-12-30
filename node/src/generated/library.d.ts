@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8295ebdd715e54eba2a570d711d05871769e383d1dd67ce3743d620dc36f27bb
-// 103 capabilities, 1375 providers, 8827 typed functions, 20 refused.
+// Manifest version: 7b133ed42018e5a9fa9a3bde141fb624ff44acb72fe717e51f0786cf7c6d7693
+// 103 capabilities, 1375 providers, 8828 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,215 sites under bowmark.sites, 690,948 functions, sharing 7,087 interface(s).
 //
@@ -52951,6 +52951,51 @@ interface customs_go_jpOptions {
 
 declare namespace BowmarkProvider_cvs {
   // ── CVS Pharmacy — the unit's own declarations, verbatim ──
+interface CvsSearchProductsArgs {
+  query: string; // the words to search for
+  limit?: number; // products per page, default 20, max 100
+  page?: number; // 1-based, default 1
+}
+
+interface CvsProductVariant {
+  skuId: string;
+  name: string | null;
+  size: string | null;
+  price: number | null;
+  url: string; // the product page with this size chosen
+}
+
+interface CvsProduct {
+  productId: string; // the prodid in the product's address
+  skuId: string | null; // CVS's item number of the size priced here
+  name: string; // with its size, as the search page writes it
+  brand: string | null;
+  size: string | null;
+  price: number | null; // US dollars, as the search page shows it: the sale price during a sale. Under a multi-buy promotion ('Sale 2 for $10.00') it is the price of each at that deal. null when CVS shows no price
+  listPrice: number | null; // the regular price, only when price is below it
+  carepassPrice: number | null; // the price for members of CVS's paid plan (CarePass / ExtraCare Plus) only
+  unitPrice: string | null;
+  promotion: string | null;
+  rating: number | null; // out of 5, null with no reviews
+  reviewCount: number | null;
+  inStockToShip: boolean | null; // CVS has it to ship to a home now. Says nothing of a store's shelf
+  pickupOffered: boolean | null; // CVS offers store pickup for it, where a store has it
+  sameDayDeliveryOffered: boolean | null; // CVS offers same-day delivery for it, where a store has it
+  soldInStoresOnly: boolean | null;
+  variants: CvsProductVariant[]; // every size or kind of this product, empty when there is only the one above
+  image: string | null;
+  url: string;
+}
+
+interface CvsProductSearch {
+  results: CvsProduct[];
+  total: number | null; // how many products CVS says it found
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
 interface CvsFindStoresArgs {
   zip: string; // 5-digit US ZIP
   limit?: number; // default 10, max 25
@@ -52993,10 +53038,18 @@ interface ListCoverage {
 }
 
   /**
-   * CVS Pharmacy store locator: stores near a US ZIP with address, phone, pharmacy and store
-   * hours, services.
+   * CVS Pharmacy's online shop and store locator: search products by words for price, unit
+   * price, sale, rating and shipping stock; stores near a US ZIP with address, phone, pharmacy
+   * and store hours, services.
    */
   interface Unit {
+    /**
+     * Searches CVS's online shop by words, in the site's own order: product name with size, brand,
+     * price, regular price when on sale, unit price, promotion, rating, whether it ships now,
+     * product link and image, with the site's total and paging.
+     */
+    searchProducts(args: string | CvsSearchProductsArgs): Promise<CvsProductSearch>;
+
     /**
      * Finds CVS Pharmacy stores near a US ZIP, nearest first, with address, phone, pharmacy and
      * store hours, and the services each offers. Pass coverage.nextCursor back as after for the

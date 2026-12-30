@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 8295ebdd715e54eba2a570d711d05871769e383d1dd67ce3743d620dc36f27bb
-// 8799 checked, 20 unchecked.
+// Manifest version: 7b133ed42018e5a9fa9a3bde141fb624ff44acb72fe717e51f0786cf7c6d7693
+// 8800 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "8295ebdd715e54eba2a570d711d05871769e383d1dd67ce3743d620dc36f27bb",
+  "version": "7b133ed42018e5a9fa9a3bde141fb624ff44acb72fe717e51f0786cf7c6d7693",
   "units": {
     "address_validation": {
       "defs": {
@@ -70412,9 +70412,53 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "CvsSearchProductsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "CvsSearchProductsArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "findStores": [
           {
             "name": "args",
@@ -70427,7 +70471,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findStores": "74e111d64edcc55a"
+        "searchProducts": "6d21db92d0c94e4e",
+        "findStores": "cb02ed826876dde0"
       }
     },
     "providers.cyberpowerpc": {

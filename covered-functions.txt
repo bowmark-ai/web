@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,578 sites, generated 2026-12-30.
+# Every website Bowmark covers and the functions it has: 186,579 sites, generated 2026-12-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -6206,6 +6206,7 @@
 = fd162ecc browse_hotels#78837ea5 country_guide#22fe6596 find_hotel#e8f460b8 get_hotel#c1c7730d get_route_idea#6188b16f list_destinations#3a058e7e list_route_ideas#569b928d plan_trip#44822726 public_travel_diaries#0d58afb0 search_experiences#a19f7d4f search_flights#c575aaf2 search_hotels#283c958e
 = fd17ea0e get_post#849bd986 list_posts#5966bae8 search#048f04bd
 = fd22c973 custom_route_build#8d688917 fare_product_match#8665e9f9 fare_quote#e2de7eca hub_check#e3fcf5c2 itinerary_quote#ab1a08a4 itinerary_quote_status#a3b6fefa plan_route#ecd7a035 route_estimate#62bf15b3 route_suggest#27d2a6fa route_validate#654bcf93 trip_idea_create#27f9aca5
+= fd2b01be findStores searchProducts
 = fd32b727 get_latest_reset_record#228ca354 get_reset_status#a2842337 list_reset_records#9d6ed3f7
 = fd375ded getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmMostviewedBundlePacks#0b657af3 listAmMostviewedGroups#9631576d listCategories#36bfe66c listCategoryProducts#f692c99c read#13ded48d resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
 = fd422ae1 book_stay#acfbb5e5 contact_host#ad8adca3 find_direct_booking#1e161916 get_listing_details#2fe560db get_property#536ff50e health_check#99a82ecf refine_search#2a8461e4 save_shortlist#99a7999c search_vacation_rentals#051b085d
@@ -79569,7 +79570,7 @@ cvketel.nl	a9af6443
 cvlife.com	bbc58b40
 cvlinens.com	a8234137
 cvrdb.dk	832249c6
-cvs.com	b69410c1
+cvs.com	fd2b01be
 cvs2020.com	bb34c1bd
 cvtradingchile.myshopify.com	a9af6443
 cvtvlist-japan.myshopify.com	a9af6443
@@ -109526,6 +109527,7 @@ inderes.se	12421c07
 indescribablefaith.myshopify.com	a9af6443
 indewild.com	bbc58b40
 index-vision.com	bb34c1bd
+index.cy	da39a3ee
 indexbath.com	97e5c747
 india-boutique-inc.myshopify.com	a9af6443
 india-bradshaw.myshopify.com	a9af6443
@@ -113887,7 +113889,7 @@ journalingsupplies.com	bb34c1bd
 journalismcourses.org	05a9bb9e
 journalsheet.com	bb34c1bd
 journeecollection.com	bbc58b40
-journelle.com	a8234137
+journelle.com	61e64875
 journey-salon.myshopify.com	a9af6443
 journey-the-ed-colina-foundation-store.myshopify.com	a9af6443
 journey-to-freedom-2.myshopify.com	a9af6443
@@ -136937,7 +136939,6 @@ newdilpasand.com	bb34c1bd
 newdirectionchildcarefacility.com	d4328d3f
 newearthgardencenter.com	bb34c1bd
 newedgegifts.com	bbc58b40
-neweditionfashion.com	e6c30c75
 newegg.com	d7bfeaca
 newenergyacademy.com	bbc58b40
 newenglandillustrated.myshopify.com	a9af6443
@@ -157370,6 +157371,7 @@ salonbosman.shop	bbc58b40
 salonbutterfly.com	bb34c1bd
 saloncarinashop.myshopify.com	a9af6443
 saloncosmetics.nl	e6c30c75
+salondarts.com	da39a3ee
 salondeauville.com	bb34c1bd
 salondejuniomachala.com	bb34c1bd
 salondirect.co.za	bb34c1bd

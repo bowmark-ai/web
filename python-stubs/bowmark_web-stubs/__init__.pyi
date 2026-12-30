@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8295ebdd715e54eba2a570d711d05871769e383d1dd67ce3743d620dc36f27bb
-# 103 capabilities, 1375 providers, 8799 typed functions, 20 refused.
+# Manifest version: 7b133ed42018e5a9fa9a3bde141fb624ff44acb72fe717e51f0786cf7c6d7693
+# 103 capabilities, 1375 providers, 8800 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -35985,6 +35985,47 @@ class Prv_customs_go_jp_customs_go_jpRow_Out(TypedDict):
     unit1: str
     unit2: str
     law: str
+
+class Prv_cvs_CvsSearchProductsArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_cvs_CvsProductSearch_Out(TypedDict):
+    results: list[Prv_cvs_CvsProduct_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_cvs_CvsProduct_Out(TypedDict):
+    productId: str
+    skuId: str | None
+    name: str
+    brand: str | None
+    size: str | None
+    price: float | None
+    listPrice: float | None
+    carepassPrice: float | None
+    unitPrice: str | None
+    promotion: str | None
+    rating: float | None
+    reviewCount: float | None
+    inStockToShip: bool | None
+    pickupOffered: bool | None
+    sameDayDeliveryOffered: bool | None
+    soldInStoresOnly: bool | None
+    variants: list[Prv_cvs_CvsProductVariant_Out]
+    image: str | None
+    url: str
+
+class Prv_cvs_CvsProductVariant_Out(TypedDict):
+    skuId: str
+    name: str | None
+    size: str | None
+    price: float | None
+    url: str
 
 class Prv_cvs_CvsFindStoresArgs_In(TypedDict):
     zip: str
@@ -166019,9 +166060,16 @@ class Prv_customs_go_jp(Protocol):
         """
 
 class Prv_cvs(Protocol):
-    """CVS Pharmacy store locator: stores near a US ZIP with address, phone, pharmacy and store
-    hours, services.
+    """CVS Pharmacy's online shop and store locator: search products by words for price, unit
+    price, sale, rating and shipping stock; stores near a US ZIP with address, phone,
+    pharmacy and store hours, services.
     """
+
+    async def searchProducts(self, args: str | Prv_cvs_CvsSearchProductsArgs_In, /) -> Prv_cvs_CvsProductSearch_Out:
+        """Searches CVS's online shop by words, in the site's own order: product name with size,
+        brand, price, regular price when on sale, unit price, promotion, rating, whether it
+        ships now, product link and image, with the site's total and paging.
+        """
 
     async def findStores(self, args: Prv_cvs_CvsFindStoresArgs_In, /) -> Prv_cvs_CvsStoreSearch_Out:
         """Finds CVS Pharmacy stores near a US ZIP, nearest first, with address, phone, pharmacy
