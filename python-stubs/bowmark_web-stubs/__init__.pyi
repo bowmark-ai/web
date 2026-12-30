@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 120f1330d72892e6cc7ae074628be49623023a1816e4795d09ed1f226541bdae
+# Manifest version: 8856fff41510fb644a7d398c5660e8a198060ad5f3d11b473aac9bb0ff483a72
 # 103 capabilities, 1375 providers, 8797 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -161171,7 +161171,7 @@ class Prv_carmax(Protocol):
         """Searches CarMax's used-car inventory by free text, make and model, near an optional US
         zip, and returns each car's stock number, price, mileage, VIN, trim, colors, features
         and the CarMax store it sits at, 24 per page. Every argument is optional: call it
-        straight away.
+        straight away; with no zip, cars are ordered for Richmond, VA (23238).
         """
 
 class Prv_carmelrealtycompany(Protocol):
@@ -182473,10 +182473,12 @@ class Prv_investopedia(Protocol):
     """
 
     async def findArticles(self, args: Prv_investopedia_investopediaFindArgs_In, /) -> Prv_investopedia_investopediaFindResult_Out:
-        """Find Investopedia articles and terms whose address holds every word of the query in any
-        of its forms (trading, trade), the page named so first (site search is walled); when
-        fewer than three do, pages that lack one word follow, each naming it in `without`.
-        Returns title, url and section.
+        """Find Investopedia articles and terms whose name or address holds every word of the query
+        in any of its forms (trading, trade), the page named so first: a term answers to its
+        full name and its short form (weighted average cost of capital, WACC). When fewer than
+        three do, pages that lack one word follow, each naming it in `without`. It does not look
+        inside the pages; an answer with no such page names the call that does. Returns title,
+        url and section.
         """
 
     async def getArticle(self, args: Prv_investopedia_investopediaGetArgs_In, /) -> Prv_investopedia_investopediaArticle_Out:
