@@ -212,36 +212,54 @@ function leadersFrom(results, company) {
   if (!words.length) return [];
   const one = `${QUALIFIER}${LEADER}(?:\\s*\\([a-z]{2,8}\\))?`;
   const roles = `${one}(?:\\s*(?:&|and|,|/)\\s*${one})*(?:\\s+(?:of|for)\\s+[a-z&]+(?:\\s+[a-z&]+){0,2}?)??`;
-  const name = `${words.join("[\\s'’.&-]*")}(?:['’]?s)?(?=\\s*(?:$|[.,;!|·…]|\\s[-–]\\s))`;
+  const name = `${words.join("[\\s'’.&-]*")}(?:['’]?s)?(?:\\s+(?:co|company|inc|corp)\\b\\.?)?(?=\\s*(?:$|[,;!|·…]|\\.(?![\\p{L}\\p{N}])|\\s[-–]\\s))`;
   const at = new RegExp(`^(?:experience\\s*[:·]?\\s*)?(${roles})(?:\\s+(?:at|of)\\s+|\\s*@\\s*)(?:the\\s+)?${name}`, "iu");
   // LinkedIn's own experience line: "Owner. Company. Jun 2025 - Present".
   const current = new RegExp(`(?:^|·\\s*)(${roles})\\.\\s*${name}\\.\\s*[a-z]{3,9} \\d{4} - present`, "iu");
   const past = /\b(19|20)\d\d\s*[-–]\s*(19|20)\d\d\b|\b(until|former|formerly|previously|alumni|alumnus)\b/i;
+  // A title in the name's place: it opens "<role> of/at/&" or is only a role, or ends in a word nobody is named.
+  const jobTitle = new RegExp(`^(?:${QUALIFIER}${LEADER}(?:\\s*(?:$|[&/])|\\s+(?:of|at|for)\\s)|vice[ -]president\\b)|\\b(?:owner|founder|manager|officer|president|director|executive|member|distributor|operations|staff|ceo|cfo|coo|cto)$`, "iu");
+  // A finished date range right after the role: "President at X · Jan 2001 - Dec 2015".
+  const ended = /^[\s.·|,;()]*(?:[a-z]{3,9}\.? )?(19|20)\d\d\s*[-–]\s*(?:[a-z]{3,9}\.? )?(19|20)\d\d/i;
+  // First and last name, without initials in brackets or letters after them ("Pat A. Kim MBA" is "Pat Kim").
+  const samePersonKey = (who) => {
+    const words = nameTokens(who.replace(/\([^)]*\)/g, " ")).filter((w) => !/^(jr|sr|ii|iii|iv|mba|phd|cpa|pe|md)$/.test(w));
+    return `${words[0]} ${words[words.length - 1]}`;
+  };
   const out = [];
+  const keys = [];
   for (const r of results) {
     if (!/linkedin\.com\/in\//i.test(r?.url ?? "")) continue;
     const [first, ...rest] = String(r.title ?? "").split(/\s+[-–|]\s+/);
-    const who = first.split(",")[0].trim();
+    const who = first.split(",")[0].replace(/\s*\(?@.*$/, "").trim();
     if (nameTokens(who).length < 2 || nameTokens(who).join(" ") === nameTokens(company).join(" ")) continue;
+    if (jobTitle.test(who)) continue;
     let role = null;
     for (const raw of [rest.join(" - "), String(r.snippet ?? "")]) {
       // "Sr." must not end a phrase, or "Former Sr. Director" loses its "Former".
       const text = raw.replace(/\b(sr|jr|st)\./gi, "$1");
       for (const phrase of text.split(/(?<=[.!?])\s+|\s*[;|·•]\s*/)) {
         const m = phrase.trim().match(at);
-        if (m && !past.test(phrase)) { role = m[1].trim(); break; }
+        if (m && !past.test(phrase) && !ended.test(text.slice(text.indexOf(phrase) + phrase.length))) { role = m[1].trim(); break; }
       }
       role = role ?? text.match(current)?.[1]?.trim() ?? null;
       if (role) break;
     }
     if (!role) continue;
-    out.push({
+    const row = {
       name: who,
       title: `${role} at ${company}`,
       linkedin: r.url,
       linkedinState: "unknown",
       role: /vice president/i.test(role) ? "owns-work" : /\bchief\b/i.test(role) ? "decides" : roleOf(role),
-    });
+    };
+    // One person's second profile adds nothing, unless it shows the deciding role. A Jr. and a Sr. are two people.
+    const key = `${samePersonKey(who)}|${/\b(jr|sr|ii|iii|iv)\b/i.exec(first)?.[1]?.toLowerCase() ?? ""}`;
+    const at2 = keys.indexOf(key);
+    if (at2 === -1) {
+      keys.push(key);
+      out.push(row);
+    } else if (row.role === "decides" && out[at2].role !== "decides") out[at2] = row;
   }
   return out;
 }
@@ -1089,16 +1107,22 @@ async function profile(row, known) {
         role: roleOf(p.headline ?? p.title),
       });
       if (bowmark.search?.web) {
-        try {
-          const found = await bowmark.search.web({
-            query: `site:linkedin.com/in "${name}" ${town} owner OR founder OR CEO OR president`.replace(/\s+/g, " "),
-            limit: 10,
-          });
-          trace.push({ key: `people|search:${name.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
+        const searchRows = async (query, key) => {
+          const found = await bowmark.search.web({ query: query.replace(/\s+/g, " "), limit: 10 });
+          trace.push({ key, cached: false, ms: Date.now() - t0 });
           for (const w of found.warnings ?? []) if (!warnings.includes(w)) warnings.push(w);
-          people = leadersFrom(found.results ?? [], name);
+          return found.results ?? [];
+        };
+        const key = `people|search:${name.toLowerCase()}`;
+        try {
+          people = leadersFrom(await searchRows(`site:linkedin.com/in "${name}" ${town} owner OR founder OR CEO OR president`, key), name);
         } catch (e) {
-          warnings.push(`Public people search failed: ${String(e?.message ?? e)}`);
+          // Not every search source takes site:, quotes or OR: ask again in plain words, the town still in.
+          const again = await Promise.all(
+            ["president", "founder owner"].map((role) => searchRows(`${name} ${town} ${role} LinkedIn`, `${key}|${role}`).catch(() => null)),
+          );
+          people = leadersFrom(again.flatMap((rows) => rows ?? []), name);
+          if (!people.length && again.some((rows) => !rows)) warnings.push(`Public people search failed: ${String(e?.message ?? e)}`);
         }
       }
 

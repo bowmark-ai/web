@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,619 sites, generated 2026-12-30.
+# Every website Bowmark covers and the functions it has: 186,618 sites, generated 2026-12-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -50958,7 +50958,7 @@ acanthus-floral-botanical-ltd.myshopify.com	a9af6443
 acanthus.com	bb34c1bd
 acaqti-b7.myshopify.com	a9af6443
 acaris.net	05a9bb9e
-acasaplin.com	bbc58b40
+acasaplin.com	61e64875
 acasis.com	bbc58b40
 acazainc.myshopify.com	a9af6443
 acbl.org	05a9bb9e
@@ -90790,6 +90790,7 @@ exagonshop.it	bbc58b40
 exagym.com.au	bb34c1bd
 exalted.com	fe14384a
 exaltedfuneral.com	bbc58b40
+exalto-emirates.com	da39a3ee
 exam-banks.com	bb34c1bd
 exam4training.com	05a9bb9e
 exambase.org	bb34c1bd
@@ -154623,7 +154624,6 @@ ritani.com	91469d12
 ritarugshome.co.uk	bb34c1bd
 riteapply.com	bbc58b40
 ritelite.co.uk	bb34c1bd
-riterug.com	97e5c747
 ritexsports.com	bb34c1bd
 ritfitsports.com	a8234137
 ritherdon.myshopify.com	a9af6443
@@ -174320,7 +174320,7 @@ theamisycompany.com	bbc58b40
 theamyrastore.com	bbc58b40
 theangelsonline.myshopify.com	a9af6443
 theanimalrescuesite.com	bbc58b40
-theanimalsobservatory.com	bbc58b40
+theanimalsobservatory.com	61e64875
 theanimatedteacherblog.com	05a9bb9e
 theannexspa.myshopify.com	a9af6443
 theanswer.co.za	bb34c1bd
@@ -185453,7 +185453,6 @@ visualquizbuilder.com	d4328d3f
 visualsoft-tech.myshopify.com	a9af6443
 visualstudio.com	d5389507
 visualworkplaceinc.com	bb34c1bd
-visulparintilor.ro	357f4ac8
 visvape.co.uk	bb34c1bd
 visvino.myshopify.com	a9af6443
 vita-kiwi-nz.myshopify.com	a9af6443
