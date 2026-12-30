@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: cc5955cfadd6a65d5ce9f5d518a40e238c0c2aa4d3e8ab487cb58466968ee9f7
-// 8830 checked, 20 unchecked.
+// Manifest version: cc8f58c11cdc1bc5af2596396595add0a7a18da6f8a9368b6f9674a7eb2a1fb7
+// 8831 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "cc5955cfadd6a65d5ce9f5d518a40e238c0c2aa4d3e8ab487cb58466968ee9f7",
+  "version": "cc8f58c11cdc1bc5af2596396595add0a7a18da6f8a9368b6f9674a7eb2a1fb7",
   "units": {
     "address_validation": {
       "defs": {
@@ -17704,34 +17704,203 @@ export const VALIDATORS: ValidatorTable = {
           "k": "object",
           "props": [
             {
-              "name": "assessmentCompany",
+              "name": "verifiedSupplier",
               "schema": {
-                "k": "literal",
-                "v": "true"
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
               },
               "optional": true
             },
             {
               "name": "verifiedPro",
               "schema": {
-                "k": "literal",
-                "v": "1"
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "tradeAssurance",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "guaranteed",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "maxMoq",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "supplierRating",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "samples",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "certificate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "supplierCertificate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "bestSellersFirst",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "categoryId",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "knowledgeGraphId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "assessmentCompany",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
               },
               "optional": true
             },
             {
               "name": "ta",
               "schema": {
-                "k": "literal",
-                "v": "y"
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
               },
               "optional": true
             },
             {
               "name": "halfTrust",
               "schema": {
-                "k": "literal",
-                "v": "true"
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
               },
               "optional": true
             },
@@ -17751,28 +17920,15 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
-              "name": "categoryId",
-              "schema": {
-                "k": "string"
-              },
-              "optional": true
-            },
-            {
               "name": "reviewScore",
               "schema": {
                 "k": "union",
                 "of": [
                   {
-                    "k": "literal",
-                    "v": "4"
+                    "k": "string"
                   },
                   {
-                    "k": "literal",
-                    "v": "5"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "4.5"
+                    "k": "number"
                   }
                 ]
               },
@@ -17781,8 +17937,15 @@ export const VALIDATORS: ValidatorTable = {
             {
               "name": "freeSample",
               "schema": {
-                "k": "literal",
-                "v": "1"
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
               },
               "optional": true
             },
@@ -17801,17 +17964,17 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
-              "name": "knowledgeGraphId",
-              "schema": {
-                "k": "string"
-              },
-              "optional": true
-            },
-            {
               "name": "sortType",
               "schema": {
-                "k": "literal",
-                "v": "prodSold180"
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
               },
               "optional": true
             }
@@ -17937,6 +18100,31 @@ export const VALIDATORS: ValidatorTable = {
                   "name": "page",
                   "schema": {
                     "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "uploadFile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "file",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
                   },
                   "optional": true
                 }
@@ -18481,33 +18669,34 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "4676388c740e87d5",
-        "searchByImage": "08f466f3bd281a98",
-        "getProduct": "3c620eff571b15cf",
-        "listCategories": "c21d1aa6bc821cf5",
-        "getSuggestions": "da7ed1d48a0cd479",
-        "listSuppliers": "71cbd29a52323265",
-        "getSupplier": "e40f8dd5c3c49290",
-        "getSupplierProfile": "cc5592db9af03184",
-        "getSupplierReviews": "9c3e9d12034abc0f",
-        "getProductReviews": "d705def5d2b4e4e3",
-        "listSupplierProducts": "b6431710df82d1c4",
-        "getProfile": "8bade715def4d271",
-        "listMessages": "f381e7050eed45f8",
-        "listOrders": "2c8af55b06e78059",
-        "getOrder": "e069930c93e58021",
-        "listSavedItems": "6f4b1671bf148fd8",
-        "listRfqs": "769f87b3021fc530",
-        "listInvoices": "1df8c9e14dcd5b13",
-        "getInvoice": "5aa412df999761b7",
-        "getCart": "abdfc6ce7f03d59d",
-        "listConversations": "f381e7050eed45f8",
-        "getThread": "9bfff3f63ef4a456",
-        "getAttachment": "d86c882b74b28209",
-        "replyToThread": "3c974027c9609451",
-        "contactSupplier": "c4d73faec46fbc1e",
-        "signup": "56886f2dca0b4107",
-        "confirmSignup": "944d1c0aaf3984dd"
+        "searchProducts": "a9ab79f4c45228a0",
+        "searchByImage": "110764903d461286",
+        "uploadFile": "58f6e3d7f715e71c",
+        "getProduct": "08c754c3b83d68a3",
+        "listCategories": "eb7d6a3bc137a726",
+        "getSuggestions": "916e16394fb8b1d4",
+        "listSuppliers": "46d05f806a6d7bfe",
+        "getSupplier": "54d800343dd7fde3",
+        "getSupplierProfile": "923191e55784100c",
+        "getSupplierReviews": "fbf33815aab80bdc",
+        "getProductReviews": "59986f17f5f93afe",
+        "listSupplierProducts": "9173407375de820c",
+        "getProfile": "a7c1035219b70fa8",
+        "listMessages": "494dd722ac5c588e",
+        "listOrders": "3215283a197e0317",
+        "getOrder": "68cfeaa9bf9aade2",
+        "listSavedItems": "019ed3ecde4ce0bf",
+        "listRfqs": "76896c659c21324c",
+        "listInvoices": "ffb2c48eaf2da462",
+        "getInvoice": "b04e0c6fe1c0e99d",
+        "getCart": "66a448c0a0ac2cc1",
+        "listConversations": "494dd722ac5c588e",
+        "getThread": "aa74d0e48d210bf5",
+        "getAttachment": "31baf290d94e7efb",
+        "replyToThread": "760d58ec281dc4d0",
+        "contactSupplier": "eb6a762dc375cf17",
+        "signup": "ea7be74ad8710ba6",
+        "confirmSignup": "a076f67fea5c9e6d"
       }
     },
     "providers.alibaba_1688": {

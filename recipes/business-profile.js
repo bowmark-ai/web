@@ -11,7 +11,8 @@
 //   domain    string?    its website, e.g. "hubspot.com"
 //   address   string?    its street address (works with no website)
 //   town      string?    where it is, picks the right LinkedIn page
-//   include   string[]?  blocks to turn on: "socials", "people", "tech", "news", "reviews", "ads", "hiring",
+//   include   string[]?  blocks to turn on: "contacts" (fills a missing phone or email in `basics`
+//                        from the business's open map listing in its town), "socials", "people", "tech", "news", "reviews", "ads", "hiring",
 //                        "locations", "filings", "pricing", "reach", "videos". Default none.
 //   filings   object?    { state }: picks the registered entity among same-named ones
 //   videos    object?    video-signals options (platforms, filters, limit, ignore, judge, comments);
@@ -39,7 +40,7 @@
 //   { "domain": "hubspot.com", "include": ["socials", "people"] }
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
-const BLOCKS = ["socials", "people", "tech", "news", "reviews", "ads", "hiring", "locations", "filings", "pricing", "reach", "videos"];
+const BLOCKS = ["contacts", "socials", "people", "tech", "news", "reviews", "ads", "hiring", "locations", "filings", "pricing", "reach", "videos"];
 const include = Array.isArray(input.include) ? [...new Set(input.include.map((b) => text(b).toLowerCase()).filter(Boolean))] : [];
 const paid = text(input.sources?.paid) || "off";
 if (paid !== "off" && paid !== "last-resort") {
@@ -62,7 +63,7 @@ if (rowsIn && rowsIn.length > 25) throw new Error("input.rows holds at most 25 r
 // Rough vendor cost per block, USD (measured page reads dominate); `spent` adds what ran.
 // pricing 0.011: one measured page read. reach: DNS only.
 // reviews 0.0035: Lou Malnati's with complaints read on 3 sites, run c5a8c661 vendorCostUsd $0.0038 (2026-12-22).
-const COST = { identity: 0.0002, socials: 0, people: 0.01, named: 0.002, tech: 0, news: 0, reviews: 0.0035, ads: 0.001, hiring: 0, locations: 0.001, filings: 0.003, pricing: 0.011, reach: 0, videos: 0.001 };
+const COST = { identity: 0.0002, contacts: 0.001, socials: 0, people: 0.01, named: 0.002, tech: 0, news: 0, reviews: 0.0035, ads: 0.001, hiring: 0, locations: 0.001, filings: 0.003, pricing: 0.011, reach: 0, videos: 0.001 };
 // Hunter's email finder, USD a request (the rate card's api.hunter).
 const PAID_EMAIL_USD = 0.098;
 const namedIn = Array.isArray(input.people?.named)
@@ -787,6 +788,62 @@ async function readLocations(name, domain, where) {
   };
 }
 
+// contacts: the business's own map listing in its town, then the open-data record (Overture Maps) at
+// that same door under that name or website. A listing's phone wins; the record adds the email its
+// page shows. Never a named person's, an applicant's or a legal mailbox, or one on another domain.
+const contactMail = (e, dom) => {
+  const [local = "", at = ""] = text(e).toLowerCase().split("@");
+  if (!at || /^(dpo|gdpr|privacy|legal|compliance|abuse|no-?reply|webmaster|press|media|careers?|jobs?|hr|resumes?|recruit\w*|hiring|apply|talent)\d*$/.test(local)) return false;
+  return WEBMAIL.test(at) || (!!dom && (at === dom || at.endsWith(`.${dom}`)) && !/^[a-z]+[._][a-z]+$/.test(local));
+};
+async function readContacts(name, dom, where, address) {
+  const city = locNorm(where.split(",")[0]);
+  const rows = await bowmark.providers.google_maps.searchPlaces({ query: `${name} ${address || where}` });
+  const site = (p) => locHost(p.website);
+  const doorOf = (a) => /^\s*(\d+(?:-\d+)?)\b/.exec(text(a).split(",").find((part) => /^\s*\d/.test(part)) ?? "")?.[1];
+  const state = revState(where);
+  const asked = doorOf(address);
+  // Aurora, IL is not Aurora, CO. With no town given, only the given house number says which one.
+  const here = (p) =>
+    city
+      ? ` ${locNorm(p.address)} `.includes(` ${city} `) && (!state || revState(p.address) === state)
+      : !!asked && asked === doorOf(p.address);
+  const inTown = (Array.isArray(rows) ? rows : []).filter(
+    (p) =>
+      p?.coordinates &&
+      p.businessStatus !== "closed" &&
+      here(p) &&
+      ((dom && site(p) === dom) || (locSame(p.name, name) && !(dom && site(p)))),
+  );
+  const atDoor = inTown.filter((p) => asked && doorOf(p.address) === asked);
+  const listings = atDoor.length ? atDoor : inTown;
+  const [listing] = listings;
+  // Same-named listings with different websites are different businesses: neither is taken.
+  if (!listing || new Set(listings.map(site).filter(Boolean)).size > 1) return null;
+  // Several branches in one town: which one's phone was meant is a guess, the company's mailbox is not.
+  const oneDoor = new Set(listings.map((p) => locNorm(p.address))).size === 1;
+  const listed = oneDoor ? text(listing.phone) : "";
+  const found = { phone: listed ? { number: listed, source: "google_maps", url: listing.url ?? null } : null, email: null };
+  const door = doorOf(listing.address);
+  if (!door) return found;
+  const { places = [] } = await bowmark.providers.overturemaps.placesNear({
+    latitude: listing.coordinates.lat,
+    longitude: listing.coordinates.lng,
+    radiusMeters: 300,
+    houseNumber: door,
+    limit: 100,
+  });
+  const home = dom || site(listing);
+  const own = places.filter(
+    (p) => p.operatingStatus !== "permanently_closed" && (locSame(p.name, name) || locSame(p.name, listing.name) || (home && (p.websites ?? []).some((u) => locHost(u) === home))),
+  );
+  const mail = own.flatMap((p) => p.emails ?? []).find((e) => contactMail(e, home));
+  if (mail) found.email = { address: mail.toLowerCase(), source: "overturemaps" };
+  const number = own.flatMap((p) => p.phones ?? [])[0];
+  if (oneDoor && !found.phone && number) found.phone = { number, source: "overturemaps", url: null };
+  return found;
+}
+
 async function profile(row, known) {
   const company = text(row.company);
   let domain = text(row.domain);
@@ -834,7 +891,7 @@ async function profile(row, known) {
     spent += COST.identity;
   }
   for (const w of resolved.warnings ?? []) warnings.push(w);
-  const basics = resolved.basics;
+  const basics = { ...resolved.basics };
   // A parked domain is a seller's page: no block may read it as the business's site.
   if ((resolved.warnings ?? []).some((w) => String(w).includes("is parked or for sale"))) domain = "";
   const trace = [...(resolved.trace ?? [])];
@@ -860,6 +917,39 @@ async function profile(row, known) {
     if (overBudget(COST[block])) {
       skippedBlocks.push({ block, reason: "budget" });
       return;
+    }
+    if (block === "contacts") {
+      const name = company || text(basics.name);
+      const where = town || text(basics.address);
+      out.contacts = { phone: null, email: null };
+      if (basics.phone && basics.email) {
+        blocksRun.push(block);
+        return;
+      }
+      if (!name || !where) {
+        skippedBlocks.push({ block, reason: "needs a business name and a town or address" });
+        return;
+      }
+      const t0 = Date.now();
+      try {
+        const got = await readContacts(name, basics.domain || domain ? hostOf(basics.domain || domain) : "", town, text(basics.address));
+        trace.push({ key: `contacts|${name.toLowerCase()}|${where.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
+        spent += COST.contacts;
+        if (!basics.phone && got?.phone) {
+          out.contacts.phone = got.phone;
+          basics.phone = got.phone.number;
+          out.identity.phone = got.phone.number;
+          if (missing.includes("phone")) missing.splice(missing.indexOf("phone"), 1);
+        }
+        if (!basics.email && got?.email) {
+          out.contacts.email = got.email;
+          basics.email = got.email.address;
+        }
+        if (!out.contacts.phone && !out.contacts.email) missing.push("contacts");
+        blocksRun.push(block);
+      } catch (e) {
+        skippedBlocks.push({ block, reason: `the map listing did not answer: ${String(e?.message ?? e).slice(0, 160)}` });
+      }
     }
     if (block === "socials") {
       // The site's own links, plus Instagram, Facebook and TikTok accounts found by name.

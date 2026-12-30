@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: cc5955cfadd6a65d5ce9f5d518a40e238c0c2aa4d3e8ab487cb58466968ee9f7
-# 103 capabilities, 1381 providers, 8830 typed functions, 20 refused.
+# Manifest version: cc8f58c11cdc1bc5af2596396595add0a7a18da6f8a9368b6f9674a7eb2a1fb7
+# 103 capabilities, 1381 providers, 8831 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -8944,18 +8944,27 @@ class Prv_alibaba_searchProducts_args_In(TypedDict):
     filters: NotRequired[Prv_alibaba_alibabaSearchFilters_In]
 
 class Prv_alibaba_alibabaSearchFilters_In(TypedDict):
-    assessmentCompany: NotRequired[Literal["true"]]
-    verifiedPro: NotRequired[Literal["1"]]
-    ta: NotRequired[Literal["y"]]
-    halfTrust: NotRequired[Literal["true"]]
+    verifiedSupplier: NotRequired[bool | str]
+    verifiedPro: NotRequired[bool | str]
+    tradeAssurance: NotRequired[bool | str]
+    guaranteed: NotRequired[bool | str]
+    maxMoq: NotRequired[str | float]
+    supplierRating: NotRequired[str | float]
+    samples: NotRequired[bool | str]
+    certificate: NotRequired[str]
+    supplierCertificate: NotRequired[str]
+    bestSellersFirst: NotRequired[bool | str]
+    categoryId: NotRequired[str | float]
+    knowledgeGraphId: NotRequired[str]
+    assessmentCompany: NotRequired[bool | str]
+    ta: NotRequired[bool | str]
+    halfTrust: NotRequired[bool | str]
     moqt: NotRequired[str | float]
-    categoryId: NotRequired[str]
-    reviewScore: NotRequired[Literal["4"] | Literal["5"] | Literal["4.5"]]
-    freeSample: NotRequired[Literal["1"]]
+    reviewScore: NotRequired[str | float]
+    freeSample: NotRequired[bool | str]
     productAuthTag: NotRequired[str]
     companyAuthTag: NotRequired[str]
-    knowledgeGraphId: NotRequired[str]
-    sortType: NotRequired[Literal["prodSold180"]]
+    sortType: NotRequired[bool | str]
 
 class Prv_alibaba_alibabaSearchRow_Out(TypedDict):
     id: float
@@ -8981,6 +8990,14 @@ class Prv_alibaba_searchByImage_return_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
+
+class Prv_alibaba_uploadFile_args_In(TypedDict):
+    file: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_alibaba_uploadFile_return_Out(TypedDict):
+    url: str
+    name: str
 
 class Prv_alibaba_alibabaProductRow_Out(TypedDict):
     id: float
@@ -154627,22 +154644,32 @@ class Prv_alibaba(Protocol):
 
     async def searchProducts(self, args: Prv_alibaba_searchProducts_args_In, /) -> list[Prv_alibaba_alibabaSearchRow_Out]:
         """Search for products by keyword, with an optional price range, page number and
-        alibaba.com's own `filters` (verified suppliers, minimum order, category, sort by sales
-        and more). Suppliers worldwide unless `country` (a two-letter code) names the supplier's
-        own country; it is not where you ship to. Each row's `price` is what is charged now, per
-        `unit` (piece, kilogram, metric ton), null when the site does not say; `moq` is the
-        smallest order. 48 a page; pass `coverage.nextCursor` back as `after` for the next. A
-        broad search goes on to page 100; a narrow one ends after about 20 pages, where
-        alibaba.com starts over, and `coverage` says so. The order moves between two asks, so
-        drop repeats by `id`.
+        alibaba.com's own `filters`, e.g. { verifiedSupplier: true, tradeAssurance: true,
+        maxMoq: 100 } (certificates, category, best sellers first and more). Suppliers worldwide
+        unless `country` (a two-letter code) names the supplier's own country; it is not where
+        you ship to. Each row's `price` is what is charged now, per `unit` (piece, kilogram,
+        metric ton), null when the site does not say; `moq` is the smallest order. 48 a page;
+        pass `coverage.nextCursor` back as `after` for the next. A broad search goes on to page
+        100; a narrow one ends after about 20 pages, where alibaba.com starts over, and
+        `coverage` says so. The order moves between two asks, so drop repeats by `id`.
         """
 
     async def searchByImage(self, args: Prv_alibaba_searchByImage_args_In, /) -> Prv_alibaba_searchByImage_return_Out:
-        """Search by picture: the products that look like the one at `imageUrl`, an address on
-        Alibaba's own servers (any `mainImage` of searchProducts, any image of getProduct).
-        `results` holds 48 a page, best match first, three pages at most (`pageCount`). Rows as
-        in searchProducts, except that `price` is what the smallest order pays and `unit` is
-        always null.
+        """Search by picture: the products that look like the one at `imageUrl`: any https link to
+        a JPG or PNG, or a picture of searchProducts or getProduct. A picture from elsewhere is
+        first put on Alibaba's servers, as the site's own search box does (uploadFile), and a
+        note gives its new address: pass that one for page 2. `results` holds 48 a page, best
+        match first, three pages at most (`pageCount`). Rows as in searchProducts, except that
+        `price` is what the smallest order pays and `unit` is always null.
+        """
+
+    async def uploadFile(self, args: Prv_alibaba_uploadFile_args_In, /) -> Prv_alibaba_uploadFile_return_Out:
+        """Puts a picture or a document of yours on Alibaba's own servers and returns its address
+        (`url`): one saved Bowmark file (`file`, its id) or an https link (`url`); JPG, PNG, PDF
+        or XLSX, 10 MB at most. No sign-in. Use the address to show a supplier a drawing, a
+        photo or a logo, by putting it in the text of replyToThread or contactSupplier, which
+        send words only. Anyone who has the address can open it, and there is no way to take it
+        down.
         """
 
     async def getProduct(self, idOrUrl: str | float, /) -> Prv_alibaba_alibabaProductRow_Out:
@@ -154783,13 +154810,15 @@ class Prv_alibaba(Protocol):
 
     async def replyToThread(self, args: Prv_alibaba_alibabaReplyArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaSentMessage_Out:
         """Sends a text reply into one supplier conversation, as the signed-in buyer. The supplier
-        receives it. Returns the new messageId.
+        receives it. Returns the new messageId. To show a picture or a document, put the `url`
+        uploadFile returns in the text.
         """
 
     async def contactSupplier(self, args: Prv_alibaba_alibabaContactSupplierArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaContactResult_Out:
         """Opens a chat with a product's supplier and sends them a message (a sample or price
         inquiry), as the signed-in buyer. The supplier receives it. Returns the conversationId
-        for getThread.
+        for getThread. To show a picture or a document, put the `url` uploadFile returns in the
+        message.
         """
 
     async def signup(self, args: Any, /) -> Prv_alibaba_signup_return_u0_Out | Prv_alibaba_signup_return_u1_Out | Prv_alibaba_signup_return_u2_Out | Prv_alibaba_signup_return_u3_Out:

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,610 sites, generated 2026-12-30.
+# Every website Bowmark covers and the functions it has: 186,608 sites, generated 2026-12-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -772,6 +772,7 @@
 = 1f8f3145 getWaterfall searchWaterfalls
 = 1f90468e getAuthor#4018a3fa getBook#dfc92235 getBookNext#dfc92235 getBooksByStyle#5807a7c0 getCategory#4018a3fa getEbook#dfc92235 getGenerateUrl#7101d60c getGenre#456e9f3f getLatestComments#1b6df657 getReader#4018a3fa getReview#eebb93b9 getSeries#6f87f82f read#f27a4fc5 search#f85215e9 searchAuthors#b7d8f3c8 searchBooks#15317561 searchCategories#4678fc1e searchEbooks#4678fc1e searchGenres#22489e00 searchReaders#4678fc1e
 = 1f942508 book_appointment#cc9666d1 find_branches#6668b69a get_branch_details#6668b69a get_faqs#fadbff59 get_order_updates#2f5139eb get_product_details#89fa270d get_support#29e5aa12 search_products#24643be7
+= 1f972a19 contactSupplier getAttachment getCart getInvoice getOrder getProduct getProductReviews getProfile getSuggestions getSupplier getSupplierProfile getSupplierReviews getThread listCategories listConversations listInvoices listMessages listOrders listRfqs listSavedItems listSupplierProducts listSuppliers replyToThread searchByImage searchProducts uploadFile
 = 1f9c9595 get_equipment_details#e5d1d20d list_services#ee7e21d5 request_quote#8096828a search_equipment#743b5f7a
 = 1f9d689f boutique_details#acd1800b boutique_directory#80dcbf06 boutique_shelf#7ac95d4e brands_like#924e4356 compare_pieces#26a207f8 convert_size#285736db deals_finder#d51b082a delivered_price#7059b68d delivery_and_returns#4e96b19c designer_guide#a35b22aa designer_in_size#612b51be designer_sales#849dcfe5 designers_in_size#9ae9caf5 discount_check#5af202f8 estimate_duty#5ab6e07c find_notes#b28d95de get_piece#7050e8c9 gift_ideas#608bbb6c list_boutiques#aabf5e71 money_rate#ff478eb3 new_arrivals#7d9e0228 on_sale#dd2e3866 outfit_ideas#4ac0a504 pickup_today#c9981244 piece_answer#fa737449 piece_fit#9a727b20 preowned_vs_new#530fe9ac price_check#1253ec9c price_history#b75d07b9 search_pieces#9cb5fd42 similar_pieces#feda7558 trending_now#ed9734d2 visual_search#c8ac58ef wait_or_buy#707d741e wear_with#72dd0fba where_to_buy#27e353b9
 = 1f9e145c create_my_quote#c7b02c63 get_handoff_status#97a52a28 get_my_price#7e861e44 get_part#7e861e44 get_policies#daea6ffc list_my_orders#daea6ffc list_my_quotes#daea6ffc match_parts#1dd265f3 prepare_handoff#4289385c search_parts#3390cb9e
@@ -1286,7 +1287,6 @@
 = 3351bbcb getActivePromotion getPhotoBookPriceTable getProductPrice priceCustomBook searchPhotoBookThemes
 = 33629b5c ads_create_account#1653425d ads_get_campaign#a2b5d894 ads_get_context#7940c435 ads_get_draft#e4e3c3d2 ads_get_performance#a75bf4a5 ads_list_campaigns#88ec58c1 ads_prepare_checkout#171bcf54 ads_prepare_image#0e964919 ads_start_draft#e4e3c3d2 ads_submit_campaign#df171485 ads_update_campaign#068c9adc ads_update_draft#0b929b9d find_investable_startups#a336720b get_alternatives#f1a7cee9 get_categories#c1f72b67 get_comment_thread#0b493ae2 get_launch#280d6d96 get_launch_context#324266e9 get_launch_day_timeline#e86767ff get_launch_preview_view#a3d61e1a get_my_account#c1f72b67 get_product_leaderboard#0b105e62 get_product_profile#6d9c0b60 listLaunches listProductLaunches list_comments#a1b3fa01 list_my_launches#ae9891c3 open_launch_editor#280d6d96 prepare_launch_asset#8dbccf39 request_startup_intro#b8fcd0b3 schedule_launch#46a60e76 search_mcp_servers#88b53def search_products#06c7121e start_launch#4b50dc6e submit_feedback#237b0d62 suggest_launch_days#280d6d96 update_launch#bf2457b9
 = 336badb1 get_broad_index#a6449078 get_broad_kline#88c28321 get_item_average_price_7d#b0f387ba get_item_kline#ca5e0860 get_item_prices#b0f387ba search_items#28e1c714
-= 336ec294 contactSupplier getAttachment getCart getInvoice getOrder getProduct getProductReviews getProfile getSuggestions getSupplier getSupplierProfile getSupplierReviews getThread listCategories listConversations listInvoices listMessages listOrders listRfqs listSavedItems listSupplierProducts listSuppliers replyToThread searchByImage searchProducts
 = 33784fae get_company#ea420cbd search_companies#8f9e9b3f
 = 338bc101 getEvent getSponsorOffer gomry_search_events#bd5c6647 listEventProducts searchEvents
 = 338d1509 aba_get_countries#a6449078 aba_get_rank_list#90a23a7a aba_get_word_detail#eb067842 aba_reverse_asin#a36791e8 aba_search_keywords#49fe382d amazon_get_image_url#f00a6a24 amazon_get_product_url#8399d771 google_trends_daily_trends#5de8deec google_trends_interest_by_region#4679bbed google_trends_interest_over_time#ac0018e4 google_trends_related_queries#a00ee0eb kmore_browse_deals#fa6ece33 kmore_category_lookup#94f53a30 kmore_category_search#68e33a1f kmore_get_best_sellers#f395e5a1 kmore_get_chart_url#8399d771 kmore_get_lightning_deals#66fd4c57 kmore_get_product#0205d84d kmore_get_quota#a6449078 kmore_get_seller#f17c9d0d kmore_get_seller_names#32618edf kmore_get_top_sellers#1fc6e759 kmore_get_variations#c9ecc337 kmore_graph_image#33c0761d kmore_product_finder#e8b2dfaa kmore_product_search#aee98d74 kmore_seller_finder#76e167ca kmore_time_convert#933a58d9
@@ -1773,7 +1773,6 @@
 = 45fd9f5d build_application_link#381d15ca get_platform_info#daea6ffc get_pricing#daea6ffc get_school_admissions#00d66399 list_guides#81476424
 = 45fe13ac add_ancillaries#d96989a6 apply_coupon#33b3f7ac create_itinerary#2f242e85 fetch_ancillaries#3de9d93b get_baggage_info#3c29b818 get_flight_details#b5cdf816 get_itinerary#80a0d261 get_mini_rules#b78733c5 get_trip_details#0f4b0e4e prepayment#fca8895d remove_coupon#fca8895d search_flights#d3ac3152 update_itinerary#2c52dbe2
 = 45fed0bb get_page#62618450 list_docs#ed06800b search_docs#38642aa9 search_snippets#26701abe submit_feedback#626f6026
-= 46069deb request_app_link#6401e3e7
 = 4608c204 getNode#f25cfcc3 listAuthors#2ae9aadc listCategories#b62a4dd8 listContentNodes#2ae9aadc listContentTypes#53901ac2 listDistributors#d4d83afd listEntitlementRestrictions#5966bae8 listFeatures#d4d83afd listLocations#b62a4dd8 listMediaItems#b62a4dd8 listMenuItems#b62a4dd8 listMenus#b62a4dd8 listObituaries#d4d83afd listPages#d4d83afd listPlugins#d4d83afd listPostFormats#d4d83afd listPosts#d4d83afd listPrintSections#d4d83afd listPrintStati#d4d83afd listProductReviews#d4d83afd listPushSites#3a2b0eb2 listQueues#d4d83afd listRegisteredScripts#1b6b05a9 listRegisteredStylesheets#1b6b05a9 read#ce20596e
 = 4612f940 getAssetByPk#5f765053 getBoxAssetByPk#f42120d7 getBoxByPk#5f765053 getBoxOpenByPk#f42120d7 getContractGameByPk#5f765053 getDigGameByPk#5f765053 getGiveawayByPk#5f765053 getSiteContentByPk#f42120d7 getUpgradeGameByPk#f42120d7 listSiteContent#c7679f20 listSiteSound#6b80ce14 read#7d860301
 = 46176e10 calculate_cable_route#c6e5f1b6 configure_mediahub#8bab41ab configure_power#96dcc84e describe_power_selector#641f97f0 get_products#65ce9a29 search_product_analogs#d7a15a28 search_products#ca68c3bc search_site#38bb794b
@@ -2553,7 +2552,6 @@
 = 667bce7f check_citations#7766aa78 compare_filing_item#0edc5870 get_company#bce99212 get_document#2a351754 get_filing_detail#39fb68c8 get_filing_item#69a037fa get_filings#d9e38887 get_financial_history#a549cd7b get_financial_statements#4dbb6618 get_fiscal_calendar#0e18da6e get_fund_holders#e5d65e4e get_fund_holdings#27879234 get_help#a4f287ce get_holdings#89956807 get_insider_transactions#468d5469 get_institutional_holders#38c2aa67 get_private_offering#39fb68c8 get_shares_outstanding#f7652e10 list_companies_by_sic#da70fea4 list_figures#ca6ce95b list_filing_items#39fb68c8 list_filing_tables#39fb68c8 list_sic_codes#0176a6f4 more_item_changes#5f5b7714 query_sec#9ea5ffe6 search_companies#9d5862fa search_document#ebb01d81 search_filings#0fa3d699 search_private_offerings#03fbbdba verify_figure#fe98a56f verify_quote#97bc3862
 = 667e1efe add_to_shopping_list#3656d274 category_details#d802ca09 category_list#c8261120 clear_shopping_list#203a2853 discovery_content_search#d8d8896e engagement_content_search#02457593 get_product#1e4aaaa3 remove_from_shopping_list#667d85cc search#9259b434 search-carousel#b310375d show-list#e0a3cddd update_shopping_list_item#333cc6d5
 = 668ffe4a get_product#f44d0cfa lookup_catalog#c277e61e search_catalog#bcc8d350
-= 669227d3 division_roles#a16b063e get_company#007f85dd get_event#e9554935 get_job#44df09a8 list_events#15102a1c lobby_101#daea6ffc lobby_style_guide#daea6ffc my_profile#daea6ffc my_saved_jobs#daea6ffc my_searches#daea6ffc salary_snapshot#e2c001a4 save_job#61db3261 search_companies#608e1c5b search_jobs#b3c3db06 send_feedback#d4b259aa similar_jobs#4ee61112
 = 6693b75a getCard searchCards
 = 669b25cd fetch#df88ac6d search#a7f002ea
 = 66adcfb0 get_product#692d777c get_store_information#8fa34338 list_brands#6164e392 list_categories#6164e392 list_filter_landings#b2dd24af search_products#4cf8927a
@@ -53498,7 +53496,7 @@ aliantest.myshopify.com	a9af6443
 aliaphotography.myshopify.com	a9af6443
 alias-mae-australia.myshopify.com	a9af6443
 aliasmae.com.au	bbc58b40
-alibaba.com	336ec294
+alibaba.com	1f972a19
 alibarbar-vapes.com	05a9bb9e
 alibeg.ba	bb34c1bd
 alibi-coffee-co.myshopify.com	a9af6443
@@ -78543,7 +78541,6 @@ crocus-jewels.myshopify.com	61e64875
 croftmill.co.uk	bbc58b40
 croghansjewelbox.com	bbc58b40
 croissant-shop.co.jp	bbc58b40
-croissant.com	46069deb
 croissound-boutique.myshopify.com	a9af6443
 croissy-fruits.fr	bbc58b40
 croky-shop.myshopify.com	a9af6443
@@ -137164,6 +137161,7 @@ nexgplatforms.myshopify.com	61e64875
 nexi-ecommerce.myshopify.com	a9af6443
 nexinsights.ai	05a9bb9e
 nexivo.be	d4328d3f
+nexlorac.com	da39a3ee
 nexos.com.mx	05a9bb9e
 nexoversecol.com	bbc58b40
 nexpuretec.com	05a9bb9e
@@ -175725,7 +175723,6 @@ theliturgicalhome.myshopify.com	a9af6443
 theliven.com	0e0368c2
 thelivingurn.com	bbc58b40
 theloadedteashop.com	bbc58b40
-thelobbynetwork.com	669227d3
 thelobostore.myshopify.com	a9af6443
 thelocaljeweler.myshopify.com	a9af6443
 thelockerroom-6936.myshopify.com	a9af6443
@@ -178731,7 +178728,6 @@ tooyumm.com	bbc58b40
 top-eventi-store.myshopify.com	a9af6443
 top-hats-and-under-that.myshopify.com	a9af6443
 top-knot-tees-5567.myshopify.com	a9af6443
-top-led.ro	357f4ac8
 top-notch-lifts.myshopify.com	a9af6443
 top-notchcollections.com	05a9bb9e
 top-performer-jp.myshopify.com	a9af6443

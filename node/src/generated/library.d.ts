@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: cc5955cfadd6a65d5ce9f5d518a40e238c0c2aa4d3e8ab487cb58466968ee9f7
-// 103 capabilities, 1381 providers, 8858 typed functions, 20 refused.
+// Manifest version: cc8f58c11cdc1bc5af2596396595add0a7a18da6f8a9368b6f9674a7eb2a1fb7
+// 103 capabilities, 1381 providers, 8859 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,235 sites under bowmark.sites, 690,983 functions, sharing 7,101 interface(s).
 //
@@ -13692,18 +13692,27 @@ interface alibabaSearchRow {
 }
 
 interface alibabaSearchFilters {
-  assessmentCompany?: "true"; // verified suppliers
-  verifiedPro?: "1"; // Verified Pro suppliers
-  ta?: "y"; // Trade Assurance
-  halfTrust?: "true"; // Alibaba Guaranteed
-  moqt?: string | number; // minimum order at most, 100 or "MOQT100"
-  categoryId?: string; // id from a category link
-  reviewScore?: "4" | "5" | "4.5"; // supplier rated at least
-  freeSample?: "1"; // paid samples offered
-  productAuthTag?: string; // one product certificate, "CE"
-  companyAuthTag?: string; // one supplier certificate, "BSCI"
+  verifiedSupplier?: boolean | string;
+  verifiedPro?: boolean | string;
+  tradeAssurance?: boolean | string;
+  guaranteed?: boolean | string; // Alibaba Guaranteed
+  maxMoq?: string | number; // suppliers whose minimum order is this or less
+  supplierRating?: string | number; // at least 4, 4.5 or 5
+  samples?: boolean | string; // paid samples offered
+  certificate?: string; // one, of the product: "CE"
+  supplierCertificate?: string; // one, of the supplier: "BSCI"
+  bestSellersFirst?: boolean | string;
+  categoryId?: string | number; // id from a category link
   knowledgeGraphId?: string; // id from an attribute link
-  sortType?: "prodSold180"; // best sellers first
+  assessmentCompany?: boolean | string; // this and the rest: alibaba.com's own names for the above
+  ta?: boolean | string;
+  halfTrust?: boolean | string;
+  moqt?: string | number;
+  reviewScore?: string | number;
+  freeSample?: boolean | string;
+  productAuthTag?: string;
+  companyAuthTag?: string;
+  sortType?: boolean | string;
 }
 
 interface alibabaRow {
@@ -14136,24 +14145,35 @@ interface ListCoverage {
   interface Unit {
     /**
      * Search for products by keyword, with an optional price range, page number and alibaba.com's
-     * own `filters` (verified suppliers, minimum order, category, sort by sales and more).
-     * Suppliers worldwide unless `country` (a two-letter code) names the supplier's own country;
-     * it is not where you ship to. Each row's `price` is what is charged now, per `unit` (piece,
-     * kilogram, metric ton), null when the site does not say; `moq` is the smallest order. 48 a
-     * page; pass `coverage.nextCursor` back as `after` for the next. A broad search goes on to
-     * page 100; a narrow one ends after about 20 pages, where alibaba.com starts over, and
-     * `coverage` says so. The order moves between two asks, so drop repeats by `id`.
+     * own `filters`, e.g. { verifiedSupplier: true, tradeAssurance: true, maxMoq: 100 }
+     * (certificates, category, best sellers first and more). Suppliers worldwide unless `country`
+     * (a two-letter code) names the supplier's own country; it is not where you ship to. Each
+     * row's `price` is what is charged now, per `unit` (piece, kilogram, metric ton), null when
+     * the site does not say; `moq` is the smallest order. 48 a page; pass `coverage.nextCursor`
+     * back as `after` for the next. A broad search goes on to page 100; a narrow one ends after
+     * about 20 pages, where alibaba.com starts over, and `coverage` says so. The order moves
+     * between two asks, so drop repeats by `id`.
      */
     searchProducts(args: {query: string, language?: string /* of the titles: en (default), es, pt, fr, de, it, ru, ja, ko, ar, tr, th, vi, id, hi, he, nl, pl or zh; others are refused */, country?: string, priceMin?: number /* US dollars, before a discount */, priceMax?: number, page?: number, after?: string /* coverage.nextCursor of an earlier answer for the same search */, filters?: alibabaSearchFilters}): Promise<alibabaSearchRow[]>;
 
     /**
-     * Search by picture: the products that look like the one at `imageUrl`, an address on
-     * Alibaba's own servers (any `mainImage` of searchProducts, any image of getProduct).
-     * `results` holds 48 a page, best match first, three pages at most (`pageCount`). Rows as in
-     * searchProducts, except that `price` is what the smallest order pays and `unit` is always
-     * null.
+     * Search by picture: the products that look like the one at `imageUrl`: any https link to a
+     * JPG or PNG, or a picture of searchProducts or getProduct. A picture from elsewhere is first
+     * put on Alibaba's servers, as the site's own search box does (uploadFile), and a note gives
+     * its new address: pass that one for page 2. `results` holds 48 a page, best match first,
+     * three pages at most (`pageCount`). Rows as in searchProducts, except that `price` is what
+     * the smallest order pays and `unit` is always null.
      */
-    searchByImage(args: {imageUrl: string /* a picture on alicdn.com */, page?: number}): Promise<{ results: alibabaSearchRow[]; total: number | null /* always null: the site's count is wrong */; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+    searchByImage(args: {imageUrl: string /* an https link to a JPG or PNG */, page?: number}): Promise<{ results: alibabaSearchRow[]; total: number | null /* always null: the site's count is wrong */; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+
+    /**
+     * Puts a picture or a document of yours on Alibaba's own servers and returns its address
+     * (`url`): one saved Bowmark file (`file`, its id) or an https link (`url`); JPG, PNG, PDF or
+     * XLSX, 10 MB at most. No sign-in. Use the address to show a supplier a drawing, a photo or a
+     * logo, by putting it in the text of replyToThread or contactSupplier, which send words only.
+     * Anyone who has the address can open it, and there is no way to take it down.
+     */
+    uploadFile(args: {file?: string /* the id of a saved Bowmark file */, url?: string /* or an https link to the file */}): Promise<{ url: string /* the file's public address on alicdn.com */; name: string }>;
 
     /**
      * Reads one product by ID or URL: today's price and its price breaks by quantity, MOQ, sample
@@ -14309,13 +14329,15 @@ interface ListCoverage {
 
     /**
      * Sends a text reply into one supplier conversation, as the signed-in buyer. The supplier
-     * receives it. Returns the new messageId.
+     * receives it. Returns the new messageId. To show a picture or a document, put the `url`
+     * uploadFile returns in the text.
      */
     replyToThread(args: alibabaReplyArgs, opts?: ConnectionOption): Promise<alibabaSentMessage>;
 
     /**
      * Opens a chat with a product's supplier and sends them a message (a sample or price inquiry),
      * as the signed-in buyer. The supplier receives it. Returns the conversationId for getThread.
+     * To show a picture or a document, put the `url` uploadFile returns in the message.
      */
     contactSupplier(args: alibabaContactSupplierArgs, opts?: ConnectionOption): Promise<alibabaContactResult>;
 
