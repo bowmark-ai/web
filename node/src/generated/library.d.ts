@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7c53a8d35e5452a4f0d02081197418e66eac41f489750f89cb6b962e6a14c9fe
-// 103 capabilities, 1375 providers, 8825 typed functions, 20 refused.
+// Manifest version: 8295ebdd715e54eba2a570d711d05871769e383d1dd67ce3743d620dc36f27bb
+// 103 capabilities, 1375 providers, 8827 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,215 sites under bowmark.sites, 690,948 functions, sharing 7,087 interface(s).
 //
@@ -168348,6 +168348,20 @@ interface ListCoverage {
   nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
+interface ShopAppSharedListArgs {
+  list: string;
+  cursor?: string;
+}
+
+interface ShopAppSharedList {
+  publicId: string;
+  name: string | null;
+  products: ShopAppSavedProduct[];
+  nextCursor: string | null;
+  coverage: ListCoverage;
+  warnings: string[];
+}
+
   /**
    * Shop (Shopify's shopping app) — search products across every Shopify store, read a product
    * with its variants, reviews and delivery estimate, and browse a store's catalogue,
@@ -168457,6 +168471,12 @@ interface ListCoverage {
     startCheckout(args: ShopAppStartCheckoutArgs, opts?: ConnectionOption): Promise<ShopAppCheckout>;
 
     /**
+     * Hands you the link that claims a Shop offer by its promotion id: opening it signed in to
+     * Shop claims it. Bowmark claims nothing itself and does not check the offer exists.
+     */
+    claimOffer(promotion: string): Promise<ShopAppCheckoutHandoff>;
+
+    /**
      * Follows a store on Shop for the signed-in caller (or unfollows it with follow: false) by its
      * Shop store id — listFollowedStores' id — or its handle, and returns the new follow state.
      * Pauses for the caller to sign in to Shop.
@@ -168550,6 +168570,12 @@ interface ListCoverage {
      * shop.app/m/<handle>/collections/<id>/<slug> url.
      */
     getStoreCollection(handleOrUrl: string, collectionId?: string): Promise<ShopAppStoreCollection>;
+
+    /**
+     * Reads a product list someone shared publicly from Shop (a shop.app/collections/<id> link) —
+     * its name and products, a page at a time.
+     */
+    getSharedList(list: string | ShopAppSharedListArgs): Promise<ShopAppSharedList>;
 
     /**
      * Picks one variant of a product by its options ({ Size: "Large", Color: "Powder Blue" }, one

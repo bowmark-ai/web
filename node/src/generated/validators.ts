@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 7c53a8d35e5452a4f0d02081197418e66eac41f489750f89cb6b962e6a14c9fe
-// 8797 checked, 20 unchecked.
+// Manifest version: 8295ebdd715e54eba2a570d711d05871769e383d1dd67ce3743d620dc36f27bb
+// 8799 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "7c53a8d35e5452a4f0d02081197418e66eac41f489750f89cb6b962e6a14c9fe",
+  "version": "8295ebdd715e54eba2a570d711d05871769e383d1dd67ce3743d620dc36f27bb",
   "units": {
     "address_validation": {
       "defs": {
@@ -245257,6 +245257,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ShopAppSharedListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "list",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ShopAppStartCheckoutArgs": {
           "k": "object",
           "props": [
@@ -245733,6 +245752,15 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "claimOffer": [
+          {
+            "name": "promotion",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "followStore": [
           {
             "name": "args",
@@ -246043,6 +246071,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getSharedList": [
+          {
+            "name": "list",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "ShopAppSharedListArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getVariant": [
           {
             "name": "args",
@@ -246192,43 +246238,45 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSavedProducts": "53a701501025cdbb",
-        "listProductLists": "7330bbcb5cd70c4d",
-        "getCart": "1bea9ddb526ab57e",
-        "listFollowedStores": "3abb1e887665e631",
-        "addAddress": "4936364774f0dae2",
-        "getDeliveryEstimate": "b4d3f0711f95da29",
-        "updatePrivacySettings": "19a87e49705c6693",
-        "createProductList": "00f2e887436cb73d",
-        "saveProduct": "7d4c3b8b932c2f7e",
-        "addToProductList": "b7003e8affe78395",
-        "addToCart": "9aba628d451e1ed1",
-        "listAddresses": "e02be0f9b6a09ae4",
-        "getShopCash": "25499a7f34b3c962",
-        "getAccount": "fcc5c6c39892b350",
-        "startCheckout": "6dd1c923442d7cb5",
-        "followStore": "12f9b4ed48e0b8ff",
-        "markOrderDelivered": "14b4ca17ad44c54a",
-        "writeReview": "4b5753e6e8c7777e",
-        "trackPackage": "51cee94b9685f152",
-        "getOrder": "c602e5a9ed4c6805",
-        "listOrders": "4eec31651d53fd6c",
-        "getProduct": "2cb4e085322272e3",
-        "getStore": "99b98ae646e6cf80",
-        "listStoreProducts": "a21697d1725e05da",
-        "suggestSearches": "15f9b710cd672f08",
-        "searchStore": "00fe8995128b258a",
-        "getStoreReviews": "0cb1fda239665a49",
-        "getStoreCollection": "35865d07e921db51",
-        "getVariant": "4f5b0a5b33378f56",
-        "listCategories": "bbc8ee509eb1187d",
-        "getProductReviews": "19d6a8acbbaece37",
-        "browseCategory": "b2a917c96d7ea5fb",
-        "getDiscoveryFeed": "922798b6483cd217",
-        "searchProducts": "be19fa4c6b5cec42",
-        "listOffers": "5c1105d95a2cacd2",
-        "getStorePolicies": "d3580dde385c390a",
-        "getStoreContacts": "7153385dd8fb43ce"
+        "listSavedProducts": "125de27a2e2338c5",
+        "listProductLists": "e1e8eb3ed32712f6",
+        "getCart": "e394da0a2a4647d0",
+        "listFollowedStores": "9da60c2590383755",
+        "addAddress": "f2a3c63c337a1eb6",
+        "getDeliveryEstimate": "dd76f8a51f1fd287",
+        "updatePrivacySettings": "791a1e59edb6526f",
+        "createProductList": "650909c428460861",
+        "saveProduct": "c94e7ac472df09b1",
+        "addToProductList": "f0fb4b255ac95ffc",
+        "addToCart": "0389c1324ee66491",
+        "listAddresses": "cad74132af8b860f",
+        "getShopCash": "ccc9ac036ca1a5dd",
+        "getAccount": "f02b15d3d55f4440",
+        "startCheckout": "c15bd1de0e5bae99",
+        "claimOffer": "9c87a7859ba2723b",
+        "followStore": "bc93f86086828e2f",
+        "markOrderDelivered": "1691b9dff533230a",
+        "writeReview": "df7595f40f558eaa",
+        "trackPackage": "834eaecc0d396835",
+        "getOrder": "e6f236cb36ed32b7",
+        "listOrders": "5552ee7dcc4e1788",
+        "getProduct": "8afa17d45b9bc0f7",
+        "getStore": "43c2d61905577f2f",
+        "listStoreProducts": "2bb6a8c2cad44496",
+        "suggestSearches": "b4624efb8fe3249c",
+        "searchStore": "dd0a863eb6879e72",
+        "getStoreReviews": "745cd8b927eb0fd3",
+        "getStoreCollection": "589c7ebce39f485a",
+        "getSharedList": "af9a42ff266a9be0",
+        "getVariant": "8acb741740d1d160",
+        "listCategories": "7d319f6ebf2adf28",
+        "getProductReviews": "763a4c9635dae8af",
+        "browseCategory": "03b0795fdec45cd8",
+        "getDiscoveryFeed": "5f094d09330c2b7c",
+        "searchProducts": "765a004249b88460",
+        "listOffers": "614205d479c102a5",
+        "getStorePolicies": "1cb4f70a9a9a61c4",
+        "getStoreContacts": "c7d7d304fe42cc0a"
       }
     },
     "providers.shopdisney": {

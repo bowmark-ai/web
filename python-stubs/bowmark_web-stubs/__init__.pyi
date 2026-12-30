@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7c53a8d35e5452a4f0d02081197418e66eac41f489750f89cb6b962e6a14c9fe
-# 103 capabilities, 1375 providers, 8797 typed functions, 20 refused.
+# Manifest version: 8295ebdd715e54eba2a570d711d05871769e383d1dd67ce3743d620dc36f27bb
+# 103 capabilities, 1375 providers, 8799 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -116545,6 +116545,18 @@ class Prv_shop_app_ShopAppStoreCollection_Out(TypedDict):
     cursor: str | None
     warnings: list[str]
 
+class Prv_shop_app_ShopAppSharedListArgs_In(TypedDict):
+    list: str
+    cursor: NotRequired[str]
+
+class Prv_shop_app_ShopAppSharedList_Out(TypedDict):
+    publicId: str
+    name: str | None
+    products: list[Prv_shop_app_ShopAppSavedProduct_Out]
+    nextCursor: str | None
+    coverage: Prv_shop_app_ListCoverage_Out
+    warnings: list[str]
+
 class Prv_shop_app_ShopAppGetVariantArgs_In(TypedDict):
     product: str
     options: Mapping[str, str]
@@ -201681,6 +201693,11 @@ class Prv_shop_app(Protocol):
         to sign in to. Pauses for the caller to sign in to Shop.
         """
 
+    async def claimOffer(self, promotion: str, /) -> Prv_shop_app_ShopAppCheckoutHandoff_Out:
+        """Hands you the link that claims a Shop offer by its promotion id: opening it signed in to
+        Shop claims it. Bowmark claims nothing itself and does not check the offer exists.
+        """
+
     async def followStore(self, args: Prv_shop_app_ShopAppFollowStoreArgs_In, opts: ConnectionOption | None = None, /) -> Prv_shop_app_ShopAppFollowState_Out:
         """Follows a store on Shop for the signed-in caller (or unfollows it with follow: false) by
         its Shop store id — listFollowedStores' id — or its handle, and returns the new follow
@@ -201762,6 +201779,11 @@ class Prv_shop_app(Protocol):
         """The products in one of a store's named collections ("Best Sellers", "Sugar-Free") — pass
         a store handle plus the collection id from getStore's collection titles, or the full
         shop.app/m/<handle>/collections/<id>/<slug> url.
+        """
+
+    async def getSharedList(self, list: str | Prv_shop_app_ShopAppSharedListArgs_In, /) -> Prv_shop_app_ShopAppSharedList_Out:
+        """Reads a product list someone shared publicly from Shop (a shop.app/collections/<id>
+        link) — its name and products, a page at a time.
         """
 
     async def getVariant(self, args: Prv_shop_app_ShopAppGetVariantArgs_In, /) -> Prv_shop_app_ShopAppVariant_Out:
