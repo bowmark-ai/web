@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,579 sites, generated 2026-12-30.
+# Every website Bowmark covers: 186,581 sites, generated 2026-12-30.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -70188,7 +70188,7 @@ competitionfox.com	Competitionfox	4
 competitionmotorsport.com	Competition Motorsport	24
 competitionpolicyinternational.com	Competitionpolicyinternational	4
 competitor-apparel.myshopify.com	Competitor	10
-compex.com	Compex	24
+compex.com	Compex	9
 compho-online-shop.myshopify.com	COMPHO	10
 compit.pl	COMPIT	22
 compleatangleronline.com	The Compleat Angler	24
@@ -78585,7 +78585,7 @@ dreamegg.myshopify.com	Dreamegg	10
 dreamerdesigns.com	Dreamer Designs	22
 dreamerslane.com.au	Dreamers Lane	6
 dreametech.com	Dreame	22
-dreametech.com.tr	dreametech.com.tr	1
+dreametech.com.tr	dreametech.com.tr	14
 dreamflooring.co.uk	Dream Flooring	6
 dreamfurnituretexas.com	dreamfurnituretexas.com	14
 dreamgirl.la	Dreamgirl Costumes & Lingerie	6
@@ -87417,7 +87417,7 @@ firstchoiceproduce.com	First Choice Produce	6
 firstclass.com.br	First Class Itens de Cama, Mesa	24
 firstclassdials.myshopify.com	Firstclassdials	10
 firstclassmobility.com	First Class Mobility	22
-firstclasstimepieces.com	First Class Timepieces	22
+firstclasstimepieces.com	First Class Timepieces	9
 firstday.com	First Day Life Inc.	22
 firsteditionsplants.com	First Editions	6
 firstev.de	Firstev	4
@@ -101081,7 +101081,7 @@ hov-hov.si	Hov-hov	4
 hovdenakdistillery.myshopify.com	Hovdenak Distillery	10
 hovding.com	Hövding	22
 hovenfarms.myshopify.com	HovenFarms	10
-hoverair.com	HOVERAir Official	9
+hoverair.com	HOVERAir Official	22
 hoverboardindia.in	New	6
 hovercode.com	hovercode.com	37
 hoverdale.com	Hoverdale	6
@@ -110267,7 +110267,7 @@ kidsinfy.in	Kidsinfy.in	22
 kidsinhispresence.com	KidsInHisPresence.com	10
 kidsloverocks.com	Kids Love Rocks	6
 kidsmania.pk	Kids Mania	22
-kidsmood.de	Kidsmood.de	9
+kidsmood.de	Kidsmood.de	22
 kidsnews.myshopify.com	Kids News	10
 kidsoutdoorzone.myshopify.com	KidsOutdoorZone	10
 kidspark.co.in	Kidspark	22
@@ -115974,7 +115974,7 @@ linguaphone.co.uk	Linguaphone UK	6
 linguigo.org	Linguigo	6
 linhkienlammusic.com	Linhkienlammusic	4
 lining.studio	Li-Ning India	22
-linisbites.com	Lini's Bites	24
+linisbites.com	Lini's Bites	9
 linjer.co	linjer.co	14
 link-kitchen-s.myshopify.com	Link Kitchen.S®︎	10
 link-pakistan.com	LINK PAKISTAN	6
@@ -116143,7 +116143,7 @@ liquimart.com	LiquiMart México	24
 liquimax.cl	liquimax.cl	1
 liquimolystore.com	Liqui Moly México	22
 liquisol.myshopify.com	liquisol	10
-liquitex.com	Liquitex	22
+liquitex.com	Liquitex	9
 liquix-react.myshopify.com	Linnea & Co.	10
 liquor-bar-delivery.myshopify.com	Liquor Bar Delivery	10
 liquor.co.za	Liquor.co.za	24
@@ -130839,7 +130839,7 @@ nexar-dashcam.myshopify.com	The Nexar Shop	10
 nexaro.com	Nexaro	22
 nexbelt.com	Nexbelt	22
 nexflowstore.com	NexFlow Store	22
-nexfoto.com	NexFoto	22
+nexfoto.com	NexFoto	9
 nexgencables.com	Nexgen Cables	6
 nexgenhiring.in	Nexgenhiring	4
 nexgplatforms.myshopify.com	nexgplatforms	8
@@ -144157,7 +144157,7 @@ puutarhurinmaja.fi	Puutarhurin Maja	22
 puzala.com	puzala.com	10
 puzzelbaron.nl	Puzzelbaron.nl	10
 puzzlebox3d.com	Puzzlebox 3D	24
-puzzledly.com	Puzzledly	9
+puzzledly.com	Puzzledly	24
 puzzlefactory.ae	Puzzlefactory	6
 puzzlentoys.com	Puzzle N Toys	22
 puzzlepost.com	Puzzle Post	22
@@ -146022,7 +146022,7 @@ realamericasvoice.myshopify.com	realamericasvoice	10
 realavid.com	Real Avid	22
 realayurved.myshopify.com	realayurveda2839	8
 realbeddings.pk	Real Beddings	6
-realbotanicals.com	realbotanicals.com	14
+realbotanicals.com	realbotanicals.com	1
 realbrownbeauties.com	Bdneny Equine Therapy	6
 realbsas.com	realbsas.com	8
 realcash.es	Realcash	4
@@ -148894,7 +148894,7 @@ rockware.com	Rockware	4
 rockwellbuildingplastics.co.uk	Rockwell Building Plastics	6
 rockwellsecurityinc.com	Rockwell Security Inc.	6
 rockwildlife.myshopify.com	Rock Wildlife Foundation	10
-rockwinkel.be	Rockwinkel	9
+rockwinkel.be	Rockwinkel	22
 rockworldmerch.myshopify.com	Rock World Merchandising	10
 rocky-lake-birch-syrup-2.myshopify.com	Rocky Lake Birchworks | Birch Syrup	10
 rocky-mountain-fish-filter-company.myshopify.com	Rocky Mountain Fish Filter Company	10
@@ -152689,7 +152689,7 @@ screamandwrithe.com	Scream & Writhe	6
 screaming-eagles-online-shop.myshopify.com	Screaming Eagles Online Shop	10
 screen-surgeons.myshopify.com	Screen Surgeons	10
 screen.com.hk	影屏科技工程有限公司	6
-screenfreegames.com	Screen Free Games	24
+screenfreegames.com	Screen Free Games	9
 screenguardian.in	Screen Guardian	6
 screeningpass.ai	screeningpass.ai	5
 screenmoove.com	Screen Moove	22
@@ -163942,6 +163942,7 @@ swanson-creations.myshopify.com	Swanson Creations	10
 swansonvitamins.com	Swanson Vitamins	24
 swanswaywear.com	swanswaywear.com	14
 swap-boutique.myshopify.com	Swap Boutique	10
+swap.com	swap.com	14
 swapnawedding.com	Swapna Weddings	22
 swaptheuniverse.com	Swaptheuniverse	4
 swaraabyraag.com	swaraabyraag	22
@@ -166724,7 +166725,7 @@ thaiamuletscollection.com	Thaiamuletscollection	4
 thaicannabischiefkief.com	Chief Weed Dispensary & Farm	6
 thaiesaan.ie	Thaiesaan	4
 thaiger-thai-sticks.myshopify.com	ThaiGer Thai Sticks	10
-thaihomeshop.com	THAIHOMESHOP	9
+thaihomeshop.com	THAIHOMESHOP	24
 thaikinaree.com	Thai Kinaree	6
 thailand-hair-and-boutique.myshopify.com	Thailand Hair and Boutique	10
 thailandbesttailor.com	Custom Made to Measure Tailored Suit Shirt Pants Online	6
@@ -172150,6 +172151,7 @@ tollweldingsupply.com	Tollweldingsupply	4
 tolomatic.com	Tolomatic	4
 tolton-online-team-store.myshopify.com	Tolton Online Team Store	10
 tolure-cosmetics.myshopify.com	Tolure Cosmetics	10
+tolvexco.com	tolvexco.com	1
 tolymp.de	Tolymp	4
 tolytolly.com	tolytolly.com	1
 tom-garner-kennels.myshopify.com	Tom Garner Kennels	10
@@ -181605,7 +181607,7 @@ westpharmacy.eu	West Pharmacy	22
 westpoint.pk	westpoint.pk	14
 westpointtb.myshopify.com	West Point Thoroughbreds	10
 westpolyrub.com	Western Polyrub India Pvt. Ltd	6
-westportbigandtall.com	Westport Big & Tall	22
+westportbigandtall.com	Westport Big & Tall	9
 westportbikeshop.ie	Westport Bike Shop Bike Hire Westport	6
 westprimedirect.com	WestPrimeDirect.com	22
 westprint.myshopify.com	Westprint	10
@@ -181774,7 +181776,7 @@ wheelsup.cz	WheelsUp	22
 wheelswarehouse.co.za	Wheelswarehouse	4
 wheeltirehub.ca	WheelTireHub	22
 wheelwarehouse.com	Wheel Warehouse	24
-wheelwiz.ca	Wheelwiz	22
+wheelwiz.ca	Wheelwiz	9
 wheely-tots.myshopify.com	Wheely Tots	10
 whelanslive.com	Whelanslive	4
 whenever.dev	whenever.dev	56

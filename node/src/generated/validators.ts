@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: b91623e29c16415447895a2177401d4424d6ec0a6c23f047f39dbacc685db47c
+// Manifest version: d4aee086bc1adf657f393d162e4d47db76a7eb6cefa54d72a43d25990f8b629c
 // 8805 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "b91623e29c16415447895a2177401d4424d6ec0a6c23f047f39dbacc685db47c",
+  "version": "d4aee086bc1adf657f393d162e4d47db76a7eb6cefa54d72a43d25990f8b629c",
   "units": {
     "address_validation": {
       "defs": {
@@ -123694,10 +123694,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "parseSearchUrl": "d686e774b6fb22ff",
-        "search": "586f0c23a3608232",
-        "getBookingOptions": "ba9d5ca79dad38bc",
-        "getPriceGraph": "2e7d98d837947e22"
+        "parseSearchUrl": "b81592b4670d14da",
+        "search": "da048696d4f7bf0b",
+        "getBookingOptions": "44f55b33f76f39a7",
+        "getPriceGraph": "46bbdf3c7e7d3b67"
       }
     },
     "providers.google_maps": {
@@ -162540,6 +162540,13 @@ export const VALIDATORS: ValidatorTable = {
                   "optional": false
                 },
                 {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
                   "name": "limit",
                   "schema": {
                     "k": "number"
@@ -162581,8 +162588,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "77a1d9b37231a358",
-        "product": "bd22cceb62132fbd"
+        "search": "9853328397972a28",
+        "product": "604709c5699a1d7a"
       }
     },
     "providers.learn_microsoft_com": {

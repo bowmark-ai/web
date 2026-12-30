@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b91623e29c16415447895a2177401d4424d6ec0a6c23f047f39dbacc685db47c
+// Manifest version: d4aee086bc1adf657f393d162e4d47db76a7eb6cefa54d72a43d25990f8b629c
 // 103 capabilities, 1376 providers, 8833 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,215 sites under bowmark.sites, 690,748 functions, sharing 7,089 interface(s).
@@ -87613,7 +87613,8 @@ interface GooglePricePoint {
   returnDate: string | null; // the return date priced WITH it; null for one-way.
     // Google slides a fixed-length trip, so a round-trip
     // column is a whole trip, not just a departure date.
-  price: number | null; // cheapest total for that date
+  price: number | null; // cheapest total for that date; null: Google searched it and lists no such flight.
+    // A date that could not be read is left out of `points` and named in `warnings`
   currency: string;
 }
 
@@ -113647,7 +113648,7 @@ interface LcscProduct extends LcscPart {
   attributes: { name: string; value: string }[];
 }
 
-type LcscSearchArgs = string | { query: string; limit?: number /* rows per answer, 1 to 100, default 20 */; after?: string /* `coverage.nextCursor` of an earlier answer for the same query, unchanged */ };
+type LcscSearchArgs = string | { query: string; category?: string /* list only this category of the LCSC search, e.g. "Microphones" (not always the `category` on a row); a name it has not is refused with those it has */; limit?: number /* rows per answer, 1 to 100, default 20 */; after?: string /* `coverage.nextCursor` of an earlier answer for the same query, unchanged */ };
 
 type LcscProductArgs = string | { code: string };
 
@@ -113660,12 +113661,14 @@ type LcscProductArgs = string | { code: string };
      * Searches LCSC's electronic-components catalog the way its own search page does. Pass a
      * manufacturer part number ("STM32F103C8T6") or a phrase ("10k resistor 0603"): the exact
      * part-number matches come first, then every part in each category the site matched, in its
-     * own category order (or, when only some words matched, its own ranked list). A brand name
-     * ("Knowles") lists every part of that brand. Each part has its LCSC code (C…), model, brand,
-     * package, stock, minimum order, USD price breaks and datasheet URL. The array also carries
-     * `coverage` (how many came back, LCSC's own match count as `available`, and why it stopped):
-     * pass `rows.coverage?.nextCursor` back as `after`, with the same `query`, for the next rows;
-     * null once every match was read. LCSC serves at most 5,000 rows of one category (or of a
+     * own category order. When no part matches every word, a note says which words LCSC left out:
+     * the rows are then the category the words name ("silicon microphone digital" lists
+     * Microphones), else its own loose list, and `category` picks one. A brand name ("Knowles")
+     * lists every part of that brand. Each part has its LCSC code (C…), model, brand, package,
+     * stock, minimum order, USD price breaks and datasheet URL. The array also carries `coverage`
+     * (how many came back, LCSC's own match count as `available`, and why it stopped): pass
+     * `rows.coverage?.nextCursor` back as `after`, with the same `query`, for the next rows; null
+     * once every match was read. LCSC serves at most 5,000 rows of one category (or of a
      * partial-match list): past that `stopReason` is `source-cap` with no cursor, so narrow the
      * query. `coverage` does not survive `JSON.stringify(rows)`, so read it before returning the
      * rows.

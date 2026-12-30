@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b91623e29c16415447895a2177401d4424d6ec0a6c23f047f39dbacc685db47c
+# Manifest version: d4aee086bc1adf657f393d162e4d47db76a7eb6cefa54d72a43d25990f8b629c
 # 103 capabilities, 1376 providers, 8805 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -78486,6 +78486,7 @@ class Prv_lazada_LazadaSearchPage_Out(TypedDict):
 
 class Prv_lcsc_LcscSearchArgs_u1_In(TypedDict):
     query: str
+    category: NotRequired[str]
     limit: NotRequired[float]
     after: NotRequired[str]
 
@@ -184831,15 +184832,17 @@ class Prv_lcsc(Protocol):
         """Searches LCSC's electronic-components catalog the way its own search page does. Pass a
         manufacturer part number ("STM32F103C8T6") or a phrase ("10k resistor 0603"): the exact
         part-number matches come first, then every part in each category the site matched, in
-        its own category order (or, when only some words matched, its own ranked list). A brand
-        name ("Knowles") lists every part of that brand. Each part has its LCSC code (C…),
-        model, brand, package, stock, minimum order, USD price breaks and datasheet URL. The
-        array also carries `coverage` (how many came back, LCSC's own match count as
-        `available`, and why it stopped): pass `rows.coverage?.nextCursor` back as `after`, with
-        the same `query`, for the next rows; null once every match was read. LCSC serves at most
-        5,000 rows of one category (or of a partial-match list): past that `stopReason` is
-        `source-cap` with no cursor, so narrow the query. `coverage` does not survive
-        `JSON.stringify(rows)`, so read it before returning the rows.
+        its own category order. When no part matches every word, a note says which words LCSC
+        left out: the rows are then the category the words name ("silicon microphone digital"
+        lists Microphones), else its own loose list, and `category` picks one. A brand name
+        ("Knowles") lists every part of that brand. Each part has its LCSC code (C…), model,
+        brand, package, stock, minimum order, USD price breaks and datasheet URL. The array also
+        carries `coverage` (how many came back, LCSC's own match count as `available`, and why
+        it stopped): pass `rows.coverage?.nextCursor` back as `after`, with the same `query`,
+        for the next rows; null once every match was read. LCSC serves at most 5,000 rows of one
+        category (or of a partial-match list): past that `stopReason` is `source-cap` with no
+        cursor, so narrow the query. `coverage` does not survive `JSON.stringify(rows)`, so read
+        it before returning the rows.
         """
 
     async def product(self, args: str | Prv_lcsc_LcscProductArgs_u1_In, /) -> Prv_lcsc_LcscProduct_Out:
