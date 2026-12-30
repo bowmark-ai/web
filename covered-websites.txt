@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,595 sites, generated 2026-12-30.
+# Every website Bowmark covers: 186,596 sites, generated 2026-12-30.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45354,6 +45354,7 @@ admfurniture.net	admfurniture.net	6
 admin-123457260.myshopify.com	The Light & Airy Photographer	10
 admincolumns.com	Admincolumns	4
 administrative-results.myshopify.com	Administrative Results	10
+administrator.de	administrator.de	7
 admintoolkit.io	admintoolkit.io	3
 admiralsports.com	Admiral Sports	22
 admireskincare.myshopify.com	Admire Skincare	10
@@ -61786,7 +61787,7 @@ brishni.com	BRISHNI	22
 briskheat.com	BriskHeat Corporation	24
 brissendenvineyard.myshopify.com	Brissenden Vineyard Shop	10
 brissonte.myshopify.com	Brissonté Gifts & Home Decor	10
-bristlebay.com	Bristlebay	22
+bristlebay.com	Bristlebay	8
 bristlebio.myshopify.com	Bristle	10
 bristleup.com.au	Bristle Up Hunting Supplies	6
 bristm.com	Bristm LLP	22
@@ -70256,7 +70257,7 @@ compucenter.com.mx	Compucenter	4
 compudent.myshopify.com	compudent	10
 compufig.myshopify.com	Compufig	10
 compugeeks.it	compugeeks.it	10
-compughana.com	CompuGhana	9
+compughana.com	CompuGhana	22
 compulago.com	compulago.com	16
 compumarts.com	Compumarts Egypt	24
 compumax.ma	Compumax	6
@@ -75129,7 +75130,7 @@ decoratingcentreonline.co.uk	decoratingcentreonline.co.uk	16
 decoration-one.com	Decoration One	6
 decorationwala.com	Decorationwala.com	6
 decorativescreensdirect.com.au	Decorative Screens Direct	6
-decoratorsbest.com	DecoratorsBest	9
+decoratorsbest.com	DecoratorsBest	22
 decoratorshub.com	Decorators Hub	4
 decorbytheway.com	Decor By The Way	22
 decorcasa.it	Decorcasa	4
@@ -96588,7 +96589,7 @@ hairgallerystore.com	HAIR GALLERY EUROPE	22
 hairgivers.nl	Hairgivers®	22
 hairhaven.mt	Hair Haven	6
 hairhealthbeauty.co.za	Hair, Health & Beauty	6
-hairhouse.com.au	hairhouse.com.au	16
+hairhouse.com.au	hairhouse.com.au	1
 hairhousebynoonie.com	Hairhousebynoonie	4
 hairhousenigeria.com	Hairhousenigeria	24
 hairhousewarehouse.co.za	Hairhouse Warehouse	6
@@ -105649,7 +105650,6 @@ jackyselectronics.com	jackyselectronics.com	20
 jackystoremain.myshopify.com	jackystoremain	8
 jacleen.com	Jacleen	4
 jacob-latimore.myshopify.com	Jacobs Ink Entertainment Merchandise	10
-jacob.de	jacob.de	8
 jacobandco.shop	Jacob & Co.	22
 jacobauctions.com	jacobauctions.com	10
 jacobbannon.com	Jacobbannon.com	10
@@ -113183,7 +113183,7 @@ lamartina.com	La Martina	22
 lamarzoccohome.com	La Marzocco Home	6
 lamarzoccosa.co.za	La Marzocco South Africa	6
 lamarzoccousa.com	Lamarzoccousa	4
-lamax-electronics.com	LAMAX	22
+lamax-electronics.com	LAMAX	9
 lambanhngon.com	lambanhngon.com	5
 lambda-eta-store.myshopify.com	Lambda Eta Store	10
 lambda.com	Lambda	2
@@ -115027,7 +115027,7 @@ letshyphen.com	HYPHEN	24
 letsleds.nl	Letsleds	4
 letslighting.it	Letslighting IT	22
 letsliveitup.com	letsliveitup.com	14
-letsmakeart.com	Let's Make Art	9
+letsmakeart.com	Let's Make Art	22
 letsmakebeauty.com	letsmakebeauty.com	20
 letsplaymusicsite.com	letsplaymusicsite.com	10
 letsresin.com	Let's Resin	24
@@ -122532,6 +122532,7 @@ meeko.store	MEEKO	22
 meela-me.myshopify.com	Meela & Me	10
 meelano.com	MEELANO	22
 meeliemobile.com	Meelie Mobile	6
+meelion.com	meelion.com	12
 meemoza.myshopify.com	Meemoza	10
 meemsltd.com	Meems	6
 meenabazaar.com	Meena Bazaar	22
@@ -148720,7 +148721,7 @@ robotics-distribution.com	robotics-distribution.com	10
 roboticsandautomationnews.com	Roboticsandautomationnews	4
 roboticstoyz.com	Roboticstoyz	6
 robotime-europe.com	Robotime in Czech Warehouse	6
-robotime.nl	Robotime Nederland	24
+robotime.nl	Robotime Nederland	9
 robotimeonline.com	Robotime Online	22
 robotimesale.co.uk	Robotime UK	6
 robotpixie.myshopify.com	RobotPixie Designs	10
@@ -149026,7 +149027,7 @@ rojavakommitteerna.com	Rojavakommitteerna.com's webshop	10
 rojocharters.myshopify.com	Shop Rojo	10
 rok-kitchen-tools.myshopify.com	ROK kitchen tools	10
 roka.com	roka.com	14
-rokalondon.com	ROKA London	9
+rokalondon.com	ROKA London	22
 rokamultisport.com	ROKA Multisport	22
 rokblokz.com	RokBlokz	22
 roket-gear.myshopify.com	Roket Gear	10
@@ -164600,7 +164601,6 @@ taboo.se	Taboo.se	10
 tabooclothes.com.ua	Tabooclothes	4
 tabor.edu	Tabor	4
 tabouncarpets.com	Tabouncarpets	4
-tabrizi.com	tabrizi.com	11
 tabrizshik.com	Tabrizshik	4
 tabs-by-station.myshopify.com	Tabs	10
 tabs.co	Tabs	22
@@ -170206,7 +170206,7 @@ theseselagees.myshopify.com	THE SESELAGEES オンラインSHOP	10
 thesethreeboutique.com	These Three	22
 thesewingloft.myshopify.com	TheSewingLoft	10
 thesewingstudio.co.uk	The Sewing Studio	24
-thesexshed.com	The Sex Shed	22
+thesexshed.com	The Sex Shed	9
 thesfnews.com	Thesfnews	4
 theshaderoom-thebrlab.myshopify.com	Store - The Shade Room | Latest Hollywood Celebrity & Entertainment News, Gossip	10
 theshapie.com	The Shapie	6
@@ -185312,6 +185312,7 @@ yoyome.myshopify.com	YoYo-Me	10
 yoyosam.com	YoYoSam	22
 yoyostorerewind.com	Yo-Yo Store REWIND	24
 yozmasport.com	Yozma US	22
+ypbooks.co.kr	ypbooks.co.kr	10
 yperano.com	Yperano Records	6
 yppgpy-0b.myshopify.com	ModernAmericanCanasta	10
 yqueen.myshopify.com	Glvtch	10

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,595 sites, generated 2026-12-30.
+# Every website Bowmark covers and the functions it has: 186,596 sites, generated 2026-12-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -595,7 +595,6 @@
 = 18a2e7d4 find_documentaries_on_tnt_prime_time#4f1dda0e find_movies_on_tnt_prime_time#4f1dda0e get_tnt_channel_schedule#918c4dba get_tnt_prime_time#4f1dda0e get_tonight_tv_recommendations#4f1dda0e list_tnt_channels#daea6ffc
 = 18a3864f bookClass cancelBooking favoriteInstructor findStudios getClass getClassPoints getMyMembership getMyProfile getStudio joinWaitlist listClassCategories listClassTypes listClasses listInstructors listMyBookings listPricing updateProfile
 = 18dec9cf compare_funds#32bc0e6b fetch#fff09744 get_ai_model#f94ed4bb get_article#7122e6f1 get_category_news#611f6da7 get_fund_details#5abffff9 get_fund_history#2e381297 get_fund_holdings#93c99803 get_fund_returns#5abffff9 get_latest_news#395858f0 get_market_overview#92bf8eb5 get_newspaper_front_page#12ae7a22 get_newspaper_headlines#a1f89b03 get_on_this_day#e9025447 get_platform_status#422e3a37 get_site_front_page#cfbe6ae4 get_stock_financials#49a6efcf get_stock_history#3cfec70f get_stock_quote#49a6efcf list_ai_model_overtakes#1ac7c065 list_ai_models#4bf1c123 list_categories#b6accad3 list_company_disclosures#f7eea6e2 list_fund_leaders#4bb06c02 list_newspapers#69161191 list_on_this_day_calendar#f677c97a list_platform_statuses#3ce969bb list_service_incidents#e7843035 search#02d2eb45 search_financial_assets#40daf6d5 search_news#2973aa31 search_on_this_day#761f9fdd
-= 18ea9d60 browse_categories#5e8f41c0 find_alternatives#fb9b537f get_product#31c5f93d get_quota#89dd3b75 list_special_offers#f364a668 lookup_products_bulk#89a6a1c0 search_catalog#cf69c271 search_catalog_by_meaning#0ff6d40f
 = 18efd13f listProductTypes recommendProduct
 = 190dc788 filter_products#8b54c5b6
 = 193fcb87 list_products#5b534cd1 recommend_bot_protection#c94dda2b
@@ -3657,7 +3656,6 @@
 = 9539347e getCachedCurrency#36bfe66c getExpiringData#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#393e78b0 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 9548a13a compare_car_quote_offers#c49a1082 get_car_quote_offers#1a783e24 get_my_cases#5e1e24d0 get_my_policies#7eaf6338 get_policy_details#8500ded5 get_policy_document_link#8500ded5 get_renewal_info#8500ded5 get_upcoming_renewals#7bbfaf27 identify_vehicle#b0d43a94 save_car_quote_details#eef3d12a
 = 95560eb7 getTaxrule#d82eb8db listCmsHierarchies#5bc3affc listCmsPages#5bc3affc read#a0da0e92 searchCategories#e992bf67 searchProducts#37967d2a searchReviews#c98d0b1f
-= 955d6260 createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#92bd4787 resolveUrl#2ae161e6 searchProducts#aef0f3a1 searchViewMoreFilter#b5c6d43a
 = 9560659e getEvaluation
 = 956203a1 getNode#66fc0512 listReviews#05a4ca5a read#46338273
 = 956c2788 find_similar_books#c1ece298 get_book#5cbd76c9 list_categories#a6449078 search_books#b88d1ab1
@@ -51634,6 +51632,7 @@ admfurniture.net	bb34c1bd
 admin-123457260.myshopify.com	a9af6443
 admincolumns.com	05a9bb9e
 administrative-results.myshopify.com	a9af6443
+administrator.de	da39a3ee
 admintoolkit.io	a0b47931
 admiralsports.com	bbc58b40
 admireskincare.myshopify.com	a9af6443
@@ -68066,7 +68065,7 @@ brishni.com	bbc58b40
 briskheat.com	a8234137
 brissendenvineyard.myshopify.com	a9af6443
 brissonte.myshopify.com	a9af6443
-bristlebay.com	bbc58b40
+bristlebay.com	61e64875
 bristlebio.myshopify.com	a9af6443
 bristleup.com.au	bb34c1bd
 bristm.com	bbc58b40
@@ -111929,7 +111928,6 @@ jackyselectronics.com	5b391015
 jackystoremain.myshopify.com	61e64875
 jacleen.com	05a9bb9e
 jacob-latimore.myshopify.com	a9af6443
-jacob.de	18ea9d60
 jacobandco.shop	bbc58b40
 jacobauctions.com	d4328d3f
 jacobbannon.com	a9af6443
@@ -128812,6 +128810,7 @@ meeko.store	bbc58b40
 meela-me.myshopify.com	a9af6443
 meelano.com	bbc58b40
 meeliemobile.com	bb34c1bd
+meelion.com	da39a3ee
 meemoza.myshopify.com	a9af6443
 meemsltd.com	bb34c1bd
 meenabazaar.com	bbc58b40
@@ -170880,7 +170879,6 @@ taboo.se	a9af6443
 tabooclothes.com.ua	05a9bb9e
 tabor.edu	05a9bb9e
 tabouncarpets.com	05a9bb9e
-tabrizi.com	955d6260
 tabrizshik.com	05a9bb9e
 tabs-by-station.myshopify.com	a9af6443
 tabs.co	bbc58b40
@@ -191592,6 +191590,7 @@ yoyome.myshopify.com	a9af6443
 yoyosam.com	bbc58b40
 yoyostorerewind.com	a8234137
 yozmasport.com	bbc58b40
+ypbooks.co.kr	da39a3ee
 yperano.com	bb34c1bd
 yppgpy-0b.myshopify.com	a9af6443
 yqueen.myshopify.com	a9af6443
