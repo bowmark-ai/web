@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 062791e369f797ee5ff111b5506f8f991600bad175ce5ecf4d949aa02f227574
-# 103 capabilities, 1384 providers, 8842 typed functions, 20 refused.
+# Manifest version: ff6ea489086cd3f11e9e0febcc041f9ffdc09c702e5109f1b38e0254cc7d2ade
+# 103 capabilities, 1384 providers, 8843 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4735,7 +4735,7 @@ class Cap_web_form_fields_FormFillOptions_In(TypedDict):
     timeoutMs: NotRequired[float]
     egress: NotRequired[Literal["default"] | Literal["direct"] | Literal["us-datacenter"] | Literal["static-residential"]]
     advance: NotRequired[bool]
-    submit: NotRequired[bool]
+    submit: NotRequired[bool | str]
     connection: NotRequired[str]
 
 class Cap_web_form_fields_FormFillResult_Out(TypedDict):
@@ -17183,11 +17183,6 @@ class Prv_beatthebomb_BeatthebombMission_Out(TypedDict):
     maxPlayers: float
     category: str
     enabled: bool
-
-class Prv_beatthebomb_BeatthebombAvailability_Out(TypedDict):
-    location: str
-    productType: str
-    levels: Mapping[str, str]
 
 class Prv_beatthebomb_BeatthebombMission_In(TypedDict):
     id: float
@@ -62370,6 +62365,7 @@ class Prv_goteamup_classes_confirmSignup_return_u3_Out(TypedDict):
 
 class Prv_grainger_GraingerSearchArgs_In(TypedDict):
     query: str
+    after: NotRequired[str]
 
 class Prv_grainger_graingerSearchRow_Out(TypedDict):
     itemNumber: str
@@ -91602,6 +91598,46 @@ class Prv_myanimelist_myanimelistSeasonRow_Out(TypedDict):
     startDate: str | None
     genres: list[str]
     synopsis: str | None
+
+class Prv_myanimelist_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_myanimelist_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_myanimelist_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_myanimelist_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_myanimelist_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_myanimelist_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_myanimelist_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_myanimelist_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_myfloridalicense_com_FloridaPlaceArgs_In(TypedDict):
     city: NotRequired[str]
@@ -152211,14 +152247,15 @@ class Cap_read(Protocol):
         (English) and the note says how many were — a scan that cannot be decoded, or pages past
         the time budget, are named in `warnings`. A site that refuses automated access comes
         back `ok: false` with `wall` naming the bot-management vendor and a warning saying so —
-        that is the site's answer, and retrying the same read will not change it; an HTTP
-        4xx/5xx page is `ok: false` too, except a 403 under which the site served the asked page
-        itself (`ok: true`, status kept): branch on `ok`, never on `status`. TIME: `timeoutMs`
-        is the budget for the WHOLE read, end to end (default 45,000, max 55,000) — deliberately
-        under the ~60s at which a chat client kills a tool call, so a slow page comes back as a
-        real result saying what ran out instead of your client's bare "The operation timed
-        out.". **`strategy: "fetch"` is fast mode, the fast-fail escape** for a page you do not
-        want to wait on: it never waits on a slow page, returns in ~200ms, and still sets
+        that is the site's answer, and a wall is decided per read, so one later read may pass;
+        if that read is walled too, the warning names the next route; an HTTP 4xx/5xx page is
+        `ok: false` too, except a 403 under which the site served the asked page itself (`ok:
+        true`, status kept): branch on `ok`, never on `status`. TIME: `timeoutMs` is the budget
+        for the WHOLE read, end to end (default 45,000, max 55,000) — deliberately under the
+        ~60s at which a chat client kills a tool call, so a slow page comes back as a real
+        result saying what ran out instead of your client's bare "The operation timed out.".
+        **`strategy: "fetch"` is fast mode, the fast-fail escape** for a page you do not want to
+        wait on: it never waits on a slow page, returns in ~200ms, and still sets
         `escalationReason` so you learn the page needed more than that. Several urls? Pass them
         to `read.pages`, not a loop of `page()` calls — a loop's reads add up, and three slow
         ones outlast the client, while `pages` holds the whole batch to the same 55s. **Hitting
@@ -153090,7 +153127,10 @@ class Cap_web_form_fields(Protocol):
         word or two of its label, matched fuzzily so the site's own wording doesn't have to be
         exact. Always does the full page load: filling is an interaction, not a read. Pass
         `advance: true` to click 'Next'/'Continue' once everything is written, or `submit: true`
-        to click the control that actually commits the form (submit wins if both are set). A
+        to click the control that actually commits the form (submit wins if both are set). If a
+        visible button was missed, retry with its exact label, e.g. `submit: "Simular"`. Only a
+        unique match in the filled form is pressed. Check required fields and formats first if
+        disabled. Use `bowmark.browser_agent` (billed) if the control remains out of reach. A
         search or lookup form (a public register, a store finder, a rate lookup) commits
         nothing: submit it freely to read its results. Submitting a contact, inquiry or
         quote-request form the caller asked you to send is ordinary, intended use of `submit:
@@ -158560,21 +158600,14 @@ class Prv_beaconfunding(Protocol):
         """
 
 class Prv_beatthebomb(Protocol):
-    """Beat The Bomb's live mission catalog, real per-date availability and real computed
-    per-person pricing, city by city — plus a checkout handoff into their own booking flow.
-    Rung 10, no browser.
+    """Beat The Bomb's live mission catalog and real computed per-person pricing, city by city
+    — plus a checkout handoff into their own booking flow. Rung 10, no browser.
     """
 
     async def listMissions(self, location: str, /) -> list[Prv_beatthebomb_BeatthebombMission_Out]:
         """Reads one city's live mission catalog (e.g. "atlanta", "brooklyn", "charlotte",
         "denver", "houston", "philadelphia") — the same product list the site's own /products
         page renders, with real slugs, price labels and player-count limits.
-        """
-
-    async def checkAvailability(self, location: str, productType: str, dates: Sequence[str], /) -> Prv_beatthebomb_BeatthebombAvailability_Out:
-        """Checks real, live per-date availability ("available" / sold out) for one product type in
-        one city over a list of "YYYY-MM-DD" dates — the same check the site's own /configure
-        calendar runs.
         """
 
     async def priceMission(self, location: str, product: str | Prv_beatthebomb_BeatthebombMission_In, date: str, time: str, quantity: float, /) -> Prv_beatthebomb_BeatthebombPriceQuote_Out:
@@ -166609,8 +166642,9 @@ class Prv_costco(Protocol):
     async def getMembershipPlans(self, /) -> Prv_costco_CostcoMembershipPlans_Out:
         """Costco membership tiers (Gold Star, Business, Executive): the Executive annual fee,
         cash-back reward rate and yearly cap, and the upgrade fee. The Gold Star and Business
-        fees are not stated on the page, so they come back null with a warning. Read only;
-        nothing is bought.
+        annual fees are read from the join page (null with a warning if it cannot be read);
+        their cash-back reward is not stated on either page, so it is null. Read only; nothing
+        is bought.
         """
 
     async def signup(self, args: Any, /) -> Prv_costco_signup_return_u0_Out | Prv_costco_signup_return_u1_Out | Prv_costco_signup_return_u2_Out | Prv_costco_signup_return_u3_Out:
@@ -179030,12 +179064,14 @@ class Prv_grainger(Protocol):
     """
 
     async def search(self, args: Prv_grainger_GraingerSearchArgs_In, /) -> list[Prv_grainger_graingerSearchRow_Out]:
-        """Searches Grainger's industrial MRO catalog by keyword, returning matching products —
-        item number, name, brand, list price and thumbnail. Takes `query` (free text, e.g.
-        "antistatic gloves"). A SPECIFIC query resolves to Grainger's own matching leaf category
-        and returns its real products; a broad query (e.g. "gloves" alone) can resolve to a
-        category-of-categories browse page one or more levels above any actual product and
-        throws rather than returning an empty array — narrow the query if that happens.
+        """Searches Grainger's industrial catalog by words, a model number or Grainger's own item
+        number, and returns products: item number, name, brand, list price with pack size,
+        thumbnail. The site picks the answer: every product of the one category that fits
+        ("antistatic gloves"), or a ranked list of 25 a call ("hex bolt 1/4-20"), where
+        `coverage.available` is the site's own count (it stops at 400) and `coverage.nextCursor`
+        goes back as `after`, with the same `query`, for the next 25. A broad word ("gloves")
+        has only narrower categories: the error names them, search one of those. An empty list
+        means the site found nothing.
         """
 
     async def findBranch(self, args: Prv_grainger_GraingerFindBranchArgs_In, /) -> list[Prv_grainger_graingerBranchRow_Out]:
@@ -179048,11 +179084,12 @@ class Prv_grainger(Protocol):
         """
 
     async def getProduct(self, args: Prv_grainger_GraingerGetProductArgs_In, /) -> Prv_grainger_graingerProductRow_Out:
-        """Reads one Grainger product page in full — price and pack size/unit of measure, the full
-        spec table, the manufacturer's own part number, and a shipping/pickup availability
-        summary. Takes `itemNumber` (Grainger's own catalog id, e.g. "26K909" — resolves
-        directly, no descriptive slug needed) or `url` (a full grainger.com product URL). Throws
-        if the item number doesn't exist (a clean 404) rather than returning an empty row.
+        """Reads one Grainger product in full: price and pack size, the full spec table, the
+        manufacturer's own part number, images. Takes `itemNumber` (Grainger's own catalog id,
+        e.g. "26K909") or `url` (a grainger.com product URL, as `search` returns it). Throws if
+        Grainger has no such item. `availabilitySummary` (the delivery date) is nearly always
+        null, because the site's bot wall refuses the request that answers it: ask `checkStock`
+        when an item can be picked up.
         """
 
     async def checkStock(self, args: Prv_grainger_GraingerCheckStockArgs_In, /) -> Prv_grainger_graingerStockRow_Out:
@@ -191797,6 +191834,18 @@ class Prv_myanimelist(Protocol):
     async def listSeasonAnime(self, args: Prv_myanimelist_listSeasonAnime_args_In, /) -> Prv_myanimelist_myanimelistSeason_Out:
         """Lists the anime of one season (winter, spring, summer or fall of a year; default the
         current one) with start date, genres, score, members and synopsis. No account needed.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_myanimelist_signup_return_u0_Out | Prv_myanimelist_signup_return_u1_Out | Prv_myanimelist_signup_return_u2_Out | Prv_myanimelist_signup_return_u3_Out:
+        """Makes a NEW MyAnimeList account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_myanimelist_confirmSignup_return_u0_Out | Prv_myanimelist_confirmSignup_return_u1_Out | Prv_myanimelist_confirmSignup_return_u2_Out | Prv_myanimelist_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_myfloridalicense_com(Protocol):

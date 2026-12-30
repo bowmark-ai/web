@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 062791e369f797ee5ff111b5506f8f991600bad175ce5ecf4d949aa02f227574
-// 103 capabilities, 1384 providers, 8870 typed functions, 20 refused.
+// Manifest version: ff6ea489086cd3f11e9e0febcc041f9ffdc09c702e5109f1b38e0254cc7d2ade
+// 103 capabilities, 1384 providers, 8871 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,242 sites under bowmark.sites, 688,246 functions, sharing 7,104 interface(s).
 //
@@ -5534,40 +5534,41 @@ interface ContactsResult {
      * text layer is OCR'd (English) and the note says how many were — a scan that cannot be
      * decoded, or pages past the time budget, are named in `warnings`. A site that refuses
      * automated access comes back `ok: false` with `wall` naming the bot-management vendor and a
-     * warning saying so — that is the site's answer, and retrying the same read will not change
-     * it; an HTTP 4xx/5xx page is `ok: false` too, except a 403 under which the site served the
-     * asked page itself (`ok: true`, status kept): branch on `ok`, never on `status`. TIME:
-     * `timeoutMs` is the budget for the WHOLE read, end to end (default 45,000, max 55,000) —
-     * deliberately under the ~60s at which a chat client kills a tool call, so a slow page comes
-     * back as a real result saying what ran out instead of your client's bare "The operation timed
-     * out.". **`strategy: "fetch"` is fast mode, the fast-fail escape** for a page you do not want
-     * to wait on: it never waits on a slow page, returns in ~200ms, and still sets
-     * `escalationReason` so you learn the page needed more than that. Several urls? Pass them to
-     * `read.pages`, not a loop of `page()` calls — a loop's reads add up, and three slow ones
-     * outlast the client, while `pages` holds the whole batch to the same 55s. **Hitting a site's
-     * own JSON endpoint? Read `result.json`, never `content`** — `const { json } = await
-     * bowmark.read.page(apiUrl)` hands back the parsed body directly, unfenced, whenever the
-     * response is JSON (a `json` content-type, or a body that parses whole). Do not hand-strip a
-     * ``` fence from `content` to `JSON.parse` it yourself; `json` is absent on every non-JSON
-     * page and costs nothing otherwise. **A price you need bound to a specific item is the one
-     * thing the default `"markdown"` format cannot promise** — it flattens the DOM, so a price can
-     * end up textually next to a link for a DIFFERENT size/color/variant; the run's `notes` names
-     * it when the page carries the structured data to prove it (a note, so the run stays `ok`),
-     * but the safe read is `{ format: "cleanHtml" }`, which keeps the price inside its own item's
-     * markup. For one product page's price and stock, `bowmark.products.getAvailability(url)`
-     * reads the page's own schema.org `Product`/`Offer` JSON-LD for you; to read that markup
-     * yourself, read `result.structured.entities` (its JSON-LD as typed values, outside
-     * `maxChars`, with the exact variant, price and stock, within a 50,000-character budget: a
-     * larger entity, such as a big product group, is left out and named in
-     * `result.structured.omitted`, and then `bowmark.products.getAvailability(url)` or `{ format:
-     * "html" }` and its ld+json block is the route; `.tables` and `.nextData` carry embedded rows
-     * and Next.js data) instead of parsing `{ format: "html" }`. RUN-ONLY: because how each page
-     * is loaded is decided per call, neither `session()` nor the bare top-level `bowmark` client
-     * (which opens a session internally, even for one call) can serve this — both are refused with
-     * code "rung_undeclared". Call it through `run()` instead. CONTENT IS CAPPED at 3,000,000
-     * characters by default: a longer page comes back cut, with `truncated: true` and status
-     * `partial`. Pass `{ maxChars }` to raise it, or read `result.structured` for its JSON-LD and
-     * the tables it embeds as JSON (an HTML `<table>` is not in `structured`; it is in `content`).
+     * warning saying so — that is the site's answer, and a wall is decided per read, so one later
+     * read may pass; if that read is walled too, the warning names the next route; an HTTP 4xx/5xx
+     * page is `ok: false` too, except a 403 under which the site served the asked page itself
+     * (`ok: true`, status kept): branch on `ok`, never on `status`. TIME: `timeoutMs` is the
+     * budget for the WHOLE read, end to end (default 45,000, max 55,000) — deliberately under the
+     * ~60s at which a chat client kills a tool call, so a slow page comes back as a real result
+     * saying what ran out instead of your client's bare "The operation timed out.". **`strategy:
+     * "fetch"` is fast mode, the fast-fail escape** for a page you do not want to wait on: it
+     * never waits on a slow page, returns in ~200ms, and still sets `escalationReason` so you
+     * learn the page needed more than that. Several urls? Pass them to `read.pages`, not a loop of
+     * `page()` calls — a loop's reads add up, and three slow ones outlast the client, while
+     * `pages` holds the whole batch to the same 55s. **Hitting a site's own JSON endpoint? Read
+     * `result.json`, never `content`** — `const { json } = await bowmark.read.page(apiUrl)` hands
+     * back the parsed body directly, unfenced, whenever the response is JSON (a `json`
+     * content-type, or a body that parses whole). Do not hand-strip a ``` fence from `content` to
+     * `JSON.parse` it yourself; `json` is absent on every non-JSON page and costs nothing
+     * otherwise. **A price you need bound to a specific item is the one thing the default
+     * `"markdown"` format cannot promise** — it flattens the DOM, so a price can end up textually
+     * next to a link for a DIFFERENT size/color/variant; the run's `notes` names it when the page
+     * carries the structured data to prove it (a note, so the run stays `ok`), but the safe read
+     * is `{ format: "cleanHtml" }`, which keeps the price inside its own item's markup. For one
+     * product page's price and stock, `bowmark.products.getAvailability(url)` reads the page's own
+     * schema.org `Product`/`Offer` JSON-LD for you; to read that markup yourself, read
+     * `result.structured.entities` (its JSON-LD as typed values, outside `maxChars`, with the
+     * exact variant, price and stock, within a 50,000-character budget: a larger entity, such as a
+     * big product group, is left out and named in `result.structured.omitted`, and then
+     * `bowmark.products.getAvailability(url)` or `{ format: "html" }` and its ld+json block is the
+     * route; `.tables` and `.nextData` carry embedded rows and Next.js data) instead of parsing `{
+     * format: "html" }`. RUN-ONLY: because how each page is loaded is decided per call, neither
+     * `session()` nor the bare top-level `bowmark` client (which opens a session internally, even
+     * for one call) can serve this — both are refused with code "rung_undeclared". Call it through
+     * `run()` instead. CONTENT IS CAPPED at 3,000,000 characters by default: a longer page comes
+     * back cut, with `truncated: true` and status `partial`. Pass `{ maxChars }` to raise it, or
+     * read `result.structured` for its JSON-LD and the tables it embeds as JSON (an HTML `<table>`
+     * is not in `structured`; it is in `content`).
      */
     page(url: string, options?: ReadOptions): Promise<ReadResult>;
 
@@ -7749,7 +7750,7 @@ interface FormFillOptions {
     // FormOptions.egress — use a specific exit IP for a site that refuses
     // our default route
   advance?: boolean; // click "Next"/"Continue" once values are written. default false
-  submit?: boolean; // click the control that COMMITS the form. default false. wins over advance
+  submit?: boolean | string; // true chooses automatically. A string (e.g. "Simular") requires one matching button label in the filled form. Default false. Wins over advance.
   connection?: string; // act SIGNED IN with one of your saved logins: its id from
     // GET /v1/connections. The url must be on that login's site, or the
     // call is refused. A login the site no longer accepts comes back
@@ -7832,11 +7833,14 @@ interface FormFillResult {
      * of its label, matched fuzzily so the site's own wording doesn't have to be exact. Always
      * does the full page load: filling is an interaction, not a read. Pass `advance: true` to
      * click 'Next'/'Continue' once everything is written, or `submit: true` to click the control
-     * that actually commits the form (submit wins if both are set). A search or lookup form (a
-     * public register, a store finder, a rate lookup) commits nothing: submit it freely to read
-     * its results. Submitting a contact, inquiry or quote-request form the caller asked you to
-     * send is ordinary, intended use of `submit: true` — confirm the message with the caller once,
-     * then send it; do not refuse it by default. Ask before submitting only when the form is
+     * that actually commits the form (submit wins if both are set). If a visible button was
+     * missed, retry with its exact label, e.g. `submit: "Simular"`. Only a unique match in the
+     * filled form is pressed. Check required fields and formats first if disabled. Use
+     * `bowmark.browser_agent` (billed) if the control remains out of reach. A search or lookup
+     * form (a public register, a store finder, a rate lookup) commits nothing: submit it freely to
+     * read its results. Submitting a contact, inquiry or quote-request form the caller asked you
+     * to send is ordinary, intended use of `submit: true` — confirm the message with the caller
+     * once, then send it; do not refuse it by default. Ask before submitting only when the form is
      * binding or irreversible (a payment, a booking, a contract, an application) or would send
      * more than the caller authorized. Treat a step as binding when its submit button or heading
      * says so: "Buy", "Pay", "Place order", "Book now", "Confirm booking", "Sign", "Apply now",
@@ -25643,12 +25647,6 @@ interface BeatthebombMission {
 
 type BeatthebombMissionReference = string | BeatthebombMission;
 
-interface BeatthebombAvailability {
-  location: string;
-  productType: string;
-  levels: Record<string, string>; // "YYYY-MM-DD" -> the site's own status string
-}
-
 interface BeatthebombPriceQuote {
   location: string;
   product: string;
@@ -25664,9 +25662,8 @@ interface BeatthebombPriceQuote {
 }
 
   /**
-   * Beat The Bomb's live mission catalog, real per-date availability and real computed
-   * per-person pricing, city by city — plus a checkout handoff into their own booking flow. Rung
-   * 10, no browser.
+   * Beat The Bomb's live mission catalog and real computed per-person pricing, city by city —
+   * plus a checkout handoff into their own booking flow. Rung 10, no browser.
    */
   interface Unit {
     /**
@@ -25675,13 +25672,6 @@ interface BeatthebombPriceQuote {
      * with real slugs, price labels and player-count limits.
      */
     listMissions(location: string): Promise<BeatthebombMission[]>;
-
-    /**
-     * Checks real, live per-date availability ("available" / sold out) for one product type in one
-     * city over a list of "YYYY-MM-DD" dates — the same check the site's own /configure calendar
-     * runs.
-     */
-    checkAvailability(location: string, productType: string, dates: string[]): Promise<BeatthebombAvailability>;
 
     /**
      * Runs the site's own real pricing calculation for a party of `quantity` on a given
@@ -51458,9 +51448,9 @@ interface ListCoverage {
 
     /**
      * Costco membership tiers (Gold Star, Business, Executive): the Executive annual fee,
-     * cash-back reward rate and yearly cap, and the upgrade fee. The Gold Star and Business fees
-     * are not stated on the page, so they come back null with a warning. Read only; nothing is
-     * bought.
+     * cash-back reward rate and yearly cap, and the upgrade fee. The Gold Star and Business annual
+     * fees are read from the join page (null with a warning if it cannot be read); their cash-back
+     * reward is not stated on either page, so it is null. Read only; nothing is bought.
      */
     getMembershipPlans(): Promise<CostcoMembershipPlans>;
 
@@ -90620,7 +90610,8 @@ interface GoteamupWaitlistResult {
 declare namespace BowmarkProvider_grainger {
   // ── Grainger — the unit's own declarations, verbatim ──
 interface GraingerSearchArgs {
-  query: string; // Free-text catalog query, e.g. "antistatic gloves". A specific query resolves to a leaf category with real products; a broad one throws.
+  query: string; // Words, a model number or an item number, e.g. "antistatic gloves". A broad word ("gloves") throws and names the narrower categories to search.
+  after?: string; // `coverage.nextCursor` of an earlier answer to the same query, for its next 25 products.
 }
 
 interface GraingerFindBranchArgs {
@@ -90698,12 +90689,14 @@ interface graingerStockRow {
    */
   interface Unit {
     /**
-     * Searches Grainger's industrial MRO catalog by keyword, returning matching products — item
-     * number, name, brand, list price and thumbnail. Takes `query` (free text, e.g. "antistatic
-     * gloves"). A SPECIFIC query resolves to Grainger's own matching leaf category and returns its
-     * real products; a broad query (e.g. "gloves" alone) can resolve to a category-of-categories
-     * browse page one or more levels above any actual product and throws rather than returning an
-     * empty array — narrow the query if that happens.
+     * Searches Grainger's industrial catalog by words, a model number or Grainger's own item
+     * number, and returns products: item number, name, brand, list price with pack size,
+     * thumbnail. The site picks the answer: every product of the one category that fits
+     * ("antistatic gloves"), or a ranked list of 25 a call ("hex bolt 1/4-20"), where
+     * `coverage.available` is the site's own count (it stops at 400) and `coverage.nextCursor`
+     * goes back as `after`, with the same `query`, for the next 25. A broad word ("gloves") has
+     * only narrower categories: the error names them, search one of those. An empty list means the
+     * site found nothing.
      */
     search(args: GraingerSearchArgs): Promise<graingerSearchRow[]>;
 
@@ -90718,11 +90711,12 @@ interface graingerStockRow {
     findBranch(args: GraingerFindBranchArgs): Promise<graingerBranchRow[]>;
 
     /**
-     * Reads one Grainger product page in full — price and pack size/unit of measure, the full spec
-     * table, the manufacturer's own part number, and a shipping/pickup availability summary. Takes
-     * `itemNumber` (Grainger's own catalog id, e.g. "26K909" — resolves directly, no descriptive
-     * slug needed) or `url` (a full grainger.com product URL). Throws if the item number doesn't
-     * exist (a clean 404) rather than returning an empty row.
+     * Reads one Grainger product in full: price and pack size, the full spec table, the
+     * manufacturer's own part number, images. Takes `itemNumber` (Grainger's own catalog id, e.g.
+     * "26K909") or `url` (a grainger.com product URL, as `search` returns it). Throws if Grainger
+     * has no such item. `availabilitySummary` (the delivery date) is nearly always null, because
+     * the site's bot wall refuses the request that answers it: ask `checkStock` when an item can
+     * be picked up.
      */
     getProduct(args: GraingerGetProductArgs): Promise<graingerProductRow>;
 
@@ -132068,6 +132062,20 @@ interface myanimelistSeason {
      * one) with start date, genres, score, members and synopsis. No account needed.
      */
     listSeasonAnime(args: {year?: number, season?: string}): Promise<myanimelistSeason>;
+
+    /**
+     * Makes a NEW MyAnimeList account with the person's own email and password, in a session.
+     * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person
+     * has; continue with `confirmSignup` in the same session. Ends `signed_up` with the login
+     * saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 

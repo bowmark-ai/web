@@ -896,7 +896,7 @@ function mainLine(own, name, loneCounts) {
 // domain spells the start of the asked name (a dealer links to its brand too, but adds its own town or name:
 // carpetonefloorfarmington.com). Then the phone and general mailbox it prints, on its homepage or contact page, are
 // the division's. Two such sites are two dealers, so neither is taken.
-async function readSisterSite(rows, name, dom, mayRead) {
+async function readSisterSite(rows, name, dom, mayRead, searchToo = false) {
   const flat = (v) => locNorm(v).replace(/ /g, "");
   const spelled = (host) => {
     const label = flat(host.split(".").slice(-2)[0]);
@@ -904,7 +904,10 @@ async function readSisterSite(rows, name, dom, mayRead) {
   };
   const shop = (p) => (p.categories ?? []).some((c) => /\b(store|shop|restaurant)\b/i.test(c));
   const named = rows.filter((p) => p?.phone && p.businessStatus !== "closed" && !shop(p) && locNorm(p.name) === locNorm(name));
-  const sites = [...new Set(named.map((p) => locHost(p.website)))].filter((h) => h && h !== dom && !h.endsWith(`.${dom}`));
+  // A foreign company's US site has no US listing of its own (veridos.us), so a web search may name it.
+  const found = searchToo ? await bowmark.search.web({ query: name, limit: 10 }).catch(() => null) : null;
+  const hosts = searchToo ? (found?.results ?? []).map((r) => locHost(r?.url)).filter((h) => h && spelled(h)) : named.map((p) => locHost(p.website));
+  const sites = [...new Set(hosts)].filter((h) => h && h !== dom && !h.endsWith(`.${dom}`));
   if (sites.length === 1 && spelled(sites[0])) {
     const [site] = sites;
     const read = async (url) => (mayRead() ? bowmark.read.contacts(url, { timeoutMs: 15000 }).catch(() => null) : null);
@@ -941,6 +944,7 @@ async function readHeadOffice(name, dom, where, mayRead) {
   if (!own.length) return readSisterSite(all, name, dom, mayRead);
   const state = revState(where);
   const phone = mainLine(own, name, (p) => first.some((q) => q.phone === p.phone) || (!!state && revState(p.address) === state));
+  if (!phone && own.every((p) => text(p.address) && !revState(p.address))) return readSisterSite(all, name, dom, mayRead, true);
   return { phone, email: null };
 }
 

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 062791e369f797ee5ff111b5506f8f991600bad175ce5ecf4d949aa02f227574
-// 8842 checked, 20 unchecked.
+// Manifest version: ff6ea489086cd3f11e9e0febcc041f9ffdc09c702e5109f1b38e0254cc7d2ade
+// 8843 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "062791e369f797ee5ff111b5506f8f991600bad175ce5ecf4d949aa02f227574",
+  "version": "ff6ea489086cd3f11e9e0febcc041f9ffdc09c702e5109f1b38e0254cc7d2ade",
   "units": {
     "address_validation": {
       "defs": {
@@ -9874,7 +9874,15 @@ export const VALIDATORS: ValidatorTable = {
             {
               "name": "submit",
               "schema": {
-                "k": "boolean"
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
               },
               "optional": true
             },
@@ -10007,8 +10015,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getFields": "e8cd5117ca619c23",
-        "fillForm": "783621b71322c418"
+        "getFields": "b26d77340a2a8ee9",
+        "fillForm": "fc0c8169dc694802"
       }
     },
     "wireless": {
@@ -32767,32 +32775,6 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
-        "checkAvailability": [
-          {
-            "name": "location",
-            "schema": {
-              "k": "string"
-            },
-            "optional": false
-          },
-          {
-            "name": "productType",
-            "schema": {
-              "k": "string"
-            },
-            "optional": false
-          },
-          {
-            "name": "dates",
-            "schema": {
-              "k": "array",
-              "of": {
-                "k": "string"
-              }
-            },
-            "optional": false
-          }
-        ],
         "priceMission": [
           {
             "name": "location",
@@ -32833,9 +32815,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listMissions": "3d31d99df3055856",
-        "checkAvailability": "b30fc9c19d634be4",
-        "priceMission": "9b2643c5a4036fc6"
+        "listMissions": "7c4fe9e4d1ac97e8",
+        "priceMission": "4c6b7f7bdcf11419"
       }
     },
     "providers.bedbathandbeyond": {
@@ -127810,6 +127791,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -127857,10 +127845,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "52144d5d650bf462",
-        "findBranch": "37e745fc4b61abcc",
-        "getProduct": "d38e291c95c1f63c",
-        "checkStock": "21efcc7a38b3c151"
+        "search": "feaab0f79bb8faf5",
+        "findBranch": "cced5bf51927b1ba",
+        "getProduct": "423ce2e8d42483e1",
+        "checkStock": "9551a9359c3a0a09"
       }
     },
     "providers.grammarly": {
@@ -192986,13 +192974,33 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
         "searchAnime": "4982f972111a5d63",
         "getAnime": "c556417c96fd12cd",
         "getTopAnime": "a3fd75f169fde01d",
-        "listSeasonAnime": "4f3e39d25a0b4f58"
+        "listSeasonAnime": "4f3e39d25a0b4f58",
+        "signup": "6a0a7620dadaac6f",
+        "confirmSignup": "4407362f4dae742b"
       }
     },
     "providers.myfloridalicense_com": {
