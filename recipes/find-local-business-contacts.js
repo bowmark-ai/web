@@ -353,6 +353,8 @@ const hasInitialOrSuffix = (n) => String(n ?? "").trim().split(/\s+/).slice(1).s
 
 let owner = null, phone = null;
 let email = null;
+// A privacy, legal or automated mailbox reaches nobody who runs the business, whichever record or page gave it.
+const NOT_A_CONTACT = /^(dpo|gdpr|ccpa|privacy|data[._-]?(protection|privacy)|legal|compliance|dmca|abuse|postmaster|unsubscribe|no[._-]?reply|do[._-]?not[._-]?reply)([._-]?(officer|office|team|requests?|notices?|policy|dept|department|inquiries))?(\+[^@]*)?@/i;
 const others = [];
 const registrantsHere = []; // people a city record registers at this exact address in their own name
 // A phone the owner gave a city office (license, permit) outranks a map listing's, which may be a
@@ -814,7 +816,7 @@ if (isOrlando && houseNumber) {
       // match as the phone; staff-per-person receipts ("A B/FIRM") share the firm's inbox, so it is the
       // business's own only when the receipt is open. Closed: "low". Formation-service inboxes are dropped.
       const receiptEmail = String(r.business_email ?? "").trim().toLowerCase();
-      if (!email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(receiptEmail) && !/registeredagent|incfile|bizee|legalzoom|zenbusiness|bizfilings|corpnet|filing|compliance/.test(receiptEmail)) {
+      if (!email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(receiptEmail) && !NOT_A_CONTACT.test(receiptEmail) && !/registeredagent|incfile|bizee|legalzoom|zenbusiness|bizfilings|corpnet|filing|compliance/.test(receiptEmail)) {
         email = { address: receiptEmail, confidence: closed ? "low" : "medium", contactType: /@(gmail|yahoo|hotmail|outlook|icloud|aol|live|msn|comcast)\./.test(receiptEmail) ? "personal" : "business", source: `${src}: the email the business gave the city`, flags: ["city-license", ...(closed ? ["receipt-closed"] : [])] };
       }
       const filed = cleanPhone(r.phone);
@@ -904,7 +906,7 @@ if (state === "FL" && houseNumber) {
           step("florida-corporation", "failed", String(e?.message ?? e).slice(0, 160));
         }
       }
-      const mailed = newest.flatMap((r) => [r.contactEmail, r.email].map((a) => ({ a, r }))).find((x) => x.a && !/permit|expedit|filing|architect|consult|drafting|registeredagent/.test(x.a));
+      const mailed = newest.flatMap((r) => [r.contactEmail, r.email].map((a) => ({ a, r }))).find((x) => x.a && !NOT_A_CONTACT.test(x.a) && !/permit|expedit|filing|architect|consult|drafting|registeredagent/.test(x.a));
       if (!email && mailed && (await spread(mailed.a)) < 3) {
         email = { address: mailed.a, confidence: "medium", contactType: /@(gmail|yahoo|hotmail|outlook|icloud|aol|live|msn|comcast)\./.test(mailed.a) ? "personal" : "business", source: `${src(mailed.r)}: the email on the application`, flags: ["state-application"] };
       }
@@ -1568,7 +1570,7 @@ for (const cityFeed of houseNumber && streetWord ? cityFeeds : []) {
         } else others.push({ kind: "owner", ...cand });
         for (const r of rest) others.push({ kind: "owner", name: r.person, title: r.title || "Person on the license", source: src });
       }
-      const mailbox = mine.map((r) => text(r.email).toLowerCase()).find((e) => /^[^@\s,;]+@[^@\s,;]+\.[a-z]{2,}$/.test(e));
+      const mailbox = mine.map((r) => text(r.email).toLowerCase()).find((e) => /^[^@\s,;]+@[^@\s,;]+\.[a-z]{2,}$/.test(e) && !NOT_A_CONTACT.test(e));
       // A bookkeeper's or permit runner's mailbox is not the business's.
       const filersMailbox = !!mailbox && (/account|bookkeep|\bcpa|cpa\b|tax|permit|expedit|filing|licens|architect|legal|law\b|law(group|firm|office)/.test(mailbox.split("@")[1]) || /^(ap|corp\w*|headquarters|hq)@|account|bookkeep|\btax(es)?[^a-z]|tax(es)?@|licens|permit|legal|compliance|payable|tax\w{0,4}serv/.test(mailbox) || (!/cpa|account|consult|planning|law|tax|contab/i.test(company) && /cpa|contador|contab|consult|planning|lawyer|lawfirm|law@|lecense|kpmg|cscglobal|gray-?robinson/.test(mailbox)));
       // A row filed with a lawyer's, accountant's or tax outsourcer's mailbox may carry their phone too.
@@ -1799,7 +1801,7 @@ if (waEntity && !owner) {
       const FREE = /@(gmail|yahoo|hotmail|outlook|icloud|me|aol|live|msn|comcast|proton(mail)?)\./i;
       const nameWords = [...words(company), ...words(b.name)].filter((w) => w.length >= 4);
       const ownDomain = (e) => { const d = fold(e.split("@")[1] ?? "").replace(/[^a-z0-9]/g, ""); return nameWords.some((w) => d.includes(w)); };
-      if (b.email && !email && !FORMATION.test(b.email)) {
+      if (b.email && !email && !FORMATION.test(b.email) && !NOT_A_CONTACT.test(b.email)) {
         const free = FREE.test(b.email);
         const trusted = governors.length > 0 && active && (free || ownDomain(b.email));
         email = { address: b.email, confidence: trusted ? "medium" : "low", contactType: free ? "personal" : "business", source: `${src}: the principal-office email the filer gave the state`, flags: ["registry-filer", ...(trusted ? [] : ["may-be-filers-inbox"])] };
@@ -2059,9 +2061,9 @@ if ((!email || !phone || phone.confidence === "low") && parts?.street && Date.no
       else if (!exact.length && new Set(mine.map((p) => fold(p.name))).size > 1) step("overture-places", "ambiguous", "several places at the address could be this business; none is taken");
       else {
         // Not a mistyped free mailbox, and not a head office's desk for complaints or job seekers.
-        const mailbox = (e) => /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e) &&
+        const mailbox = (e) => /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e) && !NOT_A_CONTACT.test(e) &&
           !/@(gamil|gmil|gmai|gmial|gmal|gmall|gmaill|gmali|gnail|gemail|gmsil|hotmial|hotmai|yaho|yahooo)\.|@gmail\.(?!com$)|@(yahoo|hotmail|outlook|aol|icloud)\.co$/.test(e) &&
-          !/^(customerservice|customercare|customer\.service|guestservices|guestrelations|support|feedback|corporate|careers|jobs|hr|press|media|privacy|webmaster)@/.test(e);
+          !/^(customerservice|customercare|customer\.service|guestservices|guestrelations|support|feedback|corporate|careers|jobs|hr|press|media|webmaster)@/.test(e);
         const listed = mine.flatMap((p) => p.phones ?? []).find(validPhone);
         const lead = wanted.find((w) => w.length >= 3);
         const sites = mine.flatMap((p) => p.websites ?? []);
@@ -2878,7 +2880,7 @@ if (state === "CT") {
           for (const n of names.slice(1)) others.push({ kind: "person", name: n, source: `Connecticut Secretary of the State, account ${best.accountnumber}` });
         }
         const filed = String(best.business_email_address ?? "").trim();
-        if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(filed) && (!email || (email.confidence === "low" && conf !== "low"))) {
+        if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(filed) && !NOT_A_CONTACT.test(filed) && (!email || (email.confidence === "low" && conf !== "low"))) {
           // An accountant files for many companies with one mailbox: it is not this business's.
           const files = await soqlCt("n7gp-d28j", `upper(business_email_address)='${sql(filed.toUpperCase())}'`, "", 5).catch(() => null);
           if (files && files.length < 5) email = { address: filed.toLowerCase(), confidence: conf, contactType: "personal", source: `Connecticut Secretary of the State, account ${best.accountnumber}: the email the filer entered`, flags: ["registry-filer", ...(hit ? [] : ["address-not-this-business"])] };
@@ -3244,7 +3246,7 @@ if (!email && fbNamed && address && Date.now() - runStartedMs < 40000) {
     if (!tied) step("facebook-page", unread.length && unread.length === pages.size ? "failed" : "no-match", `${failed}${read.filter(Boolean).length} of ${pages.size} like-named local page(s) read, none prints this address or phone`);
     else {
       const found = String(tied.email ?? "").trim().toLowerCase();
-      const usable = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(found) && !FAKE_EMAIL.test(found);
+      const usable = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(found) && !FAKE_EMAIL.test(found) && !NOT_A_CONTACT.test(found);
       step("facebook-page", "ok", `facebook.com/${tied.handle} prints this ${tied.by}${usable ? " and an email" : ", no email on the page"}`);
       if (usable) {
         const free = /@(gmail|yahoo|hotmail|outlook|aol|icloud)\./.test(found);

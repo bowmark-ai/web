@@ -8,7 +8,9 @@
 // Input (the `input` global). `query` and `locations` are required:
 //   query           string    the job type, e.g. "warehouse associate"
 //   locations       string[]  up to 10 cities as "City, ST", e.g. ["Columbus, OH"]
-//   sources         string[]? which boards to search: "indeed", "linkedin". Default: both
+//   sources         string[]? which boards to search: "indeed", "linkedin", "apploi" (where US
+//                             nursing homes post). Default: indeed and linkedin, plus apploi when
+//                             the job type is a nursing or care one
 //   postedWithin    string?   "24h", "week" or "month": only postings first posted that recently
 //   limit           number?   postings to read per board per city. Default 100, at most 300;
 //                             with more than one city LinkedIn is read at most 25 per city
@@ -39,8 +41,21 @@
 
 const started = Date.now();
 const text = (v) => (typeof v === "string" ? v.trim() : "");
-const SOURCES = ["indeed", "linkedin"];
+const SOURCES = ["indeed", "linkedin", "apploi"];
 const WITHIN = { "24h": 1, week: 7, month: 30 };
+const NURSING = /\b(cna|gna|cma|lpn|lvn|rn|nurse|nurses|nursing|caregivers?|med(ication)? (tech|aide)|resident (care )?(aide|assistant))\b/i;
+const US_STATES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+const STATE_CODES = Object.fromEntries(
+  ("alabama AL,alaska AK,arizona AZ,arkansas AR,california CA,colorado CO,connecticut CT,delaware DE,district of columbia DC,florida FL,georgia GA,hawaii HI,idaho ID,illinois IL,indiana IN,iowa IA,kansas KS,kentucky KY,louisiana LA,maine ME,maryland MD,massachusetts MA,michigan MI,minnesota MN,mississippi MS,missouri MO,montana MT,nebraska NE,nevada NV,new hampshire NH,new jersey NJ,new mexico NM,new york NY,north carolina NC,north dakota ND,ohio OH,oklahoma OK,oregon OR,pennsylvania PA,rhode island RI,south carolina SC,south dakota SD,tennessee TN,texas TX,utah UT,vermont VT,virginia VA,washington WA,west virginia WV,wisconsin WI,wyoming WY")
+    .split(",").map((p) => [p.slice(0, -3), p.slice(-2)]),
+);
+// "Bronx, NY", "Bronx, New York", "Bronx, N.Y. 10451" all name NY; anything else is not a US state.
+const usState = (location) => {
+  const st = (location.split(",")[1] ?? "").replace(/\./g, "").replace(/\d{5}(-\d{4})?/, "").trim();
+  return US_STATES.has(st.toUpperCase()) ? st.toUpperCase() : STATE_CODES[st.toLowerCase()] ?? null;
+};
+const SHORT = { st: "saint", ft: "fort", mt: "mount" };
+const townOf = (v) => text(v).split(",")[0].toLowerCase().replace(/\./g, "").trim().replace(/^the /, "").replace(/^(st|ft|mt) /, (m, w) => `${SHORT[w]} `);
 
 // ── Inputs ────────────────────────────────────────────────────────────────────
 const query = text(input.query);
@@ -48,9 +63,9 @@ if (!query) throw new Error('input.query is required: the job type, e.g. { "quer
 const locations = [...new Set((Array.isArray(input.locations) ? input.locations : []).map(text).filter(Boolean))];
 if (locations.length === 0) throw new Error('input.locations is required: cities as "City, ST", e.g. ["Columbus, OH"]');
 if (locations.length > 10) throw new Error(`input.locations has ${locations.length} cities; send at most 10 per call.`);
-const asked = Array.isArray(input.sources) && input.sources.length > 0 ? input.sources.map((s) => text(s).toLowerCase()) : SOURCES;
+const asked = Array.isArray(input.sources) && input.sources.length > 0 ? input.sources.map((s) => text(s).toLowerCase()) : SOURCES.filter((s) => s !== "apploi" || NURSING.test(query));
 const unknownSources = asked.filter((s) => !SOURCES.includes(s));
-if (unknownSources.length > 0) throw new Error(`input.sources has ${unknownSources.map((s) => `"${s}"`).join(", ")}; it takes "indeed", "linkedin".`);
+if (unknownSources.length > 0) throw new Error(`input.sources has ${unknownSources.map((s) => `"${s}"`).join(", ")}; it takes "indeed", "linkedin", "apploi".`);
 const sources = SOURCES.filter((s) => asked.includes(s));
 const postedWithin = text(input.postedWithin) || null;
 if (postedWithin && !(postedWithin in WITHIN)) throw new Error(`input.postedWithin is "${postedWithin}"; it takes "24h", "week" or "month".`);
@@ -126,7 +141,7 @@ const PERIODS = { HOURLY: 1, DAILY: 8, WEEKLY: 40, MONTHLY: 2080 / 12, YEARLY: 2
 const periodOf = (p) => {
   const w = text(p).toUpperCase();
   if (w in PERIODS) return w;
-  const m = { HOUR: "HOURLY", HR: "HOURLY", YEAR: "YEARLY", YR: "YEARLY", ANNUAL: "YEARLY", MONTH: "MONTHLY", MO: "MONTHLY", WEEK: "WEEKLY", WK: "WEEKLY", DAY: "DAILY" };
+  const m = { PER_HOUR: "HOURLY", PER_WEEK: "WEEKLY", PER_DAY: "DAILY", PER_MONTH: "MONTHLY", PER_YEAR: "YEARLY", HOUR: "HOURLY", HR: "HOURLY", YEAR: "YEARLY", YR: "YEARLY", ANNUAL: "YEARLY", MONTH: "MONTHLY", MO: "MONTHLY", WEEK: "WEEKLY", WK: "WEEKLY", DAY: "DAILY" };
   return m[w] ?? null;
 };
 const round = (n) => (n === null || n === undefined ? null : Math.round(n * 100) / 100);
@@ -168,6 +183,44 @@ const searchOne = async (source, location) => {
           postedAt: isoDate(r.postedAt), url: r.url,
         });
       }
+    } else if (source === "apploi") {
+      // Apploi matches a city to the letter ("Bronx" is not "The Bronx"), so the state is read
+      // once and each city picked out here.
+      const state = usState(location);
+      const found = await once(`apploi|${state}`, async () => {
+        const jobs = [];
+        let after = null;
+        for (let page = 0; page < 3; page++) {
+          let r;
+          try {
+            r = await bowmark.providers.apploi.searchJobs({ query, state, maxJobs: 1000, ...(after ? { after } : {}) });
+          } catch (err) {
+            if (page === 0) throw err;
+            break;
+          }
+          jobs.push(...(r.jobs ?? []));
+          after = r.coverage?.nextCursor ?? null;
+          if (!after) break;
+        }
+        if (after) warnings.push(`apploi holds more postings in ${state} than the ${jobs.length} read, so some are missing.`);
+        return jobs;
+      });
+      const newest = found
+        .filter((r) => townOf(r.location) === townOf(location))
+        .filter((r) => !postedWithin || !r.postedDate || Date.parse(r.postedDate) >= started - (WITHIN[postedWithin] + 1) * 86400000)
+        .sort((a, b) => (b.postedDate ?? "").localeCompare(a.postedDate ?? ""));
+      rows = newest.slice(0, limit);
+      for (const r of rows) {
+        const period = r.pay ? periodOf(r.pay.unit) : null;
+        const min = r.pay?.min > 0 ? r.pay.min : null;
+        const max = r.pay?.max > 0 ? r.pay.max : null;
+        const paid = period && (min !== null || max !== null);
+        raw.push({
+          source, location, employer: text(r.employer), title: text(r.title), where: `${text(r.location).split(",")[0].replace(/^The /, "")}, ${state}`,
+          payMin: paid ? min ?? max : null, payMax: paid ? max ?? min : null,
+          payPeriod: paid ? fixPeriod(period, min ?? max) : null, payText: null, postedAt: isoDate(r.postedDate), url: r.url,
+        });
+      }
     } else {
       rows = await once(`linkedin|${location}`, () =>
         bowmark.providers.linkedin.searchJobs({ keywords: query, location, limit: linkedinLimit, ...(postedWithin ? { postedWithin } : {}) }),
@@ -187,7 +240,9 @@ const searchOne = async (source, location) => {
     warnings.push(`${source} could not be searched in ${location}, so its postings there are missing: ${row.error}`);
   }
 };
-await Promise.all(locations.flatMap((loc) => sources.map((src) => searchOne(src, loc))));
+const pairs = locations.flatMap((loc) => sources.filter((src) => src !== "apploi" || usState(loc)).map((src) => [src, loc]));
+if (pairs.length === 0) throw new Error('apploi covers US cities only, written "City, ST"; add "indeed" or "linkedin" to input.sources for the others.');
+await Promise.all(pairs.map(([src, loc]) => searchOne(src, loc)));
 searches.sort((a, b) => locations.indexOf(a.location) - locations.indexOf(b.location) || sources.indexOf(a.source) - sources.indexOf(b.source));
 if (searches.every((s) => s.status === "error")) {
   throw new Error(`Every search failed, so there is no answer: ${searches.map((s) => `${s.source} in ${s.location} (${s.error})`).join("; ")}`);

@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d4aee086bc1adf657f393d162e4d47db76a7eb6cefa54d72a43d25990f8b629c
+# Manifest version: 557fa2705a84abcc7bc8742a937711ec96996455f69f5539e73af02e812b392e
 # 103 capabilities, 1376 providers, 8805 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -3391,6 +3391,8 @@ class Cap_read_ContactsResult_Out(TypedDict):
     emails: list[Cap_read_ContactEmail_Out]
     phones: list[Cap_read_ContactPhone_Out]
     links: list[Cap_read_ContactLink_Out]
+    addresses: list[Cap_read_ContactAddress_Out]
+    openingHours: list[str]
     via: Literal["fetch"] | Literal["page"]
     error: str | None
     warnings: list[str]
@@ -3408,6 +3410,14 @@ class Cap_read_ContactPhone_Out(TypedDict):
 class Cap_read_ContactLink_Out(TypedDict):
     url: str
     text: str | None
+
+class Cap_read_ContactAddress_Out(TypedDict):
+    address: str
+    locality: NotRequired[str]
+    region: NotRequired[str]
+    postalCode: NotRequired[str]
+    country: NotRequired[str]
+    sources: list[Literal["structured-data"] | Literal["map-link"] | Literal["text"]]
 
 class Cap_read_UrlsOptions_In(TypedDict):
     depth: NotRequired[float]
@@ -151315,18 +151325,22 @@ class Cap_read(Protocol):
         """
 
     async def contacts(self, url: str, options: Cap_read_ContactsOptions_In | None = None, /) -> Cap_read_ContactsResult_Out:
-        """The email addresses, phone numbers and links ONE page publishes — a company's contact
-        page, a store locator, a footer. Emails come from `mailto:` links, Cloudflare-obfuscated
-        addresses (decoded), the visible text (`info [at] shop [dot] com` included) and the
-        page's schema.org data, else from a script's own `mailto:`; phone numbers from `tel:`
-        links, the visible text and schema.org data, validated and normalised to E.164 (a number
-        with no country code is read for `country`, else the site's country-code TLD, else the
-        US); links are every unique absolute http(s) link with its text (falling back to
-        aria-label, an image's alt or title, else null). Reads the page's served HTML, and loads
-        the page fully only when that HTML is a bot wall or a page a script fills in (`via` says
-        which). A page that publishes none of the three is `ok: true` with empty arrays. One url
-        per call — for a whole site, list its pages with `read.urls` and pick the contact ones.
-        RUN-ONLY, same as `page`.
+        """The email addresses, phone numbers, street addresses, opening hours and links ONE page
+        publishes — a company's contact page, a store locator, a footer. Emails come from
+        `mailto:` links, Cloudflare-obfuscated addresses (decoded), the visible text (`info [at]
+        shop [dot] com` included) and the page's schema.org data, else from a script's own
+        `mailto:`; phone numbers from `tel:` links, the visible text and schema.org data,
+        validated and normalised to E.164 (a number with no country code is read for `country`,
+        else the site's country-code TLD, else the US); links are every unique absolute http(s)
+        link with its text (falling back to aria-label, an image's alt or title, else null).
+        `addresses` come from the page's schema.org data, a map link or its words (a street with
+        a postcode or town beside it, or in a footer or `<address>`), the business's own first
+        (page data, footer, a labelled address), with `locality` set when the address names its
+        town; `openingHours` from schema.org for a page about one business, else its words.
+        Reads the page's served HTML, and loads the page fully only when that HTML is a bot wall
+        or a page a script fills in (`via` says which). A page that publishes none of them is
+        `ok: true` with empty arrays. One url per call — for a whole site, list its pages with
+        `read.urls` and pick the contact ones. RUN-ONLY, same as `page`.
         """
 
     async def urls(self, url: str, options: Cap_read_UrlsOptions_In | None = None, /) -> Cap_read_UrlsResult_Out:
@@ -151345,7 +151359,8 @@ class Cap_read(Protocol):
         and start narrow (`pathPrefix`, `depth: 1`). A start page that draws its menu by script
         is loaded in full once when the site publishes no list of its own (10-30 s more), and
         `warnings` says when even that did not show the menu. `pathPrefix: "/blog/"` scopes the
-        list to one section. RUN-ONLY, same as `page`.
+        list to one section. Pass a sitemap's own url (`.xml` or `.xml.gz`) to list that file
+        alone, e.g. a new-listings one `warnings` names as not read. RUN-ONLY, same as `page`.
         """
 
 class Cap_real_estate_listings(Protocol):
