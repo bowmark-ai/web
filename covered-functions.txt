@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,616 sites, generated 2026-12-30.
+# Every website Bowmark covers and the functions it has: 186,615 sites, generated 2026-12-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3238,7 +3238,6 @@
 = 848f71a8 cheapest_destinations#9906bb0b compare_airports#1efc84f3 destination_profile#67d95e12 flight_prices#26330ce9 flight_prices_filtered#437d2ce6 open_search#b3047e6e price_calendar#b4d83f70 resolve_place#e789be8c route_facts#f7d74df0
 = 84916633 home_page_form_2400c475#0c0469f0
 = 84959d7c ask_hexclave#c4ee7a57 give_feedback#c5169192
-= 84962736 chat#0826092d get_pricing#a2a0f1b4 search_models#066882ea
 = 84ab0b55 listClearance search
 = 84de4d90 getAntiDMCA#2f433b35 getChapter#8a9c0fed getGenre#235304d4 getGenreManga#e4e0f039 getManga#264621d3 getNextChapter#a95e7547 listChaptersByManga#6521995d listGenres#36bfe66c listLatestPopular#37397448 listLicensedManga#36bfe66c listNextChapters#7392b221 listSimpleChapters#7392b221 read#a53db8ff search#5f472716 searchLatest#217ed6c8
 = 84e5694e find_cinemas#f396eedb get_cinema#58bb6f2a get_showtimes#d851fb0b search_catalog#6fb0ce36
@@ -3964,7 +3963,6 @@
 = a0404102 getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#c3d71644 resolveUrl#2ae161e6 search#5e152c22 searchProducts#00b2b516
 = a06e3744 qac-newsletter#a442f2ce
 = a07cc63f getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getChatData#36bfe66c getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c getTrackingData#5966bae8 listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#e25a398f resolveUrl#2ae161e6 searchProducts#5ac04471
-= a09504ed bookMeeting cancelBooking findProfiles getAvailability getBooking getBookingForm getEventTypes getMyAccount getRoutingForm getScheduledEvent listAvailabilitySchedules listConnectedCalendars listContacts listMyEventTypes listOrganizationMembers listPackages listRoutingForms listScheduledEvents listWorkflows rescheduleBooking submitRoutingForm voteOnMeetingPoll
 = a0959f15 create_checkout#10a8af3c estate_coverage#daea6ffc estate_owner#f2112523 estate_parcel#c94724fa estate_property_audit#a79bcc55 estate_search#e5d8bc38 estate_stats#daea6ffc get_checkout#635df1c4 list_products#daea6ffc read_page#e842e3f3 search_pages#a453b59c site_info#daea6ffc
 = a0967658 get_job#82aa17ac get_level_definitions#99a82ecf latest_ai_jobs#d5575017 list_companies_by_ai_level#1b997741 market_stats#4ced58cc salary_stats#1ca9fd7b search_jobs#6db6d17f top_hiring_companies#848015db
 = a099b852 ask_vgr_zirp#d07eba02 search_corpus#79aa0a4e submit_mcp_session#b4975fb0
@@ -4129,6 +4127,7 @@
 = a7369b44 vciy_audit_patch#e0d6669b vciy_audit_vex#1ec7a44b vciy_check_version#910a5827 vciy_claim_status#755a0f12 vciy_crush_scan#5c0e5ee6 vciy_ingest_corpus#992e76fd vciy_lookup_cve#f790d11b vciy_mint_record#c2884e52 vciy_mint_vex_batch#b23e3757 vciy_query_corpus#f35cb682 vciy_scan_repo_or_lockfile#cd0ad510 vciy_stage_deep_code_check#c9c36a0e vciy_unlock_dashboard#395e0d62
 = a74956f3 add_section_to_product#15d703c6 check_section#da53dda7 check_storefront#7c6a9d22 create_ab_test#3292c23a create_bundle#768c3c07 create_cart#fe90370d delete_ab_test#2b0bcb27 delete_bundle#740b3161 delete_cart#5b01a650 duplicate_bundle#1d3365fb duplicate_cart#45e36672 end_ab_test#b5aa98d2 getCollection getProduct getProducts getSetEvidence get_ab_test#2b0bcb27 get_bundle#5c66ea7d get_bundle_benchmarks#65b8321f get_cart#a4e27403 get_cart_benchmarks#8a7b909c get_products#086ba9ef get_section#95c6cf3b get_store#fc4ff621 get_store_content#fc4ff621 get_store_style#4a3b1225 install_section#8b06943c listCollections listProducts list_ab_tests#0433a8b8 list_bundle_templates#386dbb2e list_bundles#661ecd86 list_carts#5d7f2606 list_changes#e8756a78 list_files#f026e27e list_themes#fc4ff621 render_bundle_preview#e8c6b150 render_cart_preview#2a00ce8e render_section_preview#551f6d23 resolveProductUrl search search_docs#353a3a80 search_products#28c2b4b9 search_sections#aab1676a set_bundle_status#b07184c2 set_cart_status#5f418e69 show_bundle#dcdcf3d1 show_bundle_templates#1f8ad019 start_ab_test#8a462ed7 undo_change#867a73a4 update_ab_test#ff9e6d14 update_bundle#d368f4dd update_cart#fe90370d update_section#677184fc upload_photo#6973bba2
 = a7507c4a get_transcript#5076bc32 list_countries#d9873742 search_spoken#bc096fff search_videos#a01b9efc
+= a755ea08 bookMeeting cancelBooking findProfiles getAvailability getBooking getBookingForm getEventTypes getMyAccount getRoutingForm getScheduledEvent listAvailabilitySchedules listConnectedCalendars listContacts listMyEventTypes listOrganizationMembers listPackages listRoutingFormSubmissions listRoutingForms listScheduledEvents listWorkflows rescheduleBooking submitRoutingForm voteOnMeetingPoll
 = a75fae6f getDomain listNames listSales
 = a762d5e0 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#0a1da716 resolveUrl#2ae161e6 searchProducts#41bebcfd
 = a767dac1 addToCart#683b8b31 createCart#50771620 getCachedCurrency#36bfe66c getCustomform#e6ddc275 getDefaultIpData#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#d024cba5 removeFromCart#c4a951ef resolveUrl#2ae161e6 searchProducts#28889d32
@@ -70163,7 +70162,7 @@ calendarcheese.com.au	bb34c1bd
 calendarclub.ca	bbc58b40
 calendarclub.com.au	97e5c747
 calendargx.com	bb34c1bd
-calendly.com	a09504ed
+calendly.com	a755ea08
 calendrier-des-brocantes.com	05a9bb9e
 calendriers-avent.com	05a9bb9e
 caleo1.myshopify.com	a9af6443
@@ -79394,7 +79393,6 @@ curvemod.com	bbc58b40
 curven.net	bb34c1bd
 curvesbymar.myshopify.com	a9af6443
 curvesgoa.com	bb34c1bd
-curveshe.com	e029e283
 curvevera.com	97e5c747
 curveveramax.com	bbc58b40
 curveverapro.com	bbc58b40
@@ -82479,6 +82477,7 @@ deviatetracking.com	05a9bb9e
 device.store	a9af6443
 deviceoptical.com	bb34c1bd
 devicepandora.com	bb34c1bd
+devicerts.com	da39a3ee
 devicestech.co.ke	bb34c1bd
 devijewellery.com.au	bb34c1bd
 devikorganics.com	05a9bb9e
@@ -98022,6 +98021,7 @@ gecocitycars.nl	a9af6443
 gecontroller.com	bb34c1bd
 geddjg-rg.myshopify.com	a9af6443
 gediksilah.com	05a9bb9e
+gedimat.fr	fa32ea46
 gedney-foods.myshopify.com	a9af6443
 geebridge.com	bb34c1bd
 geedupclothing.com	bbc58b40
@@ -98311,7 +98311,6 @@ genmag.com	bb34c1bd
 genmobile.com	61e64875
 genntheband.myshopify.com	a9af6443
 genny.com	b58d3637
-genocidewatch.com	d4328d3f
 genoma.work	d4328d3f
 genopalate.com	bbc58b40
 genosgarage.com	19cd8fc1
@@ -121487,6 +121486,7 @@ lexon-design.myshopify.com	a9af6443
 lexrecords.com	a9af6443
 lexservice.ro	357f4ac8
 lexusofchandler.com	46427cab
+lexusofenglewood.com	da39a3ee
 lexusoflexington.com	46427cab
 leyadoll.com	bbc58b40
 leylafolwellceramics.com	bb34c1bd
@@ -127326,7 +127326,6 @@ maroko-2-2.myshopify.com	a9af6443
 maroko-3.myshopify.com	a9af6443
 marometta.myshopify.com	a9af6443
 maroon-hornet.myshopify.com	a9af6443
-marosbike.ro	357f4ac8
 marquee-by-bismuth.myshopify.com	a9af6443
 marquee-text.myshopify.com	61e64875
 marqueehealth.myshopify.com	a9af6443
@@ -182396,7 +182395,6 @@ unokeeper.com	8b50d914
 unold.de	bbc58b40
 unonueveocho.es	a8234137
 unoriginalsins.co.uk	bb34c1bd
-unorouter.com	84962736
 unovasocks.in	bbc58b40
 unovino.dk	05a9bb9e
 unowli.app	9e13fcbe

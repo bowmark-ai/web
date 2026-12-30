@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 37a857ed7d09ba13f3911db34e3d604ee0e371626e224f43dd1c0b18ce5c46fc
-// 8846 checked, 20 unchecked.
+// Manifest version: f940a8de5a65247e522b24a17a1b1e3f6b077bdcb251e87367fe7c26071ca95e
+// 8849 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "37a857ed7d09ba13f3911db34e3d604ee0e371626e224f43dd1c0b18ce5c46fc",
+  "version": "f940a8de5a65247e522b24a17a1b1e3f6b077bdcb251e87367fe7c26071ca95e",
   "units": {
     "address_validation": {
       "defs": {
@@ -46390,6 +46390,42 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listRoutingFormSubmissions": [
+          {
+            "name": "formId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "ref",
+              "name": "CalendlyPageOptions"
+            },
+            "optional": true
+          },
+          {
+            "name": "connectionOpts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listWorkflows": [
           {
             "name": "opts",
@@ -46460,30 +46496,31 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getEventTypes": "52277216307446fc",
-        "getAvailability": "5c27768138e82318",
-        "getBookingForm": "31dbbdb054cfae33",
-        "getBooking": "8a460607e24a5956",
-        "bookMeeting": "a1c5cf4b1088b177",
-        "rescheduleBooking": "09def261188eea35",
-        "cancelBooking": "6e249651b1edc7f3",
-        "getRoutingForm": "d1546b12563df436",
-        "submitRoutingForm": "e1d77f4d45ec15b3",
-        "voteOnMeetingPoll": "21f63b4789f3b7f5",
-        "listPackages": "a36756016b8ae0f8",
-        "findProfiles": "bc82f640a39b8edf",
-        "getMyAccount": "8d52bd5828e6bc28",
-        "listMyEventTypes": "8eeda4d28bf23f06",
-        "listScheduledEvents": "7b83b4b934abeff8",
-        "getScheduledEvent": "f9125078c3d3dae2",
-        "listAvailabilitySchedules": "3c261e4282712ad9",
-        "listConnectedCalendars": "27c27d77748e7de8",
-        "listContacts": "e5889d6879603168",
-        "listRoutingForms": "569dadbcd5268dd5",
-        "listWorkflows": "f770cc76472e727c",
-        "listOrganizationMembers": "a4bffb817312bfca",
-        "signup": "b9cf9108b967e410",
-        "confirmSignup": "86107c805bc2493b"
+        "getEventTypes": "8e5808bf5cb7c248",
+        "getAvailability": "e4303b1334b62832",
+        "getBookingForm": "747e61f51ff97d38",
+        "getBooking": "cc78afd7bf728baf",
+        "bookMeeting": "de5178aac8eac414",
+        "rescheduleBooking": "e47bb04117f321f2",
+        "cancelBooking": "e7e0c49ed27fa7dd",
+        "getRoutingForm": "8e8f6aa659923f69",
+        "submitRoutingForm": "ccb8c356da695a29",
+        "voteOnMeetingPoll": "9d47235f96af035d",
+        "listPackages": "716b64235edc8af3",
+        "findProfiles": "f28ab859c5b01f57",
+        "getMyAccount": "1302c90ef9677446",
+        "listMyEventTypes": "947fd33ef7ebd237",
+        "listScheduledEvents": "e9fc53e839c16cf0",
+        "getScheduledEvent": "e00358b0860c6181",
+        "listAvailabilitySchedules": "2ebbc5f38e2aa4a6",
+        "listConnectedCalendars": "c8bfb50ddf85f1db",
+        "listContacts": "30b283c4df6f7294",
+        "listRoutingForms": "dddaeb89852baeb1",
+        "listRoutingFormSubmissions": "cafe0d0929c8a46b",
+        "listWorkflows": "a60a96bf443e0a54",
+        "listOrganizationMembers": "791cd8d0505f5673",
+        "signup": "9b8312efaebaf627",
+        "confirmSignup": "680e6f6f04f08d96"
       }
     },
     "providers.caliberhealth": {
@@ -113967,6 +114004,65 @@ export const VALIDATORS: ValidatorTable = {
         "getTradeInQuote": "31ebf7c0a4776e5c"
       }
     },
+    "providers.gedimat": {
+      "defs": {},
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "reference",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "0b0c971c5b35590b",
+        "getProduct": "8793ac8bc1a3dfc4"
+      }
+    },
     "providers.geico": {
       "defs": {
         "GeicoAgentQuery": {
@@ -133019,10 +133115,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "e49201d24787d12b",
-        "getListing": "8bb7c583f4ccf4ba",
-        "getReviews": "6002cab399ff60d7",
-        "getAvailability": "0d9eeb0ec9f80b8a"
+        "search": "779e887e0bd7206c",
+        "getListing": "3beabbf811732587",
+        "getReviews": "143c947e17c979e2",
+        "getAvailability": "2085a450ec498cc9"
       }
     },
     "providers.historymaker": {

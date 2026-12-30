@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 37a857ed7d09ba13f3911db34e3d604ee0e371626e224f43dd1c0b18ce5c46fc
-// 103 capabilities, 1386 providers, 8874 typed functions, 20 refused.
+// Manifest version: f940a8de5a65247e522b24a17a1b1e3f6b077bdcb251e87367fe7c26071ca95e
+// 103 capabilities, 1387 providers, 8877 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,243 sites under bowmark.sites, 686,548 functions, sharing 7,106 interface(s).
 //
@@ -35191,6 +35191,20 @@ interface CalendlyHostRoutingFormsResult {
   coverage: ListCoverage;
 }
 
+interface CalendlyRoutingFormSubmission {
+  id: string;
+  createdAt: string | null;
+  booked: boolean | null;
+  answers: { questionId: string | null; question: string; answers: string[] }[];
+  resultType: string | null;
+  result: string | null;
+}
+
+interface CalendlyRoutingFormSubmissionsResult {
+  submissions: CalendlyRoutingFormSubmission[];
+  coverage: ListCoverage;
+}
+
 interface CalendlyWorkflow {
   id: string;
   name: string;
@@ -35398,6 +35412,13 @@ interface ListCoverage {
      * at a time (page: 2 for the next). Needs the caller signed in to Calendly.
      */
     listRoutingForms(opts?: CalendlyPageOptions, connectionOpts?: ConnectionOption): Promise<CalendlyHostRoutingFormsResult>;
+
+    /**
+     * The answers people submitted to one of the signed-in caller's Calendly routing forms, with
+     * when, whether they booked and where they were routed, 20 per page (page: 2 for the next).
+     * Takes the form's id from listRoutingForms. Needs the caller signed in to Calendly.
+     */
+    listRoutingFormSubmissions(formId: string, opts?: CalendlyPageOptions, connectionOpts?: ConnectionOption): Promise<CalendlyRoutingFormSubmissionsResult>;
 
     /**
      * The signed-in caller's own workflows (the automatic reminders and follow-ups around their
@@ -81522,6 +81543,74 @@ interface GazelleQuoteResult {
   }
 }
 
+declare namespace BowmarkProvider_gedimat {
+  // ── Gedimat — the unit's own declarations, verbatim ──
+interface GedimatRow {
+  reference: string;
+  name: string;
+  brand: string | null;
+  url: string;
+  price: number | null; // EUR with VAT, per priceUnit; null when only a local store prices it
+  priceExclTax: number | null;
+  priceUnit: string | null;
+  currency: string;
+  availability: string | null;
+  variantLabel: string | null;
+  ean: string | null;
+  categories: string[];
+  imageUrl: string | null;
+}
+
+interface GedimatSearchResult {
+  query: string;
+  results: GedimatRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface GedimatProduct {
+  reference: string;
+  name: string;
+  brand: string | null;
+  url: string;
+  price: number | null; // EUR with VAT, per priceUnit; null when only a local store prices it
+  priceUnit: string | null;
+  packPrice: string | null; // price of one pack, as printed
+  currency: string;
+  availability: string | null;
+  ean: string | null;
+  categories: string[];
+  attributes: Record<string, string>;
+  description: string | null;
+  variants: { reference: string; label: string; availability: string | null; packPrice: string | null; url: string }[];
+  documents: { title: string; url: string }[];
+  imageUrls: string[];
+}
+
+  /**
+   * Gedimat (gedimat.fr), the French building materials merchant: search its catalogue and read
+   * one product with price, availability, specifications and variants.
+   */
+  interface Unit {
+    /**
+     * Searches Gedimat's national catalogue by keyword (French), reference or EAN, 48 per `page`
+     * up to `pageCount`, with brand, EAN, availability and the EUR price where the site shows one;
+     * `price` is null when only a local store prices it.
+     */
+    searchProducts(args: {query: string, page?: number}): Promise<GedimatSearchResult>;
+
+    /**
+     * Reads one Gedimat product by reference, EAN or url: price (null when only a store prices
+     * it), availability, brand, specifications, variants and documents. Per-store stock is not
+     * read.
+     */
+    getProduct(args: {reference?: string, url?: string}): Promise<GedimatProduct>;
+  }
+}
+
 declare namespace BowmarkProvider_geico {
   // ── GEICO — the unit's own declarations, verbatim ──
 interface geicoRow {
@@ -94939,7 +95028,7 @@ interface HipcampAvailability {
   adults: number;
   children: number;
   currency: string | null;
-  sites: { siteId: string; name: string; accommodationType: string | null; maxCapacity: number | null; available: boolean; restriction: string | null; openSpots: number | null; minNights: number | null; pricePerNight: number | null; nightsPrice: number | null; cleaningFee: number | null; serviceFee: number | null; tax: number | null; totalPrice: number | null /* The whole stay, fees and tax included. */ }[];
+  sites: { siteId: string; name: string; accommodationType: string | null; maxCapacity: number | null; available: boolean | null /* Null when Hipcamp returns no dated availability verdict; it does not mean sold out. */; restriction: string | null; openSpots: number | null; minNights: number | null; pricePerNight: number | null; nightsPrice: number | null; cleaningFee: number | null; serviceFee: number | null; tax: number | null; totalPrice: number | null /* The whole stay, fees and tax included. */ }[];
   warnings: string[];
 }
 
@@ -1257734,6 +1257823,7 @@ interface BowmarkProviders {
   gartner: BowmarkProvider_gartner.Unit;
   gasbuddy: BowmarkProvider_gasbuddy.Unit;
   gazelle: BowmarkProvider_gazelle.Unit;
+  gedimat: BowmarkProvider_gedimat.Unit;
   geico: BowmarkProvider_geico.Unit;
   gem_ats: BowmarkProvider_gem_ats.Unit;
   genius: BowmarkProvider_genius.Unit;

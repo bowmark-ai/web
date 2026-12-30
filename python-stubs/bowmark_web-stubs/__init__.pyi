@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 37a857ed7d09ba13f3911db34e3d604ee0e371626e224f43dd1c0b18ce5c46fc
-# 103 capabilities, 1386 providers, 8846 typed functions, 20 refused.
+# Manifest version: f940a8de5a65247e522b24a17a1b1e3f6b077bdcb251e87367fe7c26071ca95e
+# 103 capabilities, 1387 providers, 8849 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -23682,6 +23682,23 @@ class Prv_calendly_CalendlyHostRoutingForm_Out(TypedDict):
     id: str
     uuid: str | None
     name: str
+
+class Prv_calendly_CalendlyRoutingFormSubmissionsResult_Out(TypedDict):
+    submissions: list[Prv_calendly_CalendlyRoutingFormSubmission_Out]
+    coverage: Prv_calendly_ListCoverage_Out
+
+class Prv_calendly_CalendlyRoutingFormSubmission_Out(TypedDict):
+    id: str
+    createdAt: str | None
+    booked: bool | None
+    answers: list[Prv_calendly_CalendlyRoutingFormSubmission_Out_answers_item_Out]
+    resultType: str | None
+    result: str | None
+
+class Prv_calendly_CalendlyRoutingFormSubmission_Out_answers_item_Out(TypedDict):
+    questionId: str | None
+    question: str
+    answers: list[str]
 
 class Prv_calendly_CalendlyWorkflowsResult_Out(TypedDict):
     workflows: list[Prv_calendly_CalendlyWorkflow_Out]
@@ -56170,6 +56187,67 @@ class Prv_gazelle_GazelleQuoteResult_Out_selections_Out(TypedDict):
     carrier: str | None
     condition: str | None
 
+class Prv_gedimat_searchProducts_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_gedimat_GedimatSearchResult_Out(TypedDict):
+    query: str
+    results: list[Prv_gedimat_GedimatRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_gedimat_GedimatRow_Out(TypedDict):
+    reference: str
+    name: str
+    brand: str | None
+    url: str
+    price: float | None
+    priceExclTax: float | None
+    priceUnit: str | None
+    currency: str
+    availability: str | None
+    variantLabel: str | None
+    ean: str | None
+    categories: list[str]
+    imageUrl: str | None
+
+class Prv_gedimat_getProduct_args_In(TypedDict):
+    reference: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_gedimat_GedimatProduct_Out(TypedDict):
+    reference: str
+    name: str
+    brand: str | None
+    url: str
+    price: float | None
+    priceUnit: str | None
+    packPrice: str | None
+    currency: str
+    availability: str | None
+    ean: str | None
+    categories: list[str]
+    attributes: Mapping[str, str]
+    description: str | None
+    variants: list[Prv_gedimat_GedimatProduct_Out_variants_item_Out]
+    documents: list[Prv_gedimat_GedimatProduct_Out_documents_item_Out]
+    imageUrls: list[str]
+
+class Prv_gedimat_GedimatProduct_Out_variants_item_Out(TypedDict):
+    reference: str
+    label: str
+    availability: str | None
+    packPrice: str | None
+    url: str
+
+class Prv_gedimat_GedimatProduct_Out_documents_item_Out(TypedDict):
+    title: str
+    url: str
+
 class Prv_geico_RentersQuoteArgs_In(TypedDict):
     address: Prv_geico_RentersQuoteArgs_In_address_In
     identity: Prv_geico_QuoteIdentity_In
@@ -65379,7 +65457,7 @@ class Prv_hipcamp_HipcampAvailability_Out_sites_item_Out(TypedDict):
     name: str
     accommodationType: str | None
     maxCapacity: float | None
-    available: bool
+    available: bool | None
     restriction: str | None
     openSpots: float | None
     minNights: float | None
@@ -161813,6 +161891,13 @@ class Prv_calendly(Protocol):
         page at a time (page: 2 for the next). Needs the caller signed in to Calendly.
         """
 
+    async def listRoutingFormSubmissions(self, formId: str, opts: Prv_calendly_CalendlyPageOptions_In | None = None, connectionOpts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyRoutingFormSubmissionsResult_Out:
+        """The answers people submitted to one of the signed-in caller's Calendly routing forms,
+        with when, whether they booked and where they were routed, 20 per page (page: 2 for the
+        next). Takes the form's id from listRoutingForms. Needs the caller signed in to
+        Calendly.
+        """
+
     async def listWorkflows(self, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyWorkflowsResult_Out:
         """The signed-in caller's own workflows (the automatic reminders and follow-ups around
         their meetings), by id and name. Needs the caller signed in to Calendly.
@@ -176035,6 +176120,23 @@ class Prv_gazelle(Protocol):
         answer that it pays nothing for the device. THROWS if a selection names an option this
         device does not offer, if the name fits several devices (it lists them), or if gazelle
         does not list the device.
+        """
+
+class Prv_gedimat(Protocol):
+    """Gedimat (gedimat.fr), the French building materials merchant: search its catalogue and
+    read one product with price, availability, specifications and variants.
+    """
+
+    async def searchProducts(self, args: Prv_gedimat_searchProducts_args_In, /) -> Prv_gedimat_GedimatSearchResult_Out:
+        """Searches Gedimat's national catalogue by keyword (French), reference or EAN, 48 per
+        `page` up to `pageCount`, with brand, EAN, availability and the EUR price where the site
+        shows one; `price` is null when only a local store prices it.
+        """
+
+    async def getProduct(self, args: Prv_gedimat_getProduct_args_In, /) -> Prv_gedimat_GedimatProduct_Out:
+        """Reads one Gedimat product by reference, EAN or url: price (null when only a store prices
+        it), availability, brand, specifications, variants and documents. Per-store stock is not
+        read.
         """
 
 class Prv_geico(Protocol):
@@ -218600,6 +218702,7 @@ class BowmarkProviders(Protocol):
     gartner: Prv_gartner
     gasbuddy: Prv_gasbuddy
     gazelle: Prv_gazelle
+    gedimat: Prv_gedimat
     geico: Prv_geico
     gem_ats: Prv_gem_ats
     genius: Prv_genius

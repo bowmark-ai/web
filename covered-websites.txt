@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,616 sites, generated 2026-12-30.
+# Every website Bowmark covers: 186,615 sites, generated 2026-12-30.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -57360,7 +57360,7 @@ bestthrillers.com	BestThrillers.com	10
 besttile.ie	Besttile	4
 besttimecoffeeinc.myshopify.com	Best Time Coffee	10
 besttrends-net.myshopify.com	BESTTRENDS	8
-besttuning.ch	BestTuning	9
+besttuning.ch	BestTuning	22
 bestudio.ee	Bestudio	6
 bestuseautoparts.com	Best Use Auto Parts	22
 bestvaluepetsupplies.biz	Best Value Pet Supplies	6
@@ -60506,7 +60506,7 @@ bookstore12.com	Bookstore 12	22
 bookstorenmore.com	Bookstore N More	22
 bookstudio.lk	BookStudio.lk	6
 booksvilla.com.pk	Booksvilla.pk	22
-bookswares.com	Bookswares	22
+bookswares.com	Bookswares	9
 booksy.com	Booksy	24
 booksy.ro	booksy.ro	16
 booktankbd.com	Book Tank BD	22
@@ -63857,7 +63857,7 @@ calendarcheese.com.au	Calendar Cheese Company	6
 calendarclub.ca	Calendar Club of Canada	22
 calendarclub.com.au	calendarclub.com.au	14
 calendargx.com	Calendar GX	6
-calendly.com	Calendly	22
+calendly.com	Calendly	23
 calendrier-des-brocantes.com	Calendrier-des-brocantes	4
 calendriers-avent.com	Calendriers-avent	4
 caleo1.myshopify.com	Caleo1	10
@@ -73088,7 +73088,6 @@ curvemod.com	Curvemod	22
 curven.net	Curven Store	6
 curvesbymar.myshopify.com	Curves By Mar	10
 curvesgoa.com	Curvesgoa	6
-curveshe.com	curveshe.com	1
 curvevera.com	curvevera.com	14
 curveveramax.com	Curveveramax	22
 curveverapro.com	Curveverapro	22
@@ -76053,7 +76052,7 @@ destinynums.com	Destinynums	4
 destinysurreal.com	Destiny Surreal	6
 destira.com	Destira	22
 destockage-habitat.com	destockage-habitat.com	4
-destree.com	DESTREE	24
+destree.com	DESTREE	9
 destroyerequipment.myshopify.com	DESTROYER EQUIPMENT	10
 destrydarrdesigns.com	Shop at Destry Darr Designs.	6
 destylatornia.pl	Destylatornia	4
@@ -76173,6 +76172,7 @@ deviatetracking.com	Deviatetracking	4
 device.store	DEVICE.store	20
 deviceoptical.com	Device Optical	6
 devicepandora.com	Device Pandora	6
+devicerts.com	devicerts.com	15
 devicestech.co.ke	Devices Technology Store	6
 devijewellery.com.au	Devi	6
 devikorganics.com	Devik Organics Handmade Organic Skincare & Natural Candles	4
@@ -91716,6 +91716,7 @@ gecocitycars.nl	Gecocitycars.nl	10
 gecontroller.com	Qilin Industry	6
 geddjg-rg.myshopify.com	Semone Jasmin Wigs	10
 gediksilah.com	Gediksilah	4
+gedimat.fr	Gedimat	2
 gedney-foods.myshopify.com	Gedney Foods	10
 geebridge.com	geebridge	6
 geedupclothing.com	Geedup Co.	22
@@ -92005,7 +92006,6 @@ genmag.com	GENMAG	6
 genmobile.com	Gen Mobile	8
 genntheband.myshopify.com	GENN	10
 genny.com	genny.com	12
-genocidewatch.com	genocidewatch.com	10
 genoma.work	genoma.work	10
 genopalate.com	GenoPalate Inc	22
 genosgarage.com	genosgarage.com	19
@@ -92612,7 +92612,7 @@ giannabellucci.com	Gianna Bellucci	22
 giannikavanagh.com	Gianni Kavanagh	22
 giannopoulos.gr	GIANNOPOULOS.GR	10
 giant-bicycles.com.my	Giant Bicycles Malaysia Official Store SBS Cycle	6
-giant-sculptures.com	Giant Sculptures	22
+giant-sculptures.com	Giant Sculptures	9
 giantart.com	GIANT ART	22
 giantbradleyssweetshop.com	Giant Bradley's Online Sweet Shop	26
 giantchemistharbourtown.com.au	Giant Chemist Harbour Town	22
@@ -115181,6 +115181,7 @@ lexon-design.myshopify.com	LEXON JAPAN	10
 lexrecords.com	Lex Records	10
 lexservice.ro	lexservice.ro	1
 lexusofchandler.com	lexusofchandler.com	3
+lexusofenglewood.com	lexusofenglewood.com	3
 lexusoflexington.com	lexusoflexington.com	3
 leyadoll.com	Leya Doll	22
 leylafolwellceramics.com	Leyla Folwell Ceramics	6
@@ -121020,7 +121021,6 @@ maroko-2-2.myshopify.com	Memini	10
 maroko-3.myshopify.com	Ropair	10
 marometta.myshopify.com	Marometta | Mayoristas	10
 maroon-hornet.myshopify.com	The Maroon Hornet Comics and Collectibles	10
-marosbike.ro	marosbike.ro	1
 marquee-by-bismuth.myshopify.com	Marquee by Bismuth	10
 marquee-text.myshopify.com	marquee-text	8
 marqueehealth.myshopify.com	CuraLinc Gear	10
@@ -123764,7 +123764,7 @@ michellescurvyboutique.ie	Michelle's	6
 michellewhitmore.co.uk	Michelle Whitmore	6
 michellewilsonart.com	Michelle Wilson	6
 michemcclendon.com	Miche McClendon	6
-micheomusic.com	micheomusic.com	1
+micheomusic.com	micheomusic.com	16
 michestomatenvielfalt.com	michestomatenvielfalt.com	10
 michetiendas.myshopify.com	Miche	10
 michibock.myshopify.com	Michis Shop	10
@@ -158562,7 +158562,7 @@ snuggleback.ca	Snuggleback.ca	10
 snugglebugz.ca	Snuggle Bugz	24
 snugglehunnykids.com	Snuggle Hunny	8
 snugglehunnykids.com.au	snugglehunnykids.com.au	14
-snugglemeorganic.com	Snuggle Me Organic	22
+snugglemeorganic.com	Snuggle Me Organic	9
 snugglymonkey.com	Snuggly Monkey	9
 snuggs.cz	snuggs	22
 snuggyhome.com	Snuggyhome	22
@@ -171136,7 +171136,7 @@ thuyhoastone.com	ThuyHoaStone	6
 thuysvers.nl	ThuysVers	22
 thymeclothing.com.au	Thyme Clothing	6
 thymes.com	Thymes	22
-thyseed.com	thyseed	22
+thyseed.com	thyseed	9
 thysolcanada.ca	BC MEDEQUIP Home Health Care	6
 thyspecialhandel.dk	Thyspecialhandel	4
 ti-alloys.com	Titanium alloy products shop	6
@@ -174372,7 +174372,7 @@ tssbooks.com	The Scholar's Source	22
 tssco.com	Traffic Safety Supply Company	6
 tsshara.com.br	Tsshara	4
 tsskincare.com	TS Skin Care	6
-tssprofessionals.com	TSS Professionals	22
+tssprofessionals.com	TSS Professionals	9
 tsstationers.pk	TsStationers.Pk	6
 tstebike.com	TST Ebike	22
 tstickletrunk.myshopify.com	T’s Tickle Trunk	10
@@ -176090,7 +176090,6 @@ unokeeper.com	unokeeper.com	1
 unold.de	Unold AG	22
 unonueveocho.es	UnoNueveOcho	24
 unoriginalsins.co.uk	Unoriginal Sins	6
-unorouter.com	unorouter.com	3
 unovasocks.in	UNOVA SOCKS	22
 unovino.dk	Unovino	4
 unowli.app	unowli.app	2
@@ -182715,7 +182714,7 @@ winkler-canvas.myshopify.com	Winkler Canvas	10
 winklersmagicwarehouse.com	Winkler's Magic Warehouse	6
 winkscrubs.com	Wink Scrubs	22
 winksofjoy.com	Winks of Joy	6
-winkyswhimsies.com	winkyswhimsies.com	14
+winkyswhimsies.com	winkyswhimsies.com	1
 winlock-security.myshopify.com	Winlock Security	10
 winmarkstampandsign.com	Winmark Stamp & Sign - Stamps and Signs	6
 winmau.com	Winmau	22
