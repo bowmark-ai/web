@@ -7,6 +7,178 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.172.0 (2026-12-30)
+
+**Websites**
+
+- +14 websites, +1,261 functions, -2 websites, -788 functions. 186,593 websites and 2,130,961 functions in all.
+
+Added:
+
+- 13 websites, functions not listed yet:
+  - americanchemistry.com
+  - cannabivo.com
+  - ikongifts.ru
+  - it-unit.cl
+  - macmyths.com
+  - monsterbolts.com
+  - nerdvana.kr
+  - ohmyfin.ai
+  - seattlemini.com
+  - subarudalton.com
+  - superishkashop.hr
+  - tucalzado.com
+  - webmcp.co.kr
+- geolocaux.com: `findLocations`, `getListing`, `searchListings`
+
+Changed:
+
+- 39 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - adanslibas.com
+  - arvi.ch
+  - berricle.com
+  - blokees.com
+  - bmsg.shop
+  - d40studio.de
+  - dunelace.com
+  - el-afdale.com
+  - elizabetharden.co.uk
+  - extrabatt.com
+  - freedommunitions.com
+  - freshcutpaper.com
+  - halohaircare.co.nz
+  - heritagemeat.co.nz
+  - higherdose.com
+  - hoverair.com
+  - lostgenclub.com
+  - magicpaint.it
+  - mrsalice.com
+  - offeraesthetic.com
+  - petitspasdegeant.com
+  - priklaer.com.au
+  - quarkshoes.com
+  - rememberthefilter.com
+  - saltoralcare.com
+  - shopmamatega.com
+  - sielshop.de
+  - sienodistribuidora.com.br
+  - sinderella.in
+  - skergo.com
+  - spacelifestore.in
+  - tacticalbox.com
+  - thebluarmor.com
+  - theburntpeanut.store
+  - theorganicproducts.com
+  - theragcompany.com
+  - turaag.com
+  - villohome.com
+  - vintagegunleathertoday.com
+- 25 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - baskandlatherco.com
+  - biaslighting.com
+  - caskcartel.com
+  - cherryaffairs.com
+  - dejavu.shoes
+  - electroniksindia.com
+  - envelopes.com
+  - gebrueder-goetz.de
+  - gorillasports.de
+  - hadizoutfit.com
+  - hummel.net
+  - huntparts.ca
+  - kerzenwax.de
+  - latestbuy.it
+  - liquitex.com
+  - mcaffeine.com
+  - monterreyrustic.com
+  - motorize.de
+  - neuland.com
+  - patpat.com
+  - sce.com.hk
+  - sevenjeans.mx
+  - sipwhiskey.com
+  - theorthofitstore.com
+  - villagevitaminstore.ca
+- 15 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - baco.com.py
+  - clockfacemodular.com
+  - compex.com
+  - cpaponline.com.au
+  - cultfurniture.com
+  - dermotiendashopping.com
+  - deuscustoms.com
+  - dicesaloon.co.uk
+  - hotshotsecret.com
+  - linisbites.com
+  - maejeanvintage.com
+  - mapleweld.ca
+  - nebuleusebijoux.com
+  - santuhome.com
+  - yellowsubtrading.co.za
+- 8 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - canadamart.lk
+  - cedarfort.com
+  - freshglowup.com
+  - myoddballs.com
+  - orbtradingcards.com
+  - samstoy.in
+  - thaihomeshop.com
+  - tumegacompra.com
+- 5 websites, each changed `addToCart`, `removeFromCart`:
+  - drzeta.com.ar
+  - febest.com.au
+  - ichorsystems.com
+  - scosarg.ie
+  - tonystrains.com
+- 5 websites, each changed `catalog_lookup`, `catalog_search`, `get_product`, `lookup_catalog`, `search_catalog`:
+  - erleina-store.com
+  - mansorah.com
+  - sedrahwear.com
+  - serdababaya.com
+  - sportswear.sa
+- 4 websites, each added `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`; removed `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - mybeauty.sa
+  - shumaghy.com
+  - surrati.sa
+  - threfa.com
+- 3 websites, each added `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`:
+  - battalstore.com
+  - gkrawaiegeneva.com
+  - haraer.com
+- classicchess.com: added `abort_gym_game`, `add_collection_game`, `analyze_position`, `append_account_notebook_chapters`, `apply_account_notebook_maintenance`, `create_account_notebook`, `create_account_notebook_chapter`, `create_account_notebook_chapter_share`, `create_account_notebook_section`, `create_account_notebook_share`, `delete_account_notebook`, `delete_account_notebook_chapter`, `delete_account_notebook_section`, `delete_gym_game`, `delete_imported_game`, `discover_api`, `dismiss_all_notifications`, `dismiss_notification`, `download_account_notebook`, `download_account_notebook_chapter_pgn`, `download_account_notebook_pgn`, `download_annotated_book`, `download_encrypted_account_notebook`, `download_shared_notebook`, `download_shared_notebook_pgn`, `explore_player_openings`, `export_annotated_book`, `export_master_games`, `export_master_games_by_token`, `export_public_games`, `export_public_games_by_token`, `find_game`, `get_account`, `get_account_notebook`, `get_account_notebook_chapter`, `get_account_notebook_chapter_share`, `get_account_notebook_settings`, `get_account_notebook_share`, `get_android_release`, `get_annotated_game_gif`, `get_annotated_game_pdf`, `get_annotated_game_pgn`, `get_beginner_games`, `get_chess_today`, `get_chess_today_on_date`, `get_curated_event`, `get_curated_event_about`, `get_curated_player`, `get_daily_game`, `get_daily_puzzle`, `get_event_of_the_day`, `get_gallery_photo`, `get_gym`, `get_gym_game`, `get_gym_game_pgn`, `get_imported_game_gif`, `get_imported_game_pdf`, `get_lichess_opening_explorer_game`, `get_master_game_gif`, `get_master_game_pdf`, `get_master_game_pgn`, `get_master_game_position`, `get_mobile_home`, `get_notification_preferences`, `get_player_archive_game`, `get_player_archive_game_pgn`, `get_player_career_stats`, `get_position_diagram`, `get_preferences`, `get_public_game`, `get_public_game_gif`, `get_public_game_pdf`, `get_public_game_position`, `get_public_imported_game`, `get_public_imported_game_gif`, `get_public_imported_game_pdf`, `get_public_imported_game_pgn`, `get_puzzle_batch`, `get_shared_gym_game`, `get_shared_notebook`, `get_shared_notebook_chapter`, `get_site_update`, `get_todays_picks`, `import_account_notebook`, `import_collection_games`, `leave_account_notebook`, `lichess_opening_explorer`, `list_account_notebook_games`, `list_account_notebook_history`, `list_account_notebooks`, `list_curated_notable_games`, `list_curated_player_cards`, `list_event_series`, `list_gallery_photos`, `list_gym_games`, `list_notifications`, `list_opening_explorer_sources`, `list_starred_games`, `list_starred_players`, `mark_all_notifications_read`, `mark_notification_read`, `move_account_notebook_chapter`, `move_account_notebook_section`, `play_gym_move`, `preview_account_notebook_maintenance`, `remove_account_notebook_collaborator`, `remove_collection_item`, `rename_account_notebook`, `rename_account_notebook_chapter`, `rename_account_notebook_section`, `reorder_collection`, `request_gym_bot_move`, `resign_gym_game`, `restore_account_notebook_history`, `revoke_account_notebook_chapter_share`, `revoke_account_notebook_share`, `save_account_notebook_chapter`, `search_notebook_annotations`, `search_pawn_structure_games`, `search_position_games`, `settle_gym_clock`, `star_game`, `star_player`, `start_gym_game`, `take_back_gym_move`, `toggle_player_bookmark`, `unstar_game`, `unstar_player`, `update_account_notebook_settings`, `update_collection`, `update_collection_item`, `update_imported_game_visibility`, `update_notification_preferences`, `update_preferences`, `upsert_account_notebook_collaborator`, `watch_notifications`; changed `explore_opening`, `get_puzzle_history`, `list_annotated_books`, `list_collections`, `search_book_games`, `search_events`, `search_games`, `search_master_games`, `search_players`, `update_plan`
+- bpageandson.co.uk: added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- quora.com: added `askQuestion`, `postComment`, `upvoteAnswer`, `writeAnswer`
+- myproduct.guru: added `eco_label`
+- tv24.lt: added `festivals`
+- polyglot-publishing.com: added `fetch`, `search`; changed `create_checkout_link`, `get_book`, `get_excerpt`, `list_editions`, `search_books`
+- tembrica.com: added `get_agent_card`, `update_agent_card`; changed `stage_file`
+- necesit.ro: added `get_request_form`, `get_service_form`, `list_services`, `save_request`, `search_city`, `search_post`; removed `search_services`
+- nimbleway.com: added `nimble_extract`, `nimble_search`; removed `query_docs_filesystem_nimble_docs`, `search_nimble_docs`, `submit_feedback`
+- rotko.net: added `rotko_partner_create_link`, `rotko_partner_create_trial`; changed `rotko_deploy`, `rotko_quote`
+- tatseek.com: added `tattoo_prices`
+- ezlivingfurniture.ie: changed `addToCart`, `getBanner`, `removeFromCart`
+- interva.co: changed `get_data`
+- bianco-evento.com: changed `getCachedCurrency`
+- ioplus.nl: changed `getCountEventPortfolios`, `getCountEvents`, `getCountForms`
+- arnia-bfc.fr: changed `getGlobalStylesheet`
+- hollywoodbowl.com: changed `getPages`, `getPosts`, `getRedirects`
+- airlok.ru: changed `guide`
+- shoulder.com.br: changed `listBrands`
+- oriba.com.br: changed `listCategories`, `listPartners`, `read`
+- terminal.io: changed `listIcimsLocation`, `listJob`
+- globalmedia.mx: changed `listLatestArticles`, `listPreferences`, `listSections`
+- freeplaymusic.com: changed `searchAvailableBigCommerceCategories`
+- digicenter.ir: changed `seo_page_get`
+- partstall.ee: changed `tyre-finder`
+- thomaskinkade.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Removed:
+
+- myplate.food: `calculate_bmi`, `calculate_bmr`, `calculate_body_fat`, `calculate_body_metric`, `calculate_calorie_deficit`, `calculate_calorie_needs`, `calculate_dach_energy`, `calculate_dri`, `calculate_glp1_protein`, `calculate_ideal_weight`, `calculate_macros`, `calculate_myplate_plan`, `calculate_protein_target`, `calculate_tdee`, `get_recipe`, `search_recipes`
+- ruttplanerare.se: `get_driving_route`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.171.0 (2026-12-30)
 
 **Websites**

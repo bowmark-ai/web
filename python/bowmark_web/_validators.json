@@ -1,5 +1,5 @@
 {
-  "version": "557fa2705a84abcc7bc8742a937711ec96996455f69f5539e73af02e812b392e",
+  "version": "833ede161773293013e33f83e8a661f5f60608cfa91db557903ca0859b082462",
   "units": {
     "address_validation": {
       "defs": {
@@ -40863,21 +40863,21 @@
         ]
       },
       "digests": {
-        "autocompleteDestination": "f9cfcaa37152f3b7",
-        "search": "19a4676428eb6dd5",
-        "getProperty": "c6dacd3114a77ed3",
-        "listAvailability": "1a0cbf37888c25e8",
-        "checkPrice": "59ea30ab37e3a733",
-        "listPropertyReviews": "0ad5a9185074bc25",
-        "listFilterOptions": "d5998dfb1c8480e1",
-        "listPropertyPhotos": "cf8be14149bd7b2c",
-        "getReviewBreakdown": "3256350694876a3d",
-        "listBookings": "957740df7d47a9de",
-        "getBooking": "9b5b3dc7d1aa4ee1",
-        "listWishlist": "abe6fca81f19e6c9",
-        "addToWishlist": "126f4d83484a7eb0",
-        "removeFromWishlist": "126f4d83484a7eb0",
-        "getAccountProfile": "4372607f7272ade0"
+        "autocompleteDestination": "aa73f9d483286858",
+        "search": "6490edffaea7d973",
+        "getProperty": "773fb2608f1e0c4e",
+        "listAvailability": "a382d52b2c43b016",
+        "checkPrice": "5627d21e9f7ea75b",
+        "listPropertyReviews": "e52352db7ace3ce1",
+        "listFilterOptions": "38e0725c8253a729",
+        "listPropertyPhotos": "122b0a7ec53c34c1",
+        "getReviewBreakdown": "9168043d28bcf5ad",
+        "listBookings": "850b60be7daf3cca",
+        "getBooking": "30e075f3d1ffbe75",
+        "listWishlist": "02b3201a357d0646",
+        "addToWishlist": "895095f30ff188fd",
+        "removeFromWishlist": "895095f30ff188fd",
+        "getAccountProfile": "f38e330567d9b87d"
       }
     },
     "providers.booksy": {
@@ -114201,6 +114201,199 @@
       "digests": {
         "getFeature": "5e4047254eced435",
         "search": "533397a3201dfac2"
+      }
+    },
+    "providers.geolocaux": {
+      "defs": {},
+      "functions": {
+        "findLocations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchListings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "location",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "transaction",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "rent"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "sale"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "coworking"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "propertyType",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "offices"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "warehouses"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "shops"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "business"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "land"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minSurface",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxSurface",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "priceUnit",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "total"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "perSquareMetre"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "priceAsc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "priceDesc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "surfaceAsc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "surfaceDesc"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getListing": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findLocations": "92af39679cdcdb74",
+        "searchListings": "73745969afad5ffb",
+        "getListing": "6bedd64596f1f1be"
       }
     },
     "providers.georgia_lottery": {
@@ -226663,6 +226856,168 @@
             "optional": true
           }
         ],
+        "askQuestion": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "title",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "writeAnswer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "text",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "postComment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "text",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "upvoteAnswer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -226683,20 +227038,24 @@
         ]
       },
       "digests": {
-        "getQuestion": "063e9b7750e29d54",
-        "getAnswer": "377864cdec999b7d",
-        "getAnswers": "6dc549eae91220b9",
-        "getProfile": "658c878edb61926e",
-        "getProfileAnswers": "398bc63917013796",
-        "getSpace": "0610307feb39ed3e",
-        "getSpacePosts": "39d3941ce9ce0c36",
-        "getTopic": "5d9ca4f59351e88f",
-        "searchQuestions": "167aba8486be6455",
-        "getHomeFeed": "96a00ef234916fa6",
-        "getTopicFeed": "7a60805476ef63cc",
-        "getOwnProfile": "e542a72f0e52ff65",
-        "signup": "100dfd66218f272a",
-        "confirmSignup": "f8c49ab0add86fed"
+        "getQuestion": "55bcbfabb2c93239",
+        "getAnswer": "f6dff1967c5ce012",
+        "getAnswers": "4cc5c219087d65d0",
+        "getProfile": "90be83384a5a5b45",
+        "getProfileAnswers": "42a2d54c647113dc",
+        "getSpace": "a11ed34fa4f2cd8b",
+        "getSpacePosts": "1ecd4a19492db2da",
+        "getTopic": "c4a9d5072fb5feb1",
+        "searchQuestions": "d0f83ebc08851d63",
+        "getHomeFeed": "310501480c887194",
+        "getTopicFeed": "1da57c042273cfa8",
+        "getOwnProfile": "0671f365af215bdc",
+        "askQuestion": "01419464fa8dd2be",
+        "writeAnswer": "b5b3756ffb923290",
+        "postComment": "2e0d34f975999a8f",
+        "upvoteAnswer": "2e361175da9d80b3",
+        "signup": "1fcdea2265974f0d",
+        "confirmSignup": "c3960ed2fa7e8a61"
       }
     },
     "providers.quotes_toscrape": {
@@ -273376,20 +273735,20 @@
         ]
       },
       "digests": {
-        "getOrder": "72a060b8fd3c7c46",
-        "listOrders": "d5eaf3d88946b5df",
-        "search": "4524051687c195a6",
-        "searchAttractions": "814b85623baa0c27",
-        "searchVenues": "bd88dd7214f1bad1",
-        "getAttraction": "56a725b60d42de49",
-        "listAttractionReviews": "cdc733651a27911b",
-        "listPopularEvents": "959ba362af7a7532",
-        "getVenue": "a48cd5a2440e2124",
-        "listClassifications": "b81243fc6e364632",
-        "getEvent": "bcf6df6f06e8f03e",
-        "listEventOffers": "1b62bc4b5fd3d436",
-        "signup": "4e48318659dede92",
-        "confirmSignup": "e2d4233d06649962"
+        "getOrder": "727976b4bf397f02",
+        "listOrders": "715cad24a435c3e4",
+        "search": "96e58911d3a172d3",
+        "searchAttractions": "2ef2efab0e36ceb5",
+        "searchVenues": "f9cc1e5094de2cdc",
+        "getAttraction": "7098f6b7d6a2ec7b",
+        "listAttractionReviews": "47a067705beb3516",
+        "listPopularEvents": "925843ded75774a1",
+        "getVenue": "11393a4bf48da264",
+        "listClassifications": "839ef5477837299a",
+        "getEvent": "11c8107ba356cfd6",
+        "listEventOffers": "49fe3da4eeb0ea48",
+        "signup": "dcfe57e7a9138258",
+        "confirmSignup": "cdbcebcc3fe64ed4"
       }
     },
     "providers.ticketmaster_mx": {
@@ -294487,7 +294846,7 @@
         ]
       },
       "digests": {
-        "search": "1bb5bebe626ab780"
+        "search": "b2add954a32697f3"
       }
     },
     "providers.wealthbox": {

@@ -47,10 +47,15 @@ const company = text(input.company);
 const address = text(input.address);
 if (!company || !address)
   throw new Error('input.company and input.address are required, e.g. { "company": "Windy City Gyros", "address": "225 W Pershing Rd", "town": "Chicago", "region": "IL" }');
-const town = ((t) => (t === "la" ? "los angeles" : t))(text(input.town).toLowerCase().replace(/,.*$/, "").trim());
+const givenTown = ((t) => (t === "la" ? "los angeles" : t))(text(input.town).toLowerCase().replace(/,.*$/, "").trim());
 const STATES = { alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO", connecticut: "CT", delaware: "DE", "district of columbia": "DC", florida: "FL", georgia: "GA", hawaii: "HI", idaho: "ID", illinois: "IL", indiana: "IN", iowa: "IA", kansas: "KS", kentucky: "KY", louisiana: "LA", maine: "ME", maryland: "MD", massachusetts: "MA", michigan: "MI", minnesota: "MN", mississippi: "MS", missouri: "MO", montana: "MT", nebraska: "NE", nevada: "NV", "new hampshire": "NH", "new jersey": "NJ", "new mexico": "NM", "new york": "NY", "north carolina": "NC", "north dakota": "ND", ohio: "OH", oklahoma: "OK", oregon: "OR", pennsylvania: "PA", "rhode island": "RI", "south carolina": "SC", "south dakota": "SD", tennessee: "TN", texas: "TX", utah: "UT", vermont: "VT", virginia: "VA", washington: "WA", "west virginia": "WV", wisconsin: "WI", wyoming: "WY" };
 const regionRaw = text(input.region);
 const state = (STATES[regionRaw.toLowerCase()] ?? regionRaw).toUpperCase();
+// Many lists give a Chicago neighbourhood as the town; city records and state filings say "Chicago". Names that are also
+// larger Illinois towns (Chatham, Norwood, Riverdale) are left as given, and a ZIP outside 606 keeps the town as given.
+const CHICAGO_AREAS = new Set(("albany park,andersonville,archer heights,armour square,ashburn,auburn gresham,austin,avalon park,avondale,back of the yards,belmont cragin,beverly,boystown,bridgeport,brighton park,bronzeville,bucktown,burnside,calumet heights,chicago lawn,chinatown,dunning,east garfield park,east side,edgewater,edison park,englewood,forest glen,fuller park,gage park,garfield ridge,gold coast,grand boulevard,greater grand crossing,hegewisch,hermosa,humboldt park,hyde park,irving park,jefferson park,kenwood,lake view,lakeview,lincoln park,lincoln square,little village,logan square,loop,the loop,lower west side,magnificent mile,mckinley park,montclare,morgan park,mount greenwood,near north side,near south side,near west side,new city,north center,north lawndale,north park,o'hare,old town,pilsen,portage park,pullman,river north,rogers park,roscoe village,roseland,south chicago,south deering,south lawndale,south loop,south shore,streeterville,ukrainian village,uptown,washington heights,west englewood,west garfield park,west lawn,west loop,west pullman,west ridge,west rogers park,west town,wicker park,woodlawn,wrigleyville").split(","));
+const givenZip = String(input.postalCode ?? "").trim();
+const town = state === "IL" && CHICAGO_AREAS.has(givenTown) && (!givenZip || givenZip.startsWith("606")) ? "chicago" : givenTown;
 
 const trace = [];
 const runStartedMs = Date.now();
@@ -357,6 +362,10 @@ let email = null;
 const NOT_A_CONTACT = /^(dpo|gdpr|ccpa|privacy|data[._-]?(protection|privacy)|legal|compliance|dmca|abuse|postmaster|unsubscribe|no[._-]?reply|do[._-]?not[._-]?reply)([._-]?(officer|office|team|requests?|notices?|policy|dept|department|inquiries))?(\+[^@]*)?@/i;
 const others = [];
 const registrantsHere = []; // people a city record registers at this exact address in their own name
+const ilLegalHere = []; // full legal names a Chicago record puts at this address, for the state filing below
+// A state never registers two live companies under one full legal name, so a company the city records here under that name
+// is the one in the state filing, wherever it filed from. A new company only: an old one's officers may be a chain's head office.
+const cityPutsHere = (name, founded) => newFiling({ foundingDate: founded }) && ilLegalHere.some((n) => sameLegal(n, name));
 // A phone the owner gave a city office (license, permit) outranks a map listing's, which may be a
 // chain's or an old tenant's. But a permit filer's
 // line (on 3 or more addresses under other names), or a chain's office line, loses to the listing at this address. When two disagree the winner is kept but flagged and capped at medium.
@@ -419,6 +428,8 @@ if (isChicago && houseNumber) {
     const atAddress = ins.rows.filter((r) => sameAddress(r.address, address));
     const mine = atAddress.filter((r) => sameName(r.dba_name, company) || sameName(r.aka_name, company));
     const before = atAddress.filter((r) => !mine.includes(r)).map((r) => r.dba_name);
+    // Recent inspections only: a company young enough to tie cannot be on an older one.
+    for (const r of mine.filter((r) => newFiling({ foundingDate: r.inspection_date }))) for (const n of [r.dba_name, r.aka_name]) if (legalKey(n)) ilLegalHere.push(n);
     const licenses = [];
     if (!mine.length) step("chicago-inspections", "no-match", `${atAddress.length} inspections at the address, none under this name`);
     else {
@@ -477,7 +488,10 @@ if (isChicago && houseNumber) {
 
 // ---- New York City: the restaurant permit record carries the phone the owner gave -------
 const BOROUGHS = { "new york": "", "new york city": "", nyc: "", manhattan: "Manhattan", brooklyn: "Brooklyn", queens: "Queens", bronx: "Bronx", "the bronx": "Bronx", "staten island": "Staten Island" };
-const isNyc = state === "NY" && town in BOROUGHS;
+// A Queens postal address names its neighbourhood ("Flushing", "Bayside"), so the ZIP says it is the city too.
+const ZIP_BOROUGH = { 100: "Manhattan", 101: "Manhattan", 102: "Manhattan", 103: "Staten Island", 104: "Bronx", 111: "Queens", 112: "Brooklyn", 113: "Queens", 114: "Queens", 116: "Queens" };
+const boro = state !== "NY" ? undefined : town in BOROUGHS ? BOROUGHS[town] : ZIP_BOROUGH[zip.slice(0, 3)];
+const isNyc = boro !== undefined;
 let permitPerson = null;
 const nyLegalHere = []; // full legal names a city or state record puts at this address, for the state filing below
 let nyPermitsHere = []; // restaurant permits at this address, whatever name they are filed under
@@ -486,7 +500,7 @@ if (isNyc && houseNumber) {
     const num = address.match(/\d[\d-]*/)?.[0] ?? "";
     const where = [`building='${sql(num)}'`, nycStreet("street")];
     if (/^\d{5}$/.test(zip)) where.push(`zipcode='${zip}'`);
-    if (BOROUGHS[town]) where.push(`boro='${BOROUGHS[town]}'`);
+    if (boro) where.push(`boro='${boro}'`);
     const url = `https://data.cityofnewyork.us/resource/43nn-pn8j.json?$select=camis,dba,building,street,phone,inspection_date&$where=${encodeURIComponent(where.join(" AND "))}&$limit=200`;
     const page = await readPage(url);
     const rows = sodaRows(page, ["dba", "building", "street"]);
@@ -546,7 +560,7 @@ if (isNyc && houseNumber) {
     const num = address.match(/\d[\d-]*/)?.[0] ?? "";
     const since = new Date(Date.now() - 240 * 864e5).toISOString().slice(0, 10);
     const where = [`building_number='${sql(num)}'`, nycStreet("street"), `submission_date >= '${since}'`];
-    if (BOROUGHS[town]) where.push(`borough='${BOROUGHS[town]}'`);
+    if (boro) where.push(`borough='${boro}'`);
     const url = `https://data.cityofnewyork.us/resource/ptev-4hud.json?$select=application_id,business_name,application_type,status,submission_date,contact_phone,building_number,street&$where=${encodeURIComponent(where.join(" AND "))}&$order=submission_date DESC&$limit=100`;
     const page = await readPage(url);
     const rows = sodaRows(page, ["business_name", "building_number", "street"]);
@@ -581,7 +595,7 @@ if (isNyc && houseNumber) {
     const num = address.match(/\d[\d-]*/)?.[0] ?? "";
     const since = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
     const where = [`sign='YES'`, `house_no='${sql(num)}'`, nycStreet("street_name"), `filing_date >= '${since}'`];
-    if (BOROUGHS[town]) where.push(`borough='${BOROUGHS[town]}'`);
+    if (boro) where.push(`borough='${boro}'`);
     const url = `https://data.cityofnewyork.us/resource/w9ak-ipjd.json?$select=job_filing_number,house_no,street_name,borough,filing_date,filing_status,job_description,owner_first_name,owner_last_name,owner_s_business_name,applicant_business_name,filing_representative_business_name&$where=${encodeURIComponent(where.join(" AND "))}&$order=filing_date DESC&$limit=20`;
     const page = await readPage(url);
     const rows = sodaRows(page, ["house_no", "street_name"]);
@@ -1846,7 +1860,7 @@ const unitOf = (s) => {
 const myUnit = unitOf(address);
 const fitoutCity =
   state === "IL" && (town === "chicago" || (!town && /^606/.test(zip))) ? "chicago"
-  : state === "NY" && town in BOROUGHS ? "nyc"
+  : isNyc ? "nyc"
   : state === "CA" && town === "los angeles" ? "la"
   : state === "WA" && town === "seattle" ? "seattle"
   : "";
@@ -1885,7 +1899,7 @@ if (fitoutCity && houseNumber) {
       // `owner_*` on a DOB filing is the PROPERTY owner, usually the landlord.
       const num = address.match(/\d[\d-]*[a-z]?/i)?.[0] ?? "";
       const where = [`sign='NO'`, `house_no='${sql(num.toUpperCase())}'`, nycStreet("street_name"), `filing_date >= '${since}'`];
-      if (BOROUGHS[town]) where.push(`borough='${BOROUGHS[town]}'`);
+      if (boro) where.push(`borough='${boro}'`);
       const rows = sodaRows(await readPage(`https://data.cityofnewyork.us/resource/w9ak-ipjd.json?$select=job_filing_number,house_no,street_name,borough,filing_date,filing_status,job_type,job_description,owner_first_name,owner_last_name,owner_s_business_name,applicant_business_name,filing_representative_business_name&$where=${encodeURIComponent(where.join(" AND "))}&$order=filing_date DESC&$limit=40`), ["house_no", "street_name"]);
       const real = (s) => { const t = text(s); return t && !/^(not applicable|n\/?a|pr|none)$/i.test(t) ? t : ""; };
       permits = rows
@@ -2272,22 +2286,24 @@ if (state === "IL" && !agentOffice(company, "")) {
     const found = await Promise.all(tries.map((n) => bowmark.providers.bizapedia_com.lookupEntity({ name: n, state: "IL" }).then((r) => (r?.found && sameName(r.entity.name, n) ? r.entity : null)).catch(() => null)));
     const ents = found.filter(Boolean).filter((e, i, a) => a.findIndex((x) => (x.fileNumber ?? x.name) === (e.fileNumber ?? e.name)) === i);
     const hitOf = (e) => filedHere(e.address);
-    const ent = [...ents].sort((a, b) => (hitOf(a) ? 0 : 1) - (hitOf(b) ? 0 : 1))[0];
+    const rankOf = (e) => (hitOf(e) ? 0 : cityPutsHere(e.name, e.foundingDate) ? 1 : 2);
+    const ent = [...ents].sort((a, b) => rankOf(a) - rankOf(b))[0];
     const named = filedPeople(ent);
     if (!ent) step("illinois-filing", "no-match", `no Illinois filing under ${tries.length} exact name(s); the SOS search runs`);
     else if (!named.length) step("illinois-filing", "agent-only", `${ent.name}: no member, manager or officer named; the SOS search runs`);
     else {
       const hit = hitOf(ent);
+      const tied = !hit && cityPutsHere(ent.name, ent.foundingDate);
       const active = liveFiling(ent.status);
       const src = `Illinois filing ${ent.fileNumber ?? "(no number)"} (${ent.name}) via Bizapedia`;
       // The city's license names this exact company, or it is the only one of this name, formed in the
       // last 400 days with its agent in this town.
-      const only = !hit && !ent.address && active && ents.length === 1 && ((!!cityLegal && sameLegal(cityLegal, ent.name) && newFiling(ent)) || (wholeName(ent.name, company) && newFiling(ent) && inTownOf(ent.registeredAgent?.address)));
+      const only = !hit && !tied && !ent.address && active && ents.length === 1 && ((!!cityLegal && sameLegal(cityLegal, ent.name) && newFiling(ent)) || (wholeName(ent.name, company) && newFiling(ent) && inTownOf(ent.registeredAgent?.address)));
       step("illinois-filing", "ok", `${ent.status ?? "status unknown"}; filing address ${ent.address ? (hit ? "matches" : "does not match") : "not listed"}; ${named.length} named person(s)${ents.length > 1 ? `; ${ents.length} filings tried` : ""}`);
       // The SOS search is skipped only when it could add nothing: this filing is the business's, or a
       // city record already named the owner (then this is corroboration only).
-      ilFiled = hit || only || !!owner;
-      const pick = { name: named[0].name, title: named[0].role ?? "Member, manager or officer (state filing)", confidence: (hit && active) || only ? "medium" : "low", contactType: "personal", source: src, flags: [...(hit ? [] : only ? ["filing-address-elsewhere", ...(cityLegal && sameLegal(cityLegal, ent.name) ? [] : ["matched-by-name-only"])] : ["address-not-this-business"]), ...(active ? [] : ["entity-not-active"]), ...(named.length > 1 ? ["several-owners"] : []), ...(ents.length > 1 ? ["several-filings-same-name"] : [])] };
+      ilFiled = hit || tied || only || !!owner;
+      const pick = { name: named[0].name, title: named[0].role ?? "Member, manager or officer (state filing)", confidence: ((hit || tied) && active) || only ? "medium" : "low", contactType: "personal", source: src, flags: [...(hit ? [] : tied ? ["filing-address-elsewhere"] : only ? ["filing-address-elsewhere", ...(cityLegal && sameLegal(cityLegal, ent.name) ? [] : ["matched-by-name-only"])] : ["address-not-this-business"]), ...(active ? [] : ["entity-not-active"]), ...(named.length > 1 ? ["several-owners"] : []), ...(ents.length > 1 ? ["several-filings-same-name"] : [])] };
       if (owner) others.push({ kind: "owner", ...pick });
       else owner = pick;
       for (const x of named.slice(1)) others.push({ kind: "owner", name: x.name, title: x.role ?? "Member, manager or officer", source: src });
@@ -2312,7 +2328,8 @@ if (state === "IL" && !ilFiled && !ilSosLate) {
     if (!filings.length) step("illinois-sos", "no-match", `${search.entities.length} entities named like it, none read as this business`);
     else {
       const addrHit = (e) => [e.principalAddress, e.agent?.address].some((a) => a && sameAddress(a, address));
-      const rankE = (e) => (addrHit(e) ? 0 : 2) + (/^ACTIVE/i.test(e.status) ? 0 : 1);
+      const tiedHere = (e) => !addrHit(e) && cityPutsHere(e.name, e.filedDate);
+      const rankE = (e) => (addrHit(e) ? 0 : tiedHere(e) ? 2 : 4) + (/^ACTIVE/i.test(e.status) ? 0 : 1);
       const ranked = [...filings].sort((a, b) => rankE(a) - rankE(b) || String(a.fileNumber).localeCompare(String(b.fileNumber)));
       const best = ranked[0];
       const tied = ranked.filter((e) => rankE(e) === rankE(best));
@@ -2330,9 +2347,13 @@ if (state === "IL" && !ilFiled && !ilSosLate) {
       step("illinois-sos", uniq.length ? "ok" : "empty", `file ${best.fileNumber} (${best.status}); address ${addrHit(best) ? "matches" : "does not match"}; ${uniq.length} people${best.agent && agentOffice(best.agent.name, best.agent.address) ? "; registered-agent service dropped" : ""}`);
       if (uniq.length) {
         const [top, ...rest] = uniq;
-        const anchored = addrHit(best) && /^ACTIVE/i.test(best.status);
+        // The city's tie names the company, so it fills an empty owner; only a filing at this address replaces a city record's
+        // owner, and a tie never makes the registered agent (often an accountant) the owner.
+        const byName = tiedHere(best) && top.title !== "Registered agent";
+        const atHere = addrHit(best) && /^ACTIVE/i.test(best.status);
+        const anchored = atHere || (byName && /^ACTIVE/i.test(best.status));
         // A city record's owner stays; a filing only takes its place when the filing is at this address.
-        const kept = owner && !anchored && owner.confidence !== "low" ? owner : null;
+        const kept = owner && !atHere && owner.confidence !== "low" ? owner : null;
         if (owner && !kept) others.push({ kind: "owner", ...owner });
         owner = {
           name: top.name,
@@ -2340,7 +2361,7 @@ if (state === "IL" && !ilFiled && !ilSosLate) {
           confidence: anchored && top.title !== "Registered agent" ? "medium" : "low",
           contactType: "personal",
           source: `Illinois Secretary of State, file ${best.fileNumber} (${best.name})`,
-          flags: [...(addrHit(best) ? [] : ["same-name-elsewhere"]), ...(/^ACTIVE/i.test(best.status) ? [] : ["entity-not-active"]), ...(tied.length > 1 ? ["several-filings-same-name"] : []), ...(top.title === "Registered agent" ? ["role-unclear"] : []), ...(rest.length ? ["several-owners"] : [])],
+          flags: [...(addrHit(best) ? [] : byName ? ["filing-address-elsewhere"] : ["same-name-elsewhere"]), ...(/^ACTIVE/i.test(best.status) ? [] : ["entity-not-active"]), ...(tied.length > 1 ? ["several-filings-same-name"] : []), ...(top.title === "Registered agent" ? ["role-unclear"] : []), ...(rest.length ? ["several-owners"] : [])],
         };
         for (const p of rest) others.push({ kind: "owner", ...p, source: owner.source });
         for (const filing of tied.slice(1)) {

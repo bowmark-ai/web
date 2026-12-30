@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 557fa2705a84abcc7bc8742a937711ec96996455f69f5539e73af02e812b392e
-// 103 capabilities, 1376 providers, 8833 typed functions, 20 refused.
+// Manifest version: 833ede161773293013e33f83e8a661f5f60608cfa91db557903ca0859b082462
+// 103 capabilities, 1377 providers, 8840 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,213 sites under bowmark.sites, 690,766 functions, sharing 7,085 interface(s).
 //
@@ -31148,8 +31148,8 @@ interface PropertyPhoto {
 }
 
 interface ListPropertyPhotosResult {
-  photos: PropertyPhoto[];
-  totalCount: number | null; // the site's own gallery size, read off its "+N photos" overlay
+  photos: PropertyPhoto[]; // the whole gallery, best first, often 30 to 150: take the ones you need. Only the first row (about 8) when totalCount is higher
+  totalCount: number | null; // the size of the site's own gallery
 }
 
 interface AvailableUnit {
@@ -64713,15 +64713,17 @@ interface ebayProfile {
      * 25th/75th-percentile `summary` for ONE condition named in `summaryCondition` (Loose for
      * games and consoles, Ungraded for cards, New for sealed sets, or the grade named in the query
      * such as "psa 10"), and `byCondition` for the rest. Keyless (eBay shows its own sold-listings
-     * page only to a signed-in person). A sports card is matched on every word of the query: name
-     * the player, year, set and version, and the card number when two share them. A query with no
-     * closely matching product returns no rows, count 0 and a warning, with the closest titles in
-     * `nearestProducts` (not matches), never another product's sales. Reads ONE product per call,
-     * named in `matchedProducts`; `site`-less, USD, query up to 200 characters. `limit` caps the
-     * rows (default 60, ceiling 200); `coverage` says how many of the product's sold rows came
-     * back, and when `limit` cut the list `coverage.nextCursor`, passed back as `after` with the
-     * same query, reads the next rows (none repeated); null once every row PriceCharting shows has
-     * been given (it states no total, so that is `unknown`, not a claim eBay sold no more).
+     * page only to a signed-in person). A comic is named by series and issue ("Incredible Hulk
+     * #181 cgc 9.4"), with its year when a series restarted. A sports card is matched on every
+     * word of the query: name the player, year, set and version, and the card number when two
+     * share them. A query with no closely matching product returns no rows, count 0 and a warning,
+     * with the closest titles in `nearestProducts` (not matches), never another product's sales.
+     * Reads ONE product per call, named in `matchedProducts`; `site`-less, USD, query up to 200
+     * characters. `limit` caps the rows (default 60, ceiling 200); `coverage` says how many of the
+     * product's sold rows came back, and when `limit` cut the list `coverage.nextCursor`, passed
+     * back as `after` with the same query, reads the next rows (none repeated); null once every
+     * row PriceCharting shows has been given (it states no total, so that is `unknown`, not a
+     * claim eBay sold no more).
      */
     searchSold(args: string | {query: string, site?: "ebay.com", limit?: number, after?: string /* coverage.nextCursor of an earlier answer to the same query, unchanged */}): Promise<ebaySoldSearch>;
 
@@ -81780,6 +81782,101 @@ interface ListCoverage {
      * "source-cap": name the municipality or house number.
      */
     search(args: string | geo_so_chSearchArgs): Promise<geo_so_chSearchResult>;
+  }
+}
+
+declare namespace BowmarkProvider_geolocaux {
+  // ── Geolocaux — the unit's own declarations, verbatim ──
+interface GeolocauxPlace {
+  placeId: string; // pass as searchListings location
+  name: string;
+  kind: string; // ville, arrondissement, departement or quartier
+  postalCode: string | null;
+  listings: number | null;
+  url: string | null;
+}
+
+interface GeolocauxPlaces {
+  results: GeolocauxPlace[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface GeolocauxCard {
+  id: string;
+  reference: string | null;
+  title: string;
+  transaction: string | null; // rent, sale or coworking
+  propertyType: string | null;
+  surfaceM2: number | null;
+  priceEur: number | null; // per month when rented, total when sold; null = on request
+  pricePerM2Eur: number | null; // per year when rented
+  minSurfaceM2: number | null; // smallest lot, when divisible
+  minPriceEur: number | null; // price of the smallest lot; min/maxPrice and surface filters count lots
+  divisible: boolean;
+  agency: string | null;
+  summary: string | null;
+  url: string;
+  imageUrls: string[];
+}
+
+interface GeolocauxPage {
+  results: GeolocauxCard[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  place: GeolocauxPlace | null; // what a typed location was read as
+}
+
+interface GeolocauxListing {
+  id: string;
+  reference: string | null;
+  title: string;
+  transaction: string | null; // rent, sale or coworking
+  propertyType: string | null;
+  surfaceM2: number | null;
+  priceEur: number | null; // per month when rented, total when sold; null = on request
+  pricePerM2Eur: number | null; // per year when rented
+  minSurfaceM2: number | null; // smallest lot, when divisible
+  minPriceEur: number | null; // price of the smallest lot; min/maxPrice and surface filters count lots
+  divisible: boolean;
+  agency: string | null;
+  summary: string | null;
+  url: string;
+  imageUrls: string[];
+  description: string | null;
+  desks: number | null; // coworking only
+  features: string[];
+  transport: string[];
+  latitude: number | null;
+  longitude: number | null;
+  contactName: string | null;
+  contactPhone: string | null;
+  contactEmail: string | null;
+  updated: string | null; // as printed, in French
+}
+
+  /**
+   * French commercial property (immobilier d'entreprise): offices, shops, warehouses, land,
+   * businesses and coworking to rent or buy, with prices, surfaces and agency contacts.
+   */
+  interface Unit {
+    /** French towns, districts, neighbourhoods and departments to search in, by name. */
+    findLocations(args: {query: string /* a name or postcode */, page?: number}): Promise<GeolocauxPlaces>;
+
+    /**
+     * DEFAULT for a bare "geolocaux.com" or "www.geolocaux.com": call searchListings({}) at once.
+     * Commercial property to rent or buy in France.
+     */
+    searchListings(args: {location?: string /* town, department, postcode or placeId; omit for all France */, transaction?: "rent" | "sale" | "coworking" /* default rent; a rent search also shows some coworking */, propertyType?: "offices" | "warehouses" | "shops" | "business" | "land" /* default offices; warehouses includes activity premises */, minSurface?: number, maxSurface?: number, minPrice?: number, maxPrice?: number, priceUnit?: "total" | "perSquareMetre" /* what min/maxPrice count; default total (monthly for rent) */, sort?: "newest" | "priceAsc" | "priceDesc" | "surfaceAsc" | "surfaceDesc", page?: number /* from 1, 40 per page */}): Promise<GeolocauxPage>;
+
+    /** One listing's description, price, surface, features, nearby transport and agency contact. */
+    getListing(url: string): Promise<GeolocauxListing>;
   }
 }
 
@@ -155490,6 +155587,28 @@ interface ListCoverage {
   nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
+interface QuoraAskedQuestion {
+  posted: boolean; // false: Quora already had it, nothing new was posted
+  id: string;
+  url: string;
+}
+
+interface QuoraWrittenAnswer {
+  questionId: string;
+  answerId: string;
+}
+
+interface QuoraPostedComment {
+  answerId: string;
+  commentId: string;
+}
+
+interface QuoraUpvote {
+  answerId: string;
+  upvoted: boolean;
+  upvotes?: number;
+}
+
   /**
    * A question-and-answer site: questions and their answers, member profiles and Spaces, and
    * (once a caller signs in) search, topic feeds, asking, answering, commenting, upvoting and
@@ -155584,6 +155703,32 @@ interface ListCoverage {
      * redirect.
      */
     getOwnProfile(opts?: ConnectionOption): Promise<QuoraProfile>;
+
+    /**
+     * Posts a new question as the signed-in caller, taking { title }. When Quora already has the
+     * question nothing is posted and `posted` is false with the existing question's url. PUBLIC
+     * and hard to take back. Needs the caller signed in to Quora.
+     */
+    askQuestion(args: {title: string}, opts?: ConnectionOption): Promise<QuoraAskedQuestion>;
+
+    /**
+     * Publishes the signed-in caller's answer to a question, taking { url, text } (the question's
+     * url). PUBLIC: readers and followers see it. Needs the caller signed in to Quora.
+     */
+    writeAnswer(args: {url: string, text: string}, opts?: ConnectionOption): Promise<QuoraWrittenAnswer>;
+
+    /**
+     * Posts a comment on an answer as the signed-in caller, taking { url, text } where url is the
+     * answer's own link (the `url` on an answer row). The answer's author is notified. Needs the
+     * caller signed in to Quora.
+     */
+    postComment(args: {url: string, text: string}, opts?: ConnectionOption): Promise<QuoraPostedComment>;
+
+    /**
+     * Upvotes an answer as the signed-in caller, taking { url }, the answer's own link. The
+     * answer's author is notified. Needs the caller signed in to Quora.
+     */
+    upvoteAnswer(args: {url: string}, opts?: ConnectionOption): Promise<QuoraUpvote>;
 
     /**
      * Makes a NEW Quora account with the person's own email and password, in a session. Pauses
@@ -187357,7 +187502,7 @@ interface TicketmasterEvent {
 
 interface SearchEventsArgs {
   keyword?: string; // An artist, team, show or event name. Optional when city is given.
-  city?: string; // A city name such as "Chicago".
+  city?: string; // A city such as "Chicago", "Vancouver, BC" or "London, UK": the United States, Canada, the UK, Ireland, Australia and New Zealand have city pages.
   startDate?: string; // First day, YYYY-MM-DD.
   endDate?: string; // Last day, YYYY-MM-DD.
   category?: string; // "music", "sports", "arts", "family" or a genre such as "comedy", "jazz" or "basketball". Applies to city searches.
@@ -202100,7 +202245,7 @@ declare namespace BowmarkProvider_wayfair {
 interface WayfairSearchArgs {
   query: string; // what a shopper types into Wayfair's search, e.g. "queen bed frame"
   limit?: number; // default 24, at most 48; one answer reads one results page, so it can hold fewer
-  after?: string; // coverage.nextCursor of an earlier answer for the same query
+  after?: string; // coverage.nextCursor of an earlier answer for the same query. Wayfair reorders its results on every load: listings already given are left out, one that moves to a page already read can be missed, and where Wayfair shows another list the answer says so in notes
 }
 
 interface WayfairProduct {
@@ -1254541,6 +1254686,7 @@ interface BowmarkProviders {
   gem_ats: BowmarkProvider_gem_ats.Unit;
   genius: BowmarkProvider_genius.Unit;
   geo_so_ch: BowmarkProvider_geo_so_ch.Unit;
+  geolocaux: BowmarkProvider_geolocaux.Unit;
   georgia_lottery: BowmarkProvider_georgia_lottery.Unit;
   getdeploying: BowmarkProvider_getdeploying.Unit;
   gettyimages: BowmarkProvider_gettyimages.Unit;

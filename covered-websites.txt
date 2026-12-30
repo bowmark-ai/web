@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,590 sites, generated 2026-12-30.
+# Every website Bowmark covers: 186,593 sites, generated 2026-12-30.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45185,7 +45185,7 @@ adasouthafrica.co.za	ADA South Africa	6
 adatina.com	ADA TINA	22
 adawliahjo.com	الدولية للأجهزة الرياضة – اجهزة ركض اجهزة رياضية هوم جيم واثقال اكسسوارات رياضية	6
 adax.no	Adax	4
-adaychic.com	adaychic	22
+adaychic.com	adaychic	9
 adb222-45.myshopify.com	Compustar	10
 adb9e0-3.myshopify.com	ART BY ARCHITECT	10
 adbluepowersolutions.co.uk	Adbluepowersolutions	4
@@ -47159,7 +47159,7 @@ algaecal.com	AlgaeCal	22
 algaefoods.myshopify.com	Hungie	10
 algameya.com	Al Gameya	6
 algeomma.myshopify.com	Algeo MMA	10
-algharbis.com	algharbis.com	16
+algharbis.com	algharbis.com	17
 algiyin.ir	Algiyin	4
 algjagare-emellan.myshopify.com	Älgjägare emellan	10
 alglist.myshopify.com	Alglist	10
@@ -56607,7 +56607,7 @@ belfastpianos.com	Belfast Pianos: Pianos for Sale in UK & Ireland	6
 belfastprintonline.com	Belfast Print Online	6
 belfer.myshopify.com	Belfer Lighting	10
 belffin.com	Belffin	22
-belfieldmusic.com.au	Belfield Music	22
+belfieldmusic.com.au	Belfield Music	9
 belfurniture.com	BEL Furniture	24
 belfuse.com	belfuse.com	19
 belgameubelen.be	Meubelstad NV - www.belgameubelen.be	24
@@ -73131,7 +73131,7 @@ custom-product-gold.myshopify.com	custom-product-gold	10
 custom-product-options-w3.myshopify.com	Custom Product Options	10
 custom-quality-covers.myshopify.com	Custom Quality Covers	10
 custom-rave-wear.myshopify.com	custom rave wear	8
-custom-rider.fr	custom-rider.fr	12
+custom-rider.fr	custom-rider.fr	9
 custom-signet-rings.myshopify.com	Custom Signet Rings	10
 custom-sitemap-builder.myshopify.com	Custom Sitemap Builder	8
 custom-stock-status.myshopify.com	custom-stock-status	8
@@ -76879,7 +76879,7 @@ diningoutmedia.myshopify.com	DiningOutMedia Shop	10
 dinizo.com.ar	Dinizo	4
 dinkins-aquatic-gardens.myshopify.com	Dinkins Aquatic Gardens	10
 dinkumdolls.com	Dinkum Dolls	22
-dinkydoo.com	Dinkydoo Fabrics	24
+dinkydoo.com	Dinkydoo Fabrics	9
 dinnerladies.com.au	The Dinner Ladies	24
 dinneronthetablecatering.myshopify.com	Dinner on the Table	8
 dino.co.uk	Dino	4
@@ -77624,7 +77624,7 @@ dobell.co.uk	dobell.co.uk	28
 dobermancoaching.myshopify.com	Doberman Coaching	10
 dobettercollective.com	Dobettercollective	4
 dobi-smart-shop.myshopify.com	DOBI	10
-dobi.ch	DOBI	9
+dobi.ch	DOBI	22
 doblejewellers.com	Doblejewellers	4
 doboutique.com	DELL'OGLIO	22
 dobreswiece.pl	Dobreswiece	4
@@ -77807,7 +77807,7 @@ doiseika.myshopify.com	株式会社雅心苑 / 土井製菓株式会社	10
 doite.cl	Doite	22
 doitfordaron-merchandise.myshopify.com	PurpleAngels-merchandise	10
 doiting.com	Doiting	4
-doitsidis.com	Doitsidis SA - HVAC & Energy	22
+doitsidis.com	Doitsidis SA - HVAC & Energy	9
 doittennis.com	Do It Tennis	24
 dojczland.info	Dojczland	4
 dojima.myshopify.com	有限会社堂島広告	10
@@ -79485,7 +79485,7 @@ duvetday.co.uk	DuvetDay.co.uk	10
 duvo.ai	duvo.ai	200
 duxbux.com	DUX BUX	22
 duxhumanhealth.com	duxhumanhealth.com	8
-duxotwatches.com	Duxot Watches	22
+duxotwatches.com	Duxot Watches	9
 dv8jewelry.myshopify.com	Dv8	10
 dv8offroad.com	DV8 Offroad	22
 dvcrentalstore.com	Dvcrentalstore	4
@@ -84639,7 +84639,7 @@ exoticreptilesmarketplace.com	Exotic Reptiles Marketplace - Reptiles For Sale	6
 exoticsnackguys.com	Exotic Snack Guys	24
 exoticsnacks.com	Exotic Snacks Company	22
 exoticsnacksrus.com	exoticsnacksus	6
-exoticsunlimitedusa.com	exoticsunlimitedusa.com	14
+exoticsunlimitedusa.com	exoticsunlimitedusa.com	1
 exoticwoodzone.com	Exotic Wood Zone	22
 exotogg.com	Exotogg	6
 exp-tech.de	EXP Tech	22
@@ -91545,7 +91545,7 @@ gatta.pl	Gatta	24
 gattings.myshopify.com	Gatting's	10
 gaudeo.ch	Gaudeo.ch	10
 gaudibebe.com	Gaudi Bebe	22
-gaudieandco.com	Gaudie and Company	9
+gaudieandco.com	Gaudie and Company	24
 gaudiknopf.de	Gaudiknopf	22
 gaudirswim.com	Gaudir Swim	24
 gaugedb.com	gaugedb.com	7
@@ -92083,6 +92083,7 @@ geoip-country-redirect.myshopify.com	Geoip Country Redirect	10
 geoip-product-blocker.myshopify.com	geoip-product-blocker	10
 geokrazy.com	GeoKrazy Minerals	6
 geolift.com.my	Geolift Materials Handling Equipments (MHE)	6
+geolocaux.com	Geolocaux	3
 geomantica.com	Geomantica	6
 geomar.com.cy	Geomar Electronics Shop	6
 geometry.house	GEOMETRY	24
@@ -101707,7 +101708,7 @@ hydra-web.myshopify.com	Hydra + Fotografía	10
 hydrafacial.com	Hydrafacial North America Marketing	22
 hydrafitnessparts.com	hydrafitnessparts	22
 hydraform.com	hydraform	6
-hydrapak.com	HydraPak	9
+hydrapak.com	HydraPak	22
 hydrastarusa.com	hydrastarusa.com	16
 hydration-8825.myshopify.com	FTP - Functional Training Products	10
 hydratis.co	HYDRATIS	22
@@ -102625,6 +102626,7 @@ iknowthepilot.com.au	iknowthepilot.com.au	5
 ikoho.in	ikoho.in	14
 ikon-house-furniture.myshopify.com	ikonhouse	10
 ikoncollectables.com.au	Ikoncollectables	4
+ikongifts.ru	ikongifts.ru	3
 ikonick.com	IKONICK	22
 ikonicworld.com	IKONIC WORLD	22
 ikonika.bg	Ikonika	4
@@ -108458,7 +108460,7 @@ kaasak.com	Kaasak	4
 kaashusa.com	Kaashusa	22
 kaat-schrauwen.myshopify.com	Kaat Schrauwen	10
 kaatyaynithreads.com	Kaatyayni Threads	4
-kaavyam.in	kaavyam.in	14
+kaavyam.in	kaavyam.in	1
 kaay350.com	Kaay350	4
 kab-store-4371.myshopify.com	KAB Store	10
 kabaka-pyramid-merchandise.myshopify.com	Kabaka Pyramid Merchandise	10
@@ -126645,7 +126647,7 @@ motivational-9393.myshopify.com	Motivational	10
 motivationalhypnotherapy.com	Motivational Hypnotherapy	6
 motivatorsuae.com	Motivators LLC	6
 motivmotorsport.com	MOTIV	22
-motizy.com	Motizy	22
+motizy.com	Motizy	9
 moto-farkles.myshopify.com	Moto Farkles	10
 moto-guild.myshopify.com	Moto Guild	10
 moto-hose.myshopify.com	Moto Hose	10
@@ -133786,6 +133788,7 @@ ohmycad.com	Ohmycad	4
 ohmycream-store.myshopify.com	Oh My Cream	10
 ohmycream.co.uk	ohmycream.co.uk	16
 ohmycream.com	Oh My Cream	24
+ohmyfin.ai	ohmyfin.ai	45
 ohmymahjong.com	Oh My Mahjong	22
 ohmynaze.myshopify.com	Oh My Naze!	10
 ohmyposh.dev	ohmyposh.dev	2
@@ -139040,7 +139043,7 @@ perthbuildingmaterials.com.au	Perth Building Materials	6
 perthconcretesupplies.com.au	Perth Concrete Supplies	6
 perthsextoys247.com.au	Perthsextoys247	4
 pertin-valinta.myshopify.com	Pertin Valinta	10
-pertronixbrands.com	Pertronix	22
+pertronixbrands.com	Pertronix	9
 peruecken24.de	Peruecken24	4
 peruserver.com	Peruserver	4
 peruvianconnection.com	Peruvian Connection	24
@@ -142904,7 +142907,7 @@ prodigy-hair-studio-seattle.myshopify.com	Prodigy Hair Studio Seattle	10
 prodigydisc.com	Prodigy Disc	24
 prodirectsport.com	Pro:Direct Sport	24
 prodirectsport.de	prodirectsport.de	14
-prodirectsport.es	prodirectsport.es	14
+prodirectsport.es	prodirectsport.es	1
 prodirectsport.fr	prodirectsport.fr	14
 prodirectsport.ie	prodirectsport.ie	14
 prodirectsport.it	prodirectsport.it	14
@@ -144832,7 +144835,7 @@ qultim.com	Qultim	6
 qunol.com	Qunol	22
 quoizel.com	Quoizel	9
 quokka.com	Quokka	22
-quora.com	Quora	12
+quora.com	Quora	16
 quorumhome.com	Quorum Home	22
 quote-snap.myshopify.com	Quote Snap	8
 quotee-me-store.myshopify.com	Quotee me store	8
@@ -147611,7 +147614,7 @@ revistadelibros.com	Revistadelibros	4
 revistadiners.com.co	Revistadiners	4
 revistajaraysedal.es	Revistajaraysedal	4
 revistarelampago.myshopify.com	Revista Relâmpago	10
-revitalash.com	revitalash.com	14
+revitalash.com	revitalash.com	1
 revitalize-medical-spa.myshopify.com	Revitalize Medical Spa	10
 revitalizemedispa.myshopify.com	Revitalize Medi Spa	10
 revitsport.com	REV'IT! Sport International	22
@@ -148356,7 +148359,7 @@ riverbabethreads.myshopify.com	River Babe Threads	10
 riverbeachrv.myshopify.com	River Beach RV Resort	10
 riverbend-cards.myshopify.com	Carol Calabro	10
 riverbendhome.com	Riverbend Home	22
-riverbendranch.com	Riverbend Ranch Steaks	9
+riverbendranch.com	Riverbend Ranch Steaks	22
 rivercottage.net	Rivercottage	4
 riverdata.org	riverdata.org	9
 riverdi.com	Riverdi	4
@@ -149130,7 +149133,7 @@ romylabel.com	Romy Label	22
 romynox.nl	ROMYNOX	6
 romyparkcity.com	Romy	6
 romyphotographer.com.au	Romy Photographer	6
-romyvogel.de	Romy Vogel	8
+romyvogel.de	Romy Vogel	22
 ron-adelaar-music.myshopify.com	Ron Adelaar Music	10
 ron-damico.com	Ron Damico	6
 ron-keel-online-store.myshopify.com	Ron Keel Online Store	10
@@ -150855,7 +150858,7 @@ sahoco.com	SÉCULO XXI, LDA (Sahoco.com)	22
 sahomashop.com	Sahomashop	4
 sahratec.com	sahratec.com	16
 sai-zen-international.myshopify.com	Sai Zen, International	10
-saicreationswatches.com	Sai Creations Watches	9
+saicreationswatches.com	Sai Creations Watches	22
 saicstore.myshopify.com	SAIC Store	10
 saidagustoespresso.com	saidagustoespresso.com	8
 saidinafurniture.com	SAIDINA GROUP	6
@@ -163644,7 +163647,7 @@ surfsupshop.co.uk	Surf's Up! Shop	6
 surftech.com	Surftech	22
 surftown.myshopify.com	Surftown	10
 surfwheel-usa.myshopify.com	Surf-Wheels 'n E-Bikes	10
-surfwindandfire.com	Surf, Wind and Fire	9
+surfwindandfire.com	Surf, Wind and Fire	24
 surfworld-fl.myshopify.com	SURF WORLD SURF SHOP	10
 surgbay.com	surgicalBay	6
 surgeequine.myshopify.com	SURGE Equine Therapy Products	10
@@ -178834,7 +178837,7 @@ vintageradar.com	Vintage Radar	22
 vintagerecords.myshopify.com	Vintage Records	10
 vintagesewingpatterncompany.com	Vintage Sewing Pattern Company	22
 vintagesingerparts.com	Central Michigan Sewing Supplies	24
-vintagesofa.co.uk	Vintage Sofa	24
+vintagesofa.co.uk	Vintage Sofa	9
 vintagesoultx.com	Vintage Soul	24
 vintagesports.myshopify.com	Vintage Sports Items	10
 vintagesportshop.com	Vintage Sport Shop	6

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 557fa2705a84abcc7bc8742a937711ec96996455f69f5539e73af02e812b392e
-# 103 capabilities, 1376 providers, 8805 typed functions, 20 refused.
+# Manifest version: 833ede161773293013e33f83e8a661f5f60608cfa91db557903ca0859b082462
+# 103 capabilities, 1377 providers, 8812 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -56221,6 +56221,91 @@ class Prv_geo_so_ch_ListCoverage_Out(TypedDict):
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
 
+class Prv_geolocaux_findLocations_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_geolocaux_GeolocauxPlaces_Out(TypedDict):
+    results: list[Prv_geolocaux_GeolocauxPlace_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_geolocaux_GeolocauxPlace_Out(TypedDict):
+    placeId: str
+    name: str
+    kind: str
+    postalCode: str | None
+    listings: float | None
+    url: str | None
+
+class Prv_geolocaux_searchListings_args_In(TypedDict):
+    location: NotRequired[str]
+    transaction: NotRequired[Literal["rent"] | Literal["sale"] | Literal["coworking"]]
+    propertyType: NotRequired[Literal["offices"] | Literal["warehouses"] | Literal["shops"] | Literal["business"] | Literal["land"]]
+    minSurface: NotRequired[float]
+    maxSurface: NotRequired[float]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    priceUnit: NotRequired[Literal["total"] | Literal["perSquareMetre"]]
+    sort: NotRequired[Literal["newest"] | Literal["priceAsc"] | Literal["priceDesc"] | Literal["surfaceAsc"] | Literal["surfaceDesc"]]
+    page: NotRequired[float]
+
+class Prv_geolocaux_GeolocauxPage_Out(TypedDict):
+    results: list[Prv_geolocaux_GeolocauxCard_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    place: Prv_geolocaux_GeolocauxPlace_Out | None
+
+class Prv_geolocaux_GeolocauxCard_Out(TypedDict):
+    id: str
+    reference: str | None
+    title: str
+    transaction: str | None
+    propertyType: str | None
+    surfaceM2: float | None
+    priceEur: float | None
+    pricePerM2Eur: float | None
+    minSurfaceM2: float | None
+    minPriceEur: float | None
+    divisible: bool
+    agency: str | None
+    summary: str | None
+    url: str
+    imageUrls: list[str]
+
+class Prv_geolocaux_GeolocauxListing_Out(TypedDict):
+    id: str
+    reference: str | None
+    title: str
+    transaction: str | None
+    propertyType: str | None
+    surfaceM2: float | None
+    priceEur: float | None
+    pricePerM2Eur: float | None
+    minSurfaceM2: float | None
+    minPriceEur: float | None
+    divisible: bool
+    agency: str | None
+    summary: str | None
+    url: str
+    imageUrls: list[str]
+    description: str | None
+    desks: float | None
+    features: list[str]
+    transport: list[str]
+    latitude: float | None
+    longitude: float | None
+    contactName: str | None
+    contactPhone: str | None
+    contactEmail: str | None
+    updated: str | None
+
 class Prv_georgia_lottery_GeorgiaLotteryLatest_Out(TypedDict):
     game: str
     url: str
@@ -107660,6 +107745,38 @@ class Prv_quora_QuoraTopicFeed_Out_questions_item_Out(TypedDict):
     id: str
     title: str
     url: str
+
+class Prv_quora_askQuestion_args_In(TypedDict):
+    title: str
+
+class Prv_quora_QuoraAskedQuestion_Out(TypedDict):
+    posted: bool
+    id: str
+    url: str
+
+class Prv_quora_writeAnswer_args_In(TypedDict):
+    url: str
+    text: str
+
+class Prv_quora_QuoraWrittenAnswer_Out(TypedDict):
+    questionId: str
+    answerId: str
+
+class Prv_quora_postComment_args_In(TypedDict):
+    url: str
+    text: str
+
+class Prv_quora_QuoraPostedComment_Out(TypedDict):
+    answerId: str
+    commentId: str
+
+class Prv_quora_upvoteAnswer_args_In(TypedDict):
+    url: str
+
+class Prv_quora_QuoraUpvote_Out(TypedDict):
+    answerId: str
+    upvoted: bool
+    upvotes: NotRequired[float]
 
 class Prv_quora_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -169888,16 +170005,18 @@ class Prv_ebay(Protocol):
         first, with a median and 25th/75th-percentile `summary` for ONE condition named in
         `summaryCondition` (Loose for games and consoles, Ungraded for cards, New for sealed
         sets, or the grade named in the query such as "psa 10"), and `byCondition` for the rest.
-        Keyless (eBay shows its own sold-listings page only to a signed-in person). A sports
-        card is matched on every word of the query: name the player, year, set and version, and
-        the card number when two share them. A query with no closely matching product returns no
-        rows, count 0 and a warning, with the closest titles in `nearestProducts` (not matches),
-        never another product's sales. Reads ONE product per call, named in `matchedProducts`;
-        `site`-less, USD, query up to 200 characters. `limit` caps the rows (default 60, ceiling
-        200); `coverage` says how many of the product's sold rows came back, and when `limit`
-        cut the list `coverage.nextCursor`, passed back as `after` with the same query, reads
-        the next rows (none repeated); null once every row PriceCharting shows has been given
-        (it states no total, so that is `unknown`, not a claim eBay sold no more).
+        Keyless (eBay shows its own sold-listings page only to a signed-in person). A comic is
+        named by series and issue ("Incredible Hulk #181 cgc 9.4"), with its year when a series
+        restarted. A sports card is matched on every word of the query: name the player, year,
+        set and version, and the card number when two share them. A query with no closely
+        matching product returns no rows, count 0 and a warning, with the closest titles in
+        `nearestProducts` (not matches), never another product's sales. Reads ONE product per
+        call, named in `matchedProducts`; `site`-less, USD, query up to 200 characters. `limit`
+        caps the rows (default 60, ceiling 200); `coverage` says how many of the product's sold
+        rows came back, and when `limit` cut the list `coverage.nextCursor`, passed back as
+        `after` with the same query, reads the next rows (none repeated); null once every row
+        PriceCharting shows has been given (it states no total, so that is `unknown`, not a
+        claim eBay sold no more).
         """
 
     async def getWatchlist(self, args: Prv_ebay_getWatchlist_args_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_ebay_ebayWatchlistItem_Out]:
@@ -175101,6 +175220,24 @@ class Prv_geo_so_ch(Protocol):
         `coverage.nextCursor` back as `after` for the next ones, whose answers repeat no layers.
         The portal gives at most 50 of each kind (a `counts` of -1 means it has more) and
         `coverage.stopReason` is then "source-cap": name the municipality or house number.
+        """
+
+class Prv_geolocaux(Protocol):
+    """French commercial property (immobilier d'entreprise): offices, shops, warehouses, land,
+    businesses and coworking to rent or buy, with prices, surfaces and agency contacts.
+    """
+
+    async def findLocations(self, args: Prv_geolocaux_findLocations_args_In, /) -> Prv_geolocaux_GeolocauxPlaces_Out:
+        """French towns, districts, neighbourhoods and departments to search in, by name."""
+
+    async def searchListings(self, args: Prv_geolocaux_searchListings_args_In, /) -> Prv_geolocaux_GeolocauxPage_Out:
+        """DEFAULT for a bare "geolocaux.com" or "www.geolocaux.com": call searchListings({}) at
+        once. Commercial property to rent or buy in France.
+        """
+
+    async def getListing(self, url: str, /) -> Prv_geolocaux_GeolocauxListing_Out:
+        """One listing's description, price, surface, features, nearby transport and agency
+        contact.
         """
 
 class Prv_georgia_lottery(Protocol):
@@ -197919,6 +198056,29 @@ class Prv_quora(Protocol):
         LoginRequired redirect.
         """
 
+    async def askQuestion(self, args: Prv_quora_askQuestion_args_In, opts: ConnectionOption | None = None, /) -> Prv_quora_QuoraAskedQuestion_Out:
+        """Posts a new question as the signed-in caller, taking { title }. When Quora already has
+        the question nothing is posted and `posted` is false with the existing question's url.
+        PUBLIC and hard to take back. Needs the caller signed in to Quora.
+        """
+
+    async def writeAnswer(self, args: Prv_quora_writeAnswer_args_In, opts: ConnectionOption | None = None, /) -> Prv_quora_QuoraWrittenAnswer_Out:
+        """Publishes the signed-in caller's answer to a question, taking { url, text } (the
+        question's url). PUBLIC: readers and followers see it. Needs the caller signed in to
+        Quora.
+        """
+
+    async def postComment(self, args: Prv_quora_postComment_args_In, opts: ConnectionOption | None = None, /) -> Prv_quora_QuoraPostedComment_Out:
+        """Posts a comment on an answer as the signed-in caller, taking { url, text } where url is
+        the answer's own link (the `url` on an answer row). The answer's author is notified.
+        Needs the caller signed in to Quora.
+        """
+
+    async def upvoteAnswer(self, args: Prv_quora_upvoteAnswer_args_In, opts: ConnectionOption | None = None, /) -> Prv_quora_QuoraUpvote_Out:
+        """Upvotes an answer as the signed-in caller, taking { url }, the answer's own link. The
+        answer's author is notified. Needs the caller signed in to Quora.
+        """
+
     async def signup(self, args: Any, /) -> Prv_quora_signup_return_u0_Out | Prv_quora_signup_return_u1_Out | Prv_quora_signup_return_u2_Out | Prv_quora_signup_return_u3_Out:
         """Makes a NEW Quora account with the person's own email and password, in a session. Pauses
         with `needs_code` / `needs_phone` whenever the site wants something only the person has;
@@ -217177,6 +217337,7 @@ class BowmarkProviders(Protocol):
     gem_ats: Prv_gem_ats
     genius: Prv_genius
     geo_so_ch: Prv_geo_so_ch
+    geolocaux: Prv_geolocaux
     georgia_lottery: Prv_georgia_lottery
     getdeploying: Prv_getdeploying
     gettyimages: Prv_gettyimages
