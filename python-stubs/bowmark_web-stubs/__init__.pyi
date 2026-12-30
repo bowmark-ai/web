@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a963a2315ed4aedfee73d565dfb3ab7199686abd399d19e222a68337f0643172
-# 103 capabilities, 1379 providers, 8820 typed functions, 20 refused.
+# Manifest version: 4b4cf29285a6a27f66373a6e85c6bfbc886bf503dfd727ac651d22d19b158963
+# 103 capabilities, 1380 providers, 8827 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -10329,9 +10329,10 @@ class Prv_amazon_AmazonBestSellerEntry_Out(TypedDict):
     rating: float | None
     ratingCount: float | None
 
-class Prv_amazon_AmazonPageOptions_In(TypedDict):
+class Prv_amazon_AmazonDealsOptions_In(TypedDict):
     market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"] | Literal["nl"]]
     after: NotRequired[str]
+    department: NotRequired[str]
 
 class Prv_amazon_AmazonDeal_Out(TypedDict):
     asin: str
@@ -10384,6 +10385,10 @@ class Prv_amazon_AmazonDeliveryEstimate_Out_options_item_Out(TypedDict):
     priceLabel: str | None
     condition: str | None
     cutoff: str | None
+
+class Prv_amazon_AmazonPageOptions_In(TypedDict):
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"] | Literal["nl"]]
+    after: NotRequired[str]
 
 class Prv_amazon_AmazonSellerOffersResult_Out(TypedDict):
     asin: str
@@ -20705,13 +20710,15 @@ class Prv_booking_com_ListCoverage_Out(TypedDict):
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
 
-class Prv_booking_com_PagedSearchArgs_In(TypedDict):
+class Prv_booking_com_PropertySearchArgs_In(TypedDict):
     destination: str
     checkIn: str
     checkOut: str
     adults: NotRequired[float]
     children: NotRequired[float]
     after: NotRequired[str]
+    filters: NotRequired[Sequence[str]]
+    sortBy: NotRequired[Literal["price"]]
 
 class Prv_booking_com_search_return_Out(TypedDict):
     properties: list[Prv_booking_com_SearchPropertyListing_Out]
@@ -20811,6 +20818,14 @@ class Prv_booking_com_PropertyReview_Out(TypedDict):
     score: float | None
     positiveText: str | None
     negativeText: str | None
+
+class Prv_booking_com_PagedSearchArgs_In(TypedDict):
+    destination: str
+    checkIn: str
+    checkOut: str
+    adults: NotRequired[float]
+    children: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_booking_com_listFilterOptions_return_Out(TypedDict):
     filters: list[Prv_booking_com_FilterOption_Out]
@@ -23530,6 +23545,73 @@ class Prv_calendly_CalendlyMyEventType_Out(TypedDict):
     url: str | None
     owner: str
 
+Prv_calendly_CalendlyScheduledEventsOptions_In = TypedDict(
+    "Prv_calendly_CalendlyScheduledEventsOptions_In",
+    {
+    "cancelled": NotRequired[bool],
+    "from": NotRequired[str],
+    "to": NotRequired[str],
+    "limit": NotRequired[float],
+    "after": NotRequired[str],
+    },
+)
+
+class Prv_calendly_CalendlyScheduledEventsResult_Out(TypedDict):
+    events: list[Prv_calendly_CalendlyScheduledEvent_Out]
+    coverage: Prv_calendly_ListCoverage_Out
+
+class Prv_calendly_CalendlyScheduledEvent_Out(TypedDict):
+    id: str
+    title: str | None
+    startTime: str
+    endTime: str | None
+    location: str | None
+    locationKind: str | None
+    cancelled: bool
+    eventTypeName: str | None
+    durationMinutes: float | None
+    inviteesCount: float | None
+    participants: list[Prv_calendly_CalendlyParticipant_Out]
+
+class Prv_calendly_CalendlyParticipant_Out(TypedDict):
+    name: str | None
+    email: str | None
+    role: str | None
+    status: str | None
+    noShow: bool | None
+
+class Prv_calendly_CalendlyAvailabilitySchedulesResult_Out(TypedDict):
+    schedules: list[Prv_calendly_CalendlyAvailabilitySchedule_Out]
+    coverage: Prv_calendly_ListCoverage_Out
+
+class Prv_calendly_CalendlyAvailabilitySchedule_Out(TypedDict):
+    id: str
+    name: str
+    timezone: str | None
+    rules: list[Prv_calendly_CalendlyAvailabilityRule_Out]
+
+class Prv_calendly_CalendlyAvailabilityRule_Out(TypedDict):
+    type: str
+    weekday: str | None
+    date: str | None
+    intervals: list[Prv_calendly_CalendlyAvailabilityInterval_Out]
+
+Prv_calendly_CalendlyAvailabilityInterval_Out = TypedDict(
+    "Prv_calendly_CalendlyAvailabilityInterval_Out",
+    {
+    "from": str,
+    "to": str,
+    },
+)
+
+class Prv_calendly_CalendlyConnectedCalendarsResult_Out(TypedDict):
+    calendars: list[Prv_calendly_CalendlyConnectedCalendar_Out]
+    coverage: Prv_calendly_ListCoverage_Out
+
+class Prv_calendly_CalendlyConnectedCalendar_Out(TypedDict):
+    provider: str
+    connected: bool
+
 class Prv_calendly_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -24022,6 +24104,55 @@ class Prv_canva_CanvaPhotoImage_Out(TypedDict):
     url: str
     width: float
     height: float
+
+class Prv_canva_searchVideos_options_In(TypedDict):
+    after: NotRequired[str]
+
+class Prv_canva_searchVideos_return_Out(TypedDict):
+    videos: list[Prv_canva_CanvaVideo_Out]
+    coverage: Prv_canva_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_canva_CanvaVideo_Out(TypedDict):
+    id: str
+    title: str | None
+    licence: Literal["free"] | Literal["pro"]
+    price: Prv_canva_CanvaMediaPrice_Out | None
+    durationSeconds: float
+    previewUrl: str
+    thumbnailUrl: str | None
+    width: float
+    height: float
+
+class Prv_canva_CanvaMediaPrice_Out(TypedDict):
+    amount: float
+    currency: str
+
+class Prv_canva_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_canva_searchAudio_options_In(TypedDict):
+    after: NotRequired[str]
+
+class Prv_canva_searchAudio_return_Out(TypedDict):
+    tracks: list[Prv_canva_CanvaAudioTrack_Out]
+    coverage: Prv_canva_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_canva_CanvaAudioTrack_Out(TypedDict):
+    id: str
+    title: str | None
+    licence: Literal["free"] | Literal["pro"]
+    price: Prv_canva_CanvaMediaPrice_Out | None
+    durationSeconds: float
+    previewUrl: str
+    thumbnailUrl: str | None
+    artists: list[str]
 
 class Prv_canva_CanvaPhotoDetail_Out(TypedDict):
     id: str
@@ -66910,6 +67041,28 @@ class Prv_homele_HomeleServiceProvider_Out(TypedDict):
     images: list[str]
     videos: list[str]
 
+class Prv_honestdoor_HonestdoorEstimateArgs_In(TypedDict):
+    address: str
+
+class Prv_honestdoor_HonestdoorEstimate_Out(TypedDict):
+    match: Prv_honestdoor_HonestdoorProperty_Out | None
+    candidates: list[Prv_honestdoor_HonestdoorProperty_Out]
+
+class Prv_honestdoor_HonestdoorProperty_Out(TypedDict):
+    address: str
+    city: str | None
+    province: str | None
+    url: str
+    estimatedValue: float | None
+    currency: Literal["CAD"]
+    estimatedAt: str | None
+    bedrooms: float | None
+    bathrooms: float | None
+    livingAreaSqft: float | None
+    yearBuilt: float | None
+    assessedValue: float | None
+    assessmentYear: float | None
+
 class Prv_hottopic_search_arg_In(TypedDict):
     query: str
 
@@ -80029,6 +80182,9 @@ class Prv_levels_fyi_levelsSpread_Out(TypedDict):
     p50: float | None
     p75: float | None
     p90: float | None
+
+class Prv_lever_LeverListOptions_In(TypedDict):
+    after: NotRequired[str]
 
 class Prv_lever_LeverBoard_Out(TypedDict):
     site: str
@@ -119007,6 +119163,7 @@ class Prv_sos_ga_gov_SearchNurseLicensesArgs_In(TypedDict):
     firstName: NotRequired[str]
     licenseType: NotRequired[Literal["RN"] | Literal["LPN"]]
     detailLimit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_sos_ga_gov_GaNurseLicenseSearch_Out(TypedDict):
     total: float
@@ -126800,6 +126957,9 @@ class Prv_teacherspayteachers_TptResourceDetail_Out(TypedDict):
     tags: list[str]
     standards: list[str]
     images: list[str]
+
+class Prv_teamtailor_TeamtailorListOptions_In(TypedDict):
+    after: NotRequired[str]
 
 class Prv_teamtailor_TeamtailorBoard_Out(TypedDict):
     company: str
@@ -151900,25 +152060,26 @@ class Cap_search(Protocol):
         query (an obscure company name plus "pricing", say) can come back with ten confident
         rows about something else entirely. (2) It IGNORES operators. Rows that break a `site:`
         or `-site:` of yours are taken off here and DuckDuckGo, which can keep to them, is asked
-        instead. When none of a Bing page's rows shows a phrase you quoted (in its title,
-        snippet or address), DuckDuckGo is asked too; if it has none either, Bing's rows come
-        back with a warning naming the phrase. (3) MEASURED 2026-09-11, AND THE ONE THAT HITS
-        ORDINARY RESEARCH: it answers a MULTI-WORD query by reducing it to the single most
-        popular word in it and returning that word's results. "React useEffect dependency array"
-        comes back as React's own homepage, and a nine-word query naming a company, a job and a
-        protocol came back as the results for the one two-letter acronym in it. Quoting the
-        proper noun, shortening the query and site-scoping it were all tried on the same queries
-        and all returned the identical substituted set, so rewriting the query does not help —
-        search the ONE thing you most need, or read a URL you already know. `warnings` flags
-        five shapes. Four read the words: no row sharing a single word with the query, every row
-        matching only a generic word like "pricing" while the subject you named is absent, or
-        fewer than half the query's subject words appearing anywhere in the results, or a NAME
-        you gave (a place, a person, a brand) that no row carries — "coffee shops in Lisbon"
-        comes back as coffee shops wherever the exit is (measured 2026-10-27). The fifth reads
-        the engine's own behaviour and is the reliable one: the query is asked TWICE down the
-        same exit, and an answer that comes back different the second time is a random decoy
-        rather than a bad ranking — measured 2026-09-12, an answerable query repeats identically
-        while an unanswerable one returns a fresh unrelated set every time. A partially-relevant
+        instead. A Bing page those rows leave short is filled from its next page. When none of a
+        Bing page's rows shows a phrase you quoted (in its title, snippet or address),
+        DuckDuckGo is asked too; if it has none either, Bing's rows come back with a warning
+        naming the phrase. (3) MEASURED 2026-09-11, AND THE ONE THAT HITS ORDINARY RESEARCH: it
+        answers a MULTI-WORD query by reducing it to the single most popular word in it and
+        returning that word's results. "React useEffect dependency array" comes back as React's
+        own homepage, and a nine-word query naming a company, a job and a protocol came back as
+        the results for the one two-letter acronym in it. Quoting the proper noun, shortening
+        the query and site-scoping it were all tried on the same queries and all returned the
+        identical substituted set, so rewriting the query does not help — search the ONE thing
+        you most need, or read a URL you already know. `warnings` flags five shapes. Four read
+        the words: no row sharing a single word with the query, every row matching only a
+        generic word like "pricing" while the subject you named is absent, or fewer than half
+        the query's subject words appearing anywhere in the results, or a NAME you gave (a
+        place, a person, a brand) that no row carries — "coffee shops in Lisbon" comes back as
+        coffee shops wherever the exit is (measured 2026-10-27). The fifth reads the engine's
+        own behaviour and is the reliable one: the query is asked TWICE down the same exit, and
+        an answer that comes back different the second time is a random decoy rather than a bad
+        ranking — measured 2026-09-12, an answerable query repeats identically while an
+        unanswerable one returns a fresh unrelated set every time. A partially-relevant
         substitution is still not caught. When every engine fails this THROWS rather than
         returning zero rows, because no engine reached is not the same as nothing found. A
         Google zero is asked twice before it is believed, then Bing and DuckDuckGo are asked;
@@ -151971,10 +152132,11 @@ class Cap_search(Protocol):
         words like "users problems workarounds discussion community forum" is read by Google as
         ALL required and returns pages that happen to contain every word (measured 2026-12-12
         over 11 products: 49 discussion pages that way against 80 here). It runs two Google
-        searches (through Serper, metered, charged to your account; Bing and DuckDuckGo stand
-        behind it), a Reddit-scoped one and a forum and review one, and blends them. Pass
-        `domain` (the product's own site, left out of the results) and, when the name is
-        ambiguous, `about` (a few words saying what the product is): those words keep other
+        searches (through Serper, metered, charged to your account; when Google cannot answer,
+        the Reddit one goes to Reddit's own search and `warnings` says so, with Bing and
+        DuckDuckGo behind both), a Reddit-scoped one and a forum and review one, and blends
+        them. Pass `domain` (the product's own site, left out of the results) and, when the name
+        is ambiguous, `about` (a few words saying what the product is): those words keep other
         things with the same name out of the Reddit half, and without `about` they are read off
         the product's own pages (`context` says which). Every row says what it is (`kind`:
         reddit, forum, review-site, q-and-a, other) and whether its title or snippet carries the
@@ -154654,13 +154816,13 @@ class Prv_amazon(Protocol):
         Amazon's catalogue for what a person would type — "cast iron skillet", "usb c hub" — and
         get back the result cards as the site ranks them. totalResultCount is Amazon's own count
         and moves between asks. Amazon serves only the first 300 or so rows of any search,
-        however many it counts: to reach more, split it by price window, brand or department. It
-        reorders them between asks, so across pages some rows repeat (drop them by `asin`) and
-        others are missed. Optionally narrowed to a department, a brand, a price range (in the
-        store's own currency), a sort order. A department, a sort or a price window Amazon would
-        ignore is refused, naming what it takes. Amazon's price sort is approximate, so rank on
-        `price` yourself to find the cheapest row. THE provider's door: every function below
-        that takes an ASIN is fed by this one.
+        however many it counts: to reach more, ask in another `sort` order, or split it by price
+        window, brand or department. It reorders them between asks, so across pages some rows
+        repeat (drop them by `asin`) and others are missed. Optionally narrowed to a department,
+        a brand, a price range (in the store's own currency), a sort order. A department, a sort
+        or a price window Amazon would ignore is refused, naming what it takes. Amazon's price
+        sort is approximate, so rank on `price` yourself to find the cheapest row. THE
+        provider's door: every function below that takes an ASIN is fed by this one.
         """
 
     async def searchWholeFoods(self, args: Prv_amazon_SearchWholeFoodsArgs_In, /) -> Prv_amazon_AmazonSearchResult_Out:
@@ -154784,13 +154946,15 @@ class Prv_amazon(Protocol):
         department.
         """
 
-    async def listDeals(self, options: Prv_amazon_AmazonPageOptions_In | None = None, /) -> list[Prv_amazon_AmazonDeal_Out]:
+    async def listDeals(self, options: Prv_amazon_AmazonDealsOptions_In | None = None, /) -> list[Prv_amazon_AmazonDeal_Out]:
         """Today's Deals — what is discounted right now: ASIN, title, the deal price, the price it
         was, the percentage off, and any "limited time" wording (a plain label, or, for a
         countdown deal, the fragment plus its ISO deadline). Read off the page's own widget JSON
         rather than scraped from a card, so the discount is a published field rather than
         something to compute. 30 deals a page: pass `coverage.nextCursor` back as { after } for
-        the next. The order moves while you read, so drop repeats by `asin`.
+        the next. The order moves while you read, so drop repeats by `asin`. Amazon gives 500
+        deals at most: { department: "Electronics" } reads one department's, up to 500 of its
+        own.
         """
 
     async def getSeller(self, sellerId: str, options: Prv_amazon_AmazonMarketOptions_In | None = None, /) -> Prv_amazon_AmazonSeller_Out:
@@ -159865,9 +160029,11 @@ class Prv_booking_com(Protocol):
         enough.
         """
 
-    async def search(self, args: Prv_booking_com_PagedSearchArgs_In, /) -> Prv_booking_com_search_return_Out:
+    async def search(self, args: Prv_booking_com_PropertySearchArgs_In, /) -> Prv_booking_com_search_return_Out:
         """Search for accommodations by destination, check-in/check-out dates; returns property
-        listings with pricing and ratings. Gives 20 properties; `coverage` says how many
+        listings with pricing and ratings. Pass `filters` as an array of values from
+        listFilterOptions. Use `sortBy: "price"` for Booking.com’s lowest-price order, which can
+        group nearby stays separately. Gives up to 20 properties; `coverage` says how many
         booking.com counts and whether there are more, and `coverage.nextCursor` passed back as
         `after` gives the next 20. Pages can repeat a property: drop repeats by `id`.
         """
@@ -161009,6 +161175,27 @@ class Prv_calendly(Protocol):
         page. Needs the caller signed in to Calendly.
         """
 
+    async def listScheduledEvents(self, opts: Prv_calendly_CalendlyScheduledEventsOptions_In | None = None, connectionOpts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyScheduledEventsResult_Out:
+        """Meetings booked on the signed-in caller's Calendly, soonest first, with invitees. Filter
+        by cancelled or by a from/to time window; page with coverage.nextCursor passed as after.
+        Needs the caller signed in to Calendly.
+        """
+
+    async def getScheduledEvent(self, id: str, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyScheduledEvent_Out:
+        """One meeting on the signed-in caller's Calendly by the id listScheduledEvents returned,
+        with its invitees. Needs the caller signed in to Calendly.
+        """
+
+    async def listAvailabilitySchedules(self, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyAvailabilitySchedulesResult_Out:
+        """The signed-in caller's availability schedules: each one's name, timezone, weekly hours
+        and date overrides. Needs the caller signed in to Calendly.
+        """
+
+    async def listConnectedCalendars(self, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyConnectedCalendarsResult_Out:
+        """Which calendar services (Google, Office 365, Outlook, iCloud, Exchange) the signed-in
+        caller's Calendly is connected to. Needs the caller signed in to Calendly.
+        """
+
     async def signup(self, args: Any, /) -> Prv_calendly_signup_return_u0_Out | Prv_calendly_signup_return_u1_Out | Prv_calendly_signup_return_u2_Out | Prv_calendly_signup_return_u3_Out:
         """Makes a NEW Calendly account with the person's own email and password, in a session.
         Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
@@ -161257,6 +161444,18 @@ class Prv_canva(Protocol):
     async def searchPhotos(self, query: str, /) -> Prv_canva_searchPhotos_return_Out:
         """Searches Canva's stock photo library by keyword — photo id, title (when the photo has
         one), url, free-or-Pro licence and image urls.
+        """
+
+    async def searchVideos(self, query: str, options: Prv_canva_searchVideos_options_In | None = None, /) -> Prv_canva_searchVideos_return_Out:
+        """Searches Canva's stock video library by keyword — clip id, title, duration, size, free
+        or Pro (with the one-off price), preview MP4 and thumbnail. About 18 a page; pass
+        coverage.nextCursor back as `after` for the next one.
+        """
+
+    async def searchAudio(self, query: str, options: Prv_canva_searchAudio_options_In | None = None, /) -> Prv_canva_searchAudio_return_Out:
+        """Searches Canva's stock music and sound effects by keyword — track id, title, artists,
+        duration, free or Pro (with the one-off price) and a preview audio url that expires
+        within a day. About 18 a page; pass coverage.nextCursor back as `after`.
         """
 
     async def getPhoto(self, idOrUrl: str, /) -> Prv_canva_CanvaPhotoDetail_Out:
@@ -177159,10 +177358,11 @@ class Prv_goodreads(Protocol):
         member's own rating, review snippet and tags. Takes the numeric id or the full user URL
         and the shelf's slug (from getMemberProfile's shelfCounts, e.g. 'read',
         'currently-reading', 'to-read' — omit for every shelved book). One call gives the newest
-        100; `{ after: coverage.nextCursor }` in place of the page number gives the oldest 100.
-        Goodreads shows no book between those to the public, and `coverage` says when there are
-        some. Public — no sign-in needed, even for a member whose profile page is
-        privacy-restricted.
+        100; `{ after: coverage.nextCursor }` in place of the page number gives the oldest 100,
+        then the books between them in no order of date: go on until it is null.
+        `coverage.available` is the shelf's own count; past some 600 books a few never come up,
+        and `coverage` says so. Public — no sign-in needed, even for a member whose profile page
+        is privacy-restricted.
         """
 
     async def rateBook(self, idOrUrl: str, rating: Literal[1] | Literal[2] | Literal[3] | Literal[4] | Literal[5], opts: ConnectionOption | None = None, /) -> Prv_goodreads_rateBook_return_Out:
@@ -180206,6 +180406,19 @@ class Prv_homele(Protocol):
 
     async def getServiceProvider(self, input: Prv_homele_HomeleServiceProviderInput_In, /) -> Prv_homele_HomeleServiceProvider_Out:
         """One home-service company in full: phones, address, hours, payment and photos"""
+
+class Prv_honestdoor(Protocol):
+    """Honestdoor (honestdoor.com), Canadian real estate data: the estimated market value (home
+    value estimate, the Honestdoor Price, in CAD) for a Canadian address, with assessed
+    value, beds, baths and size.
+    """
+
+    async def getValueEstimate(self, args: Prv_honestdoor_HonestdoorEstimateArgs_In, /) -> Prv_honestdoor_HonestdoorEstimate_Out:
+        """Estimated market value of a Canadian home by street address (`{ address: "4107 122
+        Street NW, Edmonton, AB" }`): the Honestdoor Price in CAD, its date, assessed value,
+        beds, baths and size. `match` is null, with `candidates`, when no single property is
+        that address.
+        """
 
 class Prv_hottopic(Protocol):
     """Hot Topic's own storefront search (hottopic.com) — licensed pop-culture and
@@ -185781,11 +185994,12 @@ class Prv_lever(Protocol):
     workplace type, pay range when posted — live off Lever's own public Postings API.
     """
 
-    async def listJobs(self, company: str, /) -> Prv_lever_LeverBoard_Out:
+    async def listJobs(self, company: str, options: Prv_lever_LeverListOptions_In | None = None, /) -> Prv_lever_LeverBoard_Out:
         """Every published posting on one company's Lever board, live. `company` is the Lever site
         name ("spotify"), any jobs.lever.co URL, or the company name ("Spotify"). Throws,
         caller-fixable, when Lever has no site by that name — the company may use a different
-        ATS (`bowmark.job_search.atCompany` finds which).
+        ATS (`bowmark.job_search.atCompany` finds which). A board of over 5,000 goes on with
+        `after: coverage.nextCursor`.
         """
 
 class Prv_lichess(Protocol):
@@ -203266,7 +203480,8 @@ class Prv_sos_ga_gov(Protocol):
     async def searchNurseLicenses(self, args: Prv_sos_ga_gov_SearchNurseLicensesArgs_In, /) -> Prv_sos_ga_gov_GaNurseLicenseSearch_Out:
         """Looks up Georgia nursing licenses (RN, LPN) in the state's public licensee search by
         license number or last name (optionally first name), returning name, license number,
-        type, status, city and, for the first few matches, the issued and expiry dates.
+        type, status, city and, for the first few matches, the issued and expiry dates. 25 at a
+        time: `coverage.nextCursor` passed back as `after` gives the next.
         """
 
 class Prv_sos_ms_gov(Protocol):
@@ -206417,12 +206632,13 @@ class Prv_teamtailor(Protocol):
     remote status, publish date and link — live off the career site's own job feed.
     """
 
-    async def listJobs(self, company: str, /) -> Prv_teamtailor_TeamtailorBoard_Out:
+    async def listJobs(self, company: str, options: Prv_teamtailor_TeamtailorListOptions_In | None = None, /) -> Prv_teamtailor_TeamtailorBoard_Out:
         """Every open job on one company's Teamtailor career site, live. `company` is the
         Teamtailor subdomain ("polestar"), the career site's URL on teamtailor.com or on the
         company's own host ("https://careers.blackwall.com"), or the company name. Throws,
         caller-fixable, when Teamtailor has no such career site — the company may use a
-        different ATS (`bowmark.job_search.atCompany` finds which).
+        different ATS (`bowmark.job_search.atCompany` finds which). A feed of over 600 goes on
+        with `after: coverage.nextCursor`.
         """
 
 class Prv_techround_co_uk(Protocol):
@@ -217704,6 +217920,7 @@ class BowmarkProviders(Protocol):
     homebay: Prv_homebay
     homedepot: Prv_homedepot
     homele: Prv_homele
+    honestdoor: Prv_honestdoor
     hottopic: Prv_hottopic
     houjin_bangou_nta_go_jp: Prv_houjin_bangou_nta_go_jp
     hp: Prv_hp
