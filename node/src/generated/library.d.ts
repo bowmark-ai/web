@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a3b150ea7789045f58ea7eb71632dd2feb1287f7d34a985ebce43632986c5dc4
-// 103 capabilities, 1374 providers, 8838 typed functions, 20 refused.
+// Manifest version: 120f1330d72892e6cc7ae074628be49623023a1816e4795d09ed1f226541bdae
+// 103 capabilities, 1375 providers, 8825 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,212 sites under bowmark.sites, 692,145 functions, sharing 7,088 interface(s).
 //
@@ -20441,6 +20441,79 @@ interface ArketaBookingResult {
   }
 }
 
+declare namespace BowmarkProvider_arthur_loyd {
+  // ── Arthur Loyd — the unit's own declarations, verbatim ──
+interface ArthurLoydLocation {
+  location: string; // pass to searchListings
+  name: string;
+  categories: string[]; // those in the site's sitemap; others may exist
+}
+
+interface ArthurLoydPlaces {
+  results: ArthurLoydLocation[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface ArthurLoydCard {
+  id: string;
+  reference: string | null;
+  title: string;
+  address: string | null;
+  surface: string | null;
+  prices: string[]; // as printed, in French
+  url: string;
+  imageUrl: string | null;
+}
+
+interface ArthurLoydPage {
+  results: ArthurLoydCard[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface ArthurLoydListing {
+  reference: string | null;
+  title: string;
+  address: string | null;
+  price: string | null;
+  surface: string | null;
+  availability: string | null;
+  description: string | null;
+  features: string[];
+  transport: string | null;
+  surfaces: Record<string, string>[]; // one per floor or lot, keyed by the site's French column names
+  latitude: number | null;
+  longitude: number | null;
+  url: string;
+  imageUrls: string[];
+}
+
+  /**
+   * French commercial property (immobilier d'entreprise): offices, shops, warehouses, land and
+   * coworking to rent or buy, with prices, surfaces and listing detail.
+   */
+  interface Unit {
+    /** French towns, districts and regions with a search page, by name. */
+    findLocations(args: {query: string, page?: number}): Promise<ArthurLoydPlaces>;
+
+    /**
+     * DEFAULT for a bare "arthur-loyd.com": call searchListings({}) at once. Offices, shops,
+     * warehouses, land or coworking to rent or buy.
+     */
+    searchListings(args: {propertyType?: "offices" | "retail" | "industrial" | "logistics" | "land" | "coworking" | "business" /* default offices */, transaction?: "rent" | "sale" | "transfer" /* default rent; transfer is a lease or business assignment. The site also shows some rentals in a sale search */, location?: string /* from findLocations; omit for all France */, page?: number /* from 1 to 15, about 20 per page */}): Promise<ArthurLoydPage>;
+
+    /** One listing's price, surfaces per floor, charges, lease terms, features and transport. */
+    getListing(url: string): Promise<ArthurLoydListing>;
+  }
+}
+
 declare namespace BowmarkProvider_article_com {
   // ── Article — the unit's own declarations, verbatim ──
 type ArticleComSiteReadInput = { thing: "bloomreachProductSearch"; where: ArticleComSiteBloomreachProductSearchWhere; fields?: string[] } | { thing: "product"; where: ArticleComSiteProductWhere; fields?: string[] } | { thing: "searchProductsWithFilter"; where?: ArticleComSiteSearchProductsWithFilterWhere; fields?: string[] } | { thing: "getLocationByPostalCode"; where?: ArticleComSiteGetLocationByPostalCodeWhere; fields?: string[] } | { thing: "searchProducts"; where?: ArticleComSiteSearchProductsWhere; fields?: string[] } | { thing: "searchProductSuggestion"; where?: ArticleComSiteSearchProductSuggestionWhere; fields?: string[] } | { thing: "curatedPagesByCategory"; where?: Record<string, never>; fields?: string[] } | { thing: "curatedPagesByCategorySlugAndTag"; where?: ArticleComSiteCuratedPagesByCategorySlugAndTagWhere; fields?: string[] } | { thing: "searchHelpCenterSuggestion"; where?: ArticleComSiteSearchHelpCenterSuggestionWhere; fields?: string[] } | { thing: "collectionPage"; where: ArticleComSiteCollectionPageWhere; fields?: string[] } | { thing: "siteMap"; where?: Record<string, never>; fields?: string[] } | { thing: "getProductQuiz"; where?: Record<string, never>; fields?: string[] }; // One read: pick a `thing`, give its `where` inputs, list the `fields` you want back. Also reads, the same way (left out here to fit): getUrlDiscount, getNavigation, contentfulById, contentfulByModelSlug, commonData, messaging, office, bloomreachAutosuggest, productTaxonomyCategoryAttributeMap, browsePageListByGroupingId, crossSell, roomPage, landingPage, promotionPage, shopPageList, faqPage, reviews.
@@ -25943,7 +26016,7 @@ interface bestbuyProduct {
   sku: number;
   name: string;
   salePrice: number | null;
-  regularPrice: number | null;
+  regularPrice: number | null; // price before any discount; null when Best Buy did not state one
   url: string | null;
   imageUrl: string | null;
   onlineAvailability: boolean | null;
@@ -90117,6 +90190,19 @@ interface GrammarlyPlans {
   plans: GrammarlyPlan[];
 }
 
+interface PersonalDictionary {
+  words: string[]; // Every word the account added. Empty when none.
+}
+
+interface UpdateProfileArgs {
+  name: string; // The new display name, e.g. "Ada Lovelace".
+}
+
+interface ProfileUpdated {
+  name: string;
+  previousName: string; // The name before this call. Pass it back to restore it.
+}
+
   /**
    * Grammarly's free writing tools, logged out: grammar alerts with fixes, AI detection, a
    * plagiarism scan, an AI humanizer and a word counter.
@@ -90221,6 +90307,20 @@ interface GrammarlyPlans {
      * "Premium") and whether the email is `confirmed`. Needs the caller's own Grammarly sign-in.
      */
     getAccount(opts?: ConnectionOption): Promise<GrammarlyAccount>;
+
+    /**
+     * Returns the words in the caller's own Grammarly personal dictionary — e.g.
+     * `getPersonalDictionary()` → `{ words: ["Bowmark"] }`. Needs the caller's own Grammarly
+     * sign-in.
+     */
+    getPersonalDictionary(opts?: ConnectionOption): Promise<PersonalDictionary>;
+
+    /**
+     * Changes the display name on the caller's own Grammarly account — e.g. `updateProfile({ name:
+     * "Ada Lovelace" })` → `{ name: "Ada Lovelace", previousName: "Ada King" }`; pass
+     * `previousName` back to restore it. Needs the caller's own Grammarly sign-in.
+     */
+    updateProfile(args: UpdateProfileArgs, opts?: ConnectionOption): Promise<ProfileUpdated>;
 
     /**
      * Returns one saved document's full plain text from the caller's own Grammarly account, by the
@@ -115240,11 +115340,6 @@ interface ExportGameArgs {
   id: string;
 }
 
-interface ListBookmarkedGamesArgs {
-  limit?: number;
-  after?: string;
-}
-
 interface ListUserGamesArgs {
   username: string;
   limit?: number;
@@ -115687,21 +115782,6 @@ interface LichessTeam {
   leaders: string[];
 }
 
-interface LichessOngoingGame {
-  id: string;
-  url: string;
-  color: string | null;
-  opponent: string | null;
-  opponentRating: number | null;
-  speed: string | null;
-  variant: string | null;
-  rated: boolean;
-  isMyTurn: boolean;
-  secondsLeft: number | null;
-  lastMove: string | null;
-  fen: string | null;
-}
-
 interface PuzzleDashboardArgs {
   days?: number;
 }
@@ -115723,10 +115803,6 @@ interface LichessPuzzleDashboard {
   averageRating: number | null;
   performance: number | null;
   themes: LichessPuzzleTheme[];
-}
-
-interface ListUserTeamsArgs {
-  username?: string;
 }
 
 interface RandomPuzzleArgs {
@@ -115768,31 +115844,8 @@ interface LichessActivityDay {
   posts: number;
 }
 
-interface LichessChallenge {
-  id: string;
-  url: string;
-  status: string | null;
-  direction: "in" | "out";
-  challenger: string | null;
-  opponent: string | null;
-  rated: boolean;
-  speed: string | null;
-  variant: string | null;
-  timeControl: string | null;
-  color: string | null;
-}
-
 interface FollowPlayerArgs {
   username: string;
-}
-
-interface ChallengeIdArgs {
-  challengeId: string;
-}
-
-interface RespondToChallengeArgs {
-  challengeId: string;
-  action?: "accept" | "decline";
 }
 
 interface JoinTeamArgs {
@@ -115804,22 +115857,6 @@ interface TeamRefArgs {
   teamId: string;
 }
 
-interface SeekGameArgs {
-  days?: number;
-  rated?: boolean;
-  variant?: string;
-  ratingRange?: string;
-}
-
-interface ListCoverage {
-  returned: number; // rows in this answer
-  found: number; // rows the reader collected before `limit` cut the list
-  available: number | null; // the source's own total when it states one; null when it does not
-  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
-  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
-  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
-}
-
 interface SendMessageArgs {
   username: string;
   text: string;
@@ -115828,59 +115865,6 @@ interface SendMessageArgs {
 interface BookmarkGameArgs {
   gameId: string;
   bookmarked?: boolean;
-}
-
-interface ChallengePlayerArgs {
-  username: string;
-  clockLimit?: number;
-  clockIncrement?: number;
-  days?: number;
-  rated?: boolean;
-  color?: "white" | "black" | "random";
-  variant?: string;
-}
-
-interface JoinTournamentArgs {
-  tournamentId: string;
-  password?: string;
-  team?: string;
-}
-
-interface TournamentRefArgs {
-  tournamentId: string;
-}
-
-interface CreateStudyArgs {
-  name: string;
-  visibility?: "public" | "unlisted" | "private";
-}
-
-interface ImportPgnToStudyArgs {
-  studyId: string;
-  pgn: string;
-  name?: string;
-}
-
-interface ChallengeAiArgs {
-  level?: number;
-  clockLimit?: number;
-  clockIncrement?: number;
-  color?: "white" | "black" | "random";
-}
-
-interface MakeMoveArgs {
-  gameId: string;
-  move: string;
-  offeringDraw?: boolean;
-}
-
-interface OfferDrawArgs {
-  gameId: string;
-  answer?: "yes" | "no";
-}
-
-interface ResignGameArgs {
-  gameId: string;
 }
 
   /**
@@ -116046,31 +116030,6 @@ interface ResignGameArgs {
     getUser(args: UsernameArgs): Promise<{ user: LichessUser | null }>;
 
     /**
-     * The signed-in caller's own Lichess account, in the same shape as getUser: username, ratings,
-     * games and join date. Needs the caller's sign-in; a run with no session halts for one.
-     */
-    getAccount(opts?: ConnectionOption): Promise<{ account: LichessUser }>;
-
-    /**
-     * The Lichess teams a player belongs to (default: the signed-in caller), each with id, name,
-     * member count and leaders. Pass a team id to getTeam. Needs the caller's sign-in.
-     */
-    listUserTeams(args?: ListUserTeamsArgs, opts?: ConnectionOption): Promise<{ teams: LichessTeam[] }>;
-
-    /**
-     * The games the signed-in caller is playing right now (up to 50), each with id, colour,
-     * opponent, speed, whose turn it is and time left. Empty when none. Needs the caller's
-     * sign-in.
-     */
-    listOngoingGames(opts?: ConnectionOption): Promise<{ games: LichessOngoingGame[] }>;
-
-    /**
-     * The signed-in caller's open Lichess challenges, incoming and outgoing, each with id, who
-     * sent it, time control, variant and rated flag. Needs the caller's sign-in.
-     */
-    listChallenges(opts?: ConnectionOption): Promise<{ challenges: LichessChallenge[] }>;
-
-    /**
      * Follows a Lichess player from the signed-in caller's account by username. Needs the caller's
      * sign-in.
      */
@@ -116083,18 +116042,6 @@ interface ResignGameArgs {
     unfollowPlayer(args: FollowPlayerArgs, opts?: ConnectionOption): Promise<{ username: string; ok: true }>;
 
     /**
-     * Cancels a challenge the signed-in caller sent, by challenge id (from listChallenges). Needs
-     * the caller's sign-in.
-     */
-    cancelChallenge(args: ChallengeIdArgs, opts?: ConnectionOption): Promise<{ challengeId: string; ok: true }>;
-
-    /**
-     * Accepts (default) or declines a challenge the signed-in caller received, by challenge id
-     * (from listChallenges). Needs the caller's sign-in.
-     */
-    respondToChallenge(args: RespondToChallengeArgs, opts?: ConnectionOption): Promise<{ challengeId: string; action: "accept" | "decline"; ok: true }>;
-
-    /**
      * Joins a Lichess team by team id, with an optional message for teams that ask one. Needs the
      * caller's sign-in.
      */
@@ -116102,26 +116049,6 @@ interface ResignGameArgs {
 
     /** Leaves a Lichess team the signed-in caller belongs to. Needs the caller's sign-in. */
     leaveTeam(args: TeamRefArgs, opts?: ConnectionOption): Promise<{ teamId: string; ok: true }>;
-
-    /**
-     * Posts a public correspondence seek (1-14 days per move, default 3, casual unless rated) that
-     * any player may accept. It returns the seek id at once, not a game; see listOngoingGames once
-     * someone joins. No real-time clocks. Needs the caller's sign-in.
-     */
-    seekGame(args?: SeekGameArgs, opts?: ConnectionOption): Promise<{ seekId: string; days: number; rated: boolean; ok: true }>;
-
-    /**
-     * Lists every player the signed-in caller follows, with their profile and ratings. Needs the
-     * caller's sign-in.
-     */
-    listFollowing(opts?: ConnectionOption): Promise<{ players: LichessUser[]; coverage: ListCoverage }>;
-
-    /**
-     * Lists the games the signed-in caller has bookmarked, newest first (limit 1-100, default 20).
-     * Pass coverage.nextCursor back as after for the next ones (newest 1000 only). Needs the
-     * caller's sign-in.
-     */
-    listBookmarkedGames(args?: ListBookmarkedGamesArgs, opts?: ConnectionOption): Promise<{ games: LichessGame[]; coverage: ListCoverage }>;
 
     /**
      * Sends a private message to a Lichess player by username. It reaches a real person's inbox.
@@ -116134,64 +116061,6 @@ interface ResignGameArgs {
      * bookmarked: false. Needs the caller's sign-in.
      */
     bookmarkGame(args: BookmarkGameArgs, opts?: ConnectionOption): Promise<{ gameId: string; bookmarked: boolean; ok: true }>;
-
-    /**
-     * Challenges a Lichess player by username to a game with a clock in seconds (or days for
-     * correspondence), a rated flag, a colour and a variant. Returns the challenge id and URL.
-     * Needs the caller's sign-in.
-     */
-    challengePlayer(args: ChallengePlayerArgs, opts?: ConnectionOption): Promise<{ id: string; url: string; username: string; ok: true }>;
-
-    /**
-     * Joins an arena tournament by id (from listTournaments), with a password or team when the
-     * tournament asks for one. Needs the caller's sign-in.
-     */
-    joinTournament(args: JoinTournamentArgs, opts?: ConnectionOption): Promise<{ tournamentId: string; ok: true }>;
-
-    /**
-     * Leaves an upcoming arena tournament, or pauses in a running one, by tournament id. Needs the
-     * caller's sign-in.
-     */
-    withdrawFromTournament(args: TournamentRefArgs, opts?: ConnectionOption): Promise<{ tournamentId: string; ok: true }>;
-
-    /**
-     * Creates a study on the signed-in caller's account by name (2-100 characters), private unless
-     * visibility says unlisted or public. Returns the study id and URL. Needs the caller's
-     * sign-in.
-     */
-    createStudy(args: CreateStudyArgs, opts?: ConnectionOption): Promise<{ studyId: string; url: string; name: string; visibility: "public" | "unlisted" | "private" }>;
-
-    /**
-     * Adds the games in a PGN as new chapters of one of the signed-in caller's studies, by study
-     * id. Returns the chapters created and any import error Lichess reports. Needs the caller's
-     * sign-in.
-     */
-    importPgnToStudy(args: ImportPgnToStudyArgs, opts?: ConnectionOption): Promise<{ studyId: string; chapters: { id: string; name: string }[]; error: string | null }>;
-
-    /**
-     * Starts a game against the Lichess computer (Stockfish level 1-8, default 1) with a clock in
-     * seconds (default 600+0) and a colour (white, black or random). Returns the game id and URL.
-     * Needs the caller's sign-in.
-     */
-    challengeAi(args?: ChallengeAiArgs, opts?: ConnectionOption): Promise<{ id: string; url: string; color: string | null; level: number }>;
-
-    /**
-     * Plays a move in UCI notation (e.g. "e2e4", "e7e8q") in one of the signed-in caller's games
-     * by gameId. Needs the caller's sign-in.
-     */
-    makeMove(args: MakeMoveArgs, opts?: ConnectionOption): Promise<{ gameId: string; move: string; ok: true }>;
-
-    /**
-     * Offers a draw in one of the signed-in caller's games, or answers one the opponent offered
-     * (answer yes or no). Needs the caller's sign-in.
-     */
-    offerDraw(args: OfferDrawArgs, opts?: ConnectionOption): Promise<{ gameId: string; answer: string; ok: true }>;
-
-    /**
-     * Resigns one of the signed-in caller's games by gameId. Cannot be undone. Needs the caller's
-     * sign-in.
-     */
-    resignGame(args: ResignGameArgs, opts?: ConnectionOption): Promise<{ gameId: string; ok: true }>;
 
     /**
      * The signed-in caller's Lichess puzzle dashboard over the last days (default 30, 1-365):
@@ -116949,8 +116818,10 @@ interface ListPostCommentsOptions {
      * `coverage.nextCursor` back as `after` (same member) to read on in the signed-in feed, with
      * no post repeated; null at the end. Anonymous reads use the public profile sample; when that
      * page is walled and the caller has a live LinkedIn sign-in, the provider reads and pages the
-     * member's own updates endpoint instead. Pulse long-form articles are excluded; see
-     * `getArticle`.
+     * member's own updates endpoint instead. `commentCount` is null on the anonymous sample:
+     * LinkedIn's signed-out profile page carries no comment count for a post, so it is not filled
+     * from the listing. The signed-in feed does fill it. For one post's count, call `getPost` with
+     * the row's `id`. Pulse long-form articles are excluded; see `getArticle`.
      */
     listMemberPosts(profileUrlOrSlug: string | {profile: string, count?: number, after?: string /* `coverage.nextCursor` from the previous answer for the same member, passed back unchanged; needs a LinkedIn sign-in from the caller */}): Promise<LinkedinMemberPostList>;
 
@@ -1258137,6 +1258008,7 @@ interface BowmarkProviders {
   archipelago: BowmarkProvider_archipelago.Unit;
   archive_org: BowmarkProvider_archive_org.Unit;
   arketa: BowmarkProvider_arketa.Unit;
+  arthur_loyd: BowmarkProvider_arthur_loyd.Unit;
   article_com: BowmarkProvider_article_com.Unit;
   artificialanalysis_ai: BowmarkProvider_artificialanalysis_ai.Unit;
   artpix3d: BowmarkProvider_artpix3d.Unit;

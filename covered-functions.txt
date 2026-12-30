@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,511 sites, generated 2026-12-30.
+# Every website Bowmark covers and the functions it has: 186,514 sites, generated 2026-12-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -56,7 +56,6 @@
 = 02346375 ask_hey#a41ca337 chain_overview#fd7304cf explain_fact#305dbf9d find_projects#1d248d88 get_changes#a4f39539 get_contract#c2edcc11 get_evidence#b3c2c20e get_project_snapshot#a923cbf8 get_project_timeline#7a95cc1c get_token_market#a5022df0 get_v4_hook#4630b449 market_integrity#a923cbf8 project_diff#eb012b30 research_answer#9bfcc9e6
 = 023f6c62 compare_products#8c6a78ca estimate_trade_in#3273426f find_product_nearby#fd5f29fe find_stores#fbaac76c get_installment_options#016324b7 get_product#50bff189 get_promotions#a6449078 list_categories#a6449078 search_products#1d463f73
 = 02454cfd get_borrow_quote#5ce9aad2 get_buy_with_loan_quote#797d62e2 get_collection_lending_stats#da7b9954 get_collection_market#8cad3050 get_floor_price_history#cd7dc9cc get_lender_returns#6adda08b get_lending_guide#5b79175d get_lending_market_overview#0645dd2f get_nft_market#6c555b18 get_supported_markets#d7006e3c get_top_bid_history#5dc2b667 get_top_lenders#7694162d get_wallet_holdings#c545e422 list_borrower_loans#6d78c8fe list_borrowing_opportunities#a115591c list_cheapest_for_sale#3b5d1aa3 list_lender_loans#2c722a57 list_lending_opportunities#08e4d573 list_loan_offers#519981f3 list_recent_sales#72c9de14 list_top_collections#438262a1 list_trade_in_requests#1656c9e4 search_gondi#e5c7df06
-= 025a440c bookmarkGame cancelChallenge challengeAi challengePlayer createOpenChallenge createStudy exploreLichessOpening exploreMastersOpening explorePlayerOpenings exportBroadcastGames exportGame exportStudy followPlayer getAccount getBroadcast getCloudEval getCrosstable getCurrentGame getDailyPuzzle getFidePlayer getOnlineStatus getPuzzle getPuzzleDashboard getRandomPuzzle getSwissTournament getTablebase getTeam getTournament getTournamentResults getTvGame getUser getUserActivity getUserPerformance getUserRatingHistory importGame importPgnToStudy joinTeam joinTournament leaveTeam listBookmarkedGames listBroadcastPlayers listBroadcasts listChallenges listFollowing listLiveStreamers listOngoingGames listSimuls listTeamMembers listTeamTournaments listTournaments listTvChannels listUserGames listUserStudies listUserTeams makeMove offerDraw resignGame respondToChallenge searchBroadcasts searchFidePlayers searchPlayers searchTeams seekGame sendMessage topPlayers unfollowPlayer withdrawFromTournament
 = 025bfdc2 fetch#c730632d get_property_details#426e96a4 search#a19d3d36 search_properties#ccb3ea8d want_to_talk#99b88f29
 = 026dc09b search_forum#33e3fc5b
 = 02827efe get_product#57aaf816 lookup_catalog#52b835ba search_catalog#84072ade
@@ -1472,6 +1471,7 @@
 = 3aa5934d query_docs_filesystem_kraken_developers#1c279d62 search_kraken_developers#58af85d0 submit_feedback#7fd329e5
 = 3ac52c61 getAgency getAgent getProject getProperty getServiceProvider listAgencyProperties listAgentProperties listAreas listLocations listPlotAreas listProjectProperties listSearchFilters listServiceCategories listServiceProviders listSimilarProperties listTopAgencies searchAgencies searchProjects searchProperties
 = 3ad024b5 affordability_calculator#f01605e4 area_facts#0e251d12 buying_costs#6100fdbb buying_guides#86fe3c09 find_builders#e62dacab find_schools#c48b4e7d get_development#343c7401 get_home#d3138c42 mortgage_calculator#7641c1bb mortgage_rates#d436f782 new_build_premium#e3dd0cd0 scheme_eligibility#787b028c search_developments#0f162dbe search_homes#e3c6a3c6 stamp_duty_calculator#9cfaa1e6
+= 3ad28fde addToDictionary checkGrammar countWords createDocument deleteDocument detectAI detectPlagiarism detectTone getAccount getDocument getPersonalDictionary humanize listDocuments listGoals listPlans paraphrase removeFromDictionary setGoals updateProfile
 = 3ad6ef02 browse_by_topic#ac6b799c get_article#2860c454 get_site_info#99a82ecf list_courses#99a82ecf search_happiness_content#a0cd3351
 = 3ae22491 findLocalOffice
 = 3af17ec5 find_similar#19bcece6 get_case_contents#ef44735d get_item#2b4bcf00 get_market_price#0787dd5c get_price_history#438cf938 search_items#7b483773
@@ -3746,6 +3746,7 @@
 = 980f717a get_order_url#57421579 get_quote#57421579 search_areas#a53a4f55 search_industries#0920321f
 = 9811d845 abort_multipart_upload#0a676330 accept_extension#bd15a981 accept_request#14b2dd70 add_document#6b720520 add_widget_domain#ac444813 archive_live_event#21b4f824 book_dj#fc6d1d32 bulk_update_tasks#4d3ab20e cancel_extension#2ecf27a2 cancel_live_event#21b4f824 cancel_paylink#76fed4e6 change_handle#0876b425 check_dj_link#0bea6fd9 check_handle#cdcab5e6 choose_integration_calendar#da298002 claim_dj_link#45c6b07b claim_invitation#5cd43699 complete_multipart_upload#78c59c91 complete_task#21b4f824 convert_document#4ca54f4d create_busy_block#c07846a1 create_calendar_feed#fecd4e9f create_gear_category#bb3c56d4 create_gear_item#ebd7d7f2 create_live_event#af116f66 create_mix#af116f66 create_paylink#0557a8a6 create_post#17742249 create_sourced_booking#cef35a43 create_task#918c0e0b create_task_category#4e8e9b33 create_task_view#779a50b0 decline_extension#2ecf27a2 decline_request#31c2596c delete_busy_block#21b4f824 delete_file#0a676330 delete_gear_category#21b4f824 delete_gear_item#21b4f824 delete_live_event#21b4f824 delete_mix#21b4f824 delete_post#21b4f824 delete_task#21b4f824 delete_task_category#21b4f824 delete_task_view#a81bf580 disconnect_integration#1adf435f edit_document#5e26e844 edit_offer#700b9257 export_calendar#a95f5222 export_gear#a95f5222 get_account#a95f5222 get_account_billing#a95f5222 get_analytics#e2b652eb get_availability#9f092507 get_booking_client#2cb03665 get_booking_event#dc4984aa get_booking_invitation#2d8c96e6 get_booking_overview#a95f5222 get_booking_proposal#2aeb9af3 get_calendar_block#ebb395fb get_calendar_days#7493a602 get_calendar_feed#a95f5222 get_cancel_link#2aeb9af3 get_checkout_link#2aeb9af3 get_conversation#3c2329a7 get_dj#8d8ce2dc get_dj_content#2b658e6a get_file#d1cbfb18 get_file_view_link#d1cbfb18 get_gear_item#ebb395fb get_gear_qr#ebb395fb get_gear_summary#a95f5222 get_link#ae567213 get_live_event#ebb395fb get_location#5af066a0 get_me#a95f5222 get_mix#ebb395fb get_offer_defaults#a95f5222 get_pay_link#82a32129 get_paylink#b0cf79c0 get_payment#82a32129 get_payout_setup#a95f5222 get_payout_summary#a95f5222 get_post#ebb395fb get_profile#a95f5222 get_received_payment#82a32129 get_reference#6196bc6b get_refund_link#9fbd50c6 get_review_summary#a95f5222 get_task#ebb395fb get_task_summary#a95f5222 get_transfer#a750b2cd get_travel_estimate#60aa3e8e get_upload_link#24e8a5bc import_file#44a93201 import_soundcloud#a4dd1018 list_booking_clients#0b6439a5 list_booking_events#c7ce08bf list_booking_proposals#d26f8080 list_booking_reviews#7c79fd9f list_calendar_blocks#d59adf29 list_calendar_events#2533deaa list_conversations#bd0d3d0d list_document_templates#a95f5222 list_gear#ad91a5ba list_gear_categories#a95f5222 list_integration_calendars#bbd8a464 list_integrations#a95f5222 list_live_events#a95f5222 list_locations#daea6ffc list_messages#b57a281f list_mixes#a95f5222 list_paylinks#7283fed4 list_payments#7283fed4 list_pending_reviews#7283fed4 list_posts#a95f5222 list_received_payments#7283fed4 list_reference#c82098f6 list_soundcloud_tracks#5445ae69 list_task_categories#a95f5222 list_task_views#a95f5222 list_tasks#99a18cf5 list_transfers#7283fed4 list_widget_domains#a95f5222 mark_conversation_read#98cb752c move_task#69bcb943 pin_post#25c5dedd preview_booking_request#efa662a8 preview_live_event#a81bf580 publish_live_event#21b4f824 reject_offer#31c2596c release_dj_link#17742249 remove_document#eeba8f67 remove_widget_domain#a81bf580 reopen_task#21b4f824 reorder_gear_categories#5bf76e4c reorder_mixes#4d3ab20e reorder_task_categories#62daa565 reorder_task_views#4fb9526f request_booking#5f75cfa9 request_extension#f055600a resolve_gear_code#adb4e40f restore_busy_block#a81bf580 restore_gear_item#a81bf580 restore_post#a81bf580 restore_task#a81bf580 review_booking#09734005 revoke_link#beff4b9e rotate_calendar_feed#fecd4e9f search#8fc3a181 search_djs#90296985 send_message#055a7efc send_offer#14b2dd70 send_paylink#76fed4e6 set_avatar#24207bb3 set_cover#24207bb3 set_import_busy#189fae9d set_offer_defaults#17742249 set_profile_tags#622c43bd set_service_areas#34965544 set_task_reminders#95e5dee7 set_vocabulary#7156a56b skip_busy_occurrence#90bc34a4 start_conversation#db1ceb34 start_multipart_upload#60f2c776 sync_integration#1adf435f unpublish_live_event#21b4f824 update_busy_block#21b4f824 update_gear_category#e4e41a04 update_gear_item#a91021be update_live_event#21b4f824 update_mix#21b4f824 update_post#21b4f824 update_profile#17742249 update_task#2262a465 update_task_category#ad8914a1 update_task_view#9d50f59a whats_next#aa007c6f withdraw_booking#31c2596c
 = 9811fd52 configureRing getProduct searchProducts
+= 98132774 bookmarkGame createOpenChallenge exploreLichessOpening exploreMastersOpening explorePlayerOpenings exportBroadcastGames exportGame exportStudy followPlayer getBroadcast getCloudEval getCrosstable getCurrentGame getDailyPuzzle getFidePlayer getOnlineStatus getPuzzle getPuzzleDashboard getRandomPuzzle getSwissTournament getTablebase getTeam getTournament getTournamentResults getTvGame getUser getUserActivity getUserPerformance getUserRatingHistory importGame joinTeam leaveTeam listBroadcastPlayers listBroadcasts listLiveStreamers listSimuls listTeamMembers listTeamTournaments listTournaments listTvChannels listUserGames listUserStudies searchBroadcasts searchFidePlayers searchPlayers searchTeams sendMessage topPlayers unfollowPlayer
 = 98148845 afs_delete#e146df61 afs_exec#28ea2c61 afs_explain#83e463d9 afs_list#8e297921 afs_read#feba7b03 afs_search#84f408f8 afs_stat#9556b30e afs_write#4ab361f1 get_content#306067db list_content#d0085adf search_content#b06a668d
 = 9814f70e getDigitalProduct getRestaurant listAreas listDigitalCategories listRestaurants searchDigitalProducts searchRestaurants
 = 981708b7 get_car_details#a9935583 get_filters#88c4f1d1 get_rental_terms#bc8180f6 search_cars#3879424f search_locations#0038876c
@@ -4883,6 +4884,7 @@
 = c56ec42c getCachedCurrency#36bfe66c getDeliveryTime#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c getWebHomeContent#59bd3a5e listAreas#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listDeliveryTimes#36bfe66c listDiscoveryList#d9946b96 listPickupLocations#c8bb71b4 listSections#1729a73e read#13a697cf resolveUrl#2ae161e6 searchProducts#18f5140f searchViewMoreFilter#b5c6d43a
 = c574c10f getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#0d535472 resolveUrl#2ae161e6 searchProducts#5ac04471
 = c578401b connect_gut_log#99a82ecf find_products#8c6b6c88 get_condition#67b4d367 get_microbe#c28e2559 get_product#fc19a172 search#d3cd48f7
+= c5902ce4 findLocations getListing searchListings
 = c59a8a68 answer_sources#c34f5ef8 auction_history#2e95e99a class_races#88f9a370 collection_gap#1d0cc546 completion_progress#84691b30 coverage#74f382c8 ecosystem_projects#a6b7bd8e entity_relations#3fed8c71 everloot_plan#32320029 fetch#4755e086 get_by_name#b9c3fe32 get_entity#a30338a6 gold_ledger#534c01d9 guild_board#b0077a98 guild_rankings#98b04351 guild_search#cedd6e28 item_categories#a9be3485 item_page#9b1e943e market_value#2e95e99a npc_page#7aefb30f object_page#c319f5a0 population#11c1aab8 profession_path#77ec2777 quest_page#30abe974 recent_changes#206a9d9c recipe_thresholds#9f2dc5ed search#af4ee95c search_knowledge#bbbdd983 talent_plan#9549b565 talent_tree#4da482f7 vendor_page#dd4c2c04 world_map_near#cd8d632d
 = c5b12f68 hent_aksjonarer#05f68ca2 hent_efaktura_status#46dfc874 hent_eierkart#611048d6 hent_regnskap#c7b94c87 hent_roller#46dfc874 hent_selskap#46dfc874 hent_underenheter#46dfc874 sok_selskap#1487ac00 toppliste#73be946e
 = c5c6c7ad get_remote_job#0ee594aa search_remote_jobs#2fac804e
@@ -5606,7 +5608,6 @@
 = e488ee7c getAmGetGdprPolicyText#450f3084 getCustomform#e6ddc275 getDataServicesMagentoExtensionContext#36bfe66c getDataServicesStoreConfigurationContext#36bfe66c getDataServicesStorefrontInstanceContext#36bfe66c getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c getStoreLocationsGeoJson#f1f45c56 listAmGetGdprConsents#55cf719b listAmStoreLocatorAttributesToFilter#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listCustomforms#960a807f listPickupLocations#c8bb71b4 listXsearchBestsellerProducts#5966bae8 read#85d22768 resolveUrl#2ae161e6 searchAmStoreLocations#d9a58968 searchProducts#5ac04471 searchTerm#11d4a158 searchXsearchBlogs#c699f635 searchXsearchBrands#d4a10546
 = e4b1ca31 create_notarization_order#fcb3be79
 = e4c2d900 get_article#56ba2d57 get_product#56ba2d57 get_recipe#56ba2d57 list_articles#a6449078 list_recipes#a6449078 search_products#8843cd0d
-= e4d57c53 addToDictionary checkGrammar countWords createDocument deleteDocument detectAI detectPlagiarism detectTone getAccount getDocument humanize listDocuments listGoals listPlans paraphrase removeFromDictionary setGoals
 = e4ddca79 get_request_form#ffddb0ea get_service_form#2a227b3b list_services#daea6ffc save_request#94f60a50 search_city#c8b8e835 search_post#dc0cc996
 = e4e6bd97 getClientRelease getGameOptions
 = e4f19e50 audit_palette#6f243529 build_system#b3e27769 check_contrast#eb653a6e check_gamut#b9cc6d41 compare_colors#80838fe9 convert_color#67b4a2bd export_tokens#7ee52210 find_colors#25114cdd fix_contrast#0d036a14 generate_palette#0ee8e178 generate_scale#b9cc6d41 harmonies#c17be625 make_gradient#2767c05b mix_colors#170ed10c nearest_names#cbbbe566 parse_color#5c32f0b4 simulate_cvd#c1205c6a tints_shades#895d9eef
@@ -57767,6 +57768,7 @@ arthubkauppa.myshopify.com	a9af6443
 arthur-aston.com	bbc58b40
 arthur-ford.com	97e5c747
 arthur-lee-land.myshopify.com	a9af6443
+arthur-loyd.com	c5902ce4
 arthur.fr	bbc58b40
 arthurbales.co.za	bb34c1bd
 arthurbryantsbbq.myshopify.com	a9af6443
@@ -101120,7 +101122,7 @@ gramicci.co.uk	e6c30c75
 gramicci.com	97e5c747
 gramicci.myshopify.com	a9af6443
 grammar.hu	bb34c1bd
-grammarly.com	e4d57c53
+grammarly.com	3ad28fde
 grammascutters.com	bb34c1bd
 grammaslittlehelper.myshopify.com	a9af6443
 grammys-attic-design.myshopify.com	a9af6443
@@ -121583,7 +121585,7 @@ licentiepromo.be	bb34c1bd
 lichcards.nl	bbc58b40
 lichen.pl	05a9bb9e
 lichenwoodgames.myshopify.com	a9af6443
-lichess.org	025a440c
+lichess.org	98132774
 licht-geluid.nl	05a9bb9e
 lichtbild.com	39db30f5
 lichttechnik24.de	bbc58b40
@@ -157305,6 +157307,7 @@ salon-karizma-boutique.myshopify.com	a9af6443
 salon-tournier.myshopify.com	a9af6443
 salon-you-inc.myshopify.com	a9af6443
 salon179-shop.myshopify.com	a9af6443
+salon500.co.za	da39a3ee
 salonbosman.shop	bbc58b40
 salonbutterfly.com	bb34c1bd
 saloncarinashop.myshopify.com	a9af6443
@@ -164176,6 +164179,7 @@ smapp.pro	05a9bb9e
 smappliance.com	bbc58b40
 smar-creates.myshopify.com	a9af6443
 smard.art	bbc58b40
+smarsjewelry.com	da39a3ee
 smart-a-style-shop.myshopify.com	a9af6443
 smart-age-verification.myshopify.com	a9af6443
 smart-auto.shop	bb34c1bd

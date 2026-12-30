@@ -2362,7 +2362,7 @@ if (state === "NY" && houseNumber) {
     });
     const DEAD = /withdraw|denied|deni|expired|abandon|cancel|revok|surrender|closed/i;
     const atAddress = (res.rows ?? []).filter((r) => sameAddress(String(r.actual_address_of_premises ?? ""), address) && !DEAD.test(String(r.status ?? "")));
-    const mine = atAddress.filter((r) => sameName(r.dba ?? "", company) || sameName(r.legalname ?? "", company));
+    const mine = atAddress.filter((r) => sameNameHere(r.dba ?? "", company, address, town) || sameName(r.legalname ?? "", company));
     // A legal name often shares only the trade name's one distinctive word ("Sushi Nagi" is run by
     // "Nagi Group Inc"): that is a possible same operator, never a previous tenant and never a match.
     // Generic words, the street and town of the address itself ("Bedford Pub" vs "Bedford Ave Liquors"),
@@ -2426,7 +2426,8 @@ if (state === "NY" && !owner && houseNumber) {
     }));
     // Without a ZIP the same street address stands in many towns, so the town has to agree.
     const atAddress = [...pending, ...active].filter((r) => sameAddress(r.PremiseAddress1 ?? "", address) && (zip || fold(r.PremiseCity).trim() === town));
-    const named = atAddress.filter((r) => [r.PremiseDBA, r.PremiseName].some((n) => n && sameName(n, company)) || nyLegalHere.some((n) => sameLegal(n, r.PremiseName)));
+    // At this street address the sign name may run longer than the asked one ("Lungi Bar & Restaurant").
+    const named = atAddress.filter((r) => [r.PremiseDBA, r.PremiseName].some((n) => n && sameNameHere(n, company, address, town)) || nyLegalHere.some((n) => sameLegal(n, r.PremiseName)));
     const mine = atAddress.filter((r) => named.some((n) => n === r || sameLegal(n.PremiseName, r.PremiseName)));
     // "LAST, FIRST MIDDLE;...". A principal can also be a company (often written "NAME, ENTITY") or a
     // trust ("... TRUS, ..."), neither of which is a person.

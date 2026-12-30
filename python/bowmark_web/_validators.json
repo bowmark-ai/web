@@ -1,5 +1,5 @@
 {
-  "version": "a3b150ea7789045f58ea7eb71632dd2feb1287f7d34a985ebce43632986c5dc4",
+  "version": "120f1330d72892e6cc7ae074628be49623023a1816e4795d09ed1f226541bdae",
   "units": {
     "address_validation": {
       "defs": {
@@ -26105,6 +26105,133 @@
         "confirmSignup": "afe2b6db22da66f5"
       }
     },
+    "providers.arthur_loyd": {
+      "defs": {},
+      "functions": {
+        "findLocations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchListings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "propertyType",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "offices"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "retail"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "industrial"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "logistics"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "land"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "coworking"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "business"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "transaction",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "rent"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "sale"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "transfer"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "location",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getListing": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findLocations": "c29eea1f3868b0f3",
+        "searchListings": "6398c166a903abbc",
+        "getListing": "f1b9fa2333ea1355"
+      }
+    },
     "providers.article_com": {
       "defs": {
         "ArticleComSiteBloomreachProductSearchWhere": {
@@ -33264,25 +33391,25 @@
         ]
       },
       "digests": {
-        "getAccountProfile": "f27b1f7ccec846c3",
-        "listSavedItems": "5b9fcb6b0721a816",
-        "getRewards": "d3bf91809a1346db",
-        "getCart": "bf42cfea5dcb7551",
-        "getOrder": "c6513fb79f30cfd6",
-        "listOrders": "005013c734cc7f1e",
-        "getTradeInQuote": "dc6be9ef36458049",
-        "listOpenBoxOffers": "6f2db19317bb22b5",
-        "browseCategory": "f55e84ea485d345f",
-        "findStores": "a5a1eb0d08d9addf",
-        "getProductQuestions": "cbcff3d18b5b9c2e",
-        "getProductReviews": "0066357adc694938",
-        "listCategories": "6565c937bc73ec73",
-        "listDeals": "eeae053cd8b0e61b",
-        "getStore": "d4480585c9689dee",
-        "search": "bc0afbc54ff3c0c0",
-        "getProduct": "51a85c616e2cdf7c",
-        "signup": "50494e79b1ddf799",
-        "confirmSignup": "df2f0ff64575e7ba"
+        "getAccountProfile": "8e74e57cbdb63426",
+        "listSavedItems": "54762a7628df3acb",
+        "getRewards": "73cb615d09527271",
+        "getCart": "864fe990de01af90",
+        "getOrder": "87f8d1a1043cf9ac",
+        "listOrders": "fc3682bffd9bec9d",
+        "getTradeInQuote": "d2bf31054e1ecf72",
+        "listOpenBoxOffers": "4ed5f05a08dbd7b5",
+        "browseCategory": "81b84982507ca09e",
+        "findStores": "711bc171e8cd1165",
+        "getProductQuestions": "1cf69436dfb658c4",
+        "getProductReviews": "020e7cfa79df8cff",
+        "listCategories": "f2f68ff0f82c50c4",
+        "listDeals": "ce5c40a3785fdf48",
+        "getStore": "1697f0ee377f4ff5",
+        "search": "78f09173cb498f8b",
+        "getProduct": "b00a30b0ca0fd13e",
+        "signup": "3d137f3aea5a1c1f",
+        "confirmSignup": "1b73a3ca9b9c3d2c"
       }
     },
     "providers.bestbuy_ca": {
@@ -126612,6 +126739,18 @@
               "optional": false
             }
           ]
+        },
+        "UpdateProfileArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
@@ -126822,6 +126961,56 @@
             "optional": true
           }
         ],
+        "getPersonalDictionary": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "updateProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "UpdateProfileArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getDocument": [
           {
             "name": "args",
@@ -126959,25 +127148,27 @@
         ]
       },
       "digests": {
-        "checkGrammar": "ea664afaa34b5b1f",
-        "countWords": "9f47e0ad67e824e5",
-        "detectAI": "428a52c67e6be84d",
-        "detectPlagiarism": "8a53620e4fec8074",
-        "humanize": "09f1c2b200460e88",
-        "detectTone": "4d0c06210e611aae",
-        "paraphrase": "6fb64a258744028e",
-        "createDocument": "b5d72d5cd6b37510",
-        "deleteDocument": "4dcd557e7f7948b2",
-        "addToDictionary": "a58f8f8acdbba362",
-        "removeFromDictionary": "7d3a355bd210917d",
-        "getAccount": "9658dec14e75260e",
-        "getDocument": "196b130d3cfd9cce",
-        "listDocuments": "1217ae8debc641d6",
-        "listGoals": "e0a8095c419a5644",
-        "setGoals": "c5a4d591516aa76e",
-        "listPlans": "eb7a1e3c1df66c80",
-        "signup": "a15f1c6ab31acdaa",
-        "confirmSignup": "9ea2aa4543dbfcca"
+        "checkGrammar": "1c6d8993d79b9c4a",
+        "countWords": "1c1b7ac0d6463355",
+        "detectAI": "3aa331fb53cd846b",
+        "detectPlagiarism": "32eccc375afd44e7",
+        "humanize": "367c9721a9dd3b5d",
+        "detectTone": "377debbe57f5f0b9",
+        "paraphrase": "35ab5c17db63edef",
+        "createDocument": "1fe75a043fb2b099",
+        "deleteDocument": "75994579cf351315",
+        "addToDictionary": "9fd181e45a2ef0bc",
+        "removeFromDictionary": "851cb38b6908a62e",
+        "getAccount": "46c6329a86ce2e9a",
+        "getPersonalDictionary": "7e2ae9d71dad1b0d",
+        "updateProfile": "d7b336b60392eeed",
+        "getDocument": "627eb1090296b496",
+        "listDocuments": "d2d4559099041bd6",
+        "listGoals": "6093fb892f23b74c",
+        "setGoals": "d2df9de77db99932",
+        "listPlans": "33d5467a43d77fe3",
+        "signup": "73b8a5a45f4d899b",
+        "confirmSignup": "d56c18c6f70422fa"
       }
     },
     "providers.grandwelcome": {
@@ -165593,133 +165784,6 @@
             }
           ]
         },
-        "ChallengeAiArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "level",
-              "schema": {
-                "k": "number"
-              },
-              "optional": true
-            },
-            {
-              "name": "clockLimit",
-              "schema": {
-                "k": "number"
-              },
-              "optional": true
-            },
-            {
-              "name": "clockIncrement",
-              "schema": {
-                "k": "number"
-              },
-              "optional": true
-            },
-            {
-              "name": "color",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "white"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "black"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "random"
-                  }
-                ]
-              },
-              "optional": true
-            }
-          ]
-        },
-        "ChallengeIdArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "challengeId",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            }
-          ]
-        },
-        "ChallengePlayerArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "username",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "clockLimit",
-              "schema": {
-                "k": "number"
-              },
-              "optional": true
-            },
-            {
-              "name": "clockIncrement",
-              "schema": {
-                "k": "number"
-              },
-              "optional": true
-            },
-            {
-              "name": "days",
-              "schema": {
-                "k": "number"
-              },
-              "optional": true
-            },
-            {
-              "name": "rated",
-              "schema": {
-                "k": "boolean"
-              },
-              "optional": true
-            },
-            {
-              "name": "color",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "white"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "black"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "random"
-                  }
-                ]
-              },
-              "optional": true
-            },
-            {
-              "name": "variant",
-              "schema": {
-                "k": "string"
-              },
-              "optional": true
-            }
-          ]
-        },
         "CloudEvalArgs": {
           "k": "object",
           "props": [
@@ -165753,39 +165817,6 @@
               "name": "clockIncrement",
               "schema": {
                 "k": "number"
-              },
-              "optional": true
-            }
-          ]
-        },
-        "CreateStudyArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "name",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "visibility",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "public"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "unlisted"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "private"
-                  }
-                ]
               },
               "optional": true
             }
@@ -165906,32 +165937,6 @@
             }
           ]
         },
-        "ImportPgnToStudyArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "studyId",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "pgn",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "name",
-              "schema": {
-                "k": "string"
-              },
-              "optional": true
-            }
-          ]
-        },
         "JoinTeamArgs": {
           "k": "object",
           "props": [
@@ -165944,32 +165949,6 @@
             },
             {
               "name": "message",
-              "schema": {
-                "k": "string"
-              },
-              "optional": true
-            }
-          ]
-        },
-        "JoinTournamentArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "tournamentId",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "password",
-              "schema": {
-                "k": "string"
-              },
-              "optional": true
-            },
-            {
-              "name": "team",
               "schema": {
                 "k": "string"
               },
@@ -166166,25 +166145,6 @@
             }
           ]
         },
-        "ListBookmarkedGamesArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "limit",
-              "schema": {
-                "k": "number"
-              },
-              "optional": true
-            },
-            {
-              "name": "after",
-              "schema": {
-                "k": "string"
-              },
-              "optional": true
-            }
-          ]
-        },
         "ListUserGamesArgs": {
           "k": "object",
           "props": [
@@ -166199,44 +166159,6 @@
               "name": "limit",
               "schema": {
                 "k": "number"
-              },
-              "optional": true
-            }
-          ]
-        },
-        "ListUserTeamsArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "username",
-              "schema": {
-                "k": "string"
-              },
-              "optional": true
-            }
-          ]
-        },
-        "MakeMoveArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "gameId",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "move",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "offeringDraw",
-              "schema": {
-                "k": "boolean"
               },
               "optional": true
             }
@@ -166263,35 +166185,6 @@
               "name": "topGames",
               "schema": {
                 "k": "number"
-              },
-              "optional": true
-            }
-          ]
-        },
-        "OfferDrawArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "gameId",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "answer",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "yes"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "no"
-                  }
-                ]
               },
               "optional": true
             }
@@ -166377,47 +166270,6 @@
             }
           ]
         },
-        "ResignGameArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "gameId",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            }
-          ]
-        },
-        "RespondToChallengeArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "challengeId",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "action",
-              "schema": {
-                "k": "union",
-                "of": [
-                  {
-                    "k": "literal",
-                    "v": "accept"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "decline"
-                  }
-                ]
-              },
-              "optional": true
-            }
-          ]
-        },
         "SearchBroadcastsArgs": {
           "k": "object",
           "props": [
@@ -166475,39 +166327,6 @@
               "name": "page",
               "schema": {
                 "k": "number"
-              },
-              "optional": true
-            }
-          ]
-        },
-        "SeekGameArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "days",
-              "schema": {
-                "k": "number"
-              },
-              "optional": true
-            },
-            {
-              "name": "rated",
-              "schema": {
-                "k": "boolean"
-              },
-              "optional": true
-            },
-            {
-              "name": "variant",
-              "schema": {
-                "k": "string"
-              },
-              "optional": true
-            },
-            {
-              "name": "ratingRange",
-              "schema": {
-                "k": "string"
               },
               "optional": true
             }
@@ -166696,18 +166515,6 @@
           "props": [
             {
               "name": "id",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            }
-          ]
-        },
-        "TournamentRefArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "tournamentId",
               "schema": {
                 "k": "string"
               },
@@ -167050,98 +166857,6 @@
             "optional": false
           }
         ],
-        "getAccount": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "listUserTeams": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "ListUserTeamsArgs"
-            },
-            "optional": true
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "listOngoingGames": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "listChallenges": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
         "followPlayer": [
           {
             "name": "args",
@@ -167177,64 +166892,6 @@
             "schema": {
               "k": "ref",
               "name": "FollowPlayerArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "cancelChallenge": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "ChallengeIdArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "respondToChallenge": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "RespondToChallengeArgs"
             },
             "optional": false
           },
@@ -167316,85 +166973,6 @@
             "optional": true
           }
         ],
-        "seekGame": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "SeekGameArgs"
-            },
-            "optional": true
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "listFollowing": [
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "listBookmarkedGames": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "ListBookmarkedGamesArgs"
-            },
-            "optional": true
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
         "sendMessage": [
           {
             "name": "args",
@@ -167430,267 +167008,6 @@
             "schema": {
               "k": "ref",
               "name": "BookmarkGameArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "challengePlayer": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "ChallengePlayerArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "joinTournament": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "JoinTournamentArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "withdrawFromTournament": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "TournamentRefArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "createStudy": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "CreateStudyArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "importPgnToStudy": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "ImportPgnToStudyArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "challengeAi": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "ChallengeAiArgs"
-            },
-            "optional": true
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "makeMove": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "MakeMoveArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "offerDraw": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "OfferDrawArgs"
-            },
-            "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
-            },
-            "optional": true
-          }
-        ],
-        "resignGame": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "ResignGameArgs"
             },
             "optional": false
           },
@@ -167915,75 +167232,57 @@
         ]
       },
       "digests": {
-        "getUserPerformance": "729c0edc9779c996",
-        "getUserActivity": "90e1b935749852fa",
-        "getCloudEval": "7b0f393763eff004",
-        "exploreMastersOpening": "2996066734cbc1ee",
-        "exploreLichessOpening": "96417a2d5a4c890b",
-        "explorePlayerOpenings": "b1380a784bfbc1be",
-        "getTablebase": "4a3d1a3c51cdc5f9",
-        "listTournaments": "1f28c96bfde0fcd2",
-        "getTournament": "9c528af300a039ec",
-        "getTournamentResults": "71794776edb4b3b7",
-        "searchTeams": "9fed9ed4dde60810",
-        "listTvChannels": "6bd552fb4bb02617",
-        "listSimuls": "86297b3d37430dfc",
-        "listLiveStreamers": "fb78614220d9d6d8",
-        "listTeamTournaments": "2f962c065ebcdfd8",
-        "getSwissTournament": "79623a9ecada059c",
-        "getTeam": "b88408fee2758445",
-        "getRandomPuzzle": "ae68fd175acef879",
-        "getPuzzle": "72931261e31cdb59",
-        "getCurrentGame": "1c19cea4aa265053",
-        "getOnlineStatus": "0326cba08ec79273",
-        "getUserRatingHistory": "e09fe4e14e70f8ae",
-        "listUserGames": "cd5b392619eb0569",
-        "searchPlayers": "38af99a04fabfa81",
-        "getUser": "3cd8bdfd67f7bdde",
-        "getAccount": "e1d7752852b9d031",
-        "listUserTeams": "51ad7e59a0c79d3f",
-        "listOngoingGames": "0656df09056a549a",
-        "listChallenges": "d69d1a94f787bd49",
-        "followPlayer": "58a2a7774eca5b78",
-        "unfollowPlayer": "58a2a7774eca5b78",
-        "cancelChallenge": "ad560deb32fd8500",
-        "respondToChallenge": "164751cedc7836d7",
-        "joinTeam": "aebcdf309f36da9e",
-        "leaveTeam": "af1d9987f7a781ca",
-        "seekGame": "e010f92f34bdb026",
-        "listFollowing": "f4a6395fb4437447",
-        "listBookmarkedGames": "d78f90f1df577e37",
-        "sendMessage": "253d1251c3f7926a",
-        "bookmarkGame": "b220dbcf2b0d0c24",
-        "challengePlayer": "99f16439773a3181",
-        "joinTournament": "d6fe1dd0bdb33400",
-        "withdrawFromTournament": "e028d8199afb6d40",
-        "createStudy": "305c0e379d54771a",
-        "importPgnToStudy": "ac2a16049cbb9f52",
-        "challengeAi": "0fbfeff0dda36e87",
-        "makeMove": "abc82919acbec964",
-        "offerDraw": "5217d3e4e949b0c0",
-        "resignGame": "b07b5d7bd88f2145",
-        "getPuzzleDashboard": "836419587460afb3",
-        "topPlayers": "0a093f077cddb45f",
-        "exportGame": "3246b1276a9485cb",
-        "getDailyPuzzle": "b9191f2797e42d35",
-        "listBroadcasts": "5c70c90bbb7bf6b4",
-        "searchBroadcasts": "1368c7657e2d013d",
-        "getBroadcast": "1e3deb6bbfb0988a",
-        "exportBroadcastGames": "1ad531b65ca274cd",
-        "searchFidePlayers": "728a49a84a8d5570",
-        "getFidePlayer": "97ec8b1c2ffb7ae8",
-        "listBroadcastPlayers": "ceac47d9b6c0ac8a",
-        "listTeamMembers": "b2502099b7692c4d",
-        "getTvGame": "0b6e6ce3e196c75e",
-        "listUserStudies": "6de57091c1a8e79a",
-        "createOpenChallenge": "2a758bdaf282ca14",
-        "exportStudy": "67bb17aeaeee3edf",
-        "importGame": "be50c6602f0b254d",
-        "getCrosstable": "6a5bc523a46b831d",
-        "signup": "c90ecbec3458febf",
-        "confirmSignup": "a9f84c1e876447ff"
+        "getUserPerformance": "e84eabba3235effb",
+        "getUserActivity": "99f9357ea2e8674f",
+        "getCloudEval": "51959bfda7b7a7ad",
+        "exploreMastersOpening": "c760a848947dd203",
+        "exploreLichessOpening": "bce0403a25a49dae",
+        "explorePlayerOpenings": "3730d54cdad80998",
+        "getTablebase": "762dfaa21e2d0faa",
+        "listTournaments": "9aa0d16d2d136657",
+        "getTournament": "76377dc7f7231a36",
+        "getTournamentResults": "d94ef4bc60d87858",
+        "searchTeams": "e2054429bad7e09a",
+        "listTvChannels": "a7df2b1f4286f2eb",
+        "listSimuls": "3d3b3cbae6bab379",
+        "listLiveStreamers": "9f9f072d905f12ee",
+        "listTeamTournaments": "747fe338853f1e5d",
+        "getSwissTournament": "04e353f76e0bddbe",
+        "getTeam": "251db6264f22c1ad",
+        "getRandomPuzzle": "0f4e041c2020470a",
+        "getPuzzle": "d2c1ceb5d091f38b",
+        "getCurrentGame": "b110dec4b1f4ab8c",
+        "getOnlineStatus": "7a3a0f23f43f5c1e",
+        "getUserRatingHistory": "a310739b74ca188f",
+        "listUserGames": "651349cd0ece4e06",
+        "searchPlayers": "3cf77c2577d9b851",
+        "getUser": "26508d984dc9df67",
+        "followPlayer": "28b17295ad03ff30",
+        "unfollowPlayer": "28b17295ad03ff30",
+        "joinTeam": "aa5668689b77f393",
+        "leaveTeam": "111e44eeb4ac1e13",
+        "sendMessage": "7bad129a5cd94cdc",
+        "bookmarkGame": "d6eb1b4dd5755998",
+        "getPuzzleDashboard": "ad21d88bef0f5657",
+        "topPlayers": "8ac76511346dd96e",
+        "exportGame": "117328f8cf323d02",
+        "getDailyPuzzle": "563b012558685d0e",
+        "listBroadcasts": "1f067cb5a8363af4",
+        "searchBroadcasts": "3f809003432570b0",
+        "getBroadcast": "25fe849cda76ac0f",
+        "exportBroadcastGames": "30c516d9dc923b1d",
+        "searchFidePlayers": "b76fe3b38668553c",
+        "getFidePlayer": "6317df8bf1905594",
+        "listBroadcastPlayers": "2425ecac11257e9d",
+        "listTeamMembers": "203209c78610d179",
+        "getTvGame": "c2356e6feb434dda",
+        "listUserStudies": "c2ba85ad3b71feb0",
+        "createOpenChallenge": "634b0d393dd7d338",
+        "exportStudy": "d9fb979ffcd39a24",
+        "importGame": "77d92d51dca660fd",
+        "getCrosstable": "0c8aec44264cd070",
+        "signup": "cafb6a8adc3253cf",
+        "confirmSignup": "c3582621d2003e36"
       }
     },
     "providers.lime": {

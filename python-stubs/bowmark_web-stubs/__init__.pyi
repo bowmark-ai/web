@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a3b150ea7789045f58ea7eb71632dd2feb1287f7d34a985ebce43632986c5dc4
-# 103 capabilities, 1374 providers, 8810 typed functions, 20 refused.
+# Manifest version: 120f1330d72892e6cc7ae074628be49623023a1816e4795d09ed1f226541bdae
+# 103 capabilities, 1375 providers, 8797 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -13664,6 +13664,63 @@ class Prv_arketa_confirmSignup_return_u3_Out(TypedDict):
     connection: str | None
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
+
+class Prv_arthur_loyd_findLocations_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_arthur_loyd_ArthurLoydPlaces_Out(TypedDict):
+    results: list[Prv_arthur_loyd_ArthurLoydLocation_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_arthur_loyd_ArthurLoydLocation_Out(TypedDict):
+    location: str
+    name: str
+    categories: list[str]
+
+class Prv_arthur_loyd_searchListings_args_In(TypedDict):
+    propertyType: NotRequired[Literal["offices"] | Literal["retail"] | Literal["industrial"] | Literal["logistics"] | Literal["land"] | Literal["coworking"] | Literal["business"]]
+    transaction: NotRequired[Literal["rent"] | Literal["sale"] | Literal["transfer"]]
+    location: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_arthur_loyd_ArthurLoydPage_Out(TypedDict):
+    results: list[Prv_arthur_loyd_ArthurLoydCard_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_arthur_loyd_ArthurLoydCard_Out(TypedDict):
+    id: str
+    reference: str | None
+    title: str
+    address: str | None
+    surface: str | None
+    prices: list[str]
+    url: str
+    imageUrl: str | None
+
+class Prv_arthur_loyd_ArthurLoydListing_Out(TypedDict):
+    reference: str | None
+    title: str
+    address: str | None
+    price: str | None
+    surface: str | None
+    availability: str | None
+    description: str | None
+    features: list[str]
+    transport: str | None
+    surfaces: list[Mapping[str, str]]
+    latitude: float | None
+    longitude: float | None
+    url: str
+    imageUrls: list[str]
 
 class Prv_article_com_ArticleComSiteReadInput_u0_In(TypedDict):
     thing: Literal["bloomreachProductSearch"]
@@ -61927,6 +61984,16 @@ class Prv_grammarly_GrammarlyAccount_Out(TypedDict):
     plan: str
     confirmed: bool
 
+class Prv_grammarly_PersonalDictionary_Out(TypedDict):
+    words: list[str]
+
+class Prv_grammarly_UpdateProfileArgs_In(TypedDict):
+    name: str
+
+class Prv_grammarly_ProfileUpdated_Out(TypedDict):
+    name: str
+    previousName: str
+
 class Prv_grammarly_GetDocumentArgs_In(TypedDict):
     id: str
 
@@ -80223,48 +80290,6 @@ class Prv_lichess_LichessUser_Out_games_u0_Out(TypedDict):
     loss: float
     draw: float
 
-class Prv_lichess_getAccount_return_Out(TypedDict):
-    account: Prv_lichess_LichessUser_Out
-
-class Prv_lichess_ListUserTeamsArgs_In(TypedDict):
-    username: NotRequired[str]
-
-class Prv_lichess_listUserTeams_return_Out(TypedDict):
-    teams: list[Prv_lichess_LichessTeam_Out]
-
-class Prv_lichess_listOngoingGames_return_Out(TypedDict):
-    games: list[Prv_lichess_LichessOngoingGame_Out]
-
-class Prv_lichess_LichessOngoingGame_Out(TypedDict):
-    id: str
-    url: str
-    color: str | None
-    opponent: str | None
-    opponentRating: float | None
-    speed: str | None
-    variant: str | None
-    rated: bool
-    isMyTurn: bool
-    secondsLeft: float | None
-    lastMove: str | None
-    fen: str | None
-
-class Prv_lichess_listChallenges_return_Out(TypedDict):
-    challenges: list[Prv_lichess_LichessChallenge_Out]
-
-class Prv_lichess_LichessChallenge_Out(TypedDict):
-    id: str
-    url: str
-    status: str | None
-    direction: Literal["in"] | Literal["out"]
-    challenger: str | None
-    opponent: str | None
-    rated: bool
-    speed: str | None
-    variant: str | None
-    timeControl: str | None
-    color: str | None
-
 class Prv_lichess_FollowPlayerArgs_In(TypedDict):
     username: str
 
@@ -80274,22 +80299,6 @@ class Prv_lichess_followPlayer_return_Out(TypedDict):
 
 class Prv_lichess_unfollowPlayer_return_Out(TypedDict):
     username: str
-    ok: Literal[True]
-
-class Prv_lichess_ChallengeIdArgs_In(TypedDict):
-    challengeId: str
-
-class Prv_lichess_cancelChallenge_return_Out(TypedDict):
-    challengeId: str
-    ok: Literal[True]
-
-class Prv_lichess_RespondToChallengeArgs_In(TypedDict):
-    challengeId: str
-    action: NotRequired[Literal["accept"] | Literal["decline"]]
-
-class Prv_lichess_respondToChallenge_return_Out(TypedDict):
-    challengeId: str
-    action: Literal["accept"] | Literal["decline"]
     ok: Literal[True]
 
 class Prv_lichess_JoinTeamArgs_In(TypedDict):
@@ -80307,38 +80316,6 @@ class Prv_lichess_leaveTeam_return_Out(TypedDict):
     teamId: str
     ok: Literal[True]
 
-class Prv_lichess_SeekGameArgs_In(TypedDict):
-    days: NotRequired[float]
-    rated: NotRequired[bool]
-    variant: NotRequired[str]
-    ratingRange: NotRequired[str]
-
-class Prv_lichess_seekGame_return_Out(TypedDict):
-    seekId: str
-    days: float
-    rated: bool
-    ok: Literal[True]
-
-class Prv_lichess_listFollowing_return_Out(TypedDict):
-    players: list[Prv_lichess_LichessUser_Out]
-    coverage: Prv_lichess_ListCoverage_Out
-
-class Prv_lichess_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
-
-class Prv_lichess_ListBookmarkedGamesArgs_In(TypedDict):
-    limit: NotRequired[float]
-    after: NotRequired[str]
-
-class Prv_lichess_listBookmarkedGames_return_Out(TypedDict):
-    games: list[Prv_lichess_LichessGame_Out]
-    coverage: Prv_lichess_ListCoverage_Out
-
 class Prv_lichess_SendMessageArgs_In(TypedDict):
     username: str
     text: str
@@ -80354,99 +80331,6 @@ class Prv_lichess_BookmarkGameArgs_In(TypedDict):
 class Prv_lichess_bookmarkGame_return_Out(TypedDict):
     gameId: str
     bookmarked: bool
-    ok: Literal[True]
-
-class Prv_lichess_ChallengePlayerArgs_In(TypedDict):
-    username: str
-    clockLimit: NotRequired[float]
-    clockIncrement: NotRequired[float]
-    days: NotRequired[float]
-    rated: NotRequired[bool]
-    color: NotRequired[Literal["white"] | Literal["black"] | Literal["random"]]
-    variant: NotRequired[str]
-
-class Prv_lichess_challengePlayer_return_Out(TypedDict):
-    id: str
-    url: str
-    username: str
-    ok: Literal[True]
-
-class Prv_lichess_JoinTournamentArgs_In(TypedDict):
-    tournamentId: str
-    password: NotRequired[str]
-    team: NotRequired[str]
-
-class Prv_lichess_joinTournament_return_Out(TypedDict):
-    tournamentId: str
-    ok: Literal[True]
-
-class Prv_lichess_TournamentRefArgs_In(TypedDict):
-    tournamentId: str
-
-class Prv_lichess_withdrawFromTournament_return_Out(TypedDict):
-    tournamentId: str
-    ok: Literal[True]
-
-class Prv_lichess_CreateStudyArgs_In(TypedDict):
-    name: str
-    visibility: NotRequired[Literal["public"] | Literal["unlisted"] | Literal["private"]]
-
-class Prv_lichess_createStudy_return_Out(TypedDict):
-    studyId: str
-    url: str
-    name: str
-    visibility: Literal["public"] | Literal["unlisted"] | Literal["private"]
-
-class Prv_lichess_ImportPgnToStudyArgs_In(TypedDict):
-    studyId: str
-    pgn: str
-    name: NotRequired[str]
-
-class Prv_lichess_importPgnToStudy_return_Out(TypedDict):
-    studyId: str
-    chapters: list[Prv_lichess_importPgnToStudy_return_Out_chapters_item_Out]
-    error: str | None
-
-class Prv_lichess_importPgnToStudy_return_Out_chapters_item_Out(TypedDict):
-    id: str
-    name: str
-
-class Prv_lichess_ChallengeAiArgs_In(TypedDict):
-    level: NotRequired[float]
-    clockLimit: NotRequired[float]
-    clockIncrement: NotRequired[float]
-    color: NotRequired[Literal["white"] | Literal["black"] | Literal["random"]]
-
-class Prv_lichess_challengeAi_return_Out(TypedDict):
-    id: str
-    url: str
-    color: str | None
-    level: float
-
-class Prv_lichess_MakeMoveArgs_In(TypedDict):
-    gameId: str
-    move: str
-    offeringDraw: NotRequired[bool]
-
-class Prv_lichess_makeMove_return_Out(TypedDict):
-    gameId: str
-    move: str
-    ok: Literal[True]
-
-class Prv_lichess_OfferDrawArgs_In(TypedDict):
-    gameId: str
-    answer: NotRequired[Literal["yes"] | Literal["no"]]
-
-class Prv_lichess_offerDraw_return_Out(TypedDict):
-    gameId: str
-    answer: str
-    ok: Literal[True]
-
-class Prv_lichess_ResignGameArgs_In(TypedDict):
-    gameId: str
-
-class Prv_lichess_resignGame_return_Out(TypedDict):
-    gameId: str
     ok: Literal[True]
 
 class Prv_lichess_PuzzleDashboardArgs_In(TypedDict):
@@ -156014,6 +155898,22 @@ class Prv_arketa(Protocol):
         `code`, the email's verification `link`, or the person's `phone`.
         """
 
+class Prv_arthur_loyd(Protocol):
+    """French commercial property (immobilier d'entreprise): offices, shops, warehouses, land
+    and coworking to rent or buy, with prices, surfaces and listing detail.
+    """
+
+    async def findLocations(self, args: Prv_arthur_loyd_findLocations_args_In, /) -> Prv_arthur_loyd_ArthurLoydPlaces_Out:
+        """French towns, districts and regions with a search page, by name."""
+
+    async def searchListings(self, args: Prv_arthur_loyd_searchListings_args_In, /) -> Prv_arthur_loyd_ArthurLoydPage_Out:
+        """DEFAULT for a bare "arthur-loyd.com": call searchListings({}) at once. Offices, shops,
+        warehouses, land or coworking to rent or buy.
+        """
+
+    async def getListing(self, url: str, /) -> Prv_arthur_loyd_ArthurLoydListing_Out:
+        """One listing's price, surfaces per floor, charges, lease terms, features and transport."""
+
 class Prv_article_com(Protocol):
     """Article (article.com) modern furniture: search the catalog, then read one product's
     price, dimensions, materials, stock and colourways.
@@ -177934,6 +177834,18 @@ class Prv_grammarly(Protocol):
         sign-in.
         """
 
+    async def getPersonalDictionary(self, opts: ConnectionOption | None = None, /) -> Prv_grammarly_PersonalDictionary_Out:
+        """Returns the words in the caller's own Grammarly personal dictionary — e.g.
+        `getPersonalDictionary()` → `{ words: ["Bowmark"] }`. Needs the caller's own Grammarly
+        sign-in.
+        """
+
+    async def updateProfile(self, args: Prv_grammarly_UpdateProfileArgs_In, opts: ConnectionOption | None = None, /) -> Prv_grammarly_ProfileUpdated_Out:
+        """Changes the display name on the caller's own Grammarly account — e.g. `updateProfile({
+        name: "Ada Lovelace" })` → `{ name: "Ada Lovelace", previousName: "Ada King" }`; pass
+        `previousName` back to restore it. Needs the caller's own Grammarly sign-in.
+        """
+
     async def getDocument(self, args: Prv_grammarly_GetDocumentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_grammarly_GrammarlyDocumentText_Out:
         """Returns one saved document's full plain text from the caller's own Grammarly account, by
         the `id` `listDocuments` returned — e.g. `getDocument({ id: "1234567890" })` → `{ id,
@@ -185415,28 +185327,6 @@ class Prv_lichess(Protocol):
         bio and flag. user is null when no such account exists.
         """
 
-    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_lichess_getAccount_return_Out:
-        """The signed-in caller's own Lichess account, in the same shape as getUser: username,
-        ratings, games and join date. Needs the caller's sign-in; a run with no session halts
-        for one.
-        """
-
-    async def listUserTeams(self, args: Prv_lichess_ListUserTeamsArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_listUserTeams_return_Out:
-        """The Lichess teams a player belongs to (default: the signed-in caller), each with id,
-        name, member count and leaders. Pass a team id to getTeam. Needs the caller's sign-in.
-        """
-
-    async def listOngoingGames(self, opts: ConnectionOption | None = None, /) -> Prv_lichess_listOngoingGames_return_Out:
-        """The games the signed-in caller is playing right now (up to 50), each with id, colour,
-        opponent, speed, whose turn it is and time left. Empty when none. Needs the caller's
-        sign-in.
-        """
-
-    async def listChallenges(self, opts: ConnectionOption | None = None, /) -> Prv_lichess_listChallenges_return_Out:
-        """The signed-in caller's open Lichess challenges, incoming and outgoing, each with id, who
-        sent it, time control, variant and rated flag. Needs the caller's sign-in.
-        """
-
     async def followPlayer(self, args: Prv_lichess_FollowPlayerArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_followPlayer_return_Out:
         """Follows a Lichess player from the signed-in caller's account by username. Needs the
         caller's sign-in.
@@ -185447,16 +185337,6 @@ class Prv_lichess(Protocol):
         caller's sign-in.
         """
 
-    async def cancelChallenge(self, args: Prv_lichess_ChallengeIdArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_cancelChallenge_return_Out:
-        """Cancels a challenge the signed-in caller sent, by challenge id (from listChallenges).
-        Needs the caller's sign-in.
-        """
-
-    async def respondToChallenge(self, args: Prv_lichess_RespondToChallengeArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_respondToChallenge_return_Out:
-        """Accepts (default) or declines a challenge the signed-in caller received, by challenge id
-        (from listChallenges). Needs the caller's sign-in.
-        """
-
     async def joinTeam(self, args: Prv_lichess_JoinTeamArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_joinTeam_return_Out:
         """Joins a Lichess team by team id, with an optional message for teams that ask one. Needs
         the caller's sign-in.
@@ -185464,23 +185344,6 @@ class Prv_lichess(Protocol):
 
     async def leaveTeam(self, args: Prv_lichess_TeamRefArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_leaveTeam_return_Out:
         """Leaves a Lichess team the signed-in caller belongs to. Needs the caller's sign-in."""
-
-    async def seekGame(self, args: Prv_lichess_SeekGameArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_seekGame_return_Out:
-        """Posts a public correspondence seek (1-14 days per move, default 3, casual unless rated)
-        that any player may accept. It returns the seek id at once, not a game; see
-        listOngoingGames once someone joins. No real-time clocks. Needs the caller's sign-in.
-        """
-
-    async def listFollowing(self, opts: ConnectionOption | None = None, /) -> Prv_lichess_listFollowing_return_Out:
-        """Lists every player the signed-in caller follows, with their profile and ratings. Needs
-        the caller's sign-in.
-        """
-
-    async def listBookmarkedGames(self, args: Prv_lichess_ListBookmarkedGamesArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_listBookmarkedGames_return_Out:
-        """Lists the games the signed-in caller has bookmarked, newest first (limit 1-100, default
-        20). Pass coverage.nextCursor back as after for the next ones (newest 1000 only). Needs
-        the caller's sign-in.
-        """
 
     async def sendMessage(self, args: Prv_lichess_SendMessageArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_sendMessage_return_Out:
         """Sends a private message to a Lichess player by username. It reaches a real person's
@@ -185490,55 +185353,6 @@ class Prv_lichess(Protocol):
     async def bookmarkGame(self, args: Prv_lichess_BookmarkGameArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_bookmarkGame_return_Out:
         """Bookmarks a game (id or URL) on the signed-in caller's account, or removes the bookmark
         with bookmarked: false. Needs the caller's sign-in.
-        """
-
-    async def challengePlayer(self, args: Prv_lichess_ChallengePlayerArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_challengePlayer_return_Out:
-        """Challenges a Lichess player by username to a game with a clock in seconds (or days for
-        correspondence), a rated flag, a colour and a variant. Returns the challenge id and URL.
-        Needs the caller's sign-in.
-        """
-
-    async def joinTournament(self, args: Prv_lichess_JoinTournamentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_joinTournament_return_Out:
-        """Joins an arena tournament by id (from listTournaments), with a password or team when the
-        tournament asks for one. Needs the caller's sign-in.
-        """
-
-    async def withdrawFromTournament(self, args: Prv_lichess_TournamentRefArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_withdrawFromTournament_return_Out:
-        """Leaves an upcoming arena tournament, or pauses in a running one, by tournament id. Needs
-        the caller's sign-in.
-        """
-
-    async def createStudy(self, args: Prv_lichess_CreateStudyArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_createStudy_return_Out:
-        """Creates a study on the signed-in caller's account by name (2-100 characters), private
-        unless visibility says unlisted or public. Returns the study id and URL. Needs the
-        caller's sign-in.
-        """
-
-    async def importPgnToStudy(self, args: Prv_lichess_ImportPgnToStudyArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_importPgnToStudy_return_Out:
-        """Adds the games in a PGN as new chapters of one of the signed-in caller's studies, by
-        study id. Returns the chapters created and any import error Lichess reports. Needs the
-        caller's sign-in.
-        """
-
-    async def challengeAi(self, args: Prv_lichess_ChallengeAiArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_challengeAi_return_Out:
-        """Starts a game against the Lichess computer (Stockfish level 1-8, default 1) with a clock
-        in seconds (default 600+0) and a colour (white, black or random). Returns the game id
-        and URL. Needs the caller's sign-in.
-        """
-
-    async def makeMove(self, args: Prv_lichess_MakeMoveArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_makeMove_return_Out:
-        """Plays a move in UCI notation (e.g. "e2e4", "e7e8q") in one of the signed-in caller's
-        games by gameId. Needs the caller's sign-in.
-        """
-
-    async def offerDraw(self, args: Prv_lichess_OfferDrawArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_offerDraw_return_Out:
-        """Offers a draw in one of the signed-in caller's games, or answers one the opponent
-        offered (answer yes or no). Needs the caller's sign-in.
-        """
-
-    async def resignGame(self, args: Prv_lichess_ResignGameArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_resignGame_return_Out:
-        """Resigns one of the signed-in caller's games by gameId. Cannot be undone. Needs the
-        caller's sign-in.
         """
 
     async def getPuzzleDashboard(self, args: Prv_lichess_PuzzleDashboardArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_getPuzzleDashboard_return_Out:
@@ -185788,8 +185602,11 @@ class Prv_linkedin(Protocol):
         sign-in, pass `coverage.nextCursor` back as `after` (same member) to read on in the
         signed-in feed, with no post repeated; null at the end. Anonymous reads use the public
         profile sample; when that page is walled and the caller has a live LinkedIn sign-in, the
-        provider reads and pages the member's own updates endpoint instead. Pulse long-form
-        articles are excluded; see `getArticle`.
+        provider reads and pages the member's own updates endpoint instead. `commentCount` is
+        null on the anonymous sample: LinkedIn's signed-out profile page carries no comment
+        count for a post, so it is not filled from the listing. The signed-in feed does fill it.
+        For one post's count, call `getPost` with the row's `id`. Pulse long-form articles are
+        excluded; see `getArticle`.
         """
 
     async def getJob(self, url: str, /) -> Prv_linkedin_LinkedinJobPosting_Out:
@@ -216678,6 +216495,7 @@ class BowmarkProviders(Protocol):
     archipelago: Prv_archipelago
     archive_org: Prv_archive_org
     arketa: Prv_arketa
+    arthur_loyd: Prv_arthur_loyd
     article_com: Prv_article_com
     artificialanalysis_ai: Prv_artificialanalysis_ai
     artpix3d: Prv_artpix3d

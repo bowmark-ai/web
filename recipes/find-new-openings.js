@@ -531,19 +531,25 @@ if (find === "openings" && inNyc) {
     for (const r of rows) add({ name: title(r.dba), ...nycAt(r), event: "Pre-opening health inspection", date: text(r.seen).slice(0, 10), owner: null, ownerTitle: null, phone: /^\d{10}$/.test(r.phone ?? "") ? r.phone : null, source: "NYC Health restaurant inspections" });
   });
   await source("ny-pending-liquor-applications", async () => {
+    // The state leaves some pending applications without a received date: listed, as undated, while the window is recent.
+    const dated = `ReceivedDate BETWEEN DATE '${since}' AND DATE '${iso(Date.parse(until) + 864e5)}'`;
+    const asked = Date.parse(until) >= Date.now() - 60 * 864e5 ? `(${dated}) OR ReceivedDate IS NULL` : dated;
     let offset = 0;
+    let undated = 0;
     for (;;) {
-      const body = await read(`https://services8.arcgis.com/kHNnQD79LvY0XnKy/arcgis/rest/services/PendingLicensesV3/FeatureServer/0/query?${new URLSearchParams({ where: `ReceivedDate BETWEEN DATE '${since}' AND DATE '${iso(Date.parse(until) + 864e5)}'`, geometry: `${lon},${lat}`, geometryType: "esriGeometryPoint", inSR: "4326", distance: String(meters), units: "esriSRUnit_Meter", outFields: "PremiseName,PremiseDBA,PremiseAddress1,PremiseCity,PremiseZIP,Principals,Description,ReceivedDate,Latitude,Longitude", returnGeometry: "false", f: "json", resultOffset: String(offset), resultRecordCount: "1000" })}`);
+      const body = await read(`https://services8.arcgis.com/kHNnQD79LvY0XnKy/arcgis/rest/services/PendingLicensesV3/FeatureServer/0/query?${new URLSearchParams({ where: asked, geometry: `${lon},${lat}`, geometryType: "esriGeometryPoint", inSR: "4326", distance: String(meters), units: "esriSRUnit_Meter", outFields: "PremiseName,PremiseDBA,PremiseAddress1,PremiseCity,PremiseZIP,Principals,Description,ReceivedDate,Latitude,Longitude", returnGeometry: "false", f: "json", resultOffset: String(offset), resultRecordCount: "1000" })}`);
       if (body?.error || !Array.isArray(body?.features)) throw new Error(body?.error?.message ?? "source did not return records");
       for (const { attributes: r } of body.features) {
         if (!/restaurant|tavern|bar|club|cafe|food|liquor|wine|beer|cater|brew/i.test(r.Description ?? "")) continue;
         // "LAST, FIRST;..." with companies written "NAME, ENTITY".
         const who = text(r.Principals).split(";").map((e) => e.split(",").map((x) => x.trim())).filter((p) => p.length === 2 && p[1]).map(([last, first]) => `${first} ${last}`).find(person);
+        if (!r.ReceivedDate) undated++;
         add({ name: title(r.PremiseDBA || r.PremiseName), address: title(r.PremiseAddress1), city: title(r.PremiseCity) || "New York", region: "NY", postalCode: text(r.PremiseZIP).slice(0, 5), distanceMiles: r.Latitude ? Math.round(miles(Number(r.Latitude), Number(r.Longitude)) * 10) / 10 : null, event: `Applied for a liquor license: ${r.Description}`, date: r.ReceivedDate ? iso(r.ReceivedDate) : null, owner: who ? title(who) : null, ownerTitle: who ? "Applicant principal" : null, phone: null, source: "NY State Liquor Authority pending applications" });
       }
       if (!body.exceededTransferLimit || !body.features.length) break;
       offset += body.features.length;
     }
+    if (undated) warnings.push(`${undated} pending New York liquor ${undated === 1 ? "application carries" : "applications carry"} no received date; listed as undated, so \`since\` does not bound ${undated === 1 ? "it" : "them"}.`);
   });
 }
 
