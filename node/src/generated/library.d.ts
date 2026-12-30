@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5591b8b1e0e6fb8c878dcab2dc78cb196a5205654f50ef26bd4017108216793e
-// 103 capabilities, 1373 providers, 8834 typed functions, 20 refused.
+// Manifest version: a3b150ea7789045f58ea7eb71632dd2feb1287f7d34a985ebce43632986c5dc4
+// 103 capabilities, 1374 providers, 8838 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,212 sites under bowmark.sites, 692,145 functions, sharing 7,088 interface(s).
 //
@@ -51568,6 +51568,104 @@ interface crates_ioCrateDetail {
      * license, minimum Rust version, edition, yanked flag, downloads, publisher and features.
      */
     getCrate(name: string): Promise<crates_ioCrateDetail>;
+  }
+}
+
+declare namespace BowmarkProvider_create_roblox_com {
+  // ── Roblox Creator Hub — the unit's own declarations, verbatim ──
+interface CreatorStoreAsset {
+  id: number;
+  name: string;
+  type: "Model" | "Audio" | "Decal" | "Plugin" | "MeshPart" | "Video" | "FontFamily" | null;
+  description: string | null;
+  url: string; // the asset's store page
+  creator: { id: number | null; name: string; type: "user" | "group"; verified: boolean };
+  priceUsd: number | null; // 0 is free
+  purchasable: boolean;
+  upVotePercent: number | null; // null when nobody has voted
+  voteCount: number | null; // rounded by the site
+  hasScripts: boolean | null;
+  scriptCount: number | null;
+  triangles: number | null;
+  durationSeconds: number | null; // audio only
+  artist: string | null; // audio only
+  category: string | null; // the site's path
+  created: string | null; // ISO timestamp, UTC
+  updated: string | null; // ISO timestamp, UTC
+}
+
+interface CreatorStoreSearch {
+  results: CreatorStoreAsset[];
+  total: number | null; // always null: the store gives no count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // says whether a later page exists
+}
+
+interface CreatorDocHit {
+  title: string;
+  url: string; // pass to getDocPage
+  summary: string | null;
+  type: string | null; // the site's word
+}
+
+interface CreatorDocsSearch {
+  results: CreatorDocHit[];
+  coverage: ListCoverage;
+}
+
+interface CreatorDocPage {
+  title: string;
+  url: string;
+  summary: string | null;
+  lastUpdated: string | null; // ISO timestamp, UTC
+  section: string | null; // the heading an anchor picked; null for the whole page
+  content: string; // Markdown
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Roblox Creator Hub (create.roblox.com) — search the Creator Store for models, plugins,
+   * audio, decals and meshes with price and votes, read one asset, and search or read Roblox's
+   * creator documentation and engine API reference.
+   */
+  interface Unit {
+    /**
+     * Searches the Roblox Creator Store on create.roblox.com by keyword, for one asset type
+     * (models unless you say otherwise), and returns each asset's id, name, creator, price in US
+     * dollars, votes, script count and store link. The store always answers with its nearest
+     * matches, so check names for an unusual query.
+     */
+    searchCreatorStore(args: {query?: string /* omit for the store's own top assets */, type?: "Model" | "Audio" | "Decal" | "Plugin" | "MeshPart" | "Video" | "FontFamily" /* default Model */, minPriceUsd?: number, maxPriceUsd?: number, freeOnly?: boolean /* only assets that cost nothing */, sort?: "relevance" | "rating" /* default relevance */, page?: number /* from 1 */, limit?: number /* rows a page, 1 to 100, default 20; the store stops near 1000 */}): Promise<CreatorStoreSearch>;
+
+    /**
+     * Reads one Creator Store asset by id or store link: name, description, creator, price in US
+     * dollars, votes, script and triangle counts, audio length and artist, and dates.
+     */
+    getCreatorStoreAsset(asset: number | string): Promise<CreatorStoreAsset>;
+
+    /**
+     * Searches Roblox's creator documentation and engine API reference with a question or topic
+     * and returns the ten best pages, each with a title, summary and link to pass to getDocPage.
+     * The site offers no further results; ask a narrower question instead.
+     */
+    searchDocs(query: string): Promise<CreatorDocsSearch>;
+
+    /**
+     * Reads one Roblox creator documentation page as Markdown, by link or path. A link with an
+     * anchor (as searchDocs returns for a method or property) gives just that section when the
+     * page has a heading for it.
+     */
+    getDocPage(page: string): Promise<CreatorDocPage>;
   }
 }
 
@@ -105780,6 +105878,7 @@ interface investopediaArticleRef {
   title: string;
   url: string;
   section: string;
+  without?: string;
 }
 
 interface investopediaFindArgs {
@@ -105818,8 +105917,9 @@ interface investopediaArticle {
   interface Unit {
     /**
      * Find Investopedia articles and terms whose address holds every word of the query in any of
-     * its forms (trading, trade), the page named so first (site search is walled); returns title,
-     * url and section.
+     * its forms (trading, trade), the page named so first (site search is walled); when fewer than
+     * three do, pages that lack one word follow, each naming it in `without`. Returns title, url
+     * and section.
      */
     findArticles(args: investopediaFindArgs): Promise<investopediaFindResult>;
 
@@ -163643,7 +163743,7 @@ interface ListMyProductsResponse {
 }
 
 interface GetRewardsBalanceResponse {
-  rewards: { balance: number; tier: string /* the site's own labels — read the values off a result, never guess one from prose */; tierName?: string; earnedTowardNextTier?: number; nextTierThreshold?: number; redemptionOptions?: { name: string; pointsRequired: number; description?: string }[]; [key: string]: unknown };
+  rewards: { balance: number /* points */; tier: string | null /* the site's own labels — read the values off a result, never guess one from prose */; tierCode: string | null };
 }
 
 interface CheckWarrantyStatusArgs {
@@ -1258276,6 +1258376,7 @@ interface BowmarkProviders {
   craigslist: BowmarkProvider_craigslist.Unit;
   crateandbarrel: BowmarkProvider_crateandbarrel.Unit;
   crates_io: BowmarkProvider_crates_io.Unit;
+  create_roblox_com: BowmarkProvider_create_roblox_com.Unit;
   crecipr: BowmarkProvider_crecipr.Unit;
   credibly_com: BowmarkProvider_credibly_com.Unit;
   creditcards: BowmarkProvider_creditcards.Unit;

@@ -2,14 +2,14 @@
 //
 // Who is hiring for a job type in a city? Searches the big job boards for the job type in
 // each city, keeps the postings whose title really is that job, merges the same posting seen
-// on more than one board, and groups what is left by employer. Every employer comes back
+// in more than one city's search or on more than one board, and groups what is left by employer. Every employer comes back
 // ready to hand to the `employer-jobs` recipe, and every posting ready to hand to `job-pay`.
 //
 // Input (the `input` global). `query` and `locations` are required:
 //   query           string    the job type, e.g. "warehouse associate"
 //   locations       string[]  up to 10 cities as "City, ST", e.g. ["Columbus, OH"]
 //   sources         string[]? which boards to search: "indeed", "linkedin". Default: both
-//   postedWithin    string?   "24h", "week" or "month": only postings that new
+//   postedWithin    string?   "24h", "week" or "month": only postings first posted that recently
 //   limit           number?   postings to read per board per city. Default 100, at most 300
 //   excludeAgencies boolean?  leave staffing agencies out of `employers`. Default false
 //   resolveCareers  boolean?  also find the top 5 employers' own careers sites. Default false:
@@ -31,7 +31,8 @@
 //   listings   every posting kept: { employer, title, city, location, payMin, payMax,
 //              payPeriod, payText, postedAt, url, source, alsoOn[] }. Hand
 //              { title, employer, location: city, url } straight to job-pay's `jobs`
-//   searches   one row per board per city: { source, location, status, read, kept, error? }
+//   searches   one row per board per city: { source, location, status, read, kept, error? }.
+//              Nearby cities' searches overlap, so the `kept` counts add up to more than `listings`
 //   totals     { employers, listings, staffingAgencies, careersFound, seconds }
 //   warnings   everything that made the answer less than whole
 
@@ -188,13 +189,35 @@ if (searches.every((s) => s.status === "error")) {
 }
 
 // ── Keep the real matches, merge the same posting across boards ──────────────
+// A board's "posted within" can keep a reposted ad that still carries its first posting date,
+// so the window is also held to the date each listing prints. A day of slack: dates have no hour.
+const cutoff = postedWithin ? started - (WITHIN[postedWithin] + 1) * 86400000 : null;
+const tooOld = new Set();
+// Nearby cities' searches answer the same posting again; it counts once, under its own town
+// when that town was searched.
+const inTown = (r) => `${norm(r.where)} `.startsWith(`${norm(r.location)} `);
+const byUrl = new Map();
+for (const r of [...raw].sort((a, b) => locations.indexOf(a.location) - locations.indexOf(b.location))) {
+  if (!r.employer || !r.title || !titleMatches(r.title)) continue;
+  if (cutoff !== null && r.postedAt && Date.parse(r.postedAt) < cutoff) {
+    tooOld.add(r.url);
+    continue;
+  }
+  const id = r.url ? `${r.source} ${r.url}` : r;
+  const had = byUrl.get(id);
+  const searches = had ? had.searches : new Set();
+  searches.add(`${r.source} ${r.location}`);
+  if (!had || (!inTown(had) && inTown(r))) byUrl.set(id, { ...r, searches });
+}
+if (tooOld.size) warnings.push(`${tooOld.size} reposted ${tooOld.size === 1 ? "posting was" : "postings were"} left out: first posted before the "${postedWithin}" asked for.`);
+
 // Two postings on ONE board with the same employer, title and city are two openings (a day
 // shift and a night shift); only a posting matched on ANOTHER board is the same one again.
 const byPosting = new Map();
 const kept = [];
-for (const r of raw) {
-  if (!r.employer || !r.title || !titleMatches(r.title)) continue;
-  const key = `${employerKey(r.employer)}|${norm(r.title)}|${norm(r.location)}`;
+for (const r of byUrl.values()) {
+  // The posting's own town, not the searched one: two boards can find it from different towns.
+  const key = `${employerKey(r.employer)}|${norm(r.title)}|${norm(r.where).replace(/ \d{5}( \d{4})?$/, "") || norm(r.location)}`;
   if (!byPosting.has(key)) byPosting.set(key, []);
   const bucket = byPosting.get(key);
   const seen = bucket.find((b) => b.source !== r.source && !b.alsoOn.some((a) => a.source === r.source));
@@ -206,10 +229,11 @@ for (const r of raw) {
   }
   // The same posting on a second board: keep one row, the posted pay and the newer date.
   seen.alsoOn.push({ source: r.source, url: r.url });
+  for (const x of r.searches) seen.searches.add(x);
   if (seen.payPeriod === null && r.payPeriod !== null) Object.assign(seen, { payMin: r.payMin, payMax: r.payMax, payPeriod: r.payPeriod, payText: r.payText });
   if (r.postedAt && (!seen.postedAt || r.postedAt > seen.postedAt)) seen.postedAt = r.postedAt;
 }
-for (const s of searches) s.kept = kept.filter((k) => k.location === s.location && (k.source === s.source || k.alsoOn.some((a) => a.source === s.source))).length;
+for (const s of searches) s.kept = kept.filter((k) => k.searches.has(`${s.source} ${s.location}`)).length;
 
 // ── Group by employer ────────────────────────────────────────────────────────
 // One employer under a longer and a shorter name ("NAPA" and "NAPA Auto Parts", "Crimson Cup"

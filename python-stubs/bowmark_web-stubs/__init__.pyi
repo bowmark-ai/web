@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5591b8b1e0e6fb8c878dcab2dc78cb196a5205654f50ef26bd4017108216793e
-# 103 capabilities, 1373 providers, 8806 typed functions, 20 refused.
+# Manifest version: a3b150ea7789045f58ea7eb71632dd2feb1287f7d34a985ebce43632986c5dc4
+# 103 capabilities, 1374 providers, 8810 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -34989,6 +34989,76 @@ class Prv_crates_io_crates_ioVersion_Out(TypedDict):
     downloads: float
     publishedBy: str | None
     features: Mapping[str, list[str]]
+
+class Prv_create_roblox_com_searchCreatorStore_args_In(TypedDict):
+    query: NotRequired[str]
+    type: NotRequired[Literal["Model"] | Literal["Audio"] | Literal["Decal"] | Literal["Plugin"] | Literal["MeshPart"] | Literal["Video"] | Literal["FontFamily"]]
+    minPriceUsd: NotRequired[float]
+    maxPriceUsd: NotRequired[float]
+    freeOnly: NotRequired[bool]
+    sort: NotRequired[Literal["relevance"] | Literal["rating"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_create_roblox_com_CreatorStoreSearch_Out(TypedDict):
+    results: list[Prv_create_roblox_com_CreatorStoreAsset_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_create_roblox_com_CreatorStoreAsset_Out(TypedDict):
+    id: float
+    name: str
+    type: Literal["Model"] | Literal["Audio"] | Literal["Decal"] | Literal["Plugin"] | Literal["MeshPart"] | Literal["Video"] | Literal["FontFamily"] | None
+    description: str | None
+    url: str
+    creator: Prv_create_roblox_com_CreatorStoreAsset_Out_creator_Out
+    priceUsd: float | None
+    purchasable: bool
+    upVotePercent: float | None
+    voteCount: float | None
+    hasScripts: bool | None
+    scriptCount: float | None
+    triangles: float | None
+    durationSeconds: float | None
+    artist: str | None
+    category: str | None
+    created: str | None
+    updated: str | None
+
+class Prv_create_roblox_com_CreatorStoreAsset_Out_creator_Out(TypedDict):
+    id: float | None
+    name: str
+    type: Literal["user"] | Literal["group"]
+    verified: bool
+
+class Prv_create_roblox_com_CreatorDocsSearch_Out(TypedDict):
+    results: list[Prv_create_roblox_com_CreatorDocHit_Out]
+    coverage: Prv_create_roblox_com_ListCoverage_Out
+
+class Prv_create_roblox_com_CreatorDocHit_Out(TypedDict):
+    title: str
+    url: str
+    summary: str | None
+    type: str | None
+
+class Prv_create_roblox_com_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_create_roblox_com_CreatorDocPage_Out(TypedDict):
+    title: str
+    url: str
+    summary: str | None
+    lastUpdated: str | None
+    section: str | None
+    content: str
 
 class Prv_crecipr_CreciprBroker_Out(TypedDict):
     name: str
@@ -73129,6 +73199,7 @@ class Prv_investopedia_investopediaArticleRef_Out(TypedDict):
     title: str
     url: str
     section: str
+    without: NotRequired[str]
 
 class Prv_investopedia_investopediaGetArgs_In(TypedDict):
     url: str
@@ -113495,7 +113566,12 @@ class Prv_samsung_SamsungProduct_Out(TypedDict):
     pass
 
 class Prv_samsung_GetRewardsBalanceResponse_Out(TypedDict):
-    rewards: Mapping[str, Any]
+    rewards: Prv_samsung_GetRewardsBalanceResponse_Out_rewards_Out
+
+class Prv_samsung_GetRewardsBalanceResponse_Out_rewards_Out(TypedDict):
+    balance: float
+    tier: str | None
+    tierCode: str | None
 
 class Prv_samsung_CheckWarrantyStatusArgs_In(TypedDict):
     serialOrModel: str
@@ -165635,6 +165711,36 @@ class Prv_crates_io(Protocol):
         license, minimum Rust version, edition, yanked flag, downloads, publisher and features.
         """
 
+class Prv_create_roblox_com(Protocol):
+    """Roblox Creator Hub (create.roblox.com) — search the Creator Store for models, plugins,
+    audio, decals and meshes with price and votes, read one asset, and search or read
+    Roblox's creator documentation and engine API reference.
+    """
+
+    async def searchCreatorStore(self, args: Prv_create_roblox_com_searchCreatorStore_args_In, /) -> Prv_create_roblox_com_CreatorStoreSearch_Out:
+        """Searches the Roblox Creator Store on create.roblox.com by keyword, for one asset type
+        (models unless you say otherwise), and returns each asset's id, name, creator, price in
+        US dollars, votes, script count and store link. The store always answers with its
+        nearest matches, so check names for an unusual query.
+        """
+
+    async def getCreatorStoreAsset(self, asset: float | str, /) -> Prv_create_roblox_com_CreatorStoreAsset_Out:
+        """Reads one Creator Store asset by id or store link: name, description, creator, price in
+        US dollars, votes, script and triangle counts, audio length and artist, and dates.
+        """
+
+    async def searchDocs(self, query: str, /) -> Prv_create_roblox_com_CreatorDocsSearch_Out:
+        """Searches Roblox's creator documentation and engine API reference with a question or
+        topic and returns the ten best pages, each with a title, summary and link to pass to
+        getDocPage. The site offers no further results; ask a narrower question instead.
+        """
+
+    async def getDocPage(self, page: str, /) -> Prv_create_roblox_com_CreatorDocPage_Out:
+        """Reads one Roblox creator documentation page as Markdown, by link or path. A link with an
+        anchor (as searchDocs returns for a method or property) gives just that section when the
+        page has a heading for it.
+        """
+
 class Prv_crecipr(Protocol):
     """Verify real estate brokers and agencies licensed with CRECI-PR in Brazil."""
 
@@ -182456,8 +182562,9 @@ class Prv_investopedia(Protocol):
 
     async def findArticles(self, args: Prv_investopedia_investopediaFindArgs_In, /) -> Prv_investopedia_investopediaFindResult_Out:
         """Find Investopedia articles and terms whose address holds every word of the query in any
-        of its forms (trading, trade), the page named so first (site search is walled); returns
-        title, url and section.
+        of its forms (trading, trade), the page named so first (site search is walled); when
+        fewer than three do, pages that lack one word follow, each naming it in `without`.
+        Returns title, url and section.
         """
 
     async def getArticle(self, args: Prv_investopedia_investopediaGetArgs_In, /) -> Prv_investopedia_investopediaArticle_Out:
@@ -216810,6 +216917,7 @@ class BowmarkProviders(Protocol):
     craigslist: Prv_craigslist
     crateandbarrel: Prv_crateandbarrel
     crates_io: Prv_crates_io
+    create_roblox_com: Prv_create_roblox_com
     crecipr: Prv_crecipr
     credibly_com: Prv_credibly_com
     creditcards: Prv_creditcards

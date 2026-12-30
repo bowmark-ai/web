@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 5591b8b1e0e6fb8c878dcab2dc78cb196a5205654f50ef26bd4017108216793e
-// 8806 checked, 20 unchecked.
+// Manifest version: a3b150ea7789045f58ea7eb71632dd2feb1287f7d34a985ebce43632986c5dc4
+// 8810 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "5591b8b1e0e6fb8c878dcab2dc78cb196a5205654f50ef26bd4017108216793e",
+  "version": "a3b150ea7789045f58ea7eb71632dd2feb1287f7d34a985ebce43632986c5dc4",
   "units": {
     "address_validation": {
       "defs": {
@@ -68608,6 +68608,159 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "search": "714e667d68973a6c",
         "getCrate": "aef820715de9c42e"
+      }
+    },
+    "providers.create_roblox_com": {
+      "defs": {},
+      "functions": {
+        "searchCreatorStore": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "type",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "Model"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "Audio"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "Decal"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "Plugin"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "MeshPart"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "Video"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "FontFamily"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minPriceUsd",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxPriceUsd",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "freeOnly",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "relevance"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "rating"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getCreatorStoreAsset": [
+          {
+            "name": "asset",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchDocs": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getDocPage": [
+          {
+            "name": "page",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchCreatorStore": "c2b874a8684233fe",
+        "getCreatorStoreAsset": "92bed0be4023f260",
+        "searchDocs": "8b4ea8daf1b859e2",
+        "getDocPage": "329392278e79e5e7"
       }
     },
     "providers.crecipr": {
@@ -150317,8 +150470,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findArticles": "e23f6ef6bd88554e",
-        "getArticle": "9396037d7f2d7c26"
+        "findArticles": "1fd7f0453a231e34",
+        "getArticle": "ea7c257b2302af7e"
       }
     },
     "providers.ipinfo": {
@@ -239949,21 +240102,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "78d3896191e61568",
-        "listCategories": "69080944204cfc61",
-        "listCategoryProducts": "9c026c14dccc05dd",
-        "getProduct": "85d9b97922bb1439",
-        "compareProducts": "062ee1e022053a60",
-        "listDeals": "6285e397b59641ca",
-        "listCarrierOffers": "8a007a3ea4925fb0",
-        "findStore": "e4c2ebf617f327b3",
-        "getTradeInQuote": "e7731adbc73bfb74",
-        "listOrders": "b64cb105d2481340",
-        "getOrderStatus": "5cbe3e01cf13fcea",
-        "listMyProducts": "cbea61a68d83284e",
-        "getRewardsBalance": "f5ef9598552280e0",
-        "checkWarrantyStatus": "f546f3d34cf3d7b1",
-        "listSupportArticles": "ac96af07d2073f6b"
+        "search": "941a9c1fd08c087f",
+        "listCategories": "cef0972487528440",
+        "listCategoryProducts": "50a62eaa882a0514",
+        "getProduct": "5b91d86ab2cdfd40",
+        "compareProducts": "d7550db529b757f4",
+        "listDeals": "164d915df278fe28",
+        "listCarrierOffers": "7629a1e0a510b44c",
+        "findStore": "7c04d1c00893927b",
+        "getTradeInQuote": "bf6d8250e2126677",
+        "listOrders": "044f6805f1a563c0",
+        "getOrderStatus": "92315ea695053424",
+        "listMyProducts": "bb48b430e285e857",
+        "getRewardsBalance": "86880da36997720d",
+        "checkWarrantyStatus": "6e6bbf603dbc3194",
+        "listSupportArticles": "26e3584c29bfdde2"
       }
     },
     "providers.scaletowin": {

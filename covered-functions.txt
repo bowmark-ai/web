@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,506 sites, generated 2026-12-29.
+# Every website Bowmark covers and the functions it has: 186,511 sites, generated 2026-12-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2290,7 +2290,6 @@
 = 5b85cc78 describe_capabilities#daea6ffc explain_problem#b08b83b6 get_fixture_plan#9eb1ee9d get_operation#dd25ca95 get_recipe#e8d033af get_telemetry_mapping#bfbc6923 get_usage#c2e9dc8f inspect_telemetry#6bdecb7d list_recipes#0216588f plan_integration#d9e59dee preview_telemetry_mapping#6bd181c9 publish_telemetry_mapping#4ad21b90 register_landing_page#e0168c2f search_docs#f8fa74ab update_authorized_domains#9987b7e6 validate_integration#1882954f
 = 5b990a7b addToCart#77f5b14f createCart#50771620 getGarage#5966bae8 getPage#2281b221 getProduct#1f2df331 getSitemapProducts#6305295f getStoreInfo#36bfe66c listAttributeList#b3604d36 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductsVin#64b29c76 listSpecTableAttributes#b3e481e8 listVehicleApplications#3e055ae5 listVehicleEngine#133dbf75 listVehicleList#0a350a38 listVehicleMake#c06dbf22 listVehicleModel#b5673afa listVehicleProducts#c200d89a listVehicleProductsPn#a8644018 listVehicleType#15e20587 listVehicleYear#d0372a16 read#b5babc97 removeFromCart#4a623f0f resolveUrl#2ae161e6 searchGarageSearch#6b8192d7 searchProducts#5ac04471 searchProductsNoCache#cafaa9be
 = 5b9fc8e8 area_insights#768190b0 calculate_mortgage#27985f8d calculate_stamp_duty#af5ad0b3 commute_filter#f882a2f4 compare_homes#263b44df find_agents#88d14037 get_home#3c759bbd plan_viewings#b8754cf3 render_home_detail#1c0c5323 render_home_listings#0d0380bc search_homes#ba1fdc65 sold_prices#8fa68720 typical_rents#98e87c97
-= 5bb6e50d firecrawl_parse#ddf5fe51 firecrawl_scrape#4e0aa907 firecrawl_search#124e7a67 getProvider getTool listProviders
 = 5bbc483d getConsumptionOptionPage#36bfe66c getFooter#36bfe66c listAccessoryVariantsV5#ee4e2062 listDevicesOnListPage#3d289823 read#785e227a
 = 5bc423cb search_games#975b75b5
 = 5bca1fb0 calculate_arbitration_fee#536f90f3 calculate_contract_deductions#56ac9088 calculate_delay_penalty#58624ca4 calculate_divan_deadline#88d7222c calculate_diyeh#4b7d6ba8 calculate_execution_fee#8f16d181 calculate_expert_fee#33acc2b6 calculate_inheritance#5dcf7bf6 calculate_judicial_service_fee#c2c66a7a calculate_lawyer_fee#edd3f59b calculate_litigation_fee#87c819ee calculate_mahrieh#81673882 calculate_maritime_time_limit#50279b3c calculate_notary_fee#b6d250e9 calculate_severance#6ff14f87 calculate_stamp_duty#7a287ffc calculate_tax#c6c15e3a calculate_tender_procedure#216cce3d lookup_annual_rate#ebc93359 lookup_law_article#9caee479 lookup_procedure#5da3c078 lookup_sentencing_range#7f7eec91 lookup_statute_of_limitations#10d398db search_advisory_opinions#a47a4ee8 search_case_law#5a6e9890 search_circular#dbcf78c1 search_law_articles#2a93e19e
@@ -3875,7 +3874,6 @@
 = 9d0cd003 batchInfo#f35b40dd getAsn#a2640643 getDomains#d3911682 getInfo#c7b3424b getStatus#a6449078
 = 9d0fcde1 addToCart#10194e49 createCart#50771620 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listA3mMenus#1c481cc5 listA3mNodes#1c481cc5 listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listContentListLayoutBlocks#1758fd07 listContentListLayoutFields#1758fd07 read#208b1d81 removeFromCart#60fdc596 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 9d2a4206 getCollectionStats#04d5315a getNode#f25cfcc3 getProductVariation#44245997 listAllowedCountries#36bfe66c listCategories#b62a4dd8 listContentNodes#b62a4dd8 listContentTypes#52947741 listLoginClients#36bfe66c listMediaItems#2ae9aadc listMenuItems#b62a4dd8 listMenus#b62a4dd8 listPaFrequency#b62a4dd8 listPages#b62a4dd8 listPlugins#d4d83afd listPostFormats#d4d83afd listPosts#d4d83afd listProductCategories#d4d83afd listProductTags#d4d83afd listProductTypes#d4d83afd listProducts#d4d83afd listRefunds#d4d83afd listRegisteredScripts#1b6b05a9 listRegisteredStylesheets#1b6b05a9 listRevisions#d4d83afd read#f695e60b
-= 9d3e8057 getGame getRecommendations getUsersLibrary listPopularGames searchGames
 = 9d41c6af getCurrentTime#36bfe66c getEpisode#2af54f1e getEpisodeByUUID#c73287ab getFaq#36bfe66c getPodcast#fe2535d9 getPodcastsCategory#73648f1c getStation#f42120d7 getStationsCategory#73648f1c listPlaybacks#1c5aebc0 read#673f3dc0 searchAdvancedSearch#73f507a5 searchEpisodes#8d9ebce2 searchLikedPodcasts#40677c4b searchLikedStations#5e5489f4 searchPodcasts#40677c4b searchPodcastsCategories#5e5489f4 searchPodcastsPromoted#ca109491 searchStations#5e5489f4 searchStationsCategories#5e5489f4 searchStationsPromoted#4cd5e57c
 = 9d451b75 request_demo_927679_0#bfa45d1c watch_demo_935980_1#e9d9799d
 = 9d4bd9f0 checkSession findHotels getAccount getAwardAvailability getDeals getHonorsPrograms getHotel getHotelDetails getHotelReviews getLoyaltyAccount getOffer getProfile getReservation getRoomRates listActivity listCreditCards listMyOffers listMyStays listOffers quoteStay removeAddress removeEmail removePhone requestNameChange saveAddress saveEmail savePhone saveSpecialAccounts search searchHotels signIn suggestPlaces updateUsername
@@ -4376,6 +4374,7 @@
 = b19e9c73 getAuthorGet#eebb93b9 getTodayGet#36bfe66c getWeatherGet#5966bae8 listAdsGet#94a888f5 listArchiveIndexGet#36bfe66c listCategoriesGet#ac5d0c3c listPdfDocumentsGet#f08c8b30 listPublicationsGet#14292da4 listPublicationsSearch#ddce61ed read#5c0d65dc
 = b19eb0dd addFilmToList addToWatchlist browseFilms commentOnReview createList deleteDiaryEntry deleteList film followMember getFilmReviews getFilmStats getList getMemberProfile getOwnAccount getPerson getReview getWatchlist likeReview listFollowers listFollowing listFriendsActivity listMemberLikes listMemberLists listMemberReviews logFilm markWatched memberDiary memberFilms rateFilm removeFromWatchlist searchFilms searchLists searchMembers setFilmLike
 = b1a63e34 getAvailability getShow listShows
+= b1af52df getCreatorStoreAsset getDocPage getGame getRecommendations getUsersLibrary listPopularGames searchCreatorStore searchDocs searchGames
 = b1cffae9 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#1d705edb resolveUrl#2ae161e6 searchProducts#5ac04471
 = b1d2d21f getAmLabelSetting#36bfe66c getAmRichSnippets#36bfe66c getCategoryFilters#a49b062d getPage#2281b221 getProduct#edb50186 getSearchFilters#a49b062d getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmLabelProvider#757fa662 listAmbrandlist#36a4c14e listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c listXsearchBestsellerProducts#36bfe66c read#3e6787f6 resolveUrl#2ae161e6 searchProducts#cfcf9dac searchXsearchBlogs#c699f635 searchXsearchBrands#d4a10546 searchXsearchCategories#c9aa9f91 searchXsearchFaqs#275cad62 searchXsearchIncrementPopularity#224a006e searchXsearchLandings#c699f635 searchXsearchMultiStore#4079b327 searchXsearchPages#441eaad3
 = b1dab39b check_orthography#57925059 check_pairing#b26c30db check_text#6d204517 explain_rule#b2e5a00c find_expression#87155f25 get_forms#aa9e906b lookup_word#6751d0c0 normalize_text#9baf766d suggest_replacements#1403097b
@@ -5198,6 +5197,7 @@
 = d314e4e6 findDealers listBuildingStyles priceBuilding
 = d317f8d9 agency_info#a6449078 estimate_purchase_costs#d0c1eb1b get_property#7366dba4 list_locations#dacd70ca search_properties#021eb3c9
 = d3189980 portal#daea6ffc
+= d31a6d53 getProvider getTool listProviders
 = d32dddfe create_alarm#e6d1d24c create_annotation#dd177171 create_contact_sheet#0dd9420d create_scheduled_command#d3ff6065 delete_annotation#a632f45f describe_analytics_mapping_tables#a0ee95a7 describe_analytics_tables#8837e67f describe_image#c23a2d3a find_datapoints#e76590dd get_alarm#1c710651 get_annotation#88b928ed get_annotation_template#a3588489 get_command#96f2edcd get_commands#5ea7fa72 get_datapoints#6fa039b0 get_device_groups#fb7f5ac7 get_device_streams#a1a18ee8 get_devices#32794c8b get_devices_for_command#eae5b211 get_event#7b623e31 get_event_trigger#c1fe18c3 get_event_triggers#743bf276 get_last_datapoints#09649ac4 get_numeric_set_keys#e89ac017 get_scheduled_commands#45a5803a get_views#99a82ecf issue_command#9153f9f9 list_annotation_templates#99a82ecf list_annotations#8b6c4193 navigate_to_device#a9d6f5fd navigate_to_teleop#51170fcf post_jira_comment#dac6b35c recent_alarms#07673505 render_device_view#946e81ec run_analytics_query#d966b1cb update_alarm#47b6badc update_annotation#01b1d2c2 wait_for_command#7ea3d6d2 wait_for_events#cb91b537
 = d3353dc1 abortAssetUploads#f12ecfe8 abortModpackUpload#eb60766c abortWorldUpload#5b806200 cancelBackupRestore#cee21bfd completeAssetUploads#e607429e completeModpackUpload#f225d7e9 completeWorldUpload#cba47eb1 createBackup#c8832f3f createServer#b6af63c3 deleteAsset#b96454fc deleteBackup#83f6752e deleteBackupExport#cee21bfd deleteModpack#1695190b deleteServer#c8832f3f dismissJoinAttempt#52aaab60 getBackupDownloadUrl#cee21bfd getBalance#a95f5222 getBedrockRange#a95f5222 getConsoleLogs#a727f4fa getLatestMinecraftVersions#a95f5222 getLoaderVersions#a95f5222 getModpackMembers#c8832f3f getMonthSpending#a95f5222 getPricingCatalog#a95f5222 getServerMetrics#b1b08efa getServerUsage#c8832f3f getVotifierSetup#c8832f3f inspectAssetUpload#1940bac3 inspectModpackUpload#1940bac3 keepServerAwake#c8832f3f listBackups#c8832f3f listBills#a95f5222 listMinecraftVersions#f0947e3c listServers#a95f5222 refreshWorldUploadParts#6d53417e resetServer#c8832f3f restartServer#c8832f3f restartToApplySettings#c8832f3f restoreBackup#cee21bfd setResourcePack#fd32812a startAssetUpload#4e8014a5 startBackupExport#cee21bfd startModpackUpload#0ef47c85 startServer#c8832f3f startWorldUpload#9480c698 stopServer#c8832f3f updateServer#9f844b13 verifyCustomDomain#c8832f3f
 = d3471dcc list_agent_tools#f92992ae list_routines#102ccfd0 list_skills#287c0f73 list_wikis#daea6ffc open_wiki#8c5a2afa read_agent_tool#180a0742 read_document#beb35641 read_library_file#ad4054c3 read_library_scene#79b972ac read_routine#21a9c8d0 read_skill#512bf497 search#f9654128 search_library#be988e9e
@@ -81159,7 +81159,7 @@ deal.by	8b55e26d
 deal20one.com	bb34c1bd
 dealbyethan.gay	bbc58b40
 dealcliq.com	bbc58b40
-dealdroop.co.in	bbc58b40
+dealdroop.co.in	61e64875
 dealeasy-by-logbase.myshopify.com	61e64875
 dealerfunnel.com	213ff896
 dealergoodies.com	bb34c1bd
@@ -81555,6 +81555,7 @@ dege-skinner.co.uk	bb34c1bd
 dege.com.ar	06f08d57
 degeleflamingo.com	a8234137
 degenerous.myshopify.com	a9af6443
+deges.de	da39a3ee
 degeshop.com	bb34c1bd
 degora.store	bbc58b40
 degree-controls-inc.myshopify.com	a9af6443
@@ -89067,6 +89068,7 @@ enro.jp	fc552df4
 enrolando.cl	a9d00dbb
 enroutejewelry.com	bbc58b40
 enroutetravelware.myshopify.com	a9af6443
+ens.enterprises	da39a3ee
 ensco.com.vn	bb34c1bd
 ensda.go.ke	bb34c1bd
 ensemble-nashville.myshopify.com	a9af6443
@@ -93565,7 +93567,7 @@ fireboltt.com	bbc58b40
 firebrandpromotions.co.uk	bb34c1bd
 firebreaksa.co.za	bb34c1bd
 fireclaytile.com	bbc58b40
-firecrawl.dev	5bb6e50d
+firecrawl.dev	d31a6d53
 firecreekclay.com	bb34c1bd
 fired4u.co.uk	bb34c1bd
 firedearth.com	bbc58b40
@@ -100328,6 +100330,7 @@ goldmarkart.com	bbc58b40
 goldmaxblue.com	bb34c1bd
 goldmedalimpressions.com	05a9bb9e
 goldminds-worldwide.myshopify.com	a9af6443
+goldminemag.com	da39a3ee
 goldn.co.uk	bb34c1bd
 goldnewsletter.com	bb34c1bd
 goldnote.it	05a9bb9e
@@ -103494,6 +103497,7 @@ harddiamondclothingapparel.myshopify.com	a9af6443
 hardeck.de	bbc58b40
 hardersportinggoods.myshopify.com	a9af6443
 hardfloorrestoration.co.uk	bb34c1bd
+hardgamers.com.ar	da39a3ee
 hardgraft.com	bbc58b40
 hardhatelectronicspvtltd.com	bbc58b40
 hardhathire.co.za	bb34c1bd
@@ -108057,7 +108061,6 @@ hypermatic.com	879f1fa5
 hyperme.ir	bd257658
 hypermorph.net	05a9bb9e
 hyperorgano.com	05a9bb9e
-hypersecu.com	d4328d3f
 hypershell.tech	bbc58b40
 hypershop.com	bbc58b40
 hypersolutions.co	825f9001
@@ -128660,7 +128663,6 @@ mediquip.co.uk	bb34c1bd
 mediquip.com.au	bb34c1bd
 medirite.co.uk	fe64c62a
 medisa.com.au	a8234137
-medisanshop.com	c38e2bc2
 medisave.co.uk	e6c30c75
 medisave.eu	bbc58b40
 medisave.net	97e5c747
@@ -142017,6 +142019,7 @@ otakuinspired.online	05a9bb9e
 otakumart.co.nz	a8234137
 otakume.com	a8234137
 otakuowlet.com	a8234137
+otakuya.jp	da39a3ee
 otanastore.ir	05a9bb9e
 otantis.store	05a9bb9e
 otanto.myshopify.com	a9af6443
@@ -142966,6 +142969,7 @@ palateproject.co	bbc58b40
 palatinepaints.co.uk	bb34c1bd
 palatsi.com.co	05a9bb9e
 palazzobentivoglio.myshopify.com	a9af6443
+palazzofabric.com	da39a3ee
 palazzolocheesehog.myshopify.com	a9af6443
 palazzotirsocagliari.myshopify.com	a9af6443
 paleblossoms.com	bb34c1bd
@@ -154904,7 +154908,7 @@ robinsprong.com	bb34c1bd
 robinsun.com	bbc58b40
 roble.store	2e2c1a57
 roblesports.com	bb34c1bd
-roblox.com	9d3e8057
+roblox.com	b1af52df
 robloxvaness.com	fde950fe
 robo-glove.myshopify.com	a9af6443
 robo3d.com	bbc58b40
@@ -169675,7 +169679,7 @@ superspringsinternational.com	bb34c1bd
 supersprint.com.au	bbc58b40
 superstar-designs.myshopify.com	a9af6443
 superstarautomart.com	bb34c1bd
-superstarmotorcycle.com	bbc58b40
+superstarmotorcycle.com	61e64875
 superstarsuk.com	bbc58b40
 supersticion.myshopify.com	a9af6443
 superstitionhobbies.com	a8234137
@@ -177945,6 +177949,7 @@ tiretutor.ai	8d662061
 tireworldusa.com	05a9bb9e
 tirillo.myshopify.com	a9af6443
 tirqiz.com	bb34c1bd
+tirreno.com	da39a3ee
 tirrinia-store.myshopify.com	a9af6443
 tirtir.global	bbc58b40
 tisas-barefoot-world.myshopify.com	a9af6443
@@ -180451,7 +180456,7 @@ trykivora.co	bbc58b40
 tryledisa.com	bbc58b40
 tryloindia.com	bbc58b40
 trylovy.com	bbc58b40
-trylumin.co	bbc58b40
+trylumin.co	61e64875
 tryluxelight.com	bbc58b40
 trymeshop.com	bbc58b40
 trymilcopenhagen.shop	bbc58b40
