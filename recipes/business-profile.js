@@ -12,7 +12,8 @@
 //   address   string?    its street address (works with no website)
 //   town      string?    where it is, picks the right LinkedIn page
 //   include   string[]?  blocks to turn on: "contacts" (fills a missing phone or email in `basics`
-//                        from the business's open map listing in its town), "socials", "people", "tech", "news", "reviews", "ads", "hiring",
+//                        from the business's open map listing in its town; a phone with
+//                        `office` is the company's "head-office" or its one listing "elsewhere"), "socials", "people", "tech", "news", "reviews", "ads", "hiring",
 //                        "locations", "filings", "pricing", "reach", "videos". Default none.
 //   filings   object?    { state }: picks the registered entity among same-named ones
 //   videos    object?    video-signals options (platforms, filters, limit, ignore, judge, comments);
@@ -844,6 +845,22 @@ async function readContacts(name, dom, where, address) {
   return found;
 }
 
+// No phone in town: the company's main line, from a map listing elsewhere that links this same website. A plant or a
+// warehouse is often listed without a number (Turano's Bolingbrook bakery, 2026-12-30). Only in the US, and only one
+// number: branches with numbers of their own do not say which is the main one, and a shop is not one. It is called
+// the head office only when Google does ("Corporate office", or "Headquarters" in the name).
+async function readHeadOffice(name, dom) {
+  if (!dom) return null;
+  const rows = await bowmark.providers.google_maps.searchPlaces({ query: `${name} headquarters` });
+  const own = (Array.isArray(rows) ? rows : []).filter(
+    (p) => p?.phone && p.businessStatus !== "closed" && locHost(p.website) === dom && /^\(\d{3}\) \d{3}-\d{4}$/.test(text(p.phone)) && (!text(p.address) || Object.values(REV_STATES).includes(revState(p.address))) && (locSame(p.name, name) || /\b(head ?quarters|corporate office)\b/i.test(p.name)),
+  );
+  const said = own.filter((p) => /\b(head ?quarters|corporate office)\b/i.test(`${p.name} ${(p.categories ?? []).join(" ")}`));
+  const picked = said.length ? said : own.filter((p) => !(p.categories ?? []).some((c) => /\b(store|shop|restaurant)\b/i.test(c)));
+  if (new Set(picked.map((p) => text(p.phone).replace(/\D/g, ""))).size !== 1) return null;
+  return { number: text(picked[0].phone), source: "google_maps", url: picked[0].url ?? null, office: said.length ? "head-office" : "elsewhere", address: text(picked[0].address) || null };
+}
+
 async function profile(row, known) {
   const company = text(row.company);
   let domain = text(row.domain);
@@ -935,10 +952,15 @@ async function profile(row, known) {
         const got = await readContacts(name, basics.domain || domain ? hostOf(basics.domain || domain) : "", town, text(basics.address));
         trace.push({ key: `contacts|${name.toLowerCase()}|${where.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
         spent += COST.contacts;
-        if (!basics.phone && got?.phone) {
-          out.contacts.phone = got.phone;
-          basics.phone = got.phone.number;
-          out.identity.phone = got.phone.number;
+        let found = got?.phone;
+        if (!basics.phone && !found) {
+          found = await readHeadOffice(name, basics.domain || domain ? hostOf(basics.domain || domain) : "").catch(() => null);
+          if (found) warnings.push(`the phone is the company's ${found.office === "head-office" ? "head office" : "listing"}${found.address ? ` at ${found.address}` : ""}: no listing in ${where} prints one`);
+        }
+        if (!basics.phone && found) {
+          out.contacts.phone = found;
+          basics.phone = found.number;
+          out.identity.phone = found.number;
           if (missing.includes("phone")) missing.splice(missing.indexOf("phone"), 1);
         }
         if (!basics.email && got?.email) {

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,612 sites, generated 2026-12-30.
+# Every website Bowmark covers and the functions it has: 186,614 sites, generated 2026-12-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3991,7 +3991,6 @@
 = a1a86bde createCart#50771620 getPackage#800d7b62 getPackageStockDisplay#2726a792 getPage#2281b221 getPaynlGetTransaction#5994f20e getProduct#1f2df331 getStoreInfo#36bfe66c listAvailableStores#36bfe66c listBrands#42533b1e listCategories#36bfe66c listCategoryProducts#f692c99c listPackages#34903321 listPickupLocations#c8bb71b4 listPremiumBrands#5966bae8 listTweakwiseGuidedSellingCompare#5190bc1f listTweakwiseGuidedSellingFunnel#876213ca listTweakwiseGuidedSellingSetups#5966bae8 listTweakwiseRecommendationPlacements#5966bae8 listTweakwiseRecommendations#a4e9a017 listTweakwiseRecommendationsByPlacement#0ad31f6e read#05f942e0 resolveUrl#2ae161e6 searchProducts#efafd317 searchTweakwiseAutocomplete#c10fab69
 = a1ba35b4 aiv_citations_list#a2e111d9 aiv_opportunities_list#048315a3 aiv_project_list#0ac8c9f8 aiv_query_add#d89db178 aiv_scan_run#6accc943 aiv_visibility_get#1fc98751 check_ai_check#24831236 check_ai_readiness#44ee8402 check_asn#c3ae9992 check_carbon#f914f980 check_cms#f914f980 check_cookie#f914f980 check_cors#5d604fcb check_csp#f914f980 check_dkim#c068153b check_dns#9cd37015 check_email#6b9e50c8 check_email_check#24831236 check_email_header#9a416e1b check_http#28411e39 check_http_status#f914f980 check_ip#8954c3cf check_mixed_content#f914f980 check_mx#d180bc2f check_og_preview#f914f980 check_pagespeed#7a0340ec check_performance#f914f980 check_ping#f3010407 check_propagation#78029447 check_protocol#f914f980 check_redirects#706ee617 check_resolve_url#f914f980 check_reverse_ip#0543065f check_robots#44ee8402 check_schema#f914f980 check_security#4073cee8 check_seo_audit#f914f980 check_smtp_test#1a8c9b2c check_speed#de8a4848 check_ssl#60de7654 check_subdomain_enum#3f604424 check_tech_detect#f914f980 check_traceroute#8af9e588 check_url_expand#f914f980 check_wayback#f914f980 check_whois#d180bc2f incident_ack#f894e840 incident_get#bede7400 incident_list#09c534bf maintenance_create#504a96bf maintenance_delete#8cea5803 maintenance_get#8d372b1a maintenance_list#b1bddad2 maintenance_start#5be50b50 maintenance_stop#72e43e58 maintenance_update#6f283246 monitor_check_now#8a3ad790 monitor_create#b714b072 monitor_get#8a3ad790 monitor_list#a363fe30 monitor_pause#8a3ad790 monitor_resume#8a3ad790 monitor_update#0d37a967 plane_asset#95b958e4 plane_assets#d3f1c7d0 plane_events#bbf082c7 rg_dependency_status#79a79a48 rg_run#004c7e42 rg_scenario_list#122d469c task_create#53f071a0
 = a1d9b4dc find_email#938a4b57 verify_email#eb45df5c
-= a1db805a prepare_home_service_request#97b08196
 = a1efc403 get_show_details#759044cf get_venue#5bcffc7b list_festivals#a6449078 list_genres#a6449078 list_opinions#bb89b924 list_recommendations#e14d64f5 list_shows#8f9f6eb0 list_venues#a6449078 search_shows#c90cabec
 = a1f3cda3 add_to_cart#4d978c2e empty_cart#daea6ffc get_cart#daea6ffc remove_from_cart#183406a5 search_products#bb9660e1 update_cart_quantity#88ef4cd4
 = a207360d addToCart#74e73281 createCart#50771620 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#bb408998 removeFromCart#f5c08408 resolveUrl#2ae161e6 searchProducts#28889d32 searchViewMoreFilter#b5c6d43a
@@ -52412,7 +52411,6 @@ agmmobile.com	bbc58b40
 agmproducts.myshopify.com	a9af6443
 agnesbompy.com	bb34c1bd
 agnewlitigationandhr.com	bb34c1bd
-agni.agency	a1db805a
 agnirva.com	d4328d3f
 agno.com	86bcf9fb
 agnoulitahats.com	fc552df4
@@ -102065,6 +102063,7 @@ grownlocal.co.uk	bb34c1bd
 grownmedz.co.za	bb34c1bd
 groworganic.com	a8234137
 growpak.store	05a9bb9e
+growrillahydroponics.com	da39a3ee
 growshopireland.ie	bb34c1bd
 growsurf.com	27dd7d87
 growth-onion.myshopify.com	a9af6443
@@ -186381,6 +186380,7 @@ waimea-body-essentials.myshopify.com	a9af6443
 wain99online.com	bbc58b40
 wainshop.xyz	a9af6443
 waipawabutchery.co.nz	bb34c1bd
+waiper.co.jp	da39a3ee
 waistcoatwines.co.uk	bb34c1bd
 waitressville-uniforms.myshopify.com	a9af6443
 waiviodev.com	896ead22
@@ -187427,6 +187427,7 @@ webtoons.com	4c7ea6b6
 webuyfurniture.co.za	bb34c1bd
 webvitals.myshopify.com	61e64875
 webwiki.at	cd5c7cec
+webwiki.ch	da39a3ee
 webwiki.de	cd5c7cec
 weca.myshopify.com	a9af6443
 wecanie.com	05a9bb9e
