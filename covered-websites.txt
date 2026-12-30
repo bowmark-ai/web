@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,516 sites, generated 2026-12-30.
+# Every website Bowmark covers: 186,515 sites, generated 2026-12-30.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -122638,7 +122638,7 @@ mehwishcloset.com	Mehwishcloset	4
 mei-anima-shop.myshopify.com	mei anima shop	10
 meias-online.myshopify.com	meias online	10
 meibi.mx	meibi	22
-meibo.cl	meibo.cl	7
+meibo.cl	meibo.cl	8
 meibock.myshopify.com	メイボックジャパン	10
 meichyun.myshopify.com	Baby Product	10
 meiehara.myshopify.com	Mei Ehara	10
@@ -150583,7 +150583,7 @@ saddlebackleather.com	Saddleback Leather Co.	24
 saddlerags.com	Saddle Rags	6
 saddleriverday.myshopify.com	Saddle River Day School	10
 saddlerybarn-co-nz.myshopify.com	Saddlery Barn	10
-saddlerywarehouse.co.nz	Saddlery Warehouse NZ	9
+saddlerywarehouse.co.nz	Saddlery Warehouse NZ	24
 saddlesdirect.co.uk	saddlesdirect.co.uk	16
 saddleupspirit.myshopify.com	SaddleUpSpirit	10
 sadeblake.myshopify.com	Sade Blake	10
@@ -173546,7 +173546,7 @@ tretmann.com	tretmann.com	14
 treuhand-verzeichnis.ch	treuhand-verzeichnis.ch	4
 trevell.fr	Trevell	4
 trevenacross.co.uk	Trevena Cross	6
-treverlii.co.in	Treverlii	22
+treverlii.co.in	Treverlii	8
 trevi.com	Magasins Trevi inc.	24
 treviro.us	KitchenKapers	24
 trevordyerceramics.co.uk	Trevor Dyer Ceramics	6
@@ -178892,7 +178892,6 @@ virginiahighlanddistrict.myshopify.com	virginiahighlanddistrict	10
 virginiaolive.com	معصرة الزيتون فيرجينيا	22
 virginiaturbochargers.com	Virginia Turbochargers	24
 virginiavald.com	Virgina Vald Ibiza	6
-virgintextile.com	virgintextile.com	11
 virgio.com	Virgio	22
 virgo-boutique.com	Virgo Boutique	22
 virgo-furniture01.myshopify.com	Virgo Furniture	10

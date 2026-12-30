@@ -10,7 +10,8 @@
 //   locations       string[]  up to 10 cities as "City, ST", e.g. ["Columbus, OH"]
 //   sources         string[]? which boards to search: "indeed", "linkedin". Default: both
 //   postedWithin    string?   "24h", "week" or "month": only postings first posted that recently
-//   limit           number?   postings to read per board per city. Default 100, at most 300
+//   limit           number?   postings to read per board per city. Default 100, at most 300;
+//                             with more than one city LinkedIn is read at most 25 per city
 //   excludeAgencies boolean?  leave staffing agencies out of `employers`. Default false
 //   resolveCareers  boolean?  also find the top 5 employers' own careers sites. Default false:
 //                             each lookup is heavy, and employer-jobs does the same lookup itself
@@ -59,6 +60,10 @@ const limit = Math.min(Math.floor(rawLimit), 300);
 const excludeAgencies = input.excludeAgencies === true;
 const resolveCareers = input.resolveCareers === true;
 const warnings = [];
+// LinkedIn pages past 25 are paced: one search for 100 took 70 s against 2 s for 25 (measured
+// 2026-12-29), and several cities side by side ran past the run's time and returned nothing.
+const linkedinLimit = locations.length > 1 ? Math.min(limit, 25) : limit;
+if (sources.includes("linkedin") && linkedinLimit < limit) warnings.push(`LinkedIn is read ${linkedinLimit} postings per city when more than one city is searched; search one city to read more of it.`);
 
 // ── Run work side by side, PARALLEL requests at a time ──────────────────────
 const PARALLEL = 8;
@@ -165,7 +170,7 @@ const searchOne = async (source, location) => {
       }
     } else {
       rows = await once(`linkedin|${location}`, () =>
-        bowmark.providers.linkedin.searchJobs({ keywords: query, location, limit, ...(postedWithin ? { postedWithin } : {}) }),
+        bowmark.providers.linkedin.searchJobs({ keywords: query, location, limit: linkedinLimit, ...(postedWithin ? { postedWithin } : {}) }),
       );
       for (const r of rows ?? []) {
         raw.push({

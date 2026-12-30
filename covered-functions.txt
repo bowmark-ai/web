@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,516 sites, generated 2026-12-30.
+# Every website Bowmark covers and the functions it has: 186,515 sites, generated 2026-12-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2508,7 +2508,6 @@
 = 6533b37a close_home_promo#a6449078 close_home_promo_backdrop#a6449078 dismiss_home_promo#a6449078 search_products_hero#03389c8f search_products_mobile#3c517634
 = 653578de createCart#50771620 getAcountDeletionFormData#5966bae8 getCateringPopupImage#5966bae8 getCmgStoreName#6507c26e getDataServicesMagentoExtensionContext#5966bae8 getDataServicesStoreConfigurationContext#5966bae8 getDataServicesStorefrontInstanceContext#5966bae8 getDependencyState#c486a81e getEta#8c96d308 getExpiringData#5966bae8 getForgotPassworOTPVerify#5e20b51a getIsLimitedMidnightHours#f27a90a8 getLeaderBoard#a49b062d getLocation#6e3111dd getPage#2281b221 getProduct#1f2df331 getSalesRuleById#87f2991b getStoreInfo#36bfe66c getStoreInformation#6507c26e listCategories#36bfe66c listCategoryProducts#f692c99c listLocation#5f22421b read#9d1becd1 resolveUrl#2ae161e6 searchBanner#b0ee008e searchProducts#5ac04471
 = 65362587 getFlightStatus searchFlightStatus
-= 653a09e5 getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#c1c14fc6 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 655623a6 getProject#0b54f7e2 read#f8c04aab searchPublicEvents#32494f36
 = 65586625 getNode#eebb93b9 getPartnerByCoordinates#1611c258 getPartnerByRegion#267bba24 getShop#36bfe66c getShopSetting#5a3500ed listBrands#8dcbc4fa listCategories#7084fb9c listContents#1a854877 listDocumentsSearch#38e7f481 listEventListType#5966bae8 listEventLists#18de0845 listInformationGroupFields#59d4fbf1 listNodes#3e8935c9 listPartners#f86901b6 listScripts#936ea569 listSellers#fe477ff8 read#e866c1b4
 = 655dfd05 getBlockHeight#36bfe66c getChainFee#36bfe66c getHasNewNotes#36bfe66c getItemRepetition#75517f1a getNewComments#234cf818 getNumBolt11s#5966bae8 getPrice#a347a422 getSatistics#ed227772 getSnl#5966bae8 getSub#50b58a97 listActiveSubs#5966bae8 listFailedPayIns#5966bae8 listGrowthTotals#7f7e7566 listInvites#5966bae8 listItemGrowth#7f7e7566 listItems#bdcdbb87 listPendingExternalSendTransactions#5966bae8 listRelated#01bc66d2 listSpenderGrowth#32867b10 listSpendingGrowth#32867b10 listStackerGrowth#32867b10 listStackingGrowth#32867b10 listSubs#0c41f0a7 read#6f29651a search#0a85600a
@@ -179835,7 +179834,7 @@ tretmann.com	97e5c747
 treuhand-verzeichnis.ch	5a13e560
 trevell.fr	05a9bb9e
 trevenacross.co.uk	bb34c1bd
-treverlii.co.in	bbc58b40
+treverlii.co.in	61e64875
 trevi.com	a8234137
 treviro.us	2e2c1a57
 trevordyerceramics.co.uk	bb34c1bd
@@ -185181,7 +185180,6 @@ virginiahighlanddistrict.myshopify.com	a9af6443
 virginiaolive.com	bbc58b40
 virginiaturbochargers.com	a8234137
 virginiavald.com	bb34c1bd
-virgintextile.com	653a09e5
 virgio.com	bbc58b40
 virgo-boutique.com	bbc58b40
 virgo-furniture01.myshopify.com	a9af6443

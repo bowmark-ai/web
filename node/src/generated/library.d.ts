@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8856fff41510fb644a7d398c5660e8a198060ad5f3d11b473aac9bb0ff483a72
+// Manifest version: 7c53a8d35e5452a4f0d02081197418e66eac41f489750f89cb6b962e6a14c9fe
 // 103 capabilities, 1375 providers, 8825 typed functions, 20 refused.
 // 171,930 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,215 sites under bowmark.sites, 690,948 functions, sharing 7,087 interface(s).
@@ -152743,16 +152743,16 @@ interface ProxibidLot {
   lotId: string;
   title: string;
   lotNumber: string | null; // the lot number inside its auction
-  timeRemaining: string | null;
-  bidStatus: string | null; // e.g. "No bids placed", "Current Bid"
-  currentBid: number | null;
+  timeRemaining: string | null; // until the auction starts or, where bidding on a timed lot is open, until it ends
+  bidStatus: string | null; // e.g. "No bids placed", "High Bid:"; "Sold" once its bidding has closed
+  currentBid: number | null; // what a closed lot sold for, where Proxibid shows it
   currency: string | null;
   seller: string | null; // the auction house
   location: string | null;
   auctionId: string | null;
   auctionTitle: string | null;
   auctionUrl: string | null;
-  auctionDate: string | null;
+  auctionDate: string | null; // as the page words it; an ISO time once the lot has closed
   description: string | null;
   url: string;
 }
@@ -152769,7 +152769,7 @@ interface ListCoverage {
   /**
    * Search Proxibid's online auctions (farm equipment, trucks, industrial, collectibles,
    * firearms…) for lots by keyword, then read a lot's current bid, time left, seller and
-   * location.
+   * location, or what it sold for once it has closed.
    */
   interface Unit {
     /**
@@ -152783,7 +152783,8 @@ interface ListCoverage {
 
     /**
      * Reads one Proxibid lot (current bid, time remaining, seller, location, auction) by its
-     * lotId, the lots[].lotId that searchLots returns, or by its lot url.
+     * lotId, the lots[].lotId that searchLots returns, or by its lot url. A lot whose bidding has
+     * closed answers too: bidStatus "Sold", and currentBid is what it sold for.
      */
     getLot(args: {lotId?: string, url?: string}): Promise<ProxibidLot>;
   }

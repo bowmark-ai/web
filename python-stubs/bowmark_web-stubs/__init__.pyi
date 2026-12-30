@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8856fff41510fb644a7d398c5660e8a198060ad5f3d11b473aac9bb0ff483a72
+# Manifest version: 7c53a8d35e5452a4f0d02081197418e66eac41f489750f89cb6b962e6a14c9fe
 # 103 capabilities, 1375 providers, 8797 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -196931,7 +196931,7 @@ class Prv_provenwinners(Protocol):
 class Prv_proxibid(Protocol):
     """Search Proxibid's online auctions (farm equipment, trucks, industrial, collectibles,
     firearms…) for lots by keyword, then read a lot's current bid, time left, seller and
-    location.
+    location, or what it sold for once it has closed.
     """
 
     async def searchLots(self, args: Prv_proxibid_searchLots_args_In, /) -> Prv_proxibid_ProxibidSearchResult_Out:
@@ -196944,7 +196944,8 @@ class Prv_proxibid(Protocol):
 
     async def getLot(self, args: Prv_proxibid_getLot_args_In, /) -> Prv_proxibid_ProxibidLot_Out:
         """Reads one Proxibid lot (current bid, time remaining, seller, location, auction) by its
-        lotId, the lots[].lotId that searchLots returns, or by its lot url.
+        lotId, the lots[].lotId that searchLots returns, or by its lot url. A lot whose bidding
+        has closed answers too: bidStatus "Sold", and currentBid is what it sold for.
         """
 
 class Prv_proxmox(Protocol):
