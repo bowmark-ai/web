@@ -2118,7 +2118,6 @@
 = 546ec866 query_docs_filesystem_realie_property_data_api#1c279d62 search_realie_property_data_api#58af85d0 submit_feedback#7fd329e5
 = 5478a723 getVehicleByEncodedName#0d96ebf1 getVehicleById#78744422 listBanners#36bfe66c listBrands#36bfe66c listVehicles#2624ab2b read#cbedfcb7
 = 548c6ab5 monogift_search_form#d3e11180
-= 54957a0a getContent#36bfe66c getDAD#36bfe66c getFunctions#36bfe66c getItem#fb50ab43 getMedia#36bfe66c getNode#51fc9958 read#3652e393
 = 5497be85 get_advert#c4871dba get_category_filters#bdcd7f44 get_new_building#7a3fbe35 list_categories#a28e6cc0 reveal_contact#146b2051 reveal_developer_contact#e11e1b0a search_adverts#cec6f71c search_new_buildings#d03b09f7 show_listings#1a2d3647
 = 54a0316f createCart#50771620 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmMegaMenuAll#36bfe66c listAmMegaMenuTree#36bfe66c listAmMegaMenuWidget#8412a79e listAmMostviewedBundlePacks#0b657af3 listAmMostviewedGroups#9631576d listAmbrandlist#36a4c14e listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#86ae6198 resolveUrl#d231134b searchAmFaqCategories#2c6d01bf searchAmFaqQuestions#adaff7e1 searchProducts#f1062e54
 = 54ab29fe addToCart#9e995e6c createCart#50771620 getAmGetGdprPolicyText#450f3084 getCustomform#e6ddc275 getDataServicesMagentoExtensionContext#36bfe66c getDataServicesStoreConfigurationContext#36bfe66c getDataServicesStorefrontInstanceContext#36bfe66c getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c getStoreLocationsGeoJson#f1f45c56 listAmGetGdprConsents#55cf719b listAmStoreLocatorAttributesToFilter#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listCustomforms#960a807f listPickupLocations#c8bb71b4 listXsearchBestsellerProducts#5966bae8 read#85d22768 removeFromCart#4cf7f0ef resolveUrl#2ae161e6 searchAmStoreLocations#d9a58968 searchProducts#5ac04471 searchTerm#11d4a158 searchXsearchBlogs#c699f635 searchXsearchBrands#d4a10546
@@ -52354,6 +52353,7 @@ agent-browser.dev	11c785d5
 agent-site.myshopify.com	a9af6443
 agent-the-movie-store.myshopify.com	a9af6443
 agentage.io	a8b25fee
+agentbazaar.app	da39a3ee
 agentbox-academy.myshopify.com	a9af6443
 agentclientprotocol.com	355c2b5a
 agentdomains.co	b0bf92c9
@@ -79960,7 +79960,6 @@ dacocorp.com	bb34c1bd
 dacomag.ro	05a9bb9e
 dacus-auto-body-and-collision-repair.myshopify.com	a9af6443
 dacus.ro	a8234137
-dad.at	54957a0a
 dad1f3-9e.myshopify.com	a9af6443
 dada-drumming.myshopify.com	a9af6443
 dadabrand.co	bbc58b40

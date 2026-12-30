@@ -46047,6 +46047,7 @@ agent-browser.dev	agent-browser.dev	1
 agent-site.myshopify.com	SF Agent Promos	10
 agent-the-movie-store.myshopify.com	Agent the movie store	10
 agentage.io	agentage.io	6
+agentbazaar.app	agentbazaar.app	11
 agentbox-academy.myshopify.com	Reapit Sales Academy	10
 agentclientprotocol.com	agentclientprotocol.com	3
 agentdomains.co	agentdomains.co	20
@@ -49569,7 +49570,7 @@ annelise-official-store.myshopify.com	The Annelise Shop	10
 annelsshop.myshopify.com	Annels Store	10
 annemax.nl	Annemax	4
 anneparker.myshopify.com	AnneParker	10
-annerosehair.com	ANNE ROSE HAIR	9
+annerosehair.com	ANNE ROSE HAIR	22
 annessa.com	Annessa.com	6
 annettapowell-com.myshopify.com	ANNETTA POWELL	10
 annettenails.ro	Annette Nails	22
@@ -70494,7 +70495,7 @@ conshyparty.myshopify.com	conshyparty	10
 consider-it-done-boutique.myshopify.com	Consider it done Boutique	10
 consider.com	consider.com	18
 considerthelilies.myshopify.com	Consider The Lilies	10
-consiglioskitchenware.com	Consiglio's Kitchenware	24
+consiglioskitchenware.com	Consiglio's Kitchenware	9
 consignfurniture.net	Consign Furniture Liberty Lake	22
 consignmyfurniture.myshopify.com	consignmyfurniture	10
 consilia.fi	consilia.fi	10
@@ -73653,7 +73654,6 @@ dacocorp.com	DACO Corp	6
 dacomag.ro	Dacomag	4
 dacus-auto-body-and-collision-repair.myshopify.com	Dacus Auto	10
 dacus.ro	Dacus	24
-dad.at	dad.at	7
 dad1f3-9e.myshopify.com	Lagret Butiken	10
 dada-drumming.myshopify.com	Dada Drumming	10
 dadabrand.co	DADA BRAND, SL	22
@@ -123250,7 +123250,7 @@ mesbobettes.ca	Mesbobettes	24
 meschaussettesrouges.com	Mes Chaussettes Rouges	24
 mesdemoisellesparis.com	Mes Demoiselles Paris	24
 meshartgallery.com	Mesh Art Gallery	22
-meshcore-analyzer.eu	meshcore-analyzer.eu	10
+meshcore-analyzer.eu	meshcore-analyzer.eu	12
 meshit.at	meshit	6
 meshki.co.uk	meshki.co.uk	14
 meshki.com.au	meshki.com.au	14
@@ -126627,7 +126627,7 @@ mothersnutrition.com	Mother's Cupboard Nutrition	6
 mothersocker.myshopify.com	MOTHERSOCKER	10
 mothersofanarchy.myshopify.com	The Alt Market	10
 mothersoutfront.myshopify.com	MothersOutFront	10
-mothersparsh.com	Mother Sparsh	9
+mothersparsh.com	Mother Sparsh	22
 mothersprotect.com	Mother's Protect	22
 motherswork.com.sg	motherswork.com.sg	14
 mothertobaby.org	Mothertobaby	4
@@ -169395,7 +169395,7 @@ thelimitededition.co.uk	The Limited Edition Watches	6
 thelinen.company	The Linen Company New York	22
 thelinenbynisha.com	Linen by Nisha (Formerly Nishat Home)	22
 thelingeriestoreuk.com	The Lingerie Store UK	24
-thelipbar.com	The Lip Bar	24
+thelipbar.com	The Lip Bar	9
 theliquidcolor.com	The Liquid Color Images	6
 theliquorbarn.com	The Liquor Barn	22
 theliquorbros.com	The Liquor Bros	22
