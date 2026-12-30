@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: be2c63d6febecd2a48a257f8e9836a4c94047c85b44146ad0670977b1e5038a0
-// 8834 checked, 20 unchecked.
+// Manifest version: e496a079615a28f7b8f52e944eda29ac8d967974043ce484816621f58d2e8a1f
+// 8836 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "be2c63d6febecd2a48a257f8e9836a4c94047c85b44146ad0670977b1e5038a0",
+  "version": "e496a079615a28f7b8f52e944eda29ac8d967974043ce484816621f58d2e8a1f",
   "units": {
     "address_validation": {
       "defs": {
@@ -154717,6 +154717,231 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "getWindowCalculatorOptions": "19329b5d75feee0f",
         "getBathCalculatorOptions": "19329b5d75feee0f"
+      }
+    },
+    "providers.jstor": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "author",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "title",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "journal",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "contentType",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "journal"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "book_chapter"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "research_report"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "serial"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "document"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "book"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "image"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "video"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "audio"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "union",
+                          "of": [
+                            {
+                              "k": "literal",
+                              "v": "journal"
+                            },
+                            {
+                              "k": "literal",
+                              "v": "book_chapter"
+                            },
+                            {
+                              "k": "literal",
+                              "v": "research_report"
+                            },
+                            {
+                              "k": "literal",
+                              "v": "serial"
+                            },
+                            {
+                              "k": "literal",
+                              "v": "document"
+                            },
+                            {
+                              "k": "literal",
+                              "v": "book"
+                            },
+                            {
+                              "k": "literal",
+                              "v": "image"
+                            },
+                            {
+                              "k": "literal",
+                              "v": "video"
+                            },
+                            {
+                              "k": "literal",
+                              "v": "audio"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "subject",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "fromYear",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "toYear",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "freeOnly",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "relevance"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "oldest"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getItem": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "doi",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "49c93208c06c7a24",
+        "getItem": "ea5249f9e1efbe19"
       }
     },
     "providers.juicebox": {
@@ -314198,7 +314423,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "820834bf7d830d23",
+        "search": "f9ae0d043772187a",
         "suggestSearches": "079cd86e287de62d",
         "getDislikes": "d0f27169a1634275",
         "embeddable": "84b4375210c62722",

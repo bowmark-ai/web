@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,614 sites, generated 2026-12-30.
+# Every website Bowmark covers: 186,616 sites, generated 2026-12-30.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -49690,7 +49690,7 @@ antenna.works	Antenna	6
 antennebooks.com	Antenne Books	24
 antesportsglobal.com	ANT E-SPORTS	6
 antfarmsandaquariums.myshopify.com	Ant Shop Australia	10
-anthbot.com	ANTHBOT-US	9
+anthbot.com	ANTHBOT-US	22
 antheiafarms.myshopify.com	Antheia Farms	10
 anthem.com	Anthem — find care (provider directory)	1
 anthemion.com.gr	Anthemion	6
@@ -52265,7 +52265,7 @@ astrumwinecellars.com	Astrum Wine Cellars	6
 astuae.com	AST UAE	6
 astudy.myshopify.com	Astudy International Education	10
 astungkarasuksesmakmur.myshopify.com	Bali Soap Indonesia	10
-asturpins.com	Astur Pins	9
+asturpins.com	Astur Pins	22
 astuteofficeinteriors.net	The Astute Group	6
 asus-store.ma	Asus Store Maroc - PC Gamer	22
 asusiran.com	Asusiran	4
@@ -67645,7 +67645,7 @@ chloelina.com	Chloelina	6
 chlorinatorcells.au	Chlorinator Cells	6
 chlw.it	chlw.it	24
 cho-you.myshopify.com	チョーヨウ株式会社	10
-cho.co.uk	CHO	9
+cho.co.uk	CHO	22
 chobani.com	Chobani	22
 chocho.hk	Chocho.hk	10
 chocitajuegos.com	Chocitajuegos	4
@@ -68817,7 +68817,7 @@ cliawaived.com	cliawaived.com	8
 clic-by-suzanne.myshopify.com	CLIC by Suzanne	10
 clic.com	Clic	24
 clicclic.de	Clicclic	4
-cliceyewear.com	CliC Eyewear	22
+cliceyewear.com	CliC Eyewear	9
 clicheshopgallery.myshopify.com	Cliché Shop Gallery	10
 click-and-poulette.myshopify.com	Click and POULETTE	10
 click-dz.com	Click-dz	4
@@ -72095,7 +72095,7 @@ crescentrosepottery.myshopify.com	CrescentRosePottery	10
 creslagems.com	cresla	6
 cressonmtcoffee.myshopify.com	CressonMtCoffee	10
 crestar.art	Crestar.Art	10
-crestbridge.jp	CRESTBRIDGE ONLINE STORE	9
+crestbridge.jp	CRESTBRIDGE ONLINE STORE	22
 crestcentroamerica.com	Crestcentroamerica	4
 crestsandarms.com	Crests & Arms	22
 crestwhite.com	Crestwhite	4
@@ -78134,6 +78134,7 @@ dormideo.com	Dormideo	24
 dormimundo.com.mx	dormimundo.com.mx	18
 dormitorum.es	Dormitorum	4
 dornicadecor.com	گچبری پیش ساخته پلی یورتان	6
+doro.com	doro.com	14
 doronmerav.com	Doron Merav	6
 doronospublishing.myshopify.com	Doronos Publishing	10
 dorotheas-closet-vintage.myshopify.com	Dorothea's Closet Vintage	10
@@ -91146,7 +91147,7 @@ gameofthrones-dropshipping-gratifying-store-tgh3567.myshopify.com	Game of Throne
 gameology.com.au	Gameology	24
 gameon.eu	gameon.eu	14
 gameon.games	gameon.games	14
-gameonfamily.com	Game On Family	22
+gameonfamily.com	Game On Family	9
 gameongames.com	Game On Games	24
 gameonoff.com	GAME ON OFF	6
 gameonportal.com	gameonportal.com	10
@@ -99301,7 +99302,7 @@ hike-and-bike-maps.myshopify.com	hike-and-bike-maps	10
 hikecarewinkel.nl	Hikecarewinkel	22
 hikesity.com	Hikesity	22
 hikevibes-at.myshopify.com	EVERSHAPE	10
-hikishop.com	Hikimilitariashop	9
+hikishop.com	Hikimilitariashop	22
 hikmahbooks.org	hikmahbooks.org	10
 hikoco.co.nz	HIKOCO	24
 hikvision-plus.com	Hikvision-plus	4
@@ -102187,7 +102188,7 @@ icietlacreations.com	Ici et là creations	6
 icims.com	iCIMS career portals	2
 icinginspirations.myshopify.com	Icing Inspirations - School and Cake Supply Shoppe	10
 icingonthering.com	Icing On The Ring	24
-icipresent.com	Ici Présent	22
+icipresent.com	Ici Présent	9
 icirr.org	icirr.org	10
 ick.studio	ICK	22
 icklebubba.com	Ickle Bubba	22
@@ -102208,7 +102209,7 @@ icon-amsterdam.com	ICON. AMSTERDAM	22
 icon-botanica.myshopify.com	ICONOLAB	10
 icon-by-rs.myshopify.com	Featured Section	8
 icon-infotech.net	Icon-infotech	4
-icon.co.cr	icon.co.cr	14
+icon.co.cr	icon.co.cr	1
 icon.horse	icon.horse	4
 icona-fit-recommender.myshopify.com	Icona Fit Recommender	8
 iconah-sa.com	iconah-sa.com	16
@@ -107828,6 +107829,7 @@ jssc-neugart.myshopify.com	JSSC Neugart GmbH	10
 jsstore.com.pk	J's Store	6
 jsswebsolutions.com	JSS Web Solutions	6
 jstlovetoys.com	JSTlovetoys.com	6
+jstor.org	JSTOR	2
 jsullycollection.com	Jsullycollection	4
 jszbdf.com	jszbdf	22
 jt-products.eu	jt-products.eu	14
@@ -112458,7 +112460,7 @@ kyotonudebrewery.myshopify.com	NUDEBEER	10
 kyotoprints.com	Kyotoprints	6
 kyouyahonten.myshopify.com	京屋本店	10
 kypella.gr	ΜΙΧΑΗΛΙΔΗΣ	6
-kypick.com	KYPICK	22
+kypick.com	KYPICK	9
 kyqnza-s1.myshopify.com	Holly and Olive	10
 kyra-kendall.myshopify.com	Kyra Kendall	10
 kyreia.myshopify.com	KREIA	10
@@ -131518,7 +131520,7 @@ nitori.co.in	nitori.co.in	16
 nitori.co.th	nitori.co.th	14
 nitori.com.hk	nitori.com.hk	16
 nitori.com.ph	nitori.com.ph	14
-nitori.com.sg	nitori.com.sg	14
+nitori.com.sg	nitori.com.sg	1
 nitori.com.vn	nitori.com.vn	14
 nitori.my	nitori.my	16
 nitro-kart.myshopify.com	Nitro Kart	10
@@ -132549,7 +132551,7 @@ noxgear.com	Noxgear	4
 noxsport.com	noxsport.com	14
 noxsport.myshopify.com	NOX	10
 noxxdunn.myshopify.com	Noxx & Dunn	10
-noyafa.com	noyafa.com	14
+noyafa.com	noyafa.com	1
 noyougohome.com	Go Home, Gabriela's...	6
 noywvayy.com	noywvayy	22
 noyz.com	noyz.com	16
@@ -138523,7 +138525,7 @@ pelledolceshop.myshopify.com	Pelle Dolce Medical Aesthetics	10
 pellepelle.com	Pelle Pelle	22
 pellepelleusa.com	Pellepelleusa	4
 pellepenna-pen.myshopify.com	PellePennaペンショップ	10
-pellet-stove-parts-4less.com	Stove & Grill Parts For Less	9
+pellet-stove-parts-4less.com	Stove & Grill Parts For Less	22
 pelletgunsonline.co.za	Pellet Guns Online	6
 pelletiersports.biz	Pelletier's Sports Shop Inc.	6
 pelletkings.ie	Pelletkings	4
@@ -140955,7 +140957,7 @@ plushplush.sg	Plush Plush SG	6
 plushpuppy.com.au	Plush Puppy	6
 plushshop.com	PLUSHSHOP	22
 plushtechnologies.in	plushtechnologies.in	19
-plushwonderland.com	Plush Wonderland	22
+plushwonderland.com	Plush Wonderland	9
 plusletics.myshopify.com	Plusletics® Apparel - Fitness Chick Enterprises, Inc.	10
 plusmedicos.com	Plusmedicos	4
 plusminusco.com	plusminusco.com	22
@@ -144819,7 +144821,7 @@ quinstance.com	Quinstance	22
 quinta-das-lavandas.myshopify.com	Quinta das Lavandas™	10
 quintadb.com	quintadb.com	159
 quintanarootri.com	Quintana Roo Tri	24
-quintessencefrance.com	Quintessence	9
+quintessencefrance.com	Quintessence	22
 quintoandar.com.br	QuintoAndar	3
 quintonbobbitt.myshopify.com	TheVoxBox	10
 quintpub.asia	Quintessence Publishing	6
@@ -153443,7 +153445,7 @@ seminaryhillpress.com	Seminary Hill Press	6
 seminte1.eu	seminte1.eu	1
 semiphoto.com	Semiphoto.com	6
 semiwestern.myshopify.com	semiwestern	10
-semode.de	Semode	9
+semode.de	Semode	24
 semosedu-eng.azurewebsites.net	Semos Education The Largest IT Educational Center in Europe	6
 semosedu.mk	Семос Едукација	6
 semosedu.rs	Semos Edukacija	6
@@ -161131,7 +161133,7 @@ star-crystal-gems.myshopify.com	Star Therap-ease	10
 star-for-life-shop.myshopify.com	Star for Life - Gift Shop	10
 star-learning-systems.myshopify.com	Star Learning Systems	10
 star-nation.com	สตาร์เนชั่น จำหน่าย ลวดเชื่อม เครื่องเชื่อม อุปกรณ์การเชื่อมครบวงจร	6
-star-registration.com	Star Registration	24
+star-registration.com	Star Registration	11
 stara.pt	STARA Loja Online	22
 starabeautyusa.com	STARA BEAUTY USA	22
 staractionfigures.co.uk	Star Action Figures	22
@@ -174234,7 +174236,7 @@ tryautobrush.com	Autobrush®	22
 trybeafrica.com	Trybe Africa	6
 trybeepbeep.com	TryBeepbeep	9
 trybello.com	Trybello	22
-trybloomin.com	Bloomin	9
+trybloomin.com	Bloomin	22
 tryblushe.com	Blushe	22
 trybooster.myshopify.com	trybooster	10
 trybronoir.com	bronoir canada	22

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: be2c63d6febecd2a48a257f8e9836a4c94047c85b44146ad0670977b1e5038a0
-# 103 capabilities, 1382 providers, 8834 typed functions, 20 refused.
+# Manifest version: e496a079615a28f7b8f52e944eda29ac8d967974043ce484816621f58d2e8a1f
+# 103 capabilities, 1383 providers, 8836 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -75310,6 +75310,86 @@ class Prv_joycefactorydirect_JoyceCalculatorQuestion_Out(TypedDict):
 class Prv_joycefactorydirect_JoyceCalculatorOption_Out(TypedDict):
     label: str
     answerId: str
+
+class Prv_jstor_search_args_In(TypedDict):
+    query: NotRequired[str]
+    author: NotRequired[str]
+    title: NotRequired[str]
+    journal: NotRequired[str]
+    contentType: NotRequired[Literal["journal"] | Literal["book_chapter"] | Literal["research_report"] | Literal["serial"] | Literal["document"] | Literal["book"] | Literal["image"] | Literal["video"] | Literal["audio"] | Sequence[Literal["journal"] | Literal["book_chapter"] | Literal["research_report"] | Literal["serial"] | Literal["document"] | Literal["book"] | Literal["image"] | Literal["video"] | Literal["audio"]]]
+    subject: NotRequired[str]
+    fromYear: NotRequired[float]
+    toYear: NotRequired[float]
+    freeOnly: NotRequired[bool]
+    sort: NotRequired[Literal["relevance"] | Literal["newest"] | Literal["oldest"]]
+    page: NotRequired[float]
+
+class Prv_jstor_JstorSearchResult_Out(TypedDict):
+    searchedFor: str
+    suggestion: str | None
+    results: list[Prv_jstor_JstorSearchRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_jstor_JstorSearchRow_Out(TypedDict):
+    id: str
+    title: str
+    type: str
+    authors: list[str]
+    publishedIn: str | None
+    citation: str | None
+    publisher: str | None
+    year: float | None
+    pages: str | None
+    doi: str | None
+    freeToRead: bool
+    openAccess: bool
+    url: str
+
+class Prv_jstor_getItem_args_In(TypedDict):
+    id: NotRequired[str]
+    doi: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_jstor_JstorItem_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    type: str | None
+    authors: list[str]
+    abstract: str | None
+    doi: str | None
+    publishedDate: str | None
+    publisher: str | None
+    journal: Prv_jstor_JstorItem_Out_journal_u0_Out | None
+    book: Prv_jstor_JstorItem_Out_book_u0_Out | None
+    pages: str | None
+    pageCount: float | None
+    chapters: list[Prv_jstor_JstorItem_Out_chapters_item_Out]
+    isbns: list[str]
+    subjects: list[str]
+    keywords: list[str]
+    freeToRead: bool | None
+    license: str | None
+    details: Mapping[str, list[str]]
+
+class Prv_jstor_JstorItem_Out_journal_u0_Out(TypedDict):
+    title: str
+    volume: str | None
+    issue: str | None
+    issn: str | None
+
+class Prv_jstor_JstorItem_Out_book_u0_Out(TypedDict):
+    title: str
+    id: str | None
+
+class Prv_jstor_JstorItem_Out_chapters_item_Out(TypedDict):
+    title: str
+    id: str | None
+    pages: str | None
 
 class Prv_juicebox_JuiceboxApproveArgs_In(TypedDict):
     project: str
@@ -184216,6 +184296,24 @@ class Prv_joycefactorydirect(Protocol):
         getWindowCalculatorOptions.
         """
 
+class Prv_jstor(Protocol):
+    """JSTOR (jstor.org), the digital library of academic journals, books, research reports and
+    primary sources: search by keyword, author, title, journal, year or subject, and read
+    one item's record with its abstract, citation details and chapters.
+    """
+
+    async def search(self, args: Prv_jstor_search_args_In, /) -> Prv_jstor_JstorSearchResult_Out:
+        """Searches JSTOR for journal articles, book chapters, research reports and primary
+        sources, 25 per `page` up to 5,000 results, with authors, journal or book, year, pages,
+        DOI and whether it is free to read. Images are left out unless `contentType` is `image`.
+        """
+
+    async def getItem(self, args: Prv_jstor_getItem_args_In, /) -> Prv_jstor_JstorItem_Out:
+        """Reads one JSTOR item by id, DOI or url: title, authors, abstract, journal issue or book,
+        pages, publisher, subjects, and a book's chapters. It returns the record, not the full
+        text.
+        """
+
 class Prv_juicebox(Protocol):
     """Juicebox (app.juicebox.ai) AI recruiting: review a sourcing agent's pending leads, and
     approve or reject them, as the signed-in user.
@@ -218350,6 +218448,7 @@ class BowmarkProviders(Protocol):
     joinhoney: Prv_joinhoney
     joybird: Prv_joybird
     joycefactorydirect: Prv_joycefactorydirect
+    jstor: Prv_jstor
     juicebox: Prv_juicebox
     junkluggers: Prv_junkluggers
     justinwine: Prv_justinwine
