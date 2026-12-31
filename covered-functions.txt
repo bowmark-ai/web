@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,770 sites, generated 2026-12-31.
+# Every website Bowmark covers and the functions it has: 186,772 sites, generated 2026-12-31.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -86035,6 +86035,7 @@ dzdezigns.myshopify.com	a9af6443
 dzg-online.myshopify.com	a9af6443
 dzgalerienice.com	bbc58b40
 dziane.pl	a9af6443
+dzigana.com	da39a3ee
 dzkopt.ru	05a9bb9e
 dznutzhardware.myshopify.com	a9af6443
 dzungla-plants.com	05a9bb9e
@@ -93397,6 +93398,7 @@ fileandservexpress.com	d4328d3f
 fileforce.com	bb34c1bd
 filefountain.com	bb34c1bd
 fileion.com	aed85318
+filepico.com	da39a3ee
 files.fm	f7369750
 files.me	f7369750
 filesvg.com	bb34c1bd
@@ -129062,6 +129064,7 @@ meewancollection.pk	bbc58b40
 mefiberoptic.com	bb34c1bd
 mefirstliving.myshopify.com	a9af6443
 mefishwildlife.myshopify.com	a9af6443
+mefmobile.org	da39a3ee
 mefunky.in	bb34c1bd
 meg-and-milo.myshopify.com	a9af6443
 mega-cli.myshopify.com	a9af6443
@@ -134695,7 +134698,6 @@ mycoffeecup.de	a9af6443
 mycollectables.com.au	bbc58b40
 mycological.myshopify.com	a9af6443
 mycologymen.com	bb34c1bd
-mycomfydress.com	e029e283
 mycommunity.today	a9af6443
 mycompassionateclinic.com	bb34c1bd
 mycomplianceresource.com	bb34c1bd

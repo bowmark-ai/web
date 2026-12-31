@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c7bbac68fc7231ab0042b0352bc01742eb45aedb8fd87096a760e592caa065b3
+// Manifest version: aa9286e458e8be701d7455253c9c06f985cf8ca3ab6231835363509aca7e2f54
 // 8923 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c7bbac68fc7231ab0042b0352bc01742eb45aedb8fd87096a760e592caa065b3",
+  "version": "aa9286e458e8be701d7455253c9c06f985cf8ca3ab6231835363509aca7e2f54",
   "units": {
     "address_validation": {
       "defs": {
@@ -292590,15 +292590,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getRate": "180ea1fc3cfd47fd",
-        "trackShipment": "e7f41228a15f8f53",
-        "estimateDeliveryDate": "c71962ad5a89331c",
-        "validateAddress": "73bde872f8d0bda9",
-        "calculateShippingCost": "cbc5d7bd6fcf5560",
-        "calculateTimeAndCost": "89eb5eeac56edc95",
-        "findNearbyLocation": "9d2648360c68acbe",
-        "schedulePickup": "8a0aed906e652221",
-        "getServiceAlerts": "4d1832e45a865b13"
+        "getRate": "16e3ab2544a72390",
+        "trackShipment": "cf64b8e338f35e4f",
+        "estimateDeliveryDate": "eb84ea1e839a6169",
+        "validateAddress": "eebcb129a7009c0c",
+        "calculateShippingCost": "bc87df4f5689170d",
+        "calculateTimeAndCost": "abb3a9caec5cea34",
+        "findNearbyLocation": "e485abd31d8e953e",
+        "schedulePickup": "cc2a6a17faf13f6d",
+        "getServiceAlerts": "40ee4f83908d4831"
       }
     },
     "providers.upwork": {

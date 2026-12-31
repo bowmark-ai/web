@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c7bbac68fc7231ab0042b0352bc01742eb45aedb8fd87096a760e592caa065b3
+// Manifest version: aa9286e458e8be701d7455253c9c06f985cf8ca3ab6231835363509aca7e2f54
 // 103 capabilities, 1396 providers, 8951 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,291 sites under bowmark.sites, 678,806 functions, sharing 7,173 interface(s).
@@ -199223,8 +199223,8 @@ interface upsAddressCandidate {
 }
 
 interface upsAddressValidation {
-  valid: boolean; // true when the address as given was an exact match
-  ambiguous: boolean; // true when UPS found more than one plausible standardized form
+  valid: boolean; // true when UPS knows the address; the candidate carries its corrections
+  ambiguous: boolean; // true when UPS cannot tell which address is meant
   candidates: upsAddressCandidate[]; // empty when UPS could not match the address at all
 }
 
@@ -199333,12 +199333,15 @@ interface UpsTimeAndCostQuote {
     estimateDeliveryDate(args: {fromZip: string, toZip: string, weightOz: number, length?: number, width?: number, height?: number, accountNumber?: string, shipDate?: string, serviceCode?: string}): Promise<upsDeliveryEstimate[]>;
 
     /**
-     * Validates and standardizes a US shipping address against UPS's Address Validation API (XAV).
-     * Give either `zip` or both `city` and `state` along with `addressLine`. `valid: true` means
-     * the address matched exactly as given; `ambiguous: true` means UPS found more than one
-     * plausible standardized form and `candidates` holds every option; an empty `candidates` array
-     * with both `valid` and `ambiguous` false means UPS could not match the address at all.
-     * Requires a UPS OAuth2 client-credentials token — see this provider's `auth`.
+     * Checks a US shipping address with UPS and gives it back in UPS's standard form. Give either
+     * `zip` or both `city` and `state` along with `addressLine`. `valid: true` means UPS knows the
+     * address; read the candidate, which carries its corrections (a wrong ZIP Code comes back
+     * right). `ambiguous: true` means UPS cannot tell which address is meant; an empty
+     * `candidates` with both false means it could not match it at all. No key needed: without one
+     * this is the check ups.com's own shipping form makes, which knows streets and places but not
+     * house numbers or units, so a number that does not exist or a missing apartment number can
+     * pass, and it leaves out the unit you gave. With your UPS developer key the Address
+     * Validation API answers, with every candidate.
      */
     validateAddress(args: {addressLine: string, addressLine2?: string, city?: string, state?: string, zip?: string, countryCode?: string}): Promise<upsAddressValidation>;
 

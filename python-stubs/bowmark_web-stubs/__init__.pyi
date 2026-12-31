@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c7bbac68fc7231ab0042b0352bc01742eb45aedb8fd87096a760e592caa065b3
+# Manifest version: aa9286e458e8be701d7455253c9c06f985cf8ca3ab6231835363509aca7e2f54
 # 103 capabilities, 1396 providers, 8923 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -213764,13 +213764,15 @@ class Prv_ups(Protocol):
         """
 
     async def validateAddress(self, args: Prv_ups_validateAddress_args_In, /) -> Prv_ups_upsAddressValidation_Out:
-        """Validates and standardizes a US shipping address against UPS's Address Validation API
-        (XAV). Give either `zip` or both `city` and `state` along with `addressLine`. `valid:
-        true` means the address matched exactly as given; `ambiguous: true` means UPS found more
-        than one plausible standardized form and `candidates` holds every option; an empty
-        `candidates` array with both `valid` and `ambiguous` false means UPS could not match the
-        address at all. Requires a UPS OAuth2 client-credentials token — see this provider's
-        `auth`.
+        """Checks a US shipping address with UPS and gives it back in UPS's standard form. Give
+        either `zip` or both `city` and `state` along with `addressLine`. `valid: true` means
+        UPS knows the address; read the candidate, which carries its corrections (a wrong ZIP
+        Code comes back right). `ambiguous: true` means UPS cannot tell which address is meant;
+        an empty `candidates` with both false means it could not match it at all. No key needed:
+        without one this is the check ups.com's own shipping form makes, which knows streets and
+        places but not house numbers or units, so a number that does not exist or a missing
+        apartment number can pass, and it leaves out the unit you gave. With your UPS developer
+        key the Address Validation API answers, with every candidate.
         """
 
     async def calculateShippingCost(self, args: Prv_ups_calculateShippingCost_args_In, /) -> list[Prv_ups_UpsSimpleRateQuote_Out]:
