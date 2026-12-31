@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5af21a04240fc9deeadd67177ab997617018024d6b6f5185bb9cfbd1b5fda56e
+// Manifest version: 5a76791c22b2011d02fc15bcfe80e5b9c83ce6664a32f8b13a8b3e32213e0f5b
 // 103 capabilities, 1399 providers, 8967 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,317 sites under bowmark.sites, 676,958 functions, sharing 7,203 interface(s).
@@ -89096,11 +89096,14 @@ interface GoodreadsShelfBook {
     addToShelf(idOrUrl: string, shelf?: string, opts?: ConnectionOption): Promise<{ legacyId: string; shelf: string; shelved: true }>;
 
     /**
-     * Takes a book off one of the signed-in caller's shelves, by the shelf's slug. Takes a book
-     * id, book URL, ISBN or ASIN. Needs the caller signed in to Goodreads (an authFunction, a
-     * write).
+     * Takes a book off one of the signed-in caller's own shelves, by the shelf's slug. Takes a
+     * book id, book URL, ISBN or ASIN. read, currently-reading, to-read and did-not-finish are
+     * different: Goodreads keeps every book on one of them, so to move a book call addToShelf with
+     * the other one, and to take it out of the account pass { removeBook: true }, which deletes
+     * its rating, review and dates too. Needs the caller signed in to Goodreads (an authFunction,
+     * a write).
      */
-    removeFromShelf(idOrUrl: string, shelf: string, opts?: ConnectionOption): Promise<{ legacyId: string; shelf: string; shelved: false }>;
+    removeFromShelf(idOrUrl: string, shelf: string, options?: {removeBook?: boolean /* take the book out of the account, with its rating, review, dates and notes */}, opts?: ConnectionOption): Promise<{ legacyId: string; shelf: string; shelved: false }>;
 
     /**
      * Reads the signed-in caller's OWN profile — the same fields as getMemberProfile, plus their
@@ -89134,7 +89137,7 @@ interface GoodreadsShelfBook {
      * Needs the caller signed in to Goodreads (an authFunction): logged out the page is the
      * sign-up page.
      */
-    getMemberFollowing(idOrUrl: string, opts?: ConnectionOption): Promise<GoodreadsMemberRow[]>;
+    getMemberFollowing(idOrUrl: string, options?: {page?: number /* from 1; about 30 readers a page */}, opts?: ConnectionOption): Promise<GoodreadsMemberRow[]>;
 
     /**
      * Lists the readers who follow a member — name, profile url, book and friend counts per row.
@@ -89142,7 +89145,7 @@ interface GoodreadsShelfBook {
      * sign-up page. Goodreads' bot wall answers plain HTTP with a challenge, so the page is read
      * in a browser carrying the caller's session.
      */
-    getMemberFollowers(idOrUrl: string, opts?: ConnectionOption): Promise<GoodreadsMemberRow[]>;
+    getMemberFollowers(idOrUrl: string, options?: {page?: number /* from 1; about 30 readers a page */}, opts?: ConnectionOption): Promise<GoodreadsMemberRow[]>;
 
     /**
      * Reads the signed-in caller's friends feed — each row is who did what to which book

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,803 sites, generated 2026-12-31.
+# Every website Bowmark covers and the functions it has: 186,810 sites, generated 2026-12-31.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -920,7 +920,6 @@
 = 246ca59c getProduct listCategories listProducts scanStoreUpsells#94d4a97b searchProducts testPageSpeed#61112214
 = 247ec223 findAccreditedRepresentatives findFacilities getBenefitPage getCompensationRates getFacility getForm getGiBillSchool getHousingAllowanceRate listEvents searchForms searchGiBillPrograms searchGiBillSchools searchSite
 = 2480731e account_usage#99a82ecf batch_cancel#ef78d30a batch_content#9a9a12e1 batch_create#fb548cb0 batch_delete#ef78d30a batch_list#06e16142 batch_pause#ef78d30a batch_rerun#33b97aae batch_results#c19018ee batch_resume#ef78d30a batch_status#ef78d30a batch_wait#ec40ff38 browser_batch#a9bb59cd browser_check#245fffed browser_clear_cookies#6a1f2513 browser_clear_local_storage#6a1f2513 browser_click#bacf8520 browser_close#6a1f2513 browser_drag#413647e1 browser_evaluate#e5bff708 browser_fill#b4acec61 browser_focus#112f7c2c browser_generate_pdf#6e132507 browser_get_accessibility_tree#6a1f2513 browser_get_attribute#070ce5c6 browser_get_cookies#6a1f2513 browser_get_html#56af6122 browser_get_local_storage#03171d89 browser_get_text#19c34005 browser_get_title#6a1f2513 browser_get_url#6a1f2513 browser_go_back#6a1f2513 browser_go_forward#6a1f2513 browser_hover#f6486d9f browser_navigate#77ac40c9 browser_new_tab#1ee74bc7 browser_press_key#dd4da407 browser_query_selector_all#e1726e35 browser_reload#6a1f2513 browser_screenshot#ad4ea3b1 browser_scroll#44a2e60a browser_select_option#97722462 browser_set_cookies#db33f4b8 browser_set_local_storage#0fac7c27 browser_switch_tab#fbafa0d7 browser_type#477c0f07 browser_uncheck#3c6e9046 browser_wait#8651ee27 browser_wait_for_navigation#d437bc5f browser_wait_for_selector#a993c069 crawl_content#af7e8d2c crawl_create#a316aab6 crawl_download#01beed9e crawl_get#c4ef2777 crawl_list#a191c255 crawl_results#dd28ca64 crawl_stop#df4032ed crawl_wait#1990c486 extract#718e9819 prepare_domain#392679c8 prepared_domain_status#3b2d8232 scrape#2ce9d976
-= 248784a8 get_api_status#a6449078 list_products#af123579
 = 24878599 ask#54282cfd read_page#921ac376
 = 249f97ba listStores searchStoreInventory
 = 24a1bc4c fetch#12d69b52 find_nearby_sales#122dbb0f get_dataset_status#daea6ffc get_price_statistics#d35c11e4 get_property#70c01216 get_sale#6a9a4f78 list_district_streets#6e739ca6 list_districts#7d6864d0 list_sales#48b7f777 list_street_properties#1d4bbb4d lookup_address#523f0a14 search#cb252357 search_properties#c8ac1c11 send_feedback#d7475849
@@ -52628,6 +52627,7 @@ ahdcyv-uf.myshopify.com	a9af6443
 ahdxxf-3s.myshopify.com	a9af6443
 ahead-nutrition.com	bbc58b40
 aheadmusic.com.cy	bb34c1bd
+aheadworks.com	da39a3ee
 ahealthysliceoflife.com	05a9bb9e
 ahed.ae	bbc58b40
 aheia-store.myshopify.com	a9af6443
@@ -75643,7 +75643,6 @@ cmdstore.ca	bbc58b40
 cmdstore.com	97e5c747
 cmesserceramics.myshopify.com	a9af6443
 cmffly.co.za	bb34c1bd
-cmfpu.com	e029e283
 cmfrt-jeans.myshopify.com	a9af6443
 cmfrtdress.com	e029e283
 cmhf.myshopify.com	a9af6443
@@ -84266,6 +84265,7 @@ dohansqatar.com	61e64875
 doing-dishes-pottery-studios.myshopify.com	a9af6443
 doipescari.ro	357f4ac8
 doiseika.myshopify.com	a9af6443
+doitcenter.com.pa	da39a3ee
 doite.cl	bbc58b40
 doitfordaron-merchandise.myshopify.com	a9af6443
 doiting.com	05a9bb9e
@@ -88352,6 +88352,7 @@ ellegems.nl	fc552df4
 ellel-shere.myshopify.com	a9af6443
 ellemaebooks.myshopify.com	a9af6443
 elleme.com	bbc58b40
+ellemental.com.es	da39a3ee
 ellemental.de	357f4ac8
 ellemental.fr	357f4ac8
 ellemental.hu	357f4ac8
@@ -91401,6 +91402,7 @@ ezstepproducts.com	bb34c1bd
 ezstik.myshopify.com	a9af6443
 ezstore.myshopify.com	a9af6443
 eztattoosupply.com	2e2c1a57
+eztoolset.com	da39a3ee
 eztreehouse420.com	bb34c1bd
 eztyping.com	d6ab7dd5
 ezup.ca	a8234137
@@ -92248,6 +92250,7 @@ farma2go.com	bbc58b40
 farmacia-di-contea.myshopify.com	a9af6443
 farmacia.pt	fd375ded
 farmacia24.com	bbc58b40
+farmaciabarreiros.com	da39a3ee
 farmaciadibettolle.it	bbc58b40
 farmaciagaiajardim.com	2e2c1a57
 farmaciaherrera.com.mx	a8234137
@@ -138106,6 +138109,7 @@ nkn.es	bbc58b40
 nkr1tb-qp.myshopify.com	a9af6443
 nks-405-shop.myshopify.com	a9af6443
 nkshomecareltd.co.uk	05a9bb9e
+nksports.com	da39a3ee
 nkt-lf.myshopify.com	a9af6443
 nkuku.com	a8234137
 nlbeauty.bg	97e5c747
@@ -149930,6 +149934,7 @@ protestkit.eu	05a9bb9e
 proteusdigitallab.com	bbc58b40
 protex-medical.myshopify.com	a9af6443
 prothotsy.com	05a9bb9e
+protickets.com	da39a3ee
 protico.io	e6f6abe7
 protidehealth.com	05a9bb9e
 protine.ma	05a9bb9e
@@ -150125,6 +150130,7 @@ psycho-killer.myshopify.com	a9af6443
 psychobunny.ca	fc552df4
 psychobunny.com	e6c30c75
 psychobunny.jp	8b50d914
+psychologieetserenite.com	da39a3ee
 psychologs.com	05a9bb9e
 psychologue.fr	01a40210
 psychology-junkie.myshopify.com	a9af6443
@@ -158808,6 +158814,7 @@ scandinaviandesigns.com	bbc58b40
 scandinconcept.com	bb34c1bd
 scandivv.com	97e5c747
 scandiworkwear.co.uk	dfc8d6bd
+scanez.ro	da39a3ee
 scangoal.ru	13abc046
 scanlantheodore.com	97e5c747
 scanmarine.ee	05a9bb9e
@@ -163795,7 +163802,6 @@ skalda.is	05a9bb9e
 skalhuset.se	bbc58b40
 skalite-kamien.pl	05a9bb9e
 skalojavirtual.com.br	06f08d57
-skandeko.de	248784a8
 skandinavisk-brannteknikk-nettbutikk.myshopify.com	a9af6443
 skandishop.com	bbc58b40
 skandishop.de	97e5c747
@@ -176236,7 +176242,6 @@ thenextlevelstore.ca	e6c30c75
 thenextlevelstore.com	e6c30c75
 thenextstreet.com	05a9bb9e
 thenicefeed.myshopify.com	a9af6443
-theninepm.com	e029e283
 thenlevel.com	bb34c1bd
 thenmozhidesigns.com	a8234137
 thenmozhifabrics.com	05a9bb9e
@@ -189481,6 +189486,7 @@ withajoyfulheart.myshopify.com	61e64875
 withall-2.myshopify.com	a9af6443
 withams.com.au	bb34c1bd
 witharmour.myshopify.com	a9af6443
+withassured.com	da39a3ee
 withbe-a-online.myshopify.com	a9af6443
 withclarity.com	97e5c747
 withdomma.com	bbc58b40

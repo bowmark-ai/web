@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5af21a04240fc9deeadd67177ab997617018024d6b6f5185bb9cfbd1b5fda56e
+# Manifest version: 5a76791c22b2011d02fc15bcfe80e5b9c83ce6664a32f8b13a8b3e32213e0f5b
 # 103 capabilities, 1399 providers, 8939 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -61686,6 +61686,9 @@ class Prv_goodreads_addToShelf_return_Out(TypedDict):
     shelf: str
     shelved: Literal[True]
 
+class Prv_goodreads_removeFromShelf_options_In(TypedDict):
+    removeBook: NotRequired[bool]
+
 class Prv_goodreads_removeFromShelf_return_Out(TypedDict):
     legacyId: str
     shelf: str
@@ -61715,12 +61718,18 @@ class Prv_goodreads_unfollowUser_return_Out(TypedDict):
     memberId: str
     following: Literal[False]
 
+class Prv_goodreads_getMemberFollowing_options_In(TypedDict):
+    page: NotRequired[float]
+
 class Prv_goodreads_GoodreadsMemberRow_Out(TypedDict):
     userId: str
     name: str
     url: str
     bookCount: NotRequired[float]
     friendCount: NotRequired[float]
+
+class Prv_goodreads_getMemberFollowers_options_In(TypedDict):
+    page: NotRequired[float]
 
 class Prv_goodreads_GoodreadsUpdate_Out(TypedDict):
     actorName: str
@@ -180230,9 +180239,12 @@ class Prv_goodreads(Protocol):
         ASIN. Needs the caller signed in to Goodreads (an authFunction, a write).
         """
 
-    async def removeFromShelf(self, idOrUrl: str, shelf: str, opts: ConnectionOption | None = None, /) -> Prv_goodreads_removeFromShelf_return_Out:
-        """Takes a book off one of the signed-in caller's shelves, by the shelf's slug. Takes a
-        book id, book URL, ISBN or ASIN. Needs the caller signed in to Goodreads (an
+    async def removeFromShelf(self, idOrUrl: str, shelf: str, options: Prv_goodreads_removeFromShelf_options_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_goodreads_removeFromShelf_return_Out:
+        """Takes a book off one of the signed-in caller's own shelves, by the shelf's slug. Takes a
+        book id, book URL, ISBN or ASIN. read, currently-reading, to-read and did-not-finish are
+        different: Goodreads keeps every book on one of them, so to move a book call addToShelf
+        with the other one, and to take it out of the account pass { removeBook: true }, which
+        deletes its rating, review and dates too. Needs the caller signed in to Goodreads (an
         authFunction, a write).
         """
 
@@ -180259,13 +180271,13 @@ class Prv_goodreads(Protocol):
         authFunction, a write).
         """
 
-    async def getMemberFollowing(self, idOrUrl: str, opts: ConnectionOption | None = None, /) -> list[Prv_goodreads_GoodreadsMemberRow_Out]:
+    async def getMemberFollowing(self, idOrUrl: str, options: Prv_goodreads_getMemberFollowing_options_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_goodreads_GoodreadsMemberRow_Out]:
         """Lists the readers a member follows — name, profile url, book and friend counts per row.
         Needs the caller signed in to Goodreads (an authFunction): logged out the page is the
         sign-up page.
         """
 
-    async def getMemberFollowers(self, idOrUrl: str, opts: ConnectionOption | None = None, /) -> list[Prv_goodreads_GoodreadsMemberRow_Out]:
+    async def getMemberFollowers(self, idOrUrl: str, options: Prv_goodreads_getMemberFollowers_options_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_goodreads_GoodreadsMemberRow_Out]:
         """Lists the readers who follow a member — name, profile url, book and friend counts per
         row. Needs the caller signed in to Goodreads (an authFunction): logged out the page is
         the sign-up page. Goodreads' bot wall answers plain HTTP with a challenge, so the page

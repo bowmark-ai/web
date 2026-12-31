@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 5af21a04240fc9deeadd67177ab997617018024d6b6f5185bb9cfbd1b5fda56e
+// Manifest version: 5a76791c22b2011d02fc15bcfe80e5b9c83ce6664a32f8b13a8b3e32213e0f5b
 // 8939 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "5af21a04240fc9deeadd67177ab997617018024d6b6f5185bb9cfbd1b5fda56e",
+  "version": "5a76791c22b2011d02fc15bcfe80e5b9c83ce6664a32f8b13a8b3e32213e0f5b",
   "units": {
     "address_validation": {
       "defs": {
@@ -126480,6 +126480,22 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           },
           {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "removeBook",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
             "name": "opts",
             "schema": {
               "k": "object",
@@ -126649,6 +126665,22 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           },
           {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
             "name": "opts",
             "schema": {
               "k": "object",
@@ -126675,6 +126707,22 @@ export const VALIDATORS: ValidatorTable = {
               "k": "string"
             },
             "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
           },
           {
             "name": "opts",
@@ -126756,13 +126804,13 @@ export const VALIDATORS: ValidatorTable = {
         "getMemberShelf": "9210ac58b7e05572",
         "rateBook": "b7c6d5fc1f79f5ae",
         "addToShelf": "dcfa8562ddc3a8b9",
-        "removeFromShelf": "9ffc8efabf233791",
+        "removeFromShelf": "eaacdc3e547da46a",
         "getOwnProfile": "72573155784ab55e",
         "writeReview": "851b7777d8e83acc",
         "followUser": "ac62b1b374bb40c0",
         "unfollowUser": "c95fe876f25cbc5c",
-        "getMemberFollowing": "1553e8bfdb711716",
-        "getMemberFollowers": "1553e8bfdb711716",
+        "getMemberFollowing": "019c6e334b4386a8",
+        "getMemberFollowers": "019c6e334b4386a8",
         "getNewsFeed": "9b30ced261297c84",
         "signup": "20ade161cb23ebae",
         "confirmSignup": "b4eac34920384c30"
