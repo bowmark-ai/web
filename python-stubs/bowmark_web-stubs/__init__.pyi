@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: af7612932d742d780e1ced7ab286d226fa431fc0d1b6e25443548283053aabdc
-# 103 capabilities, 1394 providers, 8904 typed functions, 20 refused.
+# Manifest version: c9b31ee1e12cd3ed37f31e8d6c3c86d3e39ee97f0ab40fb60550cf834b0a8e02
+# 103 capabilities, 1395 providers, 8906 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -10218,6 +10218,46 @@ class Prv_allied_AlliedSupplyLine_Out(TypedDict):
 class Prv_allied_AlliedRoomSupplies_Out(TypedDict):
     room: str
     supplies: list[Prv_allied_AlliedSupplyLine_Out]
+
+class Prv_allrecipes_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_allrecipes_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_allrecipes_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_allrecipes_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_allrecipes_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_allrecipes_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_allrecipes_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_allrecipes_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_alphavantage_signUp_details_In(TypedDict):
     organization: str
@@ -20960,6 +21000,7 @@ class Prv_booking_com_SearchPropertyListing_Out(TypedDict):
     id: str
     name: str
     url: str
+    currency: Literal["USD"]
     pricePerNight: float | None
     totalPrice: float | None
     taxesAndFees: float | None
@@ -21005,6 +21046,7 @@ class Prv_booking_com_AvailableUnit_Out(TypedDict):
     unitName: str | None
     roomsLeft: float | None
     freeCancellation: bool
+    currency: Literal["USD"]
     pricePerNight: float | None
     totalPrice: float | None
     taxesAndFees: float | None
@@ -21027,6 +21069,7 @@ class Prv_booking_com_PropertyPriceCheck_Out(TypedDict):
 class Prv_booking_com_RoomRate_Out(TypedDict):
     roomType: str
     sleeps: float | None
+    currency: Literal["USD"]
     pricePerNight: float | None
     totalPrice: float | None
     taxesAndFees: float | None
@@ -156469,6 +156512,23 @@ class Prv_allied(Protocol):
         the site's own validation.
         """
 
+class Prv_allrecipes(Protocol):
+    """Allrecipes: sign up for the free MyRecipes account the site uses. Recipe search and
+    reading are declared, not built yet.
+    """
+
+    async def signup(self, args: Any, /) -> Prv_allrecipes_signup_return_u0_Out | Prv_allrecipes_signup_return_u1_Out | Prv_allrecipes_signup_return_u2_Out | Prv_allrecipes_signup_return_u3_Out:
+        """Makes a NEW Allrecipes account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_allrecipes_confirmSignup_return_u0_Out | Prv_allrecipes_confirmSignup_return_u1_Out | Prv_allrecipes_confirmSignup_return_u2_Out | Prv_allrecipes_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_alphavantage(Protocol):
     """alphavantage.co's own free-tier signup — issues a real, usable stock-data API key
     instantly, no email verification.
@@ -161757,11 +161817,12 @@ class Prv_booking_com(Protocol):
 
     async def search(self, args: Prv_booking_com_PropertySearchArgs_In, /) -> Prv_booking_com_search_return_Out:
         """Search for accommodations by destination, check-in/check-out dates; returns property
-        listings with pricing and ratings. Pass `filters` as an array of values from
-        listFilterOptions. Use `sortBy: "price"` for Booking.com’s lowest-price order, which can
-        group nearby stays separately. Gives up to 20 properties; `coverage` says how many
-        booking.com counts and whether there are more, and `coverage.nextCursor` passed back as
-        `after` gives the next 20. Pages can repeat a property: drop repeats by `id`.
+        listings with pricing and ratings. Every price is in US dollars: `currency` on each
+        listing says so. Pass `filters` as an array of values from listFilterOptions. Use
+        `sortBy: "price"` for Booking.com’s lowest-price order, which can group nearby stays
+        separately. Gives up to 20 properties; `coverage` says how many booking.com counts and
+        whether there are more, and `coverage.nextCursor` passed back as `after` gives the next
+        20. Pages can repeat a property: drop repeats by `id`.
         """
 
     async def getProperty(self, args: Prv_booking_com_GetPropertyArgs_In, /) -> Prv_booking_com_getProperty_return_Out:
@@ -161771,17 +161832,18 @@ class Prv_booking_com(Protocol):
 
     async def listAvailability(self, args: Prv_booking_com_ListAvailabilityArgs_In, /) -> Prv_booking_com_listAvailability_return_Out:
         """List only the properties with rooms free for a destination, dates and party size — the
-        room offered, how many are left, free cancellation and the price. One page at a time,
-        about 20 to 25: `coverage.nextCursor` passed back as `after` gives the next.
+        room offered, how many are left, free cancellation and the price, in US dollars
+        (`currency` on each row). One page at a time, about 20 to 25: `coverage.nextCursor`
+        passed back as `after` gives the next.
         """
 
     async def checkPrice(self, args: Prv_booking_com_CheckPriceArgs_In, /) -> Prv_booking_com_PropertyPriceCheck_Out:
         """Check a specific property's own room rate table for given dates — every room offered,
         its price in USD, how many are left, cancellation policy and whether breakfast is
-        included. `rates[].totalPrice` and `rates[].pricePerNight` are USD in Bowmark's
-        production route and usually leave taxes out: the guest pays `totalPrice` plus
-        `rates[].taxesAndFees`. Each rate is ONE room for the whole stay, whatever `rooms` is:
-        for several rooms add up the ones you pick, by `sleeps`.
+        included. `rates[].totalPrice` and `rates[].pricePerNight` are US dollars
+        (`rates[].currency` says so) and usually leave taxes out: the guest pays `totalPrice`
+        plus `rates[].taxesAndFees`. Each rate is ONE room for the whole stay, whatever `rooms`
+        is: for several rooms add up the ones you pick, by `sleeps`.
         """
 
     async def listPropertyReviews(self, args: Prv_booking_com_GetPropertyArgs_In, /) -> Prv_booking_com_listPropertyReviews_return_Out:
@@ -219517,6 +219579,7 @@ class BowmarkProviders(Protocol):
     aliexpress: Prv_aliexpress
     allegiantair_com: Prv_allegiantair_com
     allied: Prv_allied
+    allrecipes: Prv_allrecipes
     alphavantage: Prv_alphavantage
     amazon: Prv_amazon
     amazon_br: Prv_amazon_br

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: af7612932d742d780e1ced7ab286d226fa431fc0d1b6e25443548283053aabdc
-// 8904 checked, 20 unchecked.
+// Manifest version: c9b31ee1e12cd3ed37f31e8d6c3c86d3e39ee97f0ab40fb60550cf834b0a8e02
+// 8906 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "af7612932d742d780e1ced7ab286d226fa431fc0d1b6e25443548283053aabdc",
+  "version": "c9b31ee1e12cd3ed37f31e8d6c3c86d3e39ee97f0ab40fb60550cf834b0a8e02",
   "units": {
     "address_validation": {
       "defs": {
@@ -19719,6 +19719,33 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "estimatePackingSupplies": "c6a09665e1dc5db8"
+      }
+    },
+    "providers.allrecipes": {
+      "defs": {},
+      "functions": {
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "signup": "a96c888c1df78eb8",
+        "confirmSignup": "2f753165bb7bac5c"
       }
     },
     "providers.alphavantage": {
@@ -41723,21 +41750,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "autocompleteDestination": "fc5c16dcc38c7ea1",
-        "search": "4fddcacfe889b6a8",
-        "getProperty": "011bcdb48064be25",
-        "listAvailability": "61ae0f4f4d311cc3",
-        "checkPrice": "5f435f4980041220",
-        "listPropertyReviews": "48915cedfc4c5324",
-        "listFilterOptions": "d4affc1deb92b7eb",
-        "listPropertyPhotos": "3dfec4444b26adba",
-        "getReviewBreakdown": "f8ba6c92c74faa50",
-        "listBookings": "c86384c266e39239",
-        "getBooking": "b1849de0aa5cb30f",
-        "listWishlist": "d218a575a3ac9eea",
-        "addToWishlist": "8275d2b92a0e9b95",
-        "removeFromWishlist": "8275d2b92a0e9b95",
-        "getAccountProfile": "40e0523de83326fc"
+        "autocompleteDestination": "d1b7b857aa7919b7",
+        "search": "cdc136a41acc0f40",
+        "getProperty": "b0ab388276e1a845",
+        "listAvailability": "6be5eafa43ebadc5",
+        "checkPrice": "5aa65c865fecc336",
+        "listPropertyReviews": "7a956f753bb70052",
+        "listFilterOptions": "af830dd48ea70e6c",
+        "listPropertyPhotos": "0b56290cf393b643",
+        "getReviewBreakdown": "07a4505000758fe7",
+        "listBookings": "30ea44b8eb8de513",
+        "getBooking": "78c1b99232492c54",
+        "listWishlist": "8fc465980064f34a",
+        "addToWishlist": "48797b5d38101b96",
+        "removeFromWishlist": "48797b5d38101b96",
+        "getAccountProfile": "399b7f6e24a3507f"
       }
     },
     "providers.booksy": {
