@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f8df90a132184947cca311c9c6b1c3f73fcebafe88ca869051abe7d0c752c5c7
-# 103 capabilities, 1399 providers, 8942 typed functions, 20 refused.
+# Manifest version: 3397aeb46af51cc7d0448aed63077e84c703ff13391c83c04f17219a97c40bc9
+# 103 capabilities, 1399 providers, 8946 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -133882,6 +133882,78 @@ class Prv_timeanddate_TimeanddateAbbreviationRow_Out(TypedDict):
     offsetHours: float | None
     url: str
 
+class Prv_timeanddate_TimeanddateNightSky_Out(TypedDict):
+    place: str
+    path: str
+    title: str
+    night: Mapping[str, str]
+    moonIlluminationPercent: float | None
+    moonPhase: str | None
+    planets: list[Prv_timeanddate_TimeanddateNightSky_Out_planets_item_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddateNightSky_Out_planets_item_Out(TypedDict):
+    planet: str
+    advice: str | None
+    visibility: str | None
+    events: list[Prv_timeanddate_TimeanddateNightSky_Out_planets_item_Out_events_item_Out]
+
+class Prv_timeanddate_TimeanddateNightSky_Out_planets_item_Out_events_item_Out(TypedDict):
+    event: str
+    date: str
+    time: str
+
+class Prv_timeanddate_TimeanddateMeteorShowers_Out(TypedDict):
+    datesLocalTo: str | None
+    showers: list[Prv_timeanddate_TimeanddateMeteorShowers_Out_showers_item_Out]
+    coverage: Prv_timeanddate_ListCoverage_Out
+    source: str
+
+class Prv_timeanddate_TimeanddateMeteorShowers_Out_showers_item_Out(TypedDict):
+    id: str
+    name: str
+    peak: str | None
+    visibleBetween: str | None
+    hemisphere: str | None
+    url: str
+
+class Prv_timeanddate_TimeanddateSeasonsArgs_In(TypedDict):
+    place: str
+    year: NotRequired[float]
+
+class Prv_timeanddate_TimeanddateSeasons_Out(TypedDict):
+    place: str
+    path: str
+    years: list[Prv_timeanddate_TimeanddateSeasons_Out_years_item_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddateSeasons_Out_years_item_Out(TypedDict):
+    year: float
+    events: list[Prv_timeanddate_TimeanddateSeasons_Out_years_item_Out_events_item_Out]
+
+class Prv_timeanddate_TimeanddateSeasons_Out_years_item_Out_events_item_Out(TypedDict):
+    name: str
+    marks: str | None
+    date: str
+    time: str
+    timeZone: str | None
+
+class Prv_timeanddate_TimeanddateFunHolidaysArgs_In(TypedDict):
+    month: NotRequired[float | str]
+
+class Prv_timeanddate_TimeanddateFunHolidays_Out(TypedDict):
+    month: str | None
+    year: float
+    holidays: list[Prv_timeanddate_TimeanddateFunHolidays_Out_holidays_item_Out]
+    coverage: Prv_timeanddate_ListCoverage_Out
+    source: str
+
+class Prv_timeanddate_TimeanddateFunHolidays_Out_holidays_item_Out(TypedDict):
+    date: str
+    weekday: str
+    name: str
+    url: str | None
+
 class Prv_timeanddate_TimeanddateClimate_Out(TypedDict):
     place: str
     path: str
@@ -212019,6 +212091,30 @@ class Prv_timeanddate(Protocol):
         """Every time zone abbreviation — /time/zones/ — e.g. `listTimeZoneAbbreviations({ region:
         "Europe" })` or `{ query: "IST" }`: each abbreviation, full name, region, UTC offset and
         the id for getTimeZoneAbbreviation.
+        """
+
+    async def getNightSky(self, args: Prv_timeanddate_TimeanddatePlaceArg_In, /) -> Prv_timeanddate_TimeanddateNightSky_Out:
+        """Tonight's sky at a place — /astronomy/night/<path> — e.g. `getNightSky("London")`: night
+        and twilight times, Moon phase, and for each visible planet when to view it and its next
+        rise or set.
+        """
+
+    async def listMeteorShowers(self, /) -> Prv_timeanddate_TimeanddateMeteorShowers_Out:
+        """The year's coming meteor showers — /astronomy/meteor-shower/list.html — e.g.
+        `listMeteorShowers()`: peak night, visibility window and hemisphere. Dates are local to
+        the place named in `datesLocalTo`.
+        """
+
+    async def getSeasons(self, args: Prv_timeanddate_TimeanddateSeasonsArgs_In, /) -> Prv_timeanddate_TimeanddateSeasons_Out:
+        """Equinox and solstice dates and times at a place — /calendar/seasons.html — e.g.
+        `getSeasons({ place: "London", year: 2027 })`; without a year, about ten years around
+        now.
+        """
+
+    async def listFunHolidays(self, args: Prv_timeanddate_TimeanddateFunHolidaysArgs_In | None = None, /) -> Prv_timeanddate_TimeanddateFunHolidays_Out:
+        """Fun and unofficial holidays — /holidays/fun/ — e.g. `listFunHolidays({ month: "february"
+        })` for the coming February, or no argument for the current year: each date, weekday and
+        name.
         """
 
     async def getClimate(self, args: Prv_timeanddate_TimeanddatePlaceArg_In, /) -> Prv_timeanddate_TimeanddateClimate_Out:

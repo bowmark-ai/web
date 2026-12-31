@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,805 sites, generated 2026-12-31.
+# Every website Bowmark covers: 186,804 sites, generated 2026-12-31.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45166,7 +45166,7 @@ adanslibas.com	Adan's Libas	22
 adaptable-desk.myshopify.com	Adaptable Desk	8
 adaptaust.com.au	Adapt Australia	6
 adapter3dmotorrad.it	Adapter 3D Motorrad Shop ⎜Vendita Accessori per Moto	6
-adapthealth.com	AdaptHealth.com	22
+adapthealth.com	AdaptHealth.com	9
 adapthealthmarketplace.com	AdaptHealth Marketplace	22
 adaptive-fly.myshopify.com	Adaptive Fly	10
 adaptive-training-foundation.myshopify.com	Adaptive Training Foundation	10
@@ -46760,7 +46760,7 @@ akumuink.myshopify.com	Akumu Ink Clothing	10
 akustyxmusic.myshopify.com	Akustyx Music & Clothing	10
 akusztikuspanel.com	AkusztikusPanel	22
 akut1.com	Akut1	4
-akuwoodpanel.com	akuwoodpanel.com	1
+akuwoodpanel.com	akuwoodpanel.com	14
 akuwoodpanel.de	akuwoodpanel.de	14
 akuwoodpanel.nl	AKU Woodpanel NL	22
 akvaari.com	akvaari	22
@@ -55812,7 +55812,7 @@ bdfolifestyle.myshopify.com	bdfolifestyle	10
 bdfoodvillage.myshopify.com	BD Food Village	8
 bdfurnituredecor.com	BDFurnitureDecor	9
 bdgameghor.com	Bdgameghor	4
-bdgastore.com	Bodega	9
+bdgastore.com	Bodega	24
 bdi-create-today.myshopify.com	BDI Create-Today	10
 bdkparfums.com	BDK Parfums	24
 bdlandpro.com	Bdlandpro	4
@@ -58239,7 +58239,7 @@ bimijew.com	Bimijew	4
 bimmercode.app	bimmercode.app	5
 bimmernetwork.com	BimmerNetwork	22
 bimoni.de	BIMONI	22
-bimossa.com.tr	Bimossa	9
+bimossa.com.tr	Bimossa	22
 bimper.com.br	bimper.com.br	8
 bimsa.co.za	Brand It Marketing	6
 bimshares.com	Bimshares	4
@@ -60156,7 +60156,7 @@ boldies.com.br	Boldies	9
 boldking.com	Boldking	22
 boldkulture.com	Bold Kulture Beauty	6
 boldnotionquilting.com	Bold Notion Quilting	6
-boldpopulation.com	boldpopulation	9
+boldpopulation.com	boldpopulation	22
 boldproducts.us	Bold-Products USA	6
 boldreports.com	boldreports.com	72
 boldrsupply.co	BOLDR Supply Co.	22
@@ -85366,7 +85366,7 @@ facon-1.myshopify.com	facon-1	10
 faconline.myshopify.com	FAC AgExpert	10
 facs-foundation.myshopify.com	Family & Children's Services Foundation	10
 factanker.com	factanker.com	24
-factionskis.com	Faction Skis	22
+factionskis.com	Faction Skis	9
 factoo.be	factoo.be	10
 factor-eleven.com	factor-eleven.com	10
 factorbikes.com	factorbikes.com	16
@@ -85697,7 +85697,7 @@ fandfind.com	Fandfind	4
 fandiem.com	fandiem.com	14
 fandoghbookshop.ir	Fandoghbookshop	4
 fandom.com	Fandom	33
-fandom.tokyo	fandom.tokyo	1
+fandom.tokyo	fandom.tokyo	14
 fandomlights.com	Ashish Electrical India	22
 fanfortress.com	Fan Fortress	6
 fanfreakz.com	FanFreakz	22
@@ -90555,7 +90555,7 @@ furniturebox.co.uk	Furniturebox	22
 furniturebrokerswestlake.myshopify.com	furniturebrokerswestlake	10
 furniturebrosil.com	furniturebrosil.com	14
 furniturebykr.com	furniturebykr.com	14
-furniturecitimi.com	furniturecitimi.com	1
+furniturecitimi.com	furniturecitimi.com	16
 furniturecity.com	Furniture City (CA)	22
 furnitureconcepts.com	Furniture Concepts	6
 furnituredirect411.com	Furnituredirect411	4
@@ -122295,7 +122295,7 @@ meaction.net	meaction.net	10
 meaculpa.ch	Meaculpa.ch Sex Shop Suisse	6
 meadow-and-marrow-usa.myshopify.com	Gevity Rx US	10
 meadow-creek-mounts.myshopify.com	Meadow Creek Mounts LLC	10
-meadowblu.com	meadowblu.com	14
+meadowblu.com	meadowblu.com	1
 meadowcraft2016.myshopify.com	Meadowcraft	10
 meadowsweet-herbs.com	Meadowsweet	6
 meadowsweet.co.nz	MeadowSweet Herbs & Flowers	6
@@ -138011,7 +138011,7 @@ patsguitars.de	Pat´s Guitars	9
 patsplantshtx.com	Pat's Plants in Houston, TX	6
 patsysitalianrestaurant.myshopify.com	Patsy's Italian Restaurant Online Store	10
 patt.pl	Patt Mebel	6
-patta.nl	Patta	9
+patta.nl	Patta	24
 patternbeauty.com	Pattern Beauty	22
 patternemporium.com	Pattern Emporium	22
 patternforkids.myshopify.com	Patternforkids	10
@@ -143548,7 +143548,7 @@ proudex.myshopify.com	Lifetime Pharmaceuticals	10
 proudfurniture.com.au	Proud Furniture	6
 proudly-african-2.myshopify.com	Proudly African	10
 proudly-served.com	Proudly-served	4
-proudpatriots.com	Proud Patriots	22
+proudpatriots.com	Proud Patriots	9
 proudpoppyclothing.com.au	Proud Poppy Clothing	9
 provapedubai.com	PROVAPEDUBAI	6
 prove-horse.pl	Prove-horse	4
@@ -145533,7 +145533,7 @@ rakuraku-jp.com	樂樂Japan-日本直送一口價代購	22
 rakuten.com	Rakuten	3
 ral-kar.com.ar	Ral-kar	4
 ralakde.ca	Ralakde Automation	22
-ralakde.com	ralakde.com	14
+ralakde.com	ralakde.com	1
 raleigh-coffee-company.myshopify.com	Raleigh Coffee Company	10
 raleigh.co.uk	Accell - Raleigh	22
 raleighjuniorrollers.myshopify.com	Raleigh Junior Rollers	10
@@ -150852,7 +150852,6 @@ safefoodtest.com	Safe Food Test	6
 safegenericpharmacy.net	Safe Generic Pharmacy ( SGP )	6
 safeguardclothing.com	SafeGuard Clothing US	22
 safeguardglobal.com	safeguardglobal.com	1
-safehavenarmor.com	safehavenarmor.com	1
 safeinsight.myshopify.com	Safe Insight Store	10
 safeleaf.ca	SAFELEAF.CA	6
 safelifedefense.com	Safelifedefense	4
@@ -171677,7 +171676,7 @@ time2padel.com	Time2Padel	22
 time4learning.com	Time4Learning	22
 time4sleep.co.uk	Time4Sleep	24
 timeaccess-store.com	Time Access store	24
-timeanddate.com	timeanddate.com	29
+timeanddate.com	timeanddate.com	33
 timebaggtllc.com	Time Bag	6
 timebandits.myshopify.com	TIMEBANDITS	10
 timebanks.org	timebanks.org	10
@@ -174454,7 +174453,7 @@ tryravine.com	Ravine	22
 tryresia.com	resia	22
 tryrise.in	Rise for Men	22
 tryrivanta.com	Rivanta	22
-tryrosabella.com	Rosabella	22
+tryrosabella.com	Rosabella	9
 tryrosanova.com	Rosanova	22
 tryrovina.com	Rovina	22
 trysaphire.com	Saphire Saffron	22
@@ -179522,7 +179521,7 @@ vivatrue.com.br	True - Viva de Verdade	22
 vivavoss.com	VivaVoss	22
 vive-360-shop.myshopify.com	Vive 360 Shop Expande	10
 vivecosmetic.com	Vive Cosmetics	6
-vivehealth.com	Vive Health	9
+vivehealth.com	Vive Health	22
 vivek100.myshopify.com	vivek100	10
 vivendo.mt	Vivendo Malta	6
 vivendo.ro	vivendo.ro	14

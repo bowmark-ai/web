@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f8df90a132184947cca311c9c6b1c3f73fcebafe88ca869051abe7d0c752c5c7
-// 103 capabilities, 1399 providers, 8970 typed functions, 20 refused.
+// Manifest version: 3397aeb46af51cc7d0448aed63077e84c703ff13391c83c04f17219a97c40bc9
+// 103 capabilities, 1399 providers, 8974 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,329 sites under bowmark.sites, 677,305 functions, sharing 7,217 interface(s).
 //
@@ -191622,6 +191622,48 @@ interface TimeanddateClimate {
   source: string;
 }
 
+interface TimeanddateNightSky {
+  place: string;
+  path: string;
+  title: string;
+  night: Record<string, string>;
+  moonIlluminationPercent: number | null;
+  moonPhase: string | null;
+  planets: { planet: string; advice: string | null; visibility: string | null; events: { event: string; date: string; time: string }[] }[];
+  source: string;
+}
+
+interface TimeanddateMeteorShowers {
+  datesLocalTo: string | null;
+  showers: { id: string; name: string; peak: string | null; visibleBetween: string | null; hemisphere: string | null; url: string }[];
+  coverage: ListCoverage;
+  source: string;
+}
+
+interface TimeanddateSeasonsArgs {
+  place: string;
+  year?: number;
+}
+
+interface TimeanddateSeasons {
+  place: string;
+  path: string;
+  years: { year: number; events: { name: string; marks: string | null; date: string; time: string; timeZone: string | null }[] }[];
+  source: string;
+}
+
+interface TimeanddateFunHolidaysArgs {
+  month?: number | string;
+}
+
+interface TimeanddateFunHolidays {
+  month: string | null;
+  year: number;
+  holidays: { date: string; weekday: string; name: string; url: string | null }[];
+  coverage: ListCoverage;
+  source: string;
+}
+
 interface TimeanddateAbbreviationListArgs {
   query?: string;
   region?: string;
@@ -192391,6 +192433,32 @@ interface TimeanddateOnThisDayEntry {
      * id for getTimeZoneAbbreviation.
      */
     listTimeZoneAbbreviations(args: TimeanddateAbbreviationListArgs): Promise<TimeanddateAbbreviationList>;
+
+    /**
+     * Tonight's sky at a place — /astronomy/night/<path> — e.g. `getNightSky("London")`: night and
+     * twilight times, Moon phase, and for each visible planet when to view it and its next rise or
+     * set.
+     */
+    getNightSky(args: TimeanddatePlaceArg): Promise<TimeanddateNightSky>;
+
+    /**
+     * The year's coming meteor showers — /astronomy/meteor-shower/list.html — e.g.
+     * `listMeteorShowers()`: peak night, visibility window and hemisphere. Dates are local to the
+     * place named in `datesLocalTo`.
+     */
+    listMeteorShowers(): Promise<TimeanddateMeteorShowers>;
+
+    /**
+     * Equinox and solstice dates and times at a place — /calendar/seasons.html — e.g.
+     * `getSeasons({ place: "London", year: 2027 })`; without a year, about ten years around now.
+     */
+    getSeasons(args: TimeanddateSeasonsArgs): Promise<TimeanddateSeasons>;
+
+    /**
+     * Fun and unofficial holidays — /holidays/fun/ — e.g. `listFunHolidays({ month: "february" })`
+     * for the coming February, or no argument for the current year: each date, weekday and name.
+     */
+    listFunHolidays(args?: TimeanddateFunHolidaysArgs): Promise<TimeanddateFunHolidays>;
 
     /**
      * Climate averages for a place — /weather/<country>/<city>/climate — e.g.

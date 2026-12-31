@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: f8df90a132184947cca311c9c6b1c3f73fcebafe88ca869051abe7d0c752c5c7
-// 8942 checked, 20 unchecked.
+// Manifest version: 3397aeb46af51cc7d0448aed63077e84c703ff13391c83c04f17219a97c40bc9
+// 8946 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "f8df90a132184947cca311c9c6b1c3f73fcebafe88ca869051abe7d0c752c5c7",
+  "version": "3397aeb46af51cc7d0448aed63077e84c703ff13391c83c04f17219a97c40bc9",
   "units": {
     "address_validation": {
       "defs": {
@@ -280800,6 +280800,26 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "TimeanddateFunHolidaysArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "month",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "TimeanddateGetEclipseArgs": {
           "k": "object",
           "props": [
@@ -281026,6 +281046,25 @@ export const VALIDATORS: ValidatorTable = {
             },
             {
               "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TimeanddateSeasonsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "place",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "year",
               "schema": {
                 "k": "number"
               },
@@ -281344,6 +281383,37 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getNightSky": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddatePlaceArg"
+            },
+            "optional": false
+          }
+        ],
+        "listMeteorShowers": [],
+        "getSeasons": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateSeasonsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listFunHolidays": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateFunHolidaysArgs"
+            },
+            "optional": true
+          }
+        ],
         "getClimate": [
           {
             "name": "args",
@@ -281424,37 +281494,41 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "8e5cee87d4908bb7",
-        "findPlace": "f9418bedb5dd242e",
-        "getLocalTime": "6a96d8a469de0987",
-        "getTimeZone": "6880bcb9223c3976",
-        "getSunTimes": "eb698637884f65d6",
-        "getDstChanges": "af43f74f49bff2a0",
-        "getWeather": "e52edd6908a228c3",
-        "planMeeting": "6bffe309ba8ed018",
-        "getHourlyForecast": "ae95a74ce2b6c86f",
-        "getExtendedForecast": "ab5cdf6d74736d3f",
-        "getPastWeather": "968375e8062c01d3",
-        "getMoonTimes": "f8d5e2673c4e4a89",
-        "getMoonPhases": "db1af4b0a9f71a6a",
-        "listHolidays": "bc877a8e91a35eca",
-        "getCalendar": "e039e5ef71954d69",
-        "listEclipses": "9c2993237d57a6ed",
-        "convertTime": "d50bf014aacc9f17",
-        "getEclipse": "21c1059cb6244619",
-        "getEclipsesForPlace": "fbebc720984b9c14",
-        "listWorldClock": "f142884f02b16545",
-        "listDstChanges": "a1ee22dbf7bb69c2",
-        "getTimeZoneAbbreviation": "b14bb596b63c1e85",
-        "listTimeZoneAbbreviations": "ce4afeefb56dcc78",
-        "getClimate": "24958ee98025a2ad",
-        "getOnThisDay": "a9acad28c89c903c",
-        "getHoliday": "409ad6310037c92d",
-        "addToDate": "837a534fda69a4b5",
-        "calculateDuration": "fa9f6262c812f5fb",
-        "countWorkdays": "3161e34782ffdf08",
-        "signup": "8247b2eb19f5e21f",
-        "confirmSignup": "cf0d3b642dff17c9"
+        "search": "d3fcec0b1e771add",
+        "findPlace": "2fc48f9af4954355",
+        "getLocalTime": "efd4c5d2d085603a",
+        "getTimeZone": "2932bb9268dc7376",
+        "getSunTimes": "2c9a72dcaebb42d4",
+        "getDstChanges": "cf36c2978bc8c7b0",
+        "getWeather": "0b05d59f0fab676f",
+        "planMeeting": "38e070e2a40271e9",
+        "getHourlyForecast": "39dfc2732e47251b",
+        "getExtendedForecast": "cb7faa4c32579902",
+        "getPastWeather": "663b5914dd8029a2",
+        "getMoonTimes": "28ee98243e94959a",
+        "getMoonPhases": "b96641b2af20b9c5",
+        "listHolidays": "a0c13479a69dbddf",
+        "getCalendar": "855c31de7e3f4d83",
+        "listEclipses": "dbbe94a972dff584",
+        "convertTime": "bdc71f34639a29ec",
+        "getEclipse": "72fb080a27362526",
+        "getEclipsesForPlace": "d5d0bae773aac74d",
+        "listWorldClock": "6f3961a9984fde90",
+        "listDstChanges": "2a791e6bc6dad11f",
+        "getTimeZoneAbbreviation": "c647329cb22bbac5",
+        "listTimeZoneAbbreviations": "e8aa87fdc81f5191",
+        "getNightSky": "728becc6e9b08e8a",
+        "listMeteorShowers": "e7198946c4aa5d6e",
+        "getSeasons": "8fd7c10e7e002ca8",
+        "listFunHolidays": "fdc2ced9e2092850",
+        "getClimate": "7e4866837a026519",
+        "getOnThisDay": "10495983a62e8d54",
+        "getHoliday": "7b0e26caae7fe05a",
+        "addToDate": "3cfef1a5d04d99cc",
+        "calculateDuration": "ee24fb0939c256b2",
+        "countWorkdays": "d1b657707784b832",
+        "signup": "4a1c1512a09a1ca4",
+        "confirmSignup": "a9c332d8e8bf307d"
       }
     },
     "providers.titlenine": {
