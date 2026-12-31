@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: fd24b4aa7c3c1b31258d45fed860a7781b3044c76af51b694b0771510a26c35a
+// Manifest version: 83172601662b2e5116e11961abc75344d01f6a155f5ee733748bc91b8f616b0b
 // 8908 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "fd24b4aa7c3c1b31258d45fed860a7781b3044c76af51b694b0771510a26c35a",
+  "version": "83172601662b2e5116e11961abc75344d01f6a155f5ee733748bc91b8f616b0b",
   "units": {
     "address_validation": {
       "defs": {
@@ -100486,6 +100486,20 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -101093,39 +101107,39 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getWikiInfo": "5340fe21e2d572d9",
-        "search": "49c82d45b174f597",
-        "suggestTitles": "176e041f7d4d9766",
-        "getArticle": "cbf5c20ca720742b",
-        "getSummary": "64b29cb6f461c2fd",
-        "getSections": "5173aadea2b07726",
-        "getSection": "5950c2272178dbb1",
-        "getWikitext": "558080fa55a21d5b",
-        "getInfobox": "c99ec39e03a5a5da",
-        "listLinks": "57b26c17e84925f1",
-        "listBacklinks": "8181264d20a05fb8",
-        "listExternalLinks": "88f05623b63e468b",
-        "listCategories": "3a505d31e9fbe5db",
-        "listCategoryMembers": "914cdba2a51c4420",
-        "listImages": "947ab37b60eae51b",
-        "getImage": "ec302ee0816c3a3c",
-        "listRevisions": "9f70f9189c60c0d5",
-        "getRevision": "4ae898cb6ce914e6",
-        "listRecentChanges": "91ce5f087aec9b0f",
-        "findWiki": "fa5a4411ed73e8e0",
-        "getUser": "33b8be578674da14",
-        "listUserContributions": "04648b1b4f714bc9",
-        "listDiscussionPosts": "c2a2123b672da3a9",
-        "getDiscussionPost": "095b4a90b9c5e57f",
-        "getDiscussionThread": "f6639d5c76d25e8a",
-        "getCurrentUser": "094089ffe3132d95",
-        "listWatchlist": "dfea3170c12eb0c6",
-        "watchPage": "d06efb1ffdfe5be7",
-        "unwatchPage": "d06efb1ffdfe5be7",
-        "editPage": "76fed670e83c9d50",
-        "createPage": "6afcb3461f040565",
-        "postDiscussionPost": "27d9108c8cba838a",
-        "undoRevision": "cd71a0d723af328c"
+        "getWikiInfo": "7772f6f733cc86a5",
+        "search": "f6f681a7507c3851",
+        "suggestTitles": "207c210e9654933e",
+        "getArticle": "bfeb8dd11ca73120",
+        "getSummary": "62f34728306aebad",
+        "getSections": "e8a9f3b117ac7fe5",
+        "getSection": "0c370d1321504c1c",
+        "getWikitext": "a35f0f4d085ce892",
+        "getInfobox": "b8de3fd68f329bbc",
+        "listLinks": "dda6450dc4c8cdac",
+        "listBacklinks": "6e22b469fdcec357",
+        "listExternalLinks": "790791d45d6e251b",
+        "listCategories": "5778baebb589585f",
+        "listCategoryMembers": "18235f260a83440c",
+        "listImages": "8f4d840da935ab25",
+        "getImage": "345bfe532f0f4db9",
+        "listRevisions": "6edcf5fd2020dc72",
+        "getRevision": "802dd151555c8cb5",
+        "listRecentChanges": "cf7e008c4a238c14",
+        "findWiki": "afd51bf83f25abdf",
+        "getUser": "08f667f7614db59c",
+        "listUserContributions": "eb6e4fc9c800c721",
+        "listDiscussionPosts": "b2ece80591124ab7",
+        "getDiscussionPost": "c8f38d8461589ad5",
+        "getDiscussionThread": "c2f7d64f43a4f71d",
+        "getCurrentUser": "741e71b812fe7d31",
+        "listWatchlist": "4510b6204297525d",
+        "watchPage": "ad9723b58a2e7874",
+        "unwatchPage": "ad9723b58a2e7874",
+        "editPage": "3886b8296a45182b",
+        "createPage": "b0278ca7f9a08b29",
+        "postDiscussionPost": "a4a0560042b0b8dc",
+        "undoRevision": "88cd81b2f7f0646f"
       }
     },
     "providers.fantasypros_com": {
@@ -175623,7 +175637,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "track": "e8bdfbdd5cc650c6"
+        "track": "b90a6a8a27894c62"
       }
     },
     "providers.magicbricks": {
@@ -277177,20 +277191,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getOrder": "727976b4bf397f02",
-        "listOrders": "715cad24a435c3e4",
-        "search": "96e58911d3a172d3",
-        "searchAttractions": "2ef2efab0e36ceb5",
-        "searchVenues": "f9cc1e5094de2cdc",
-        "getAttraction": "7098f6b7d6a2ec7b",
-        "listAttractionReviews": "47a067705beb3516",
-        "listPopularEvents": "925843ded75774a1",
-        "getVenue": "11393a4bf48da264",
-        "listClassifications": "839ef5477837299a",
-        "getEvent": "11c8107ba356cfd6",
-        "listEventOffers": "49fe3da4eeb0ea48",
-        "signup": "dcfe57e7a9138258",
-        "confirmSignup": "cdbcebcc3fe64ed4"
+        "getOrder": "778783775c2cfd40",
+        "listOrders": "8d03d99926029fc1",
+        "search": "786da6039e5a5ba6",
+        "searchAttractions": "16d0a0b2b7d9386f",
+        "searchVenues": "ab008b1d78c9f59c",
+        "getAttraction": "170294298b7e06c5",
+        "listAttractionReviews": "59d7e880b4adcbaf",
+        "listPopularEvents": "41554c571e89bf30",
+        "getVenue": "8d48060fe15a583f",
+        "listClassifications": "c44e2847f35f1ead",
+        "getEvent": "2e7a5687e4511477",
+        "listEventOffers": "3c6020d4b6271379",
+        "signup": "9d88f5e65edfc058",
+        "confirmSignup": "d48ab4d50c03bd2e"
       }
     },
     "providers.ticketmaster_mx": {

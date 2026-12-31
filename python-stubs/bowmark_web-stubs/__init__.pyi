@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: fd24b4aa7c3c1b31258d45fed860a7781b3044c76af51b694b0771510a26c35a
+# Manifest version: 83172601662b2e5116e11961abc75344d01f6a155f5ee733748bc91b8f616b0b
 # 103 capabilities, 1396 providers, 8908 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -49676,6 +49676,8 @@ class Prv_fandom_WikiInfo_Out(TypedDict):
 class Prv_fandom_SearchArgs_In(TypedDict):
     wiki: str
     query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_fandom_SearchResult_Out(TypedDict):
     id: str
@@ -84241,6 +84243,7 @@ class Prv_lyreco_LyrecoVariant_Out(TypedDict):
 
 class Prv_maersk_MaerskTrackingResult_Out(TypedDict):
     trackingNumber: str
+    source: Literal["api"] | Literal["site"]
     raw: Any
 
 class Prv_magicbricks_SearchListingsArgs_In(TypedDict):
@@ -132011,6 +132014,8 @@ class Prv_ticketmaster_TicketmasterOffer_Out(TypedDict):
     id: str
     inventoryType: str
     offerType: str | None
+    ticketType: str | None
+    needsCode: bool
     section: str | None
     row: str | None
     seatFrom: str | None
@@ -174403,7 +174408,8 @@ class Prv_fandom(Protocol):
 
     async def search(self, args: Prv_fandom_SearchArgs_In, /) -> list[Prv_fandom_SearchResult_Out]:
         """Search one wiki the way a person types into its search box — find matching pages with
-        id, title, url, size, word count and timestamp. `GET /api.php?action=query&list=search`.
+        id, title, url, size, word count, timestamp and the passage of each that is about the
+        query. `GET /api.php?action=query&list=search`.
         """
 
     async def suggestTitles(self, args: Prv_fandom_SuggestTitlesArgs_In, /) -> list[Prv_fandom_SuggestTitle_Out]:
@@ -190119,11 +190125,11 @@ class Prv_lyreco(Protocol):
         """
 
 class Prv_maersk(Protocol):
-    """Track a container or bill-of-lading number on Maersk's documented Track & Trace API."""
+    """Track a container or bill-of-lading number on Maersk."""
 
     async def track(self, trackingNumber: str, /) -> Prv_maersk_MaerskTrackingResult_Out:
-        """Tracks a container or bill-of-lading number on Maersk's documented Track & Trace API and
-        returns the raw shipment event payload.
+        """Tracks a container or bill-of-lading number and returns the raw shipment event payload.
+        No key needed: without one it reads Maersk's public tracking page.
         """
 
 class Prv_magicbricks(Protocol):
@@ -210460,14 +210466,14 @@ class Prv_ticketmaster(Protocol):
     async def getEvent(self, args: Prv_ticketmaster_GetEventArgs_In, /) -> Prv_ticketmaster_TicketmasterEventDetail_Out:
         """One event in full by its id: name, start, on-sale and off-sale times, venue with
         address, classification, artists and the ticket limit. Opens a hosted browser, so it
-        takes about 20 seconds; search already returns most of this.
+        takes about 10 seconds; search already returns most of this.
         """
 
     async def listEventOffers(self, args: Prv_ticketmaster_ListEventOffersArgs_In, /) -> Prv_ticketmaster_TicketmasterOffers_Out:
-        """The resale tickets listed for one event, cheapest first: section, row, seats, price per
-        ticket before and with fees, and the quantities sellable. The page asks only for resale
-        listings, so box-office tickets are not included. Opens a hosted browser, about 20
-        seconds. It never buys.
+        """The tickets listed for one event, cheapest first: price per ticket with fees, and the
+        section, row and seats where the page gives them. For an event with resale these are the
+        resale listings only, for the others the box-office tickets; `notes` says which. Opens a
+        hosted browser, about 15 seconds. It never buys.
         """
 
     async def signup(self, args: Any, /) -> Prv_ticketmaster_signup_return_u0_Out | Prv_ticketmaster_signup_return_u1_Out | Prv_ticketmaster_signup_return_u2_Out | Prv_ticketmaster_signup_return_u3_Out:
