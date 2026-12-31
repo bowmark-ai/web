@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2869025881199b07fc3f7a9e6379ef115e677e727e5c20814a208a384c2bcbc5
-# 103 capabilities, 1390 providers, 8877 typed functions, 20 refused.
+# Manifest version: 784e6925e9206bb2d82f44e19d1c47978bfde5f73b0d56851a17dd2b2acb17ac
+# 103 capabilities, 1392 providers, 8896 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -24276,6 +24276,38 @@ class Prv_cancer_cancerInfoSummaryResult_Out(TypedDict):
 class Prv_cancer_cancerInfoSection_Out(TypedDict):
     heading: str
     text: str
+
+class Prv_canva_addComment_return_Out(TypedDict):
+    comment: Prv_canva_addComment_return_Out_comment_Out
+    warnings: list[str]
+
+class Prv_canva_addComment_return_Out_comment_Out(TypedDict):
+    id: str
+    text: str
+    createdAt: str
+
+class Prv_canva_generateDesign_return_Out(TypedDict):
+    designs: list[Prv_canva_generateDesign_return_Out_designs_item_Out]
+    reply: str
+    chatUrl: str
+    warnings: list[str]
+
+class Prv_canva_generateDesign_return_Out_designs_item_Out(TypedDict):
+    id: str
+    url: str
+
+class Prv_canva_renameDesign_return_Out(TypedDict):
+    design: Prv_canva_renameDesign_return_Out_design_Out
+    warnings: list[str]
+
+class Prv_canva_renameDesign_return_Out_design_Out(TypedDict):
+    id: str
+    title: str
+    previousTitle: str
+
+class Prv_canva_setProfilePicture_return_Out(TypedDict):
+    updated: bool
+    warnings: list[str]
 
 class Prv_canva_searchTemplates_return_Out(TypedDict):
     templates: list[Prv_canva_CanvaTemplate_Out]
@@ -52559,6 +52591,48 @@ class Prv_fiverr_FiverrSavedLists_Out_lists_item_Out(TypedDict):
     slug: str | None
     count: float | None
 
+class Prv_fiverr_GetSavedListArgs_In(TypedDict):
+    slug: str
+
+class Prv_fiverr_FiverrSavedListDetail_Out(TypedDict):
+    slug: str
+    name: str | None
+    gigs: list[Prv_fiverr_FiverrGigSummary_Out]
+
+class Prv_fiverr_FiverrConversations_Out(TypedDict):
+    coverage: Prv_fiverr_ListCoverage_Out
+    conversations: list[Prv_fiverr_FiverrConversations_Out_conversations_item_Out]
+
+class Prv_fiverr_FiverrConversations_Out_conversations_item_Out(TypedDict):
+    username: str
+    lastMessageAt: float | None
+    unreadCount: float | None
+    lastMessage: str | None
+
+class Prv_fiverr_GetConversationArgs_In(TypedDict):
+    username: str
+
+class Prv_fiverr_FiverrConversationThread_Out(TypedDict):
+    username: str
+    messages: list[Prv_fiverr_FiverrConversationThread_Out_messages_item_Out]
+
+class Prv_fiverr_FiverrConversationThread_Out_messages_item_Out(TypedDict):
+    sender: str
+    body: str
+    sentAt: float | None
+
+class Prv_fiverr_FiverrOrders_Out(TypedDict):
+    coverage: Prv_fiverr_ListCoverage_Out
+    orders: list[Prv_fiverr_FiverrOrders_Out_orders_item_Out]
+
+class Prv_fiverr_FiverrOrders_Out_orders_item_Out(TypedDict):
+    id: str
+    gigTitle: str | None
+    seller: str | None
+    status: str | None
+    price: float | None
+    dueAt: str | None
+
 class Prv_fiverr_FiverrSeller_Out(TypedDict):
     username: str
     displayName: str | None
@@ -63289,6 +63363,32 @@ class Prv_grok_GrokNewsItem_Out(TypedDict):
     date: str | None
     category: str | None
     summary: str | None
+
+class Prv_groups_io_GroupsIoSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    sort: NotRequired[Literal["popular"] | Literal["name"] | Literal["newest"]]
+
+class Prv_groups_io_GroupsIoSearchResult_Out(TypedDict):
+    query: str
+    results: list[Prv_groups_io_GroupsIoRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_groups_io_GroupsIoRow_Out(TypedDict):
+    name: str
+    title: str | None
+    description: str | None
+    memberCount: float | None
+    topicCount: float | None
+    publicArchive: bool | None
+    restricted: bool
+    createdAt: str | None
+    lastPostAt: str | None
+    url: str
 
 class Prv_grubhub_GrubhubSearchArgs_In(TypedDict):
     query: NotRequired[str]
@@ -138719,6 +138819,241 @@ class Prv_usa_gov_usa_govPageLink_Out(TypedDict):
     title: str
     url: str
 
+class Prv_usaspending_SearchAwardsArgs_In(TypedDict):
+    keyword: NotRequired[str]
+    recipient: NotRequired[str]
+    agency: NotRequired[str]
+    state: NotRequired[str]
+    startDate: NotRequired[str]
+    endDate: NotRequired[str]
+    type: NotRequired[str]
+    sort: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_usaspending_AwardPage_Out(TypedDict):
+    results: list[Prv_usaspending_AwardRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_usaspending_AwardRow_Out(TypedDict):
+    id: str
+    awardId: str | None
+    recipientName: str | None
+    recipientId: str | None
+    amount: float | None
+    awardingAgency: str | None
+    awardingSubAgency: str | None
+    description: str | None
+    startDate: str | None
+    endDate: str | None
+    url: str
+
+class Prv_usaspending_AwardRef_In(TypedDict):
+    awardId: str
+
+class Prv_usaspending_Award_Out(TypedDict):
+    id: str
+    awardId: str | None
+    category: str | None
+    type: str | None
+    description: str | None
+    totalObligation: float | None
+    totalOutlay: float | None
+    baseAndAllOptions: float | None
+    loanValue: float | None
+    subsidyCost: float | None
+    dateSigned: str | None
+    startDate: str | None
+    endDate: str | None
+    awardingAgency: str | None
+    fundingAgency: str | None
+    recipient: Prv_usaspending_Award_Out_recipient_Out
+    placeOfPerformance: Prv_usaspending_Award_Out_placeOfPerformance_Out
+    naics: str | None
+    psc: str | None
+    assistanceListings: list[Prv_usaspending_Award_Out_assistanceListings_item_Out]
+    subawardCount: float | None
+    url: str
+
+class Prv_usaspending_Award_Out_recipient_Out(TypedDict):
+    id: str | None
+    name: str | None
+    uei: str | None
+    city: str | None
+    state: str | None
+
+class Prv_usaspending_Award_Out_placeOfPerformance_Out(TypedDict):
+    city: str | None
+    state: str | None
+    country: str | None
+
+class Prv_usaspending_Award_Out_assistanceListings_item_Out(TypedDict):
+    number: str
+    title: str | None
+
+class Prv_usaspending_TransactionsArgs_In(TypedDict):
+    awardId: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_usaspending_TransactionPage_Out(TypedDict):
+    results: list[Prv_usaspending_Transaction_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_usaspending_Transaction_Out(TypedDict):
+    modification: str | None
+    date: str | None
+    action: str | None
+    amount: float | None
+    description: str | None
+
+class Prv_usaspending_SearchRecipientsArgs_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_usaspending_RecipientPage_Out(TypedDict):
+    results: list[Prv_usaspending_RecipientRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_usaspending_RecipientRow_Out(TypedDict):
+    id: str
+    name: str
+    uei: str | None
+    level: str
+    amount: float
+
+class Prv_usaspending_RecipientArgs_In(TypedDict):
+    recipientId: str
+    year: NotRequired[str]
+
+class Prv_usaspending_Recipient_Out(TypedDict):
+    id: str
+    name: str
+    alternateNames: list[str]
+    uei: str | None
+    level: str
+    parentName: str | None
+    parentId: str | None
+    businessTypes: list[str]
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    country: str | None
+    year: str
+    totalAmount: float | None
+    transactionCount: float | None
+    loanFaceValue: float | None
+
+class Prv_usaspending_ListAgenciesArgs_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_usaspending_AgencyPage_Out(TypedDict):
+    results: list[Prv_usaspending_AgencyRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_usaspending_AgencyRow_Out(TypedDict):
+    code: str
+    abbreviation: str | None
+    name: str
+    fiscalYear: str
+    budgetaryResources: float | None
+    obligated: float | None
+    outlays: float | None
+
+class Prv_usaspending_AgencyArgs_In(TypedDict):
+    agency: str
+    fiscalYear: NotRequired[float]
+
+class Prv_usaspending_Agency_Out(TypedDict):
+    code: str
+    abbreviation: str | None
+    name: str
+    mission: str | None
+    website: str | None
+    subtierAgencyCount: float | None
+    fiscalYear: float
+    awardObligations: float | None
+    awardTransactionCount: float | None
+    latestActionDate: str | None
+
+class Prv_usaspending_TopSpendingArgs_In(TypedDict):
+    by: str
+    keyword: NotRequired[str]
+    recipient: NotRequired[str]
+    agency: NotRequired[str]
+    state: NotRequired[str]
+    startDate: NotRequired[str]
+    endDate: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_usaspending_SpendingPage_Out(TypedDict):
+    results: list[Prv_usaspending_SpendingRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_usaspending_SpendingRow_Out(TypedDict):
+    name: str | None
+    code: str | None
+    recipientId: str | None
+    amount: float
+
+class Prv_usaspending_ListStatesArgs_In(TypedDict):
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_usaspending_StatePage_Out(TypedDict):
+    results: list[Prv_usaspending_StateRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_usaspending_StateRow_Out(TypedDict):
+    code: str
+    name: str
+    fips: str
+    type: str
+    amount: float
+    awardCount: float
+
+class Prv_usaspending_StateArgs_In(TypedDict):
+    state: str
+
+class Prv_usaspending_State_Out(TypedDict):
+    code: str
+    name: str
+    population: float | None
+    medianHouseholdIncome: float | None
+    totalAmount: float | None
+    awardCount: float | None
+    amountPerCapita: float | None
+    loanFaceValue: float | None
+
 class Prv_usatoday_usatodaySection_Out(TypedDict):
     id: str
     name: str
@@ -162684,6 +163019,27 @@ class Prv_canva(Protocol):
     prices, and, with the caller signed in, create, export and organise their own designs.
     """
 
+    async def addComment(self, idOrUrl: str, text: str, opts: ConnectionOption | None = None, /) -> Prv_canva_addComment_return_Out:
+        """Adds a new comment to one of the caller's designs. Needs the caller signed in to
+        canva.com.
+        """
+
+    async def generateDesign(self, prompt: str, opts: ConnectionOption | None = None, /) -> Prv_canva_generateDesign_return_Out:
+        """Makes a design from a text description with Canva AI and returns its id, link and the
+        assistant's reply. Takes about a minute and spends the caller's Canva AI allowance.
+        Needs the caller signed in to canva.com.
+        """
+
+    async def renameDesign(self, idOrUrl: str, title: str, opts: ConnectionOption | None = None, /) -> Prv_canva_renameDesign_return_Out:
+        """Changes the title of one of the caller's designs and returns the old one. Needs the
+        caller signed in to canva.com.
+        """
+
+    async def setProfilePicture(self, imageUrl: str, opts: ConnectionOption | None = None, /) -> Prv_canva_setProfilePicture_return_Out:
+        """Replaces the caller's Canva profile picture with a PNG or JPG (up to 2 MB) from a url.
+        Needs the caller signed in to canva.com.
+        """
+
     async def searchTemplates(self, query: str, /) -> Prv_canva_searchTemplates_return_Out:
         """Searches Canva's template library by keyword — title, template id, url and preview
         images at every published size.
@@ -174836,6 +175192,26 @@ class Prv_fiverr(Protocol):
         saved sign-in. Needs the caller signed in.
         """
 
+    async def getSavedList(self, args: Prv_fiverr_GetSavedListArgs_In, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrSavedListDetail_Out:
+        """The gigs in one of the signed-in caller's Fiverr saved lists, by the slug listSavedLists
+        returns. Needs the caller signed in.
+        """
+
+    async def listConversations(self, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrConversations_Out:
+        """The signed-in caller's Fiverr inbox contacts: who, when the last message was, unread
+        count and excerpt. Needs the caller signed in.
+        """
+
+    async def getConversation(self, args: Prv_fiverr_GetConversationArgs_In, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrConversationThread_Out:
+        """Every message the signed-in caller has with one correspondent, by the username
+        listConversations returns. Needs the caller signed in.
+        """
+
+    async def listOrders(self, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrOrders_Out:
+        """The signed-in caller's Fiverr orders: id, gig title, seller, status, price and due date.
+        Needs the caller signed in.
+        """
+
     async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrSeller_Out:
         """The signed-in caller's own Fiverr profile (what getSeller returns for their username),
         read through their saved sign-in. Needs the caller signed in.
@@ -180203,6 +180579,18 @@ class Prv_grok(Protocol):
     async def listNews(self, args: Prv_grok_ListNewsArgs_In, /) -> list[Prv_grok_GrokNewsItem_Out]:
         """Lists Grok's news and release announcements from grok.com/news, newest first, with
         title, date, category and one-line summary.
+        """
+
+class Prv_groups_io(Protocol):
+    """Groups.io (groups.io), email discussion groups and mailing lists: search its publicly
+    listed groups by keyword, with member counts and whether the archive is public.
+    """
+
+    async def searchGroups(self, args: Prv_groups_io_GroupsIoSearchArgs_In, /) -> Prv_groups_io_GroupsIoSearchResult_Out:
+        """Searches the publicly listed groups.io groups by keyword, 20 per `page` up to
+        `pageCount`: name, title, description, member and topic counts, whether the archive is
+        public, last post date and group URL. `sort` is popular (default), name or newest.
+        Unlisted groups and messages are not searched.
         """
 
 class Prv_grubhub(Protocol):
@@ -212707,6 +213095,43 @@ class Prv_usa_gov(Protocol):
         only they match ("pasaporte"). Pass a result's url to getPage.
         """
 
+class Prv_usaspending(Protocol):
+    """US federal spending: search contracts, grants and loans, read one award, recipients,
+    agencies, states and top-spender totals.
+    """
+
+    async def searchAwards(self, args: Prv_usaspending_SearchAwardsArgs_In | None = None, /) -> Prv_usaspending_AwardPage_Out:
+        """Search US federal awards (contracts, grants, loans) by keyword, recipient, agency, state
+        and dates. With no arguments: the largest contracts active in the last year.
+        """
+
+    async def getAward(self, args: Prv_usaspending_AwardRef_In, /) -> Prv_usaspending_Award_Out:
+        """Read one federal award by its id: amounts, dates, agencies, recipient."""
+
+    async def listAwardTransactions(self, args: Prv_usaspending_TransactionsArgs_In, /) -> Prv_usaspending_TransactionPage_Out:
+        """List an award's modifications and obligations, newest first."""
+
+    async def searchRecipients(self, args: Prv_usaspending_SearchRecipientsArgs_In | None = None, /) -> Prv_usaspending_RecipientPage_Out:
+        """Find companies and organisations that receive federal money, by name."""
+
+    async def getRecipient(self, args: Prv_usaspending_RecipientArgs_In, /) -> Prv_usaspending_Recipient_Out:
+        """Read a recipient's profile: UEI, address, parent and award totals."""
+
+    async def listAgencies(self, args: Prv_usaspending_ListAgenciesArgs_In | None = None, /) -> Prv_usaspending_AgencyPage_Out:
+        """List top-tier federal agencies with budget, obligations and outlays."""
+
+    async def getAgency(self, args: Prv_usaspending_AgencyArgs_In, /) -> Prv_usaspending_Agency_Out:
+        """Read one federal agency: mission and its award obligations for a fiscal year."""
+
+    async def topSpending(self, args: Prv_usaspending_TopSpendingArgs_In, /) -> Prv_usaspending_SpendingPage_Out:
+        """Rank federal spending by agency, recipient, state, county, NAICS, PSC or program."""
+
+    async def listStates(self, args: Prv_usaspending_ListStatesArgs_In | None = None, /) -> Prv_usaspending_StatePage_Out:
+        """Federal award totals for every US state and territory, largest first."""
+
+    async def getState(self, args: Prv_usaspending_StateArgs_In, /) -> Prv_usaspending_State_Out:
+        """Read one state's federal award totals and per-capita amount."""
+
 class Prv_usatoday(Protocol):
     """USA Today news site — articles, sections, search, sports scores and puzzles."""
 
@@ -219425,6 +219850,7 @@ class BowmarkProviders(Protocol):
     greatschools: Prv_greatschools
     greenhouse: Prv_greenhouse
     grok: Prv_grok
+    groups_io: Prv_groups_io
     grubhub: Prv_grubhub
     gst_india: Prv_gst_india
     ha: Prv_ha
@@ -220133,6 +220559,7 @@ class BowmarkProviders(Protocol):
     ups: Prv_ups
     upwork: Prv_upwork
     usa_gov: Prv_usa_gov
+    usaspending: Prv_usaspending
     usatoday: Prv_usatoday
     usbank: Prv_usbank
     uscis: Prv_uscis

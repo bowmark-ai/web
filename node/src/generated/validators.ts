@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 2869025881199b07fc3f7a9e6379ef115e677e727e5c20814a208a384c2bcbc5
-// 8877 checked, 20 unchecked.
+// Manifest version: 784e6925e9206bb2d82f44e19d1c47978bfde5f73b0d56851a17dd2b2acb17ac
+// 8896 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "2869025881199b07fc3f7a9e6379ef115e677e727e5c20814a208a384c2bcbc5",
+  "version": "784e6925e9206bb2d82f44e19d1c47978bfde5f73b0d56851a17dd2b2acb17ac",
   "units": {
     "address_validation": {
       "defs": {
@@ -47374,6 +47374,132 @@ export const VALIDATORS: ValidatorTable = {
     "providers.canva": {
       "defs": {},
       "functions": {
+        "addComment": [
+          {
+            "name": "idOrUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "text",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "generateDesign": [
+          {
+            "name": "prompt",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "renameDesign": [
+          {
+            "name": "idOrUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "title",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "setProfilePicture": [
+          {
+            "name": "imageUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "searchTemplates": [
           {
             "name": "query",
@@ -48196,6 +48322,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
+        "addComment": "608e80dc56b55661",
+        "generateDesign": "36078e91fa0f6c01",
+        "renameDesign": "1544775c327d614e",
+        "setProfilePicture": "d2722085860f3f75",
         "searchTemplates": "cec3aab7d51910d8",
         "getTemplate": "e9ad275d06cb3736",
         "searchPhotos": "99c7a82239885e23",
@@ -105980,6 +106110,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetConversationArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "username",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetGigArgs": {
           "k": "object",
           "props": [
@@ -106015,6 +106157,18 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": true
+            }
+          ]
+        },
+        "GetSavedListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
             }
           ]
         },
@@ -106186,6 +106340,106 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getSavedList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetSavedListArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listConversations": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getConversation": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetConversationArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listOrders": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getProfile": [
           {
             "name": "opts",
@@ -106247,20 +106501,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "autocompleteSearch": "5c6665f3254c2680",
-        "getCategory": "3952ca3cddc029d0",
-        "getGig": "c2f26726d7f61dd8",
-        "getGigReviews": "2391f903dc8c4f2c",
-        "getSellerReviews": "140acc11de50c6d2",
-        "listSellerGigs": "9b6351b70fb3783a",
-        "listSellerPortfolio": "32179cb97239ed32",
-        "listCategories": "0d011cef68e3f17d",
-        "listSavedLists": "a016fd987117c18d",
-        "getProfile": "51f9761c8e9b5283",
-        "getSeller": "738a9220c3d4fad8",
-        "searchGigs": "c030f988a47fe240",
-        "signup": "1694e88f37e46f79",
-        "confirmSignup": "b856b08428837186"
+        "autocompleteSearch": "966de75ca7de1ebd",
+        "getCategory": "6f51728ad8b4772b",
+        "getGig": "9f1f361ed644e9b2",
+        "getGigReviews": "251d67c462a01f39",
+        "getSellerReviews": "ba5606ac485999fe",
+        "listSellerGigs": "7763149deb5fc46f",
+        "listSellerPortfolio": "cf8bc42eb638cc8c",
+        "listCategories": "080390346da82ef0",
+        "listSavedLists": "b20b55ddf8188a6e",
+        "getSavedList": "0743cad77c143a79",
+        "listConversations": "0d65287f0fdf7fb3",
+        "getConversation": "56f86a1da0ea7e8a",
+        "listOrders": "7b185040587bde2f",
+        "getProfile": "015a5efd0f02a811",
+        "getSeller": "5cc5645eef68d1bf",
+        "searchGigs": "accc73517de022e6",
+        "signup": "d6406a5974fdb3fa",
+        "confirmSignup": "71dc27e6ca6d71ff"
       }
     },
     "providers.fivestarbathsolutions": {
@@ -129456,6 +129714,65 @@ export const VALIDATORS: ValidatorTable = {
         "getPlans": "77f2b5ca2378f4e6",
         "listHelpArticles": "86aa45771e012d99",
         "listNews": "f93f245a91fbae34"
+      }
+    },
+    "providers.groups_io": {
+      "defs": {
+        "GroupsIoSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "popular"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "name"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchGroups": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GroupsIoSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchGroups": "96be7ea1dca7ed77"
       }
     },
     "providers.grubhub": {
@@ -291056,6 +291373,426 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "getPage": "3638eb3aa0ea9254",
         "listPages": "246b763ade74ef9d"
+      }
+    },
+    "providers.usaspending": {
+      "defs": {
+        "AgencyArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "agency",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "fiscalYear",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AwardRef": {
+          "k": "object",
+          "props": [
+            {
+              "name": "awardId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ListAgenciesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListStatesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "RecipientArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "recipientId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchAwardsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "keyword",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "recipient",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "agency",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "startDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "endDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchRecipientsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "StateArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "TopSpendingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "by",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "keyword",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "recipient",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "agency",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "startDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "endDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TransactionsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "awardId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchAwards": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchAwardsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getAward": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AwardRef"
+            },
+            "optional": false
+          }
+        ],
+        "listAwardTransactions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TransactionsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchRecipients": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchRecipientsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getRecipient": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RecipientArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listAgencies": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListAgenciesArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getAgency": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AgencyArgs"
+            },
+            "optional": false
+          }
+        ],
+        "topSpending": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TopSpendingArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listStates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListStatesArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getState": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "StateArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchAwards": "6b363bbc38c87989",
+        "getAward": "940acd8590ca88eb",
+        "listAwardTransactions": "0dc1d519ba8896d4",
+        "searchRecipients": "3007a654a0e8fe14",
+        "getRecipient": "c09ed45d6e33061c",
+        "listAgencies": "a4a9297e8fbe0b6a",
+        "getAgency": "1fc2a69d667ed347",
+        "topSpending": "6181cb2fde4c3d9d",
+        "listStates": "6d28f1d3b6ff10f7",
+        "getState": "6eb5658ef5b74ae9"
       }
     },
     "providers.usatoday": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2869025881199b07fc3f7a9e6379ef115e677e727e5c20814a208a384c2bcbc5
-// 103 capabilities, 1390 providers, 8905 typed functions, 20 refused.
+// Manifest version: 784e6925e9206bb2d82f44e19d1c47978bfde5f73b0d56851a17dd2b2acb17ac
+// 103 capabilities, 1392 providers, 8924 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,270 sites under bowmark.sites, 684,107 functions, sharing 7,126 interface(s).
 //
@@ -36661,6 +36661,28 @@ interface CanvaExport {
    * and, with the caller signed in, create, export and organise their own designs.
    */
   interface Unit {
+    /** Adds a new comment to one of the caller's designs. Needs the caller signed in to canva.com. */
+    addComment(idOrUrl: string, text: string, opts?: ConnectionOption): Promise<{ comment: { id: string; text: string; createdAt: string }; warnings: string[] }>;
+
+    /**
+     * Makes a design from a text description with Canva AI and returns its id, link and the
+     * assistant's reply. Takes about a minute and spends the caller's Canva AI allowance. Needs
+     * the caller signed in to canva.com.
+     */
+    generateDesign(prompt: string, opts?: ConnectionOption): Promise<{ designs: { id: string; url: string }[]; reply: string; chatUrl: string; warnings: string[] }>;
+
+    /**
+     * Changes the title of one of the caller's designs and returns the old one. Needs the caller
+     * signed in to canva.com.
+     */
+    renameDesign(idOrUrl: string, title: string, opts?: ConnectionOption): Promise<{ design: { id: string; title: string; previousTitle: string }; warnings: string[] }>;
+
+    /**
+     * Replaces the caller's Canva profile picture with a PNG or JPG (up to 2 MB) from a url. Needs
+     * the caller signed in to canva.com.
+     */
+    setProfilePicture(imageUrl: string, opts?: ConnectionOption): Promise<{ updated: boolean; warnings: string[] }>;
+
     /**
      * Searches Canva's template library by keyword — title, template id, url and preview images at
      * every published size.
@@ -75961,6 +75983,35 @@ interface FiverrSavedLists {
   lists: { name: string; slug: string | null; count: number | null }[];
 }
 
+interface GetSavedListArgs {
+  slug: string;
+}
+
+interface FiverrSavedListDetail {
+  slug: string;
+  name: string | null;
+  gigs: FiverrGigSummary[];
+}
+
+interface FiverrConversations {
+  coverage: ListCoverage;
+  conversations: { username: string; lastMessageAt: number | null; unreadCount: number | null; lastMessage: string | null }[];
+}
+
+interface FiverrOrders {
+  coverage: ListCoverage;
+  orders: { id: string; gigTitle: string | null; seller: string | null; status: string | null; price: number | null; dueAt: string | null }[];
+}
+
+interface GetConversationArgs {
+  username: string;
+}
+
+interface FiverrConversationThread {
+  username: string;
+  messages: { sender: string; body: string; sentAt: number | null }[];
+}
+
 interface FiverrSeller {
   username: string;
   displayName: string | null;
@@ -76134,6 +76185,30 @@ interface ListCoverage {
      * sign-in. Needs the caller signed in.
      */
     listSavedLists(opts?: ConnectionOption): Promise<FiverrSavedLists>;
+
+    /**
+     * The gigs in one of the signed-in caller's Fiverr saved lists, by the slug listSavedLists
+     * returns. Needs the caller signed in.
+     */
+    getSavedList(args: GetSavedListArgs, opts?: ConnectionOption): Promise<FiverrSavedListDetail>;
+
+    /**
+     * The signed-in caller's Fiverr inbox contacts: who, when the last message was, unread count
+     * and excerpt. Needs the caller signed in.
+     */
+    listConversations(opts?: ConnectionOption): Promise<FiverrConversations>;
+
+    /**
+     * Every message the signed-in caller has with one correspondent, by the username
+     * listConversations returns. Needs the caller signed in.
+     */
+    getConversation(args: GetConversationArgs, opts?: ConnectionOption): Promise<FiverrConversationThread>;
+
+    /**
+     * The signed-in caller's Fiverr orders: id, gig title, seller, status, price and due date.
+     * Needs the caller signed in.
+     */
+    listOrders(opts?: ConnectionOption): Promise<FiverrOrders>;
 
     /**
      * The signed-in caller's own Fiverr profile (what getSeller returns for their username), read
@@ -91877,6 +91952,52 @@ interface GetPlansArgs {
      * date, category and one-line summary.
      */
     listNews(args: ListNewsArgs): Promise<GrokNewsItem[]>;
+  }
+}
+
+declare namespace BowmarkProvider_groups_io {
+  // ── Groups.io — the unit's own declarations, verbatim ──
+interface GroupsIoRow {
+  name: string;
+  title: string | null;
+  description: string | null;
+  memberCount: number | null;
+  topicCount: number | null;
+  publicArchive: boolean | null; // whether anyone can read the messages
+  restricted: boolean; // joining needs a moderator's approval
+  createdAt: string | null;
+  lastPostAt: string | null;
+  url: string;
+}
+
+interface GroupsIoSearchArgs {
+  query: string;
+  page?: number;
+  sort?: "popular" | "name" | "newest";
+}
+
+interface GroupsIoSearchResult {
+  query: string;
+  results: GroupsIoRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Groups.io (groups.io), email discussion groups and mailing lists: search its publicly listed
+   * groups by keyword, with member counts and whether the archive is public.
+   */
+  interface Unit {
+    /**
+     * Searches the publicly listed groups.io groups by keyword, 20 per `page` up to `pageCount`:
+     * name, title, description, member and topic counts, whether the archive is public, last post
+     * date and group URL. `sort` is popular (default), name or newest. Unlisted groups and
+     * messages are not searched.
+     */
+    searchGroups(args: GroupsIoSearchArgs): Promise<GroupsIoSearchResult>;
   }
 }
 
@@ -198806,6 +198927,293 @@ interface ListPagesArgs {
      * match ("pasaporte"). Pass a result's url to getPage.
      */
     listPages(args?: ListPagesArgs): Promise<usa_govPageLink[]>;
+  }
+}
+
+declare namespace BowmarkProvider_usaspending {
+  // ── USAspending.gov — the unit's own declarations, verbatim ──
+interface SearchAwardsArgs {
+  keyword?: string; // 3+ characters
+  recipient?: string; // company or organisation name
+  agency?: string; // awarding agency name, abbreviation or code, e.g. "NASA"
+  state?: string; // where the work is done, "CA" or "California"
+  startDate?: string; // YYYY-MM-DD, default one year ago
+  endDate?: string; // YYYY-MM-DD, default today
+  type?: string; // contracts (default), grants, loans, idvs, direct_payments or other
+  sort?: string; // amount (default) or recent
+  page?: number; // 1-based
+  limit?: number;
+}
+
+interface AwardRow {
+  id: string; // getAward and listAwardTransactions take it
+  awardId: string | null; // contract number (PIID) or grant id (FAIN)
+  recipientName: string | null;
+  recipientId: string | null;
+  amount: number | null; // US dollars over the award's life; loan value for loans
+  awardingAgency: string | null;
+  awardingSubAgency: string | null;
+  description: string | null;
+  startDate: string | null;
+  endDate: string | null;
+  url: string;
+}
+
+interface AwardPage {
+  results: AwardRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface Award {
+  id: string;
+  awardId: string | null;
+  category: string | null;
+  type: string | null;
+  description: string | null;
+  totalObligation: number | null;
+  totalOutlay: number | null;
+  baseAndAllOptions: number | null;
+  loanValue: number | null;
+  subsidyCost: number | null;
+  dateSigned: string | null;
+  startDate: string | null;
+  endDate: string | null;
+  awardingAgency: string | null;
+  fundingAgency: string | null;
+  recipient: { id: string | null; name: string | null; uei: string | null; city: string | null; state: string | null };
+  placeOfPerformance: { city: string | null; state: string | null; country: string | null };
+  naics: string | null;
+  psc: string | null;
+  assistanceListings: { number: string; title: string | null }[];
+  subawardCount: number | null;
+  url: string;
+}
+
+interface AwardRef {
+  awardId: string; // `id` of a searchAwards row
+}
+
+interface TransactionsArgs {
+  awardId: string; // `id` of a searchAwards row
+  page?: number; // 1-based
+  limit?: number;
+}
+
+interface Transaction {
+  modification: string | null;
+  date: string | null;
+  action: string | null;
+  amount: number | null;
+  description: string | null;
+}
+
+interface TransactionPage {
+  results: Transaction[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface SearchRecipientsArgs {
+  query?: string;
+  page?: number; // 1-based
+  limit?: number;
+}
+
+interface RecipientRow {
+  id: string; // getRecipient takes it
+  name: string;
+  uei: string | null;
+  level: string; // P parent, C child, R neither
+  amount: number; // award dollars in the last 12 months
+}
+
+interface RecipientPage {
+  results: RecipientRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface RecipientArgs {
+  recipientId: string; // `id` of a searchRecipients row
+  year?: string; // "latest" (default), "all" or a fiscal year
+}
+
+interface Recipient {
+  id: string;
+  name: string;
+  alternateNames: string[];
+  uei: string | null;
+  level: string;
+  parentName: string | null;
+  parentId: string | null;
+  businessTypes: string[];
+  address: string | null;
+  city: string | null;
+  state: string | null;
+  zip: string | null;
+  country: string | null;
+  year: string;
+  totalAmount: number | null;
+  transactionCount: number | null;
+  loanFaceValue: number | null;
+}
+
+interface ListAgenciesArgs {
+  query?: string;
+  page?: number; // 1-based
+  limit?: number;
+}
+
+interface AgencyRow {
+  code: string;
+  abbreviation: string | null;
+  name: string;
+  fiscalYear: string;
+  budgetaryResources: number | null;
+  obligated: number | null;
+  outlays: number | null;
+}
+
+interface AgencyPage {
+  results: AgencyRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface AgencyArgs {
+  agency: string; // name, abbreviation or code
+  fiscalYear?: number;
+}
+
+interface Agency {
+  code: string;
+  abbreviation: string | null;
+  name: string;
+  mission: string | null;
+  website: string | null;
+  subtierAgencyCount: number | null;
+  fiscalYear: number;
+  awardObligations: number | null;
+  awardTransactionCount: number | null;
+  latestActionDate: string | null;
+}
+
+interface TopSpendingArgs {
+  by: string; // awarding_agency, awarding_subagency, funding_agency, recipient, state_territory, county, district, naics, psc or cfda
+  keyword?: string; // 3+ characters
+  recipient?: string; // company or organisation name
+  agency?: string; // awarding agency name, abbreviation or code, e.g. "NASA"
+  state?: string; // where the work is done, "CA" or "California"
+  startDate?: string; // YYYY-MM-DD, default one year ago
+  endDate?: string; // YYYY-MM-DD, default today
+  page?: number; // 1-based
+  limit?: number;
+}
+
+interface SpendingRow {
+  name: string | null;
+  code: string | null;
+  recipientId: string | null;
+  amount: number;
+}
+
+interface SpendingPage {
+  results: SpendingRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface ListStatesArgs {
+  page?: number; // 1-based
+  limit?: number;
+}
+
+interface StateRow {
+  code: string;
+  name: string;
+  fips: string;
+  type: string;
+  amount: number;
+  awardCount: number;
+}
+
+interface StatePage {
+  results: StateRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface StateArgs {
+  state: string;
+}
+
+interface State {
+  code: string;
+  name: string;
+  population: number | null;
+  medianHouseholdIncome: number | null;
+  totalAmount: number | null;
+  awardCount: number | null;
+  amountPerCapita: number | null;
+  loanFaceValue: number | null;
+}
+
+  /**
+   * US federal spending: search contracts, grants and loans, read one award, recipients,
+   * agencies, states and top-spender totals.
+   */
+  interface Unit {
+    /**
+     * Search US federal awards (contracts, grants, loans) by keyword, recipient, agency, state and
+     * dates. With no arguments: the largest contracts active in the last year.
+     */
+    searchAwards(args?: SearchAwardsArgs): Promise<AwardPage>;
+
+    /** Read one federal award by its id: amounts, dates, agencies, recipient. */
+    getAward(args: AwardRef): Promise<Award>;
+
+    /** List an award's modifications and obligations, newest first. */
+    listAwardTransactions(args: TransactionsArgs): Promise<TransactionPage>;
+
+    /** Find companies and organisations that receive federal money, by name. */
+    searchRecipients(args?: SearchRecipientsArgs): Promise<RecipientPage>;
+
+    /** Read a recipient's profile: UEI, address, parent and award totals. */
+    getRecipient(args: RecipientArgs): Promise<Recipient>;
+
+    /** List top-tier federal agencies with budget, obligations and outlays. */
+    listAgencies(args?: ListAgenciesArgs): Promise<AgencyPage>;
+
+    /** Read one federal agency: mission and its award obligations for a fiscal year. */
+    getAgency(args: AgencyArgs): Promise<Agency>;
+
+    /** Rank federal spending by agency, recipient, state, county, NAICS, PSC or program. */
+    topSpending(args: TopSpendingArgs): Promise<SpendingPage>;
+
+    /** Federal award totals for every US state and territory, largest first. */
+    listStates(args?: ListStatesArgs): Promise<StatePage>;
+
+    /** Read one state's federal award totals and per-capita amount. */
+    getState(args: StateArgs): Promise<State>;
   }
 }
 
@@ -1262496,6 +1262904,7 @@ interface BowmarkProviders {
   greatschools: BowmarkProvider_greatschools.Unit;
   greenhouse: BowmarkProvider_greenhouse.Unit;
   grok: BowmarkProvider_grok.Unit;
+  groups_io: BowmarkProvider_groups_io.Unit;
   grubhub: BowmarkProvider_grubhub.Unit;
   gst_india: BowmarkProvider_gst_india.Unit;
   ha: BowmarkProvider_ha.Unit;
@@ -1263204,6 +1263613,7 @@ interface BowmarkProviders {
   ups: BowmarkProvider_ups.Unit;
   upwork: BowmarkProvider_upwork.Unit;
   usa_gov: BowmarkProvider_usa_gov.Unit;
+  usaspending: BowmarkProvider_usaspending.Unit;
   usatoday: BowmarkProvider_usatoday.Unit;
   usbank: BowmarkProvider_usbank.Unit;
   uscis: BowmarkProvider_uscis.Unit;
