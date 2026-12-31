@@ -3433,7 +3433,7 @@ if ((!owner || owner.confidence === "low") && !franchiseGraph && !trace.some((t)
         for (const p of leads.filter((x) => x.owns).slice(0, 3)) {
           const url = [...p.pages].find(([h]) => !/(^|\.)(linkedin|instagram|facebook|tiktok|x|twitter)\.com$/.test(h))?.[1];
           if (!url || Date.now() - runStartedMs > 62000) continue;
-          const page = await readPage(url, { allowBrowser: false }).catch(() => null);
+          const page = await readPage(url, { strategy: "fetch" }).catch(() => null);
           if (place.street.test(` ${fold(page?.content ?? "").replace(/[^a-z0-9]+/g, " ")} `)) { found = [p]; break; }
         }
       }
