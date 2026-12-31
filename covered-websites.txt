@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,749 sites, generated 2026-12-31.
+# Every website Bowmark covers: 186,754 sites, generated 2026-12-31.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -49825,6 +49825,7 @@ antonsuk.co.uk	Antons UK Ltd	6
 antonymcollection.com	Antonymcollection	4
 antonynunnagencies.co.uk	Antony Nunn Agencies	6
 antosports.com	Anto Sports	22
+antranauthentic.vn	antranauthentic.vn	1
 antriacluxury.com	antriacluxury.com	10
 antrobo.myshopify.com	Anthony Robustiano	10
 antronix.myshopify.com	Antronix Store	10
@@ -50938,7 +50939,7 @@ argimo.com	Argimo	22
 argital.my	Argital Malaysia	6
 argolehne.com	Argo & Lehne Jewelers	6
 argomtech.com	www.argomtech.com	22
-argonaudio.com	Argon Audio	22
+argonaudio.com	Argon Audio	9
 argonaut-rowing-club.myshopify.com	Argonaut Rowing Club	10
 argonav.io	Argonav	4
 argonmedical.com	Argonmedical	4
@@ -59810,6 +59811,7 @@ board-game-design-course.myshopify.com	Crazy Like a Box / Board Game Design Cour
 board-worx.com	board-worx.com	16
 board-worx.myshopify.com	Boardworx	10
 board.fun	Board	22
+boardcave.com	boardcave.com	12
 boardcave.com.au	boardcave.com.au	13
 boarderie.com	Boarderie	22
 boardersapparelco-shop.myshopify.com	Boarders Apparel Co	10
@@ -92063,7 +92065,7 @@ gensace.de	gensace.de	16
 gensan.com.au	Gensan Hygiene	6
 genseebeauty.com	GEN SEE	22
 genshai.myshopify.com	Genshai	10
-genshin-builds.com	genshin-builds.com	10
+genshin-builds.com	genshin-builds.com	1
 genshindb.com	genshindb.com	5
 genshinfans.com	GenshinFans	22
 gensonash.com	GenSonAsh	6
@@ -102904,7 +102906,7 @@ imagination-pottery.myshopify.com	Imagination Pottery	10
 imaginedyouthcollectibles.com	Imaginedyouthcollectibles	4
 imaginefactory.gr	IMAGINE FACTORY	4
 imaginefashion.com.au	Imagine Fashion	22
-imaginelefun.com	Imagine Le Fun	9
+imaginelefun.com	Imagine Le Fun	24
 imagineonline.store	Imagine Online	22
 imaginesalonspa.ca	Imaginesalonspa.ca	6
 imaginespirit.com	Mediumship and Psychic Training	6
@@ -103836,7 +103838,7 @@ inmyheartbyjanet.myshopify.com	In My Heart	10
 inmyjammers.com	In My Jammers	22
 inmyownkitchen.com	In My Own Kitchen	6
 inmyparentsbasement.com	inmyparentsbasement.com	14
-inn-out-shop.com	inn-out-shop	9
+inn-out-shop.com	inn-out-shop	22
 innaskincare.com	Innaskincare	4
 innatgreenpastures.myshopify.com	NOAH MARION AT GREEN PASTURES	10
 innaturetea.myshopify.com	In Nature Teas	10
@@ -107879,6 +107881,7 @@ jslinteriors.com	JSL Interiors	9
 jsmastry.myshopify.com	JSMastry	8
 jsnowpro.myshopify.com	JSnowPro	10
 jsomonline.org	Journal of Special Operations Medicine	6
+jsonschemaapp.com	jsonschemaapp.com	2
 jsonsweden.com	jsonsweden.com	22
 jspartsonline.com	Jspartsonline	4
 jsphandlooms.com	jsphandlooms.com	14
@@ -110971,6 +110974,7 @@ kitemonkey.eu	Kitemonkey	6
 kitempleo.com.ar	kitempleo.com.ar	1
 kitempleo.com.co	kitempleo.com.co	1
 kitempleo.es	kitempleo.es	1
+kitempleo.pe	kitempleo.pe	1
 kitesurfshop.nl	Kitesurfshop.nl	10
 kitesurfsupuae.myshopify.com	KiteSurfSUPUAE	10
 kith.com	Kith	24
@@ -132480,7 +132484,7 @@ nourish-yourself-beauty.myshopify.com	Nourish Yourself Beauty and Wellness	10
 nourishedlife.com.au	Nourished Life	22
 nourishing-mountains-inc.myshopify.com	Nourishing Mountains Inc	10
 nourishingskinwellness.myshopify.com	nourshingskincoach	10
-nourishmeorganics.com.au	Nourishme Organics	9
+nourishmeorganics.com.au	Nourishme Organics	24
 nourishnaturally.com.au	Nourish Naturally - Natural Handmade Soap & Skincare	6
 nourishusnaturals.com	NourishUs Naturals	22
 nourishyourglow.com	Nourishyourglow	4
@@ -133597,6 +133601,7 @@ odin-crossfit.myshopify.com	ODIN CrossFit	10
 odinparker.com	odinparker.com	16
 odintarget.com	OdinTarget	6
 odishashop.com	Odisha Shop	6
+odjeca.hr	odjeca.hr	2
 odla.nu	Odla Shop	22
 odlums.ie	Odlums	4
 odob.myshopify.com	Heidi Jean Studio Paris	10
@@ -142344,7 +142349,7 @@ premiumdermalmart.com	premiumdermalmart.com	14
 premiumfurnitureca.com	premiumfurnitureca.com	14
 premiumgradeabeef.myshopify.com	premiumgradeAbeef	8
 premiumhairplus.co.uk	Premium Hair Plus	6
-premiumhomesource.com	Premium Home Source	24
+premiumhomesource.com	Premium Home Source	11
 premiumhumidors.pl	PremiumHumidors.pl	8
 premiumimagefergus.myshopify.com	Premium PromoWorx Inc	10
 premiumjane.com	Premiumjane	4
@@ -151984,7 +151989,7 @@ sassydresses.ie	Sassy Dresses	6
 sassyduck.com.au	Sassy Duck	6
 sassygreetings.myshopify.com	Sassy Greetings	10
 sassylboutique.myshopify.com	SassyLBoutique	10
-sassysaints.com	Sassy Saints	22
+sassysaints.com	Sassy Saints	9
 sassysgrumpyoldgoat.com	Home -	6
 sassystitchesofsavannah.com	Sassy Stitches	6
 sassystrides.com	Sassystrides	4
@@ -161101,7 +161106,7 @@ stagemakeup.com.au	Stage Makeup	6
 stagerightrentals.com	Stage Right Rentals	6
 stages-learning-materials.myshopify.com	Stages Learning Materials	10
 stagetour.com	Stage Tour	22
-stagheaddesigns.com	Staghead Designs	22
+stagheaddesigns.com	Staghead Designs	9
 staging-atees.tech	staging-atees.tech	6
 stagmedica.myshopify.com	StagMedica	10
 stagoakandpine.co.uk	Stag Oak and Pine	6
@@ -170745,7 +170750,7 @@ thewavestoreccsj.myshopify.com	The Wave Store	10
 thewaybookstore.myshopify.com	The Way Bookstore	10
 thewayhomebook.myshopify.com	The Way Home	10
 thewaysbeyond.fr	TheWaysBeyond - Activités Culturelles Paris	4
-thewcsupply.com	Wholesale Cabinet Supply	9
+thewcsupply.com	Wholesale Cabinet Supply	22
 theweathernetwork.com	The Weather Network	1
 theweaver.co.in	The Weaver	6
 thewebdesign.nl	The WebDesign	6
@@ -184662,7 +184667,7 @@ yagi-discount-2.myshopify.com	Yagi Discount 2	8
 yagijirushi-online-store.myshopify.com	Yagijirushi Online Store	10
 yahkiawakened.com	YAH'KI AWAKENED	24
 yahmo.com	Yahmo	22
-yahoo.co.jp	Yahoo! JAPAN Auctions	2
+yahoo.co.jp	Yahoo! JAPAN News	3
 yahoo.com	Yahoo Finance	46
 yahosuka.com	Yahosuka	22
 yailacademy.myshopify.com	YAIL LIVE	10

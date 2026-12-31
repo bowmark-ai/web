@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 431e4ab11de95d93c1102d0ec87dcaf643341ce50b73fda978a2cc0e89d3e492
-# 103 capabilities, 1393 providers, 8903 typed functions, 20 refused.
+# Manifest version: af7612932d742d780e1ced7ab286d226fa431fc0d1b6e25443548283053aabdc
+# 103 capabilities, 1394 providers, 8904 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -93869,6 +93869,28 @@ class Prv_newegg_StoreStock_Out(TypedDict):
     price: float | None
     currency: str
     checkedAt: str
+
+class Prv_news_yahoo_jp_NewsYahooJpRankingArgs_In(TypedDict):
+    category: NotRequired[Literal["all"] | Literal["domestic"] | Literal["world"] | Literal["business"] | Literal["entertainment"] | Literal["sports"] | Literal["it-science"] | Literal["life"] | Literal["local"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_news_yahoo_jp_NewsYahooJpRanking_Out(TypedDict):
+    category: Literal["all"] | Literal["domestic"] | Literal["world"] | Literal["business"] | Literal["entertainment"] | Literal["sports"] | Literal["it-science"] | Literal["life"] | Literal["local"]
+    results: list[Prv_news_yahoo_jp_NewsYahooJpRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_news_yahoo_jp_NewsYahooJpRow_Out(TypedDict):
+    rank: float
+    headline: str
+    source: str | None
+    publishedAt: str | None
+    url: str
+    paid: bool
 
 class Prv_newsmax_NewsmaxListArticlesArgs_In(TypedDict):
     section: NotRequired[str]
@@ -193950,6 +193972,17 @@ class Prv_newegg(Protocol):
         mistaken for bad news.
         """
 
+class Prv_news_yahoo_jp(Protocol):
+    """Yahoo! JAPAN News (news.yahoo.co.jp, Yahoo!ニュース): the most-read Japanese news ranking,
+    overall or by category, with outlet, publish time and article URL.
+    """
+
+    async def listAccessRanking(self, args: Prv_news_yahoo_jp_NewsYahooJpRankingArgs_In | None = None, /) -> Prv_news_yahoo_jp_NewsYahooJpRanking_Out:
+        """Reads Yahoo! JAPAN News' most-read article ranking (アクセスランキング, up to 40 rows), overall
+        or for one `category`: rank, Japanese headline, source outlet, published time (Japan
+        time), article URL and whether it is paid. `limit` rows a `page`, default all.
+        """
+
 class Prv_newsmax(Protocol):
     """Newsmax headlines by section (politics, US, economy, health, world) from its public RSS
     feeds.
@@ -220294,6 +220327,7 @@ class BowmarkProviders(Protocol):
     netflix: Prv_netflix
     newageproducts: Prv_newageproducts
     newegg: Prv_newegg
+    news_yahoo_jp: Prv_news_yahoo_jp
     newsmax: Prv_newsmax
     newsweek: Prv_newsweek
     newyorkpost: Prv_newyorkpost

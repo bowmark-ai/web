@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 431e4ab11de95d93c1102d0ec87dcaf643341ce50b73fda978a2cc0e89d3e492
-// 103 capabilities, 1393 providers, 8931 typed functions, 20 refused.
+// Manifest version: af7612932d742d780e1ced7ab286d226fa431fc0d1b6e25443548283053aabdc
+// 103 capabilities, 1394 providers, 8932 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,283 sites under bowmark.sites, 682,344 functions, sharing 7,138 interface(s).
 //
@@ -135191,6 +135191,47 @@ interface StoreStock {
      * stock" when the page does not render, so a block is never mistaken for bad news.
      */
     checkStock(url: string): Promise<StoreStock>;
+  }
+}
+
+declare namespace BowmarkProvider_news_yahoo_jp {
+  // ── Yahoo! JAPAN News — the unit's own declarations, verbatim ──
+interface NewsYahooJpRow {
+  rank: number;
+  headline: string; // in Japanese
+  source: string | null;
+  publishedAt: string | null; // ISO, Japan time
+  url: string;
+  paid: boolean;
+}
+
+interface NewsYahooJpRankingArgs {
+  category?: "all" | "domestic" | "world" | "business" | "entertainment" | "sports" | "it-science" | "life" | "local"; // default all
+  page?: number;
+  limit?: number; // rows a page, 1-40, default 40
+}
+
+interface NewsYahooJpRanking {
+  category: "all" | "domestic" | "world" | "business" | "entertainment" | "sports" | "it-science" | "life" | "local";
+  results: NewsYahooJpRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Yahoo! JAPAN News (news.yahoo.co.jp, Yahoo!ニュース): the most-read Japanese news ranking,
+   * overall or by category, with outlet, publish time and article URL.
+   */
+  interface Unit {
+    /**
+     * Reads Yahoo! JAPAN News' most-read article ranking (アクセスランキング, up to 40 rows), overall or
+     * for one `category`: rank, Japanese headline, source outlet, published time (Japan time),
+     * article URL and whether it is paid. `limit` rows a `page`, default all.
+     */
+    listAccessRanking(args?: NewsYahooJpRankingArgs): Promise<NewsYahooJpRanking>;
   }
 }
 
@@ -1266243,6 +1266284,7 @@ interface BowmarkProviders {
   netflix: BowmarkProvider_netflix.Unit;
   newageproducts: BowmarkProvider_newageproducts.Unit;
   newegg: BowmarkProvider_newegg.Unit;
+  news_yahoo_jp: BowmarkProvider_news_yahoo_jp.Unit;
   newsmax: BowmarkProvider_newsmax.Unit;
   newsweek: BowmarkProvider_newsweek.Unit;
   newyorkpost: BowmarkProvider_newyorkpost.Unit;

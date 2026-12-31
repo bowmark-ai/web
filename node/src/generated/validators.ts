@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 431e4ab11de95d93c1102d0ec87dcaf643341ce50b73fda978a2cc0e89d3e492
-// 8903 checked, 20 unchecked.
+// Manifest version: af7612932d742d780e1ced7ab286d226fa431fc0d1b6e25443548283053aabdc
+// 8904 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "431e4ab11de95d93c1102d0ec87dcaf643341ce50b73fda978a2cc0e89d3e492",
+  "version": "af7612932d742d780e1ced7ab286d226fa431fc0d1b6e25443548283053aabdc",
   "units": {
     "address_validation": {
       "defs": {
@@ -197350,6 +197350,89 @@ export const VALIDATORS: ValidatorTable = {
         "search": "e0466990c12ac48a",
         "getProduct": "1f906fc0c33d49c1",
         "checkStock": "003be6173e59c55e"
+      }
+    },
+    "providers.news_yahoo_jp": {
+      "defs": {
+        "NewsYahooJpRankingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "all"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "domestic"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "world"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "business"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "entertainment"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "sports"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "it-science"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "life"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "local"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listAccessRanking": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NewsYahooJpRankingArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "listAccessRanking": "18b638ebf32f896d"
       }
     },
     "providers.newsmax": {
