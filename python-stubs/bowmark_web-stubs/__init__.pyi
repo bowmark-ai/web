@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e354581ab37da9f869c795eedd1f7e68a8270ed6330475aff09842e3261b2dd2
-# 103 capabilities, 1393 providers, 8902 typed functions, 20 refused.
+# Manifest version: 431e4ab11de95d93c1102d0ec87dcaf643341ce50b73fda978a2cc0e89d3e492
+# 103 capabilities, 1393 providers, 8903 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -11110,6 +11110,27 @@ class Prv_analytics_google_GoogleAnalyticsTrafficSource_Out(TypedDict):
     sessions: float | None
     users: float | None
     engagementRate: float | None
+
+class Prv_analytics_google_GoogleAnalyticsScreenshotArgs_In(TypedDict):
+    propertyId: str
+    reports: NotRequired[Sequence[Literal["acquisition"] | Literal["landing_page"] | Literal["pages_and_screens"] | Literal["events"] | Literal["demographics"]]]
+
+class Prv_analytics_google_GoogleAnalyticsScreenshots_Out(TypedDict):
+    propertyId: str
+    screenshots: list[Prv_analytics_google_GoogleAnalyticsScreenshots_Out_screenshots_item_Out]
+
+class Prv_analytics_google_GoogleAnalyticsScreenshots_Out_screenshots_item_Out(TypedDict):
+    report: Literal["acquisition"] | Literal["landing_page"] | Literal["pages_and_screens"] | Literal["events"] | Literal["demographics"]
+    url: str
+    file: Prv_analytics_google_GoogleAnalyticsScreenshots_Out_screenshots_item_Out_file_Out
+
+class Prv_analytics_google_GoogleAnalyticsScreenshots_Out_screenshots_item_Out_file_Out(TypedDict):
+    id: str
+    name: str
+    contentType: str
+    bytes: float
+    url: str
+    expiresAt: str
 
 class Prv_ancestry_AncestrySearchMessageBoardsArgs_In(TypedDict):
     surname: NotRequired[str]
@@ -156904,8 +156925,8 @@ class Prv_amtrak(Protocol):
         """
 
 class Prv_analytics_google(Protocol):
-    """Read-only properties, session totals, and traffic sources from the caller's own Google
-    Analytics account. Requires the caller to sign in to Google.
+    """Read-only properties, session totals, traffic sources, and report screenshots from the
+    caller's own Google Analytics account. Requires the caller to sign in to Google.
     """
 
     async def listProperties(self, opts: ConnectionOption | None = None, /) -> list[Prv_analytics_google_GoogleAnalyticsProperty_Out]:
@@ -156921,6 +156942,12 @@ class Prv_analytics_google(Protocol):
     async def listTrafficSources(self, args: Prv_analytics_google_GoogleAnalyticsReportArgs_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_analytics_google_GoogleAnalyticsTrafficSource_Out]:
         """Reads the rendered traffic-acquisition table: source, sessions, users, and engagement
         rate. Read-only; requires the caller signed in.
+        """
+
+    async def screenshotReports(self, args: Prv_analytics_google_GoogleAnalyticsScreenshotArgs_In, opts: ConnectionOption | None = None, /) -> Prv_analytics_google_GoogleAnalyticsScreenshots_Out:
+        """Saves full-page PNG images of a GA4 property's reports (acquisition, landing page, pages
+        and screens, events, demographics) to your Bowmark files. Read-only; requires the caller
+        signed in.
         """
 
 class Prv_ancestry(Protocol):
@@ -176113,7 +176140,7 @@ class Prv_ford(Protocol):
     card image a search result carries) and every option package — and returns `null` rather
     than throwing when Ford reports the vehicle sold or removed, which its own docs call a
     real, non-retryable answer. `getRecalls` returns the open safety recalls and Customer
-    Satisfaction Programs Ford has published against a VIN — campaign number, issue date,
+    Satisfaction Programs Ford lists against a VIN — campaign number, issue date,
     description, safety risk and remedy for each — splitting regulator-mandated recalls from
     Ford's own goodwill FSAs, with `null` for a well-formed VIN Ford has no record of and an
     empty result (no recalls, no FSAs) for a known VIN with no open actions. The other four
@@ -176243,19 +176270,16 @@ class Prv_ford(Protocol):
         """
 
     async def getRecalls(self, vin: str, /) -> Prv_ford_fordVehicleRecalls_Out | None:
-        """Reads the open safety recalls and Customer Satisfaction Programs (FSAs) Ford has
-        published against one specific VIN, and what each one says to do — the same answer an
-        owner or a used-car buyer gets on Ford's owner-support recalls page. `vin` is required
-        and locally validated against the same 17-character pattern `getVehicle` uses (A-H, J-N,
-        P, R-Z, 0-9). Returns `null` — not an error — when the VIN is well-formed but unknown to
-        Ford (the page sets `isVinInvalid: true`); the call surfaces `noRecalls: true` for a
-        known VIN with no open actions, and the response separates regulator-mandated `recalls`
-        from optional `customerSatisfactionPrograms` (the latter are Ford's free goodwill fixes,
-        NOT safety recalls). Each record carries Ford's own campaign number, issue date, the
-        free-form description, the stated safety risk, the prescribed remedy, and the status
-        Ford reports. When Ford's recall upstream fails, the call returns a successful shape
-        with `apiError: true` and the upstream's own error message in `warnings` — a transient
-        5xx shouldn't kill the caller. No sign-in: the page is public.
+        """Reads the open safety recalls and Customer Satisfaction Programs (FSAs) Ford lists
+        against one specific VIN, and what each one says to do — the same open items Ford's
+        recall pages show an owner or a used-car buyer. `vin` is required and locally validated
+        against the same 17-character pattern `getVehicle` uses (A-H, J-N, P, R-Z, 0-9). Returns
+        `null` — not an error — when Ford has no record of a well-formed VIN; a known VIN with
+        nothing open returns `noRecalls: true`. `recalls` holds the safety recalls and Ford's
+        other recall campaigns, `customerSatisfactionPrograms` the free goodwill fixes (NOT
+        safety recalls). Each record carries the campaign number, title, date and `status`;
+        safety recalls registered with the regulator also carry the description, safety risk and
+        remedy. Completed campaigns are not listed. No sign-in.
         """
 
 class Prv_formax(Protocol):

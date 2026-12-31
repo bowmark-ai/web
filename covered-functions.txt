@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,756 sites, generated 2026-12-31.
+# Every website Bowmark covers and the functions it has: 186,749 sites, generated 2026-12-31.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -113,6 +113,7 @@
 = 04dfe5ba alert_me#903ad903 best_price#5d6fea4a black_friday_deals#2a7f23db changes_since#71743e8d cheapest_for_spec#98e6328f cheapest_setup#03f845b4 check_deal#d17cd5cf cite_price#50f48deb estimate_cost#e7a11b45 get_history#e175ad4b get_index#daac9cff get_price#e914408f get_profile#982de7f6 get_uptime#63690025 list_changes#716213f8 price_check#7e3bb43a price_index#efe64923 resolve_id#b78c0be4 scan_setup#1d6b8b0d search_skus#52882324 stack_quote#46b14829 vps_plans#b07f9798 what_changed_since#09087209
 = 04f1e4e6 query_docs_filesystem_site_gpt_docs#1c279d62 search_site_gpt_docs#d5bf627d submit_feedback#7fd329e5
 = 04f43921 javanese-calendar#a6449078 javanese-script#a6449078 weton-calculator#a6449078 weton-compatibility#a6449078
+= 0500157f addComment addMissingPlace bookReservation cancelBooking checkAvailability checkSpelling createDocument createFolder createPresentation createSpreadsheet detectLanguage exportFile findBookablePlaces findRecentlyOpened findSpreadsheets geocodeAddress getAccount getAds getAlternativeTranslations getApp getBooking getBookingOptions getDefinitions getDirections getDocPage getDocumentText getFile getForYou getFullCoverage getMerchant getOverview getPlace getPopularTimes getPresentationText getPriceGraph getPricing getProduct getSettings getSheetCsv getSynonyms getThread getTopicHeadlines joinWaitlist leaveWaitlist listAccounts listCampaigns listComments listEditions listFiles listFollowedTopics listLanguages listLocalHeadlines listMyBookings listMyContributions listMyPacks listPartners listPhotos listPricedProducts listProducts listProperties listPublisherHeadlines listRelatedPlaces listReviews listSavedArticles listSavedPlaces listSheets listStories listTopicHeadlines listTopics listTrafficSources lookupWord modifyBooking moveFile parseSearchUrl readSheet renameFile resolveArticleUrl resolvePlaceUrl restoreFile reverseGeocode romanize savePlace screenshotReports search searchAdvertisers searchDocs searchNearby searchNews searchPlaces searchProducts searchReleaseNotes searchThreads searchVmPrices setStarred speak suggestPlaceEdit suggestPlaces topStories translate translateDocument translateImage translateWebPage trashFile trending updateSettings writeReview
 = 0504318d fetch#5e9e8223 search#9a4c2d00
 = 0509f230 get_regulation#51bfc56b list_titles#99a82ecf search_regulations#d5d8803d
 = 050d8d24 check_session#50f1f475 find_sessions#806be258 get_movie_details#dd292b3f list_cinemas#fcfb5a0a search_movies#ad0cd133
@@ -560,7 +561,6 @@
 = 164ca0a5 get_sps_industry_discovery#daea6ffc get_sps_industry_product_details#fab52ad7 prepare_sps_industry_quote_payload#da719eca search_sps_industry_catalog#bdd724d6 search_sps_industry_content#e7d83041
 = 1653b6b0 addToCart#173b0440 createCart#50771620 getAmLabelSetting#36bfe66c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmLabelProvider#757fa662 listAmbrandlist#36a4c14e listAmbrandslider#8d121501 listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c read#f697ba87 removeFromCart#975bc8cb resolveUrl#2ae161e6 searchProducts#2cf054d0
 = 1662b69d get_business#68596d4c get_business_products#c30484b8 get_nas_developer_resources#daea6ffc
-= 1673e477 getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a268ba0b resolveUrl#2ae161e6 searchProducts#28889d32
 = 16859556 accept_notice#adb4e40f add_card#b7956ed9 get_bilt_card_value#05dcc272 get_bilt_cash_redemption#3b7655f4 get_capabilities#daea6ffc get_card#23a77376 get_catalog_card#0100498b get_overview#bb13ca7a get_price_match_guide#b3bc6815 list_cards#ecad247d list_credits#4af2fbf1 list_maps#daea6ffc list_offers#3b678bc9 list_rewards#daea6ffc list_transfer_partners#4d9b5ce1 recommend_best_card#76be5517 remove_card#23a77376 restore_card#23a77376 search_card_linked_offers#dca337aa search_chase_shops#eaaf49dc search_hotels#172a2502 search_restaurants#016c85ca set_credit_tracked#4029099a set_credit_usage#2e9af970 show_notice#49a3f8e2 update_card#397e3e9b
 = 16989631 getDecision search searchLegislation
 = 169fb457 getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#9de28d8c resolveUrl#2ae161e6 searchProducts#28889d32
@@ -2892,7 +2892,6 @@
 = 740bca80 addAddress addToCart addToWishlist followStore getCart getCheckoutSummary getOrder getPoints getProduct getProfile getSizeGuide getStore listAddresses listCategories listFlashSale listFollowedStores listMyCoupons listNewArrivals listOrders listProductsByCategory listStoreProducts listTrendingSearches listWishlist removeFromCart removeFromWishlist search updateCartItem updateProfile
 = 740c3a92 get_business_info#daea6ffc list_restoration_services#daea6ffc
 = 740fabcd fetch#9eed3d52 obter_empreendimento#ab8e99b4 obter_imovel#ed441f86 obter_loja#cfe59333 pesquisar_imoveis#dbad109d pesquisar_lojas#42a4a26d search#ac4a6660 sugerir_localizacoes#ae65eac4
-= 7419f7a0 addComment addMissingPlace bookReservation cancelBooking checkAvailability checkSpelling createDocument createFolder createPresentation createSpreadsheet detectLanguage exportFile findBookablePlaces findRecentlyOpened findSpreadsheets geocodeAddress getAccount getAds getAlternativeTranslations getApp getBooking getBookingOptions getDefinitions getDirections getDocPage getDocumentText getFile getForYou getFullCoverage getMerchant getOverview getPlace getPopularTimes getPresentationText getPriceGraph getPricing getProduct getSettings getSheetCsv getSynonyms getThread getTopicHeadlines joinWaitlist leaveWaitlist listAccounts listCampaigns listComments listEditions listFiles listFollowedTopics listLanguages listLocalHeadlines listMyBookings listMyContributions listMyPacks listPartners listPhotos listPricedProducts listProducts listProperties listPublisherHeadlines listRelatedPlaces listReviews listSavedArticles listSavedPlaces listSheets listStories listTopicHeadlines listTopics listTrafficSources lookupWord modifyBooking moveFile parseSearchUrl readSheet renameFile resolveArticleUrl resolvePlaceUrl restoreFile reverseGeocode romanize savePlace search searchAdvertisers searchDocs searchNearby searchNews searchPlaces searchProducts searchReleaseNotes searchThreads searchVmPrices setStarred speak suggestPlaceEdit suggestPlaces topStories translate translateDocument translateImage translateWebPage trashFile trending updateSettings writeReview
 = 741d2fad findAdjudicated#a3dc1fd7 findAllTargets#36bfe66c findAuthorBySlug#d2a7823e findCategoriesByTargetId#ccb614fc findCategoryById#a121c82e findCategoryByParentAndTarget#2ad79074 findCategoryBySlug#ebbab27b findCategoryByTarget#cfcb5e7a findChannelById#9105843e findChannelsBySlug#ebbab27b findChannelsPostPublic#36bfe66c findEnterprise#23f9d108 findEnterpriseBySlug#ebbab27b findEpisodePodcastBySeason#b4de8efc findFinancially#89c07f70 findFinanciallyById#68f74f54 findFinanciallyBySlug#ebbab27b findFormsById#fc5eb67d findFormsBySlug#ebbab27b findInsurance#279d823a findInsuranceByCategory#46679cca findInsuranceBySlug#ebbab27b findPostsByCategory#a121c82e listCoins#36bfe66c read#87d5ca26
 = 74235ac4 check_contrast#96cea5cd get_brand_overview#e44de407 get_brand_prompt#e44de407 get_component#3a41f6f8 get_design_system#e44de407 get_iconography#e44de407 get_imagery_guidelines#e44de407 get_layout_system#e44de407 get_logos#ab2644da get_mascots#d10d941d get_palette#e44de407 get_press_kit#e44de407 get_product_marks#e44de407 get_stylesheet#de1b291f get_typography#e44de407 get_voice#e44de407 list_components#09b58eff
 = 742a9e14 getPlanPremium getQuote
@@ -4975,7 +4974,6 @@
 = c6f6cf96 apply_theme#778e0fdf create_slides#09ef8f7a
 = c70cd18b ask_events#4ac6ea31 clear_context#652d5594 clone_event#b156911e create_addon#21b05a08 create_brand#9d72e289 create_event#eb96211e create_promotion#fb6bfb58 create_table#c56467f5 create_ticket#537d4da2 get_auth_status#99a82ecf get_checkin_stats#d86c1b80 get_context#99a82ecf get_customer#a61e694f get_event#255d39e3 get_event_performance#3a2eaa49 get_event_setup#c226cf79 get_order#f1438146 get_organiser_event#d86c1b80 list_addons#d86c1b80 list_brand_choices#99a82ecf list_brands#99a82ecf list_events#f6897c6a list_invitations#ab8b84d3 list_order_tickets_page#991089d4 list_orders#cbfe5846 list_promotions#3c618b57 list_recent_event_choices#658bec2a list_tables#aece3ca3 list_team#16bde2e6 list_tickets#d86c1b80 resend_invitation#11590104 search_customers#528ab841 search_events#2c325f80 set_context#11ec5029 update_addon#dc31ccec update_event#82e37254 update_promotion#a52c34bd update_table#9bf07aa2 update_ticket#b26a016e
 = c71ce999 create_design#0f0bde28 create_folder#caa99aef duplicate_design#b9cb1296 list_designs#6a32ea80 list_folders#161df54a move_design#556daf60 rename_design#f2b4557f rename_folder#d91c2f23 search_templates#854df264 show_design#84e3b320
-= c73af357 check_availability#9d947d15 create_booking#6d0da461 fetch#aa305a6d get_booking_status#78849b82 get_experience#7a99a640 search#23be0bb4 search_experiences#c7ba94c0
 = c748eb77 getMedia getPictureOfTheDay listPictures searchImages
 = c74cb53d add_image#49585a88 add_knowledge_text#9036cb45 add_knowledge_url#c2c6f5df add_product#5d906ec0 add_webhook#3177c4e9 ask_ai#94572ef5 create_website#cca2f2cf delete_image#48a9902d delete_knowledge_entry#e96e04ba delete_proactive_message#ef4f0b49 delete_product#1b46b55a delete_webhook#e3bb538c draft_email_reply#65c9a6bc draft_ticket_reply#28d2a9cb get_account#daea6ffc get_ai_instructions#1f09eec6 get_analytics#2a946862 get_asyntai_doc#3d335186 get_conversation#b51f6a31 get_daily_report#1f09eec6 get_email_settings#1f09eec6 get_email_thread#e09b853c get_knowledge_entry#e96e04ba get_order_request#1490ae3f get_ticket#c213929b get_website#1f09eec6 get_website_features#1f09eec6 get_widget_settings#1f09eec6 list_active_sessions#b9bfbebb list_audit_log#79c6d3f2 list_booking_types#1f09eec6 list_conversations#46fa9292 list_crawls#94304653 list_emails#0fcfacd5 list_embeds#1f09eec6 list_images#1f09eec6 list_knowledge#7f5332af list_knowledge_gaps#ae674bbf list_leads#23504f22 list_order_requests#c47b2f0c list_plans#daea6ffc list_proactive_message_log#55fe9109 list_proactive_messages#1f09eec6 list_products#1f09eec6 list_team_members#daea6ffc list_tickets#70d91c21 list_visitor_questions#bf710830 list_webhooks#daea6ffc list_websites#daea6ffc list_widget_translations#1f09eec6 mark_email_answered#e09b853c release_conversation#4df6f9be reply_to_email#4f27431f reply_to_ticket#4c96184b save_proactive_message#e643fd47 search_asyntai_docs#8c13bcbc search_knowledge_base#91550be5 send_agent_reply#02953740 set_access_tags#d4ce2454 set_daily_report#d4ce2454 set_data_feed#ea23b94b set_data_feed_max#ea23b94b set_knowledge_tags#d82da345 set_widget_pinning#9027b87c set_widget_translation#2be98989 start_crawl#c4eff1dd take_over_conversation#3d2cf378 update_ai_instructions#9bd8b8f9 update_email_settings#33b7210a update_order_request#22dbf66b update_ticket#743a4a8b update_website_features#86b0105e update_widget_settings#6992c5f7
 = c75c2cb9 getCardsListAll#5966bae8 getComparisonQuoteByListingAndDates#42a81ce0 getCurrentInnkeeper#36bfe66c getGiftCardImageListAllActive#53212049 getListingsHomePage#dc2c6082 getListingsListAllActive#d1d9ff31 getListingsListAllFeatured#b30fc7e1 getListingsListAllHighlyRated#b30fc7e1 getListingsListAllIndexable#b30fc7e1 getListingsListAllTrending#b30fc7e1 getListingsSearchAllActiveForPlace#78b96b21 getPlansListAll#5966bae8 getRegionsListAll#c82a83ab getRegionsListAllFeatured#c82a83ab getRegionsListAllWithActiveSearchPageContents#9e64de69 getTestConsent#5966bae8 getTestUnhandledError#5966bae8 getTravelerSurveyPrompt#5966bae8 listBlogPostsListAllFeatured#5966bae8 listFeaturesListAll#e1edc064 listFeaturesListAllForSearchFilters#36bfe66c listPmsIntegrationListAll#5966bae8 read#21d4ef62 searchAffiliationSearch#be2075a4 searchPageContentListAll#02770082
@@ -5838,7 +5836,6 @@
 = eb31869c findLocation getHome searchHomes
 = eb4573c5 getNode#eebb93b9 getPartnerByCoordinates#1611c258 getPartnerByRegion#267bba24 getShop#36bfe66c getShopSetting#5a3500ed listBrands#2aaea4ed listCategories#7084fb9c listContents#1a854877 listDocumentsSearch#38e7f481 listEventListType#5966bae8 listEventLists#18de0845 listInformationGroupFields#59d4fbf1 listNodes#3e8935c9 listPartners#f86901b6 listScripts#936ea569 listSellers#a2c668f7 read#e866c1b4
 = eb4793d5 check_availability#b22e5cb8 find_rail_passes#da621e51 get_activity_details#366ded6d get_hike_details#580e02ac get_place_details#6fdec623 get_point_of_interest#0ce59fe5 get_weather#045c3efa plan_free_time#4fceb789 plan_journey#322c85ef recommend_rail_pass#316d628e search_activities#4f783f36 search_hikes#fb6ffb31 search_places#f97a3b83 show_on_map#4447e782
-= eb49abf5 combinar_nome#84171e35 comparar_prenomes#000aff08 consultar_prenome#191deee4 consultar_sobrenome#edc1e96b descobrir_paginas#a001db9d explorar_nomes_raros#41d87389 famosos_com_nome#205fe9ad nome_no_territorio#aeb724fb nomes_parecidos#b3c8cfe1 obras_com_personagem#119a45a5 personagens_da_obra#539e9e24 ranking_nomes#4593d51b significado_nome#4d11571a sobre_o_site#f63aba4a sugerir_nomes#e10294b5 verificar_raridade#b04a3029
 = eb4fb90d compare_offers#45a5b451 compare_plans#3632da76 fetch#b53443d6 get_commercial_policies#7334fc56 get_current_price#a8e16829 get_product_or_service#433f3dcc get_service_availability#9d2c06c8 get_service_guide#738eaca1 list_services#7334fc56 recommend_plans#3392b7c2 search#e0f17284 search_catalog#f1915e4d search_plans#687dd80e
 = eb5d7525 addToCart ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getCart getCollection getProduct getProducts getSetEvidence getSkincareQuizQuestions getSkincareRoutine get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listCollections listProducts lookup_catalog#1b7541e7 resolveProductUrl search search_catalog#00f04bbe update_cart#e19c1555 update_checkout#b07b0bbe
 = eb5e13d0 pretraga_proizvoda#e837a8c7
@@ -53307,7 +53304,6 @@ aldawlifurniture.com	05a9bb9e
 aldeco.pt	bb34c1bd
 aldeebaj.com	bbc58b40
 aldefglobal.com	bb34c1bd
-alden-mercer.com	e029e283
 aldentelasalsa.myshopify.com	a9af6443
 aldenyork.co	bbc58b40
 alder-creek.myshopify.com	a9af6443
@@ -55888,7 +55884,7 @@ annarupprecht.myshopify.com	a9af6443
 annas-flowers-ca.myshopify.com	a9af6443
 annasamuelsson.myshopify.com	a9af6443
 annasceramic.com	bb34c1bd
-annaselection.com	bbc58b40
+annaselection.com	61e64875
 annaskoblikova.com	05a9bb9e
 annasnahschule.myshopify.com	a9af6443
 annastichbury.myshopify.com	a9af6443
@@ -67919,7 +67915,6 @@ bretzel.ca	bb34c1bd
 bretzhestia.com	bb34c1bd
 breuckelenberber.myshopify.com	a9af6443
 breunor.com	bbc58b40
-brevika.de	e029e283
 brew-watches.com	e6c30c75
 brewcavern.co.uk	bb34c1bd
 brewdog.com	bbc58b40
@@ -73777,7 +73772,6 @@ chicdressingchic.it	bbc58b40
 chicfashionusa.com	bbc58b40
 chicforcheap2.com	bb34c1bd
 chicgoal.myshopify.com	a9af6443
-chicherjewelry.com	e029e283
 chichicastelnango.com	a8234137
 chichicherry.com	bbc58b40
 chichiclothing.com	bbc58b40
@@ -73802,7 +73796,6 @@ chicks-flock-to-guac.myshopify.com	61e64875
 chickswithtriggers.myshopify.com	a9af6443
 chiclara.com	bbc58b40
 chiclittlehaven.com	bb34c1bd
-chiclody.com	e029e283
 chicme.com	bbc58b40
 chicmic.de	bbc58b40
 chicnutrix.com	bbc58b40
@@ -100824,7 +100817,7 @@ googeniuscartoons.myshopify.com	a9af6443
 googlabusa.com	bb34c1bd
 google-reviews-fsl.myshopify.com	61e64875
 google-translate-magecurious.myshopify.com	61e64875
-google.com	7419f7a0
+google.com	0500157f
 googlereviewshowcase.myshopify.com	61e64875
 googlesource.com	39c7db78
 googlyfood.com	bb34c1bd
@@ -105954,6 +105947,7 @@ hisnhershandcrafted.myshopify.com	a9af6443
 hisolimade.myshopify.com	a9af6443
 hispec.co.uk	bb34c1bd
 hiss.ir	05a9bb9e
+histadrut.org.il	da39a3ee
 histafood.eu	bbc58b40
 histaminikus.de	bbc58b40
 histoires-de-parfums.myshopify.com	a9af6443
@@ -107309,7 +107303,6 @@ hottubsdepot.com	bb34c1bd
 hottubsdirectscotland.com	bb34c1bd
 hottubuniverse.myshopify.com	a9af6443
 hottubuniversity.myshopify.com	a9af6443
-hotusous.com	e029e283
 hotware.id	bb34c1bd
 hotwav.com	bbc58b40
 hotwave-sports.myshopify.com	a9af6443
@@ -107728,7 +107721,6 @@ hucks-creations.myshopify.com	a9af6443
 hudabeauty.com	2e2c1a57
 huddle-up-pod.myshopify.com	a9af6443
 huds-comics.myshopify.com	a9af6443
-hudson-clarke.com	e029e283
 hudson-institute-of-coaching.myshopify.com	a9af6443
 hudson-uk.myshopify.com	a9af6443
 hudson-vale.co	bbc58b40
@@ -109701,6 +109693,7 @@ indiansoccermart.in	bbc58b40
 indiansupermarket.co.nz	bb34c1bd
 indianterrain.com	bbc58b40
 indiantiquest.com	bb34c1bd
+indianvillez.com	da39a3ee
 indianwalker.in	bbc58b40
 indianweddingoutfit.com	bbc58b40
 indiapropertyregister.com	d1057e4c
@@ -113764,7 +113757,6 @@ johnstownbridgeservicestation.ie	bb34c1bd
 johntreed.myshopify.com	a9af6443
 johnycarribean.com	bbc58b40
 johra.pk	bbc58b40
-johstelmarket.com	e029e283
 joiaellery.myshopify.com	a9af6443
 joiasbeout.com	bbc58b40
 joiiawear.com	97e5c747
@@ -127687,6 +127679,7 @@ mashghonline.ir	05a9bb9e
 mashiach-tech-build.com	bbc58b40
 mashimarho.com	bbc58b40
 mashini.cl	a8234137
+mashkaot.co.il	da39a3ee
 mashkif.myshopify.com	a9af6443
 mashop.com	bbc58b40
 mashroostore.com	e6c30c75
@@ -133324,7 +133317,6 @@ mouvair.cl	bbc58b40
 mova-tech.com	97e5c747
 mova.tech	bbc58b40
 movarekhpod.com	05a9bb9e
-movaroco.com	e029e283
 movashoes.com	bbc58b40
 move-to-wishlist.myshopify.com	61e64875
 moveadvisor.com	407fb0bd
@@ -137620,6 +137612,7 @@ niflas-online-institute-in-limited-obstetric-ultrasound.myshopify.com	a9af6443
 nifteecircuits.myshopify.com	a9af6443
 nifty.garden	b5a76bc5
 niftygifts.co.za	bbc58b40
+niftyimages.com	da39a3ee
 niftykicks.com	bbc58b40
 niftylittlebuttons.com	bb34c1bd
 niftypackage.co	bbc58b40
@@ -138302,7 +138295,6 @@ nomatic.com	bbc58b40
 nomax.no	8b50d914
 nomaxx.nl	05a9bb9e
 nombre-wholesale.myshopify.com	a9af6443
-nomesnobrasil.com	eb49abf5
 nomexfelt.com	bb34c1bd
 nominalx.com	bbc58b40
 nomistudioofficial.com	bb34c1bd
@@ -138467,6 +138459,7 @@ nordicsteelgutters.com	bb34c1bd
 nordicstretch.com	bbc58b40
 nordicstudiespress.myshopify.com	a9af6443
 nordicthings.eu	bb34c1bd
+nordicvisitor.com	da39a3ee
 nordika.com.ar	06f08d57
 nordischer-shop.at	05a9bb9e
 nordisk-sjarm.com	bbc58b40
@@ -146693,7 +146686,6 @@ pisasportingclub.com	05a9bb9e
 pisces-studio.myshopify.com	a9af6443
 pischeblock.ru	05a9bb9e
 piscifun.com	bbc58b40
-piscinasferromar.com	1673e477
 piscineaballe.fr	05a9bb9e
 piscines-ibiza.com	05a9bb9e
 piscopogardens.com	bb34c1bd
@@ -155836,7 +155828,6 @@ rosettaflora.com	bb34c1bd
 rosewall.co.za	bb34c1bd
 rosewood-home-market.myshopify.com	a9af6443
 rosewood-pet-products-spare-parts.myshopify.com	a9af6443
-roseymona.com	e029e283
 roshambo.com	bbc58b40
 roshcookwares.in	bbc58b40
 roshniboutiques.com	bbc58b40
@@ -162354,7 +162345,6 @@ shopvalleyofficial.myshopify.com	a9af6443
 shopvanina.myshopify.com	a9af6443
 shopvantique.com	bbc58b40
 shopvelvetbox.com	bb34c1bd
-shopvene.com	e029e283
 shopverse.com	a8234137
 shopvestirsi.com	bbc58b40
 shopvibn.com	bbc58b40
@@ -162636,6 +162626,7 @@ sibchob.ir	05a9bb9e
 siberian-forged-knives.myshopify.com	a9af6443
 siberiasalon.com	05a9bb9e
 sibia.com.ar	06f08d57
+sibilinaflamenca.es	da39a3ee
 sibleyguides.com	05a9bb9e
 sibling-revelry-brewing.myshopify.com	a9af6443
 sibmp.com	05a9bb9e
@@ -165582,7 +165573,6 @@ solvadermstore.myshopify.com	a9af6443
 solvangantiques.com	bb34c1bd
 solveforce.com	05a9bb9e
 solwayspirits.co.uk	bb34c1bd
-solyeshop.com	e029e283
 somacacao.com.au	97e5c747
 somage-com.myshopify.com	a9af6443
 somarmotor.com	bb34c1bd
@@ -177987,6 +177977,7 @@ timebombtest.myshopify.com	a9af6443
 timecatcherco.com	bbc58b40
 timecenter.jo	fc552df4
 timecentre.co.za	bb34c1bd
+timecliq.com.bd	da39a3ee
 timeconcept.com	fc552df4
 timedix.bg	357f4ac8
 timedix.com	357f4ac8
@@ -178380,7 +178371,6 @@ tlomarketplace.myshopify.com	a9af6443
 tlooto.com	c4074c82
 tlooutdoors.com	bbc58b40
 tlpc.world	a9af6443
-tlpnb.com	e029e283
 tluxy.com	bbc58b40
 tlvfinestbudz.cc	bb34c1bd
 tlw-publications.myshopify.com	a9af6443
@@ -178644,7 +178634,6 @@ tollweldingsupply.com	05a9bb9e
 tolomatic.com	05a9bb9e
 tolton-online-team-store.myshopify.com	a9af6443
 tolure-cosmetics.myshopify.com	a9af6443
-tolvexco.com	e029e283
 tolymp.de	05a9bb9e
 tolytolly.com	e029e283
 tom-garner-kennels.myshopify.com	a9af6443
@@ -178895,6 +178884,7 @@ tooyumm.com	bbc58b40
 top-eventi-store.myshopify.com	a9af6443
 top-hats-and-under-that.myshopify.com	a9af6443
 top-knot-tees-5567.myshopify.com	a9af6443
+top-led.ro	da39a3ee
 top-notch-lifts.myshopify.com	a9af6443
 top-notchcollections.com	05a9bb9e
 top-performer-jp.myshopify.com	a9af6443
@@ -183136,6 +183126,7 @@ userose.ai	04710f5b
 useruler.com	bb34c1bd
 usestable.com	8cb3d9b1
 usestamina.com.br	05a9bb9e
+usethabeauty.com.br	da39a3ee
 useum.myshopify.com	a9af6443
 usevivazz.com	bbc58b40
 usewestmonth.com	bbc58b40
@@ -189151,7 +189142,6 @@ winesunderwater.myshopify.com	a9af6443
 wineswithattitude.co.uk	bb34c1bd
 winetimeonline.co.za	bb34c1bd
 winetitles.com.au	05a9bb9e
-winetourism.com	c73af357
 winetrove.co.uk	05a9bb9e
 winetroy.myshopify.com	a9af6443
 winevins.com	bbc58b40

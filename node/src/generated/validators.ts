@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: e354581ab37da9f869c795eedd1f7e68a8270ed6330475aff09842e3261b2dd2
-// 8902 checked, 20 unchecked.
+// Manifest version: 431e4ab11de95d93c1102d0ec87dcaf643341ce50b73fda978a2cc0e89d3e492
+// 8903 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "e354581ab37da9f869c795eedd1f7e68a8270ed6330475aff09842e3261b2dd2",
+  "version": "431e4ab11de95d93c1102d0ec87dcaf643341ce50b73fda978a2cc0e89d3e492",
   "units": {
     "address_validation": {
       "defs": {
@@ -21558,6 +21558,50 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "GoogleAnalyticsScreenshotArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "propertyId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "reports",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "union",
+                  "of": [
+                    {
+                      "k": "literal",
+                      "v": "acquisition"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "landing_page"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "pages_and_screens"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "events"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "demographics"
+                    }
+                  ]
+                }
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -21639,12 +21683,42 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "screenshotReports": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GoogleAnalyticsScreenshotArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "listProperties": "fb435af20ef75431",
-        "getOverview": "13fad3a4eca1d8de",
-        "listTrafficSources": "965943f4859eaf73"
+        "listProperties": "6bcb0804e32c2b11",
+        "getOverview": "ae1aef8ad71975d5",
+        "listTrafficSources": "ddfe6dafb09e7e2e",
+        "screenshotReports": "b8e7f6cdb7ff28ad"
       }
     },
     "providers.ancestry": {
@@ -110523,19 +110597,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findDealers": "fc75768d2ab949db",
-        "listNameplates": "95658499aff18757",
-        "getOffers": "d838e3e542bfd3b6",
-        "getModelDetails": "8624370b603aac17",
-        "compareModels": "e55ada32bb9a6682",
-        "listColors": "2e5be234bc98810c",
-        "searchInventory": "e4f14a3926d1bf7d",
-        "getVehicle": "95491614d4c21492",
-        "getMaintenanceSchedule": "abf1409e70c13e6a",
-        "getFinanceEstimate": "8a1496d7e54815b4",
-        "buildAndPrice": "33d916c38826a3d2",
-        "getOwnerManual": "4dec51b5f754379e",
-        "getRecalls": "f7f720b8ff6cdc4f"
+        "findDealers": "b9455f47e242f95b",
+        "listNameplates": "7c219c630fe1aa5f",
+        "getOffers": "e030afb9c561ca69",
+        "getModelDetails": "9138245873bf5f5e",
+        "compareModels": "4cbe1e41ce0995a8",
+        "listColors": "74937c28cf92d906",
+        "searchInventory": "6b2e0f78f98ec11e",
+        "getVehicle": "a00b2ea8e6eec939",
+        "getMaintenanceSchedule": "cd7e1bc639ac8637",
+        "getFinanceEstimate": "8a2ea6e29c857574",
+        "buildAndPrice": "713590c5d1eed917",
+        "getOwnerManual": "11fbfb05d9325ff8",
+        "getRecalls": "b6d6bd2aa1114249"
       }
     },
     "providers.formax": {
