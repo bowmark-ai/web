@@ -3260,6 +3260,7 @@ const WEB_NOT_PERSON = new RegExp(`\\b(${(
   "table group hospitality mr mrs ms dr said told he she they his her this that we our you your it who when with from in on at as is was has"
 ).split(" ").join("|")})\\b`, "i");
 const LINKEDIN = /(^|\.)linkedin\.com$/;
+const STITCHED = /(^|\.)(facebook\.com|instagram\.com|tiktok\.com|yelp\.[a-z]{2,3}(\.[a-z]{2})?)$/;
 // Who the results name as owner or founder of this business. `place` holds what ties a text to it: this
 // street address, this road, the town. Written against 60 invented and 30 live traps (2026-12-30): photo
 // credits, news outlets, a neighbour's owner, an investor who founded something else, the dead and the bought out.
@@ -3330,6 +3331,9 @@ const webOwners = (results, place) => {
         const all = spots.flat();
         const near = isTitle || !spots[title].length ? all.length > 0 : spots[title].some(([x, y]) => Math.min(Math.abs(at - y), Math.abs(x - at - raw.length)) <= 170);
         if (!near) return;
+        // A social or listing page's blurb stitches its neighbours in ("… Owner Jasmine Gerald · S'Aimer" under another
+        // shop's page), so there one unbroken piece of some result must hold both this business and the person.
+        if (!isTitle && STITCHED.test(host) && !(results ?? []).some((x) => [x?.title, x?.snippet].some((t) => String(t ?? "").split(/\.{3}|\u2026/).some((f) => f.includes(who) && spotsIn(f).length)))) return;
         const key = words(who).sort().join(" ");
         const p = byPerson.get(key) ?? { name: who, pages: new Map(), onStreet: false, owns: false, now: false };
         p.pages.set(host, url);

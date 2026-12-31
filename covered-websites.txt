@@ -51577,6 +51577,7 @@ artistapirata.com	Artistapirata	4
 artistart.in	Artistart	6
 artistbrandcanvas.myshopify.com	Artist Brand Canvas	10
 artiste-online.com	Artiste-online	4
+artistealo.com	artistealo.com	4
 artistecard-inc.myshopify.com	Artistecard Store	10
 artistes.myshopify.com	artistes	8
 artistfirst.com.au	Artist First	22
@@ -58399,7 +58400,7 @@ bionime.com.my	Bionime	6
 bionura.myshopify.com	Bioniva Skincare	10
 bioparc-zoo.fr	Bioparc-zoo	4
 biopedics.com	Biopedics	22
-biopejs-shop.dk	Bio Fireplace Group	26
+biopejs-shop.dk	Bio Fireplace Group	11
 biopharmasci.myshopify.com	BioPharma Scientific	10
 biopioneer.in	BioPioneer	6
 bioprophyl.de	BioProphyl	22
@@ -72015,7 +72016,7 @@ creativeawl.com	Creativeawl	4
 creativebeautysource.com	Creative Beauty Source	6
 creativeblendduffel.myshopify.com	Creative Blend	10
 creativebooster.myshopify.com	CreativeBooster	10
-creativebooster.net	creativebooster.net	14
+creativebooster.net	creativebooster.net	1
 creativebuildingfinishes.com	Creative Building Finishes	24
 creativecandiesandthings.myshopify.com	Creative Candies & Things	10
 creativecentury.tw	原創娛樂集團	6
@@ -76863,7 +76864,7 @@ dille-kamille.be	dille-kamille.be	16
 dille-kamille.de	dille-kamille.de	16
 dilloncarmichael.myshopify.com	Dillon Carmichael	10
 dillonmusic.com	Dillon Music	22
-dillonprecision.com	Dillon Precision Products, Inc.	22
+dillonprecision.com	Dillon Precision Products, Inc.	9
 dillydallykids.ca	Dilly Dally Kids	24
 dillydreamsdesigns.myshopify.com	Dilly Dreams	10
 dillysocks.com	DillySocks	22
@@ -80231,6 +80232,7 @@ eatrio.net	eatrio.net	6
 eatroyo.com	ROYO BREAD CO.	22
 eatshameless.com	Shameless Snacks	22
 eatsprout.myshopify.com	Eat Sprout	10
+eatstreet.com	eatstreet.com	14
 eatwell-movewell-thinkwell-usd-b2c.myshopify.com	Eat Well Move Well Think Well	10
 eatwellthrivebetter.com	EatWellThriveBetter	6
 eatwithus.net	Eatwithus	4
@@ -109830,7 +109832,7 @@ kenjotei.myshopify.com	見城亭オンラインショップ	10
 kenlly-nail-diamond.myshopify.com	Kenlly Nail Diamond	10
 kennarddixon.com	Kennarddixon	4
 kennedy-lee-boutique.myshopify.com	Kennedy Lee Boutique	10
-kennedyblue.com	Kennedy Blue	22
+kennedyblue.com	Kennedy Blue	9
 kennedyhome.myshopify.com	Kennedy Home	10
 kennedyperformancecenter.myshopify.com	Kennedy Performance Center	10
 kennedys-hugs.myshopify.com	Kennedys Hugs	10
@@ -115788,7 +115790,6 @@ likedbikes.com	LikedBikes	22
 likeitishandmade.myshopify.com	likeitishandmade	10
 likelondon.com	LikeLondon.com	22
 likemaria.co.uk	Like Maria	6
-likemychoice.com	likemychoice.com	1
 likenlike.in	LIKE N LIKE	24
 likesweden.com	LikeSweden.com	6
 likeyou.com	Likeyou	4
@@ -140507,7 +140508,7 @@ pixiesoftplay.com	PIXIE Soft Play	6
 pixiewing.com	Pixie Wing	22
 pixiogaming.jp	Pixio	22
 pixishoes.com	PIXI	22
-pixly.gg	pixly.gg	48
+pixly.gg	pixly.gg	51
 pixocart.com	Pixocart	4
 pixura.ir	Pixura	4
 pixuswheresthatfrom.myshopify.com	Where's That From	10
@@ -156779,7 +156780,7 @@ simetrisasiarotan.com	Simetris Asia Rotan	6
 simfinland.co.uk	Sim Finland UK	6
 simfoniya.az	Simfoniya	6
 simgasm.com	SIMGASM	24
-simhq.com	SIM HQ	9
+simhq.com	SIM HQ	24
 simhub.pro	SIMHUB.PRO	22
 simify.com	simify.com	14
 similar-images.myshopify.com	Similar Images	10
@@ -164579,7 +164580,6 @@ synevo.bg	Synevo	4
 synksalon.com	Synk Salon & Spa	6
 synlab.com.ng	Synlab	4
 synolo-wellness.myshopify.com	SYNOLO WELLNESS	10
-synoriq.in	synoriq.in	10
 synsnake.myshopify.com	SYNSNAKE MERCH STORE	10
 syntaxdesign.myshopify.com	syntaxdesign	8
 syntech.co.za	Syntech	4
@@ -166309,7 +166309,7 @@ tellmytale.com	TellMyTale	22
 tellution.myshopify.com	Tellution	10
 tellyventure.myshopify.com	tellyventure	10
 telmov.mx	telmov.mx	8
-telnyx.com	telnyx.com	6
+telnyx.com	telnyx.com	16
 telofill.com	Telofill	24
 telonline-us.myshopify.com	eCommerce	10
 telos.net	telos.net	7
@@ -182704,7 +182704,7 @@ wilson-fairchild.myshopify.com	Wilson Fairchild	10
 wilson-libita-art.myshopify.com	Wilson Libita ART	10
 wilson.com	Wilson Sporting Goods	24
 wilsonandhunter.myshopify.com	Wilson and Hunter	10
-wilsonatacado.com.br	wilsonatacado.com.br	14
+wilsonatacado.com.br	wilsonatacado.com.br	11
 wilsoncarter-london.com	Wilson & Carter	22
 wilsoncarter.co.uk	Wilson & Carter	22
 wilsoncraig.com	wilsoncraig.com	14

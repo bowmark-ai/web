@@ -267,7 +267,6 @@
 = 0bebb2a5 get_listing_details#03bdb839 get_market_trends#3aae25cb get_search_url#c70a4170 search_rentals#8e75ef85
 = 0bee6936 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#568db2d9 resolveUrl#2ae161e6 search#5e152c22 searchProducts#28889d32
 = 0bfd935a list_pages#a6449078 read_page#43455727 search_docs#da495242
-= 0c048c85 accounts__create_subaccount#51472c54 accounts__get_account_details_by_sid#a6449078 accounts__get_isv_classification#a6449078 accounts__get_subaccount_count#a6449078 accounts__invite_user#ce93a9d4 accounts__list_invitation_roles#708b0232 accounts__save_use_case#daea6ffc accounts__validate_invitation#87249fd1 compliance__create_secondary_profile#45380ddc messaging_v1__fetch_service#cf18a616 messaging_v1__fetch_us_app_to_person#7f69e72f messaging_v1__list_phone_number#637e1f3e messaging_v1__list_service#c8136db9 messaging_v1__list_us_app_to_person#e3e35068 phone_numbers__fetch_incoming_phone_number#960b78cc phone_numbers__list_incoming_phone_number#6ae190ab skills__list_skills#d9873742 skills__read_skill_file#9ce7836d skills__search_skills#4cf6cec1 support__get_support_options#d9873742 tools__call_read_tool#968752f2 tools__call_tool#968752f2 tools__search_tools#b9e1aa92 trial__add_verified_tester#c4e1b4c3 trial__create_messaging_webhook#4c6914a3 trial__create_verified_tester#9b3718bd trial__create_voice_webhook#c62bdd71 trial__create_whatsapp_webhook#4c6914a3 trial__delete_messaging_webhook#8f6b28b3 trial__delete_verified_tester#6b526d50 trial__delete_whatsapp_webhook#8f6b28b3 trial__get_messaging_webhook#a6449078 trial__get_trial_status#a6449078 trial__get_voice_webhook#a6449078 trial__get_whatsapp_webhook#a6449078 trial__list_templates#d73476ab trial__list_verified_testers#958dca3a trial__update_messaging_webhook#6df5c57a trial__update_voice_webhook#d9692d77 trial__update_whatsapp_webhook#6df5c57a trial__verify_tester#20288b40 trial_v1__check_trial_eligibility#cdfff185 trial_v1__create_trial_mail_send#5f295a7a trial_v1__email_logs_get_message_by_id#6e737f41 trial_v1__email_logs_get_messages_by_filter#f03e84d4 voice__try_voice_use_case#70f257ce voice__wait_for_trial_call#1c076bd1
 = 0c07fd33 getBathCalculatorOptions getWindowCalculatorOptions
 = 0c2cad30 get_skill#212575b7 get_thesis_session#0edf8751 list_skills#b2126fec list_thesis_sessions#c6ab263c public_feed_tool#9a4aeeda public_get_post_tool#8106d172 public_search_tool#a9be7865 story_chapter_tool#82331262 story_overview_tool#a6449078
 = 0c2dca39 check_listing#19372734 get_listing_questions#d1deb5a5 listing_status#11b8c640 report_problem#a1a01a7d submit_listing#252ce125
@@ -4188,6 +4187,7 @@
 = a6e4d474 getVoyage searchVoyages
 = a6eb41db calculate_price#c02e5472 fetch#9923d655 get_platform_docs#fb0cdd3a get_pricing_plans#a6449078 get_public_counts#6fddc988 get_sandbox_events#042f0fb7 list_platforms#a6449078 search#07e37789
 = a6ed29ac insert-motion-component#60617960 search-motion-docs#48a1886a
+= a6f94fe7 get_customer_stories#01fe08b3 get_customer_story#d078c320 get_product#72fc2d43 list_products#bcfc61d1 list_use_cases#ed77b8c5
 = a6fd71df addToCart#7d88051c createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#415b3e5b removeFromCart#97921a01 resolveUrl#2ae161e6 searchProducts#976db662 searchViewMoreFilter#b5c6d43a
 = a7078746 get_candles#9879f197 get_economic_calendar#4011976d get_funding_and_open_interest#316cc81a get_key_levels#316cc81a get_large_trades#316cc81a get_liquidation_heatmap#316cc81a get_liquidations#43a326c7 get_market_snapshot#316cc81a get_markets_overview#a6449078 get_order_book#ea821818 get_research_studies#a6449078 list_markets#a6449078 show_live_market#316cc81a
 = a712e9c1 find_balwin_development#1ff012ff
@@ -57985,6 +57985,7 @@ artistapirata.com	05a9bb9e
 artistart.in	bb34c1bd
 artistbrandcanvas.myshopify.com	a9af6443
 artiste-online.com	05a9bb9e
+artistealo.com	da39a3ee
 artistecard-inc.myshopify.com	a9af6443
 artistes.myshopify.com	61e64875
 artistfirst.com.au	bbc58b40
@@ -86639,6 +86640,7 @@ eatrio.net	bb34c1bd
 eatroyo.com	bbc58b40
 eatshameless.com	bbc58b40
 eatsprout.myshopify.com	a9af6443
+eatstreet.com	da39a3ee
 eatwell-movewell-thinkwell-usd-b2c.myshopify.com	a9af6443
 eatwellthrivebetter.com	bb34c1bd
 eatwithus.net	05a9bb9e
@@ -122196,7 +122198,6 @@ likedbikes.com	bbc58b40
 likeitishandmade.myshopify.com	a9af6443
 likelondon.com	bbc58b40
 likemaria.co.uk	bb34c1bd
-likemychoice.com	e029e283
 likenlike.in	a8234137
 likesweden.com	bb34c1bd
 likeyou.com	05a9bb9e
@@ -170987,7 +170988,6 @@ synevo.bg	05a9bb9e
 synksalon.com	bb34c1bd
 synlab.com.ng	05a9bb9e
 synolo-wellness.myshopify.com	a9af6443
-synoriq.in	d4328d3f
 synsnake.myshopify.com	a9af6443
 syntaxdesign.myshopify.com	61e64875
 syntech.co.za	05a9bb9e
@@ -181441,7 +181441,7 @@ twigspaper.myshopify.com	a9af6443
 twilightcreationsinc.com	d4328d3f
 twilightforce.myshopify.com	a9af6443
 twilightswanhouse.myshopify.com	a9af6443
-twilio.com	0c048c85
+twilio.com	a6f94fe7
 twillory.com	a8234137
 twills.in	fc552df4
 twin-armada.myshopify.com	61e64875
