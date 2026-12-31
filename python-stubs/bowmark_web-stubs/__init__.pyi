@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 29a21b262efb9de675f74f77384c0fb0ca4336b8810ebb9da4a421ad75e29503
-# 103 capabilities, 1398 providers, 8933 typed functions, 20 refused.
+# Manifest version: 5af21a04240fc9deeadd67177ab997617018024d6b6f5185bb9cfbd1b5fda56e
+# 103 capabilities, 1399 providers, 8939 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -9636,6 +9636,25 @@ class Prv_alibaba_alibabaAttachmentRef_Out(TypedDict):
 class Prv_alibaba_alibabaMessage_Out_products_item_Out(TypedDict):
     productId: str
 
+class Prv_alibaba_alibabaGetThreadsArgs_In(TypedDict):
+    conversationIds: Sequence[str]
+    newest: NotRequired[float]
+
+class Prv_alibaba_alibabaThreads_Out(TypedDict):
+    threads: list[Prv_alibaba_alibabaThreads_Out_threads_item_Out]
+    notRead: list[Prv_alibaba_alibabaThreads_Out_notRead_item_Out]
+    warnings: list[str]
+
+class Prv_alibaba_alibabaThreads_Out_threads_item_Out(TypedDict):
+    conversationId: str
+    messages: list[Prv_alibaba_alibabaMessage_Out]
+    hasEarlier: bool
+    coverage: Prv_alibaba_ListCoverage_Out
+
+class Prv_alibaba_alibabaThreads_Out_notRead_item_Out(TypedDict):
+    conversationId: str
+    why: str
+
 class Prv_alibaba_alibabaGetAttachmentArgs_In(TypedDict):
     conversationId: str
     messageId: str
@@ -9653,6 +9672,33 @@ class Prv_alibaba_alibabaSavedAttachment_Out(TypedDict):
     textFile: NotRequired[Any]
     pageCount: NotRequired[float]
     pagesWithText: NotRequired[float]
+
+class Prv_alibaba_alibabaGetAttachmentsArgs_In(TypedDict):
+    attachments: Sequence[Prv_alibaba_alibabaGetAttachmentArgs_In]
+
+class Prv_alibaba_alibabaSavedAttachments_Out(TypedDict):
+    files: list[Prv_alibaba_alibabaSavedAttachments_Out_files_item_Out]
+    notSaved: list[Prv_alibaba_alibabaSavedAttachments_Out_notSaved_item_Out]
+    warnings: list[str]
+
+class Prv_alibaba_alibabaSavedAttachments_Out_files_item_Out(TypedDict):
+    conversationId: str
+    messageId: str
+    name: str
+    mimeType: str
+    size: float
+    file: Any
+    text: str | None
+    textFile: NotRequired[Any]
+    pageCount: NotRequired[float]
+    pagesWithText: NotRequired[float]
+    index: float
+
+class Prv_alibaba_alibabaSavedAttachments_Out_notSaved_item_Out(TypedDict):
+    conversationId: str
+    messageId: str
+    index: float
+    why: str
 
 class Prv_alibaba_alibabaReplyArgs_In(TypedDict):
     conversationId: str
@@ -24120,6 +24166,13 @@ class Prv_calendly_CalendlyOneOffMeeting_Out(TypedDict):
     name: str
     url: str
 
+class Prv_calendly_CalendlyCancelledEvent_Out(TypedDict):
+    id: str
+    title: str | None
+    startTime: str | None
+    endTime: str | None
+    cancelled: Literal[True]
+
 class Prv_calendly_CalendlyInvitation_Out(TypedDict):
     id: str
     email: str
@@ -31395,10 +31448,17 @@ class Prv_cleveland_clinic_PodcastEpisodePage_Out_items_item_Out(TypedDict):
 class Prv_cleveland_clinic_ListOpenSchedulingSlotsArgs_In(TypedDict):
     limit: NotRequired[float]
     page: NotRequired[float]
+    specialty: NotRequired[str]
+    visitType: NotRequired[str]
+    answers: NotRequired[Sequence[str]]
     after: NotRequired[str]
 
 class Prv_cleveland_clinic_OpenSlotPage_Out(TypedDict):
     total: float
+    specialty: str
+    visitType: str
+    visitTypes: list[str]
+    unavailable: str | None
     assumed: str
     bookingUrl: str
     items: list[Prv_cleveland_clinic_OpenSlotPage_Out_items_item_Out]
@@ -31632,6 +31692,7 @@ class Prv_cleveland_clinic_ClinicalTrial_Out(TypedDict):
     irbNumber: str | None
     status: str | None
     institute: str | None
+    phases: list[str] | None
     description: str | None
     inclusionCriteria: str | None
     exclusionCriteria: str | None
@@ -55943,6 +56004,7 @@ class Prv_g2_G2Discussion_Out(TypedDict):
     kind: Literal["thread"] | Literal["product"]
     url: str
     title: str | None
+    questionExcerpt: NotRequired[str]
     comments: NotRequired[list[Prv_g2_G2DiscussionComment_Out]]
     product: NotRequired[str]
     page: NotRequired[float]
@@ -84569,6 +84631,56 @@ class Prv_luma_DiscoverEventsArgs_In(TypedDict):
     query: NotRequired[str]
     limit: NotRequired[float]
     after: NotRequired[str]
+
+Prv_luma_ListRsvpsArgs_In = TypedDict(
+    "Prv_luma_ListRsvpsArgs_In",
+    {
+    "url": NotRequired[str],
+    "place": NotRequired[str],
+    "query": NotRequired[str],
+    "category": NotRequired[str],
+    "from": NotRequired[str],
+    "to": NotRequired[str],
+    "limit": NotRequired[float],
+    "after": NotRequired[str],
+    },
+)
+
+class Prv_luma_LumaRsvps_Out(TypedDict):
+    rows: list[Prv_luma_LumaRsvp_Out]
+    events: list[Prv_luma_LumaRsvpEvent_Out]
+    coverage: Prv_luma_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_luma_LumaRsvp_Out(TypedDict):
+    event: str
+    eventUrl: str
+    host: str | None
+    topic: str | None
+    city: str | None
+    date: str
+    rsvpCount: float | None
+    guestName: str
+    linkedin: str | None
+    x: str | None
+
+class Prv_luma_LumaRsvpEvent_Out(TypedDict):
+    event: str
+    eventUrl: str
+    city: str | None
+    date: str
+    rsvpCount: float | None
+    named: float
+    guestList: Literal["complete"] | Literal["partial"] | Literal["hidden"] | Literal["withheld"] | Literal["unread"]
+    note: str
+
+class Prv_luma_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_luma_ListCalendarEventsArgs_In(TypedDict):
     calendar: str | Prv_luma_LumaCalendar_In
@@ -113785,6 +113897,64 @@ class Prv_roame_RoameAwardSearch_Out(TypedDict):
 class Prv_roame_RoameDatePrice_Out(TypedDict):
     date: str
     points: float
+
+class Prv_robinhood_com_RobinhoodSymbolArgs_u1_In(TypedDict):
+    symbol: str
+
+class Prv_robinhood_com_RobinhoodQuote_Out(TypedDict):
+    symbol: str
+    url: str
+    lastPrice: float
+    previousClose: float | None
+    change: float | None
+    changePercent: float | None
+    bidPrice: float | None
+    askPrice: float | None
+    extendedHoursPrice: float | None
+    tradingHalted: bool
+    updatedAt: str | None
+
+class Prv_robinhood_com_RobinhoodFundamentals_Out(TypedDict):
+    symbol: str
+    url: str
+    marketDate: str | None
+    open: float | None
+    dayHigh: float | None
+    dayLow: float | None
+    volume: float | None
+    averageVolume: float | None
+    week52High: float | None
+    week52Low: float | None
+    marketCap: float | None
+    peRatio: float | None
+    pbRatio: float | None
+    dividendYieldPercent: float | None
+    dividendPerShare: float | None
+    exDividendDate: str | None
+    sharesOutstanding: float | None
+    description: str | None
+    ceo: str | None
+    headquarters: str | None
+    sector: str | None
+    industry: str | None
+    employees: float | None
+    yearFounded: float | None
+
+class Prv_robinhood_com_RobinhoodAnalystRatings_Out(TypedDict):
+    symbol: str
+    url: str
+    buy: float
+    hold: float
+    sell: float
+    meanPriceTarget: float | None
+    highPriceTarget: float | None
+    lowPriceTarget: float | None
+    publishedAt: str | None
+    reasons: list[Prv_robinhood_com_RobinhoodAnalystRatings_Out_reasons_item_Out]
+
+class Prv_robinhood_com_RobinhoodAnalystRatings_Out_reasons_item_Out(TypedDict):
+    type: str
+    text: str
 
 class Prv_roblox_robloxGame_Out(TypedDict):
     universeId: float
@@ -156912,7 +157082,17 @@ class Prv_alibaba(Protocol):
         """The messages of one supplier conversation, oldest first: sender (me/them), time, text
         and attachments. Returns the newest `limit` (default 1000); `coverage` says whether that
         reaches the first message, and `coverage.nextCursor` passed back as `after` (same
-        conversationId) reads the ones before them. Pauses for sign-in when needed.
+        conversationId) reads the ones before them. For several conversations use getThreads.
+        Pauses for sign-in when needed.
+        """
+
+    async def getThreads(self, args: Prv_alibaba_alibabaGetThreadsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaThreads_Out:
+        """Reads several supplier conversations in one call, up to 20: the `newest` messages of
+        each (default 100), oldest first, in the order asked. Use it instead of one getThread
+        per conversation: calls as the signed-in buyer go out about one every ten seconds, and
+        this is one. `notRead` names any it could not read; a thread's `coverage.nextCursor`,
+        passed to getThread as `after`, reads its older messages. Pauses for sign-in when
+        needed.
         """
 
     async def getAttachment(self, args: Prv_alibaba_alibabaGetAttachmentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaSavedAttachment_Out:
@@ -156920,7 +157100,15 @@ class Prv_alibaba(Protocol):
         and returns the saved file link, plus a PDF's own text (`text`) so its contents can be
         read in the same call, given getThread's conversationId, messageId and attachment index.
         In a conversation of more than a few hundred messages, pass the message's sentAt too, so
-        it is read directly.
+        it is read directly. For several files use getAttachments.
+        """
+
+    async def getAttachments(self, args: Prv_alibaba_alibabaGetAttachmentsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaSavedAttachments_Out:
+        """Saves several attachments (images, PDFs, spreadsheets) of thread messages in one call,
+        up to 20, of one conversation or many, each as getAttachment does: the saved file link,
+        plus a PDF's own text. Use it instead of one getAttachment per file: calls as the
+        signed-in buyer go out about one every ten seconds, and this is one. `notSaved` names
+        any it could not save. Pauses for sign-in when needed.
         """
 
     async def replyToThread(self, args: Prv_alibaba_alibabaReplyArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaSentMessage_Out:
@@ -163644,6 +163832,12 @@ class Prv_calendly(Protocol):
         Calendly.
         """
 
+    async def cancelScheduledEvent(self, id: str, reason: str | None = None, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyCancelledEvent_Out:
+        """Cancels a meeting someone booked with the signed-in caller, by the id
+        listScheduledEvents returned, with an optional reason. Calendly emails the invitee.
+        Needs the caller signed in to Calendly.
+        """
+
     async def inviteOrganizationMember(self, email: str, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyInvitation_Out:
         """Emails someone an invitation to join the signed-in caller's Calendly organization as a
         user; on a paid plan this can add a billed seat. Needs the caller signed in to Calendly.
@@ -167058,8 +167252,8 @@ class Prv_cleveland_clinic(Protocol):
         """
 
     async def listOpenSchedulingSlots(self, args: Prv_cleveland_clinic_ListOpenSchedulingSlotsArgs_In | None = None, /) -> Prv_cleveland_clinic_OpenSlotPage_Out:
-        """List open new-patient adult primary care appointment times from MyChart open scheduling,
-        without booking.
+        """List open appointment times from MyChart open scheduling for a specialty (default: adult
+        primary care), without booking.
         """
 
     async def searchDrugs(self, args: Prv_cleveland_clinic_SearchDrugsArgs_In, /) -> Prv_cleveland_clinic_HealthTopicPage_Out:
@@ -167126,8 +167320,8 @@ class Prv_cleveland_clinic(Protocol):
         """
 
     async def getClinicalTrial(self, args: Prv_cleveland_clinic_GetClinicalTrialArgs_In, /) -> Prv_cleveland_clinic_ClinicalTrial_Out:
-        """Read one clinical trial by url: status, institute, description, inclusion and exclusion
-        criteria and contact.
+        """Read one clinical trial by url: status, phase, institute, description, inclusion and
+        exclusion criteria and contact.
         """
 
     async def listHealthTopics(self, args: Prv_cleveland_clinic_ListHealthTopicsArgs_In, /) -> Prv_cleveland_clinic_HealthTopicPage_Out:
@@ -177690,16 +177884,11 @@ class Prv_g2(Protocol):
         """
 
     async def getDiscussion(self, args: Prv_g2_getDiscussion_args_u0_In | str, /) -> Prv_g2_G2Discussion_Out:
-        """One G2 discussion, browserless. Takes `{ url }` (or the url as a string), either a
-        thread (`https://www.g2.com/discussions/<slug>`) or a product's discussion page
-        (`https://www.g2.com/products/<slug>/discuss`, optional `page`, 10 a page), plus
-        optional `timeoutMs`. A thread returns `kind: "thread"`, `title` (the question as its
-        URL words it) and EVERY comment: author, title, industry, isVendor, publishedAt, votes
-        and text. G2 serves the question's own text only behind its bot wall, and `warnings`
-        says so. A product page returns `kind: "product"` and `discussions` (title, url,
-        question, comment count), with `coverage.nextCursor` naming the next `page` when G2 has
-        one. Read off G2's own `comments.js` and `discuss.js` endpoints, which answer a plain
-        GET where the HTML pages answer a DataDome 403.
+        """Read a G2 thread (/discussions/<slug>) or product discussion list
+        (/products/<slug>/discuss) with a URL or { url, page?, timeoutMs? }. A thread returns
+        the title, questionExcerpt when G2 search lists the exact URL, and comments. The excerpt
+        can be cut short. Check warnings for missing text. Product pages list ten discussions
+        with title, URL, question and comment count. Pass coverage.nextCursor as page for more.
         """
 
     async def getPricing(self, args: Prv_g2_getPricing_args_u0_In | Prv_g2_getPricing_args_u1_In | str, /) -> Prv_g2_G2Pricing_Out:
@@ -190715,6 +190904,18 @@ class Prv_luma(Protocol):
         events, null at the end.
         """
 
+    async def listRsvps(self, args: Prv_luma_ListRsvpsArgs_In, /) -> Prv_luma_LumaRsvps_Out:
+        """Who RSVP'd to a Luma event, live and with no sign-in: for one event ({ url }) or every
+        event a city search finds ({ place, query or category, from, to }). One row per guest
+        the public page names: event, host, topic, city, date, RSVP count, guest name, LinkedIn,
+        X. Luma names at most 10 guests per event to a signed-out visitor, and none when the
+        host hides the list; `events` says for each event how many of its RSVPs are named and
+        why. Names are withheld at events whose guest list would reveal something sensitive
+        (health, religion, politics, children). Searches cover the next 7 days and 20 events
+        unless asked; pass `coverage.nextCursor` back as `after` for more events. The full list
+        of one event needs a signed-in guest: getGuestList.
+        """
+
     async def listCalendarEvents(self, args: Prv_luma_ListCalendarEventsArgs_In, /) -> list[Prv_luma_LumaEvent_Out]:
         """Every upcoming event on one Luma calendar or organizer profile — the schedule of a
         recurring meetup, demo night or event series, soonest first, each with its hosts'
@@ -200314,10 +200515,9 @@ class Prv_producthunt(Protocol):
         }`. `product` is the Product Hunt slug or its producthunt.com/products/<slug> URL. Slugs
         are not company names (clay.com is `clay-6`; `clay-2` is a crypto wallet), so pass the
         company's `domain` and check `product.websiteDomain`: a mismatch adds a warning. An
-        unknown slug throws a caller-fixable error. The product page shows 10 launches; the rest
-        are read from Product Hunt's own list in the same call, and `coverage` says whether that
-        is all of them (`coverage.nextCursor`, passed back as `after`, reads on when one answer
-        stopped short).
+        unknown slug throws a caller-fixable error. `coverage` says whether these are all of
+        them (`coverage.nextCursor`, passed back as `after`, reads on when one answer stopped
+        short).
         """
 
 class Prv_progressive(Protocol):
@@ -202523,13 +202723,6 @@ class Prv_reserve_with_google(Protocol):
         and fulfilling partner.
         """
 
-    async def listMyPacks(self, opts: ConnectionOption | None = None, /) -> list[Prv_reserve_with_google_BookingVenue_Out]:
-        """Lists the venues the caller holds class packs or memberships at, off their own Reserve
-        with Google Packs page (needs the caller's Google sign-in): name, address, phone, time
-        zone, feature id and fulfilling partner. Remaining credits and expiry are not read — the
-        signed-in Packs page has never been captured.
-        """
-
     async def getSettings(self, opts: ConnectionOption | None = None, /) -> Prv_reserve_with_google_ReserveSettings_Out:
         """Reads the caller's Reserve with Google Settings page (needs the caller's Google sign-in)
         and returns the page's own data blocks, keyed ds:N, raw. Which block holds the contact
@@ -203193,6 +203386,27 @@ class Prv_roame(Protocol):
         on Roame (all the mileage programs it tracks), over a date range up to 400 days. Dates
         with no award space are left out. Read-only; Roame's live fare detail needs a member
         account.
+        """
+
+class Prv_robinhood_com(Protocol):
+    """Robinhood (robinhood.com) public stock and ETF pages by ticker: live quote, day and
+    52-week range, volume, market cap, P/E, dividend yield, company profile and analyst
+    ratings.
+    """
+
+    async def getQuote(self, args: str | Prv_robinhood_com_RobinhoodSymbolArgs_u1_In, /) -> Prv_robinhood_com_RobinhoodQuote_Out:
+        """Gets one US stock or ETF's live quote by ticker: last price, previous close, change,
+        bid, ask, extended-hours price and whether trading is halted.
+        """
+
+    async def getFundamentals(self, args: str | Prv_robinhood_com_RobinhoodSymbolArgs_u1_In, /) -> Prv_robinhood_com_RobinhoodFundamentals_Out:
+        """Gets a stock or ETF's key figures and company profile by ticker: day range, volume,
+        52-week range, market cap, P/E ratio, dividend yield, CEO, sector and description.
+        """
+
+    async def getAnalystRatings(self, args: str | Prv_robinhood_com_RobinhoodSymbolArgs_u1_In, /) -> Prv_robinhood_com_RobinhoodAnalystRatings_Out:
+        """Gets a stock's analyst rating split (buy, hold, sell), price targets and written reasons
+        by ticker.
         """
 
 class Prv_roblox(Protocol):
@@ -215429,8 +215643,9 @@ class Prv_walmart(Protocol):
         """Finds nearby Walmart stores for a 5-digit US ZIP code — address, phone, hours,
         geo-coordinates, distance, which fulfilment methods each store supports (curbside
         pickup, delivery, ACC lockers, …) and which departments/services it carries (pharmacy,
-        deli, fuel, vision center, …) — the way the site's own store locator does. Returns every
-        store within the site's own default 50-mile radius, nearest first.
+        deli, fuel, vision center, …) — the way the site's own store locator does. Returns up to
+        the 50 nearest stores within 50 miles, with distances measured from the ZIP's centre,
+        nearest first.
         """
 
     async def listDepartments(self, /) -> list[Prv_walmart_walmartDepartment_Out]:
@@ -221329,6 +221544,7 @@ class BowmarkProviders(Protocol):
     ritani: Prv_ritani
     rivian: Prv_rivian
     roame: Prv_roame
+    robinhood_com: Prv_robinhood_com
     roblox: Prv_roblox
     rockauto: Prv_rockauto
     roofmaxx: Prv_roofmaxx
