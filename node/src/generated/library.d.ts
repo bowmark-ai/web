@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 51af4ed5f1324784955212a8e661c5bec6754424d205205bed53980e9e649cb3
-// 103 capabilities, 1396 providers, 8950 typed functions, 20 refused.
+// Manifest version: c7bbac68fc7231ab0042b0352bc01742eb45aedb8fd87096a760e592caa065b3
+// 103 capabilities, 1396 providers, 8951 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,291 sites under bowmark.sites, 678,806 functions, sharing 7,173 interface(s).
 //
@@ -6152,12 +6152,13 @@ interface SearchWebResult {
     // named in the run's `notes` instead
 }
 
-// news adds the two things a news index has and a web index does not
+// news adds the two things a news index has and a web index does not. A `google_news` row has no
+// snippet, and its url is Google News' own link where the outlet's was not had in time
 type NewsResult = SearchResult & { publisher: string | null /* the outlet */; imageUrl: string | null /* usually the engine's cached thumbnail */ };
 
 interface SearchNewsResult {
   query: string;
-  engine: string;
+  engine: string; // "bing", or the source asked about its zero: "google_news", "duckduckgo"
   results: NewsResult[];
   coverage: ListCoverage;
   warnings: string[];
@@ -6196,14 +6197,14 @@ interface ListCoverage {
    * Returns ranked results with title, destination URL and snippet. `news` is the same read over
    * news coverage, with real publication dates and the outlet's name. `web` asks Google first
    * (through Serper, a metered key charged to your account, then through Startpage, free), then
-   * Bing, then DuckDuckGo; `engine` says which answered. `news` is Bing, with DuckDuckGo's news
-   * search asked only to confirm a zero. When every engine fails it throws, and never reports an
-   * outage as zero results. Two things Bing cannot do, measured on `web`: it never returns an
-   * empty list even when nothing matches — including for a long-tail query it has nothing
-   * confident to say about, e.g. an obscure company name plus "pricing" — and it ignores search
-   * operators like site:. `warnings` now flags the extreme case of the first — every returned
-   * row sharing not one word with the query, or every row matching only a generic word like
-   * "pricing" while the name you searched for is absent from all of them — but a
+   * Bing, then DuckDuckGo; `engine` says which answered. `news` is Bing, with Google News and
+   * then DuckDuckGo's news search asked only about a zero. When every engine fails it throws,
+   * and never reports an outage as zero results. Two things Bing cannot do, measured on `web`:
+   * it never returns an empty list even when nothing matches — including for a long-tail query
+   * it has nothing confident to say about, e.g. an obscure company name plus "pricing" — and it
+   * ignores search operators like site:. `warnings` now flags the extreme case of the first —
+   * every returned row sharing not one word with the query, or every row matching only a generic
+   * word like "pricing" while the name you searched for is absent from all of them — but a
    * partially-relevant substitution is not caught. A THIRD limit, measured 2026-09-11 and the
    * one that hits ordinary research: it answers a MULTI-WORD query by reducing it to the single
    * most popular word in it and returning that word's results — "React useEffect dependency
@@ -6219,10 +6220,10 @@ interface ListCoverage {
    * answers nothing for an OR-joined or more-than-three-term query, so when one comes back empty
    * Bowmark asks each OR-alternative separately, cut to its first three words, and a warning
    * names the words the rows were not filtered by; a zero on a short query is asked once more on
-   * a fresh exit, and one that stays zero is checked against DuckDuckGo's news search: its
-   * stories are returned when it has some (`engine` says "duckduckgo"), a zero both agree on is
-   * a plain empty answer with an advisory line, and only a zero it could not confirm carries a
-   * retry warning.
+   * a fresh exit, and one that stays zero is checked against Google News, then DuckDuckGo's news
+   * search: stories about the query are returned when one has some (`engine` says "google_news"
+   * or "duckduckgo"), a zero they agree on is a plain empty answer with an advisory line, and
+   * only a zero neither could settle carries a retry warning.
    */
   interface Unit {
     /**
@@ -6291,18 +6292,22 @@ interface ListCoverage {
      * empty list, so a zero is a real possible answer — but it is also what a thin or throttled
      * response looks like. Measured 2026-09-08: five identical calls for one query on one route
      * inside ten seconds returned 4, 3, 2, 3 and 0 rows, and two exits disagreed (0 against 3) on
-     * that query in the same minute. So a zero is checked against a second source, DuckDuckGo's
-     * news search, before it is answered: when that has stories carrying every word of your query
-     * in the headline or summary, and none you excluded with `-word`, they are returned (`engine`
-     * says "duckduckgo" and a warning line names it; its stories about something else are left
-     * out), when both return none the answer is an empty list with one advisory line saying two
-     * sources agree (never for a query with OR, quotes or an operator, whose zero there proves
-     * nothing), and only a zero the second source could not confirm arrives carrying a retry
-     * warning. Keep queries to 2–3 words: the feed answers nothing for an OR-joined or
-     * more-than-three-term query, so Bowmark asks each alternative cut to its first three words
-     * instead and names the words it dropped; separate short calls give you control over which
-     * words are kept. One page at a time: `coverage.nextCursor` passed back as `after` reads the
-     * next one from the engine that answered.
+     * that query in the same minute. So a zero is checked before it is answered, against Google
+     * News and, where that settles nothing, DuckDuckGo's news search. Stories one of them has
+     * ABOUT your query are returned: `engine` says "google_news" or "duckduckgo" and a warning
+     * line names it. Google News matches the article's whole text, so only its stories whose
+     * HEADLINE names your subject are given, without a summary (`snippet` is null), and `url` is
+     * the outlet's own address, or Google News' link where that was not had in time (read.page
+     * opens both). When Google News has none either, or only articles that mention the words in
+     * passing, the answer is an empty list with one advisory line saying so (and how many articles
+     * only mention them, with the call that lists them). Only a zero neither could settle arrives
+     * carrying a retry warning. Write names with their capitals ("IC System", "Tenzo AI"): that is
+     * how a headline about them is told from one that only shares a word. Keep queries to 2–3
+     * words: the feed answers nothing for an OR-joined or more-than-three-term query, so Bowmark
+     * asks each alternative cut to its first three words instead and names the words it dropped;
+     * separate short calls give you control over which words are kept. One page at a time:
+     * `coverage.nextCursor` passed back as `after` reads the next one from the engine that
+     * answered.
      */
     news(query: string | {query: string, limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer, unchanged, with the same arguments (`limit` may differ) */}, limit?: number, options?: CallOptions): Promise<SearchNewsResult>;
 
@@ -214117,10 +214122,66 @@ interface YCombinatorSearchArgs {
   after?: string; // coverage.nextCursor of an earlier answer for the same query
 }
 
+interface YCombinatorCompany {
+  id: number;
+  name: string;
+  slug: string;
+  url: string; // its page in the YC directory
+  website: string | null;
+  oneLiner: string | null;
+  description: string | null;
+  batch: string | null; // "Winter 2024"
+  status: string | null; // Active, Inactive, Acquired or Public
+  industry: string | null;
+  industries: string[]; // the industry and the one under it
+  tags: string[];
+  regions: string[];
+  locations: string | null;
+  teamSize: number | null;
+  stage: string | null;
+  hiring: boolean;
+  topCompany: boolean;
+  nonprofit: boolean;
+  formerNames: string[];
+  logoUrl: string | null;
+}
+
+interface YCombinatorCompanyFilters {
+  batch?: string | string[]; // "Winter 2024" or "W24"; an array means any of them
+  industry?: string | string[];
+  tag?: string | string[];
+  region?: string | string[]; // "Europe", "India", "Remote"
+  status?: string | string[];
+  hiring?: boolean;
+  topCompany?: boolean;
+  nonprofit?: boolean;
+  query?: string;
+  limit?: number; // 1 to 1000, 100 when left out
+  after?: string; // coverage.nextCursor of an earlier answer for the same filters
+}
+
+interface YCombinatorCompanyList {
+  total: number; // the directory's own count for these filters
+  companies: YCombinatorCompany[];
+  coverage: ListCoverage;
+  warnings: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Y Combinator's own site (ycombinator.com) — reads one Startup Library article or blog post
    * by its URL/slug (application and interview guidance, fundraising, pitching, growth), and
-   * full-text searches the library with the site's own public search key.
+   * full-text searches the library with the site's own public search key. Also lists the YC
+   * company directory: startups by batch, industry, tag, region or status, with the directory's
+   * own total.
    */
   interface Unit {
     /**
@@ -214138,6 +214199,19 @@ interface YCombinatorSearchArgs {
      * url and on a dead or renamed slug. Example: getBlogPost("tips-for-yc-interviews").
      */
     getBlogPost(url: string): Promise<YCombinatorBlogPost>;
+
+    /**
+     * Lists the companies in Y Combinator's company directory (ycombinator.com/companies) that
+     * match every filter given: `batch` ("Winter 2024" or "W24"), `industry` ("Fintech"), `tag`
+     * ("AI"), `region`, `status` ("Active"), `hiring`, `topCompany`, `nonprofit` and a free-text
+     * `query`; an array in one filter means any of them. Each row has name, one-liner, website,
+     * batch, industry, tags, locations, team size and status. `total` is the directory's own count
+     * for the filters, so a script can prove it holds the whole list: 100 rows a call unless
+     * `limit` (up to 1000) says otherwise, and `after: coverage.nextCursor` reads the rest, past
+     * 1,000 too. THROWS on a filter value the directory does not have, naming the ones it does.
+     * Example: listCompanies({ industry: "Fintech", batch: "W24", limit: 1000 }).
+     */
+    listCompanies(filters?: YCombinatorCompanyFilters): Promise<YCombinatorCompanyList>;
 
     /**
      * Full-text searches the YC Startup Library using the site's own public search key — title,

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 51af4ed5f1324784955212a8e661c5bec6754424d205205bed53980e9e649cb3
-// 8922 checked, 20 unchecked.
+// Manifest version: c7bbac68fc7231ab0042b0352bc01742eb45aedb8fd87096a760e592caa065b3
+// 8923 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "51af4ed5f1324784955212a8e661c5bec6754424d205205bed53980e9e649cb3",
+  "version": "c7bbac68fc7231ab0042b0352bc01742eb45aedb8fd87096a760e592caa065b3",
   "units": {
     "address_validation": {
       "defs": {
@@ -7730,9 +7730,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "web": "342c21ca954a80f8",
-        "news": "1185800db643bf05",
-        "discussions": "b296bda8f1ef2862"
+        "web": "2f84bc962a58b001",
+        "news": "91e69f3f8f3ac9e0",
+        "discussions": "8cd6df9e7394e060"
       }
     },
     "sheds": {
@@ -313664,6 +313664,143 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.ycombinator": {
       "defs": {
+        "YCombinatorCompanyFilters": {
+          "k": "object",
+          "props": [
+            {
+              "name": "batch",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "industry",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "tag",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "region",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "status",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "hiring",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "topCompany",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "nonprofit",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "YCombinatorSearchArgs": {
           "k": "object",
           "props": [
@@ -313703,6 +313840,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listCompanies": [
+          {
+            "name": "filters",
+            "schema": {
+              "k": "ref",
+              "name": "YCombinatorCompanyFilters"
+            },
+            "optional": true
+          }
+        ],
         "search": [
           {
             "name": "query",
@@ -313723,9 +313870,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getArticle": "e46d73d740e92075",
-        "getBlogPost": "fbe55d1d2e621b0c",
-        "search": "96968efd96d5b338"
+        "getArticle": "9bf51cf3a0213742",
+        "getBlogPost": "72b64d48a2ae7690",
+        "listCompanies": "74afb06a059adfcb",
+        "search": "fcf897a2c63e57e1"
       }
     },
     "providers.yellowdoorlets_co_uk": {

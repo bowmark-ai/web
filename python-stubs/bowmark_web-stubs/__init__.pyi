@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 51af4ed5f1324784955212a8e661c5bec6754424d205205bed53980e9e649cb3
-# 103 capabilities, 1396 providers, 8922 typed functions, 20 refused.
+# Manifest version: c7bbac68fc7231ab0042b0352bc01742eb45aedb8fd87096a760e592caa065b3
+# 103 capabilities, 1396 providers, 8923 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -149335,6 +149335,56 @@ class Prv_ycombinator_YCombinatorBlogPost_Out(TypedDict):
     url: str
     warnings: list[str]
 
+class Prv_ycombinator_YCombinatorCompanyFilters_In(TypedDict):
+    batch: NotRequired[str | Sequence[str]]
+    industry: NotRequired[str | Sequence[str]]
+    tag: NotRequired[str | Sequence[str]]
+    region: NotRequired[str | Sequence[str]]
+    status: NotRequired[str | Sequence[str]]
+    hiring: NotRequired[bool]
+    topCompany: NotRequired[bool]
+    nonprofit: NotRequired[bool]
+    query: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_ycombinator_YCombinatorCompanyList_Out(TypedDict):
+    total: float
+    companies: list[Prv_ycombinator_YCombinatorCompany_Out]
+    coverage: Prv_ycombinator_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_ycombinator_YCombinatorCompany_Out(TypedDict):
+    id: float
+    name: str
+    slug: str
+    url: str
+    website: str | None
+    oneLiner: str | None
+    description: str | None
+    batch: str | None
+    status: str | None
+    industry: str | None
+    industries: list[str]
+    tags: list[str]
+    regions: list[str]
+    locations: str | None
+    teamSize: float | None
+    stage: str | None
+    hiring: bool
+    topCompany: bool
+    nonprofit: bool
+    formerNames: list[str]
+    logoUrl: str | None
+
+class Prv_ycombinator_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_ycombinator_YCombinatorSearchArgs_In(TypedDict):
     query: str
     after: NotRequired[str]
@@ -154066,17 +154116,17 @@ class Cap_search(Protocol):
     over news coverage, with real publication dates and the outlet's name. `web` asks Google
     first (through Serper, a metered key charged to your account, then through Startpage,
     free), then Bing, then DuckDuckGo; `engine` says which answered. `news` is Bing, with
-    DuckDuckGo's news search asked only to confirm a zero. When every engine fails it
-    throws, and never reports an outage as zero results. Two things Bing cannot do, measured
-    on `web`: it never returns an empty list even when nothing matches — including for a
-    long-tail query it has nothing confident to say about, e.g. an obscure company name plus
-    "pricing" — and it ignores search operators like site:. `warnings` now flags the extreme
-    case of the first — every returned row sharing not one word with the query, or every row
-    matching only a generic word like "pricing" while the name you searched for is absent
-    from all of them — but a partially-relevant substitution is not caught. A THIRD limit,
-    measured 2026-09-11 and the one that hits ordinary research: it answers a MULTI-WORD
-    query by reducing it to the single most popular word in it and returning that word's
-    results — "React useEffect dependency array" comes back as React's homepage — and
+    Google News and then DuckDuckGo's news search asked only about a zero. When every engine
+    fails it throws, and never reports an outage as zero results. Two things Bing cannot do,
+    measured on `web`: it never returns an empty list even when nothing matches — including
+    for a long-tail query it has nothing confident to say about, e.g. an obscure company
+    name plus "pricing" — and it ignores search operators like site:. `warnings` now flags
+    the extreme case of the first — every returned row sharing not one word with the query,
+    or every row matching only a generic word like "pricing" while the name you searched for
+    is absent from all of them — but a partially-relevant substitution is not caught. A
+    THIRD limit, measured 2026-09-11 and the one that hits ordinary research: it answers a
+    MULTI-WORD query by reducing it to the single most popular word in it and returning that
+    word's results — "React useEffect dependency array" comes back as React's homepage — and
     quoting, shortening or site-scoping the query does not change it. `warnings` now flags
     five shapes. Four read the words: no returned row sharing a word with the query, every
     row matching only a generic word like "pricing", or fewer than half the query's subject
@@ -154089,10 +154139,11 @@ class Cap_search(Protocol):
     answers nothing for an OR-joined or more-than-three-term query, so when one comes back
     empty Bowmark asks each OR-alternative separately, cut to its first three words, and a
     warning names the words the rows were not filtered by; a zero on a short query is asked
-    once more on a fresh exit, and one that stays zero is checked against DuckDuckGo's news
-    search: its stories are returned when it has some (`engine` says "duckduckgo"), a zero
-    both agree on is a plain empty answer with an advisory line, and only a zero it could
-    not confirm carries a retry warning.
+    once more on a fresh exit, and one that stays zero is checked against Google News, then
+    DuckDuckGo's news search: stories about the query are returned when one has some
+    (`engine` says "google_news" or "duckduckgo"), a zero they agree on is a plain empty
+    answer with an advisory line, and only a zero neither could settle carries a retry
+    warning.
     """
 
     async def web(self, query: str | Cap_search_web_query_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchWebResult_Out:
@@ -154163,18 +154214,22 @@ class Cap_search(Protocol):
         what a thin or throttled response looks like. Measured 2026-09-08: five identical calls
         for one query on one route inside ten seconds returned 4, 3, 2, 3 and 0 rows, and two
         exits disagreed (0 against 3) on that query in the same minute. So a zero is checked
-        against a second source, DuckDuckGo's news search, before it is answered: when that has
-        stories carrying every word of your query in the headline or summary, and none you
-        excluded with `-word`, they are returned (`engine` says "duckduckgo" and a warning line
-        names it; its stories about something else are left out), when both return none the
-        answer is an empty list with one advisory line saying two sources agree (never for a
-        query with OR, quotes or an operator, whose zero there proves nothing), and only a zero
-        the second source could not confirm arrives carrying a retry warning. Keep queries to
-        2–3 words: the feed answers nothing for an OR-joined or more-than-three-term query, so
-        Bowmark asks each alternative cut to its first three words instead and names the words
-        it dropped; separate short calls give you control over which words are kept. One page at
-        a time: `coverage.nextCursor` passed back as `after` reads the next one from the engine
-        that answered.
+        before it is answered, against Google News and, where that settles nothing, DuckDuckGo's
+        news search. Stories one of them has ABOUT your query are returned: `engine` says
+        "google_news" or "duckduckgo" and a warning line names it. Google News matches the
+        article's whole text, so only its stories whose HEADLINE names your subject are given,
+        without a summary (`snippet` is null), and `url` is the outlet's own address, or Google
+        News' link where that was not had in time (read.page opens both). When Google News has
+        none either, or only articles that mention the words in passing, the answer is an empty
+        list with one advisory line saying so (and how many articles only mention them, with the
+        call that lists them). Only a zero neither could settle arrives carrying a retry
+        warning. Write names with their capitals ("IC System", "Tenzo AI"): that is how a
+        headline about them is told from one that only shares a word. Keep queries to 2–3 words:
+        the feed answers nothing for an OR-joined or more-than-three-term query, so Bowmark asks
+        each alternative cut to its first three words instead and names the words it dropped;
+        separate short calls give you control over which words are kept. One page at a time:
+        `coverage.nextCursor` passed back as `after` reads the next one from the engine that
+        answered.
         """
 
     async def discussions(self, product: str | Cap_search_discussions_product_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchDiscussionsResult_Out:
@@ -218498,7 +218553,9 @@ class Prv_yargitay(Protocol):
 class Prv_ycombinator(Protocol):
     """Y Combinator's own site (ycombinator.com) — reads one Startup Library article or blog
     post by its URL/slug (application and interview guidance, fundraising, pitching,
-    growth), and full-text searches the library with the site's own public search key.
+    growth), and full-text searches the library with the site's own public search key. Also
+    lists the YC company directory: startups by batch, industry, tag, region or status, with
+    the directory's own total.
     """
 
     async def getArticle(self, url: str, /) -> Prv_ycombinator_YCombinatorArticle_Out:
@@ -218515,6 +218572,19 @@ class Prv_ycombinator(Protocol):
         date, and the flattened body text in document order. THROWS on a
         missing/invalid/off-site url and on a dead or renamed slug. Example:
         getBlogPost("tips-for-yc-interviews").
+        """
+
+    async def listCompanies(self, filters: Prv_ycombinator_YCombinatorCompanyFilters_In | None = None, /) -> Prv_ycombinator_YCombinatorCompanyList_Out:
+        """Lists the companies in Y Combinator's company directory (ycombinator.com/companies) that
+        match every filter given: `batch` ("Winter 2024" or "W24"), `industry` ("Fintech"),
+        `tag` ("AI"), `region`, `status` ("Active"), `hiring`, `topCompany`, `nonprofit` and a
+        free-text `query`; an array in one filter means any of them. Each row has name,
+        one-liner, website, batch, industry, tags, locations, team size and status. `total` is
+        the directory's own count for the filters, so a script can prove it holds the whole
+        list: 100 rows a call unless `limit` (up to 1000) says otherwise, and `after:
+        coverage.nextCursor` reads the rest, past 1,000 too. THROWS on a filter value the
+        directory does not have, naming the ones it does. Example: listCompanies({ industry:
+        "Fintech", batch: "W24", limit: 1000 }).
         """
 
     async def search(self, query: str | Prv_ycombinator_YCombinatorSearchArgs_In, /) -> list[Prv_ycombinator_YCombinatorSearchHit_Out]:
