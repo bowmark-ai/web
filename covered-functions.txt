@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,669 sites, generated 2026-12-31.
+# Every website Bowmark covers and the functions it has: 186,670 sites, generated 2026-12-31.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -15757,7 +15757,6 @@
 1001-store-online.myshopify.com	a9af6443
 10013f-3.myshopify.com	a9af6443
 1001coques.fr	a8234137
-1001cosmetice.ro	357f4ac8
 1001extension.myshopify.com	a9af6443
 1001organic.myshopify.com	a9af6443
 1001remedies.myshopify.com	a9af6443
@@ -59654,6 +59653,7 @@ autorox.ai	d4328d3f
 autorrautomocion.com	bbc58b40
 autorust.com	bb34c1bd
 autoscheibenwischer24.com	bbc58b40
+autoselecta.com	da39a3ee
 autosensenh.com	fdedad1a
 autosheet.com	63392c18
 autosign.myshopify.com	a9af6443
@@ -107211,6 +107211,7 @@ hotelovia.com	6710dae2
 hotelprint.eu	bb34c1bd
 hotelproductsdirect.com.au	bbc58b40
 hotelroost.com	6e96fb94
+hotelscasa.com	da39a3ee
 hotelsousei-kurume.myshopify.com	a9af6443
 hotelsuppliesdepot.myshopify.com	a9af6443
 hotelsupplyfurniture.com	bb34c1bd
@@ -114089,7 +114090,7 @@ jozmakesquilts.myshopify.com	a9af6443
 jozp.com	f53c27f1
 jozyari.com	05a9bb9e
 jp-art-emporium.myshopify.com	a9af6443
-jp-clothing.com	bbc58b40
+jp-clothing.com	61e64875
 jp-killman.myshopify.com	a9af6443
 jp-kraemo.de	bbc58b40
 jp-musical.myshopify.com	a9af6443
