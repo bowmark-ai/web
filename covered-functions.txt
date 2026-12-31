@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,760 sites, generated 2026-12-31.
+# Every website Bowmark covers and the functions it has: 186,764 sites, generated 2026-12-31.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -52065,7 +52065,6 @@ aerostich.com	97e5c747
 aerotech.com	05a9bb9e
 aerovintage.com	05a9bb9e
 aerowheel.co	bb34c1bd
-aerquilt.com	e029e283
 aerre.co	a8234137
 aersf.com	bbc58b40
 aerus-10203.myshopify.com	a9af6443
@@ -83190,6 +83189,7 @@ diilaar.com	bb34c1bd
 diingu.app	7bed452b
 dijkmansmuziek.myshopify.com	a9af6443
 dikasports.com	bbc58b40
+diktio-kathigiton.net	da39a3ee
 dilanaedaltrestorie.it	bbc58b40
 dilanjewels.com	05a9bb9e
 dilaru-boutique.myshopify.com	a9af6443
@@ -85282,6 +85282,7 @@ drogo.in	97e5c747
 drogueriasanjorge.com	05a9bb9e
 drogueriasunoa.com	bbc58b40
 drogueriatacuba.com	bbc58b40
+droit.org	da39a3ee
 droldn.myshopify.com	a9af6443
 droledemonsieur.com	a8234137
 dromgooles.com	a8234137
@@ -103694,6 +103695,7 @@ hardwarebox.com.au	bbc58b40
 hardwarebydesign.com	bbc58b40
 hardwareheaven.ie	bb34c1bd
 hardwareireland.ie	bb34c1bd
+hardwareresources.com	da39a3ee
 hardwareshopindia.com	a9af6443
 hardwaresource.com	bbc58b40
 hardwarespecialist.com.sg	a8234137
@@ -128332,6 +128334,7 @@ mayflower-wholesale.myshopify.com	a9af6443
 mayflower.dk	fc552df4
 mayflyoutdoors.com	bbc58b40
 mayhanindustries.com	bb34c1bd
+mayhemcollectables.com.au	da39a3ee
 mayhillfarm.myshopify.com	a9af6443
 mayicarles.myshopify.com	a9af6443
 mayimarts.myshopify.com	a9af6443
@@ -135480,7 +135483,6 @@ nadine-karen-design-handmade.myshopify.com	a9af6443
 nadine-rupp-ruppografie.myshopify.com	a9af6443
 nadinemerabi.com	a8234137
 nadinlenceria.com	06f08d57
-nadorine.com	97e5c747
 nadri.com	bbc58b40
 nadsunder.com	bbc58b40
 nae-vegan.com	bbc58b40
@@ -158806,6 +158808,7 @@ scentimental.co.za	61e64875
 scentingsecrets.com	bbc58b40
 scentira.in	bbc58b40
 scento.com	f68cc1a7
+scentoparfum.ro	da39a3ee
 scentora-fragrance.com	bbc58b40
 scentoria.co.in	bbc58b40
 scentperfumes.mx	06f08d57
@@ -159213,6 +159216,7 @@ scrt.onl	a8234137
 scrub-supply.com	bbc58b40
 scrubber.africa	bb34c1bd
 scrubdaddymx.myshopify.com	a9af6443
+scrubsandbeyond.com	da39a3ee
 scrubsy.co.in	bbc58b40
 scrumbles.co.uk	bbc58b40
 scrumptious-wicks.myshopify.com	a9af6443
@@ -172097,7 +172101,6 @@ teacherabc.com	bbc58b40
 teacherbae.myshopify.com	a9af6443
 teacherresourcecabin.com	bb34c1bd
 teachers-of-color-matter.myshopify.com	a9af6443
-teachersgram.com	e029e283
 teachershelpteachers.in	bb34c1bd
 teachersparadise.com	05a9bb9e
 teacherspayteachers.com	f6b27836
@@ -172446,6 +172449,7 @@ tedishop.vn	05a9bb9e
 tedlassostorerichmond.com	bbc58b40
 tednugent.com	bbc58b40
 tedom.com	05a9bb9e
+tedooo.com	da39a3ee
 teds.com.au	a8234137
 tedsa.com	05a9bb9e
 tedsbikeshop.com.au	bb34c1bd
@@ -184136,7 +184140,6 @@ veedubfamily.org	bb34c1bd
 veefind.com	05a9bb9e
 veehabeauty.com	bbc58b40
 veejoy.de	f7013539
-veeralai.com	e029e283
 veerclothings.com	bbc58b40
 veeremedies.com	bb34c1bd
 veerkamponline.com	bbc58b40
@@ -184355,6 +184358,7 @@ venim.com	bbc58b40
 venissacintl.myshopify.com	a9af6443
 veniston.co.uk	bb34c1bd
 venitz.myshopify.com	a9af6443
+venividigoz.com	da39a3ee
 venizli.com	05a9bb9e
 venkavinka.myshopify.com	a9af6443
 venndelo.com	d4328d3f

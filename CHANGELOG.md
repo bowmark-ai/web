@@ -7,6 +7,273 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.181.0 (2026-12-31)
+
+**Websites**
+
+- +14 websites, +905 functions, -6 websites, -2,398 functions. 186,764 websites and 2,121,261 functions in all.
+
+Added:
+
+- 11 websites, functions not listed yet:
+  - cinarotoparca.com
+  - diktio-kathigiton.net
+  - donezz.com
+  - droit.org
+  - hardwareresources.com
+  - mayhemcollectables.com.au
+  - outdoorandcountry.co.uk
+  - scentoparfum.ro
+  - scrubsandbeyond.com
+  - tedooo.com
+  - venividigoz.com
+- constant-k.com: `account_status`, `buy_plan`, `claim_account`, `list_plans`, `open_account`, `pay_order`, `read_doc`, `search_docs`, `send_transaction`, `solana_rpc`, `swap_to_usdc`
+- compareaprice.co.uk: `get_price_summary`, `search_products`
+- dames.ro: `search_products`
+
+Changed:
+
+- 106 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 47brand.com
+  - 9shineslabel.com
+  - andypola.com
+  - animeal.in
+  - august.com
+  - bananabenz.it
+  - baretraps.com
+  - bathmatedirect.com
+  - bathroomoutlet.ie
+  - batteryhookup.com
+  - bentoandco.com
+  - blackberrysmoke.com
+  - blakelyclothing.com
+  - blurams.com
+  - boldies.com.br
+  - boutique-spiderman.fr
+  - brightbean.com
+  - buchmaedchen.de
+  - catandthefiddle.com
+  - cepax.com
+  - coitonic.com
+  - converse.co.jp
+  - ditto-holic.com
+  - djoon.de
+  - dockers.com
+  - easy-sticks.de
+  - elights.co.uk
+  - elizabetta.net
+  - ellegems.nl
+  - emarinella.eu
+  - etq-amsterdam.com
+  - evidentwellness.co
+  - femmella.com
+  - fentybeauty.com
+  - fishingmax-webshop.jp
+  - franklymydearstore.com
+  - gabriella.pl
+  - gelacy.app
+  - german-car-accessories.com
+  - gracejewelryco.com
+  - gracestore.pk
+  - guesswatches.com
+  - hepha.com
+  - hermanshome.com
+  - hitpointpress.com
+  - homeland.ie
+  - independanceclub.com
+  - juicycouture.com
+  - kijimaru.jp
+  - klebewurm.de
+  - koalababycare.com
+  - krazycaterpillar.com
+  - lapp.com.ph
+  - lastgasp.com
+  - litespeed.com
+  - lovesalve.com
+  - mackandrex.com
+  - macromike.com.au
+  - maison-keeoz.com
+  - mirai-skin.com
+  - modernfurniture-outlet.com
+  - moonmirror.co
+  - morepowertuning.com
+  - mqs.co.uk
+  - my-harry.de
+  - myvseebox.net
+  - nalishop.it
+  - nankinhobby.com
+  - ninewestmexico.com
+  - nitori.co.th
+  - noctirune.com
+  - palm.com
+  - parijatstore.com
+  - piccolosgastronomia.com
+  - plumbingoverstock.com
+  - popgoesthemonkey.com
+  - pristine.jp
+  - proteincompany.fi
+  - puffweiserstore.com
+  - qwertycases.com
+  - rcpitlane.com
+  - realdick.com
+  - retrosupply.co
+  - rheabeauty.com
+  - rmkv.com
+  - rovebrand.com
+  - sapporo.co.il
+  - saya.pk
+  - shawnryanshow.com
+  - shengliroadmarket.com
+  - shopcurls.com
+  - snackfully.co.uk
+  - subispeed.com
+  - sundarisilks.com
+  - sweetfurniture.com
+  - tamex.mx
+  - teamprostandard.ca
+  - theuzzle.com
+  - touti.com.br
+  - vonili.com
+  - wanbo.cn
+  - womierkeyboard.com
+  - z-ram.net
+  - zanducare.com
+  - zephyeer.com
+  - zielinskiandrozen.com
+- 39 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - albes.com
+  - alessi.com
+  - alicelanehome.com
+  - barbellapparel.com
+  - bioethanol-kamin-shop.de
+  - board-worx.com
+  - bonnersmusic.co.uk
+  - cherryla.com
+  - cocktailkingdom.com
+  - coffsmetalworks.com.au
+  - comfrt.com
+  - curvy.com.au
+  - davidstea.com
+  - decoratingcentreonline.co.uk
+  - directsewing.co.nz
+  - discstore.com
+  - elitehomefd.com
+  - everywear.co.il
+  - fasthouse.com
+  - funky-buddha.com
+  - gratiapearl.com
+  - keenfootwear.com
+  - levelupstore.co.za
+  - lockhartsauthentic.com
+  - luminesy.com
+  - meeq.com.au
+  - mineperfumelab.com
+  - pichintun.com
+  - popfigures.com
+  - poundametre.com
+  - powersports.in
+  - projerseysports.com
+  - rdrgiftsdecor.com
+  - sixzeropickleball.com
+  - skobox.dk
+  - soley.com.tr
+  - theconranshop.com
+  - thefreedomstate.com.au
+  - yardbird.com
+- 25 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 18gshop.com
+  - armotechusa.shop
+  - basedodici.com
+  - beosadia.com
+  - bspart.com
+  - bumpsuit.co
+  - develey.de
+  - elettrovillage.it
+  - freez.com.au
+  - ilovelinen.com.au
+  - lavishalice.ca
+  - liquiddeath.com
+  - luckyhemp.de
+  - luvland.co.za
+  - miniso.pk
+  - newlivingstyle.com
+  - numerounojeanswear.com
+  - nybookshub.shop
+  - pensachi.com
+  - quadlockcase.co.uk
+  - sambazon.com
+  - stilclassics.com
+  - tgtluxe.com
+  - warriorworld.in
+  - zerotracegpt.com
+- 10 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - bespokepress.com.au
+  - calibre.com.au
+  - cardzone.es
+  - concretecountertopsolutions.com
+  - ielder.asia
+  - kernowmodelrailcentre.com
+  - orvis.co.uk
+  - sparklecastle.com
+  - transitionaldesign.net
+  - uslazyoaf.com
+- 5 websites, each changed `addToCart`, `removeFromCart`:
+  - bringit.com.br
+  - cbh.bio
+  - ditur.no
+  - dnsmadeeasy.com
+  - pnevmatike.com
+- 3 websites, each added `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`:
+  - kaafmeem.com
+  - malqurashisa.com
+  - reefperfumes.com
+- 3 websites, each changed `catalog-brand-list`:
+  - cardial.sa
+  - ladoun.com
+  - take-card.com
+- 2 websites, each removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - newtonbaby.com
+  - serenadiva.shop
+- crawlora.net: added `aceisrael_categories`, `aceisrael_category`, `aceisrael_category_products`, `aceisrael_filters`, `aceisrael_product`, `aceisrael_product_related`, `aceisrael_search`, `aceisrael_store`, `amazon_deals`, `amazon_product_offers`, `amazon_search_departments`, `amazon_search_filters`, `amazon_seller`, `amazon_seller_feedback`; changed `amazon_charts`, `amazon_charts_categories`, `amazon_product`, `amazon_search`, `amazon_suggest`; removed `aptoide_collections`, `aptoide_list`, `aptoide_reviews`, `aptoide_search`, `aptoide_similar`, `aptoide_store`, `aptoide_store_comments`, `aptoide_stores`, `aptoide_updates`, `aptoide_versions`, `arbeidsplassen_ad`, `arbeidsplassen_filters`, `arbeidsplassen_locations`, `arbeidsplassen_search`
+- audd.io: added `add_stream`, `buy_bonus_requests`, `create_renewal_payment`, `delete_stream`, `get_account_status`, `get_amount_owed`, `get_api_docs`, `get_api_token`, `get_billing_history`, `get_profile`, `get_stream_callback_url`, `get_usage_stats`, `list_plans`, `list_streams`, `make_api_request`, `recognize_song_from_url`, `rotate_api_token`, `set_stream_callback_url`, `subscribe_to_plan`, `update_stream_url`; removed `search_audd`
+- streetmachine.cl: added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- mailercloud.com: added `check_list_health`, `find_tools`, `get_email_preview`, `get_guide`, `list_app_steps`, `run_approval_tool`, `run_change_tool`, `run_read_tool`; changed `report_unsupported_task`; removed `activate_automation`, `add_domain`, `add_lists_to_campaign`, `add_sender`, `add_suppressions`, `analyze_campaign`, `analyze_latest_campaigns`, `audit_campaign_draft`, `batch_create_contacts`, `campaign_health_dashboard`, `check_campaign_content`, `check_sending_setup`, `clone_template`, `compare_campaigns`, `create_automation`, `create_brand_kit`, `create_campaign`, `create_contact`, `create_custom_field`, `create_dnd_email_template`, `create_image_upload_link`, `create_list`, `create_segment`, `create_tag`, `create_template`, `create_transactional_webhook`, `create_webhook`, `delete_automation`, `delete_brand_kit`, `delete_campaign`, `delete_contact`, `delete_custom_field`, `delete_domain`, `delete_list`, `delete_segment`, `delete_sender`, `delete_tag`, `delete_transactional_webhook`, `delete_webhook`, `detect_brand_kit`, `duplicate_automation`, `duplicate_campaign`, `edit_dnd_email`, `engagement_funnel`, `estimate_campaign_recipients`, `get_automation`, `get_best_practices`, `get_best_send_hours`, `get_brand_kit`, `get_brand_kit_options`, `get_campaign`, `get_campaign_clicks`, `get_campaign_domain_report`, `get_campaign_engagement_timeline`, `get_campaign_opens`, `get_campaign_unsubscribes`, `get_click_map`, `get_contact`, `get_domain`, `get_inbox_tracking`, `get_latest_placement_test`, `get_list_details`, `get_optimized_sending_report`, `get_placement_quota`, `get_placement_test`, `get_segment`, `get_template`, `get_transactional_webhook`, `get_unsubscribe_page`, `get_verification_results`, `get_verification_status`, `get_webhook`, `list_automations`, `list_brand_kits`, `list_campaigns`, `list_contact_lists`, `list_contacts`, `list_custom_fields`, `list_domains`, `list_email_sections`, `list_placement_providers`, `list_placement_tests`, `list_reply_emails`, `list_segments`, `list_senders`, `list_suppressions`, `list_tags`, `list_template_categories`, `list_templates`, `list_testmail_groups`, `list_transactional_webhooks`, `list_verification_files`, `list_webforms`, `list_webhooks`, `pause_automation`, `pause_campaign`, `publish_automation`, `reactivate_suppression`, `remove_lists_from_campaign`, `remove_tag_from_contact`, `resubscribe_contact`, `resume_campaign`, `schedule_campaign`, `send_personalized_email`, `send_test_email`, `send_transactional_email`, `share_dns_records`, `start_placement_test`, `test_transactional_webhook`, `test_webhook`, `toggle_transactional_webhook`, `toggle_webhook`, `update_brand_kit`, `update_campaign`, `update_contact`, `update_custom_field`, `update_dnd_email_template`, `update_domain`, `update_list`, `update_segment`, `update_tag`, `update_template`, `update_transactional_webhook`, `update_unsubscribe_page`, `update_webhook`, `upload_image`, `upload_image_from_link`, `upload_verification_file`, `upsert_contact`, `verify_domain`, `verify_emails`
+- easy-peasy.ai: added `edit_video`, `extend_video`, `generate_dialogue`, `generate_music`, `generate_sound_effect`, `generate_talking_video`, `get_audio`, `get_guide`, `get_upload`, `get_usage`, `list_media`, `list_models`, `remove_background`, `request_upload`, `send_feedback`, `upload_file`, `upscale_image`, `upscale_video`; changed `display_media`, `generate_image`, `generate_speech`, `generate_text`, `generate_video`, `get_image`, `get_transcription`, `get_video`, `list_templates`, `list_voices`, `transcribe_audio`
+- faceless.so: added `faceless_change_voice`, `faceless_regenerate_video`; changed `faceless_buy_credits`, `faceless_buy_fast_track_video`, `faceless_cancel_post`, `faceless_change_edit`, `faceless_clean_audio`, `faceless_create_asset`, `faceless_create_caption_video`, `faceless_create_checkout_link`, `faceless_create_connect_link`, `faceless_create_series`, `faceless_create_video`, `faceless_create_video_from_audio`, `faceless_create_webhook`, `faceless_delete_series`, `faceless_delete_video`, `faceless_delete_webhook`, `faceless_edit_video`, `faceless_estimate`, `faceless_generate_series_episode`, `faceless_get_checkout_session`, `faceless_get_connect_link`, `faceless_get_credits`, `faceless_get_edit`, `faceless_get_render`, `faceless_get_series`, `faceless_get_video`, `faceless_get_video_captions`, `faceless_get_video_frames`, `faceless_get_video_status`, `faceless_list_assets`, `faceless_list_series_episodes`, `faceless_list_shots`, `faceless_list_videos`, `faceless_list_webhook_deliveries`, `faceless_mute_voice_range`, `faceless_place_images`, `faceless_post_now`, `faceless_publish_post`, `faceless_redo_shot`, `faceless_render_video`, `faceless_schedule_post`, `faceless_select_video_thumbnail`, `faceless_set_cover`, `faceless_set_video_captions`, `faceless_sound_report`, `faceless_test_webhook`, `faceless_update_series`, `faceless_update_video`, `faceless_upload_image`
+- nowfound.app: added `find_alternatives`; changed `get_product`, `search_products`
+- breakfinder.surf: added `get_skate_session`, `list_skate_sessions`
+- fabindia.com: added `getArticle`, `getBlog`, `getLocalization`, `getMetaobject`, `getNode`, `getPage`, `getShop`, `listLocations`, `listMenu`, `listMetaobjects`, `listNodes`, `listProductRecommendations`, `listProductTags`, `listProductTypes`, `read`, `searchArticles`, `searchBlogs`, `searchCollections`, `searchPages`, `searchPredictiveSearch`, `searchProducts`, `searchUrlRedirects`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- seatext.com: added `manage_crm`, `manage_hosted_pages`, `manage_leads`, `seatext_submit_linkedin_post`
+- unicum.gg: added `players_streamers`, `players_tanks`, `players_tanks_me`; changed `tournaments`
+- dutyfree.co.il: changed `addToCart`, `listBrandBubbles`, `removeFromCart`
+- sheikhmt.com: changed `catalog_lookup`, `catalog_search`, `get_product`, `lookup_catalog`, `search_catalog`
+- agensi.io: changed `edit_listing`, `submit_skill`
+- 6ix.com: changed `get_company_news_releases`, `get_latest_news_releases`, `get_news_release`
+- franksgreatoutdoors.com: changed `getAmGiftCardPreview`, `getAmGiftCardSetting`, `getAmRmaPolicy`, `getCachedCurrency`, `listAmbrandlist`, `listAmbrandslider`
+- deal.by: changed `getCompaniesCount`, `getContext`, `listDaysOfweek`
+- thecart.co.kr: changed `getGnbCategories`, `read`
+- deutsche-am.com: changed `getSeo`, `getTracking`, `listNavigation`
+- northern-label-systems.co.uk: changed `listAmMegaMenuTree`
+- soneda.com.br: changed `listCategories`, `listPartners`, `read`
+- vancranenbroek.com: changed `listFaqQuestions`, `listFolders`, `listPhysicalStores`, `listTweakwiseGuidedSellingSetups`, `listTweakwiseRecommendationPlacements`
+- sebastianfitzek.de: changed `listMediaItems`, `listMenuItems`, `listMenus`
+- lab65.fr: changed `listOrganisations`, `listPapers`
+- alchemyofsound.fr: changed `read`
+- veritahire.com: changed `save_search`, `search_live_jobs`
+- vciy.com: changed `vciy_audit_patch`, `vciy_mint_record`, `vciy_stage_deep_code_check`
+
+Removed:
+
+- 5 websites, each with `testcheckoutmcp20250101`:
+  - aerquilt.com
+  - giftlab.com
+  - liorveth.com
+  - teachersgram.com
+  - veeralai.com
+- nadorine.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.180.0 (2026-12-31)
 
 **Websites**
