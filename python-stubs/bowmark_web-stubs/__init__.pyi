@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e843e113fbf9aa216f32b62945abbecfbff616845109f4500d167eb1831d1e3c
-# 103 capabilities, 1396 providers, 8908 typed functions, 20 refused.
+# Manifest version: e694f96363f698ab299b4a344660c98a012936cdcb7ae36d6b0b68c44ad79d4c
+# 103 capabilities, 1396 providers, 8911 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -8516,6 +8516,70 @@ class Prv_alaskaair_AlaskaCity_Out(TypedDict):
     name: str
     code: str
     stations: list[Prv_alaskaair_AlaskaCity_Out]
+
+Prv_alaskaair_AlaskaSearchFaresArgs_In = TypedDict(
+    "Prv_alaskaair_AlaskaSearchFaresArgs_In",
+    {
+    "origin": str,
+    "destination": str,
+    "depart": str,
+    "return": NotRequired[str],
+    "travelers": NotRequired[float],
+    "nonstopOnly": NotRequired[bool],
+    "limit": NotRequired[float],
+    "page": NotRequired[float],
+    },
+)
+
+class Prv_alaskaair_AlaskaFaresPage_Out(TypedDict):
+    results: list[Prv_alaskaair_AlaskaFareRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    origin: str
+    destination: str
+    departDate: str
+    returnDate: str | None
+    travelers: float
+    url: str
+
+class Prv_alaskaair_AlaskaFareRow_Out(TypedDict):
+    flight: str
+    depart: str
+    arrive: str
+    durationMinutes: float | None
+    stops: float
+    legs: list[Prv_alaskaair_AlaskaFlightLeg_Out]
+    returnLegs: list[Prv_alaskaair_AlaskaFlightLeg_Out]
+    fare: float | None
+    fareType: str | None
+    total: float | None
+    fares: list[Prv_alaskaair_AlaskaFareOption_Out]
+    companionEligible: bool | None
+    companionReason: str
+
+Prv_alaskaair_AlaskaFlightLeg_Out = TypedDict(
+    "Prv_alaskaair_AlaskaFlightLeg_Out",
+    {
+    "flight": str,
+    "from": str,
+    "to": str,
+    "depart": str,
+    "arrive": str,
+    "operatedBy": str,
+    "aircraft": str | None,
+    },
+)
+
+class Prv_alaskaair_AlaskaFareOption_Out(TypedDict):
+    type: str
+    perTraveler: float
+    total: float
+    refundable: bool
+    seatsLeft: float | None
+    mixedCabin: bool
 
 class Prv_alaskaair_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -52002,6 +52066,89 @@ class Prv_finn_no_FinnUnit_Out(TypedDict):
 class Prv_finn_no_FinnListing_Out_links_item_Out(TypedDict):
     title: str
     url: str
+
+class Prv_finn_no_FinnJobSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    location: NotRequired[str]
+    publishedToday: NotRequired[bool]
+    lat: NotRequired[float]
+    lon: NotRequired[float]
+    radiusMeters: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["newest"] | Literal["deadline"]]
+    page: NotRequired[float]
+
+class Prv_finn_no_FinnJobPage_Out(TypedDict):
+    results: list[Prv_finn_no_FinnJobRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    location: Prv_finn_no_FinnJobPage_Out_location_u0_Out | None
+    searchUrl: str
+    positionsCount: float
+
+class Prv_finn_no_FinnJobRow_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    jobTitle: str | None
+    company: str | None
+    location: str | None
+    positions: float | None
+    publishedAt: str | None
+    publishedAgo: str | None
+    deadline: str | None
+    lat: float | None
+    lon: float | None
+    logo: str | None
+
+class Prv_finn_no_FinnJobPage_Out_location_u0_Out(TypedDict):
+    id: str
+    name: str
+
+class Prv_finn_no_FinnItemSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    location: NotRequired[str]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    tradeType: NotRequired[Literal["for_sale"] | Literal["free"] | Literal["wanted"] | Literal["for_rent"]]
+    publishedToday: NotRequired[bool]
+    lat: NotRequired[float]
+    lon: NotRequired[float]
+    radiusMeters: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["newest"] | Literal["price_low"] | Literal["price_high"]]
+    page: NotRequired[float]
+
+class Prv_finn_no_FinnItemPage_Out(TypedDict):
+    results: list[Prv_finn_no_FinnItemRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    location: Prv_finn_no_FinnItemPage_Out_location_u0_Out | None
+    searchUrl: str
+
+class Prv_finn_no_FinnItemRow_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    price: float | None
+    tradeType: Literal["for_sale"] | Literal["free"] | Literal["wanted"] | Literal["for_rent"] | None
+    location: str | None
+    privateSeller: bool
+    shop: str | None
+    brand: str | None
+    publishedAt: str | None
+    publishedAgo: str | None
+    lat: float | None
+    lon: float | None
+    image: str | None
+
+class Prv_finn_no_FinnItemPage_Out_location_u0_Out(TypedDict):
+    id: str
+    name: str
 
 class Prv_fipe_FipePriceArgs_In(TypedDict):
     brand: NotRequired[str]
@@ -156074,9 +156221,10 @@ class Prv_akc_org(Protocol):
         """
 
 class Prv_alaskaair(Protocol):
-    """Alaska Airlines' own public data: resolve a city or airport to its station codes, list
-    every airport it books (and which it flies itself), read its current travel advisories,
-    and its enabled site features.
+    """Alaska Airlines' own public data: search flights and fares for a date with companion
+    fare eligibility, resolve a city or airport to its station codes, list every airport it
+    books (and which it flies itself), read its current travel advisories, and its enabled
+    site features.
     """
 
     async def getFeatures(self, /) -> list[str]:
@@ -156101,6 +156249,16 @@ class Prv_alaskaair(Protocol):
         """Alaska Airlines' own city/airport lookup: a city name or code ("Seattle", "SEA")
         resolves to metro groupings and their station codes, as the booking form does. An empty
         array means alaskaair.com matched nothing.
+        """
+
+    async def searchFares(self, args: Prv_alaskaair_AlaskaSearchFaresArgs_In, /) -> Prv_alaskaair_AlaskaFaresPage_Out:
+        """Search alaskaair.com flights and fares for a date: `{ origin: "SEA", destination: "SFO",
+        depart: "2027-01-12", return: "2027-01-13", travelers: 2 }` (leave out `return` for one
+        way). Each flight comes with its times, legs, lowest fare per traveler in USD, every
+        fare type, and companionEligible: whether Alaska's published companion fare (companion
+        discount) terms allow it. On a round trip a fare covers both ways with the cheapest
+        return, listed in returnLegs. The discounted companion price itself needs the
+        cardholder's own code and is not returned. Read only.
         """
 
     async def signup(self, args: Any, /) -> Prv_alaskaair_signup_return_u0_Out | Prv_alaskaair_signup_return_u1_Out | Prv_alaskaair_signup_return_u2_Out | Prv_alaskaair_signup_return_u3_Out:
@@ -175180,9 +175338,8 @@ class Prv_findmcp_app(Protocol):
         """
 
 class Prv_finn_no(Protocol):
-    """FINN Eiendom (finn.no), Norway's property listings. Search homes for sale or for rent,
-    holiday homes and plots by place, price, size and bedrooms, and read one listing in
-    full. Property only: not FINN's second-hand goods, cars or jobs.
+    """FINN.no, Norway's classifieds. Search property for sale or rent and read one listing in
+    full, search job ads, and search second-hand goods (Torget). Not cars.
     """
 
     async def searchListings(self, args: Prv_finn_no_FinnSearchArgs_In | None = None, /) -> Prv_finn_no_FinnSearchPage_Out:
@@ -175195,6 +175352,16 @@ class Prv_finn_no(Protocol):
         """Read one finn.no property listing by finnkode or link: status (available, sold, let,
         removed), prices and fees in NOK, areas, viewings, facilities, description, images and a
         project's units.
+        """
+
+    async def searchJobs(self, args: str | Prv_finn_no_FinnJobSearchArgs_In | None = None, /) -> Prv_finn_no_FinnJobPage_Out:
+        """Search job ads on finn.no by words and place: employer, place, deadline and link. 50 ads
+        a page.
+        """
+
+    async def searchMarketplace(self, args: str | Prv_finn_no_FinnItemSearchArgs_In | None = None, /) -> Prv_finn_no_FinnItemPage_Out:
+        """Search second-hand goods on FINN Torget by words, place, price and ad type (for sale,
+        free, wanted). About 50 ads a page, prices in NOK.
         """
 
 class Prv_fipe(Protocol):

@@ -1,5 +1,5 @@
 {
-  "version": "e843e113fbf9aa216f32b62945abbecfbff616845109f4500d167eb1831d1e3c",
+  "version": "e694f96363f698ab299b4a344660c98a012936cdcb7ae36d6b0b68c44ad79d4c",
   "units": {
     "address_validation": {
       "defs": {
@@ -16834,6 +16834,67 @@
               "optional": false
             }
           ]
+        },
+        "AlaskaSearchFaresArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "origin",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "destination",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "depart",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "return",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "travelers",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "nonstopOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -16859,6 +16920,16 @@
             "optional": false
           }
         ],
+        "searchFares": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AlaskaSearchFaresArgs"
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -16879,12 +16950,13 @@
         ]
       },
       "digests": {
-        "getFeatures": "1925fb8f349bf397",
-        "getTravelAdvisories": "d401739425eff2c9",
-        "listAirports": "afa7efe184d0a90a",
-        "searchCities": "e4b5fb5b90f17cb6",
-        "signup": "5dde17a2b99d001c",
-        "confirmSignup": "8b97da98c20db736"
+        "getFeatures": "8f5c61a91326b843",
+        "getTravelAdvisories": "8b542267392e4e6a",
+        "listAirports": "28864440166c8e22",
+        "searchCities": "c6a23ed5365ce0b9",
+        "searchFares": "0bb22d4a09a2a786",
+        "signup": "c2710eac0ca722bb",
+        "confirmSignup": "6dd8a0cbe3d42bdf"
       }
     },
     "providers.albertsons": {
@@ -105342,6 +105414,199 @@
             }
           ]
         },
+        "FinnItemSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "location",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "minPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "tradeType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "for_sale"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "free"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "wanted"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "for_rent"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "publishedToday",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "lat",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "lon",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "radiusMeters",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_low"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_high"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "FinnJobSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "location",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "publishedToday",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "lat",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "lon",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "radiusMeters",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "deadline"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "FinnSearchArgs": {
           "k": "object",
           "props": [
@@ -105549,11 +105814,49 @@
             },
             "optional": false
           }
+        ],
+        "searchJobs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "FinnJobSearchArgs"
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "searchMarketplace": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "FinnItemSearchArgs"
+                }
+              ]
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "searchListings": "1d84a989264f98aa",
-        "getListing": "b20cb6aca76ea317"
+        "searchListings": "f31ff0452a5d2179",
+        "getListing": "284d2a616860064d",
+        "searchJobs": "3cc86009065d0233",
+        "searchMarketplace": "2a91dfc2accbabec"
       }
     },
     "providers.fipe": {
