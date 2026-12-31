@@ -5,9 +5,9 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 07baf046adc5e8cff9061beba1166af45b8b64e0acaf6737ecdbb16a52369d5b
-// 103 capabilities, 1392 providers, 8924 typed functions, 20 refused.
-// 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
+// Manifest version: a6fc940a0f81e07caea933f0df2f0c9868584663d6d5e9159ba89ab25ee5bc18
+// 103 capabilities, 1392 providers, 8926 typed functions, 20 refused.
+// 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,270 sites under bowmark.sites, 684,107 functions, sharing 7,126 interface(s).
 //
 // REFUSED — these functions are real and callable, and their declared arguments
@@ -36773,6 +36773,18 @@ interface CanvaExport {
      * id. Needs the caller signed in to canva.com.
      */
     uploadAsset(imageUrl: string, name?: string, opts?: ConnectionOption): Promise<{ asset: { id: string; name: string }; warnings: string[] }>;
+
+    /**
+     * Imports a PDF, PowerPoint or Word file from a url as an editable Canva design and returns
+     * its id and edit link. Needs the caller signed in to canva.com.
+     */
+    importDesign(fileUrl: string, title?: string, opts?: ConnectionOption): Promise<{ designs: { id: string; editUrl: string }[]; warnings: string[] }>;
+
+    /**
+     * Turns on a view or edit link for one of the caller's designs that anyone holding it can open
+     * (or turns it off again) and returns the link. Needs the caller signed in to canva.com.
+     */
+    shareDesign(designId: string, access?: "view" | "edit" | "private", opts?: ConnectionOption): Promise<{ design: { id: string; access: "view" | "edit" | "private"; url: string | null }; warnings: string[] }>;
 
     /**
      * Moves a design or upload from one of the caller's folders into another; `fromFolderId` is
@@ -1320923,6 +1320935,7 @@ interface BowmarkProviders {
   essenceofcolour: BowmarkSite_0eb976ff.Unit;
   essencethemebold: BowmarkSite_0eb976ff.Unit;
   essencethemeclean: BowmarkSite_0eb976ff.Unit;
+  essenciagua: BowmarkSite_0eb976ff.Unit;
   essencial100tabus: BowmarkSite_0eb976ff.Unit;
   essencialnutrirtion: BowmarkSite_0eb976ff.Unit;
   essentialdentalservices: BowmarkSite_0eb976ff.Unit;
@@ -1351221,6 +1351234,7 @@ interface BowmarkProviders {
   thexcj: BowmarkSite_0eb976ff.Unit;
   theyamazakihome: BowmarkSite_0eb976ff.Unit;
   theymadethis: BowmarkSite_0eb976ff.Unit;
+  theyogamanlab: BowmarkSite_0eb976ff.Unit;
   theyourlifegym: BowmarkSite_0eb976ff.Unit;
   thez1: BowmarkSite_0eb976ff.Unit;
   thezenlounge: BowmarkSite_0eb976ff.Unit;
@@ -1353213,6 +1353227,7 @@ interface BowmarkProviders {
   usadumbrations: BowmarkSite_0eb976ff.Unit;
   usafh: BowmarkSite_0eb976ff.Unit;
   usagiou: BowmarkSite_0eb976ff.Unit;
+  usagundamstore: BowmarkSite_0eb976ff.Unit;
   usajudo: BowmarkSite_0eb976ff.Unit;
   usakitchen: BowmarkSite_0eb976ff.Unit;
   usakoalaeco: BowmarkSite_0eb976ff.Unit;
@@ -1355261,6 +1355276,7 @@ interface BowmarkProviders {
   winningwaysct: BowmarkSite_0eb976ff.Unit;
   winpacwinterlights: BowmarkSite_0eb976ff.Unit;
   winsorpilatessilver: BowmarkSite_0eb976ff.Unit;
+  winspace: BowmarkSite_0eb976ff.Unit;
   winstongoodfellow: BowmarkSite_0eb976ff.Unit;
   winstonwhite: BowmarkSite_0eb976ff.Unit;
   winswagstore: BowmarkSite_0eb976ff.Unit;
@@ -1357881,6 +1357897,7 @@ interface BowmarkProviders {
   "770motorsports": BowmarkSite_d237014c.Unit;
   "773grp": BowmarkSite_d237014c.Unit;
   "77figure": BowmarkSite_d237014c.Unit;
+  "797offroad": BowmarkSite_d237014c.Unit;
   "797performance": BowmarkSite_d237014c.Unit;
   "7artisans": BowmarkSite_d237014c.Unit;
   "7camicie": BowmarkSite_d237014c.Unit;
@@ -1357954,6 +1357971,7 @@ interface BowmarkProviders {
   aallandcreate: BowmarkSite_d237014c.Unit;
   aandfstore: BowmarkSite_d237014c.Unit;
   aanhangwagendirect: BowmarkSite_d237014c.Unit;
+  aapkipooja: BowmarkSite_d237014c.Unit;
   aaprintsupplyco: BowmarkSite_d237014c.Unit;
   aarahboutique: BowmarkSite_d237014c.Unit;
   aaravelectronics: BowmarkSite_d237014c.Unit;
@@ -1358055,6 +1358073,7 @@ interface BowmarkProviders {
   acegolfs: BowmarkSite_d237014c.Unit;
   acemagic: BowmarkSite_d237014c.Unit;
   acemetaphor: BowmarkSite_d237014c.Unit;
+  acerstore: BowmarkSite_d237014c.Unit;
   acesefi: BowmarkSite_d237014c.Unit;
   aceso: BowmarkSite_d237014c.Unit;
   acharyapanchakarma: BowmarkSite_d237014c.Unit;
@@ -1358681,6 +1358700,7 @@ interface BowmarkProviders {
   alloyapparel: BowmarkSite_d237014c.Unit;
   alloywheelshop: BowmarkSite_d237014c.Unit;
   allpadlocks: BowmarkSite_d237014c.Unit;
+  allparts: BowmarkSite_d237014c.Unit;
   allpondsolutions: BowmarkSite_d237014c.Unit;
   allpowersukraine: BowmarkSite_d237014c.Unit;
   allprintheads: BowmarkSite_d237014c.Unit;
@@ -1358898,6 +1358918,7 @@ interface BowmarkProviders {
   amazitshop: BowmarkSite_d237014c.Unit;
   amazonsurf: BowmarkSite_d237014c.Unit;
   ambapress: BowmarkSite_d237014c.Unit;
+  ambela: BowmarkSite_d237014c.Unit;
   amberizon: BowmarkSite_d237014c.Unit;
   amberjack: BowmarkSite_d237014c.Unit;
   ambermarieandcompany: BowmarkSite_d237014c.Unit;
@@ -1358912,6 +1358933,7 @@ interface BowmarkProviders {
   amcfurniture: BowmarkSite_d237014c.Unit;
   amctheatresshop: BowmarkSite_d237014c.Unit;
   amdiscountfurniture: BowmarkSite_d237014c.Unit;
+  amecla: BowmarkSite_d237014c.Unit;
   amedei: BowmarkSite_d237014c.Unit;
   ameena: BowmarkSite_d237014c.Unit;
   amefa: BowmarkSite_d237014c.Unit;
@@ -1358922,6 +1358944,7 @@ interface BowmarkProviders {
   amely: BowmarkSite_d237014c.Unit;
   ameoro: BowmarkSite_d237014c.Unit;
   ameparis: BowmarkSite_d237014c.Unit;
+  americadecali: BowmarkSite_d237014c.Unit;
   americanadecolchones: BowmarkSite_d237014c.Unit;
   americanapipedream: BowmarkSite_d237014c.Unit;
   americanautowire: BowmarkSite_d237014c.Unit;
@@ -1359156,6 +1359179,7 @@ interface BowmarkProviders {
   animalkingdoms: BowmarkSite_d237014c.Unit;
   animalpak: BowmarkSite_d237014c.Unit;
   animalstore: BowmarkSite_d237014c.Unit;
+  animamundiherbals: BowmarkSite_d237014c.Unit;
   animateimagedemostore: BowmarkSite_d237014c.Unit;
   animateusaonlineshop: BowmarkSite_d237014c.Unit;
   animationprorvs: BowmarkSite_d237014c.Unit;
@@ -1359411,6 +1359435,7 @@ interface BowmarkProviders {
   apro: BowmarkSite_d237014c.Unit;
   apsshield: BowmarkSite_d237014c.Unit;
   apssupply: BowmarkSite_d237014c.Unit;
+  apstory: BowmarkSite_d237014c.Unit;
   apsuppre: BowmarkSite_d237014c.Unit;
   apteekki360: BowmarkSite_d237014c.Unit;
   apteekkiplus: BowmarkSite_d237014c.Unit;
@@ -1359472,6 +1359497,7 @@ interface BowmarkProviders {
   arcadenoe: BowmarkSite_d237014c.Unit;
   arccaptain: BowmarkSite_d237014c.Unit;
   arccosgolf: BowmarkSite_d237014c.Unit;
+  archambault: BowmarkSite_d237014c.Unit;
   archanashahofficial: BowmarkSite_d237014c.Unit;
   archerscoffee: BowmarkSite_d237014c.Unit;
   archerykart: BowmarkSite_d237014c.Unit;
@@ -1359562,6 +1359588,7 @@ interface BowmarkProviders {
   arks: BowmarkSite_d237014c.Unit;
   arktis: BowmarkSite_d237014c.Unit;
   arktisquelle: BowmarkSite_d237014c.Unit;
+  arlaya: BowmarkSite_d237014c.Unit;
   arlenness: BowmarkSite_d237014c.Unit;
   arlento: BowmarkSite_d237014c.Unit;
   arlingtonpower: BowmarkSite_d237014c.Unit;
@@ -1360084,6 +1360111,7 @@ interface BowmarkProviders {
   autofinesse: BowmarkSite_d237014c.Unit;
   autofull: BowmarkSite_d237014c.Unit;
   autofxmart: BowmarkSite_d237014c.Unit;
+  autoglam: BowmarkSite_d237014c.Unit;
   autohaux: BowmarkSite_d237014c.Unit;
   autohubshop: BowmarkSite_d237014c.Unit;
   autoid: BowmarkSite_d237014c.Unit;
@@ -1360363,6 +1360391,7 @@ interface BowmarkProviders {
   badlands: BowmarkSite_d237014c.Unit;
   badlandsgear: BowmarkSite_d237014c.Unit;
   badlinesgoodtimes: BowmarkSite_d237014c.Unit;
+  badmintonhq: BowmarkSite_d237014c.Unit;
   badsheepyarn: BowmarkSite_d237014c.Unit;
   badsneakersjp: BowmarkSite_d237014c.Unit;
   badworkwear: BowmarkSite_d237014c.Unit;
@@ -1360443,6 +1360472,7 @@ interface BowmarkProviders {
   balega: BowmarkSite_d237014c.Unit;
   balibaris: BowmarkSite_d237014c.Unit;
   balibeansindonesia: BowmarkSite_d237014c.Unit;
+  balicare: BowmarkSite_d237014c.Unit;
   balikobottechsupport: BowmarkSite_d237014c.Unit;
   balitheme: BowmarkSite_d237014c.Unit;
   balkantrendshop: BowmarkSite_d237014c.Unit;
@@ -1360589,7 +1360619,9 @@ interface BowmarkProviders {
   barproducts: BowmarkSite_d237014c.Unit;
   barraairguns: BowmarkSite_d237014c.Unit;
   barrelofbeads: BowmarkSite_d237014c.Unit;
+  barrinaled: BowmarkSite_d237014c.Unit;
   barrywang: BowmarkSite_d237014c.Unit;
+  bartesian: BowmarkSite_d237014c.Unit;
   bartlettman: BowmarkSite_d237014c.Unit;
   bartonperreira: BowmarkSite_d237014c.Unit;
   bartonwatchbands: BowmarkSite_d237014c.Unit;
@@ -1360928,6 +1360960,7 @@ interface BowmarkProviders {
   beisshoptomateros: BowmarkSite_d237014c.Unit;
   beistravel: BowmarkSite_d237014c.Unit;
   bejandaruwalla: BowmarkSite_d237014c.Unit;
+  bejuiceful: BowmarkSite_d237014c.Unit;
   bekacookware: BowmarkSite_d237014c.Unit;
   bekeon: BowmarkSite_d237014c.Unit;
   belamer: BowmarkSite_d237014c.Unit;
@@ -1361366,6 +1361399,7 @@ interface BowmarkProviders {
   billyfootwear: BowmarkSite_d237014c.Unit;
   billyj: BowmarkSite_d237014c.Unit;
   billystringsstore: BowmarkSite_d237014c.Unit;
+  biltwellinc: BowmarkSite_d237014c.Unit;
   bimani: BowmarkSite_d237014c.Unit;
   bimbivip: BowmarkSite_d237014c.Unit;
   bimmernetwork: BowmarkSite_d237014c.Unit;
@@ -1361807,6 +1361841,7 @@ interface BowmarkProviders {
   boandtee: BowmarkSite_d237014c.Unit;
   board: BowmarkSite_d237014c.Unit;
   boarderie: BowmarkSite_d237014c.Unit;
+  boardgamebliss: BowmarkSite_d237014c.Unit;
   boardgamegeekstore: BowmarkSite_d237014c.Unit;
   boardgamesdallas: BowmarkSite_d237014c.Unit;
   boardriders: BowmarkSite_d237014c.Unit;
@@ -1362298,6 +1362333,7 @@ interface BowmarkProviders {
   brewinggadgets: BowmarkSite_d237014c.Unit;
   brewout: BowmarkSite_d237014c.Unit;
   brewscuit: BowmarkSite_d237014c.Unit;
+  breyerhorses: BowmarkSite_d237014c.Unit;
   briangavindiamonds: BowmarkSite_d237014c.Unit;
   briannacannon: BowmarkSite_d237014c.Unit;
   brick: BowmarkSite_d237014c.Unit;
@@ -1362331,6 +1362367,7 @@ interface BowmarkProviders {
   brightminds: BowmarkSite_d237014c.Unit;
   brighton: BowmarkSite_d237014c.Unit;
   brightonbeautysupply: BowmarkSite_d237014c.Unit;
+  brightstarcomp: BowmarkSite_d237014c.Unit;
   brightswimwear: BowmarkSite_d237014c.Unit;
   briko: BowmarkSite_d237014c.Unit;
   brikum: BowmarkSite_d237014c.Unit;
@@ -1362825,6 +1362862,7 @@ interface BowmarkProviders {
   caffeborbone: BowmarkSite_d237014c.Unit;
   caffeinearmy: BowmarkSite_d237014c.Unit;
   cafishgrill: BowmarkSite_d237014c.Unit;
+  cafune: BowmarkSite_d237014c.Unit;
   cagelifecare: BowmarkSite_d237014c.Unit;
   cahoot: BowmarkSite_d237014c.Unit;
   cahootandsohi: BowmarkSite_d237014c.Unit;
@@ -1362955,6 +1362993,7 @@ interface BowmarkProviders {
   canadianprotein: BowmarkSite_d237014c.Unit;
   canadiensboutique: BowmarkSite_d237014c.Unit;
   canalesfurniture: BowmarkSite_d237014c.Unit;
+  canapuff: BowmarkSite_d237014c.Unit;
   canarystore: BowmarkSite_d237014c.Unit;
   canasups: BowmarkSite_d237014c.Unit;
   canautoperformance: BowmarkSite_d237014c.Unit;
@@ -1363342,6 +1363381,7 @@ interface BowmarkProviders {
   castroseis: BowmarkSite_d237014c.Unit;
   casualchic: BowmarkSite_d237014c.Unit;
   casualcompany: BowmarkSite_d237014c.Unit;
+  casualfurnitureworld: BowmarkSite_d237014c.Unit;
   caswellmassey: BowmarkSite_d237014c.Unit;
   caszoid: BowmarkSite_d237014c.Unit;
   catakor: BowmarkSite_d237014c.Unit;
@@ -1363500,6 +1363540,7 @@ interface BowmarkProviders {
   cervelo: BowmarkSite_d237014c.Unit;
   cerwinvega: BowmarkSite_d237014c.Unit;
   cesaregaspari: BowmarkSite_d237014c.Unit;
+  cesarsshop: BowmarkSite_d237014c.Unit;
   cestdujoly: BowmarkSite_d237014c.Unit;
   cestnormal: BowmarkSite_d237014c.Unit;
   cets: BowmarkSite_d237014c.Unit;
@@ -1363600,6 +1363641,7 @@ interface BowmarkProviders {
   chasecardtcg: BowmarkSite_d237014c.Unit;
   chasehaul: BowmarkSite_d237014c.Unit;
   chaserbrand: BowmarkSite_d237014c.Unit;
+  chasevalue: BowmarkSite_d237014c.Unit;
   chasingfireflies: BowmarkSite_d237014c.Unit;
   chasingpaper: BowmarkSite_d237014c.Unit;
   chatgptaicontentgenerator: BowmarkSite_d237014c.Unit;
@@ -1363825,6 +1363867,7 @@ interface BowmarkProviders {
   christmaslightsource: BowmarkSite_d237014c.Unit;
   christmasplace: BowmarkSite_d237014c.Unit;
   christmastraditions: BowmarkSite_d237014c.Unit;
+  christmasworld: BowmarkSite_d237014c.Unit;
   christopherandbanks: BowmarkSite_d237014c.Unit;
   christy: BowmarkSite_d237014c.Unit;
   christyng: BowmarkSite_d237014c.Unit;
@@ -1363896,6 +1363939,7 @@ interface BowmarkProviders {
   circleofsecurityinternational: BowmarkSite_d237014c.Unit;
   circleoftrust: BowmarkSite_d237014c.Unit;
   circuit: BowmarkSite_d237014c.Unit;
+  circuitcity: BowmarkSite_d237014c.Unit;
   circuitperformance: BowmarkSite_d237014c.Unit;
   circulon: BowmarkSite_d237014c.Unit;
   cirquecolors: BowmarkSite_d237014c.Unit;
@@ -1363992,6 +1364036,7 @@ interface BowmarkProviders {
   claviya: BowmarkSite_d237014c.Unit;
   clawhammersupply: BowmarkSite_d237014c.Unit;
   clayco: BowmarkSite_d237014c.Unit;
+  claycraftindia: BowmarkSite_d237014c.Unit;
   clayimports: BowmarkSite_d237014c.Unit;
   claysole: BowmarkSite_d237014c.Unit;
   claytongrayhome: BowmarkSite_d237014c.Unit;
@@ -1364316,6 +1364361,7 @@ interface BowmarkProviders {
   colourflash: BowmarkSite_d237014c.Unit;
   colourfulrebel: BowmarkSite_d237014c.Unit;
   colouryourstreets: BowmarkSite_d237014c.Unit;
+  colt45byalcapone: BowmarkSite_d237014c.Unit;
   columbiachile: BowmarkSite_d237014c.Unit;
   columbiagemhouse: BowmarkSite_d237014c.Unit;
   columbiasportswear: BowmarkSite_d237014c.Unit;
@@ -1365157,6 +1365203,7 @@ interface BowmarkProviders {
   daddario: BowmarkSite_d237014c.Unit;
   daddiesboardshop: BowmarkSite_d237014c.Unit;
   daddyofficial: BowmarkSite_d237014c.Unit;
+  dadgang: BowmarkSite_d237014c.Unit;
   dadiemattoncini: BowmarkSite_d237014c.Unit;
   dadsthatcook: BowmarkSite_d237014c.Unit;
   daebak: BowmarkSite_d237014c.Unit;
@@ -1365536,6 +1365583,7 @@ interface BowmarkProviders {
   degallardo: BowmarkSite_d237014c.Unit;
   degeleflamingo: BowmarkSite_d237014c.Unit;
   degora: BowmarkSite_d237014c.Unit;
+  degrenne: BowmarkSite_d237014c.Unit;
   degros: BowmarkSite_d237014c.Unit;
   deguisementsjarana: BowmarkSite_d237014c.Unit;
   deguisetoi: BowmarkSite_d237014c.Unit;
@@ -1365698,6 +1365746,7 @@ interface BowmarkProviders {
   dermelect: BowmarkSite_d237014c.Unit;
   dermotienda: BowmarkSite_d237014c.Unit;
   dermotiendashopping: BowmarkSite_d237014c.Unit;
+  dermstreet: BowmarkSite_d237014c.Unit;
   derneueweglabel: BowmarkSite_d237014c.Unit;
   derococo: BowmarkSite_d237014c.Unit;
   derpycards: BowmarkSite_d237014c.Unit;
@@ -1365760,6 +1365809,7 @@ interface BowmarkProviders {
   despair: BowmarkSite_d237014c.Unit;
   despelletjesvrienden: BowmarkSite_d237014c.Unit;
   despetitshauts: BowmarkSite_d237014c.Unit;
+  desray: BowmarkSite_d237014c.Unit;
   dessertladies: BowmarkSite_d237014c.Unit;
   dessineart: BowmarkSite_d237014c.Unit;
   dessy: BowmarkSite_d237014c.Unit;
@@ -1365874,6 +1365924,7 @@ interface BowmarkProviders {
   diamondessence: BowmarkSite_d237014c.Unit;
   diamondfoam: BowmarkSite_d237014c.Unit;
   diamondlady: BowmarkSite_d237014c.Unit;
+  diamondmode: BowmarkSite_d237014c.Unit;
   diamondmodernfurniture: BowmarkSite_d237014c.Unit;
   diamondpainting: BowmarkSite_d237014c.Unit;
   diamondpaintingpro: BowmarkSite_d237014c.Unit;
@@ -1365898,6 +1365949,7 @@ interface BowmarkProviders {
   diasporal: BowmarkSite_d237014c.Unit;
   dib: BowmarkSite_d237014c.Unit;
   dibelleza: BowmarkSite_d237014c.Unit;
+  dibor: BowmarkSite_d237014c.Unit;
   dibruno: BowmarkSite_d237014c.Unit;
   dibsbeauty: BowmarkSite_d237014c.Unit;
   dibu: BowmarkSite_d237014c.Unit;
@@ -1366179,6 +1366231,7 @@ interface BowmarkProviders {
   dockbuilders: BowmarkSite_d237014c.Unit;
   dockers: BowmarkSite_d237014c.Unit;
   docklandet: BowmarkSite_d237014c.Unit;
+  docmed: BowmarkSite_d237014c.Unit;
   docos: BowmarkSite_d237014c.Unit;
   docpeter: BowmarkSite_d237014c.Unit;
   docsambientdigital: BowmarkSite_d237014c.Unit;
@@ -1366292,6 +1366345,7 @@ interface BowmarkProviders {
   dorelan: BowmarkSite_d237014c.Unit;
   doricocalzature: BowmarkSite_d237014c.Unit;
   dorjibari: BowmarkSite_d237014c.Unit;
+  doro: BowmarkSite_d237014c.Unit;
   dors: BowmarkSite_d237014c.Unit;
   dosedaily: BowmarkSite_d237014c.Unit;
   doseofcolors: BowmarkSite_d237014c.Unit;
@@ -1366351,6 +1366405,7 @@ interface BowmarkProviders {
   dph: BowmarkSite_d237014c.Unit;
   dpmodellismo: BowmarkSite_d237014c.Unit;
   dpusoutlet: BowmarkSite_d237014c.Unit;
+  drachensilber: BowmarkSite_d237014c.Unit;
   dracoslides: BowmarkSite_d237014c.Unit;
   draculaclothing: BowmarkSite_d237014c.Unit;
   dradams: BowmarkSite_d237014c.Unit;
@@ -1366443,6 +1366498,7 @@ interface BowmarkProviders {
   drifthouse: BowmarkSite_d237014c.Unit;
   drifthq: BowmarkSite_d237014c.Unit;
   driftparadiz: BowmarkSite_d237014c.Unit;
+  drilena: BowmarkSite_d237014c.Unit;
   drinkandpaint: BowmarkSite_d237014c.Unit;
   drinkarizona: BowmarkSite_d237014c.Unit;
   drinkbrez: BowmarkSite_d237014c.Unit;
@@ -1366680,6 +1366736,7 @@ interface BowmarkProviders {
   dvsshoes: BowmarkSite_d237014c.Unit;
   dwarvenforge: BowmarkSite_d237014c.Unit;
   dwarvesshoes: BowmarkSite_d237014c.Unit;
+  dwatsoncosmetics: BowmarkSite_d237014c.Unit;
   dwmusic: BowmarkSite_d237014c.Unit;
   dwswatches: BowmarkSite_d237014c.Unit;
   dwylo: BowmarkSite_d237014c.Unit;
@@ -1367019,6 +1367076,7 @@ interface BowmarkProviders {
   eikowa: BowmarkSite_d237014c.Unit;
   eileenwest: BowmarkSite_d237014c.Unit;
   eiluminat: BowmarkSite_d237014c.Unit;
+  eimyistoire: BowmarkSite_d237014c.Unit;
   einfachlecker: BowmarkSite_d237014c.Unit;
   einfachschoen: BowmarkSite_d237014c.Unit;
   einhorn: BowmarkSite_d237014c.Unit;
@@ -1367832,6 +1367890,7 @@ interface BowmarkProviders {
   everpjewelry: BowmarkSite_d237014c.Unit;
   everpretty: BowmarkSite_d237014c.Unit;
   everstridesocks: BowmarkSite_d237014c.Unit;
+  everstylish: BowmarkSite_d237014c.Unit;
   evervixa: BowmarkSite_d237014c.Unit;
   every: BowmarkSite_d237014c.Unit;
   everydaybetterclub: BowmarkSite_d237014c.Unit;
@@ -1367922,6 +1367981,7 @@ interface BowmarkProviders {
   exoticase: BowmarkSite_d237014c.Unit;
   exoticautoparts: BowmarkSite_d237014c.Unit;
   exoticblanks: BowmarkSite_d237014c.Unit;
+  exoticestore: BowmarkSite_d237014c.Unit;
   exoticflora: BowmarkSite_d237014c.Unit;
   exoticnutrition: BowmarkSite_d237014c.Unit;
   exoticsnackguys: BowmarkSite_d237014c.Unit;
@@ -1368018,6 +1368078,7 @@ interface BowmarkProviders {
   fabfours: BowmarkSite_d237014c.Unit;
   fabheavyparts: BowmarkSite_d237014c.Unit;
   fabiani: BowmarkSite_d237014c.Unit;
+  fabianigioiellerie: BowmarkSite_d237014c.Unit;
   fabiennechapot: BowmarkSite_d237014c.Unit;
   fabiliciousfashion: BowmarkSite_d237014c.Unit;
   fabindia: BowmarkSite_d237014c.Unit;
@@ -1368126,6 +1368187,7 @@ interface BowmarkProviders {
   fajasalome: BowmarkSite_d237014c.Unit;
   fajasfajitex: BowmarkSite_d237014c.Unit;
   fajasmariae: BowmarkSite_d237014c.Unit;
+  fajasmyd: BowmarkSite_d237014c.Unit;
   fajneciuchy24: BowmarkSite_d237014c.Unit;
   falconboxes: BowmarkSite_d237014c.Unit;
   falconenamelware: BowmarkSite_d237014c.Unit;
@@ -1368461,6 +1368523,7 @@ interface BowmarkProviders {
   ferremix: BowmarkSite_d237014c.Unit;
   ferreteriaprat: BowmarkSite_d237014c.Unit;
   ferreteriavca: BowmarkSite_d237014c.Unit;
+  ferriswheelpress: BowmarkSite_d237014c.Unit;
   ferroconcepts: BowmarkSite_d237014c.Unit;
   ferropolis: BowmarkSite_d237014c.Unit;
   ferrotecnia: BowmarkSite_d237014c.Unit;
@@ -1368694,6 +1368757,7 @@ interface BowmarkProviders {
   fitnessexperience: BowmarkSite_d237014c.Unit;
   fitnessgus: BowmarkSite_d237014c.Unit;
   fitnessstorepremade: BowmarkSite_d237014c.Unit;
+  fitnesssuperstore: BowmarkSite_d237014c.Unit;
   fitnesstech: BowmarkSite_d237014c.Unit;
   fitnessworldnutrition: BowmarkSite_d237014c.Unit;
   fitplanetco: BowmarkSite_d237014c.Unit;
@@ -1369045,6 +1369109,7 @@ interface BowmarkProviders {
   forrestfoods: BowmarkSite_d237014c.Unit;
   forrestfrank: BowmarkSite_d237014c.Unit;
   fortea: BowmarkSite_d237014c.Unit;
+  forteforte: BowmarkSite_d237014c.Unit;
   fortela: BowmarkSite_d237014c.Unit;
   fortemaxargentina: BowmarkSite_d237014c.Unit;
   forteseries: BowmarkSite_d237014c.Unit;
@@ -1369248,6 +1369313,7 @@ interface BowmarkProviders {
   frene: BowmarkSite_d237014c.Unit;
   frepouch: BowmarkSite_d237014c.Unit;
   frequenzharmonisierer: BowmarkSite_d237014c.Unit;
+  frescobolcarioca: BowmarkSite_d237014c.Unit;
   freshbasket: BowmarkSite_d237014c.Unit;
   freshbazars: BowmarkSite_d237014c.Unit;
   freshbeautyco: BowmarkSite_d237014c.Unit;
@@ -1369492,6 +1369558,7 @@ interface BowmarkProviders {
   gabrielletest: BowmarkSite_d237014c.Unit;
   gabylou: BowmarkSite_d237014c.Unit;
   gadcet: BowmarkSite_d237014c.Unit;
+  gaddisny: BowmarkSite_d237014c.Unit;
   gadgetlane: BowmarkSite_d237014c.Unit;
   gadgetshieldz: BowmarkSite_d237014c.Unit;
   gadgetwear: BowmarkSite_d237014c.Unit;
@@ -1369713,6 +1369780,7 @@ interface BowmarkProviders {
   gefen: BowmarkSite_d237014c.Unit;
   gefro: BowmarkSite_d237014c.Unit;
   geggamoja: BowmarkSite_d237014c.Unit;
+  gegshop: BowmarkSite_d237014c.Unit;
   gehen: BowmarkSite_d237014c.Unit;
   geileweine: BowmarkSite_d237014c.Unit;
   gekikagu: BowmarkSite_d237014c.Unit;
@@ -1369874,6 +1369942,7 @@ interface BowmarkProviders {
   getnoosh: BowmarkSite_d237014c.Unit;
   getnotfy: BowmarkSite_d237014c.Unit;
   getnoula: BowmarkSite_d237014c.Unit;
+  getnovora: BowmarkSite_d237014c.Unit;
   getnrg: BowmarkSite_d237014c.Unit;
   getnuzzle: BowmarkSite_d237014c.Unit;
   getobdtool: BowmarkSite_d237014c.Unit;
@@ -1370075,6 +1370144,7 @@ interface BowmarkProviders {
   giuntialpunto: BowmarkSite_d237014c.Unit;
   giuseppezanotti: BowmarkSite_d237014c.Unit;
   givallilifestyle: BowmarkSite_d237014c.Unit;
+  givea: BowmarkSite_d237014c.Unit;
   giveawaygator: BowmarkSite_d237014c.Unit;
   givehugz: BowmarkSite_d237014c.Unit;
   givemecosmetics: BowmarkSite_d237014c.Unit;
@@ -1370305,6 +1370375,7 @@ interface BowmarkProviders {
   goldenchile: BowmarkSite_d237014c.Unit;
   goldencollections: BowmarkSite_d237014c.Unit;
   goldendiscs: BowmarkSite_d237014c.Unit;
+  goldenelitedeco: BowmarkSite_d237014c.Unit;
   goldenflyshop: BowmarkSite_d237014c.Unit;
   goldengate: BowmarkSite_d237014c.Unit;
   goldengirlcosmetics: BowmarkSite_d237014c.Unit;
@@ -1370436,6 +1370507,7 @@ interface BowmarkProviders {
   goquadros: BowmarkSite_d237014c.Unit;
   gorchicbags: BowmarkSite_d237014c.Unit;
   gordonharris: BowmarkSite_d237014c.Unit;
+  gordonsdirect: BowmarkSite_d237014c.Unit;
   goretroid: BowmarkSite_d237014c.Unit;
   gorigogo: BowmarkSite_d237014c.Unit;
   gorillacasestore: BowmarkSite_d237014c.Unit;
@@ -1370742,6 +1370814,7 @@ interface BowmarkProviders {
   growthsuiteurgencycreator: BowmarkSite_d237014c.Unit;
   growurban: BowmarkSite_d237014c.Unit;
   gruasurf: BowmarkSite_d237014c.Unit;
+  gruendl: BowmarkSite_d237014c.Unit;
   grumpy: BowmarkSite_d237014c.Unit;
   grundens: BowmarkSite_d237014c.Unit;
   grungemama: BowmarkSite_d237014c.Unit;
@@ -1370789,6 +1370862,7 @@ interface BowmarkProviders {
   guardian: BowmarkSite_d237014c.Unit;
   guardianangelcollection: BowmarkSite_d237014c.Unit;
   guardianbikes: BowmarkSite_d237014c.Unit;
+  guardsurvival: BowmarkSite_d237014c.Unit;
   guashbody: BowmarkSite_d237014c.Unit;
   guavafamily: BowmarkSite_d237014c.Unit;
   guavaskin: BowmarkSite_d237014c.Unit;
@@ -1371409,6 +1371483,7 @@ interface BowmarkProviders {
   hellhoundperformance: BowmarkSite_d237014c.Unit;
   hello82: BowmarkSite_d237014c.Unit;
   helloadorn: BowmarkSite_d237014c.Unit;
+  helloarchie: BowmarkSite_d237014c.Unit;
   helloart: BowmarkSite_d237014c.Unit;
   helloasia: BowmarkSite_d237014c.Unit;
   helloboku: BowmarkSite_d237014c.Unit;
@@ -1371681,6 +1371756,7 @@ interface BowmarkProviders {
   hillmangroup: BowmarkSite_d237014c.Unit;
   hillmanhunting: BowmarkSite_d237014c.Unit;
   hillseyewear: BowmarkSite_d237014c.Unit;
+  hillside: BowmarkSite_d237014c.Unit;
   hillviewfarms: BowmarkSite_d237014c.Unit;
   hilo: BowmarkSite_d237014c.Unit;
   hilogameshop: BowmarkSite_d237014c.Unit;
@@ -1371800,6 +1371876,7 @@ interface BowmarkProviders {
   hobi: BowmarkSite_d237014c.Unit;
   hobibear: BowmarkSite_d237014c.Unit;
   hobiumyarns: BowmarkSite_d237014c.Unit;
+  hobobags: BowmarkSite_d237014c.Unit;
   hockeystickman: BowmarkSite_d237014c.Unit;
   hockshoes: BowmarkSite_d237014c.Unit;
   hodhealthandhome: BowmarkSite_d237014c.Unit;
@@ -1371950,6 +1372027,7 @@ interface BowmarkProviders {
   homrest: BowmarkSite_d237014c.Unit;
   homy: BowmarkSite_d237014c.Unit;
   homycasa: BowmarkSite_d237014c.Unit;
+  homyspire: BowmarkSite_d237014c.Unit;
   hondadirect: BowmarkSite_d237014c.Unit;
   hondafunshop: BowmarkSite_d237014c.Unit;
   honestbasics: BowmarkSite_d237014c.Unit;
@@ -1372482,6 +1372560,7 @@ interface BowmarkProviders {
   illumicrate: BowmarkSite_d237014c.Unit;
   illuminatelabs: BowmarkSite_d237014c.Unit;
   ilmondodiwit: BowmarkSite_d237014c.Unit;
+  iloveboobies: BowmarkSite_d237014c.Unit;
   ilovedooney: BowmarkSite_d237014c.Unit;
   ilovelinen: BowmarkSite_d237014c.Unit;
   iloveshoes: BowmarkSite_d237014c.Unit;
@@ -1372505,6 +1372584,7 @@ interface BowmarkProviders {
   ilverdemondo: BowmarkSite_d237014c.Unit;
   im8health: BowmarkSite_d237014c.Unit;
   imadeya: BowmarkSite_d237014c.Unit;
+  imagebeauty: BowmarkSite_d237014c.Unit;
   imageexchange: BowmarkSite_d237014c.Unit;
   imagegallerydt: BowmarkSite_d237014c.Unit;
   imageoptimizationdevstore: BowmarkSite_d237014c.Unit;
@@ -1372586,6 +1372666,7 @@ interface BowmarkProviders {
   incase: BowmarkSite_d237014c.Unit;
   incendiofirewands: BowmarkSite_d237014c.Unit;
   incerunmen: BowmarkSite_d237014c.Unit;
+  inchingindia: BowmarkSite_d237014c.Unit;
   incipio: BowmarkSite_d237014c.Unit;
   includ: BowmarkSite_d237014c.Unit;
   inclusiveinc: BowmarkSite_d237014c.Unit;
@@ -1372988,6 +1373069,7 @@ interface BowmarkProviders {
   isidoreleroy: BowmarkSite_d237014c.Unit;
   isilent: BowmarkSite_d237014c.Unit;
   isinwheel: BowmarkSite_d237014c.Unit;
+  isivunonaturals: BowmarkSite_d237014c.Unit;
   iskraphage: BowmarkSite_d237014c.Unit;
   isku: BowmarkSite_d237014c.Unit;
   islamicwallartstore: BowmarkSite_d237014c.Unit;
@@ -1373114,6 +1373196,7 @@ interface BowmarkProviders {
   izod: BowmarkSite_d237014c.Unit;
   izonn: BowmarkSite_d237014c.Unit;
   izotope: BowmarkSite_d237014c.Unit;
+  izziepublishing: BowmarkSite_d237014c.Unit;
   j9distribuciones: BowmarkSite_d237014c.Unit;
   jaanuu: BowmarkSite_d237014c.Unit;
   jacdlighting: BowmarkSite_d237014c.Unit;
@@ -1373464,6 +1373547,7 @@ interface BowmarkProviders {
   jior: BowmarkSite_d237014c.Unit;
   jisoraglobal: BowmarkSite_d237014c.Unit;
   jivraj9tea: BowmarkSite_d237014c.Unit;
+  jixhobbies: BowmarkSite_d237014c.Unit;
   jiyuskin: BowmarkSite_d237014c.Unit;
   jjjjound: BowmarkSite_d237014c.Unit;
   jjmalibu: BowmarkSite_d237014c.Unit;
@@ -1373525,6 +1373609,7 @@ interface BowmarkProviders {
   johnelliott: BowmarkSite_d237014c.Unit;
   johnhardy: BowmarkSite_d237014c.Unit;
   johnjacobseyewear: BowmarkSite_d237014c.Unit;
+  johnmalecki: BowmarkSite_d237014c.Unit;
   johnmastersorganics: BowmarkSite_d237014c.Unit;
   johnnieo: BowmarkSite_d237014c.Unit;
   johnnorris: BowmarkSite_d237014c.Unit;
@@ -1373934,6 +1374019,7 @@ interface BowmarkProviders {
   kankatala: BowmarkSite_d237014c.Unit;
   kanochile: BowmarkSite_d237014c.Unit;
   kanopibyarmstrong: BowmarkSite_d237014c.Unit;
+  kanpekicare: BowmarkSite_d237014c.Unit;
   kanro: BowmarkSite_d237014c.Unit;
   kanrouz: BowmarkSite_d237014c.Unit;
   kanseiwheels: BowmarkSite_d237014c.Unit;
@@ -1373974,6 +1374060,7 @@ interface BowmarkProviders {
   karban: BowmarkSite_d237014c.Unit;
   karchershop: BowmarkSite_d237014c.Unit;
   kare: BowmarkSite_d237014c.Unit;
+  karenkane: BowmarkSite_d237014c.Unit;
   karenkein: BowmarkSite_d237014c.Unit;
   karenlazardesign: BowmarkSite_d237014c.Unit;
   karenwalker: BowmarkSite_d237014c.Unit;
@@ -1374097,6 +1374184,7 @@ interface BowmarkProviders {
   kcturbos: BowmarkSite_d237014c.Unit;
   keababies: BowmarkSite_d237014c.Unit;
   keanes: BowmarkSite_d237014c.Unit;
+  keanscm: BowmarkSite_d237014c.Unit;
   kearthe: BowmarkSite_d237014c.Unit;
   keautiful: BowmarkSite_d237014c.Unit;
   keautyworld: BowmarkSite_d237014c.Unit;
@@ -1374300,6 +1374388,7 @@ interface BowmarkProviders {
   kilajewellers: BowmarkSite_d237014c.Unit;
   kilgourmd: BowmarkSite_d237014c.Unit;
   kilicustasi: BowmarkSite_d237014c.Unit;
+  killcrew: BowmarkSite_d237014c.Unit;
   killdevildiesel: BowmarkSite_d237014c.Unit;
   killeracid: BowmarkSite_d237014c.Unit;
   killerjeans: BowmarkSite_d237014c.Unit;
@@ -1374634,6 +1374723,7 @@ interface BowmarkProviders {
   kombilife: BowmarkSite_d237014c.Unit;
   kometsales: BowmarkSite_d237014c.Unit;
   komfortkissen: BowmarkSite_d237014c.Unit;
+  komiyakasa: BowmarkSite_d237014c.Unit;
   kommandostore: BowmarkSite_d237014c.Unit;
   komodo: BowmarkSite_d237014c.Unit;
   komodromos: BowmarkSite_d237014c.Unit;
@@ -1374871,6 +1374961,7 @@ interface BowmarkProviders {
   kuronotokyo: BowmarkSite_d237014c.Unit;
   kuros: BowmarkSite_d237014c.Unit;
   kurtens: BowmarkSite_d237014c.Unit;
+  kurufootwear: BowmarkSite_d237014c.Unit;
   kurumsalfaturabilgileri: BowmarkSite_d237014c.Unit;
   kushals: BowmarkSite_d237014c.Unit;
   kushqueen: BowmarkSite_d237014c.Unit;
@@ -1375936,6 +1376027,7 @@ interface BowmarkProviders {
   littlethingsme: BowmarkSite_d237014c.Unit;
   littlethingz: BowmarkSite_d237014c.Unit;
   littletikes: BowmarkSite_d237014c.Unit;
+  littletrouble: BowmarkSite_d237014c.Unit;
   littleunicorn: BowmarkSite_d237014c.Unit;
   littlewhimsy: BowmarkSite_d237014c.Unit;
   littlewhitesneakers: BowmarkSite_d237014c.Unit;
@@ -1376120,6 +1376212,7 @@ interface BowmarkProviders {
   londonarrangements: BowmarkSite_d237014c.Unit;
   londonbridge: BowmarkSite_d237014c.Unit;
   londoncotton: BowmarkSite_d237014c.Unit;
+  londondiamondonline: BowmarkSite_d237014c.Unit;
   londonkidsshoes: BowmarkSite_d237014c.Unit;
   londonlash: BowmarkSite_d237014c.Unit;
   londonprints: BowmarkSite_d237014c.Unit;
@@ -1376424,6 +1376517,7 @@ interface BowmarkProviders {
   lumaspecvision: BowmarkSite_d237014c.Unit;
   lumecube: BowmarkSite_d237014c.Unit;
   lumeers: BowmarkSite_d237014c.Unit;
+  lumekeebs: BowmarkSite_d237014c.Unit;
   lumene: BowmarkSite_d237014c.Unit;
   lumenled: BowmarkSite_d237014c.Unit;
   lumenwick: BowmarkSite_d237014c.Unit;
@@ -1376953,6 +1377047,7 @@ interface BowmarkProviders {
   malindemo2: BowmarkSite_d237014c.Unit;
   malinowskiivoss: BowmarkSite_d237014c.Unit;
   mall: BowmarkSite_d237014c.Unit;
+  mallet: BowmarkSite_d237014c.Unit;
   malloftoys: BowmarkSite_d237014c.Unit;
   malo: BowmarkSite_d237014c.Unit;
   mamabearoasis: BowmarkSite_d237014c.Unit;
@@ -1377340,6 +1377435,7 @@ interface BowmarkProviders {
   matildetestsite: BowmarkSite_d237014c.Unit;
   matinimpex: BowmarkSite_d237014c.Unit;
   matinkim: BowmarkSite_d237014c.Unit;
+  matissefootwear: BowmarkSite_d237014c.Unit;
   matkatus: BowmarkSite_d237014c.Unit;
   matolighting: BowmarkSite_d237014c.Unit;
   matouk: BowmarkSite_d237014c.Unit;
@@ -1377424,6 +1377520,7 @@ interface BowmarkProviders {
   mayabrenner: BowmarkSite_d237014c.Unit;
   mayabyshrus: BowmarkSite_d237014c.Unit;
   mayafreya: BowmarkSite_d237014c.Unit;
+  mayahenryjewelers: BowmarkSite_d237014c.Unit;
   mayahenrys: BowmarkSite_d237014c.Unit;
   mayasilk: BowmarkSite_d237014c.Unit;
   mayaverra: BowmarkSite_d237014c.Unit;
@@ -1377529,6 +1377626,7 @@ interface BowmarkProviders {
   medicalbreakthrough: BowmarkSite_d237014c.Unit;
   medicalcorner24: BowmarkSite_d237014c.Unit;
   medicalrite: BowmarkSite_d237014c.Unit;
+  medicalspasupply: BowmarkSite_d237014c.Unit;
   medicalsupplypros: BowmarkSite_d237014c.Unit;
   medicanimal: BowmarkSite_d237014c.Unit;
   medichecks: BowmarkSite_d237014c.Unit;
@@ -1377887,6 +1377985,7 @@ interface BowmarkProviders {
   micheldomit: BowmarkSite_d237014c.Unit;
   michellebelau: BowmarkSite_d237014c.Unit;
   michellemarieboutique: BowmarkSite_d237014c.Unit;
+  micheomusic: BowmarkSite_d237014c.Unit;
   michidamato: BowmarkSite_d237014c.Unit;
   michiganfineyarns: BowmarkSite_d237014c.Unit;
   mickjagger: BowmarkSite_d237014c.Unit;
@@ -1378342,6 +1378441,7 @@ interface BowmarkProviders {
   modacosmos: BowmarkSite_d237014c.Unit;
   modaez: BowmarkSite_d237014c.Unit;
   modaframes: BowmarkSite_d237014c.Unit;
+  modainpelle: BowmarkSite_d237014c.Unit;
   modalai: BowmarkSite_d237014c.Unit;
   modamarepositano: BowmarkSite_d237014c.Unit;
   modani: BowmarkSite_d237014c.Unit;
@@ -1378418,6 +1378518,7 @@ interface BowmarkProviders {
   moero: BowmarkSite_d237014c.Unit;
   moeshouse: BowmarkSite_d237014c.Unit;
   moft: BowmarkSite_d237014c.Unit;
+  moftjapan: BowmarkSite_d237014c.Unit;
   moftmalaysia: BowmarkSite_d237014c.Unit;
   mofumofuroom: BowmarkSite_d237014c.Unit;
   mofusandmofumofumarket: BowmarkSite_d237014c.Unit;
@@ -1379278,6 +1379379,7 @@ interface BowmarkProviders {
   mystar: BowmarkSite_d237014c.Unit;
   mystarringyou: BowmarkSite_d237014c.Unit;
   mystella: BowmarkSite_d237014c.Unit;
+  mystershirt: BowmarkSite_d237014c.Unit;
   mysteryguides: BowmarkSite_d237014c.Unit;
   mysteryninja: BowmarkSite_d237014c.Unit;
   mysterytacklebox: BowmarkSite_d237014c.Unit;
@@ -1379501,6 +1379603,7 @@ interface BowmarkProviders {
   natracure: BowmarkSite_d237014c.Unit;
   natrol: BowmarkSite_d237014c.Unit;
   natterjacks: BowmarkSite_d237014c.Unit;
+  natulim: BowmarkSite_d237014c.Unit;
   naturabeziers: BowmarkSite_d237014c.Unit;
   naturadika: BowmarkSite_d237014c.Unit;
   naturaforce: BowmarkSite_d237014c.Unit;
@@ -1379511,6 +1379614,7 @@ interface BowmarkProviders {
   naturalhealing: BowmarkSite_d237014c.Unit;
   naturali: BowmarkSite_d237014c.Unit;
   naturallamu: BowmarkSite_d237014c.Unit;
+  naturallypam: BowmarkSite_d237014c.Unit;
   naturallywoodfurniturecenter: BowmarkSite_d237014c.Unit;
   naturalorganicskincare: BowmarkSite_d237014c.Unit;
   naturalresourcessf: BowmarkSite_d237014c.Unit;
@@ -1379765,6 +1379869,7 @@ interface BowmarkProviders {
   newlivingstyle: BowmarkSite_d237014c.Unit;
   newlook: BowmarkSite_d237014c.Unit;
   newlynamed: BowmarkSite_d237014c.Unit;
+  newmarinestore: BowmarkSite_d237014c.Unit;
   newmarketpitch: BowmarkSite_d237014c.Unit;
   newmartina: BowmarkSite_d237014c.Unit;
   newmisshair: BowmarkSite_d237014c.Unit;
@@ -1379779,6 +1379884,7 @@ interface BowmarkProviders {
   newsmilelife: BowmarkSite_d237014c.Unit;
   newsvips: BowmarkSite_d237014c.Unit;
   newtonbaby: BowmarkSite_d237014c.Unit;
+  newtouchbuff: BowmarkSite_d237014c.Unit;
   newtownsupplementstore: BowmarkSite_d237014c.Unit;
   newurtopia: BowmarkSite_d237014c.Unit;
   newwestrecords: BowmarkSite_d237014c.Unit;
@@ -1379927,10 +1380033,12 @@ interface BowmarkProviders {
   ninjatransfers: BowmarkSite_d237014c.Unit;
   ninnico: BowmarkSite_d237014c.Unit;
   ninoma: BowmarkSite_d237014c.Unit;
+  nintarababy: BowmarkSite_d237014c.Unit;
   ninuso: BowmarkSite_d237014c.Unit;
   niococktails: BowmarkSite_d237014c.Unit;
   nioxincanada: BowmarkSite_d237014c.Unit;
   nipandfab: BowmarkSite_d237014c.Unit;
+  nipponsaritote: BowmarkSite_d237014c.Unit;
   nipporitomatoonlineshop: BowmarkSite_d237014c.Unit;
   niralifoodmachine: BowmarkSite_d237014c.Unit;
   niraskin: BowmarkSite_d237014c.Unit;
@@ -1380101,6 +1380209,7 @@ interface BowmarkProviders {
   nordicoil: BowmarkSite_d237014c.Unit;
   nordicoutdoor: BowmarkSite_d237014c.Unit;
   nordicpeace: BowmarkSite_d237014c.Unit;
+  nordicprostore: BowmarkSite_d237014c.Unit;
   nordicsocks: BowmarkSite_d237014c.Unit;
   nordicsport: BowmarkSite_d237014c.Unit;
   nordicstretch: BowmarkSite_d237014c.Unit;
@@ -1380594,6 +1380703,7 @@ interface BowmarkProviders {
   olakala: BowmarkSite_d237014c.Unit;
   olanebrand: BowmarkSite_d237014c.Unit;
   olaola: BowmarkSite_d237014c.Unit;
+  olas: BowmarkSite_d237014c.Unit;
   olawolefunmilayoreplobuilder: BowmarkSite_d237014c.Unit;
   olay: BowmarkSite_d237014c.Unit;
   oldbonesco: BowmarkSite_d237014c.Unit;
@@ -1380670,6 +1380780,7 @@ interface BowmarkProviders {
   olukai: BowmarkSite_d237014c.Unit;
   olylist: BowmarkSite_d237014c.Unit;
   olympiaprovisions: BowmarkSite_d237014c.Unit;
+  olympiccycles: BowmarkSite_d237014c.Unit;
   olympicelectric: BowmarkSite_d237014c.Unit;
   olyndralondon: BowmarkSite_d237014c.Unit;
   omacshop: BowmarkSite_d237014c.Unit;
@@ -1380686,6 +1380797,7 @@ interface BowmarkProviders {
   omegaestimateddeliverydate: BowmarkSite_d237014c.Unit;
   omegafootwear: BowmarkSite_d237014c.Unit;
   omegathemes: BowmarkSite_d237014c.Unit;
+  omegor: BowmarkSite_d237014c.Unit;
   omf: BowmarkSite_d237014c.Unit;
   omfoods: BowmarkSite_d237014c.Unit;
   omhucph: BowmarkSite_d237014c.Unit;
@@ -1380829,6 +1380941,7 @@ interface BowmarkProviders {
   onlinevapegate: BowmarkSite_d237014c.Unit;
   only: BowmarkSite_d237014c.Unit;
   onlycurls: BowmarkSite_d237014c.Unit;
+  onlyfresh: BowmarkSite_d237014c.Unit;
   onlygrams: BowmarkSite_d237014c.Unit;
   onlyhome: BowmarkSite_d237014c.Unit;
   onlyinstock: BowmarkSite_d237014c.Unit;
@@ -1380907,6 +1381020,7 @@ interface BowmarkProviders {
   optimusgang: BowmarkSite_d237014c.Unit;
   optionia: BowmarkSite_d237014c.Unit;
   optionsstorenew: BowmarkSite_d237014c.Unit;
+  optisofa: BowmarkSite_d237014c.Unit;
   optorium: BowmarkSite_d237014c.Unit;
   opulenzo: BowmarkSite_d237014c.Unit;
   opulmkt: BowmarkSite_d237014c.Unit;
@@ -1381286,6 +1381400,7 @@ interface BowmarkProviders {
   oxva: BowmarkSite_d237014c.Unit;
   oxygenadvantage: BowmarkSite_d237014c.Unit;
   oxyshop: BowmarkSite_d237014c.Unit;
+  oyegifts: BowmarkSite_d237014c.Unit;
   oyehappy: BowmarkSite_d237014c.Unit;
   oyela: BowmarkSite_d237014c.Unit;
   oyrosy: BowmarkSite_d237014c.Unit;
@@ -1381675,6 +1381790,7 @@ interface BowmarkProviders {
   pasteleriasmarisa: BowmarkSite_d237014c.Unit;
   pastelkitten: BowmarkSite_d237014c.Unit;
   pastest: BowmarkSite_d237014c.Unit;
+  pasteurpharmacy: BowmarkSite_d237014c.Unit;
   pastforward: BowmarkSite_d237014c.Unit;
   pastimesports: BowmarkSite_d237014c.Unit;
   pastmodern: BowmarkSite_d237014c.Unit;
@@ -1382073,6 +1382189,7 @@ interface BowmarkProviders {
   petersen: BowmarkSite_d237014c.Unit;
   petershams: BowmarkSite_d237014c.Unit;
   peterteststore4: BowmarkSite_d237014c.Unit;
+  peterthomasroth: BowmarkSite_d237014c.Unit;
   petexpress: BowmarkSite_d237014c.Unit;
   petfamilyweb: BowmarkSite_d237014c.Unit;
   petitbazaar: BowmarkSite_d237014c.Unit;
@@ -1382435,6 +1382552,7 @@ interface BowmarkProviders {
   plaquemaker: BowmarkSite_d237014c.Unit;
   plash: BowmarkSite_d237014c.Unit;
   plasmon: BowmarkSite_d237014c.Unit;
+  plasticbooks: BowmarkSite_d237014c.Unit;
   plasticosivone: BowmarkSite_d237014c.Unit;
   plastmodel: BowmarkSite_d237014c.Unit;
   platadepalo: BowmarkSite_d237014c.Unit;
@@ -1382649,6 +1382767,7 @@ interface BowmarkProviders {
   poolplanet: BowmarkSite_d237014c.Unit;
   poolweb: BowmarkSite_d237014c.Unit;
   poonascollection: BowmarkSite_d237014c.Unit;
+  poorguyshop: BowmarkSite_d237014c.Unit;
   popabrandusa: BowmarkSite_d237014c.Unit;
   popair: BowmarkSite_d237014c.Unit;
   popartgallery: BowmarkSite_d237014c.Unit;
@@ -1383196,6 +1383315,7 @@ interface BowmarkProviders {
   pstore: BowmarkSite_d237014c.Unit;
   pstpoolsupplies: BowmarkSite_d237014c.Unit;
   pstrelab: BowmarkSite_d237014c.Unit;
+  pstrstudio: BowmarkSite_d237014c.Unit;
   psychobunny: BowmarkSite_d237014c.Unit;
   psychopathicvault: BowmarkSite_d237014c.Unit;
   psyclelondon: BowmarkSite_d237014c.Unit;
@@ -1383369,6 +1383489,7 @@ interface BowmarkProviders {
   puzzlepost: BowmarkSite_d237014c.Unit;
   puzzlesgalore: BowmarkSite_d237014c.Unit;
   pvcfittingsonline: BowmarkSite_d237014c.Unit;
+  pvolve: BowmarkSite_d237014c.Unit;
   pvpshoppe: BowmarkSite_d237014c.Unit;
   pvybike: BowmarkSite_d237014c.Unit;
   pwannouncementbar: BowmarkSite_d237014c.Unit;
@@ -1383595,6 +1383716,7 @@ interface BowmarkProviders {
   racerworldwide: BowmarkSite_d237014c.Unit;
   rachaelray: BowmarkSite_d237014c.Unit;
   rachelcomey: BowmarkSite_d237014c.Unit;
+  rachelgalley: BowmarkSite_d237014c.Unit;
   rachelomahony: BowmarkSite_d237014c.Unit;
   racketsandrunners: BowmarkSite_d237014c.Unit;
   rackhunt: BowmarkSite_d237014c.Unit;
@@ -1383986,6 +1384108,7 @@ interface BowmarkProviders {
   reelifyit: BowmarkSite_d237014c.Unit;
   reellworld: BowmarkSite_d237014c.Unit;
   reennaturals: BowmarkSite_d237014c.Unit;
+  reequil: BowmarkSite_d237014c.Unit;
   reevys: BowmarkSite_d237014c.Unit;
   refactortactical: BowmarkSite_d237014c.Unit;
   refash: BowmarkSite_d237014c.Unit;
@@ -1384594,6 +1384717,7 @@ interface BowmarkProviders {
   rodneyclark: BowmarkSite_d237014c.Unit;
   roeschfashion: BowmarkSite_d237014c.Unit;
   rogelli: BowmarkSite_d237014c.Unit;
+  rogermotors: BowmarkSite_d237014c.Unit;
   rogersgardens: BowmarkSite_d237014c.Unit;
   rogertrading: BowmarkSite_d237014c.Unit;
   rogerz: BowmarkSite_d237014c.Unit;
@@ -1384734,6 +1384858,7 @@ interface BowmarkProviders {
   routeofdreams: BowmarkSite_d237014c.Unit;
   routeone: BowmarkSite_d237014c.Unit;
   rovaday: BowmarkSite_d237014c.Unit;
+  roveconcepts: BowmarkSite_d237014c.Unit;
   rovelab: BowmarkSite_d237014c.Unit;
   roventiart: BowmarkSite_d237014c.Unit;
   rovenxa: BowmarkSite_d237014c.Unit;
@@ -1384925,6 +1385050,7 @@ interface BowmarkProviders {
   rustysoffroad: BowmarkSite_d237014c.Unit;
   rutasetenta: BowmarkSite_d237014c.Unit;
   ruti: BowmarkSite_d237014c.Unit;
+  rutile: BowmarkSite_d237014c.Unit;
   rutinewdesign: BowmarkSite_d237014c.Unit;
   rutlands: BowmarkSite_d237014c.Unit;
   rutsubarefoot: BowmarkSite_d237014c.Unit;
@@ -1385247,6 +1385373,7 @@ interface BowmarkProviders {
   sandmanclocks: BowmarkSite_d237014c.Unit;
   sandmarc: BowmarkSite_d237014c.Unit;
   sandstormkenya: BowmarkSite_d237014c.Unit;
+  sandsuae: BowmarkSite_d237014c.Unit;
   sanearbrasil: BowmarkSite_d237014c.Unit;
   saneshoppe: BowmarkSite_d237014c.Unit;
   sanfe: BowmarkSite_d237014c.Unit;
@@ -1385340,6 +1385467,7 @@ interface BowmarkProviders {
   sartoriabarberini: BowmarkSite_d237014c.Unit;
   sarttore: BowmarkSite_d237014c.Unit;
   sarungindonesia: BowmarkSite_d237014c.Unit;
+  sarutahiko: BowmarkSite_d237014c.Unit;
   sarvda: BowmarkSite_d237014c.Unit;
   sarwarfabrics: BowmarkSite_d237014c.Unit;
   saryna: BowmarkSite_d237014c.Unit;
@@ -1385674,6 +1385802,7 @@ interface BowmarkProviders {
   securlab: BowmarkSite_d237014c.Unit;
   sedgars: BowmarkSite_d237014c.Unit;
   seducete: BowmarkSite_d237014c.Unit;
+  seductiveutopiaapac: BowmarkSite_d237014c.Unit;
   sedwickcoins: BowmarkSite_d237014c.Unit;
   seeberger: BowmarkSite_d237014c.Unit;
   seedandsprout: BowmarkSite_d237014c.Unit;
@@ -1385874,7 +1386003,9 @@ interface BowmarkProviders {
   seura: BowmarkSite_d237014c.Unit;
   seure: BowmarkSite_d237014c.Unit;
   seustillo: BowmarkSite_d237014c.Unit;
+  seven: BowmarkSite_d237014c.Unit;
   sevendust: BowmarkSite_d237014c.Unit;
+  sevenfive: BowmarkSite_d237014c.Unit;
   sevenheavens: BowmarkSite_d237014c.Unit;
   sevenherbal: BowmarkSite_d237014c.Unit;
   sevenjeans: BowmarkSite_d237014c.Unit;
@@ -1386206,6 +1386337,7 @@ interface BowmarkProviders {
   shopdezired: BowmarkSite_d237014c.Unit;
   shopdiva: BowmarkSite_d237014c.Unit;
   shopdocstaging: BowmarkSite_d237014c.Unit;
+  shopdoen: BowmarkSite_d237014c.Unit;
   shopdonghai: BowmarkSite_d237014c.Unit;
   shopdonni: BowmarkSite_d237014c.Unit;
   shopdop: BowmarkSite_d237014c.Unit;
@@ -1386311,6 +1386443,7 @@ interface BowmarkProviders {
   shopmashburn: BowmarkSite_d237014c.Unit;
   shopmazton: BowmarkSite_d237014c.Unit;
   shopmedu: BowmarkSite_d237014c.Unit;
+  shopmelissa: BowmarkSite_d237014c.Unit;
   shopmentionables: BowmarkSite_d237014c.Unit;
   shopmicas: BowmarkSite_d237014c.Unit;
   shopminnow: BowmarkSite_d237014c.Unit;
@@ -1386875,6 +1387008,7 @@ interface BowmarkProviders {
   skinseen: BowmarkSite_d237014c.Unit;
   skinshop: BowmarkSite_d237014c.Unit;
   skinslegend: BowmarkSite_d237014c.Unit;
+  skinsociety: BowmarkSite_d237014c.Unit;
   skinstorepakistan: BowmarkSite_d237014c.Unit;
   skintific: BowmarkSite_d237014c.Unit;
   skintreatment: BowmarkSite_d237014c.Unit;
@@ -1387148,6 +1387282,7 @@ interface BowmarkProviders {
   snowra: BowmarkSite_d237014c.Unit;
   snowrecords: BowmarkSite_d237014c.Unit;
   snowshield3: BowmarkSite_d237014c.Unit;
+  snowverb: BowmarkSite_d237014c.Unit;
   snugglebugz: BowmarkSite_d237014c.Unit;
   snugglehunnykids: BowmarkSite_d237014c.Unit;
   snugglemeorganic: BowmarkSite_d237014c.Unit;
@@ -1387351,6 +1387486,7 @@ interface BowmarkProviders {
   sonni24: BowmarkSite_d237014c.Unit;
   sonno: BowmarkSite_d237014c.Unit;
   sonnyangelfrance: BowmarkSite_d237014c.Unit;
+  sonnyangelstore: BowmarkSite_d237014c.Unit;
   sonnyangelusa: BowmarkSite_d237014c.Unit;
   sonnybono: BowmarkSite_d237014c.Unit;
   sonodrum: BowmarkSite_d237014c.Unit;
@@ -1387432,6 +1387568,7 @@ interface BowmarkProviders {
   souqscent: BowmarkSite_d237014c.Unit;
   souqstore: BowmarkSite_d237014c.Unit;
   sour: BowmarkSite_d237014c.Unit;
+  source: BowmarkSite_d237014c.Unit;
   sourcebeauty: BowmarkSite_d237014c.Unit;
   sourcebmx: BowmarkSite_d237014c.Unit;
   sourceboards: BowmarkSite_d237014c.Unit;
@@ -1387877,6 +1388014,7 @@ interface BowmarkProviders {
   staud: BowmarkSite_d237014c.Unit;
   staycase: BowmarkSite_d237014c.Unit;
   stayclosenl: BowmarkSite_d237014c.Unit;
+  staycoldapparel: BowmarkSite_d237014c.Unit;
   staygoldenhi: BowmarkSite_d237014c.Unit;
   stayhard: BowmarkSite_d237014c.Unit;
   staypure: BowmarkSite_d237014c.Unit;
@@ -1388397,6 +1388535,7 @@ interface BowmarkProviders {
   superherosupplies: BowmarkSite_d237014c.Unit;
   superherotoystore: BowmarkSite_d237014c.Unit;
   superherowatches: BowmarkSite_d237014c.Unit;
+  superishkashop: BowmarkSite_d237014c.Unit;
   superkicks: BowmarkSite_d237014c.Unit;
   superkingmarkets: BowmarkSite_d237014c.Unit;
   superladystar: BowmarkSite_d237014c.Unit;
@@ -1388452,6 +1388591,7 @@ interface BowmarkProviders {
   supplementscanada: BowmarkSite_d237014c.Unit;
   supplementsource: BowmarkSite_d237014c.Unit;
   supplementwarehouse: BowmarkSite_d237014c.Unit;
+  supplementwholesalers: BowmarkSite_d237014c.Unit;
   supplementworldcanada: BowmarkSite_d237014c.Unit;
   supplyinsightshop: BowmarkSite_d237014c.Unit;
   supplymaster: BowmarkSite_d237014c.Unit;
@@ -1388564,6 +1388704,7 @@ interface BowmarkProviders {
   swann: BowmarkSite_d237014c.Unit;
   swanndri: BowmarkSite_d237014c.Unit;
   swanscout: BowmarkSite_d237014c.Unit;
+  swanswaywear: BowmarkSite_d237014c.Unit;
   swapnawedding: BowmarkSite_d237014c.Unit;
   swaraabyraag: BowmarkSite_d237014c.Unit;
   swarmsoft: BowmarkSite_d237014c.Unit;
@@ -1389020,6 +1389161,7 @@ interface BowmarkProviders {
   tediber: BowmarkSite_d237014c.Unit;
   tedlassostorerichmond: BowmarkSite_d237014c.Unit;
   tednugent: BowmarkSite_d237014c.Unit;
+  teds: BowmarkSite_d237014c.Unit;
   tedslightsandfans: BowmarkSite_d237014c.Unit;
   teebuyclothing: BowmarkSite_d237014c.Unit;
   teeccino: BowmarkSite_d237014c.Unit;
@@ -1389077,6 +1389219,7 @@ interface BowmarkProviders {
   temppro: BowmarkSite_d237014c.Unit;
   tempusshop: BowmarkSite_d237014c.Unit;
   tenaxtees: BowmarkSite_d237014c.Unit;
+  tendaexclusive: BowmarkSite_d237014c.Unit;
   tendenzestore: BowmarkSite_d237014c.Unit;
   tenereal: BowmarkSite_d237014c.Unit;
   tenicor: BowmarkSite_d237014c.Unit;
@@ -1389370,6 +1389513,7 @@ interface BowmarkProviders {
   thebuzztique: BowmarkSite_d237014c.Unit;
   thecabindepot: BowmarkSite_d237014c.Unit;
   thecajunturkeycompany: BowmarkSite_d237014c.Unit;
+  thecakedecoratingcompany: BowmarkSite_d237014c.Unit;
   thecalifornianaturals: BowmarkSite_d237014c.Unit;
   thecambridgeshop: BowmarkSite_d237014c.Unit;
   thecamerastore: BowmarkSite_d237014c.Unit;
@@ -1389500,6 +1389644,7 @@ interface BowmarkProviders {
   thefarstore: BowmarkSite_d237014c.Unit;
   thefashella: BowmarkSite_d237014c.Unit;
   thefashioncapital: BowmarkSite_d237014c.Unit;
+  thefashionfever: BowmarkSite_d237014c.Unit;
   thefashionproject: BowmarkSite_d237014c.Unit;
   thefastenerdepot: BowmarkSite_d237014c.Unit;
   thefatbutcher: BowmarkSite_d237014c.Unit;
@@ -1390133,6 +1390278,7 @@ interface BowmarkProviders {
   thinkwell: BowmarkSite_d237014c.Unit;
   thinkwellhomeschool: BowmarkSite_d237014c.Unit;
   thinlizzy: BowmarkSite_d237014c.Unit;
+  thinoptics: BowmarkSite_d237014c.Unit;
   thinx: BowmarkSite_d237014c.Unit;
   thirdbaseurban: BowmarkSite_d237014c.Unit;
   thirdlove: BowmarkSite_d237014c.Unit;
@@ -1390265,6 +1390411,7 @@ interface BowmarkProviders {
   tiendasishop: BowmarkSite_d237014c.Unit;
   tiendasjosh: BowmarkSite_d237014c.Unit;
   tiendasmd: BowmarkSite_d237014c.Unit;
+  tiendatecnored: BowmarkSite_d237014c.Unit;
   tiendavalkyria: BowmarkSite_d237014c.Unit;
   tiendavapor: BowmarkSite_d237014c.Unit;
   tiendaverde: BowmarkSite_d237014c.Unit;
@@ -1390421,6 +1390568,7 @@ interface BowmarkProviders {
   titaniccreativemanagement: BowmarkSite_d237014c.Unit;
   titanium22: BowmarkSite_d237014c.Unit;
   titaniumrings: BowmarkSite_d237014c.Unit;
+  titanmattress: BowmarkSite_d237014c.Unit;
   titanmotorsports: BowmarkSite_d237014c.Unit;
   titannepal: BowmarkSite_d237014c.Unit;
   titanoxfrance: BowmarkSite_d237014c.Unit;
@@ -1390478,6 +1390626,7 @@ interface BowmarkProviders {
   tntfashion: BowmarkSite_d237014c.Unit;
   tnuck: BowmarkSite_d237014c.Unit;
   toa: BowmarkSite_d237014c.Unit;
+  toadandco: BowmarkSite_d237014c.Unit;
   toandfro: BowmarkSite_d237014c.Unit;
   toastique: BowmarkSite_d237014c.Unit;
   tobaccolifestyle: BowmarkSite_d237014c.Unit;
@@ -1390766,6 +1390915,7 @@ interface BowmarkProviders {
   toytooth: BowmarkSite_d237014c.Unit;
   toytreasure: BowmarkSite_d237014c.Unit;
   toyworld: BowmarkSite_d237014c.Unit;
+  toyzone: BowmarkSite_d237014c.Unit;
   tozandoshop: BowmarkSite_d237014c.Unit;
   tpd: BowmarkSite_d237014c.Unit;
   tpobusa: BowmarkSite_d237014c.Unit;
@@ -1391126,6 +1391276,7 @@ interface BowmarkProviders {
   tsciple: BowmarkSite_d237014c.Unit;
   tsebuffalo: BowmarkSite_d237014c.Unit;
   tshealthshop: BowmarkSite_d237014c.Unit;
+  tshepo: BowmarkSite_d237014c.Unit;
   tshirthell: BowmarkSite_d237014c.Unit;
   tshirtunlimited: BowmarkSite_d237014c.Unit;
   tsnyshop: BowmarkSite_d237014c.Unit;
@@ -1391388,6 +1391539,7 @@ interface BowmarkProviders {
   ukvapeworld: BowmarkSite_d237014c.Unit;
   ukvitalityvitamins: BowmarkSite_d237014c.Unit;
   ulanka: BowmarkSite_d237014c.Unit;
+  ulanzi: BowmarkSite_d237014c.Unit;
   ulefone: BowmarkSite_d237014c.Unit;
   ulike: BowmarkSite_d237014c.Unit;
   ulipacessorios: BowmarkSite_d237014c.Unit;
@@ -1391444,6 +1391596,7 @@ interface BowmarkProviders {
   uncommonjames: BowmarkSite_d237014c.Unit;
   uncovercreations: BowmarkSite_d237014c.Unit;
   uncruise: BowmarkSite_d237014c.Unit;
+  uncs: BowmarkSite_d237014c.Unit;
   uncuttrends: BowmarkSite_d237014c.Unit;
   undanatural: BowmarkSite_d237014c.Unit;
   undefeated: BowmarkSite_d237014c.Unit;
@@ -1391797,6 +1391950,7 @@ interface BowmarkProviders {
   vaengdemoshop: BowmarkSite_d237014c.Unit;
   vaerwatches: BowmarkSite_d237014c.Unit;
   vagabondapparel: BowmarkSite_d237014c.Unit;
+  vagparts: BowmarkSite_d237014c.Unit;
   vahine: BowmarkSite_d237014c.Unit;
   vahlery: BowmarkSite_d237014c.Unit;
   vahro: BowmarkSite_d237014c.Unit;
@@ -1391907,6 +1392061,7 @@ interface BowmarkProviders {
   vaporesso: BowmarkSite_d237014c.Unit;
   vapourcore: BowmarkSite_d237014c.Unit;
   vapourdeal: BowmarkSite_d237014c.Unit;
+  vapouriz: BowmarkSite_d237014c.Unit;
   vaqueroboots: BowmarkSite_d237014c.Unit;
   varanchi: BowmarkSite_d237014c.Unit;
   varanga: BowmarkSite_d237014c.Unit;
@@ -1391992,6 +1392147,7 @@ interface BowmarkProviders {
   vegansupply: BowmarkSite_d237014c.Unit;
   vegaoo: BowmarkSite_d237014c.Unit;
   vegasteamstore: BowmarkSite_d237014c.Unit;
+  vegavero: BowmarkSite_d237014c.Unit;
   vegdog: BowmarkSite_d237014c.Unit;
   veggiebox: BowmarkSite_d237014c.Unit;
   veggiegardenseeds: BowmarkSite_d237014c.Unit;
@@ -1392003,6 +1392159,7 @@ interface BowmarkProviders {
   vehner: BowmarkSite_d237014c.Unit;
   veiled: BowmarkSite_d237014c.Unit;
   veiligheidssloten: BowmarkSite_d237014c.Unit;
+  veinci: BowmarkSite_d237014c.Unit;
   veinmodas: BowmarkSite_d237014c.Unit;
   veinte07: BowmarkSite_d237014c.Unit;
   veinup: BowmarkSite_d237014c.Unit;
@@ -1392666,6 +1392823,7 @@ interface BowmarkProviders {
   waidon: BowmarkSite_d237014c.Unit;
   waiko: BowmarkSite_d237014c.Unit;
   wain99online: BowmarkSite_d237014c.Unit;
+  waiper: BowmarkSite_d237014c.Unit;
   wakemakers: BowmarkSite_d237014c.Unit;
   walabot: BowmarkSite_d237014c.Unit;
   waldlaeufer: BowmarkSite_d237014c.Unit;
@@ -1392684,6 +1392842,7 @@ interface BowmarkProviders {
   wallacebishop: BowmarkSite_d237014c.Unit;
   wallacecotton: BowmarkSite_d237014c.Unit;
   wallacks: BowmarkSite_d237014c.Unit;
+  wallaroohats: BowmarkSite_d237014c.Unit;
   wallart: BowmarkSite_d237014c.Unit;
   wallartistanbul: BowmarkSite_d237014c.Unit;
   wallartistic: BowmarkSite_d237014c.Unit;
@@ -1392809,6 +1392968,7 @@ interface BowmarkProviders {
   watchimperio: BowmarkSite_d237014c.Unit;
   watchitusa: BowmarkSite_d237014c.Unit;
   watchlink: BowmarkSite_d237014c.Unit;
+  watchnation: BowmarkSite_d237014c.Unit;
   watchobsession: BowmarkSite_d237014c.Unit;
   watchpapst: BowmarkSite_d237014c.Unit;
   watchportal: BowmarkSite_d237014c.Unit;
@@ -1393043,6 +1393203,7 @@ interface BowmarkProviders {
   weratedogs: BowmarkSite_d237014c.Unit;
   werchristmas: BowmarkSite_d237014c.Unit;
   werdich: BowmarkSite_d237014c.Unit;
+  werenotreallystrangers: BowmarkSite_d237014c.Unit;
   werkerz: BowmarkSite_d237014c.Unit;
   weruva: BowmarkSite_d237014c.Unit;
   wesmyle: BowmarkSite_d237014c.Unit;
@@ -1393749,6 +1393910,7 @@ interface BowmarkProviders {
   y2kstreetwear: BowmarkSite_d237014c.Unit;
   yaanza: BowmarkSite_d237014c.Unit;
   yaasa: BowmarkSite_d237014c.Unit;
+  yabangbcn: BowmarkSite_d237014c.Unit;
   yaber: BowmarkSite_d237014c.Unit;
   yachew: BowmarkSite_d237014c.Unit;
   yachtparts24: BowmarkSite_d237014c.Unit;
@@ -1393937,6 +1394099,7 @@ interface BowmarkProviders {
   yourshopguide: BowmarkSite_d237014c.Unit;
   yourshopifystore: BowmarkSite_d237014c.Unit;
   yoursoultime: BowmarkSite_d237014c.Unit;
+  yourspares: BowmarkSite_d237014c.Unit;
   yourstorename: BowmarkSite_d237014c.Unit;
   yourwesterndecorating: BowmarkSite_d237014c.Unit;
   yousteround: BowmarkSite_d237014c.Unit;
@@ -1420629,6 +1420792,7 @@ interface BowmarkProviders {
   "88parts": BowmarkSite_b9d51c3e.Unit;
   "8bitbh": BowmarkSite_b9d51c3e.Unit;
   "8theme": BowmarkSite_b9d51c3e.Unit;
+  "90smittaikadai": BowmarkSite_b9d51c3e.Unit;
   "911network": BowmarkSite_b9d51c3e.Unit;
   "93mobiles": BowmarkSite_b9d51c3e.Unit;
   "98zero": BowmarkSite_b9d51c3e.Unit;
@@ -1421012,6 +1421176,7 @@ interface BowmarkProviders {
   alexanderjacob: BowmarkSite_b9d51c3e.Unit;
   alexanderjarvis: BowmarkSite_b9d51c3e.Unit;
   alexanderkrause: BowmarkSite_b9d51c3e.Unit;
+  alexandriacannabis: BowmarkSite_b9d51c3e.Unit;
   alexisfilters: BowmarkSite_b9d51c3e.Unit;
   alfa24: BowmarkSite_b9d51c3e.Unit;
   alfabetecaabc: BowmarkSite_b9d51c3e.Unit;
@@ -1421073,6 +1421238,7 @@ interface BowmarkProviders {
   almanacnews: BowmarkSite_b9d51c3e.Unit;
   almanistore: BowmarkSite_b9d51c3e.Unit;
   almaras: BowmarkSite_b9d51c3e.Unit;
+  almasartandfashion: BowmarkSite_b9d51c3e.Unit;
   almascover: BowmarkSite_b9d51c3e.Unit;
   almasnoon: BowmarkSite_b9d51c3e.Unit;
   almaun: BowmarkSite_b9d51c3e.Unit;
@@ -1421099,6 +1421265,7 @@ interface BowmarkProviders {
   alsaadkey: BowmarkSite_b9d51c3e.Unit;
   alsahaba: BowmarkSite_b9d51c3e.Unit;
   alsalwabooks: BowmarkSite_b9d51c3e.Unit;
+  alsaydaliya: BowmarkSite_b9d51c3e.Unit;
   alsco: BowmarkSite_b9d51c3e.Unit;
   alsfeld: BowmarkSite_b9d51c3e.Unit;
   alshabibtrading: BowmarkSite_b9d51c3e.Unit;
@@ -1421114,6 +1421281,7 @@ interface BowmarkProviders {
   altersmoke: BowmarkSite_b9d51c3e.Unit;
   altis: BowmarkSite_b9d51c3e.Unit;
   altiumpkg: BowmarkSite_b9d51c3e.Unit;
+  altonexglobal: BowmarkSite_b9d51c3e.Unit;
   altonhome: BowmarkSite_b9d51c3e.Unit;
   altreconomia: BowmarkSite_b9d51c3e.Unit;
   altsuperstore: BowmarkSite_b9d51c3e.Unit;
@@ -1421517,8 +1421685,10 @@ interface BowmarkProviders {
   ashaagri: BowmarkSite_b9d51c3e.Unit;
   ashg: BowmarkSite_b9d51c3e.Unit;
   ashlandsource: BowmarkSite_b9d51c3e.Unit;
+  ashmoremowers: BowmarkSite_b9d51c3e.Unit;
   ashpazsho: BowmarkSite_b9d51c3e.Unit;
   ashraafi: BowmarkSite_b9d51c3e.Unit;
+  ashrafinternational: BowmarkSite_b9d51c3e.Unit;
   ashram: BowmarkSite_b9d51c3e.Unit;
   ashramestore: BowmarkSite_b9d51c3e.Unit;
   ashrybeauty: BowmarkSite_b9d51c3e.Unit;
@@ -1422442,6 +1422612,7 @@ interface BowmarkProviders {
   bojkuntrucks: BowmarkSite_b9d51c3e.Unit;
   bolganoo: BowmarkSite_b9d51c3e.Unit;
   boliya: BowmarkSite_b9d51c3e.Unit;
+  bollwerkjoailliers: BowmarkSite_b9d51c3e.Unit;
   bollywoodmovieposters: BowmarkSite_b9d51c3e.Unit;
   bolthaventools: BowmarkSite_b9d51c3e.Unit;
   boltonshoes: BowmarkSite_b9d51c3e.Unit;
@@ -1422553,6 +1422724,7 @@ interface BowmarkProviders {
   brandiol: BowmarkSite_b9d51c3e.Unit;
   brandly: BowmarkSite_b9d51c3e.Unit;
   brandpreventiewinkel: BowmarkSite_b9d51c3e.Unit;
+  brandsmerkez: BowmarkSite_b9d51c3e.Unit;
   brandsseekers: BowmarkSite_b9d51c3e.Unit;
   brandstaetterverlag: BowmarkSite_b9d51c3e.Unit;
   brandsuntapped: BowmarkSite_b9d51c3e.Unit;
@@ -1422748,6 +1422920,7 @@ interface BowmarkProviders {
   cabinetworksgroup: BowmarkSite_b9d51c3e.Unit;
   cableinformatique: BowmarkSite_b9d51c3e.Unit;
   cablenet: BowmarkSite_b9d51c3e.Unit;
+  cabletimepk: BowmarkSite_b9d51c3e.Unit;
   cabpolidiagnostico: BowmarkSite_b9d51c3e.Unit;
   cacarmas: BowmarkSite_b9d51c3e.Unit;
   cacheboutique: BowmarkSite_b9d51c3e.Unit;
@@ -1423120,6 +1423293,7 @@ interface BowmarkProviders {
   cheapcanna: BowmarkSite_b9d51c3e.Unit;
   cheapejuice: BowmarkSite_b9d51c3e.Unit;
   checkpointehr: BowmarkSite_b9d51c3e.Unit;
+  cheffield: BowmarkSite_b9d51c3e.Unit;
   chefgourmetroma: BowmarkSite_b9d51c3e.Unit;
   chefim: BowmarkSite_b9d51c3e.Unit;
   chefpanda: BowmarkSite_b9d51c3e.Unit;
@@ -1423260,6 +1423434,7 @@ interface BowmarkProviders {
   classicaudio: BowmarkSite_b9d51c3e.Unit;
   classicbikeshop: BowmarkSite_b9d51c3e.Unit;
   classicensemblevienna: BowmarkSite_b9d51c3e.Unit;
+  classicfurniturewarehouse: BowmarkSite_b9d51c3e.Unit;
   classickicksworld: BowmarkSite_b9d51c3e.Unit;
   classicstoday: BowmarkSite_b9d51c3e.Unit;
   classroomreview: BowmarkSite_b9d51c3e.Unit;
@@ -1423271,6 +1423446,7 @@ interface BowmarkProviders {
   clbpr: BowmarkSite_b9d51c3e.Unit;
   cleanershub: BowmarkSite_b9d51c3e.Unit;
   cleanfarma: BowmarkSite_b9d51c3e.Unit;
+  cleanmarket: BowmarkSite_b9d51c3e.Unit;
   cleanmyspace: BowmarkSite_b9d51c3e.Unit;
   cleanshop: BowmarkSite_b9d51c3e.Unit;
   cleanwaste: BowmarkSite_b9d51c3e.Unit;
@@ -1423324,6 +1423500,7 @@ interface BowmarkProviders {
   cm2w: BowmarkSite_b9d51c3e.Unit;
   cma: BowmarkSite_b9d51c3e.Unit;
   cmrussell: BowmarkSite_b9d51c3e.Unit;
+  cmtomstailor: BowmarkSite_b9d51c3e.Unit;
   cncbote: BowmarkSite_b9d51c3e.Unit;
   cnta: BowmarkSite_b9d51c3e.Unit;
   co2brasil: BowmarkSite_b9d51c3e.Unit;
@@ -1423357,6 +1423534,7 @@ interface BowmarkProviders {
   coffscoastaudio: BowmarkSite_b9d51c3e.Unit;
   cog: BowmarkSite_b9d51c3e.Unit;
   coinacademy: BowmarkSite_b9d51c3e.Unit;
+  coinagerings: BowmarkSite_b9d51c3e.Unit;
   coincub: BowmarkSite_b9d51c3e.Unit;
   coindeslivres: BowmarkSite_b9d51c3e.Unit;
   coinsonline: BowmarkSite_b9d51c3e.Unit;
@@ -1423380,6 +1423558,7 @@ interface BowmarkProviders {
   colorfulflooring: BowmarkSite_b9d51c3e.Unit;
   colortile: BowmarkSite_b9d51c3e.Unit;
   colourbook: BowmarkSite_b9d51c3e.Unit;
+  colourofstone: BowmarkSite_b9d51c3e.Unit;
   colourstrendz: BowmarkSite_b9d51c3e.Unit;
   colt: BowmarkSite_b9d51c3e.Unit;
   coltellipersonalizzati: BowmarkSite_b9d51c3e.Unit;
@@ -1423652,6 +1423831,7 @@ interface BowmarkProviders {
   ctgtel: BowmarkSite_b9d51c3e.Unit;
   ctmcagliari: BowmarkSite_b9d51c3e.Unit;
   ctmusicshop: BowmarkSite_b9d51c3e.Unit;
+  ctnewsjunkie: BowmarkSite_b9d51c3e.Unit;
   cubemagazin: BowmarkSite_b9d51c3e.Unit;
   cuckoobrunei: BowmarkSite_b9d51c3e.Unit;
   cudgel: BowmarkSite_b9d51c3e.Unit;
@@ -1423722,6 +1423902,7 @@ interface BowmarkProviders {
   daimtraders: BowmarkSite_b9d51c3e.Unit;
   dainan2indonesia: BowmarkSite_b9d51c3e.Unit;
   dakejiatech: BowmarkSite_b9d51c3e.Unit;
+  dakmantova: BowmarkSite_b9d51c3e.Unit;
   dakotasinks: BowmarkSite_b9d51c3e.Unit;
   dakraamplaza: BowmarkSite_b9d51c3e.Unit;
   dalasnamestaj: BowmarkSite_b9d51c3e.Unit;
@@ -1423748,6 +1423929,7 @@ interface BowmarkProviders {
   daneshfarm: BowmarkSite_b9d51c3e.Unit;
   daneshland: BowmarkSite_b9d51c3e.Unit;
   danielshealth: BowmarkSite_b9d51c3e.Unit;
+  danigommeusate: BowmarkSite_b9d51c3e.Unit;
   dankmart: BowmarkSite_b9d51c3e.Unit;
   danlextools: BowmarkSite_b9d51c3e.Unit;
   dannyhome: BowmarkSite_b9d51c3e.Unit;
@@ -1423814,6 +1423996,7 @@ interface BowmarkProviders {
   dazzlot: BowmarkSite_b9d51c3e.Unit;
   dbsalliance: BowmarkSite_b9d51c3e.Unit;
   dbur: BowmarkSite_b9d51c3e.Unit;
+  dbusiness: BowmarkSite_b9d51c3e.Unit;
   dca: BowmarkSite_b9d51c3e.Unit;
   dcentral: BowmarkSite_b9d51c3e.Unit;
   dcmmedals: BowmarkSite_b9d51c3e.Unit;
@@ -1423877,6 +1424060,7 @@ interface BowmarkProviders {
   dehkadehprotein: BowmarkSite_b9d51c3e.Unit;
   dehkhodaedu: BowmarkSite_b9d51c3e.Unit;
   dejusticia: BowmarkSite_b9d51c3e.Unit;
+  dekkerwatersport: BowmarkSite_b9d51c3e.Unit;
   deklaproos: BowmarkSite_b9d51c3e.Unit;
   delbig: BowmarkSite_b9d51c3e.Unit;
   delete: BowmarkSite_b9d51c3e.Unit;
@@ -1424002,6 +1424186,7 @@ interface BowmarkProviders {
   diamondc: BowmarkSite_b9d51c3e.Unit;
   diamondjewelryunited: BowmarkSite_b9d51c3e.Unit;
   diamondland: BowmarkSite_b9d51c3e.Unit;
+  diamondmm: BowmarkSite_b9d51c3e.Unit;
   diamondport: BowmarkSite_b9d51c3e.Unit;
   diamondringco: BowmarkSite_b9d51c3e.Unit;
   diamondshoes: BowmarkSite_b9d51c3e.Unit;
@@ -1424207,6 +1424392,7 @@ interface BowmarkProviders {
   domaincoasters: BowmarkSite_b9d51c3e.Unit;
   domainhandel: BowmarkSite_b9d51c3e.Unit;
   domcvetov24: BowmarkSite_b9d51c3e.Unit;
+  domea: BowmarkSite_b9d51c3e.Unit;
   domeinenbeurs: BowmarkSite_b9d51c3e.Unit;
   domestica: BowmarkSite_b9d51c3e.Unit;
   dominileather: BowmarkSite_b9d51c3e.Unit;
@@ -1424576,6 +1424762,7 @@ interface BowmarkProviders {
   ekonginternational: BowmarkSite_b9d51c3e.Unit;
   ekspedicija: BowmarkSite_b9d51c3e.Unit;
   ekszerwebshop: BowmarkSite_b9d51c3e.Unit;
+  ektel: BowmarkSite_b9d51c3e.Unit;
   ekulf: BowmarkSite_b9d51c3e.Unit;
   ekutak: BowmarkSite_b9d51c3e.Unit;
   elakendraherbals: BowmarkSite_b9d51c3e.Unit;
@@ -1424850,6 +1425037,7 @@ interface BowmarkProviders {
   ergowear: BowmarkSite_b9d51c3e.Unit;
   ericmode: BowmarkSite_b9d51c3e.Unit;
   ericrowe: BowmarkSite_b9d51c3e.Unit;
+  erikaastyle: BowmarkSite_b9d51c3e.Unit;
   erikprayoga: BowmarkSite_b9d51c3e.Unit;
   eriksacsolutions: BowmarkSite_b9d51c3e.Unit;
   erinmeyer: BowmarkSite_b9d51c3e.Unit;
@@ -1425208,6 +1425396,7 @@ interface BowmarkProviders {
   federicafitnesslibrary: BowmarkSite_b9d51c3e.Unit;
   federicisofa: BowmarkSite_b9d51c3e.Unit;
   fedme: BowmarkSite_b9d51c3e.Unit;
+  fedweek: BowmarkSite_b9d51c3e.Unit;
   feedmorewny: BowmarkSite_b9d51c3e.Unit;
   feelflora: BowmarkSite_b9d51c3e.Unit;
   feinschnittkreativ: BowmarkSite_b9d51c3e.Unit;
@@ -1425548,6 +1425737,7 @@ interface BowmarkProviders {
   freetimeribolov: BowmarkSite_b9d51c3e.Unit;
   freetrade: BowmarkSite_b9d51c3e.Unit;
   freetvindia: BowmarkSite_b9d51c3e.Unit;
+  freeworkdz: BowmarkSite_b9d51c3e.Unit;
   freme: BowmarkSite_b9d51c3e.Unit;
   frenchdistrict: BowmarkSite_b9d51c3e.Unit;
   frenchkande: BowmarkSite_b9d51c3e.Unit;
@@ -1425628,6 +1425818,7 @@ interface BowmarkProviders {
   futds: BowmarkSite_b9d51c3e.Unit;
   futuraautomation: BowmarkSite_b9d51c3e.Unit;
   futuremanager: BowmarkSite_b9d51c3e.Unit;
+  futurepolicyleaders: BowmarkSite_b9d51c3e.Unit;
   fuwangceramic: BowmarkSite_b9d51c3e.Unit;
   fuyigroup: BowmarkSite_b9d51c3e.Unit;
   fuzion: BowmarkSite_b9d51c3e.Unit;
@@ -1425803,6 +1425994,7 @@ interface BowmarkProviders {
   generaltools: BowmarkSite_b9d51c3e.Unit;
   generatorsource: BowmarkSite_b9d51c3e.Unit;
   genericmedskart: BowmarkSite_b9d51c3e.Unit;
+  generictablet: BowmarkSite_b9d51c3e.Unit;
   generocity: BowmarkSite_b9d51c3e.Unit;
   genesiolavarapido: BowmarkSite_b9d51c3e.Unit;
   genesisgrouplv: BowmarkSite_b9d51c3e.Unit;
@@ -1426385,6 +1426577,7 @@ interface BowmarkProviders {
   haybsoskill: BowmarkSite_b9d51c3e.Unit;
   hayleysmobility: BowmarkSite_b9d51c3e.Unit;
   hayranmodels: BowmarkSite_b9d51c3e.Unit;
+  haysconcept: BowmarkSite_b9d51c3e.Unit;
   haywardemergencyplumbing: BowmarkSite_b9d51c3e.Unit;
   hazelnade: BowmarkSite_b9d51c3e.Unit;
   hazoorilaljewellers: BowmarkSite_b9d51c3e.Unit;
@@ -1426696,6 +1426889,7 @@ interface BowmarkProviders {
   hotscoped: BowmarkSite_b9d51c3e.Unit;
   hotspotpro: BowmarkSite_b9d51c3e.Unit;
   hottub: BowmarkSite_b9d51c3e.Unit;
+  hourdetroit: BowmarkSite_b9d51c3e.Unit;
   houseofcars: BowmarkSite_b9d51c3e.Unit;
   houseofclassic: BowmarkSite_b9d51c3e.Unit;
   houseofvapeindia: BowmarkSite_b9d51c3e.Unit;
@@ -1426800,6 +1426994,7 @@ interface BowmarkProviders {
   iamapharmacy: BowmarkSite_b9d51c3e.Unit;
   iaorana: BowmarkSite_b9d51c3e.Unit;
   iapcollege: BowmarkSite_b9d51c3e.Unit;
+  iasgroups: BowmarkSite_b9d51c3e.Unit;
   iasservices: BowmarkSite_b9d51c3e.Unit;
   ibamegastore: BowmarkSite_b9d51c3e.Unit;
   ibauk: BowmarkSite_b9d51c3e.Unit;
@@ -1427006,6 +1427201,7 @@ interface BowmarkProviders {
   indohose: BowmarkSite_b9d51c3e.Unit;
   indooroutdoor: BowmarkSite_b9d51c3e.Unit;
   indopropertyhub: BowmarkSite_b9d51c3e.Unit;
+  indotechsci: BowmarkSite_b9d51c3e.Unit;
   indurock: BowmarkSite_b9d51c3e.Unit;
   induscreation: BowmarkSite_b9d51c3e.Unit;
   industrialbuyer: BowmarkSite_b9d51c3e.Unit;
@@ -1427089,6 +1427285,7 @@ interface BowmarkProviders {
   institutoreformado: BowmarkSite_b9d51c3e.Unit;
   instrodirect: BowmarkSite_b9d51c3e.Unit;
   instrumenthive: BowmarkSite_b9d51c3e.Unit;
+  instrumentsafrica: BowmarkSite_b9d51c3e.Unit;
   instrumiq: BowmarkSite_b9d51c3e.Unit;
   insuranceinternationalstudents: BowmarkSite_b9d51c3e.Unit;
   insurancemotors: BowmarkSite_b9d51c3e.Unit;
@@ -1427168,6 +1427365,7 @@ interface BowmarkProviders {
   iqramed: BowmarkSite_b9d51c3e.Unit;
   iqrasense: BowmarkSite_b9d51c3e.Unit;
   iqtel: BowmarkSite_b9d51c3e.Unit;
+  iraivibooks: BowmarkSite_b9d51c3e.Unit;
   irananker: BowmarkSite_b9d51c3e.Unit;
   iranbatri: BowmarkSite_b9d51c3e.Unit;
   irancar: BowmarkSite_b9d51c3e.Unit;
@@ -1427200,6 +1427398,7 @@ interface BowmarkProviders {
   irei: BowmarkSite_b9d51c3e.Unit;
   irenklairie: BowmarkSite_b9d51c3e.Unit;
   irestore: BowmarkSite_b9d51c3e.Unit;
+  irexmedia: BowmarkSite_b9d51c3e.Unit;
   irfanoglumotor: BowmarkSite_b9d51c3e.Unit;
   irgsm: BowmarkSite_b9d51c3e.Unit;
   irhnimz: BowmarkSite_b9d51c3e.Unit;
@@ -1427278,6 +1427477,7 @@ interface BowmarkProviders {
   ithostbd: BowmarkSite_b9d51c3e.Unit;
   ithub: BowmarkSite_b9d51c3e.Unit;
   itpcrm: BowmarkSite_b9d51c3e.Unit;
+  itplacebd: BowmarkSite_b9d51c3e.Unit;
   itsa: BowmarkSite_b9d51c3e.Unit;
   itshabake: BowmarkSite_b9d51c3e.Unit;
   itshemp: BowmarkSite_b9d51c3e.Unit;
@@ -1427998,6 +1428198,7 @@ interface BowmarkProviders {
   ktslaw: BowmarkSite_b9d51c3e.Unit;
   ktube: BowmarkSite_b9d51c3e.Unit;
   kuarzo: BowmarkSite_b9d51c3e.Unit;
+  kubala: BowmarkSite_b9d51c3e.Unit;
   kubbiko: BowmarkSite_b9d51c3e.Unit;
   kubeitalia: BowmarkSite_b9d51c3e.Unit;
   kueurope: BowmarkSite_b9d51c3e.Unit;
@@ -1428055,6 +1428256,7 @@ interface BowmarkProviders {
   laboratorul: BowmarkSite_b9d51c3e.Unit;
   laboratoruldesosete: BowmarkSite_b9d51c3e.Unit;
   laboretfides: BowmarkSite_b9d51c3e.Unit;
+  laboteck: BowmarkSite_b9d51c3e.Unit;
   labwale: BowmarkSite_b9d51c3e.Unit;
   lacafetieremaisonbourbon: BowmarkSite_b9d51c3e.Unit;
   lacapitaine: BowmarkSite_b9d51c3e.Unit;
@@ -1428084,6 +1428286,7 @@ interface BowmarkProviders {
   ladysushi: BowmarkSite_b9d51c3e.Unit;
   laedc: BowmarkSite_b9d51c3e.Unit;
   lafabriquemercerie: BowmarkSite_b9d51c3e.Unit;
+  lafeber: BowmarkSite_b9d51c3e.Unit;
   lafermedelouise: BowmarkSite_b9d51c3e.Unit;
   laferraille: BowmarkSite_b9d51c3e.Unit;
   lafleurette: BowmarkSite_b9d51c3e.Unit;
@@ -1428151,6 +1428354,7 @@ interface BowmarkProviders {
   lascontas: BowmarkSite_b9d51c3e.Unit;
   laserspagroup: BowmarkSite_b9d51c3e.Unit;
   lasestacas: BowmarkSite_b9d51c3e.Unit;
+  lasetmana: BowmarkSite_b9d51c3e.Unit;
   lasport: BowmarkSite_b9d51c3e.Unit;
   lasportivaindonesia: BowmarkSite_b9d51c3e.Unit;
   laspulguitas: BowmarkSite_b9d51c3e.Unit;
@@ -1428454,6 +1428658,7 @@ interface BowmarkProviders {
   livingwaters: BowmarkSite_b9d51c3e.Unit;
   livixbd: BowmarkSite_b9d51c3e.Unit;
   livplusthailand: BowmarkSite_b9d51c3e.Unit;
+  livrarialello: BowmarkSite_b9d51c3e.Unit;
   livresq: BowmarkSite_b9d51c3e.Unit;
   liyohappy: BowmarkSite_b9d51c3e.Unit;
   liz: BowmarkSite_b9d51c3e.Unit;
@@ -1428693,6 +1428898,7 @@ interface BowmarkProviders {
   maddyelectronics: BowmarkSite_b9d51c3e.Unit;
   maddyness: BowmarkSite_b9d51c3e.Unit;
   madeandmake: BowmarkSite_b9d51c3e.Unit;
+  madebyshayma: BowmarkSite_b9d51c3e.Unit;
   madeinkbilbao: BowmarkSite_b9d51c3e.Unit;
   mademinimal: BowmarkSite_b9d51c3e.Unit;
   mademuranoglass: BowmarkSite_b9d51c3e.Unit;
@@ -1428974,6 +1429180,7 @@ interface BowmarkProviders {
   mattoncinostore: BowmarkSite_b9d51c3e.Unit;
   mattresscenter: BowmarkSite_b9d51c3e.Unit;
   matyastemplom: BowmarkSite_b9d51c3e.Unit;
+  matyhracky: BowmarkSite_b9d51c3e.Unit;
   matzotech: BowmarkSite_b9d51c3e.Unit;
   mauermuseum: BowmarkSite_b9d51c3e.Unit;
   mauibabe: BowmarkSite_b9d51c3e.Unit;
@@ -1429340,6 +1429547,7 @@ interface BowmarkProviders {
   ministryofsport: BowmarkSite_b9d51c3e.Unit;
   miniworldminiaturas: BowmarkSite_b9d51c3e.Unit;
   minminshoop: BowmarkSite_b9d51c3e.Unit;
+  minnesotamonthly: BowmarkSite_b9d51c3e.Unit;
   minnieintiruchulu: BowmarkSite_b9d51c3e.Unit;
   minox: BowmarkSite_b9d51c3e.Unit;
   minta: BowmarkSite_b9d51c3e.Unit;
@@ -1429637,6 +1429845,7 @@ interface BowmarkProviders {
   movon: BowmarkSite_b9d51c3e.Unit;
   mowersgalore: BowmarkSite_b9d51c3e.Unit;
   mowglistreetfood: BowmarkSite_b9d51c3e.Unit;
+  moztire: BowmarkSite_b9d51c3e.Unit;
   mpara: BowmarkSite_b9d51c3e.Unit;
   mpfurs: BowmarkSite_b9d51c3e.Unit;
   mr66: BowmarkSite_b9d51c3e.Unit;
@@ -1429791,6 +1430000,7 @@ interface BowmarkProviders {
   myhank: BowmarkSite_b9d51c3e.Unit;
   myholidaycentre: BowmarkSite_b9d51c3e.Unit;
   myhomecenter: BowmarkSite_b9d51c3e.Unit;
+  myhomemart: BowmarkSite_b9d51c3e.Unit;
   myhomesgardens: BowmarkSite_b9d51c3e.Unit;
   myhousemap: BowmarkSite_b9d51c3e.Unit;
   myilda: BowmarkSite_b9d51c3e.Unit;
@@ -1429805,6 +1430015,7 @@ interface BowmarkProviders {
   mymahotsav: BowmarkSite_b9d51c3e.Unit;
   mymawebsite: BowmarkSite_b9d51c3e.Unit;
   mymedica: BowmarkSite_b9d51c3e.Unit;
+  myneworleans: BowmarkSite_b9d51c3e.Unit;
   mynewroots: BowmarkSite_b9d51c3e.Unit;
   mynexusinfosys: BowmarkSite_b9d51c3e.Unit;
   myoffthewallshop: BowmarkSite_b9d51c3e.Unit;
@@ -1429954,6 +1430165,7 @@ interface BowmarkProviders {
   nedalangari: BowmarkSite_b9d51c3e.Unit;
   nedeljnik: BowmarkSite_b9d51c3e.Unit;
   needslide: BowmarkSite_b9d51c3e.Unit;
+  neelglobalcrafts: BowmarkSite_b9d51c3e.Unit;
   neetultimategoal: BowmarkSite_b9d51c3e.Unit;
   neevstyle: BowmarkSite_b9d51c3e.Unit;
   nefertitieg: BowmarkSite_b9d51c3e.Unit;
@@ -1430919,6 +1431131,7 @@ interface BowmarkProviders {
   pdrteam: BowmarkSite_b9d51c3e.Unit;
   peachdvd: BowmarkSite_b9d51c3e.Unit;
   peachlip: BowmarkSite_b9d51c3e.Unit;
+  peacockjewellery: BowmarkSite_b9d51c3e.Unit;
   peacockplaza: BowmarkSite_b9d51c3e.Unit;
   peakoak: BowmarkSite_b9d51c3e.Unit;
   peanutbutter: BowmarkSite_b9d51c3e.Unit;
@@ -1431441,6 +1431654,7 @@ interface BowmarkProviders {
   primesofttradingllc: BowmarkSite_b9d51c3e.Unit;
   primesupply: BowmarkSite_b9d51c3e.Unit;
   primetools: BowmarkSite_b9d51c3e.Unit;
+  primexabrasifs: BowmarkSite_b9d51c3e.Unit;
   primexforex: BowmarkSite_b9d51c3e.Unit;
   primrosebio: BowmarkSite_b9d51c3e.Unit;
   princejewellery: BowmarkSite_b9d51c3e.Unit;
@@ -1431452,6 +1431666,7 @@ interface BowmarkProviders {
   printablescenery: BowmarkSite_b9d51c3e.Unit;
   printalot: BowmarkSite_b9d51c3e.Unit;
   printandpaintscenery: BowmarkSite_b9d51c3e.Unit;
+  printbiz: BowmarkSite_b9d51c3e.Unit;
   printdura: BowmarkSite_b9d51c3e.Unit;
   printedwear: BowmarkSite_b9d51c3e.Unit;
   printedworkwear: BowmarkSite_b9d51c3e.Unit;
@@ -1431515,6 +1431730,7 @@ interface BowmarkProviders {
   projexuk: BowmarkSite_b9d51c3e.Unit;
   prokonsumencki: BowmarkSite_b9d51c3e.Unit;
   prokozmetika: BowmarkSite_b9d51c3e.Unit;
+  prolificnorth: BowmarkSite_b9d51c3e.Unit;
   prolineautoparts: BowmarkSite_b9d51c3e.Unit;
   prolivestreaming2: BowmarkSite_b9d51c3e.Unit;
   promemorials: BowmarkSite_b9d51c3e.Unit;
@@ -1431699,6 +1431915,7 @@ interface BowmarkProviders {
   quittenbaumgallery: BowmarkSite_b9d51c3e.Unit;
   quixy: BowmarkSite_b9d51c3e.Unit;
   qvm: BowmarkSite_b9d51c3e.Unit;
+  qweenstarfashion: BowmarkSite_b9d51c3e.Unit;
   qwik: BowmarkSite_b9d51c3e.Unit;
   qwizard: BowmarkSite_b9d51c3e.Unit;
   qwords: BowmarkSite_b9d51c3e.Unit;
@@ -1431727,6 +1431944,7 @@ interface BowmarkProviders {
   radhekrishnacrafts: BowmarkSite_b9d51c3e.Unit;
   radhekrishnaworld: BowmarkSite_b9d51c3e.Unit;
   radhezone: BowmarkSite_b9d51c3e.Unit;
+  radhian: BowmarkSite_b9d51c3e.Unit;
   radhyaaccessories: BowmarkSite_b9d51c3e.Unit;
   radiadoresmamut: BowmarkSite_b9d51c3e.Unit;
   radialmagnet: BowmarkSite_b9d51c3e.Unit;
@@ -1432837,6 +1433055,7 @@ interface BowmarkProviders {
   shreesaiifashion: BowmarkSite_b9d51c3e.Unit;
   shreeshubhamexim: BowmarkSite_b9d51c3e.Unit;
   shreeswarndharanursery: BowmarkSite_b9d51c3e.Unit;
+  shreevinayakautomotive: BowmarkSite_b9d51c3e.Unit;
   shrinathdesertcamp: BowmarkSite_b9d51c3e.Unit;
   shriyathecottonhouse: BowmarkSite_b9d51c3e.Unit;
   shroomsdelivery: BowmarkSite_b9d51c3e.Unit;
@@ -1432846,6 +1433065,7 @@ interface BowmarkProviders {
   shuttsfarmmachinery: BowmarkSite_b9d51c3e.Unit;
   shutupandsitdown: BowmarkSite_b9d51c3e.Unit;
   shwapnomart: BowmarkSite_b9d51c3e.Unit;
+  shyamagems: BowmarkSite_b9d51c3e.Unit;
   shyamsanitaryware: BowmarkSite_b9d51c3e.Unit;
   siamsawadee: BowmarkSite_b9d51c3e.Unit;
   sibanel: BowmarkSite_b9d51c3e.Unit;
@@ -1432894,6 +1433114,7 @@ interface BowmarkProviders {
   silvery: BowmarkSite_b9d51c3e.Unit;
   silvesterallinclusive: BowmarkSite_b9d51c3e.Unit;
   silviafernandez: BowmarkSite_b9d51c3e.Unit;
+  silvinac: BowmarkSite_b9d51c3e.Unit;
   simbolika: BowmarkSite_b9d51c3e.Unit;
   simdealz: BowmarkSite_b9d51c3e.Unit;
   simkart: BowmarkSite_b9d51c3e.Unit;
@@ -1432906,6 +1433127,7 @@ interface BowmarkProviders {
   simplertrading: BowmarkSite_b9d51c3e.Unit;
   simplesample: BowmarkSite_b9d51c3e.Unit;
   simplestuffkids: BowmarkSite_b9d51c3e.Unit;
+  simplybathrooms: BowmarkSite_b9d51c3e.Unit;
   simplycharlottemason: BowmarkSite_b9d51c3e.Unit;
   simplyflowers: BowmarkSite_b9d51c3e.Unit;
   simplykids: BowmarkSite_b9d51c3e.Unit;
@@ -1433142,6 +1433364,7 @@ interface BowmarkProviders {
   solidcp: BowmarkSite_b9d51c3e.Unit;
   solidor: BowmarkSite_b9d51c3e.Unit;
   solidpixels: BowmarkSite_b9d51c3e.Unit;
+  solidtop: BowmarkSite_b9d51c3e.Unit;
   solinen: BowmarkSite_b9d51c3e.Unit;
   solnaciente: BowmarkSite_b9d51c3e.Unit;
   solomaher: BowmarkSite_b9d51c3e.Unit;
@@ -1433197,6 +1433420,7 @@ interface BowmarkProviders {
   soundgirls: BowmarkSite_b9d51c3e.Unit;
   soundlive: BowmarkSite_b9d51c3e.Unit;
   soundofministry: BowmarkSite_b9d51c3e.Unit;
+  soundproductionlighting: BowmarkSite_b9d51c3e.Unit;
   soundqubed: BowmarkSite_b9d51c3e.Unit;
   soundsandcolours: BowmarkSite_b9d51c3e.Unit;
   soundsofsummer: BowmarkSite_b9d51c3e.Unit;
@@ -1433279,6 +1433503,7 @@ interface BowmarkProviders {
   spiritsstation: BowmarkSite_b9d51c3e.Unit;
   spkupacademy: BowmarkSite_b9d51c3e.Unit;
   splashfragrance: BowmarkSite_b9d51c3e.Unit;
+  splf: BowmarkSite_b9d51c3e.Unit;
   splius: BowmarkSite_b9d51c3e.Unit;
   sploshcompetitions: BowmarkSite_b9d51c3e.Unit;
   spnsfurniture: BowmarkSite_b9d51c3e.Unit;
@@ -1433375,6 +1433600,7 @@ interface BowmarkProviders {
   steigergold: BowmarkSite_b9d51c3e.Unit;
   stekjesbrief: BowmarkSite_b9d51c3e.Unit;
   stelemantextiel: BowmarkSite_b9d51c3e.Unit;
+  stelladiamonds: BowmarkSite_b9d51c3e.Unit;
   stellagreen: BowmarkSite_b9d51c3e.Unit;
   stephsocial: BowmarkSite_b9d51c3e.Unit;
   stepland: BowmarkSite_b9d51c3e.Unit;
@@ -1433418,6 +1433644,7 @@ interface BowmarkProviders {
   streametric: BowmarkSite_b9d51c3e.Unit;
   streammit: BowmarkSite_b9d51c3e.Unit;
   stredoceskaknihovna: BowmarkSite_b9d51c3e.Unit;
+  streekarchiefijsselmonde: BowmarkSite_b9d51c3e.Unit;
   streetwines: BowmarkSite_b9d51c3e.Unit;
   strefakrojuiszycia: BowmarkSite_b9d51c3e.Unit;
   stress: BowmarkSite_b9d51c3e.Unit;
@@ -1433679,6 +1433906,7 @@ interface BowmarkProviders {
   takumiusa: BowmarkSite_b9d51c3e.Unit;
   talabash: BowmarkSite_b9d51c3e.Unit;
   talaboard: BowmarkSite_b9d51c3e.Unit;
+  talado: BowmarkSite_b9d51c3e.Unit;
   talakadoei: BowmarkSite_b9d51c3e.Unit;
   talamode: BowmarkSite_b9d51c3e.Unit;
   talent4toys: BowmarkSite_b9d51c3e.Unit;
@@ -1434231,6 +1434459,7 @@ interface BowmarkProviders {
   thisisgallery: BowmarkSite_b9d51c3e.Unit;
   thisoldbaker: BowmarkSite_b9d51c3e.Unit;
   thisreadingmama: BowmarkSite_b9d51c3e.Unit;
+  thomascrauwels: BowmarkSite_b9d51c3e.Unit;
   thomopoulosstore: BowmarkSite_b9d51c3e.Unit;
   thonk: BowmarkSite_b9d51c3e.Unit;
   thornado: BowmarkSite_b9d51c3e.Unit;
@@ -1434258,6 +1434487,7 @@ interface BowmarkProviders {
   tibaclub: BowmarkSite_b9d51c3e.Unit;
   tibethaus: BowmarkSite_b9d51c3e.Unit;
   tictock: BowmarkSite_b9d51c3e.Unit;
+  tidy: BowmarkSite_b9d51c3e.Unit;
   tiedjetrading: BowmarkSite_b9d51c3e.Unit;
   tiemtaikhoan: BowmarkSite_b9d51c3e.Unit;
   tiendacars: BowmarkSite_b9d51c3e.Unit;
@@ -1434442,6 +1434672,7 @@ interface BowmarkProviders {
   traditionalnortheast: BowmarkSite_b9d51c3e.Unit;
   traditionsjewelrycompany: BowmarkSite_b9d51c3e.Unit;
   trailersdownunder: BowmarkSite_b9d51c3e.Unit;
+  trailsendmarket: BowmarkSite_b9d51c3e.Unit;
   trailven: BowmarkSite_b9d51c3e.Unit;
   trainedbyjp: BowmarkSite_b9d51c3e.Unit;
   trainingexpress: BowmarkSite_b9d51c3e.Unit;
@@ -1434461,6 +1434692,7 @@ interface BowmarkProviders {
   translationspress: BowmarkSite_b9d51c3e.Unit;
   transportevents: BowmarkSite_b9d51c3e.Unit;
   transstudent: BowmarkSite_b9d51c3e.Unit;
+  transtecnia: BowmarkSite_b9d51c3e.Unit;
   trapezblechguru: BowmarkSite_b9d51c3e.Unit;
   trappistwestmalle: BowmarkSite_b9d51c3e.Unit;
   trauerhilfebeer: BowmarkSite_b9d51c3e.Unit;
@@ -1434496,6 +1434728,7 @@ interface BowmarkProviders {
   tridentproducts: BowmarkSite_b9d51c3e.Unit;
   tridevchargers: BowmarkSite_b9d51c3e.Unit;
   tridigital: BowmarkSite_b9d51c3e.Unit;
+  triestina: BowmarkSite_b9d51c3e.Unit;
   trigmomed: BowmarkSite_b9d51c3e.Unit;
   trikomir: BowmarkSite_b9d51c3e.Unit;
   trikozone: BowmarkSite_b9d51c3e.Unit;
@@ -1434509,6 +1434742,7 @@ interface BowmarkProviders {
   trm: BowmarkSite_b9d51c3e.Unit;
   trocaire: BowmarkSite_b9d51c3e.Unit;
   troisgros: BowmarkSite_b9d51c3e.Unit;
+  tropicalagro: BowmarkSite_b9d51c3e.Unit;
   tropicalplantguy: BowmarkSite_b9d51c3e.Unit;
   tropokolagendrink: BowmarkSite_b9d51c3e.Unit;
   trotinetmax: BowmarkSite_b9d51c3e.Unit;
@@ -1434543,6 +1434777,7 @@ interface BowmarkProviders {
   tsitsostore: BowmarkSite_b9d51c3e.Unit;
   tsixlis: BowmarkSite_b9d51c3e.Unit;
   tslocks: BowmarkSite_b9d51c3e.Unit;
+  tsokassound: BowmarkSite_b9d51c3e.Unit;
   tsshara: BowmarkSite_b9d51c3e.Unit;
   tstprep: BowmarkSite_b9d51c3e.Unit;
   tsucosmeticos: BowmarkSite_b9d51c3e.Unit;
@@ -1434559,6 +1434794,7 @@ interface BowmarkProviders {
   tukanim: BowmarkSite_b9d51c3e.Unit;
   tulsaflyer: BowmarkSite_b9d51c3e.Unit;
   tunacans: BowmarkSite_b9d51c3e.Unit;
+  tuncaymotor: BowmarkSite_b9d51c3e.Unit;
   tunedup: BowmarkSite_b9d51c3e.Unit;
   tunerscapital: BowmarkSite_b9d51c3e.Unit;
   tunervag: BowmarkSite_b9d51c3e.Unit;
@@ -1434799,6 +1435035,7 @@ interface BowmarkProviders {
   usclublax: BowmarkSite_b9d51c3e.Unit;
   usestamina: BowmarkSite_b9d51c3e.Unit;
   ushangunasekara: BowmarkSite_b9d51c3e.Unit;
+  usheds: BowmarkSite_b9d51c3e.Unit;
   usmayors: BowmarkSite_b9d51c3e.Unit;
   usmoneyreserve: BowmarkSite_b9d51c3e.Unit;
   usocasa: BowmarkSite_b9d51c3e.Unit;
@@ -1434843,6 +1435080,7 @@ interface BowmarkProviders {
   vanapure: BowmarkSite_b9d51c3e.Unit;
   vancore: BowmarkSite_b9d51c3e.Unit;
   vancouverchinesegarden: BowmarkSite_b9d51c3e.Unit;
+  vandenbergafvoerputten: BowmarkSite_b9d51c3e.Unit;
   vandenbroeckbegrafenissen: BowmarkSite_b9d51c3e.Unit;
   vanesis: BowmarkSite_b9d51c3e.Unit;
   vanessamuyldermans: BowmarkSite_b9d51c3e.Unit;
@@ -1435144,6 +1435382,7 @@ interface BowmarkProviders {
   vocfm: BowmarkSite_b9d51c3e.Unit;
   voden: BowmarkSite_b9d51c3e.Unit;
   voevll: BowmarkSite_b9d51c3e.Unit;
+  vogelwarte: BowmarkSite_b9d51c3e.Unit;
   voguesta: BowmarkSite_b9d51c3e.Unit;
   voiceofsandiego: BowmarkSite_b9d51c3e.Unit;
   voima: BowmarkSite_b9d51c3e.Unit;
@@ -1435359,6 +1435598,7 @@ interface BowmarkProviders {
   whereseric: BowmarkSite_b9d51c3e.Unit;
   wheretexasbecametexas: BowmarkSite_b9d51c3e.Unit;
   whfoods: BowmarkSite_b9d51c3e.Unit;
+  whiffandwonder: BowmarkSite_b9d51c3e.Unit;
   whiffy: BowmarkSite_b9d51c3e.Unit;
   whiskyhaus: BowmarkSite_b9d51c3e.Unit;
   whitecloudbrasil: BowmarkSite_b9d51c3e.Unit;
@@ -1435531,6 +1435771,7 @@ interface BowmarkProviders {
   wpview: BowmarkSite_b9d51c3e.Unit;
   wpvivid: BowmarkSite_b9d51c3e.Unit;
   wpyr: BowmarkSite_b9d51c3e.Unit;
+  wrapclap: BowmarkSite_b9d51c3e.Unit;
   wrappi: BowmarkSite_b9d51c3e.Unit;
   wrenchcraftsupply: BowmarkSite_b9d51c3e.Unit;
   wrenews: BowmarkSite_b9d51c3e.Unit;
@@ -1435550,6 +1435791,7 @@ interface BowmarkProviders {
   wwf: BowmarkSite_b9d51c3e.Unit;
   wwnumbers: BowmarkSite_b9d51c3e.Unit;
   wycliffe: BowmarkSite_b9d51c3e.Unit;
+  wydawnictwosam: BowmarkSite_b9d51c3e.Unit;
   wydrukiwroclaw: BowmarkSite_b9d51c3e.Unit;
   wymefa: BowmarkSite_b9d51c3e.Unit;
   wynajemosuszacza: BowmarkSite_b9d51c3e.Unit;
@@ -1435706,6 +1435948,7 @@ interface BowmarkProviders {
   yulverina: BowmarkSite_b9d51c3e.Unit;
   yummix: BowmarkSite_b9d51c3e.Unit;
   yuncuhanim: BowmarkSite_b9d51c3e.Unit;
+  yunhengco: BowmarkSite_b9d51c3e.Unit;
   yupangco: BowmarkSite_b9d51c3e.Unit;
   yzzy: BowmarkSite_b9d51c3e.Unit;
   zabanmehrpub: BowmarkSite_b9d51c3e.Unit;
@@ -1435798,6 +1436041,7 @@ interface BowmarkProviders {
   zktecolatinoamerica: BowmarkSite_b9d51c3e.Unit;
   zkv: BowmarkSite_b9d51c3e.Unit;
   zlataraas: BowmarkSite_b9d51c3e.Unit;
+  zlatarnadodic: BowmarkSite_b9d51c3e.Unit;
   zmedcoach: BowmarkSite_b9d51c3e.Unit;
   znd: BowmarkSite_b9d51c3e.Unit;
   zniczeartystyczne: BowmarkSite_b9d51c3e.Unit;

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 07baf046adc5e8cff9061beba1166af45b8b64e0acaf6737ecdbb16a52369d5b
-# 103 capabilities, 1392 providers, 8896 typed functions, 20 refused.
+# Manifest version: a6fc940a0f81e07caea933f0df2f0c9868584663d6d5e9159ba89ab25ee5bc18
+# 103 capabilities, 1392 providers, 8898 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -24494,6 +24494,23 @@ class Prv_canva_uploadAsset_return_Out(TypedDict):
 class Prv_canva_uploadAsset_return_Out_asset_Out(TypedDict):
     id: str
     name: str
+
+class Prv_canva_importDesign_return_Out(TypedDict):
+    designs: list[Prv_canva_importDesign_return_Out_designs_item_Out]
+    warnings: list[str]
+
+class Prv_canva_importDesign_return_Out_designs_item_Out(TypedDict):
+    id: str
+    editUrl: str
+
+class Prv_canva_shareDesign_return_Out(TypedDict):
+    design: Prv_canva_shareDesign_return_Out_design_Out
+    warnings: list[str]
+
+class Prv_canva_shareDesign_return_Out_design_Out(TypedDict):
+    id: str
+    access: Literal["view"] | Literal["edit"] | Literal["private"]
+    url: str | None
 
 class Prv_canva_moveToFolder_return_Out(TypedDict):
     moved: Prv_canva_moveToFolder_return_Out_moved_Out
@@ -163120,6 +163137,17 @@ class Prv_canva(Protocol):
     async def uploadAsset(self, imageUrl: str, name: str | None = None, opts: ConnectionOption | None = None, /) -> Prv_canva_uploadAsset_return_Out:
         """Uploads a PNG or JPG image from a url into the caller's Canva uploads and returns its
         asset id. Needs the caller signed in to canva.com.
+        """
+
+    async def importDesign(self, fileUrl: str, title: str | None = None, opts: ConnectionOption | None = None, /) -> Prv_canva_importDesign_return_Out:
+        """Imports a PDF, PowerPoint or Word file from a url as an editable Canva design and
+        returns its id and edit link. Needs the caller signed in to canva.com.
+        """
+
+    async def shareDesign(self, designId: str, access: Literal["view"] | Literal["edit"] | Literal["private"] | None = None, opts: ConnectionOption | None = None, /) -> Prv_canva_shareDesign_return_Out:
+        """Turns on a view or edit link for one of the caller's designs that anyone holding it can
+        open (or turns it off again) and returns the link. Needs the caller signed in to
+        canva.com.
         """
 
     async def moveToFolder(self, itemId: str, toFolderId: str, fromFolderId: str | None = None, opts: ConnectionOption | None = None, /) -> Prv_canva_moveToFolder_return_Out:

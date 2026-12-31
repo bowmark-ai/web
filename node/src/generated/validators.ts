@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 07baf046adc5e8cff9061beba1166af45b8b64e0acaf6737ecdbb16a52369d5b
-// 8896 checked, 20 unchecked.
+// Manifest version: a6fc940a0f81e07caea933f0df2f0c9868584663d6d5e9159ba89ab25ee5bc18
+// 8898 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "07baf046adc5e8cff9061beba1166af45b8b64e0acaf6737ecdbb16a52369d5b",
+  "version": "a6fc940a0f81e07caea933f0df2f0c9868584663d6d5e9159ba89ab25ee5bc18",
   "units": {
     "address_validation": {
       "defs": {
@@ -47776,6 +47776,90 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "importDesign": [
+          {
+            "name": "fileUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "title",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "shareDesign": [
+          {
+            "name": "designId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "access",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "literal",
+                  "v": "view"
+                },
+                {
+                  "k": "literal",
+                  "v": "edit"
+                },
+                {
+                  "k": "literal",
+                  "v": "private"
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "moveToFolder": [
           {
             "name": "itemId",
@@ -48340,6 +48424,8 @@ export const VALIDATORS: ValidatorTable = {
         "getBrandKit": "c04f220d2c2f20f9",
         "updateProfile": "54532b71de6f796f",
         "uploadAsset": "72735852e4f6aa6f",
+        "importDesign": "16188d3d2458683f",
+        "shareDesign": "b894f1ec649c9ff7",
         "moveToFolder": "2097cf3d69e3e43d",
         "listUploads": "91d7454a907d9e7c",
         "getDesignContent": "3706b4e12c8f4510",
