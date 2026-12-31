@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,650 sites, generated 2026-12-31.
+# Every website Bowmark covers and the functions it has: 186,654 sites, generated 2026-12-31.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -49954,6 +49954,7 @@
 90f29c-2.myshopify.com	a9af6443
 90fve2-tw.myshopify.com	a9af6443
 90sfootwear.com	bb34c1bd
+90smittaikadai.com	da39a3ee
 90z-back.myshopify.com	a9af6443
 91.watch	fc552df4
 911-pills.com	bb34c1bd
@@ -125235,6 +125236,7 @@ m79-shop.myshopify.com	a9af6443
 m7bq1k-sh.myshopify.com	a9af6443
 m8cosmetics.nl	a9af6443
 ma-boutique-photo-2.myshopify.com	a9af6443
+ma-domiciliation.fr	da39a3ee
 ma-lunch-box.com	a9af6443
 ma-maison-algarve.com	bb34c1bd
 ma-nu-lodge-trading-post.myshopify.com	a9af6443
@@ -137239,6 +137241,7 @@ nextgentemplates.com	bb34c1bd
 nextinsolutions.com	05a9bb9e
 nextinsurance.com	284e61a0
 nextinters.com	05a9bb9e
+nextjobz.com.bd	da39a3ee
 nextjump.com	d4328d3f
 nextlevel-supplies.myshopify.com	a9af6443
 nextlevelapparel.com	bbc58b40
@@ -181674,6 +181677,7 @@ uitvaartcentrum-mathei.be	05a9bb9e
 uitvaartcentrum-orye.be	05a9bb9e
 uitvaartzorg-geldhof.be	05a9bb9e
 ujamaamart.myshopify.com	a9af6443
+ujashotelfurniture.com	da39a3ee
 ujenzidistributors.com	bb34c1bd
 ujhme0-qg.myshopify.com	a9af6443
 ujimatchatea.com	bbc58b40
