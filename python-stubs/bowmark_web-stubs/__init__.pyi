@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 049a20d9282a8515aae36bf4baa41025a9b48349d9900d6a79510a4b682eb9f5
-# 103 capabilities, 1387 providers, 8853 typed functions, 20 refused.
+# Manifest version: ed6583b073dc0af6a1e8a43929e01b124b54f3a802ae2423d76fe48c82a135f3
+# 103 capabilities, 1387 providers, 8856 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -24414,6 +24414,36 @@ class Prv_canva_CanvaCreatedDesign_Out(TypedDict):
     editUrl: str
     width: float | None
     height: float | None
+
+class Prv_canva_exportDesign_return_Out(TypedDict):
+    export: Prv_canva_CanvaExport_Out
+    warnings: list[str]
+
+class Prv_canva_CanvaExport_Out(TypedDict):
+    designId: str
+    format: str
+    files: list[Prv_canva_CanvaExport_Out_files_item_Out]
+
+class Prv_canva_CanvaExport_Out_files_item_Out(TypedDict):
+    fileId: str
+    name: str
+    bytes: float
+    url: str
+
+class Prv_canva_copyDesign_return_Out(TypedDict):
+    design: Prv_canva_copyDesign_return_Out_design_Out
+    warnings: list[str]
+
+class Prv_canva_copyDesign_return_Out_design_Out(TypedDict):
+    id: str
+    editUrl: str
+
+class Prv_canva_deleteDesign_return_Out(TypedDict):
+    trashed: Prv_canva_deleteDesign_return_Out_trashed_Out
+    warnings: list[str]
+
+class Prv_canva_deleteDesign_return_Out_trashed_Out(TypedDict):
+    id: str
 
 class Prv_canva_createFolder_return_Out(TypedDict):
     folder: Prv_canva_CanvaFolder_Out
@@ -162279,6 +162309,21 @@ class Prv_canva(Protocol):
         """Creates a new blank design in the caller's account (presentation, instagram post, logo,
         whiteboard, doc, or a Canva type id) and returns its id and edit link. Needs the caller
         signed in to canva.com.
+        """
+
+    async def exportDesign(self, designId: str, format: str | None = None, opts: ConnectionOption | None = None, /) -> Prv_canva_exportDesign_return_Out:
+        """Exports one of the caller's designs, every page, as PDF (default), PNG or JPG and saves
+        the file to the caller's Bowmark files. Needs the caller signed in to canva.com.
+        """
+
+    async def copyDesign(self, designId: str, title: str | None = None, opts: ConnectionOption | None = None, /) -> Prv_canva_copyDesign_return_Out:
+        """Makes a copy of one of the caller's designs, with an optional title, and returns the new
+        design's id and edit link. Needs the caller signed in to canva.com.
+        """
+
+    async def deleteDesign(self, designId: str, opts: ConnectionOption | None = None, /) -> Prv_canva_deleteDesign_return_Out:
+        """Moves one of the caller's designs to the trash, where Canva keeps it for 30 days. Needs
+        the caller signed in to canva.com.
         """
 
     async def createFolder(self, name: str, opts: ConnectionOption | None = None, /) -> Prv_canva_createFolder_return_Out:
